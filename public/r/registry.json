@@ -15,6 +15,17 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "SyncAI badge with semantic color variants, solid/soft tones, sizes, pill/circle shapes and a bare notification dot.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/badge.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

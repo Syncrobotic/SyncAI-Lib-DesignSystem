@@ -25,6 +25,21 @@
   --semantic-error: #af5a5a;
   --semantic-info: #5676ab;
 
+  /* ---- Badge "soft" tone (Figma Components > Badge, node 312:5451) ----
+     Scoped per :root/.dark/.light (not Tailwind `dark:`) so the docs'
+     forced-light preview panels render correctly even when the page's
+     ambient theme is dark. */
+  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-fg: var(--brand-syncrobotic);
+  --badge-success-soft-bg: #edf2ee;
+  --badge-success-soft-fg: #3d6647;
+  --badge-warning-soft-bg: #f6f0e2;
+  --badge-warning-soft-fg: #7a5c10;
+  --badge-error-soft-bg: #f7e8e8;
+  --badge-error-soft-fg: #7d3d4a;
+  --badge-info-soft-bg: #e5ecf5;
+  --badge-info-soft-fg: #3d5585;
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -143,6 +158,19 @@
   --border: rgba(255,255,255,0.10);
   --input: rgba(255,255,255,0.14);
   --ring: #8d80ef;
+
+  /* Badge "soft" tone — primary neutralizes to a glass chip on dark
+     surfaces; semantic colors keep a readable desaturated tint. */
+  --badge-primary-soft-bg: rgba(255, 255, 255, 0.1);
+  --badge-primary-soft-fg: #ffffff;
+  --badge-success-soft-bg: rgba(79, 128, 92, 0.18);
+  --badge-success-soft-fg: #8ec5a0;
+  --badge-warning-soft-bg: rgba(212, 165, 32, 0.18);
+  --badge-warning-soft-fg: #d4b040;
+  --badge-error-soft-bg: rgba(175, 90, 90, 0.18);
+  --badge-error-soft-fg: #d4a0a0;
+  --badge-info-soft-bg: rgba(86, 118, 171, 0.18);
+  --badge-info-soft-fg: #8aaad4;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -169,6 +197,20 @@
   --border: var(--neutral-200);
   --input: var(--neutral-200);
   --ring: var(--brand-syncrobotic);
+
+  /* Re-declare the light badge "soft" tone: without this, a `.light`
+     panel nested under an ambient `.dark` <html> would otherwise inherit
+     the dark values below via normal CSS custom-property cascade. */
+  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-fg: var(--brand-syncrobotic);
+  --badge-success-soft-bg: #edf2ee;
+  --badge-success-soft-fg: #3d6647;
+  --badge-warning-soft-bg: #f6f0e2;
+  --badge-warning-soft-fg: #7a5c10;
+  --badge-error-soft-bg: #f7e8e8;
+  --badge-error-soft-fg: #7d3d4a;
+  --badge-info-soft-bg: #e5ecf5;
+  --badge-info-soft-fg: #3d5585;
 }
 
 @theme inline {

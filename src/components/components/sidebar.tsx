@@ -39,7 +39,7 @@ const groups: ComponentGroup[] = [
     icon: Blocks,
     items: [
       item("Button", true),
-      item("Badge"),
+      item("Badge", true),
       item("Chip"),
       item("Divider"),
       item("Skeleton"),
