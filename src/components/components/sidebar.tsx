@@ -108,7 +108,7 @@ const groups: ComponentGroup[] = [
       item("Drawer", true),
       item("Inline Alert", true),
       item("Command Palette", true),
-      item("Spinner"),
+      item("Spinner", true),
     ],
   },
 ];

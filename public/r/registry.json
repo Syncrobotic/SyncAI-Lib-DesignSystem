@@ -486,6 +486,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/command-palette.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "SyncAI Spinner — a compact currentColor SVG ring loading indicator with xs–xl sizes, primary/current/muted/on-brand/semantic tones, an optional visible label, and a LoadingOverlay wrapper that scrims and centers a spinner over in-flight content.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/spinner.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

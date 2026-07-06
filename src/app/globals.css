@@ -91,6 +91,13 @@
   --progress-circular-to: #7b68ee;
   --progress-circular-label: var(--brand-syncrobotic);
 
+  /* ---- Spinner (no dedicated Figma frame — see spinner.tsx header) ----
+     `LoadingOverlay`'s scrim only; the ring itself reads `currentColor` off
+     Tailwind text-color utilities. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Divider/Skeleton/Avatar/
+     Card/Progress above. */
+  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
+
   /* ---- Breadcrumb (Figma Components > Breadcrumbs, node 321:3705) ----
      The current (trailing) crumb reads as brand-primary in light mode but
      jumps to plain white in dark mode rather than the lighter dark-mode
@@ -399,6 +406,8 @@
   --progress-circular-to: #7b68ee;
   --progress-circular-label: #ffffff;
 
+  --spinner-overlay-bg: rgba(11, 17, 32, 0.6);
+
   --statistic-card-bg: #1e1a36;
   --statistic-card-border: rgba(255, 255, 255, 0.05);
   --statistic-gradient-tint: linear-gradient(126deg, rgba(255, 255, 255, 0.2) 5%, rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.1) 98%);
@@ -542,6 +551,8 @@
   --progress-circular-from: var(--brand-syncrobotic);
   --progress-circular-to: #7b68ee;
   --progress-circular-label: var(--brand-syncrobotic);
+
+  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
 
   --statistic-card-bg: rgba(255, 255, 255, 0.7);
   --statistic-card-border: rgba(59, 46, 143, 0.05);
