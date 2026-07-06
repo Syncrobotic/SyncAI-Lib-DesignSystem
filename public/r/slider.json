@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "title": "Slider",
+  "description": "SyncAI slider built on Radix Slider with single/range values, sizes, disabled and invalid states.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/syncai/ui/slider.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Slider as SliderPrimitive } from \"radix-ui\";\n\nimport { cn } from \"@/lib/utils\";\n\ntype SliderSize = \"default\" | \"sm\";\n\nconst trackSizeClasses: Record<SliderSize, string> = {\n  default: \"data-[orientation=horizontal]:h-1.5 data-[orientation=vertical]:w-1.5\",\n  sm: \"data-[orientation=horizontal]:h-1 data-[orientation=vertical]:w-1\",\n};\n\nconst thumbSizeClasses: Record<SliderSize, string> = {\n  default: \"size-[18px]\",\n  sm: \"size-3.5\",\n};\n\ntype SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {\n  size?: SliderSize;\n};\n\nfunction Slider({ className, size = \"default\", defaultValue, value, min = 0, max = 100, ...props }: SliderProps) {\n  const values = React.useMemo(() => {\n    if (Array.isArray(value)) return value;\n    if (Array.isArray(defaultValue)) return defaultValue;\n    return [min];\n  }, [value, defaultValue, min]);\n\n  return (\n    <SliderPrimitive.Root\n      data-slot=\"slider\"\n      defaultValue={defaultValue}\n      value={value}\n      min={min}\n      max={max}\n      className={cn(\n        \"group relative flex w-full touch-none items-center select-none\",\n        \"data-[orientation=vertical]:h-full data-[orientation=vertical]:min-h-44 data-[orientation=vertical]:w-auto data-[orientation=vertical]:flex-col\",\n        \"data-[disabled]:opacity-40\",\n        className,\n      )}\n      {...props}\n    >\n      <SliderPrimitive.Track\n        data-slot=\"slider-track\"\n        className={cn(\n          \"relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full\",\n          \"group-aria-invalid:bg-destructive/10\",\n          trackSizeClasses[size],\n        )}\n      >\n        <SliderPrimitive.Range\n          data-slot=\"slider-range\"\n          className={cn(\n            \"absolute rounded-full bg-gradient-to-r from-[#7b68ee] to-primary shadow-[0_0_15px_0_rgba(83,71,168,0.3)]\",\n            \"group-aria-invalid:from-destructive group-aria-invalid:to-destructive group-aria-invalid:shadow-none\",\n            \"data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full\",\n          )}\n        />\n      </SliderPrimitive.Track>\n      {values.map((_, index) => (\n        <SliderPrimitive.Thumb\n          key={index}\n          data-slot=\"slider-thumb\"\n          className={cn(\n            \"block shrink-0 rounded-full bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary),inset_0_2px_4px_0_rgba(255,255,255,0.3)] outline-none transition-shadow duration-150\",\n            \"hover:shadow-[0_0_25px_0_rgba(83,71,168,0.6),inset_0_2px_4px_0_rgba(255,255,255,0.3)]\",\n            \"focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n            \"data-[disabled]:bg-none data-[disabled]:bg-muted-foreground/60 data-[disabled]:shadow-none\",\n            \"group-aria-invalid:bg-destructive group-aria-invalid:bg-none group-aria-invalid:shadow-[var(--btn-glow-destructive)]\",\n            thumbSizeClasses[size],\n          )}\n        />\n      ))}\n    </SliderPrimitive.Root>\n  );\n}\n\nexport { Slider };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

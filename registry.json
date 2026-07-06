@@ -68,6 +68,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/switch.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "SyncAI slider built on Radix Slider with single/range values, sizes, disabled and invalid states.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/slider.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
