@@ -191,6 +191,9 @@
   /* ---- Motion demo animations (Foundations > Motion "Enter"/"Exit" previews) ---- */
   --animate-cascade-rise: cascade-rise 3.2s var(--easing-standard) infinite;
   --animate-exit-pulse: exit-pulse 2.6s var(--easing-accelerate) infinite;
+
+  /* ---- Page transition (App Router `template.tsx`) ---- */
+  --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
 }
 
 @layer base {
@@ -206,4 +209,28 @@
 @keyframes exit-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.9); }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-enter {
+  animation: var(--animate-page-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

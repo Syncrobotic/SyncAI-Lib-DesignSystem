@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Roboto, Smooch_Sans } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { MotionProvider } from "@/providers/motion-provider";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -37,7 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${roboto.variable} ${smoochSans.variable} ${inter.variable}`}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <MotionProvider>{children}</MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
