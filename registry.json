@@ -420,6 +420,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/dialog.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "SyncAI Popover — a Radix-powered, origin-anchored micro-surface for supplementary actions, forms, or hints that float in place around their trigger without interrupting the current workflow, with configurable side/align placement, an optional arrow, and animated open/close.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/popover.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
