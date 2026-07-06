@@ -26,6 +26,17 @@
       ]
     },
     {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "SyncAI chip with primary/secondary/semantic color variants, sizes, a keyboard-accessible selectable/toggle state and a dismiss (×) control.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/chip.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

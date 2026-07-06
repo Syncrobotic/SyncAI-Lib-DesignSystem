@@ -40,6 +40,13 @@
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
+  /* ---- Chip "secondary" variant (Figma Components > Chip, node 336:5356) ----
+     Same light/dark-scoped-custom-property approach as Badge above: the
+     secondary chip neutralizes to a glass pill on dark surfaces, so it must
+     be re-declared per :root/.dark/.light rather than via Tailwind `dark:`. */
+  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-fg: var(--brand-syncrobotic);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -171,6 +178,9 @@
   --badge-error-soft-fg: #d4a0a0;
   --badge-info-soft-bg: rgba(86, 118, 171, 0.18);
   --badge-info-soft-fg: #8aaad4;
+
+  --chip-secondary-bg: rgba(255, 255, 255, 0.1);
+  --chip-secondary-fg: #ffffff;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -211,6 +221,9 @@
   --badge-error-soft-fg: #7d3d4a;
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
+
+  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-fg: var(--brand-syncrobotic);
 }
 
 @theme inline {
