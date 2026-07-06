@@ -321,6 +321,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/tree-view.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "SyncAI Tabs built on Radix Tabs — underline (Ghost Line), capsule (Floating Capsule) and enclosed shell variants, sm/md/lg sizes, an animated gradient active indicator, icon/badge composition via children, and a disabled trigger state.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/tabs.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

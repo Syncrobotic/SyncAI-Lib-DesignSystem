@@ -86,7 +86,7 @@ const groups: ComponentGroup[] = [
     label: "導航 Navigation",
     icon: Compass,
     items: [
-      item("Tabs"),
+      item("Tabs", true),
       item("Breadcrumbs"),
       item("Pagination"),
       item("Stepper"),
