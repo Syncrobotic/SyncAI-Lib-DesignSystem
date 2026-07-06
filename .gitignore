@@ -41,3 +41,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# verification screenshots (not project files)
+/*.png
+/*.jpg
+/*.jpeg
+.playwright-mcp/
