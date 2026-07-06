@@ -1,26 +1,135 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ---- Neutral scale (Figma) ---- */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #334155;
+  --neutral-700: #1e293b;
+  --neutral-800: #151d2e;
+  --neutral-900: #0b1120;
+
+  /* ---- Brand + semantic (Figma) ---- */
+  --brand-syncrobotic: #5347a8;
+  --brand-orbie: #0047c7;
+  --brand-localmind: #5662d0;
+  --semantic-success: #4f805c;
+  --semantic-warning: #d4a520;
+  --semantic-error: #af5a5a;
+  --semantic-info: #5676ab;
+
+  /* ---- shadcn semantic tokens (light) ---- */
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+  --card: #ffffff;
+  --card-foreground: var(--neutral-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--neutral-900);
+  --primary: var(--brand-syncrobotic);
+  --primary-foreground: var(--neutral-50);
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--neutral-100);
+  --accent-foreground: var(--neutral-900);
+  --destructive: var(--semantic-error);
+  --destructive-foreground: var(--neutral-50);
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--brand-syncrobotic);
+
+  /* ---- Radius (Figma; base = md 12px) ---- */
+  --radius: 0.75rem;
+
+  /* ---- Spacing (Figma 8px grid) ---- */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 4rem;
+  --space-3xl: 8rem;
+
+  /* ---- Elevation (Figma two-layer shadows) ---- */
+  --elevation-0: none;
+  --elevation-1: 0 2px 4px rgba(26,28,30,0.04), 0 1px 2px rgba(26,28,30,0.02);
+  --elevation-2: 0 4px 12px rgba(26,28,30,0.06), 0 2px 4px rgba(26,28,30,0.04);
+  --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
+  --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
+}
+
+.dark {
+  /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
+  --background: var(--neutral-900);
+  --foreground: var(--neutral-100);
+  --card: var(--neutral-800);
+  --card-foreground: var(--neutral-100);
+  --popover: var(--neutral-800);
+  --popover-foreground: var(--neutral-100);
+  --primary: #8d80ef;
+  --primary-foreground: var(--neutral-900);
+  --secondary: var(--neutral-700);
+  --secondary-foreground: var(--neutral-100);
+  --muted: var(--neutral-700);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-700);
+  --accent-foreground: var(--neutral-100);
+  --destructive: #c97a7a;
+  --destructive-foreground: var(--neutral-900);
+  --border: rgba(255,255,255,0.10);
+  --input: rgba(255,255,255,0.14);
+  --ring: #8d80ef;
 }
 
 @theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-smooch-sans), ui-sans-serif, system-ui, sans-serif;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-orbie: var(--brand-orbie);
+  --color-brand-localmind: var(--brand-localmind);
+  --color-success: var(--semantic-success);
+  --color-warning: var(--semantic-warning);
+  --color-info: var(--semantic-info);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 12px);
+  --radius-full: 9999px;
+
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+  --shadow-emax: var(--elevation-max);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
 }
