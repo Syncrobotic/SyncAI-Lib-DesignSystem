@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "title": "Switch",
+  "description": "SyncAI switch built on Radix Switch with checked, disabled and invalid states.",
+  "dependencies": [
+    "radix-ui"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/syncai/ui/switch.tsx",
+      "content": "import * as React from \"react\";\nimport { Switch as SwitchPrimitive } from \"radix-ui\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimitive.Root>) {\n  return (\n    <SwitchPrimitive.Root\n      data-slot=\"switch\"\n      className={cn(\n        \"peer inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-transparent bg-muted shadow-e1 outline-none transition-[background-color,box-shadow] duration-200 ease-out\",\n        \"hover:brightness-95\",\n        \"focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n        \"disabled:cursor-not-allowed disabled:opacity-30 disabled:saturate-50\",\n        \"data-[state=checked]:border-transparent data-[state=checked]:bg-primary data-[state=checked]:bg-[image:var(--btn-gradient-primary)] data-[state=checked]:shadow-[var(--btn-glow-primary)]\",\n        \"aria-invalid:data-[state=unchecked]:bg-destructive/10\",\n        \"aria-invalid:data-[state=checked]:bg-destructive aria-invalid:data-[state=checked]:bg-none aria-invalid:data-[state=checked]:shadow-[var(--btn-glow-destructive)]\",\n        className,\n      )}\n      {...props}\n    >\n      <SwitchPrimitive.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"pointer-events-none block size-5 translate-x-0.5 rounded-full bg-gradient-to-b from-white to-[#e8e8e8] shadow-[0_2px_4px_0_rgba(0,0,0,0.2),inset_0_0.5px_0.5px_0_rgba(255,255,255,0.9)] transition-transform duration-200 ease-out data-[state=checked]:translate-x-[22px]\"\n      />\n    </SwitchPrimitive.Root>\n  );\n}\n\nexport { Switch };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

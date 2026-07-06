@@ -57,6 +57,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/radio-group.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "SyncAI switch built on Radix Switch with checked, disabled and invalid states.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/switch.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
