@@ -226,6 +226,20 @@
   --tree-shell-border: #e5e7eb;
   --tree-selected-bg: rgba(83, 71, 168, 0.1);
   --tree-selected-accent: var(--brand-syncrobotic);
+
+  /* ---- Chart (Figma Components > Chart, node 474:7329) ----
+     Series 1 always follows the active brand's --primary; the remaining
+     three series are a shared, brand-agnostic palette lifted straight from
+     the Figma "色票" swatch (#06B6D4/#10B981/#F59E0B) so charts stay legible
+     and consistent across Syncrobotic/Orbie/LocalMind. Grid/track are subtle
+     structural washes, scoped per :root/.dark/.light for the same
+     forced-light-panel reason as Badge/Card/Timeline/Tree View above. */
+  --chart-1: var(--primary);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-track: var(--neutral-200);
 }
 
 .dark {
@@ -308,6 +322,13 @@
   --tree-shell-border: rgba(255, 255, 255, 0.05);
   --tree-selected-bg: rgba(255, 255, 255, 0.2);
   --tree-selected-accent: #ffffff;
+
+  --chart-1: var(--primary);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-track: rgba(255, 255, 255, 0.12);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -393,6 +414,13 @@
   --tree-shell-border: #e5e7eb;
   --tree-selected-bg: rgba(83, 71, 168, 0.1);
   --tree-selected-accent: var(--brand-syncrobotic);
+
+  --chart-1: var(--brand-syncrobotic);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-track: var(--neutral-200);
 }
 
 @theme inline {
@@ -424,6 +452,10 @@
   --color-success: var(--semantic-success);
   --color-warning: var(--semantic-warning);
   --color-info: var(--semantic-info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: var(--radius);

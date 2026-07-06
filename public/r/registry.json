@@ -290,6 +290,17 @@
       ]
     },
     {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "SyncAI Chart — a themed Recharts wrapper (ChartContainer/ChartTooltip/ChartTooltipContent/ChartLegend/ChartLegendContent) mapping data series onto brand/semantic color tokens, for line, area, vertical/horizontal bar (simple/clustered/stacked), pie/donut, and radial (single/stacked/clustered) charts.",
+      "dependencies": ["recharts"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/chart.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "timeline",
       "type": "registry:ui",
       "title": "Timeline",
