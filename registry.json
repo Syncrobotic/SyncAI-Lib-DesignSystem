@@ -224,6 +224,17 @@
       ]
     },
     {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "title": "Empty State",
+      "description": "SyncAI empty state guidance component — an icon chip + title + description + optional action button(s) for no-data, no-results, error, and onboarding scenarios, in lg/md/sm sizes and stacked/inline orientations.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/empty-state.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "description-list",
       "type": "registry:ui",
       "title": "Description List",
