@@ -398,6 +398,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/sidebar.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "anchor-nav",
+      "type": "registry:ui",
+      "title": "Anchor Nav",
+      "description": "SyncAI Anchor Nav — an in-page table-of-contents element with vertical rail, horizontal capsule and marketing-landing shells, a glowing active-section indicator, nested sub-items, and a built-in click-to-scroll / IntersectionObserver scrollspy link to the page.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/anchor-nav.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

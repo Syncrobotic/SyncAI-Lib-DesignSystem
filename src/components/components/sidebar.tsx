@@ -93,7 +93,7 @@ const groups: ComponentGroup[] = [
       item("Sidebar", true),
       item("Dropdown", true),
       item("Menu", true),
-      item("Anchor Nav"),
+      item("Anchor Nav", true),
     ],
   },
   {
