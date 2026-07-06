@@ -233,6 +233,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/accordion.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "SyncAI Progress built on Radix Progress — a linear track/gradient-fill bar with sm/md/lg sizes, plus a hand-built SVG CircularProgress ring with an optional centered percentage label. Both support success/warning/error semantic fills and an indeterminate state.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/progress.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

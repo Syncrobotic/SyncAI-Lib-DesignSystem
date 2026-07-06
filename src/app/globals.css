@@ -76,6 +76,21 @@
      Badge/Chip/Divider/Skeleton/Avatar above. */
   --card-hairline: rgba(59, 46, 143, 0.05);
 
+  /* ---- Progress (Figma Components > Progress, node 360:7547) ----
+     Linear track/fill use a three-stop brand gradient bar; the circular
+     ring shares the same track tint but a simpler two-stop gradient
+     (matches the raw Figma-exported ring artwork). Scoped per
+     :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Divider/Skeleton/Avatar/Card above. */
+  --progress-track: #f3f4f3;
+  --progress-fill-from: var(--brand-syncrobotic);
+  --progress-fill-via: #7b68ee;
+  --progress-fill-to: var(--brand-syncrobotic);
+  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-circular-from: var(--brand-syncrobotic);
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: var(--brand-syncrobotic);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -221,6 +236,15 @@
   --avatar-ring-color: var(--neutral-900);
 
   --card-hairline: rgba(255, 255, 255, 0.08);
+
+  --progress-track: rgba(255, 255, 255, 0.05);
+  --progress-fill-from: #7b68ee;
+  --progress-fill-via: #c7bfff;
+  --progress-fill-to: #7b68ee;
+  --progress-glow: rgba(199, 191, 255, 0.3);
+  --progress-circular-from: #c7bfff;
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: #ffffff;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -275,6 +299,15 @@
   --avatar-ring-color: #ffffff;
 
   --card-hairline: rgba(59, 46, 143, 0.05);
+
+  --progress-track: #f3f4f3;
+  --progress-fill-from: var(--brand-syncrobotic);
+  --progress-fill-via: #7b68ee;
+  --progress-fill-to: var(--brand-syncrobotic);
+  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-circular-from: var(--brand-syncrobotic);
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: var(--brand-syncrobotic);
 }
 
 @theme inline {
@@ -330,6 +363,9 @@
 
   /* ---- Skeleton shimmer sweep (Components > Skeleton) ---- */
   --animate-skeleton-shimmer: skeleton-shimmer 1.8s var(--easing-standard) infinite;
+
+  /* ---- Progress indeterminate sweep (Components > Progress) ---- */
+  --animate-progress-indeterminate: progress-indeterminate 1.4s var(--easing-standard) infinite;
 }
 
 @layer base {
@@ -355,6 +391,11 @@
 @keyframes skeleton-shimmer {
   from { transform: translateX(-100%); }
   to { transform: translateX(100%); }
+}
+
+@keyframes progress-indeterminate {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
 }
 
 .animate-page-enter {
