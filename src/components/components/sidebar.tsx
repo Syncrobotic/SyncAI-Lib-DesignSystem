@@ -51,7 +51,7 @@ const groups: ComponentGroup[] = [
     label: "表單 Forms",
     icon: SlidersHorizontal,
     items: [
-      item("Input"),
+      item("Input", true),
       item("Select"),
       item("Combobox"),
       item("Checkbox"),

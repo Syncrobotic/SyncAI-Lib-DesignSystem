@@ -13,6 +13,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/button.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "SyncAI text input and textarea with size and invalid/disabled states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/input.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
