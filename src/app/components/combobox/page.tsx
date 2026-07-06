@@ -1,0 +1,246 @@
+"use client";
+
+import { useState } from "react";
+import { CircleAlert, Lock } from "lucide-react";
+import { Combobox, Autocomplete, type ComboboxOption } from "@/registry/syncai/ui/combobox";
+import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { Reveal } from "@/components/motion/reveal";
+import { cn } from "@/lib/utils";
+
+const brandTabs = [
+  { label: "SYNCROBOTIC", active: true },
+  { label: "ORBIE", active: false },
+  { label: "LOCALMIND", active: false },
+];
+
+type Tone = "default" | "muted" | "error";
+
+function FieldLabel({ tone = "default", children }: { tone?: Tone; children: React.ReactNode }) {
+  return (
+    <p
+      className={cn(
+        "font-ui text-xs font-bold tracking-[0.4px] uppercase",
+        tone === "default" && "text-foreground",
+        tone === "muted" && "text-muted-foreground",
+        tone === "error" && "text-destructive",
+      )}
+    >
+      {children}
+    </p>
+  );
+}
+
+function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
+  return (
+    <p className={cn("font-ui text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+      {children}
+    </p>
+  );
+}
+
+function Field({
+  label,
+  tone = "default",
+  helper,
+  children,
+}: {
+  label: string;
+  tone?: Tone;
+  helper?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="flex w-full flex-col gap-2">
+      <FieldLabel tone={tone}>{label}</FieldLabel>
+      {children}
+      {helper ? <HelperText error={tone === "error"}>{helper}</HelperText> : null}
+    </div>
+  );
+}
+
+/**
+ * Radix Popovers portal their content to `document.body` by default, which
+ * would escape the `.dark` class scoped to the dark `PreviewPanel` wrapper —
+ * breaking the CSS custom properties (`--popover`, `--background`, etc.) that
+ * depend on inheriting from a `.dark` ancestor. Mounting an empty anchor
+ * `<div>` *inside* the dark panel and portaling into it keeps the popover
+ * content within the correct inherited scope.
+ */
+function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setContainer} />
+      {children(container)}
+    </>
+  );
+}
+
+/* ------------------------------- Shared data ------------------------------- */
+
+const channelOptions: ComboboxOption[] = [
+  { value: "alpha", label: "Alpha Channel" },
+  { value: "beta", label: "Beta Channel" },
+  { value: "gamma", label: "Gamma Channel" },
+  { value: "delta", label: "Delta Channel" },
+  { value: "epsilon", label: "Epsilon Channel" },
+  { value: "zeta", label: "Zeta Channel" },
+  { value: "eta", label: "Eta Channel" },
+  { value: "theta", label: "Theta Channel" },
+  { value: "iota", label: "Iota Channel" },
+  { value: "kappa", label: "Kappa Channel" },
+];
+
+const tierOptions: ComboboxOption[] = [
+  { value: "tier-01", label: "Tier 01" },
+  { value: "tier-02", label: "Tier 02" },
+  { value: "tier-03", label: "Tier 03" },
+  { value: "spectrum", label: "Spectrum" },
+  { value: "quantum", label: "Quantum" },
+  { value: "nebula", label: "Nebula" },
+  { value: "vertex", label: "Vertex" },
+  { value: "cipher", label: "Cipher" },
+];
+
+/* --------------------------------- 01. Combobox --------------------------------- */
+
+function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
+  return (
+    <div className="flex w-full flex-col gap-7">
+      <Field label="預設狀態 DEFAULT">
+        <Combobox options={channelOptions} defaultValue={dark ? "beta" : undefined} container={container} />
+      </Field>
+      <Field label="禁用狀態 DISABLED" tone="muted">
+        <Combobox
+          options={channelOptions}
+          disabled
+          placeholder="Disabled Selection"
+          startAdornment={<Lock className="size-4 shrink-0" aria-hidden="true" />}
+          container={container}
+        />
+      </Field>
+      <Field
+        label="驗證錯誤 VALIDATION BREACH"
+        tone="error"
+        helper={
+          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+        }
+      >
+        <Combobox
+          options={[{ value: "corrupted", label: "Corrupted Fragment" }]}
+          defaultValue="corrupted"
+          aria-invalid
+          endAdornment={<CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />}
+          container={container}
+        />
+      </Field>
+    </div>
+  );
+}
+
+/* ------------------------------- 02. Autocomplete ------------------------------- */
+
+function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
+  return (
+    <div className="flex w-full flex-col gap-7">
+      <Field label={dark ? "摺疊狀態 COLLAPSED(WITH CHIPS)" : "摺疊狀態 COLLAPSED/(WITH CHIPS)"}>
+        <Autocomplete options={tierOptions} defaultValue={["tier-01", "spectrum"]} container={container} />
+      </Field>
+      <Field label="禁用狀態 DISABLED" tone="muted">
+        <Autocomplete
+          options={tierOptions}
+          disabled
+          placeholder="Disabled Selection"
+          startAdornment={<Lock className="size-4 shrink-0" aria-hidden="true" />}
+          container={container}
+        />
+      </Field>
+      <Field
+        label="驗證錯誤 VALIDATION BREACH"
+        tone="error"
+        helper={
+          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+        }
+      >
+        <Combobox
+          options={[{ value: "corrupted", label: "Corrupted Fragment" }]}
+          defaultValue="corrupted"
+          aria-invalid
+          endAdornment={<CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />}
+          container={container}
+        />
+      </Field>
+    </div>
+  );
+}
+
+/* --------------------------------------- Page ---------------------------------------- */
+
+export default function ComboboxPage() {
+  return (
+    <div className="flex flex-col gap-16 pt-8">
+      {/* Page header */}
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            Components &gt; <span>Combobox / Autocomplete</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
+            Combobox / Autocomplete
+          </h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            Combobox / Autocomplete
+            結合文字輸入框下拉選單，主要用於解決海量數據（如國家、地址、會員資料）在傳統下拉選單中滾動查找不易的痛點，讓使用者能透過打字，即時進行模糊搜尋、聯想推薦，甚至是自由建立新標籤。
+          </p>
+        </header>
+      </Reveal>
+
+      {/* Brand switcher */}
+      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
+        {brandTabs.map((tab) => (
+          <span
+            key={tab.label}
+            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+              tab.active
+                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
+                : "text-(--neutral-400)"
+            }`}
+          >
+            {tab.label}
+          </span>
+        ))}
+      </div>
+
+      {/* Showcase sections */}
+      <div className="flex flex-col gap-32">
+        <Reveal>
+          <ShowcaseSection
+            title="01. Combobox"
+            code={`<Combobox\n  options={channelOptions}\n  defaultValue="beta"\n  onValueChange={(value) => console.log(value)}\n/>\n<Combobox options={channelOptions} disabled placeholder="Disabled Selection" />\n<Combobox options={corruptedOption} aria-invalid />`}
+          >
+            <PreviewPanel className="flex-col items-stretch gap-8">
+              <ComboboxDemo />
+            </PreviewPanel>
+            <PreviewPanel dark className="flex-col items-stretch gap-8">
+              <PortalHost>{(container) => <ComboboxDemo dark container={container} />}</PortalHost>
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
+
+        <Reveal>
+          <ShowcaseSection
+            title="02. Autocomplete"
+            code={`<Autocomplete\n  options={tierOptions}\n  defaultValue={["tier-01", "spectrum"]}\n  onValueChange={(values) => console.log(values)}\n  creatable\n/>\n<Autocomplete options={tierOptions} disabled placeholder="Disabled Selection" />`}
+          >
+            <PreviewPanel className="flex-col items-stretch gap-8">
+              <AutocompleteDemo />
+            </PreviewPanel>
+            <PreviewPanel dark className="flex-col items-stretch gap-8">
+              <PortalHost>{(container) => <AutocompleteDemo dark container={container} />}</PortalHost>
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
+      </div>
+    </div>
+  );
+}

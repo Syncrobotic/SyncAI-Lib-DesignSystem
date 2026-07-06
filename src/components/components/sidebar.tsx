@@ -53,7 +53,7 @@ const groups: ComponentGroup[] = [
     items: [
       item("Input", true),
       item("Select", true),
-      item("Combobox"),
+      item("Combobox", true),
       item("Checkbox", true),
       item("Radio", true),
       item("Switch", true),
