@@ -24,6 +24,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/input.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "SyncAI select built on Radix Select with size, invalid and disabled states.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/select.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

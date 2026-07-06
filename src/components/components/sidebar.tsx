@@ -52,7 +52,7 @@ const groups: ComponentGroup[] = [
     icon: SlidersHorizontal,
     items: [
       item("Input", true),
-      item("Select"),
+      item("Select", true),
       item("Combobox"),
       item("Checkbox"),
       item("Radio"),
