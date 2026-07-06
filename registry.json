@@ -224,6 +224,17 @@
       ]
     },
     {
+      "name": "description-list",
+      "type": "registry:ui",
+      "title": "Description List",
+      "description": "SyncAI description list primitives (DescriptionList/DescriptionItem/DescriptionTerm/DescriptionDetails) built on semantic dl/dt/dd, with horizontal (divided row), vertical (stacked), and grid (3-column) layout variants for read-only title/content data.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/description-list.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",

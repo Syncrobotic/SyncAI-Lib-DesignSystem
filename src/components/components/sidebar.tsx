@@ -71,6 +71,7 @@ const groups: ComponentGroup[] = [
       item("Data Grid"),
       item("List", true),
       item("Card", true),
+      item("Description List", true),
       item("Accordion", true),
       item("Chart"),
       item("Statistic"),
