@@ -27,4 +27,16 @@ describe("Button", () => {
     const link = screen.getByRole("link", { name: "Link" });
     expect(link).toHaveAttribute("data-slot", "button");
   });
+
+  it("honors loading on the asChild path", () => {
+    render(
+      <Button asChild loading>
+        <a href="/x">Link</a>
+      </Button>,
+    );
+    const link = screen.getByRole("link", { name: "Link" });
+    expect(link).toHaveAttribute("aria-busy", "true");
+    expect(link).toHaveAttribute("aria-disabled", "true");
+    expect(link.querySelector("svg")).not.toBeNull();
+  });
 });

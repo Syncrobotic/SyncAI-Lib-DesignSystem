@@ -51,8 +51,20 @@ function Button({
 
   if (asChild) {
     return (
-      <SlotPrimitive.Root data-slot="button" data-variant={variant} data-size={size} className={classes} {...props}>
-        {children}
+      <SlotPrimitive.Root
+        data-slot="button"
+        data-variant={variant}
+        data-size={size}
+        className={classes}
+        aria-busy={loading || undefined}
+        aria-disabled={disabled || loading || undefined}
+        {...props}
+      >
+        {/* Slottable lets us inject the spinner alongside the child element
+            that Slot clones onto (e.g. an <a>), instead of Slot requiring a
+            single child. */}
+        <SlotPrimitive.Slottable>{children}</SlotPrimitive.Slottable>
+        {loading ? <Loader2 className="animate-spin" aria-hidden="true" /> : null}
       </SlotPrimitive.Root>
     );
   }
