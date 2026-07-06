@@ -200,6 +200,21 @@
   --statistic-meta-fg: #8c7e6d;
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
+
+  /* ---- Timeline (Figma Components > Timeline, node 492:8053) ----
+     The outer shell and the hollow "pending" node read lighter/darker than
+     --card/--border in the raw export, so they get dedicated tokens; `done`
+     is a fixed emerald fill (distinct from --semantic-success, which is a
+     duller sage reserved for the "New" changelog tag) and `current` reuses
+     the `primary` token directly. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Card/Progress/Statistic
+     above. */
+  --timeline-shell-bg: #ffffff;
+  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  --timeline-connector: #e5e7eb;
+  --timeline-node-bg: #ffffff;
+  --timeline-node-border: #d1d5db;
+  --timeline-done-bg: #10b981;
 }
 
 .dark {
@@ -270,6 +285,13 @@
   --statistic-meta-fg: #9ca3af;
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
+
+  --timeline-shell-bg: var(--neutral-900);
+  --timeline-shell-border: rgba(83, 71, 168, 0.3);
+  --timeline-connector: #334155;
+  --timeline-node-bg: #0f172a;
+  --timeline-node-border: #475569;
+  --timeline-done-bg: #10b981;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -343,6 +365,13 @@
   --statistic-meta-fg: #8c7e6d;
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
+
+  --timeline-shell-bg: #ffffff;
+  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  --timeline-connector: #e5e7eb;
+  --timeline-node-bg: #ffffff;
+  --timeline-node-border: #d1d5db;
+  --timeline-done-bg: #10b981;
 }
 
 @theme inline {

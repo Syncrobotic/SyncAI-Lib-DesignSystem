@@ -277,6 +277,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/statistic.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "timeline",
+      "type": "registry:ui",
+      "title": "Timeline",
+      "description": "SyncAI Timeline primitives (Timeline/TimelineItem/TimelineItemLabel/TimelineContent/TimelineHeader/TimelineTitle/TimelineTime/TimelineDescription) linking events, tasks, or a history log in vertical order, with done/current/pending/error node states and default/compact rail sizes.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/timeline.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
