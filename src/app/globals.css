@@ -113,6 +113,12 @@
   --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
   --fc-localmind-light: #a29bfe;
   --fc-gradient-localmind: linear-gradient(137.4deg, var(--brand-localmind) 0%, var(--fc-localmind-light) 100%);
+
+  /* ---- Button "Flux" gradients (Figma Components > Button, node 41:848) ---- */
+  --btn-gradient-primary: linear-gradient(135deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
+  --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
+  --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
 }
 
 .dark {
