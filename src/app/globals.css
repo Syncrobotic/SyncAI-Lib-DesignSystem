@@ -83,6 +83,16 @@
   --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
   --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
 
+  /* ---- Breakpoints (Figma Foundations > Breakpoints scale) ---- */
+  --bk-mobile: 767px;
+  --bk-tablet: 768px;
+  --bk-desktop: 1200px;
+  --bk-wide: 1440px;
+  --grid-gutter-mobile: 16px;
+  --grid-gutter-tablet: 24px;
+  --grid-gutter-desktop: 32px;
+  --grid-gutter-wide: 40px;
+
   /* ---- Foundations chrome (Figma "Website" page shell) ---- */
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
