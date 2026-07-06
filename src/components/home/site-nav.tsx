@@ -1,7 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Grid2x2, Search } from "lucide-react";
 import { Logo } from "@/components/home/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
   { href: "/foundations", label: "Foundations" },
@@ -11,6 +15,8 @@ const navLinks = [
 ];
 
 export function SiteNav() {
+  const pathname = usePathname();
+
   return (
     <header className="sticky top-0 z-30 border-b border-[rgba(83,71,168,0.1)] bg-white/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between px-6 sm:px-12">
@@ -19,15 +25,24 @@ export function SiteNav() {
             <Logo variant="nav" />
           </Link>
           <nav className="hidden items-center gap-8 lg:flex">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="font-ui text-base text-[#605d7a] transition-colors hover:text-[#1e293b]"
-              >
-                {link.label}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const active = link.href !== "#" && pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "font-ui text-base transition-colors",
+                    active
+                      ? "border-b-2 border-primary pb-1.5 font-semibold text-[#1a1633]"
+                      : "text-[#605d7a] hover:text-[#1e293b]",
+                  )}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
 

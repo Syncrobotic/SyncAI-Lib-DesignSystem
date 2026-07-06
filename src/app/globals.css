@@ -64,6 +64,27 @@
   --elevation-2: 0 4px 12px rgba(26,28,30,0.06), 0 2px 4px rgba(26,28,30,0.04);
   --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
   --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
+
+  /* ---- Foundations chrome (Figma "Website" page shell) ---- */
+  --fc-page-bg: #f5f4fa;
+  --fc-hairline: rgba(83,71,168,0.1);
+  --fc-section-rule: rgba(220,226,235,0.7);
+  --fc-glass-bg: rgba(255,255,255,0.7);
+  --fc-glass-border: rgba(14,116,144,0.1);
+  --fc-nav-muted: #605d7a;
+  --fc-nav-active: #1a1633;
+  --fc-sidebar-heading: #2d2463;
+  --fc-eyebrow: #3b2e8f;
+  --fc-body: #475569;
+  --fc-heading-strong: #0f172a;
+  --fc-anchor-grey: #515353;
+
+  /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
+  --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
+  --fc-orbie-light: #00a3ff;
+  --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
+  --fc-localmind-light: #a29bfe;
+  --fc-gradient-localmind: linear-gradient(137.4deg, var(--brand-localmind) 0%, var(--fc-localmind-light) 100%);
 }
 
 .dark {
