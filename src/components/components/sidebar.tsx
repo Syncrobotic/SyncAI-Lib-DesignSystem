@@ -68,7 +68,7 @@ const groups: ComponentGroup[] = [
     icon: Table2,
     items: [
       item("Table", true),
-      item("Data Grid"),
+      item("Data Grid", true),
       item("List", true),
       item("Card", true),
       item("Description List", true),

@@ -202,6 +202,17 @@
       ]
     },
     {
+      "name": "data-grid",
+      "type": "registry:ui",
+      "title": "Data Grid",
+      "description": "SyncAI advanced data grid built on the Table primitives: sortable columns with a directional chevron, checkbox row selection with a select-all header and a selection-driven contextual toolbar, a search + import/export/add toolbar, drag-to-reorder rows, a sticky/frozen leading column, and a rows-per-page + pager footer.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["table", "checkbox", "input", "button", "select"],
+      "files": [
+        { "path": "src/registry/syncai/ui/data-grid.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
