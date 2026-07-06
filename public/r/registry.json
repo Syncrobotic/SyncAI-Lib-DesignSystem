@@ -211,6 +211,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/card.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "SyncAI Accordion/Collapse built on Radix Accordion — separated/bordered/filled panel variants, single (mutually-exclusive) or multiple (independent) open behavior, an animated rotating chevron, and a disabled lock-glyph state.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/accordion.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
