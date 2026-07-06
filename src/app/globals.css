@@ -227,6 +227,33 @@
   --timeline-node-border: #d1d5db;
   --timeline-done-bg: #10b981;
 
+  /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
+     The 40px rounded-square node swaps fill/border per step status: a soft
+     brand tint for `completed` (plus a Check glyph), a diagonal brand
+     gradient for `current` (the raw export's own angle, distinct from
+     `--btn-gradient-primary`), and a near-invisible outline for `upcoming`.
+     The connector between two nodes reads as "traversed" (opaque) once the
+     step to its start is completed, else as a faint "not yet reached"
+     track — driven live off the previous node's `data-status` via
+     `group-data-*`, not a static per-item prop. `error` reuses the shared
+     --destructive tokens directly (no dedicated custom property), same as
+     Timeline's error state. Scoped per :root/.dark/.light for the same
+     forced-light-panel reason as Badge/Chip/Card/Progress/Timeline above. */
+  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
+  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-fg: var(--brand-syncrobotic);
+  --stepper-current-bg: var(--brand-syncrobotic);
+  --stepper-current-border: rgba(83, 71, 168, 0.3);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-upcoming-bg: #ffffff;
+  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
+  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
+  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
+  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-title-completed-fg: #515353;
+  --stepper-title-current-fg: var(--brand-syncrobotic);
+  --stepper-title-upcoming-fg: #64748b;
+
   /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
      The "sidebar-mock" file-browser shell reads lighter than --card, and the
      active-row highlight swaps to a plain white wash on dark surfaces rather
@@ -329,6 +356,21 @@
   --timeline-node-border: #475569;
   --timeline-done-bg: #10b981;
 
+  --stepper-completed-bg: rgba(255, 255, 255, 0.55);
+  --stepper-completed-border: transparent;
+  --stepper-completed-fg: #ffffff;
+  --stepper-current-bg: rgba(255, 255, 255, 0.2);
+  --stepper-current-border: #ffffff;
+  --stepper-current-image: none;
+  --stepper-upcoming-bg: rgba(255, 255, 255, 0.1);
+  --stepper-upcoming-border: rgba(255, 255, 255, 0.2);
+  --stepper-upcoming-fg: rgba(255, 255, 255, 0.5);
+  --stepper-connector-fill: rgba(255, 255, 255, 0.8);
+  --stepper-connector-track: rgba(255, 255, 255, 0.2);
+  --stepper-title-completed-fg: rgba(255, 255, 255, 0.7);
+  --stepper-title-current-fg: #ffffff;
+  --stepper-title-upcoming-fg: rgba(255, 255, 255, 0.5);
+
   --tree-shell-bg: var(--neutral-700);
   --tree-shell-border: rgba(255, 255, 255, 0.05);
   --tree-selected-bg: rgba(255, 255, 255, 0.2);
@@ -425,6 +467,21 @@
   --timeline-node-bg: #ffffff;
   --timeline-node-border: #d1d5db;
   --timeline-done-bg: #10b981;
+
+  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
+  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-fg: var(--brand-syncrobotic);
+  --stepper-current-bg: var(--brand-syncrobotic);
+  --stepper-current-border: rgba(83, 71, 168, 0.3);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-upcoming-bg: #ffffff;
+  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
+  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
+  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
+  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-title-completed-fg: #515353;
+  --stepper-title-current-fg: var(--brand-syncrobotic);
+  --stepper-title-upcoming-fg: #64748b;
 
   --tree-shell-bg: #ffffff;
   --tree-shell-border: #e5e7eb;

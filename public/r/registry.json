@@ -354,6 +354,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/pagination.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "stepper",
+      "type": "registry:ui",
+      "title": "Stepper",
+      "description": "SyncAI Stepper primitives (Stepper/StepperItem/StepperIndicator/StepperConnector/StepperContent/StepperTitle/StepperDescription) guiding a user through a multi-step task, with completed/current/upcoming/error node states, a connector that lights up as steps complete, horizontal/vertical orientation and optional clickable steps.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/stepper.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
