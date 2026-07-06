@@ -112,6 +112,31 @@
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
 
+  /* ---- Toast (Figma Components > Toast, node 325:4387) ----
+     Semantic-variant surfaces (success/info/warning/error) share the same
+     translucent status-color overlay in both themes, but their title/
+     description foreground flips: a vivid status hue on light surfaces,
+     plain white (title) / 70%-white (description) on dark surfaces — the
+     icon reuses the title's color. The icon-less "simple" variant instead
+     uses an always-inverted neutral chip (a dark, near-opaque slate surface
+     in light mode; a light, near-opaque surface in dark mode) so it reads at
+     a glance regardless of the ambient theme — the same idea as Tooltip's
+     inversion above, but its own dedicated tokens/values per the Figma spec.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Tooltip above. */
+  --toast-border: rgba(201, 196, 212, 0.15);
+  --toast-success-bg: rgba(100, 211, 122, 0.2);
+  --toast-success-fg: #64d37a;
+  --toast-info-bg: rgba(90, 141, 202, 0.2);
+  --toast-info-fg: #5a8dca;
+  --toast-warning-bg: rgba(240, 191, 96, 0.2);
+  --toast-warning-fg: #f0bf60;
+  --toast-error-bg: rgba(255, 111, 99, 0.2);
+  --toast-error-fg: #ff6f63;
+  --toast-description-fg: #515353;
+  --toast-simple-bg: rgba(81, 83, 83, 0.9);
+  --toast-simple-fg: #ffffff;
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -401,6 +426,15 @@
   --tooltip-bg: rgba(255, 255, 255, 0.9);
   --tooltip-fg: #0f172a;
   --tooltip-border: rgba(201, 196, 212, 0.15);
+
+  --toast-border: rgba(255, 255, 255, 0.1);
+  --toast-success-fg: #ffffff;
+  --toast-info-fg: #ffffff;
+  --toast-warning-fg: #ffffff;
+  --toast-error-fg: #ffffff;
+  --toast-description-fg: rgba(255, 255, 255, 0.7);
+  --toast-simple-bg: #ffffff;
+  --toast-simple-fg: #515353;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -517,6 +551,19 @@
   --tooltip-bg: rgba(15, 23, 42, 0.95);
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
+
+  --toast-border: rgba(201, 196, 212, 0.15);
+  --toast-success-bg: rgba(100, 211, 122, 0.2);
+  --toast-success-fg: #64d37a;
+  --toast-info-bg: rgba(90, 141, 202, 0.2);
+  --toast-info-fg: #5a8dca;
+  --toast-warning-bg: rgba(240, 191, 96, 0.2);
+  --toast-warning-fg: #f0bf60;
+  --toast-error-bg: rgba(255, 111, 99, 0.2);
+  --toast-error-fg: #ff6f63;
+  --toast-description-fg: #515353;
+  --toast-simple-bg: rgba(81, 83, 83, 0.9);
+  --toast-simple-fg: #ffffff;
 }
 
 @theme inline {

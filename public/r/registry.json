@@ -442,6 +442,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/tooltip.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "SyncAI Toast — a Radix-powered, non-blocking ambient feedback surface that appears at the screen edge and auto-dismisses, with success/info/warning/error and icon-less \"simple\" variants, swipe-to-dismiss, configurable viewport position, and a small useToastQueue hook for driving it imperatively.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/toast.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

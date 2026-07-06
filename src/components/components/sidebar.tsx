@@ -104,7 +104,7 @@ const groups: ComponentGroup[] = [
       item("Dialog", true),
       item("Popover", true),
       item("Tooltip", true),
-      item("Toast"),
+      item("Toast", true),
       item("Drawer"),
       item("Inline Alert"),
       item("Command Palette"),
