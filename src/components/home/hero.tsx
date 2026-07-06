@@ -6,10 +6,15 @@ export function Hero() {
     <section className="relative isolate flex w-full flex-col items-start gap-6 overflow-hidden">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[22%] right-0 -z-10 opacity-30 blur-3xl"
+        className="pointer-events-none absolute inset-y-0 bottom-2 left-[27%] right-0 -z-10 overflow-hidden opacity-30 blur-2xl"
       >
-        <div className="absolute right-[8%] top-[5%] size-105 rounded-full bg-[#ec63ff]" />
-        <div className="absolute right-[26%] top-[45%] size-105 rounded-full bg-[#99f7ff]" />
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(38% 46% at 70% 30%, rgba(236,99,255,0.7) 0%, rgba(236,99,255,0) 60%), radial-gradient(34% 42% at 30% 72%, rgba(153,247,255,0.5) 0%, rgba(153,247,255,0) 62%)",
+          }}
+        />
       </div>
 
       <span className="font-ui inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.5px] text-[#5347a8]">
