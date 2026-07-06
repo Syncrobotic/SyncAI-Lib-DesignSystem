@@ -123,6 +123,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/time-picker.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File Upload",
+      "description": "SyncAI drag-and-drop file upload dropzone with a file list (progress, success/error) plus a compact button trigger.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["button"],
+      "files": [
+        { "path": "src/registry/syncai/ui/file-upload.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
