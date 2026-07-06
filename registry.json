@@ -422,6 +422,17 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "SyncAI Drawer — a Radix-powered, screen-edge sliding surface for secondary tasks, details, or expanded forms tied to the current page context, with configurable top/right/bottom/left sides, sm/default/lg sizes, an animated overlay/content pair, and a built-in close control.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/drawer.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
