@@ -1,0 +1,30 @@
+name: ✨ Feature request
+description: Suggest a new component, token, or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and what's missing today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: The component, token, or change you'd like to see.
+    validations:
+      required: true
+
+  - type: input
+    id: figma
+    attributes:
+      label: Figma reference
+      placeholder: "Link to the Figma frame / node, if any"
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
