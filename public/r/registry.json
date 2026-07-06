@@ -255,6 +255,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/progress.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "statistic",
+      "type": "registry:ui",
+      "title": "Statistic",
+      "description": "SyncAI Statistic/KPI — a high-impact numeral display with label, optional prefix/suffix, an up/down trend delta pill (success/error), an optional leading icon, and an optional mini sparkline, in plain/card/gradient shell variants.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/statistic.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

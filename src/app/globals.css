@@ -185,6 +185,21 @@
   --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
   --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
   --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
+
+  /* ---- Statistic / KPI (Figma Components > Statistic / KPI, node 491:7785) ----
+     "Standard" cards are a translucent glass shell; "Gradient" cards tint the
+     same shell with a brand-purple diagonal wash. Label/meta/value hues and
+     the trend pill's up/down fills are scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Card/Progress above. */
+  --statistic-card-bg: rgba(255, 255, 255, 0.7);
+  --statistic-card-border: rgba(59, 46, 143, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-border: #e5e7eb;
+  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-value-fg: #1a1a2e;
+  --statistic-meta-fg: #8c7e6d;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
 }
 
 .dark {
@@ -245,6 +260,16 @@
   --progress-circular-from: #c7bfff;
   --progress-circular-to: #7b68ee;
   --progress-circular-label: #ffffff;
+
+  --statistic-card-bg: #1e1a36;
+  --statistic-card-border: rgba(255, 255, 255, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(255, 255, 255, 0.2) 5%, rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.1) 98%);
+  --statistic-gradient-border: rgba(255, 255, 255, 0.1);
+  --statistic-label-fg: rgba(255, 255, 255, 0.7);
+  --statistic-value-fg: #ffffff;
+  --statistic-meta-fg: #9ca3af;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -308,6 +333,16 @@
   --progress-circular-from: var(--brand-syncrobotic);
   --progress-circular-to: #7b68ee;
   --progress-circular-label: var(--brand-syncrobotic);
+
+  --statistic-card-bg: rgba(255, 255, 255, 0.7);
+  --statistic-card-border: rgba(59, 46, 143, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-border: #e5e7eb;
+  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-value-fg: #1a1a2e;
+  --statistic-meta-fg: #8c7e6d;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
 }
 
 @theme inline {
