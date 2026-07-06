@@ -202,6 +202,17 @@
       ]
     },
     {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "SyncAI list primitives (List/ListItem/ListItemLeading/ListItemContent/ListItemTitle/ListItemDescription/ListItemMeta/ListItemTrailing) with a divided single-shell variant and a card-per-row variant, plus interactive/selected row states.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/list.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
