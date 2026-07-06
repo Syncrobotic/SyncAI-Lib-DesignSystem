@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "title": "Checkbox",
+  "description": "SyncAI checkbox built on Radix Checkbox with checked, indeterminate, disabled and invalid states.",
+  "dependencies": [
+    "radix-ui",
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/syncai/ui/checkbox.tsx",
+      "content": "import * as React from \"react\";\nimport { Check, Minus } from \"lucide-react\";\nimport { Checkbox as CheckboxPrimitive } from \"radix-ui\";\n\nimport { cn } from \"@/lib/utils\";\n\nfunction Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {\n  return (\n    <CheckboxPrimitive.Root\n      data-slot=\"checkbox\"\n      className={cn(\n        \"peer group relative flex size-5 shrink-0 items-center justify-center rounded-[8px] border border-input bg-background shadow-e1 outline-none transition-[color,box-shadow,border-color,background-color] duration-200 ease-out\",\n        \"hover:border-ring/50\",\n        \"focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50\",\n        \"disabled:cursor-not-allowed disabled:opacity-30\",\n        \"data-[state=checked]:border-transparent data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:shadow-[0_4px_6px_-1px_rgba(83,71,168,0.3)]\",\n        \"data-[state=indeterminate]:border-primary data-[state=indeterminate]:text-primary\",\n        \"aria-invalid:border-2 aria-invalid:border-destructive aria-invalid:bg-destructive/5\",\n        \"data-[state=unchecked]:aria-invalid:after:size-1.5 data-[state=unchecked]:aria-invalid:after:rounded-full data-[state=unchecked]:aria-invalid:after:bg-destructive data-[state=unchecked]:aria-invalid:after:content-['']\",\n        className,\n      )}\n      {...props}\n    >\n      <CheckboxPrimitive.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"flex items-center justify-center text-current\"\n      >\n        <Check className=\"size-3.5 group-data-[state=indeterminate]:hidden\" aria-hidden=\"true\" />\n        <Minus className=\"absolute size-3.5 hidden group-data-[state=indeterminate]:block\" aria-hidden=\"true\" />\n      </CheckboxPrimitive.Indicator>\n    </CheckboxPrimitive.Root>\n  );\n}\n\nexport { Checkbox };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

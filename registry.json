@@ -35,6 +35,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/select.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "SyncAI checkbox built on Radix Checkbox with checked, indeterminate, disabled and invalid states.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/checkbox.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
