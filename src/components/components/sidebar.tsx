@@ -67,7 +67,7 @@ const groups: ComponentGroup[] = [
     label: "資料 Data",
     icon: Table2,
     items: [
-      item("Table"),
+      item("Table", true),
       item("Data Grid"),
       item("List"),
       item("Card"),
