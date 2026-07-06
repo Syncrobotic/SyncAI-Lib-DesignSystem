@@ -365,6 +365,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/stepper.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "SyncAI Dropdown Menu primitives built on Radix DropdownMenu — Trigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Shortcut/Sub for collecting a set of commands or navigation links into a transient, non-modal overlay, with icons, destructive/disabled items, section labels/dividers, and nested submenus.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/dropdown-menu.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
