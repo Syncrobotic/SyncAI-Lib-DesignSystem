@@ -409,6 +409,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/anchor-nav.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "SyncAI Dialog (Modal) — a Radix-powered, page-topmost overlay for interrupting the current flow to confirm a destructive action, collect required input, or surface critical information, with an animated overlay/content pair, sm/default/lg sizes, and a built-in close control.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/dialog.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

@@ -101,7 +101,7 @@ const groups: ComponentGroup[] = [
     label: "浮層 Overlay",
     icon: Layers,
     items: [
-      item("Dialog"),
+      item("Dialog", true),
       item("Popover"),
       item("Tooltip"),
       item("Toast"),
