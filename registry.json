@@ -376,6 +376,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/dropdown-menu.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "SyncAI Menu primitives — Item/Group/Label/Separator/Shortcut/Sub for vertically listing a set of related commands, links or state toggles. A purely static layout building block with no built-in floating/portal logic; the parent container (Dropdown, Sidebar, Command Palette, ...) decides how it is presented.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/menu.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
