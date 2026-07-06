@@ -2,6 +2,7 @@
 node_modules/
 .next/
 .eslintcache
+.playwright-mcp/
 
 # from create-next-app
 /.pnp

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Roboto, Smooch_Sans } from "next/font/google";
+import { Inter, Roboto, Smooch_Sans } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import "./globals.css";
 
@@ -12,19 +12,30 @@ const roboto = Roboto({
 
 const smoochSans = Smooch_Sans({
   subsets: ["latin"],
-  weight: ["700", "800", "900"],
+  weight: ["500", "700", "800", "900"],
   variable: "--font-smooch-sans",
   display: "swap",
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "SyncAI UI Kit",
-  description: "Sync-Robotic design system components",
+  title: "SYNCROBOTIC Design System",
+  description: "對接設計與開發：SYNCROBOTIC團隊的協作橋樑。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${roboto.variable} ${smoochSans.variable}`}>
+    <html
+      lang="zh-Hant"
+      suppressHydrationWarning
+      className={`${roboto.variable} ${smoochSans.variable} ${inter.variable}`}
+    >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
       </body>
