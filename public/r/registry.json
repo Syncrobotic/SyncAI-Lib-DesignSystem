@@ -464,6 +464,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/toast.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Inline Alert",
+      "description": "SyncAI inline status banner (Alert/AlertTitle/AlertDescription) with info/success/warning/error/neutral variants, solid/soft tones, an optional leading status icon, and optional action/dismiss slots — for in-flow page notices rather than Toast's floating ambient feedback.",
+      "dependencies": ["class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/alert.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

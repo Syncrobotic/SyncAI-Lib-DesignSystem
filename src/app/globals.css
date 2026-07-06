@@ -137,6 +137,31 @@
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
 
+  /* ---- Inline Alert (no dedicated Figma frame — no "Alert"/"Inline"
+     component exists among the design file's top-level component frames,
+     including the neighboring Toast frame 325:4387). Built on-brand,
+     reusing Toast's semantic status palette (same title/description-fg
+     split) but as an *opaque* tinted-and-bordered banner rather than
+     Toast's translucent overlay, since an inline alert sits inline in page
+     content instead of floating above it. Scoped per :root/.dark/.light
+     for the same forced-light-panel reason as Badge/Toast above. */
+  --alert-info-bg: #e5ecf5;
+  --alert-info-border: rgba(86, 118, 171, 0.35);
+  --alert-info-fg: #3d5585;
+  --alert-success-bg: #edf2ee;
+  --alert-success-border: rgba(79, 128, 92, 0.35);
+  --alert-success-fg: #3d6647;
+  --alert-warning-bg: #f6f0e2;
+  --alert-warning-border: rgba(212, 165, 32, 0.35);
+  --alert-warning-fg: #7a5c10;
+  --alert-error-bg: #f7e8e8;
+  --alert-error-border: rgba(175, 90, 90, 0.35);
+  --alert-error-fg: #7d3d4a;
+  --alert-neutral-bg: var(--neutral-100);
+  --alert-neutral-border: var(--neutral-200);
+  --alert-neutral-fg: var(--neutral-600);
+  --alert-description-fg: #515353;
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -435,6 +460,25 @@
   --toast-description-fg: rgba(255, 255, 255, 0.7);
   --toast-simple-bg: #ffffff;
   --toast-simple-fg: #515353;
+
+  /* Inline Alert — desaturated tint per semantic hue, same reasoning as
+     Badge's dark "soft" tone above. */
+  --alert-info-bg: rgba(86, 118, 171, 0.18);
+  --alert-info-border: rgba(86, 118, 171, 0.4);
+  --alert-info-fg: #8aaad4;
+  --alert-success-bg: rgba(79, 128, 92, 0.18);
+  --alert-success-border: rgba(79, 128, 92, 0.4);
+  --alert-success-fg: #8ec5a0;
+  --alert-warning-bg: rgba(212, 165, 32, 0.18);
+  --alert-warning-border: rgba(212, 165, 32, 0.4);
+  --alert-warning-fg: #d4b040;
+  --alert-error-bg: rgba(175, 90, 90, 0.18);
+  --alert-error-border: rgba(175, 90, 90, 0.4);
+  --alert-error-fg: #d4a0a0;
+  --alert-neutral-bg: rgba(255, 255, 255, 0.06);
+  --alert-neutral-border: rgba(255, 255, 255, 0.14);
+  --alert-neutral-fg: rgba(255, 255, 255, 0.85);
+  --alert-description-fg: rgba(255, 255, 255, 0.7);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -564,6 +608,25 @@
   --toast-description-fg: #515353;
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
+
+  /* Re-declare the light Inline Alert tint for the same reason as Badge's
+     light "soft" tone re-declaration above. */
+  --alert-info-bg: #e5ecf5;
+  --alert-info-border: rgba(86, 118, 171, 0.35);
+  --alert-info-fg: #3d5585;
+  --alert-success-bg: #edf2ee;
+  --alert-success-border: rgba(79, 128, 92, 0.35);
+  --alert-success-fg: #3d6647;
+  --alert-warning-bg: #f6f0e2;
+  --alert-warning-border: rgba(212, 165, 32, 0.35);
+  --alert-warning-fg: #7a5c10;
+  --alert-error-bg: #f7e8e8;
+  --alert-error-border: rgba(175, 90, 90, 0.35);
+  --alert-error-fg: #7d3d4a;
+  --alert-neutral-bg: var(--neutral-100);
+  --alert-neutral-border: var(--neutral-200);
+  --alert-neutral-fg: var(--neutral-600);
+  --alert-description-fg: #515353;
 }
 
 @theme inline {
