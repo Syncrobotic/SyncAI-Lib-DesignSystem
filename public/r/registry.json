@@ -475,6 +475,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/alert.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "SyncAI Command Palette — a Radix-powered, global spotlight-style modal with a search input, a filterable and keyboard-navigable (↑↓/Enter) command list grouped by category, per-item icon/label/description/keyboard-shortcut hint, a no-results empty state, and a footer navigation legend.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/command-palette.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
