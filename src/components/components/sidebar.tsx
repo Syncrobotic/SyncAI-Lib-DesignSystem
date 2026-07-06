@@ -87,7 +87,7 @@ const groups: ComponentGroup[] = [
     icon: Compass,
     items: [
       item("Tabs", true),
-      item("Breadcrumbs"),
+      item("Breadcrumbs", true),
       item("Pagination"),
       item("Stepper"),
       item("Sidebar"),

@@ -332,6 +332,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/tabs.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "breadcrumb",
+      "type": "registry:ui",
+      "title": "Breadcrumb",
+      "description": "SyncAI Breadcrumb primitives (Breadcrumb/BreadcrumbList/BreadcrumbItem/BreadcrumbLink/BreadcrumbPage/BreadcrumbSeparator/BreadcrumbEllipsis) tracing the current page's position in the site hierarchy, with slash or chevron separators and a collapsible ellipsis (optional dropdown of hidden ancestors).",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/breadcrumb.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
