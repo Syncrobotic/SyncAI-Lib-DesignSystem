@@ -18,7 +18,7 @@ export function PreviewPanel({
         "flex min-h-[240px] items-center justify-center rounded-[24px] border p-10",
         dark
           ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]"
-          : "border-(--neutral-100) bg-white shadow-[0_1px_1px_0_rgba(0,0,0,0.05)]",
+          : "light border-(--neutral-100) bg-white shadow-[0_1px_1px_0_rgba(0,0,0,0.05)]",
         className,
       )}
     >
