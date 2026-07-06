@@ -1,0 +1,182 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  Blocks,
+  SlidersHorizontal,
+  Table2,
+  Compass,
+  Layers,
+  GitFork,
+  ChevronDown,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type ComponentItem = { label: string; slug: string; ready?: boolean };
+type ComponentGroup = {
+  key: string;
+  label: string;
+  icon: typeof Blocks;
+  items: ComponentItem[];
+};
+
+function slugify(label: string) {
+  return label
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/\//g, "-");
+}
+
+function item(label: string, ready = false): ComponentItem {
+  return { label, slug: slugify(label), ready };
+}
+
+const groups: ComponentGroup[] = [
+  {
+    key: "basic",
+    label: "基礎 Basic",
+    icon: Blocks,
+    items: [
+      item("Button", true),
+      item("Badge"),
+      item("Chip"),
+      item("Divider"),
+      item("Skeleton"),
+      item("Avatar"),
+    ],
+  },
+  {
+    key: "forms",
+    label: "表單 Forms",
+    icon: SlidersHorizontal,
+    items: [
+      item("Input"),
+      item("Select"),
+      item("Combobox"),
+      item("Checkbox"),
+      item("Radio"),
+      item("Switch"),
+      item("Slider"),
+      item("DatePicker"),
+      item("File Upload"),
+    ],
+  },
+  {
+    key: "data",
+    label: "資料 Data",
+    icon: Table2,
+    items: [
+      item("Table"),
+      item("Data Grid"),
+      item("List"),
+      item("Card"),
+      item("Accordion"),
+      item("Chart"),
+      item("Statistic"),
+      item("Timeline"),
+      item("Tree View"),
+      item("Empty State"),
+      item("Progress"),
+    ],
+  },
+  {
+    key: "navigation",
+    label: "導航 Navigation",
+    icon: Compass,
+    items: [
+      item("Tabs"),
+      item("Breadcrumbs"),
+      item("Pagination"),
+      item("Stepper"),
+      item("Sidebar"),
+      item("Dropdown"),
+      item("Menu"),
+      item("Anchor Nav"),
+    ],
+  },
+  {
+    key: "overlay",
+    label: "浮層 Overlay",
+    icon: Layers,
+    items: [
+      item("Dialog"),
+      item("Popover"),
+      item("Tooltip"),
+      item("Toast"),
+      item("Drawer"),
+      item("Inline Alert"),
+      item("Command Palette"),
+      item("Spinner"),
+    ],
+  },
+];
+
+export function ComponentsSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:block">
+      <div className="flex min-h-full flex-col">
+        <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
+          <h2 className="font-ui text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
+          <p className="font-ui text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
+        </div>
+
+        <nav className="flex flex-col gap-1 px-4 pb-8">
+          {groups.map((group) => {
+            const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
+            return (
+              <details key={group.key} className="group" open={groupActive || group.key === "basic"}>
+                <summary className="flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-ui text-sm font-bold text-(--fc-nav-muted) transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                  <span className="flex items-center gap-4">
+                    <group.icon className="size-5" aria-hidden="true" />
+                    {group.label}
+                  </span>
+                  <ChevronDown
+                    className="size-3 shrink-0 text-(--fc-nav-muted) transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <div className="flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-[17px]">
+                  {group.items.map((it) => {
+                    const href = `/components/${it.slug}`;
+                    const active = pathname === href;
+                    return (
+                      <Link
+                        key={it.slug}
+                        href={href}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex h-[30px] items-center rounded-r border-l-4 px-3 font-ui text-xs transition-colors",
+                          active
+                            ? "border-primary bg-primary/5 font-bold text-primary"
+                            : "border-transparent text-(--neutral-400) hover:bg-muted/40 hover:text-foreground",
+                          !it.ready && !active && "opacity-70",
+                        )}
+                      >
+                        {it.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </details>
+            );
+          })}
+        </nav>
+
+        <div className="mt-auto p-6">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noreferrer"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-ui text-xs font-bold uppercase tracking-[1.2px] text-primary transition-colors hover:bg-white"
+          >
+            <GitFork className="size-3.5" aria-hidden="true" />
+            View GitHub
+          </a>
+        </div>
+      </div>
+    </aside>
+  );
+}

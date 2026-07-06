@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* ---- Neutral scale (Figma) ---- */
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #334155;
+  --neutral-700: #1e293b;
+  --neutral-800: #151d2e;
+  --neutral-900: #0b1120;
+
+  /* ---- Brand + semantic (Figma) ---- */
+  --brand-syncrobotic: #5347a8;
+  --brand-orbie: #0047c7;
+  --brand-localmind: #5662d0;
+  --semantic-success: #4f805c;
+  --semantic-warning: #d4a520;
+  --semantic-error: #af5a5a;
+  --semantic-info: #5676ab;
+
+  /* ---- shadcn semantic tokens (light) ---- */
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+  --card: #ffffff;
+  --card-foreground: var(--neutral-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--neutral-900);
+  --primary: var(--brand-syncrobotic);
+  --primary-foreground: var(--neutral-50);
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--neutral-100);
+  --accent-foreground: var(--neutral-900);
+  --destructive: var(--semantic-error);
+  --destructive-foreground: var(--neutral-50);
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--brand-syncrobotic);
+
+  /* ---- Radius (Figma; base = md 12px) ---- */
+  --radius: 0.75rem;
+
+  /* ---- Spacing (Figma 8px grid) ---- */
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 4rem;
+  --space-3xl: 8rem;
+
+  /* ---- Elevation (Figma two-layer shadows) ---- */
+  --elevation-0: none;
+  --elevation-1: 0 2px 4px rgba(26,28,30,0.04), 0 1px 2px rgba(26,28,30,0.02);
+  --elevation-2: 0 4px 12px rgba(26,28,30,0.06), 0 2px 4px rgba(26,28,30,0.04);
+  --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
+  --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
+
+  /* ---- Z-index (Figma Foundations > Z-index layering scale) ---- */
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1100;
+  --z-index-modal: 2000;
+  --z-index-toast: 3000;
+
+  /* ---- Motion (Figma Foundations > Motion timing tokens) ---- */
+  --duration-100: 100ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-fast: var(--duration-200);
+  --duration-slow: var(--duration-500);
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- Breakpoints (Figma Foundations > Breakpoints scale) ---- */
+  --bk-mobile: 767px;
+  --bk-tablet: 768px;
+  --bk-desktop: 1200px;
+  --bk-wide: 1440px;
+  --grid-gutter-mobile: 16px;
+  --grid-gutter-tablet: 24px;
+  --grid-gutter-desktop: 32px;
+  --grid-gutter-wide: 40px;
+
+  /* ---- Foundations chrome (Figma "Website" page shell) ---- */
+  --fc-page-bg: #f5f4fa;
+  --fc-hairline: rgba(83,71,168,0.1);
+  --fc-section-rule: rgba(220,226,235,0.7);
+  --fc-glass-bg: rgba(255,255,255,0.7);
+  --fc-glass-border: rgba(14,116,144,0.1);
+  --fc-nav-muted: #605d7a;
+  --fc-nav-active: #1a1633;
+  --fc-sidebar-heading: #2d2463;
+  --fc-eyebrow: #3b2e8f;
+  --fc-body: #475569;
+  --fc-heading-strong: #0f172a;
+  --fc-anchor-grey: #515353;
+
+  /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
+  --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
+  --fc-orbie-light: #00a3ff;
+  --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
+  --fc-localmind-light: #a29bfe;
+  --fc-gradient-localmind: linear-gradient(137.4deg, var(--brand-localmind) 0%, var(--fc-localmind-light) 100%);
+
+  /* ---- Button "Flux" gradients (Figma Components > Button, node 41:848) ---- */
+  --btn-gradient-primary: linear-gradient(135deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
+  --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
+  --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
+}
+
+.dark {
+  /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
+  --background: var(--neutral-900);
+  --foreground: var(--neutral-100);
+  --card: var(--neutral-800);
+  --card-foreground: var(--neutral-100);
+  --popover: var(--neutral-800);
+  --popover-foreground: var(--neutral-100);
+  --primary: #8d80ef;
+  --primary-foreground: var(--neutral-900);
+  --secondary: var(--neutral-700);
+  --secondary-foreground: var(--neutral-100);
+  --muted: var(--neutral-700);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-700);
+  --accent-foreground: var(--neutral-100);
+  --destructive: #c97a7a;
+  --destructive-foreground: var(--neutral-900);
+  --border: rgba(255,255,255,0.10);
+  --input: rgba(255,255,255,0.14);
+  --ring: #8d80ef;
+}
+
+@theme inline {
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-smooch-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand-orbie: var(--brand-orbie);
+  --color-brand-localmind: var(--brand-localmind);
+  --color-success: var(--semantic-success);
+  --color-warning: var(--semantic-warning);
+  --color-info: var(--semantic-info);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 12px);
+  --radius-full: 9999px;
+
+  --shadow-e1: var(--elevation-1);
+  --shadow-e2: var(--elevation-2);
+  --shadow-e3: var(--elevation-3);
+  --shadow-emax: var(--elevation-max);
+
+  --ease-standard: var(--easing-standard);
+  --ease-decelerate: var(--easing-decelerate);
+  --ease-accelerate: var(--easing-accelerate);
+
+  /* ---- Motion demo animations (Foundations > Motion "Enter"/"Exit" previews) ---- */
+  --animate-cascade-rise: cascade-rise 3.2s var(--easing-standard) infinite;
+  --animate-exit-pulse: exit-pulse 2.6s var(--easing-accelerate) infinite;
+
+  /* ---- Page transition (App Router `template.tsx`) ---- */
+  --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+}
+
+@keyframes cascade-rise {
+  0%, 100% { opacity: 0; transform: translateY(10px); }
+  20%, 80% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes exit-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.9); }
+}
+
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-enter {
+  animation: var(--animate-page-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

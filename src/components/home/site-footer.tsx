@@ -1,0 +1,25 @@
+import { Logo } from "@/components/home/logo";
+
+const links = ["Privacy Policy", "Terms of Service", "Changelog", "Contact Support"];
+
+export function SiteFooter() {
+  return (
+    <footer className="w-full border-t border-[rgba(83,71,168,0.1)] bg-white px-6 pb-12 pt-12 sm:px-12">
+      <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start gap-1">
+          <Logo variant="footer" />
+          <p className="font-ui text-xs text-[#605d7a]">
+            © 2026 Architectural Ledger. All rights reserved.
+          </p>
+        </div>
+        <nav className="font-ui flex flex-wrap gap-8 text-xs text-[#605d7a]">
+          {links.map((link) => (
+            <a key={link} href="#" className="hover:text-[#1e293b]">
+              {link}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  );
+}

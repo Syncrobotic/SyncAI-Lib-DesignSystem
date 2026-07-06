@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Design system docs
+    url: https://github.com/Syncrobotic/SyncAI-Lib-DesignSystem
+    about: Browse the Foundations and Components documentation before filing an issue.
