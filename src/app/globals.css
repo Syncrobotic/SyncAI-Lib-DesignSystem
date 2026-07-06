@@ -69,6 +69,13 @@
   --avatar-fallback-fg: var(--brand-syncrobotic);
   --avatar-ring-color: #ffffff;
 
+  /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
+     A near-invisible brand-tinted border that reads as a physical edge
+     without competing with the elevation shadow. Scoped per
+     :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Divider/Skeleton/Avatar above. */
+  --card-hairline: rgba(59, 46, 143, 0.05);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -212,6 +219,8 @@
   --avatar-fallback-bg: rgba(255, 255, 255, 0.1);
   --avatar-fallback-fg: #ffffff;
   --avatar-ring-color: var(--neutral-900);
+
+  --card-hairline: rgba(255, 255, 255, 0.08);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -264,6 +273,8 @@
   --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
   --avatar-fallback-fg: var(--brand-syncrobotic);
   --avatar-ring-color: #ffffff;
+
+  --card-hairline: rgba(59, 46, 143, 0.05);
 }
 
 @theme inline {

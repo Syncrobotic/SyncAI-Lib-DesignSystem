@@ -200,6 +200,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/table.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "SyncAI card content-container primitives (Card/CardHeader/CardTitle/CardDescription/CardAction/CardMedia/CardContent/CardFooter) with flat/outlined/elevated shell variants, an optional hover lift, and a media thumbnail slot with a presence/status dot.",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/card.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

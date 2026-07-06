@@ -70,7 +70,7 @@ const groups: ComponentGroup[] = [
       item("Table", true),
       item("Data Grid"),
       item("List"),
-      item("Card"),
+      item("Card", true),
       item("Accordion"),
       item("Chart"),
       item("Statistic"),
