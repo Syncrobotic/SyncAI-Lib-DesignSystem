@@ -288,6 +288,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/timeline.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:ui",
+      "title": "Tree View",
+      "description": "SyncAI TreeView — a recursive folder/file hierarchy browser with expand/collapse, an optional icon + byte-size display, an active-row highlight, and a checkable multi-select mode with parent/indeterminate propagation across descendants. Full roving-tabindex keyboard navigation (arrows, Home/End, Enter/Space).",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["checkbox"],
+      "files": [
+        { "path": "src/registry/syncai/ui/tree-view.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

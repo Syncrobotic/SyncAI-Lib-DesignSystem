@@ -76,7 +76,7 @@ const groups: ComponentGroup[] = [
       item("Chart"),
       item("Statistic", true),
       item("Timeline", true),
-      item("Tree View"),
+      item("Tree View", true),
       item("Empty State", true),
       item("Progress", true),
     ],

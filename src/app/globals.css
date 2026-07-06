@@ -215,6 +215,17 @@
   --timeline-node-bg: #ffffff;
   --timeline-node-border: #d1d5db;
   --timeline-done-bg: #10b981;
+
+  /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
+     The "sidebar-mock" file-browser shell reads lighter than --card, and the
+     active-row highlight swaps to a plain white wash on dark surfaces rather
+     than tinting with --primary — both deviate from the generic semantic
+     tokens, so they get dedicated tokens scoped per :root/.dark/.light for
+     the same forced-light-panel reason as Badge/Chip/Card/Timeline above. */
+  --tree-shell-bg: #ffffff;
+  --tree-shell-border: #e5e7eb;
+  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-accent: var(--brand-syncrobotic);
 }
 
 .dark {
@@ -292,6 +303,11 @@
   --timeline-node-bg: #0f172a;
   --timeline-node-border: #475569;
   --timeline-done-bg: #10b981;
+
+  --tree-shell-bg: var(--neutral-700);
+  --tree-shell-border: rgba(255, 255, 255, 0.05);
+  --tree-selected-bg: rgba(255, 255, 255, 0.2);
+  --tree-selected-accent: #ffffff;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -372,6 +388,11 @@
   --timeline-node-bg: #ffffff;
   --timeline-node-border: #d1d5db;
   --timeline-done-bg: #10b981;
+
+  --tree-shell-bg: #ffffff;
+  --tree-shell-border: #e5e7eb;
+  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-accent: var(--brand-syncrobotic);
 }
 
 @theme inline {
