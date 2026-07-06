@@ -43,7 +43,7 @@ const groups: ComponentGroup[] = [
       item("Chip", true),
       item("Divider", true),
       item("Skeleton", true),
-      item("Avatar"),
+      item("Avatar", true),
     ],
   },
   {

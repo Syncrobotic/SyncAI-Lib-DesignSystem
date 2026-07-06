@@ -59,6 +59,16 @@
   --skeleton-bg: rgba(83, 71, 168, 0.08);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
+  /* ---- Avatar (Components > Avatar) ----
+     Fallback chip tint follows the Badge "soft" tone; the ring/status-dot
+     border is tuned to match the surrounding surface (white card vs. dark
+     card) so overlapping avatars and presence dots read as a clean cutout
+     rather than a mismatched outline. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Skeleton above. */
+  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
+  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-ring-color: #ffffff;
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -198,6 +208,10 @@
 
   --skeleton-bg: rgba(255, 255, 255, 0.1);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+
+  --avatar-fallback-bg: rgba(255, 255, 255, 0.1);
+  --avatar-fallback-fg: #ffffff;
+  --avatar-ring-color: var(--neutral-900);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -246,6 +260,10 @@
 
   --skeleton-bg: rgba(83, 71, 168, 0.08);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+
+  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
+  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-ring-color: #ffffff;
 }
 
 @theme inline {

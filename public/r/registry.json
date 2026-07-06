@@ -59,6 +59,17 @@
       ]
     },
     {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "SyncAI avatar built on Radix Avatar with image/initials/icon fallback, sizes, circle/rounded-square shapes, an optional presence status dot, and an overlapping AvatarGroup with +N overflow.",
+      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/avatar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
