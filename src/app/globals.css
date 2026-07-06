@@ -102,6 +102,16 @@
   --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
   --breadcrumb-ellipsis-bg: #f3f4f3;
 
+  /* ---- Tooltip (Figma Components > Tooltip, node 175:5978) ----
+     The surface deliberately inverts against the ambient theme — a dark,
+     near-opaque slate chip in light mode; a light, near-opaque chip in dark
+     mode — so it reads as a high-contrast overlay no matter which surface it
+     sits above. Scoped per :root/.dark/.light for the same forced-light-panel
+     reason as Badge/Chip/Divider/Skeleton/Avatar above. */
+  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-fg: #ffffff;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -387,6 +397,10 @@
   --breadcrumb-current-fg: #ffffff;
   --breadcrumb-separator-fg: rgba(120, 117, 131, 0.4);
   --breadcrumb-ellipsis-bg: rgba(232, 232, 232, 0.1);
+
+  --tooltip-bg: rgba(255, 255, 255, 0.9);
+  --tooltip-fg: #0f172a;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -499,6 +513,10 @@
   --breadcrumb-current-fg: var(--brand-syncrobotic);
   --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
   --breadcrumb-ellipsis-bg: #f3f4f3;
+
+  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-fg: #ffffff;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
 }
 
 @theme inline {

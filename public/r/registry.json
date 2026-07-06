@@ -431,6 +431,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/popover.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "SyncAI Tooltip — a Radix-powered hover/focus micro-explainer whose surface inverts against the ambient theme (dark chip in light mode, light chip in dark mode), with configurable side/align placement, an optional arrow, and animated open/close.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/tooltip.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

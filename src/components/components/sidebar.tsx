@@ -103,7 +103,7 @@ const groups: ComponentGroup[] = [
     items: [
       item("Dialog", true),
       item("Popover", true),
-      item("Tooltip"),
+      item("Tooltip", true),
       item("Toast"),
       item("Drawer"),
       item("Inline Alert"),
