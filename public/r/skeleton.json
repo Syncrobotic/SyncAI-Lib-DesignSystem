@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "SyncAI skeleton loading placeholder with a tinted fill and sweeping shimmer highlight; shapes (circle/text-line/block) are composed via className.",
+  "dependencies": [],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/syncai/ui/skeleton.tsx",
+      "content": "import * as React from \"react\";\n\nimport { cn } from \"@/lib/utils\";\n\n/**\n * Loading placeholder that mirrors a real element's geometry with a tinted\n * fill and a sweeping shimmer highlight, while data is still in flight.\n *\n * Shapes are composed purely via `className` — there is no `shape` prop:\n * - Circle (avatar): `rounded-full size-12`\n * - Text line: `h-4 w-32 rounded-md` (stack a few, varying widths, for a\n *   paragraph)\n * - Block (media/card): `h-24 w-40 rounded-lg`\n *\n * See Figma Components > Skeleton, node 441:6816.\n */\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\n        \"relative isolate block shrink-0 overflow-hidden rounded-lg bg-(--skeleton-bg)\",\n        \"after:absolute after:inset-0 after:-translate-x-full after:animate-skeleton-shimmer after:bg-(image:--skeleton-shimmer) after:content-['']\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Skeleton };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

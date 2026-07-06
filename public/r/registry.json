@@ -48,6 +48,17 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "SyncAI skeleton loading placeholder with a tinted fill and sweeping shimmer highlight; shapes (circle/text-line/block) are composed via className.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/skeleton.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

@@ -52,6 +52,13 @@
      so the rule reads as structure, not as visual noise. */
   --divider-color: rgba(139, 150, 163, 0.7);
 
+  /* ---- Skeleton loader (Figma Components > Skeleton, node 441:6816) ----
+     Base tint + sweeping highlight gradient, scoped per :root/.dark/.light
+     (same reasoning as Badge/Chip/Divider above) so a forced-light preview
+     panel renders its light appearance even under an ambient dark theme. */
+  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -188,6 +195,9 @@
   --chip-secondary-fg: #ffffff;
 
   --divider-color: rgba(255, 255, 255, 0.2);
+
+  --skeleton-bg: rgba(255, 255, 255, 0.1);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -233,6 +243,9 @@
   --chip-secondary-fg: var(--brand-syncrobotic);
 
   --divider-color: rgba(139, 150, 163, 0.7);
+
+  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 }
 
 @theme inline {
@@ -285,6 +298,9 @@
 
   /* ---- Page transition (App Router `template.tsx`) ---- */
   --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
+
+  /* ---- Skeleton shimmer sweep (Components > Skeleton) ---- */
+  --animate-skeleton-shimmer: skeleton-shimmer 1.8s var(--easing-standard) infinite;
 }
 
 @layer base {
@@ -305,6 +321,11 @@
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skeleton-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
 
 .animate-page-enter {
