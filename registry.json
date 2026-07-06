@@ -37,6 +37,17 @@
       ]
     },
     {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "SyncAI divider built on Radix Separator with horizontal/vertical orientations, small/medium/large structural weight and a centered/left/right \"with label\" variant.",
+      "dependencies": ["radix-ui", "class-variance-authority"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/divider.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

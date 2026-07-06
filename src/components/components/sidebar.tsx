@@ -41,7 +41,7 @@ const groups: ComponentGroup[] = [
       item("Button", true),
       item("Badge", true),
       item("Chip", true),
-      item("Divider"),
+      item("Divider", true),
       item("Skeleton"),
       item("Avatar"),
     ],

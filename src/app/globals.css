@@ -47,6 +47,11 @@
   --chip-secondary-bg: rgba(83, 71, 168, 0.1);
   --chip-secondary-fg: var(--brand-syncrobotic);
 
+  /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
+     A single wash-neutral tone tuned per surface (see .dark/.light below)
+     so the rule reads as structure, not as visual noise. */
+  --divider-color: rgba(139, 150, 163, 0.7);
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -181,6 +186,8 @@
 
   --chip-secondary-bg: rgba(255, 255, 255, 0.1);
   --chip-secondary-fg: #ffffff;
+
+  --divider-color: rgba(255, 255, 255, 0.2);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -224,6 +231,8 @@
 
   --chip-secondary-bg: rgba(83, 71, 168, 0.1);
   --chip-secondary-fg: var(--brand-syncrobotic);
+
+  --divider-color: rgba(139, 150, 163, 0.7);
 }
 
 @theme inline {
