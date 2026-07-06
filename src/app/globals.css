@@ -65,6 +65,13 @@
   --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
   --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
 
+  /* ---- Z-index (Figma Foundations > Z-index layering scale) ---- */
+  --z-index-base: 0;
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1100;
+  --z-index-modal: 2000;
+  --z-index-toast: 3000;
+
   /* ---- Motion (Figma Foundations > Motion timing tokens) ---- */
   --duration-100: 100ms;
   --duration-200: 200ms;
