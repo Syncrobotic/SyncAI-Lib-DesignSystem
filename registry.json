@@ -79,6 +79,39 @@
       "files": [
         { "path": "src/registry/syncai/ui/slider.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "SyncAI calendar built on react-day-picker with single and range selection.",
+      "dependencies": ["react-day-picker", "lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/calendar.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "SyncAI date & date-range picker combining an Input trigger with a Popover Calendar.",
+      "dependencies": ["radix-ui", "react-day-picker", "lucide-react"],
+      "registryDependencies": ["calendar", "input"],
+      "files": [
+        { "path": "src/registry/syncai/ui/date-picker.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:ui",
+      "title": "Time Picker",
+      "description": "SyncAI digital time picker with an Input trigger and Popover hour/minute/second dials.",
+      "dependencies": ["radix-ui", "lucide-react"],
+      "registryDependencies": ["input"],
+      "files": [
+        { "path": "src/registry/syncai/ui/time-picker.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
