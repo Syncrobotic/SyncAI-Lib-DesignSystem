@@ -46,6 +46,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/checkbox.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "SyncAI radio group built on Radix RadioGroup with checked, disabled and invalid states.",
+      "dependencies": ["radix-ui"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/radio-group.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }
