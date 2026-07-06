@@ -1,4 +1,5 @@
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type BreakpointRow = {
   token: string;
@@ -166,17 +167,20 @@ export default function FoundationsBreakpointsPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Breakpoints</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          SyncAI 的佈局邏輯優先確保專業生產力環境的完整體驗，定義了四個核心空間閾值，規範介面如何從寬闊的專業視圖，優雅地轉化為緊湊的移動視圖。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Breakpoints</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            SyncAI 的佈局邏輯優先確保專業生產力環境的完整體驗，定義了四個核心空間閾值，規範介面如何從寬闊的專業視圖，優雅地轉化為緊湊的移動視圖。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Content Reflow Logic */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Content Reflow Logic 佈局邏輯" />
         <div className="rounded-tl-lg rounded-tr-lg rounded-br-lg px-8 py-12" style={{ background: "#ebeaf2" }}>
@@ -187,8 +191,10 @@ export default function FoundationsBreakpointsPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Breakpoint Scale Table + Implementation Guide */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Breakpoint Scale Table 斷點規範表" />
         <div className="overflow-x-auto rounded-xl border bg-white" style={{ borderColor: "#e5e7eb" }}>
@@ -209,6 +215,7 @@ export default function FoundationsBreakpointsPage() {
 
         <ImplementationGuide />
       </section>
+      </Reveal>
     </div>
   );
 }

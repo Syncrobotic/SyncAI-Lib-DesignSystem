@@ -1,5 +1,6 @@
 import { CheckCircle2, CircleX, Search } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type RadiusRow = {
   scale: string;
@@ -93,17 +94,20 @@ export default function FoundationsRadiusPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Radius</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          在 SyncAI 的系統中，圓角是視覺風格的點綴，透過標準化的圓角變數，在編輯佈局中精確傳達空間深度、元素關聯性以及組件的預期功能。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Radius</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            在 SyncAI 的系統中，圓角是視覺風格的點綴，透過標準化的圓角變數，在編輯佈局中精確傳達空間深度、元素關聯性以及組件的預期功能。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Radius Scale Table */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Radius Scale Table 幾何圓角規範表" />
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
@@ -133,8 +137,10 @@ export default function FoundationsRadiusPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Application Principles */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Application Principles 應用原則" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -211,8 +217,10 @@ export default function FoundationsRadiusPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Real-World Application */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Real-World Application 實際應用場景" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -321,6 +329,7 @@ export default function FoundationsRadiusPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

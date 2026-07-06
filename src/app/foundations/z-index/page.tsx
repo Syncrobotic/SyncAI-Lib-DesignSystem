@@ -1,4 +1,5 @@
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type ZIndexRow = {
   token: string;
@@ -115,17 +116,20 @@ export default function FoundationsZIndexPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Z-index</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          空間階層定義了組件如何在介面的垂直維度中生存，確保每一個物件在 Z 軸上的位置都有跡可循，透過精確的數值分配，消除了視覺上的衝突，並為使用者構建出可預測的互動行為與極致清晰的視覺結構。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Z-index</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            空間階層定義了組件如何在介面的垂直維度中生存，確保每一個物件在 Z 軸上的位置都有跡可循，透過精確的數值分配，消除了視覺上的衝突，並為使用者構建出可預測的互動行為與極致清晰的視覺結構。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Isometric Visualization */}
+      <Reveal>
       <section className="grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "#ebeaf2" }}>
         <div className="flex flex-col gap-6 self-center lg:col-span-5">
           <h3 className="font-sans text-3xl font-extrabold text-(--brand-syncrobotic)">視覺堆疊順序</h3>
@@ -201,8 +205,10 @@ export default function FoundationsZIndexPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Z-index Scale Table */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Z-index Scale 變數規範" />
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
@@ -220,6 +226,7 @@ export default function FoundationsZIndexPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
 import { m, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 import { slideUp, staggerContainer } from "@/lib/motion";
 
 interface StaggerProps {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
   /** Reveal once when scrolled into view instead of animating on mount. */
   whileInView?: boolean;
 }
@@ -23,11 +24,15 @@ interface StaggerProps {
  *   <StaggerItem><Card /></StaggerItem>
  * </Stagger>
  */
-export function Stagger({ children, className, whileInView = false }: StaggerProps) {
+export function Stagger({ children, className, style, whileInView = false }: StaggerProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} style={style}>
+        {children}
+      </div>
+    );
   }
 
   const viewportProps = whileInView
@@ -35,7 +40,7 @@ export function Stagger({ children, className, whileInView = false }: StaggerPro
     : { animate: "visible" };
 
   return (
-    <m.div className={className} initial="hidden" variants={staggerContainer} {...viewportProps}>
+    <m.div className={className} style={style} initial="hidden" variants={staggerContainer} {...viewportProps}>
       {children}
     </m.div>
   );
@@ -44,18 +49,23 @@ export function Stagger({ children, className, whileInView = false }: StaggerPro
 interface StaggerItemProps {
   children: ReactNode;
   className?: string;
+  style?: CSSProperties;
 }
 
 /** Child of `<Stagger>` — animates via the parent's stagger orchestration. */
-export function StaggerItem({ children, className }: StaggerItemProps) {
+export function StaggerItem({ children, className, style }: StaggerItemProps) {
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} style={style}>
+        {children}
+      </div>
+    );
   }
 
   return (
-    <m.div className={className} variants={slideUp}>
+    <m.div className={className} style={style} variants={slideUp}>
       {children}
     </m.div>
   );

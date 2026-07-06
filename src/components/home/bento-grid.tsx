@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Accessibility, ArrowRight, LayoutGrid, Palette, Type } from "lucide-react";
 import { BrandSegmented } from "@/components/home/brand-segmented";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 
 const chips = ["Tokens", "Atomic Design", "Variable Mapping"];
 
@@ -30,7 +31,7 @@ function CardShell({
 }) {
   return (
     <div
-      className={`relative flex flex-col gap-4 overflow-hidden rounded-xl border border-[rgba(83,71,168,0.1)] bg-white p-8 ${className}`}
+      className={`relative flex flex-col gap-4 overflow-hidden rounded-xl border border-[rgba(83,71,168,0.1)] bg-white p-8 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg ${className}`}
     >
       {children}
     </div>
@@ -43,9 +44,9 @@ function CardIcon({ children }: { children: React.ReactNode }) {
 
 export function BentoGrid() {
   return (
-    <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
+    <Stagger whileInView className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
       {/* Column 1: dynamic color system + typography */}
-      <div className="flex flex-col gap-6">
+      <StaggerItem className="flex flex-col gap-6">
         <CardShell>
           <CardIcon>
             <Palette className="size-7.5" aria-hidden="true" />
@@ -82,10 +83,10 @@ export function BentoGrid() {
             <p className="text-lg text-[#475569]">Body text specimen</p>
           </div>
         </CardShell>
-      </div>
+      </StaggerItem>
 
       {/* Column 2: component logic (dark) + accessibility */}
-      <div className="flex flex-col gap-6">
+      <StaggerItem className="flex flex-col gap-6">
         <div className="relative h-125 overflow-hidden rounded-xl bg-[#2d2463]">
           <div className="absolute inset-0 opacity-60">
             <Image
@@ -115,10 +116,10 @@ export function BentoGrid() {
             將國際無障礙標準 WCAG 2.1 融入核心結構，讓每一位使用者都能享受到流暢且高品質的產品體驗。
           </p>
         </CardShell>
-      </div>
+      </StaggerItem>
 
       {/* Column 3: cross-brand component library + changelog */}
-      <div className="flex flex-col gap-6">
+      <StaggerItem className="flex flex-col gap-6">
         <CardShell>
           <CardIcon>
             <LayoutGrid className="size-7.5" aria-hidden="true" />
@@ -182,7 +183,7 @@ export function BentoGrid() {
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </StaggerItem>
+    </Stagger>
   );
 }
