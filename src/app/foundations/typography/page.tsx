@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
 
 type FontShowcase = {
   name: string;
@@ -255,17 +256,20 @@ export default function FoundationsTypographyPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Typography</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          SyncAI 的字體系統由品牌張力與功能精準雙軸構成，透過雙字體架構建立視覺對比，標題使用具張力的設計字體強化品牌個性，內文則回歸系統級的功能性字體，確保系統在處理系統監控與行政管理介面等複雜資訊時，仍能保有極高的辨識效率。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Typography</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            SyncAI 的字體系統由品牌張力與功能精準雙軸構成，透過雙字體架構建立視覺對比，標題使用具張力的設計字體強化品牌個性，內文則回歸系統級的功能性字體，確保系統在處理系統監控與行政管理介面等複雜資訊時，仍能保有極高的辨識效率。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Dual Font Strategy */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <DividerLabel label="DUAL FONT STRATEGY" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
@@ -274,8 +278,10 @@ export default function FoundationsTypographyPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* Type Scale Table */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <div className="flex items-center justify-between gap-4 border-b pb-2" style={{ borderColor: "var(--fc-section-rule)" }}>
           <h3 className="font-sans text-2xl font-bold tracking-[-0.02px]" style={{ color: "var(--fc-anchor-grey)" }}>
@@ -333,8 +339,10 @@ export default function FoundationsTypographyPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Responsive Scale */}
+      <Reveal>
       <section className="grid grid-cols-1 gap-12 md:grid-cols-3 md:items-center">
         <div className="flex flex-col gap-4 md:col-span-1">
           <h3
@@ -388,6 +396,7 @@ export default function FoundationsTypographyPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

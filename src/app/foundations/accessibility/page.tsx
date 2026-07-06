@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import { Focus, Hand, ListOrdered, SkipForward, Check } from "lucide-react";
+import { Reveal } from "@/components/motion/reveal";
+import { Stagger, StaggerItem } from "@/components/motion/stagger";
 
 type ContrastSwatch = {
   bg: string;
@@ -287,20 +289,22 @@ export default function FoundationsAccessibilityPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Accessibility</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Accessibility</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          SyncAI 的設計核心在於確保每一位使用者，無論其身體能力或環境限制，都能流暢地與我們的數位介面互動，我們遵循 WCAG 2.1 標準，將無障礙視為設計卓越的必要條件。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Accessibility</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Accessibility</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            SyncAI 的設計核心在於確保每一位使用者，無論其身體能力或環境限制，都能流暢地與我們的數位介面互動，我們遵循 WCAG 2.1 標準，將無障礙視為設計卓越的必要條件。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Bento grid */}
-      <section className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <Stagger whileInView className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* 1. Color Contrast */}
-        <div
+        <StaggerItem
           className="flex flex-col gap-8 rounded-3xl border p-10 lg:col-span-8"
           style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}
         >
@@ -320,10 +324,10 @@ export default function FoundationsAccessibilityPage() {
               <ContrastSwatchView key={swatch.label} swatch={swatch} />
             ))}
           </div>
-        </div>
+        </StaggerItem>
 
         {/* 2. Text Readability */}
-        <div
+        <StaggerItem
           className="flex flex-col gap-6 rounded-3xl border bg-white p-10 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:col-span-4"
           style={{ borderColor: "rgba(201,196,212,0.1)" }}
         >
@@ -333,10 +337,10 @@ export default function FoundationsAccessibilityPage() {
               <TextRuleView key={rule.eyebrow} rule={rule} />
             ))}
           </div>
-        </div>
+        </StaggerItem>
 
         {/* 3. Keyboard Navigation */}
-        <div className="flex flex-col gap-8 rounded-3xl border bg-white p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-8 rounded-3xl border bg-white p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col gap-8">
               <CardHeading title="鍵盤導覽規則與路徑" />
@@ -370,10 +374,10 @@ export default function FoundationsAccessibilityPage() {
               </div>
             </div>
           </div>
-        </div>
+        </StaggerItem>
 
         {/* 4. Touch Target Specs */}
-        <div className="relative flex flex-col gap-4 overflow-hidden rounded-3xl p-8 sm:p-10 lg:col-span-6" style={{ background: "#e8e8e8" }}>
+        <StaggerItem className="relative flex flex-col gap-4 overflow-hidden rounded-3xl p-8 sm:p-10 lg:col-span-6" style={{ background: "#e8e8e8" }}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-4 bottom-0 size-48 opacity-40"
@@ -393,28 +397,28 @@ export default function FoundationsAccessibilityPage() {
               <TargetSpacingSample />
             </div>
           </div>
-        </div>
+        </StaggerItem>
 
         {/* 5. Screen Reader Support */}
-        <div className="flex flex-col gap-6 rounded-3xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-6 rounded-3xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}>
           <CardHeading title="螢幕閱讀器支持" />
           <div className="flex flex-col gap-4">
             {screenReaderCards.map((card) => (
               <ScreenReaderCardView key={card.tag} card={card} />
             ))}
           </div>
-        </div>
+        </StaggerItem>
 
         {/* 6. Developer Checklist */}
-        <div className="flex flex-col gap-10 rounded-3xl p-8 sm:p-12 lg:col-span-12" style={{ background: "#2f3131" }}>
+        <StaggerItem className="flex flex-col gap-10 rounded-3xl p-8 sm:p-12 lg:col-span-12" style={{ background: "#2f3131" }}>
           <h2 className="font-brand text-3xl font-bold text-[#f0f1f0] sm:text-[32px]">開發者實作</h2>
           <div className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
             {checklistItems.map((item) => (
               <ChecklistItemView key={item.title} item={item} />
             ))}
           </div>
-        </div>
-      </section>
+        </StaggerItem>
+      </Stagger>
     </div>
   );
 }

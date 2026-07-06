@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Maximize2, Minimize2, X } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type DurationRow = {
   token: string;
@@ -196,17 +197,20 @@ export default function FoundationsMotionPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Motion</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          動效是 SyncAI 系統的空間語言，透過物理感的位移與流暢的移動，定義了組件間的因果關係與層次流動，藉由一致的轉場節奏，在確保操作俐落感的同時，也賦予介面如同精密機械般連貫且穩定的運作質感。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Motion</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            動效是 SyncAI 系統的空間語言，透過物理感的位移與流暢的移動，定義了組件間的因果關係與層次流動，藉由一致的轉場節奏，在確保操作俐落感的同時，也賦予介面如同精密機械般連貫且穩定的運作質感。
+          </p>
+        </header>
+      </Reveal>
 
       {/* DURATION */}
+      <Reveal>
       <section className="flex flex-col gap-12">
         <SectionHeading title="DURATION 持續時間" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
@@ -230,8 +234,10 @@ export default function FoundationsMotionPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* EASING */}
+      <Reveal>
       <section className="flex flex-col gap-12">
         <SectionHeading title="EASING 緩動曲線" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
@@ -241,8 +247,10 @@ export default function FoundationsMotionPage() {
         </div>
         <ImplementationGuide />
       </section>
+      </Reveal>
 
       {/* ENTER */}
+      <Reveal>
       <section className="flex flex-col gap-12">
         <SectionHeading title="ENTER 進場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -280,8 +288,10 @@ export default function FoundationsMotionPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* EXIT */}
+      <Reveal>
       <section className="flex flex-col gap-12">
         <SectionHeading title="Exit 退場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
@@ -306,6 +316,7 @@ export default function FoundationsMotionPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

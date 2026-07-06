@@ -1,6 +1,7 @@
 import type { ComponentType } from "react";
 import { CheckCircle2, CircleX, Eye, Info, Link2, Layers3, TriangleAlert } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type Feature = { icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>; title: string; desc: string };
 
@@ -241,17 +242,20 @@ export default function FoundationsColorPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Color</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          SyncAI 介面邏輯下的系統性核心色彩方案，採用生物發光 (Bioluminescent)作為設計語彙，將光影轉化為可精確計算的色彩標記（Tokens），這賦予數位元件深邃且具生命力的視覺層次，更透過極細的發光邊界與智慧對比調節，確保資訊在多樣化的物理情境與設備中，依然能達成最精準的傳達。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Color</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            SyncAI 介面邏輯下的系統性核心色彩方案，採用生物發光 (Bioluminescent)作為設計語彙，將光影轉化為可精確計算的色彩標記（Tokens），這賦予數位元件深邃且具生命力的視覺層次，更透過極細的發光邊界與智慧對比調節，確保資訊在多樣化的物理情境與設備中，依然能達成最精準的傳達。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Foundation Anchor */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Foundation Anchor 基礎錨點" color="var(--neutral-700)" />
         <div className="flex flex-col gap-8 rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-center">
@@ -312,8 +316,10 @@ export default function FoundationsColorPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Core Brand */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Core Brand 品牌核心" color="var(--neutral-700)" />
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -322,8 +328,10 @@ export default function FoundationsColorPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* Gradient Application */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Gradient Application 漸層應用" color="var(--fc-anchor-grey)" />
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
@@ -332,8 +340,10 @@ export default function FoundationsColorPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* Semantic Indicators */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Semantic Indicators 語意狀態色" color="var(--fc-anchor-grey)" />
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
@@ -342,8 +352,10 @@ export default function FoundationsColorPage() {
           ))}
         </div>
       </section>
+      </Reveal>
 
       {/* Neutral Palette */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Neutral Palette 中性色階" color="var(--fc-anchor-grey)" />
         <div className="overflow-x-auto rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
@@ -354,6 +366,7 @@ export default function FoundationsColorPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

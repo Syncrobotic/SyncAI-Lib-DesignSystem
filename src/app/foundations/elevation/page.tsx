@@ -1,5 +1,6 @@
 import { Box, Diamond, Layers } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type ElevationRow = {
   category: string;
@@ -118,17 +119,20 @@ export default function FoundationsElevationPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Elevation</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          定義資訊階層的靈魂，介面是一個具備深度與物理邏輯的立體空間，透過模擬真實世界的光影交織，高度系統賦予了組件重量與距離，讓使用者能直觀地分辨資訊的優先權，確保在高密度資訊佈局下，介面依然保有精緻的空間通透感，並傳達出精準且具層次結構的系統語義。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Elevation</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            定義資訊階層的靈魂，介面是一個具備深度與物理邏輯的立體空間，透過模擬真實世界的光影交織，高度系統賦予了組件重量與距離，讓使用者能直觀地分辨資訊的優先權，確保在高密度資訊佈局下，介面依然保有精緻的空間通透感，並傳達出精準且具層次結構的系統語義。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Elevation Strategy */}
+      <Reveal>
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-1">
           <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">Elevation Strategy</h3>
@@ -177,8 +181,10 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Elevation Scale Table */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Elevation Scale Table 光學高度規範表" />
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
@@ -199,8 +205,10 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Visual Depth Preview */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Visual Depth Preview 視覺深度預覽" />
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
@@ -285,6 +293,7 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }

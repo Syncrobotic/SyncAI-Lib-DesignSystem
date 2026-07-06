@@ -1,5 +1,6 @@
 import { CheckCircle2, CircleX } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { Reveal } from "@/components/motion/reveal";
 
 type SpacingRow = {
   scale: number;
@@ -98,19 +99,22 @@ export default function FoundationsSpacingPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
       {/* Page header */}
-      <header className="flex flex-col gap-5">
-        <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-          FOUNDATIONS &gt; <span>Spacing</span>
-        </p>
-        <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
-        <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-          SyncAI 的間距邏輯建立於嚴謹的 8px 基礎網格 (Base Grid) 之上，確保生態系中的每個元素皆具備數學般的精確度，為了因應高密度的工業介面需求，系統同時納入
-          4px 作為最小增量單位（微網格），用以處理極細微的組件對齊，透過 4px 與 8px
-          的倍數組合，在技術性的資訊密度與視覺上的閱讀清晰之間取得了高度平衡，建構出和諧且一致的視覺節奏。
-        </p>
-      </header>
+      <Reveal>
+        <header className="flex flex-col gap-5">
+          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+            FOUNDATIONS &gt; <span>Spacing</span>
+          </p>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
+          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+            SyncAI 的間距邏輯建立於嚴謹的 8px 基礎網格 (Base Grid) 之上，確保生態系中的每個元素皆具備數學般的精確度，為了因應高密度的工業介面需求，系統同時納入
+            4px 作為最小增量單位（微網格），用以處理極細微的組件對齊，透過 4px 與 8px
+            的倍數組合，在技術性的資訊密度與視覺上的閱讀清晰之間取得了高度平衡，建構出和諧且一致的視覺節奏。
+          </p>
+        </header>
+      </Reveal>
 
       {/* Linear Spacing Scale */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Linear Spacing Scale 線性間距規範表" />
         <div
@@ -143,8 +147,10 @@ export default function FoundationsSpacingPage() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       {/* Application Principles */}
+      <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Application Principles 應用原則" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
@@ -232,6 +238,7 @@ export default function FoundationsSpacingPage() {
           </div>
         </div>
       </section>
+      </Reveal>
     </div>
   );
 }
