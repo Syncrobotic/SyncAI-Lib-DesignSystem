@@ -387,6 +387,17 @@
       "files": [
         { "path": "src/registry/syncai/ui/menu.tsx", "type": "registry:ui" }
       ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "SyncAI Sidebar — a persistent primary-navigation shell (Header/Brand/Toggle, Nav/Section/Group, NestedItem, Footer/Action/User) with collapsible details/summary categories, active leaf and nested-item states, and an icon-only collapsed \"rail\" state.",
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/sidebar.tsx", "type": "registry:ui" }
+      ]
     }
   ]
 }

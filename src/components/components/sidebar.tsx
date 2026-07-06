@@ -90,7 +90,7 @@ const groups: ComponentGroup[] = [
       item("Breadcrumbs", true),
       item("Pagination", true),
       item("Stepper", true),
-      item("Sidebar"),
+      item("Sidebar", true),
       item("Dropdown", true),
       item("Menu", true),
       item("Anchor Nav"),
