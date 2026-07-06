@@ -65,6 +65,17 @@
   --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
   --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
 
+  /* ---- Motion (Figma Foundations > Motion timing tokens) ---- */
+  --duration-100: 100ms;
+  --duration-200: 200ms;
+  --duration-300: 300ms;
+  --duration-500: 500ms;
+  --duration-fast: var(--duration-200);
+  --duration-slow: var(--duration-500);
+  --easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --easing-accelerate: cubic-bezier(0.4, 0, 1, 1);
+
   /* ---- Foundations chrome (Figma "Website" page shell) ---- */
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
@@ -149,9 +160,27 @@
   --shadow-e2: var(--elevation-2);
   --shadow-e3: var(--elevation-3);
   --shadow-emax: var(--elevation-max);
+
+  --ease-standard: var(--easing-standard);
+  --ease-decelerate: var(--easing-decelerate);
+  --ease-accelerate: var(--easing-accelerate);
+
+  /* ---- Motion demo animations (Foundations > Motion "Enter"/"Exit" previews) ---- */
+  --animate-cascade-rise: cascade-rise 3.2s var(--easing-standard) infinite;
+  --animate-exit-pulse: exit-pulse 2.6s var(--easing-accelerate) infinite;
 }
 
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground antialiased; }
+}
+
+@keyframes cascade-rise {
+  0%, 100% { opacity: 0; transform: translateY(10px); }
+  20%, 80% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes exit-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.9); }
 }
