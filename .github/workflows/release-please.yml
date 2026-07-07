@@ -1,0 +1,36 @@
+name: Release
+
+# Release automation via release-please (same model as SyncAI Gateway).
+# Push to `main` opens/updates a "chore: release x.y.z" PR that accumulates
+# the changelog. Merging that PR bumps package.json, writes CHANGELOG.md,
+# tags `vX.Y.Z`, and creates a GitHub Release.
+#
+# This library is distributed as a shadcn-style registry (not an npm package
+# or Docker image), so there is no publish/build-image job — the version bump,
+# changelog, tag, and GitHub Release are the deliverables. Vercel deploys the
+# tagged commit via its own git integration.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run release-please
+        uses: googleapis/release-please-action@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          target-branch: main
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
