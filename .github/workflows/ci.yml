@@ -1,9 +1,12 @@
 name: CI
 
 on:
-  push:
-    branches: [main, dev, stage]
+  # PRs validate every change (feat→dev, dev→stage, stage→main).
   pull_request:
+  # Push only on main: dev/stage are PR heads too, so pushing to them would
+  # double-run alongside the promotion PR's pull_request event.
+  push:
+    branches: [main]
 
 concurrency:
   group: ci-${{ github.ref }}
