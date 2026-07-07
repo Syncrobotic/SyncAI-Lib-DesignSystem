@@ -1,0 +1,122 @@
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { X } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+const chipVariants = cva(
+  "inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full font-ui text-sm leading-5 font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
+  {
+    variants: {
+      variant: {
+        primary: "bg-(--brand-syncrobotic) text-white",
+        // Soft tone — tinted background, colored text. Colors come from CSS
+        // custom properties scoped per :root/.dark/.light (see globals.css)
+        // rather than Tailwind's `dark:` variant: `dark:` matches *any*
+        // `.dark` ancestor (including a globally dark <html>), which would
+        // leak dark colors into a docs page's forced-light preview panel.
+        secondary: "bg-(--chip-secondary-bg) text-(--chip-secondary-fg)",
+        success: "bg-(--semantic-success) text-white",
+        error: "bg-(--semantic-error) text-white",
+        info: "bg-(--semantic-info) text-white",
+      },
+      size: {
+        lg: "h-10 px-4",
+        md: "h-8 px-3",
+        sm: "h-6 px-2 text-xs",
+      },
+      selected: {
+        true: "",
+        false: "",
+      },
+    },
+    compoundVariants: [
+      // A selected/toggled secondary chip flips to a filled look so the
+      // active state reads clearly against the neutral, unselected chips.
+      { variant: "secondary", selected: true, className: "bg-(--brand-syncrobotic) text-white" },
+    ],
+    defaultVariants: { variant: "primary", size: "md" },
+  },
+);
+
+export interface ChipProps
+  extends Omit<React.ComponentProps<"span">, "onClick">,
+    VariantProps<typeof chipVariants> {
+  /** Controlled toggled/selected state. Presence of this prop (even `false`) makes the chip interactive. */
+  selected?: boolean;
+  /** Disables interaction (click, keyboard activation and dismiss). */
+  disabled?: boolean;
+  /** Shows a trailing dismiss (×) control; called when it's activated. */
+  onDismiss?: (event: React.SyntheticEvent) => void;
+  /** Accessible label for the dismiss control. Defaults to Traditional Chinese "移除". */
+  dismissLabel?: string;
+  onClick?: React.MouseEventHandler<HTMLSpanElement>;
+}
+
+function Chip({
+  className,
+  variant = "primary",
+  size = "md",
+  selected,
+  disabled = false,
+  onDismiss,
+  onClick,
+  onKeyDown,
+  dismissLabel = "移除",
+  tabIndex,
+  children,
+  ...props
+}: ChipProps) {
+  const interactive = Boolean(onClick) || selected !== undefined;
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLSpanElement>) {
+    onKeyDown?.(event);
+    if (!interactive || disabled || event.defaultPrevented) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      onClick?.(event as unknown as React.MouseEvent<HTMLSpanElement>);
+    }
+  }
+
+  return (
+    <span
+      data-slot="chip"
+      data-variant={variant}
+      data-size={size}
+      data-selected={interactive ? Boolean(selected) : undefined}
+      data-disabled={disabled || undefined}
+      role={interactive ? "button" : undefined}
+      aria-pressed={selected !== undefined ? selected : undefined}
+      aria-disabled={interactive && disabled ? true : undefined}
+      tabIndex={interactive ? (disabled ? -1 : (tabIndex ?? 0)) : tabIndex}
+      onClick={interactive && !disabled ? onClick : undefined}
+      onKeyDown={interactive ? handleKeyDown : onKeyDown}
+      className={cn(
+        chipVariants({ variant, size, selected: Boolean(selected) }),
+        interactive && "cursor-pointer",
+        disabled && "pointer-events-none opacity-50",
+        className,
+      )}
+      {...props}
+    >
+      <span className="truncate">{children}</span>
+      {onDismiss ? (
+        <button
+          type="button"
+          data-slot="chip-dismiss"
+          aria-label={dismissLabel}
+          disabled={disabled}
+          onClick={(event) => {
+            event.stopPropagation();
+            onDismiss(event);
+          }}
+          className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-current/0 transition-colors hover:bg-current/15 focus-visible:bg-current/15 disabled:pointer-events-none"
+        >
+          <X aria-hidden="true" />
+        </button>
+      ) : null}
+    </span>
+  );
+}
+
+export { Chip, chipVariants };

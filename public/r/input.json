@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "SyncAI text input and textarea with size and invalid/disabled states.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "src/registry/syncai/ui/input.tsx",
+      "content": "import * as React from \"react\";\nimport { cva, type VariantProps } from \"class-variance-authority\";\n\nimport { cn } from \"@/lib/utils\";\n\nconst inputVariants = cva(\n  \"flex w-full min-w-0 rounded-md border border-input bg-background text-foreground shadow-e1 outline-none transition-[color,box-shadow,border-color] duration-200 ease-out placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20\",\n  {\n    variants: {\n      inputSize: {\n        default: \"h-10 px-3.5 py-2 text-sm\",\n        sm: \"h-8 rounded px-3 text-xs\",\n        lg: \"h-12 px-4 text-base\",\n      },\n    },\n    defaultVariants: { inputSize: \"default\" },\n  },\n);\n\nexport interface InputProps extends Omit<React.ComponentProps<\"input\">, \"size\">, VariantProps<typeof inputVariants> {}\n\nfunction Input({ className, inputSize = \"default\", type = \"text\", ...props }: InputProps) {\n  return (\n    <input\n      type={type}\n      data-slot=\"input\"\n      className={cn(inputVariants({ inputSize, className }))}\n      {...props}\n    />\n  );\n}\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"input\"\n      data-input-variant=\"textarea\"\n      className={cn(\n        inputVariants({ inputSize: \"default\" }),\n        \"h-auto min-h-25 resize-none py-3.5 leading-relaxed\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport { Input, Textarea, inputVariants };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

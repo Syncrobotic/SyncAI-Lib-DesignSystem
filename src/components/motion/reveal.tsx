@@ -1,6 +1,6 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
+import { m } from "framer-motion";
 import type { ReactNode } from "react";
 
 import { slideUp } from "@/lib/motion";
@@ -14,7 +14,9 @@ interface RevealProps {
 
 /**
  * Reveals its children with a slide-up + fade-in once they scroll into view.
- * Falls back to a plain `<div>` when the user prefers reduced motion.
+ * Reduced-motion is honored by the app-level `<MotionConfig reducedMotion="user">`
+ * (transforms are dropped, opacity kept) — the element type stays consistent
+ * between server and client so there is no hydration mismatch.
  *
  * @example
  * <Reveal delay={0.1}>
@@ -22,12 +24,6 @@ interface RevealProps {
  * </Reveal>
  */
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (prefersReducedMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <m.div
       className={className}

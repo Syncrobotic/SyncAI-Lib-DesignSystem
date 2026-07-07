@@ -25,6 +25,150 @@
   --semantic-error: #af5a5a;
   --semantic-info: #5676ab;
 
+  /* ---- Badge "soft" tone (Figma Components > Badge, node 312:5451) ----
+     Scoped per :root/.dark/.light (not Tailwind `dark:`) so the docs'
+     forced-light preview panels render correctly even when the page's
+     ambient theme is dark. */
+  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-fg: var(--brand-syncrobotic);
+  --badge-success-soft-bg: #edf2ee;
+  --badge-success-soft-fg: #3d6647;
+  --badge-warning-soft-bg: #f6f0e2;
+  --badge-warning-soft-fg: #7a5c10;
+  --badge-error-soft-bg: #f7e8e8;
+  --badge-error-soft-fg: #7d3d4a;
+  --badge-info-soft-bg: #e5ecf5;
+  --badge-info-soft-fg: #3d5585;
+
+  /* ---- Chip "secondary" variant (Figma Components > Chip, node 336:5356) ----
+     Same light/dark-scoped-custom-property approach as Badge above: the
+     secondary chip neutralizes to a glass pill on dark surfaces, so it must
+     be re-declared per :root/.dark/.light rather than via Tailwind `dark:`. */
+  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-fg: var(--brand-syncrobotic);
+
+  /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
+     A single wash-neutral tone tuned per surface (see .dark/.light below)
+     so the rule reads as structure, not as visual noise. */
+  --divider-color: rgba(139, 150, 163, 0.7);
+
+  /* ---- Skeleton loader (Figma Components > Skeleton, node 441:6816) ----
+     Base tint + sweeping highlight gradient, scoped per :root/.dark/.light
+     (same reasoning as Badge/Chip/Divider above) so a forced-light preview
+     panel renders its light appearance even under an ambient dark theme. */
+  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+
+  /* ---- Avatar (Components > Avatar) ----
+     Fallback chip tint follows the Badge "soft" tone; the ring/status-dot
+     border is tuned to match the surrounding surface (white card vs. dark
+     card) so overlapping avatars and presence dots read as a clean cutout
+     rather than a mismatched outline. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Skeleton above. */
+  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
+  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-ring-color: #ffffff;
+
+  /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
+     A near-invisible brand-tinted border that reads as a physical edge
+     without competing with the elevation shadow. Scoped per
+     :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Divider/Skeleton/Avatar above. */
+  --card-hairline: rgba(59, 46, 143, 0.05);
+
+  /* ---- Progress (Figma Components > Progress, node 360:7547) ----
+     Linear track/fill use a three-stop brand gradient bar; the circular
+     ring shares the same track tint but a simpler two-stop gradient
+     (matches the raw Figma-exported ring artwork). Scoped per
+     :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Divider/Skeleton/Avatar/Card above. */
+  --progress-track: #f3f4f3;
+  --progress-fill-from: var(--brand-syncrobotic);
+  --progress-fill-via: #7b68ee;
+  --progress-fill-to: var(--brand-syncrobotic);
+  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-circular-from: var(--brand-syncrobotic);
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: var(--brand-syncrobotic);
+
+  /* ---- Spinner (no dedicated Figma frame — see spinner.tsx header) ----
+     `LoadingOverlay`'s scrim only; the ring itself reads `currentColor` off
+     Tailwind text-color utilities. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Divider/Skeleton/Avatar/
+     Card/Progress above. */
+  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
+
+  /* ---- Breadcrumb (Figma Components > Breadcrumbs, node 321:3705) ----
+     The current (trailing) crumb reads as brand-primary in light mode but
+     jumps to plain white in dark mode rather than the lighter dark-mode
+     `--primary` — a deliberate Figma choice, not a generic semantic-token
+     fit. Scoped per :root/.dark/.light for the same forced-light-panel
+     reason as Badge/Chip/Divider/Skeleton/Avatar/Card/Progress above. */
+  --breadcrumb-link-fg: #515353;
+  --breadcrumb-current-fg: var(--brand-syncrobotic);
+  --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
+  --breadcrumb-ellipsis-bg: #f3f4f3;
+
+  /* ---- Tooltip (Figma Components > Tooltip, node 175:5978) ----
+     The surface deliberately inverts against the ambient theme — a dark,
+     near-opaque slate chip in light mode; a light, near-opaque chip in dark
+     mode — so it reads as a high-contrast overlay no matter which surface it
+     sits above. Scoped per :root/.dark/.light for the same forced-light-panel
+     reason as Badge/Chip/Divider/Skeleton/Avatar above. */
+  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-fg: #ffffff;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
+
+  /* ---- Toast (Figma Components > Toast, node 325:4387) ----
+     Semantic-variant surfaces (success/info/warning/error) share the same
+     translucent status-color overlay in both themes, but their title/
+     description foreground flips: a vivid status hue on light surfaces,
+     plain white (title) / 70%-white (description) on dark surfaces — the
+     icon reuses the title's color. The icon-less "simple" variant instead
+     uses an always-inverted neutral chip (a dark, near-opaque slate surface
+     in light mode; a light, near-opaque surface in dark mode) so it reads at
+     a glance regardless of the ambient theme — the same idea as Tooltip's
+     inversion above, but its own dedicated tokens/values per the Figma spec.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Tooltip above. */
+  --toast-border: rgba(201, 196, 212, 0.15);
+  --toast-success-bg: rgba(100, 211, 122, 0.2);
+  --toast-success-fg: #64d37a;
+  --toast-info-bg: rgba(90, 141, 202, 0.2);
+  --toast-info-fg: #5a8dca;
+  --toast-warning-bg: rgba(240, 191, 96, 0.2);
+  --toast-warning-fg: #f0bf60;
+  --toast-error-bg: rgba(255, 111, 99, 0.2);
+  --toast-error-fg: #ff6f63;
+  --toast-description-fg: #515353;
+  --toast-simple-bg: rgba(81, 83, 83, 0.9);
+  --toast-simple-fg: #ffffff;
+
+  /* ---- Inline Alert (no dedicated Figma frame — no "Alert"/"Inline"
+     component exists among the design file's top-level component frames,
+     including the neighboring Toast frame 325:4387). Built on-brand,
+     reusing Toast's semantic status palette (same title/description-fg
+     split) but as an *opaque* tinted-and-bordered banner rather than
+     Toast's translucent overlay, since an inline alert sits inline in page
+     content instead of floating above it. Scoped per :root/.dark/.light
+     for the same forced-light-panel reason as Badge/Toast above. */
+  --alert-info-bg: #e5ecf5;
+  --alert-info-border: rgba(86, 118, 171, 0.35);
+  --alert-info-fg: #3d5585;
+  --alert-success-bg: #edf2ee;
+  --alert-success-border: rgba(79, 128, 92, 0.35);
+  --alert-success-fg: #3d6647;
+  --alert-warning-bg: #f6f0e2;
+  --alert-warning-border: rgba(212, 165, 32, 0.35);
+  --alert-warning-fg: #7a5c10;
+  --alert-error-bg: #f7e8e8;
+  --alert-error-border: rgba(175, 90, 90, 0.35);
+  --alert-error-fg: #7d3d4a;
+  --alert-neutral-bg: var(--neutral-100);
+  --alert-neutral-border: var(--neutral-200);
+  --alert-neutral-fg: var(--neutral-600);
+  --alert-description-fg: #515353;
+
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -119,9 +263,92 @@
   --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
   --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
   --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
+
+  /* ---- Statistic / KPI (Figma Components > Statistic / KPI, node 491:7785) ----
+     "Standard" cards are a translucent glass shell; "Gradient" cards tint the
+     same shell with a brand-purple diagonal wash. Label/meta/value hues and
+     the trend pill's up/down fills are scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Card/Progress above. */
+  --statistic-card-bg: rgba(255, 255, 255, 0.7);
+  --statistic-card-border: rgba(59, 46, 143, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-border: #e5e7eb;
+  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-value-fg: #1a1a2e;
+  --statistic-meta-fg: #8c7e6d;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
+
+  /* ---- Timeline (Figma Components > Timeline, node 492:8053) ----
+     The outer shell and the hollow "pending" node read lighter/darker than
+     --card/--border in the raw export, so they get dedicated tokens; `done`
+     is a fixed emerald fill (distinct from --semantic-success, which is a
+     duller sage reserved for the "New" changelog tag) and `current` reuses
+     the `primary` token directly. Scoped per :root/.dark/.light for the
+     same forced-light-panel reason as Badge/Chip/Card/Progress/Statistic
+     above. */
+  --timeline-shell-bg: #ffffff;
+  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  --timeline-connector: #e5e7eb;
+  --timeline-node-bg: #ffffff;
+  --timeline-node-border: #d1d5db;
+  --timeline-done-bg: #10b981;
+
+  /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
+     The 40px rounded-square node swaps fill/border per step status: a soft
+     brand tint for `completed` (plus a Check glyph), a diagonal brand
+     gradient for `current` (the raw export's own angle, distinct from
+     `--btn-gradient-primary`), and a near-invisible outline for `upcoming`.
+     The connector between two nodes reads as "traversed" (opaque) once the
+     step to its start is completed, else as a faint "not yet reached"
+     track — driven live off the previous node's `data-status` via
+     `group-data-*`, not a static per-item prop. `error` reuses the shared
+     --destructive tokens directly (no dedicated custom property), same as
+     Timeline's error state. Scoped per :root/.dark/.light for the same
+     forced-light-panel reason as Badge/Chip/Card/Progress/Timeline above. */
+  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
+  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-fg: var(--brand-syncrobotic);
+  --stepper-current-bg: var(--brand-syncrobotic);
+  --stepper-current-border: rgba(83, 71, 168, 0.3);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-upcoming-bg: #ffffff;
+  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
+  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
+  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
+  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-title-completed-fg: #515353;
+  --stepper-title-current-fg: var(--brand-syncrobotic);
+  --stepper-title-upcoming-fg: #64748b;
+
+  /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
+     The "sidebar-mock" file-browser shell reads lighter than --card, and the
+     active-row highlight swaps to a plain white wash on dark surfaces rather
+     than tinting with --primary — both deviate from the generic semantic
+     tokens, so they get dedicated tokens scoped per :root/.dark/.light for
+     the same forced-light-panel reason as Badge/Chip/Card/Timeline above. */
+  --tree-shell-bg: #ffffff;
+  --tree-shell-border: #e5e7eb;
+  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-accent: var(--brand-syncrobotic);
+
+  /* ---- Chart (Figma Components > Chart, node 474:7329) ----
+     Series 1 always follows the active brand's --primary; the remaining
+     three series are a shared, brand-agnostic palette lifted straight from
+     the Figma "色票" swatch (#06B6D4/#10B981/#F59E0B) so charts stay legible
+     and consistent across Syncrobotic/Orbie/LocalMind. Grid/track are subtle
+     structural washes, scoped per :root/.dark/.light for the same
+     forced-light-panel reason as Badge/Card/Timeline/Tree View above. */
+  --chart-1: var(--primary);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-track: var(--neutral-200);
 }
 
 .dark {
+  color-scheme: dark;
   /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
   --background: var(--neutral-900);
   --foreground: var(--neutral-100);
@@ -142,6 +369,275 @@
   --border: rgba(255,255,255,0.10);
   --input: rgba(255,255,255,0.14);
   --ring: #8d80ef;
+
+  /* Badge "soft" tone — primary neutralizes to a glass chip on dark
+     surfaces; semantic colors keep a readable desaturated tint. */
+  --badge-primary-soft-bg: rgba(255, 255, 255, 0.1);
+  --badge-primary-soft-fg: #ffffff;
+  --badge-success-soft-bg: rgba(79, 128, 92, 0.18);
+  --badge-success-soft-fg: #8ec5a0;
+  --badge-warning-soft-bg: rgba(212, 165, 32, 0.18);
+  --badge-warning-soft-fg: #d4b040;
+  --badge-error-soft-bg: rgba(175, 90, 90, 0.18);
+  --badge-error-soft-fg: #d4a0a0;
+  --badge-info-soft-bg: rgba(86, 118, 171, 0.18);
+  --badge-info-soft-fg: #8aaad4;
+
+  --chip-secondary-bg: rgba(255, 255, 255, 0.1);
+  --chip-secondary-fg: #ffffff;
+
+  --divider-color: rgba(255, 255, 255, 0.2);
+
+  --skeleton-bg: rgba(255, 255, 255, 0.1);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+
+  --avatar-fallback-bg: rgba(255, 255, 255, 0.1);
+  --avatar-fallback-fg: #ffffff;
+  --avatar-ring-color: var(--neutral-900);
+
+  --card-hairline: rgba(255, 255, 255, 0.08);
+
+  --progress-track: rgba(255, 255, 255, 0.05);
+  --progress-fill-from: #7b68ee;
+  --progress-fill-via: #c7bfff;
+  --progress-fill-to: #7b68ee;
+  --progress-glow: rgba(199, 191, 255, 0.3);
+  --progress-circular-from: #c7bfff;
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: #ffffff;
+
+  --spinner-overlay-bg: rgba(11, 17, 32, 0.6);
+
+  --statistic-card-bg: #1e1a36;
+  --statistic-card-border: rgba(255, 255, 255, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(255, 255, 255, 0.2) 5%, rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.1) 98%);
+  --statistic-gradient-border: rgba(255, 255, 255, 0.1);
+  --statistic-label-fg: rgba(255, 255, 255, 0.7);
+  --statistic-value-fg: #ffffff;
+  --statistic-meta-fg: #9ca3af;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
+
+  --timeline-shell-bg: var(--neutral-900);
+  --timeline-shell-border: rgba(83, 71, 168, 0.3);
+  --timeline-connector: #334155;
+  --timeline-node-bg: #0f172a;
+  --timeline-node-border: #475569;
+  --timeline-done-bg: #10b981;
+
+  --stepper-completed-bg: rgba(255, 255, 255, 0.55);
+  --stepper-completed-border: transparent;
+  --stepper-completed-fg: #ffffff;
+  --stepper-current-bg: rgba(255, 255, 255, 0.2);
+  --stepper-current-border: #ffffff;
+  --stepper-current-image: none;
+  --stepper-upcoming-bg: rgba(255, 255, 255, 0.1);
+  --stepper-upcoming-border: rgba(255, 255, 255, 0.2);
+  --stepper-upcoming-fg: rgba(255, 255, 255, 0.5);
+  --stepper-connector-fill: rgba(255, 255, 255, 0.8);
+  --stepper-connector-track: rgba(255, 255, 255, 0.2);
+  --stepper-title-completed-fg: rgba(255, 255, 255, 0.7);
+  --stepper-title-current-fg: #ffffff;
+  --stepper-title-upcoming-fg: rgba(255, 255, 255, 0.5);
+
+  --tree-shell-bg: var(--neutral-700);
+  --tree-shell-border: rgba(255, 255, 255, 0.05);
+  --tree-selected-bg: rgba(255, 255, 255, 0.2);
+  --tree-selected-accent: #ffffff;
+
+  --chart-1: var(--primary);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(255, 255, 255, 0.08);
+  --chart-track: rgba(255, 255, 255, 0.12);
+
+  --breadcrumb-link-fg: rgba(255, 255, 255, 0.7);
+  --breadcrumb-current-fg: #ffffff;
+  --breadcrumb-separator-fg: rgba(120, 117, 131, 0.4);
+  --breadcrumb-ellipsis-bg: rgba(232, 232, 232, 0.1);
+
+  --tooltip-bg: rgba(255, 255, 255, 0.9);
+  --tooltip-fg: #0f172a;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
+
+  --toast-border: rgba(255, 255, 255, 0.1);
+  --toast-success-fg: #ffffff;
+  --toast-info-fg: #ffffff;
+  --toast-warning-fg: #ffffff;
+  --toast-error-fg: #ffffff;
+  --toast-description-fg: rgba(255, 255, 255, 0.7);
+  --toast-simple-bg: #ffffff;
+  --toast-simple-fg: #515353;
+
+  /* Inline Alert — desaturated tint per semantic hue, same reasoning as
+     Badge's dark "soft" tone above. */
+  --alert-info-bg: rgba(86, 118, 171, 0.18);
+  --alert-info-border: rgba(86, 118, 171, 0.4);
+  --alert-info-fg: #8aaad4;
+  --alert-success-bg: rgba(79, 128, 92, 0.18);
+  --alert-success-border: rgba(79, 128, 92, 0.4);
+  --alert-success-fg: #8ec5a0;
+  --alert-warning-bg: rgba(212, 165, 32, 0.18);
+  --alert-warning-border: rgba(212, 165, 32, 0.4);
+  --alert-warning-fg: #d4b040;
+  --alert-error-bg: rgba(175, 90, 90, 0.18);
+  --alert-error-border: rgba(175, 90, 90, 0.4);
+  --alert-error-fg: #d4a0a0;
+  --alert-neutral-bg: rgba(255, 255, 255, 0.06);
+  --alert-neutral-border: rgba(255, 255, 255, 0.14);
+  --alert-neutral-fg: rgba(255, 255, 255, 0.85);
+  --alert-description-fg: rgba(255, 255, 255, 0.7);
+}
+
+/* Forces a light token scope regardless of the ancestor theme.
+   Used by the docs "light" preview panel so components render their
+   light appearance even when the global theme is dark. */
+.light {
+  color-scheme: light;
+  --background: var(--neutral-50);
+  --foreground: var(--neutral-900);
+  --card: #ffffff;
+  --card-foreground: var(--neutral-900);
+  --popover: #ffffff;
+  --popover-foreground: var(--neutral-900);
+  --primary: var(--brand-syncrobotic);
+  --primary-foreground: var(--neutral-50);
+  --secondary: var(--neutral-100);
+  --secondary-foreground: var(--neutral-900);
+  --muted: var(--neutral-100);
+  --muted-foreground: var(--neutral-500);
+  --accent: var(--neutral-100);
+  --accent-foreground: var(--neutral-900);
+  --destructive: var(--semantic-error);
+  --destructive-foreground: var(--neutral-50);
+  --border: var(--neutral-200);
+  --input: var(--neutral-200);
+  --ring: var(--brand-syncrobotic);
+
+  /* Re-declare the light badge "soft" tone: without this, a `.light`
+     panel nested under an ambient `.dark` <html> would otherwise inherit
+     the dark values below via normal CSS custom-property cascade. */
+  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-fg: var(--brand-syncrobotic);
+  --badge-success-soft-bg: #edf2ee;
+  --badge-success-soft-fg: #3d6647;
+  --badge-warning-soft-bg: #f6f0e2;
+  --badge-warning-soft-fg: #7a5c10;
+  --badge-error-soft-bg: #f7e8e8;
+  --badge-error-soft-fg: #7d3d4a;
+  --badge-info-soft-bg: #e5ecf5;
+  --badge-info-soft-fg: #3d5585;
+
+  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-fg: var(--brand-syncrobotic);
+
+  --divider-color: rgba(139, 150, 163, 0.7);
+
+  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+
+  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
+  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-ring-color: #ffffff;
+
+  --card-hairline: rgba(59, 46, 143, 0.05);
+
+  --progress-track: #f3f4f3;
+  --progress-fill-from: var(--brand-syncrobotic);
+  --progress-fill-via: #7b68ee;
+  --progress-fill-to: var(--brand-syncrobotic);
+  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-circular-from: var(--brand-syncrobotic);
+  --progress-circular-to: #7b68ee;
+  --progress-circular-label: var(--brand-syncrobotic);
+
+  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
+
+  --statistic-card-bg: rgba(255, 255, 255, 0.7);
+  --statistic-card-border: rgba(59, 46, 143, 0.05);
+  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-border: #e5e7eb;
+  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-value-fg: #1a1a2e;
+  --statistic-meta-fg: #8c7e6d;
+  --statistic-trend-up-bg: var(--semantic-success);
+  --statistic-trend-down-bg: var(--semantic-error);
+
+  --timeline-shell-bg: #ffffff;
+  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  --timeline-connector: #e5e7eb;
+  --timeline-node-bg: #ffffff;
+  --timeline-node-border: #d1d5db;
+  --timeline-done-bg: #10b981;
+
+  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
+  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-fg: var(--brand-syncrobotic);
+  --stepper-current-bg: var(--brand-syncrobotic);
+  --stepper-current-border: rgba(83, 71, 168, 0.3);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-upcoming-bg: #ffffff;
+  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
+  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
+  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
+  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-title-completed-fg: #515353;
+  --stepper-title-current-fg: var(--brand-syncrobotic);
+  --stepper-title-upcoming-fg: #64748b;
+
+  --tree-shell-bg: #ffffff;
+  --tree-shell-border: #e5e7eb;
+  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-accent: var(--brand-syncrobotic);
+
+  --chart-1: var(--brand-syncrobotic);
+  --chart-2: #06b6d4;
+  --chart-3: #10b981;
+  --chart-4: #f59e0b;
+  --chart-grid: rgba(15, 23, 42, 0.06);
+  --chart-track: var(--neutral-200);
+
+  --breadcrumb-link-fg: #515353;
+  --breadcrumb-current-fg: var(--brand-syncrobotic);
+  --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
+  --breadcrumb-ellipsis-bg: #f3f4f3;
+
+  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-fg: #ffffff;
+  --tooltip-border: rgba(201, 196, 212, 0.15);
+
+  --toast-border: rgba(201, 196, 212, 0.15);
+  --toast-success-bg: rgba(100, 211, 122, 0.2);
+  --toast-success-fg: #64d37a;
+  --toast-info-bg: rgba(90, 141, 202, 0.2);
+  --toast-info-fg: #5a8dca;
+  --toast-warning-bg: rgba(240, 191, 96, 0.2);
+  --toast-warning-fg: #f0bf60;
+  --toast-error-bg: rgba(255, 111, 99, 0.2);
+  --toast-error-fg: #ff6f63;
+  --toast-description-fg: #515353;
+  --toast-simple-bg: rgba(81, 83, 83, 0.9);
+  --toast-simple-fg: #ffffff;
+
+  /* Re-declare the light Inline Alert tint for the same reason as Badge's
+     light "soft" tone re-declaration above. */
+  --alert-info-bg: #e5ecf5;
+  --alert-info-border: rgba(86, 118, 171, 0.35);
+  --alert-info-fg: #3d5585;
+  --alert-success-bg: #edf2ee;
+  --alert-success-border: rgba(79, 128, 92, 0.35);
+  --alert-success-fg: #3d6647;
+  --alert-warning-bg: #f6f0e2;
+  --alert-warning-border: rgba(212, 165, 32, 0.35);
+  --alert-warning-fg: #7a5c10;
+  --alert-error-bg: #f7e8e8;
+  --alert-error-border: rgba(175, 90, 90, 0.35);
+  --alert-error-fg: #7d3d4a;
+  --alert-neutral-bg: var(--neutral-100);
+  --alert-neutral-border: var(--neutral-200);
+  --alert-neutral-fg: var(--neutral-600);
+  --alert-description-fg: #515353;
 }
 
 @theme inline {
@@ -173,6 +669,10 @@
   --color-success: var(--semantic-success);
   --color-warning: var(--semantic-warning);
   --color-info: var(--semantic-info);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: var(--radius);
@@ -194,6 +694,12 @@
 
   /* ---- Page transition (App Router `template.tsx`) ---- */
   --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
+
+  /* ---- Skeleton shimmer sweep (Components > Skeleton) ---- */
+  --animate-skeleton-shimmer: skeleton-shimmer 1.8s var(--easing-standard) infinite;
+
+  /* ---- Progress indeterminate sweep (Components > Progress) ---- */
+  --animate-progress-indeterminate: progress-indeterminate 1.4s var(--easing-standard) infinite;
 }
 
 @layer base {
@@ -214,6 +720,16 @@
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes skeleton-shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes progress-indeterminate {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(400%); }
 }
 
 .animate-page-enter {
