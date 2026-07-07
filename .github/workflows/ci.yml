@@ -12,7 +12,10 @@ concurrency:
 jobs:
   commitlint:
     name: Commitlint
-    if: github.event_name == 'pull_request'
+    # Only lint commits on feature PRs into `dev`. Promotion PRs (dev→stage,
+    # stage→main) re-include already-merged history and would re-flag old
+    # commits; release-please gates the release branches instead.
+    if: github.event_name == 'pull_request' && github.base_ref == 'dev'
     runs-on: ubuntu-latest
     permissions:
       contents: read
