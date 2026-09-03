@@ -14,7 +14,7 @@ const brandTabs = [
 
 function StateLabel({ children }: { children: React.ReactNode }) {
   return (
-    <p className="font-ui text-[9px] font-normal tracking-[-0.45px] text-foreground/60 uppercase opacity-40">
+    <p className="font-sans text-[9px] font-normal tracking-[-0.45px] text-foreground/60 uppercase opacity-40">
       {children}
     </p>
   );
@@ -106,7 +106,7 @@ function TooltipDemo() {
     <div className="w-full pt-10">
       <div className="relative w-full">
         <span
-          className="absolute -top-2 -translate-x-1/2 -translate-y-full rounded bg-primary px-2 py-1 font-ui text-[10px] font-extrabold whitespace-nowrap text-primary-foreground shadow-[0_0_7.5px_0_rgba(83,71,168,0.5)]"
+          className="absolute -top-2 -translate-x-1/2 -translate-y-full rounded bg-primary px-2 py-1 font-sans text-[10px] font-extrabold whitespace-nowrap text-primary-foreground shadow-[0_0_7.5px_0_rgba(83,71,168,0.5)]"
           style={{ left: `${percent}%` }}
         >
           {percent}%
@@ -131,7 +131,7 @@ function InputBackupDemo({ dark }: { dark?: boolean }) {
         value={value[0]}
         onChange={(event) => setValue([Number(event.target.value)])}
         className={cn(
-          "h-8 w-12 shrink-0 rounded-lg border py-1 text-center font-ui text-base outline-none",
+          "h-8 w-12 shrink-0 rounded-lg border py-1 text-center font-sans text-base outline-none",
           dark
             ? "border-white/20 bg-white/5 text-white backdrop-blur-md"
             : "border-primary/20 bg-white text-foreground shadow-e1",
@@ -149,11 +149,11 @@ export default function SliderPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Slider</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Slider</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Slider透過水平拖曳滑鈕來直覺選取特定數值的互動元件，核心任務是將抽象的數值轉化為具體的物理空間感，適合用於用戶不需要精確輸入到個位數、而是追求快速調整與視覺反饋的場景（如：音量、亮度、預算區間篩選）。
           </p>
         </header>
@@ -164,7 +164,7 @@ export default function SliderPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

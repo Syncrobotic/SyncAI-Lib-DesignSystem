@@ -3,30 +3,12 @@ import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-/* --------------------------------- Demo image sources --------------------------------- */
-/* Stylized gradient "portrait" placeholders, inlined as SVG data URIs — no
-   network fetch, so the doc page never depends on an external host. */
-
-const GRADIENTS: [string, string][] = [
-  ["#fda4af", "#f472b6"],
-  ["#7dd3fc", "#38bdf8"],
-  ["#86efac", "#22c55e"],
-  ["#fcd34d", "#f59e0b"],
-  ["#c4b5fd", "#8b5cf6"],
-];
-
-function photoSrc(seed: number) {
-  const [from, to] = GRADIENTS[seed % GRADIENTS.length];
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${from}'/><stop offset='1' stop-color='${to}'/></linearGradient></defs><rect width='128' height='128' fill='url(#g)'/><circle cx='64' cy='50' r='22' fill='rgba(255,255,255,0.55)'/><path d='M20 118c6-28 30-42 44-42s38 14 44 42' fill='rgba(255,255,255,0.55)'/></svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
-
 function Label({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
   return (
     <span
       className={cn(
-        "font-ui text-[9.6px] tracking-[0.96px] uppercase",
-        dark ? "text-(--neutral-400)" : "text-(--fc-body)/80",
+        "font-sans text-[9px] leading-[13.5px] font-normal tracking-[-0.45px] uppercase",
+        dark ? "text-white/45" : "text-[#0b1120]/58",
       )}
     >
       {children}
@@ -34,22 +16,22 @@ function Label({ dark, children }: { dark?: boolean; children: React.ReactNode }
   );
 }
 
-/* --------------------------------------- 01. Sizing --------------------------------------- */
+/* ------------------------------- 01/02. Circle · Rounded Square ------------------------------- */
 
 const sizes = [
-  { size: "xs" as const, label: "XS · 24px" },
-  { size: "sm" as const, label: "SM · 32px" },
-  { size: "md" as const, label: "MD · 40px" },
-  { size: "lg" as const, label: "LG · 56px" },
-  { size: "xl" as const, label: "XL · 80px" },
+  { size: "xs" as const, label: "XS" },
+  { size: "sm" as const, label: "SM" },
+  { size: "md" as const, label: "MD" },
+  { size: "lg" as const, label: "LG" },
+  { size: "xl" as const, label: "XL" },
 ];
 
-function SizingDemo({ dark }: { dark?: boolean }) {
+function ShapeSizesDemo({ shape, dark }: { shape: "circle" | "square"; dark?: boolean }) {
   return (
     <div className="flex items-end gap-6">
       {sizes.map((s) => (
         <div key={s.size} className="flex flex-col items-center gap-3">
-          <Avatar size={s.size} src={photoSrc(1)} alt="示範頭像" />
+          <Avatar size={s.size} shape={shape} initials="JD" />
           <Label dark={dark}>{s.label}</Label>
         </div>
       ))}
@@ -57,65 +39,48 @@ function SizingDemo({ dark }: { dark?: boolean }) {
   );
 }
 
-/* -------------------------------- 02. Image / Initials / Icon -------------------------------- */
+/* ---------------------------------------- 03. Icon ---------------------------------------- */
 
-function FallbackDemo({ dark }: { dark?: boolean }) {
+function IconDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex flex-wrap items-start justify-center gap-8">
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="lg" src={photoSrc(2)} alt="王小明" />
-        <Label dark={dark}>Image</Label>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="lg" initials="王小" />
-        <Label dark={dark}>Initials</Label>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="lg" />
-        <Label dark={dark}>Icon</Label>
-      </div>
+    <div className="flex flex-col gap-8">
+      {(["circle", "square"] as const).map((shape) => (
+        <div key={shape} className="flex flex-col gap-3">
+          <Label dark={dark}>{shape === "circle" ? "Circle" : "Rounded"}</Label>
+          <div className="flex items-end gap-6">
+            {sizes.map((s) => (
+              <div key={s.size} className="flex flex-col items-center gap-3">
+                <Avatar size={s.size} shape={shape} />
+                <Label dark={dark}>{s.label}</Label>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }
 
-/* --------------------------------------- 03. Status --------------------------------------- */
+/* ------------------------------------- 04. Status icon ------------------------------------- */
 
 const statuses = [
   { status: "online" as const, label: "Online" },
-  { status: "away" as const, label: "Away" },
   { status: "busy" as const, label: "Busy" },
+  { status: "away" as const, label: "Away" },
   { status: "offline" as const, label: "Offline" },
 ];
 
-function StatusDemo({ dark }: { dark?: boolean }) {
+function StatusIconDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex flex-wrap items-start justify-center gap-8">
-      {statuses.map((s) => (
-        <div key={s.status} className="flex flex-col items-center gap-3">
-          <Avatar size="lg" src={photoSrc(3)} alt={s.label} status={s.status} />
-          <Label dark={dark}>{s.label}</Label>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* --------------------------------------- 04. Shapes --------------------------------------- */
-
-function ShapesDemo({ dark }: { dark?: boolean }) {
-  return (
-    <div className="flex items-start gap-10">
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="xl" shape="circle" src={photoSrc(4)} alt="Circle" />
-        <Label dark={dark}>Circle</Label>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="xl" shape="square" src={photoSrc(0)} alt="Rounded square" />
-        <Label dark={dark}>Rounded Square</Label>
-      </div>
-      <div className="flex flex-col items-center gap-3">
-        <Avatar size="xl" shape="square" initials="SR" />
-        <Label dark={dark}>Rounded Square</Label>
+    <div className="flex flex-col gap-3">
+      <Label dark={dark}>Status States · MD</Label>
+      <div className="flex flex-wrap items-start gap-8">
+        {statuses.map((s) => (
+          <div key={s.status} className="flex flex-col items-center gap-3">
+            <Avatar initials="SY" status={s.status} />
+            <Label dark={dark}>{s.label}</Label>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -125,25 +90,26 @@ function ShapesDemo({ dark }: { dark?: boolean }) {
 
 function AvatarGroupDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-8">
-      <div className="flex flex-col items-center gap-3">
-        <AvatarGroup max={4}>
-          <Avatar src={photoSrc(0)} alt="成員 1" />
-          <Avatar src={photoSrc(1)} alt="成員 2" />
-          <Avatar src={photoSrc(2)} alt="成員 3" />
-          <Avatar src={photoSrc(3)} alt="成員 4" />
-          <Avatar src={photoSrc(4)} alt="成員 5" />
-          <Avatar initials="WX" alt="成員 6" />
-        </AvatarGroup>
-        <Label dark={dark}>Max 4 + overflow</Label>
-      </div>
-      <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col gap-3">
+      <Label dark={dark}>Count Variants · MD</Label>
+      <div className="flex flex-wrap items-center gap-10">
         <AvatarGroup>
-          <Avatar size="sm" initials="AB" />
-          <Avatar size="sm" initials="CD" />
-          <Avatar size="sm" src={photoSrc(2)} alt="成員" />
+          <Avatar initials="SY" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
         </AvatarGroup>
-        <Label dark={dark}>No overflow</Label>
+        <AvatarGroup>
+          <Avatar initials="SY" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
+          <Avatar initials="KL" className="[--avatar-fallback-bg:#4a3f9a]" />
+        </AvatarGroup>
+        <AvatarGroup max={3}>
+          <Avatar initials="SY" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
+          <Avatar initials="KL" className="[--avatar-fallback-bg:#4a3f9a]" />
+          <Avatar initials="MN" />
+          <Avatar initials="PQ" />
+          <Avatar initials="WX" />
+        </AvatarGroup>
       </div>
     </div>
   );
@@ -157,14 +123,13 @@ export default function AvatarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Avatar</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Avatar</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Avatar
-            用於代表使用者或實體的視覺化肖像，於圖片載入前或載入失敗時，自動退回至姓名縮寫或通用圖示，提供五種尺寸、圓形／圓角方形兩種形狀，並可疊加狀態圓點標示在線狀態。多個
-            Avatar 亦可組成 AvatarGroup 重疊堆疊，超出上限的成員將收合為「+N」提示。
+            用於視覺化呈現使用者或實體個人識別的原子級元件，支援遠端圖片、文字縮寫或預設圖示三種風格，可與狀態徽章靈活組合，旨在不佔用多餘版面的前提下，直覺表達使用者的身份特徵與即時在線狀態。
           </p>
         </header>
       </Reveal>
@@ -172,66 +137,51 @@ export default function AvatarPage() {
       {/* Showcase sections */}
       <div className="flex flex-col gap-32">
         <Reveal>
-          <ShowcaseSection
-            title="01. Sizing"
-            code={`<Avatar size="xs" src="/avatar.jpg" />\n<Avatar size="sm" src="/avatar.jpg" />\n<Avatar size="md" src="/avatar.jpg" />\n<Avatar size="lg" src="/avatar.jpg" />\n<Avatar size="xl" src="/avatar.jpg" />`}
-          >
+          <ShowcaseSection title="01. Circle" code={`<Avatar size="md" shape="circle" initials="JD" />`}>
             <PreviewPanel>
-              <SizingDemo />
+              <ShapeSizesDemo shape="circle" />
             </PreviewPanel>
             <PreviewPanel dark>
-              <SizingDemo dark />
+              <ShapeSizesDemo shape="circle" dark />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
-          <ShowcaseSection
-            title="02. Image / Initials / Icon Fallback"
-            code={`<Avatar src="/avatar.jpg" alt="王小明" />\n<Avatar initials="王小" />\n<Avatar />`}
-          >
+          <ShowcaseSection title="02. Rounded Square" code={`<Avatar size="md" shape="square" initials="JD" />`}>
             <PreviewPanel>
-              <FallbackDemo />
+              <ShapeSizesDemo shape="square" />
             </PreviewPanel>
             <PreviewPanel dark>
-              <FallbackDemo dark />
+              <ShapeSizesDemo shape="square" dark />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
-          <ShowcaseSection
-            title="03. Status"
-            code={`<Avatar src="/avatar.jpg" status="online" />\n<Avatar src="/avatar.jpg" status="away" />\n<Avatar src="/avatar.jpg" status="busy" />\n<Avatar src="/avatar.jpg" status="offline" />`}
-          >
+          <ShowcaseSection title="03. Icon" code={`<Avatar size="md" />\n<Avatar size="md" shape="square" />`}>
             <PreviewPanel>
-              <StatusDemo />
+              <IconDemo />
             </PreviewPanel>
             <PreviewPanel dark>
-              <StatusDemo dark />
+              <IconDemo dark />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
-          <ShowcaseSection
-            title="04. Shapes"
-            code={`<Avatar shape="circle" src="/avatar.jpg" />\n<Avatar shape="square" src="/avatar.jpg" />\n<Avatar shape="square" initials="SR" />`}
-          >
+          <ShowcaseSection title="04. Status icon" code={`<Avatar initials="SY" status="online" />\n<Avatar initials="SY" status="busy" />\n<Avatar initials="SY" status="away" />\n<Avatar initials="SY" status="offline" />`}>
             <PreviewPanel>
-              <ShapesDemo />
+              <StatusIconDemo />
             </PreviewPanel>
             <PreviewPanel dark>
-              <ShapesDemo dark />
+              <StatusIconDemo dark />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
-          <ShowcaseSection
-            title="05. Avatar Group"
-            code={`<AvatarGroup max={4}>\n  <Avatar src="/1.jpg" />\n  <Avatar src="/2.jpg" />\n  <Avatar src="/3.jpg" />\n  <Avatar src="/4.jpg" />\n  <Avatar src="/5.jpg" />\n  <Avatar initials="WX" />\n</AvatarGroup>`}
-          >
+          <ShowcaseSection title="05. Avatar Group" code={`<AvatarGroup max={3}>\n  <Avatar initials="SY" />\n  <Avatar initials="AB" />\n  <Avatar initials="KL" />\n  <Avatar initials="MN" />\n</AvatarGroup>`}>
             <PreviewPanel>
               <AvatarGroupDemo />
             </PreviewPanel>

@@ -27,7 +27,7 @@ function StateRow({
   return (
     <label className={cn("flex w-full items-center gap-4", disabled && "opacity-40")}>
       <RadioGroupItem value={value} disabled={disabled} aria-invalid={invalid || undefined} />
-      <span className={cn("font-ui text-sm", invalid ? "text-destructive" : "text-foreground")}>{label}</span>
+      <span className={cn("font-sans text-sm", invalid ? "text-destructive" : "text-foreground")}>{label}</span>
     </label>
   );
 }
@@ -86,8 +86,8 @@ function DescriptionCard({ value, title, description }: DescriptionItem) {
     >
       <RadioGroupItem value={value} className="mt-0.5" />
       <span className="flex flex-col gap-2">
-        <span className="font-ui text-sm font-bold text-foreground">{title}</span>
-        <span className="font-ui text-xs leading-relaxed text-muted-foreground">{description}</span>
+        <span className="font-sans text-sm font-bold text-foreground">{title}</span>
+        <span className="font-sans text-xs leading-relaxed text-muted-foreground">{description}</span>
       </span>
     </label>
   );
@@ -110,7 +110,7 @@ function LabeledRadio({ value, label }: { value: string; label: string }) {
   return (
     <label className="flex items-center gap-2">
       <RadioGroupItem value={value} />
-      <span className="font-ui text-xs text-muted-foreground peer-data-[state=checked]:font-bold peer-data-[state=checked]:text-foreground">
+      <span className="font-sans text-xs text-muted-foreground peer-data-[state=checked]:font-bold peer-data-[state=checked]:text-foreground">
         {label}
       </span>
     </label>
@@ -121,7 +121,7 @@ function LabeledRadioStack({ value, label }: { value: string; label: string }) {
   return (
     <label className="flex items-center gap-3">
       <RadioGroupItem value={value} />
-      <span className="font-ui text-xs text-muted-foreground peer-data-[state=checked]:font-bold peer-data-[state=checked]:text-foreground">
+      <span className="font-sans text-xs text-muted-foreground peer-data-[state=checked]:font-bold peer-data-[state=checked]:text-foreground">
         {label}
       </span>
     </label>
@@ -132,7 +132,7 @@ function LayoutVariationsDemo() {
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex w-full flex-col gap-3">
-        <p className="font-ui text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">
+        <p className="font-sans text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">
           Horizontal Alignment
         </p>
         <RadioGroup defaultValue="auto" className="flex items-center gap-8 rounded-lg bg-muted/40 p-6">
@@ -142,7 +142,7 @@ function LayoutVariationsDemo() {
         </RadioGroup>
       </div>
       <div className="flex w-full flex-col gap-3">
-        <p className="font-ui text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">
+        <p className="font-sans text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">
           Vertical Stacking
         </p>
         <RadioGroup defaultValue="cloud" className="flex flex-col gap-4 rounded-lg bg-muted/40 p-6">
@@ -233,19 +233,19 @@ function NodeCard({ value, name, location, status, metaLabels, metaValues }: Nod
         <div className="flex items-start gap-4">
           <RadioGroupItem value={value} className="mt-0.5" />
           <div className="flex flex-col gap-0.5">
-            <span className="font-ui text-sm font-bold text-foreground">{name}</span>
-            <span className="font-ui text-[10px] text-muted-foreground">{location}</span>
+            <span className="font-sans text-sm font-bold text-foreground">{name}</span>
+            <span className="font-sans text-[10px] text-muted-foreground">{location}</span>
           </div>
         </div>
-        <span className="hidden shrink-0 rounded px-2 py-1 font-ui text-[9px] font-bold tracking-[0.9px] text-primary uppercase group-has-data-[state=checked]:block">
+        <span className="hidden shrink-0 rounded px-2 py-1 font-sans text-[9px] font-bold tracking-[0.9px] text-primary uppercase group-has-data-[state=checked]:block">
           Selected
         </span>
       </div>
       <div className="flex gap-10 border-t border-border/60 pt-3">
         {metaLabels.map((label, index) => (
           <div key={label} className="flex flex-col gap-1">
-            <span className="font-ui text-[8px] tracking-[0.8px] text-muted-foreground uppercase">{label}</span>
-            <span className="flex items-center gap-1 font-ui text-[10px] text-foreground">
+            <span className="font-sans text-[8px] tracking-[0.8px] text-muted-foreground uppercase">{label}</span>
+            <span className="flex items-center gap-1 font-sans text-[10px] text-foreground">
               {index === 0 ? (
                 <span className="size-1 shrink-0 rounded-full" style={{ backgroundColor: status.dot }} aria-hidden="true" />
               ) : null}
@@ -277,11 +277,11 @@ export default function RadioPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Radio</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radio</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             單選按鈕用於在兩個或多個選項中選取「唯一」的結果，確保用戶在特定的操作路徑上只有一個明確的指向，與複選框（Checkbox）的多選邏輯不同，單選按鈕強調的是選項之間的競爭關係與最終決策的唯一性。
           </p>
         </header>
@@ -292,7 +292,7 @@ export default function RadioPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

@@ -65,15 +65,15 @@ function MockCloseIcon() {
 }
 
 function MockTitle({ children }: { children: React.ReactNode }) {
-  return <p className="font-ui text-base font-normal text-foreground">{children}</p>;
+  return <p className="font-sans text-base font-normal text-foreground">{children}</p>;
 }
 
 function MockDescription({ children }: { children: React.ReactNode }) {
-  return <div className="font-ui text-base leading-relaxed text-muted-foreground">{children}</div>;
+  return <div className="font-sans text-base leading-relaxed text-muted-foreground">{children}</div>;
 }
 
 function MockFieldLabel({ children }: { children: React.ReactNode }) {
-  return <p className="font-ui text-xs font-bold uppercase tracking-[0.4px] text-foreground">{children}</p>;
+  return <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">{children}</p>;
 }
 
 /* --------------------------------- 01. Alert --------------------------------- */
@@ -89,7 +89,7 @@ function DeleteNodeMock() {
         <p>This action is irreversible.</p>
       </MockDescription>
       <div className="flex items-center justify-end gap-4 border-t border-border pt-6">
-        <Button variant="link">Cancel</Button>
+        <Button variant="ghost">Cancel</Button>
         <Button variant="destructive">Delete</Button>
       </div>
     </MockSurface>
@@ -117,7 +117,7 @@ function CreateProjectMock() {
         </div>
       </div>
       <div className="flex items-center justify-end gap-4 border-t border-border pt-6">
-        <Button variant="link">取消</Button>
+        <Button variant="ghost">取消</Button>
         <Button>確認建立</Button>
       </div>
     </MockSurface>
@@ -143,7 +143,7 @@ function LiveDeleteNodeDemo({ dark }: { dark?: boolean }) {
         </DialogDescription>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="link">Cancel</Button>
+            <Button variant="ghost">Cancel</Button>
           </DialogClose>
           <DialogClose asChild>
             <Button variant="destructive">Delete</Button>
@@ -162,11 +162,11 @@ export default function DialogPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Dialog</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Modal / Dialog</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Dialog（亦稱 Modal
             或彈窗）是一種層級位於頁面最上層的容器，透過中斷使用者當前的操作流程，強迫使用者專注於特定的任務、確認關鍵訊息、或輸入必要資料，為了維持頁面操作的流暢度與資訊階層，Dialog
             應僅用於短暫且獨立的互動，使用者在完成或取消該任務後，應立即返回原先的上下文。
@@ -179,7 +179,7 @@ export default function DialogPage() {
         <Reveal>
           <ShowcaseSection
             title="01. Alert"
-            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button variant="destructive">Delete</Button>\n  </DialogTrigger>\n  <DialogContent size="sm" showClose={false}>\n    <DialogHeader>\n      <DialogTitle>Delete Node</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>\n      Confirm deletion of "Primary_Core_v2".\n      This action is irreversible.\n    </DialogDescription>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="link">Cancel</Button>\n      </DialogClose>\n      <Button variant="destructive">Delete</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
+            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button variant="destructive">Delete</Button>\n  </DialogTrigger>\n  <DialogContent size="sm" showClose={false}>\n    <DialogHeader>\n      <DialogTitle>Delete Node</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>\n      Confirm deletion of "Primary_Core_v2".\n      This action is irreversible.\n    </DialogDescription>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="ghost">Cancel</Button>\n      </DialogClose>\n      <Button variant="destructive">Delete</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
           >
             <PreviewPanel className="items-center justify-center">
               <DeleteNodeMock />
@@ -193,7 +193,7 @@ export default function DialogPage() {
         <Reveal>
           <ShowcaseSection
             title="02. Form"
-            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button>建立新專案</Button>\n  </DialogTrigger>\n  <DialogContent size="lg">\n    <DialogHeader>\n      <DialogTitle>建立新專案</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>填寫以下資訊以開始您的新專案。專案建立後，您可以隨時在設定頁面修改這些資訊。</DialogDescription>\n    <Field label="專案名稱">\n      <Input placeholder="請輸入內容..." />\n    </Field>\n    <Field label="專案描述">\n      <Input placeholder="請輸入內容..." />\n    </Field>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="link">取消</Button>\n      </DialogClose>\n      <Button>確認建立</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
+            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button>建立新專案</Button>\n  </DialogTrigger>\n  <DialogContent size="lg">\n    <DialogHeader>\n      <DialogTitle>建立新專案</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>填寫以下資訊以開始您的新專案。專案建立後，您可以隨時在設定頁面修改這些資訊。</DialogDescription>\n    <Field label="專案名稱">\n      <Input placeholder="請輸入內容..." />\n    </Field>\n    <Field label="專案描述">\n      <Input placeholder="請輸入內容..." />\n    </Field>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="ghost">取消</Button>\n      </DialogClose>\n      <Button>確認建立</Button>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
           >
             <PreviewPanel className="min-h-[440px] items-center justify-center">
               <CreateProjectMock />
@@ -207,7 +207,7 @@ export default function DialogPage() {
         <Reveal>
           <ShowcaseSection
             title="03. Live Example"
-            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button variant="destructive">Delete Node</Button>\n  </DialogTrigger>\n  <DialogContent size="sm" showClose={false}>\n    <DialogHeader>\n      <DialogTitle>Delete Node</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>\n      Confirm deletion of "Primary_Core_v2".\n      This action is irreversible.\n    </DialogDescription>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="link">Cancel</Button>\n      </DialogClose>\n      <DialogClose asChild>\n        <Button variant="destructive">Delete</Button>\n      </DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
+            code={`<Dialog>\n  <DialogTrigger asChild>\n    <Button variant="destructive">Delete Node</Button>\n  </DialogTrigger>\n  <DialogContent size="sm" showClose={false}>\n    <DialogHeader>\n      <DialogTitle>Delete Node</DialogTitle>\n    </DialogHeader>\n    <DialogDescription>\n      Confirm deletion of "Primary_Core_v2".\n      This action is irreversible.\n    </DialogDescription>\n    <DialogFooter>\n      <DialogClose asChild>\n        <Button variant="ghost">Cancel</Button>\n      </DialogClose>\n      <DialogClose asChild>\n        <Button variant="destructive">Delete</Button>\n      </DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>`}
           >
             <PreviewPanel className="items-center justify-center">
               <LiveDeleteNodeDemo />

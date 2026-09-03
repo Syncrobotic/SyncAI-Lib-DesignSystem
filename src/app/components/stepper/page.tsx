@@ -50,13 +50,13 @@ function LatencyPanel({ dark }: { dark?: boolean }) {
       <div className="flex items-center justify-between">
         <span
           className={cn(
-            "font-ui text-[8px] font-extrabold tracking-[1.1px] uppercase",
+            "font-sans text-[8px] font-extrabold tracking-[1.1px] uppercase",
             dark ? "text-white/60" : "text-(--fc-anchor-grey)/60",
           )}
         >
           Latency Check
         </span>
-        <span className={cn("font-ui text-[10px] font-bold", dark ? "text-white" : "text-(--fc-heading-strong)")}>65%</span>
+        <span className={cn("font-sans text-[10px] font-bold", dark ? "text-white" : "text-(--fc-heading-strong)")}>65%</span>
       </div>
     </div>
   );
@@ -98,11 +98,11 @@ export default function StepperPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Stepper</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Stepper</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Stepper
             用於引導使用者按照特定的順序完成多步驟任務，將大型表單或繁瑣流程切分為數個步驟階段，並提供清晰的進度反饋，與進度條不同，Stepper
             的重點在於節點與狀態的切換，通常扮演著流程控制與頁面切換的驅動核心。

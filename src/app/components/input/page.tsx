@@ -16,7 +16,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-ui text-xs font-bold tracking-[0.4px] uppercase",
+        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
         tone === "default" && "text-foreground",
         tone === "muted" && "text-muted-foreground",
         tone === "error" && "text-destructive",
@@ -29,7 +29,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
 
 function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
   return (
-    <p className={cn("font-ui text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
       {children}
     </p>
   );
@@ -106,7 +106,7 @@ function TextareaDemo({ dark }: { dark?: boolean }) {
       <Field
         label="錯誤狀態 ERROR"
         tone="error"
-        aside={<span className="font-ui text-[11px] text-muted-foreground">{dark ? "200 / 200 字" : "200/200"}</span>}
+        aside={<span className="font-sans text-[11px] text-muted-foreground">{dark ? "200 / 200 字" : "200/200"}</span>}
         helper={undefined}
       >
         <Textarea aria-invalid defaultValue={dark ? "FATAL_ERROR: 溢位錯誤" : "內容已超過最大字數限制，請刪減部分內容以繼續..."} />
@@ -326,11 +326,11 @@ export default function InputPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Input</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Input</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             輸入組件是系統展現交互精確度的關鍵，我們將其視為一個具備即時感知能力的模塊，透過精細的狀態反饋，確保用戶在輸入複雜指令或數據時，始終維持流暢的認知節奏。
           </p>
         </header>
@@ -341,7 +341,7 @@ export default function InputPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

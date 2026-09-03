@@ -19,7 +19,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-ui text-xs font-bold tracking-[0.4px] uppercase",
+        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
         tone === "default" && "text-foreground",
         tone === "muted" && "text-muted-foreground",
         tone === "error" && "text-destructive",
@@ -32,7 +32,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
 
 function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
   return (
-    <p className={cn("font-ui text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
       {children}
     </p>
   );
@@ -182,13 +182,13 @@ export default function ComboboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Combobox / Autocomplete</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
             Combobox / Autocomplete
           </h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Combobox / Autocomplete
             結合文字輸入框下拉選單，主要用於解決海量數據（如國家、地址、會員資料）在傳統下拉選單中滾動查找不易的痛點，讓使用者能透過打字，即時進行模糊搜尋、聯想推薦，甚至是自由建立新標籤。
           </p>
@@ -200,7 +200,7 @@ export default function ComboboxPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

@@ -60,11 +60,11 @@ function SizingDemo({ statusVariant }: { statusVariant?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <p className="font-ui text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Standard</p>
+        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Standard</p>
         <SizingTable />
       </div>
       <div className="flex flex-col gap-3">
-        <p className="font-ui text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Compact</p>
+        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Compact</p>
         <SizingTable compact statusVariant={statusVariant} />
       </div>
     </div>
@@ -217,11 +217,11 @@ export default function TablePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Table</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Table</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Table的任務是在極有限的螢幕空間內，結構化地呈現大量同質性的多維度數據，並為用戶提供絕對精準的橫向閱讀動線與高效的資料穿透力，遵循數據為本、線條克制、對齊嚴謹的原則，透過極其低調的物理外殼，將介面噪音降至最低，幫助需要長時間凝視螢幕的用戶快速識別數據異常、降低眼部視覺疲勞。
           </p>
         </header>
@@ -232,7 +232,7 @@ export default function TablePage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

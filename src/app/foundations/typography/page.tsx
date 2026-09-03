@@ -177,7 +177,7 @@ function FontCard({ item }: { item: FontShowcase }) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <p className={`${item.familyClass} ${item.weightClass} text-3xl text-[#1a1c1c]`}>{item.name}</p>
-          <p className="font-ui text-xs font-bold uppercase tracking-[1.2px]" style={{ color: item.badgeColor }}>
+          <p className="font-sans text-xs font-bold uppercase tracking-[1.2px]" style={{ color: item.badgeColor }}>
             {item.badge}
           </p>
         </div>
@@ -201,7 +201,7 @@ function FontCard({ item }: { item: FontShowcase }) {
       </div>
 
       <div className="flex flex-col gap-3 border-t border-[rgba(201,196,212,0.2)] pt-8">
-        <p className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+        <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
           CORE PURPOSE
         </p>
         <p className="text-sm leading-[1.6]" style={{ color: "#474552" }}>
@@ -233,19 +233,19 @@ function ScaleRowView({ row }: { row: ScaleRow }) {
       >
         {row.name}
       </span>
-      <span className="font-ui text-sm" style={{ color: "#474552" }}>
+      <span className="font-sans text-sm" style={{ color: "#474552" }}>
         {row.family}
       </span>
       <span className="font-mono text-sm font-bold" style={{ color: "var(--fc-eyebrow)" }}>
         {row.size}px
       </span>
-      <span className="font-ui text-sm" style={{ color: "#474552" }}>
+      <span className="font-sans text-sm" style={{ color: "#474552" }}>
         {row.weight}
       </span>
-      <span className="font-ui text-sm" style={{ color: "#474552" }}>
+      <span className="font-sans text-sm" style={{ color: "#474552" }}>
         {row.lineHeight}
       </span>
-      <span className="font-ui text-sm" style={{ color: "#474552" }}>
+      <span className="font-sans text-sm" style={{ color: "#474552" }}>
         {row.letterSpacingLabel}
       </span>
     </div>
@@ -258,7 +258,7 @@ export default function FoundationsTypographyPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Typography</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
@@ -292,12 +292,12 @@ export default function FoundationsTypographyPage() {
             style={{ background: "rgba(83,71,168,0.06)", borderColor: "rgba(255,255,255,0.6)" }}
           >
             <span
-              className="rounded-md px-4 py-1.5 font-ui text-xs font-bold text-white shadow-[0px_10px_15px_-3px_rgba(59,46,143,0.2)]"
+              className="rounded-md px-4 py-1.5 font-sans text-xs font-bold text-white shadow-[0px_10px_15px_-3px_rgba(59,46,143,0.2)]"
               style={{ background: "linear-gradient(164.189deg, rgb(59, 46, 143) 0%, rgb(83, 71, 168) 100%)" }}
             >
               Desktop
             </span>
-            <span className="rounded-md px-4 py-1.5 font-ui text-xs font-bold" style={{ color: "#605d7a" }}>
+            <span className="rounded-md px-4 py-1.5 font-sans text-xs font-bold" style={{ color: "#605d7a" }}>
               Mobile
             </span>
           </div>
@@ -309,25 +309,25 @@ export default function FoundationsTypographyPage() {
         >
           <div className="min-w-180">
             <div className={`grid ${tableGridCols} gap-x-2 px-6 py-4`} style={{ background: "#f3f4f3" }}>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Tag
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Style Name
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Family
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Size
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Weight
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Line Height
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
                 Letter Spacing
               </span>
             </div>
@@ -371,7 +371,7 @@ export default function FoundationsTypographyPage() {
                 <div className="h-2 w-24 rounded-sm" style={{ background: "rgba(71,69,82,0.1)" }} />
               </div>
             </div>
-            <p className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "var(--fc-eyebrow)" }}>
+            <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "var(--fc-eyebrow)" }}>
               Desktop View
             </p>
           </div>
@@ -390,7 +390,7 @@ export default function FoundationsTypographyPage() {
                 <div className="h-1.5 w-full rounded-sm" style={{ background: "rgba(71,69,82,0.1)" }} />
               </div>
             </div>
-            <p className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+            <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
               Mobile View
             </p>
           </div>

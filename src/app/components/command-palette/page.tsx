@@ -60,7 +60,7 @@ function MockKbd({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded border border-black/5 bg-muted px-1.5 py-0.5 font-ui text-[11px] font-medium text-muted-foreground",
+        "inline-flex shrink-0 items-center justify-center rounded border border-black/5 bg-muted px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground",
         className,
       )}
       {...props}
@@ -70,7 +70,7 @@ function MockKbd({ className, ...props }: React.ComponentProps<"span">) {
 
 function MockKeyBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="flex size-6 shrink-0 items-center justify-center rounded border border-input bg-background font-ui text-[11px] font-semibold text-muted-foreground shadow-[0_1px_1px_0_rgba(0,0,0,0.1)]">
+    <span className="flex size-6 shrink-0 items-center justify-center rounded border border-input bg-background font-sans text-[11px] font-semibold text-muted-foreground shadow-[0_1px_1px_0_rgba(0,0,0,0.1)]">
       {children}
     </span>
   );
@@ -78,7 +78,7 @@ function MockKeyBadge({ children }: { children: React.ReactNode }) {
 
 function MockFooter() {
   return (
-    <div className="flex h-10 shrink-0 items-center justify-center gap-4 border-t border-border bg-muted/40 font-ui text-[11px] text-muted-foreground">
+    <div className="flex h-10 shrink-0 items-center justify-center gap-4 border-t border-border bg-muted/40 font-sans text-[11px] text-muted-foreground">
       <span className="flex items-center gap-1.5">
         <MockKeyBadge>↑</MockKeyBadge>
         <MockKeyBadge>↓</MockKeyBadge>
@@ -108,7 +108,7 @@ function PaletteMock({ activeValue = "ai-chat" }: { activeValue?: string }) {
       <div className="py-1">
         {commandGroups.map((group) => (
           <div key={group.heading}>
-            <p className="px-4 pt-3 pb-1 text-left font-ui text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
+            <p className="px-4 pt-3 pb-1 text-left font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
               {group.heading}
             </p>
             {group.items.map((item) => {
@@ -208,7 +208,7 @@ function LiveCommandPaletteDemo({ dark, enableHotkey = false }: { dark?: boolean
         </CommandPaletteTrigger>
         <CommandPaletteContent groups={liveGroups} className={cn(dark && "dark")} />
       </CommandPalette>
-      <p className="font-ui text-xs text-muted-foreground">
+      <p className="font-sans text-xs text-muted-foreground">
         {enableHotkey ? (
           <>
             點擊按鈕，或按下 <span className="font-bold">⌘K</span> / <span className="font-bold">Ctrl K</span> 開啟
@@ -235,11 +235,11 @@ export default function CommandPalettePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Command Palette</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Command Palette</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Command Palette
             是一個全域的彈窗介面，提供模糊搜尋功能，讓使用者能快速在頁面跳轉、執行動作、查詢資料或變更設定，大幅減少滑鼠移動與層級點擊的時間。
           </p>

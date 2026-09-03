@@ -125,7 +125,7 @@ const neutrals = [
 function SectionRule({ title, color }: { title: string; color: string }) {
   return (
     <div className="flex w-full items-center border-b pb-[9px]" style={{ borderColor: "var(--fc-section-rule)" }}>
-      <h3 className="font-ui text-2xl font-bold tracking-[-0.02px]" style={{ color }}>
+      <h3 className="font-sans text-2xl font-bold tracking-[-0.02px]" style={{ color }}>
         {title}
       </h3>
     </div>
@@ -139,10 +139,10 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
         className="flex h-48 flex-col justify-between rounded-md p-4"
         style={{ background: item.bg }}
       >
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
           {item.badge}
         </span>
-        <span className="font-ui text-[10px] tracking-[-0.5px] text-white/80">{item.subtitle}</span>
+        <span className="font-sans text-[10px] tracking-[-0.5px] text-white/80">{item.subtitle}</span>
       </div>
       <div className="flex items-end justify-between pt-6">
         <div className="flex flex-col gap-1">
@@ -164,12 +164,12 @@ function GradientCard({ item }: { item: (typeof gradients)[number] }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div className="flex h-48 flex-col justify-between rounded-md p-4" style={{ background: item.bg }}>
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-ui text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
           Linear 135°
         </span>
         <div className="flex items-end justify-between">
-          <span className="font-ui text-[10px] uppercase tracking-[0.5px] text-white/90">Start: {item.start}</span>
-          <span className="font-ui text-[10px] uppercase tracking-[0.5px] text-white/90">End: {item.end}</span>
+          <span className="font-sans text-[10px] uppercase tracking-[0.5px] text-white/90">Start: {item.start}</span>
+          <span className="font-sans text-[10px] uppercase tracking-[0.5px] text-white/90">End: {item.end}</span>
         </div>
       </div>
       <div className="flex items-end justify-between pt-6">
@@ -244,7 +244,7 @@ export default function FoundationsColorPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Color</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
@@ -269,21 +269,21 @@ export default function FoundationsColorPage() {
               style={{ background: "radial-gradient(circle, white 0%, transparent 70%)" }}
             />
             <div className="flex items-start justify-between">
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-ui text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
                 System Anchor
               </span>
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-ui text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
                 Core
               </span>
             </div>
             <div className="flex items-end justify-between">
               <div className="flex flex-col gap-1">
-                <p className="font-ui text-3xl leading-tight text-white">
+                <p className="font-sans text-3xl leading-tight text-white">
                   Anchor
                   <br />
                   Grey
                 </p>
-                <p className="font-ui text-[10px] uppercase tracking-[1px] text-white/60">
+                <p className="font-sans text-[10px] uppercase tracking-[1px] text-white/60">
                   --SYSTEM-
                   <br />
                   ANCHOR

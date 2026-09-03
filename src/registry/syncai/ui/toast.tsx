@@ -72,7 +72,7 @@ function ToastViewport({ className, position = "bottom-right", ...props }: Toast
 }
 
 const toastVariants = cva(
-  "pointer-events-auto relative flex w-full items-start gap-2 rounded-lg border border-(--toast-border) p-[17px] font-ui shadow-e2 backdrop-blur-md data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[transform_200ms_ease-out] data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-80 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full sm:data-[state=open]:slide-in-from-bottom-full",
+  "pointer-events-auto relative flex w-full items-start gap-2 rounded-lg border border-(--toast-border) p-[17px] font-sans shadow-e2 backdrop-blur-md data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[transform_200ms_ease-out] data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-80 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full sm:data-[state=open]:slide-in-from-bottom-full",
   {
     variants: {
       variant: {
@@ -138,7 +138,7 @@ function ToastIcon({ variant, className, ...props }: ToastIconProps) {
   );
 }
 
-const toastTitleVariants = cva("font-ui text-base leading-6 font-normal", {
+const toastTitleVariants = cva("font-sans text-base leading-6 font-normal", {
   variants: {
     variant: {
       success: "text-(--toast-success-fg)",
@@ -166,7 +166,7 @@ function ToastTitle({
   );
 }
 
-const toastDescriptionVariants = cva("font-ui text-base leading-6 font-normal", {
+const toastDescriptionVariants = cva("font-sans text-base leading-6 font-normal", {
   variants: {
     variant: {
       success: "text-(--toast-description-fg)",
@@ -203,7 +203,7 @@ function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastP
     <ToastPrimitive.Action
       data-slot="toast-action"
       className={cn(
-        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-(--toast-border) bg-transparent px-3 font-ui text-xs font-bold tracking-[1.1px] uppercase outline-none transition-colors hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-(--toast-border) bg-transparent px-3 font-sans text-xs font-bold tracking-[1.1px] uppercase outline-none transition-colors hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className,
       )}
       {...props}

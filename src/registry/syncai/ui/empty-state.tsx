@@ -136,7 +136,7 @@ function EmptyState({
         <div className="flex flex-col gap-2">
           <p
             data-slot="empty-state-title"
-            className={cn("font-ui font-bold text-foreground", resolvedSize === "sm" ? "text-base" : "text-xl")}
+            className={cn("font-sans font-bold text-foreground", resolvedSize === "sm" ? "text-base" : "text-xl")}
           >
             {title}
           </p>

@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
-import { User } from "lucide-react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -19,20 +18,30 @@ import { cn } from "@/lib/utils";
  * (including a globally dark <html>), which would leak dark colors into a
  * docs page's forced-light preview panel.
  */
+/** Figma's icon fallback (1136:2073): a filled person on the avatar's own box. */
+function UserSilhouette() {
+  return (
+    <svg viewBox="0 0 40 40" className="size-full" fill="currentColor" aria-hidden="true">
+      <circle cx="20" cy="13.6" r="6.8" />
+      <ellipse cx="20" cy="33.2" rx="13.6" ry="10.4" />
+    </svg>
+  );
+}
+
 const avatarVariants = cva(
-  "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-(--avatar-fallback-bg) font-ui font-bold text-(--avatar-fallback-fg) select-none",
+  "relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-(--avatar-fallback-bg) font-sans font-bold text-(--avatar-fallback-fg) select-none",
   {
     variants: {
       size: {
         xs: "size-6 text-[9px]",
-        sm: "size-8 text-[10.5px]",
-        md: "size-10 text-xs",
-        lg: "size-14 text-base",
-        xl: "size-20 text-2xl",
+        sm: "size-8 text-[12px]",
+        md: "size-10 text-[14px]",
+        lg: "size-12 text-base",
+        xl: "size-16 text-[22px]",
       },
       shape: {
         circle: "rounded-full",
-        square: "rounded-xl",
+        square: "rounded-sm",
       },
     },
     defaultVariants: { size: "md", shape: "circle" },
@@ -42,17 +51,17 @@ const avatarVariants = cva(
 const statusDotVariants = cva("absolute right-0 bottom-0 rounded-full border-2 border-(--avatar-ring-color)", {
   variants: {
     status: {
-      online: "bg-(--color-success)",
-      away: "bg-(--color-warning)",
-      busy: "bg-(--semantic-error)",
-      offline: "bg-(--neutral-400)",
+      online: "bg-(--avatar-status-online)",
+      away: "bg-(--avatar-status-away)",
+      busy: "bg-(--avatar-status-busy)",
+      offline: "bg-(--avatar-status-offline)",
     },
     size: {
-      xs: "size-1.5",
-      sm: "size-2",
-      md: "size-2.5",
-      lg: "size-3",
-      xl: "size-4",
+      xs: "size-2.5",
+      sm: "size-3",
+      md: "size-3.5",
+      lg: "size-4",
+      xl: "size-5",
     },
   },
   defaultVariants: { size: "md" },
@@ -95,7 +104,7 @@ function Avatar({
       data-slot="avatar"
       className={cn(
         "relative inline-flex shrink-0 align-middle",
-        shape === "square" ? "rounded-xl" : "rounded-full",
+        shape === "square" ? "rounded-sm" : "rounded-full",
         className,
       )}
       style={style}
@@ -108,7 +117,7 @@ function Avatar({
       >
         {src ? <AvatarPrimitive.Image src={src} alt={alt} className="size-full object-cover" /> : null}
         <AvatarPrimitive.Fallback delayMs={delayMs} className="flex size-full items-center justify-center uppercase">
-          {initials ? initials : (icon ?? <User className="size-[52%]" aria-hidden="true" />)}
+          {initials ? initials : (icon ?? <UserSilhouette />)}
         </AvatarPrimitive.Fallback>
       </AvatarPrimitive.Root>
       {status ? (
@@ -149,7 +158,7 @@ function AvatarGroup({ children, max, size = "md", className, ...props }: Avatar
         <Avatar
           size={size}
           initials={`+${overflow}`}
-          className="-ml-3 ring-2 ring-(--avatar-ring-color)"
+          className="-ml-3 ring-2 ring-(--avatar-ring-color) [--avatar-fallback-bg:var(--avatar-overflow-bg)] [--avatar-fallback-fg:var(--avatar-overflow-fg)] [&>span]:text-[12px]"
           style={{ zIndex: 0 }}
         />
       ) : null}

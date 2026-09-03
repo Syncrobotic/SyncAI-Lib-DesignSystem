@@ -53,11 +53,11 @@ export default function EmptyStatePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Empty State</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Empty State</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Empty State
             是一種為無資料情境設計的結構化引導元件，當系統處於初始開通、無歷史紀錄、查無搜尋結果、或資料被清空時，用以取代空畫面，任務在於安撫焦慮與行動指引，配合明確的描述，向使用者解釋現況，引導用戶跨出下一步，是建構產品情感體驗與維持工作流暢度的組件。
           </p>

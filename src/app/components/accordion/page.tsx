@@ -124,13 +124,13 @@ export default function AccordionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Collapse / Accordion</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
             Collapse / Accordion
           </h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Collapse與 Accordion皆用於在有限空間內收納大塊資訊以降低使用者的認知負載，兩者的核心差異在於：Collapse
             的各面板相互獨立，允許使用者同時展開多個區塊；而 Accordion
             的面板則具備互斥性，在同一群組內開啟新面板時，原先展開的區塊會自動收合，確保畫面上永遠只維持一個面板處於展開狀態。
@@ -143,7 +143,7 @@ export default function AccordionPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

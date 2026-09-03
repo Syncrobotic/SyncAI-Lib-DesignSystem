@@ -46,7 +46,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<"ol">) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        "flex flex-wrap items-center gap-x-3 gap-y-1.5 font-ui text-sm wrap-break-word text-(--breadcrumb-link-fg)",
+        "flex flex-wrap items-center gap-x-3 gap-y-1.5 font-sans text-sm wrap-break-word text-(--breadcrumb-link-fg)",
         className,
       )}
       {...props}
@@ -142,7 +142,7 @@ function BreadcrumbEllipsis({ items, className, ...props }: BreadcrumbEllipsisPr
           {items.map((it) => (
             <DropdownMenuPrimitive.Item
               key={it.label}
-              className="flex cursor-pointer items-center rounded-sm px-2 py-1.5 font-ui text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
+              className="flex cursor-pointer items-center rounded-sm px-2 py-1.5 font-sans text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
               onSelect={() => {
                 if (it.href) window.location.assign(it.href);
               }}

@@ -48,7 +48,7 @@ function MockMenuItem({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-md px-3 py-2 font-ui text-sm",
+        "flex items-center gap-3 rounded-md px-3 py-2 font-sans text-sm",
         destructive ? "text-destructive" : "text-foreground",
       )}
     >
@@ -81,7 +81,7 @@ function MicroFormMock() {
       <Button size="lg">Label</Button>
       <MockSurface className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
-          <p className="font-ui text-xs font-bold uppercase tracking-[0.4px] text-foreground">重新命名</p>
+          <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">重新命名</p>
           <Input placeholder="請輸入名稱..." />
         </div>
         <Button size="sm" className="w-full">
@@ -101,7 +101,7 @@ function GuidanceHintMock() {
       <MockSurface className="flex flex-col gap-4 p-5">
         <div className="flex items-start gap-3">
           <Lightbulb className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <p className="font-ui text-xs leading-[1.625] text-foreground">這是一個新功能的提示說明。</p>
+          <p className="font-sans text-xs leading-[1.625] text-foreground">這是一個新功能的提示說明。</p>
         </div>
         <Button variant="secondary" size="sm" className="w-full">
           知道了
@@ -127,7 +127,7 @@ function LiveMenuItem({
       <button
         type="button"
         className={cn(
-          "flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-ui text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground",
+          "flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-sans text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground",
           destructive ? "text-destructive hover:bg-destructive/10 hover:text-destructive" : "text-foreground",
         )}
       >
@@ -163,11 +163,11 @@ export default function PopoverPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Popover</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Popover</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Popover是當用戶點擊特定元素時，在該元素周圍原地浮起一個微型面板，以提供延伸資訊或專屬的操作組合，且不中斷用戶當前的主要工作流，作為一個上下文相關的容器，Popover
             遵循原地觸發、聚焦操作、隨點隨關的原則，能有效收納次要的複雜表單或設定項目。
           </p>

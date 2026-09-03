@@ -110,7 +110,7 @@ function Spinner({ className, size = "md", tone = "primary", label, "aria-label"
           />
         </svg>
       </span>
-      {label ? <span className="font-ui text-sm text-current">{label}</span> : null}
+      {label ? <span className="font-sans text-sm text-current">{label}</span> : null}
     </span>
   );
 }

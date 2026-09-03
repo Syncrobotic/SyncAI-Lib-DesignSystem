@@ -147,7 +147,7 @@ function DrawerTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="drawer-title"
-      className={cn("font-ui text-base font-normal text-foreground", className)}
+      className={cn("font-sans text-base font-normal text-foreground", className)}
       {...props}
     />
   );
@@ -157,7 +157,7 @@ function DrawerDescription({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DialogPrimitive.Description
       data-slot="drawer-description"
-      className={cn("font-ui text-base leading-relaxed text-muted-foreground", className)}
+      className={cn("font-sans text-base leading-relaxed text-muted-foreground", className)}
       {...props}
     />
   );

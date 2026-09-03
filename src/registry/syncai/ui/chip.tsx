@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const chipVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full font-ui text-sm leading-5 font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
+  "inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full font-sans text-sm leading-5 font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {
@@ -29,11 +29,43 @@ const chipVariants = cva(
         true: "",
         false: "",
       },
+      interactive: {
+        true: "cursor-pointer",
+        false: "",
+      },
     },
     compoundVariants: [
+      // Figma — Primary 235:1599/243:372/243:448, Secondary 235:1602/243:375/243:451
+      // (light) and 235:1534/243:366, 235:1537/243:369/243:445 (dark). Both modes
+      // carry the same treatment, so no `dark:` split is needed.
+      //
+      // Filled chips lighten under the cursor with a 20% white wash and dim their
+      // label on press; the tinted Secondary instead ramps its own alpha .1 -> .2 ->
+      // .3. `not-active` keeps hover from tying with active on the same property.
+      {
+        variant: ["primary", "success", "error", "info"],
+        interactive: true,
+        className:
+          "hover:not-active:bg-[image:linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2))] active:text-white/70",
+      },
+      {
+        variant: "secondary",
+        selected: false,
+        interactive: true,
+        className:
+          "hover:not-active:bg-(--chip-secondary-bg-hover) active:bg-(--chip-secondary-bg-active) active:text-(--chip-secondary-fg-active)",
+      },
       // A selected/toggled secondary chip flips to a filled look so the
       // active state reads clearly against the neutral, unselected chips.
       { variant: "secondary", selected: true, className: "bg-(--brand-syncrobotic) text-white" },
+      // ...and once filled, it takes the filled interaction treatment.
+      {
+        variant: "secondary",
+        selected: true,
+        interactive: true,
+        className:
+          "hover:not-active:bg-[image:linear-gradient(rgba(255,255,255,0.2),rgba(255,255,255,0.2))] active:text-white/70",
+      },
     ],
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -92,8 +124,7 @@ function Chip({
       onClick={interactive && !disabled ? onClick : undefined}
       onKeyDown={interactive ? handleKeyDown : onKeyDown}
       className={cn(
-        chipVariants({ variant, size, selected: Boolean(selected) }),
-        interactive && "cursor-pointer",
+        chipVariants({ variant, size, selected: Boolean(selected), interactive }),
         disabled && "pointer-events-none opacity-50",
         className,
       )}
@@ -112,7 +143,7 @@ function Chip({
           }}
           className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-current/0 transition-colors hover:bg-current/15 focus-visible:bg-current/15 disabled:pointer-events-none"
         >
-          <X aria-hidden="true" />
+          <X aria-hidden="true" className="size-3.5" />
         </button>
       ) : null}
     </span>

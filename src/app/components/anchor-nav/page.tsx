@@ -77,11 +77,11 @@ export default function AnchorNavPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Anchor Nav</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Anchor Nav</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Anchor
             Nav是專為長網頁設計的頁面內導航元件，具備雙向聯動機制，點擊導覽項目時網頁會平滑滾動至對應章節，而使用者自行滾動網頁時，導覽列也會實時偵測當前視窗內的章節標題並自動高亮對應標籤，藉此達到結構化內容與高效跨章節跳轉的流暢體驗。
           </p>

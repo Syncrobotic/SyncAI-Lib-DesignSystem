@@ -69,7 +69,7 @@ function Divider({
             className={cn(dividerVariants({ orientation: "horizontal", weight }), "flex-1")}
           />
         )}
-        <span className="shrink-0 font-ui text-xs font-medium whitespace-nowrap text-muted-foreground">
+        <span className="shrink-0 font-sans text-xs font-medium whitespace-nowrap text-muted-foreground">
           {children}
         </span>
         {align !== "end" && (

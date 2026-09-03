@@ -1,6 +1,5 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -33,7 +32,7 @@ function item(label: string, ready = false): ComponentItem {
   return { label, slug: slugify(label), ready };
 }
 
-const groups: ComponentGroup[] = [
+const groupsInSourceOrder: ComponentGroup[] = [
   {
     key: "basic",
     label: "基礎元素",
@@ -114,28 +113,34 @@ const groups: ComponentGroup[] = [
   },
 ];
 
+/** Alphabetical within each group; the group order itself is deliberate. */
+const groups: ComponentGroup[] = groupsInSourceOrder.map((group) => ({
+  ...group,
+  items: [...group.items].sort((a, b) => a.label.localeCompare(b.label, "en")),
+}));
+
 export function ComponentsSidebar() {
   const pathname = usePathname();
-  const asideRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    // keep legacy behaviour for dynamic pages, but Foundations-style uses CSS sticky
-    const aside = asideRef.current;
-    if (!aside) return;
-    // Nothing else required; CSS handles sticky behaviour similar to FoundationsSidebar
-  }, []);
-
   const anyActive = groups.some((g) => g.items.some((it) => pathname === `/components/${it.slug}`));
 
+  // Two nested boxes on purpose. The <aside> is `self-stretch`, so its white fill
+  // and right hairline run the whole height of the row and the page's purple never
+  // shows beneath the nav. The inner rail is what actually sticks — and because its
+  // containing block is the (full-height) aside, sticky clamps it to the bottom of
+  // the row, which is exactly where the footer starts.
+  //
+  // sticky, not fixed: an ancestor transform gives a fixed child a containing block,
+  // so a fixed aside scrolled away with the content instead of floating, and since
+  // fixed takes no layout space main started at x=0 underneath it.
   return (
-    <aside ref={asideRef} className="hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:fixed lg:top-16 lg:left-0 lg:block lg:z-20">
-      <div className="flex min-h-full flex-col">
-        <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
-          <h2 className="font-ui text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
-          <p className="font-ui text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
+    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-white lg:block lg:z-20">
+      <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col">
+        <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-4">
+          <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
+          <p className="font-sans text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
         </div>
 
-        <nav className="flex flex-col gap-1 px-4">
+        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4">
           {groups.map((group) => {
             const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
             const isOpen = groupActive || (!anyActive && group.key === "basic");
@@ -143,7 +148,7 @@ export function ComponentsSidebar() {
             return (
               <details key={group.key} className="group mb-2" open={isOpen}>
                 <summary
-                  className={`flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-ui text-sm transition-colors [&::-webkit-details-marker]:hidden ${summaryColorClass}`}
+                  className={`flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-sans text-sm transition-colors [&::-webkit-details-marker]:hidden ${summaryColorClass}`}
                 >
                   <span className="flex items-center gap-4">
                     <group.icon className="size-5 text-current" aria-hidden="true" />
@@ -154,7 +159,7 @@ export function ComponentsSidebar() {
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-[17px]">
+                <div className="ml-[10px] flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-[17px]">
                   {group.items.map((it) => {
                     const href = `/components/${it.slug}`;
                     const active = pathname === href;
@@ -164,7 +169,7 @@ export function ComponentsSidebar() {
                         href={href}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex h-[30px] items-center rounded-r border-l-4 px-3 font-ui text-xs transition-colors",
+                          "flex h-[30px] items-center rounded-r border-l-4 px-3 font-sans text-xs transition-colors",
                           active
                             ? "border-primary bg-primary/5 font-bold text-primary"
                             : "border-transparent text-(--neutral-400) hover:bg-muted/40 hover:text-foreground",
@@ -181,12 +186,12 @@ export function ComponentsSidebar() {
           })}
         </nav>
 
-        <div className="mt-auto p-6">
+        <div className="shrink-0 p-6">
           <a
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-ui text-xs font-bold uppercase tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-sans text-xs font-bold uppercase tracking-[1.2px] text-primary transition-colors hover:bg-white"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

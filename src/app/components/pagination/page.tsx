@@ -56,8 +56,8 @@ function StandardNumbersDemo() {
    shows them enabled, so both states are visible across the pair. */
 
 function DataIntensiveDemo({ dark }: { dark?: boolean }) {
-  const labelClass = cn("font-ui text-xs capitalize", dark ? "text-white/40" : "text-(--fc-anchor-grey)");
-  const pageLabelClass = cn("font-ui text-xs", dark ? "text-white/60" : "text-(--fc-anchor-grey)");
+  const labelClass = cn("font-sans text-xs capitalize", dark ? "text-white/40" : "text-(--fc-anchor-grey)");
+  const pageLabelClass = cn("font-sans text-xs", dark ? "text-white/60" : "text-(--fc-anchor-grey)");
 
   return (
     <div className="flex w-full flex-wrap items-center justify-between gap-6">
@@ -93,7 +93,7 @@ function DataIntensiveDemo({ dark }: { dark?: boolean }) {
                 readOnly
                 value={3}
                 aria-label="目前頁碼"
-                className="h-9 w-11 rounded-lg border border-primary/20 bg-background text-center font-ui text-sm text-foreground shadow-e1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="h-9 w-11 rounded-lg border border-primary/20 bg-background text-center font-sans text-sm text-foreground shadow-e1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
               <span className={pageLabelClass}>of 12</span>
             </div>
@@ -118,11 +118,11 @@ export default function PaginationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Pagination</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Pagination</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Pagination
             允許使用者在一組相關的分割頁面之間進行前後切換、精準跳轉或檢視當前進度，通常固定配置於資料列表的正下方，具備明確的橫向佈局與點擊熱區，可以是純粹的數字頁碼切換，也可以結合每頁筆數調整提供高效率的資料瀏覽體驗。
           </p>
@@ -134,7 +134,7 @@ export default function PaginationPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

@@ -100,7 +100,7 @@ function StepperIndicator({ className, status, onClick, disabled, children, ...p
       children
     );
   const indicatorClassName = cn(
-    "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-xl font-ui font-bold transition-[filter,box-shadow] duration-200",
+    "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-xl font-sans font-bold transition-[filter,box-shadow] duration-200",
     indicatorStatusClass[status],
     clickable && "cursor-pointer hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
     onClick && disabled && "cursor-not-allowed opacity-50",
@@ -223,7 +223,7 @@ function StepperTitle({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="stepper-title"
       className={cn(
-        "font-ui text-sm font-bold text-(--stepper-title-upcoming-fg)",
+        "font-sans text-sm font-bold text-(--stepper-title-upcoming-fg)",
         "group-data-[status=completed]:text-(--stepper-title-completed-fg)",
         "group-data-[status=current]:text-(--stepper-title-current-fg)",
         "group-data-[status=error]:text-destructive",

@@ -14,7 +14,7 @@ const brandTabs = [
 
 function FieldLabel({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
   return (
-    <p className={`font-ui text-xs font-bold tracking-[0.4px] uppercase ${dark ? "text-white/90" : "text-foreground"}`}>
+    <p className={`font-sans text-xs font-bold tracking-[0.4px] uppercase ${dark ? "text-white/90" : "text-foreground"}`}>
       {children}
     </p>
   );
@@ -83,11 +83,11 @@ export default function DatePickerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>DateTime Pickers</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">DateTime Pickers</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             DateTime
             Pickers用於輸入、選取或篩選特定時間維度數據的複合型高階元件家族，建立完全共享的幾何骨架、狀態矩陣與輸入防呆邏輯，確保用戶在面對微觀時間（分/秒）或巨觀時間（年/月）時，皆能獲得高透亮、極致精準的交互體驗。
           </p>
@@ -99,7 +99,7 @@ export default function DatePickerPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

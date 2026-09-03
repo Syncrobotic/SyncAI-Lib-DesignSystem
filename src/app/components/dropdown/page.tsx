@@ -206,11 +206,11 @@ export default function DropdownPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Dropdown</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Dropdown</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Dropdown
             用於在有限的空間內收納一組操作命令或多個目標跳轉連結，屬於非恆常浮動實體，它不佔用常態畫布空間，擁有極高的空間利用率，通常在完成操作或點擊空白處時自動關閉。
           </p>

@@ -80,7 +80,7 @@ function ChartContainer({ id, className, children, config, ...props }: ChartCont
         data-chart={chartId}
         style={style}
         className={cn(
-          "flex w-full justify-center font-ui text-xs outline-none",
+          "flex w-full justify-center font-sans text-xs outline-none",
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
           "[&_.recharts-cartesian-grid_line]:stroke-(--chart-grid)",
           "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-(--chart-grid)",
@@ -243,7 +243,7 @@ function ChartLegendContent({ className, hideIcon = false, payload, nameKey, lay
             {!hideIcon ? (
               <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
             ) : null}
-            <span className="font-ui text-xs text-muted-foreground">{itemConfig?.label ?? item.value}</span>
+            <span className="font-sans text-xs text-muted-foreground">{itemConfig?.label ?? item.value}</span>
           </div>
         );
       })}

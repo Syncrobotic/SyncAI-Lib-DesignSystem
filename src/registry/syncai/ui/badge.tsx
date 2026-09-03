@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-lg font-ui font-bold transition-colors [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap font-sans font-bold transition-colors [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-3.5",
   {
     variants: {
       variant: {
@@ -19,12 +19,13 @@ const badgeVariants = cva(
         soft: "",
       },
       size: {
-        lg: "h-8 px-6 text-sm",
+        lg: "h-8 px-4 text-sm",
         md: "h-6 px-4 text-xs",
-        sm: "h-5 px-3 text-[10px] tracking-[0.5px] uppercase",
+        sm: "h-5 px-2 text-[10px] tracking-[0.5px] capitalize",
       },
       shape: {
-        pill: "",
+        square: "rounded-sm",
+        rounded: "rounded-full",
         circle: "aspect-square justify-center rounded-full p-0",
       },
       dot: {
@@ -77,7 +78,7 @@ const badgeVariants = cva(
       { shape: "circle", size: "md", className: "size-6 text-[10px] normal-case tracking-normal" },
       { shape: "circle", size: "lg", className: "size-8 text-xs normal-case tracking-normal" },
     ],
-    defaultVariants: { variant: "primary", tone: "solid", size: "md", shape: "pill" },
+    defaultVariants: { variant: "primary", tone: "solid", size: "md", shape: "square" },
   },
 );
 
@@ -91,7 +92,7 @@ function Badge({
   variant = "primary",
   tone = "solid",
   size = "md",
-  shape = "pill",
+  shape = "square",
   dot,
   children,
   ...props

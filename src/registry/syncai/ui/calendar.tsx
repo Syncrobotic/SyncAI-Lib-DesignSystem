@@ -43,7 +43,7 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
   if (months.length === 1) {
     return (
       <div className={cn("flex h-8 items-center justify-between px-1", className)}>
-        <span className="inline-flex items-center gap-1.5 font-ui text-base font-bold text-foreground">
+        <span className="inline-flex items-center gap-1.5 font-sans text-base font-bold text-foreground">
           {label}
           <ChevronDown className="size-3 text-foreground/50" aria-hidden="true" />
         </span>
@@ -58,7 +58,7 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
   return (
     <div className={cn("flex h-8 items-center gap-2 px-1", className)}>
       {isFirst ? <CalendarNavButton direction="previous" /> : null}
-      <span className={cn("font-ui text-[18px] font-bold text-foreground", isLast && "ml-auto")}>{label}</span>
+      <span className={cn("font-sans text-[18px] font-bold text-foreground", isLast && "ml-auto")}>{label}</span>
       {isLast ? <CalendarNavButton direction="next" /> : null}
     </div>
   );
@@ -84,7 +84,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
       weekStartsOn={1}
-      className={cn("w-fit font-ui", className)}
+      className={cn("w-fit font-sans", className)}
       formatters={{
         formatWeekdayName: (day) => day.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2).toUpperCase(),
       }}
@@ -94,12 +94,12 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         month: "flex flex-col gap-4",
         month_grid: "w-full border-separate border-spacing-y-1",
         weekdays: "flex",
-        weekday: "flex-1 pb-2 text-center font-ui text-[10px] font-bold tracking-wide text-muted-foreground uppercase",
+        weekday: "flex-1 pb-2 text-center font-sans text-[10px] font-bold tracking-wide text-muted-foreground uppercase",
         weeks: "flex flex-col gap-1",
         week: "flex w-full",
         day: "p-0 text-center align-middle",
         day_button: cn(
-          "mx-auto flex items-center justify-center rounded-[8px] font-ui text-sm font-normal text-foreground outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
+          "mx-auto flex items-center justify-center rounded-[8px] font-sans text-sm font-normal text-foreground outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
           cellSizeClass[cellSize],
         ),
         range_start: rangeEndsClass,

@@ -94,8 +94,8 @@ function SidebarBrand({ title, version, className, ...props }: SidebarBrandProps
   if (collapsed) return null;
   return (
     <div data-slot="sidebar-brand" className={cn("flex min-w-0 flex-1 flex-col items-start", className)} {...props}>
-      <h2 className="w-full truncate font-ui text-lg font-bold text-primary">{title}</h2>
-      {version ? <p className="font-ui text-xs text-muted-foreground/80">{version}</p> : null}
+      <h2 className="w-full truncate font-sans text-lg font-bold text-primary">{title}</h2>
+      {version ? <p className="font-sans text-xs text-muted-foreground/80">{version}</p> : null}
     </div>
   );
 }
@@ -157,7 +157,7 @@ function SidebarSection({ label, className, children, ...props }: SidebarSection
       {...props}
     >
       {label && !collapsed ? (
-        <p className="w-full font-ui text-[10px] tracking-[1px] text-muted-foreground/50 uppercase">{label}</p>
+        <p className="w-full font-sans text-[10px] tracking-[1px] text-muted-foreground/50 uppercase">{label}</p>
       ) : null}
       <div className="flex w-full flex-col items-end gap-1">{children}</div>
     </div>
@@ -217,7 +217,7 @@ function SidebarGroup({
     >
       <summary
         className={cn(
-          "flex h-9 w-full cursor-pointer list-none items-center justify-between rounded-[2px] px-3 py-2 font-ui text-sm transition-colors [&::-webkit-details-marker]:hidden",
+          "flex h-9 w-full cursor-pointer list-none items-center justify-between rounded-[2px] px-3 py-2 font-sans text-sm transition-colors [&::-webkit-details-marker]:hidden",
           active
             ? "border-l-4 border-primary bg-primary/5 font-bold text-primary"
             : "text-muted-foreground hover:text-foreground",
@@ -254,7 +254,7 @@ function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemPro
       data-slot="sidebar-nested-item"
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-[30px] w-full items-center rounded-r border-l-4 px-3 font-ui text-xs transition-colors",
+        "flex h-[30px] w-full items-center rounded-r border-l-4 px-3 font-sans text-xs transition-colors",
         active
           ? "border-primary bg-primary/5 font-bold text-primary"
           : "border-transparent text-muted-foreground hover:text-foreground",
@@ -283,7 +283,7 @@ function SidebarAction({ className, children, ...props }: React.ComponentProps<"
       <a
         data-slot="sidebar-action"
         className={cn(
-          "flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 py-2 font-ui text-xs font-bold tracking-[1.1px] text-primary uppercase backdrop-blur-sm transition-colors hover:bg-primary/10",
+          "flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary uppercase backdrop-blur-sm transition-colors hover:bg-primary/10",
           className,
         )}
         {...props}
@@ -318,8 +318,8 @@ function SidebarUser({ name, role, avatar, action, className, ...props }: Sideba
         {avatar}
         {!collapsed ? (
           <div className="flex min-w-0 flex-col items-start leading-none tracking-[0.6px]">
-            <span className="truncate font-ui text-xs font-semibold text-foreground">{name}</span>
-            {role ? <span className="truncate font-ui text-[10px] text-muted-foreground/70">{role}</span> : null}
+            <span className="truncate font-sans text-xs font-semibold text-foreground">{name}</span>
+            {role ? <span className="truncate font-sans text-[10px] text-muted-foreground/70">{role}</span> : null}
           </div>
         ) : null}
       </div>

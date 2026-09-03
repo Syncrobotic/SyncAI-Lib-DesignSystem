@@ -71,7 +71,7 @@ function VersionPill({ version, current, dark }: { version: string; current?: bo
   return (
     <span
       className={cn(
-        "inline-flex w-fit shrink-0 items-center rounded-full px-2.5 py-1 font-ui text-xs font-bold whitespace-nowrap",
+        "inline-flex w-fit shrink-0 items-center rounded-full px-2.5 py-1 font-sans text-xs font-bold whitespace-nowrap",
         current
           ? dark
             ? "bg-white text-(--neutral-900)"
@@ -207,11 +207,11 @@ export default function TimelinePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Timeline</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Timeline</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Timeline 元件用於將非同步的事件、任務或歷史紀錄，依據時間先後順序進行垂直或水平的鏈接呈現，能將破碎的日誌轉化為具備高易讀性的流暢故事線。
           </p>
         </header>

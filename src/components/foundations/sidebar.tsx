@@ -35,8 +35,8 @@ export function FoundationsSidebar() {
     <aside className="hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:fixed lg:top-16 lg:left-0 lg:block lg:z-20">
       <div className="flex min-h-full flex-col">
         <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
-          <h2 className="font-ui text-lg font-bold text-(--fc-sidebar-heading)">Foundations</h2>
-          <p className="font-ui text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
+          <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Foundations</h2>
+          <p className="font-sans text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
         </div>
 
         <nav className="flex flex-col gap-1 px-4">
@@ -48,7 +48,7 @@ export function FoundationsSidebar() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-4 rounded-r border-l-4 py-2 pl-4 pr-3 font-ui text-sm transition-colors",
+                  "flex items-center gap-4 rounded-r border-l-4 py-2 pl-4 pr-3 font-sans text-sm transition-colors",
                   active
                     ? "border-primary bg-primary/5 font-bold text-primary"
                     : "border-transparent text-(--fc-nav-muted) hover:bg-muted/40 hover:text-foreground",
@@ -66,7 +66,7 @@ export function FoundationsSidebar() {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-ui text-xs font-bold uppercase tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-sans text-xs font-bold uppercase tracking-[1.2px] text-primary transition-colors hover:bg-white"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

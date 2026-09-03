@@ -20,7 +20,7 @@ export function Hero() {
 
       <Stagger className="flex w-full flex-col items-start gap-6">
         <StaggerItem>
-          <span className="font-ui inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.5px] text-[#5347a8]">
+          <span className="font-sans inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.5px] text-[#5347a8]">
             認識SYNCROBOTIC
             <ArrowRight className="size-2.5" aria-hidden="true" />
           </span>

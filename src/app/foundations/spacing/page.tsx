@@ -101,7 +101,7 @@ export default function FoundationsSpacingPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Spacing</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
@@ -123,19 +123,19 @@ export default function FoundationsSpacingPage() {
         >
           <div className="min-w-[720px]">
             <div className={`grid ${tableGridCols} gap-x-4 px-8 py-4`} style={{ background: "#f3f4f3" }}>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Scale
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Value
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Token
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Recommended Usage
               </span>
-              <span className="text-right font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="text-right font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Representation
               </span>
             </div>
@@ -158,7 +158,7 @@ export default function FoundationsSpacingPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="size-5" style={{ color: "var(--semantic-success)" }} aria-hidden="true" />
-              <span className="font-ui text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
+              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
                 建議做法
               </span>
             </div>
@@ -200,7 +200,7 @@ export default function FoundationsSpacingPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CircleX className="size-5" style={{ color: "var(--semantic-error)" }} aria-hidden="true" />
-              <span className="font-ui text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
+              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
                 避諱做法
               </span>
             </div>

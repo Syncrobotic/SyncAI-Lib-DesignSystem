@@ -142,21 +142,21 @@ function ImplementationGuide() {
             <span className="size-3 rounded-full" style={{ background: "#ffbd2e" }} />
             <span className="size-3 rounded-full" style={{ background: "#27c93f" }} />
           </div>
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#94a3b8] uppercase">Implementation Guide</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8] uppercase">Implementation Guide</span>
         </div>
         <div className="flex items-start gap-4">
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#c7bfff] uppercase">CSS Variables</span>
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#64748b] uppercase">Tailwind Config</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff] uppercase">CSS Variables</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b] uppercase">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
         <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[#c7bfff]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-ui text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
           <CopyValue value={implementationCode} className="size-3 text-[#94a3b8]" label="Copy implementation guide code" />
-          <span className="font-ui text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
+          <span className="font-sans text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
         </div>
       </div>
     </div>
@@ -169,7 +169,7 @@ export default function FoundationsBreakpointsPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Breakpoints</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
@@ -200,10 +200,10 @@ export default function FoundationsBreakpointsPage() {
         <div className="overflow-x-auto rounded-xl border bg-white" style={{ borderColor: "#e5e7eb" }}>
           <div className="min-w-[640px]">
             <div className={`grid ${tableGridCols} gap-x-4 border-b px-6 py-4`} style={{ background: "#f9fafb", borderColor: "#e5e7eb" }}>
-              <span className="font-ui text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Token</span>
-              <span className="font-ui text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Width</span>
-              <span className="font-ui text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Columns</span>
-              <span className="font-ui text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Gutter</span>
+              <span className="font-sans text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Token</span>
+              <span className="font-sans text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Width</span>
+              <span className="font-sans text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Columns</span>
+              <span className="font-sans text-[10px] font-bold tracking-[2px] uppercase text-(--fc-eyebrow)">Gutter</span>
             </div>
             <div>
               {breakpointScale.map((row) => (

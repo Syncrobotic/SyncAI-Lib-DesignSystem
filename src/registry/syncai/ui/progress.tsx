@@ -178,7 +178,7 @@ function CircularProgress({
         </svg>
       </div>
       {showLabel && !indeterminate ? (
-        <span className="absolute font-ui text-2xl font-black text-(--progress-circular-label)">
+        <span className="absolute font-sans text-2xl font-black text-(--progress-circular-label)">
           {Math.round(pct)}%
         </span>
       ) : null}

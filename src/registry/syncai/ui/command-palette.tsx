@@ -58,7 +58,7 @@ function CommandPaletteKbd({ className, ...props }: React.ComponentProps<"span">
     <span
       data-slot="command-palette-kbd"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded border border-black/5 bg-muted px-1.5 py-0.5 font-ui text-[11px] font-medium text-muted-foreground",
+        "inline-flex shrink-0 items-center justify-center rounded border border-black/5 bg-muted px-1.5 py-0.5 font-sans text-[11px] font-medium text-muted-foreground",
         className,
       )}
       {...props}
@@ -72,7 +72,7 @@ function CommandPaletteKeyBadge({ className, ...props }: React.ComponentProps<"s
     <span
       data-slot="command-palette-key-badge"
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded border border-input bg-background font-ui text-[11px] font-semibold text-muted-foreground shadow-[0_1px_1px_0_rgba(0,0,0,0.1)]",
+        "flex size-6 shrink-0 items-center justify-center rounded border border-input bg-background font-sans text-[11px] font-semibold text-muted-foreground shadow-[0_1px_1px_0_rgba(0,0,0,0.1)]",
         className,
       )}
       {...props}
@@ -85,7 +85,7 @@ function CommandPaletteFooter({ className, ...props }: React.ComponentProps<"div
     <div
       data-slot="command-palette-footer"
       className={cn(
-        "flex h-10 shrink-0 items-center justify-center gap-4 border-t border-border bg-muted/40 font-ui text-[11px] text-muted-foreground",
+        "flex h-10 shrink-0 items-center justify-center gap-4 border-t border-border bg-muted/40 font-sans text-[11px] text-muted-foreground",
         className,
       )}
       {...props}
@@ -256,7 +256,7 @@ function CommandPaletteContent({
           ) : (
             filteredGroups.map((group) => (
               <div key={group.heading} data-slot="command-palette-group" role="group" aria-label={group.heading}>
-                <p className="px-4 pt-3 pb-1 font-ui text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
+                <p className="px-4 pt-3 pb-1 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
                   {group.heading}
                 </p>
                 {group.items.map((item) => {

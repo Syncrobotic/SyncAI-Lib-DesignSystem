@@ -74,7 +74,7 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         disabled={disabled}
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 px-6 py-[17px] text-left font-ui text-base font-semibold text-foreground outline-none transition-colors duration-200 ease-out",
+          "flex flex-1 items-center justify-between gap-4 px-6 py-[17px] text-left font-sans text-base font-semibold text-foreground outline-none transition-colors duration-200 ease-out",
           "data-[state=open]:border-b data-[state=open]:border-primary/10 data-[state=open]:bg-gradient-to-r data-[state=open]:from-primary/5 data-[state=open]:to-transparent data-[state=open]:font-bold data-[state=open]:text-primary",
           "focus-visible:ring-[3px] focus-visible:ring-ring/50",
           "disabled:cursor-not-allowed disabled:font-normal disabled:text-muted-foreground disabled:opacity-60",
@@ -106,7 +106,7 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
     >
       <div
         className={cn(
-          "flex flex-col gap-3 bg-primary/5 px-6 py-6 font-ui text-sm leading-relaxed text-muted-foreground backdrop-blur-md",
+          "flex flex-col gap-3 bg-primary/5 px-6 py-6 font-sans text-sm leading-relaxed text-muted-foreground backdrop-blur-md",
           className,
         )}
       >

@@ -140,7 +140,7 @@ function AnchorNav({
 }
 
 const anchorNavItemVariants = cva(
-  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-ui outline-none transition-[color,background-color,box-shadow] duration-200 ease-out focus-visible:ring-[3px] focus-visible:ring-ring/50",
+  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-sans outline-none transition-[color,background-color,box-shadow] duration-200 ease-out focus-visible:ring-[3px] focus-visible:ring-ring/50",
   {
     variants: {
       variant: {

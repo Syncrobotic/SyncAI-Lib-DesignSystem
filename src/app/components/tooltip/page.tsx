@@ -49,7 +49,7 @@ function MockArrow({ direction }: { direction: ArrowDirection }) {
 
 function MockBubble({ arrow, children }: { arrow?: ArrowDirection; children: React.ReactNode }) {
   return (
-    <div className="relative flex items-center rounded-lg border border-(--tooltip-border) bg-(--tooltip-bg) px-[25px] py-[13px] font-ui text-xs whitespace-nowrap text-(--tooltip-fg) shadow-e2 backdrop-blur-[12px]">
+    <div className="relative flex items-center rounded-lg border border-(--tooltip-border) bg-(--tooltip-bg) px-[25px] py-[13px] font-sans text-xs whitespace-nowrap text-(--tooltip-fg) shadow-e2 backdrop-blur-[12px]">
       {children}
       {arrow ? <MockArrow direction={arrow} /> : null}
     </div>
@@ -134,11 +134,11 @@ export default function TooltipPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Tooltip</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Tooltip</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Tooltip是當用戶的滑鼠懸停（Hover）或聚焦（Focus）於某個特定元素時，提供即時性文字補充說明，通常用於解釋 icon
             的隱含功能、被省略的長文本、或是非直覺的數據專有名詞，在不佔用、不破壞既有介面空間的前提下，提供最低成本的輔助導航。
           </p>

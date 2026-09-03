@@ -63,7 +63,7 @@ function PaginationLink({ className, isActive, disabled, ...props }: PaginationL
       data-active={isActive || undefined}
       disabled={disabled}
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center rounded-md font-ui text-sm font-bold transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-30",
+        "inline-flex size-8 shrink-0 items-center justify-center rounded-md font-sans text-sm font-bold transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-30",
         isActive
           ? "border border-primary/30 bg-primary bg-[image:var(--btn-gradient-primary)] text-primary-foreground shadow-[var(--btn-glow-primary)]"
           : "text-muted-foreground hover:bg-muted hover:text-foreground",

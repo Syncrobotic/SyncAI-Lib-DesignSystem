@@ -174,8 +174,8 @@ function ChartCard({
     <PreviewPanel dark={dark} className={cn("flex-col items-stretch gap-0 p-0", className)}>
       <div className="flex items-center justify-between gap-4 px-4 pt-[19px] pb-[19px]">
         <div className="flex flex-col gap-0.5">
-          <p className="font-ui text-sm font-bold text-foreground">{title}</p>
-          <p className="font-ui text-xs text-muted-foreground">過去 30 天</p>
+          <p className="font-sans text-sm font-bold text-foreground">{title}</p>
+          <p className="font-sans text-xs text-muted-foreground">過去 30 天</p>
         </div>
         <RangeToggle active={range ?? (dark ? "Quarterly" : "Monthly")} dark={dark} />
       </div>
@@ -189,8 +189,8 @@ function ChartCard({
 function CenterLabel({ value, label = "TOTAL" }: { value: string; label?: string }) {
   return (
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-      <span className="font-ui text-xl font-bold text-foreground">{value}</span>
-      <span className="font-ui text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">{label}</span>
+      <span className="font-sans text-xl font-bold text-foreground">{value}</span>
+      <span className="font-sans text-[10px] font-bold tracking-[1px] text-muted-foreground uppercase">{label}</span>
     </div>
   );
 }
@@ -203,11 +203,11 @@ export default function ChartPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Chart</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Chart</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Chart
             將複雜的結構化數據轉化為高效視覺訊號的核心分子元件，核心任務是消除資訊噪聲，提供直覺洞察，專注於數據在畫布內的幾何精準呈現，包含折線圖、柱狀圖、放射圖等多元變體。
           </p>
@@ -218,7 +218,7 @@ export default function ChartPage() {
       <Reveal>
         <section className="flex flex-col gap-8">
           <div className="flex items-center justify-between border-b border-(--fc-section-rule) pb-[9px]">
-            <h2 className="font-ui text-xl font-bold tracking-[-0.02px] text-(--neutral-800)">色票</h2>
+            <h2 className="font-sans text-xl font-bold tracking-[-0.02px] text-(--neutral-800)">色票</h2>
           </div>
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             {brandSwatches.map(({ brand, series1, secondary }) => (
@@ -227,7 +227,7 @@ export default function ChartPage() {
                 <div className="flex flex-col gap-2">
                   <div className="h-24 w-full rounded-xl" style={{ backgroundColor: series1 }} />
                   <div className="flex items-center justify-between">
-                    <span className="font-ui text-xs font-bold tracking-wide text-muted-foreground uppercase">Series 1</span>
+                    <span className="font-sans text-xs font-bold tracking-wide text-muted-foreground uppercase">Series 1</span>
                     <span className="font-mono text-xs text-muted-foreground">{series1}</span>
                   </div>
                 </div>

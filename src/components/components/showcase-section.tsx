@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Segmented } from "@/registry/syncai/ui/segmented";
 
 export function PreviewPanel({
   dark,
@@ -27,55 +29,113 @@ export function PreviewPanel({
   );
 }
 
+/** Splits "01. Sizing" into ["01", "Sizing"]; an unnumbered title keeps all of it. */
+function splitTitle(title: string): [string | null, string] {
+  const match = /^(\d+)\.\s*(.+)$/.exec(title);
+  return match ? [match[1], match[2]] : [null, title];
+}
+
+const viewTabs = [
+  { value: "preview", label: "Preview" },
+  { value: "code", label: "Code" },
+];
+
 export function ShowcaseSection({
   title,
   code,
+  codeMeta,
+  codeFooter,
   children,
 }: {
   title: string;
   code: string;
+  /** Top-right label in the code window's title bar. */
+  codeMeta?: string;
+  /** Bottom-left status text in the code window's footer. */
+  codeFooter?: string;
   children: React.ReactNode;
 }) {
+  const [numberPart, labelPart] = splitTitle(title);
+  const sectionNumber = numberPart;
+  const sectionLabel = labelPart;
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard is unavailable over plain http or without permission; the code is
+      // selectable either way, so a failed copy just leaves the label alone.
+    }
+  };
 
   return (
     <section className="flex w-full flex-col gap-8">
       <div className="flex items-center justify-between border-b border-(--fc-section-rule) pb-[9px]">
-        <h2 className="font-ui text-xl font-bold tracking-[-0.02px] text-(--neutral-800)">{title}</h2>
-        <div className="inline-flex items-center rounded-lg border border-white/60 bg-primary/[0.06] p-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md">
-          <button
-            type="button"
-            onClick={() => setTab("preview")}
-            className={cn(
-              "rounded-lg px-6 py-[13px] font-ui text-xs font-bold uppercase tracking-[1.1px] transition-colors",
-              tab === "preview"
-                ? "bg-gradient-to-br from-[#3b2e8f] to-[#5347a8] text-white shadow-[0_10px_15px_-3px_rgba(59,46,143,0.2)]"
-                : "text-(--neutral-500) hover:text-(--neutral-800)",
-            )}
-          >
-            Preview
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab("code")}
-            className={cn(
-              "rounded-lg px-6 py-2 font-ui text-xs font-bold tracking-[0.132px] transition-colors",
-              tab === "code"
-                ? "bg-gradient-to-br from-[#3b2e8f] to-[#5347a8] text-white shadow-[0_10px_15px_-3px_rgba(59,46,143,0.2)]"
-                : "text-(--neutral-500) hover:text-(--neutral-800)",
-            )}
-          >
-            Code
-          </button>
-        </div>
+        {/* Website file 312:5534 — the leading number is Medium and grey, the label
+            Bold and brand purple, where both used to be one dark weight. Section 01
+            splits them into two nodes with an 8px gap and no trailing dot; section 02
+            still spells "02. " inside a single node. The colours agree, so those are
+            taken as the change; 01 is followed on the dot since it is the node the
+            designer just edited, and its normal leading (23px at 20px) over 02's 30px. */}
+        <h2 className="flex items-baseline gap-2 font-sans text-xl/[normal] tracking-[-0.02px]">
+          {sectionNumber ? (
+            <span className="font-medium text-(--fc-section-number)">{sectionNumber}</span>
+          ) : null}
+          <span className="font-bold text-(--brand-syncrobotic)">{sectionLabel}</span>
+        </h2>
+        <Segmented
+          aria-label="View"
+          options={viewTabs}
+          value={tab}
+          onValueChange={(next) => setTab(next as "preview" | "code")}
+        />
       </div>
 
       {tab === "preview" ? (
         <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">{children}</div>
       ) : (
-        <pre className="w-full overflow-x-auto rounded-[16px] border border-(--neutral-700) bg-(--neutral-900) p-6 font-mono text-xs leading-relaxed text-(--neutral-100)">
-          <code>{code}</code>
-        </pre>
+        // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345
+        // A code "window": traffic lights and a title in the top bar, the snippet in
+        // the middle, a status line and a copy control along the bottom.
+        <div className="flex w-full flex-col overflow-hidden rounded-[16px] border border-[rgba(59,46,143,0.2)] bg-[rgba(42,39,63,0.95)] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] backdrop-blur-[6px]">
+          <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-6 pt-4 pb-[17px]">
+            <div className="flex items-center gap-4">
+              <div className="flex gap-1.5" aria-hidden="true">
+                <span className="size-3 rounded-full bg-[#ff5f56]" />
+                <span className="size-3 rounded-full bg-[#ffbd2e]" />
+                <span className="size-3 rounded-full bg-[#27c93f]" />
+              </div>
+              <span className="font-sans text-[11px] font-bold leading-[16.5px] tracking-[1.1px] text-[#94a3b8]">
+                Implementation Guide
+              </span>
+            </div>
+            {codeMeta ? (
+              <span className="font-sans text-[11px] font-bold leading-[16.5px] tracking-[1.1px] text-[#c7bfff]">
+                {codeMeta}
+              </span>
+            ) : null}
+          </div>
+
+          <pre className="overflow-x-auto p-8 font-mono text-[14px] leading-[22.75px] text-[#c7bfff]">
+            <code>{code}</code>
+          </pre>
+
+          <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 pt-[13px] pb-3">
+            <span className="font-sans text-[10px] font-medium leading-[15px] text-[#64748b]">{codeFooter}</span>
+            <button
+              type="button"
+              onClick={copy}
+              className="flex cursor-pointer items-center gap-2 rounded-xs font-sans text-[11px] font-bold leading-[16.5px] text-[#94a3b8] outline-none transition-colors hover:text-white focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              {copied ? <Check className="size-3" aria-hidden="true" /> : <Copy className="size-3" aria-hidden="true" />}
+              {copied ? "Copied" : "Copy code"}
+            </button>
+          </div>
+        </div>
       )}
     </section>
   );

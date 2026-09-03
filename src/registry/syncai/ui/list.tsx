@@ -152,7 +152,7 @@ function ListItemTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="list-item-title"
-      className={cn("truncate font-ui text-sm font-bold text-foreground", className)}
+      className={cn("truncate font-sans text-sm font-bold text-foreground", className)}
       {...props}
     />
   );

@@ -8,24 +8,20 @@ import { Reveal } from "@/components/motion/reveal";
 function SizingDemo() {
   return (
     <div className="flex flex-col items-center gap-6">
-      <div className="flex items-start gap-6">
-        <Badge size="lg">Large (32px)</Badge>
-        <Badge size="lg" tone="soft">
-          Large (32px)
-        </Badge>
-      </div>
-      <div className="flex items-start gap-6">
-        <Badge size="md">Medium (24px)</Badge>
-        <Badge size="md" tone="soft">
-          Medium (24px)
-        </Badge>
-      </div>
-      <div className="flex items-start gap-6">
-        <Badge size="sm">Small (20px)</Badge>
-        <Badge size="sm" tone="soft">
-          Small (20px)
-        </Badge>
-      </div>
+      {(
+        [
+          ["lg", "Large"],
+          ["md", "Medium"],
+          ["sm", "Small"],
+        ] as const
+      ).map(([size, label]) => (
+        <div key={size} className="flex items-start gap-6">
+          <Badge size={size}>{label}</Badge>
+          <Badge size={size} tone="soft">
+            {label}
+          </Badge>
+        </div>
+      ))}
     </div>
   );
 }
@@ -47,7 +43,20 @@ function WithIconDemo() {
   );
 }
 
-/* --------------------------------------- 03. Numeric --------------------------------------- */
+/* --------------------------------------- 03. Rounded --------------------------------------- */
+
+function RoundedDemo() {
+  return (
+    <div className="flex items-center gap-6">
+      <Badge shape="rounded">v2.4.0</Badge>
+      <Badge shape="rounded" tone="soft">
+        v2.4.0
+      </Badge>
+    </div>
+  );
+}
+
+/* --------------------------------------- 04. Numeric --------------------------------------- */
 
 function NumericDemo() {
   return (
@@ -62,7 +71,7 @@ function NumericDemo() {
   );
 }
 
-/* --------------------------------- 04. Notification Dots --------------------------------- */
+/* --------------------------------- 05. Notification Dots --------------------------------- */
 
 function NotificationDotsDemo({ dark }: { dark?: boolean }) {
   const iconClass = `size-5 ${dark ? "text-white" : "text-(--fc-body)"}`;
@@ -80,7 +89,7 @@ function NotificationDotsDemo({ dark }: { dark?: boolean }) {
   );
 }
 
-/* ------------------------------------ 05. Semantic Indicators ------------------------------------ */
+/* ------------------------------------ 06. Semantic Indicators ------------------------------------ */
 
 const semantics = [
   { variant: "success" as const, label: "Success" },
@@ -112,13 +121,13 @@ export default function BadgePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Badge</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Badge</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
-            Badge用於提供即時的視覺回饋，以緊湊的背景填色膠囊形狀或小紅點形式，標示物件的數量、狀態或分類屬性，主要分為兩大應用類別：一是獨立存在且帶有文字、專門用來標示狀態或分類的獨立標籤；二是絕對定位於其他元件（如
-            Icon、頭像）右上角，專門用於數字通知或輕量提示紅點的依附徽章。
+          <p className="text-base leading-[1.6] text-(--fc-body)">
+            Badge
+            用於提供即時狀態提示與數量標示的緊湊型元件，主要分為兩大應用變體：一是獨立存在、帶有文字且與語意色綁定的獨立標籤，專門用於屬性分類；二是絕對定位於其他容器右上角的依附徽章，專門用於數字通知或輕量化的紅點提示，旨在引導視覺焦點而避免造成資訊干擾。
           </p>
         </header>
       </Reveal>
@@ -128,7 +137,7 @@ export default function BadgePage() {
         <Reveal>
           <ShowcaseSection
             title="01. Sizing"
-            code={`<Badge size="lg">Large (32px)</Badge>\n<Badge size="lg" tone="soft">Large (32px)</Badge>\n<Badge size="md">Medium (24px)</Badge>\n<Badge size="sm">Small (20px)</Badge>`}
+            code={`<Badge size="lg">Large</Badge>\n<Badge size="lg" tone="soft">Large</Badge>\n<Badge size="md">Medium</Badge>\n<Badge size="sm">Small</Badge>`}
           >
             <PreviewPanel>
               <SizingDemo />
@@ -155,7 +164,21 @@ export default function BadgePage() {
 
         <Reveal>
           <ShowcaseSection
-            title="03. Numeric"
+            title="03. Rounded"
+            code={`<Badge shape="rounded">v2.4.0</Badge>\n<Badge shape="rounded" tone="soft">v2.4.0</Badge>`}
+          >
+            <PreviewPanel>
+              <RoundedDemo />
+            </PreviewPanel>
+            <PreviewPanel dark>
+              <RoundedDemo />
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
+
+        <Reveal>
+          <ShowcaseSection
+            title="04. Numeric"
             code={`<Badge shape="circle" size="sm">12</Badge>\n<Badge shape="circle" size="sm" tone="soft">5</Badge>`}
           >
             <PreviewPanel>
@@ -169,7 +192,7 @@ export default function BadgePage() {
 
         <Reveal>
           <ShowcaseSection
-            title="04. Notification Dots"
+            title="05. Notification Dots"
             code={`<div className="relative">\n  <Bell />\n  <Badge dot className="absolute -top-0.5 -right-0.5 bg-[#ba1a1a]" />\n</div>`}
           >
             <PreviewPanel>
@@ -183,7 +206,7 @@ export default function BadgePage() {
 
         <Reveal>
           <ShowcaseSection
-            title="05. Semantic Indicators"
+            title="06. Semantic Indicators"
             code={`<Badge variant="success">Success</Badge>\n<Badge variant="warning">Warning</Badge>\n<Badge variant="error">Error</Badge>\n<Badge variant="info">Info</Badge>`}
           >
             <PreviewPanel>

@@ -96,7 +96,7 @@ export default function FoundationsRadiusPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Radius</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
@@ -113,19 +113,19 @@ export default function FoundationsRadiusPage() {
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
           <div className="min-w-190">
             <div className={`grid ${tableGridCols} gap-x-4 border-b px-8 py-5`} style={{ background: "#f3f4f3", borderColor: "rgba(201,196,212,0.2)" }}>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Scale
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Value
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Token
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Preview
               </span>
-              <span className="font-ui text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
                 Recommended Usage
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function FoundationsRadiusPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="size-5" style={{ color: "var(--semantic-success)" }} aria-hidden="true" />
-              <span className="font-ui text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
+              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
                 建議做法
               </span>
             </div>
@@ -184,7 +184,7 @@ export default function FoundationsRadiusPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CircleX className="size-5" style={{ color: "var(--semantic-error)" }} aria-hidden="true" />
-              <span className="font-ui text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
+              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
                 避諱做法
               </span>
             </div>
@@ -226,7 +226,7 @@ export default function FoundationsRadiusPage() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Search Component */}
           <div className="flex flex-col justify-center gap-6 rounded-md px-8 py-16" style={{ background: "#ebeaf2" }}>
-            <span className="text-center font-ui text-sm tracking-[1.6px] uppercase text-(--neutral-400)">Search Component</span>
+            <span className="text-center font-sans text-sm tracking-[1.6px] uppercase text-(--neutral-400)">Search Component</span>
             <div className="relative w-full">
               <Search className="absolute left-4 top-1/2 size-4.5 -translate-y-1/2 text-(--neutral-300)" aria-hidden="true" />
               <div
@@ -243,7 +243,7 @@ export default function FoundationsRadiusPage() {
 
           {/* System Dialog */}
           <div className="flex flex-col items-center justify-center gap-6 rounded-md p-8 lg:col-span-2" style={{ background: "#ebeaf2" }}>
-            <span className="font-ui text-sm tracking-[1.6px] uppercase text-(--neutral-400)">System Dialog</span>
+            <span className="font-sans text-sm tracking-[1.6px] uppercase text-(--neutral-400)">System Dialog</span>
             <div
               className="flex w-full max-w-md flex-col gap-2 bg-white p-8"
               style={{ borderRadius: "var(--radius-lg)", boxShadow: "0px 40px 30px rgba(83,71,168,0.08)" }}
@@ -276,7 +276,7 @@ export default function FoundationsRadiusPage() {
 
           {/* Status Tags */}
           <div className="flex flex-col items-center justify-center gap-6 rounded-md px-8 py-16" style={{ background: "#ebeaf2" }}>
-            <span className="font-ui text-sm tracking-[1.6px] uppercase text-(--neutral-400)">Status Tags</span>
+            <span className="font-sans text-sm tracking-[1.6px] uppercase text-(--neutral-400)">Status Tags</span>
             <div className="relative h-14 w-full max-w-53.5">
               <span
                 className="absolute left-0 top-0 px-4 py-1 text-xs font-bold text-white"
@@ -315,7 +315,7 @@ export default function FoundationsRadiusPage() {
               />
               <div className="flex flex-col gap-2 p-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-ui text-sm font-bold tracking-[1.6px] uppercase" style={{ color: "var(--fc-eyebrow)" }}>
+                  <span className="font-sans text-sm font-bold tracking-[1.6px] uppercase" style={{ color: "var(--fc-eyebrow)" }}>
                     Resource 01
                   </span>
                   <span className="text-xs text-[#474552]">Nov 2024</span>

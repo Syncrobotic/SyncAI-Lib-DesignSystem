@@ -55,11 +55,11 @@ function PeriodTabs({ dark }: { dark?: boolean }) {
         dark ? "border-white/5 bg-black/40" : "border-white/60 bg-primary/[0.06] shadow-e1",
       )}
     >
-      <span className="rounded-md bg-gradient-to-br from-[#3b2e8f] to-[#5347a8] px-2.5 py-1 font-ui text-[9px] font-bold text-white uppercase shadow-e1">
+      <span className="rounded-md bg-gradient-to-br from-[#3b2e8f] to-[#5347a8] px-2.5 py-1 font-sans text-[9px] font-bold text-white uppercase shadow-e1">
         Monthly
       </span>
-      <span className={cn("px-2.5 py-1 font-ui text-[9px] font-bold uppercase", inactive)}>Quarterly</span>
-      <span className={cn("px-2.5 py-1 font-ui text-[9px] font-bold uppercase", inactive)}>Yearly</span>
+      <span className={cn("px-2.5 py-1 font-sans text-[9px] font-bold uppercase", inactive)}>Quarterly</span>
+      <span className={cn("px-2.5 py-1 font-sans text-[9px] font-bold uppercase", inactive)}>Yearly</span>
     </div>
   );
 }
@@ -73,7 +73,7 @@ function BarChart({ dark }: { dark?: boolean }) {
             className="w-6 rounded-t-[4px] bg-gradient-to-b from-(--brand-syncrobotic) to-[#7b68ee]"
             style={{ height: `${bar.height}px` }}
           />
-          <span className={cn("font-ui text-[10px]", dark ? "text-(--neutral-400)" : "text-(--neutral-500)")}>
+          <span className={cn("font-sans text-[10px]", dark ? "text-(--neutral-400)" : "text-(--neutral-500)")}>
             {bar.label}
           </span>
         </div>
@@ -132,7 +132,7 @@ function NotificationsDemo() {
       <CardHeader>
         <CardTitle className="text-xl">通知中心</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" className="h-8 gap-1 font-ui text-sm tracking-[1.1px] text-primary normal-case">
+          <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-sm tracking-[1.1px] text-primary normal-case">
             View All
             <ArrowRight aria-hidden="true" />
           </Button>
@@ -145,7 +145,7 @@ function NotificationsDemo() {
             className="flex items-start gap-4 rounded-xl border border-primary/20 bg-primary/5 p-[17px]"
           >
             <div className="flex flex-1 flex-col gap-1">
-              <p className="font-ui text-sm font-bold text-foreground">{n.title}</p>
+              <p className="font-sans text-sm font-bold text-foreground">{n.title}</p>
               <p className="text-xs text-muted-foreground">{n.description}</p>
               <p className="pt-1 text-[10px] text-(--neutral-400)">{n.time}</p>
             </div>
@@ -188,7 +188,7 @@ function MediaListDemo({ dark }: { dark?: boolean }) {
       <CardHeader>
         <CardTitle className="text-xl">設備概況</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="sm" className="h-8 gap-1 font-ui text-xs tracking-[1.1px] text-primary uppercase">
+          <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-xs tracking-[1.1px] text-primary uppercase">
             More
             <ArrowRight aria-hidden="true" />
           </Button>
@@ -212,7 +212,7 @@ function MediaListDemo({ dark }: { dark?: boolean }) {
               ) : null}
             </CardMedia>
             <div className="flex flex-1 flex-col gap-1">
-              <p className="font-ui text-base font-bold text-foreground">{row.title}</p>
+              <p className="font-sans text-base font-bold text-foreground">{row.title}</p>
               <p className={cn("text-xs text-muted-foreground", row.metaItalic && "italic")}>{row.meta}</p>
             </div>
           </div>
@@ -235,7 +235,7 @@ function Field({
 }) {
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={htmlFor} className="font-ui text-xs font-bold tracking-[1px] text-muted-foreground uppercase">
+      <label htmlFor={htmlFor} className="font-sans text-xs font-bold tracking-[1px] text-muted-foreground uppercase">
         {label}
       </label>
       {children}
@@ -258,13 +258,13 @@ function FormsDemo({ idPrefix }: { idPrefix: string }) {
           <Input id={`${idPrefix}-sector`} defaultValue="Main Laboratory (Alpha)" />
         </Field>
         <div className="flex flex-col gap-4">
-          <span className="font-ui text-xs font-bold tracking-[1px] text-muted-foreground uppercase">Priority Level</span>
+          <span className="font-sans text-xs font-bold tracking-[1px] text-muted-foreground uppercase">Priority Level</span>
           <RadioGroup defaultValue="routine" className="flex flex-row items-center gap-6">
-            <label className="flex items-center gap-2 font-ui text-sm font-medium text-foreground">
+            <label className="flex items-center gap-2 font-sans text-sm font-medium text-foreground">
               <RadioGroupItem value="routine" id={`${idPrefix}-routine`} />
               Routine
             </label>
-            <label className="flex items-center gap-2 font-ui text-sm font-medium text-foreground">
+            <label className="flex items-center gap-2 font-sans text-sm font-medium text-foreground">
               <RadioGroupItem value="urgent" id={`${idPrefix}-urgent`} />
               Urgent
             </label>
@@ -291,11 +291,11 @@ export default function CardPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Card</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Card</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Card卡片是資訊載體與空間容器，透過明確的物理邊界，將異質、不相關的數據進行結構化封裝，在資訊密集的介面中建立清晰的視覺層級，作為介面的樂高積木，卡片能將複雜的圖表、表單或清單優雅地包裹，透過嚴謹的幾何外殼，它不僅能幫助用戶大腦快速對齊資訊、降低視覺疲勞，更能要在維持全站視覺一致性的同時，賦予頁面極致的排版彈性。
           </p>
         </header>

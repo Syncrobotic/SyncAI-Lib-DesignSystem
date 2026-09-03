@@ -150,21 +150,21 @@ function ImplementationGuide() {
             <span className="size-3 rounded-full" style={{ background: "#ffbd2e" }} />
             <span className="size-3 rounded-full" style={{ background: "#27c93f" }} />
           </div>
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#94a3b8] uppercase">Implementation Guide</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8] uppercase">Implementation Guide</span>
         </div>
         <div className="flex items-start gap-4">
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#c7bfff] uppercase">CSS Variables</span>
-          <span className="font-ui text-[11px] font-bold tracking-[1.1px] text-[#64748b] uppercase">Tailwind Config</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff] uppercase">CSS Variables</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b] uppercase">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
         <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[#c7bfff]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-ui text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
           <CopyValue value={implementationCode} className="size-3 text-[#94a3b8]" label="Copy implementation guide code" />
-          <span className="font-ui text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
+          <span className="font-sans text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
         </div>
       </div>
     </div>
@@ -199,7 +199,7 @@ export default function FoundationsMotionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Motion</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
@@ -282,7 +282,7 @@ export default function FoundationsMotionPage() {
               className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[#e2e2e2] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.6s" }}
             />
-            <span className="pt-2 font-ui text-[10px] font-bold tracking-[0.96px] text-[#94a3b8] uppercase">
+            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[#94a3b8] uppercase">
               Cascade Entry Preview
             </span>
           </div>

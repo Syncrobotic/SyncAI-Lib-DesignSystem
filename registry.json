@@ -334,6 +334,17 @@
       ]
     },
     {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "SyncAI Segmented control — a single-select track of mutually exclusive options with controlled/uncontrolled selection, radiogroup semantics, arrow-key roving focus (Home/End included) and per-option disabling.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        { "path": "src/registry/syncai/ui/segmented.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:ui",
       "title": "Breadcrumb",

@@ -174,7 +174,7 @@ function TimelineHeader({ className, ...props }: React.ComponentProps<"div">) {
 
 function TimelineTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p data-slot="timeline-title" className={cn("font-ui text-sm font-bold text-foreground", className)} {...props} />
+    <p data-slot="timeline-title" className={cn("font-sans text-sm font-bold text-foreground", className)} {...props} />
   );
 }
 
@@ -182,7 +182,7 @@ function TimelineTime({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="timeline-time"
-      className={cn("shrink-0 font-ui text-xs whitespace-nowrap text-muted-foreground", className)}
+      className={cn("shrink-0 font-sans text-xs whitespace-nowrap text-muted-foreground", className)}
       {...props}
     />
   );

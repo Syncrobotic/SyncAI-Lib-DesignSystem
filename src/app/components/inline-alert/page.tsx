@@ -94,7 +94,7 @@ function DismissibleDemo() {
   return (
     <div className="flex w-full flex-col gap-3">
       {alerts.length === 0 ? (
-        <p className="font-ui text-sm text-muted-foreground">All alerts dismissed.</p>
+        <p className="font-sans text-sm text-muted-foreground">All alerts dismissed.</p>
       ) : (
         alerts.map((a) => (
           <Alert key={a.id} variant={a.variant}>
@@ -136,11 +136,11 @@ export default function InlineAlertPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Inline Alert</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Inline Alert</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Inline Alert
             用於在頁面內容中就地顯示狀態訊息，例如表單驗證、頁面級通知或段落提示，與浮動於畫面邊緣、會自動淡出的
             Toast 不同，Inline Alert 會持續佔用版面空間，直到使用者手動關閉或內容狀態改變為止。

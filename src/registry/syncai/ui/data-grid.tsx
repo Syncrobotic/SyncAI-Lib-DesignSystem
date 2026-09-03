@@ -222,14 +222,14 @@ export function DataGrid<TData>({
             data-slot="data-grid-contextual-toolbar"
             className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
           >
-            <p className="font-ui text-sm font-bold text-primary">已選取 {selectedCount} 個項目</p>
+            <p className="font-sans text-sm font-bold text-primary">已選取 {selectedCount} 個項目</p>
             <div className="flex items-center gap-2">
               {contextualActions!.map((action) => (
                 <Button
                   key={action.label}
                   type="button"
                   size="sm"
-                  variant={action.variant ?? "outline"}
+                  variant={action.variant ?? "secondary"}
                   onClick={action.onClick}
                 >
                   {action.icon ? <action.icon className="size-3.5" aria-hidden="true" /> : null}
@@ -239,7 +239,7 @@ export function DataGrid<TData>({
               <button
                 type="button"
                 onClick={clearSelection}
-                className="px-3 font-ui text-xs font-bold tracking-[0.02em] text-primary hover:underline"
+                className="px-3 font-sans text-xs font-bold tracking-[0.02em] text-primary hover:underline"
               >
                 取消
               </button>
@@ -271,7 +271,7 @@ export function DataGrid<TData>({
                     key={action.label}
                     type="button"
                     size="sm"
-                    variant={action.variant ?? "outline"}
+                    variant={action.variant ?? "secondary"}
                     onClick={action.onClick}
                   >
                     {action.icon ? <action.icon className="size-3.5" aria-hidden="true" /> : null}
@@ -372,7 +372,7 @@ export function DataGrid<TData>({
       {!hidePagination ? (
         <div data-slot="data-grid-pagination" className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="font-ui text-xs text-muted-foreground">Rows Per Page</span>
+            <span className="font-sans text-xs text-muted-foreground">Rows Per Page</span>
             <Select
               value={String(pageSize)}
               onValueChange={(value) => {
@@ -413,7 +413,7 @@ export function DataGrid<TData>({
                 onClick={() => setPage(p)}
                 aria-current={p === currentPage ? "page" : undefined}
                 className={cn(
-                  "inline-flex size-8 items-center justify-center rounded-md font-ui text-sm font-bold transition-colors",
+                  "inline-flex size-8 items-center justify-center rounded-md font-sans text-sm font-bold transition-colors",
                   p === currentPage
                     ? "bg-primary text-primary-foreground shadow-e1"
                     : "text-muted-foreground hover:bg-muted",

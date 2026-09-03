@@ -132,7 +132,7 @@ export function BentoGrid() {
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="font-ui rounded border border-[rgba(83,71,168,0.1)] bg-[rgba(83,71,168,0.05)] px-3 py-1 text-[10px] font-bold text-[#5347a8]"
+                className="font-sans rounded border border-[rgba(83,71,168,0.1)] bg-[rgba(83,71,168,0.05)] px-3 py-1 text-[10px] font-bold text-[#5347a8]"
               >
                 {chip}
               </span>
@@ -164,7 +164,7 @@ export function BentoGrid() {
                     : "flex flex-col gap-2 pb-2"
                 }
               >
-                <div className="font-ui flex items-center gap-3">
+                <div className="font-sans flex items-center gap-3">
                   <span className={`rounded px-2 py-0.5 text-[10px] font-bold ${entry.badgeClass}`}>
                     {entry.version}
                   </span>
@@ -176,7 +176,7 @@ export function BentoGrid() {
 
             <button
               type="button"
-              className="font-ui inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 text-sm uppercase tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
+              className="font-sans inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 text-sm uppercase tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
             >
               看看我們改了什麼
               <ArrowRight className="size-3" aria-hidden="true" />

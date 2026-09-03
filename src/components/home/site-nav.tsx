@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Grid2x2, Search } from "lucide-react";
+import { Globe, Search } from "lucide-react";
 import { Logo } from "@/components/home/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
-const navLinks = [
-  { href: "/foundations", label: "Foundations" },
-  { href: "/components/button", label: "Components" },
+const navLinks: { href: string; label: string; section?: string }[] = [
+  { href: "/foundations", label: "Foundations", section: "/foundations" },
+  { href: "/components/button", label: "Components", section: "/components" },
   { href: "#", label: "Patterns" },
   { href: "#", label: "Templates" },
 ];
@@ -26,16 +26,16 @@ export function SiteNav() {
           </Link>
           <nav className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => {
-              const active = link.href !== "#" && pathname.startsWith(link.href);
+              const active = link.section !== undefined && pathname.startsWith(link.section);
               return (
                 <Link
                   key={link.label}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "font-ui text-base transition-colors",
+                    "font-sans text-base transition-colors",
                     active
-                      ? "border-b-2 border-primary pb-1.5 font-semibold text-[#1a1633]"
+                      ? "border-b-2 border-[#5347a8] pb-1.5 font-semibold text-[#5347a8]"
                       : "text-[#605d7a] hover:text-[#1e293b]",
                   )}
                 >
@@ -47,24 +47,27 @@ export function SiteNav() {
         </div>
 
         <div className="flex items-center gap-4">
+          {/* 688:8570 › 513:9666 — white on a hairline purple border with a 6px radius
+              and a soft lift; the trailing controls are bare icon buttons. Width is
+              240 by request, against the file's 312. */}
           <label className="relative hidden items-center sm:flex">
             <Search
-              className="pointer-events-none absolute left-3 size-3.5 text-[rgba(96,93,122,0.6)]"
+              className="pointer-events-none absolute left-[12.75px] size-4 text-[#737685]"
               aria-hidden="true"
             />
             <input
               type="search"
-              placeholder="Search docs..."
-              className="font-ui h-9 w-64 rounded-lg border border-[rgba(83,71,168,0.1)] bg-[#f5f4fa] pl-9 pr-3 text-xs text-[#605d7a] placeholder:text-[rgba(96,93,122,0.5)] outline-none focus-visible:ring-2 focus-visible:ring-[#5347a8]/40"
+              placeholder="輸入關鍵字..."
+              className="h-[30px] w-[240px] rounded-[6px] border-[0.75px] border-[rgba(83,71,168,0.2)] bg-white pr-[12.75px] pl-[32.75px] font-sans text-[12px]/[18px] text-[#717171] shadow-[0_3px_4.5px_-3px_rgba(0,0,0,0.15)] outline-none placeholder:text-[#717171] focus-visible:ring-2 focus-visible:ring-ring/50"
             />
           </label>
           <ThemeToggle />
           <button
             type="button"
-            aria-label="Apps"
-            className="inline-flex size-9 items-center justify-center rounded-lg text-[#605d7a] transition-colors hover:bg-[#f5f4fa] hover:text-[#1e293b]"
+            aria-label="切換語言"
+            className="inline-flex cursor-pointer items-center justify-center rounded-md p-2 text-[#605d7a] outline-none transition-colors hover:text-[#1e293b] focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            <Grid2x2 className="size-5" aria-hidden="true" />
+            <Globe className="size-5" aria-hidden="true" />
           </button>
         </div>
       </div>

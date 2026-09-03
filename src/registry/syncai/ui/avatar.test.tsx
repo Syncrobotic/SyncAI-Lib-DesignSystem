@@ -25,14 +25,14 @@ describe("Avatar", () => {
   it("applies size and shape variant classes", () => {
     render(<Avatar data-testid="root" size="xl" shape="square" />);
     const root = screen.getByTestId("root");
-    expect(root).toHaveClass("size-20", "rounded-xl");
+    expect(root).toHaveClass("size-16", "rounded-sm");
   });
 
   it("renders a status dot with the correct data-status", () => {
     render(<Avatar initials="AB" status="online" />);
     const dot = document.querySelector('[data-slot="avatar-status"]');
     expect(dot).toHaveAttribute("data-status", "online");
-    expect(dot).toHaveClass("bg-(--color-success)");
+    expect(dot).toHaveClass("bg-(--avatar-status-online)");
   });
 
   it("omits the status dot when no status is supplied", () => {

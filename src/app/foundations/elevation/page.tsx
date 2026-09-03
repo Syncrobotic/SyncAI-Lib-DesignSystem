@@ -121,7 +121,7 @@ export default function FoundationsElevationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             FOUNDATIONS &gt; <span>Elevation</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
@@ -141,19 +141,19 @@ export default function FoundationsElevationPage() {
           </p>
           <div className="grid grid-cols-1 gap-6 pt-2 sm:grid-cols-3 lg:grid-cols-1">
             <div className="flex flex-col gap-2">
-              <h4 className="font-ui text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">01. Surface</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">01. Surface</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 此層級追求極致的扁平與簡約，不具備任何深度與投影，旨在為上層組件提供一個穩定、無干擾的承載平台。
               </p>
             </div>
             <div className="flex flex-col gap-2">
-              <h4 className="font-ui text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">02. Raised</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">02. Raised</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 此層級使用了雙層微弱投影，模擬出精密加工的倒角質感，讓卡片與按鈕看起來像是懸浮在畫布上方的實體物件，建立起一種引人入勝的觸覺暗示。
               </p>
             </div>
             <div className="flex flex-col gap-2">
-              <h4 className="font-ui text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">03. Overlay</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">03. Overlay</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 是系統中最高的層級，用於臨時出現且需立即關注的導航、選單或對話框，具備極大範圍的擴散投影與高級感的背景模糊材質，確保關鍵訊息能從繁雜的背景中脫穎而出。
               </p>

@@ -36,7 +36,7 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: #7d3d4a;
+  --badge-error-soft-fg: #af5a5a;
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
@@ -46,6 +46,9 @@
      be re-declared per :root/.dark/.light rather than via Tailwind `dark:`. */
   --chip-secondary-bg: rgba(83, 71, 168, 0.1);
   --chip-secondary-fg: var(--brand-syncrobotic);
+  --chip-secondary-bg-hover: rgba(83, 71, 168, 0.2);
+  --chip-secondary-bg-active: rgba(83, 71, 168, 0.3);
+  --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
 
   /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
      A single wash-neutral tone tuned per surface (see .dark/.light below)
@@ -65,9 +68,15 @@
      card) so overlapping avatars and presence dots read as a clean cutout
      rather than a mismatched outline. Scoped per :root/.dark/.light for the
      same forced-light-panel reason as Badge/Skeleton above. */
-  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
-  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-fallback-bg: #5347a8;
+  --avatar-fallback-fg: #ffffff;
+  --avatar-overflow-bg: #eae8f5;
+  --avatar-overflow-fg: #5347a8;
   --avatar-ring-color: #ffffff;
+  --avatar-status-online: #22c55e;
+  --avatar-status-busy: #ef4444;
+  --avatar-status-away: #f59e0b;
+  --avatar-status-offline: #94a3b8;
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
@@ -241,6 +250,7 @@
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
   --fc-section-rule: rgba(220,226,235,0.7);
+  --fc-section-number: #c0c5ce;
   --fc-glass-bg: rgba(255,255,255,0.7);
   --fc-glass-border: rgba(14,116,144,0.1);
   --fc-nav-muted: #605d7a;
@@ -262,7 +272,32 @@
   --btn-gradient-primary: linear-gradient(135deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
   --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
   --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
+
+  /* Primary interaction states — Figma light 8:132/126/120, dark 8:297/291/285.
+     Both modes carry identical values, so these stay in :root.
+     --btn-glow-primary above is a stronger, older glow (alpha 0.4 against Figma's
+     0.08); Button no longer uses it but Switch still does for its checked state. */
+  --btn-gradient-primary-hover: linear-gradient(135deg, #6859d3 0%, #3b2e8f 100%);
+  --btn-gradient-primary-active: linear-gradient(135deg, #403782 0%, #2b2269 50%, #1c163d 100%);
+  --btn-glow-primary-default: 0 10px 30px -10px rgba(45, 36, 99, 0.08), inset 0 1px 1px 1px rgba(255, 255, 255, 0.08);
+  --btn-glow-primary-hover: 0 15px 35px -10px rgba(83, 71, 168, 0.08);
+  --btn-inset-primary-active: inset 0 2px 4px 1px rgba(0, 0, 0, 0.08);
+  --btn-border-primary: rgba(83, 71, 168, 0.3);
   --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
+
+  /* Destructive interaction states — Figma light 8:204/8:213/8:219,
+     dark 8:342/8:351/8:357. Both modes carry identical values, so these stay
+     in :root and are NOT redefined under .dark. (The file's dark hover omits the
+     glow; the designer confirmed that's a slip, so it is applied in both modes.)
+     --btn-glow-destructive above is the older Default-state glow: Figma's
+     Default has no shadow, so Button no longer uses it, but Slider and Switch
+     still do for their aria-invalid state. */
+  --btn-gradient-destructive-hover: linear-gradient(135deg, #ff3f3b 0%, #ed3535 50%, #b71c1c 100%);
+  --btn-gradient-destructive-active: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.15)), var(--btn-gradient-destructive);
+  --btn-glow-destructive-hover: 0 10px 20px -5px rgba(229, 57, 53, 0.08);
+  --btn-inset-destructive-active: inset 0 2px 4px rgba(0, 0, 0, 0.08);
+  --btn-border-destructive: rgba(229, 57, 53, 0.3);
+  --btn-ring-destructive: rgba(229, 57, 53, 0.5);
 
   /* ---- Statistic / KPI (Figma Components > Statistic / KPI, node 491:7785) ----
      "Standard" cards are a translucent glass shell; "Gradient" cards tint the
@@ -385,15 +420,24 @@
 
   --chip-secondary-bg: rgba(255, 255, 255, 0.1);
   --chip-secondary-fg: #ffffff;
+  --chip-secondary-bg-hover: rgba(255, 255, 255, 0.2);
+  --chip-secondary-bg-active: rgba(255, 255, 255, 0.3);
+  --chip-secondary-fg-active: rgba(255, 255, 255, 0.7);
 
   --divider-color: rgba(255, 255, 255, 0.2);
 
   --skeleton-bg: rgba(255, 255, 255, 0.1);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 
-  --avatar-fallback-bg: rgba(255, 255, 255, 0.1);
+  --avatar-fallback-bg: #756dbb;
   --avatar-fallback-fg: #ffffff;
+  --avatar-overflow-bg: #1e1a4a;
+  --avatar-overflow-fg: #ffffff;
   --avatar-ring-color: var(--neutral-900);
+  --avatar-status-online: #22c55e;
+  --avatar-status-busy: #ef4444;
+  --avatar-status-away: #f59e0b;
+  --avatar-status-offline: #94a3b8;
 
   --card-hairline: rgba(255, 255, 255, 0.08);
 
@@ -525,21 +569,30 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: #7d3d4a;
+  --badge-error-soft-fg: #af5a5a;
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
   --chip-secondary-bg: rgba(83, 71, 168, 0.1);
   --chip-secondary-fg: var(--brand-syncrobotic);
+  --chip-secondary-bg-hover: rgba(83, 71, 168, 0.2);
+  --chip-secondary-bg-active: rgba(83, 71, 168, 0.3);
+  --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
 
   --divider-color: rgba(139, 150, 163, 0.7);
 
   --skeleton-bg: rgba(83, 71, 168, 0.08);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
-  --avatar-fallback-bg: rgba(83, 71, 168, 0.1);
-  --avatar-fallback-fg: var(--brand-syncrobotic);
+  --avatar-fallback-bg: #5347a8;
+  --avatar-fallback-fg: #ffffff;
+  --avatar-overflow-bg: #eae8f5;
+  --avatar-overflow-fg: #5347a8;
   --avatar-ring-color: #ffffff;
+  --avatar-status-online: #22c55e;
+  --avatar-status-busy: #ef4444;
+  --avatar-status-away: #f59e0b;
+  --avatar-status-offline: #94a3b8;
 
   --card-hairline: rgba(59, 46, 143, 0.05);
 
@@ -643,7 +696,6 @@
 @theme inline {
   --font-sans: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--font-smooch-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-ui: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);

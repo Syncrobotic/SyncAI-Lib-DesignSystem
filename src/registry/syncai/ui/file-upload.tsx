@@ -157,8 +157,8 @@ function FileUpload({
           <FileUp className="size-5 text-primary" aria-hidden="true" />
         </div>
         <div className="flex flex-col gap-1">
-          <p className="font-ui text-lg font-medium text-foreground">{label}</p>
-          <p className="font-ui text-xs text-muted-foreground">{hint}</p>
+          <p className="font-sans text-lg font-medium text-foreground">{label}</p>
+          <p className="font-sans text-xs text-muted-foreground">{hint}</p>
         </div>
       </div>
 
@@ -172,8 +172,8 @@ function FileUpload({
               <FileIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="truncate font-ui text-sm text-foreground">{entry.file.name}</span>
-                  <span className="shrink-0 font-ui text-xs text-muted-foreground">
+                  <span className="truncate font-sans text-sm text-foreground">{entry.file.name}</span>
+                  <span className="shrink-0 font-sans text-xs text-muted-foreground">
                     {formatBytes(entry.file.size)}
                   </span>
                 </div>

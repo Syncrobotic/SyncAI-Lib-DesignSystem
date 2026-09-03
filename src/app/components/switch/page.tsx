@@ -22,7 +22,7 @@ function StateRow({
     <div className="flex w-full items-center justify-between rounded p-4">
       <p
         className={cn(
-          "font-ui text-xs font-semibold tracking-[0.6px] uppercase",
+          "font-sans text-xs font-semibold tracking-[0.6px] uppercase",
           invalid ? "text-destructive" : "text-muted-foreground",
         )}
       >
@@ -53,7 +53,7 @@ function LabelRow({ dark, checked }: { dark?: boolean; checked?: boolean }) {
         dark ? "border-white/10 bg-white/5" : "border-border/50 bg-card",
       )}
     >
-      <p className="font-ui text-sm text-foreground">顯示所有通知</p>
+      <p className="font-sans text-sm text-foreground">顯示所有通知</p>
       <Switch defaultChecked={checked} />
     </div>
   );
@@ -81,8 +81,8 @@ function WithDescriptionDemo({ dark }: { dark?: boolean }) {
       )}
     >
       <div className="flex flex-col gap-1">
-        <p className="font-ui text-sm text-foreground">省電模式</p>
-        <p className="font-ui text-xs text-muted-foreground">降低背景活動與動態效果以延長續航力</p>
+        <p className="font-sans text-sm text-foreground">省電模式</p>
+        <p className="font-sans text-xs text-muted-foreground">降低背景活動與動態效果以延長續航力</p>
       </div>
       <Switch />
     </div>
@@ -100,8 +100,8 @@ function MultiLineDescriptionDemo({ dark }: { dark?: boolean }) {
       )}
     >
       <div className="flex flex-col gap-3">
-        <p className="font-ui text-sm text-foreground">{dark ? "進階數據收集與分析 (Dark)" : "進階數據收集與分析"}</p>
-        <p className="font-ui text-xs leading-relaxed text-muted-foreground">
+        <p className="font-sans text-sm text-foreground">{dark ? "進階數據收集與分析 (Dark)" : "進階數據收集與分析"}</p>
+        <p className="font-sans text-xs leading-relaxed text-muted-foreground">
           啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡。這些數據將用於優化演算法與預測系統維修需求。我們承諾絕不收集任何個人可識別資訊，並確保所有傳輸數據皆經過軍事級加密處理。
         </p>
       </div>
@@ -118,11 +118,11 @@ export default function SwitchPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Switch</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Switch</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Switch用於即時改變單一設定狀態的高頻互動元件，主要處理二元對立的決策（如：開啟/關閉、啟用/停用），核心特性在於即時生效性，用戶切換後，系統應立即執行變更，無需點擊額外的儲存或確定按鈕。
           </p>
         </header>
@@ -133,7 +133,7 @@ export default function SwitchPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

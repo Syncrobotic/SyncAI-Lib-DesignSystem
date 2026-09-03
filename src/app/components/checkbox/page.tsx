@@ -26,7 +26,7 @@ function StateRow({ state, label }: { state: CheckboxState; label: string }) {
       {state === "unchecked" && <Checkbox />}
       <p
         className={cn(
-          "font-ui text-[10px] font-bold tracking-[0.5px] uppercase",
+          "font-sans text-[10px] font-bold tracking-[0.5px] uppercase",
           state === "error" ? "text-destructive" : "text-muted-foreground",
         )}
       >
@@ -55,10 +55,10 @@ function DescriptionDemo({ dark }: { dark?: boolean }) {
     <label className="flex w-full max-w-[320px] items-start gap-3">
       <Checkbox checked className="mt-0.5" />
       <span className="flex flex-col gap-1.5">
-        <span className="font-ui text-sm font-bold text-foreground">
+        <span className="font-sans text-sm font-bold text-foreground">
           {dark ? "Bioluminescent Telemetry" : "Enable Quantum Encryption"}
         </span>
-        <span className="font-ui text-xs leading-relaxed text-muted-foreground">
+        <span className="font-sans text-xs leading-relaxed text-muted-foreground">
           {dark
             ? "Enables high-vis reporting modules designed for deep-layer node synchronization in total darkness."
             : "Secures data packets using crystalline lattice algorithms for impenetrable security during atmospheric transitions."}
@@ -74,7 +74,7 @@ function GroupItem({ label, checked }: { label: string; checked: boolean }) {
   return (
     <label className="flex items-center gap-3">
       <Checkbox checked={checked} />
-      <span className="font-ui text-sm text-foreground">{label}</span>
+      <span className="font-sans text-sm text-foreground">{label}</span>
     </label>
   );
 }
@@ -97,7 +97,7 @@ function GroupStyleDemo({ dark }: { dark?: boolean }) {
     <div className="flex w-full max-w-[320px] flex-col gap-4">
       <label className="flex items-center gap-3 border-b border-border pb-3.5">
         <Checkbox checked="indeterminate" />
-        <span className="font-ui text-xs font-bold tracking-[1.2px] text-foreground uppercase">{heading}</span>
+        <span className="font-sans text-xs font-bold tracking-[1.2px] text-foreground uppercase">{heading}</span>
       </label>
       <div className="flex flex-col gap-4 pl-8">
         {items.map((item) => (
@@ -119,8 +119,8 @@ function TableDemo() {
         <thead>
           <tr className="border-b border-border text-left">
             <th className="w-10 py-3" />
-            <th className="py-3 font-ui text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">ID</th>
-            <th className="py-3 text-center font-ui text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">
+            <th className="py-3 font-sans text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">ID</th>
+            <th className="py-3 text-center font-sans text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">
               Actions
             </th>
           </tr>
@@ -137,7 +137,7 @@ function TableDemo() {
               <td className="py-3 pl-1">
                 <Checkbox checked={row.checked} />
               </td>
-              <td className="py-3 font-ui text-sm text-foreground">NODE-882</td>
+              <td className="py-3 font-sans text-sm text-foreground">NODE-882</td>
               <td className="py-3 text-right">
                 <button
                   type="button"
@@ -163,11 +163,11 @@ export default function CheckboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Checkbox</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Checkbox</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             複選框允許用戶在一個預定義的選項集合中同時選取多項，或針對單一條款進行二元狀態（開啟/關閉）的切換，與單選按鈕（Radio）不同，複選框各個選項之間具備邏輯上的獨立性，不會因其中一項的變動而影響其他選項。
           </p>
         </header>
@@ -178,7 +178,7 @@ export default function CheckboxPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"

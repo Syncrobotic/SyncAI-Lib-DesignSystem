@@ -49,7 +49,7 @@ function DialColumn({
 
   return (
     <div className="flex flex-col items-center gap-4" data-slot="time-picker-column">
-      <span className="font-ui text-[10px] font-bold tracking-[-0.5px] text-primary uppercase">{label}</span>
+      <span className="font-sans text-[10px] font-bold tracking-[-0.5px] text-primary uppercase">{label}</span>
       <div
         onWheel={handleWheel}
         className="flex h-[240px] w-16 flex-col items-center justify-center gap-1 overflow-hidden"
@@ -63,7 +63,7 @@ function DialColumn({
               onClick={() => onChange(entry)}
               aria-current={isCenter || undefined}
               className={cn(
-                "flex h-11 w-full shrink-0 items-center justify-center rounded-[4px] font-ui text-2xl tabular-nums transition-colors",
+                "flex h-11 w-full shrink-0 items-center justify-center rounded-[4px] font-sans text-2xl tabular-nums transition-colors",
                 isCenter
                   ? "bg-primary/[0.08] font-bold text-primary"
                   : "text-foreground/70 opacity-40 hover:opacity-70",
@@ -85,7 +85,7 @@ function DigitalDial({ value, onChange }: { value: TimeValue; onChange: (value: 
       className="flex items-center gap-6 rounded-[16px] border border-white/20 bg-white/60 px-8 py-8 shadow-e3 backdrop-blur-md dark:bg-popover/60"
     >
       <DialColumn label="Hours" value={value.hours} max={24} onChange={(hours) => onChange({ ...value, hours })} />
-      <span className="pb-11 font-ui text-3xl font-bold text-muted-foreground/40" aria-hidden="true">
+      <span className="pb-11 font-sans text-3xl font-bold text-muted-foreground/40" aria-hidden="true">
         :
       </span>
       <DialColumn
@@ -94,7 +94,7 @@ function DigitalDial({ value, onChange }: { value: TimeValue; onChange: (value: 
         max={60}
         onChange={(minutes) => onChange({ ...value, minutes })}
       />
-      <span className="pb-11 font-ui text-3xl font-bold text-muted-foreground/40" aria-hidden="true">
+      <span className="pb-11 font-sans text-3xl font-bold text-muted-foreground/40" aria-hidden="true">
         :
       </span>
       <DialColumn

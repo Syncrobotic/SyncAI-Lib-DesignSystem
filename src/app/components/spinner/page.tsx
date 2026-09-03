@@ -20,7 +20,7 @@ function SizesDemo({ dark }: { dark?: boolean }) {
         <div key={s.size} className="flex flex-col items-center gap-3">
           <Spinner size={s.size} />
           <span
-            className={`font-ui text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+            className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
           >
             {s.label}
           </span>
@@ -48,7 +48,7 @@ function ColorsDemo({ dark }: { dark?: boolean }) {
         <div key={t.tone} className="flex flex-col items-center gap-3">
           <Spinner tone={t.tone} size="lg" />
           <span
-            className={`font-ui text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+            className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
           >
             {t.label}
           </span>
@@ -59,7 +59,7 @@ function ColorsDemo({ dark }: { dark?: boolean }) {
           <Spinner tone="on-brand" size="md" />
         </div>
         <span
-          className={`font-ui text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+          className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
         >
           On-brand
         </span>
@@ -88,7 +88,7 @@ function InButtonDemo() {
       <Button variant="secondary" loading>
         Processing
       </Button>
-      <Button variant="outline" disabled aria-busy={true}>
+      <Button variant="secondary" disabled aria-busy={true}>
         <Spinner size="xs" tone="current" />
         Manual composition
       </Button>
@@ -123,11 +123,11 @@ export default function SpinnerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Spinner</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spinner</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             Spinner
             用於表示一段不確定時長的載入或處理狀態，以簡潔的環形筆觸持續旋轉，替使用者建立「系統正在運作」的即時回饋。相較於
             Progress 著重呈現明確的完成百分比，Spinner
@@ -183,7 +183,7 @@ export default function SpinnerPage() {
         <Reveal>
           <ShowcaseSection
             title="04. In Button"
-            code={`<Button loading>Saving</Button>\n<Button variant="secondary" loading>Processing</Button>\n<Button variant="outline" disabled>\n  <Spinner size="xs" tone="current" />\n  Manual composition\n</Button>`}
+            code={`<Button loading>Saving</Button>\n<Button variant="secondary" loading>Processing</Button>\n<Button variant="secondary" disabled>\n  <Spinner size="xs" tone="current" />\n  Manual composition\n</Button>`}
           >
             <PreviewPanel>
               <InButtonDemo />

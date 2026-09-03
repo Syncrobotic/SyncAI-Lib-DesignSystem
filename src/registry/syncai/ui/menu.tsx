@@ -47,7 +47,7 @@ function MenuLabel({
       data-slot="menu-label"
       data-inset={inset}
       className={cn(
-        "px-2 py-1.5 font-ui text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase data-[inset]:pl-8",
+        "px-2 py-1.5 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase data-[inset]:pl-8",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn("ml-auto font-ui text-xs tracking-widest text-muted-foreground", className)}
+      className={cn("ml-auto font-sans text-xs tracking-widest text-muted-foreground", className)}
       {...props}
     />
   );

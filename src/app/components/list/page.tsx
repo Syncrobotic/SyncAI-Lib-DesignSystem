@@ -74,11 +74,11 @@ export default function ListPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>List</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">List</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             List 專注於快速縱向掃描、輕量級資訊分層、以及直覺性的功能導航，根據各式應用情境，自由置入任何所需的按鈕、圖示、勾選框或數據，達成萬物皆可嵌入的彈性。
           </p>
         </header>

@@ -82,7 +82,7 @@ function StatisticLabel({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="statistic-label"
       className={cn(
-        "font-ui text-sm font-bold tracking-[0.55px] text-(--statistic-label-fg) uppercase",
+        "font-sans text-sm font-bold tracking-[0.55px] text-(--statistic-label-fg) uppercase",
         className,
       )}
       {...props}
@@ -104,7 +104,7 @@ function StatisticValue({ value, prefix, suffix, className, ...props }: Statisti
   return (
     <p
       data-slot="statistic-value"
-      className={cn("font-ui text-[40px] leading-10 font-bold text-(--statistic-value-fg)", className)}
+      className={cn("font-sans text-[40px] leading-10 font-bold text-(--statistic-value-fg)", className)}
       {...props}
     >
       {prefix}
@@ -117,7 +117,7 @@ function StatisticValue({ value, prefix, suffix, className, ...props }: Statisti
 /* ---------------------------------------------------- Trend ---------------------------------------------------- */
 
 const statisticTrendVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-xl px-2 py-0.5 font-ui text-xs leading-4 font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-xl px-2 py-0.5 font-sans text-xs leading-4 font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       direction: {
@@ -157,7 +157,7 @@ function StatisticTrend({ direction = "up", value, icon = false, className, ...p
 
 function StatisticMeta({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p data-slot="statistic-meta" className={cn("font-ui text-xs leading-4 text-(--statistic-meta-fg)", className)} {...props} />
+    <p data-slot="statistic-meta" className={cn("font-sans text-xs leading-4 text-(--statistic-meta-fg)", className)} {...props} />
   );
 }
 

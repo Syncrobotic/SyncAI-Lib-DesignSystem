@@ -19,7 +19,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-ui text-xs font-bold tracking-[0.4px] uppercase",
+        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
         tone === "default" && "text-foreground",
         tone === "muted" && "text-muted-foreground",
         tone === "error" && "text-destructive",
@@ -32,7 +32,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
 
 function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
   return (
-    <p className={cn("font-ui text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
       {children}
     </p>
   );
@@ -275,11 +275,11 @@ export default function SelectPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-ui text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
             Components &gt; <span>Select</span>
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Select</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             選擇組件是系統中處理結構化決策的核心媒介，當輸入選項超過三項或需要節省介面空間時，選擇組件透過下拉式清單提供預定義的選項，在減少用戶的輸入負擔，同時確保輸入數據的格式高度統一，維持系統數據的一致性。
           </p>
         </header>
@@ -290,7 +290,7 @@ export default function SelectPage() {
         {brandTabs.map((tab) => (
           <span
             key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-ui text-xs font-bold tracking-[1.2px] uppercase ${
+            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
               tab.active
                 ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
                 : "text-(--neutral-400)"
