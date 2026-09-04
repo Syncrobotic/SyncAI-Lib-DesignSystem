@@ -40,7 +40,9 @@ describe("Combobox", () => {
 
   it("applies invalid styling via aria-invalid", () => {
     render(<Combobox options={options} aria-invalid />);
-    expect(screen.getByRole("combobox")).toHaveClass("aria-invalid:border-destructive");
+    const trigger = screen.getByRole("combobox");
+    expect(trigger).toHaveAttribute("aria-invalid", "true");
+    expect(trigger).toHaveClass("aria-invalid:border-[color:var(--cbx-error-border)]");
   });
 
   it("opens on click, filters options by typing, and commits a selection", () => {

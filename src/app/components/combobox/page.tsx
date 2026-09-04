@@ -10,26 +10,33 @@ import { cn } from "@/lib/utils";
 
 type Tone = "default" | "muted" | "error";
 
+// Figma — website page 335:4584. Label is 14px bold uppercase with no tracking
+// (it was 12px + 0.4px here), and the helper differs by mode: 14px sentence case
+// in light, 12px tracked tighter in dark. Both come from --cbx-* tokens.
 function FieldLabel({ tone = "default", children }: { tone?: Tone; children: React.ReactNode }) {
   return (
-    <p
-      className={cn(
-        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
-        tone === "default" && "text-foreground",
-        tone === "muted" && "text-muted-foreground",
-        tone === "error" && "text-destructive",
-      )}
-    >
-      {children}
-    </p>
+    <div className="flex w-full flex-col items-start px-1">
+      <p
+        className={cn(
+          "font-sans text-[14px] font-bold uppercase",
+          tone === "default" && "text-(--cbx-label-fg)",
+          tone === "muted" && "text-(--cbx-label-disabled-fg)",
+          tone === "error" && "text-(--cbx-label-error-fg)",
+        )}
+      >
+        {children}
+      </p>
+    </div>
   );
 }
 
-function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
+function HelperText({ children }: { children: React.ReactNode }) {
   return (
-    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
-      {children}
-    </p>
+    <div className="flex w-full items-center px-1">
+      <p className="font-sans text-[length:var(--cbx-helper-size)]/[15px] tracking-[var(--cbx-helper-tracking)] text-(--cbx-label-error-fg)">
+        {children}
+      </p>
+    </div>
   );
 }
 
@@ -45,10 +52,14 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex w-full flex-col gap-2">
-      <FieldLabel tone={tone}>{label}</FieldLabel>
-      {children}
-      {helper ? <HelperText error={tone === "error"}>{helper}</HelperText> : null}
+    // 7.5px to the helper, 8px from label to field, and the disabled row is faded
+    // as a whole — the trigger fades again on top of it, as the file has it.
+    <div className={cn("flex w-full flex-col gap-[7.5px]", tone === "muted" && "opacity-60")}>
+      <div className="flex w-full flex-col gap-2">
+        <FieldLabel tone={tone}>{label}</FieldLabel>
+        {children}
+      </div>
+      {helper ? <HelperText>{helper}</HelperText> : null}
     </div>
   );
 }
@@ -110,7 +121,7 @@ function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDiv
           options={channelOptions}
           disabled
           placeholder="Disabled Selection"
-          startAdornment={<Lock className="size-4 shrink-0" aria-hidden="true" />}
+          startAdornment={<Lock className="h-[12.25px] w-[9.333px] shrink-0" aria-hidden="true" />}
           container={container}
         />
       </Field>
@@ -125,7 +136,7 @@ function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDiv
           options={[{ value: "corrupted", label: "Corrupted Fragment" }]}
           defaultValue="corrupted"
           aria-invalid
-          endAdornment={<CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />}
+          endAdornment={<CircleAlert className="size-5 shrink-0 text-(--cbx-error-fg)" aria-hidden="true" />}
           container={container}
         />
       </Field>
@@ -146,7 +157,7 @@ function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTM
           options={tierOptions}
           disabled
           placeholder="Disabled Selection"
-          startAdornment={<Lock className="size-4 shrink-0" aria-hidden="true" />}
+          startAdornment={<Lock className="h-[12.25px] w-[9.333px] shrink-0" aria-hidden="true" />}
           container={container}
         />
       </Field>
@@ -161,7 +172,7 @@ function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTM
           options={[{ value: "corrupted", label: "Corrupted Fragment" }]}
           defaultValue="corrupted"
           aria-invalid
-          endAdornment={<CircleAlert className="size-4 shrink-0 text-destructive" aria-hidden="true" />}
+          endAdornment={<CircleAlert className="size-5 shrink-0 text-(--cbx-error-fg)" aria-hidden="true" />}
           container={container}
         />
       </Field>
@@ -184,8 +195,8 @@ export default function ComboboxPage() {
             Combobox / Autocomplete
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Combobox / Autocomplete
-            結合文字輸入框下拉選單，主要用於解決海量數據（如國家、地址、會員資料）在傳統下拉選單中滾動查找不易的痛點，讓使用者能透過打字，即時進行模糊搜尋、聯想推薦，甚至是自由建立新標籤。
+            Combobox
+            是結合文字輸入框與下拉選單的複合型高階元件，主要用於解決海量數據在傳統下拉選單中滾動查找不易的痛點，讓使用者能透過即時鍵入打字，進行模糊搜尋、聯想推薦，甚至是自由建立與新增全新標籤。
           </p>
         </header>
       </Reveal>

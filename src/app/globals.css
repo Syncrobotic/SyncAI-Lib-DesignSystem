@@ -145,6 +145,51 @@
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   --cb-table-row-border: #e0e8ef;
 
+  /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
+     library 229:378, website page 335:4584) ----
+     The two modes diverge more than usual here: light is a pale glass field on
+     white, dark is a brand-tinted glass on near-black with a lit text shadow, and
+     even the horizontal padding differs (17 vs 21). So every mode-dependent value
+     goes through a token and the component names none of them directly. Chip and
+     ring tints read --brand-active, since the file paints them in the brand.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as the
+     blocks above. */
+  --cbx-label-fg: #1a1a2e;
+  --cbx-label-disabled-fg: #737685;
+  --cbx-label-error-fg: #c0392b;
+  --cbx-px: 17px;
+  --cbx-border: rgba(204, 201, 229, 0.68);
+  --cbx-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --cbx-blur: 8px;
+  --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --cbx-inset: inset 0 0 #0000;
+  --cbx-value-fg: #1a1a2e;
+  --cbx-placeholder-fg: #747676;
+  --cbx-text-shadow: none;
+  --cbx-disabled-border: rgba(195, 198, 214, 0.2);
+  --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
+  --cbx-disabled-fg: #737685;
+  --cbx-error-border: #c0392b;
+  --cbx-error-fg: #c0392b;
+  --cbx-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
+  --cbx-helper-size: 14px;
+  --cbx-helper-tracking: 0px;
+  --cbx-chips-px: 11px;
+  --cbx-chips-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --cbx-chips-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.3) 100%);
+  --cbx-chips-blur: 6px;
+  --cbx-chips-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 4%, transparent);
+  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+  --cbx-chip-pl: 13px;
+  --cbx-chip-pr: 9px;
+  --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --cbx-chip-border: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-chip-fg: var(--brand-active);
+  --cbx-chip-blur: 4px;
+  --cbx-chip-shadow: 0 0 #0000;
+  --cbx-chip-remove-opacity: 0.6;
+  --cbx-add-fg: #686f97;
+
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
      without competing with the elevation shadow. Scoped per
@@ -547,6 +592,51 @@
   --cb-table-row-selected-bg: rgba(255, 255, 255, 0.15);
   --cb-table-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
 
+  /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
+     library 229:378, website page 335:4584) ----
+     The two modes diverge more than usual here: light is a pale glass field on
+     white, dark is a brand-tinted glass on near-black with a lit text shadow, and
+     even the horizontal padding differs (17 vs 21). So every mode-dependent value
+     goes through a token and the component names none of them directly. Chip and
+     ring tints read --brand-active, since the file paints them in the brand.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as the
+     blocks above. */
+  --cbx-label-fg: #f0f0f5;
+  --cbx-label-disabled-fg: #71718a;
+  --cbx-label-error-fg: #ff5252;
+  --cbx-px: 21px;
+  --cbx-border: rgba(123, 114, 196, 0.65);
+  --cbx-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-blur: 16px;
+  --cbx-shadow: 0 0 #0000;
+  --cbx-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --cbx-value-fg: #f0f0f5;
+  --cbx-placeholder-fg: rgba(255, 255, 255, 0.55);
+  --cbx-text-shadow: 0 0 12px rgba(157, 149, 209, 0.5);
+  --cbx-disabled-border: rgba(255, 255, 255, 0.2);
+  --cbx-disabled-veil: rgba(0, 0, 0, 0.4);
+  --cbx-disabled-fg: #71718a;
+  --cbx-error-border: #ff5252;
+  --cbx-error-fg: #ff5252;
+  --cbx-error-inset: inset 0 0 #0000;
+  --cbx-helper-size: 12px;
+  --cbx-helper-tracking: -0.25px;
+  --cbx-chips-px: 11px;
+  --cbx-chips-border: rgba(123, 114, 196, 0.65);
+  --cbx-chips-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-chips-blur: 16px;
+  --cbx-chips-shadow: 0 0 #0000;
+  --cbx-chips-ring: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --cbx-chip-pl: 17px;
+  --cbx-chip-pr: 13px;
+  --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 45%, transparent);
+  --cbx-chip-border: rgba(123, 114, 196, 0.6);
+  --cbx-chip-fg: #f0f0f5;
+  --cbx-chip-blur: 8px;
+  --cbx-chip-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --cbx-chip-remove-opacity: 0.9;
+  --cbx-add-fg: rgba(255, 255, 255, 0.6);
+
   --card-hairline: rgba(255, 255, 255, 0.08);
 
   --progress-track: rgba(255, 255, 255, 0.05);
@@ -741,6 +831,51 @@
   --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   --cb-table-row-border: #e0e8ef;
+
+  /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
+     library 229:378, website page 335:4584) ----
+     The two modes diverge more than usual here: light is a pale glass field on
+     white, dark is a brand-tinted glass on near-black with a lit text shadow, and
+     even the horizontal padding differs (17 vs 21). So every mode-dependent value
+     goes through a token and the component names none of them directly. Chip and
+     ring tints read --brand-active, since the file paints them in the brand.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as the
+     blocks above. */
+  --cbx-label-fg: #1a1a2e;
+  --cbx-label-disabled-fg: #737685;
+  --cbx-label-error-fg: #c0392b;
+  --cbx-px: 17px;
+  --cbx-border: rgba(204, 201, 229, 0.68);
+  --cbx-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --cbx-blur: 8px;
+  --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --cbx-inset: inset 0 0 #0000;
+  --cbx-value-fg: #1a1a2e;
+  --cbx-placeholder-fg: #747676;
+  --cbx-text-shadow: none;
+  --cbx-disabled-border: rgba(195, 198, 214, 0.2);
+  --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
+  --cbx-disabled-fg: #737685;
+  --cbx-error-border: #c0392b;
+  --cbx-error-fg: #c0392b;
+  --cbx-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
+  --cbx-helper-size: 14px;
+  --cbx-helper-tracking: 0px;
+  --cbx-chips-px: 11px;
+  --cbx-chips-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --cbx-chips-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.3) 100%);
+  --cbx-chips-blur: 6px;
+  --cbx-chips-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 4%, transparent);
+  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+  --cbx-chip-pl: 13px;
+  --cbx-chip-pr: 9px;
+  --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --cbx-chip-border: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-chip-fg: var(--brand-active);
+  --cbx-chip-blur: 4px;
+  --cbx-chip-shadow: 0 0 #0000;
+  --cbx-chip-remove-opacity: 0.6;
+  --cbx-add-fg: #686f97;
 
   --card-hairline: rgba(59, 46, 143, 0.05);
 

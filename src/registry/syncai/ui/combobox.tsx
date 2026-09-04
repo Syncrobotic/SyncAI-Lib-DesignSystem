@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronsUpDown, Search, X } from "lucide-react";
+import { Check, ChevronDown, Search, X } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
@@ -12,8 +12,24 @@ export interface ComboboxOption {
   disabled?: boolean;
 }
 
+// SyncAI Component Library › Combobox / Autocomplete
+// Figma — library 229:378, as consumed by website page 335:4584.
+// Colours, padding and blur all come from --cbx-* because the two modes diverge
+// past what a `dark:` pair would keep readable — see the token block's note.
 const triggerClass =
-  "flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background/40 px-3.5 py-2 text-sm text-foreground shadow-e1 outline-none backdrop-blur-[8px] transition-[color,box-shadow,border-color] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20";
+  "flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border px-[var(--cbx-px)] " +
+  "text-[16px]/[20px] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
+  "border-[color:var(--cbx-border)] bg-[image:var(--cbx-bg)] backdrop-blur-[var(--cbx-blur)] " +
+  "text-[color:var(--cbx-value-fg)] [text-shadow:var(--cbx-text-shadow)] " +
+  "not-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
+  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
+  // Disabled drops the glass for a flat veil and desaturates, which is what the
+  // file's white `mix-blend-saturation` layer does.
+  "disabled:cursor-not-allowed disabled:border-[color:var(--cbx-disabled-border)] " +
+  "disabled:bg-[image:none] disabled:bg-[color:var(--cbx-disabled-veil)] " +
+  "disabled:text-[color:var(--cbx-disabled-fg)] disabled:opacity-50 disabled:saturate-0 " +
+  "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:text-[color:var(--cbx-error-fg)] " +
+  "aria-invalid:shadow-[var(--cbx-error-inset)]";
 
 const popoverContentClass =
   "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden rounded-lg border border-input bg-popover text-popover-foreground shadow-e1 outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2";
@@ -148,12 +164,12 @@ function Combobox({
         >
           <span className="flex min-w-0 flex-1 items-center gap-3 truncate">
             {startAdornment}
-            <span className={cn("truncate", !selectedOption && "text-muted-foreground")}>
+            <span className={cn("truncate", !selectedOption && "text-[color:var(--cbx-placeholder-fg)]")}>
               {selectedOption ? selectedOption.label : placeholder}
             </span>
           </span>
           {endAdornment}
-          <ChevronsUpDown className="size-4 shrink-0 opacity-60" aria-hidden="true" />
+          <ChevronDown className="size-5 shrink-0" aria-hidden="true" />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
@@ -354,7 +370,18 @@ function Autocomplete({
           data-disabled={disabled ? "" : undefined}
           aria-disabled={disabled}
           className={cn(
-            "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-input bg-background/40 px-2.5 py-1.5 shadow-e1 outline-none backdrop-blur-[8px] transition-[color,box-shadow,border-color] duration-200 ease-out has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[disabled]:bg-muted",
+            // h-10 with centred items rather than the file's h-40/py-13: the chips are
+            // 30px, so the stated padding cannot hold them and Figma's fixed height wins.
+            "flex h-10 w-full items-center gap-2 overflow-hidden rounded-[8px] border " +
+              "px-[var(--cbx-chips-px)] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
+              "border-[color:var(--cbx-chips-border)] bg-[image:var(--cbx-chips-bg)] " +
+              "backdrop-blur-[var(--cbx-chips-blur)] " +
+              "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-chips-shadow),var(--cbx-chips-ring)] " +
+              "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 " +
+              "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:shadow-[var(--cbx-error-inset)] " +
+              "data-disabled:cursor-not-allowed data-disabled:border-[color:var(--cbx-disabled-border)] " +
+              "data-disabled:bg-[image:none] data-disabled:bg-[color:var(--cbx-disabled-veil)] " +
+              "data-disabled:opacity-50 data-disabled:saturate-0",
             className,
           )}
           {...props}
@@ -364,7 +391,12 @@ function Autocomplete({
             <span
               key={option.value}
               data-slot="autocomplete-chip"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-primary/10 bg-primary/[0.06] py-1 pl-3 pr-2 text-xs text-primary"
+              className={cn(
+                "inline-flex shrink-0 items-center gap-2 rounded-[12px] border py-[7px]",
+                "pl-[var(--cbx-chip-pl)] pr-[var(--cbx-chip-pr)] text-[12px]/[16px]",
+                "border-[color:var(--cbx-chip-border)] bg-[var(--cbx-chip-bg)] text-[color:var(--cbx-chip-fg)]",
+                "backdrop-blur-[var(--cbx-chip-blur)] shadow-[var(--cbx-chip-shadow)] [text-shadow:var(--cbx-text-shadow)]",
+              )}
             >
               {option.label}
               <button
@@ -373,7 +405,7 @@ function Autocomplete({
                 onClick={() => removeValue(option.value)}
                 aria-label={`Remove ${option.label}`}
                 data-slot="autocomplete-chip-remove"
-                className="rounded-full p-0.5 text-primary/60 transition-colors hover:bg-primary/10 hover:text-primary disabled:pointer-events-none"
+                className="opacity-[var(--cbx-chip-remove-opacity)] transition-opacity hover:opacity-100 disabled:pointer-events-none"
               >
                 <X className="size-3" aria-hidden="true" />
               </button>
@@ -396,7 +428,7 @@ function Autocomplete({
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             data-slot="autocomplete-input"
-            className="min-w-[80px] flex-1 bg-transparent text-sm text-foreground italic outline-none placeholder:text-muted-foreground/70 placeholder:italic disabled:cursor-not-allowed"
+            className="min-w-[60px] flex-1 bg-transparent pl-2 text-[12px]/[16px] text-[color:var(--cbx-value-fg)] outline-none placeholder:text-[color:var(--cbx-add-fg)] disabled:cursor-not-allowed"
           />
           {selectedValues.length > 0 && !disabled ? (
             <button
@@ -404,9 +436,9 @@ function Autocomplete({
               onClick={clearAll}
               aria-label="Clear all"
               data-slot="autocomplete-clear"
-              className="ml-auto flex shrink-0 items-center justify-center rounded-full p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              className="ml-auto flex shrink-0 items-center justify-center text-[color:var(--cbx-value-fg)] opacity-70 transition-opacity hover:opacity-100"
             >
-              <X className="size-3.5" aria-hidden="true" />
+              <X className="size-4" aria-hidden="true" />
             </button>
           ) : null}
         </div>
