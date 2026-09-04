@@ -22,7 +22,11 @@ const triggerClass =
   "border-[color:var(--cbx-border)] bg-[image:var(--cbx-bg)] backdrop-blur-[var(--cbx-blur)] " +
   "text-[color:var(--cbx-value-fg)] [text-shadow:var(--cbx-text-shadow)] " +
   "not-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
-  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
+  "not-disabled:hover:border-[color:var(--cbx-hover-border)] not-disabled:hover:bg-[image:var(--cbx-hover-bg)] " +
+  "not-disabled:hover:text-[color:var(--cbx-hover-fg)] not-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
+  "data-[state=open]:rounded-b-none data-[state=open]:border-[color:var(--cbx-open-border)] " +
+  "data-[state=open]:shadow-[var(--cbx-open-ring)] " +
+  "focus-visible:border-[color:var(--cbx-open-border)] focus-visible:shadow-[var(--cbx-open-ring)] " +
   // Disabled drops the glass for a flat veil and desaturates, which is what the
   // file's white `mix-blend-saturation` layer does.
   "disabled:cursor-not-allowed disabled:border-[color:var(--cbx-disabled-border)] " +
@@ -31,11 +35,19 @@ const triggerClass =
   "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:text-[color:var(--cbx-error-fg)] " +
   "aria-invalid:shadow-[var(--cbx-error-inset)]";
 
+// The file draws the list joined to the field — square top corners, no gap — so
+// the popover opens at sideOffset 0 and only rounds its bottom.
 const popoverContentClass =
-  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden rounded-lg border border-input bg-popover text-popover-foreground shadow-e1 outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2";
+  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden border border-transparent p-[9px] " +
+  "rounded-t-none rounded-b-[8px] bg-[image:var(--cbx-list-bg)] backdrop-blur-[var(--cbx-blur)] " +
+  "shadow-[var(--cbx-list-shadow)] outline-none " +
+  "data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 " +
+  "data-[state=open]:fade-in-0 data-[side=top]:rounded-b-none data-[side=top]:rounded-t-[8px]";
 
 const listItemClass =
-  "relative flex w-full cursor-pointer items-center gap-2 rounded-md py-2 pr-8 pl-2 text-sm select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] " +
+  "px-4 py-3 text-[16px]/[20px] text-[color:var(--cbx-item-fg)] select-none " +
+  "data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 function normalize(value: string) {
   return value.trim().toLowerCase();
@@ -176,15 +188,20 @@ function Combobox({
         <PopoverPrimitive.Content
           data-slot="combobox-content"
           align="start"
-          sideOffset={8}
+          sideOffset={0}
           className={popoverContentClass}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             inputRef.current?.focus();
           }}
         >
-          <div className="flex items-center gap-2 border-b border-border px-3">
-            <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          {/* The file has no search row — its Dropdown types into the trigger — so
+              this keeps the component's own model but wears the list's tokens. */}
+          <div className="mb-1 flex items-center gap-2 rounded-[4px] px-4">
+            <Search
+              className="size-4 shrink-0 text-[color:var(--cbx-placeholder-fg)]"
+              aria-hidden="true"
+            />
             <input
               ref={inputRef}
               value={query}
@@ -195,10 +212,10 @@ function Combobox({
               onKeyDown={handleKeyDown}
               placeholder={searchPlaceholder}
               data-slot="combobox-search"
-              className="h-10 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+              className="h-9 w-full bg-transparent text-[16px]/[20px] text-[color:var(--cbx-item-fg)] outline-none placeholder:text-[color:var(--cbx-placeholder-fg)]"
             />
           </div>
-          <div id={listId} role="listbox" className="max-h-64 overflow-y-auto p-1">
+          <div id={listId} role="listbox" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
             {filtered.length === 0 ? (
               <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
             ) : (
@@ -214,13 +231,17 @@ function Combobox({
                     data-disabled={option.disabled ? "" : undefined}
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => commit(option)}
-                    className={cn(listItemClass, index === activeIndex && "bg-accent text-accent-foreground")}
+                    className={cn(
+                      listItemClass,
+                      index === activeIndex &&
+                        "bg-[var(--cbx-item-hover-bg)] text-[color:var(--cbx-item-hover-fg)]",
+                      selected &&
+                        "bg-[var(--cbx-item-selected-bg)] text-[color:var(--cbx-item-hover-fg)]",
+                    )}
                   >
                     <span className="truncate">{option.label}</span>
                     {selected ? (
-                      <span className="absolute right-2 flex size-3.5 items-center justify-center">
-                        <Check className="size-4" aria-hidden="true" />
-                      </span>
+                      <Check className="size-[11.667px] shrink-0" aria-hidden="true" />
                     ) : null}
                   </div>
                 );
@@ -367,6 +388,9 @@ function Autocomplete({
         <div
           ref={anchorRef}
           data-slot="autocomplete"
+          // Radix only stamps data-state on a Trigger; this is an Anchor, so the
+          // open state is set here for the styling to hook onto.
+          data-state={isOpen ? "open" : "closed"}
           data-disabled={disabled ? "" : undefined}
           aria-disabled={disabled}
           className={cn(
@@ -377,7 +401,12 @@ function Autocomplete({
               "border-[color:var(--cbx-chips-border)] bg-[image:var(--cbx-chips-bg)] " +
               "backdrop-blur-[var(--cbx-chips-blur)] " +
               "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-chips-shadow),var(--cbx-chips-ring)] " +
-              "has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-[3px] has-[input:focus-visible]:ring-ring/50 " +
+              "not-data-disabled:hover:border-[color:var(--cbx-hover-border)] " +
+              "not-data-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
+              "data-[state=open]:rounded-b-none data-[state=open]:border-[color:var(--cbx-open-border)] " +
+              "data-[state=open]:shadow-[var(--cbx-open-ring)] " +
+              "has-[input:focus-visible]:border-[color:var(--cbx-open-border)] " +
+              "has-[input:focus-visible]:shadow-[var(--cbx-open-ring)] " +
               "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:shadow-[var(--cbx-error-inset)] " +
               "data-disabled:cursor-not-allowed data-disabled:border-[color:var(--cbx-disabled-border)] " +
               "data-disabled:bg-[image:none] data-disabled:bg-[color:var(--cbx-disabled-veil)] " +
@@ -447,7 +476,7 @@ function Autocomplete({
         <PopoverPrimitive.Content
           data-slot="autocomplete-content"
           align="start"
-          sideOffset={8}
+          sideOffset={0}
           className={popoverContentClass}
           onOpenAutoFocus={(event) => event.preventDefault()}
           onCloseAutoFocus={(event) => event.preventDefault()}
@@ -457,7 +486,7 @@ function Autocomplete({
             }
           }}
         >
-          <div id={listId} role="listbox" className="max-h-64 overflow-y-auto p-1">
+          <div id={listId} role="listbox" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
             {rowCount === 0 ? (
               <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
             ) : (
@@ -471,8 +500,9 @@ function Autocomplete({
                     onMouseEnter={() => setActiveIndex(index)}
                     onClick={() => addValue(option.value)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm select-none",
-                      index === activeIndex && "bg-accent text-accent-foreground",
+                      listItemClass,
+                      index === activeIndex &&
+                        "bg-[var(--cbx-item-hover-bg)] text-[color:var(--cbx-item-hover-fg)]",
                     )}
                   >
                     {option.label}
@@ -486,7 +516,8 @@ function Autocomplete({
                     onMouseEnter={() => setActiveIndex(filtered.length)}
                     onClick={() => addValue(trimmedQuery)}
                     className={cn(
-                      "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm text-primary select-none",
+                      listItemClass,
+                      "text-[color:var(--cbx-item-hover-fg)]",
                       activeIndex === filtered.length && "bg-accent",
                     )}
                   >

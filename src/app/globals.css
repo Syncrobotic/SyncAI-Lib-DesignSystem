@@ -195,6 +195,18 @@
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
   --cbx-add-fg: #686f97;
+  --cbx-hover-border: var(--brand-active);
+  --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
+  --cbx-hover-fg: var(--brand-active);
+  --cbx-hover-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-open-border: var(--brand-active);
+  --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent), 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-list-bg: linear-gradient(134.63deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --cbx-list-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  --cbx-item-fg: #434654;
+  --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --cbx-item-hover-fg: var(--brand-active);
+  --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
@@ -642,6 +654,18 @@
   --cbx-chip-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 20%, transparent);
   --cbx-chip-remove-opacity: 0.9;
   --cbx-add-fg: rgba(255, 255, 255, 0.6);
+  --cbx-hover-border: var(--brand-tint-strong);
+  --cbx-hover-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-hover-fg: #f0f0f5;
+  --cbx-hover-shadow: 0 0 30px 0 color-mix(in srgb, var(--brand-glow) 8%, transparent);
+  --cbx-open-border: var(--brand-tint-strong);
+  --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-glow) 8%, transparent), 0 0 30px 0 color-mix(in srgb, var(--brand-glow) 8%, transparent);
+  --cbx-list-bg: linear-gradient(134.63deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-list-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --cbx-item-fg: #ffffff;
+  --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
+  --cbx-item-hover-fg: #ffffff;
+  --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
 
   --card-hairline: rgba(255, 255, 255, 0.08);
 
@@ -882,6 +906,18 @@
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
   --cbx-add-fg: #686f97;
+  --cbx-hover-border: var(--brand-active);
+  --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
+  --cbx-hover-fg: var(--brand-active);
+  --cbx-hover-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-open-border: var(--brand-active);
+  --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent), 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cbx-list-bg: linear-gradient(134.63deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --cbx-list-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  --cbx-item-fg: #434654;
+  --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --cbx-item-hover-fg: var(--brand-active);
+  --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
 
   --card-hairline: rgba(59, 46, 143, 0.05);
 
