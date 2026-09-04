@@ -36,6 +36,22 @@ function CompositionRow({ dark }: { dark?: boolean }) {
   );
 }
 
+// Wave texture for the hero's dark panel; see the note at its usage below.
+// The thick crest is solid and the thin one dashed, so weight and continuity
+// both separate them.
+// The two run in phase rather than mirrored: parallel curves stay exactly 20px
+// apart at every x, so the amplitude can be deep without the rows pinching
+// together where a crest meets a trough.
+const waveTexture = (() => {
+  const svg =
+    "<svg xmlns='http://www.w3.org/2000/svg' width='80' height='40' viewBox='0 0 80 40'>" +
+    "<g fill='none' stroke-linecap='round'>" +
+    "<path d='M0 10 q20 -18 40 0 t40 0' stroke='rgba(255,255,255,0.16)' stroke-width='1.7'/>" +
+    "<path d='M0 30 q20 -18 40 0 t40 0' stroke='rgba(255,255,255,0.09)' stroke-width='0.7' stroke-dasharray='7 6'/>" +
+    "</g></svg>";
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+})();
+
 const billingPeriods = [
   { value: "monthly", label: "Monthly" },
   { value: "quarterly", label: "Quarterly" },
@@ -79,38 +95,18 @@ export default function ButtonPage() {
               ].join(", "),
             }}
           />
-          {/* Diamond lattice on a 24px period, two perpendicular sets. The thick
-              lines stay solid so the diamonds keep reading as a grid; only the thin
-              lines are dashed, which is the detail that dissolves first behind the
-              glass. Dashing both sets breaks the crossings and the pattern collapses
-              into a field of hook shapes instead of a lattice. */}
+          {/* Frosted texture behind the glass button. A wave tile rather than the
+              old straight lattice: two crests per tile in opposite phase, the upper
+              solid and the lower dashed, which keeps the thick/thin alternation the
+              lattice had. The tile is 80x40 with crests at y=10 and y=30, so the
+              lines sit 20px apart at every point, since both run in phase. Each path
+              leaves the tile edge on the tangent it entered with, so the repeat has
+              no visible seam. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage: [
-                "repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 2px, transparent 2px 24px)",
-                "repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 2px, transparent 2px 24px)",
-              ].join(", "),
-            }}
+            style={{ backgroundImage: waveTexture }}
           />
-          {/* The thin set, offset half a period and dashed. A repeating-linear-gradient
-              can only alternate across the stripe, so the dashes come from a second
-              gradient used as a mask running perpendicular — one layer per direction,
-              since each needs its own. Both gradients are continuous, so unlike a
-              tiled SVG there are no seams to align. */}
-          {[135, 45].map((angle) => (
-            <div
-              key={angle}
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                backgroundImage: `repeating-linear-gradient(${angle}deg, transparent 0 12px, rgba(255,255,255,0.07) 12px 13px, transparent 13px 24px)`,
-                WebkitMaskImage: `repeating-linear-gradient(${angle - 90}deg, #000 0 8px, transparent 8px 14px)`,
-                maskImage: `repeating-linear-gradient(${angle - 90}deg, #000 0 8px, transparent 8px 14px)`,
-              }}
-            />
-          ))}
           <Button size="lg" className="relative w-full max-w-[286px]">
             Execute Primary Flux
           </Button>
