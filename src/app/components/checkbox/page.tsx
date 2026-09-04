@@ -1,64 +1,73 @@
 "use client";
 
-import { MoreVertical } from "lucide-react";
+import * as React from "react";
+
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
+// Figma — website file, page 02-2-1-Components > Checkbox (75:3025).
+// Demo colours come from the --cb-* token block in globals.css, which is scoped
+// per :root/.dark/.light so one markup serves both preview panels.
 
 /* ------------------------------- 01. Default States ------------------------------- */
 
-type CheckboxState = "unchecked" | "checked" | "indeterminate" | "disabled" | "error";
-
-function StateRow({ state, label }: { state: CheckboxState; label: string }) {
-  return (
-    <div className={cn("flex w-full items-center gap-4", state === "disabled" && "opacity-30")}>
-      {state === "checked" && <Checkbox checked />}
-      {state === "indeterminate" && <Checkbox checked="indeterminate" />}
-      {state === "disabled" && <Checkbox disabled />}
-      {state === "error" && <Checkbox aria-invalid />}
-      {state === "unchecked" && <Checkbox />}
-      <p
-        className={cn(
-          "font-sans text-[10px] font-bold tracking-[0.5px] uppercase",
-          state === "error" ? "text-destructive" : "text-muted-foreground",
-        )}
-      >
-        {label}
-      </p>
-    </div>
-  );
-}
+// Figma 75:3122 (light) / 75:3155 (dark). The disabled row is faded twice over in
+// the design — once on the box, once on its label. The component already fades a
+// disabled box, so only the label needs the second pass here.
+//
+// Deliberately static: each row is labelled with the state it depicts, so these
+// are `checked` without a handler. The interactive demos are sections 02-04.
+const states = [
+  { key: "unchecked", label: "Unchecked", control: <Checkbox /> },
+  { key: "checked", label: "Checked", control: <Checkbox checked /> },
+  { key: "indeterminate", label: "Indet.", control: <Checkbox checked="indeterminate" /> },
+  { key: "disabled", label: "Disabled", control: <Checkbox disabled /> },
+  { key: "error", label: "Error", control: <Checkbox aria-invalid /> },
+] as const;
 
 function DefaultStatesDemo() {
   return (
-    <div className="flex w-full flex-col gap-6">
-      <StateRow state="unchecked" label="Unchecked" />
-      <StateRow state="checked" label="Checked" />
-      <StateRow state="indeterminate" label="Indet." />
-      <StateRow state="disabled" label="Disabled" />
-      <StateRow state="error" label="Error" />
+    // Figma centres a 320px block in the 456px panel rather than stretching it.
+    <div className="flex w-[320px] max-w-full flex-col gap-6">
+      {states.map((state) => (
+        <div key={state.key} className="flex w-full items-center gap-4">
+          {state.control}
+          <p
+            className={cn(
+              "font-sans text-[10px]/[15px] tracking-[0.5px] uppercase",
+              state.key === "error"
+                ? "text-(--cb-label-error-fg)"
+                : state.key === "disabled"
+                  ? "text-(--cb-label-muted-fg) opacity-30"
+                  : "text-(--cb-label-fg)",
+            )}
+          >
+            {state.label}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }
 
 /* ------------------------------ 02. With Description ------------------------------ */
 
+// Figma 75:3194 (light) / 75:3208 (dark). `defaultChecked` rather than `checked`
+// so Radix owns the state and the demo actually toggles.
 function DescriptionDemo({ dark }: { dark?: boolean }) {
   return (
-    <label className="flex w-full max-w-[320px] items-start gap-3">
-      <Checkbox checked className="mt-0.5" />
-      <span className="flex flex-col gap-1.5">
-        <span className="font-sans text-sm font-bold text-foreground">
+    <label className="flex w-full cursor-pointer items-start gap-4">
+      <span className="flex h-[22px] w-5 shrink-0 flex-col items-start pt-0.5">
+        <Checkbox defaultChecked />
+      </span>
+      <span className="flex max-w-[301px] flex-col gap-1">
+        <span className="font-sans text-sm/[20px] text-(--cb-label-fg)">
           {dark ? "Bioluminescent Telemetry" : "Enable Quantum Encryption"}
         </span>
-        <span className="font-sans text-xs leading-relaxed text-muted-foreground">
+        <span className="font-sans text-xs/[19.5px] text-(--cb-desc-fg)">
           {dark
             ? "Enables high-vis reporting modules designed for deep-layer node synchronization in total darkness."
             : "Secures data packets using crystalline lattice algorithms for impenetrable security during atmospheric transitions."}
@@ -70,85 +79,165 @@ function DescriptionDemo({ dark }: { dark?: boolean }) {
 
 /* --------------------------------- 03. Group Style --------------------------------- */
 
-function GroupItem({ label, checked }: { label: string; checked: boolean }) {
-  return (
-    <label className="flex items-center gap-3">
-      <Checkbox checked={checked} />
-      <span className="font-sans text-sm text-foreground">{label}</span>
-    </label>
-  );
-}
+// Figma 75:3229 (light) / 75:3257 (dark). The header box is the roll-up of its
+// children: indeterminate while the selection is mixed, and clicking it selects
+// or clears the whole group — which is what makes the indeterminate state in the
+// design reachable rather than merely depicted.
+const groups = {
+  light: {
+    heading: "SELECT ALL MODULES",
+    items: ["Thermal Regulatory Unit", "Kinetic Buffer System", "Auxiliary Core Link"],
+  },
+  dark: {
+    heading: "SUB-OCEANIC CLUSTER",
+    items: ["Pressure Seal V-1", "Oxygen Cycle Vent", "Luminescent Beacon"],
+  },
+} as const;
 
 function GroupStyleDemo({ dark }: { dark?: boolean }) {
-  const heading = dark ? "SUB-OCEANIC CLUSTER" : "SELECT ALL MODULES";
-  const items = dark
-    ? [
-        { label: "Pressure Seal V-1", checked: true },
-        { label: "Oxygen Cycle Vent", checked: false },
-        { label: "Luminescent Beacon", checked: true },
-      ]
-    : [
-        { label: "Thermal Regulatory Unit", checked: true },
-        { label: "Kinetic Buffer System", checked: false },
-        { label: "Auxiliary Core Link", checked: true },
-      ];
+  const { heading, items } = dark ? groups.dark : groups.light;
+  const [checked, setChecked] = React.useState([true, false, true]);
+
+  const allChecked = checked.every(Boolean);
+  const noneChecked = !checked.some(Boolean);
 
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-4">
-      <label className="flex items-center gap-3 border-b border-border pb-3.5">
-        <Checkbox checked="indeterminate" />
-        <span className="font-sans text-xs font-bold tracking-[1.2px] text-foreground uppercase">{heading}</span>
+    <div className="flex w-full flex-col gap-4">
+      <label className="flex cursor-pointer items-center gap-3 border-b border-(--cb-rule) pb-[13px]">
+        <Checkbox
+          checked={allChecked ? true : noneChecked ? false : "indeterminate"}
+          onCheckedChange={() =>
+            setChecked((prev) => {
+              const all = prev.every(Boolean);
+              return prev.map(() => !all);
+            })
+          }
+        />
+        <span className="font-sans text-xs/[16px] tracking-[1.2px] text-(--cb-label-fg) uppercase">
+          {heading}
+        </span>
       </label>
       <div className="flex flex-col gap-4 pl-8">
-        {items.map((item) => (
-          <GroupItem key={item.label} label={item.label} checked={item.checked} />
+        {items.map((label, index) => (
+          <label key={label} className="flex cursor-pointer items-center gap-3">
+            <Checkbox
+              checked={checked[index]}
+              onCheckedChange={(next) =>
+                setChecked((prev) => prev.map((v, i) => (i === index ? next === true : v)))
+              }
+            />
+            <span className="font-sans text-sm/[20px] text-(--cb-desc-fg)">{label}</span>
+          </label>
         ))}
       </div>
     </div>
   );
 }
 
-/* ------------------------------- 04. Table Integration ------------------------------ */
+/* ------------------------------ 04. Table Integration ----------------------------- */
 
-const tableRows = [{ checked: false }, { checked: true }, { checked: true }, { checked: true }];
+// Figma 193:6988 (light) / 193:7010 (dark).
+//
+// The design shows two row fills: the 15% tint is selection, and the lighter 5%
+// tint with a full rounded outline is *hover* — Figma just happens to draw it on
+// an already-selected row. So hover is a real `:hover` rule here and overrides
+// the selection fill, rather than being baked into one row.
+//
+// The fills and corners live on the cells, not the <tr>: with border-separate a
+// row cannot clip its own rounded corners, but the end cells can. Every cell
+// also carries a transparent 1px box so colouring it on hover never changes the
+// row's height.
+const tableIds = ["NODE-882", "NODE-882", "NODE-882", "NODE-882"];
+
+function ActionButton() {
+  return (
+    <button
+      type="button"
+      className="rounded-[4px] p-1.5 text-(--cb-table-head-fg) transition-colors hover:text-(--cb-label-fg)"
+      aria-label="Row actions"
+    >
+      <svg viewBox="0 0 3 12" fill="currentColor" aria-hidden="true" className="h-3 w-[3px]">
+        <circle cx="1.5" cy="1.5" r="1.5" />
+        <circle cx="1.5" cy="6" r="1.5" />
+        <circle cx="1.5" cy="10.5" r="1.5" />
+      </svg>
+    </button>
+  );
+}
+
+const tableColumns = [
+  { key: "check", label: null, className: "w-[52px]" },
+  { key: "id", label: "ID", className: "w-[160px]" },
+  { key: "actions", label: "Actions", className: "w-[160px] text-center" },
+];
 
 function TableDemo() {
+  const [selected, setSelected] = React.useState([false, true, true, true]);
+
   return (
     <div className="w-full overflow-x-auto">
-      <table className="w-full min-w-[360px] border-collapse">
+      <table className="w-[372px] max-w-full table-fixed border-separate border-spacing-0 text-left">
         <thead>
-          <tr className="border-b border-border text-left">
-            <th className="w-10 py-3" />
-            <th className="py-3 font-sans text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">ID</th>
-            <th className="py-3 text-center font-sans text-xs font-bold tracking-[1.5px] text-muted-foreground uppercase">
-              Actions
-            </th>
+          <tr>
+            {tableColumns.map((column) => (
+              <th
+                key={column.key}
+                className={cn(
+                  "h-[46px] border-b border-(--cb-table-head-rule) px-4 align-middle",
+                  "font-sans text-xs font-bold tracking-[1.5px] text-(--cb-table-head-fg) uppercase",
+                  column.className,
+                )}
+              >
+                {column.label}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {tableRows.map((row, index) => (
-            <tr
-              key={index}
-              className={cn(
-                "border-b border-border/60",
-                row.checked && "bg-primary/5",
-              )}
-            >
-              <td className="py-3 pl-1">
-                <Checkbox checked={row.checked} />
-              </td>
-              <td className="py-3 font-sans text-sm text-foreground">NODE-882</td>
-              <td className="py-3 text-right">
-                <button
-                  type="button"
-                  className="rounded p-1.5 text-muted-foreground transition-colors hover:text-foreground"
-                  aria-label="Row actions"
+          {tableIds.map((id, index) => {
+            const isSelected = selected[index];
+            // A run of selected rows reads as one block, so the rule between two
+            // adjacent selected rows is dropped; the run still closes with one.
+            const joinsNext = isSelected && (selected[index + 1] ?? false);
+            const cell = cn(
+              "h-[46px] border-y border-t-transparent px-4 align-middle",
+              "font-sans text-sm text-(--cb-table-cell-fg)",
+              isSelected
+                ? "border-b-(--cb-table-row-border) bg-(--cb-table-row-selected-bg)"
+                : "border-b-(--cb-table-rule)",
+              joinsNext && "border-b-transparent",
+              "group-hover:border-(--cb-table-row-border) group-hover:bg-(--cb-table-row-hover-bg)",
+            );
+            const toggle = () =>
+              setSelected((prev) => prev.map((v, i) => (i === index ? !v : v)));
+
+            return (
+              <tr key={index} className="group">
+                <td
+                  className={cn(
+                    cell,
+                    "border-l border-l-transparent group-hover:rounded-l-[4px] group-hover:border-l-(--cb-table-row-border)",
+                  )}
                 >
-                  <MoreVertical className="size-4" aria-hidden="true" />
-                </button>
-              </td>
-            </tr>
-          ))}
+                  <Checkbox
+                    checked={isSelected}
+                    onCheckedChange={toggle}
+                    aria-label={`Select ${id}`}
+                  />
+                </td>
+                <td className={cell}>{id}</td>
+                <td
+                  className={cn(
+                    cell,
+                    "border-r border-r-transparent text-right",
+                    "group-hover:rounded-r-[4px] group-hover:border-r-(--cb-table-row-border)",
+                  )}
+                >
+                  <ActionButton />
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
@@ -163,90 +252,79 @@ export default function CheckboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
+          <p className="font-sans text-xs font-bold tracking-[2.4px] text-(--fc-eyebrow) uppercase">
             Components &gt; <span>Checkbox</span>
           </p>
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Checkbox</h1>
+          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
+            Checkbox
+          </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            複選框允許用戶在一個預定義的選項集合中同時選取多項，或針對單一條款進行二元狀態（開啟/關閉）的切換，與單選按鈕（Radio）不同，複選框各個選項之間具備邏輯上的獨立性，不會因其中一項的變動而影響其他選項。
+            Checkbox
+            允許使用者在一個預定義的選項集合中同時選取多個項目，或針對單一條款進行二元狀態的切換，複選框各個選項之間具備邏輯上的絕對獨立性，不會因其中一個選項的狀態變更而影響、干擾其他選項的選取。
           </p>
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Default States"
+              code={`<Checkbox />\n<Checkbox checked />\n<Checkbox checked="indeterminate" />\n<Checkbox disabled />\n<Checkbox aria-invalid />`}
+            >
+              <PreviewPanel>
+                <DefaultStatesDemo />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <DefaultStatesDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Default States"
-            code={`<Checkbox />\n<Checkbox checked />\n<Checkbox checked="indeterminate" />\n<Checkbox disabled />\n<Checkbox aria-invalid />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. With Description"
+              code={`<label className="flex items-start gap-4">\n  <Checkbox checked />\n  <span className="flex flex-col gap-1">\n    <span className="text-sm/[20px]">Enable Quantum Encryption</span>\n    <span className="text-xs/[19.5px] text-muted-foreground">\n      Secures data packets using crystalline lattice algorithms…\n    </span>\n  </span>\n</label>`}
+            >
+              <PreviewPanel>
+                <DescriptionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <DescriptionDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. With Description"
-            code={`<label className="flex items-start gap-3">\n  <Checkbox checked />\n  <span>\n    <span className="font-bold">Enable Quantum Encryption</span>\n    <span className="text-muted-foreground">Secures data packets using crystalline lattice algorithms...</span>\n  </span>\n</label>`}
-          >
-            <PreviewPanel>
-              <DescriptionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <DescriptionDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Group Style"
+              code={`<label className="flex items-center gap-3 border-b pb-[13px]">\n  <Checkbox checked="indeterminate" />\n  <span>SELECT ALL MODULES</span>\n</label>\n<div className="flex flex-col gap-4 pl-8">\n  <label><Checkbox checked /> Thermal Regulatory Unit</label>\n  <label><Checkbox /> Kinetic Buffer System</label>\n  <label><Checkbox checked /> Auxiliary Core Link</label>\n</div>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <GroupStyleDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <GroupStyleDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Group Style"
-            code={`<label className="flex items-center gap-3 border-b pb-3.5">\n  <Checkbox checked="indeterminate" />\n  <span>SELECT ALL MODULES</span>\n</label>\n<div className="flex flex-col gap-4 pl-8">\n  <label><Checkbox checked />Thermal Regulatory Unit</label>\n  <label><Checkbox />Kinetic Buffer System</label>\n  <label><Checkbox checked />Auxiliary Core Link</label>\n</div>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <GroupStyleDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <GroupStyleDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Table Integration"
-            code={`<table>\n  <thead>\n    <tr><th /><th>ID</th><th>Actions</th></tr>\n  </thead>\n  <tbody>\n    {rows.map((row) => (\n      <tr>\n        <td><Checkbox checked={row.checked} /></td>\n        <td>NODE-882</td>\n        <td><MoreVertical /></td>\n      </tr>\n    ))}\n  </tbody>\n</table>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-4">
-              <TableDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-4">
-              <TableDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Table Integration"
+              code={`<table className="border-separate border-spacing-0">\n  <thead>\n    <tr><th className="w-[52px]" /><th>ID</th><th>Actions</th></tr>\n  </thead>\n  <tbody>\n    {rows.map((row) => (\n      <tr className={row.selected ? "bg-primary/15" : undefined}>\n        <td><Checkbox checked={row.checked} /></td>\n        <td>NODE-882</td>\n        <td className="text-right"><ActionButton /></td>\n      </tr>\n    ))}\n  </tbody>\n</table>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-4">
+                <TableDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-4">
+                <TableDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

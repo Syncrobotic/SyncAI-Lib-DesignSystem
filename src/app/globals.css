@@ -105,6 +105,46 @@
   --avatar-status-away: #f59e0b;
   --avatar-status-offline: #94a3b8;
 
+  /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
+     website page 75:3025) ----
+     The box is a single 20px element carrying a border, a translucent inner
+     overlay and an inset highlight, so each state swaps these values rather
+     than stacking different layers. The trailing tokens are the Checkbox
+     page's own demo colours (state labels, group rule, table chrome), which
+     the design file specifies independently of the global text tokens.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Avatar above. */
+  --cb-border: rgba(115, 118, 133, 0.3);
+  --cb-overlay: rgba(255, 255, 255, 0.05);
+  --cb-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.8);
+  --cb-checked-bg: var(--brand-active);
+  --cb-checked-fg: #ffffff;
+  --cb-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --cb-checked-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.2);
+  --cb-indet-border: var(--brand-active);
+  --cb-indet-overlay: rgba(255, 255, 255, 0);
+  --cb-indet-fg: var(--brand-active);
+  --cb-indet-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.8);
+  --cb-lock-fg: #737685;
+  --cb-error-border: #c0392b;
+  --cb-error-bg: rgba(192, 57, 43, 0.05);
+  --cb-error-dot: #c0392b;
+  --cb-error-dot-shadow: 0 0 #0000;
+  --cb-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --cb-label-fg: #1a1a2e;
+  --cb-label-muted-fg: #737685;
+  --cb-label-error-fg: #c0392b;
+  --cb-desc-fg: #565670;
+  --cb-rule: rgba(195, 198, 214, 0.1);
+  --cb-table-head-rule: #f1f5f9;
+  --cb-table-head-fg: #64748b;
+  --cb-table-rule: #f8fafc;
+  --cb-table-cell-fg: #515353;
+  --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  --cb-table-row-border: #e0e8ef;
+
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
      without competing with the elevation shadow. Scoped per
@@ -467,6 +507,46 @@
   --avatar-status-away: #f59e0b;
   --avatar-status-offline: #94a3b8;
 
+  /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
+     website page 75:3025) ----
+     The box is a single 20px element carrying a border, a translucent inner
+     overlay and an inset highlight, so each state swaps these values rather
+     than stacking different layers. The trailing tokens are the Checkbox
+     page's own demo colours (state labels, group rule, table chrome), which
+     the design file specifies independently of the global text tokens.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Avatar above. */
+  --cb-border: rgba(178, 197, 255, 0.2);
+  --cb-overlay: rgba(255, 255, 255, 0.05);
+  --cb-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.4);
+  --cb-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.1);
+  --cb-checked-bg: var(--brand-active);
+  --cb-checked-fg: #ffffff;
+  --cb-checked-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --cb-checked-inset: inset 0 0 #0000;
+  --cb-indet-border: var(--brand-active);
+  --cb-indet-overlay: rgba(255, 255, 255, 0.05);
+  --cb-indet-fg: var(--brand-active);
+  --cb-indet-inset: inset 0 0 6px 0 rgba(178, 197, 255, 0.1);
+  --cb-lock-fg: #b2c5ff;
+  --cb-error-border: rgba(255, 82, 82, 0.5);
+  --cb-error-bg: rgba(255, 82, 82, 0.1);
+  --cb-error-dot: #ff5252;
+  --cb-error-dot-shadow: 0 0 10px 0 #ba1a1a;
+  --cb-ring: rgba(157, 149, 209, 0.5);
+  --cb-label-fg: #f0f0f5;
+  --cb-label-muted-fg: rgba(195, 198, 214, 0.6);
+  --cb-label-error-fg: rgba(255, 82, 82, 0.9);
+  --cb-desc-fg: #b0b0c4;
+  --cb-rule: rgba(255, 255, 255, 0.1);
+  --cb-table-head-rule: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --cb-table-head-fg: #9da0a6;
+  --cb-table-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --cb-table-cell-fg: #ffffff;
+  --cb-table-row-hover-bg: rgba(255, 255, 255, 0.05);
+  --cb-table-row-selected-bg: rgba(255, 255, 255, 0.15);
+  --cb-table-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+
   --card-hairline: rgba(255, 255, 255, 0.08);
 
   --progress-track: rgba(255, 255, 255, 0.05);
@@ -621,6 +701,46 @@
   --avatar-status-busy: #ef4444;
   --avatar-status-away: #f59e0b;
   --avatar-status-offline: #94a3b8;
+
+  /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
+     website page 75:3025) ----
+     The box is a single 20px element carrying a border, a translucent inner
+     overlay and an inset highlight, so each state swaps these values rather
+     than stacking different layers. The trailing tokens are the Checkbox
+     page's own demo colours (state labels, group rule, table chrome), which
+     the design file specifies independently of the global text tokens.
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as
+     Badge/Chip/Avatar above. */
+  --cb-border: rgba(115, 118, 133, 0.3);
+  --cb-overlay: rgba(255, 255, 255, 0.05);
+  --cb-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.8);
+  --cb-checked-bg: var(--brand-active);
+  --cb-checked-fg: #ffffff;
+  --cb-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --cb-checked-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.2);
+  --cb-indet-border: var(--brand-active);
+  --cb-indet-overlay: rgba(255, 255, 255, 0);
+  --cb-indet-fg: var(--brand-active);
+  --cb-indet-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.8);
+  --cb-lock-fg: #737685;
+  --cb-error-border: #c0392b;
+  --cb-error-bg: rgba(192, 57, 43, 0.05);
+  --cb-error-dot: #c0392b;
+  --cb-error-dot-shadow: 0 0 #0000;
+  --cb-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --cb-label-fg: #1a1a2e;
+  --cb-label-muted-fg: #737685;
+  --cb-label-error-fg: #c0392b;
+  --cb-desc-fg: #565670;
+  --cb-rule: rgba(195, 198, 214, 0.1);
+  --cb-table-head-rule: #f1f5f9;
+  --cb-table-head-fg: #64748b;
+  --cb-table-rule: #f8fafc;
+  --cb-table-cell-fg: #515353;
+  --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  --cb-table-row-border: #e0e8ef;
 
   --card-hairline: rgba(59, 46, 143, 0.05);
 
