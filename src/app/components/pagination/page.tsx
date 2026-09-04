@@ -11,15 +11,10 @@ import {
   PaginationPrevious,
 } from "@/registry/syncai/ui/pagination";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* --------------------------------------- 01. Standard Numbers --------------------------------------- */
 /* Verbatim from Figma "Pagination" (node 338:5708): a plain three-page switcher —
@@ -129,52 +124,38 @@ export default function PaginationPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Standard Numbers"
+              code={`<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious onClick={...} /></PaginationItem>\n    <PaginationItem><PaginationLink isActive>1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink>3</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext onClick={...} /></PaginationItem>\n  </PaginationContent>\n</Pagination>\n\n{/* Truncated range */}\n<PaginationItem><PaginationEllipsis /></PaginationItem>`}
+            >
+              <PreviewPanel>
+                <StandardNumbersDemo />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <StandardNumbersDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Standard Numbers"
-            code={`<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationPrevious onClick={...} /></PaginationItem>\n    <PaginationItem><PaginationLink isActive>1</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink>2</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationLink>3</PaginationLink></PaginationItem>\n    <PaginationItem><PaginationNext onClick={...} /></PaginationItem>\n  </PaginationContent>\n</Pagination>\n\n{/* Truncated range */}\n<PaginationItem><PaginationEllipsis /></PaginationItem>`}
-          >
-            <PreviewPanel>
-              <StandardNumbersDemo />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <StandardNumbersDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Data Intensive"
-            code={`<div className="flex items-center gap-2">\n  <span>Rows Per Page</span>\n  <Select defaultValue="10">\n    <SelectTrigger><SelectValue /></SelectTrigger>\n    <SelectContent>\n      <SelectItem value="10">10</SelectItem>\n      <SelectItem value="20">20</SelectItem>\n      <SelectItem value="50">50</SelectItem>\n    </SelectContent>\n  </Select>\n</div>\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationFirst disabled={page === 1} /></PaginationItem>\n    <PaginationItem><PaginationPrevious disabled={page === 1} /></PaginationItem>\n    <PaginationItem>Page {page} of {totalPages}</PaginationItem>\n    <PaginationItem><PaginationNext disabled={page === totalPages} /></PaginationItem>\n    <PaginationItem><PaginationLast disabled={page === totalPages} /></PaginationItem>\n  </PaginationContent>\n</Pagination>`}
-          >
-            <PreviewPanel className="sm:col-span-2">
-              <DataIntensiveDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-2">
-              <DataIntensiveDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Data Intensive"
+              code={`<div className="flex items-center gap-2">\n  <span>Rows Per Page</span>\n  <Select defaultValue="10">\n    <SelectTrigger><SelectValue /></SelectTrigger>\n    <SelectContent>\n      <SelectItem value="10">10</SelectItem>\n      <SelectItem value="20">20</SelectItem>\n      <SelectItem value="50">50</SelectItem>\n    </SelectContent>\n  </Select>\n</div>\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationFirst disabled={page === 1} /></PaginationItem>\n    <PaginationItem><PaginationPrevious disabled={page === 1} /></PaginationItem>\n    <PaginationItem>Page {page} of {totalPages}</PaginationItem>\n    <PaginationItem><PaginationNext disabled={page === totalPages} /></PaginationItem>\n    <PaginationItem><PaginationLast disabled={page === totalPages} /></PaginationItem>\n  </PaginationContent>\n</Pagination>`}
+            >
+              <PreviewPanel className="sm:col-span-2">
+                <DataIntensiveDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-2">
+                <DataIntensiveDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

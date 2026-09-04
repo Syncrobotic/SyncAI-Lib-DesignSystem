@@ -1,15 +1,10 @@
 "use client";
 
 import { Switch } from "@/registry/syncai/ui/switch";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* ------------------------------- 01. Default States ------------------------------- */
 
@@ -128,80 +123,66 @@ export default function SwitchPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Default States"
+              code={`<Switch defaultChecked />\n<Switch defaultChecked disabled />\n<Switch defaultChecked aria-invalid />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-6">
+                <DefaultStatesDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-6">
+                <DefaultStatesDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Default States"
-            code={`<Switch defaultChecked />\n<Switch defaultChecked disabled />\n<Switch defaultChecked aria-invalid />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-6">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-6">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Label Only"
+              code={`<div className="flex items-center justify-between rounded-lg border px-[17px] py-[13px]">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-4">
+                <LabelOnlyDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-4">
+                <LabelOnlyDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Label Only"
-            code={`<div className="flex items-center justify-between rounded-lg border px-[17px] py-[13px]">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-4">
-              <LabelOnlyDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-4">
-              <LabelOnlyDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. With Description"
+              code={`<div className="flex items-center justify-between rounded-lg border p-[21px]">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <WithDescriptionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <WithDescriptionDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. With Description"
-            code={`<div className="flex items-center justify-between rounded-lg border p-[21px]">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <WithDescriptionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <WithDescriptionDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Multi-line Description"
-            code={`<div className="flex items-start justify-between gap-8 rounded-lg border p-[25px]">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <MultiLineDescriptionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <MultiLineDescriptionDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Multi-line Description"
+              code={`<div className="flex items-start justify-between gap-8 rounded-lg border p-[25px]">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <MultiLineDescriptionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <MultiLineDescriptionDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

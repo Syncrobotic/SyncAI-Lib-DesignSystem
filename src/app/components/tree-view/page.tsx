@@ -1,12 +1,7 @@
 import { TreeView, type TreeViewNode } from "@/registry/syncai/ui/tree-view";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* --------------------------------- Shared demo data --------------------------------- */
 /* Verbatim from Figma "Tree View" (node 500:7936) — a `monolith-ui` project
@@ -87,104 +82,90 @@ export default function TreeViewPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Navigation Tree"
+              code={`<TreeView\n  data={fileTree}\n  bordered\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n/>\n\n{/* showIcons + showSize default to true — folder/file glyphs and a\n    trailing byte-size label per row */}`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Navigation Tree"
-            code={`<TreeView\n  data={fileTree}\n  bordered\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n/>\n\n{/* showIcons + showSize default to true — folder/file glyphs and a\n    trailing byte-size label per row */}`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-              />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-              />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Text-only"
+              code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n/>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  showIcons={false}
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  showIcons={false}
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Text-only"
-            code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n/>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                showIcons={false}
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-              />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                showIcons={false}
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-              />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="03. Selectable Tree"
-            code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  checkable\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n  defaultCheckedIds={["button-tsx", "tree-view-tsx", "index-ts", "app-tsx", "package-json"]}\n/>\n\n{/* Folder checkboxes are derived, never stored directly: checking every\n    descendant leaf shows the folder as checked, some-but-not-all shows\n    indeterminate, and toggling a folder cascades to every descendant. */}`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                showIcons={false}
-                checkable
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-                defaultCheckedIds={defaultCheckedIds}
-              />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <TreeView
-                data={treeData}
-                bordered
-                showIcons={false}
-                checkable
-                defaultExpandedIds={defaultExpandedIds}
-                defaultSelectedId={defaultSelectedId}
-                defaultCheckedIds={defaultCheckedIds}
-              />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Selectable Tree"
+              code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  checkable\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n  defaultCheckedIds={["button-tsx", "tree-view-tsx", "index-ts", "app-tsx", "package-json"]}\n/>\n\n{/* Folder checkboxes are derived, never stored directly: checking every\n    descendant leaf shows the folder as checked, some-but-not-all shows\n    indeterminate, and toggling a folder cascades to every descendant. */}`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  showIcons={false}
+                  checkable
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                  defaultCheckedIds={defaultCheckedIds}
+                />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <TreeView
+                  data={treeData}
+                  bordered
+                  showIcons={false}
+                  checkable
+                  defaultExpandedIds={defaultExpandedIds}
+                  defaultSelectedId={defaultSelectedId}
+                  defaultCheckedIds={defaultCheckedIds}
+                />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

@@ -3,15 +3,10 @@
 import { useState } from "react";
 import { CircleAlert, Lock } from "lucide-react";
 import { Combobox, Autocomplete, type ComboboxOption } from "@/registry/syncai/ui/combobox";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 type Tone = "default" | "muted" | "error";
 
@@ -195,52 +190,38 @@ export default function ComboboxPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Combobox"
+              code={`<Combobox\n  options={channelOptions}\n  defaultValue="beta"\n  onValueChange={(value) => console.log(value)}\n/>\n<Combobox options={channelOptions} disabled placeholder="Disabled Selection" />\n<Combobox options={corruptedOption} aria-invalid />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <ComboboxDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <PortalHost>{(container) => <ComboboxDemo dark container={container} />}</PortalHost>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Combobox"
-            code={`<Combobox\n  options={channelOptions}\n  defaultValue="beta"\n  onValueChange={(value) => console.log(value)}\n/>\n<Combobox options={channelOptions} disabled placeholder="Disabled Selection" />\n<Combobox options={corruptedOption} aria-invalid />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <ComboboxDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <PortalHost>{(container) => <ComboboxDemo dark container={container} />}</PortalHost>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Autocomplete"
-            code={`<Autocomplete\n  options={tierOptions}\n  defaultValue={["tier-01", "spectrum"]}\n  onValueChange={(values) => console.log(values)}\n  creatable\n/>\n<Autocomplete options={tierOptions} disabled placeholder="Disabled Selection" />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <AutocompleteDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <PortalHost>{(container) => <AutocompleteDemo dark container={container} />}</PortalHost>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Autocomplete"
+              code={`<Autocomplete\n  options={tierOptions}\n  defaultValue={["tier-01", "spectrum"]}\n  onValueChange={(values) => console.log(values)}\n  creatable\n/>\n<Autocomplete options={tierOptions} disabled placeholder="Disabled Selection" />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <AutocompleteDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <PortalHost>{(container) => <AutocompleteDemo dark container={container} />}</PortalHost>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

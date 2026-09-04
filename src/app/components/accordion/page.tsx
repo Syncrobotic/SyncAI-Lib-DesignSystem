@@ -1,12 +1,7 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* --------------------------------- Shared demo copy --------------------------------- */
 /* Verbatim from Figma "Collapse / Accordion" (node 308:4992). */
@@ -138,52 +133,38 @@ export default function AccordionPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Collapse"
+              code={`<Accordion type="multiple" defaultValue={["standard-1", "prismatic"]}>\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <CollapseDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <CollapseDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Collapse"
-            code={`<Accordion type="multiple" defaultValue={["standard-1", "prismatic"]}>\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <CollapseDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <CollapseDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Accordion"
-            code={`<Accordion type="single" collapsible defaultValue="prismatic">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <AccordionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <AccordionDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Accordion"
+              code={`<Accordion type="single" collapsible defaultValue="prismatic">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <AccordionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <AccordionDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

@@ -1,15 +1,10 @@
 "use client";
 
 import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* ------------------------------- 01. Default States ------------------------------- */
 
@@ -287,80 +282,66 @@ export default function RadioPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Default States"
+              code={`<RadioGroup defaultValue="selected">\n  <RadioGroupItem value="unselected" />\n  <RadioGroupItem value="selected" />\n  <RadioGroupItem value="disabled" disabled />\n  <RadioGroupItem value="error" aria-invalid />\n</RadioGroup>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <DefaultStatesDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <DefaultStatesDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Default States"
-            code={`<RadioGroup defaultValue="selected">\n  <RadioGroupItem value="unselected" />\n  <RadioGroupItem value="selected" />\n  <RadioGroupItem value="disabled" disabled />\n  <RadioGroupItem value="error" aria-invalid />\n</RadioGroup>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. With Description"
+              code={`<RadioGroup defaultValue="standard">\n  <label>\n    <RadioGroupItem value="standard" />\n    <span className="font-bold">Standard Encryption</span>\n    <span className="text-muted-foreground">Utilizes AES-256 protocol...</span>\n  </label>\n  <label>\n    <RadioGroupItem value="bandwidth" />\n    <span className="font-bold">High-Bandwidth Link</span>\n    <span className="text-muted-foreground">Optimized for massive data transfers...</span>\n  </label>\n</RadioGroup>`}
+            >
+              <PreviewPanel className="items-start">
+                <DescriptionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="items-start">
+                <DescriptionDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. With Description"
-            code={`<RadioGroup defaultValue="standard">\n  <label>\n    <RadioGroupItem value="standard" />\n    <span className="font-bold">Standard Encryption</span>\n    <span className="text-muted-foreground">Utilizes AES-256 protocol...</span>\n  </label>\n  <label>\n    <RadioGroupItem value="bandwidth" />\n    <span className="font-bold">High-Bandwidth Link</span>\n    <span className="text-muted-foreground">Optimized for massive data transfers...</span>\n  </label>\n</RadioGroup>`}
-          >
-            <PreviewPanel className="items-start">
-              <DescriptionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start">
-              <DescriptionDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Layout Variations"
+              code={`{/* Horizontal Alignment */}\n<RadioGroup defaultValue="auto" className="flex items-center gap-8">\n  <RadioGroupItem value="auto" />Auto\n  <RadioGroupItem value="manual" />Manual\n  <RadioGroupItem value="remote" />Remote\n</RadioGroup>\n\n{/* Vertical Stacking */}\n<RadioGroup defaultValue="cloud" className="flex flex-col gap-4">\n  <RadioGroupItem value="cloud" />Cloud Architecture\n  <RadioGroupItem value="local" />Local Instance\n  <RadioGroupItem value="hybrid" />Hybrid Gateway\n</RadioGroup>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <LayoutVariationsDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <LayoutVariationsDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Layout Variations"
-            code={`{/* Horizontal Alignment */}\n<RadioGroup defaultValue="auto" className="flex items-center gap-8">\n  <RadioGroupItem value="auto" />Auto\n  <RadioGroupItem value="manual" />Manual\n  <RadioGroupItem value="remote" />Remote\n</RadioGroup>\n\n{/* Vertical Stacking */}\n<RadioGroup defaultValue="cloud" className="flex flex-col gap-4">\n  <RadioGroupItem value="cloud" />Cloud Architecture\n  <RadioGroupItem value="local" />Local Instance\n  <RadioGroupItem value="hybrid" />Hybrid Gateway\n</RadioGroup>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <LayoutVariationsDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <LayoutVariationsDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Server Node Selection"
-            code={`<RadioGroup defaultValue="alpha-9">\n  {nodes.map((node) => (\n    <label key={node.value}>\n      <RadioGroupItem value={node.value} />\n      <span>{node.name}</span>\n      <span>{node.location}</span>\n      <div>STATUS / LATENCY / UPTIME</div>\n    </label>\n  ))}\n</RadioGroup>`}
-          >
-            <PreviewPanel className="items-start">
-              <NodeSelectionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start">
-              <NodeSelectionDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Server Node Selection"
+              code={`<RadioGroup defaultValue="alpha-9">\n  {nodes.map((node) => (\n    <label key={node.value}>\n      <RadioGroupItem value={node.value} />\n      <span>{node.name}</span>\n      <span>{node.location}</span>\n      <div>STATUS / LATENCY / UPTIME</div>\n    </label>\n  ))}\n</RadioGroup>`}
+            >
+              <PreviewPanel className="items-start">
+                <NodeSelectionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="items-start">
+                <NodeSelectionDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

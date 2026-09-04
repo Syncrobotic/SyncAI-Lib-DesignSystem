@@ -42,13 +42,13 @@ const itemClasses =
   // Unselected. Hover is scoped to `data-[state=off]` so it never ties with the
   // selected background on specificity.
   "data-[state=off]:text-[#636b78] dark:data-[state=off]:text-[#9ca3af] " +
-  "data-[state=off]:hover:bg-[rgba(83,71,168,0.1)] data-[state=off]:hover:text-[#5347a8] " +
+  "data-[state=off]:hover:bg-[color-mix(in_srgb,var(--brand-active)_10%,transparent)] data-[state=off]:hover:text-[var(--brand-active)] " +
   "dark:data-[state=off]:hover:bg-white/10 dark:data-[state=off]:hover:text-white " +
   // Selected.
-  "data-[state=on]:border-[rgba(83,71,168,0.2)] data-[state=on]:bg-[rgba(83,71,168,0.15)] " +
-  "data-[state=on]:text-[#5347a8] data-[state=on]:backdrop-blur-[4px] " +
-  "dark:data-[state=on]:border-[rgba(83,71,168,0.7)] dark:data-[state=on]:bg-[rgba(83,71,168,0.3)] " +
-  "dark:data-[state=on]:text-[#dcd6ff] dark:data-[state=on]:shadow-[0_0_8px_0_rgba(83,71,168,0.25)]";
+  "data-[state=on]:border-[color-mix(in_srgb,var(--brand-active)_20%,transparent)] data-[state=on]:bg-[color-mix(in_srgb,var(--brand-active)_15%,transparent)] " +
+  "data-[state=on]:text-[var(--brand-active)] data-[state=on]:backdrop-blur-[4px] " +
+  "dark:data-[state=on]:border-[color-mix(in_srgb,var(--brand-active)_70%,transparent)] dark:data-[state=on]:bg-[color-mix(in_srgb,var(--brand-active)_30%,transparent)] " +
+  "dark:data-[state=on]:text-[var(--brand-active-tint)] dark:data-[state=on]:shadow-[0_0_8px_0_color-mix(in_srgb,var(--brand-active)_25%,transparent)]";
 
 function Segmented({
   options,

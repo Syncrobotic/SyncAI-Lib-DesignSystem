@@ -1,12 +1,7 @@
 import { FileUpload, FileUploadButton } from "@/registry/syncai/ui/file-upload";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 export default function FileUploadPage() {
   return (
@@ -25,52 +20,38 @@ export default function FileUploadPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Empty Guidance"
+              code={`<FileUpload\n  label="Click to upload or drag and drop"\n  hint="SVG, PNG, JPG or GIF (max. 800x400px)"\n  onFilesSelected={(files) => console.log(files)}\n/>`}
+            >
+              <PreviewPanel>
+                <FileUpload />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <FileUpload />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Empty Guidance"
-            code={`<FileUpload\n  label="Click to upload or drag and drop"\n  hint="SVG, PNG, JPG or GIF (max. 800x400px)"\n  onFilesSelected={(files) => console.log(files)}\n/>`}
-          >
-            <PreviewPanel>
-              <FileUpload />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <FileUpload />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Button"
-            code={`<FileUploadButton onFilesSelected={(files) => console.log(files)}>\n  Choose File\n</FileUploadButton>`}
-          >
-            <PreviewPanel>
-              <FileUploadButton />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <FileUploadButton />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Button"
+              code={`<FileUploadButton onFilesSelected={(files) => console.log(files)}>\n  Choose File\n</FileUploadButton>`}
+            >
+              <PreviewPanel>
+                <FileUploadButton />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <FileUploadButton />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

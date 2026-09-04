@@ -3,15 +3,10 @@
 import { useRef, useState } from "react";
 import { CircleAlert, Lock } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 type Tone = "default" | "muted" | "error";
 
@@ -285,52 +280,38 @@ export default function SelectPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Single Select"
+              code={`<Select>\n  <SelectTrigger>\n    <SelectValue placeholder="Select Parameters..." />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="alpha">Alpha Channel</SelectItem>\n  </SelectContent>\n</Select>\n<Select disabled>...</Select>\n<Select>\n  <SelectTrigger aria-invalid>...</SelectTrigger>\n</Select>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <SingleSelectDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <SingleSelectDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Single Select"
-            code={`<Select>\n  <SelectTrigger>\n    <SelectValue placeholder="Select Parameters..." />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="alpha">Alpha Channel</SelectItem>\n  </SelectContent>\n</Select>\n<Select disabled>...</Select>\n<Select>\n  <SelectTrigger aria-invalid>...</SelectTrigger>\n</Select>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <SingleSelectDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <SingleSelectDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Check Select"
-            code={`<Select value={selected[0] ?? ""} open={open} onOpenChange={setOpen}>\n  <SelectTrigger>\n    <span className="badge">{selected.length}</span>\n    <SelectValue>{firstLabel}</SelectValue>\n  </SelectTrigger>\n  <SelectContent>\n    {options.map((o) => (\n      <SelectItem value={o.value} onSelect={(e) => { e.preventDefault(); toggle(o.value); }}>\n        <LayerCheckbox checked={selected.includes(o.value)} />\n        {o.label}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <CheckSelectDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <CheckSelectDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Check Select"
+              code={`<Select value={selected[0] ?? ""} open={open} onOpenChange={setOpen}>\n  <SelectTrigger>\n    <span className="badge">{selected.length}</span>\n    <SelectValue>{firstLabel}</SelectValue>\n  </SelectTrigger>\n  <SelectContent>\n    {options.map((o) => (\n      <SelectItem value={o.value} onSelect={(e) => { e.preventDefault(); toggle(o.value); }}>\n        <LayerCheckbox checked={selected.includes(o.value)} />\n        {o.label}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <CheckSelectDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <CheckSelectDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

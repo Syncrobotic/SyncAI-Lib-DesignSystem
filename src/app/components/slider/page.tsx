@@ -2,15 +2,10 @@
 
 import { useState } from "react";
 import { Slider } from "@/registry/syncai/ui/slider";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 function StateLabel({ children }: { children: React.ReactNode }) {
   return (
@@ -159,94 +154,80 @@ export default function SliderPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Default States"
+              code={`<Slider defaultValue={[40]} />\n<Slider defaultValue={[45]} aria-invalid />\n<Slider defaultValue={[25]} disabled />`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <DefaultStatesDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <DefaultStatesDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Default States"
-            code={`<Slider defaultValue={[40]} />\n<Slider defaultValue={[45]} aria-invalid />\n<Slider defaultValue={[25]} disabled />`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <DefaultStatesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <DefaultStatesDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Slider Types"
+              code={`<Slider defaultValue={[50]} step={25} />\n<Slider defaultValue={[20, 70]} />`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <SliderTypesDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <SliderTypesDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Slider Types"
-            code={`<Slider defaultValue={[50]} step={25} />\n<Slider defaultValue={[20, 70]} />`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <SliderTypesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <SliderTypesDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Size"
+              code={`<Slider defaultValue={[60]} size="default" />\n<Slider defaultValue={[60]} size="sm" />`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <SizeDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <SizeDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Size"
-            code={`<Slider defaultValue={[60]} size="default" />\n<Slider defaultValue={[60]} size="sm" />`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <SizeDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <SizeDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Floating Tooltip"
+              code={`const [value, setValue] = useState([50]);\n\n<Slider value={value} onValueChange={setValue} />\n<span style={{ left: \`\${value[0]}%\` }}>{value[0]}%</span>`}
+            >
+              <PreviewPanel className="items-stretch">
+                <TooltipDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="items-stretch">
+                <TooltipDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="04. Floating Tooltip"
-            code={`const [value, setValue] = useState([50]);\n\n<Slider value={value} onValueChange={setValue} />\n<span style={{ left: \`\${value[0]}%\` }}>{value[0]}%</span>`}
-          >
-            <PreviewPanel className="items-stretch">
-              <TooltipDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-stretch">
-              <TooltipDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="05. Input Backup Field"
-            code={`const [value, setValue] = useState([35]);\n\n<Slider value={value} onValueChange={setValue} />\n<input\n  type="number"\n  value={value[0]}\n  onChange={(e) => setValue([Number(e.target.value)])}\n/>`}
-          >
-            <PreviewPanel className="items-stretch">
-              <InputBackupDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-stretch">
-              <InputBackupDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="05. Input Backup Field"
+              code={`const [value, setValue] = useState([35]);\n\n<Slider value={value} onValueChange={setValue} />\n<input\n  type="number"\n  value={value[0]}\n  onChange={(e) => setValue([Number(e.target.value)])}\n/>`}
+            >
+              <PreviewPanel className="items-stretch">
+                <InputBackupDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="items-stretch">
+                <InputBackupDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

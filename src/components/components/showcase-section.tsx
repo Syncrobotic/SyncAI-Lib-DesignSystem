@@ -87,7 +87,10 @@ export function ShowcaseSection({
           ) : null}
           <span className="font-bold text-(--brand-syncrobotic)">{sectionLabel}</span>
         </h2>
+        {/* Site chrome, not a preview: pin the accent so the brand tabs above
+            do not recolour the page's own controls. */}
         <Segmented
+          className="[--brand-active:var(--brand-syncrobotic)] [--brand-active-tint:#dcd6ff]"
           aria-label="View"
           options={viewTabs}
           value={tab}

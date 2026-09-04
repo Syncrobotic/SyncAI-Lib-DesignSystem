@@ -2,14 +2,9 @@
 
 import { CheckCircle2, Download, Info, MoreVertical, Plus, Upload } from "lucide-react";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* --------------------------------------- Shared demo data --------------------------------------- */
 
@@ -97,158 +92,144 @@ export default function DataGridPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Default Toolbar"
+              code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  toolbarActions={[\n    { label: "匯入", icon: Upload },\n    { label: "匯出", icon: Download },\n    { label: "新增項目", icon: Plus, variant: "default" },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
+            >
+              <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    toolbarActions={toolbarActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    toolbarActions={toolbarActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Default Toolbar"
-            code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  toolbarActions={[\n    { label: "匯入", icon: Upload },\n    { label: "匯出", icon: Download },\n    { label: "新增項目", icon: Plus, variant: "default" },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
-          >
-            <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  toolbarActions={toolbarActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  toolbarActions={toolbarActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Contextual Toolbar"
+              code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  selectable\n  defaultSelectedIds={["2", "3"]}\n  contextualActions={[\n    { label: "確認為警報", icon: CheckCircle2 },\n    { label: "回報為誤報", icon: Info },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
+            >
+              <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    selectable
+                    defaultSelectedIds={["2", "3"]}
+                    contextualActions={contextualActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    selectable
+                    defaultSelectedIds={["2", "3"]}
+                    contextualActions={contextualActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Contextual Toolbar"
-            code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  selectable\n  defaultSelectedIds={["2", "3"]}\n  contextualActions={[\n    { label: "確認為警報", icon: CheckCircle2 },\n    { label: "回報為誤報", icon: Info },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
-          >
-            <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  selectable
-                  defaultSelectedIds={["2", "3"]}
-                  contextualActions={contextualActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  selectable
-                  defaultSelectedIds={["2", "3"]}
-                  contextualActions={contextualActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Frozen Columns"
+              code={`<DataGrid\n  columns={[{ ...nameColumn, frozen: true }, ...restColumns]}\n  data={alertRows.slice(0, 4)}\n  getRowId={(row) => row.id}\n  hideToolbar\n  hidePagination\n  rowActions={() => <RowActions />}\n/>`}
+            >
+              <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns(true)}
+                    data={alertRows.slice(0, 4)}
+                    getRowId={(row) => row.id}
+                    hideToolbar
+                    hidePagination
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns(true)}
+                    data={alertRows.slice(0, 4)}
+                    getRowId={(row) => row.id}
+                    hideToolbar
+                    hidePagination
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Frozen Columns"
-            code={`<DataGrid\n  columns={[{ ...nameColumn, frozen: true }, ...restColumns]}\n  data={alertRows.slice(0, 4)}\n  getRowId={(row) => row.id}\n  hideToolbar\n  hidePagination\n  rowActions={() => <RowActions />}\n/>`}
-          >
-            <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns(true)}
-                  data={alertRows.slice(0, 4)}
-                  getRowId={(row) => row.id}
-                  hideToolbar
-                  hidePagination
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns(true)}
-                  data={alertRows.slice(0, 4)}
-                  getRowId={(row) => row.id}
-                  hideToolbar
-                  hidePagination
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Column Management"
-            code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  reorderable\n  toolbarActions={toolbarActions}\n  rowActions={() => <RowActions />}\n/>\n\n{/* Drag the grip handle to reorder rows */}`}
-          >
-            <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  reorderable
-                  toolbarActions={toolbarActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-              <div className="w-full overflow-x-auto">
-                <DataGrid
-                  columns={buildColumns()}
-                  data={alertRows}
-                  getRowId={(row) => row.id}
-                  pageSize={4}
-                  reorderable
-                  toolbarActions={toolbarActions}
-                  rowActions={() => <RowActions />}
-                />
-              </div>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Column Management"
+              code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  reorderable\n  toolbarActions={toolbarActions}\n  rowActions={() => <RowActions />}\n/>\n\n{/* Drag the grip handle to reorder rows */}`}
+            >
+              <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    reorderable
+                    toolbarActions={toolbarActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
+                <div className="w-full overflow-x-auto">
+                  <DataGrid
+                    columns={buildColumns()}
+                    data={alertRows}
+                    getRowId={(row) => row.id}
+                    pageSize={4}
+                    reorderable
+                    toolbarActions={toolbarActions}
+                    rowActions={() => <RowActions />}
+                  />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

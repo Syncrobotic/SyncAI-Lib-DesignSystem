@@ -11,14 +11,9 @@ import {
 } from "@/registry/syncai/ui/table";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { Switch } from "@/registry/syncai/ui/switch";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 function RowActions({ label = "更多操作" }: { label?: string }) {
   return (
@@ -227,94 +222,80 @@ export default function TablePage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Sizing"
+              code={`<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Label</TableHead>\n      <TableHead>Value</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Core Service Alpha</TableCell>\n      <TableCell>0.0.1-stable</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>\n\n{/* Pass compact to TableHead/TableCell for a denser row height */}`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <SizingDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <SizingDemo statusVariant />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Sizing"
-            code={`<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Label</TableHead>\n      <TableHead>Value</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Core Service Alpha</TableCell>\n      <TableCell>0.0.1-stable</TableCell>\n    </TableRow>\n  </TableBody>\n</Table>\n\n{/* Pass compact to TableHead/TableCell for a denser row height */}`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <SizingDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <SizingDemo statusVariant />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Actions"
+              code={`<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>ID</TableHead>\n      <TableHead align="right">Actions</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>NODE-882</TableCell>\n      <TableCell align="right">\n        <RowActions />\n      </TableCell>\n    </TableRow>\n    <TableRow selected>...</TableRow>\n  </TableBody>\n</Table>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <ActionsDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <ActionsDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Actions"
-            code={`<Table>\n  <TableHeader>\n    <TableRow>\n      <TableHead>ID</TableHead>\n      <TableHead align="right">Actions</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>NODE-882</TableCell>\n      <TableCell align="right">\n        <RowActions />\n      </TableCell>\n    </TableRow>\n    <TableRow selected>...</TableRow>\n  </TableBody>\n</Table>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <ActionsDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <ActionsDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Selection"
+              code={`<TableRow selected={row.selected}>\n  <TableCell>\n    <Checkbox defaultChecked={row.selected} />\n  </TableCell>\n  <TableCell>{row.id}</TableCell>\n  <TableCell align="right">\n    <RowActions />\n  </TableCell>\n</TableRow>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <SelectionDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <SelectionDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Selection"
-            code={`<TableRow selected={row.selected}>\n  <TableCell>\n    <Checkbox defaultChecked={row.selected} />\n  </TableCell>\n  <TableCell>{row.id}</TableCell>\n  <TableCell align="right">\n    <RowActions />\n  </TableCell>\n</TableRow>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <SelectionDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <SelectionDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Switch"
+              code={`<TableRow selected={webhook.enabled}>\n  <TableCell>\n    <Switch defaultChecked={webhook.enabled} />\n  </TableCell>\n  <TableCell>{webhook.name}</TableCell>\n  <TableCell>{webhook.url}</TableCell>\n  <TableCell align="right">\n    <RowActions />\n  </TableCell>\n</TableRow>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <SwitchDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <SwitchDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="04. Switch"
-            code={`<TableRow selected={webhook.enabled}>\n  <TableCell>\n    <Switch defaultChecked={webhook.enabled} />\n  </TableCell>\n  <TableCell>{webhook.name}</TableCell>\n  <TableCell>{webhook.url}</TableCell>\n  <TableCell align="right">\n    <RowActions />\n  </TableCell>\n</TableRow>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <SwitchDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <SwitchDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="05. Column Sorting"
-            code={`<TableHead sortable sorted={false}>Unsorted</TableHead>\n<TableHead sortable sorted="desc">Value</TableHead>\n<TableHead sortable sorted="asc">Value</TableHead>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <ColumnSortingDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <ColumnSortingDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="05. Column Sorting"
+              code={`<TableHead sortable sorted={false}>Unsorted</TableHead>\n<TableHead sortable sorted="desc">Value</TableHead>\n<TableHead sortable sorted="asc">Value</TableHead>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <ColumnSortingDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <ColumnSortingDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

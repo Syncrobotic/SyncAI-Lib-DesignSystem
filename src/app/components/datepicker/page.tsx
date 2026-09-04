@@ -3,14 +3,9 @@
 import { useState } from "react";
 import { DatePicker, DateRangePicker } from "@/registry/syncai/ui/date-picker";
 import { TimePicker } from "@/registry/syncai/ui/time-picker";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 function FieldLabel({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
   return (
@@ -94,66 +89,52 @@ export default function DatePickerPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Date Pickers"
+              code={`<DatePicker\n  defaultValue={new Date(2024, 8, 12)}\n  onChange={(date) => console.log(date)}\n/>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <DatePickerDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <PortalHost>{(container) => <DatePickerDemo dark container={container} />}</PortalHost>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Date Pickers"
-            code={`<DatePicker\n  defaultValue={new Date(2024, 8, 12)}\n  onChange={(date) => console.log(date)}\n/>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <DatePickerDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <PortalHost>{(container) => <DatePickerDemo dark container={container} />}</PortalHost>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Date Range Picker"
+              code={`<DateRangePicker\n  defaultValue={{ from: new Date(2024, 9, 14), to: new Date(2024, 10, 8) }}\n  onChange={(range) => console.log(range)}\n/>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <DateRangePickerDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <PortalHost>{(container) => <DateRangePickerDemo dark container={container} />}</PortalHost>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Date Range Picker"
-            code={`<DateRangePicker\n  defaultValue={{ from: new Date(2024, 9, 14), to: new Date(2024, 10, 8) }}\n  onChange={(range) => console.log(range)}\n/>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <DateRangePickerDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <PortalHost>{(container) => <DateRangePickerDemo dark container={container} />}</PortalHost>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="03. Time Pickers"
-            code={`<TimePicker\n  defaultValue={{ hours: 8, minutes: 28, seconds: 43 }}\n  onChange={(time) => console.log(time)}\n/>`}
-          >
-            <PreviewPanel className="flex-col items-stretch">
-              <TimePickerDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <PortalHost>{(container) => <TimePickerDemo dark container={container} />}</PortalHost>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Time Pickers"
+              code={`<TimePicker\n  defaultValue={{ hours: 8, minutes: 28, seconds: 43 }}\n  onChange={(time) => console.log(time)}\n/>`}
+            >
+              <PreviewPanel className="flex-col items-stretch">
+                <TimePickerDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <PortalHost>{(container) => <TimePickerDemo dark container={container} />}</PortalHost>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

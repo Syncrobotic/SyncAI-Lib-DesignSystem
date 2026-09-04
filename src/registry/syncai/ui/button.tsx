@@ -59,9 +59,9 @@ const buttonVariants = cva(
         // `0 0 #0000` rather than `none` for the empty shadows: `none` collapses the
         // whole box-shadow chain, which would swallow the focus ring.
         secondary:
-          "[--sec-bg:rgba(83,71,168,0.05)] [--sec-border:rgba(83,71,168,0.2)] [--sec-fg:#5347A8] [--sec-shadow:0_0_#0000] " +
-          "[--sec-bg-hover:rgba(83,71,168,0.12)] [--sec-border-hover:rgba(83,71,168,0.4)] [--sec-shadow-hover:0_0_#0000] " +
-          "[--sec-bg-active:rgba(83,71,168,0.18)] [--sec-border-active:rgba(83,71,168,0.2)] [--sec-shadow-active:inset_0_2px_4px_0_rgba(83,71,168,0.08)] " +
+          "[--sec-bg:color-mix(in_srgb,var(--brand-active)_5%,transparent)] [--sec-border:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-fg:var(--brand-active)] [--sec-shadow:0_0_#0000] " +
+          "[--sec-bg-hover:color-mix(in_srgb,var(--brand-active)_12%,transparent)] [--sec-border-hover:color-mix(in_srgb,var(--brand-active)_40%,transparent)] [--sec-shadow-hover:0_0_#0000] " +
+          "[--sec-bg-active:color-mix(in_srgb,var(--brand-active)_18%,transparent)] [--sec-border-active:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-shadow-active:inset_0_2px_4px_0_rgba(83,71,168,0.08)] " +
           "[--sec-bg-disabled:rgba(0,0,0,0.05)] [--sec-border-disabled:transparent] [--sec-fg-disabled:#637795] [--btn-disabled-opacity:0.3] " +
           "dark:[--sec-bg:rgba(255,255,255,0.05)] dark:[--sec-border:rgba(255,255,255,0.2)] dark:[--sec-fg:rgba(255,255,255,0.9)] dark:[--sec-shadow:0_0_15px_0_rgba(255,255,255,0.08)] " +
           "dark:[--sec-bg-hover:rgba(241,223,255,0.12)] dark:[--sec-border-hover:rgba(241,223,255,0.85)] dark:[--sec-shadow-hover:0_0_15px_0_rgba(241,223,255,0.08)] " +
@@ -77,7 +77,7 @@ const buttonVariants = cva(
         // Colours live in CSS vars so `dark:` wins on specificity (0,2,0) instead of
         // relying on the order Tailwind happens to emit `dark:active:*` vs `active:*`.
         ghost:
-          "[--ghost-fg:#5347A8] [--ghost-fg-active:#2D2463] [--ghost-bg-hover:rgba(83,71,168,0.1)] [--ghost-bg-active:rgba(83,71,168,0.15)] " +
+          "[--ghost-fg:var(--brand-active)] [--ghost-fg-active:var(--brand-btn-to)] [--ghost-bg-hover:color-mix(in_srgb,var(--brand-active)_10%,transparent)] [--ghost-bg-active:color-mix(in_srgb,var(--brand-active)_15%,transparent)] " +
           "dark:[--ghost-fg:#FFFFFF] dark:[--ghost-fg-active:#FFFFFF] dark:[--ghost-bg-hover:rgba(241,223,255,0.1)] dark:[--ghost-bg-active:rgba(241,223,255,0.15)] " +
           "[--btn-disabled-opacity:0.25] text-[var(--ghost-fg)] " +
           "hover:bg-[var(--ghost-bg-hover)] active:bg-[var(--ghost-bg-active)] active:text-[var(--ghost-fg-active)] " +
@@ -91,10 +91,10 @@ const buttonVariants = cva(
         // Dark focus ring: the file paints rgba(157,149,209,0.5) on a layer that
         // itself sits at 67% opacity, hence the composited 0.335.
         link:
-          "[--link-fg:#5347A8] [--link-fg-active:#2D2463] [--link-fg-disabled:#3B2E8F] [--link-opacity:1] [--link-opacity-hover:0.8] [--link-opacity-active:1] " +
+          "[--link-fg:var(--brand-active)] [--link-fg-active:var(--brand-btn-to)] [--link-fg-disabled:var(--brand-btn-mid)] [--link-opacity:1] [--link-opacity-hover:0.8] [--link-opacity-active:1] " +
           "dark:[--link-fg:#FFFFFF] dark:[--link-fg-active:#FFFFFF] dark:[--link-fg-disabled:#FFFFFF] dark:[--link-opacity:0.75] dark:[--link-opacity-hover:0.95] dark:[--link-opacity-active:0.6] " +
           "text-[var(--link-fg)] opacity-[var(--link-opacity)] underline decoration-from-font [text-underline-position:from-font] " +
-          "hover:not-active:opacity-[var(--link-opacity-hover)] dark:hover:not-active:drop-shadow-[0_5px_5px_rgba(83,71,168,0.08)] " +
+          "hover:not-active:opacity-[var(--link-opacity-hover)] dark:hover:not-active:drop-shadow-[0_5px_5px_color-mix(in_srgb,var(--brand-active)_8%,transparent)] " +
           "active:text-[var(--link-fg-active)] active:opacity-[var(--link-opacity-active)] " +
           "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-[rgba(157,149,209,0.335)] " +
           "[--btn-disabled-opacity:0.3] disabled:not-aria-busy:text-[var(--link-fg-disabled)] disabled:not-aria-busy:no-underline",

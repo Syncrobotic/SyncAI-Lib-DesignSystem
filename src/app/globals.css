@@ -20,6 +20,33 @@
   --brand-syncrobotic: #5347a8;
   --brand-orbie: #0047c7;
   --brand-localmind: #5662d0;
+
+  /* ---- Active brand ----
+     Figma — website 1275:14154 (Core Brand) and 1275:14219 (Gradient
+     Application). The brand tab strip above a page's showcase sets
+     `data-brand` on that scope, and these three tokens are what it swaps;
+     --primary/--ring and the brand-derived component tokens all read from
+     them instead of naming a brand directly.
+
+     Note: custom properties resolve where they are *declared*, so only the
+     .light/.dark copies below re-resolve inside a [data-brand] scope. That is
+     exactly what we want — every preview sits in a .light or .dark panel and
+     re-themes, while the :root copies keep the site chrome (nav, sidebar)
+     on Syncrobotic.
+
+     The dark sub-brand values are DERIVED: the design file specifies only the
+     three light primaries and their gradients, so Orbie and LocalMind are
+     lightened for dark surfaces the way Syncrobotic's hand-picked #8d80ef is.
+     Replace them if the designer supplies real dark values. */
+  --brand-active: var(--brand-syncrobotic);
+  --brand-active-dark: #8d80ef;
+  --brand-active-gradient: var(--fc-gradient-syncrobotic);
+  --brand-btn-from: #5347a8;
+  --brand-btn-mid: #3b2e8f;
+  --brand-btn-to: #2d2463;
+  /* Selected-on-dark label (Segmented). Syncrobotic's is the file's value;
+     the sub-brands lighten their own primary to the same degree. */
+  --brand-active-tint: #dcd6ff;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
   --semantic-error: #af5a5a;
@@ -185,7 +212,7 @@
   --card-foreground: var(--neutral-900);
   --popover: #ffffff;
   --popover-foreground: var(--neutral-900);
-  --primary: var(--brand-syncrobotic);
+  --primary: var(--brand-active);
   --primary-foreground: var(--neutral-50);
   --secondary: var(--neutral-100);
   --secondary-foreground: var(--neutral-900);
@@ -197,7 +224,7 @@
   --destructive-foreground: var(--neutral-50);
   --border: var(--neutral-200);
   --input: var(--neutral-200);
-  --ring: var(--brand-syncrobotic);
+  --ring: var(--brand-active);
 
   /* ---- Radius (Figma; base = md 12px) ---- */
   --radius: 0.75rem;
@@ -260,6 +287,7 @@
   --fc-body: #475569;
   --fc-heading-strong: #0f172a;
   --fc-anchor-grey: #515353;
+  --fc-tab-rule: rgba(201, 196, 212, 0.2);
 
   /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
   --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
@@ -391,7 +419,7 @@
   --card-foreground: var(--neutral-100);
   --popover: var(--neutral-800);
   --popover-foreground: var(--neutral-100);
-  --primary: #8d80ef;
+  --primary: var(--brand-active-dark);
   --primary-foreground: var(--neutral-900);
   --secondary: var(--neutral-700);
   --secondary-foreground: var(--neutral-100);
@@ -403,7 +431,7 @@
   --destructive-foreground: var(--neutral-900);
   --border: rgba(255,255,255,0.10);
   --input: rgba(255,255,255,0.14);
-  --ring: #8d80ef;
+  --ring: var(--brand-active-dark);
 
   /* Badge "soft" tone — primary neutralizes to a glass chip on dark
      surfaces; semantic colors keep a readable desaturated tint. */
@@ -545,7 +573,7 @@
   --card-foreground: var(--neutral-900);
   --popover: #ffffff;
   --popover-foreground: var(--neutral-900);
-  --primary: var(--brand-syncrobotic);
+  --primary: var(--brand-active);
   --primary-foreground: var(--neutral-50);
   --secondary: var(--neutral-100);
   --secondary-foreground: var(--neutral-900);
@@ -557,7 +585,7 @@
   --destructive-foreground: var(--neutral-50);
   --border: var(--neutral-200);
   --input: var(--neutral-200);
-  --ring: var(--brand-syncrobotic);
+  --ring: var(--brand-active);
 
   /* Re-declare the light badge "soft" tone: without this, a `.light`
      panel nested under an ambient `.dark` <html> would otherwise inherit
@@ -691,6 +719,60 @@
   --alert-neutral-border: var(--neutral-200);
   --alert-neutral-fg: var(--neutral-600);
   --alert-description-fg: #515353;
+}
+
+/* Brand tab strip → per-brand accent. See "Active brand" in :root above. */
+[data-brand="orbie"] {
+  --brand-active: var(--brand-orbie);
+  --brand-active-dark: color-mix(in oklab, var(--brand-orbie) 60%, #ffffff);
+  --brand-active-gradient: var(--fc-gradient-orbie);
+  --brand-btn-from: #0047c7;
+  --brand-btn-mid: #00318c;
+  --brand-btn-to: #001d5c;
+  --brand-active-tint: color-mix(in oklab, var(--brand-orbie) 25%, #ffffff);
+}
+
+[data-brand="localmind"] {
+  --brand-active: var(--brand-localmind);
+  --brand-active-dark: color-mix(in oklab, var(--brand-localmind) 60%, #ffffff);
+  --brand-active-gradient: var(--fc-gradient-localmind);
+  --brand-btn-from: #5662d0;
+  --brand-btn-mid: #3e48aa;
+  --brand-btn-to: #2f367c;
+  --brand-active-tint: color-mix(in oklab, var(--brand-localmind) 25%, #ffffff);
+}
+
+/* The Primary button paints a background *image*, so it covers --primary and
+   needs its own re-point. The three stops are NOT derived: the component library
+   (1595:99) gives each brand its own hand-picked ramp, and all three darken
+   toward their own end rather than following the decorative "Gradient
+   Application" ramp, which lightens for the sub-brands. Syncrobotic's values are
+   its current ones, so this rule leaves that variant pixel-identical. */
+[data-brand] {
+  --btn-gradient-primary: linear-gradient(
+    135deg,
+    var(--brand-btn-from) 0%,
+    var(--brand-btn-mid) 50%,
+    var(--brand-btn-to) 100%
+  );
+  --btn-border-primary: color-mix(in srgb, var(--brand-active) 30%, transparent);
+}
+
+/* Hover and active are only specified for Syncrobotic, so the sub-brands derive
+   theirs from their own ramp: hover lifts the first stop, active darkens. */
+[data-brand]:not([data-brand="syncrobotic"]) {
+  --btn-gradient-primary-hover: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--brand-btn-from) 85%, #ffffff) 0%,
+    var(--brand-btn-mid) 100%
+  );
+  --btn-gradient-primary-active: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--brand-btn-from) 80%, #000000) 0%,
+    color-mix(in oklab, var(--brand-btn-mid) 80%, #000000) 50%,
+    color-mix(in oklab, var(--brand-btn-to) 80%, #000000) 100%
+  );
+  --btn-glow-primary-hover: 0 15px 35px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
 }
 
 @theme inline {

@@ -1,14 +1,9 @@
 import { CircleAlert, Eye, EyeOff, Minus, Plus, Search } from "lucide-react";
 import { Input, Textarea, inputVariants } from "@/registry/syncai/ui/input";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 type Tone = "default" | "muted" | "error";
 
@@ -336,108 +331,94 @@ export default function InputPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Text Input"
+              code={`<Input placeholder="請輸入內容..." />\n<Input disabled placeholder="受保護欄位" />\n<Input aria-invalid defaultValue="無效的數據格式" />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <TextInputDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <TextInputDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Text Input"
-            code={`<Input placeholder="請輸入內容..." />\n<Input disabled placeholder="受保護欄位" />\n<Input aria-invalid defaultValue="無效的數據格式" />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <TextInputDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <TextInputDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Textarea"
+              code={`<Textarea placeholder="請輸入詳細描述..." />\n<Textarea disabled placeholder="受保護欄位" />\n<Textarea aria-invalid defaultValue="內容已超過最大字數限制..." />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <TextareaDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <TextareaDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Textarea"
-            code={`<Textarea placeholder="請輸入詳細描述..." />\n<Textarea disabled placeholder="受保護欄位" />\n<Textarea aria-invalid defaultValue="內容已超過最大字數限制..." />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <TextareaDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <TextareaDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Number Input"
+              code={`<NumberStepper defaultValue={42} />\n<NumberStepper defaultValue={0} disabled />\n<NumberStepper defaultValue={-1} invalid />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <NumberInputDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <NumberInputDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Number Input"
-            code={`<NumberStepper defaultValue={42} />\n<NumberStepper defaultValue={0} disabled />\n<NumberStepper defaultValue={-1} invalid />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <NumberInputDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <NumberInputDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="04. Password Input"
+              code={`<Input type="password" placeholder="請輸入密碼..." />\n<Input disabled defaultValue="secret" />\n<Input aria-invalid defaultValue="short" />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <PasswordInputDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <PasswordInputDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="04. Password Input"
-            code={`<Input type="password" placeholder="請輸入密碼..." />\n<Input disabled defaultValue="secret" />\n<Input aria-invalid defaultValue="short" />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <PasswordInputDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <PasswordInputDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="05. Search Input"
+              code={`<Input placeholder="輸入關鍵字..." />\n<Input aria-invalid defaultValue="###" />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <SearchInputDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <SearchInputDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="05. Search Input"
-            code={`<Input placeholder="輸入關鍵字..." />\n<Input aria-invalid defaultValue="###" />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <SearchInputDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <SearchInputDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="06. OTP/PIN Input"
-            code={`<OtpRow values={["", "", "", "", "", ""]} />\n<OtpRow values={["4", "", "", "", "", ""]} focusIndex={1} />\n<OtpRow values={["9", "0", "2", "1", "", ""]} invalid />`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <OtpInputDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <OtpInputDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="06. OTP/PIN Input"
+              code={`<OtpRow values={["", "", "", "", "", ""]} />\n<OtpRow values={["4", "", "", "", "", ""]} focusIndex={1} />\n<OtpRow values={["9", "0", "2", "1", "", ""]} invalid />`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <OtpInputDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <OtpInputDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

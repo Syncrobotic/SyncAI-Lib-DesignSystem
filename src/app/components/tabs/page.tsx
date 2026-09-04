@@ -1,13 +1,8 @@
 import { Clock } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/syncai/ui/tabs";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 /* --------------------------------- Shared demo copy --------------------------------- */
 /* Verbatim from Figma "Tabs" (node 299:4529): "Archived" labels the Floating
@@ -96,52 +91,38 @@ export default function TabsPage() {
         </header>
       </Reveal>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Floating Capsule"
+              code={`<Tabs defaultValue="a1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="a1">Archived</TabsTrigger>\n    <TabsTrigger value="a2">Archived</TabsTrigger>\n    <TabsTrigger value="a3">Archived</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="b1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="b1">\n      <Clock />\n      Archived\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
+            >
+              <PreviewPanel className="flex-col items-center gap-8">
+                <CapsuleDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-center gap-8">
+                <CapsuleDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Floating Capsule"
-            code={`<Tabs defaultValue="a1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="a1">Archived</TabsTrigger>\n    <TabsTrigger value="a2">Archived</TabsTrigger>\n    <TabsTrigger value="a3">Archived</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="b1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="b1">\n      <Clock />\n      Archived\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
-          >
-            <PreviewPanel className="flex-col items-center gap-8">
-              <CapsuleDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-center gap-8">
-              <CapsuleDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="02. Ghost Line"
-            code={`<Tabs defaultValue="p1">\n  <TabsList variant="underline">\n    <TabsTrigger value="p1">Properties</TabsTrigger>\n    <TabsTrigger value="p2">Properties</TabsTrigger>\n    <TabsTrigger value="p3">Properties</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="q1">\n  <TabsList variant="underline">\n    <TabsTrigger value="q1">\n      <Clock />\n      Properties\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
-          >
-            <PreviewPanel className="flex-col items-stretch gap-8">
-              <UnderlineDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch gap-8">
-              <UnderlineDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Ghost Line"
+              code={`<Tabs defaultValue="p1">\n  <TabsList variant="underline">\n    <TabsTrigger value="p1">Properties</TabsTrigger>\n    <TabsTrigger value="p2">Properties</TabsTrigger>\n    <TabsTrigger value="p3">Properties</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="q1">\n  <TabsList variant="underline">\n    <TabsTrigger value="q1">\n      <Clock />\n      Properties\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
+            >
+              <PreviewPanel className="flex-col items-stretch gap-8">
+                <UnderlineDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch gap-8">
+                <UnderlineDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

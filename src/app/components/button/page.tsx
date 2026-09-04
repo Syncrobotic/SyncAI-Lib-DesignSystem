@@ -1,14 +1,9 @@
 import { Rocket, Sparkle } from "lucide-react";
 import { Button } from "@/registry/syncai/ui/button";
 import { Segmented } from "@/registry/syncai/ui/segmented";
+import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-
-const brandTabs = [
-  { label: "SYNCROBOTIC", active: true },
-  { label: "ORBIE", active: false },
-  { label: "LOCALMIND", active: false },
-];
 
 const sizes = [
   { size: "lg" as const, label: "Large Button" },
@@ -131,141 +126,127 @@ export default function ButtonPage() {
         </div>
       </section>
 
-      {/* Brand switcher */}
-      <div className="inline-flex w-fit items-start rounded-[8px] border border-(--neutral-200) bg-(--neutral-100) p-[5px]">
-        {brandTabs.map((tab) => (
-          <span
-            key={tab.label}
-            className={`rounded-[4px] px-6 py-2 font-sans text-xs font-bold tracking-[1.2px] uppercase ${
-              tab.active
-                ? "border-b-2 border-(--fc-eyebrow) bg-primary/10 text-(--fc-eyebrow)"
-                : "text-(--neutral-400)"
-            }`}
-          >
-            {tab.label}
-          </span>
-        ))}
-      </div>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection title="01. Primary (Default)" code={'<Button>Primary Flux</Button>'}>
+              <PreviewPanel>
+                <Button size="lg">Primary Flux</Button>
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <Button size="lg">Primary Flux</Button>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection title="01. Primary (Default)" code={'<Button>Primary Flux</Button>'}>
-            <PreviewPanel>
-              <Button size="lg">Primary Flux</Button>
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <Button size="lg">Primary Flux</Button>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection title="02. Secondary" code={'<Button variant="secondary">Secondary Flux</Button>'}>
-            <PreviewPanel>
-              <Button variant="secondary" size="lg">
-                Secondary Flux
-              </Button>
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <Button variant="secondary" size="lg">
-                Secondary Flux
-              </Button>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection title="03. Ghost" code={'<Button variant="ghost">Ghost Flux</Button>'}>
-            <PreviewPanel>
-              <Button variant="ghost" size="lg">
-                Ghost Flux
-              </Button>
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <Button variant="ghost" size="lg">
-                Ghost Flux
-              </Button>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection title="04. Destructive" code={'<Button variant="destructive">Destructive Flux</Button>'}>
-            <PreviewPanel>
-              <Button variant="destructive" size="lg">
-                Destructive Flux
-              </Button>
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <Button variant="destructive" size="lg">
-                Destructive Flux
-              </Button>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection title="05. Link Interaction" code={'<Button variant="link">Link Interaction</Button>'}>
-            <PreviewPanel>
-              <Button variant="link">Link Interaction</Button>
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <Button variant="link">Link Interaction</Button>
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="06. Composition"
-            code={`<Button size="icon" aria-label="Icon only"><Sparkle /></Button>\n<Button><Rocket /> With Icon</Button>\n<Button loading>Loading</Button>`}
-          >
-            <PreviewPanel>
-              <CompositionRow />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <CompositionRow dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="07. Segmented"
-            code={`<Segmented\n  aria-label="Billing period"\n  options={[\n    { value: "monthly", label: "Monthly" },\n    { value: "quarterly", label: "Quarterly" },\n    { value: "yearly", label: "Yearly" },\n  ]}\n/>`}
-          >
-            <PreviewPanel className="sm:col-span-1">
-              <Segmented options={billingPeriods} aria-label="Billing period" />
-            </PreviewPanel>
-            <PreviewPanel dark className="sm:col-span-1">
-              <Segmented options={billingPeriods} aria-label="Billing period" />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="08. Sizing"
-            code={`<Button size="lg">Large Button</Button>\n<Button>Medium Button</Button>\n<Button size="sm">Small Button</Button>`}
-          >
-            <PreviewPanel className="flex-col gap-10">
-              {sizes.map((s) => (
-                <Button key={s.size} size={s.size}>
-                  {s.label}
+          <Reveal>
+            <ShowcaseSection title="02. Secondary" code={'<Button variant="secondary">Secondary Flux</Button>'}>
+              <PreviewPanel>
+                <Button variant="secondary" size="lg">
+                  Secondary Flux
                 </Button>
-              ))}
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col gap-10">
-              {sizes.map((s) => (
-                <Button key={s.size} size={s.size}>
-                  {s.label}
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <Button variant="secondary" size="lg">
+                  Secondary Flux
                 </Button>
-              ))}
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection title="03. Ghost" code={'<Button variant="ghost">Ghost Flux</Button>'}>
+              <PreviewPanel>
+                <Button variant="ghost" size="lg">
+                  Ghost Flux
+                </Button>
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <Button variant="ghost" size="lg">
+                  Ghost Flux
+                </Button>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection title="04. Destructive" code={'<Button variant="destructive">Destructive Flux</Button>'}>
+              <PreviewPanel>
+                <Button variant="destructive" size="lg">
+                  Destructive Flux
+                </Button>
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <Button variant="destructive" size="lg">
+                  Destructive Flux
+                </Button>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection title="05. Link Interaction" code={'<Button variant="link">Link Interaction</Button>'}>
+              <PreviewPanel>
+                <Button variant="link">Link Interaction</Button>
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <Button variant="link">Link Interaction</Button>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection
+              title="06. Composition"
+              code={`<Button size="icon" aria-label="Icon only"><Sparkle /></Button>\n<Button><Rocket /> With Icon</Button>\n<Button loading>Loading</Button>`}
+            >
+              <PreviewPanel>
+                <CompositionRow />
+              </PreviewPanel>
+              <PreviewPanel dark>
+                <CompositionRow dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection
+              title="07. Segmented"
+              code={`<Segmented\n  aria-label="Billing period"\n  options={[\n    { value: "monthly", label: "Monthly" },\n    { value: "quarterly", label: "Quarterly" },\n    { value: "yearly", label: "Yearly" },\n  ]}\n/>`}
+            >
+              <PreviewPanel className="sm:col-span-1">
+                <Segmented options={billingPeriods} aria-label="Billing period" />
+              </PreviewPanel>
+              <PreviewPanel dark className="sm:col-span-1">
+                <Segmented options={billingPeriods} aria-label="Billing period" />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection
+              title="08. Sizing"
+              code={`<Button size="lg">Large Button</Button>\n<Button>Medium Button</Button>\n<Button size="sm">Small Button</Button>`}
+            >
+              <PreviewPanel className="flex-col gap-10">
+                {sizes.map((s) => (
+                  <Button key={s.size} size={s.size}>
+                    {s.label}
+                  </Button>
+                ))}
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col gap-10">
+                {sizes.map((s) => (
+                  <Button key={s.size} size={s.size}>
+                    {s.label}
+                  </Button>
+                ))}
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }
