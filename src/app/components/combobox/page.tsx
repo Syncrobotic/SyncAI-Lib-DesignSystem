@@ -18,7 +18,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
     <div className="flex w-full flex-col items-start px-1">
       <p
         className={cn(
-          "font-sans text-[14px] font-bold uppercase",
+          "font-sans text-[14px]/[16px] font-bold uppercase",
           tone === "default" && "text-(--cbx-label-fg)",
           tone === "muted" && "text-(--cbx-label-disabled-fg)",
           tone === "error" && "text-(--cbx-label-error-fg)",
@@ -112,7 +112,7 @@ const tierOptions: ComboboxOption[] = [
 
 function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-8">
       <Field label="預設狀態 DEFAULT">
         <Combobox options={channelOptions} defaultValue={dark ? "beta" : undefined} container={container} />
       </Field>
@@ -148,7 +148,7 @@ function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDiv
 
 function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-8">
       <Field label={dark ? "摺疊狀態 COLLAPSED(WITH CHIPS)" : "摺疊狀態 COLLAPSED/(WITH CHIPS)"}>
         <Autocomplete options={tierOptions} defaultValue={["tier-01", "spectrum"]} container={container} />
       </Field>
