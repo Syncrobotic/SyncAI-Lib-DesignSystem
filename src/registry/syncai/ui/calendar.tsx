@@ -67,7 +67,7 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
 const cellSizeClass = { sm: "size-9", lg: "size-11" };
 
 const rangeEndsClass =
-  "rounded-[8px] bg-[image:linear-gradient(135deg,var(--primary)_0%,#2d2463_100%)] font-bold text-primary-foreground shadow-e2 [&_button]:text-primary-foreground";
+  "rounded-[8px] bg-[image:linear-gradient(135deg,var(--primary)_0%,var(--brand-btn-to)_100%)] font-bold text-primary-foreground shadow-e2 [&_button]:text-primary-foreground";
 
 function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = true, ...props }: CalendarProps) {
   // In range mode, react-day-picker marks *every* day between `from` and

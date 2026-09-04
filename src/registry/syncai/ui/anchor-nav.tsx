@@ -223,7 +223,7 @@ function AnchorNavItem({
       {variant === "vertical" && isActive ? (
         <span
           aria-hidden="true"
-          className="absolute top-0 -left-[18px] h-full w-0.5 rounded-full bg-primary shadow-[0_0_8px_0_rgba(83,71,168,0.5)]"
+          className="absolute top-0 -left-[18px] h-full w-0.5 rounded-full bg-primary shadow-[0_0_8px_0_color-mix(in_srgb,var(--brand-active)_50%,transparent)]"
         />
       ) : null}
     </a>

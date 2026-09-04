@@ -56,7 +56,7 @@
      Scoped per :root/.dark/.light (not Tailwind `dark:`) so the docs'
      forced-light preview panels render correctly even when the page's
      ambient theme is dark. */
-  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --badge-primary-soft-fg: var(--brand-syncrobotic);
   --badge-success-soft-bg: #edf2ee;
   --badge-success-soft-fg: #3d6647;
@@ -71,10 +71,10 @@
      Same light/dark-scoped-custom-property approach as Badge above: the
      secondary chip neutralizes to a glass pill on dark surfaces, so it must
      be re-declared per :root/.dark/.light rather than via Tailwind `dark:`. */
-  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --chip-secondary-fg: var(--brand-syncrobotic);
-  --chip-secondary-bg-hover: rgba(83, 71, 168, 0.2);
-  --chip-secondary-bg-active: rgba(83, 71, 168, 0.3);
+  --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
 
   /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
@@ -86,7 +86,7 @@
      Base tint + sweeping highlight gradient, scoped per :root/.dark/.light
      (same reasoning as Badge/Chip/Divider above) so a forced-light preview
      panel renders its light appearance even under an ambient dark theme. */
-  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
   /* ---- Avatar (Components > Avatar) ----
@@ -95,10 +95,10 @@
      card) so overlapping avatars and presence dots read as a clean cutout
      rather than a mismatched outline. Scoped per :root/.dark/.light for the
      same forced-light-panel reason as Badge/Skeleton above. */
-  --avatar-fallback-bg: #5347a8;
+  --avatar-fallback-bg: var(--brand-active);
   --avatar-fallback-fg: #ffffff;
   --avatar-overflow-bg: #eae8f5;
-  --avatar-overflow-fg: #5347a8;
+  --avatar-overflow-fg: var(--brand-active);
   --avatar-ring-color: #ffffff;
   --avatar-status-online: #22c55e;
   --avatar-status-busy: #ef4444;
@@ -162,7 +162,7 @@
   --progress-fill-from: var(--brand-syncrobotic);
   --progress-fill-via: #7b68ee;
   --progress-fill-to: var(--brand-syncrobotic);
-  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-glow: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --progress-circular-from: var(--brand-syncrobotic);
   --progress-circular-to: #7b68ee;
   --progress-circular-label: var(--brand-syncrobotic);
@@ -374,7 +374,7 @@
      same forced-light-panel reason as Badge/Chip/Card/Progress above. */
   --statistic-card-bg: rgba(255, 255, 255, 0.7);
   --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-tint: linear-gradient(126deg, color-mix(in srgb, var(--brand-active) 18%, transparent) 5%, color-mix(in srgb, var(--brand-active) 0%, transparent) 30%, color-mix(in srgb, var(--brand-active) 10%, transparent) 98%);
   --statistic-gradient-border: #e5e7eb;
   --statistic-label-fg: rgba(81, 83, 83, 0.7);
   --statistic-value-fg: #1a1a2e;
@@ -409,17 +409,17 @@
      --destructive tokens directly (no dedicated custom property), same as
      Timeline's error state. Scoped per :root/.dark/.light for the same
      forced-light-panel reason as Badge/Chip/Card/Progress/Timeline above. */
-  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
-  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --stepper-completed-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
   --stepper-completed-fg: var(--brand-syncrobotic);
   --stepper-current-bg: var(--brand-syncrobotic);
-  --stepper-current-border: rgba(83, 71, 168, 0.3);
-  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-current-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-active) 0%, var(--brand-btn-mid) 50%, var(--brand-btn-to) 100%);
   --stepper-upcoming-bg: #ffffff;
   --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
   --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
-  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
-  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-connector-fill: color-mix(in srgb, var(--brand-active) 85%, transparent);
+  --stepper-connector-track: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --stepper-title-completed-fg: #515353;
   --stepper-title-current-fg: var(--brand-syncrobotic);
   --stepper-title-upcoming-fg: #64748b;
@@ -432,7 +432,7 @@
      the same forced-light-panel reason as Badge/Chip/Card/Timeline above. */
   --tree-shell-bg: #ffffff;
   --tree-shell-border: #e5e7eb;
-  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --tree-selected-accent: var(--brand-syncrobotic);
 
   /* ---- Chart (Figma Components > Chart, node 474:7329) ----
@@ -571,7 +571,7 @@
   --statistic-trend-down-bg: var(--semantic-error);
 
   --timeline-shell-bg: var(--neutral-900);
-  --timeline-shell-border: rgba(83, 71, 168, 0.3);
+  --timeline-shell-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --timeline-connector: #334155;
   --timeline-node-bg: #0f172a;
   --timeline-node-border: #475569;
@@ -670,7 +670,7 @@
   /* Re-declare the light badge "soft" tone: without this, a `.light`
      panel nested under an ambient `.dark` <html> would otherwise inherit
      the dark values below via normal CSS custom-property cascade. */
-  --badge-primary-soft-bg: rgba(83, 71, 168, 0.1);
+  --badge-primary-soft-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --badge-primary-soft-fg: var(--brand-syncrobotic);
   --badge-success-soft-bg: #edf2ee;
   --badge-success-soft-fg: #3d6647;
@@ -681,21 +681,21 @@
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
-  --chip-secondary-bg: rgba(83, 71, 168, 0.1);
+  --chip-secondary-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --chip-secondary-fg: var(--brand-syncrobotic);
-  --chip-secondary-bg-hover: rgba(83, 71, 168, 0.2);
-  --chip-secondary-bg-active: rgba(83, 71, 168, 0.3);
+  --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
 
   --divider-color: rgba(139, 150, 163, 0.7);
 
-  --skeleton-bg: rgba(83, 71, 168, 0.08);
+  --skeleton-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
-  --avatar-fallback-bg: #5347a8;
+  --avatar-fallback-bg: var(--brand-active);
   --avatar-fallback-fg: #ffffff;
   --avatar-overflow-bg: #eae8f5;
-  --avatar-overflow-fg: #5347a8;
+  --avatar-overflow-fg: var(--brand-active);
   --avatar-ring-color: #ffffff;
   --avatar-status-online: #22c55e;
   --avatar-status-busy: #ef4444;
@@ -748,7 +748,7 @@
   --progress-fill-from: var(--brand-syncrobotic);
   --progress-fill-via: #7b68ee;
   --progress-fill-to: var(--brand-syncrobotic);
-  --progress-glow: rgba(83, 71, 168, 0.3);
+  --progress-glow: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --progress-circular-from: var(--brand-syncrobotic);
   --progress-circular-to: #7b68ee;
   --progress-circular-label: var(--brand-syncrobotic);
@@ -757,7 +757,7 @@
 
   --statistic-card-bg: rgba(255, 255, 255, 0.7);
   --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-gradient-tint: linear-gradient(126deg, rgba(83, 71, 168, 0.18) 5%, rgba(83, 71, 168, 0) 30%, rgba(83, 71, 168, 0.1) 98%);
+  --statistic-gradient-tint: linear-gradient(126deg, color-mix(in srgb, var(--brand-active) 18%, transparent) 5%, color-mix(in srgb, var(--brand-active) 0%, transparent) 30%, color-mix(in srgb, var(--brand-active) 10%, transparent) 98%);
   --statistic-gradient-border: #e5e7eb;
   --statistic-label-fg: rgba(81, 83, 83, 0.7);
   --statistic-value-fg: #1a1a2e;
@@ -772,24 +772,24 @@
   --timeline-node-border: #d1d5db;
   --timeline-done-bg: #10b981;
 
-  --stepper-completed-bg: rgba(83, 71, 168, 0.2);
-  --stepper-completed-border: rgba(83, 71, 168, 0.5);
+  --stepper-completed-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --stepper-completed-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
   --stepper-completed-fg: var(--brand-syncrobotic);
   --stepper-current-bg: var(--brand-syncrobotic);
-  --stepper-current-border: rgba(83, 71, 168, 0.3);
-  --stepper-current-image: linear-gradient(111deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
+  --stepper-current-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --stepper-current-image: linear-gradient(111deg, var(--brand-active) 0%, var(--brand-btn-mid) 50%, var(--brand-btn-to) 100%);
   --stepper-upcoming-bg: #ffffff;
   --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
   --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
-  --stepper-connector-fill: rgba(83, 71, 168, 0.85);
-  --stepper-connector-track: rgba(83, 71, 168, 0.2);
+  --stepper-connector-fill: color-mix(in srgb, var(--brand-active) 85%, transparent);
+  --stepper-connector-track: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --stepper-title-completed-fg: #515353;
   --stepper-title-current-fg: var(--brand-syncrobotic);
   --stepper-title-upcoming-fg: #64748b;
 
   --tree-shell-bg: #ffffff;
   --tree-shell-border: #e5e7eb;
-  --tree-selected-bg: rgba(83, 71, 168, 0.1);
+  --tree-selected-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --tree-selected-accent: var(--brand-syncrobotic);
 
   --chart-1: var(--brand-syncrobotic);

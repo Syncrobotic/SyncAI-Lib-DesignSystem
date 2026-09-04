@@ -130,7 +130,7 @@ function TabsTrigger({ className, variant, size, children, ...props }: TabsTrigg
       {resolvedVariant === "underline" ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-center scale-x-0 rounded-t-full bg-gradient-to-r from-primary via-primary/90 to-[#2d2463] opacity-0 shadow-[0_0_10px_0_rgba(83,71,168,0.6)] transition-[transform,opacity] duration-300 ease-out group-data-[state=active]:scale-x-100 group-data-[state=active]:opacity-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-center scale-x-0 rounded-t-full bg-gradient-to-r from-primary via-primary/90 to-(--brand-btn-to) opacity-0 shadow-[0_0_10px_0_color-mix(in_srgb,var(--brand-active)_60%,transparent)] transition-[transform,opacity] duration-300 ease-out group-data-[state=active]:scale-x-100 group-data-[state=active]:opacity-100"
         />
       ) : null}
     </TabsPrimitive.Trigger>

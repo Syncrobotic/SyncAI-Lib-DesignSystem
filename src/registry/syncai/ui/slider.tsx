@@ -54,7 +54,7 @@ function Slider({ className, size = "default", defaultValue, value, min = 0, max
         <SliderPrimitive.Range
           data-slot="slider-range"
           className={cn(
-            "absolute rounded-full bg-gradient-to-r from-[#7b68ee] to-primary shadow-[0_0_15px_0_rgba(83,71,168,0.3)]",
+            "absolute rounded-full bg-gradient-to-r from-[#7b68ee] to-primary shadow-[0_0_15px_0_color-mix(in_srgb,var(--brand-active)_30%,transparent)]",
             "group-aria-invalid:from-destructive group-aria-invalid:to-destructive group-aria-invalid:shadow-none",
             "data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full",
           )}
@@ -66,7 +66,7 @@ function Slider({ className, size = "default", defaultValue, value, min = 0, max
           data-slot="slider-thumb"
           className={cn(
             "block shrink-0 rounded-full bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary),inset_0_2px_4px_0_rgba(255,255,255,0.3)] outline-none transition-shadow duration-150",
-            "hover:shadow-[0_0_25px_0_rgba(83,71,168,0.6),inset_0_2px_4px_0_rgba(255,255,255,0.3)]",
+            "hover:shadow-[0_0_25px_0_color-mix(in_srgb,var(--brand-active)_60%,transparent),inset_0_2px_4px_0_rgba(255,255,255,0.3)]",
             "focus-visible:ring-[3px] focus-visible:ring-ring/50",
             "data-[disabled]:bg-none data-[disabled]:bg-muted-foreground/60 data-[disabled]:shadow-none",
             "group-aria-invalid:bg-destructive group-aria-invalid:bg-none group-aria-invalid:shadow-[var(--btn-glow-destructive)]",

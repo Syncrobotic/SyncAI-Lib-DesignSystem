@@ -61,7 +61,7 @@ const buttonVariants = cva(
         secondary:
           "[--sec-bg:color-mix(in_srgb,var(--brand-active)_5%,transparent)] [--sec-border:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-fg:var(--brand-active)] [--sec-shadow:0_0_#0000] " +
           "[--sec-bg-hover:color-mix(in_srgb,var(--brand-active)_12%,transparent)] [--sec-border-hover:color-mix(in_srgb,var(--brand-active)_40%,transparent)] [--sec-shadow-hover:0_0_#0000] " +
-          "[--sec-bg-active:color-mix(in_srgb,var(--brand-active)_18%,transparent)] [--sec-border-active:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-shadow-active:inset_0_2px_4px_0_rgba(83,71,168,0.08)] " +
+          "[--sec-bg-active:color-mix(in_srgb,var(--brand-active)_18%,transparent)] [--sec-border-active:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-shadow-active:inset_0_2px_4px_0_color-mix(in_srgb,var(--brand-active)_8%,transparent)] " +
           "[--sec-bg-disabled:rgba(0,0,0,0.05)] [--sec-border-disabled:transparent] [--sec-fg-disabled:#637795] [--btn-disabled-opacity:0.3] " +
           "dark:[--sec-bg:rgba(255,255,255,0.05)] dark:[--sec-border:rgba(255,255,255,0.2)] dark:[--sec-fg:rgba(255,255,255,0.9)] dark:[--sec-shadow:0_0_15px_0_rgba(255,255,255,0.08)] " +
           "dark:[--sec-bg-hover:rgba(241,223,255,0.12)] dark:[--sec-border-hover:rgba(241,223,255,0.85)] dark:[--sec-shadow-hover:0_0_15px_0_rgba(241,223,255,0.08)] " +
