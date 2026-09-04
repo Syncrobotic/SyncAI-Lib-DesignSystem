@@ -18,12 +18,13 @@ import { cn } from "@/lib/utils";
 // the design — once on the box, once on its label. The component already fades a
 // disabled box, so only the label needs the second pass here.
 //
-// Deliberately static: each row is labelled with the state it depicts, so these
-// are `checked` without a handler. The interactive demos are sections 02-04.
+// The controls are uncontrolled so each one actually toggles; the labels name
+// the state a row starts in rather than pinning it. Disabled is the exception —
+// it stays inert, which is the point of it.
 const states = [
   { key: "unchecked", label: "Unchecked", control: <Checkbox /> },
-  { key: "checked", label: "Checked", control: <Checkbox checked /> },
-  { key: "indeterminate", label: "Indet.", control: <Checkbox checked="indeterminate" /> },
+  { key: "checked", label: "Checked", control: <Checkbox defaultChecked /> },
+  { key: "indeterminate", label: "Indet.", control: <Checkbox defaultChecked="indeterminate" /> },
   { key: "disabled", label: "Disabled", control: <Checkbox disabled /> },
   { key: "error", label: "Error", control: <Checkbox aria-invalid /> },
 ] as const;
@@ -278,7 +279,7 @@ export default function CheckboxPage() {
           <Reveal>
             <ShowcaseSection
               title="01. Default States"
-              code={`<Checkbox />\n<Checkbox checked />\n<Checkbox checked="indeterminate" />\n<Checkbox disabled />\n<Checkbox aria-invalid />`}
+              code={`<Checkbox />\n<Checkbox defaultChecked />\n<Checkbox defaultChecked="indeterminate" />\n<Checkbox disabled />\n<Checkbox aria-invalid />`}
             >
               <PreviewPanel>
                 <DefaultStatesDemo />
