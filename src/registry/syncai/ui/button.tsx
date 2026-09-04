@@ -81,7 +81,7 @@ const buttonVariants = cva(
           "dark:[--ghost-fg:#FFFFFF] dark:[--ghost-fg-active:#FFFFFF] dark:[--ghost-bg-hover:rgba(241,223,255,0.1)] dark:[--ghost-bg-active:rgba(241,223,255,0.15)] " +
           "[--btn-disabled-opacity:0.25] text-[var(--ghost-fg)] " +
           "hover:bg-[var(--ghost-bg-hover)] active:bg-[var(--ghost-bg-active)] active:text-[var(--ghost-fg-active)] " +
-          "dark:focus-visible:ring-[rgba(157,149,209,0.5)] dark:focus-visible:not-active:bg-[rgba(241,223,255,0.06)] " +
+          "dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_50%,transparent)] dark:focus-visible:not-active:bg-[rgba(241,223,255,0.06)] " +
           "disabled:not-aria-busy:text-[#637795]",
         // SyncAI Component Library › Button › Variant=Link
         // Figma — light: 8:238/244/250/258/265 · dark: 8:376/382/388/396/403
@@ -96,7 +96,7 @@ const buttonVariants = cva(
           "text-[var(--link-fg)] opacity-[var(--link-opacity)] underline decoration-from-font [text-underline-position:from-font] " +
           "hover:not-active:opacity-[var(--link-opacity-hover)] dark:hover:not-active:drop-shadow-[0_5px_5px_color-mix(in_srgb,var(--brand-active)_8%,transparent)] " +
           "active:text-[var(--link-fg-active)] active:opacity-[var(--link-opacity-active)] " +
-          "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-[rgba(157,149,209,0.335)] " +
+          "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_33.5%,transparent)] " +
           "[--btn-disabled-opacity:0.3] disabled:not-aria-busy:text-[var(--link-fg-disabled)] disabled:not-aria-busy:no-underline",
       },
       size: {

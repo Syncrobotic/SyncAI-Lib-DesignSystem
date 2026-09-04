@@ -47,6 +47,12 @@
   /* Selected-on-dark label (Segmented). Syncrobotic's is the file's value;
      the sub-brands lighten their own primary to the same degree. */
   --brand-active-tint: #dcd6ff;
+  /* Lightened brand tints: field borders and the lit glow on dark surfaces.
+     Syncrobotic's are the file's own values; the ratios below reproduce them
+     from #5347a8 to within ~5/255, and are reused for the sub-brands. */
+  --brand-tint-soft: #ccc9e5;
+  --brand-tint-strong: #7b72c4;
+  --brand-glow: #9d95d1;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
   --semantic-error: #af5a5a;
@@ -158,7 +164,7 @@
   --cbx-label-disabled-fg: #737685;
   --cbx-label-error-fg: #c0392b;
   --cbx-px: 17px;
-  --cbx-border: rgba(204, 201, 229, 0.68);
+  --cbx-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
   --cbx-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
   --cbx-blur: 8px;
   --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
@@ -578,7 +584,7 @@
   --cb-error-bg: rgba(255, 82, 82, 0.1);
   --cb-error-dot: #ff5252;
   --cb-error-dot-shadow: 0 0 10px 0 #ba1a1a;
-  --cb-ring: rgba(157, 149, 209, 0.5);
+  --cb-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
   --cb-label-fg: #f0f0f5;
   --cb-label-muted-fg: rgba(195, 198, 214, 0.6);
   --cb-label-error-fg: rgba(255, 82, 82, 0.9);
@@ -605,14 +611,14 @@
   --cbx-label-disabled-fg: #71718a;
   --cbx-label-error-fg: #ff5252;
   --cbx-px: 21px;
-  --cbx-border: rgba(123, 114, 196, 0.65);
+  --cbx-border: color-mix(in srgb, var(--brand-tint-strong) 65%, transparent);
   --cbx-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
   --cbx-blur: 16px;
   --cbx-shadow: 0 0 #0000;
   --cbx-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
   --cbx-value-fg: #f0f0f5;
   --cbx-placeholder-fg: rgba(255, 255, 255, 0.55);
-  --cbx-text-shadow: 0 0 12px rgba(157, 149, 209, 0.5);
+  --cbx-text-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 50%, transparent);
   --cbx-disabled-border: rgba(255, 255, 255, 0.2);
   --cbx-disabled-veil: rgba(0, 0, 0, 0.4);
   --cbx-disabled-fg: #71718a;
@@ -622,7 +628,7 @@
   --cbx-helper-size: 12px;
   --cbx-helper-tracking: -0.25px;
   --cbx-chips-px: 11px;
-  --cbx-chips-border: rgba(123, 114, 196, 0.65);
+  --cbx-chips-border: color-mix(in srgb, var(--brand-tint-strong) 65%, transparent);
   --cbx-chips-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
   --cbx-chips-blur: 16px;
   --cbx-chips-shadow: 0 0 #0000;
@@ -630,7 +636,7 @@
   --cbx-chip-pl: 17px;
   --cbx-chip-pr: 13px;
   --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 45%, transparent);
-  --cbx-chip-border: rgba(123, 114, 196, 0.6);
+  --cbx-chip-border: color-mix(in srgb, var(--brand-tint-strong) 60%, transparent);
   --cbx-chip-fg: #f0f0f5;
   --cbx-chip-blur: 8px;
   --cbx-chip-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 20%, transparent);
@@ -845,7 +851,7 @@
   --cbx-label-disabled-fg: #737685;
   --cbx-label-error-fg: #c0392b;
   --cbx-px: 17px;
-  --cbx-border: rgba(204, 201, 229, 0.68);
+  --cbx-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
   --cbx-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
   --cbx-blur: 8px;
   --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
@@ -985,6 +991,9 @@
   --brand-btn-mid: #00318c;
   --brand-btn-to: #001d5c;
   --brand-active-tint: color-mix(in oklab, var(--brand-orbie) 25%, #ffffff);
+  --brand-tint-soft: color-mix(in oklab, var(--brand-orbie) 28%, #ffffff);
+  --brand-tint-strong: color-mix(in oklab, var(--brand-orbie) 75%, #ffffff);
+  --brand-glow: color-mix(in oklab, var(--brand-orbie) 55%, #ffffff);
 }
 
 [data-brand="localmind"] {
@@ -995,6 +1004,9 @@
   --brand-btn-mid: #3e48aa;
   --brand-btn-to: #2f367c;
   --brand-active-tint: color-mix(in oklab, var(--brand-localmind) 25%, #ffffff);
+  --brand-tint-soft: color-mix(in oklab, var(--brand-localmind) 28%, #ffffff);
+  --brand-tint-strong: color-mix(in oklab, var(--brand-localmind) 75%, #ffffff);
+  --brand-glow: color-mix(in oklab, var(--brand-localmind) 55%, #ffffff);
 }
 
 /* The Primary button paints a background *image*, so it covers --primary and
