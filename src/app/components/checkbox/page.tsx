@@ -149,10 +149,11 @@ function GroupStyleDemo({ dark }: { dark?: boolean }) {
 // row's height.
 const tableIds = ["NODE-882", "NODE-882", "NODE-882", "NODE-882"];
 
-function ActionButton() {
+function ActionButton({ onClick }: { onClick?: React.MouseEventHandler }) {
   return (
     <button
       type="button"
+      onClick={onClick}
       className="rounded-[4px] p-1.5 text-(--cb-table-head-fg) transition-colors hover:text-(--cb-label-fg)"
       aria-label="Row actions"
     >
@@ -212,7 +213,12 @@ function TableDemo() {
               setSelected((prev) => prev.map((v, i) => (i === index ? !v : v)));
 
             return (
-              <tr key={index} className="group">
+              // The row is the click target, which is what the full-width hover
+              // tint promises. The checkbox and the action button stop propagation:
+              // the checkbox already toggles through its own handler (letting the
+              // click bubble as well would toggle twice and cancel out), and the
+              // action button is a separate action, not a selection.
+              <tr key={index} className="group cursor-pointer" onClick={toggle}>
                 <td
                   className={cn(
                     cell,
@@ -222,6 +228,7 @@ function TableDemo() {
                   <Checkbox
                     checked={isSelected}
                     onCheckedChange={toggle}
+                    onClick={(event) => event.stopPropagation()}
                     aria-label={`Select ${id}`}
                   />
                 </td>
@@ -233,7 +240,7 @@ function TableDemo() {
                     "group-hover:rounded-r-[4px] group-hover:border-r-(--cb-table-row-border)",
                   )}
                 >
-                  <ActionButton />
+                  <ActionButton onClick={(event) => event.stopPropagation()} />
                 </td>
               </tr>
             );
@@ -313,7 +320,7 @@ export default function CheckboxPage() {
           <Reveal>
             <ShowcaseSection
               title="04. Table Integration"
-              code={`<table className="border-separate border-spacing-0">\n  <thead>\n    <tr><th className="w-[52px]" /><th>ID</th><th>Actions</th></tr>\n  </thead>\n  <tbody>\n    {rows.map((row) => (\n      <tr className={row.selected ? "bg-primary/15" : undefined}>\n        <td><Checkbox checked={row.checked} /></td>\n        <td>NODE-882</td>\n        <td className="text-right"><ActionButton /></td>\n      </tr>\n    ))}\n  </tbody>\n</table>`}
+              code={`<table className="border-separate border-spacing-0">\n  <thead>\n    <tr><th className="w-[52px]" /><th>ID</th><th>Actions</th></tr>\n  </thead>\n  <tbody>\n    {rows.map((row) => (\n      <tr className="cursor-pointer" onClick={toggle}>\n        <td>\n          <Checkbox checked={row.selected} onCheckedChange={toggle}\n            onClick={(e) => e.stopPropagation()} />\n        </td>\n        <td>NODE-882</td>\n        <td className="text-right">\n          <ActionButton onClick={(e) => e.stopPropagation()} />\n        </td>\n      </tr>\n    ))}\n  </tbody>\n</table>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-4">
                 <TableDemo />
