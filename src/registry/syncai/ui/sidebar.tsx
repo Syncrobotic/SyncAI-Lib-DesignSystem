@@ -431,7 +431,9 @@ function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemPro
         // 906:13424 — a child's label starts at the row's own left edge; only
         // the current one is pushed in, by the bar and the padding that
         // follows it.
-        "h-[30px] text-xs",
+        // 字級刻意離開檔案的 12px：子項目跟父項目一樣是導覽文字，12 在桌機上
+        // 讀起來比它該有的層級更小一階。收到 14（列高 30 → 32 跟著長）。
+        "h-8 text-sm",
         active ? cn(sidebarRowActiveClass, "pl-3") : "pl-0",
         className,
       )}

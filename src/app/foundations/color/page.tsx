@@ -95,6 +95,9 @@ const semantics: Semantic[] = [
    對應（1275:14422）。`onDark` 決定色塊裡那行標籤要用深的還是淺的。 */
 type Neutral = { token: string; hex: string; desc: string; onDark: boolean; border?: boolean };
 
+/* spec-exempt（色碼）：這一頁在展示顏色本身，下面這些陣列裡的十六進位是「要
+   被印出來的內容」，不是樣式 —— 指回 token 的話，色票會變成用自己證明自己，
+   而且標籤會印出 var(--…) 這串字。 */
 const neutrals: Neutral[] = [
   { token: "bg-base", hex: "#0B0B14", desc: "暗背景模式內容背景，頁面最底層", onDark: true },
   // 檔案的暗色那一列把它寫成 bg-surface0，亮色那一列寫 bg-surface —— 同一個
@@ -117,6 +120,9 @@ const neutrals: Neutral[] = [
    900 是深色頁面底。 */
 type RampStep = { step: string; hex: string; role?: string };
 
+/* spec-exempt（色碼）：這一頁在展示顏色本身，下面這些陣列裡的十六進位是「要
+   被印出來的內容」，不是樣式 —— 指回 token 的話，色票會變成用自己證明自己，
+   而且標籤會印出 var(--…) 這串字。 */
 const neutralRamp: RampStep[] = [
   { step: "50", hex: "#F5F4FA", role: "= bg-base（亮）" },
   { step: "100", hex: "#F3F3F7" },
@@ -153,7 +159,7 @@ function RampSwatch({ item }: { item: RampStep }) {
 
 function SectionRule({ title, color }: { title: string; color: string }) {
   return (
-    <div className="flex w-full items-center border-b pb-[9px]" style={{ borderColor: "var(--fc-section-rule)" }}>
+    <div className="flex w-full items-center border-b pb-2" style={{ borderColor: "var(--fc-section-rule)" }}>
       <h3 className="font-sans text-2xl font-bold tracking-[-0.02px]" style={{ color }}>
         {title}
       </h3>
@@ -163,7 +169,7 @@ function SectionRule({ title, color }: { title: string; color: string }) {
 
 function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-4 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div
         className="flex h-48 flex-col justify-between rounded-md p-4"
         style={{ background: item.bg }}
@@ -193,7 +199,7 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
 
 function GradientCard({ item }: { item: (typeof gradients)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-4 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div className="flex h-48 flex-col justify-between rounded-md p-4" style={{ background: item.bg }}>
         <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-xs font-bold tracking-[1px] text-white uppercase backdrop-blur-[2px]">
           Linear 135°
@@ -304,7 +310,7 @@ export default function FoundationsColorPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 介面邏輯下的系統性核心色彩方案，採用生物發光 (Bioluminescent)作為設計語彙，將光影轉化為可精確計算的色彩標記（Tokens），這賦予數位元件深邃且具生命力的視覺層次，更透過極細的發光邊界與智慧對比調節，確保資訊在多樣化的物理情境與設備中，依然能達成最精準的傳達。
           </p>
@@ -340,7 +346,7 @@ export default function FoundationsColorPage() {
             {/* 名字不折行，所以它自己佔一行；十六進位與 token 併到下面那一行，
                 兩邊各據一端。 */}
             <div className="flex flex-col gap-2">
-              <p className="font-sans text-3xl leading-tight whitespace-nowrap text-white">Anchor Grey</p>
+              <p className="font-sans text-[32px] leading-tight whitespace-nowrap text-white">Anchor Grey</p>
               <div className="flex items-center justify-between gap-3">
                 <p className="font-sans text-xs tracking-[0.5px] whitespace-nowrap text-white/70">--SYSTEM-ANCHOR</p>
                 <div className="flex shrink-0 items-center gap-2">

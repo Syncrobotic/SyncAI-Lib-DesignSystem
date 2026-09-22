@@ -54,7 +54,7 @@ function Field({
   return (
     // 7.5px to the helper, 8px from label to field, and the disabled row is faded
     // as a whole — the trigger fades again on top of it, as the file has it.
-    <div className={cn("flex w-full flex-col gap-[7.5px]", tone === "muted" && "opacity-60")}>
+    <div className={cn("flex w-full flex-col gap-2", tone === "muted" && "opacity-60")}>
       <div className="flex w-full flex-col gap-2">
         <FieldLabel tone={tone}>{label}</FieldLabel>
         {children}
@@ -188,7 +188,7 @@ export default function ComboboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">
             Combobox / Autocomplete
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">

@@ -42,6 +42,9 @@ function Scope({ dark, children }: { dark?: boolean; children: React.ReactNode }
 /* A camera frame is not brand-coloured. These are the dim, desaturated grounds
    a lens actually returns, which is what the file's photographs are; the ramp
    they replace was the brand purple and read as decoration rather than a feed. */
+/* spec-exempt（色碼）：這八個值不是配色，是「鏡頭會拍到的暗場」—— 一組假的
+   照片底，用來讓卡片的媒體格看起來像影像而不是色塊。收到中性階會讓四張照片
+   變成同一個灰，也就不再像照片。 */
 const SCENE_GROUNDS: [string, string][] = [
   ["#3d4756", "#1c2230"],
   ["#454b52", "#22262c"],
@@ -51,7 +54,7 @@ const SCENE_GROUNDS: [string, string][] = [
 
 /* 97:2385 — the file plates an offline thumbnail over with this grey in both
    the light and the dark card, so it is not a mode-dependent value. */
-const OFFLINE_PLATE: [string, string] = ["#dcdddd", "#b5b6b6"];
+const OFFLINE_PLATE: [string, string] = ["var(--neutral-300)", "var(--neutral-400)"];
 
 /** The thumbnail stands in for the file's photographs. A row that is still
  *  reporting shows a frame from its camera — a floor plane, three silhouettes
@@ -93,8 +96,8 @@ function mediaThumb(seed: number, live: boolean) {
    the plot: at flex-1 the pitch came out 86 and the first bar sat 43 into the
    box against the file's 33.5.
 
-   The ramp holds #5347a8 for the first 63% of the bar before opening toward
-   #7b68ee, which is what keeps a 23px bar from reading as a different colour to
+   The ramp holds var(--brand-syncrobotic) for the first 63% of the bar before opening toward
+   var(--brand-active), which is what keeps a 23px bar from reading as a different colour to
    a 54px one. */
 const barData = [
   { label: "Jan", height: 23 },
@@ -114,7 +117,7 @@ function StatisticsCard() {
   return (
     <Card className="w-full gap-0 py-0">
       {/* Header-Zone 524:248 — its own 16/14 padding, not the shell's. */}
-      <div className="flex items-center justify-between gap-4 px-[15px] py-[14px]">
+      <div className="flex items-center justify-between gap-4 px-4 py-4">
         <div className="flex shrink-0 flex-col gap-0.5">
           <p className="font-sans text-[14px] leading-4 font-bold whitespace-nowrap text-(--cd-title)">
             Simple Bar
@@ -127,16 +130,16 @@ function StatisticsCard() {
           aria-label="Period"
           options={periods}
           defaultValue="monthly"
-          className="h-[42px] shrink-0 p-[5px]"
+          className="h-[42px] shrink-0 p-1"
         />
       </div>
       {/* Content-Slot 524:253 — 173 tall with the plot inset 16 all round. */}
-      <div className="h-[173px] overflow-hidden px-[15px] py-4">
+      <div className="h-[173px] overflow-hidden px-4 py-4">
         <div className="flex h-[141px] w-full items-end justify-between">
           {barData.map((bar) => (
             <div key={bar.label} className="flex w-[67px] shrink-0 flex-col items-center gap-2">
               <div
-                className="w-6 rounded-t-xs bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[#7b68ee]"
+                className="w-6 rounded-t-xs bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[var(--brand-active)]"
                 style={{ height: `${bar.height}px` }}
               />
               <span className="font-sans text-[10px] leading-normal text-(--cd-bar-label)">{bar.label}</span>
@@ -309,7 +312,7 @@ function MediaListCard({ dark }: { dark?: boolean }) {
               // No scrim: the plate underneath is already the file's grey, so
               // the glyph goes dark on it rather than light through a wash.
               <span className="absolute inset-0 flex items-center justify-center">
-                <VideoOff className="size-[17px] text-[#6b7280]" aria-hidden="true" />
+                <VideoOff className="size-[17px] text-[var(--neutral-500)]" aria-hidden="true" />
               </span>
             ) : null}
           </CardMedia>
@@ -390,7 +393,7 @@ export default function CardPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Card</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Card</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Card卡片是資訊載體與空間容器，透過明確的物理邊界，將異質、不相關的數據進行結構化封裝，在資訊密集的介面中建立清晰的視覺層級，作為介面的樂高積木，卡片能將複雜的圖表、表單或清單優雅地包裹，透過嚴謹的幾何外殼，它不僅能幫助用戶大腦快速對齊資訊、降低視覺疲勞，更能要在維持全站視覺一致性的同時，賦予頁面極致的排版彈性。
           </p>
@@ -401,7 +404,7 @@ export default function CardPage() {
         <Reveal>
           <ShowcaseSection
             title="01. Statistics"
-            code={`<Card>\n  <div className="flex items-center justify-between px-4 py-[14px]">\n    <div>\n      <p className="text-sm font-bold">Simple Bar</p>\n      <p className="text-xs text-(--cd-meta)">過去 30 天</p>\n    </div>\n    <Segmented options={periods} defaultValue="monthly" />\n  </div>\n  <div className="h-[173px] p-4">{chart}</div>\n</Card>`}
+            code={`<Card>\n  <div className="flex items-center justify-between px-4 py-4">\n    <div>\n      <p className="text-sm font-bold">Simple Bar</p>\n      <p className="text-xs text-(--cd-meta)">過去 30 天</p>\n    </div>\n    <Segmented options={periods} defaultValue="monthly" />\n  </div>\n  <div className="h-[173px] p-4">{chart}</div>\n</Card>`}
           >
             <Scope>
               <StatisticsCard />
@@ -415,7 +418,7 @@ export default function CardPage() {
         <Reveal>
           <ShowcaseSection
             title="02. Notifications"
-            code={`<Card className="p-[33px]">\n  <CardHeader className="px-2">\n    <CardTitle>通知中心</CardTitle>\n    <Button variant="ghost" size="sm">View All <ArrowRight /></Button>\n  </CardHeader>\n  <CardContent className="h-[250px] overflow-hidden">\n    <CardRow>\n      <div className="flex-1">…</div>\n      <Badge variant="success">Security</Badge>\n    </CardRow>\n  </CardContent>\n</Card>`}
+            code={`<Card className="p-8">\n  <CardHeader className="px-2">\n    <CardTitle>通知中心</CardTitle>\n    <Button variant="ghost" size="sm">View All <ArrowRight /></Button>\n  </CardHeader>\n  <CardContent className="h-[250px] overflow-hidden">\n    <CardRow>\n      <div className="flex-1">…</div>\n      <Badge variant="success">Security</Badge>\n    </CardRow>\n  </CardContent>\n</Card>`}
           >
             <Scope>
               <NotificationsCard />

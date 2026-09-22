@@ -32,7 +32,7 @@ const STEPS = [
 function useStepFlow() {
   // Nothing is selected to begin with, which is how the file's own two
   // sections render: 1032:11695 and 1596:11888 both draw the step in progress
-  // at #5347A8, the Default fill, not the deeper one Selected takes. Starting
+  // at var(--brand-syncrobotic), the Default fill, not the deeper one Selected takes. Starting
   // it selected put the exception on screen at rest and left the default fill
   // with nowhere to appear.
   const [selected, setSelected] = React.useState<number | null>(null);
@@ -98,7 +98,7 @@ export default function StepperPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Stepper</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Stepper</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Stepper
             用於引導使用者按照特定的順序完成多步驟任務，將大型表單或繁瑣流程切分為數個步驟階段，並提供清晰的進度反饋，與進度條不同，Stepper

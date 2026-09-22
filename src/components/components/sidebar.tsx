@@ -145,7 +145,7 @@ export function ComponentsSidebar() {
           {groups.map((group) => {
             const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
             const isOpen = groupActive || (!anyActive && group.key === "basic");
-            const summaryColorClass = isOpen ? 'text-[#5347A8] font-bold' : 'text-[#605D7A] font-normal hover:text-[#5347A8]';
+            const summaryColorClass = isOpen ? 'text-[var(--brand-syncrobotic)] font-bold' : 'text-[var(--fc-nav-muted)] font-normal hover:text-[var(--brand-syncrobotic)]';
             return (
               <details key={group.key} className="group mb-2" open={isOpen}>
                 <summary
@@ -160,7 +160,7 @@ export function ComponentsSidebar() {
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="ml-[10px] flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-[17px]">
+                <div className="ml-3 flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-4">
                   {group.items.map((it) => {
                     const href = `/components/${it.slug}`;
                     const active = pathname === href;
@@ -170,7 +170,7 @@ export function ComponentsSidebar() {
                         href={href}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "flex h-[30px] items-center rounded-r border-l-4 px-3 font-sans text-xs transition-colors",
+                          "flex h-8 items-center rounded-r border-l-4 px-3 font-sans text-sm transition-colors",
                           active
                             ? "border-primary bg-primary/5 font-bold text-primary"
                             : "border-transparent text-(--neutral-400) hover:bg-muted/40 hover:text-foreground",
@@ -192,7 +192,7 @@ export function ComponentsSidebar() {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[#f5f4fa] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-white"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

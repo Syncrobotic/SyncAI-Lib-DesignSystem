@@ -92,7 +92,7 @@ export default function ChipPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Chip</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Chip</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Chip
             用於將複雜、多維度的屬性資訊封裝成清晰視覺塊的實體元件，在頁面中擁有獨立的物理空間與排版層級，通常以群組形式水平排列、自動換行，可支援純靜態展示，亦可封裝高度的互動行為，用以協助使用者進行高效率的資料分類、過濾與封裝。

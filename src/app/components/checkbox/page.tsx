@@ -38,7 +38,7 @@ function DefaultStatesDemo() {
           {state.control}
           <p
             className={cn(
-              "font-sans text-[10px]/[15px] tracking-[0.5px]",
+              "font-sans text-[12px]/[1.5] tracking-[0.5px]",
               state.key === "error"
                 ? "text-(--cb-label-error-fg)"
                 : state.key === "disabled"
@@ -104,7 +104,7 @@ function GroupStyleDemo({ dark }: { dark?: boolean }) {
 
   return (
     <div className="flex w-full flex-col gap-4">
-      <label className="flex cursor-pointer items-center gap-3 border-b border-(--cb-rule) pb-[13px]">
+      <label className="flex cursor-pointer items-center gap-3 border-b border-(--cb-rule) pb-3">
         <Checkbox
           checked={allChecked ? true : noneChecked ? false : "indeterminate"}
           onCheckedChange={() =>
@@ -260,7 +260,7 @@ export default function CheckboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">
             Checkbox
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
@@ -304,7 +304,7 @@ export default function CheckboxPage() {
           <Reveal>
             <ShowcaseSection
               title="03. Group Style"
-              code={`<label className="flex items-center gap-3 border-b pb-[13px]">\n  <Checkbox checked="indeterminate" />\n  <span>SELECT ALL MODULES</span>\n</label>\n<div className="flex flex-col gap-4 pl-8">\n  <label><Checkbox checked /> Thermal Regulatory Unit</label>\n  <label><Checkbox /> Kinetic Buffer System</label>\n  <label><Checkbox checked /> Auxiliary Core Link</label>\n</div>`}
+              code={`<label className="flex items-center gap-3 border-b pb-3">\n  <Checkbox checked="indeterminate" />\n  <span>SELECT ALL MODULES</span>\n</label>\n<div className="flex flex-col gap-4 pl-8">\n  <label><Checkbox checked /> Thermal Regulatory Unit</label>\n  <label><Checkbox /> Kinetic Buffer System</label>\n  <label><Checkbox checked /> Auxiliary Core Link</label>\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
                 <GroupStyleDemo />

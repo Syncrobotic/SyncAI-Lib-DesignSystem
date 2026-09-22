@@ -15,11 +15,11 @@ function FullPageDemo() {
         // 862:11763 sets a plus beside the label, and 862:11764 letters it
         // capitalize — Button is uppercase everywhere else, so the transform is
         // cancelled here and the label shows the string as typed.
-        // has-[>svg]:px-[25px], matching the variant Button uses: it tightens
+        // has-[>svg]:px-6, matching the variant Button uses: it tightens
         // horizontal padding to 20 once a button holds an icon, but 862:11762
         // keeps 25 with the plus in place. Same variant so tailwind-merge
         // replaces it rather than both surviving.
-        <Button size="lg" className="normal-case has-[>svg]:px-[25px]">
+        <Button size="lg" className="normal-case has-[>svg]:px-6">
           <Plus aria-hidden="true" />
           Create New
         </Button>
@@ -46,7 +46,7 @@ function ComponentLevelDemo() {
         // The plus is not in 862:11797, which is label-only. Added so the two
         // actions on the page read as the same kind of thing — both open a
         // create flow — rather than one being marked and the other not.
-        <Button variant="secondary" className="normal-case has-[>svg]:px-[21px]">
+        <Button variant="secondary" className="normal-case has-[>svg]:px-5">
           <Plus aria-hidden="true" />
           Add Item
         </Button>
@@ -76,7 +76,7 @@ export default function EmptyStatePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Empty State</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Empty State</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Empty State
             是一種為無資料情境量身打造的結構化引導元件，當系統處於初始開通、無歷史紀錄、查無搜尋結果、或資料被清空時，用以取代令人錯愕的空白畫面，透過溫和的插圖與明確的行動指引，向使用者解釋現況並引導跨出下一步。

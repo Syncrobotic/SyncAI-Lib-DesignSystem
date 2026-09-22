@@ -111,7 +111,7 @@ function SpacingRowView({ row, mode }: { row: SpacingRow; mode: ScaleMode }) {
         {/* 條子的寬度就是那一欄的數字本人，所以切到手機版它也跟著縮。 */}
         <div
           className="h-4 rounded-xs transition-[width] duration-500 ease-out motion-reduce:transition-none"
-          style={{ width: scale, background: "linear-gradient(135deg, #3b2e8f 0%, #5347a8 100%)" }}
+          style={{ width: scale, background: "linear-gradient(135deg, var(--fc-eyebrow) 0%, var(--brand-syncrobotic) 100%)" }}
           aria-hidden="true"
         />
       </div>
@@ -128,7 +128,7 @@ export default function FoundationsSpacingPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的間距邏輯建立於嚴謹的 8px 基礎網格之上，確保生態系中的每個元素皆具備數學般的精確度，為了因應高密度的工業介面需求，系統同時納入
             4px 作為最小增量單位（微網格），用以處理極細微的組件對齊，透過 4px 與 8px

@@ -144,7 +144,7 @@ function NumberStepper({
     });
 
   const buttonClass =
-    "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[color:var(--in-placeholder)] outline-none transition-colors hover:text-[color:var(--in-fg)] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:text-[color:var(--in-disabled-fg)]";
+    "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-sm text-[color:var(--in-placeholder)] outline-none transition-colors hover:text-[color:var(--in-fg)] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:text-[color:var(--in-disabled-fg)]";
 
   return (
     <div
@@ -426,7 +426,7 @@ export default function InputPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Input</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Input</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Input 是系統展現交互精確度與數據收集的關鍵原子元件，被視為一個具備即時感知能力的智慧模塊，透過精細的狀態反饋，以及前/後置圖示與輔助提示字，確保使用者在輸入複雜指令或數據時，始終維持流暢的認知節奏。</p>
         </header>

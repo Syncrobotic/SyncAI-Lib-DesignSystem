@@ -93,7 +93,7 @@ export function BrandScope({
       <Reveal className="w-fit">
       <div
         ref={setTrack}
-        className="relative flex w-[360px] items-center justify-center rounded-full border border-white/80 bg-white/60 p-[3px] backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
+        className="relative flex w-[360px] items-center justify-center rounded-full border border-white/80 bg-white/60 p-1 backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
       >
         {/* One pill that travels, rather than a fresh one appearing on the tab
             you clicked — the same movement Tabs' own marker makes. First in

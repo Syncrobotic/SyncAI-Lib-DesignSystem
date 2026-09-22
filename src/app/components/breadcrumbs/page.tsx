@@ -119,7 +119,7 @@ export default function BreadcrumbsPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Breadcrumbs</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Breadcrumbs</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Breadcrumbs主要用於呈現當前頁面在網站整體階層中的位置，以線性、水平排列的方式展示從首頁到當前頁面的完整路徑，幫助使用者建立空間感知，並能一鍵點擊返回任何上層父網頁。
           </p>

@@ -12,25 +12,25 @@ const sizes = [
 ];
 
 function CompositionRow({ dark }: { dark?: boolean }) {
-  const captionClass = dark ? "text-white/45" : "text-[#0b1120]/58";
+  const captionClass = dark ? "text-white/45" : "text-[var(--neutral-900)]/58";
   return (
     <div className="flex flex-wrap items-center justify-center gap-10">
       <div className="flex flex-col items-center gap-2">
         <Button size="icon" aria-label="Icon only">
           <Sparkle aria-hidden="true" />
         </Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Icon Only</span>
+        <span className={`font-sans text-[10px] tracking-[-0.45px] ${captionClass}`}>Icon Only</span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <Button>
           <Rocket aria-hidden="true" />
           With Icon
         </Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Dual Affordance</span>
+        <span className={`font-sans text-[10px] tracking-[-0.45px] ${captionClass}`}>Dual Affordance</span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <Button loading>Loading</Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Spinner Overlay</span>
+        <span className={`font-sans text-[10px] tracking-[-0.45px] ${captionClass}`}>Spinner Overlay</span>
       </div>
     </div>
   );
@@ -64,7 +64,7 @@ export default function ButtonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Button</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Button</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Button
             是介面中承載使用者意志與觸發行為最核心的互動基礎，設計核心在於明確的意圖傳達與紮實的物理回饋，透過精密定義的色彩對比、空間高度、微互動曲線與禁用狀態，確保使用者在執行任何關鍵任務時，皆能獲得高度確定的操作反饋與流暢感。
@@ -111,7 +111,7 @@ export default function ButtonPage() {
             Secondary Surface
           </Button>
         </div>
-        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-xl bg-[#ebeaf2] p-12 lg:col-span-5">
+        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-xl bg-[var(--neutral-200)] p-12 lg:col-span-5">
           <h4 className="font-sans text-lg font-bold text-(--fc-heading-strong)">Viscous Interaction</h4>
           <p className="font-sans text-sm leading-[1.625] text-(--neutral-500)">
             懸停效果模擬液體受引力影響的微幅拉伸。Secondary 採用玻璃磨砂質感，模擬半透明液膜的邊緣折射。

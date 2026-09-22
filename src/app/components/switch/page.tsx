@@ -87,7 +87,7 @@ function LabelOnlyDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-4">
       {states.map((checked, index) => (
-        <Card key={index} className="px-[17px] py-[13px]">
+        <Card key={index} className="px-4 py-3">
           <p className="font-sans text-[14px]/[20px] text-[color:var(--sw-label-fg)]">顯示所有通知</p>
           <Switch aria-label="顯示所有通知" defaultChecked={checked} />
         </Card>
@@ -100,7 +100,7 @@ function LabelOnlyDemo({ dark }: { dark?: boolean }) {
 
 function WithDescriptionDemo() {
   return (
-    <Card className="p-[21px]">
+    <Card className="p-5">
       <div className="flex flex-col gap-1">
         <p className="font-sans text-[14px]/[20px] text-[color:var(--sw-label-fg)]">省電模式</p>
         <p className="font-sans text-[12px]/[16px] text-[color:var(--sw-desc-fg)]">
@@ -119,7 +119,7 @@ function WithDescriptionDemo() {
 function MultiLineDescriptionDemo() {
   const title = "進階數據收集與分析";
   return (
-    <Card className="items-start gap-8 p-[25px]">
+    <Card className="items-start gap-8 p-6">
       <div className="flex flex-col gap-3">
         <p className="font-sans text-[14px]/[20px] text-[color:var(--sw-label-fg)]">{title}</p>
         <p className="font-sans text-[12px]/[16px] text-[color:var(--sw-desc-fg)]">
@@ -139,7 +139,7 @@ export default function SwitchPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Switch</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Switch</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Switch用於即時改變單一設定狀態的高頻互動元件，主要處理二元對立的決策（如：開啟/關閉、啟用/停用），核心特性在於即時生效性，用戶切換後，系統應立即執行變更，無需點擊額外的儲存或確定按鈕。
           </p>
@@ -166,7 +166,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="02. Label Only"
-              code={`<div className="flex items-center justify-between rounded-xl border px-[17px] py-[13px]">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
+              code={`<div className="flex items-center justify-between rounded-xl border px-4 py-3">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-4">
                 <LabelOnlyDemo />
@@ -180,7 +180,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="03. With Description"
-              code={`<div className="flex items-center justify-between rounded-xl border p-[21px]">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
+              code={`<div className="flex items-center justify-between rounded-xl border p-5">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch">
                 <WithDescriptionDemo />
@@ -194,7 +194,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="04. Multi-line Description"
-              code={`<div className="flex items-start justify-between gap-8 rounded-xl border p-[25px]">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
+              code={`<div className="flex items-start justify-between gap-8 rounded-xl border p-6">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch">
                 <MultiLineDescriptionDemo />

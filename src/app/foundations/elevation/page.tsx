@@ -19,8 +19,8 @@ type ElevationRow = {
 const elevationScale: ElevationRow[] = [
   {
     category: "Surface",
-    categoryBg: "#e4e4e7",
-    categoryColor: "#1a1c1c",
+    categoryBg: "var(--neutral-200)",
+    categoryColor: "var(--fc-heading-strong)",
     level: "Elev-0",
     token: "--elevation-0",
     ambient: "none",
@@ -30,25 +30,25 @@ const elevationScale: ElevationRow[] = [
   {
     category: "Raised",
     categoryBg: "rgba(59,46,143,0.1)",
-    categoryColor: "#3b2e8f",
+    categoryColor: "var(--fc-eyebrow)",
     level: "Elev-1",
     token: "--elevation-1",
     ambient: "0 2px 4px (4%)",
-    ambientHex: "#1A1C1E",
+    ambientHex: "var(--fc-heading-strong)",
     directional: "0 1px 2px (2%)",
-    directionalHex: "#1A1C1E",
+    directionalHex: "var(--fc-heading-strong)",
     usage: "資源卡片、可點擊按鈕、搜尋框。",
   },
   {
     category: "Overlay-SM",
     categoryBg: "rgba(59,46,143,0.2)",
-    categoryColor: "#3b2e8f",
+    categoryColor: "var(--fc-eyebrow)",
     level: "Elev-2",
     token: "--elevation-2",
     ambient: "0 4px 12px (6%)",
-    ambientHex: "#1A1C1E",
+    ambientHex: "var(--fc-heading-strong)",
     directional: "0 2px 4px (4%)",
-    directionalHex: "#1A1C1E",
+    directionalHex: "var(--fc-heading-strong)",
     usage: "下拉選單、氣泡提示 (Tooltips)。",
   },
   {
@@ -58,21 +58,21 @@ const elevationScale: ElevationRow[] = [
     level: "Elev-3",
     token: "--elevation-3",
     ambient: "0 12px 24px (10%)",
-    ambientHex: "#1A1C1E",
+    ambientHex: "var(--fc-heading-strong)",
     directional: "0 8px 16px (8%)",
-    directionalHex: "#1A1C1E",
+    directionalHex: "var(--fc-heading-strong)",
     usage: "系統對話框、側邊抽屜面板。",
   },
   {
     category: "Sticky",
-    categoryBg: "#2f3131",
-    categoryColor: "#f0f1f0",
+    categoryBg: "var(--neutral-700)",
+    categoryColor: "var(--neutral-100)",
     level: "Elev-Max",
     token: "--elevation-max",
     ambient: "0 24px 48px (15%)",
-    ambientHex: "#1A1C1E",
+    ambientHex: "var(--fc-heading-strong)",
     directional: "0 16px 32px (12%)",
-    directionalHex: "#1A1C1E",
+    directionalHex: "var(--fc-heading-strong)",
     usage: "全域通知、緊急警告彈窗。",
   },
 ];
@@ -98,20 +98,20 @@ function ElevationRowView({ row }: { row: ElevationRow }) {
       >
         {row.category}
       </span>
-      <span className="text-sm text-[#1a1c1c]">{row.level}</span>
-      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[#f4f4f5] px-2 py-1">
-        <span className="font-mono text-[11px] text-[#1a1c1c]">{row.token}</span>
+      <span className="text-sm text-[var(--fc-heading-strong)]">{row.level}</span>
+      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--neutral-100)] px-2 py-1">
+        <span className="font-mono text-[12px] text-[var(--fc-heading-strong)]">{row.token}</span>
         <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
       </div>
       <div className="flex flex-col gap-0.5 opacity-60">
-        <span className="text-[11px] text-[#52525b]">{row.ambient}</span>
-        {row.ambientHex ? <span className="text-[9px] text-[#52525b] opacity-60">HEX: {row.ambientHex}</span> : null}
+        <span className="text-[12px] text-[var(--neutral-600)]">{row.ambient}</span>
+        {row.ambientHex ? <span className="text-[10px] text-[var(--neutral-600)] opacity-60">HEX: {row.ambientHex}</span> : null}
       </div>
       <div className="flex flex-col gap-0.5 opacity-60">
-        <span className="text-[11px] text-[#52525b]">{row.directional}</span>
-        {row.directionalHex ? <span className="text-[9px] text-[#52525b] opacity-60">HEX: {row.directionalHex}</span> : null}
+        <span className="text-[12px] text-[var(--neutral-600)]">{row.directional}</span>
+        {row.directionalHex ? <span className="text-[10px] text-[var(--neutral-600)] opacity-60">HEX: {row.directionalHex}</span> : null}
       </div>
-      <span className="pr-4 text-sm leading-[1.4] text-[#474552]">{row.usage}</span>
+      <span className="pr-4 text-sm leading-[1.4] text-[var(--fc-body)]">{row.usage}</span>
     </div>
   );
 }
@@ -122,7 +122,7 @@ export default function FoundationsElevationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             定義資訊階層的靈魂，介面是一個具備深度與物理邏輯的立體空間，透過模擬真實世界的光影交織，高度系統賦予了組件重量與距離，讓使用者能直觀地分辨資訊的優先權，確保在高密度資訊佈局下，介面依然保有精緻的空間通透感，並傳達出精準且具層次結構的系統語義。
           </p>
@@ -159,7 +159,7 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
 
-        <div className="flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "#ebeaf2" }}>
+        <div className="flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "var(--neutral-200)" }}>
           <div className="grid w-full grid-cols-3 gap-4">
             <div className="flex h-[182px] items-center justify-center rounded-xs border border-[rgba(201,196,212,0.3)] bg-white">
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--neutral-400)">Surface</span>
@@ -168,13 +168,13 @@ export default function FoundationsElevationPage() {
               className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[5px]"
               style={{ boxShadow: "var(--shadow-e1)" }}
             >
-              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[#3b2e8f]">Raised</span>
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Raised</span>
             </div>
             <div
               className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[12.5px]"
               style={{ boxShadow: "var(--shadow-e3)" }}
             >
-              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[#3b2e8f]">Overlay</span>
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Overlay</span>
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ export default function FoundationsElevationPage() {
                 <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--neutral-400)">
                   Elev-1: 漂浮
                 </span>
-                <span className="rounded-md bg-[#f4f4f5] px-2 py-0.5 text-center text-[9px] font-bold text-[#71717a]">
+                <span className="rounded-md bg-[var(--neutral-100)] px-2 py-0.5 text-center text-[10px] font-bold text-[var(--neutral-500)]">
                   Category: Raised
                 </span>
               </div>
@@ -246,7 +246,7 @@ export default function FoundationsElevationPage() {
                   Elev-2: 懸浮
                 </span>
                 <span
-                  className="rounded-md px-2 py-0.5 text-center text-[9px] font-bold"
+                  className="rounded-md px-2 py-0.5 text-center text-[10px] font-bold"
                   style={{ background: "rgba(59,46,143,0.05)", color: "rgba(59,46,143,0.6)" }}
                 >
                   Category: Overlay-SM
@@ -273,11 +273,11 @@ export default function FoundationsElevationPage() {
                 aria-hidden="true"
               />
               <div className="relative flex flex-col items-center gap-1">
-                <Diamond className="size-7.5 text-[#3b2e8f]" aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[#3b2e8f]">
+                <Diamond className="size-7.5 text-[var(--fc-eyebrow)]" aria-hidden="true" />
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[var(--fc-eyebrow)]">
                   Elev-Max: 覆蓋
                 </span>
-                <span className="rounded-md bg-[#3b2e8f] px-2 py-0.5 text-center text-[9px] font-bold text-white">
+                <span className="rounded-md bg-[var(--fc-eyebrow)] px-2 py-0.5 text-center text-[10px] font-bold text-white">
                   Category: Sticky
                 </span>
               </div>

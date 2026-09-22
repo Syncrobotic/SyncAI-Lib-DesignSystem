@@ -29,7 +29,7 @@ import { Reveal } from "@/components/motion/reveal";
 
 /**
  * The file's bell rather than the icon set's: a struck outline at 1.8 with a
- * solid nub on top, on a 21x20 box. Its own drawing carries #515353 at 80%,
+ * solid nub on top, on a 21x20 box. Its own drawing carries var(--fc-anchor-grey) at 80%,
  * which is exactly --tbar-link-fg, so it takes currentColor here and fades
  * with everything else in the row instead of being faded twice.
  */
@@ -275,6 +275,8 @@ function TransparentDemo() {
     // The ground fills the panel; the scrolling region is inset from the top
     // and bottom by the panel's own corner radius, so its scrollbar runs in
     // the straight part of the edge instead of being cut by the curve.
+    /* spec-exempt（色碼）：情境用的天空漸層，讓人看得出這是一個會捲動的頁面，
+    不是系統的面色。 */
     <div className="relative h-[300px] w-full bg-[linear-gradient(180deg,#e9e7f6_0%,#f4f4f9_38%,#fbfbfd_100%)] dark:bg-[linear-gradient(180deg,#1c1b3d_0%,#12152b_38%,#0b1120_100%)]">
       <div
         onScroll={(event) => setScrolled(event.currentTarget.scrollTop > 8)}
@@ -400,7 +402,7 @@ export default function TopBarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Top Bar</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Top Bar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Top Bar
             是在頁面最頂部提供恆常視覺錨點的系統框架，旨在引導使用者在不同核心模組間切換，並承載如搜尋、個人設定、通知中心等全域性操作，其視覺風格必須高度內斂、結構高度模組化，以確保不會搶奪主畫面內容的專注度。

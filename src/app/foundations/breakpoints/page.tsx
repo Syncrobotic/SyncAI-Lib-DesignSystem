@@ -33,7 +33,7 @@ function BreakpointRowView({ row }: { row: BreakpointRow }) {
   return (
     <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
       <span className="font-sans text-sm text-(--brand-syncrobotic)">{row.token}</span>
-      <span className={`font-mono text-sm ${row.widthMuted ? "text-[#9ca3af]" : "text-(--fc-anchor-grey)"}`}>{row.width}</span>
+      <span className={`font-mono text-sm ${row.widthMuted ? "text-[var(--neutral-400)]" : "text-(--fc-anchor-grey)"}`}>{row.width}</span>
       <span className="text-sm text-(--fc-anchor-grey)">{row.columns}</span>
       <span className="text-sm text-(--fc-anchor-grey)">{row.gutter}</span>
     </div>
@@ -43,9 +43,9 @@ function BreakpointRowView({ row }: { row: BreakpointRow }) {
 function StackVisual() {
   return (
     <div className="flex h-24 w-full flex-col justify-center gap-2 rounded-xl p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
-      <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
-      <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
-      <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
     </div>
   );
 }
@@ -65,7 +65,7 @@ function AdaptiveVisual() {
     <div className="relative h-24 w-full overflow-hidden rounded-xl" style={{ background: "rgba(216,213,233,0.3)" }}>
       <div className="absolute inset-y-0 left-0 w-8" style={{ background: "var(--brand-syncrobotic)" }} aria-hidden="true" />
       <div className="flex size-full items-center justify-center">
-        <div className="h-12 w-[113px] rounded-xs" style={{ background: "#d8d5e9" }} />
+        <div className="h-12 w-[113px] rounded-xs" style={{ background: "var(--neutral-300)" }} />
       </div>
     </div>
   );
@@ -103,11 +103,11 @@ function ReflowCaseCard({ item }: { item: ReflowCase }) {
   return (
     <div
       className="flex flex-col gap-2 rounded-md border bg-white p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
-      style={{ borderColor: "#e0e7ff" }}
+      style={{ borderColor: "var(--brand-active-tint)" }}
     >
       {item.visual}
       <h4 className="pt-2 text-sm text-(--brand-syncrobotic)">{item.title}</h4>
-      <p className="text-xs leading-[1.625] text-[#6b7280]">{item.description}</p>
+      <p className="text-xs leading-[1.625] text-[var(--neutral-500)]">{item.description}</p>
     </div>
   );
 }
@@ -139,25 +139,27 @@ function ImplementationGuide() {
       <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-6 py-4">
         <div className="flex items-center gap-4">
           <div className="flex items-start gap-1.5">
+            {/* spec-exempt（色碼）：macOS 視窗的紅黃綠燈 —— 在模仿瀏覽器視窗，
+                不是系統的語意色；收進色票只會讓這個框看起來不像視窗。 */}
             <span className="size-3 rounded-full" style={{ background: "#ff5f56" }} />
             <span className="size-3 rounded-full" style={{ background: "#ffbd2e" }} />
             <span className="size-3 rounded-full" style={{ background: "#27c93f" }} />
           </div>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8]">Implementation Guide</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-400)]">Implementation Guide</span>
         </div>
         <div className="flex items-start gap-4">
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff]">CSS Variables</span>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b]">Tailwind Config</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--brand-active-tint)]">CSS Variables</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-500)]">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
-        <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[#c7bfff]">{implementationCode}</pre>
+        <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[var(--brand-active-tint)]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-sans text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[var(--neutral-500)]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
-          <CopyValue value={implementationCode} className="size-3 text-[#94a3b8]" label="Copy implementation guide code" />
-          <span className="font-sans text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
+          <CopyValue value={implementationCode} className="size-3 text-[var(--neutral-400)]" label="Copy implementation guide code" />
+          <span className="font-sans text-[12px] font-bold text-[var(--neutral-400)]">Copy Code</span>
         </div>
       </div>
     </div>
@@ -170,7 +172,7 @@ export default function FoundationsBreakpointsPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的佈局邏輯優先確保專業生產力環境的完整體驗，定義了四個核心空間閾值，規範介面如何從寬闊的專業視圖，優雅地轉化為緊湊的移動視圖。
           </p>
@@ -181,7 +183,7 @@ export default function FoundationsBreakpointsPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Content Reflow Logic 佈局邏輯" />
-        <div className="rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "#ebeaf2" }}>
+        <div className="rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "var(--neutral-200)" }}>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {reflowCases.map((item) => (
               <ReflowCaseCard key={item.key} item={item} />

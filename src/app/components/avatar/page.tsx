@@ -7,8 +7,8 @@ function Label({ dark, children }: { dark?: boolean; children: React.ReactNode }
   return (
     <span
       className={cn(
-        "font-sans text-[9px] leading-[13.5px] font-normal tracking-[-0.45px]",
-        dark ? "text-white/45" : "text-[#0b1120]/58",
+        "font-sans text-[10px] leading-[13.5px] font-normal tracking-[-0.45px]",
+        dark ? "text-white/45" : "text-[var(--neutral-900)]/58",
       )}
     >
       {children}
@@ -95,17 +95,17 @@ function AvatarGroupDemo({ dark }: { dark?: boolean }) {
       <div className="flex flex-wrap items-center gap-10">
         <AvatarGroup>
           <Avatar initials="SY" />
-          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:var(--brand-active)]" />
         </AvatarGroup>
         <AvatarGroup>
           <Avatar initials="SY" />
-          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
-          <Avatar initials="KL" className="[--avatar-fallback-bg:#4a3f9a]" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:var(--brand-active)]" />
+          <Avatar initials="KL" className="[--avatar-fallback-bg:var(--brand-syncrobotic)]" />
         </AvatarGroup>
         <AvatarGroup max={3}>
           <Avatar initials="SY" />
-          <Avatar initials="AB" className="[--avatar-fallback-bg:#7165be]" />
-          <Avatar initials="KL" className="[--avatar-fallback-bg:#4a3f9a]" />
+          <Avatar initials="AB" className="[--avatar-fallback-bg:var(--brand-active)]" />
+          <Avatar initials="KL" className="[--avatar-fallback-bg:var(--brand-syncrobotic)]" />
           <Avatar initials="MN" />
           <Avatar initials="PQ" />
           <Avatar initials="WX" />
@@ -123,7 +123,7 @@ export default function AvatarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Avatar</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Avatar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Avatar
             用於視覺化呈現使用者或實體個人識別的原子級元件，支援遠端圖片、文字縮寫或預設圖示三種風格，可與狀態徽章靈活組合，旨在不佔用多餘版面的前提下，直覺表達使用者的身份特徵與即時在線狀態。

@@ -227,7 +227,7 @@ export default function InlineAlertPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Inline Alert</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Inline Alert</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Inline Alert
             是直接嵌入在網頁內容流之中的非阻斷式局部提示元件，當系統需要針對使用者的特定操作提供與當前上下文直接相關的資訊引導、警告或失敗回饋時，本元件會精準地出現在該特定區域，透過推移版面來引起注意。

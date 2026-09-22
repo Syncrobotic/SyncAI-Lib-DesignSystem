@@ -94,7 +94,7 @@ export default function CommandPalettePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Command Palette</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Command Palette</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Command Palette
             是一個全域性的彈窗式指令樞紐，提供極高響應度的模糊搜尋功能，讓專業使用者能快速在頁面間跳轉、執行系統動作、查詢資料或變更全域設定，大幅減少滑鼠移動與層級點擊的認知損耗。

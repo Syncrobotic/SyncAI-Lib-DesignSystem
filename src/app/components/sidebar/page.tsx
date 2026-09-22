@@ -169,7 +169,7 @@ export default function SidebarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Sidebar</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Sidebar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Sidebar
             黏滯於螢幕左側，伴隨使用者整個操作生命週期，提供高密度的功能跳轉入口，設計核心在於視覺定錨與收折交互，必須確保在承載大量選單時，依然具備清晰的階層感。

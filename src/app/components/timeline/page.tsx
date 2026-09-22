@@ -92,7 +92,7 @@ function VersionPill({ version, current }: { version: string; current?: boolean 
 }
 
 /* The three tags are Badge's own solid tones, not new colours: success is
- * #4F805C, info is #5676AB, and warning is #D4A520 over #333 — exactly what
+ * var(--semantic-success), info is var(--semantic-info), and warning is var(--semantic-warning) over #333 — exactly what
  * 493:8542 / 493:8552 / 493:8575 draw. size="sm" already gives the file's 20
  * tall, 10px bold and 8 radius; only the 12 of side padding and the caps
  * tracking that comes with that size need saying. */
@@ -240,7 +240,7 @@ export default function TimelinePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Timeline</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Timeline</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Timeline
             是用於將非同步的事件、任務或歷史紀錄，依據時間先後順序進行垂直或水平鏈接呈現的追溯元件，透過節點、連線與狀態色票的緊密結合，能將破碎的系統日誌或歷史版本，轉化為具備高易讀性的流暢故事線。

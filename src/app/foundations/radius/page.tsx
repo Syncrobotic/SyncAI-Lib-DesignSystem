@@ -114,7 +114,7 @@ export default function FoundationsRadiusPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             在 SyncAI 的系統中，圓角是視覺風格的點綴，透過標準化的圓角變數，在編輯佈局中精確傳達空間深度、元素關聯性以及組件的預期功能。
           </p>
@@ -170,7 +170,7 @@ export default function FoundationsRadiusPage() {
                     className="flex h-16 w-24 flex-col items-start justify-center p-2"
                     style={{ background: "rgba(59,46,143,0.1)", borderRadius: "8px" }}
                   >
-                    <div className="h-full w-full" style={{ background: "#3b2e8f", borderRadius: "4px" }} />
+                    <div className="h-full w-full" style={{ background: "var(--fc-eyebrow)", borderRadius: "4px" }} />
                   </div>
                 </div>
               </div>
@@ -206,7 +206,7 @@ export default function FoundationsRadiusPage() {
                     className="flex h-16 w-24 flex-col items-start justify-center p-2"
                     style={{ background: "rgba(59,46,143,0.1)", borderRadius: "8px" }}
                   >
-                    <div className="h-full w-full" style={{ background: "#3b2e8f", borderRadius: "8px" }} />
+                    <div className="h-full w-full" style={{ background: "var(--fc-eyebrow)", borderRadius: "8px" }} />
                   </div>
                 </div>
               </div>

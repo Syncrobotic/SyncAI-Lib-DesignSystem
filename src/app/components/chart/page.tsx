@@ -219,7 +219,7 @@ function ChartCard({
 }
 
 /* 1479:154 — the file fills a bar with a vertical ramp that holds the brand
-   through the first 63% and opens toward --chart-1-bright (#7b68ee on
+   through the first 63% and opens toward --chart-1-bright (var(--brand-active) on
    Syncrobotic) at the foot, which is what stops a short bar reading as a
    different colour to a
    tall one. Series 2 gets the same treatment on its own hue. Recharts needs
@@ -255,7 +255,7 @@ function BarGradients({ id, horizontal = false }: { id: string; horizontal?: boo
 
 /* The pie's four slices each carry their own ramp in the file — read out of
    455:7604's flattened SVG, which is the only place the fills survive:
-   #5347A8→#7B68EE, #8EEDFF→#06B6D4, #10B981→#1E9D73, #F59E0B→#C48418. Written
+   var(--brand-syncrobotic)→var(--brand-active), #8EEDFF→#06B6D4, #10B981→#1E9D73, #F59E0B→#C48418. Written
    here off --chart-1..4 so they follow the brand tabs, and the slices keep the
    file's 2px white parting. */
 function PieGradients({ id }: { id: string }) {
@@ -316,7 +316,7 @@ function SideLegend({ items }: { items: { key: string; name: string }[] }) {
             className="size-2 shrink-0 rounded-full"
             style={{ background: `var(--chart-${i + 1})` }}
           />
-          <span className="font-sans text-[11px] whitespace-nowrap text-(--ch-legend)">{item.name}</span>
+          <span className="font-sans text-[12px] whitespace-nowrap text-(--ch-legend)">{item.name}</span>
         </li>
       ))}
     </ul>
@@ -356,7 +356,7 @@ function RowLegend({ items }: { items: { name: string; color: string }[] }) {
       {items.map((item) => (
         <span key={item.name} className="flex items-center gap-1.5">
           <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: item.color }} />
-          <span className="font-sans text-[11px] whitespace-nowrap text-(--ch-legend)">{item.name}</span>
+          <span className="font-sans text-[12px] whitespace-nowrap text-(--ch-legend)">{item.name}</span>
         </span>
       ))}
     </div>
@@ -380,7 +380,7 @@ export default function ChartPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Chart</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Chart</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Chart
             將複雜的結構化數據轉化為高效視覺訊號的核心分子元件，核心任務是消除資訊噪聲，提供直覺洞察，專注於數據在畫布內的幾何精準呈現，包含折線圖、柱狀圖、放射圖等多元變體。

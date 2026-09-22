@@ -79,11 +79,11 @@ function NotificationDotsDemo({ dark }: { dark?: boolean }) {
     <div className="flex items-start gap-8">
       <div className="relative">
         <Bell className={iconClass} aria-hidden="true" />
-        <Badge dot className="absolute -top-0.5 -right-0.5 bg-[#ba1a1a]" aria-label="有新通知" />
+        <Badge dot className="absolute -top-0.5 -right-0.5 bg-[var(--semantic-error)]" aria-label="有新通知" />
       </div>
       <div className="relative">
         <Mail className={iconClass} aria-hidden="true" />
-        <Badge dot className="absolute -top-0.5 -right-0.5 bg-[#ba1a1a]" aria-label="有新郵件" />
+        <Badge dot className="absolute -top-0.5 -right-0.5 bg-[var(--semantic-error)]" aria-label="有新郵件" />
       </div>
     </div>
   );
@@ -121,7 +121,7 @@ export default function BadgePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Badge</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Badge</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Badge
             用於提供即時狀態提示與數量標示的緊湊型元件，主要分為兩大應用變體：一是獨立存在、帶有文字且與語意色綁定的獨立標籤，專門用於屬性分類；二是絕對定位於其他容器右上角的依附徽章，專門用於數字通知或輕量化的紅點提示，旨在引導視覺焦點而避免造成資訊干擾。
@@ -190,7 +190,7 @@ export default function BadgePage() {
         <Reveal>
           <ShowcaseSection
             title="05. Notification Dots"
-            code={`<div className="relative">\n  <Bell />\n  <Badge dot className="absolute -top-0.5 -right-0.5 bg-[#ba1a1a]" />\n</div>`}
+            code={`<div className="relative">\n  <Bell />\n  <Badge dot className="absolute -top-0.5 -right-0.5 bg-[var(--semantic-error)]" />\n</div>`}
           >
             <PreviewPanel>
               <NotificationDotsDemo />

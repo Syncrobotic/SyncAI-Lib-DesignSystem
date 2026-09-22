@@ -55,8 +55,8 @@ function ZIndexRowView({ row }: { row: ZIndexRow }) {
         <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
         <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
       </div>
-      <span className="text-xs text-[#474552]">{row.value}</span>
-      <span className="pr-4 text-sm leading-[1.4] text-[#474552]">{row.usage}</span>
+      <span className="text-xs text-[var(--fc-body)]">{row.value}</span>
+      <span className="pr-4 text-sm leading-[1.4] text-[var(--fc-body)]">{row.usage}</span>
     </div>
   );
 }
@@ -108,7 +108,7 @@ const layers: Layer[] = [
     border: "rgba(59,46,143,0.2)",
     borderWidth: 2,
     blur: "8px",
-    labelColor: "#3b2e8f",
+    labelColor: "var(--fc-eyebrow)",
     shadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
   },
 ];
@@ -119,7 +119,7 @@ export default function FoundationsZIndexPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             空間階層定義了組件如何在介面的垂直維度中生存，確保每一個物件在 Z 軸上的位置都有跡可循，透過精確的數值分配，消除了視覺上的衝突，並為使用者構建出可預測的互動行為與極致清晰的視覺結構。
           </p>
@@ -128,24 +128,24 @@ export default function FoundationsZIndexPage() {
 
       {/* Isometric Visualization */}
       <Reveal>
-      <section className="grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "#ebeaf2" }}>
+      <section className="grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "var(--neutral-200)" }}>
         <div className="flex flex-col gap-6 self-center lg:col-span-5">
-          <h3 className="font-sans text-3xl font-extrabold text-(--brand-syncrobotic)">視覺堆疊順序</h3>
+          <h3 className="font-sans text-[32px] font-extrabold text-(--brand-syncrobotic)">視覺堆疊順序</h3>
           <p className="text-base leading-[1.625] text-(--fc-body)">
             從最底層到最上層的通知，每一個平面在垂直空間中都擁有其專屬的預留位置。
           </p>
           <ul className="flex flex-col gap-3 pt-2">
             <li className="flex items-center gap-3">
-              <span className="size-3 shrink-0 rounded-full" style={{ background: "#3b2e8f" }} aria-hidden="true" />
-              <span className="text-sm text-[#1a1c1c]">覆蓋層 (Toast/Modal)</span>
+              <span className="size-3 shrink-0 rounded-full" style={{ background: "var(--fc-eyebrow)" }} aria-hidden="true" />
+              <span className="text-sm text-[var(--fc-heading-strong)]">覆蓋層 (Toast/Modal)</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="size-3 shrink-0 rounded-full" style={{ background: "rgba(59,46,143,0.6)" }} aria-hidden="true" />
-              <span className="text-sm text-[#1a1c1c]">工具層 (Sticky/Dropdown)</span>
+              <span className="text-sm text-[var(--fc-heading-strong)]">工具層 (Sticky/Dropdown)</span>
             </li>
             <li className="flex items-center gap-3">
               <span className="size-3 shrink-0 rounded-full" style={{ background: "rgba(59,46,143,0.2)" }} aria-hidden="true" />
-              <span className="text-sm text-[#1a1c1c]">基礎層 (Base)</span>
+              <span className="text-sm text-[var(--fc-heading-strong)]">基礎層 (Base)</span>
             </li>
           </ul>
         </div>
@@ -189,7 +189,7 @@ export default function FoundationsZIndexPage() {
               <div className="flex-none scale-x-87 scale-y-82 rotate-[-35.26deg] skew-x-[19.47deg]">
                 <div
                   className="relative flex h-[48.001px] w-[96.002px] items-center justify-center rounded"
-                  style={{ background: "#3b2e8f" }}
+                  style={{ background: "var(--fc-eyebrow)" }}
                 >
                   <div
                     className="absolute inset-0 rounded"

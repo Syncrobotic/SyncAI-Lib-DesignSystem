@@ -9,7 +9,7 @@ export default function FileUploadPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">File Upload</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">File Upload</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             File Upload
             是用於引導使用者選擇、拖曳本地檔案並安全上傳至伺服器的橋樑元件，作為本地端數據傳輸至雲端的媒介，在體驗設計上必須給予極高透明度的進度提示與檔案校驗反饋，以消除使用者在上傳大體量數據時的系統卡頓焦慮。

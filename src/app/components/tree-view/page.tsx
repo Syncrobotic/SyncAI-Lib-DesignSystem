@@ -71,7 +71,7 @@ export default function TreeViewPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Tree View</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Tree View</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Tree View
             元件以縱向樹狀結構呈現階層式資料，提供使用者直覺的目錄瀏覽、節點選取與階層收折能力，核心價值在於高效封裝多層級複雜度，讓使用者自由掌控資訊揭露的深淺。

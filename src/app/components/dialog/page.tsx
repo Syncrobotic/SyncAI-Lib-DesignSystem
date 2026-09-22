@@ -171,7 +171,7 @@ export default function DialogPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Modal / Dialog</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Modal / Dialog</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Dialog（亦稱 Modal
             ）是一種層級位於全站最上層的懸浮容器，透過中斷使用者當前的操作流程並鎖定背景，強迫使用者專注於特定的單一任務、確認關鍵訊息、或輸入必要資料，完成或取消後應立即安全返回原先的上下文。

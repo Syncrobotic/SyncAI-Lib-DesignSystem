@@ -28,7 +28,7 @@ const fontShowcases: FontShowcase[] = [
   {
     name: "Roboto",
     badge: "System Functional",
-    badgeColor: "#5e5a81",
+    badgeColor: "var(--fc-body)",
     familyClass: "font-sans",
     weightClass: "font-bold",
     sampleWeightClass: "font-light",
@@ -195,7 +195,7 @@ function FontCard({ item }: { item: FontShowcase }) {
     <div className="flex flex-col gap-10 rounded-xl border border-[rgba(201,196,212,0.15)] bg-white p-8 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:p-10">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <p className={`${item.familyClass} ${item.weightClass} text-3xl text-(--fc-heading-strong)`}>{item.name}</p>
+          <p className={`${item.familyClass} ${item.weightClass} text-[32px] text-(--fc-heading-strong)`}>{item.name}</p>
           <p className="font-sans text-xs font-bold tracking-[1.2px] uppercase" style={{ color: item.badgeColor }}>
             {item.badge}
           </p>
@@ -203,6 +203,7 @@ function FontCard({ item }: { item: FontShowcase }) {
       </div>
 
       <div className="flex flex-col gap-4">
+          {/* spec-exempt（字級）：這是字樣標本，用來看字形本身，不是頁面上的一段字。 */}
         <p
           className={`${item.familyClass} ${item.sampleWeightClass} text-[140px] leading-[0.8] text-(--fc-heading-strong)`}
           style={{ letterSpacing: item.name === "Smooch Sans" ? "-7px" : "-3.5px" }}
@@ -394,7 +395,7 @@ export default function FoundationsTypographyPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的字體系統由品牌張力與功能精準雙軸構成，透過雙字體架構建立視覺對比，標題使用具張力的設計字體強化品牌個性，內文則回歸系統級的功能性字體，確保系統在處理系統監控與行政管理介面等複雜資訊時，仍能保有極高的辨識效率。
           </p>
@@ -475,8 +476,8 @@ export default function FoundationsTypographyPage() {
           </p>
         </div>
 
-        {/* 檔案（1275:14849）給的是一層很淡的紫灰漸層（量到 #ebeaf2 → #e7e7ef），
-            原本這裡是 #f3f4f3 —— 偏綠的灰，在一整頁淡紫裡自己一國。寫成品牌紫
+        {/* 檔案（1275:14849）給的是一層很淡的紫灰漸層（量到 var(--neutral-200) → var(--neutral-200)），
+            原本這裡是 var(--neutral-100) —— 偏綠的灰，在一整頁淡紫裡自己一國。寫成品牌紫
             疊在頁面底色上，比釘死兩個十六進位更跟得住 token。 */}
         <div
           className="flex h-64 items-center justify-center gap-8 rounded-xl border p-8"

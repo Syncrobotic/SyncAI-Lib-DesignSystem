@@ -33,7 +33,7 @@ import { SearchInput } from "@/registry/syncai/ui/search-input";
  */
 
 /** 示範舞台的底色，跟這一頁其他兩個示範區塊同一階。 */
-const stage = { background: "#ebeaf2" } as const;
+const stage = { background: "var(--neutral-200)" } as const;
 
 const caption = "text-center text-xs leading-[1.6] text-(--fc-body)";
 const stageLabel = "font-sans text-sm tracking-[1.6px] text-(--neutral-400)";
@@ -89,7 +89,7 @@ export function RadiusApplication() {
           <Badge variant="primary" tone="soft" shape="rounded" size="md">
             Review
           </Badge>
-          {/* 原本這顆是白字配 10% 白底，壓在 #ebeaf2 的舞台上等於一片空白。
+          {/* 原本這顆是白字配 10% 白底，壓在 var(--neutral-200) 的舞台上等於一片空白。
               已淘汰是「提醒」不是「錯誤」，所以收到 warning 的淡色調。 */}
           <Badge variant="warning" tone="soft" shape="rounded" size="md">
             Deprecated
@@ -106,7 +106,7 @@ export function RadiusApplication() {
           <div
             className="h-40 w-full shrink-0"
             style={{
-              background: "linear-gradient(135deg, #cbd5e1 0%, #94a3b8 35%, #5347a8 70%, #2d2463 100%)",
+              background: "linear-gradient(135deg, var(--neutral-300) 0%, var(--neutral-400) 35%, var(--brand-syncrobotic) 70%, var(--fc-sidebar-heading) 100%)",
             }}
             aria-hidden="true"
           />

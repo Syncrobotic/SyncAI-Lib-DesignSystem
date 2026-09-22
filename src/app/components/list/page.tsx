@@ -109,7 +109,7 @@ export default function ListPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">List</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">List</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             List 是專注於快速縱向掃描、輕量級資訊分層與直覺功能導航的線性容器，遵循行高度、字級與間距對齊的鋼鐵原則，並具備極高的內容包容度，可根據各式應用情境，在行內自由置入按鈕、圖示、勾選框或狀態標籤，達成萬物皆可嵌入的彈性。
           </p>

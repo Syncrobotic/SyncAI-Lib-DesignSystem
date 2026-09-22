@@ -84,12 +84,12 @@ function SectionHeading({ title }: { title: string }) {
 function DurationRowView({ row }: { row: DurationRow }) {
   return (
     <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
-      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[#f4f4f5] px-2 py-1">
+      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--neutral-100)] px-2 py-1">
         <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
         <CopyValue value={row.cssVar} className="size-3 text-(--neutral-400)" />
       </div>
-      <span className="text-sm text-[#1a1c1c]">{row.value}</span>
-      <span className="pr-4 text-sm leading-[1.4] text-[#474552]">{row.usage}</span>
+      <span className="text-sm text-[var(--fc-heading-strong)]">{row.value}</span>
+      <span className="pr-4 text-sm leading-[1.4] text-[var(--fc-body)]">{row.usage}</span>
     </div>
   );
 }
@@ -108,12 +108,12 @@ function EasingCardView({ card }: { card: EasingCard }) {
   return (
     <div className="flex flex-col gap-6 rounded-lg border border-[rgba(201,196,212,0.15)] bg-white p-8">
       <div className="flex flex-col gap-1">
-        <h4 className="text-lg font-bold text-[#1a1c1c]">{card.name}</h4>
+        <h4 className="text-lg font-bold text-[var(--fc-heading-strong)]">{card.name}</h4>
         <p className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{card.token}</p>
-        <p className="font-mono text-xs text-[#474552]">{card.code}</p>
+        <p className="font-mono text-xs text-[var(--fc-body)]">{card.code}</p>
       </div>
       <EasingCurve path={card.path} />
-      <p className="text-sm leading-[1.625] text-[#474552]">{card.description}</p>
+      <p className="text-sm leading-[1.625] text-[var(--fc-body)]">{card.description}</p>
     </div>
   );
 }
@@ -147,25 +147,27 @@ function ImplementationGuide() {
       <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-6 py-4">
         <div className="flex items-center gap-4">
           <div className="flex items-start gap-1.5">
+            {/* spec-exempt（色碼）：macOS 視窗的紅黃綠燈 —— 在模仿瀏覽器視窗，
+                不是系統的語意色；收進色票只會讓這個框看起來不像視窗。 */}
             <span className="size-3 rounded-full" style={{ background: "#ff5f56" }} />
             <span className="size-3 rounded-full" style={{ background: "#ffbd2e" }} />
             <span className="size-3 rounded-full" style={{ background: "#27c93f" }} />
           </div>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8]">Implementation Guide</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-400)]">Implementation Guide</span>
         </div>
         <div className="flex items-start gap-4">
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff]">CSS Variables</span>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b]">Tailwind Config</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--brand-active-tint)]">CSS Variables</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-500)]">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
-        <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[#c7bfff]">{implementationCode}</pre>
+        <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[var(--brand-active-tint)]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-sans text-[10px] font-medium text-[#64748b]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[var(--neutral-500)]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
-          <CopyValue value={implementationCode} className="size-3 text-[#94a3b8]" label="Copy implementation guide code" />
-          <span className="font-sans text-[11px] font-bold text-[#94a3b8]">Copy Code</span>
+          <CopyValue value={implementationCode} className="size-3 text-[var(--neutral-400)]" label="Copy implementation guide code" />
+          <span className="font-sans text-[12px] font-bold text-[var(--neutral-400)]">Copy Code</span>
         </div>
       </div>
     </div>
@@ -183,12 +185,12 @@ function EnterIconRow({
 }) {
   return (
     <div className="flex items-start gap-6">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded bg-[#ebeaf2]">
+      <div className="flex size-12 shrink-0 items-center justify-center rounded bg-[var(--neutral-200)]">
         <Icon className="size-4.5 text-(--brand-syncrobotic)" aria-hidden />
       </div>
       <div className="flex flex-col gap-1.5">
-        <h4 className="text-lg font-bold text-[#3b2e8f]">{title}</h4>
-        <p className="max-w-[357px] text-sm leading-[1.625] text-[#475569]">{children}</p>
+        <h4 className="text-lg font-bold text-[var(--fc-eyebrow)]">{title}</h4>
+        <p className="max-w-[357px] text-sm leading-[1.625] text-[var(--neutral-600)]">{children}</p>
       </div>
     </div>
   );
@@ -200,7 +202,7 @@ export default function FoundationsMotionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             動效是 SyncAI 系統的空間語言，透過物理感的位移與流暢的移動，定義了組件間的因果關係與層次流動，藉由一致的轉場節奏，在確保操作俐落感的同時，也賦予介面如同精密機械般連貫且穩定的運作質感。
           </p>
@@ -266,21 +268,21 @@ export default function FoundationsMotionPage() {
           </div>
           <div
             className="flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-12"
-            style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.15)" }}
+            style={{ background: "var(--neutral-200)", borderColor: "rgba(201,196,212,0.15)" }}
           >
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[#e2e2e2] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[#e2e2e2] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.3s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[#e2e2e2] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.6s" }}
             />
-            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[#94a3b8]">
+            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[var(--neutral-400)]">
               Cascade Entry Preview
             </span>
           </div>
@@ -297,8 +299,8 @@ export default function FoundationsMotionPage() {
             className="flex aspect-square items-center justify-center self-start rounded-xl border-2 border-dashed bg-white p-0.5"
             style={{ borderColor: "rgba(201,196,212,0.15)" }}
           >
-            <div className="flex size-32 items-center justify-center rounded-md bg-[#f3f4f3]">
-              <X className="motion-safe:animate-exit-pulse size-5 text-[#94a3b8]" aria-hidden />
+            <div className="flex size-32 items-center justify-center rounded-md bg-[var(--neutral-100)]">
+              <X className="motion-safe:animate-exit-pulse size-5 text-[var(--neutral-400)]" aria-hidden />
             </div>
           </div>
           <div className="flex flex-col gap-8 md:pl-12">

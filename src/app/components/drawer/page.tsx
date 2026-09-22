@@ -172,7 +172,7 @@ export default function DrawerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Drawer</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Drawer</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Drawer
             是一個自螢幕邊緣滑出的半阻斷懸浮容器，用於承載與當前頁面脈絡強烈相關的次要任務、詳細資訊或擴充表單，其核心價值在於不離開當前頁面的前提下完成複雜子任務，避免了 Dialog

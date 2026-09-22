@@ -296,7 +296,7 @@ export default function TablePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Table</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Table</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Table 是在極有限的螢幕空間內，結構化地呈現大量同質多維數據的傳統型容器，遵循數據為本、線條克制、對齊嚴謹的原則，透過極其低調的物理外殼將介面噪音降至最低，幫助需要長時間凝視螢幕的專業用戶快速識別數據異常、降低眼部疲勞。
           </p>

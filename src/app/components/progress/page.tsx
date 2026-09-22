@@ -132,7 +132,7 @@ function CircularItem({ label, size, value, index }: (typeof circularSizes)[numb
         caption={size === "lg" ? "使用率" : undefined}
         style={driven}
       />
-      <span className="pt-[15px] font-sans text-xs leading-4 font-extrabold text-(--progress-label-fg)">
+      <span className="pt-4 font-sans text-xs leading-4 font-extrabold text-(--progress-label-fg)">
         {label}
       </span>
     </div>
@@ -157,7 +157,7 @@ export default function ProgressPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Progress</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Progress</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Progress
             用於視覺化呈現某個非同步操作完成百分比的狀態元件，擁有明確的幾何形狀與色彩填充邏輯，旨在提供即時的視覺安撫，幫助使用者在大體量數據傳輸或運算過程中，建立合理的等待心理預期。

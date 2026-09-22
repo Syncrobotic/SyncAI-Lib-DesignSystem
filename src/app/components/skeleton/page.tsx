@@ -7,7 +7,7 @@ function ShapeLabel({ dark, children }: { dark?: boolean; children: React.ReactN
   return (
     <span
       className={cn(
-        "font-sans text-[9.6px] tracking-[0.96px]",
+        "font-sans text-[10px] tracking-[0.96px]",
         dark ? "text-(--neutral-400)" : "text-(--fc-body)/80",
       )}
     >
@@ -62,7 +62,7 @@ function ListItemSkeleton({
       className={cn(
         "flex w-full items-center gap-4 rounded-md p-4.25",
         dark
-          ? "border border-white/5 bg-[#0f172a] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]"
+          ? "border border-white/5 bg-(--neutral-800) shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]"
           : "border border-primary/20 bg-primary/5",
       )}
     >
@@ -94,7 +94,7 @@ export default function SkeletonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Skeleton</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Skeleton</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Skeleton
             用於在頁面資料尚未載入完全時，預先展示內容的粗略結構佈局，透過與真實組件高度相似的幾何形狀與動態漸層光暈，提供流暢的載入過渡體驗，從而降低等待的焦慮感。

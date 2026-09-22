@@ -13,8 +13,8 @@ function WeightLabel({ dark, children }: { dark?: boolean; children: React.React
   return (
     <span
       className={cn(
-        "font-sans text-[9px] tracking-[-0.45px]",
-        dark ? "text-white/45" : "text-[#0b1120]/[0.58]",
+        "font-sans text-[10px] tracking-[-0.45px]",
+        dark ? "text-white/45" : "text-[var(--neutral-900)]/[0.58]",
       )}
     >
       {children}
@@ -60,7 +60,7 @@ export default function DividerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Divider</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Divider</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Divider的核心任務是在不增加視覺噪音的前提下，建立隱形的資訊秩序，透過與背景和諧呼應的弱中性色，精準梳理資訊的邊界、層級與群組關係，確保用戶在處理複雜數據時能維持流暢的閱讀動線。
           </p>

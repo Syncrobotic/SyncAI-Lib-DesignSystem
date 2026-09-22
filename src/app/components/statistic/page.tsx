@@ -118,7 +118,7 @@ export default function StatisticPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Statistic / KPI</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Statistic / KPI</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Statistic
             元件用於展示產品或業務的核心關鍵指標（如：營收、轉換率、活躍用戶數），透過極具衝擊力的字級階層突顯核心數值，並可整合趨勢標籤與歷史對照，幫助使用者能快速掌握業務健康度。

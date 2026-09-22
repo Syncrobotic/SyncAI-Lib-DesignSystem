@@ -20,26 +20,28 @@ export function Hero() {
 
       <Stagger className="flex w-full flex-col items-start gap-6">
         <StaggerItem>
-          <span className="font-sans inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.5px] text-[#5347a8]">
+          <span className="font-sans inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.5px] text-[var(--brand-syncrobotic)]">
             認識SYNCROBOTIC
             <ArrowRight className="size-2.5" aria-hidden="true" />
           </span>
         </StaggerItem>
 
         <StaggerItem className="w-full">
-          <h1 className="font-brand w-full text-[44px] font-medium leading-[1.1] tracking-[-1.2px] text-[#1e293b] sm:text-[56px] sm:leading-[1.1] sm:tracking-[-1.5px] lg:text-[72px] lg:leading-22.5 lg:tracking-[-1.8px]">
+          {/* spec-exempt（字級）：首頁大標是展示級，字級表最大到 H1 64；
+          這裡的 44 / 56 / 72 是跟著斷點長的一條自己的梯子。 */}
+          <h1 className="font-brand w-full text-[44px] font-medium leading-[1.1] tracking-[-1.2px] text-[var(--neutral-700)] sm:text-[56px] sm:leading-[1.1] sm:tracking-[-1.5px] lg:text-[72px] lg:leading-22.5 lg:tracking-[-1.8px]">
             <span className="block">對接設計與開發：</span>
             <span className="block">
-              <span className="bg-linear-to-r from-[#5347a8] to-[#8e82e3] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[var(--brand-syncrobotic)] to-[var(--brand-active-tint)] bg-clip-text text-transparent">
                 SYNCROBOTIC團隊
               </span>
-              <span className="text-[#1e293b]">的協作橋樑。</span>
+              <span className="text-[var(--neutral-700)]">的協作橋樑。</span>
             </span>
           </h1>
         </StaggerItem>
 
         <StaggerItem>
-          <p className="max-w-3xl pt-2 text-lg leading-[1.6] text-[#475569] sm:text-xl sm:leading-[32.5px]">
+          <p className="max-w-3xl pt-2 text-lg leading-[1.6] text-[var(--neutral-600)] sm:text-xl sm:leading-[32.5px]">
             建立跨品牌的開發準則，使 UI 組件與規範保持同步；省下重複操作的時間，將心力留給真正重要的產品創新。
           </p>
         </StaggerItem>
@@ -50,7 +52,7 @@ export function Hero() {
             className="relative flex h-12 items-center justify-center overflow-hidden rounded-xl border border-[rgba(83,71,168,0.3)] px-6 text-base tracking-[1.4px] text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]"
             style={{
               backgroundImage:
-                "linear-gradient(129deg, #5347a8 0%, #3b2e8f 50%, #2d2463 100%)",
+                "linear-gradient(129deg, var(--brand-syncrobotic) 0%, var(--fc-eyebrow) 50%, var(--fc-sidebar-heading) 100%)",
             }}
           >
             <span
@@ -61,7 +63,7 @@ export function Hero() {
           </Link>
           <Link
             href="#"
-            className="flex h-12 items-center justify-center rounded-xl border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.05)] px-6 text-base tracking-[1.4px] text-[#3b2e8f] backdrop-blur-sm"
+            className="flex h-12 items-center justify-center rounded-xl border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.05)] px-6 text-base tracking-[1.4px] text-[var(--fc-eyebrow)] backdrop-blur-sm"
           >
             瀏覽組件庫
           </Link>

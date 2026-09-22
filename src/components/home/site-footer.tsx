@@ -8,13 +8,13 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col items-start gap-1">
           <Logo variant="footer" />
-          <p className="font-sans text-xs text-[#605d7a]">
+          <p className="font-sans text-xs text-[var(--fc-nav-muted)]">
             © 2026 Architectural Ledger. All rights reserved.
           </p>
         </div>
-        <nav className="font-sans flex flex-wrap gap-8 text-xs text-[#605d7a]">
+        <nav className="font-sans flex flex-wrap gap-8 text-xs text-[var(--fc-nav-muted)]">
           {links.map((link) => (
-            <a key={link} href="#" className="hover:text-[#1e293b]">
+            <a key={link} href="#" className="hover:text-[var(--neutral-700)]">
               {link}
             </a>
           ))}
