@@ -1,0 +1,33 @@
+import type { LucideIcon } from "lucide-react";
+import { LayoutDashboard, Settings, Table2 } from "lucide-react";
+
+/**
+ * The templates. A template is a whole page — the last step after Components
+ * (one thing and its states) and Patterns (a recurring composition): everything
+ * assembled into something a product could ship as it stands.
+ *
+ * So these pages carry no documentation of their own. There is no heading
+ * explaining the page, no code panel beside it: what you see is the page, and
+ * the rail is how you get to the next one.
+ */
+export type TemplatePage = {
+  slug: string;
+  /** The name the rail carries, in the language the rest of the site titles with. */
+  label: string;
+  /** The Chinese name, for the rail's second line and the document title. */
+  zh: string;
+  icon: LucideIcon;
+};
+
+export const TEMPLATE_PAGES: TemplatePage[] = [
+  { slug: "dashboard", label: "Dashboard", zh: "概覽", icon: LayoutDashboard },
+  { slug: "table", label: "Data Table", zh: "列表管理", icon: Table2 },
+  { slug: "settings", label: "Settings", zh: "設定", icon: Settings },
+];
+
+/** A template by slug. The rail and the page read the same entry. */
+export function templatePage(slug: string): TemplatePage {
+  const page = TEMPLATE_PAGES.find((entry) => entry.slug === slug);
+  if (!page) throw new Error(`Unknown template page: ${slug}`);
+  return page;
+}

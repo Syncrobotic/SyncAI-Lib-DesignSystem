@@ -78,8 +78,24 @@ function useScrollSpy(hrefs: string[] | undefined, offset: number, root: Element
       .filter((target): target is { href: string; el: Element } => Boolean(target.el));
     if (targets.length === 0) return;
 
+    // The last section is often too short to ever reach the observed band:
+    // the page runs out of scroll while its top is still halfway down the
+    // screen, and the rail sticks on the section before it. The bottom of the
+    // scroll IS that section's position, so say so.
+    const metrics = () => (root as HTMLElement | null) ?? document.documentElement;
+    const atBottom = () => {
+      const el = metrics();
+      return el.scrollTop + el.clientHeight >= el.scrollHeight - 2;
+    };
+    const resolveBottom = () => {
+      if (!atBottom()) return false;
+      setActiveHref(targets[targets.length - 1].href);
+      return true;
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
+        if (resolveBottom()) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
@@ -94,7 +110,15 @@ function useScrollSpy(hrefs: string[] | undefined, offset: number, root: Element
     );
 
     targets.forEach((target) => observer.observe(target.el));
-    return () => observer.disconnect();
+
+    const scroller: HTMLElement | Window = (root as HTMLElement | null) ?? window;
+    const onScroll = () => resolveBottom();
+    scroller.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      scroller.removeEventListener("scroll", onScroll);
+    };
   }, [key, offset, root]);
 
   return activeHref;

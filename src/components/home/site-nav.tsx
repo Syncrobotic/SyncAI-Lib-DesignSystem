@@ -29,7 +29,7 @@ const navLinks: { href: string; label: string; section?: string }[] = [
   { href: "/foundations", label: "Foundations", section: "/foundations" },
   { href: "/components/button", label: "Components", section: "/components" },
   { href: "/patterns/forms", label: "Patterns", section: "/patterns" },
-  { href: "#", label: "Templates" },
+  { href: "/templates/dashboard", label: "Templates", section: "/templates" },
 ];
 
 function ThemeControl() {

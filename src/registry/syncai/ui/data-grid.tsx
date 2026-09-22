@@ -70,6 +70,9 @@ export interface DataGridProps<TData> {
   reorderable?: boolean;
   /** Renders a trailing "Actions" column (typically a row-menu button). */
   rowActions?: (row: TData) => React.ReactNode;
+  /** The trailing column's own header. English by default, so a grid whose
+   *  other headers are written in another language can say so. */
+  rowActionsLabel?: React.ReactNode;
   searchPlaceholder?: string;
   onSearchChange?: (value: string) => void;
   /** Default toolbar — search box + these action buttons. */
@@ -97,6 +100,7 @@ export function DataGrid<TData>({
   onSelectedIdsChange,
   reorderable = false,
   rowActions,
+  rowActionsLabel = "Actions",
   searchPlaceholder = "輸入關鍵字...",
   onSearchChange,
   toolbarActions,
@@ -227,7 +231,9 @@ export function DataGrid<TData>({
 
   return (
     <div data-slot="data-grid" className={cn("flex w-full flex-col gap-4", className)}>
-      {!hideToolbar ? (
+      {/* hideToolbar 的意思是「工具列我自己來」，但勾選之後那一條講的是表格
+          自己的選取狀態 —— 外面的人沒有那份資料，所以它照常出現。 */}
+      {showContextualToolbar || !hideToolbar ? (
         showContextualToolbar ? (
           <div
             data-slot="data-grid-contextual-toolbar"
@@ -325,7 +331,7 @@ export function DataGrid<TData>({
                 {col.header}
               </TableHead>
             ))}
-            {rowActions ? <TableHead align="right">Actions</TableHead> : null}
+            {rowActions ? <TableHead align="right">{rowActionsLabel}</TableHead> : null}
           </TableRow>
         </TableHeader>
         <TableBody>
