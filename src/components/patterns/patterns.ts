@@ -1,0 +1,158 @@
+import type { LucideIcon } from "lucide-react";
+import { BellRing, ClipboardList, GraduationCap, Search } from "lucide-react";
+
+/**
+ * The patterns. A pattern is a recurring composition — which components solve a
+ * recurring problem together, and when to reach for which — so it sits between
+ * Components (one thing and its states) and Templates (a whole page).
+ *
+ * One page per family: the sections inside it are the situations that family
+ * covers, and the rail links straight to them. There is no index page — the
+ * header goes to the first family, the way Components goes to Button — so this
+ * list is the whole of Patterns' navigation. A family listed with `ready:
+ * false` shows in the rail without being a route, for work that is planned but
+ * not written.
+ */
+export type PatternSection = {
+  /** The section's anchor within its page. */
+  slug: string;
+  label: string;
+  zh: string;
+  blurb: string;
+};
+
+export type PatternPage = {
+  slug: string;
+  /** The name the rail carries, in the language the rest of the site titles
+   *  with. Short enough to sit on one line of the rail, and
+   *  deliberately not a component's name — a pattern is a recurring job, so
+   *  "Data Entry" rather than "Forms", "System Status" rather than "Feedback",
+   *  which would read as a sibling of Toast and Inline Alert. What the family
+   *  covers is `zh` and `blurb`'s job, not the title's. */
+  label: string;
+  /** The Chinese name, which sits under it the way a page's description does. */
+  zh: string;
+  icon: LucideIcon;
+  ready: boolean;
+  /** The family's own description — the paragraph under its page's h1. */
+  blurb: string;
+  sections: PatternSection[];
+};
+
+export const PATTERN_PAGES: PatternPage[] = [
+  {
+    slug: "forms",
+    label: "Data Entry",
+    zh: "表單",
+    icon: ClipboardList,
+    ready: true,
+    blurb:
+      "使用者將資料提交至系統的介面元件與互動流程，透過合理的欄位排版、明確的標籤指引與即時驗證，最大化降低填寫錯誤與認知負擔。",
+    sections: [
+      {
+        slug: "create-rename",
+        label: "Create & Rename",
+        zh: "建立與重新命名",
+        blurb: "送出時驗證、修好即解除，以及同一套規則縮進 Dialog 的樣子。",
+      },
+      {
+        slug: "settings",
+        label: "Settings that Save Themselves",
+        zh: "改了就存的設定頁",
+        blurb: "離開欄位才存、切換就存，每一列自己回報，以及即時儲存的邊界。",
+      },
+    ],
+  },
+  {
+    slug: "search",
+    label: "Search & Discovery",
+    zh: "搜尋與篩選",
+    icon: Search,
+    ready: true,
+    blurb:
+      "幫助使用者在大規模資料集或產品架構中，精準定位目標內容或探索相關資源，結合動態檢索、複合篩選與建議導引，提升資訊獲取效率。",
+    sections: [
+      {
+        slug: "advanced-filter",
+        label: "Advanced Filter",
+        zh: "複合篩選器",
+        blurb: "頂部搜尋框加上側邊欄或下拉的多條件過濾，常見於 Data Table 或商品列表。",
+      },
+      {
+        slug: "autocomplete",
+        label: "Autocomplete / Typeahead",
+        zh: "自動完成與建議",
+        blurb: "輸入關鍵字時即時跳出分類建議、歷史搜尋或熱門結果。",
+      },
+      {
+        slug: "no-results",
+        label: "No Results Found",
+        zh: "搜尋結果無資料",
+        blurb: "輸入無匹配內容時，給予清除條件或替代關鍵字的引導。",
+      },
+    ],
+  },
+  {
+    slug: "feedback",
+    label: "System Status",
+    zh: "反饋與系統狀態",
+    icon: BellRing,
+    ready: true,
+    blurb:
+      "即時傳達系統當前的運作狀態、資料處理進度與操作結果，確保使用者始終掌握系統動態，建立安全與信任感。",
+    sections: [
+      {
+        slug: "empty-states",
+        label: "Empty States",
+        zh: "空狀態",
+        blurb: "首次使用、資料已被清空或無權限時的視覺插圖與行動引導。",
+      },
+      {
+        slug: "notifications",
+        label: "Notifications & Toasts",
+        zh: "通知與推播系統",
+        blurb: "全域 Banner、右上角 Toast 浮動提示，以及站內通知中心。",
+      },
+      {
+        slug: "confirmation",
+        label: "Confirmation Dialogs",
+        zh: "刪除與危險操作確認",
+        blurb: "不可逆操作的二次驗證，例如要求輸入專案名稱才能刪除。",
+      },
+    ],
+  },
+  {
+    slug: "guidance",
+    label: "User Guidance",
+    zh: "引導與教學",
+    icon: GraduationCap,
+    ready: true,
+    blurb:
+      "在使用者需要的時機給出剛好的說明：第一次進來時帶著走完一段完整流程，功能更新時只站在原地指出那一顆按鈕，把學習成本分散在使用過程裡，而不是全部堆在最前面。",
+    sections: [
+      {
+        slug: "onboarding",
+        label: "Onboarding",
+        zh: "新手引導",
+        blurb: "第一次來的人給整段流程：走到第幾步看得見，走過的回得去，隨時能略過。",
+      },
+      {
+        slug: "feature-tours",
+        label: "Feature Tours",
+        zh: "功能導覽",
+        blurb: "新功能上線時站在原地指一下：氣泡直接指著那顆按鈕，一次講一件事。",
+      },
+    ],
+  },
+];
+
+/**
+ * A family by slug. The rail and the page's own header both read the name and
+ * the description from here, so a rename or a copy change lands in both at
+ * once instead of drifting between them.
+ */
+export function patternPage(slug: string): PatternPage {
+  const page = PATTERN_PAGES.find((entry) => entry.slug === slug);
+  if (!page) throw new Error(`Unknown pattern page: ${slug}`);
+  return page;
+}

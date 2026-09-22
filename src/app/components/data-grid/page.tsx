@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2, Download, Info, MoreVertical, Plus, Upload } from "lucide-react";
+import { Button } from "@/registry/syncai/ui/button";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
@@ -68,14 +69,17 @@ function PortalHost({ children }: { children: (container: HTMLDivElement | null)
 
 function RowActions({ label = "更多操作" }: { label?: string }) {
   return (
-    <button
-      type="button"
+    // The same Button the patterns pages hang a row menu on, at the same 28 box
+    // and the same greys, so the affordance has one definition.
+    <Button
+      variant="ghost"
+      size="icon"
       tabIndex={-1}
       aria-label={label}
-      className="inline-flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+      className="size-7 rounded text-muted-foreground hover:bg-muted hover:text-foreground"
     >
       <MoreVertical className="size-4" aria-hidden="true" />
-    </button>
+    </Button>
   );
 }
 

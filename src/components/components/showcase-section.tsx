@@ -39,6 +39,25 @@ function splitTitle(title: string): [string | null, string] {
   return match ? [match[1], match[2]] : [null, title];
 }
 
+/**
+ * The heading every showcase section wears: a grey number, a brand-purple
+ * label, and the rule under both. Exported because the pattern pages have
+ * sections that are not previews — a table, a set of cards — and they should
+ * still be the same heading rather than a second drawing of it.
+ */
+export function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {
+  const [numberPart, labelPart] = splitTitle(title);
+  return (
+    <div className="flex items-center justify-between border-b border-(--fc-section-rule) pb-[9px]">
+      <h2 className="flex items-baseline gap-2 font-sans text-xl/[normal] tracking-[-0.02px]">
+        {numberPart ? <span className="font-medium text-(--fc-section-number)">{numberPart}</span> : null}
+        <span className="font-bold text-(--brand-syncrobotic)">{labelPart}</span>
+      </h2>
+      {children}
+    </div>
+  );
+}
+
 const viewTabs = [
   { value: "preview", label: "Preview" },
   { value: "code", label: "Code" },
@@ -131,7 +150,10 @@ export function ShowcaseSection({
             ) : null}
           </div>
 
-          <pre className="overflow-x-auto p-8 font-mono text-[14px] leading-[22.75px] text-[#c7bfff]">
+          {/* A long snippet used to make the window taller than the preview it
+              belongs to, pushing the next section off the screen. The window
+              keeps its height and the code scrolls inside it. */}
+          <pre className="max-h-[420px] overflow-auto p-8 font-mono text-[14px] leading-[22.75px] text-[#c7bfff]">
             <code>{code}</code>
           </pre>
 

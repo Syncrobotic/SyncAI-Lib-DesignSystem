@@ -695,6 +695,9 @@
   --toast-border: var(--alert-border);
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
+  /* The docs keep a 64 top bar pinned, so a toast in a top corner measures
+     from under it rather than landing on it. */
+  --toast-inset-top: 64px;
 
   /* ---- Inline Alert (no dedicated Figma frame — no "Alert"/"Inline"
      component exists among the design file's top-level component frames,
@@ -3371,6 +3374,9 @@
   --toast-border: var(--alert-border);
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
+  /* The docs keep a 64 top bar pinned, so a toast in a top corner measures
+     from under it rather than landing on it. */
+  --toast-inset-top: 64px;
 
   /* Re-declare the light Inline Alert tint for the same reason as Badge's
      light "soft" tone re-declaration above. */

@@ -28,7 +28,7 @@ import {
 const navLinks: { href: string; label: string; section?: string }[] = [
   { href: "/foundations", label: "Foundations", section: "/foundations" },
   { href: "/components/button", label: "Components", section: "/components" },
-  { href: "#", label: "Patterns" },
+  { href: "/patterns/forms", label: "Patterns", section: "/patterns" },
   { href: "#", label: "Templates" },
 ];
 

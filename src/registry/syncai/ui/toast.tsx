@@ -54,12 +54,17 @@ const toastViewportVariants = cva(
         // The column is 380 wide but a toast is narrower, so it has to sit
         // against the edge its viewport does — left in a 380 box on the right
         // of the window is not the right of the window.
-        "top-left": "top-0 left-0 items-start",
-        "top-center": "top-0 left-1/2 -translate-x-1/2 items-center",
-        "top-right": "top-0 right-0 items-end",
-        "bottom-left": "bottom-0 left-0 flex-col-reverse items-start",
-        "bottom-center": "bottom-0 left-1/2 -translate-x-1/2 flex-col-reverse items-center",
-        "bottom-right": "bottom-0 right-0 flex-col-reverse items-end",
+        // The edge a toast measures from is the app's, not the window's: a
+        // product that keeps a header pinned wants its toasts under it rather
+        // than on it. --toast-inset-top / -bottom default to 0, and the app
+        // sets them to whatever chrome it pins.
+        "top-left": "top-[var(--toast-inset-top,0px)] left-0 items-start",
+        "top-center": "top-[var(--toast-inset-top,0px)] left-1/2 -translate-x-1/2 items-center",
+        "top-right": "top-[var(--toast-inset-top,0px)] right-0 items-end",
+        "bottom-left": "bottom-[var(--toast-inset-bottom,0px)] left-0 flex-col-reverse items-start",
+        "bottom-center":
+          "bottom-[var(--toast-inset-bottom,0px)] left-1/2 -translate-x-1/2 flex-col-reverse items-center",
+        "bottom-right": "bottom-[var(--toast-inset-bottom,0px)] right-0 flex-col-reverse items-end",
       },
     },
     defaultVariants: { position: "bottom-right" },
