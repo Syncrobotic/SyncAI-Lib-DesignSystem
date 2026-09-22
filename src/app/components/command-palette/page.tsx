@@ -108,7 +108,7 @@ function PaletteMock({ activeValue = "ai-chat" }: { activeValue?: string }) {
       <div className="py-1">
         {commandGroups.map((group) => (
           <div key={group.heading}>
-            <p className="px-4 pt-3 pb-1 text-left font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
+            <p className="px-4 pt-3 pb-1 text-left font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70">
               {group.heading}
             </p>
             {group.items.map((item) => {
@@ -235,9 +235,6 @@ export default function CommandPalettePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Command Palette</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Command Palette</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Command Palette

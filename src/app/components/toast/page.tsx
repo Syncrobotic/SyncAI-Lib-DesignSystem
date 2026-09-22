@@ -78,7 +78,7 @@ function PositionChip({ dark, children }: { dark?: boolean; children: React.Reac
   return (
     <span
       className={cn(
-        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] uppercase backdrop-blur-sm",
+        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] backdrop-blur-sm",
         dark
           ? "border-white/20 bg-white/5 text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)]"
           : "border-primary/20 bg-primary/5 text-primary",
@@ -179,9 +179,6 @@ export default function ToastPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Toast</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Toast</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Toast 用於向使用者提供操作後的即時非阻斷式反饋，不會像 Modal / Dialog

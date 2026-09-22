@@ -150,11 +150,11 @@ function ImplementationGuide() {
             <span className="size-3 rounded-full" style={{ background: "#ffbd2e" }} />
             <span className="size-3 rounded-full" style={{ background: "#27c93f" }} />
           </div>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8] uppercase">Implementation Guide</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#94a3b8]">Implementation Guide</span>
         </div>
         <div className="flex items-start gap-4">
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff] uppercase">CSS Variables</span>
-          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b] uppercase">Tailwind Config</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#c7bfff]">CSS Variables</span>
+          <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#64748b]">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
@@ -199,11 +199,8 @@ export default function FoundationsMotionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Motion</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             動效是 SyncAI 系統的空間語言，透過物理感的位移與流暢的移動，定義了組件間的因果關係與層次流動，藉由一致的轉場節奏，在確保操作俐落感的同時，也賦予介面如同精密機械般連貫且穩定的運作質感。
           </p>
         </header>
@@ -212,7 +209,7 @@ export default function FoundationsMotionPage() {
       {/* DURATION */}
       <Reveal>
       <section className="flex flex-col gap-12">
-        <SectionHeading title="DURATION 持續時間" />
+        <SectionHeading title="Duration 持續時間" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="flex flex-col gap-4 lg:col-span-1">
             <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">Timing Tokens</h3>
@@ -222,9 +219,9 @@ export default function FoundationsMotionPage() {
           </div>
           <div className="overflow-hidden rounded-lg border bg-white lg:col-span-2" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
             <div className={`grid ${tableGridCols} gap-x-4 px-5 py-5`} style={{ background: "#f3f4f3" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552] uppercase">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552] uppercase">Value</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552] uppercase">Recommended Usage</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Token</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Value</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Recommended Usage</span>
             </div>
             <div>
               {durationScale.map((row) => (
@@ -239,7 +236,7 @@ export default function FoundationsMotionPage() {
       {/* EASING */}
       <Reveal>
       <section className="flex flex-col gap-12">
-        <SectionHeading title="EASING 緩動曲線" />
+        <SectionHeading title="Easing 緩動曲線" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {easingCards.map((card) => (
             <EasingCardView key={card.name} card={card} />
@@ -252,7 +249,7 @@ export default function FoundationsMotionPage() {
       {/* ENTER */}
       <Reveal>
       <section className="flex flex-col gap-12">
-        <SectionHeading title="ENTER 進場" />
+        <SectionHeading title="Enter 進場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="flex flex-col gap-8">
             <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">進場邏輯</h3>
@@ -282,7 +279,7 @@ export default function FoundationsMotionPage() {
               className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[#e2e2e2] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.6s" }}
             />
-            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[#94a3b8] uppercase">
+            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[#94a3b8]">
               Cascade Entry Preview
             </span>
           </div>

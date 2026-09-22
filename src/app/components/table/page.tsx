@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { MoreVertical } from "lucide-react";
 import {
   Table,
@@ -15,12 +16,19 @@ import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 
-function RowActions({ label = "更多操作" }: { label?: string }) {
+function RowActions({
+  label = "更多操作",
+  onClick,
+}: {
+  label?: string;
+  onClick?: React.MouseEventHandler;
+}) {
   return (
     <button
       type="button"
       tabIndex={-1}
       aria-label={label}
+      onClick={onClick}
       className="inline-flex size-7 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
     >
       <MoreVertical className="size-4" aria-hidden="true" />
@@ -29,6 +37,11 @@ function RowActions({ label = "更多操作" }: { label?: string }) {
 }
 
 /* --------------------------------------- 01. Sizing --------------------------------------- */
+
+const sizingRows = [
+  { label: "Core Service Alpha", value: "0.0.1-stable" },
+  { label: "Edge Relay Beta", value: "1.2.0-beta" },
+];
 
 function SizingTable({ compact, statusVariant }: { compact?: boolean; statusVariant?: boolean }) {
   return (
@@ -40,12 +53,20 @@ function SizingTable({ compact, statusVariant }: { compact?: boolean; statusVari
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell compact={compact}>Core Service Alpha</TableCell>
-          <TableCell compact={compact} className={statusVariant ? "uppercase" : undefined}>
-            0.0.1-stable
-          </TableCell>
-        </TableRow>
+        {/* Two rows, not the file's one: with a single row there is no rule
+            between rows to see, and the divider is the whole point of the
+            density comparison. */}
+        {sizingRows.map((row) => (
+          <TableRow key={row.label}>
+            <TableCell compact={compact}>{row.label}</TableCell>
+            {/* 278:3178 carries on the light card too, so the casing
+                belongs to the compact row rather than to the dark variant — it
+                was reading 0.0.1-stable on light against 0.0.1-STABLE on dark. */}
+            <TableCell compact={compact} className={compact ? "" : undefined}>
+              {row.value}
+            </TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );
@@ -55,11 +76,11 @@ function SizingDemo({ statusVariant }: { statusVariant?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Standard</p>
+        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground">Standard</p>
         <SizingTable />
       </div>
       <div className="flex flex-col gap-3">
-        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground uppercase">Compact</p>
+        <p className="font-sans text-xs font-bold tracking-[1.2px] text-muted-foreground">Compact</p>
         <SizingTable compact statusVariant={statusVariant} />
       </div>
     </div>
@@ -97,14 +118,18 @@ function ActionsDemo() {
 
 /* -------------------------------------- 03. Selection -------------------------------------- */
 
-const selectionRows = [
-  { id: "NODE-882", selected: false },
-  { id: "NODE-882", selected: true },
-  { id: "NODE-882", selected: true },
-  { id: "NODE-882", selected: true },
-];
+const selectionIds = ["NODE-882", "NODE-882", "NODE-882", "NODE-882"];
 
+// Mirrors the Checkbox page's Table Integration: the row itself is the click
+// target, which is what a full-width hover tint promises, and selection is real
+// state rather than four rows frozen in a pose. The checkbox and the action
+// button stop the click bubbling — the checkbox already toggles through its own
+// handler, so letting it bubble too would toggle twice and cancel out.
 function SelectionDemo() {
+  const [selected, setSelected] = React.useState([false, true, true, true]);
+  const toggle = (index: number) =>
+    setSelected((prev) => prev.map((v, i) => (i === index ? !v : v)));
+
   return (
     <Table>
       <TableHeader>
@@ -115,14 +140,24 @@ function SelectionDemo() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {selectionRows.map((row, index) => (
-          <TableRow key={index} selected={row.selected}>
+        {selectionIds.map((id, index) => (
+          <TableRow
+            key={index}
+            selected={selected[index]}
+            className="cursor-pointer"
+            onClick={() => toggle(index)}
+          >
             <TableCell>
-              <Checkbox defaultChecked={row.selected} aria-label={`選取第 ${index + 1} 列`} />
+              <Checkbox
+                checked={selected[index]}
+                onCheckedChange={() => toggle(index)}
+                onClick={(event) => event.stopPropagation()}
+                aria-label={`選取第 ${index + 1} 列`}
+              />
             </TableCell>
-            <TableCell>{row.id}</TableCell>
+            <TableCell>{id}</TableCell>
             <TableCell align="right">
-              <RowActions />
+              <RowActions onClick={(event) => event.stopPropagation()} />
             </TableCell>
           </TableRow>
         ))}
@@ -133,14 +168,17 @@ function SelectionDemo() {
 
 /* ---------------------------------------- 04. Switch ---------------------------------------- */
 
+// No `selected` here: the tinted row in 506:12200-12215 is the hover fill, not
+// a selected one — the same reading the Checkbox page settled on. Leaving it on
+// the row froze one row in a hover it never leaves.
 function WebhookRow({ on }: { on?: boolean }) {
   return (
-    <TableRow selected={on}>
+    <TableRow>
       <TableCell>
         <Switch defaultChecked={on} aria-label="啟用 Webhook" />
       </TableCell>
       <TableCell>生產環境告警</TableCell>
-      <TableCell>https://api.mya...</TableCell>
+      <TableCell className="overflow-hidden text-ellipsis">https://api.mya...</TableCell>
       <TableCell align="right">
         <RowActions />
       </TableCell>
@@ -150,7 +188,21 @@ function WebhookRow({ on }: { on?: boolean }) {
 
 function SwitchDemo() {
   return (
-    <Table>
+    // Left to size themselves these four columns overran the panel by 67px and
+    // cut the Actions header off. 506:12201-12204 divides the row 77/114/133/48
+    // of 372, but those are the file's widths for its own 398px table and its
+    // Actions cell is narrower than the word it holds — Figma does not clip, so
+    // the mock hides the problem. Measured here, the headers need 43/132/59/94
+    // of the 375 available, which fits. So the split keeps every header legible
+    // and gives the slack to the name column, leaving the URL — already an
+    // elided sample — to truncate rather than push the row wider.
+    <Table className="table-fixed">
+      <colgroup>
+        <col className="w-[21%]" />
+        <col className="w-[36%]" />
+        <col className="w-[18%]" />
+        <col className="w-[25%]" />
+      </colgroup>
       <TableHeader>
         <TableRow>
           <TableHead aria-label="啟用狀態" />
@@ -162,6 +214,7 @@ function SwitchDemo() {
       <TableBody>
         <WebhookRow />
         <WebhookRow on />
+        <WebhookRow />
         <WebhookRow />
       </TableBody>
     </Table>
@@ -175,24 +228,55 @@ const sortingRows = [
   { id: "NODE-885", first: 76, second: 145 },
 ];
 
+const sortColumns = ["Unsorted", "Value", "Value"] as const;
+const sortKeys = ["id", "first", "second"] as const;
+
+// One column sorts at a time. Each header used to keep its own state, with the
+// row order taken from whichever column sat leftmost among those not unsorted —
+// so clicking any other column moved its arrow but not the rows, and a column
+// you came back to resumed mid-cycle instead of starting fresh. That is what
+// made the first click or two look dead.
+//
+// Now the state is a single {column, direction}: clicking the sorted column
+// advances it ascending → descending → unsorted, and clicking any other column
+// takes the sort over, starting ascending. Every click changes the order.
+type Sort = { index: number; direction: "asc" | "desc" } | null;
+
 function ColumnSortingDemo() {
+  const [sort, setSort] = React.useState<Sort>({ index: 1, direction: "desc" });
+  const cycle = (index: number) =>
+    setSort((prev) => {
+      if (!prev || prev.index !== index) return { index, direction: "asc" };
+      return prev.direction === "asc" ? { index, direction: "desc" } : null;
+    });
+
+  // The rows actually reorder, so the affordance is not just decoration: the
+  // first column sorts on id and the other two on their own number.
+  const rows = React.useMemo(() => {
+    if (!sort) return sortingRows;
+    const key = sortKeys[sort.index];
+    const dir = sort.direction === "asc" ? 1 : -1;
+    return [...sortingRows].sort((a, b) => (a[key] > b[key] ? dir : a[key] < b[key] ? -dir : 0));
+  }, [sort]);
+
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead sortable sorted={false}>
-            Unsorted
-          </TableHead>
-          <TableHead sortable sorted="desc">
-            Value
-          </TableHead>
-          <TableHead sortable sorted="asc">
-            Value
-          </TableHead>
+          {sortColumns.map((label, index) => (
+            <TableHead
+              key={index}
+              sortable
+              sorted={sort?.index === index ? sort.direction : false}
+              onSort={() => cycle(index)}
+            >
+              {label}
+            </TableHead>
+          ))}
         </TableRow>
       </TableHeader>
       <TableBody>
-        {sortingRows.map((row) => (
+        {rows.map((row) => (
           <TableRow key={row.id}>
             <TableCell>{row.id}</TableCell>
             <TableCell>{row.first}</TableCell>
@@ -212,12 +296,9 @@ export default function TablePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Table</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Table</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Table的任務是在極有限的螢幕空間內，結構化地呈現大量同質性的多維度數據，並為用戶提供絕對精準的橫向閱讀動線與高效的資料穿透力，遵循數據為本、線條克制、對齊嚴謹的原則，透過極其低調的物理外殼，將介面噪音降至最低，幫助需要長時間凝視螢幕的用戶快速識別數據異常、降低眼部視覺疲勞。
+            Table 是在極有限的螢幕空間內，結構化地呈現大量同質多維數據的傳統型容器，遵循數據為本、線條克制、對齊嚴謹的原則，透過極其低調的物理外殼將介面噪音降至最低，幫助需要長時間凝視螢幕的專業用戶快速識別數據異常、降低眼部疲勞。
           </p>
         </header>
       </Reveal>

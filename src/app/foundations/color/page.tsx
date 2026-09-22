@@ -139,7 +139,7 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
         className="flex h-48 flex-col justify-between rounded-md p-4"
         style={{ background: item.bg }}
       >
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
           {item.badge}
         </span>
         <span className="font-sans text-[10px] tracking-[-0.5px] text-white/80">{item.subtitle}</span>
@@ -147,7 +147,7 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
       <div className="flex items-end justify-between pt-6">
         <div className="flex flex-col gap-1">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
-          <p className="font-mono text-[10px] uppercase tracking-[1px] text-(--neutral-400)">{item.token}</p>
+          <p className="font-mono text-[10px] tracking-[1px] text-(--neutral-400)">{item.token}</p>
         </div>
         <div className="flex items-center gap-2">
           <span className="text-lg font-bold" style={{ color: item.bg }}>
@@ -164,18 +164,18 @@ function GradientCard({ item }: { item: (typeof gradients)[number] }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div className="flex h-48 flex-col justify-between rounded-md p-4" style={{ background: item.bg }}>
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
           Linear 135°
         </span>
         <div className="flex items-end justify-between">
-          <span className="font-sans text-[10px] uppercase tracking-[0.5px] text-white/90">Start: {item.start}</span>
-          <span className="font-sans text-[10px] uppercase tracking-[0.5px] text-white/90">End: {item.end}</span>
+          <span className="font-sans text-[10px] tracking-[0.5px] text-white/90">Start: {item.start}</span>
+          <span className="font-sans text-[10px] tracking-[0.5px] text-white/90">End: {item.end}</span>
         </div>
       </div>
       <div className="flex items-end justify-between pt-6">
         <div className="flex flex-col gap-1">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
-          <p className="font-mono text-[10px] uppercase tracking-[1px] text-(--neutral-400)">{item.token}</p>
+          <p className="font-mono text-[10px] tracking-[1px] text-(--neutral-400)">{item.token}</p>
         </div>
         <CopyValue value={`${item.start} → ${item.end}`} className="size-5 text-(--neutral-400)" />
       </div>
@@ -218,7 +218,7 @@ function NeutralSwatch({ item }: { item: (typeof neutrals)[number] }) {
         <span />
         <div className="flex items-center gap-1">
           <span
-            className={`font-mono text-[9px] uppercase tracking-[0.9px] ${
+            className={`font-mono text-[9px] tracking-[0.9px] ${
               item.light ? "text-white/40" : "text-[#475569]/60"
             }`}
           >
@@ -244,11 +244,8 @@ export default function FoundationsColorPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Color</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 介面邏輯下的系統性核心色彩方案，採用生物發光 (Bioluminescent)作為設計語彙，將光影轉化為可精確計算的色彩標記（Tokens），這賦予數位元件深邃且具生命力的視覺層次，更透過極細的發光邊界與智慧對比調節，確保資訊在多樣化的物理情境與設備中，依然能達成最精準的傳達。
           </p>
         </header>
@@ -269,10 +266,10 @@ export default function FoundationsColorPage() {
               style={{ background: "radial-gradient(circle, white 0%, transparent 70%)" }}
             />
             <div className="flex items-start justify-between">
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
                 System Anchor
               </span>
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold uppercase tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
                 Core
               </span>
             </div>
@@ -283,7 +280,7 @@ export default function FoundationsColorPage() {
                   <br />
                   Grey
                 </p>
-                <p className="font-sans text-[10px] uppercase tracking-[1px] text-white/60">
+                <p className="font-sans text-[10px] tracking-[1px] text-white/60">
                   --SYSTEM-
                   <br />
                   ANCHOR

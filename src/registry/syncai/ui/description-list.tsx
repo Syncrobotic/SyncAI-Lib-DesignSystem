@@ -56,7 +56,9 @@ function DescriptionList({ className, variant = "horizontal", ...props }: Descri
 const descriptionItemVariants = cva("", {
   variants: {
     variant: {
-      horizontal: "flex items-center justify-between gap-4 border-b border-border pb-3.5 last:border-b-0 last:pb-0",
+      // 372:8708 — 13px below the text and a rule under every row, the last
+      // one included; it had been dropping the final rule and its padding.
+      horizontal: "flex items-center justify-between gap-4 border-b border-(--dl-rule) pb-[13px]",
       vertical: "flex flex-col items-start gap-2",
       grid: "flex flex-col items-start gap-2",
     },
@@ -84,7 +86,10 @@ function DescriptionTerm({ className, ...props }: React.ComponentProps<"dt">) {
   return (
     <dt
       data-slot="description-term"
-      className={cn("text-sm font-bold tracking-[1.5px] text-muted-foreground uppercase", className)}
+      // No uppercase transform: the term shows the string it was given, so what
+      // is written in the source is what appears. The file sets these all-caps,
+      // but a caller wanting that can type it that way.
+      className={cn("text-sm font-bold tracking-[1.5px] text-(--dl-term-fg)", className)}
       {...props}
     />
   );
@@ -94,7 +99,24 @@ function DescriptionDetails({ className, ...props }: React.ComponentProps<"dd">)
   return (
     <dd
       data-slot="description-details"
-      className={cn("text-base tracking-[0.08px] text-foreground", className)}
+      className={cn("text-base tracking-[0.08px] text-(--dl-detail-fg)", className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * The 6px marker 372:8722 sets before the latency reading. On its own now: the
+ * file also two-tones some values, brand-colouring the trailing half, but that
+ * left a list where some entries were coloured and some were not, so the
+ * colouring is gone and every detail reads the same.
+ */
+function DescriptionDot({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="description-dot"
+      aria-hidden="true"
+      className={cn("mr-2 inline-block size-1.5 shrink-0 rounded-full bg-(--dl-accent-fg) align-middle", className)}
       {...props}
     />
   );
@@ -105,6 +127,7 @@ export {
   DescriptionItem,
   DescriptionTerm,
   DescriptionDetails,
+  DescriptionDot,
   descriptionListVariants,
   descriptionItemVariants,
 };

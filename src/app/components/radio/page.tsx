@@ -166,7 +166,7 @@ function LayoutVariationsDemo() {
       <div className="flex w-full flex-col gap-3">
         <p
           id={horizontalId}
-          className="font-sans text-[10px] font-bold tracking-[1px] text-[color:var(--rd-desc-fg)] uppercase"
+          className="font-sans text-[10px] font-bold tracking-[1px] text-[color:var(--rd-desc-fg)]"
         >
           Horizontal Alignment
         </p>
@@ -183,7 +183,7 @@ function LayoutVariationsDemo() {
       <div className="flex w-full flex-col gap-3">
         <p
           id={verticalId}
-          className="font-sans text-[10px] font-bold tracking-[1px] text-[color:var(--rd-desc-fg)] uppercase"
+          className="font-sans text-[10px] font-bold tracking-[1px] text-[color:var(--rd-desc-fg)]"
         >
           Vertical Stacking
         </p>
@@ -209,9 +209,6 @@ export default function RadioPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Radio</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Radio</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             單選按鈕用於在兩個或多個選項中選取「唯一」的結果，確保用戶在特定的操作路徑上只有一個明確的指向，與複選框（Checkbox）的多選邏輯不同，單選按鈕強調的是選項之間的競爭關係與最終決策的唯一性。

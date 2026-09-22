@@ -256,7 +256,7 @@ function CommandPaletteContent({
           ) : (
             filteredGroups.map((group) => (
               <div key={group.heading} data-slot="command-palette-group" role="group" aria-label={group.heading}>
-                <p className="px-4 pt-3 pb-1 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase">
+                <p className="px-4 pt-3 pb-1 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70">
                   {group.heading}
                 </p>
                 {group.items.map((item) => {

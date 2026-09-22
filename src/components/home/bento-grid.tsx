@@ -8,7 +8,7 @@ const chips = ["Tokens", "Atomic Design", "Variable Mapping"];
 const changelog = [
   {
     version: "v1.0.2",
-    date: "JUL 24, 2026",
+    date: "Jul 24, 2026",
     title: "視覺層次重構",
     badgeClass: "bg-white text-[#5347a8]",
     bordered: true,
@@ -176,7 +176,7 @@ export function BentoGrid() {
 
             <button
               type="button"
-              className="font-sans inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 text-sm uppercase tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
+              className="font-sans inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 text-sm tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
             >
               看看我們改了什麼
               <ArrowRight className="size-3" aria-hidden="true" />

@@ -34,7 +34,7 @@ function VariantChip({ dark, children }: { dark?: boolean; children: React.React
   return (
     <span
       className={cn(
-        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] uppercase backdrop-blur-sm",
+        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] backdrop-blur-sm",
         dark
           ? "border-white/20 bg-white/5 text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)]"
           : "border-primary/20 bg-primary/5 text-primary",
@@ -88,11 +88,11 @@ function LiveEditNodeDrawer({ dark }: { dark?: boolean }) {
         </DrawerDescription>
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-2">
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">節點名稱</p>
+            <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">節點名稱</p>
             <Input defaultValue="Primary_Core_v2" />
           </div>
           <div className="flex flex-col gap-2">
-            <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">節點描述</p>
+            <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">節點描述</p>
             <Input placeholder="請輸入內容..." />
           </div>
         </div>
@@ -117,9 +117,6 @@ export default function DrawerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Drawer</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Drawer</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Drawer 是一個自螢幕邊緣滑出的懸浮容器，用於承載與當前頁面脈絡強烈相關的次要任務、詳細資訊或擴充表單，核心價值在於不離開當前頁面的前提下，完成複雜子任務，不會像

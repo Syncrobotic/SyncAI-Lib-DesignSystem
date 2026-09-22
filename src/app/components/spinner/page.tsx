@@ -20,7 +20,7 @@ function SizesDemo({ dark }: { dark?: boolean }) {
         <div key={s.size} className="flex flex-col items-center gap-3">
           <Spinner size={s.size} />
           <span
-            className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+            className={`font-sans text-[9px] tracking-[-0.45px] ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
           >
             {s.label}
           </span>
@@ -48,7 +48,7 @@ function ColorsDemo({ dark }: { dark?: boolean }) {
         <div key={t.tone} className="flex flex-col items-center gap-3">
           <Spinner tone={t.tone} size="lg" />
           <span
-            className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+            className={`font-sans text-[9px] tracking-[-0.45px] ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
           >
             {t.label}
           </span>
@@ -59,7 +59,7 @@ function ColorsDemo({ dark }: { dark?: boolean }) {
           <Spinner tone="on-brand" size="md" />
         </div>
         <span
-          className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
+          className={`font-sans text-[9px] tracking-[-0.45px] ${dark ? "text-white/45" : "text-[#0b1120]/58"}`}
         >
           On-brand
         </span>
@@ -123,9 +123,6 @@ export default function SpinnerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Spinner</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spinner</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Spinner

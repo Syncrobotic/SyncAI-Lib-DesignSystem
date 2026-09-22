@@ -19,7 +19,7 @@ const selectTriggerVariants = cva(
     "px-[var(--sel-px)] font-sans transition-[color,box-shadow,border-color] duration-200 ease-out",
     "border-[color:var(--sel-border)] bg-[image:var(--sel-bg-image)] backdrop-blur-[var(--sel-blur)]",
     "text-[color:var(--sel-fg)] [text-shadow:var(--sel-value-shadow)] shadow-[var(--sel-shadow),var(--sel-inset)]",
-    "data-[state=open]:rounded-b-none data-[state=open]:shadow-[var(--sel-open-shadow),var(--sel-open-inset)]",
+    "data-[state=open]:shadow-[var(--sel-open-shadow),var(--sel-open-inset)]",
     // Hover, on a closed trigger that is neither disabled nor in error.
     "not-disabled:not-aria-invalid:hover:border-[color:var(--sel-hover-border)]",
     "not-disabled:not-aria-invalid:hover:text-[color:var(--sel-hover-fg)]",
@@ -76,7 +76,19 @@ function SelectTrigger({ className, selectSize = "default", children, ...props }
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       data-size={selectSize}
-      className={cn(selectTriggerVariants({ selectSize, className }))}
+      className={cn(
+        selectTriggerVariants({ selectSize }),
+        // The joining edge, driven by data-panel-side, which the panel writes
+        // onto this node — see SelectContent. Zero width rather than a
+        // transparent border: a transparent one still mitres into the side
+        // borders and leaves a nick in the outline at the seam. The trigger has
+        // a fixed height and border-box sizing, so dropping one moves nothing.
+        "data-[panel-side=bottom]:data-[state=open]:rounded-b-none",
+        "data-[panel-side=bottom]:data-[state=open]:border-b-0",
+        "data-[panel-side=top]:data-[state=open]:rounded-t-none",
+        "data-[panel-side=top]:data-[state=open]:border-t-0",
+        className,
+      )}
       {...props}
     >
       <span className="flex min-w-0 flex-1 items-center gap-3 truncate">{children}</span>
@@ -102,6 +114,38 @@ function SelectContent({
    *  escapes `.dark` and renders the light palette. */
   container?: HTMLElement | null;
 }) {
+  // Mirror the panel's side onto the trigger. The trigger cannot read it in
+  // CSS — data-side lives on the panel and the panel is portalled away — and
+  // routing it through React state put the trigger a frame behind the panel,
+  // which showed as the joining edge blinking out. Writing the attribute
+  // straight onto the node lands in the same paint instead.
+  React.useEffect(() => {
+    let observer: MutationObserver | undefined;
+    let frame = 0;
+    let trigger: HTMLElement | null = null;
+    // Radix mounts and measures the panel over the frames after this runs, so
+    // keep looking until it is there.
+    const attach = () => {
+      const panel = document.querySelector<HTMLElement>('[data-slot="select-content"]');
+      trigger = document.querySelector<HTMLElement>('[data-slot="select-trigger"][data-state="open"]');
+      if (!panel || !trigger) {
+        frame = requestAnimationFrame(attach);
+        return;
+      }
+      const node = trigger;
+      const read = () => node.setAttribute("data-panel-side", panel.getAttribute("data-side") ?? "bottom");
+      read();
+      observer = new MutationObserver(read);
+      observer.observe(panel, { attributes: true, attributeFilter: ["data-side"] });
+    };
+    attach();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      trigger?.removeAttribute("data-panel-side");
+    };
+  }, []);
+
   return (
     <SelectPrimitive.Portal container={container}>
       <SelectPrimitive.Content
@@ -111,7 +155,13 @@ function SelectContent({
           "w-[var(--radix-select-trigger-width)]",
           // Bottom corners only: the trigger above squares its own while open,
           // so the two read as one card rather than a floating panel.
-          "rounded-t-none rounded-b-[8px] border border-transparent p-[9px]",
+          // The panel and the trigger read as one card: whichever edge they
+          // meet on carries no border and no radius, and the outline runs
+          // unbroken around the pair. Both ends are spelled out because the
+          // panel flips above the trigger when there is no room below.
+          "border border-[color:var(--sel-border)] p-[9px]",
+          "data-[side=bottom]:rounded-t-none data-[side=bottom]:rounded-b-[8px] data-[side=bottom]:border-t-0",
+          "data-[side=top]:rounded-b-none data-[side=top]:rounded-t-[8px] data-[side=top]:border-b-0",
           "bg-[color:var(--sel-panel-bg)] bg-[image:var(--sel-panel-bg-image)]",
           "backdrop-blur-[var(--sel-panel-blur)] shadow-[var(--sel-panel-shadow)]",
           "data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -140,7 +190,7 @@ function SelectLabel({ className, ...props }: React.ComponentProps<typeof Select
     <SelectPrimitive.Label
       data-slot="select-label"
       className={cn(
-        "px-2 py-1.5 font-sans text-xs font-bold tracking-[0.05em] text-muted-foreground uppercase",
+        "px-2 py-1.5 font-sans text-xs font-bold tracking-[0.05em] text-muted-foreground",
         className,
       )}
       {...props}

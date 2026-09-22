@@ -153,7 +153,7 @@ function DialColumn({
     <div className="flex flex-col items-center" data-slot="time-picker-column">
       <span
         id={labelId}
-        className="pb-4 font-sans text-[10px]/[15px] font-bold tracking-[-0.5px] text-[color:var(--tp-label-fg)] uppercase"
+        className="pb-4 font-sans text-[10px]/[15px] font-bold tracking-[-0.5px] text-[color:var(--tp-label-fg)]"
       >
         {label}
       </span>

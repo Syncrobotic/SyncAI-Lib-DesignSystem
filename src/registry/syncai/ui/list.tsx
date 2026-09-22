@@ -27,8 +27,9 @@ import { cn } from "@/lib/utils";
  *  - ListItemTrailing: slot for a trailing action (chevron, button, switch,
  *    badge, timestamp).
  *
- * `interactive` adds hover/focus affordance styling (for rows that navigate
- * or open something); `selected` tints the row as the active/checked item.
+ * `interactive` adds the hover/press affordance (for rows that navigate or
+ * open something); `selected` holds the pressed treatment as the row's
+ * resting state.
  *
  * Colors come from the shared --card/--border/--primary tokens (see
  * globals.css), so List automatically follows the docs' forced `.light`/
@@ -39,7 +40,9 @@ const listVariants = cva("flex w-full list-none flex-col", {
   variants: {
     variant: {
       divided: "overflow-hidden rounded-xl border border-(--card-hairline) bg-card shadow-e1",
-      card: "gap-2",
+      // 4 between cards. The file draws 8; the smaller gap is a deliberate
+      // tightening of the stack on top of it.
+      card: "gap-1",
     },
   },
   defaultVariants: { variant: "divided" },
@@ -63,24 +66,84 @@ function List({ className, variant = "divided", ...props }: ListProps) {
   );
 }
 
+/* The Hover and Active rows of the library's state matrix (116:409 divided,
+ * 115:2362 card). Both are written as token swaps so the two modes can differ
+ * in kind and not just in value — see the --ls-* block in globals.css.
+ *
+ * Divided says "pressed" by recolouring its title, which is why the title
+ * reads --ls-x-title-fg: the row redirects that property and the text picks
+ * it up, rather than the row reaching down into the text with a descendant
+ * rule. Its hairline is an inset shadow, not a border, so the state costs no
+ * layout — a real border would shift every row below it by a pixel.
+ *
+ * Selected is drawn as the Active treatment held down: a pressed row is a
+ * preview of what choosing it looks like. */
+const itemActive = {
+  divided: [
+    "active:bg-(--ls-row-active-bg)",
+    "active:shadow-[inset_0_0_0_1px_var(--ls-row-active-ring)]",
+    "active:[--ls-x-title-fg:var(--ls-row-active-title)]",
+  ].join(" "),
+  card: [
+    "active:border-(--ls-card-active-border)",
+    "active:bg-(--ls-card-active-bg)",
+    "active:shadow-[var(--ls-card-active-shadow)]",
+  ].join(" "),
+};
+
 const listItemVariants = cva("flex w-full items-center gap-4 text-left", {
   variants: {
     variant: {
-      divided: "p-[17px]",
-      card: "rounded-xl border border-primary/20 bg-primary/5 p-[17px]",
+      // The shell is rounded-xl with overflow-hidden, so a square row loses its
+      // fill — and, on dark Active, its hairline — inside the four corner arcs,
+      // which is what made the corners read as a different colour. 11 is the
+      // shell's 12 less its own 1px border.
+      divided: "p-[17px] first:rounded-t-[11px] last:rounded-b-[11px]",
+      card: "rounded-xl border border-(--ls-card-border) bg-(--ls-card-bg) p-[17px] shadow-[var(--ls-card-shadow)]",
     },
     interactive: {
-      true: "cursor-pointer transition-colors duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-ring",
+      true: [
+        "cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        // Named properties, not transition-colors: the states move box-shadow
+        // too, and colors alone would snap the hairline in while the fill
+        // crossfades.
+        "transition-[background-color,border-color,box-shadow,color] duration-150 ease-out",
+      ].join(" "),
     },
     selected: {
       true: "",
     },
   },
   compoundVariants: [
-    { variant: "divided", interactive: true, selected: false, className: "hover:bg-muted/40" },
-    { variant: "card", interactive: true, selected: false, className: "hover:border-primary/30 hover:bg-primary/10" },
-    { variant: "divided", selected: true, className: "bg-primary/[0.06] hover:bg-primary/[0.08]" },
-    { variant: "card", selected: true, className: "border-primary/40 bg-primary/10" },
+    {
+      variant: "divided",
+      interactive: true,
+      selected: false,
+      className: `hover:bg-(--ls-row-hover-bg) ${itemActive.divided}`,
+    },
+    {
+      variant: "card",
+      interactive: true,
+      selected: false,
+      className: [
+        "hover:border-(--ls-card-hover-border)",
+        "hover:bg-(--ls-card-hover-bg)",
+        "hover:shadow-[var(--ls-card-hover-shadow)]",
+        itemActive.card,
+      ].join(" "),
+    },
+    {
+      variant: "divided",
+      selected: true,
+      className:
+        "bg-(--ls-row-active-bg) shadow-[inset_0_0_0_1px_var(--ls-row-active-ring)] [--ls-x-title-fg:var(--ls-row-active-title)]",
+    },
+    {
+      variant: "card",
+      selected: true,
+      className:
+        "border-(--ls-card-active-border) bg-(--ls-card-active-bg) shadow-[var(--ls-card-active-shadow)]",
+    },
   ],
   defaultVariants: { variant: "divided", interactive: false, selected: false },
 });
@@ -88,9 +151,9 @@ const listItemVariants = cva("flex w-full items-center gap-4 text-left", {
 export interface ListItemProps
   extends Omit<React.ComponentProps<"li">, "onClick">,
     VariantProps<typeof listItemVariants> {
-  /** Renders the row as a clickable `<button>`-like affordance (hover/focus states, keyboard-actionable). */
+  /** Gives the row its hover and press treatment; with `onClick`, also makes it keyboard-actionable. */
   interactive?: boolean;
-  /** Marks the row as the current/active selection, tinting its background. */
+  /** Holds the pressed treatment as the row's resting state — the current/checked item. */
   selected?: boolean;
   onClick?: React.MouseEventHandler<HTMLLIElement>;
 }
@@ -109,11 +172,15 @@ function ListItem({
       data-variant={variant}
       data-interactive={interactive || undefined}
       data-state={selected ? "selected" : undefined}
-      role={interactive ? "button" : undefined}
-      tabIndex={interactive ? 0 : undefined}
+      // Only a row that actually does something is announced and focused as a
+      // control. `interactive` on its own is the hover/press affordance — a
+      // card row whose only control is its checkbox stays a plain list item
+      // rather than a button wrapped around one.
+      role={interactive && onClick ? "button" : undefined}
+      tabIndex={interactive && onClick ? 0 : undefined}
       onClick={onClick}
       onKeyDown={
-        interactive
+        interactive && onClick
           ? (event) => {
               if ((event.key === "Enter" || event.key === " ") && onClick) {
                 event.preventDefault();
@@ -142,6 +209,7 @@ function ListItemContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="list-item-content"
+      // gap-1: I989:11657;115:1747 stacks title, body and meta 4 apart.
       className={cn("flex min-w-0 flex-1 flex-col gap-1", className)}
       {...props}
     />
@@ -152,7 +220,13 @@ function ListItemTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="list-item-title"
-      className={cn("truncate font-sans text-sm font-bold text-foreground", className)}
+      // The row redirects --ls-x-title-fg when it is pressed or selected; with
+      // no redirect in play this falls through to the resting colour.
+      // 16/24 — leading after the size class, or text-base's own would win.
+      className={cn(
+        "truncate font-sans text-base font-bold leading-6 text-[color:var(--ls-x-title-fg,var(--ls-title-fg))]",
+        className,
+      )}
       {...props}
     />
   );
@@ -162,7 +236,8 @@ function ListItemDescription({ className, ...props }: React.ComponentProps<"p">)
   return (
     <p
       data-slot="list-item-description"
-      className={cn("truncate text-xs text-muted-foreground", className)}
+      // 14/20.
+      className={cn("truncate text-sm leading-5 text-(--ls-body-fg)", className)}
       {...props}
     />
   );
@@ -172,7 +247,9 @@ function ListItemMeta({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="list-item-meta"
-      className={cn("pt-1 text-[10px] text-primary/85", className)}
+      // 12/18. No pt: the stack's own gap-1 already spaces it, and the extra 4
+      // was pushing the row past the height the file draws.
+      className={cn("text-xs leading-[18px] text-(--ls-meta-fg)", className)}
       {...props}
     />
   );

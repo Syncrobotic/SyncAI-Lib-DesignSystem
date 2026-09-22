@@ -2,42 +2,100 @@ import Image from "next/image";
 import { ArrowRight, VideoOff } from "lucide-react";
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardMedia,
+  CardRow,
   CardTitle,
 } from "@/registry/syncai/ui/card";
 import { Badge } from "@/registry/syncai/ui/badge";
 import { Button } from "@/registry/syncai/ui/button";
 import { Input } from "@/registry/syncai/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
-import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { Segmented } from "@/registry/syncai/ui/segmented";
+import { ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
+
+/* --------------------------------------------------------------------------
+ * Figma — website 162:4700 against library 97:1452. Four use cases of one
+ * shell: a chart, a notification feed, a media list and a form.
+ *
+ * The cards are the preview here. The file lays them straight into the
+ * content column, two to a row — 465 / 464 / 464 / 456 wide against gaps of
+ * 32 / 32 / 32 / 48 — with no panel behind them, because the card already
+ * supplies the surface that every other component page needs a panel for. The
+ * light/dark wrappers below therefore carry the token scope and nothing else.
+ * ------------------------------------------------------------------------ */
+
+/** Token scope only — no fill, no border, no padding. See the note above. */
+function Scope({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
+  return <div className={dark ? "dark" : "light"}>{children}</div>;
+}
 
 /* --------------------------------- Demo thumbnail sources --------------------------------- */
 /* Stylized abstract "device photo" placeholders, inlined as SVG data URIs —
    no network fetch, so the doc page never depends on an external host
    (mirrors the Avatar doc page's photoSrc convention). */
 
-const THUMB_GRADIENTS: [string, string][] = [
-  ["#3b2e8f", "#7b68ee"],
-  ["#334155", "#64748b"],
-  ["#1e293b", "#475569"],
-  ["#2d2463", "#5347a8"],
+/* A camera frame is not brand-coloured. These are the dim, desaturated grounds
+   a lens actually returns, which is what the file's photographs are; the ramp
+   they replace was the brand purple and read as decoration rather than a feed. */
+const SCENE_GROUNDS: [string, string][] = [
+  ["#3d4756", "#1c2230"],
+  ["#454b52", "#22262c"],
+  ["#38434f", "#1a2029"],
+  ["#4a4f5e", "#242833"],
 ];
 
-function mediaThumb(seed: number) {
-  const [from, to] = THUMB_GRADIENTS[seed % THUMB_GRADIENTS.length];
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='${from}'/><stop offset='1' stop-color='${to}'/></linearGradient></defs><rect width='64' height='64' fill='url(#g)'/><circle cx='46' cy='16' r='22' fill='rgba(255,255,255,0.08)'/><circle cx='12' cy='52' r='16' fill='rgba(255,255,255,0.06)'/></svg>`;
+/* 97:2385 — the file plates an offline thumbnail over with this grey in both
+   the light and the dark card, so it is not a mode-dependent value. */
+const OFFLINE_PLATE: [string, string] = ["#dcdddd", "#b5b6b6"];
+
+/** The thumbnail stands in for the file's photographs. A row that is still
+ *  reporting shows a frame from its camera — a floor plane, three silhouettes
+ *  and a light source, under the vignette a lens leaves at the corners. A row
+ *  that is offline has no frame to show, so it keeps the same ground and drops
+ *  everything drawn on it; the video-off glyph over the top is what says why. */
+function mediaThumb(seed: number, live: boolean) {
+  const [from, to] = live ? SCENE_GROUNDS[seed % SCENE_GROUNDS.length] : OFFLINE_PLATE;
+  const scene = live
+    ? // Floor plane, then a desk, a figure and a cabinet. Three plain bars on a
+      // shared baseline read as a chart rather than a room, so each silhouette
+      // has its own footprint and the middle one carries a head.
+      `<path d='M0 43 L64 35 L64 64 L0 64 Z' fill='rgba(255,255,255,0.12)'/>` +
+      `<rect x='3' y='33' width='20' height='11' rx='1.5' fill='rgba(0,0,0,0.28)'/>` +
+      `<rect x='27' y='19' width='10' height='25' rx='5' fill='rgba(0,0,0,0.40)'/>` +
+      `<circle cx='32' cy='16' r='4.5' fill='rgba(0,0,0,0.40)'/>` +
+      `<rect x='46' y='22' width='13' height='22' rx='1.5' fill='rgba(0,0,0,0.26)'/>` +
+      `<circle cx='52' cy='10' r='6' fill='rgba(255,255,255,0.22)'/>` +
+      `<rect width='64' height='64' fill='url(#v)'/>`
+    : "";
+  const svg =
+    `<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>` +
+    `<defs>` +
+    `<linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>` +
+    `<stop offset='0' stop-color='${from}'/><stop offset='1' stop-color='${to}'/>` +
+    `</linearGradient>` +
+    `<radialGradient id='v' cx='0.5' cy='0.5' r='0.75'>` +
+    `<stop offset='0.45' stop-color='rgba(0,0,0,0)'/><stop offset='1' stop-color='rgba(0,0,0,0.35)'/>` +
+    `</radialGradient>` +
+    `</defs>` +
+    `<rect width='64' height='64' fill='url(#g)'/>${scene}</svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 
 /* --------------------------------------- 01. Statistics --------------------------------------- */
 
+/* 524:255-264 — five bars 24 wide on a shared baseline, their labels 8px under
+   it. The columns are the label's 67 wide on a 91 pitch, not an even fifth of
+   the plot: at flex-1 the pitch came out 86 and the first bar sat 43 into the
+   box against the file's 33.5.
+
+   The ramp holds #5347a8 for the first 63% of the bar before opening toward
+   #7b68ee, which is what keeps a 23px bar from reading as a different colour to
+   a 54px one. */
 const barData = [
   { label: "Jan", height: 23 },
   { label: "Feb", height: 31 },
@@ -46,56 +104,107 @@ const barData = [
   { label: "May", height: 54 },
 ];
 
-function PeriodTabs({ dark }: { dark?: boolean }) {
-  const inactive = dark ? "text-white/50" : "text-muted-foreground";
-  return (
-    <div
-      className={cn(
-        "inline-flex shrink-0 items-center gap-0.5 rounded-lg border p-1 backdrop-blur-md",
-        dark ? "border-white/5 bg-black/40" : "border-white/60 bg-primary/[0.06] shadow-e1",
-      )}
-    >
-      <span className="rounded-md bg-gradient-to-br from-[#3b2e8f] to-[#5347a8] px-2.5 py-1 font-sans text-[9px] font-bold text-white uppercase shadow-e1">
-        Monthly
-      </span>
-      <span className={cn("px-2.5 py-1 font-sans text-[9px] font-bold uppercase", inactive)}>Quarterly</span>
-      <span className={cn("px-2.5 py-1 font-sans text-[9px] font-bold uppercase", inactive)}>Yearly</span>
-    </div>
-  );
-}
+const periods = [
+  { value: "monthly", label: "Monthly" },
+  { value: "quarterly", label: "Quarterly" },
+  { value: "yearly", label: "Yearly" },
+];
 
-function BarChart({ dark }: { dark?: boolean }) {
+function StatisticsCard() {
   return (
-    <div className="flex h-[140px] w-full items-end justify-between gap-4">
-      {barData.map((bar) => (
-        <div key={bar.label} className="flex flex-1 flex-col items-center gap-2">
-          <div
-            className="w-6 rounded-t-[4px] bg-gradient-to-b from-(--brand-syncrobotic) to-[#7b68ee]"
-            style={{ height: `${bar.height}px` }}
-          />
-          <span className={cn("font-sans text-[10px]", dark ? "text-(--neutral-400)" : "text-(--neutral-500)")}>
-            {bar.label}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function StatisticsDemo({ dark }: { dark?: boolean }) {
-  return (
-    <Card className="w-full max-w-[465px]" hoverable>
-      <CardHeader className="flex flex-row items-center justify-between gap-3 px-6 pb-0">
+    <Card className="w-full gap-0 py-0">
+      {/* Header-Zone 524:248 — its own 16/14 padding, not the shell's. */}
+      <div className="flex items-center justify-between gap-4 px-[15px] py-[14px]">
         <div className="flex shrink-0 flex-col gap-0.5">
-          <CardTitle className="text-sm whitespace-nowrap">Simple Bar</CardTitle>
-          <CardDescription className="whitespace-nowrap">過去 30 天</CardDescription>
+          <p className="font-sans text-[14px] leading-4 font-bold whitespace-nowrap text-(--cd-title)">
+            Simple Bar
+          </p>
+          <p className="font-sans text-[12px] leading-[14px] whitespace-nowrap text-(--cd-meta)">過去 30 天</p>
         </div>
-        <CardAction className="static col-auto row-auto self-auto justify-self-auto">
-          <PeriodTabs dark={dark} />
-        </CardAction>
+        {/* 524:252 is 42 tall against the shared component's 36, and the
+            70px Header-Zone is measured off it — at 36 the zone comes to 64. */}
+        <Segmented
+          aria-label="Period"
+          options={periods}
+          defaultValue="monthly"
+          className="h-[42px] shrink-0 p-[5px]"
+        />
+      </div>
+      {/* Content-Slot 524:253 — 173 tall with the plot inset 16 all round. */}
+      <div className="h-[173px] overflow-hidden px-[15px] py-4">
+        <div className="flex h-[141px] w-full items-end justify-between">
+          {barData.map((bar) => (
+            <div key={bar.label} className="flex w-[67px] shrink-0 flex-col items-center gap-2">
+              <div
+                className="w-6 rounded-t-[4px] bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[#7b68ee]"
+                style={{ height: `${bar.height}px` }}
+              />
+              <span className="font-sans text-[10px] leading-normal text-(--cd-bar-label)">{bar.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
+/* --------------------------------- The feed and list shell ---------------------------------
+ * 162:4830 and 162:4911 are the same card: 33px of padding, a 24px gap, a
+ * header row inset a further 8, and a 250px content well. The well is 250 in
+ * both sections, both modes and both files while its three rows come to 299,
+ * so the last one is cut on purpose — the card is showing that the feed runs
+ * on, which is what the View All beside it is for.
+ *
+ * A static file can only draw that; here the well scrolls, so the rows the cut
+ * is promising can actually be reached. overscroll-contain because this is a
+ * short scroller sitting in a long page — without it, reaching the end of the
+ * feed carries straight on into scrolling the page. The other scrollers in the
+ * registry are all inside popovers, where nothing behind them scrolls, which
+ * is why they do not carry it. */
+
+/* Padding and the header/well gap come from the library, which the request
+ * named: 509:2557 puts its header at (33,17) and its well at (33,73) inside a
+ * 340-tall card, so 33 across, 17 down and 16 between. The website page draws
+ * the same card at 33 all round with 24 between, in a 380-tall frame.
+ *
+ * 32 and 16 in the class list rather than 33 and 17: the file measures from
+ * the card's outer edge and its 1px stroke sits inside that, so 1 + 32 lands
+ * the header exactly on the file's 33. The form card's zones are the same
+ * figure for the same reason.
+ *
+ * The header/content gap is 8, which only a single-node fetch of 509:2557
+ * says. The whole-page export reports gap-[24px] for the same node, and the
+ * node coordinates put the well 16 below the header — the instance is stretched
+ * to a fixed 340 in the mock, which spreads the declared 8. The declaration is
+ * the design; 8 it is. */
+function FeedCard({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <Card className="w-full gap-2 px-8 py-4">
+      <CardHeader className="flex flex-row items-center justify-between gap-4 px-2">
+        <CardTitle className="text-[20px] leading-[40px] whitespace-nowrap">{title}</CardTitle>
+        {action}
       </CardHeader>
-      <CardContent className="px-6 pt-2">
-        <BarChart dark={dark} />
+      <CardContent
+        className={cn(
+          "flex h-[250px] flex-col gap-2 overflow-y-auto overscroll-contain px-0",
+          // No visible scrollbar. The file draws none, and a platform bar that
+          // is always shown — Windows, or macOS set to show them permanently —
+          // puts a grey stripe down the side of the card. scrollbar-width for
+          // Firefox and current Chrome, the pseudo-element for older WebKit;
+          // both only hide the bar, so the well still scrolls by wheel, trackpad
+          // and keyboard.
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        )}
+      >
+        {children}
       </CardContent>
     </Card>
   );
@@ -126,36 +235,35 @@ const notifications: { title: string; description: string; time: string; tag: No
   },
 ];
 
-function NotificationsDemo() {
+function NotificationsCard() {
   return (
-    <Card className="w-full" hoverable>
-      <CardHeader>
-        <CardTitle className="text-xl">通知中心</CardTitle>
-        <CardAction>
-          <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-sm tracking-[1.1px] text-primary normal-case">
-            View All
-            <ArrowRight aria-hidden="true" />
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        {notifications.map((n, i) => (
-          <div
-            key={i}
-            className="flex items-start gap-4 rounded-xl border border-primary/20 bg-primary/5 p-[17px]"
-          >
-            <div className="flex flex-1 flex-col gap-1">
-              <p className="font-sans text-sm font-bold text-foreground">{n.title}</p>
-              <p className="text-xs text-muted-foreground">{n.description}</p>
-              <p className="pt-1 text-[10px] text-(--neutral-400)">{n.time}</p>
-            </div>
-            <Badge variant={n.tag === "Security" ? "error" : "info"} size="sm" className="shrink-0 normal-case">
-              {n.tag}
-            </Badge>
+    <FeedCard
+      title="通知中心"
+      action={
+        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-sm tracking-[1.1px] text-primary normal-case">
+          View All
+          <ArrowRight aria-hidden="true" />
+        </Button>
+      }
+    >
+      {notifications.map((n, i) => (
+        <CardRow key={i} className="shrink-0 items-center gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="font-sans text-[14px] leading-[20px] font-bold text-(--cd-title)">{n.title}</p>
+            <p className="font-sans text-[12px] leading-[16px] text-(--cd-meta)">{n.description}</p>
+            <p className="font-sans text-[10px] leading-[15px] text-(--cd-time)">{n.time}</p>
           </div>
-        ))}
-      </CardContent>
-    </Card>
+          {/* 495:8815 / 495:8818 — Security is the file's green, not its red;
+              both land on tokens the system already has, to the channel. */}
+          <Badge
+            variant={n.tag === "Security" ? "success" : "info"}
+            className="h-5 shrink-0 rounded-[8px] px-4 text-[10px] leading-4 normal-case"
+          >
+            {n.tag}
+          </Badge>
+        </CardRow>
+      ))}
+    </FeedCard>
   );
 }
 
@@ -181,61 +289,50 @@ const mediaListDark: MediaRow[] = [
   { title: "Legacy Logic Gate", meta: "Decommissioned: Epoch 44", metaItalic: true, status: "offline", seed: 1 },
 ];
 
-function MediaListDemo({ dark }: { dark?: boolean }) {
+function MediaListCard({ dark }: { dark?: boolean }) {
   const rows = dark ? mediaListDark : mediaListLight;
   return (
-    <Card className="w-full" hoverable>
-      <CardHeader>
-        <CardTitle className="text-xl">設備概況</CardTitle>
-        <CardAction>
-          <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-xs tracking-[1.1px] text-primary uppercase">
-            More
-            <ArrowRight aria-hidden="true" />
-          </Button>
-        </CardAction>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-2">
-        {rows.map((row, i) => (
-          <div key={i} className="flex items-center gap-6 rounded-xl border border-primary/20 bg-primary/5 p-[17px]">
-            <CardMedia status={row.status}>
-              <Image
-                src={mediaThumb(row.seed)}
-                alt=""
-                fill
-                unoptimized
-                className="object-cover"
-              />
-              {row.status === "offline" ? (
-                <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                  <VideoOff className="size-4 text-white/80" aria-hidden="true" />
-                </span>
-              ) : null}
-            </CardMedia>
-            <div className="flex flex-1 flex-col gap-1">
-              <p className="font-sans text-base font-bold text-foreground">{row.title}</p>
-              <p className={cn("text-xs text-muted-foreground", row.metaItalic && "italic")}>{row.meta}</p>
-            </div>
+    <FeedCard
+      title="設備概況"
+      action={
+        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-xs tracking-[1.1px] text-primary">
+          More
+          <ArrowRight aria-hidden="true" />
+        </Button>
+      }
+    >
+      {rows.map((row, i) => (
+        <CardRow key={i} className="shrink-0 gap-6">
+          <CardMedia status={row.status}>
+            <Image src={mediaThumb(row.seed, row.status !== "offline")} alt="" fill unoptimized className="object-cover" />
+            {row.status === "offline" ? (
+              // No scrim: the plate underneath is already the file's grey, so
+              // the glyph goes dark on it rather than light through a wash.
+              <span className="absolute inset-0 flex items-center justify-center">
+                <VideoOff className="size-[17px] text-[#6b7280]" aria-hidden="true" />
+              </span>
+            ) : null}
+          </CardMedia>
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="font-sans text-[16px] leading-[24px] font-bold text-(--cd-title)">{row.title}</p>
+            <p className={cn("font-sans text-[12px] leading-[16px] text-(--cd-meta)", row.metaItalic && "italic")}>
+              {row.meta}
+            </p>
           </div>
-        ))}
-      </CardContent>
-    </Card>
+        </CardRow>
+      ))}
+    </FeedCard>
   );
 }
 
-/* ------------------------------------------ 03. Forms ------------------------------------------ */
+/* ------------------------------------------ 04. Forms ------------------------------------------ */
+/* 162:5103 — three zones divided by hairlines: a 32px header, a 32px body on a
+   24px gap, and a footer at 32/24 with its actions to the right. */
 
-function Field({
-  label,
-  htmlFor,
-  children,
-}: {
-  label: string;
-  htmlFor: string;
-  children: React.ReactNode;
-}) {
+function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={htmlFor} className="font-sans text-xs font-bold tracking-[1px] text-muted-foreground uppercase">
+      <label htmlFor={htmlFor} className="font-sans text-[14px] leading-4 font-bold text-(--cd-title)">
         {label}
       </label>
       {children}
@@ -243,14 +340,16 @@ function Field({
   );
 }
 
-function FormsDemo({ idPrefix }: { idPrefix: string }) {
+function FormCard({ idPrefix }: { idPrefix: string }) {
   return (
-    <Card className="w-full" hoverable>
-      <CardHeader>
-        <CardTitle>Deploy New Unit</CardTitle>
-        <CardDescription>Configure the parameters for unit initialization.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-6 pt-6">
+    <Card className="w-full gap-0 py-0">
+      <div className="flex flex-col border-b border-(--cd-border) px-8 py-4">
+        <CardTitle className="text-[18px] leading-[28px]">Deploy New Unit</CardTitle>
+        <CardDescription className="text-[12px] leading-[16px]">
+          Configure the parameters for unit initialization.
+        </CardDescription>
+      </div>
+      <div className="flex flex-col gap-6 p-8">
         <Field label="Unit Designation" htmlFor={`${idPrefix}-unit`}>
           <Input id={`${idPrefix}-unit`} placeholder="e.g. VECTOR-01" />
         </Field>
@@ -258,27 +357,27 @@ function FormsDemo({ idPrefix }: { idPrefix: string }) {
           <Input id={`${idPrefix}-sector`} defaultValue="Main Laboratory (Alpha)" />
         </Field>
         <div className="flex flex-col gap-4">
-          <span className="font-sans text-xs font-bold tracking-[1px] text-muted-foreground uppercase">Priority Level</span>
+          <span className="font-sans text-[14px] leading-4 font-bold text-(--cd-title)">Priority Level</span>
           <RadioGroup defaultValue="routine" className="flex flex-row items-center gap-6">
-            <label className="flex items-center gap-2 font-sans text-sm font-medium text-foreground">
+            <label className="flex items-center gap-2 font-sans text-sm leading-4 font-medium text-(--cd-title)">
               <RadioGroupItem value="routine" id={`${idPrefix}-routine`} />
               Routine
             </label>
-            <label className="flex items-center gap-2 font-sans text-sm font-medium text-foreground">
+            <label className="flex items-center gap-2 font-sans text-sm leading-4 font-medium text-(--cd-title)">
               <RadioGroupItem value="urgent" id={`${idPrefix}-urgent`} />
               Urgent
             </label>
           </RadioGroup>
         </div>
-      </CardContent>
-      <CardFooter className="justify-end border-t border-border pt-6">
+      </div>
+      <div className="flex items-center justify-end gap-4 border-t border-(--cd-border) px-8 py-4">
         <Button variant="secondary" size="sm">
           Cancel
         </Button>
         <Button variant="default" size="sm">
           Submit
         </Button>
-      </CardFooter>
+      </div>
     </Card>
   );
 }
@@ -291,9 +390,6 @@ export default function CardPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Card</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Card</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Card卡片是資訊載體與空間容器，透過明確的物理邊界，將異質、不相關的數據進行結構化封裝，在資訊密集的介面中建立清晰的視覺層級，作為介面的樂高積木，卡片能將複雜的圖表、表單或清單優雅地包裹，透過嚴謹的幾何外殼，它不僅能幫助用戶大腦快速對齊資訊、降低視覺疲勞，更能要在維持全站視覺一致性的同時，賦予頁面極致的排版彈性。
@@ -301,61 +397,60 @@ export default function CardPage() {
         </header>
       </Reveal>
 
-      {/* Showcase sections */}
       <div className="flex flex-col gap-32">
         <Reveal>
           <ShowcaseSection
             title="01. Statistics"
-            code={`<Card>\n  <CardHeader className="flex-row items-center justify-between">\n    <div>\n      <CardTitle>Simple Bar</CardTitle>\n      <CardDescription>過去 30 天</CardDescription>\n    </div>\n    <CardAction><PeriodTabs /></CardAction>\n  </CardHeader>\n  <CardContent>\n    <BarChart />\n  </CardContent>\n</Card>`}
+            code={`<Card>\n  <div className="flex items-center justify-between px-4 py-[14px]">\n    <div>\n      <p className="text-sm font-bold">Simple Bar</p>\n      <p className="text-xs text-(--cd-meta)">過去 30 天</p>\n    </div>\n    <Segmented options={periods} defaultValue="monthly" />\n  </div>\n  <div className="h-[173px] p-4">{chart}</div>\n</Card>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
-              <StatisticsDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <StatisticsDemo dark />
-            </PreviewPanel>
+            <Scope>
+              <StatisticsCard />
+            </Scope>
+            <Scope dark>
+              <StatisticsCard />
+            </Scope>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
           <ShowcaseSection
             title="02. Notifications"
-            code={`<Card>\n  <CardHeader>\n    <CardTitle>通知中心</CardTitle>\n    <CardAction>\n      <Button variant="ghost" size="sm">View All <ArrowRight /></Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    {notifications.map((n) => (\n      <div key={n.title}>\n        <p>{n.title}</p>\n        <p>{n.description}</p>\n        <Badge variant={n.tag === "Security" ? "error" : "info"} size="sm">{n.tag}</Badge>\n      </div>\n    ))}\n  </CardContent>\n</Card>`}
+            code={`<Card className="p-[33px]">\n  <CardHeader className="px-2">\n    <CardTitle>通知中心</CardTitle>\n    <Button variant="ghost" size="sm">View All <ArrowRight /></Button>\n  </CardHeader>\n  <CardContent className="h-[250px] overflow-hidden">\n    <CardRow>\n      <div className="flex-1">…</div>\n      <Badge variant="success">Security</Badge>\n    </CardRow>\n  </CardContent>\n</Card>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
-              <NotificationsDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <NotificationsDemo />
-            </PreviewPanel>
+            <Scope>
+              <NotificationsCard />
+            </Scope>
+            <Scope dark>
+              <NotificationsCard />
+            </Scope>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
           <ShowcaseSection
             title="03. Media Lists"
-            code={`<Card>\n  <CardHeader>\n    <CardTitle>設備概況</CardTitle>\n    <CardAction>\n      <Button variant="ghost" size="sm">More <ArrowRight /></Button>\n    </CardAction>\n  </CardHeader>\n  <CardContent>\n    {devices.map((d) => (\n      <div key={d.title}>\n        <CardMedia status={d.status}>\n          <img src={d.thumb} alt="" />\n        </CardMedia>\n        <p>{d.title}</p>\n        <p>{d.meta}</p>\n      </div>\n    ))}\n  </CardContent>\n</Card>`}
+            code={`<CardRow className="gap-6">\n  <CardMedia status="online">\n    <Image src={thumb} alt="" fill />\n  </CardMedia>\n  <div className="flex-1">\n    <p className="text-base font-bold">HQ-3F-Conf-East-02</p>\n    <p className="text-xs text-(--cd-meta)">運行時間：12d 05h 30m</p>\n  </div>\n</CardRow>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
-              <MediaListDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <MediaListDemo dark />
-            </PreviewPanel>
+            <Scope>
+              <MediaListCard />
+            </Scope>
+            <Scope dark>
+              <MediaListCard dark />
+            </Scope>
           </ShowcaseSection>
         </Reveal>
 
         <Reveal>
           <ShowcaseSection
-            title="03. Forms"
-            code={`<Card>\n  <CardHeader>\n    <CardTitle>Deploy New Unit</CardTitle>\n    <CardDescription>Configure the parameters for unit initialization.</CardDescription>\n  </CardHeader>\n  <CardContent>\n    <Field label="Unit Designation"><Input placeholder="e.g. VECTOR-01" /></Field>\n    <Field label="Sector Assignment"><Input defaultValue="Main Laboratory (Alpha)" /></Field>\n    <RadioGroup defaultValue="routine">\n      <RadioGroupItem value="routine" />Routine\n      <RadioGroupItem value="urgent" />Urgent\n    </RadioGroup>\n  </CardContent>\n  <CardFooter className="justify-end border-t">\n    <Button variant="secondary">Cancel</Button>\n    <Button>Submit</Button>\n  </CardFooter>\n</Card>`}
+            title="04. Forms"
+            code={`<Card>\n  <div className="border-b border-(--cd-border) px-8 py-4">\n    <CardTitle>Deploy New Unit</CardTitle>\n    <CardDescription>Configure the parameters…</CardDescription>\n  </div>\n  <div className="flex flex-col gap-6 p-8">{fields}</div>\n  <div className="flex justify-end gap-4 border-t border-(--cd-border) px-8 py-4">\n    <Button variant="secondary" size="sm">Cancel</Button>\n    <Button size="sm">Submit</Button>\n  </div>\n</Card>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
-              <FormsDemo idPrefix="light" />
-            </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <FormsDemo idPrefix="dark" />
-            </PreviewPanel>
+            <Scope>
+              <FormCard idPrefix="light" />
+            </Scope>
+            <Scope dark>
+              <FormCard idPrefix="dark" />
+            </Scope>
           </ShowcaseSection>
         </Reveal>
       </div>

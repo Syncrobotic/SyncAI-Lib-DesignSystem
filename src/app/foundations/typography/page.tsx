@@ -14,7 +14,7 @@ type FontShowcase = {
 const fontShowcases: FontShowcase[] = [
   {
     name: "Smooch Sans",
-    badge: "BRAND EXPRESSIVE",
+    badge: "Brand Expressive",
     badgeColor: "var(--fc-eyebrow)",
     familyClass: "font-brand",
     weightClass: "font-normal",
@@ -23,7 +23,7 @@ const fontShowcases: FontShowcase[] = [
   },
   {
     name: "Roboto",
-    badge: "SYSTEM FUNCTIONAL",
+    badge: "System Functional",
     badgeColor: "#5e5a81",
     familyClass: "font-sans",
     weightClass: "font-bold",
@@ -163,7 +163,7 @@ function DividerLabel({ label }: { label: string }) {
   return (
     <div className="flex w-full items-center gap-4">
       <div className="h-px flex-1" style={{ background: "var(--fc-section-rule)" }} />
-      <span className="font-sans shrink-0 text-sm font-black uppercase tracking-[4.2px]" style={{ color: "#787583" }}>
+      <span className="font-sans shrink-0 text-sm font-black tracking-[4.2px]" style={{ color: "#787583" }}>
         {label}
       </span>
       <div className="h-px flex-1" style={{ background: "var(--fc-section-rule)" }} />
@@ -177,7 +177,7 @@ function FontCard({ item }: { item: FontShowcase }) {
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <p className={`${item.familyClass} ${item.weightClass} text-3xl text-[#1a1c1c]`}>{item.name}</p>
-          <p className="font-sans text-xs font-bold uppercase tracking-[1.2px]" style={{ color: item.badgeColor }}>
+          <p className="font-sans text-xs font-bold tracking-[1.2px]" style={{ color: item.badgeColor }}>
             {item.badge}
           </p>
         </div>
@@ -201,8 +201,8 @@ function FontCard({ item }: { item: FontShowcase }) {
       </div>
 
       <div className="flex flex-col gap-3 border-t border-[rgba(201,196,212,0.2)] pt-8">
-        <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
-          CORE PURPOSE
+        <p className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
+          Core Purpose
         </p>
         <p className="text-sm leading-[1.6]" style={{ color: "#474552" }}>
           {item.purpose}
@@ -258,11 +258,8 @@ export default function FoundationsTypographyPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Typography</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的字體系統由品牌張力與功能精準雙軸構成，透過雙字體架構建立視覺對比，標題使用具張力的設計字體強化品牌個性，內文則回歸系統級的功能性字體，確保系統在處理系統監控與行政管理介面等複雜資訊時，仍能保有極高的辨識效率。
           </p>
         </header>
@@ -271,7 +268,7 @@ export default function FoundationsTypographyPage() {
       {/* Dual Font Strategy */}
       <Reveal>
       <section className="flex flex-col gap-8">
-        <DividerLabel label="DUAL FONT STRATEGY" />
+        <DividerLabel label="Dual Font Strategy" />
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {fontShowcases.map((item) => (
             <FontCard key={item.name} item={item} />
@@ -309,25 +306,25 @@ export default function FoundationsTypographyPage() {
         >
           <div className="min-w-180">
             <div className={`grid ${tableGridCols} gap-x-2 px-6 py-4`} style={{ background: "#f3f4f3" }}>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Tag
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Style Name
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Family
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Size
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Weight
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Line Height
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#474552" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#474552" }}>
                 Letter Spacing
               </span>
             </div>
@@ -371,7 +368,7 @@ export default function FoundationsTypographyPage() {
                 <div className="h-2 w-24 rounded-sm" style={{ background: "rgba(71,69,82,0.1)" }} />
               </div>
             </div>
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "var(--fc-eyebrow)" }}>
+            <p className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "var(--fc-eyebrow)" }}>
               Desktop View
             </p>
           </div>
@@ -390,7 +387,7 @@ export default function FoundationsTypographyPage() {
                 <div className="h-1.5 w-full rounded-sm" style={{ background: "rgba(71,69,82,0.1)" }} />
               </div>
             </div>
-            <p className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+            <p className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
               Mobile View
             </p>
           </div>

@@ -18,7 +18,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
     <div className="flex w-full flex-col items-start px-1">
       <p
         className={cn(
-          "font-sans text-[14px]/[16px] font-bold uppercase",
+          "font-sans text-[14px]/[16px] font-bold",
           tone === "default" && "text-(--cbx-label-fg)",
           tone === "muted" && "text-(--cbx-label-disabled-fg)",
           tone === "error" && "text-(--cbx-label-error-fg)",
@@ -113,10 +113,10 @@ const tierOptions: ComboboxOption[] = [
 function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
     <div className="flex w-full flex-col gap-8">
-      <Field label="預設狀態 DEFAULT">
+      <Field label="預設狀態 Default">
         <Combobox options={channelOptions} defaultValue={dark ? "beta" : undefined} container={container} />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Combobox
           options={channelOptions}
           disabled
@@ -126,10 +126,10 @@ function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDiv
         />
       </Field>
       <Field
-        label="驗證錯誤 VALIDATION BREACH"
+        label="驗證錯誤 Validation Breach"
         tone="error"
         helper={
-          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+          dark ? "Critical: Refractive Singularity Detected" : "Refractive index out of range: expected 1.3 - 2.4"
         }
       >
         <Combobox
@@ -149,10 +149,10 @@ function ComboboxDemo({ dark, container }: { dark?: boolean; container?: HTMLDiv
 function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
     <div className="flex w-full flex-col gap-8">
-      <Field label={dark ? "摺疊狀態 COLLAPSED(WITH CHIPS)" : "摺疊狀態 COLLAPSED/(WITH CHIPS)"}>
+      <Field label={dark ? "摺疊狀態 Collapsed (With Chips)" : "摺疊狀態 Collapsed/(WITH CHIPS)"}>
         <Autocomplete options={tierOptions} defaultValue={["tier-01", "spectrum"]} container={container} />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Autocomplete
           options={tierOptions}
           disabled
@@ -162,10 +162,10 @@ function AutocompleteDemo({ dark, container }: { dark?: boolean; container?: HTM
         />
       </Field>
       <Field
-        label="驗證錯誤 VALIDATION BREACH"
+        label="驗證錯誤 Validation Breach"
         tone="error"
         helper={
-          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+          dark ? "Critical: Refractive Singularity Detected" : "Refractive index out of range: expected 1.3 - 2.4"
         }
       >
         <Combobox
@@ -188,9 +188,6 @@ export default function ComboboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Combobox / Autocomplete</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
             Combobox / Autocomplete
           </h1>

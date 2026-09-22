@@ -1,3 +1,6 @@
+"use client";
+
+import * as React from "react";
 import { Package, ChevronRight } from "lucide-react";
 import {
   List,
@@ -9,6 +12,7 @@ import {
   ListItemMeta,
   ListItemTrailing,
 } from "@/registry/syncai/ui/list";
+import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
@@ -51,10 +55,41 @@ const cardRows = [
 ];
 
 function CardStyleDemo() {
+  // Clicking anywhere on a card checks it, so the row — not the box inside it —
+  // is the control: it carries role="checkbox" and the checked state, takes the
+  // one tab stop, and the box is left as the visual, its clicks bubbling up.
+  // Being checked also holds the row in the Active treatment 115:2324 draws.
+  const [checked, setChecked] = React.useState(() => cardRows.map(() => false));
+  const toggle = (index: number) =>
+    setChecked((prev) => prev.map((value, i) => (i === index ? !value : value)));
+
   return (
-    <List variant="card" className="max-h-62.5 max-w-105 overflow-hidden">
+    // 193:7271 is a 250 viewport holding 295 of rows, so the feed scrolls —
+    // it had been overflow-hidden, which clipped the third row with no way to
+    // reach it. No visible scrollbar: the file draws none, and a platform bar
+    // would put a grey stripe down the card.
+    <List
+      variant="card"
+      className={cn(
+        "max-h-62.5 max-w-105 overflow-y-auto overscroll-contain",
+        "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+      )}
+    >
       {cardRows.map((row, i) => (
-        <ListItem key={i} variant="card">
+        <ListItem
+          key={i}
+          variant="card"
+          interactive
+          selected={checked[i]}
+          onClick={() => toggle(i)}
+          role="checkbox"
+          aria-checked={checked[i]}
+          aria-label={`選取 ${row.title}`}
+        >
+          {/* I989:11657;115:1762 — each row leads with a checkbox. */}
+          <ListItemLeading>
+            <Checkbox checked={checked[i]} tabIndex={-1} aria-hidden="true" />
+          </ListItemLeading>
           <ListItemContent>
             <ListItemTitle>{row.title}</ListItemTitle>
             <ListItemDescription>{row.description}</ListItemDescription>
@@ -74,12 +109,9 @@ export default function ListPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>List</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">List</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            List 專注於快速縱向掃描、輕量級資訊分層、以及直覺性的功能導航，根據各式應用情境，自由置入任何所需的按鈕、圖示、勾選框或數據，達成萬物皆可嵌入的彈性。
+            List 是專注於快速縱向掃描、輕量級資訊分層與直覺功能導航的線性容器，遵循行高度、字級與間距對齊的鋼鐵原則，並具備極高的內容包容度，可根據各式應用情境，在行內自由置入按鈕、圖示、勾選框或狀態標籤，達成萬物皆可嵌入的彈性。
           </p>
         </header>
       </Reveal>
@@ -103,7 +135,7 @@ export default function ListPage() {
         <Reveal>
           <ShowcaseSection
             title="02. Card Style"
-            code={`<List variant="card">\n  <ListItem variant="card">\n    <ListItemContent>\n      <ListItemTitle>Security Breach Detected</ListItemTitle>\n      <ListItemDescription>Unauthorized access attempt in Sector-G.</ListItemDescription>\n      <ListItemMeta>2 min ago</ListItemMeta>\n    </ListItemContent>\n  </ListItem>\n  <ListItem variant="card">...</ListItem>\n</List>`}
+            code={`<List variant="card">\n  <ListItem variant="card" interactive selected={checked} onClick={toggle} role="checkbox" aria-checked={checked}>\n    <ListItemLeading>\n      <Checkbox checked={checked} tabIndex={-1} aria-hidden="true" />\n    </ListItemLeading>\n    <ListItemContent>\n      <ListItemTitle>Security Breach Detected</ListItemTitle>\n      <ListItemDescription>Unauthorized access attempt in Sector-G.</ListItemDescription>\n      <ListItemMeta>2 min ago</ListItemMeta>\n    </ListItemContent>\n  </ListItem>\n  <ListItem variant="card" interactive>...</ListItem>\n</List>`}
           >
             <PreviewPanel className="flex-col items-stretch">
               <CardStyleDemo />

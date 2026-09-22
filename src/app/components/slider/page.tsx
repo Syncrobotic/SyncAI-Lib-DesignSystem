@@ -178,9 +178,6 @@ export default function SliderPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Slider</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Slider</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Slider 是透過水平拖曳滑鈕來直覺選取特定數值或區間的互動元件，核心任務是將抽象、枯燥的數字轉化為具體的物理空間感，適合用於使用者不需要精確輸入到個位數、而是追求快速調整與即時視覺反饋的場景。

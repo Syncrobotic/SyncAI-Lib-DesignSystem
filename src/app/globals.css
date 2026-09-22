@@ -62,6 +62,46 @@
      than leaving it purple. */
   --brand-lavender: #7b68ee;
   --brand-lavender-soft: #8c78f5;
+  /* Chart Series 1's ramp. The library draws each brand its own pair — 455:7481,
+     1589:2593, 1589:2596 — and they are NOT the --brand-lavender ramp above:
+     Orbie's chart end is #00A3FF where the slider's derived lavender is #497BDA,
+     ΔOK 0.109 apart, which reads as a different colour. So the chart carries its
+     own primitive rather than borrowing one tuned for the slider.
+     The dark end of the ramp needs no token: --brand-active already equals every
+     brand's Series 1 (#5347A8, #0047C7, #5662D0).
+     -bright is the light end the file draws. -lit is the brighter end the dark
+     cards use; Syncrobotic's is the asked-for #9585F5 kept literal, and the
+     sub-brands take the same lightening, mix 81% white, which reproduces that
+     literal to ΔOK 0.0079. */
+  --brand-chart-bright: #7b68ee;
+  /* The same ramp's far end on dark. It cannot be --brand-chart-bright: that is
+     the file's LIGHT-mode end, and dark's --chart-1 is the brand mixed 60% with
+     white, which is already light. Syncrobotic's pair happens to land 0.057 of
+     OKLab lightness apart and so reads; Orbie's landed 0.018 the wrong way and
+     LocalMind's dead level, which is why their dark cards looked flat. On a dark
+     ground a ramp is carried by lightness — chroma alone barely shows — so the
+     dark end is placed at a fixed -0.057 below --chart-1 for every brand.
+     Syncrobotic is already exactly there, hence the plain alias here and the
+     per-brand overrides below. */
+  --brand-chart-bright-dark: var(--brand-chart-bright);
+  /* The dark gauge's open end, 0.076 lighter again — the distance Syncrobotic's
+     asked-for #9585F5 already sits from #7B68EE, kept literal here so that value
+     is exact, and reproduced by rule for the sub-brands. */
+  --brand-chart-lit: #9585f5;
+  /* Series 2. The library gives all three palettes the same #06B6D4, and for
+     Syncrobotic and LocalMind that is fine — their Series 1 is purple, 70° of
+     hue away. Orbie's Series 1 is blue and lands 30° from it, close enough that
+     the two read as one colour in two shades rather than two series; measured
+     on the rendered clustered bars, the two series come within ΔOK 0.193 where
+     the other brands hold 0.274 and 0.186 with hue doing the work.
+     So Orbie alone gets its own, chosen by rotating hue while holding #06B6D4's
+     own lightness and chroma, so it sits in the palette the same way. 335° is
+     the far side of a window bounded by Orbie's ramp, the green, the amber and
+     — the reason it is not the 345° that scores highest — the error reds, which
+     occupy 8-30°; 335 keeps a full 50° off them. -bright is the light gauge's
+     open end, shifted from its base exactly as #A8EDFA is from #06B6D4. */
+  --brand-chart-2: #06b6d4;
+  --brand-chart-2-bright: #a8edfa;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
   --semantic-error: #af5a5a;
@@ -394,7 +434,11 @@
      corners while open and the panel squares its top. */
   --sel-open-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --sel-open-inset: inset 0 0 #0000;
-  --sel-panel-bg: #ffffff;
+  /* 20:5889 declares the panel bg-white *and* a 5px background blur. Those
+     contradict: an opaque fill has nothing behind it to blur, in Figma as much
+     as in CSS, so the blur never showed. Kept white — 78% still reads as a
+     white panel — with enough alpha for the blur it asks for to register. */
+  --sel-panel-bg: rgba(255, 255, 255, 0.78);
   --sel-panel-bg-image: none;
   --sel-panel-blur: 5px;
   --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
@@ -541,13 +585,26 @@
      :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Divider/Skeleton/Avatar/Card above. */
   --progress-track: #f3f4f3;
-  --progress-fill-from: var(--brand-syncrobotic);
-  --progress-fill-via: #7b68ee;
-  --progress-fill-to: var(--brand-syncrobotic);
+  /* 360:7649 runs #5347A8 → #7B68EE → #5347A8, and both of those hexes are
+     already tokens — --brand-active and --brand-lavender — which the brand
+     blocks re-point. Naming them here instead of pinning Syncrobotic's purple
+     is what lets the bars and rings follow the brand tabs. */
+  --progress-bright: var(--brand-lavender);
+  --progress-fill-from: var(--brand-active);
+  --progress-fill-via: var(--progress-bright);
+  --progress-fill-to: var(--brand-active);
+  /* 360:7657 glows at 30%; 360:7665 puts a second, wider 40% drop under the
+     large bar on top of it. */
   --progress-glow: color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --progress-circular-from: var(--brand-syncrobotic);
-  --progress-circular-to: #7b68ee;
-  --progress-circular-label: var(--brand-syncrobotic);
+  --progress-glow-strong: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --progress-circular-from: var(--brand-active);
+  --progress-circular-to: var(--progress-bright);
+  --progress-circular-label: var(--brand-active);
+  /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
+     under its percentage, 799:11636. */
+  --progress-label-fg: rgba(11, 17, 32, 0.6);
+  --progress-value-fg: #1a1c1c;
+  --progress-caption-fg: #515353;
 
   /* ---- Spinner (no dedicated Figma frame — see spinner.tsx header) ----
      `LoadingOverlay`'s scrim only; the ring itself reads `currentColor` off
@@ -756,11 +813,23 @@
      same forced-light-panel reason as Badge/Chip/Card/Progress above. */
   --statistic-card-bg: rgba(255, 255, 255, 0.7);
   --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-gradient-tint: linear-gradient(126deg, color-mix(in srgb, var(--brand-active) 18%, transparent) 5%, color-mix(in srgb, var(--brand-active) 0%, transparent) 30%, color-mix(in srgb, var(--brand-active) 10%, transparent) 98%);
-  --statistic-gradient-border: #e5e7eb;
-  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  /* 933:12397 — the Gradient variant is a white glass wash raked across the
+     card, not the brand-purple tint this was carrying, and it sits over a 9px
+     backdrop blur with a light catching its top edge. */
+  --statistic-gradient-tint: linear-gradient(
+    129.71deg,
+    rgba(255, 255, 255, 0.8) 4.67%,
+    rgba(255, 255, 255, 0.4) 55.76%,
+    rgba(255, 255, 255, 0) 97.56%
+  );
+  --statistic-gradient-border: rgba(255, 255, 255, 0.8);
+  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), 0 10px 24px 0 rgba(0, 0, 0, 0.07);
+  --statistic-label-fg: rgba(26, 26, 46, 0.8);
   --statistic-value-fg: #1a1a2e;
-  --statistic-meta-fg: #8c7e6d;
+  --statistic-meta-fg: #565670;
+  /* 491:7884 strokes the sparkline with #5347A8, which is --brand-active. */
+  --statistic-spark: var(--brand-active);
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
 
@@ -772,12 +841,33 @@
      the `primary` token directly. Scoped per :root/.dark/.light for the
      same forced-light-panel reason as Badge/Chip/Card/Progress/Statistic
      above. */
-  --timeline-shell-bg: #ffffff;
-  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  /* ---- Timeline (website 492:8053 / library 501:736) ----
+     The rail and its three node states, off 493:8701. The bordered card the
+     component used to draw is not Timeline's — 493:8700 is the preview panel
+     itself — so the shell tokens are gone with it. */
   --timeline-connector: #e5e7eb;
   --timeline-node-bg: #ffffff;
   --timeline-node-border: #d1d5db;
-  --timeline-done-bg: #10b981;
+  --timeline-done-bg: #4f805c;
+  --timeline-done-fg: #ffffff;
+  /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
+     --brand-active exactly, so it follows a brand scope for free. */
+  --timeline-active-halo: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --timeline-active-dot: var(--brand-active);
+  --timeline-title-fg: #1a1a2e;
+  --timeline-time-fg: #7468c2;
+  --timeline-body-fg: #565670;
+  --timeline-bullet-fg: #6b7280;
+  /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
+     tag beside the newest release (493:8537). */
+  --timeline-pill-bg: #f3f4f6;
+  --timeline-pill-fg: #4b5563;
+  --timeline-pill-current-bg: var(--brand-active);
+  --timeline-pill-current-fg: #ffffff;
+  /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
+     shared soft-error token is #AF5A5A. The background and the dark pair
+     come from Badge itself. */
+  --timeline-latest-fg: #7d3d4a;
 
   /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
      The 40px rounded-square node swaps fill/border per step status: a soft
@@ -812,10 +902,26 @@
      than tinting with --primary — both deviate from the generic semantic
      tokens, so they get dedicated tokens scoped per :root/.dark/.light for
      the same forced-light-panel reason as Badge/Chip/Card/Timeline above. */
+  /* ---- Tree View (website 500:7936 / library 558:988) ----
+     866:12046 — the card around the rows is TreeView's own, not the preview
+     panel's, and it sits on a 12 of vertical padding with the rows clipped to
+     its radius. */
   --tree-shell-bg: #ffffff;
   --tree-shell-border: #e5e7eb;
+  --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+  --tree-label-fg: #515353;
+  --tree-meta-fg: #717171;
+  /* 866:11839 carries the chevron at 80%, so the glyph reads a step behind
+     the label it belongs to. */
+  --tree-chevron: rgba(81, 83, 83, 0.8);
+  /* Hover tints 5% and lifts the row's text and icon to the brand (866:11891);
+     selected doubles the tint, bolds the label and adds the 3px accent
+     (866:11861). */
+  --tree-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --tree-hover-fg: var(--brand-active);
   --tree-selected-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --tree-selected-accent: var(--brand-syncrobotic);
+  --tree-selected-fg: var(--brand-active);
+  --tree-selected-accent: var(--brand-active);
 
   /* ---- Chart (Figma Components > Chart, node 474:7329) ----
      Series 1 always follows the active brand's --primary; the remaining
@@ -825,11 +931,210 @@
      structural washes, scoped per :root/.dark/.light for the same
      forced-light-panel reason as Badge/Card/Timeline/Tree View above. */
   --chart-1: var(--primary);
-  --chart-2: #06b6d4;
+  --chart-2: var(--brand-chart-2);
   --chart-3: #10b981;
   --chart-4: #f59e0b;
-  --chart-grid: rgba(15, 23, 42, 0.06);
-  --chart-track: var(--neutral-200);
+  /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
+     gauge all read it, so one token moves them together per brand. Series 2-4
+     have no per-brand value: the file labels all three palettes #06B6D4,
+     #10B981, #F59E0B. */
+  --chart-1-bright: var(--brand-chart-bright);
+  --chart-grid: rgba(77, 77, 77, 0.12);
+  --chart-track: #e6e6e6;
+
+  /* ---- Table (website 188:6444 / library 107:930) ----
+     Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
+     in both: header row 40 tall, body row 46, cells padded 16 across and the
+     top corners rounded 8. Figma measures a row from its outer edge with the
+     1px divider inside that, so the heights below are the total including the
+     border, not content boxes.
+     The body divider is the brand at 10% rather than a grey, which is why it
+     is a color-mix and not a literal — it follows the brand tabs. */
+  /* ---- Description List (website 372:8612 / library 285:807) ----
+     Read off 372:8707 (light) and 372:8728 (dark). The rule is a tinted
+     hairline rather than --border, which was several shades too dark.
+     A value can be split in two: the leading part steps back to --dl-lead-fg
+     so the part that matters carries the brand, which is why the lead is
+     *lighter* than a plain detail rather than darker. */
+  /* ---- Empty State (website 443:7313 / library 349:718) ----
+     Read off 862:11754 (light) and 862:11765 (dark). The tile is a wash of the
+     glyph's own colour at 10%, so the two stay related whichever mode it is in;
+     it had been mixing the near-black foreground, which pulled both blue. Title
+     and body are the same pair the Description List uses. */
+  /* ---- List (website 193:7101 / library 114:740) ----
+     Read off 989:11657 (light) and 989:11699 (dark), and agreeing with all five
+     states of the library matrix. The card row's own hairline is a neutral
+     rather than the brand tint it had been carrying. Body and meta were
+     revised darker: the body no longer shares Description List's #565670, and
+     the meta is now a solid violet rather than the brand at 85%, so it is a
+     literal here and not a mix off --brand-active. */
+  --ls-title-fg: #1a1c1c;
+  --ls-body-fg: #373750;
+  --ls-meta-fg: #41378c;
+  --ls-card-border: #e2e8f0;
+  --ls-card-bg: #ffffff;
+  --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  /* Hover and Active, off the library's 5-state matrix (116:409 divided,
+     115:2362 card). The brand tints are color-mixes off --brand-active rather
+     than the file's literal #5347a8 so a [data-brand] scope re-resolves them.
+     Both variants tint at 10% on hover and 5% on press — the press is the
+     lighter of the two, which is the file's way of drawing the surface giving
+     way — and each then says "pressed" in its own register: the divided row
+     recolours its title, the card draws a solid brand hairline. */
+  --ls-row-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ls-row-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ls-row-active-ring: transparent;
+  --ls-row-active-title: var(--brand-active);
+  --ls-card-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ls-card-hover-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --ls-card-hover-shadow: 0 1px 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ls-card-active-border: var(--brand-active);
+  --ls-card-active-shadow: 0 0 #0000;
+  --es-tile-bg: color-mix(in srgb, #515353 10%, transparent);
+  --es-glyph: #515353;
+  --es-title-fg: #1a1c1c;
+  --es-body-fg: #565670;
+  --dl-term-fg: #1a1c1c;
+  --dl-detail-fg: #565670;
+  --dl-rule: rgba(201, 196, 212, 0.15);
+  --dl-lead-fg: #c0c5ce;
+  --dl-accent-fg: var(--brand-active);
+  --tb-head-bg: #f2f3f8;
+  --tb-head-fg: #6b6e78;
+  --tb-head-border: #f1f5f9;
+  --tb-row-border: #f8fafc;
+  --tb-cell-fg: #515353;
+  /* Row fills. Same values the Checkbox page's Table Integration uses
+     (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
+     lighter of the two is hover, not a second selected state — Figma just
+     happens to draw it over an already-selected row. */
+  --tb-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
+     leaving it a bare fill. Same value the Checkbox page uses. */
+  --tb-row-outline: #e0e8ef;
+  /* The frozen column has to occlude what scrolls under it, so unlike
+     266:1839 — which is transparent because nothing scrolls in a mock — it
+     takes the panel's own surface. --background was wrong here: that is the
+     page behind the card, so the frozen column read as a grey stripe.
+     The edge shading is the file's, an inset rather than a drop shadow so it
+     falls inside the column. Dark carries it heavier; at the light value it
+     was invisible against the card. */
+  /* Pager buttons. 974:542 gives the inactive ones a bare tint and #474552
+     text; the current page is the Primary button's ramp, so it needs no token
+     of its own. */
+  --dg-page-bg: color-mix(in srgb, var(--brand-active) 4%, transparent);
+  --dg-page-fg: #474552;
+  --tb-frozen-bg: #ffffff;
+  --tb-frozen-shadow: inset -8px 0 15px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
+
+  /* ---- Collapse / Accordion (Figma website 308:4992, library 211:1506) ----
+     A 5-state x 2-mode matrix: Default, Hover, Focused, Active (open) and
+     Disabled. Collapse and Accordion are the same object; only the Radix root
+     differs, so one token set serves both sections of the page.
+
+     Label and icon share one colour, which is what the file does rather than a
+     simplification here: each of the ten exported plus / minus / chevron / lock
+     glyphs carries exactly its own variant's label colour, so the components
+     can draw all of them from currentColor.
+
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as the
+     blocks above. */
+  --ac-radius: 12px;
+  --ac-bg: #ffffff;
+  --ac-border: rgba(201, 196, 212, 0.2);
+  --ac-fg: var(--fc-anchor-grey);
+  --ac-shadow: 0 0 #0000;
+  --ac-hover-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-hover-fg: var(--brand-active);
+  --ac-hover-shadow: 0 10px 15px -3px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent),
+    0 4px 6px -4px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  /* Focus keeps the resting label colour in the file; only the shell moves. */
+  --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
+    0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ac-open-bg: #ffffff;
+  --ac-open-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-open-fg: var(--brand-active);
+  --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-head-bg: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--brand-active) 5%, transparent) 0%,
+    transparent 100%
+  );
+  --ac-head-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ac-body-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ac-body-blur: 6px;
+  --ac-body-fg: #474552;
+  /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
+  --ac-disabled-radius: 8px;
+  --ac-disabled-border: rgba(195, 198, 214, 0.2);
+  --ac-disabled-fg: #737685;
+  --ac-disabled-wash: rgba(255, 255, 255, 0.5);
+  --ac-disabled-opacity: 0.6;
+
+  /* ---- Card (Figma website 162:4700, library 97:1452) ----
+     The file's four use cases — chart, notification feed, media list, form —
+     are one shell with four fills, so the shell is a token set and the page
+     only composes what goes inside it.
+
+     The light fill is translucent over a 5px backdrop blur, which is why the
+     card reads slightly warmer than the page behind it rather than as flat
+     white. Rows nested inside a card get their own --cd-row-* treatment: on
+     light they are opaque white lifted a single pixel off the card, on dark a
+     deeper panel with a hairline and no lift. */
+  --cd-bg: rgba(255, 255, 255, 0.7);
+  --cd-blur: 5px;
+  --cd-border: rgba(59, 46, 143, 0.05);
+  --cd-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+  --cd-title: #1a1a2e;
+  --cd-meta: #565670;
+  --cd-time: #6d6a7a;
+  --cd-row-bg: #ffffff;
+  --cd-row-border: #e2e8f0;
+  --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --cd-bar-label: #4d4d4d;
+
+  /* ---- Chart card (Figma website 474:7329, library 363:2022) ----
+     410:5557 / 410:5592 give the card its own shell — 12px corners and a single
+     2px drop, lighter than the Card page's 24px glass panel — and its own axis,
+     grid and legend inks. */
+  --ch-card-bg: #ffffff;
+  --ch-card-border: rgba(0, 0, 0, 0.08);
+  --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --ch-title: #1a1c1c;
+  --ch-sub: #565670;
+  --ch-baseline: rgba(77, 77, 77, 0.2);
+  --ch-axis-y: #4d4d4d;
+  --ch-axis-x: #6b6878;
+  --ch-legend: #515353;
+  /* 410:5657 / 410:5701 — a translucent plate over a 2.5px blur, not the
+     opaque popover the tooltip was borrowing. */
+  --ch-tip-bg: rgba(255, 255, 255, 0.8);
+  --ch-tip-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --ch-tip-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08);
+  --ch-tip-label: #515353;
+  --ch-tip-fg: #1a1c1c;
+  /* The radial gauge's ramp, and only that ramp — the bars and the pie keep the
+     file's own. 455:7753 and 455:7777 both run #5347A8 → #7B68EE horizontally,
+     and those two hexes are already tokens: --brand-active is #5347A8 and
+     --brand-lavender is #7B68EE, both re-pointed by the brand blocks, so the
+     gauge follows the brand switcher rather than pinning Syncrobotic's purple.
+     The dark end is what --chart-1 resolves to anyway, so restoring the ramp
+     only adds the bright end — it darkens nothing. */
+  --ch-gauge-from: var(--brand-active);
+  --ch-gauge-to: var(--brand-chart-bright);
+  /* The gauge's second series, 455:7780 — #A8EDFA → #06B6D4, bright end first,
+     the opposite direction to the series above it. #06B6D4 is --chart-2; the
+     bright end is a literal because no white-mix of --chart-2 reaches it (the
+     closest, 37%, is ΔOK 0.0267 off) and --chart-2 is a fixed hex in every
+     scope, so there is no brand to follow here. */
+  --ch-gauge2-from: var(--brand-chart-2-bright);
+  --ch-gauge2-to: var(--chart-2);
+  /* The parting between pie slices is the card behind them, not a fixed white:
+     455:7604 strokes with white and 455:7630 with #0F1426. */
+  --ch-slice-gap: #ffffff;
 }
 
 .dark {
@@ -1311,32 +1616,66 @@
   --card-hairline: rgba(255, 255, 255, 0.08);
 
   --progress-track: rgba(255, 255, 255, 0.05);
-  --progress-fill-from: #7b68ee;
-  --progress-fill-via: #c7bfff;
-  --progress-fill-to: #7b68ee;
-  --progress-glow: rgba(199, 191, 255, 0.3);
-  --progress-circular-from: #c7bfff;
-  --progress-circular-to: #7b68ee;
+  /* Dark runs one step brighter — 360:7677 is #7B68EE → #C7BFFF → #7B68EE. The
+     far end is --brand-lavender exactly. The bright middle is not a white-mix
+     of the brand at any percentage (its blue is already at full), so rather
+     than a literal that would stay purple when the brand changed, it is the
+     closest mix: 43% lavender in oklab, ΔOK 0.0096 from #C7BFFF. */
+  --progress-bright: color-mix(in oklab, var(--brand-lavender) 43%, #ffffff);
+  --progress-fill-from: var(--brand-lavender);
+  --progress-fill-via: var(--progress-bright);
+  --progress-fill-to: var(--brand-lavender);
+  /* The file glows with the same rgba(83,71,168,.3) it uses on light, which is
+     all but invisible against this ground, so the glow is taken off the bright
+     end here instead. */
+  --progress-glow: color-mix(in srgb, var(--progress-bright) 30%, transparent);
+  --progress-glow-strong: color-mix(in srgb, var(--progress-bright) 40%, transparent);
+  --progress-circular-from: var(--progress-bright);
+  --progress-circular-to: var(--brand-lavender);
   --progress-circular-label: #ffffff;
+  --progress-label-fg: rgba(255, 255, 255, 0.6);
+  --progress-value-fg: #ffffff;
+  --progress-caption-fg: rgba(255, 255, 255, 0.6);
 
   --spinner-overlay-bg: rgba(11, 17, 32, 0.6);
 
   --statistic-card-bg: #1e1a36;
   --statistic-card-border: rgba(255, 255, 255, 0.05);
-  --statistic-gradient-tint: linear-gradient(126deg, rgba(255, 255, 255, 0.2) 5%, rgba(255, 255, 255, 0) 33%, rgba(255, 255, 255, 0.1) 98%);
+  /* 491:7886 drops two layers here where light has one thin one. */
+  --statistic-card-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.1), 0 4px 3px 0 rgba(0, 0, 0, 0.1);
+  --statistic-gradient-tint: linear-gradient(
+    129.83deg,
+    rgba(255, 255, 255, 0.2) 4.88%,
+    rgba(255, 255, 255, 0) 33.09%,
+    rgba(255, 255, 255, 0.1) 98.91%
+  );
   --statistic-gradient-border: rgba(255, 255, 255, 0.1);
-  --statistic-label-fg: rgba(255, 255, 255, 0.7);
-  --statistic-value-fg: #ffffff;
-  --statistic-meta-fg: #9ca3af;
+  /* 491:7933 carries no drop at all. */
+  --statistic-gradient-shadow: 0 0 #0000;
+  --statistic-label-fg: rgba(240, 240, 245, 0.7);
+  --statistic-value-fg: #f0f0f5;
+  --statistic-meta-fg: #b0b0c4;
+  --statistic-spark: var(--brand-active);
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
 
-  --timeline-shell-bg: var(--neutral-900);
-  --timeline-shell-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --timeline-connector: #334155;
   --timeline-node-bg: #0f172a;
   --timeline-node-border: #475569;
-  --timeline-done-bg: #10b981;
+  --timeline-done-bg: #4ade80;
+  --timeline-done-fg: #ffffff;
+  /* Dark drops the brand for plain white here, 493:8784. */
+  --timeline-active-halo: rgba(255, 255, 255, 0.2);
+  --timeline-active-dot: #ffffff;
+  --timeline-title-fg: #f0f0f5;
+  --timeline-time-fg: #b4a8e8;
+  --timeline-body-fg: #b0b0c4;
+  --timeline-bullet-fg: #94a3b8;
+  --timeline-pill-bg: #1e293b;
+  --timeline-pill-fg: #94a3b8;
+  --timeline-pill-current-bg: #ffffff;
+  --timeline-pill-current-fg: #0b1120;
+  --timeline-latest-fg: #d4a0a0;
 
   --stepper-completed-bg: rgba(255, 255, 255, 0.55);
   --stepper-completed-border: transparent;
@@ -1353,17 +1692,87 @@
   --stepper-title-current-fg: #ffffff;
   --stepper-title-upcoming-fg: rgba(255, 255, 255, 0.5);
 
-  --tree-shell-bg: var(--neutral-700);
+  --tree-shell-bg: #1e1a36;
   --tree-shell-border: rgba(255, 255, 255, 0.05);
+  --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+  --tree-label-fg: rgba(255, 255, 255, 0.9);
+  --tree-meta-fg: rgba(255, 255, 255, 0.7);
+  /* Dark drops the 80% — 866:11899 carries the chevron at full white. */
+  --tree-chevron: #ffffff;
+  --tree-hover-bg: rgba(255, 255, 255, 0.1);
+  --tree-hover-fg: rgba(255, 255, 255, 0.8);
   --tree-selected-bg: rgba(255, 255, 255, 0.2);
+  --tree-selected-fg: #ffffff;
   --tree-selected-accent: #ffffff;
 
   --chart-1: var(--primary);
-  --chart-2: #06b6d4;
+  --chart-2: var(--brand-chart-2);
   --chart-3: #10b981;
   --chart-4: #f59e0b;
-  --chart-grid: rgba(255, 255, 255, 0.08);
-  --chart-track: rgba(255, 255, 255, 0.12);
+  /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
+     gauge all read it, so one token moves them together per brand. Series 2-4
+     have no per-brand value: the file labels all three palettes #06B6D4,
+     #10B981, #F59E0B. */
+  --chart-1-bright: var(--brand-chart-bright-dark);
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-track: #404759;
+
+  /* ---- Table (website 188:6444 / library 107:930) ----
+     Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
+     in both: header row 40 tall, body row 46, cells padded 16 across and the
+     top corners rounded 8. Figma measures a row from its outer edge with the
+     1px divider inside that, so the heights below are the total including the
+     border, not content boxes.
+     The body divider is the brand at 10% rather than a grey, which is why it
+     is a color-mix and not a literal — it follows the brand tabs. */
+  /* See :root. */
+  /* See :root. */
+  /* See :root. */
+  --ls-title-fg: #f0f0ff;
+  --ls-body-fg: #c8c8dc;
+  --ls-meta-fg: #aab4d2;
+  --ls-card-border: rgba(255, 255, 255, 0.1);
+  --ls-card-bg: #17152e;
+  --ls-card-shadow: 0 0 #0000;
+  /* See :root — but dark inverts the pair. Here the press is the *brighter*
+     of the two, because on a dark ground a wash of white is what reads as
+     contact; 116:411 lifts the row to #2a2446 under 12% white (= #443e5c) and
+     adds the lilac hairline, and 115:2330 takes the card to 10% white. */
+  --ls-row-hover-bg: rgba(255, 255, 255, 0.05);
+  --ls-row-active-bg: #443e5c;
+  --ls-row-active-ring: #9d95d1;
+  --ls-row-active-title: #c4b5fd;
+  --ls-card-hover-bg: #2a2446;
+  --ls-card-hover-border: rgba(255, 255, 255, 0.05);
+  --ls-card-hover-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
+  --ls-card-active-bg: rgba(255, 255, 255, 0.1);
+  --ls-card-active-border: rgba(157, 149, 209, 0.6);
+  --ls-card-active-shadow: 0 4px 40px 0 rgba(83, 71, 168, 0.08);
+  --es-tile-bg: rgba(255, 255, 255, 0.1);
+  --es-glyph: #ffffff;
+  --es-title-fg: #f0f0ff;
+  --es-body-fg: #b0b0c4;
+  --dl-term-fg: #f0f0ff;
+  --dl-detail-fg: #b0b0c4;
+  --dl-rule: rgba(255, 255, 255, 0.1);
+  --dl-lead-fg: #6b7086;
+  --dl-accent-fg: var(--brand-active-dark);
+  --tb-head-bg: #1b2233;
+  --tb-head-fg: #9397a0;
+  --tb-head-border: #374356;
+  --tb-row-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --tb-cell-fg: #f0f0f5;
+  /* See :root. On dark the tints are white rather than brand. */
+  --tb-row-hover-bg: rgba(255, 255, 255, 0.05);
+  --tb-row-selected-bg: rgba(255, 255, 255, 0.15);
+  /* See :root. */
+  --tb-row-outline: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  /* See :root. */
+  /* See :root. On dark the file tints with white rather than brand. */
+  --dg-page-bg: rgba(255, 255, 255, 0.05);
+  --dg-page-fg: #c9c4d4;
+  --tb-frozen-bg: var(--neutral-900);
+  --tb-frozen-shadow: inset -10px 0 18px -10px rgba(0, 0, 0, 0.55);
 
   --breadcrumb-link-fg: rgba(255, 255, 255, 0.7);
   --breadcrumb-current-fg: #ffffff;
@@ -1401,6 +1810,83 @@
   --alert-neutral-border: rgba(255, 255, 255, 0.14);
   --alert-neutral-fg: rgba(255, 255, 255, 0.85);
   --alert-description-fg: rgba(255, 255, 255, 0.7);
+
+  /* ---- Collapse / Accordion - see :root ----
+     The file paints the dark hover glow, the open header's wash and its rule in
+     indigo-500 (#6366f1), and the open drop shadow in indigo-900 (#312e81).
+     Neither is on the brand ramp, and a literal would leave the dark previews
+     stuck on Syncrobotic while the light ones re-theme with the brand tabs.
+     They are carried here as --brand-active-dark and --brand-btn-mid instead:
+     measured dOK 0.092 and 0.029, at alphas of 0.08-0.2 where neither reads.
+
+     The hover and open label is #a59edb in the file, off the ramp for the same
+     reason; --brand-glow lightened 10% lands on #a69fd6, dOK 0.0087 - closer
+     than the Radio page's accepted #7b6fce -> --brand-tint-strong at 0.0185. */
+  --ac-bg: #0f172a;
+  --ac-border: var(--neutral-700);
+  --ac-fg: #ffffff;
+  --ac-shadow: 0 0 #0000;
+  --ac-hover-border: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --ac-hover-fg: color-mix(in oklab, var(--brand-glow) 90%, #ffffff);
+  --ac-hover-shadow: 0 10px 15px -3px color-mix(in srgb, var(--brand-active-dark) 8%, transparent),
+    0 4px 6px -4px color-mix(in srgb, var(--brand-active-dark) 8%, transparent);
+  --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
+    0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ac-open-bg: #020617;
+  --ac-open-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --ac-open-fg: color-mix(in oklab, var(--brand-glow) 90%, #ffffff);
+  --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-head-bg: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--brand-active-dark) 10%, transparent) 0%,
+    transparent 100%
+  );
+  --ac-head-rule: color-mix(in srgb, var(--brand-active-dark) 20%, transparent);
+  --ac-body-bg: rgba(255, 255, 255, 0.05);
+  --ac-body-blur: 12px;
+  --ac-body-fg: #ffffff;
+  --ac-disabled-border: rgba(255, 255, 255, 0.2);
+  --ac-disabled-fg: rgba(255, 255, 255, 0.9);
+  --ac-disabled-wash: rgba(0, 0, 0, 0.4);
+
+  /* ---- Card - see :root ----
+     #161626 rather than --neutral-800's #151d2e: the file gives the card its
+     own near-neutral panel, a touch warmer than the slate the rest of the dark
+     scope is built on, and the difference is visible against the page. */
+  --cd-bg: #161626;
+  --cd-border: rgba(255, 255, 255, 0.1);
+  --cd-title: #f0f0ff;
+  --cd-meta: #b0b0c4;
+  --cd-time: #94a3b8;
+  --cd-row-bg: #17152e;
+  --cd-row-border: rgba(255, 255, 255, 0.1);
+  --cd-row-shadow: 0 0 #0000;
+  --cd-bar-label: #cccccc;
+
+  /* ---- Chart card - see :root ---- */
+  --ch-card-bg: #161626;
+  --ch-card-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --ch-title: #f0f0ff;
+  --ch-sub: #b0b0c4;
+  --ch-baseline: rgba(255, 255, 255, 0.15);
+  --ch-axis-y: rgba(255, 255, 255, 0.5);
+  --ch-axis-x: rgba(255, 255, 255, 0.5);
+  --ch-legend: rgba(255, 255, 255, 0.8);
+  --ch-tip-bg: rgba(30, 41, 59, 0.8);
+  --ch-tip-border: rgba(255, 255, 255, 0.15);
+  --ch-tip-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.08);
+  --ch-tip-label: #ffffff;
+  --ch-tip-fg: #ffffff;
+  /* Given. It is lighter than both of the dark card's existing stops, so it
+     takes the bright end and --brand-lavender keeps the far one: ΔOK 0.083
+     against the 0.066 the two had between them. */
+  --ch-gauge-from: var(--brand-chart-lit);
+  --ch-gauge-to: var(--brand-chart-bright-dark);
+  --ch-gauge2-from: color-mix(in oklab, var(--chart-2) 45%, #ffffff);
+  --ch-gauge2-to: var(--chart-2);
+  --ch-slice-gap: #0f1426;
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -1737,7 +2223,11 @@
      corners while open and the panel squares its top. */
   --sel-open-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --sel-open-inset: inset 0 0 #0000;
-  --sel-panel-bg: #ffffff;
+  /* 20:5889 declares the panel bg-white *and* a 5px background blur. Those
+     contradict: an opaque fill has nothing behind it to blur, in Figma as much
+     as in CSS, so the blur never showed. Kept white — 78% still reads as a
+     white panel — with enough alpha for the blur it asks for to register. */
+  --sel-panel-bg: rgba(255, 255, 255, 0.78);
   --sel-panel-bg-image: none;
   --sel-panel-blur: 5px;
   --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
@@ -1873,32 +2363,78 @@
   --card-hairline: rgba(59, 46, 143, 0.05);
 
   --progress-track: #f3f4f3;
-  --progress-fill-from: var(--brand-syncrobotic);
-  --progress-fill-via: #7b68ee;
-  --progress-fill-to: var(--brand-syncrobotic);
+  /* 360:7649 runs #5347A8 → #7B68EE → #5347A8, and both of those hexes are
+     already tokens — --brand-active and --brand-lavender — which the brand
+     blocks re-point. Naming them here instead of pinning Syncrobotic's purple
+     is what lets the bars and rings follow the brand tabs. */
+  --progress-bright: var(--brand-lavender);
+  --progress-fill-from: var(--brand-active);
+  --progress-fill-via: var(--progress-bright);
+  --progress-fill-to: var(--brand-active);
+  /* 360:7657 glows at 30%; 360:7665 puts a second, wider 40% drop under the
+     large bar on top of it. */
   --progress-glow: color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --progress-circular-from: var(--brand-syncrobotic);
-  --progress-circular-to: #7b68ee;
-  --progress-circular-label: var(--brand-syncrobotic);
+  --progress-glow-strong: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --progress-circular-from: var(--brand-active);
+  --progress-circular-to: var(--progress-bright);
+  --progress-circular-label: var(--brand-active);
+  /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
+     under its percentage, 799:11636. */
+  --progress-label-fg: rgba(11, 17, 32, 0.6);
+  --progress-value-fg: #1a1c1c;
+  --progress-caption-fg: #515353;
 
   --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
 
   --statistic-card-bg: rgba(255, 255, 255, 0.7);
   --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-gradient-tint: linear-gradient(126deg, color-mix(in srgb, var(--brand-active) 18%, transparent) 5%, color-mix(in srgb, var(--brand-active) 0%, transparent) 30%, color-mix(in srgb, var(--brand-active) 10%, transparent) 98%);
-  --statistic-gradient-border: #e5e7eb;
-  --statistic-label-fg: rgba(81, 83, 83, 0.7);
+  --statistic-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  /* 933:12397 — the Gradient variant is a white glass wash raked across the
+     card, not the brand-purple tint this was carrying, and it sits over a 9px
+     backdrop blur with a light catching its top edge. */
+  --statistic-gradient-tint: linear-gradient(
+    129.71deg,
+    rgba(255, 255, 255, 0.8) 4.67%,
+    rgba(255, 255, 255, 0.4) 55.76%,
+    rgba(255, 255, 255, 0) 97.56%
+  );
+  --statistic-gradient-border: rgba(255, 255, 255, 0.8);
+  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), 0 10px 24px 0 rgba(0, 0, 0, 0.07);
+  --statistic-label-fg: rgba(26, 26, 46, 0.8);
   --statistic-value-fg: #1a1a2e;
-  --statistic-meta-fg: #8c7e6d;
+  --statistic-meta-fg: #565670;
+  /* 491:7884 strokes the sparkline with #5347A8, which is --brand-active. */
+  --statistic-spark: var(--brand-active);
   --statistic-trend-up-bg: var(--semantic-success);
   --statistic-trend-down-bg: var(--semantic-error);
 
-  --timeline-shell-bg: #ffffff;
-  --timeline-shell-border: rgba(0, 0, 0, 0.08);
+  /* ---- Timeline (website 492:8053 / library 501:736) ----
+     The rail and its three node states, off 493:8701. The bordered card the
+     component used to draw is not Timeline's — 493:8700 is the preview panel
+     itself — so the shell tokens are gone with it. */
   --timeline-connector: #e5e7eb;
   --timeline-node-bg: #ffffff;
   --timeline-node-border: #d1d5db;
-  --timeline-done-bg: #10b981;
+  --timeline-done-bg: #4f805c;
+  --timeline-done-fg: #ffffff;
+  /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
+     --brand-active exactly, so it follows a brand scope for free. */
+  --timeline-active-halo: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --timeline-active-dot: var(--brand-active);
+  --timeline-title-fg: #1a1a2e;
+  --timeline-time-fg: #7468c2;
+  --timeline-body-fg: #565670;
+  --timeline-bullet-fg: #6b7280;
+  /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
+     tag beside the newest release (493:8537). */
+  --timeline-pill-bg: #f3f4f6;
+  --timeline-pill-fg: #4b5563;
+  --timeline-pill-current-bg: var(--brand-active);
+  --timeline-pill-current-fg: #ffffff;
+  /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
+     shared soft-error token is #AF5A5A. The background and the dark pair
+     come from Badge itself. */
+  --timeline-latest-fg: #7d3d4a;
 
   --stepper-completed-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --stepper-completed-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
@@ -1915,17 +2451,129 @@
   --stepper-title-current-fg: var(--brand-syncrobotic);
   --stepper-title-upcoming-fg: #64748b;
 
+  /* ---- Tree View (website 500:7936 / library 558:988) ----
+     866:12046 — the card around the rows is TreeView's own, not the preview
+     panel's, and it sits on a 12 of vertical padding with the rows clipped to
+     its radius. */
   --tree-shell-bg: #ffffff;
   --tree-shell-border: #e5e7eb;
+  --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
+  --tree-label-fg: #515353;
+  --tree-meta-fg: #717171;
+  /* 866:11839 carries the chevron at 80%, so the glyph reads a step behind
+     the label it belongs to. */
+  --tree-chevron: rgba(81, 83, 83, 0.8);
+  /* Hover tints 5% and lifts the row's text and icon to the brand (866:11891);
+     selected doubles the tint, bolds the label and adds the 3px accent
+     (866:11861). */
+  --tree-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --tree-hover-fg: var(--brand-active);
   --tree-selected-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --tree-selected-accent: var(--brand-syncrobotic);
+  --tree-selected-fg: var(--brand-active);
+  --tree-selected-accent: var(--brand-active);
 
-  --chart-1: var(--brand-syncrobotic);
-  --chart-2: #06b6d4;
+  /* var(--primary), not the brand named outright: this scope is a preview
+     panel, so it has to re-resolve under [data-brand] like --chart-1 already
+     does in :root and .dark. Pinned to Syncrobotic it was the one palette the
+     brand tabs could not move. */
+  --chart-1: var(--primary);
+  --chart-2: var(--brand-chart-2);
   --chart-3: #10b981;
   --chart-4: #f59e0b;
-  --chart-grid: rgba(15, 23, 42, 0.06);
-  --chart-track: var(--neutral-200);
+  /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
+     gauge all read it, so one token moves them together per brand. Series 2-4
+     have no per-brand value: the file labels all three palettes #06B6D4,
+     #10B981, #F59E0B. */
+  --chart-1-bright: var(--brand-chart-bright);
+  --chart-grid: rgba(77, 77, 77, 0.12);
+  --chart-track: #e6e6e6;
+
+  /* ---- Table (website 188:6444 / library 107:930) ----
+     Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
+     in both: header row 40 tall, body row 46, cells padded 16 across and the
+     top corners rounded 8. Figma measures a row from its outer edge with the
+     1px divider inside that, so the heights below are the total including the
+     border, not content boxes.
+     The body divider is the brand at 10% rather than a grey, which is why it
+     is a color-mix and not a literal — it follows the brand tabs. */
+  /* ---- Description List (website 372:8612 / library 285:807) ----
+     Read off 372:8707 (light) and 372:8728 (dark). The rule is a tinted
+     hairline rather than --border, which was several shades too dark.
+     A value can be split in two: the leading part steps back to --dl-lead-fg
+     so the part that matters carries the brand, which is why the lead is
+     *lighter* than a plain detail rather than darker. */
+  /* ---- Empty State (website 443:7313 / library 349:718) ----
+     Read off 862:11754 (light) and 862:11765 (dark). The tile is a wash of the
+     glyph's own colour at 10%, so the two stay related whichever mode it is in;
+     it had been mixing the near-black foreground, which pulled both blue. Title
+     and body are the same pair the Description List uses. */
+  /* ---- List (website 193:7101 / library 114:740) ----
+     Read off 989:11657 (light) and 989:11699 (dark), and agreeing with all five
+     states of the library matrix. The card row's own hairline is a neutral
+     rather than the brand tint it had been carrying. Body and meta were
+     revised darker: the body no longer shares Description List's #565670, and
+     the meta is now a solid violet rather than the brand at 85%, so it is a
+     literal here and not a mix off --brand-active. */
+  --ls-title-fg: #1a1c1c;
+  --ls-body-fg: #373750;
+  --ls-meta-fg: #41378c;
+  --ls-card-border: #e2e8f0;
+  --ls-card-bg: #ffffff;
+  --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  /* Hover and Active, off the library's 5-state matrix (116:409 divided,
+     115:2362 card). The brand tints are color-mixes off --brand-active rather
+     than the file's literal #5347a8 so a [data-brand] scope re-resolves them.
+     Both variants tint at 10% on hover and 5% on press — the press is the
+     lighter of the two, which is the file's way of drawing the surface giving
+     way — and each then says "pressed" in its own register: the divided row
+     recolours its title, the card draws a solid brand hairline. */
+  --ls-row-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ls-row-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ls-row-active-ring: transparent;
+  --ls-row-active-title: var(--brand-active);
+  --ls-card-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ls-card-hover-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --ls-card-hover-shadow: 0 1px 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ls-card-active-border: var(--brand-active);
+  --ls-card-active-shadow: 0 0 #0000;
+  --es-tile-bg: color-mix(in srgb, #515353 10%, transparent);
+  --es-glyph: #515353;
+  --es-title-fg: #1a1c1c;
+  --es-body-fg: #565670;
+  --dl-term-fg: #1a1c1c;
+  --dl-detail-fg: #565670;
+  --dl-rule: rgba(201, 196, 212, 0.15);
+  --dl-lead-fg: #c0c5ce;
+  --dl-accent-fg: var(--brand-active);
+  --tb-head-bg: #f2f3f8;
+  --tb-head-fg: #6b6e78;
+  --tb-head-border: #f1f5f9;
+  --tb-row-border: #f8fafc;
+  --tb-cell-fg: #515353;
+  /* Row fills. Same values the Checkbox page's Table Integration uses
+     (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
+     lighter of the two is hover, not a second selected state — Figma just
+     happens to draw it over an already-selected row. */
+  --tb-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
+     leaving it a bare fill. Same value the Checkbox page uses. */
+  --tb-row-outline: #e0e8ef;
+  /* The frozen column has to occlude what scrolls under it, so unlike
+     266:1839 — which is transparent because nothing scrolls in a mock — it
+     takes the panel's own surface. --background was wrong here: that is the
+     page behind the card, so the frozen column read as a grey stripe.
+     The edge shading is the file's, an inset rather than a drop shadow so it
+     falls inside the column. Dark carries it heavier; at the light value it
+     was invisible against the card. */
+  /* Pager buttons. 974:542 gives the inactive ones a bare tint and #474552
+     text; the current page is the Primary button's ramp, so it needs no token
+     of its own. */
+  --dg-page-bg: color-mix(in srgb, var(--brand-active) 4%, transparent);
+  --dg-page-fg: #474552;
+  --tb-frozen-bg: #ffffff;
+  --tb-frozen-shadow: inset -8px 0 15px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
 
   --breadcrumb-link-fg: #515353;
   --breadcrumb-current-fg: var(--brand-syncrobotic);
@@ -1967,6 +2615,113 @@
   --alert-neutral-border: var(--neutral-200);
   --alert-neutral-fg: var(--neutral-600);
   --alert-description-fg: #515353;
+
+  /* ---- Collapse / Accordion (Figma website 308:4992, library 211:1506) ----
+     A 5-state x 2-mode matrix: Default, Hover, Focused, Active (open) and
+     Disabled. Collapse and Accordion are the same object; only the Radix root
+     differs, so one token set serves both sections of the page.
+
+     Label and icon share one colour, which is what the file does rather than a
+     simplification here: each of the ten exported plus / minus / chevron / lock
+     glyphs carries exactly its own variant's label colour, so the components
+     can draw all of them from currentColor.
+
+     Scoped per :root/.dark/.light for the same forced-light-panel reason as the
+     blocks above. */
+  --ac-radius: 12px;
+  --ac-bg: #ffffff;
+  --ac-border: rgba(201, 196, 212, 0.2);
+  --ac-fg: var(--fc-anchor-grey);
+  --ac-shadow: 0 0 #0000;
+  --ac-hover-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-hover-fg: var(--brand-active);
+  --ac-hover-shadow: 0 10px 15px -3px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent),
+    0 4px 6px -4px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  /* Focus keeps the resting label colour in the file; only the shell moves. */
+  --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
+    0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ac-open-bg: #ffffff;
+  --ac-open-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --ac-open-fg: var(--brand-active);
+  --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-head-bg: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--brand-active) 5%, transparent) 0%,
+    transparent 100%
+  );
+  --ac-head-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --ac-body-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --ac-body-blur: 6px;
+  --ac-body-fg: #474552;
+  /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
+  --ac-disabled-radius: 8px;
+  --ac-disabled-border: rgba(195, 198, 214, 0.2);
+  --ac-disabled-fg: #737685;
+  --ac-disabled-wash: rgba(255, 255, 255, 0.5);
+  --ac-disabled-opacity: 0.6;
+
+  /* ---- Card (Figma website 162:4700, library 97:1452) ----
+     The file's four use cases — chart, notification feed, media list, form —
+     are one shell with four fills, so the shell is a token set and the page
+     only composes what goes inside it.
+
+     The light fill is translucent over a 5px backdrop blur, which is why the
+     card reads slightly warmer than the page behind it rather than as flat
+     white. Rows nested inside a card get their own --cd-row-* treatment: on
+     light they are opaque white lifted a single pixel off the card, on dark a
+     deeper panel with a hairline and no lift. */
+  --cd-bg: rgba(255, 255, 255, 0.7);
+  --cd-blur: 5px;
+  --cd-border: rgba(59, 46, 143, 0.05);
+  --cd-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 12px 0 rgba(0, 0, 0, 0.08);
+  --cd-title: #1a1a2e;
+  --cd-meta: #565670;
+  --cd-time: #6d6a7a;
+  --cd-row-bg: #ffffff;
+  --cd-row-border: #e2e8f0;
+  --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --cd-bar-label: #4d4d4d;
+
+  /* ---- Chart card (Figma website 474:7329, library 363:2022) ----
+     410:5557 / 410:5592 give the card its own shell — 12px corners and a single
+     2px drop, lighter than the Card page's 24px glass panel — and its own axis,
+     grid and legend inks. */
+  --ch-card-bg: #ffffff;
+  --ch-card-border: rgba(0, 0, 0, 0.08);
+  --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+  --ch-title: #1a1c1c;
+  --ch-sub: #565670;
+  --ch-baseline: rgba(77, 77, 77, 0.2);
+  --ch-axis-y: #4d4d4d;
+  --ch-axis-x: #6b6878;
+  --ch-legend: #515353;
+  /* 410:5657 / 410:5701 — a translucent plate over a 2.5px blur, not the
+     opaque popover the tooltip was borrowing. */
+  --ch-tip-bg: rgba(255, 255, 255, 0.8);
+  --ch-tip-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --ch-tip-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08);
+  --ch-tip-label: #515353;
+  --ch-tip-fg: #1a1c1c;
+  /* The radial gauge's ramp, and only that ramp — the bars and the pie keep the
+     file's own. 455:7753 and 455:7777 both run #5347A8 → #7B68EE horizontally,
+     and those two hexes are already tokens: --brand-active is #5347A8 and
+     --brand-lavender is #7B68EE, both re-pointed by the brand blocks, so the
+     gauge follows the brand switcher rather than pinning Syncrobotic's purple.
+     The dark end is what --chart-1 resolves to anyway, so restoring the ramp
+     only adds the bright end — it darkens nothing. */
+  --ch-gauge-from: var(--brand-active);
+  --ch-gauge-to: var(--brand-chart-bright);
+  /* The gauge's second series, 455:7780 — #A8EDFA → #06B6D4, bright end first,
+     the opposite direction to the series above it. #06B6D4 is --chart-2; the
+     bright end is a literal because no white-mix of --chart-2 reaches it (the
+     closest, 37%, is ΔOK 0.0267 off) and --chart-2 is a fixed hex in every
+     scope, so there is no brand to follow here. */
+  --ch-gauge2-from: var(--brand-chart-2-bright);
+  --ch-gauge2-to: var(--chart-2);
+  /* The parting between pie slices is the card behind them, not a fixed white:
+     455:7604 strokes with white and 455:7630 with #0F1426. */
+  --ch-slice-gap: #ffffff;
 }
 
 /* Brand tab strip → per-brand accent. See "Active brand" in :root above. */
@@ -1983,6 +2738,11 @@
   --brand-glow: color-mix(in oklab, var(--brand-orbie) 55%, #ffffff);
   --brand-lavender: color-mix(in oklab, var(--brand-orbie) 74%, #ffffff);
   --brand-lavender-soft: color-mix(in oklab, var(--brand-orbie) 65%, #ffffff);
+  --brand-chart-bright: #00a3ff;
+  --brand-chart-bright-dark: color-mix(in oklab, #00a3ff 89.1%, #000000);
+  --brand-chart-lit: color-mix(in oklab, var(--brand-chart-bright-dark) 80.1%, #ffffff);
+  --brand-chart-2: #d384c2;
+  --brand-chart-2-bright: #fecff2;
 }
 
 [data-brand="localmind"] {
@@ -1998,6 +2758,9 @@
   --brand-glow: color-mix(in oklab, var(--brand-localmind) 55%, #ffffff);
   --brand-lavender: color-mix(in oklab, var(--brand-localmind) 74%, #ffffff);
   --brand-lavender-soft: color-mix(in oklab, var(--brand-localmind) 65%, #ffffff);
+  --brand-chart-bright: #a395ff;
+  --brand-chart-bright-dark: color-mix(in oklab, #a395ff 92.3%, #000000);
+  --brand-chart-lit: color-mix(in oklab, var(--brand-chart-bright-dark) 77.1%, #ffffff);
 }
 
 /* The Primary button paints a background *image*, so it covers --primary and
@@ -2092,6 +2855,17 @@
 
   /* ---- Progress indeterminate sweep (Components > Progress) ---- */
   --animate-progress-indeterminate: progress-indeterminate 1.4s var(--easing-standard) infinite;
+
+  /* ---- Timeline "current" node (Components > Timeline) ----
+     A slow ping out of the step the reader is standing on, so "in progress"
+     reads as live rather than as another dot. Deliberately not a spinner: one
+     ring every 2.4s, decelerating as it goes, and most of the cycle is rest. */
+  --animate-timeline-ping: timeline-ping 2.4s var(--easing-decelerate) infinite;
+  /* Opening decelerates in, closing accelerates out — the panel arrives gently
+     and leaves promptly, and 300 is the figure the icon and the header wash
+     travel on so the three read as one gesture. */
+  --animate-accordion-down: accordion-down var(--duration-300) var(--easing-decelerate);
+  --animate-accordion-up: accordion-up var(--duration-200) var(--easing-accelerate);
 }
 
 @layer base {
@@ -2119,9 +2893,29 @@
   to { transform: translateX(100%); }
 }
 
+@keyframes timeline-ping {
+  0% { transform: scale(1); opacity: 0.35; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
 @keyframes progress-indeterminate {
   from { transform: translateX(-100%); }
   to { transform: translateX(400%); }
+}
+
+/* Collapse / Accordion. Radix measures the panel and publishes the figure as
+   --radix-accordion-content-height, which is the only way to animate to a
+   height the layout was never given. accordion.tsx has asked for these two by
+   name since it was written and nothing ever defined them, so the panel was
+   snapping open with no animation at all. */
+@keyframes accordion-down {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
 }
 
 .animate-page-enter {

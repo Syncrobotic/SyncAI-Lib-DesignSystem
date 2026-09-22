@@ -19,18 +19,18 @@ function CompositionRow({ dark }: { dark?: boolean }) {
         <Button size="icon" aria-label="Icon only">
           <Sparkle aria-hidden="true" />
         </Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${captionClass}`}>Icon Only</span>
+        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Icon Only</span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <Button>
           <Rocket aria-hidden="true" />
           With Icon
         </Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${captionClass}`}>Dual Affordance</span>
+        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Dual Affordance</span>
       </div>
       <div className="flex flex-col items-center gap-2">
         <Button loading>Loading</Button>
-        <span className={`font-sans text-[9px] tracking-[-0.45px] uppercase ${captionClass}`}>Spinner Overlay</span>
+        <span className={`font-sans text-[9px] tracking-[-0.45px] ${captionClass}`}>Spinner Overlay</span>
       </div>
     </div>
   );
@@ -64,9 +64,6 @@ export default function ButtonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Button</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Button</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Button

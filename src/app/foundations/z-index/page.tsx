@@ -83,7 +83,7 @@ const layers: Layer[] = [
   },
   {
     key: "sticky",
-    label: "STICKY",
+    label: "Sticky",
     inset: "30.57px -59.65px -30.57px -59.65px",
     bg: "rgba(255,255,255,0.4)",
     border: "rgba(201,196,212,0.15)",
@@ -92,7 +92,7 @@ const layers: Layer[] = [
   },
   {
     key: "dropdown",
-    label: "DROPDOWNS",
+    label: "Dropdowns",
     inset: "-11.86px -59.65px 11.86px -59.65px",
     bg: "rgba(255,255,255,0.6)",
     border: "rgba(201,196,212,0.15)",
@@ -101,7 +101,7 @@ const layers: Layer[] = [
   },
   {
     key: "modal",
-    label: "MODAL",
+    label: "Modal",
     inset: "-54.28px -59.65px 54.28px -59.65px",
     bg: "rgba(255,255,255,0.8)",
     border: "rgba(59,46,143,0.2)",
@@ -118,11 +118,8 @@ export default function FoundationsZIndexPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Z-index</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             空間階層定義了組件如何在介面的垂直維度中生存，確保每一個物件在 Z 軸上的位置都有跡可循，透過精確的數值分配，消除了視覺上的衝突，並為使用者構建出可預測的互動行為與極致清晰的視覺結構。
           </p>
         </header>
@@ -175,7 +172,7 @@ export default function FoundationsZIndexPage() {
                     ) : null}
                     {layer.label ? (
                       <span
-                        className="relative font-sans text-[10px] tracking-[1px] uppercase"
+                        className="relative font-sans text-[10px] tracking-[1px]"
                         style={{ color: layer.labelColor }}
                       >
                         {layer.label}
@@ -198,7 +195,7 @@ export default function FoundationsZIndexPage() {
                     style={{ boxShadow: "0 25px 30px -12px rgba(0,0,0,0.36)" }}
                     aria-hidden="true"
                   />
-                  <span className="relative font-sans text-[10px] tracking-[-0.5px] text-white uppercase">TOAST</span>
+                  <span className="relative font-sans text-[10px] tracking-[-0.5px] text-white">Toast</span>
                 </div>
               </div>
             </div>
@@ -214,9 +211,9 @@ export default function FoundationsZIndexPage() {
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
           <div className="min-w-[640px]">
             <div className={`grid ${tableGridCols} gap-x-4 border-b px-8 py-5`} style={{ background: "#f3f4f3", borderColor: "rgba(228,228,231,0.5)" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Value</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Recommended Usage</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Token</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Value</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Recommended Usage</span>
             </div>
             <div>
               {zIndexScale.map((row) => (

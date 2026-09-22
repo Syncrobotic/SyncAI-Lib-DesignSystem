@@ -1,17 +1,12 @@
 "use client";
 
 import * as React from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  GripVertical,
-  Search,
-} from "lucide-react";
+import { ChevronLeft, ChevronRight, GripVertical } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncai/ui/table";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
-import { Input } from "@/registry/syncai/ui/input";
+import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { Button, type ButtonProps } from "@/registry/syncai/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 
@@ -55,6 +50,10 @@ export interface DataGridProps<TData> {
   getRowId: (row: TData) => string;
   className?: string;
   containerClassName?: string;
+  /** Portal mount node for the page-size menu. Radix portals it to
+   *  document.body, which escapes a `.dark` scope — pass a node inside that
+   *  scope and the menu keeps the palette its trigger is in. */
+  portalContainer?: HTMLElement | null;
   /** Adds a checkbox column with a header select-all control. */
   selectable?: boolean;
   defaultSelectedIds?: string[];
@@ -84,6 +83,7 @@ export function DataGrid<TData>({
   getRowId,
   className,
   containerClassName,
+  portalContainer,
   selectable = false,
   defaultSelectedIds,
   onSelectedIdsChange,
@@ -107,6 +107,9 @@ export function DataGrid<TData>({
   const [pageSize, setPageSize] = React.useState(pageSizeProp);
   const [order, setOrder] = React.useState<string[]>(() => data.map(getRowId));
   const dragId = React.useRef<string | null>(null);
+  // Which row the pointer is over and which of its edges is nearest, so the
+  // drag can show where the release would land.
+  const [dropTarget, setDropTarget] = React.useState<{ id: string; edge: "above" | "below" } | null>(null);
 
   // Keep manual row order in sync when the underlying dataset identity changes
   // (new/removed rows). This adjusts state during render — rather than in a
@@ -247,20 +250,15 @@ export function DataGrid<TData>({
           </div>
         ) : (
           <div data-slot="data-grid-toolbar" className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative w-full max-w-[320px]">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4.5 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-              <Input
+            <div className="w-full max-w-[320px]">
+              <SearchInput
                 value={search}
-                onChange={(event) => {
-                  setSearch(event.target.value);
+                onValueChange={(next) => {
+                  setSearch(next);
                   setPage(1);
-                  onSearchChange?.(event.target.value);
+                  onSearchChange?.(next);
                 }}
                 placeholder={searchPlaceholder}
-                className="pl-10.5"
                 aria-label={searchPlaceholder}
               />
             </div>
@@ -270,7 +268,8 @@ export function DataGrid<TData>({
                   <Button
                     key={action.label}
                     type="button"
-                    size="sm"
+                    // Default, not sm: 266:663 and 266:668 are both 40 tall, and
+                    // at sm these sat at 32 beside a 40px field.
                     variant={action.variant ?? "secondary"}
                     onClick={action.onClick}
                   >
@@ -284,7 +283,12 @@ export function DataGrid<TData>({
         )
       ) : null}
 
-      <Table bordered containerClassName={containerClassName}>
+      {/* No `bordered`: 266:680 draws the table bare — the card that wraps it in
+          the mock is the toolbar/table/pager shell around the whole grid, which
+          on the docs site is the preview panel. Giving the table its own border
+          as well put a second frame inside that one, and left the header's 8px
+          top corners sitting inside a 16px one. */}
+      <Table containerClassName={containerClassName}>
         <TableHeader>
           <TableRow>
             {reorderable ? <TableHead aria-label="拖曳排序" className="w-9" /> : null}
@@ -304,9 +308,9 @@ export function DataGrid<TData>({
                 align={col.align}
                 sortable={col.sortable}
                 sorted={sort?.id === col.id ? sort.direction : false}
-                onClick={col.sortable ? () => toggleSort(col.id) : undefined}
+                onSort={col.sortable ? () => toggleSort(col.id) : undefined}
                 className={cn(
-                  col.frozen && "sticky left-0 z-10 shadow-[4px_0_6px_-2px_rgba(15,23,42,0.12)]",
+                  col.frozen && "sticky left-0 z-10 shadow-[var(--tb-frozen-shadow)]",
                   col.className,
                 )}
               >
@@ -334,10 +338,44 @@ export function DataGrid<TData>({
                 <TableRow
                   key={id}
                   selected={checked}
+                  // group/row so the frozen cell can pick the row's hover up:
+                  // its own opaque background hides the row's fill, so it lays
+                  // the same tint over itself instead.
+                  className={cn(
+                    "group/row",
+                    // Where the row would land. Without it the drag showed only
+                    // a ghost of the row being carried, and nothing about where
+                    // releasing would put it. A 2px brand rule on the edge the
+                    // pointer is nearest, drawn as an inset shadow so it does
+                    // not take up space and shift the rows mid-drag.
+                    dropTarget?.id === id &&
+                      (dropTarget.edge === "above"
+                        ? "shadow-[inset_0_2px_0_0_var(--brand-active)]"
+                        : "shadow-[inset_0_-2px_0_0_var(--brand-active)]"),
+                  )}
                   draggable={reorderable}
                   onDragStart={reorderable ? () => (dragId.current = id) : undefined}
-                  onDragOver={reorderable ? (event) => event.preventDefault() : undefined}
-                  onDrop={reorderable ? () => handleDrop(id) : undefined}
+                  onDragEnd={reorderable ? () => setDropTarget(null) : undefined}
+                  onDragOver={
+                    reorderable
+                      ? (event) => {
+                          event.preventDefault();
+                          const box = event.currentTarget.getBoundingClientRect();
+                          const edge = event.clientY < box.top + box.height / 2 ? "above" : "below";
+                          setDropTarget((prev) =>
+                            prev?.id === id && prev.edge === edge ? prev : { id, edge },
+                          );
+                        }
+                      : undefined
+                  }
+                  onDrop={
+                    reorderable
+                      ? () => {
+                          handleDrop(id);
+                          setDropTarget(null);
+                        }
+                      : undefined
+                  }
                 >
                   {reorderable ? (
                     <TableCell className="w-9 cursor-grab text-muted-foreground active:cursor-grabbing">
@@ -354,7 +392,14 @@ export function DataGrid<TData>({
                       key={col.id}
                       align={col.align}
                       className={cn(
-                        col.frozen && "sticky left-0 z-10 bg-background shadow-[4px_0_6px_-2px_rgba(15,23,42,0.12)]",
+                        // bg has to be the panel's surface, not --background:
+                        // that is the page behind the card, so the column read
+                        // as a grey stripe. The row tint is then laid over it
+                        // as an image layer, because the row's own hover fill
+                        // sits behind this cell's opaque background and would
+                        // otherwise skip the frozen column.
+                        col.frozen &&
+                          "sticky left-0 z-10 bg-(--tb-frozen-bg) shadow-[var(--tb-frozen-shadow)] group-hover/row:bg-[image:linear-gradient(var(--tb-row-hover-bg),var(--tb-row-hover-bg))]",
                         col.className,
                       )}
                     >
@@ -386,9 +431,13 @@ export function DataGrid<TData>({
                   {pageSizeSuffix ?? ""}
                 </SelectValue>
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent container={portalContainer}>
                 {pageSizeOptions.map((size) => (
-                  <SelectItem key={size} value={String(size)}>
+                  // A page-size menu holds two-character options, so it does not
+                  // need the 44px rows the Select defaults to. Scoped here
+                  // rather than changed on Select, which other pages size to
+                  // their own spec.
+                  <SelectItem key={size} value={String(size)} className="px-3 py-1.5 text-sm/[20px]">
                     {size}
                     {pageSizeSuffix ?? ""}
                   </SelectItem>
@@ -402,7 +451,7 @@ export function DataGrid<TData>({
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
               aria-label="上一頁"
-              className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-30"
+              className="inline-flex size-8 items-center justify-center rounded-[6.4px] text-(--dg-page-fg) transition-colors hover:bg-(--dg-page-bg) disabled:pointer-events-none disabled:opacity-30"
             >
               <ChevronLeft className="size-4" aria-hidden="true" />
             </button>
@@ -413,10 +462,22 @@ export function DataGrid<TData>({
                 onClick={() => setPage(p)}
                 aria-current={p === currentPage ? "page" : undefined}
                 className={cn(
-                  "inline-flex size-8 items-center justify-center rounded-md font-sans text-sm font-bold transition-colors",
+                  // 974:542 — 32px on a 6.4px radius, not the 12px rounded-md
+                  // resolves to here. The current page is the Primary button's
+                  // own ramp with its border and inset highlight, so it
+                  // re-themes with the brand; the rest are #474552 at 14px,
+                  // against the current one's bold 16.
+                  //
+                  // The file gives every other page a resting tint as well.
+                  // Asked for on hover only, so the tint moved there and the
+                  // rest of the strip sits on the card — which also stops the
+                  // pager reading as a row of filled boxes with one of them
+                  // merely darker. The prev/next arrows follow, or they would
+                  // be the only tinted things left.
+                  "inline-flex size-8 items-center justify-center rounded-[6.4px] font-sans transition-colors",
                   p === currentPage
-                    ? "bg-primary text-primary-foreground shadow-e1"
-                    : "text-muted-foreground hover:bg-muted",
+                    ? "border-[0.8px] border-[color:var(--btn-border-primary)] bg-[image:var(--btn-gradient-primary)] text-[16px]/[24px] font-bold text-white shadow-[inset_0_0.8px_0.8px_0_rgba(255,255,255,0.08)]"
+                    : "text-[14px]/[19.2px] text-(--dg-page-fg) hover:bg-(--dg-page-bg)",
                 )}
               >
                 {p}
@@ -427,7 +488,7 @@ export function DataGrid<TData>({
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
               aria-label="下一頁"
-              className="inline-flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-30"
+              className="inline-flex size-8 items-center justify-center rounded-[6.4px] text-(--dg-page-fg) transition-colors hover:bg-(--dg-page-bg) disabled:pointer-events-none disabled:opacity-30"
             >
               <ChevronRight className="size-4" aria-hidden="true" />
             </button>

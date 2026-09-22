@@ -71,9 +71,6 @@ export default function TreeViewPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Tree View</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Tree View</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Tree View
@@ -138,7 +135,7 @@ export default function TreeViewPage() {
           <Reveal>
             <ShowcaseSection
               title="03. Selectable Tree"
-              code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  checkable\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultSelectedId="tree-view-tsx"\n  defaultCheckedIds={["button-tsx", "tree-view-tsx", "index-ts", "app-tsx", "package-json"]}\n/>\n\n{/* Folder checkboxes are derived, never stored directly: checking every\n    descendant leaf shows the folder as checked, some-but-not-all shows\n    indeterminate, and toggling a folder cascades to every descendant. */}`}
+              code={`<TreeView\n  data={fileTree}\n  bordered\n  showIcons={false}\n  checkable\n  defaultExpandedIds={["monolith-ui", "src", "components"]}\n  defaultCheckedIds={["button-tsx", "tree-view-tsx", "index-ts", "app-tsx", "package-json"]}\n/>\n\n{/* No defaultSelectedId here: the tint marks the row you are on, which is\n    a different thing from what is ticked, and drawing it before anyone has\n    clicked makes it look like a second kind of selection. */}\n\n{/* Folder checkboxes are derived, never stored directly: checking every\n    descendant leaf shows the folder as checked, some-but-not-all shows\n    indeterminate, and toggling a folder cascades to every descendant. */}`}
             >
               <PreviewPanel className="flex-col items-stretch">
                 <TreeView
@@ -147,7 +144,6 @@ export default function TreeViewPage() {
                   showIcons={false}
                   checkable
                   defaultExpandedIds={defaultExpandedIds}
-                  defaultSelectedId={defaultSelectedId}
                   defaultCheckedIds={defaultCheckedIds}
                 />
               </PreviewPanel>
@@ -158,7 +154,6 @@ export default function TreeViewPage() {
                   showIcons={false}
                   checkable
                   defaultExpandedIds={defaultExpandedIds}
-                  defaultSelectedId={defaultSelectedId}
                   defaultCheckedIds={defaultCheckedIds}
                 />
               </PreviewPanel>

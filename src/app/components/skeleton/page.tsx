@@ -7,7 +7,7 @@ function ShapeLabel({ dark, children }: { dark?: boolean; children: React.ReactN
   return (
     <span
       className={cn(
-        "font-sans text-[9.6px] tracking-[0.96px] uppercase",
+        "font-sans text-[9.6px] tracking-[0.96px]",
         dark ? "text-(--neutral-400)" : "text-(--fc-body)/80",
       )}
     >
@@ -94,9 +94,6 @@ export default function SkeletonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Skeleton</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Skeleton</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Skeleton

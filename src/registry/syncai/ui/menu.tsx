@@ -47,7 +47,7 @@ function MenuLabel({
       data-slot="menu-label"
       data-inset={inset}
       className={cn(
-        "px-2 py-1.5 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 uppercase data-[inset]:pl-8",
+        "px-2 py-1.5 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 data-[inset]:pl-8",
         className,
       )}
       {...props}

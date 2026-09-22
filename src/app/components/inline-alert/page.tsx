@@ -136,9 +136,6 @@ export default function InlineAlertPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Inline Alert</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Inline Alert</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Inline Alert

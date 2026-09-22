@@ -16,7 +16,7 @@ describe("Card", () => {
     const card = screen.getByTestId("card");
     expect(card).toHaveAttribute("data-slot", "card");
     expect(card).toHaveAttribute("data-variant", "elevated");
-    expect(card).toHaveClass("shadow-e2", "border-(--card-hairline)");
+    expect(card).toHaveClass("shadow-(--cd-shadow)", "border-(--cd-border)", "bg-(--cd-bg)");
   });
 
   it("switches to a borderless fill for the flat variant", () => {
@@ -27,7 +27,7 @@ describe("Card", () => {
     );
     const card = screen.getByTestId("card");
     expect(card).toHaveAttribute("data-variant", "flat");
-    expect(card).not.toHaveClass("shadow-e2");
+    expect(card).not.toHaveClass("shadow-(--cd-shadow)");
     expect(card).not.toHaveClass("border");
   });
 
@@ -39,7 +39,7 @@ describe("Card", () => {
     );
     const card = screen.getByTestId("card");
     expect(card).toHaveClass("border", "border-border");
-    expect(card).not.toHaveClass("shadow-e2");
+    expect(card).not.toHaveClass("shadow-(--cd-shadow)");
   });
 
   it("adds a hover lift only when hoverable is set", () => {

@@ -101,11 +101,8 @@ export default function FoundationsSpacingPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Spacing</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的間距邏輯建立於嚴謹的 8px 基礎網格 (Base Grid) 之上，確保生態系中的每個元素皆具備數學般的精確度，為了因應高密度的工業介面需求，系統同時納入
             4px 作為最小增量單位（微網格），用以處理極細微的組件對齊，透過 4px 與 8px
             的倍數組合，在技術性的資訊密度與視覺上的閱讀清晰之間取得了高度平衡，建構出和諧且一致的視覺節奏。
@@ -123,19 +120,19 @@ export default function FoundationsSpacingPage() {
         >
           <div className="min-w-[720px]">
             <div className={`grid ${tableGridCols} gap-x-4 px-8 py-4`} style={{ background: "#f3f4f3" }}>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
                 Scale
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
                 Value
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
                 Token
               </span>
-              <span className="font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
                 Recommended Usage
               </span>
-              <span className="text-right font-sans text-[10px] font-bold uppercase tracking-[1px]" style={{ color: "#787583" }}>
+              <span className="text-right font-sans text-[10px] font-bold tracking-[1px]" style={{ color: "#787583" }}>
                 Representation
               </span>
             </div>
@@ -158,7 +155,7 @@ export default function FoundationsSpacingPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CheckCircle2 className="size-5" style={{ color: "var(--semantic-success)" }} aria-hidden="true" />
-              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
+              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
                 建議做法
               </span>
             </div>
@@ -200,7 +197,7 @@ export default function FoundationsSpacingPage() {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <CircleX className="size-5" style={{ color: "var(--semantic-error)" }} aria-hidden="true" />
-              <span className="font-sans text-sm font-bold uppercase tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
+              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--semantic-error)" }}>
                 避諱做法
               </span>
             </div>

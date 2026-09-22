@@ -47,7 +47,15 @@ const progressTrackVariants = cva(
 );
 
 const progressIndicatorVariants = cva(
-  "h-full w-full flex-1 rounded-full transition-transform duration-500 ease-out data-[state=indeterminate]:w-1/3 data-[state=indeterminate]:animate-progress-indeterminate",
+  [
+    "h-full w-full flex-1 rounded-full ease-out",
+    // The fill's travel time is a property, not a fixed class, so a caller that
+    // drives `value` frame by frame can hand the motion over to itself with
+    // --progress-duration: 0ms instead of fighting a transition that is
+    // chasing it.
+    "transition-transform [transition-duration:var(--progress-duration,500ms)]",
+    "data-[state=indeterminate]:w-1/3 data-[state=indeterminate]:animate-progress-indeterminate",
+  ].join(" "),
   {
     variants: {
       status: {
@@ -56,6 +64,11 @@ const progressIndicatorVariants = cva(
         warning: "bg-(--color-warning)",
         error: "bg-(--semantic-error)",
       },
+      size: {
+        sm: "",
+        md: "",
+        lg: "",
+      },
       glow: {
         true: "",
         false: "",
@@ -63,6 +76,14 @@ const progressIndicatorVariants = cva(
     },
     compoundVariants: [
       { status: "default", glow: true, className: "shadow-[0_0_15px_0_var(--progress-glow)]" },
+      // 360:7665 lays a second, wider drop under the large bar on top of the
+      // 15px one — the emphasis size glows twice over.
+      {
+        status: "default",
+        glow: true,
+        size: "lg",
+        className: "drop-shadow-[0_0_10px_var(--progress-glow-strong)]",
+      },
     ],
     defaultVariants: { status: "default", glow: false },
   },
@@ -92,7 +113,7 @@ function Progress({ className, value, max = 100, size, status = "default", glow 
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className={cn(progressIndicatorVariants({ status, glow }))}
+        className={cn(progressIndicatorVariants({ status, size, glow }))}
         style={value == null ? undefined : { transform: `translateX(-${100 - pct}%)` }}
       />
     </ProgressPrimitive.Root>
@@ -116,6 +137,8 @@ export interface CircularProgressProps extends Omit<React.ComponentProps<"div">,
   status?: ProgressStatus;
   /** Centers a rounded percentage readout — only really legible at `size="lg"`. */
   showLabel?: boolean;
+  /** A caption under the readout (799:11636 puts "使用率" there). Needs `showLabel`. */
+  caption?: React.ReactNode;
 }
 
 function CircularProgress({
@@ -125,6 +148,7 @@ function CircularProgress({
   size = "md",
   status = "default",
   showLabel = false,
+  caption,
   ...props
 }: CircularProgressProps) {
   const gradientId = React.useId();
@@ -161,7 +185,7 @@ function CircularProgress({
             strokeDashoffset={offset}
             stroke={status === "default" ? `url(#${gradientId})` : undefined}
             className={cn(
-              "transition-[stroke-dashoffset] duration-500 ease-out",
+              "transition-[stroke-dashoffset] ease-out [transition-duration:var(--progress-duration,500ms)]",
               status === "success" && "stroke-(--color-success)",
               status === "warning" && "stroke-(--color-warning)",
               status === "error" && "stroke-(--semantic-error)",
@@ -178,9 +202,15 @@ function CircularProgress({
         </svg>
       </div>
       {showLabel && !indeterminate ? (
-        <span className="absolute font-sans text-2xl font-black text-(--progress-circular-label)">
-          {Math.round(pct)}%
-        </span>
+        // 361:8016 — 24/28 black over a 12/16 caption, both centred in the ring.
+        <div className="absolute flex flex-col items-center justify-center">
+          <span className="font-sans text-2xl leading-7 font-black text-(--progress-circular-label)">
+            {Math.round(pct)}%
+          </span>
+          {caption ? (
+            <span className="font-sans text-xs leading-4 text-(--progress-caption-fg)">{caption}</span>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

@@ -37,18 +37,18 @@ type TextRule = {
 
 const textRules: TextRule[] = [
   {
-    eyebrow: "一般內文 (NORMAL TEXT)",
+    eyebrow: "一般內文 (Normal Text)",
     value: "14px 以上文字必須達到至少 4.5:1 的對比比率。",
     bordered: true,
   },
   {
-    eyebrow: "大型文字 (LARGE TEXT)",
+    eyebrow: "大型文字 (Large Text)",
     value: "24px 或 18.5px 加粗文字需達到 3:1 比率。",
     large: true,
     bordered: true,
   },
   {
-    eyebrow: "互動元素 (ACTIVE COMPONENTS)",
+    eyebrow: "互動元素 (Active Components)",
     value: "狀態提示與圖示應具備獨立可辨識性。",
   },
 ];
@@ -96,7 +96,7 @@ const screenReaderCards: ScreenReaderCard[] = [
     description: "對於純圖示或複雜互動組件，必須使用 aria-label 提供精確的內容描述，確保輔助技術能正確解讀。",
   },
   {
-    tag: "LIVE",
+    tag: "Live",
     title: "動態內容通知",
     description: "動態更新的訊息（如表單驗證錯誤）需設置為 polite 或 assertive 級別通知使用者。",
   },
@@ -143,7 +143,7 @@ function ContrastSwatchView({ swatch }: { swatch: ContrastSwatch }) {
           <span className="rounded-xs bg-white/20 px-2 py-0.5 font-mono text-[10px] font-bold text-white">{swatch.hex}</span>
         </div>
         <p className="pt-1 font-sans text-5xl font-black text-white">{swatch.ratio}</p>
-        <p className="pt-1 text-xs font-bold tracking-[1.2px] text-white/80 uppercase">PASS AAA</p>
+        <p className="pt-1 text-xs font-bold tracking-[1.2px] text-white/80">Pass AAA</p>
       </div>
       <p className="text-xs leading-[1.625] text-white/70">{swatch.description}</p>
     </div>
@@ -153,7 +153,7 @@ function ContrastSwatchView({ swatch }: { swatch: ContrastSwatch }) {
 function TextRuleView({ rule }: { rule: TextRule }) {
   return (
     <div className={`flex flex-col gap-1.5 ${rule.bordered ? "border-b pb-4" : ""}`} style={{ borderColor: "rgba(201,196,212,0.1)" }}>
-      <span className="font-sans text-xs font-bold uppercase text-(--brand-syncrobotic)">{rule.eyebrow}</span>
+      <span className="font-sans text-xs font-bold text-(--brand-syncrobotic)">{rule.eyebrow}</span>
       <p className={rule.large ? "text-lg leading-[1.25] font-bold text-(--fc-body)" : "text-sm leading-[1.625] text-(--fc-body)"}>
         {rule.value}
       </p>
@@ -261,8 +261,8 @@ function TouchTargetSample({
         </span>
       </div>
       <div className="flex flex-col items-center gap-0.5">
-        <span className="text-center text-[10px] tracking-[-0.5px] text-[#1a1c1c] uppercase">{label}</span>
-        <span className="text-center text-[8px] text-(--fc-body) uppercase">{sub}</span>
+        <span className="text-center text-[10px] tracking-[-0.5px] text-[#1a1c1c]">{label}</span>
+        <span className="text-center text-[8px] text-(--fc-body)">{sub}</span>
       </div>
     </div>
   );
@@ -278,8 +278,8 @@ function TargetSpacingSample() {
         <span className="size-4 rounded-xs" style={{ background: "rgba(201,196,212,0.2)" }} />
       </div>
       <div className="flex flex-col items-center gap-0.5">
-        <span className="text-center text-[10px] tracking-[-0.5px] text-[#1a1c1c] uppercase">目標間距</span>
-        <span className="text-center text-[8px] text-(--fc-body) uppercase">8PX MINIMUM GAP</span>
+        <span className="text-center text-[10px] tracking-[-0.5px] text-[#1a1c1c]">目標間距</span>
+        <span className="text-center text-[8px] text-(--fc-body)">8px Minimum Gap</span>
       </div>
     </div>
   );
@@ -291,11 +291,8 @@ export default function FoundationsAccessibilityPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Accessibility</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Accessibility</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的設計核心在於確保每一位使用者，無論其身體能力或環境限制，都能流暢地與我們的數位介面互動，我們遵循 WCAG 2.1 標準，將無障礙視為設計卓越的必要條件。
           </p>
         </header>
@@ -311,7 +308,7 @@ export default function FoundationsAccessibilityPage() {
           <div className="flex items-center justify-between gap-4">
             <CardHeading title="色彩對比度" />
             <span
-              className="rounded-xl px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--brand-syncrobotic) uppercase"
+              className="rounded-xl px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--brand-syncrobotic)"
               style={{ background: "rgba(59,46,143,0.1)" }}
             >
               WCAG 2.1
@@ -354,7 +351,7 @@ export default function FoundationsAccessibilityPage() {
               className="flex flex-col justify-center gap-4 rounded-2xl border p-8"
               style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.2)" }}
             >
-              <span className="font-sans text-[11px] tracking-[1.1px] text-(--fc-eyebrow) uppercase">系統導覽路徑圖解</span>
+              <span className="font-sans text-[11px] tracking-[1.1px] text-(--fc-eyebrow)">系統導覽路徑圖解</span>
               <div
                 className="rounded-lg border bg-white p-6"
                 style={{ borderColor: "rgba(201,196,212,0.1)", boxShadow: "inset 0px 2px 4px 0px rgba(0,0,0,0.05)" }}
@@ -392,8 +389,8 @@ export default function FoundationsAccessibilityPage() {
               為確保行動裝置與觸控螢幕的精確互動，減少誤觸，系統內所有可點擊元件（按鈕、選單、切換開關）必須符合下列最小尺寸規範。
             </p>
             <div className="flex flex-wrap items-start gap-10 pt-6">
-              <TouchTargetSample size={44} label="最小觸控區" sub="MIN 44 X 44 PX" variant="primary" />
-              <TouchTargetSample size={56} label="理想觸控區" sub="OPTIMAL 56 X 56 PX" variant="secondary" />
+              <TouchTargetSample size={44} label="最小觸控區" sub="Min 44 x 44 px" variant="primary" />
+              <TouchTargetSample size={56} label="理想觸控區" sub="Optimal 56 x 56 px" variant="secondary" />
               <TargetSpacingSample />
             </div>
           </div>

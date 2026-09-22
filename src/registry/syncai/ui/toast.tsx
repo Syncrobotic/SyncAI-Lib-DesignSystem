@@ -203,7 +203,7 @@ function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastP
     <ToastPrimitive.Action
       data-slot="toast-action"
       className={cn(
-        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-(--toast-border) bg-transparent px-3 font-sans text-xs font-bold tracking-[1.1px] uppercase outline-none transition-colors hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-(--toast-border) bg-transparent px-3 font-sans text-xs font-bold tracking-[1.1px] outline-none transition-colors hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className,
       )}
       {...props}

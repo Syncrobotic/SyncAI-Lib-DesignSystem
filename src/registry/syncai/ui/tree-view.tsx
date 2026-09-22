@@ -25,11 +25,11 @@ import { Checkbox } from "@/registry/syncai/ui/checkbox";
  *    toggling a folder cascades the same state to every descendant. This
  *    mirrors a standard file-tree multi-select (e.g. VS Code's explorer).
  *
- * `selectedId`/`defaultSelectedId` drives the "active" row highlight (tinted
- * background + left accent bar + bold primary label) independently of
- * `checkable` — in the Figma "Selectable Tree" panel, TreeView.tsx is both
- * the highlighted/active row *and* checked, which is why the two concepts
- * are decoupled here rather than folded into one "selection" model.
+ * `selectedId`/`defaultSelectedId` drives the "active" row — the one the
+ * reader is on — independently of what `checkable` has ticked. It tints the
+ * row and bolds its label; the 3px accent bar is dropped when `checkable`,
+ * because there the checkbox already states what is chosen and the bar would
+ * be a second, competing claim on the same row (866:12124 draws it that way).
  *
  * Keyboard support follows the WAI-ARIA treeview pattern: ArrowUp/ArrowDown
  * move a roving tabindex across the currently *visible* rows, ArrowRight
@@ -38,11 +38,11 @@ import { Checkbox } from "@/registry/syncai/ui/checkbox";
  * Home/End jump to the first/last visible row, and Enter/Space activates the
  * row (selects it, or toggles its checkbox when `checkable`).
  *
- * Colors come from the shared --card/--border/--primary tokens plus a small
- * set of Tree-specific custom properties (see globals.css) for the parts
- * where the Figma export deviates from those generic tokens (the shell card
- * and the dark-mode selection tint), so TreeView automatically follows the
- * docs' forced-light/-dark `.light`/`.dark` preview-panel scoping.
+ * Colours are all --tree-* custom properties scoped per :root/.dark/.light
+ * (see globals.css), so TreeView follows the docs' forced `.light`/`.dark`
+ * preview panels without any `dark:` variants. The row carries the colour and
+ * the label and icon inherit it, which is how hover and selection move all
+ * three together the way the file draws them.
  * ------------------------------------------------------------------------- */
 
 export interface TreeViewNode {
@@ -142,10 +142,17 @@ function TreeView({
 
   const rowRefs = React.useRef(new Map<string, HTMLDivElement | null>());
 
+  const treeRef = React.useRef<HTMLDivElement>(null);
+
   React.useEffect(() => {
-    if (focusedId && document.activeElement !== rowRefs.current.get(focusedId)) {
-      rowRefs.current.get(focusedId)?.focus();
-    }
+    if (!focusedId) return;
+    const row = rowRefs.current.get(focusedId);
+    if (!row || document.activeElement === row) return;
+    // Only pull focus when it is already inside this tree — on mount the
+    // roving tabindex would otherwise take it from the page, ring and all,
+    // and every tree on a docs page would fight over it.
+    if (!treeRef.current?.contains(document.activeElement)) return;
+    row.focus();
   }, [focusedId]);
 
   function toggleExpand(id: string) {
@@ -174,8 +181,12 @@ function TreeView({
 
   function activate(item: FlatItem) {
     if (item.node.disabled) return;
+    // The active row is where the reader is, which is true in both modes;
+    // checkable adds the tick on top rather than replacing it. Without this
+    // the tint would be unreachable in a checkable tree and could only ever
+    // be set by the caller.
+    selectNode(item.id);
     if (checkable) toggleCheck(item.node);
-    else selectNode(item.id);
     if (item.hasChildren) toggleExpand(item.id);
   }
 
@@ -239,6 +250,7 @@ function TreeView({
 
   return (
     <div
+      ref={treeRef}
       role="tree"
       aria-label={ariaLabel}
       aria-multiselectable={checkable || undefined}
@@ -246,7 +258,8 @@ function TreeView({
       className={cn(
         "flex w-full flex-col",
         bordered &&
-          "overflow-hidden rounded-xl border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-e1",
+          // 866:12046 — 12 radius, 12 of vertical padding, and its own drop.
+          "overflow-hidden rounded-xl border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-[var(--tree-shell-shadow)]",
         className,
       )}
     >
@@ -277,20 +290,32 @@ function TreeView({
             onClick={() => activate(item)}
             style={{ paddingLeft: depth * 16 + 8 }}
             className={cn(
+              // 866:11837 — 32 tall, 8 between the parts, 12 off the right
+              // edge; the left padding is the indent, set above.
               "relative flex h-8 w-full items-center gap-2 pr-3 text-sm outline-none",
               "transition-colors duration-150 ease-out",
               node.disabled ? "cursor-not-allowed opacity-40" : "cursor-pointer",
+              // The row owns the colour; the label and the icon inherit it, so
+              // hover and selection move all three at once the way the file
+              // draws them.
               isSelected
-                ? "bg-(--tree-selected-bg)"
-                : !node.disabled && "hover:bg-muted/40",
+                ? "bg-(--tree-selected-bg) text-(--tree-selected-fg)"
+                : cn(
+                    "text-(--tree-label-fg)",
+                    !node.disabled && "hover:bg-(--tree-hover-bg) hover:text-(--tree-hover-fg)",
+                  ),
               "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
             )}
           >
-            {isSelected && (
+            {/* 866:11861 draws the accent in the navigation and text-only
+                trees; 866:12124, the same row in the checkable one, has no
+                accent — the checkbox is already saying what is chosen, so the
+                bar would be a second claim on the same row. */}
+            {isSelected && !checkable && (
               <span
                 aria-hidden="true"
                 data-slot="tree-item-accent"
-                className="absolute inset-y-0 left-0 w-0.75 bg-(--tree-selected-accent)"
+                className="absolute inset-y-0 left-0 w-[3px] bg-(--tree-selected-accent)"
               />
             )}
 
@@ -304,7 +329,7 @@ function TreeView({
                     event.stopPropagation();
                     toggleExpand(item.id);
                   }}
-                  className="flex size-4 items-center justify-center rounded-xs text-muted-foreground transition-colors hover:text-foreground"
+                  className="flex size-4 items-center justify-center rounded-xs text-(--tree-chevron)"
                 >
                   <ChevronRight
                     className={cn(
@@ -317,7 +342,7 @@ function TreeView({
               ) : null}
             </span>
 
-            {showIcons && <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />}
+            {showIcons && <Icon className="size-4 shrink-0" aria-hidden="true" />}
 
             {checkable && (
               <Checkbox
@@ -330,17 +355,15 @@ function TreeView({
               />
             )}
 
-            <span
-              className={cn(
-                "min-w-0 flex-1 truncate",
-                isSelected ? "font-bold text-primary" : "text-foreground",
-              )}
-            >
+            <span className={cn("min-w-0 flex-1 truncate", isSelected && "font-bold")}>
               {node.label}
             </span>
 
             {resolvedShowSize && node.size && (
-              <span className="shrink-0 text-xs text-muted-foreground/70">{node.size}</span>
+              // 12px, and its own grey rather than the label's — 866:11859.
+              // (The file darkens it a step on the selected row, 866:11865's
+              // #616161 against #717171; one value here.)
+              <span className="shrink-0 text-xs text-(--tree-meta-fg)">{node.size}</span>
             )}
           </div>
         );

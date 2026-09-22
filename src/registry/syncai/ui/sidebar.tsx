@@ -157,7 +157,7 @@ function SidebarSection({ label, className, children, ...props }: SidebarSection
       {...props}
     >
       {label && !collapsed ? (
-        <p className="w-full font-sans text-[10px] tracking-[1px] text-muted-foreground/50 uppercase">{label}</p>
+        <p className="w-full font-sans text-[10px] tracking-[1px] text-muted-foreground/50">{label}</p>
       ) : null}
       <div className="flex w-full flex-col items-end gap-1">{children}</div>
     </div>
@@ -283,7 +283,7 @@ function SidebarAction({ className, children, ...props }: React.ComponentProps<"
       <a
         data-slot="sidebar-action"
         className={cn(
-          "flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary uppercase backdrop-blur-sm transition-colors hover:bg-primary/10",
+          "flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary backdrop-blur-sm transition-colors hover:bg-primary/10",
           className,
         )}
         {...props}

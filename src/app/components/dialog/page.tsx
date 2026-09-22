@@ -73,7 +73,7 @@ function MockDescription({ children }: { children: React.ReactNode }) {
 }
 
 function MockFieldLabel({ children }: { children: React.ReactNode }) {
-  return <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">{children}</p>;
+  return <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">{children}</p>;
 }
 
 /* --------------------------------- 01. Alert --------------------------------- */
@@ -162,9 +162,6 @@ export default function DialogPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Dialog</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Modal / Dialog</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Dialog（亦稱 Modal

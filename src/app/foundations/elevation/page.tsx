@@ -17,7 +17,7 @@ type ElevationRow = {
 
 const elevationScale: ElevationRow[] = [
   {
-    category: "SURFACE",
+    category: "Surface",
     categoryBg: "#e4e4e7",
     categoryColor: "#1a1c1c",
     level: "Elev-0",
@@ -27,7 +27,7 @@ const elevationScale: ElevationRow[] = [
     usage: "頁面背景、側邊欄、靜態輸入框。",
   },
   {
-    category: "RAISED",
+    category: "Raised",
     categoryBg: "rgba(59,46,143,0.1)",
     categoryColor: "#3b2e8f",
     level: "Elev-1",
@@ -39,7 +39,7 @@ const elevationScale: ElevationRow[] = [
     usage: "資源卡片、可點擊按鈕、搜尋框。",
   },
   {
-    category: "OVERLAY-SM",
+    category: "Overlay-SM",
     categoryBg: "rgba(59,46,143,0.2)",
     categoryColor: "#3b2e8f",
     level: "Elev-2",
@@ -51,7 +51,7 @@ const elevationScale: ElevationRow[] = [
     usage: "下拉選單、氣泡提示 (Tooltips)。",
   },
   {
-    category: "OVERLAY-LG",
+    category: "Overlay-LG",
     categoryBg: "rgba(59,46,143,0.8)",
     categoryColor: "#ffffff",
     level: "Elev-3",
@@ -63,7 +63,7 @@ const elevationScale: ElevationRow[] = [
     usage: "系統對話框、側邊抽屜面板。",
   },
   {
-    category: "STICKY",
+    category: "Sticky",
     categoryBg: "#2f3131",
     categoryColor: "#f0f1f0",
     level: "Elev-Max",
@@ -92,7 +92,7 @@ function ElevationRowView({ row }: { row: ElevationRow }) {
   return (
     <div className={`grid ${tableGridCols} items-center gap-x-4 border-t border-[#f4f4f5] px-8 py-6 first:border-t-0`}>
       <span
-        className="w-fit rounded-xs px-2 py-1 font-sans text-[10px] font-bold tracking-[-0.5px] uppercase"
+        className="w-fit rounded-xs px-2 py-1 font-sans text-[10px] font-bold tracking-[-0.5px]"
         style={{ background: row.categoryBg, color: row.categoryColor }}
       >
         {row.category}
@@ -121,11 +121,8 @@ export default function FoundationsElevationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            FOUNDATIONS &gt; <span>Elevation</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
-          <p className="max-w-prose text-lg leading-[1.6] text-(--fc-body)">
+          <p className="text-lg leading-[1.6] text-(--fc-body)">
             定義資訊階層的靈魂，介面是一個具備深度與物理邏輯的立體空間，透過模擬真實世界的光影交織，高度系統賦予了組件重量與距離，讓使用者能直觀地分辨資訊的優先權，確保在高密度資訊佈局下，介面依然保有精緻的空間通透感，並傳達出精準且具層次結構的系統語義。
           </p>
         </header>
@@ -141,19 +138,19 @@ export default function FoundationsElevationPage() {
           </p>
           <div className="grid grid-cols-1 gap-6 pt-2 sm:grid-cols-3 lg:grid-cols-1">
             <div className="flex flex-col gap-2">
-              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">01. Surface</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] text-(--fc-eyebrow)">01. Surface</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 此層級追求極致的扁平與簡約，不具備任何深度與投影，旨在為上層組件提供一個穩定、無干擾的承載平台。
               </p>
             </div>
             <div className="flex flex-col gap-2">
-              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">02. Raised</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] text-(--fc-eyebrow)">02. Raised</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 此層級使用了雙層微弱投影，模擬出精密加工的倒角質感，讓卡片與按鈕看起來像是懸浮在畫布上方的實體物件，建立起一種引人入勝的觸覺暗示。
               </p>
             </div>
             <div className="flex flex-col gap-2">
-              <h4 className="font-sans text-sm font-bold tracking-[1.4px] uppercase text-(--fc-eyebrow)">03. Overlay</h4>
+              <h4 className="font-sans text-sm font-bold tracking-[1.4px] text-(--fc-eyebrow)">03. Overlay</h4>
               <p className="text-xs leading-[1.625] text-(--fc-body) opacity-70">
                 是系統中最高的層級，用於臨時出現且需立即關注的導航、選單或對話框，具備極大範圍的擴散投影與高級感的背景模糊材質，確保關鍵訊息能從繁雜的背景中脫穎而出。
               </p>
@@ -164,19 +161,19 @@ export default function FoundationsElevationPage() {
         <div className="flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "#ebeaf2" }}>
           <div className="grid w-full grid-cols-3 gap-4">
             <div className="flex h-[182px] items-center justify-center rounded-xs border border-[rgba(201,196,212,0.3)] bg-white">
-              <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--neutral-400) uppercase">Surface</span>
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--neutral-400)">Surface</span>
             </div>
             <div
               className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[5px]"
               style={{ boxShadow: "var(--shadow-e1)" }}
             >
-              <span className="font-sans text-[10px] font-bold tracking-[1px] uppercase text-[#3b2e8f]">Raised</span>
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[#3b2e8f]">Raised</span>
             </div>
             <div
               className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[12.5px]"
               style={{ boxShadow: "var(--shadow-e3)" }}
             >
-              <span className="font-sans text-[10px] font-bold tracking-[1px] uppercase text-[#3b2e8f]">Overlay</span>
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-[#3b2e8f]">Overlay</span>
             </div>
           </div>
         </div>
@@ -190,12 +187,12 @@ export default function FoundationsElevationPage() {
         <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
           <div className="min-w-[880px]">
             <div className={`grid ${tableGridCols} gap-x-4 border-b px-8 py-5`} style={{ background: "#f3f4f3", borderColor: "rgba(228,228,231,0.5)" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Category</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Level</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">第一層：環境光 (Ambient)</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">第二層：方向光 (Directional)</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] uppercase text-(--neutral-400)">Recommended Usage</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Category</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Level</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Token</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">第一層：環境光 (Ambient)</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">第二層：方向光 (Directional)</span>
+              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Recommended Usage</span>
             </div>
             <div>
               {elevationScale.map((row) => (
@@ -220,7 +217,7 @@ export default function FoundationsElevationPage() {
             >
               <div className="flex flex-col items-center gap-1">
                 <Box className="size-7.5 text-(--neutral-400)" aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--neutral-400) uppercase">
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--neutral-400)">
                   Elev-1: 漂浮
                 </span>
                 <span className="rounded-xl bg-[#f4f4f5] px-2 py-0.5 text-center text-[9px] font-bold text-[#71717a]">
@@ -244,7 +241,7 @@ export default function FoundationsElevationPage() {
             >
               <div className="flex flex-col items-center gap-1">
                 <Layers className="size-7.5" style={{ color: "rgba(59,46,143,0.6)" }} aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] uppercase" style={{ color: "rgba(59,46,143,0.6)" }}>
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px]" style={{ color: "rgba(59,46,143,0.6)" }}>
                   Elev-2: 懸浮
                 </span>
                 <span
@@ -276,7 +273,7 @@ export default function FoundationsElevationPage() {
               />
               <div className="relative flex flex-col items-center gap-1">
                 <Diamond className="size-7.5 text-[#3b2e8f]" aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] uppercase text-[#3b2e8f]">
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[#3b2e8f]">
                   Elev-Max: 覆蓋
                 </span>
                 <span className="rounded-xl bg-[#3b2e8f] px-2 py-0.5 text-center text-[9px] font-bold text-white">

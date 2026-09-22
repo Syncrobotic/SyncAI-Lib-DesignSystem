@@ -7,7 +7,7 @@ function Label({ dark, children }: { dark?: boolean; children: React.ReactNode }
   return (
     <span
       className={cn(
-        "font-sans text-[9px] leading-[13.5px] font-normal tracking-[-0.45px] uppercase",
+        "font-sans text-[9px] leading-[13.5px] font-normal tracking-[-0.45px]",
         dark ? "text-white/45" : "text-[#0b1120]/58",
       )}
     >
@@ -123,9 +123,6 @@ export default function AvatarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Avatar</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Avatar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Avatar

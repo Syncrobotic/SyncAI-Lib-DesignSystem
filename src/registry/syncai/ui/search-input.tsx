@@ -1,0 +1,91 @@
+"use client";
+
+import * as React from "react";
+import { CircleAlert, Search, X } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { Input, type InputProps } from "@/registry/syncai/ui/input";
+
+/* ---------------------------------------------------------------------------
+ * SearchInput — the Input field with the affordances a search field carries:
+ * a leading magnifier, and a clear button once there is something to clear.
+ *
+ * Both glyphs are inset from --in-px, the field's own horizontal padding, so
+ * they stay aligned with the text at either mode's padding (17 light, 21 dark)
+ * rather than at a number copied from one of them.
+ *
+ * Both sit at z-10. Input carries backdrop-blur, which makes it a stacking
+ * context that paints above earlier siblings — on dark its fill is translucent
+ * so a glyph behind it still showed through, but on light it is opaque and the
+ * magnifier simply vanished.
+ * ------------------------------------------------------------------------- */
+
+export interface SearchInputProps extends Omit<InputProps, "value" | "onChange" | "type"> {
+  value: string;
+  onValueChange: (value: string) => void;
+  /** Accessible name for the clear button. */
+  clearLabel?: string;
+}
+
+function SearchInput({
+  value,
+  onValueChange,
+  clearLabel = "清除搜尋",
+  className,
+  ...props
+}: SearchInputProps) {
+  const canClear = value.length > 0;
+  // aria-invalid drives the error glyph, so a caller marks the field invalid
+  // once and gets both the field's error treatment and the glyph.
+  const invalid = props["aria-invalid"] === true || props["aria-invalid"] === "true";
+
+  return (
+    <div className="relative">
+      <Search
+        className="pointer-events-none absolute top-1/2 left-[var(--in-px)] z-10 size-5 -translate-y-1/2 text-[color:var(--in-placeholder)]"
+        aria-hidden="true"
+      />
+      <Input
+        type="search"
+        value={value}
+        onChange={(event) => onValueChange(event.target.value)}
+        className={cn(
+          "pl-[calc(var(--in-px)+28px)]",
+          // Room for whichever affordances are showing. An invalid query that
+          // still has text in it is exactly the one worth clearing, so the two
+          // sit side by side rather than one replacing the other.
+          invalid && canClear ? "pr-[68px]" : invalid || canClear ? "pr-10" : undefined,
+          // Safari draws its own clear glyph on type=search; this one is ours.
+          "[&::-webkit-search-cancel-button]:appearance-none",
+          className,
+        )}
+        {...props}
+      />
+      {canClear ? (
+        <button
+          type="button"
+          onClick={() => onValueChange("")}
+          aria-label={clearLabel}
+          data-slot="search-input-clear"
+          className={cn(
+            "absolute top-1/2 z-10 flex size-5 -translate-y-1/2 items-center justify-center",
+            "rounded-[4px] text-[color:var(--in-placeholder)] opacity-70 transition-opacity",
+            "hover:opacity-100 focus-visible:opacity-100",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-active)",
+            invalid ? "right-10" : "right-3",
+          )}
+        >
+          <X className="size-4" aria-hidden="true" />
+        </button>
+      ) : null}
+      {invalid ? (
+        <CircleAlert
+          className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
+          aria-hidden="true"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+export { SearchInput };

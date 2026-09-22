@@ -38,7 +38,7 @@ function DefaultStatesDemo() {
           {state.control}
           <p
             className={cn(
-              "font-sans text-[10px]/[15px] tracking-[0.5px] uppercase",
+              "font-sans text-[10px]/[15px] tracking-[0.5px]",
               state.key === "error"
                 ? "text-(--cb-label-error-fg)"
                 : state.key === "disabled"
@@ -86,11 +86,11 @@ function DescriptionDemo({ dark }: { dark?: boolean }) {
 // design reachable rather than merely depicted.
 const groups = {
   light: {
-    heading: "SELECT ALL MODULES",
+    heading: "Select All Modules",
     items: ["Thermal Regulatory Unit", "Kinetic Buffer System", "Auxiliary Core Link"],
   },
   dark: {
-    heading: "SUB-OCEANIC CLUSTER",
+    heading: "Sub-Oceanic Cluster",
     items: ["Pressure Seal V-1", "Oxygen Cycle Vent", "Luminescent Beacon"],
   },
 } as const;
@@ -114,7 +114,7 @@ function GroupStyleDemo({ dark }: { dark?: boolean }) {
             })
           }
         />
-        <span className="font-sans text-xs/[16px] tracking-[1.2px] text-(--cb-label-fg) uppercase">
+        <span className="font-sans text-xs/[16px] tracking-[1.2px] text-(--cb-label-fg)">
           {heading}
         </span>
       </label>
@@ -186,7 +186,7 @@ function TableDemo() {
                 key={column.key}
                 className={cn(
                   "h-[46px] border-b border-(--cb-table-head-rule) px-4 align-middle",
-                  "font-sans text-xs font-bold tracking-[1.5px] text-(--cb-table-head-fg) uppercase",
+                  "font-sans text-xs font-bold tracking-[1.5px] text-(--cb-table-head-fg)",
                   column.className,
                 )}
               >
@@ -260,9 +260,6 @@ export default function CheckboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold tracking-[2.4px] text-(--fc-eyebrow) uppercase">
-            Components &gt; <span>Checkbox</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
             Checkbox
           </h1>

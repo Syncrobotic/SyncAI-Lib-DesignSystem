@@ -71,7 +71,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav className="sticky top-24 flex flex-col gap-6">
             {navGroups.map((group) => (
               <div key={group.title} className="flex flex-col gap-1">
-                <p className="px-3 pb-1 text-xs font-bold uppercase tracking-wider text-muted-foreground/70">
+                <p className="px-3 pb-1 text-xs font-bold tracking-wider text-muted-foreground/70">
                   {group.title}
                 </p>
                 {group.items.map((item) => (

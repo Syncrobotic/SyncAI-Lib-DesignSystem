@@ -134,9 +134,6 @@ export default function TooltipPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Tooltip</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Tooltip</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Tooltip是當用戶的滑鼠懸停（Hover）或聚焦（Focus）於某個特定元素時，提供即時性文字補充說明，通常用於解釋 icon

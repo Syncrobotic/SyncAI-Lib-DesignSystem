@@ -14,7 +14,7 @@ function FieldLabel({ dark, children }: { dark?: boolean; children: React.ReactN
   return (
     <div className="flex w-full flex-col items-start px-1">
       <p
-        className={`font-sans text-[14px]/[16px] font-bold uppercase ${
+        className={`font-sans text-[14px]/[16px] font-bold ${
           dark ? "text-(--cbx-label-fg)" : "text-(--cbx-label-fg)"
         }`}
       >
@@ -143,9 +143,6 @@ export default function DatePickerPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>DateTime Pickers</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">DateTime Pickers</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             DateTime Pickers

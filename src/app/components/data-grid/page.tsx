@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { CheckCircle2, Download, Info, MoreVertical, Plus, Upload } from "lucide-react";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
 import { BrandScope } from "@/components/components/brand-tabs";
@@ -49,6 +50,22 @@ function buildColumns(frozenFirst = false): DataGridColumn<AlertRow>[] {
   ];
 }
 
+/**
+ * Radix portals the page-size menu to document.body, which escapes the `.dark`
+ * class on the dark PreviewPanel — the menu then renders the light palette
+ * while its own trigger is dark. Mounting an empty node inside the panel and
+ * portaling into it keeps the two in the same scope.
+ */
+function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      {children(container)}
+      <div ref={setContainer} />
+    </>
+  );
+}
+
 function RowActions({ label = "更多操作" }: { label?: string }) {
   return (
     <button
@@ -81,9 +98,6 @@ export default function DataGridPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Data Grid</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Data Grid</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Data Grid 專為處理海量數據與執行複雜業務流程而設計，在頁面中是一個絕對獨立存在、權重最高的實體個體，作為後台管理系統、ERP 或
@@ -100,29 +114,40 @@ export default function DataGridPage() {
               title="01. Default Toolbar"
               code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  toolbarActions={[\n    { label: "匯入", icon: Upload },\n    { label: "匯出", icon: Download },\n    { label: "新增項目", icon: Plus, variant: "default" },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
             >
+              {/* No overflow-x-auto wrapper here: Table already scrolls the
+                  table itself, and wrapping the whole grid also caught the
+                  toolbar and the pager — overflow-x:auto forces overflow-y to
+                  auto, so the panel clipped anything they drew past its edge,
+                  which cut the bottom off the page-size control. */}
               <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    toolbarActions={toolbarActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      toolbarActions={toolbarActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    toolbarActions={toolbarActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      toolbarActions={toolbarActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -133,32 +158,38 @@ export default function DataGridPage() {
               code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  selectable\n  defaultSelectedIds={["2", "3"]}\n  contextualActions={[\n    { label: "確認為警報", icon: CheckCircle2 },\n    { label: "回報為誤報", icon: Info },\n  ]}\n  rowActions={() => <RowActions />}\n/>`}
             >
               <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    selectable
-                    defaultSelectedIds={["2", "3"]}
-                    contextualActions={contextualActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      selectable
+                      defaultSelectedIds={["2", "3"]}
+                      contextualActions={contextualActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    selectable
-                    defaultSelectedIds={["2", "3"]}
-                    contextualActions={contextualActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      selectable
+                      defaultSelectedIds={["2", "3"]}
+                      contextualActions={contextualActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -169,28 +200,34 @@ export default function DataGridPage() {
               code={`<DataGrid\n  columns={[{ ...nameColumn, frozen: true }, ...restColumns]}\n  data={alertRows.slice(0, 4)}\n  getRowId={(row) => row.id}\n  hideToolbar\n  hidePagination\n  rowActions={() => <RowActions />}\n/>`}
             >
               <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns(true)}
-                    data={alertRows.slice(0, 4)}
-                    getRowId={(row) => row.id}
-                    hideToolbar
-                    hidePagination
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns(true)}
+                      data={alertRows.slice(0, 4)}
+                      getRowId={(row) => row.id}
+                      hideToolbar
+                      hidePagination
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns(true)}
-                    data={alertRows.slice(0, 4)}
-                    getRowId={(row) => row.id}
-                    hideToolbar
-                    hidePagination
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns(true)}
+                      data={alertRows.slice(0, 4)}
+                      getRowId={(row) => row.id}
+                      hideToolbar
+                      hidePagination
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -201,30 +238,36 @@ export default function DataGridPage() {
               code={`<DataGrid\n  columns={columns}\n  data={alertRows}\n  getRowId={(row) => row.id}\n  pageSize={4}\n  reorderable\n  toolbarActions={toolbarActions}\n  rowActions={() => <RowActions />}\n/>\n\n{/* Drag the grip handle to reorder rows */}`}
             >
               <PreviewPanel className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    reorderable
-                    toolbarActions={toolbarActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      reorderable
+                      toolbarActions={toolbarActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="sm:col-span-2 flex-col items-stretch">
-                <div className="w-full overflow-x-auto">
-                  <DataGrid
-                    columns={buildColumns()}
-                    data={alertRows}
-                    getRowId={(row) => row.id}
-                    pageSize={4}
-                    reorderable
-                    toolbarActions={toolbarActions}
-                    rowActions={() => <RowActions />}
-                  />
-                </div>
+                <PortalHost>
+                  {(container) => (
+                    <DataGrid
+                      columns={buildColumns()}
+                      data={alertRows}
+                      getRowId={(row) => row.id}
+                      pageSize={4}
+                      reorderable
+                      toolbarActions={toolbarActions}
+                      rowActions={() => <RowActions />}
+                      portalContainer={container}
+                    />
+                  )}
+                </PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

@@ -170,7 +170,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="alert-action"
       className={cn(
-        "inline-flex h-7 shrink-0 items-center justify-center rounded-md border border-current/30 bg-transparent px-3 font-sans text-xs font-bold tracking-[0.6px] uppercase outline-none transition-colors hover:bg-current/10 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "inline-flex h-7 shrink-0 items-center justify-center rounded-md border border-current/30 bg-transparent px-3 font-sans text-xs font-bold tracking-[0.6px] outline-none transition-colors hover:bg-current/10 focus-visible:ring-[3px] focus-visible:ring-ring/50",
         className,
       )}
       {...props}

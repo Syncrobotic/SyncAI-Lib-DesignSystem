@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { AlertTriangle, FolderMinus, Rocket, Search } from "lucide-react";
+import { AlertTriangle, Database, Rocket, Search } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -37,7 +37,10 @@ type EmptyStateSize = "lg" | "md" | "sm";
 type EmptyStateOrientation = "stacked" | "inline";
 
 const emptyStateDefaultIcons: Record<EmptyStateVariant, React.ReactNode> = {
-  "no-data": <FolderMinus />,
+  // 862:11756 draws the no-data state with the stacked-disc "data" glyph, not
+  // a folder. A component-level slot uses a folder instead, but that is that
+  // slot's choice rather than the variant's, so it passes its own.
+  "no-data": <Database />,
   "no-results": <Search />,
   error: <AlertTriangle />,
   onboarding: <Rocket />,
@@ -55,9 +58,12 @@ const emptyStateRootVariants = cva("flex w-full", {
       stacked: "flex-col items-center text-center",
       inline: "flex-row items-center text-left",
     },
+    // 16 between the tile and the text in all three slots — 862:11757 pads 16
+    // above the text, 862:11815 the same, and 862:11793 sits 16 to the right of
+    // its tile.
     size: {
-      lg: "gap-6",
-      md: "gap-5",
+      lg: "gap-4",
+      md: "gap-4",
       sm: "gap-4",
     },
   },
@@ -67,8 +73,11 @@ const emptyStateRootVariants = cva("flex w-full", {
 const emptyStateIconVariants = cva("flex shrink-0 items-center justify-center", {
   variants: {
     variant: {
-      "no-data": "bg-foreground/10 text-foreground",
-      "no-results": "bg-foreground/10 text-foreground",
+      // 862:11755 washes the tile with the glyph's own colour at 10% rather
+      // than with the foreground, which is a near-black blue and pulled the
+      // whole mark blue with it.
+      "no-data": "bg-(--es-tile-bg) text-(--es-glyph)",
+      "no-results": "bg-(--es-tile-bg) text-(--es-glyph)",
       error: "bg-destructive/10 text-destructive",
       onboarding: "border border-primary/15 bg-primary/8 text-primary",
     },
@@ -130,13 +139,27 @@ function EmptyState({
         className={cn(
           "flex flex-1 flex-col",
           resolvedOrientation === "stacked" ? "items-center text-center" : "items-start text-left",
-          resolvedSize === "sm" ? "gap-3" : "gap-6",
+          // 16 in all three slots now — 862:11757, 862:11793, 862:11815.
+          "gap-4",
         )}
       >
-        <div className="flex flex-col gap-2">
+        {/* 4 under the full-page title (862:11758), 8 in the other two
+            (862:11794, 862:11816). */}
+        <div className={cn("flex flex-col", resolvedSize === "lg" ? "gap-1" : "gap-2")}>
           <p
             data-slot="empty-state-title"
-            className={cn("font-sans font-bold text-foreground", resolvedSize === "sm" ? "text-base" : "text-xl")}
+            // leading-[normal], the CSS keyword, not Tailwind's leading-normal
+            // (1.5): 862:11758 and 862:11794 both set normal, which is ~1.15
+            // here. On the Tailwind scale a 20px title took 28 against the
+            // file's 23, which is where the content box was running tall.
+            // The leading has to come after the size: text-base and text-xl each
+            // set a line-height of their own, so a leading written before them
+            // is overridden.
+            className={cn(
+              "font-sans font-bold text-(--es-title-fg)",
+              resolvedSize === "sm" ? "text-base" : "text-xl",
+              "leading-[normal]",
+            )}
           >
             {title}
           </p>
@@ -144,7 +167,11 @@ function EmptyState({
             <p
               data-slot="empty-state-description"
               className={cn(
-                "text-sm leading-relaxed text-muted-foreground",
+                // The stacked slots set 1.5 (862:11760, 21px at 14); the inline
+                // one leaves it normal (862:11794), which is where its extra
+                // 5px was coming from.
+                "text-sm text-(--es-body-fg)",
+                resolvedSize === "sm" ? "leading-[normal]" : "leading-normal",
                 resolvedSize === "lg" && "max-w-70",
               )}
             >

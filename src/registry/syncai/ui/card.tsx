@@ -25,12 +25,15 @@ import { cn } from "@/lib/utils";
  * `.light`/`.dark` preview-panel scoping without any `dark:` variants.
  * ------------------------------------------------------------------------- */
 
-const cardVariants = cva("flex flex-col gap-6 rounded-[24px] bg-card py-6 text-card-foreground", {
+const cardVariants = cva("flex flex-col gap-6 rounded-[24px] py-6 text-card-foreground", {
   variants: {
     variant: {
-      flat: "",
-      outlined: "border border-border",
-      elevated: "border border-(--card-hairline) shadow-e2",
+      flat: "bg-card",
+      outlined: "border border-border bg-card",
+      // The file's own shell: a translucent fill over a 5px backdrop blur on
+      // light, an opaque near-neutral panel on dark, under a two-layer drop.
+      elevated:
+        "border border-(--cd-border) bg-(--cd-bg) shadow-(--cd-shadow) backdrop-blur-[var(--cd-blur)]",
     },
     hoverable: {
       true: "transition-[box-shadow,transform,border-color] duration-200 ease-out",
@@ -74,7 +77,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-title"
-      className={cn("font-sans text-lg leading-7 font-bold text-foreground", className)}
+      className={cn("font-sans text-lg leading-7 font-bold text-(--cd-title)", className)}
       {...props}
     />
   );
@@ -82,7 +85,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"p">) {
 
 function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p data-slot="card-description" className={cn("text-xs leading-4 text-muted-foreground", className)} {...props} />
+    <p data-slot="card-description" className={cn("text-xs leading-4 text-(--cd-meta)", className)} {...props} />
   );
 }
 
@@ -91,6 +94,23 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-action"
       className={cn("col-start-2 row-span-2 row-start-1 self-start justify-self-end", className)}
+      {...props}
+    />
+  );
+}
+
+/** The row the file nests inside a feed or list card — 509:2565 on light and
+ *  509:2604 on dark, identical values in the media-list section. Its own fill
+ *  rather than the card's, so it reads as a surface sitting on the card. */
+function CardRow({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="card-row"
+      className={cn(
+        "flex items-center gap-4 rounded-[12px] border p-[17px]",
+        "border-(--cd-row-border) bg-(--cd-row-bg) shadow-(--cd-row-shadow)",
+        className,
+      )}
       {...props}
     />
   );
@@ -109,14 +129,17 @@ export interface CardMediaProps extends React.ComponentProps<"div"> {
 
 function CardMedia({ className, status, children, ...props }: CardMediaProps) {
   return (
-    <div data-slot="card-media" className={cn("relative size-16 shrink-0 overflow-hidden rounded-xl", className)} {...props}>
-      {children}
+    // The clip lives on an inner layer, not here: 162:4924 hangs the status dot
+    // 4px past the thumbnail's right and bottom edges, so an overflow-hidden on
+    // the same box that rounds the image cuts the dot down to a quarter circle.
+    <div data-slot="card-media" className={cn("relative size-16 shrink-0", className)} {...props}>
+      <div className="absolute inset-0 overflow-hidden rounded-xl">{children}</div>
       {status ? (
         <span
           data-slot="card-media-status"
           data-status={status}
           className={cn(
-            "absolute -right-1 -bottom-1 size-4 rounded-xl border-2 border-card",
+            "absolute -right-1 -bottom-1 size-4 rounded-xl border-2 border-(--cd-bg)",
             cardMediaStatusClass[status],
           )}
           aria-hidden="true"
@@ -136,4 +159,4 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-export { Card, CardHeader, CardTitle, CardDescription, CardAction, CardMedia, CardContent, CardFooter, cardVariants };
+export { Card, CardHeader, CardTitle, CardDescription, CardAction, CardMedia, CardRow, CardContent, CardFooter, cardVariants };

@@ -61,6 +61,13 @@ export interface ChartContainerProps extends Omit<React.ComponentProps<"div">, "
   children: React.ComponentProps<typeof RechartsPrimitive.ResponsiveContainer>["children"];
 }
 
+/** A series painted with a gradient reports its fill as `url(#…)`, which is not
+ *  a colour — a swatch styled with it renders empty. Legend and tooltip dots
+ *  fall back to the config's own colour in that case. */
+function swatchColor(raw: string | undefined, fallback: string | undefined) {
+  return !raw || raw.startsWith("url(") ? fallback : raw;
+}
+
 function ChartContainer({ id, className, children, config, ...props }: ChartContainerProps) {
   const reactId = React.useId();
   const chartId = `chart-${(id ?? reactId).replace(/:/g, "")}`;
@@ -90,6 +97,10 @@ function ChartContainer({ id, className, children, config, ...props }: ChartCont
           "[&_.recharts-sector]:outline-none",
           "[&_.recharts-sector[stroke='#fff']]:stroke-transparent",
           "[&_.recharts-surface]:outline-none",
+          // Clicking a chart focuses the wrapper and some of its layers, and the
+          // UA ring landed as a cyan box over the plot.
+          "[&_.recharts-wrapper]:outline-none [&_.recharts-wrapper_*]:outline-none",
+          "[&_svg]:outline-none [&_svg_*]:focus:outline-none",
           className,
         )}
         {...props}
@@ -149,7 +160,7 @@ function ChartTooltipContent({
     const content = labelFormatter ? labelFormatter(label, payload) : label;
     if (!content) return null;
 
-    return <p className="font-bold text-popover-foreground">{content}</p>;
+    return <p className="font-sans text-[11px] font-bold text-(--ch-tip-label)">{content}</p>;
   }, [label, labelFormatter, payload, hideLabel]);
 
   if (!active || !payload?.length) return null;
@@ -157,20 +168,24 @@ function ChartTooltipContent({
   return (
     <div
       data-slot="chart-tooltip-content"
+      // 410:5657 / 410:5701 — a translucent plate on a 2.5px blur with a brand
+      // hairline, not the opaque popover this was borrowing. No min-width: the
+      // file's box is 92 wide because that is what its rows measure.
       className={cn(
-        "grid min-w-40 gap-1.5 rounded-lg border border-border bg-popover px-3 py-2 shadow-e2",
+        "flex flex-col gap-1.5 rounded-[8px] border px-[10px] py-2",
+        "border-(--ch-tip-border) bg-(--ch-tip-bg) shadow-(--ch-tip-shadow) backdrop-blur-[2.5px]",
         className,
       )}
     >
       {tooltipLabel}
-      <div className="grid gap-1">
+      <div className="flex flex-col gap-1.5">
         {payload.map((item, index) => {
           const key = nameKey ?? (typeof item.name === "string" ? item.name : String(item.dataKey ?? index));
           const itemConfig = config[key];
-          const indicatorColor = item.color ?? item.fill ?? itemConfig?.color;
+          const indicatorColor = swatchColor(item.color ?? item.fill, itemConfig?.color);
 
           return (
-            <div key={`${key}-${index}`} className="flex w-full items-center gap-2">
+            <div key={`${key}-${index}`} className="flex items-center gap-1.5">
               {!hideIndicator ? (
                 <span
                   aria-hidden="true"
@@ -186,8 +201,10 @@ function ChartTooltipContent({
                   }
                 />
               ) : null}
-              <span className="flex-1 text-muted-foreground">{itemConfig?.label ?? key}</span>
-              <span className="font-mono font-bold tabular-nums text-popover-foreground">
+              {/* One line, name then value — 410:5661 reads "User 892" rather
+                  than pushing the number to a right edge. */}
+              <span className="font-sans text-[11px] whitespace-nowrap text-(--ch-tip-fg)">
+                {itemConfig?.label ?? key}{" "}
                 {typeof item.value === "number" ? item.value.toLocaleString() : item.value}
               </span>
             </div>
@@ -239,11 +256,15 @@ function ChartLegendContent({ className, hideIcon = false, payload, nameKey, lay
         const itemConfig = config[key];
 
         return (
-          <div key={`${key}-${index}`} className="flex items-center gap-2">
+          <div key={`${key}-${index}`} className="flex items-center gap-1.5">
             {!hideIcon ? (
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: item.color }} />
+              <span
+                aria-hidden="true"
+                className="size-2 shrink-0 rounded-full"
+                style={{ backgroundColor: swatchColor(item.color, itemConfig?.color) }}
+              />
             ) : null}
-            <span className="font-sans text-xs text-muted-foreground">{itemConfig?.label ?? item.value}</span>
+            <span className="font-sans text-[11px] text-(--ch-legend)">{itemConfig?.label ?? item.value}</span>
           </div>
         );
       })}

@@ -50,7 +50,7 @@ function LatencyPanel({ dark }: { dark?: boolean }) {
       <div className="flex items-center justify-between">
         <span
           className={cn(
-            "font-sans text-[8px] font-extrabold tracking-[1.1px] uppercase",
+            "font-sans text-[8px] font-extrabold tracking-[1.1px]",
             dark ? "text-white/60" : "text-(--fc-anchor-grey)/60",
           )}
         >
@@ -68,7 +68,7 @@ function VerticalDemo({ dark }: { dark?: boolean }) {
       <StepperItem status="completed" step={1}>
         <StepperContent>
           <StepperTitle>User Identity</StepperTitle>
-          <StepperDescription className="tracking-[1.1px] uppercase">Verified via Biometric API</StepperDescription>
+          <StepperDescription className="tracking-[1.1px]">Verified via Biometric API</StepperDescription>
         </StepperContent>
       </StepperItem>
       <StepperItem status="current" step={2}>
@@ -83,7 +83,7 @@ function VerticalDemo({ dark }: { dark?: boolean }) {
       <StepperItem status="upcoming" step={3}>
         <StepperContent>
           <StepperTitle>Grant Access</StepperTitle>
-          <StepperDescription className="tracking-[1.1px] uppercase">Awaiting clearance</StepperDescription>
+          <StepperDescription className="tracking-[1.1px]">Awaiting clearance</StepperDescription>
         </StepperContent>
       </StepperItem>
     </Stepper>
@@ -98,9 +98,6 @@ export default function StepperPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Stepper</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Stepper</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Stepper

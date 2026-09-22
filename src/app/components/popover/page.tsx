@@ -81,7 +81,7 @@ function MicroFormMock() {
       <Button size="lg">Label</Button>
       <MockSurface className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
-          <p className="font-sans text-xs font-bold uppercase tracking-[0.4px] text-foreground">重新命名</p>
+          <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">重新命名</p>
           <Input placeholder="請輸入名稱..." />
         </div>
         <Button size="sm" className="w-full">
@@ -163,9 +163,6 @@ export default function PopoverPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Popover</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Popover</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Popover是當用戶點擊特定元素時，在該元素周圍原地浮起一個微型面板，以提供延伸資訊或專屬的操作組合，且不中斷用戶當前的主要工作流，作為一個上下文相關的容器，Popover

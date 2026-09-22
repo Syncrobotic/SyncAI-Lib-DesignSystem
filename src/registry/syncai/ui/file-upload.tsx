@@ -310,7 +310,7 @@ function FileRow({
             )}
           >
             <RotateCcw className="size-3 text-[color:var(--fu-retry-fg)]" aria-hidden="true" />
-            <span className="font-sans text-[10px]/[15px] font-bold uppercase text-[color:var(--fu-retry-fg)]">
+            <span className="font-sans text-[10px]/[15px] font-bold text-[color:var(--fu-retry-fg)]">
               Retry
             </span>
           </button>
@@ -369,7 +369,7 @@ function FileRow({
         </FileTile>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className={nameClass}>{file.name}</span>
-          <span className={cn(metaClass, "uppercase text-[color:var(--fu-meta-fg)]")}>{formatMeta(file)}</span>
+          <span className={cn(metaClass, "text-[color:var(--fu-meta-fg)]")}>{formatMeta(file)}</span>
         </div>
         <button type="button" onClick={onRemove} aria-label={`Remove ${file.name}`} className={actionClass}>
           {uploading ? <X className="size-4" aria-hidden="true" /> : <Trash2 className="size-4" aria-hidden="true" />}

@@ -32,7 +32,7 @@ function StateRow({
     <div className="flex w-full items-center justify-between rounded-[4px] bg-[color:var(--sw-row-bg)] p-4">
       <p
         className={cn(
-          "font-sans text-[12px]/[16px] font-normal tracking-[0.6px] uppercase transition-colors duration-200",
+          "font-sans text-[12px]/[16px] font-normal tracking-[0.6px] transition-colors duration-200",
           tone === "error" && active
             ? "text-[color:var(--sw-label-error-fg)]"
             : tone === "muted"
@@ -139,9 +139,6 @@ export default function SwitchPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Switch</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Switch</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Switch用於即時改變單一設定狀態的高頻互動元件，主要處理二元對立的決策（如：開啟/關閉、啟用/停用），核心特性在於即時生效性，用戶切換後，系統應立即執行變更，無需點擊額外的儲存或確定按鈕。

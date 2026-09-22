@@ -1,3 +1,4 @@
+import { Folder, Plus } from "lucide-react";
 import { Button } from "@/registry/syncai/ui/button";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
@@ -10,7 +11,19 @@ function FullPageDemo() {
     <EmptyState
       title="No data available"
       description="There are currently no records in this view. Create a new entry to get started."
-      actions={<Button size="lg">Create New</Button>}
+      actions={
+        // 862:11763 sets a plus beside the label, and 862:11764 letters it
+        // capitalize — Button is uppercase everywhere else, so the transform is
+        // cancelled here and the label shows the string as typed.
+        // has-[>svg]:px-[25px], matching the variant Button uses: it tightens
+        // horizontal padding to 20 once a button holds an icon, but 862:11762
+        // keeps 25 with the plus in place. Same variant so tailwind-merge
+        // replaces it rather than both surviving.
+        <Button size="lg" className="normal-case has-[>svg]:px-[25px]">
+          <Plus aria-hidden="true" />
+          Create New
+        </Button>
+      }
     />
   );
 }
@@ -21,10 +34,20 @@ function ComponentLevelDemo() {
   return (
     <EmptyState
       size="sm"
+      // 862:11792 — a plain folder here, against the stacked discs the
+      // full-page state uses.
+      icon={<Folder />}
       title="No items to display"
       description="Once records are added, they will appear here."
       actions={
-        <Button variant="secondary" size="sm">
+        // Default size, not sm: 862:11797 is 40 tall, and at sm this sat at 32.
+        // normal-case for the same reason as the full-page action.
+        //
+        // The plus is not in 862:11797, which is label-only. Added so the two
+        // actions on the page read as the same kind of thing — both open a
+        // create flow — rather than one being marked and the other not.
+        <Button variant="secondary" className="normal-case has-[>svg]:px-[21px]">
+          <Plus aria-hidden="true" />
           Add Item
         </Button>
       }
@@ -53,13 +76,10 @@ export default function EmptyStatePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Empty State</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Empty State</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Empty State
-            是一種為無資料情境設計的結構化引導元件，當系統處於初始開通、無歷史紀錄、查無搜尋結果、或資料被清空時，用以取代空畫面，任務在於安撫焦慮與行動指引，配合明確的描述，向使用者解釋現況，引導用戶跨出下一步，是建構產品情感體驗與維持工作流暢度的組件。
+            是一種為無資料情境量身打造的結構化引導元件，當系統處於初始開通、無歷史紀錄、查無搜尋結果、或資料被清空時，用以取代令人錯愕的空白畫面，透過溫和的插圖與明確的行動指引，向使用者解釋現況並引導跨出下一步。
           </p>
         </header>
       </Reveal>
@@ -71,10 +91,13 @@ export default function EmptyStatePage() {
             title="01. Full Page"
             code={`<EmptyState\n  title="No data available"\n  description="There are currently no records in this view. Create a new entry to get started."\n  actions={<Button size="lg">Create New</Button>}\n/>`}
           >
-            <PreviewPanel className="min-h-[460px]">
+            {/* 862:11754 pads 48 across and 40 down; the other two take
+                PreviewPanel's own 40 all round. Heights are the file's —
+                309, 179, 233. */}
+            <PreviewPanel className="min-h-[309px] px-12 py-10">
               <FullPageDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-[460px]">
+            <PreviewPanel dark className="min-h-[309px] px-12 py-10">
               <FullPageDemo />
             </PreviewPanel>
           </ShowcaseSection>
@@ -83,12 +106,12 @@ export default function EmptyStatePage() {
         <Reveal>
           <ShowcaseSection
             title="02. Component-level"
-            code={`<EmptyState\n  size="sm"\n  title="No items to display"\n  description="Once records are added, they will appear here."\n  actions={\n    <Button variant="secondary" size="sm">Add Item</Button>\n  }\n/>`}
+            code={`<EmptyState\n  size="sm"\n  icon={<Folder />}\n  title="No items to display"\n  description="Once records are added, they will appear here."\n  actions={\n    <Button variant="secondary">\n      <Plus />\n      Add Item\n    </Button>\n  }\n/>`}
           >
-            <PreviewPanel className="min-h-[260px]">
+            <PreviewPanel className="min-h-[179px]">
               <ComponentLevelDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-[260px]">
+            <PreviewPanel dark className="min-h-[179px]">
               <ComponentLevelDemo />
             </PreviewPanel>
           </ShowcaseSection>
@@ -99,10 +122,10 @@ export default function EmptyStatePage() {
             title="03. No Search Results"
             code={`<EmptyState\n  variant="no-results"\n  size="md"\n  title="No results found"\n  description='Check your spelling, try shifting to more general keywords, or clear your current filters."'\n/>`}
           >
-            <PreviewPanel className="min-h-[280px]">
+            <PreviewPanel className="min-h-[233px]">
               <NoSearchResultsDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-[280px]">
+            <PreviewPanel dark className="min-h-[233px]">
               <NoSearchResultsDemo />
             </PreviewPanel>
           </ShowcaseSection>

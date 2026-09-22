@@ -1,8 +1,12 @@
+"use client";
+
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { Line, LineChart, YAxis } from "recharts";
 
 import { cn } from "@/lib/utils";
+import { ChartContainer } from "@/registry/syncai/ui/chart";
 
 /* ---------------------------------------------------------------------------
  * Statistic / KPI — displays a product or business core metric (revenue,
@@ -24,16 +28,35 @@ import { cn } from "@/lib/utils";
  * dark colors into a docs page's forced-light preview panel.
  * ------------------------------------------------------------------------- */
 
-const statisticVariants = cva("flex w-full flex-col gap-4 rounded-3xl p-[25px]", {
-  variants: {
-    variant: {
-      plain: "",
-      card: "border border-(--statistic-card-border) bg-(--statistic-card-bg) shadow-e1 backdrop-blur-[5px]",
-      gradient: "border border-(--statistic-gradient-border) bg-[image:var(--statistic-gradient-tint)] shadow-e1",
+const statisticVariants = cva(
+  [
+    // 491:7865 — 25 all round, children 16 apart, radius 24. (The dark Standard
+    // mock 491:7886 draws 12; every other card in the file, Gradient included,
+    // draws 24, so the component keeps one radius rather than changing shape
+    // between modes.)
+    "flex w-full flex-col gap-4 rounded-3xl p-[25px]",
+    // The file groups the value and its timestamp into one block 4 apart and
+    // sets that block 16 from the header, so a meta directly under a value
+    // closes the 16 back down to 4 rather than the caller wrapping them.
+    "[&>[data-slot=statistic-value]+[data-slot=statistic-meta]]:-mt-3",
+  ].join(" "),
+  {
+    variants: {
+      variant: {
+        plain: "",
+        card: [
+          "border border-(--statistic-card-border) bg-(--statistic-card-bg)",
+          "shadow-[var(--statistic-card-shadow)] backdrop-blur-[5px]",
+        ].join(" "),
+        gradient: [
+          "border border-(--statistic-gradient-border) bg-[image:var(--statistic-gradient-tint)]",
+          "shadow-[var(--statistic-gradient-shadow)] backdrop-blur-[9px]",
+        ].join(" "),
+      },
     },
+    defaultVariants: { variant: "card" },
   },
-  defaultVariants: { variant: "card" },
-});
+);
 
 export interface StatisticProps extends React.ComponentProps<"div">, VariantProps<typeof statisticVariants> {}
 
@@ -82,7 +105,11 @@ function StatisticLabel({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="statistic-label"
       className={cn(
-        "font-sans text-sm font-bold tracking-[0.55px] text-(--statistic-label-fg) uppercase",
+        // 14/16.5 — leading after the size class, or text-sm's own would win.
+        // No uppercase transform: the file sets the labels in caps, but the
+        // house rule is initial capital and the rest lower, so the label reads
+        // as it is written. The 0.55 tracking stays — it is the file's.
+        "font-sans text-sm leading-[16.5px] font-bold tracking-[0.55px] text-(--statistic-label-fg)",
         className,
       )}
       {...props}
@@ -163,36 +190,49 @@ function StatisticMeta({ className, ...props }: React.ComponentProps<"p">) {
 
 /* -------------------------------------------------- Sparkline -------------------------------------------------- */
 
-export interface StatisticSparklineProps extends Omit<React.ComponentProps<"svg">, "children"> {
+export interface StatisticSparklineProps extends Omit<React.ComponentProps<"div">, "children"> {
   /** Series of numeric samples rendered left-to-right as a mini line chart. */
   data: number[];
 }
 
-function StatisticSparkline({ data, className, ...props }: StatisticSparklineProps) {
-  const width = 100;
-  const height = 40;
-  const max = Math.max(...data);
-  const min = Math.min(...data);
-  const range = max - min || 1;
-  const points = data
-    .map((d, i) => {
-      const x = data.length > 1 ? (i / (data.length - 1)) * width : width / 2;
-      const y = height - ((d - min) / range) * height;
-      return `${x},${y}`;
-    })
-    .join(" ");
+const sparklineConfig = { value: { label: "Value", color: "var(--statistic-spark)" } };
 
+function StatisticSparkline({ data, className, ...props }: StatisticSparklineProps) {
+  // A real chart, on the same Recharts wrapper the Chart page uses, rather than
+  // a polyline drawn from a fixed array: a KPI's series moves, and the line has
+  // to be able to move with it. Recharts tweens the curve between renders, so
+  // handing this new data animates instead of cutting.
+  //
+  // 491:7882 is a 56 box holding the line in its lower 48 (the pt-2 here), and
+  // 491:7884 insets the curve 2 more so the round caps clear the edge (the
+  // chart margin).
   return (
-    <svg
-      data-slot="statistic-sparkline"
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="none"
-      className={cn("h-14 w-full text-(--brand-syncrobotic)", className)}
-      aria-hidden="true"
-      {...props}
-    >
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
+    <div data-slot="statistic-sparkline" className={cn("w-full pt-2", className)} {...props}>
+      <ChartContainer config={sparklineConfig} className="h-12 w-full">
+        <LineChart data={data.map((value, i) => ({ i, value }))} margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
+          {/* A sparkline is about shape, not level, so the band is the series'
+              own min..max. Recharts would otherwise anchor the axis at zero and
+              squash a reading that lives between 41k and 44k into a flat line. */}
+          <YAxis hide domain={["dataMin", "dataMax"]} />
+          <Line
+            // 491:7884 is a polyline — straight segments between samples, not a
+            // smoothed curve. (The Chart page's line charts use monotone; that
+            // is a different drawing.)
+            type="linear"
+            dataKey="value"
+            stroke="var(--color-value)"
+            strokeWidth={3}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            dot={false}
+            activeDot={false}
+            isAnimationActive
+            animationDuration={800}
+            animationEasing="ease-out"
+          />
+        </LineChart>
+      </ChartContainer>
+    </div>
   );
 }
 

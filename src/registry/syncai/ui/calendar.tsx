@@ -183,7 +183,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
       weekStartsOn={1}
       className={cn("w-fit font-sans", className)}
       formatters={{
-        formatWeekdayName: (day) => day.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2).toUpperCase(),
+        formatWeekdayName: (day) => day.toLocaleDateString("en-US", { weekday: "short" }).slice(0, 2),
       }}
       classNames={{
         root: "w-fit",
@@ -196,7 +196,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         month: cn("relative flex flex-col", isWide ? "gap-8 p-8" : "gap-4"),
         month_grid: cn("w-full border-separate", isWide ? "border-spacing-y-0" : "border-spacing-y-1"),
         weekdays: "flex",
-        weekday: "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal text-[color:var(--cal-weekday-fg)] uppercase",
+        weekday: "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal text-[color:var(--cal-weekday-fg)]",
         weeks: "flex flex-col gap-1",
         week: "flex w-full",
         day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),

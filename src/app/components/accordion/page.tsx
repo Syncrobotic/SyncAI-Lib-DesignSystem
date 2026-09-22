@@ -3,8 +3,11 @@ import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 
-/* --------------------------------- Shared demo copy --------------------------------- */
-/* Verbatim from Figma "Collapse / Accordion" (node 308:4992). */
+/* --------------------------------- Shared demo copy ---------------------------------
+ * Verbatim from Figma "Collapse / Accordion" (website 308:4992, library 211:1506).
+ * Both sections draw the same four rows — two Standard, one Prismatic, one
+ * disabled Legacy — and differ only in which of them are open and which glyph
+ * the trigger carries. */
 
 const panelBody = (
   <>
@@ -19,95 +22,62 @@ const panelBody = (
   </>
 );
 
-/* ------------------------------------- 01. Collapse ------------------------------------- */
-/* type="multiple" — panels are independent; row 1 shows two panels open at
-   once (Standard + Prismatic), proving they don't affect each other. */
+const rows: { value: string; label: string; disabled?: boolean }[] = [
+  { value: "standard-1", label: "Standard Configuration" },
+  { value: "standard-2", label: "Standard Configuration" },
+  { value: "prismatic", label: "Prismatic Expansion" },
+  { value: "legacy", label: "Legacy Protocol", disabled: true },
+];
 
-function CollapseDemo() {
+function Panels({ icon }: { icon: "plus" | "chevron" }) {
   return (
-    <div className="flex w-full flex-col gap-8">
-      <Accordion type="multiple" defaultValue={["standard-1", "prismatic"]}>
-        <AccordionItem value="standard-1">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
+    <>
+      {rows.map(({ value, label, disabled }) => (
+        <AccordionItem
+      key={value}
+      value={value}
+      disabled={disabled}
+      // The file sets the locked row apart from the three above it — 448 → 472
+      // on 308:5086, so 24 against the 8 between the others. That is this mock's
+      // grouping rather than a rule about disabled panels, so it is applied here
+      // and not baked into the component.
+      className={disabled ? "mt-4" : undefined}
+    >
+          <AccordionTrigger icon={icon} disabled={disabled}>
+            {label}
+          </AccordionTrigger>
+          {disabled ? null : <AccordionContent>{panelBody}</AccordionContent>}
         </AccordionItem>
-        <AccordionItem value="standard-2">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="prismatic">
-          <AccordionTrigger>Prismatic Expansion</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="legacy" disabled>
-          <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>
-        </AccordionItem>
-      </Accordion>
-
-      <Accordion type="multiple" defaultValue={["prismatic-2"]}>
-        <AccordionItem value="standard-3">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="standard-4">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="prismatic-2">
-          <AccordionTrigger>Prismatic Expansion</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="legacy-2" disabled>
-          <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>
-        </AccordionItem>
-      </Accordion>
-    </div>
+      ))}
+    </>
   );
 }
 
-/* ------------------------------------- 02. Accordion ------------------------------------- */
-/* type="single" collapsible — panels are mutually exclusive; opening one
-   closes whichever else was open. */
+/* ---------------------------------- The four blocks ----------------------------------
+ * Each section is two preview blocks, not one — 308:5078 stacks Container
+ * 308:5083 over Container 308:5151, each its own light/dark pair, 24px apart.
+ * They differ only in the glyph and in what starts open.
+ *
+ * Everything starts collapsed. The file draws the upper Collapse block with
+ * Standard and Prismatic open at once — which is how it makes the point that
+ * type="multiple" panels are independent, and why that container is 700px tall
+ * against the lower one's 511 — but a reader arriving at the page opens them
+ * themselves, and the two sections still differ in what happens when they do:
+ * multiple leaves the others alone, single closes them. */
 
-function AccordionDemo() {
+function CollapseBlock({ icon }: { icon: "plus" | "chevron" }) {
   return (
-    <div className="flex w-full flex-col gap-8">
-      <Accordion type="single" collapsible defaultValue="prismatic-a">
-        <AccordionItem value="standard-a1">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="standard-a2">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="prismatic-a">
-          <AccordionTrigger>Prismatic Expansion</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="legacy-a" disabled>
-          <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>
-        </AccordionItem>
-      </Accordion>
+    <Accordion type="multiple">
+      <Panels icon={icon} />
+    </Accordion>
+  );
+}
 
-      <Accordion type="single" collapsible defaultValue="standard-b1">
-        <AccordionItem value="standard-b1">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="standard-b2">
-          <AccordionTrigger>Standard Configuration</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="prismatic-b">
-          <AccordionTrigger>Prismatic Expansion</AccordionTrigger>
-          <AccordionContent>{panelBody}</AccordionContent>
-        </AccordionItem>
-        <AccordionItem value="legacy-b" disabled>
-          <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>
-        </AccordionItem>
-      </Accordion>
-    </div>
+function AccordionBlock({ icon }: { icon: "plus" | "chevron" }) {
+  return (
+    <Accordion type="single" collapsible>
+      <Panels icon={icon} />
+    </Accordion>
   );
 }
 
@@ -119,9 +89,6 @@ export default function AccordionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Collapse / Accordion</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">
             Collapse / Accordion
           </h1>
@@ -139,13 +106,23 @@ export default function AccordionPage() {
           <Reveal>
             <ShowcaseSection
               title="01. Collapse"
-              code={`<Accordion type="multiple" defaultValue={["standard-1", "prismatic"]}>\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
+              // 308:5083/308:5151 sit 24px apart inside the section; the two
+              // previews of a block sit 32px apart. The grid's own gap-8 is
+              // the column figure, so only the row gap needs saying.
+              previewClassName="gap-y-6"
+              code={`<Accordion type="multiple">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">
-                <CollapseDemo />
+                <CollapseBlock icon="plus" />
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch">
-                <CollapseDemo />
+                <CollapseBlock icon="plus" />
+              </PreviewPanel>
+              <PreviewPanel className="flex-col items-stretch">
+                <CollapseBlock icon="chevron" />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <CollapseBlock icon="chevron" />
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -153,13 +130,20 @@ export default function AccordionPage() {
           <Reveal>
             <ShowcaseSection
               title="02. Accordion"
-              code={`<Accordion type="single" collapsible defaultValue="prismatic">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
+              previewClassName="gap-y-6"
+              code={`{/* icon="chevron" swaps the plus/minus pair for a chevron that turns over */}\n<Accordion type="single" collapsible>\n  <AccordionItem value="standard-1">\n    <AccordionTrigger icon="chevron">Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger icon="chevron">Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger icon="chevron" disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">
-                <AccordionDemo />
+                <AccordionBlock icon="plus" />
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch">
-                <AccordionDemo />
+                <AccordionBlock icon="plus" />
+              </PreviewPanel>
+              <PreviewPanel className="flex-col items-stretch">
+                <AccordionBlock icon="chevron" />
+              </PreviewPanel>
+              <PreviewPanel dark className="flex-col items-stretch">
+                <AccordionBlock icon="chevron" />
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

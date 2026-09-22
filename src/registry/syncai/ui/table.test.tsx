@@ -48,7 +48,7 @@ describe("Table", () => {
     render(<BasicTable />);
     const selectedRow = screen.getByText("NODE-883").closest('[data-slot="table-row"]');
     expect(selectedRow).toHaveAttribute("data-state", "selected");
-    expect(selectedRow).toHaveClass("data-[state=selected]:bg-primary/[0.06]");
+    expect(selectedRow).toHaveClass("[tbody_&]:data-[state=selected]:bg-(--tb-row-selected-bg)");
   });
 
   it("right-aligns a cell and its header when align is set", () => {
@@ -76,22 +76,28 @@ describe("Table", () => {
   });
 
   it("shrinks header and cell density when compact is set", () => {
+    // Both rows are sized outright rather than padded, so the assertion is on
+    // the height: 40/46 by default against 36/40 compact, per 278:3154/278:3168.
     render(
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead>Default</TableHead>
             <TableHead compact>ID</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
+            <TableCell>NODE-881</TableCell>
             <TableCell compact>NODE-882</TableCell>
           </TableRow>
         </TableBody>
       </Table>,
     );
+    expect(screen.getByText("Default").closest('[data-slot="table-head"]')).toHaveClass("h-10");
     expect(screen.getByText("ID").closest('[data-slot="table-head"]')).toHaveClass("h-9");
-    expect(screen.getByText("NODE-882").closest('[data-slot="table-cell"]')).toHaveClass("py-2.5");
+    expect(screen.getByText("NODE-881").closest('[data-slot="table-cell"]')).toHaveClass("h-[46px]");
+    expect(screen.getByText("NODE-882").closest('[data-slot="table-cell"]')).toHaveClass("h-10");
   });
 
   it("stripes alternating rows when TableBody has striped set", () => {

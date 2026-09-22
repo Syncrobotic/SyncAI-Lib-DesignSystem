@@ -1,96 +1,213 @@
 import * as React from "react";
-import { cva, type VariantProps } from "class-variance-authority";
-import { ChevronDown, Lock } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Accordion as AccordionPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
-/* ---------------------------------------------------------------------------
- * Accordion / Collapse — follows the Figma "Collapse / Accordion" spec
- * (node 308:4992). Both patterns share the same visual primitive: a stack of
- * rounded, individually-bordered panels whose header lifts to a tinted
- * gradient + brand-colored label when open, with a chevron that rotates 180°
- * on expand. The *behavioral* difference lives entirely in the props passed
- * to the underlying Radix root:
- *
- *  - Collapse:   <Accordion type="multiple">   — panels are independent;
- *                any number can be open at once.
- *  - Accordion:  <Accordion type="single" collapsible> — panels are
- *                mutually exclusive; opening one closes the rest.
- *
- * `variant` on `AccordionItem` controls the physical shell of each panel:
- *  - separated (default): each item is its own rounded-xl card with a gap
- *    between siblings — the look used throughout the Figma spec.
- *  - bordered: items share one outer rounded shell, divided by hairlines —
- *    a quieter, more compact composition for dense lists.
- *  - filled: a soft tinted fill instead of a hairline border.
- *
- * A disabled item (`disabled` on `AccordionItem`) renders a lock glyph in
- * place of the chevron and never opens — the "Legacy Protocol" row in the
- * Figma spec.
- * ------------------------------------------------------------------------- */
+// SyncAI Component Library › Collapse / Accordion
+// Figma — website page 308:4992 against library 211:1506, a 5-state × 2-mode
+// matrix (Default, Hover, Focused, Active, Disabled).
+//
+// Collapse and Accordion are one object drawn once. Only the Radix root differs
+// — type="multiple" lets panels open independently, type="single" collapsible
+// makes them exclusive — which is why the file has one matrix and the website
+// page two sections of it.
+//
+// Every state is a redirect of one --ac-x-* property on the item shell. All
+// four state selectors are written as :has() over the trigger so they tie on
+// specificity at (0,2,1); precedence is therefore the order written below —
+// hover, focus, open, disabled — rather than Tailwind's emit order. The header
+// and the body read the redirected property and never name a state.
+//
+// Label and icon share --ac-x-fg. That is the file's own doing, not a
+// simplification: each of the ten exported plus / minus / chevron / lock glyphs
+// carries exactly its variant's label colour, so currentColor covers all of
+// them and no icon needs a colour of its own.
 
-function Accordion({ ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
-  return <AccordionPrimitive.Root data-slot="accordion" className="flex w-full flex-col gap-2" {...props} />;
+/** The file draws every glyph on a 20px box at 1.8px. Lucide's viewBox is 24,
+ *  so 1.8 × 24/20 lands the rendered stroke on 1.8 rather than the default's
+ *  1.67. Its ChevronDown scales onto Figma's path exactly. */
+const GLYPH_STROKE = 2.16;
+
+/** Figma gives the pair as two static variants — a plus (211:2172) and a minus
+ *  (211:2173) with the upright simply absent — and specifies no transition
+ *  between them, so swapping one glyph for the other read as a jump. The
+ *  upright sweeps a quarter turn onto the crossbar instead: the two strokes are
+ *  the same bar to within 0.05 (11.67 against 11.72, both centred on the box),
+ *  so at 90° it lands exactly on top and what is left is the file's minus.
+ *
+ *  Authored here rather than taken from Lucide because the two strokes have to
+ *  move independently; on the file's own 20.0833 × 20 box, so the 1.8 is the
+ *  drawn figure rather than a scaled one. */
+function PlusMinusGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 20.0833 20" fill="none" aria-hidden="true" className={className}>
+      <path d="M4.18403 10H15.8993" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" />
+      <path
+        d="M10.0417 4.16667V15.8333"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        // fill-box so the turn is about the stroke's own centre rather than the
+        // box origin; rotate, not transform, because Tailwind v4's rotate-*
+        // sets the rotate property and a transform transition never reaches it.
+        className={cn(
+          "origin-center [transform-box:fill-box]",
+          "transition-[rotate] duration-300 ease-standard motion-reduce:transition-none",
+          "group-data-[state=open]/ac:rotate-90",
+        )}
+      />
+    </svg>
+  );
 }
 
-const accordionItemVariants = cva("overflow-hidden transition-[border-color,box-shadow,background-color] duration-200 ease-out", {
-  variants: {
-    variant: {
-      separated:
-        "rounded-xl border border-border bg-card data-[state=open]:border-primary/30 data-[state=open]:shadow-e2",
-      bordered:
-        "border-b border-border first:rounded-t-xl last:rounded-b-xl last:border-b-0 data-[state=open]:bg-accent/40",
-      filled: "rounded-xl bg-muted/50 data-[state=open]:bg-primary/5",
-    },
-  },
-  defaultVariants: { variant: "separated" },
-});
-
-export interface AccordionItemProps
-  extends React.ComponentProps<typeof AccordionPrimitive.Item>,
-    VariantProps<typeof accordionItemVariants> {}
-
-function AccordionItem({ className, variant = "separated", ...props }: AccordionItemProps) {
+/** 16 × 21, filled rather than stroked — unlike the rest of the set, this one
+ *  has no match in Lucide (whose Lock is a 24-square outline), so it is the
+ *  exported path itself, taking its colour from the label like the others. */
+function LockGlyph({ className }: { className?: string }) {
   return (
-    <AccordionPrimitive.Item
-      data-slot="accordion-item"
-      data-variant={variant}
-      className={cn(accordionItemVariants({ variant }), className)}
+    <svg viewBox="0 0 16 21" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M2 21C1.45 21 0.979167 20.8042 0.5875 20.4125C0.195833 20.0208 0 19.55 0 19V9C0 8.45 0.195833 7.97917 0.5875 7.5875C0.979167 7.19583 1.45 7 2 7H3V5C3 3.61667 3.4875 2.4375 4.4625 1.4625C5.4375 0.4875 6.61667 0 8 0C9.38333 0 10.5625 0.4875 11.5375 1.4625C12.5125 2.4375 13 3.61667 13 5V7H14C14.55 7 15.0208 7.19583 15.4125 7.5875C15.8042 7.97917 16 8.45 16 9V19C16 19.55 15.8042 20.0208 15.4125 20.4125C15.0208 20.8042 14.55 21 14 21H2ZM2 19H14V9H2V19ZM8 16C8.55 16 9.02083 15.8042 9.4125 15.4125C9.80417 15.0208 10 14.55 10 14C10 13.45 9.80417 12.9792 9.4125 12.5875C9.02083 12.1958 8.55 12 8 12C7.45 12 6.97917 12.1958 6.5875 12.5875C6.19583 12.9792 6 13.45 6 14C6 14.55 6.19583 15.0208 6.5875 15.4125C6.97917 15.8042 7.45 16 8 16ZM5 7H11V5C11 4.16667 10.7083 3.45833 10.125 2.875C9.54167 2.29167 8.83333 2 8 2C7.16667 2 6.45833 2.29167 5.875 2.875C5.29167 3.45833 5 4.16667 5 5V7Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+function Accordion({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Root>) {
+  return (
+    <AccordionPrimitive.Root
+      data-slot="accordion"
+      // 8px apart, not on a hairline divider. The 24 on 308:5086 is the gap
+      // between its two children — the group of interactive panels and the
+      // locked one below it — and the panels inside that group sit 8 apart:
+      // 0/195, 203/42, 253/195 on both the light and the dark column.
+      className={cn("flex w-full flex-col gap-2", className)}
       {...props}
     />
   );
 }
 
-function AccordionTrigger({
-  className,
-  children,
-  disabled,
-  ...props
-}: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
+function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
+  return (
+    <AccordionPrimitive.Item
+      data-slot="accordion-item"
+      className={cn(
+        "relative overflow-hidden border border-solid",
+        "transition-[border-color,box-shadow,background-color,border-radius,padding] duration-300 ease-standard",
+        // Resting.
+        "[--ac-x-bg:var(--ac-bg)] [--ac-x-border:var(--ac-border)] [--ac-x-fg:var(--ac-fg)]",
+        "[--ac-x-shadow:var(--ac-shadow)] [--ac-x-radius:var(--ac-radius)]",
+        "[--ac-x-ring:0_0_#0000] [--ac-x-wash:transparent] [--ac-x-pad:0px]",
+        // Hover.
+        "has-[button:hover]:[--ac-x-border:var(--ac-hover-border)]",
+        "has-[button:hover]:[--ac-x-fg:var(--ac-hover-fg)]",
+        "has-[button:hover]:[--ac-x-shadow:var(--ac-hover-shadow)]",
+        // Focus. The ring rides its own slot in the shadow list so that opening
+        // a focused panel — which sets --ac-x-shadow below — does not drop it.
+        "has-[button:focus-visible]:[--ac-x-border:var(--ac-focus-border)]",
+        "has-[button:focus-visible]:[--ac-x-ring:var(--ac-focus-ring)]",
+        // Open. The 1px of padding is what keeps the header's wash off the
+        // border; the header gives back the same 1px from its own inline
+        // padding, so the label stays on the closed state's 25px.
+        "has-[button[data-state=open]]:[--ac-x-bg:var(--ac-open-bg)]",
+        "has-[button[data-state=open]]:[--ac-x-border:var(--ac-open-border)]",
+        "has-[button[data-state=open]]:[--ac-x-fg:var(--ac-open-fg)]",
+        "has-[button[data-state=open]]:[--ac-x-shadow:var(--ac-open-shadow)]",
+        "has-[button[data-state=open]]:[--ac-x-pad:1px]",
+        // Disabled, written last so it outranks the three above at the same
+        // specificity. The file gives it no fill at all — just a wash over
+        // whatever is behind — and pulls the corners in from 12 to 8.
+        "has-[button:disabled]:[--ac-x-bg:transparent]",
+        "has-[button:disabled]:[--ac-x-border:var(--ac-disabled-border)]",
+        "has-[button:disabled]:[--ac-x-fg:var(--ac-disabled-fg)]",
+        "has-[button:disabled]:[--ac-x-radius:var(--ac-disabled-radius)]",
+        "has-[button:disabled]:[--ac-x-wash:var(--ac-disabled-wash)]",
+        "has-[button:disabled]:opacity-[var(--ac-disabled-opacity)]",
+        "rounded-[calc(var(--ac-x-radius))] border-[color:var(--ac-x-border)] p-[calc(var(--ac-x-pad))]",
+        "bg-[color:var(--ac-x-bg)] bg-[image:linear-gradient(var(--ac-x-wash),var(--ac-x-wash))]",
+        "shadow-[var(--ac-x-ring),var(--ac-x-shadow)]",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export interface AccordionTriggerProps extends React.ComponentProps<typeof AccordionPrimitive.Trigger> {
+  /** 211:1506 draws the plus/minus pair; the website page's second row of each
+   *  section swaps it for a chevron that turns over. Nothing else changes. */
+  icon?: "plus" | "chevron";
+}
+
+function AccordionTrigger({ className, children, icon = "plus", ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Header className="flex">
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
-        disabled={disabled}
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 px-6 py-[17px] text-left font-sans text-base font-semibold text-foreground outline-none transition-colors duration-200 ease-out",
-          "data-[state=open]:border-b data-[state=open]:border-primary/10 data-[state=open]:bg-gradient-to-r data-[state=open]:from-primary/5 data-[state=open]:to-transparent data-[state=open]:font-bold data-[state=open]:text-primary",
-          "focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          "disabled:cursor-not-allowed disabled:font-normal disabled:text-muted-foreground disabled:opacity-60",
-          "[&[data-state=open]>svg]:rotate-180",
+          "group/ac flex flex-1 items-center justify-between gap-4 text-left outline-none",
+          "font-sans text-[16px] leading-[24px] font-semibold text-[color:var(--ac-x-fg)]",
+          "px-[25px] py-[9px]",
+          // 300 and the standard curve throughout, so the label, the wash, the
+          // glyph and the panel below all travel together. font-weight is in
+          // the list because the sans is variable — measured going 600 → 700
+          // over the same 300 rather than stepping.
+          "transition-[color,font-weight,padding,border-color] duration-300 ease-standard",
+          "motion-reduce:transition-none",
+          // The wash rides an overlay whose opacity is animated, not the
+          // header's own background-image. A gradient behind var() cannot be
+          // interpolated: an unregistered custom property swaps discretely, so
+          // background-image was arriving at its open value on the first frame
+          // — measured alpha 0.05 at t=8ms — while everything else eased.
+          "relative isolate",
+          "before:absolute before:inset-0 before:-z-10 before:rounded-[inherit]",
+          "before:bg-[image:var(--ac-head-bg)] before:opacity-0 before:content-['']",
+          "before:transition-opacity before:duration-300 before:ease-standard",
+          "motion-reduce:before:transition-none",
+          "data-[state=open]:before:opacity-100",
+          // Open: the header carries the wash and the rule, and gives up 1px of
+          // inline padding to the shell. Its top corners follow the shell's,
+          // one pixel tighter, so the wash does not square off inside them.
+          "data-[state=open]:font-bold",
+          "data-[state=open]:border-b data-[state=open]:border-[color:var(--ac-head-rule)]",
+          "data-[state=open]:rounded-t-[calc(var(--ac-radius)-1px)]",
+          "data-[state=open]:px-[24px] data-[state=open]:pt-[8px] data-[state=open]:pb-[9px]",
+          // Disabled drops to regular weight and the file's tighter leading. It
+          // reaches that leading's 4px back through the padding, because the
+          // file gets there instead by pinning the row to a fixed height — 58
+          // on light against 55 on dark, which would leave the last row of a
+          // stack 14px taller than its siblings, and taller by a different
+          // amount in each mode. The row's tallest content is the 21px lock,
+          // one more than the label's leading, so 10.5 + 21 + 10.5 + 2 of
+          // border keeps it level with the 44 the other four states work out to.
+          "disabled:cursor-not-allowed disabled:leading-[20px] disabled:font-normal disabled:py-[10.5px]",
           className,
         )}
         {...props}
       >
         <span className="min-w-0 flex-1 truncate">{children}</span>
-        {disabled ? (
-          <Lock className="size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-        ) : (
+        {props.disabled ? (
+          <LockGlyph className="h-[21px] w-4 shrink-0" />
+        ) : icon === "chevron" ? (
+          // rotate, not transform: Tailwind v4's rotate-* sets the rotate
+          // property, so a transform transition would never reach it.
           <ChevronDown
-            className="size-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ease-out"
             aria-hidden="true"
+            strokeWidth={GLYPH_STROKE}
+            className={cn(
+              "size-5 shrink-0 transition-[rotate] duration-300 ease-standard motion-reduce:transition-none",
+              // No base rotate is needed: the resting value computes to `none`,
+              // and Chrome interpolates that against an angle as 0deg — the
+              // turn was measured running both ways from it. rotate-0 would
+              // not have helped anyway; Tailwind v4 emits `rotate: none` for
+              // that too, which the CSSOM confirms.
+              "group-data-[state=open]/ac:rotate-180",
+            )}
           />
+        ) : (
+          <PlusMinusGlyph className="size-5 shrink-0" />
         )}
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -106,7 +223,10 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
     >
       <div
         className={cn(
-          "flex flex-col gap-3 bg-primary/5 px-6 py-6 font-sans text-sm leading-relaxed text-muted-foreground backdrop-blur-md",
+          "bg-[color:var(--ac-body-bg)] p-4 backdrop-blur-[var(--ac-body-blur)]",
+          // 211:2102 runs the two paragraphs as consecutive lines of one block,
+          // so they sit on the 20px leading with nothing between them.
+          "font-sans text-[14px] leading-[20px] text-[color:var(--ac-body-fg)]",
           className,
         )}
       >
@@ -116,4 +236,4 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
   );
 }
 
-export { Accordion, AccordionItem, AccordionTrigger, AccordionContent, accordionItemVariants };
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };

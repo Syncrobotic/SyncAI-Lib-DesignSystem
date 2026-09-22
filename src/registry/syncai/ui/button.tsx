@@ -6,7 +6,7 @@ import { Slot as SlotPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[16.5px] font-bold uppercase tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:pointer-events-none disabled:not-aria-busy:opacity-[var(--btn-disabled-opacity,0.5)] disabled:not-aria-busy:saturate-[var(--btn-disabled-saturate,1)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[16.5px] font-bold tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:pointer-events-none disabled:not-aria-busy:opacity-[var(--btn-disabled-opacity,0.5)] disabled:not-aria-busy:saturate-[var(--btn-disabled-saturate,1)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
   {
     variants: {
       variant: {

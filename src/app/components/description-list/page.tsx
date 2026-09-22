@@ -3,62 +3,76 @@ import {
   DescriptionItem,
   DescriptionTerm,
   DescriptionDetails,
+  DescriptionDot,
 } from "@/registry/syncai/ui/description-list";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ------------------------------------------- 01. Horizontal ------------------------------------------- */
 
-const systemFacts = [
-  { term: "SYSTEM ID", detail: "SYNC-90210-BLU" },
-  { term: "UPTIME", detail: "99.98%" },
-  { term: "LATENCY", detail: "12ms" },
+type Fact = { term: string; detail: string; dot?: boolean };
+
+const systemFacts: Fact[] = [
+  { term: "System ID", detail: "SYNC-90210-BLU" },
+  { term: "Uptime", detail: "99.98%" },
+  // 372:8722 puts a 6px marker before this one, and only this one.
+  { term: "Latency", detail: "12ms", dot: true },
 ];
 
-const kernelFacts = [
-  { term: "KERNEL VERSION", detail: "v1.2.4-stable" },
-  { term: "STATUS", detail: "Operational" },
-  { term: "REGION", detail: "us-east-1" },
+const kernelFacts: Fact[] = [
+  { term: "Kernel Version", detail: "v1.2.4-stable" },
+  { term: "Status", detail: "Operational" },
+  { term: "Region", detail: "us-east-1" },
 ];
 
-function SpreadDemo({ label, facts }: { label: string; facts: { term: string; detail: string }[] }) {
+/** The dot belongs to the right-aligned block only, so the column one drops it. */
+const systemFactsPlain: Fact[] = systemFacts.map((fact) => ({ ...fact, dot: false }));
+
+function FactValue({ fact }: { fact: Fact }) {
   return (
-    <div className="flex w-full flex-col gap-8">
-      <p className="text-[9.6px] tracking-[0.96px] text-(--fc-nav-muted) uppercase">{label}</p>
-      <DescriptionList variant="horizontal">
-        {facts.map((fact) => (
-          <DescriptionItem key={fact.term} variant="horizontal">
-            <DescriptionTerm>{fact.term}</DescriptionTerm>
-            <DescriptionDetails>{fact.detail}</DescriptionDetails>
-          </DescriptionItem>
-        ))}
-      </DescriptionList>
-    </div>
+    <>
+      {fact.dot ? <DescriptionDot /> : null}
+      {fact.detail}
+    </>
   );
 }
 
-function ColumnDemo({ label, facts }: { label: string; facts: { term: string; detail: string }[] }) {
+function SpreadDemo({ facts }: { facts: Fact[] }) {
   return (
-    <div className="flex w-full flex-col gap-8">
-      <p className="text-[9.6px] tracking-[0.96px] text-(--fc-nav-muted) uppercase">{label}</p>
-      <DescriptionList variant="horizontal">
-        {facts.map((fact) => (
-          <DescriptionItem key={fact.term} variant="horizontal" className="justify-start gap-4">
-            <DescriptionTerm className="w-40 shrink-0">{fact.term}</DescriptionTerm>
-            <DescriptionDetails>{fact.detail}</DescriptionDetails>
-          </DescriptionItem>
-        ))}
-      </DescriptionList>
-    </div>
+    <DescriptionList variant="horizontal">
+      {facts.map((fact) => (
+        <DescriptionItem key={fact.term} variant="horizontal">
+          <DescriptionTerm>{fact.term}</DescriptionTerm>
+          <DescriptionDetails>
+            <FactValue fact={fact} />
+          </DescriptionDetails>
+        </DescriptionItem>
+      ))}
+    </DescriptionList>
+  );
+}
+
+function ColumnDemo({ facts }: { facts: Fact[] }) {
+  return (
+    <DescriptionList variant="horizontal">
+      {facts.map((fact) => (
+        <DescriptionItem key={fact.term} variant="horizontal" className="justify-start gap-4">
+          <DescriptionTerm className="w-40 shrink-0">{fact.term}</DescriptionTerm>
+          <DescriptionDetails>
+            <FactValue fact={fact} />
+          </DescriptionDetails>
+        </DescriptionItem>
+      ))}
+    </DescriptionList>
   );
 }
 
 /* -------------------------------------------- 02. Vertical -------------------------------------------- */
 
 const securityFacts = [
-  { term: "ACCESS CONTROL POLICY", detail: "Multi-factor authentication required for all elevated" },
-  { term: "ENCRYPTION STANDARD", detail: "AES-256-GCM (Hardware Accelerated)" },
-  { term: "DEPLOYMENT DATE", detail: "October 24, 2024 • 14:22 UTC" },
+  { term: "Access Control Policy", detail: "Multi-factor authentication required for all elevated" },
+  { term: "Encryption Standard", detail: "AES-256-GCM (Hardware Accelerated)" },
+  { term: "Deployment Date", detail: "October 24, 2024 • 14:22 UTC" },
 ];
 
 function VerticalDemo() {
@@ -76,13 +90,13 @@ function VerticalDemo() {
 
 /* ---------------------------------------------- 03. Grid ----------------------------------------------- */
 
-const modelFacts = [
-  { term: "MODEL TYPE", detail: "Neural-Sync-V4" },
-  { term: "PARAMETERS", detail: "175B (Optimized)" },
-  { term: "CONTEXT WINDOW", detail: "128k Tokens" },
-  { term: "THROUGHPUT", detail: "840 Tokens/sec" },
-  { term: "ARCHITECTURE", detail: "Sparse MoE" },
-  { term: "QUANTIZATION", detail: "FP8 Linear" },
+const modelFacts: Fact[] = [
+  { term: "Model Type", detail: "Neural-Sync-V4" },
+  { term: "Parameters", detail: "175B (Optimized)" },
+  { term: "Context Window", detail: "128k Tokens" },
+  { term: "Throughput", detail: "840 Tokens/sec" },
+  { term: "Architecture", detail: "Sparse MoE" },
+  { term: "Quantization", detail: "FP8 Linear" },
 ];
 
 function GridDemo() {
@@ -91,7 +105,9 @@ function GridDemo() {
       {modelFacts.map((fact) => (
         <DescriptionItem key={fact.term} variant="grid">
           <DescriptionTerm>{fact.term}</DescriptionTerm>
-          <DescriptionDetails>{fact.detail}</DescriptionDetails>
+          <DescriptionDetails>
+            <FactValue fact={fact} />
+          </DescriptionDetails>
         </DescriptionItem>
       ))}
     </DescriptionList>
@@ -106,12 +122,9 @@ export default function DescriptionListPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Description List</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Description List</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Description List 是一種結構化的資訊展示元件，用於呈現一組或多組標題與內容對應的唯讀數據，通常成組出現，擁有嚴格的對齊線與視覺階層，專注於在緊湊的版面中，提供高可讀性、高掃視性的資料檢視體驗。
+            Description List 是一種結構化的資訊展示元件，用於呈現一組或多組鍵值對對應的唯讀數據，通常成組出現，擁有嚴格的對齊線與視覺階層，專注於在緊湊的版面中，為審批、詳情或個人資料提供高可讀性、高掃視性的資料檢視體驗。
           </p>
         </header>
       </Reveal>
@@ -124,16 +137,16 @@ export default function DescriptionListPage() {
             code={`<DescriptionList variant="horizontal">\n  <DescriptionItem variant="horizontal">\n    <DescriptionTerm>SYSTEM ID</DescriptionTerm>\n    <DescriptionDetails>SYNC-90210-BLU</DescriptionDetails>\n  </DescriptionItem>\n  <DescriptionItem variant="horizontal">\n    <DescriptionTerm>UPTIME</DescriptionTerm>\n    <DescriptionDetails>99.98%</DescriptionDetails>\n  </DescriptionItem>\n  <DescriptionItem variant="horizontal">\n    <DescriptionTerm>LATENCY</DescriptionTerm>\n    <DescriptionDetails>12ms</DescriptionDetails>\n  </DescriptionItem>\n</DescriptionList>\n\n{/* Fixed-width label column: override the row's justify-between and size the term */}\n<DescriptionItem variant="horizontal" className="justify-start gap-4">\n  <DescriptionTerm className="w-40 shrink-0">SYSTEM ID</DescriptionTerm>\n  <DescriptionDetails>SYNC-90210-BLU</DescriptionDetails>\n</DescriptionItem>`}
           >
             <PreviewPanel className="flex-col items-stretch">
-              <SpreadDemo label="Right-aligned" facts={systemFacts} />
+              <SpreadDemo facts={systemFacts} />
             </PreviewPanel>
             <PreviewPanel dark className="flex-col items-stretch">
-              <SpreadDemo label="Right-aligned" facts={kernelFacts} />
+              <SpreadDemo facts={kernelFacts} />
             </PreviewPanel>
             <PreviewPanel className="flex-col items-stretch">
-              <ColumnDemo label="Atmospheric Light" facts={systemFacts} />
+              <ColumnDemo facts={systemFactsPlain} />
             </PreviewPanel>
             <PreviewPanel dark className="flex-col items-stretch">
-              <ColumnDemo label="Bioluminescent Deep" facts={kernelFacts} />
+              <ColumnDemo facts={kernelFacts} />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>

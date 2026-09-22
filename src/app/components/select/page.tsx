@@ -14,7 +14,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "px-1 font-sans text-[14px]/[normal] font-bold uppercase",
+        "px-1 font-sans text-[14px]/[normal] font-bold",
         tone === "default" && "text-[color:var(--sel-label-fg)]",
         tone === "muted" && "text-[color:var(--sel-label-muted-fg)]",
         tone === "error" && "text-[color:var(--sel-error)]",
@@ -79,7 +79,7 @@ function PortalHost({ children }: { children: (container: HTMLDivElement | null)
 function SingleSelectDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
     <div className="flex w-full flex-col gap-8">
-      <Field label="預設狀態 DEFAULT">
+      <Field label="預設狀態 Default">
         <Select defaultValue={dark ? "beta" : undefined}>
           <SelectTrigger>
             <SelectValue placeholder="Select Parameters..." />
@@ -91,7 +91,7 @@ function SingleSelectDemo({ dark, container }: { dark?: boolean; container?: HTM
           </SelectContent>
         </Select>
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Select disabled defaultValue="locked">
           <SelectTrigger>
             <Lock className="size-3 shrink-0" aria-hidden="true" />
@@ -103,10 +103,10 @@ function SingleSelectDemo({ dark, container }: { dark?: boolean; container?: HTM
         </Select>
       </Field>
       <Field
-        label="驗證錯誤 VALIDATION BREACH"
+        label="驗證錯誤 Validation Breach"
         tone="error"
         helper={
-          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+          dark ? "Critical: Refractive Singularity Detected" : "Refractive index out of range: expected 1.3 - 2.4"
         }
       >
         <Select defaultValue="corrupted">
@@ -219,7 +219,7 @@ function LayerOption({ label, caption, checked }: { label: string; caption: stri
           {label}
         </span>
         <span
-          className="truncate font-sans text-[10px]/[13.5px] uppercase text-[color:var(--sel-check-caption-fg)]"
+          className="truncate font-sans text-[10px]/[13.5px] text-[color:var(--sel-check-caption-fg)]"
           style={{
             opacity: checked
               ? "var(--sel-check-caption-active-opacity)"
@@ -299,9 +299,9 @@ function CheckSelectField({
 function CheckSelectDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
     <div className="flex w-full flex-col gap-8">
-      <CheckSelectField label="摺疊狀態 COLLAPSED (SUMMARY)" variant="summary" container={container} />
-      <CheckSelectField label="摺疊狀態 COLLAPSED (Concatenated)" variant="concatenated" container={container} />
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <CheckSelectField label="摺疊狀態 Collapsed (Summary)" variant="summary" container={container} />
+      <CheckSelectField label="摺疊狀態 Collapsed (Concatenated)" variant="concatenated" container={container} />
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Select disabled defaultValue="locked">
           <SelectTrigger>
             <Lock className="size-3 shrink-0" aria-hidden="true" />
@@ -313,10 +313,10 @@ function CheckSelectDemo({ dark, container }: { dark?: boolean; container?: HTML
         </Select>
       </Field>
       <Field
-        label="驗證錯誤 VALIDATION BREACH"
+        label="驗證錯誤 Validation Breach"
         tone="error"
         helper={
-          dark ? "CRITICAL: REFRACTIVE SINGULARITY DETECTED" : "Refractive index out of range: expected 1.3 - 2.4"
+          dark ? "Critical: Refractive Singularity Detected" : "Refractive index out of range: expected 1.3 - 2.4"
         }
       >
         <Select defaultValue="corrupted">
@@ -341,9 +341,6 @@ export default function SelectPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Select</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Select</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             選擇組件是系統中處理結構化決策的核心媒介，當輸入選項超過三項或需要節省介面空間時，選擇組件透過下拉式清單提供預定義的選項，在減少用戶的輸入負擔，同時確保輸入數據的格式高度統一，維持系統數據的一致性。

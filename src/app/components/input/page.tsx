@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { CircleAlert, Eye, EyeOff, Minus, Plus, Search } from "lucide-react";
+import { CircleAlert, Eye, EyeOff, Minus, Plus } from "lucide-react";
 import { Input, Textarea, inputVariants } from "@/registry/syncai/ui/input";
+import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
@@ -14,7 +15,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-sans text-[14px]/[normal] font-bold uppercase",
+        "font-sans text-[14px]/[normal] font-bold",
         tone === "default" && "text-[color:var(--in-label-fg)]",
         tone === "muted" && "text-[color:var(--in-label-muted-fg)]",
         tone === "error" && "text-[color:var(--in-error)]",
@@ -68,14 +69,14 @@ function Field({
 function TextInputDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label="提示文字 PLACEHOLDER">
+      <Field label="提示文字 Placeholder">
         <Input placeholder="請輸入內容..." />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Input disabled defaultValue={dark ? "深色按下" : undefined} placeholder={dark ? undefined : "受保護欄位"} />
       </Field>
       <Field
-        label="驗證錯誤 ERROR"
+        label="驗證錯誤 Error"
         tone="error"
         helper={dark ? "偵測到數據不匹配。" : "此欄位為必填項以進行驗證"}
       >
@@ -96,10 +97,10 @@ function TextInputDemo({ dark }: { dark?: boolean }) {
 function TextareaDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label="提示文字 PLACEHOLDER">
+      <Field label="提示文字 Placeholder">
         <Textarea placeholder={dark ? "輸入日誌..." : "請輸入詳細描述..."} />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <Textarea
           disabled
           defaultValue={dark ? "系統已鎖定" : undefined}
@@ -107,7 +108,7 @@ function TextareaDemo({ dark }: { dark?: boolean }) {
         />
       </Field>
       <Field
-        label="錯誤狀態 ERROR"
+        label="錯誤狀態 Error"
         tone="error"
         aside={<span className="font-sans text-[12px] text-[color:var(--in-helper-fg)]">{dark ? "200 / 200 字" : "200/200"}</span>}
         helper={undefined}
@@ -188,13 +189,13 @@ function NumberStepper({
 function NumberInputDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label="預設狀態 DEFAULT">
+      <Field label="預設狀態 Default">
         <NumberStepper defaultValue={dark ? 75.5 : 42} />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <NumberStepper defaultValue={0} disabled />
       </Field>
-      <Field label="錯誤狀態 ERROR" tone="error" helper={dark ? "數值區間應小於100。" : "數值區間應大於0。"}>
+      <Field label="錯誤狀態 Error" tone="error" helper={dark ? "數值區間應小於100。" : "數值區間應大於0。"}>
         <NumberStepper defaultValue={dark ? 999 : -1} invalid />
       </Field>
     </div>
@@ -259,13 +260,13 @@ function PasswordField({
 function PasswordInputDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label={dark ? "提示文字 PLACEHOLDER" : "預設狀態 DEFAULT"}>
+      <Field label={dark ? "提示文字 Placeholder" : "預設狀態 Default"}>
         <PasswordField placeholder="請輸入密碼..." revealed={dark} />
       </Field>
-      <Field label="禁用狀態 DISABLED" tone="muted">
+      <Field label="禁用狀態 Disabled" tone="muted">
         <PasswordField value={dark ? "•••••••" : "secret"} disabled />
       </Field>
-      <Field label="錯誤狀態 ERROR" tone="error" helper="密碼應包含英文與數字。">
+      <Field label="錯誤狀態 Error" tone="error" helper="密碼應包含英文與數字。">
         <PasswordField value="short" invalid />
       </Field>
     </div>
@@ -274,37 +275,40 @@ function PasswordInputDemo({ dark }: { dark?: boolean }) {
 
 /* --------------------------------- 05. Search Input ---------------------------------- */
 
-function SearchField({ placeholder, value, invalid }: { placeholder?: string; value?: string; invalid?: boolean }) {
+function SearchField({
+  placeholder = "輸入關鍵字...",
+  value,
+  invalid,
+}: {
+  placeholder?: string;
+  value?: string;
+  invalid?: boolean;
+}) {
+  const [query, setQuery] = React.useState(value ?? "");
   return (
-    <div className="relative">
-      <Search
-        className="pointer-events-none absolute top-1/2 left-[var(--in-px)] z-10 size-5 -translate-y-1/2 text-[color:var(--in-placeholder)]"
-        aria-hidden="true"
-      />
-      <Input
-        placeholder={placeholder}
-        defaultValue={value}
-        aria-invalid={invalid || undefined}
-        className={cn("pl-[calc(var(--in-px)+28px)]", invalid && "pr-10")}
-      />
-      {invalid ? (
-        <CircleAlert
-          className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
-          aria-hidden="true"
-        />
-      ) : null}
-    </div>
+    <SearchInput
+      placeholder={placeholder}
+      value={query}
+      onValueChange={setQuery}
+      aria-invalid={invalid || undefined}
+    />
   );
 }
 
 function SearchInputDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label="提示文字 PLACEHOLDER">
+      <Field label="提示文字 Placeholder">
         <SearchField placeholder="輸入關鍵字..." />
       </Field>
-      <Field label="錯誤狀態 ERROR" tone="error" helper="不可輸入符號。">
-        <SearchField value={dark ? "No results" : "###"} invalid />
+      <Field label="已輸入 Filled" helper="有內容時右側出現清除按鈕。">
+        <SearchField placeholder="輸入關鍵字..." value={dark ? "Refractive" : "生產環境"} />
+      </Field>
+      <Field label="錯誤狀態 Error" tone="error" helper="不可輸入符號。">
+        {/* Carries the placeholder like the other two: clearing an invalid
+            query leaves the field empty, and without one it went blank with
+            nothing to say what belongs there. */}
+        <SearchField placeholder="輸入關鍵字..." value={dark ? "No results" : "###"} invalid />
       </Field>
     </div>
   );
@@ -400,11 +404,11 @@ function OtpRow({ values: initialValues, invalid }: { values: string[]; invalid?
 function OtpInputDemo({ dark }: { dark?: boolean }) {
   return (
     <div className="flex w-full flex-col gap-6">
-      <Field label="預設狀態 DEFAULT">
+      <Field label="預設狀態 Default">
         <OtpRow values={["", "", "", "", "", ""]} />
       </Field>
       <Field
-        label="驗證錯誤 ERROR"
+        label="驗證錯誤 Error"
         tone="error"
         helper={dark ? "偵測到不正確的代碼。" : "驗證碼錯誤，請重新輸入。"}
       >
@@ -422,9 +426,6 @@ export default function InputPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <p className="font-sans text-xs font-bold uppercase tracking-[2.4px] text-(--fc-eyebrow)">
-            Components &gt; <span>Input</span>
-          </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Input</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Input 是系統展現交互精確度與數據收集的關鍵原子元件，被視為一個具備即時感知能力的智慧模塊，透過精細的狀態反饋，以及前/後置圖示與輔助提示字，確保使用者在輸入複雜指令或數據時，始終維持流暢的認知節奏。</p>

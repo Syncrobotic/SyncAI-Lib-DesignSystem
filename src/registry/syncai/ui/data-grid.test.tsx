@@ -31,12 +31,15 @@ describe("DataGrid", () => {
   it("sorts rows ascending then descending when the sortable header is clicked", () => {
     render(<DataGrid columns={columns} data={rows} getRowId={(r) => r.id} pageSize={10} />);
     const header = screen.getByText("次數").closest('[data-slot="table-head"]')!;
+    // The affordance is a button inside the cell, so that is what a click has
+    // to land on; the th keeps aria-sort.
+    const button = header.querySelector("button")!;
 
-    fireEvent.click(header);
+    fireEvent.click(button);
     expect(header).toHaveAttribute("aria-sort", "ascending");
     expect(firstBodyRowText()).toContain("車輛違停告警");
 
-    fireEvent.click(header);
+    fireEvent.click(button);
     expect(header).toHaveAttribute("aria-sort", "descending");
     expect(firstBodyRowText()).toContain("聊天嬉鬧告警");
   });
