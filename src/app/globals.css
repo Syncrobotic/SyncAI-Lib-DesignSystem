@@ -16,6 +16,15 @@
   --neutral-800: #151d2e;
   --neutral-900: #0b1120;
 
+  /* 介面的底色與文字 —— Foundations › Color「中性色階」列的那一組，按角色
+     命名而不是按階數。每一個值系統裡早就在用（元件層的 --cb-*、--in-* 等都
+     指著同一批顏色），這裡把它們收成一個有名字的來源，文件頁才有東西可指。 */
+  --bg-base: #f5f4fa;
+  --bg-surface: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #565670;
+  --text-disabled: #8f8fa8;
+
   /* ---- Brand + semantic (Figma) ---- */
   --brand-syncrobotic: #5347a8;
   --brand-orbie: #0047c7;
@@ -104,7 +113,7 @@
   --brand-chart-2-bright: #a8edfa;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
-  --semantic-error: #af5a5a;
+  --semantic-error: #c0392b;
   --semantic-info: #5676ab;
 
   /* ---- Badge "soft" tone (Figma Components > Badge, node 312:5451) ----
@@ -118,7 +127,7 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: #af5a5a;
+  --badge-error-soft-fg: var(--semantic-error);
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
@@ -725,10 +734,12 @@
   --alert-success-fg: var(--semantic-success);
   --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
   --alert-warning-fg: var(--semantic-warning);
-  /* The file's red here is the destructive ramp's own, not the muted
-     --semantic-error the rest of the system's tints use. */
-  --alert-error-bg: color-mix(in srgb, #be372d 20%, rgba(255, 255, 255, 0.82));
-  --alert-error-fg: #be372d;
+  /* Was the destructive ramp's own #be372d, a hair off --semantic-error's
+     old muted rose. The Color page (1275:14042) gives the semantic red as
+     #c0392b — the same brick — so the two are one value now and Alert reads
+     it from the token like its three siblings do. */
+  --alert-error-bg: color-mix(in srgb, var(--semantic-error) 20%, rgba(255, 255, 255, 0.82));
+  --alert-error-fg: var(--semantic-error);
   --alert-neutral-bg: var(--neutral-100);
   --alert-neutral-fg: var(--neutral-600);
   /* The glyph takes the hue in light; dark overrides all five to white. */
@@ -825,8 +836,10 @@
   --fc-nav-active: #1a1633;
   --fc-sidebar-heading: #2d2463;
   --fc-eyebrow: #3b2e8f;
-  --fc-body: #475569;
-  --fc-heading-strong: #0f172a;
+  /* 文件站的內文與強調標題原本是 slate 的 600 / 900，跟系統自己的淡紫灰不是
+     同一種灰 —— 同一頁上兩套灰會互相說謊。收到 Color 頁列的那兩個值。 */
+  --fc-body: #565670;
+  --fc-heading-strong: #1a1a2e;
   --fc-anchor-grey: #515353;
   --fc-tab-rule: rgba(201, 196, 212, 0.2);
 
@@ -1423,7 +1436,22 @@
 }
 
 .dark {
+
+  /* Color 頁「中性色階」的暗色那一列。 */
+  --bg-base: #0b0b14;
+  --bg-surface: #161626;
+  --text-primary: #f0f0f5;
+  --text-secondary: #b0b0c4;
+  --text-disabled: #71718a;
   color-scheme: dark;
+
+  /* 語意色在暗色模式是另一組值（Color 頁 1275:14281 上下兩列畫的就是這件
+     事）：同一個 token，亮底上是沉的，暗底上要亮得起來。元件層本來就各自
+     寫著這四個值，現在它們有同一個來源。 */
+  --semantic-success: #4ade80;
+  --semantic-warning: #fbbf24;
+  --semantic-error: #ff5252;
+  --semantic-info: #60a5fa;
   /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
   --background: var(--neutral-900);
   --foreground: var(--neutral-100);
@@ -1946,8 +1974,10 @@
   --statistic-value-fg: #f0f0f5;
   --statistic-meta-fg: #b0b0c4;
   --statistic-spark: var(--brand-active);
-  --statistic-trend-up-bg: var(--semantic-success);
-  --statistic-trend-down-bg: var(--semantic-error);
+  /* 釘在原本解析出來的值：--semantic-* 在暗色被改寫成亮版之後，這兩顆
+     趨勢片不跟著變亮，維持它自己那張圖的樣子。 */
+  --statistic-trend-up-bg: #4f805c;
+  --statistic-trend-down-bg: #c0392b;
 
   --timeline-connector: #334155;
   --timeline-node-bg: #0f172a;
@@ -2408,6 +2438,13 @@
    Used by the docs "light" preview panel so components render their
    light appearance even when the global theme is dark. */
 .light {
+
+  /* 同一組的亮色那一列 —— 強制 .light 的預覽框裡要回得來。 */
+  --bg-base: #f5f4fa;
+  --bg-surface: #ffffff;
+  --text-primary: #1a1a2e;
+  --text-secondary: #565670;
+  --text-disabled: #8f8fa8;
   color-scheme: light;
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -2439,7 +2476,7 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: #af5a5a;
+  --badge-error-soft-fg: var(--semantic-error);
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
@@ -3398,10 +3435,12 @@
   --alert-success-fg: var(--semantic-success);
   --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
   --alert-warning-fg: var(--semantic-warning);
-  /* The file's red here is the destructive ramp's own, not the muted
-     --semantic-error the rest of the system's tints use. */
-  --alert-error-bg: color-mix(in srgb, #be372d 20%, rgba(255, 255, 255, 0.82));
-  --alert-error-fg: #be372d;
+  /* Was the destructive ramp's own #be372d, a hair off --semantic-error's
+     old muted rose. The Color page (1275:14042) gives the semantic red as
+     #c0392b — the same brick — so the two are one value now and Alert reads
+     it from the token like its three siblings do. */
+  --alert-error-bg: color-mix(in srgb, var(--semantic-error) 20%, rgba(255, 255, 255, 0.82));
+  --alert-error-fg: var(--semantic-error);
   --alert-neutral-bg: var(--neutral-100);
   --alert-neutral-fg: var(--neutral-600);
   /* The glyph takes the hue in light; dark overrides all five to white. */

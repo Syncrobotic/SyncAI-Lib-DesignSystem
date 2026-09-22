@@ -1,4 +1,5 @@
 import { CopyValue } from "@/components/foundations/copy-value";
+import { tableCardClass, tableCardStyle, tableHeadCell, tableHeadClass, tableHeadStyle, tableRowClass } from "@/components/foundations/table-chrome";
 import { Reveal } from "@/components/motion/reveal";
 
 type BreakpointRow = {
@@ -30,7 +31,7 @@ function SectionHeading({ title }: { title: string }) {
 
 function BreakpointRowView({ row }: { row: BreakpointRow }) {
   return (
-    <div className={`grid ${tableGridCols} items-center gap-x-4 border-t border-[#f3f4f6] px-6 py-5 first:border-t-0`}>
+    <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
       <span className="font-sans text-sm text-(--brand-syncrobotic)">{row.token}</span>
       <span className={`font-mono text-sm ${row.widthMuted ? "text-[#9ca3af]" : "text-(--fc-anchor-grey)"}`}>{row.width}</span>
       <span className="text-sm text-(--fc-anchor-grey)">{row.columns}</span>
@@ -194,13 +195,13 @@ export default function FoundationsBreakpointsPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Breakpoint Scale Table 斷點規範表" />
-        <div className="overflow-x-auto rounded-xl border bg-white" style={{ borderColor: "#e5e7eb" }}>
+        <div className={tableCardClass} style={tableCardStyle}>
           <div className="min-w-[640px]">
-            <div className={`grid ${tableGridCols} gap-x-4 border-b px-6 py-4`} style={{ background: "#f9fafb", borderColor: "#e5e7eb" }}>
-              <span className="font-sans text-[10px] font-bold tracking-[2px] text-(--fc-eyebrow)">Token</span>
-              <span className="font-sans text-[10px] font-bold tracking-[2px] text-(--fc-eyebrow)">Width</span>
-              <span className="font-sans text-[10px] font-bold tracking-[2px] text-(--fc-eyebrow)">Columns</span>
-              <span className="font-sans text-[10px] font-bold tracking-[2px] text-(--fc-eyebrow)">Gutter</span>
+            <div className={`grid ${tableGridCols} gap-x-4 ${tableHeadClass}`} style={tableHeadStyle}>
+              <span className={tableHeadCell}>Token</span>
+              <span className={tableHeadCell}>Width</span>
+              <span className={tableHeadCell}>Columns</span>
+              <span className={tableHeadCell}>Gutter</span>
             </div>
             <div>
               {breakpointScale.map((row) => (

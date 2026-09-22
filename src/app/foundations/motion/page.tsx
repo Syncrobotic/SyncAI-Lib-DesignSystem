@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUp, Maximize2, Minimize2, X } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { tableCardClass, tableCardStyle, tableHeadCell, tableHeadClass, tableHeadStyle, tableRowClass } from "@/components/foundations/table-chrome";
 import { Reveal } from "@/components/motion/reveal";
 
 type DurationRow = {
@@ -82,7 +83,7 @@ function SectionHeading({ title }: { title: string }) {
 
 function DurationRowView({ row }: { row: DurationRow }) {
   return (
-    <div className={`grid ${tableGridCols} items-center gap-x-4 border-t border-[#f3f4f3] px-5 py-5 first:border-t-0`}>
+    <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
       <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[#f4f4f5] px-2 py-1">
         <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
         <CopyValue value={row.cssVar} className="size-3 text-(--neutral-400)" />
@@ -217,11 +218,11 @@ export default function FoundationsMotionPage() {
               為了確保操作體驗的一致性，系統內所有互動轉場必須嚴格對應至這四組基礎持續時間，以此構建出層次分明且具備邏輯律動感的介面語言。
             </p>
           </div>
-          <div className="overflow-hidden rounded-lg border bg-white lg:col-span-2" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
-            <div className={`grid ${tableGridCols} gap-x-4 px-5 py-5`} style={{ background: "#f3f4f3" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Value</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-[#474552]">Recommended Usage</span>
+          <div className={`${tableCardClass} lg:col-span-2`} style={tableCardStyle}>
+            <div className={`grid ${tableGridCols} gap-x-4 ${tableHeadClass}`} style={tableHeadStyle}>
+              <span className={tableHeadCell}>Token</span>
+              <span className={tableHeadCell}>Value</span>
+              <span className={tableHeadCell}>Recommended Usage</span>
             </div>
             <div>
               {durationScale.map((row) => (

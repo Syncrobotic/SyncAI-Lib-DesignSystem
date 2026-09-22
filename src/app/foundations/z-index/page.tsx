@@ -1,4 +1,5 @@
 import { CopyValue } from "@/components/foundations/copy-value";
+import { tableCardClass, tableCardStyle, tableHeadCell, tableHeadClass, tableHeadStyle, tableRowClass } from "@/components/foundations/table-chrome";
 import { Reveal } from "@/components/motion/reveal";
 
 type ZIndexRow = {
@@ -49,7 +50,7 @@ function SectionHeading({ title }: { title: string }) {
 
 function ZIndexRowView({ row }: { row: ZIndexRow }) {
   return (
-    <div className={`grid ${tableGridCols} items-center gap-x-4 border-t border-[#f1f5f9] px-8 py-6 first:border-t-0`}>
+    <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-6`}>
       <div className="flex w-fit items-center gap-1.5">
         <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
         <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
@@ -208,12 +209,12 @@ export default function FoundationsZIndexPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Z-index Scale 變數規範" />
-        <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
+        <div className={tableCardClass} style={tableCardStyle}>
           <div className="min-w-[640px]">
-            <div className={`grid ${tableGridCols} gap-x-4 border-b px-8 py-5`} style={{ background: "#f3f4f3", borderColor: "rgba(228,228,231,0.5)" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Value</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Recommended Usage</span>
+            <div className={`grid ${tableGridCols} gap-x-4 ${tableHeadClass}`} style={tableHeadStyle}>
+              <span className={tableHeadCell}>Token</span>
+              <span className={tableHeadCell}>Value</span>
+              <span className={tableHeadCell}>Recommended Usage</span>
             </div>
             <div>
               {zIndexScale.map((row) => (

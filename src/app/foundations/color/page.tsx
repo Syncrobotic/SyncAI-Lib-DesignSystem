@@ -1,25 +1,31 @@
-import type { ComponentType } from "react";
-import { CheckCircle2, CircleX, Eye, Info, Link2, Layers3, TriangleAlert } from "lucide-react";
+import type { ComponentType, CSSProperties } from "react";
+import { Blend, Boxes, Building2, CheckCircle2, CircleX, Info, Layers3, TriangleAlert } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
 import { Reveal } from "@/components/motion/reveal";
 
-type Feature = { icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>; title: string; desc: string };
+type Glyph = ComponentType<{ className?: string; style?: CSSProperties; "aria-hidden"?: boolean }>;
 
+type Feature = { icon: Glyph; title: string; desc: string };
+
+/* 檔案裡這三段各是六十幾個字，擠在 187 寬的格子裡是七行 —— 是拿來讀完的文案，
+   不是拿來掃過的。各留一句：一句說它做什麼，一句說為什麼有用。 */
 const anchorFeatures: Feature[] = [
   {
-    icon: Eye,
+    // 兩個圓疊在一起：這一格講的就是把幾組品牌色調和掉。
+    icon: Blend,
     title: "視覺減壓",
-    desc: "定錨灰具備極佳中性特質，能有效中和多組品牌色衝擊。在長時間操作下引導視覺回歸穩定，降低大腦認知負荷，確保使用者維持高效冷靜。",
+    desc: "中和多組品牌色的衝擊，長時間操作下讓視覺回到穩定。",
   },
   {
-    icon: Link2,
-    title: "跨產品的一致性語彙",
-    desc: "在不同子產品間，定錨灰是唯一的共同語言，確保使用者即便切換不同子產品，成為辨識核心架構的導航路標，建立集體行為記憶與品牌信任感。",
+    // 三個方塊：三個子產品共用同一個顏色，比一條鎖鏈更接近字面。
+    icon: Boxes,
+    title: "一致的語彙",
+    desc: "三個子產品之間唯一不變的顏色，切換時仍然認得出來。",
   },
   {
     icon: Layers3,
-    title: "層次深度的基準儀",
-    desc: "作為物理感最強的顏色，它定義了介面深度的起點。在複雜的玻璃擬態布局中扮演底座角色，為上方組件提供明確對比，建構出精密的空間秩序。",
+    title: "深度的基準",
+    desc: "介面深度的起點，為上層元件提供對比與空間秩序。",
   },
 ];
 
@@ -74,52 +80,35 @@ const gradients = [
   },
 ];
 
-const semantics = [
-  {
-    name: "Success",
-    hex: "#4F805C",
-    token: "--semantic-success",
-    color: "var(--semantic-success)",
-    tint: "color-mix(in srgb, var(--semantic-success) 10%, transparent)",
-    icon: CheckCircle2,
-  },
-  {
-    name: "Warning",
-    hex: "#D4A520",
-    token: "--semantic-warning",
-    color: "var(--semantic-warning)",
-    tint: "color-mix(in srgb, var(--semantic-warning) 10%, transparent)",
-    icon: TriangleAlert,
-  },
-  {
-    name: "Error",
-    hex: "#AF5A5A",
-    token: "--semantic-error",
-    color: "var(--semantic-error)",
-    tint: "color-mix(in srgb, var(--semantic-error) 10%, transparent)",
-    icon: CircleX,
-  },
-  {
-    name: "Info",
-    hex: "#5676AB",
-    token: "--semantic-info",
-    color: "var(--semantic-info)",
-    tint: "color-mix(in srgb, var(--semantic-info) 10%, transparent)",
-    icon: Info,
-  },
+/* 語意色有亮、暗兩套值，檔案（1275:14281）把它們上下兩列並排 —— 同一個
+   token 在兩個模式下不是同一個顏色，這件事只有並排才看得出來。 */
+type Semantic = { name: string; token: string; icon: Glyph; light: string; dark: string };
+
+const semantics: Semantic[] = [
+  { name: "Success", token: "--semantic-success", icon: CheckCircle2, light: "#4F805C", dark: "#4ADE80" },
+  { name: "Warning", token: "--semantic-warning", icon: TriangleAlert, light: "#D4A520", dark: "#FBBF24" },
+  { name: "Error", token: "--semantic-error", icon: CircleX, light: "#C0392B", dark: "#FF5252" },
+  { name: "Info", token: "--semantic-info", icon: Info, light: "#5676AB", dark: "#60A5FA" },
 ];
 
-const neutrals = [
-  { step: "900", hex: "#0B1120", desc: "主背景色 (Main BG)：頁面最底層", light: true },
-  { step: "800", hex: "#151D2E", desc: "層級背景 (Surface)：卡片", light: true },
-  { step: "700", hex: "#1E293B", desc: "突顯背景 (Elevated)：選單、Hover 狀態", light: true },
-  { step: "600", hex: "#334155", desc: "分界線 (Border)：預設邊框、分隔線", light: true },
-  { step: "500", hex: "#64748B", desc: "禁用/佔位符：Disabled、Placeholder", light: true },
-  { step: "400", hex: "#94A3B8", desc: "次要文字：輔助說明、Helper Text", light: true },
-  { step: "300", hex: "#CBD5E1", desc: "正文內容：主要閱讀文字", light: false },
-  { step: "200", hex: "#E2E8F0", desc: "強調文字：標題、重要標籤", light: false, border: true },
-  { step: "100", hex: "#F1F5F9", desc: "極亮文字：滑鼠經過時的高亮文字", light: false, border: true },
-  { step: "50", hex: "#F8FAFC", desc: "純白反饋：極端強調或點亮態", light: false, border: true },
+/* 中性色階按角色命名，不按階數：一排暗色模式，一排亮色模式，兩排位置一一
+   對應（1275:14422）。`onDark` 決定色塊裡那行標籤要用深的還是淺的。 */
+type Neutral = { token: string; hex: string; desc: string; onDark: boolean; border?: boolean };
+
+const neutrals: Neutral[] = [
+  { token: "bg-base", hex: "#0B0B14", desc: "暗背景模式內容背景，頁面最底層", onDark: true },
+  // 檔案的暗色那一列把它寫成 bg-surface0，亮色那一列寫 bg-surface —— 同一個
+  // 角色，兩個名字。程式裡只有 --bg-surface，所以這裡兩列都用它。
+  { token: "bg-surface", hex: "#161626", desc: "暗背景模式選單背景、卡片背景", onDark: true },
+  { token: "text-primary", hex: "#F0F0F5", desc: "暗背景模式主要文字、標題", onDark: false, border: true },
+  { token: "text-secondary", hex: "#B0B0C4", desc: "暗背景模式次要文字、描述內容、圖示", onDark: false },
+  { token: "text-disabled", hex: "#71718A", desc: "暗背景模式禁用狀態文字", onDark: true },
+  { token: "bg-base", hex: "#F5F4FA", desc: "亮背景模式內容背景，頁面最底層", onDark: false, border: true },
+  { token: "bg-surface", hex: "#FFFFFF", desc: "亮背景模式選單背景、卡片背景", onDark: false, border: true },
+  { token: "text-primary", hex: "#1A1A2E", desc: "亮背景模式主要文字、標題", onDark: true },
+  { token: "text-secondary", hex: "#565670", desc: "亮背景模式次要文字、描述內容、圖示", onDark: true },
+  // #8F8FA8 是中間調：白字在上面只有 3.15，墨字有 5.0 —— 這一塊要用墨。
+  { token: "text-disabled", hex: "#8F8FA8", desc: "亮背景模式禁用狀態文字", onDark: false },
 ];
 
 function SectionRule({ title, color }: { title: string; color: string }) {
@@ -134,27 +123,29 @@ function SectionRule({ title, color }: { title: string; color: string }) {
 
 function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div
         className="flex h-48 flex-col justify-between rounded-md p-4"
         style={{ background: item.bg }}
       >
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-xs font-bold tracking-[1px] text-white backdrop-blur-[2px]">
           {item.badge}
         </span>
-        <span className="font-sans text-[10px] tracking-[-0.5px] text-white/80">{item.subtitle}</span>
+        <span className="font-sans text-xs tracking-[-0.5px] text-white/85">{item.subtitle}</span>
       </div>
-      <div className="flex items-end justify-between pt-6">
-        <div className="flex flex-col gap-1">
+      {/* 色碼跟著名字走，token 自己一行：--LOCALMIND-PRIMARY 這種長度跟色碼
+          並排時只剩 4px，看起來像要撞上去（--SYNCROBOTIC-PRIMARY 根本是 0）。 */}
+      <div className="flex flex-col gap-1 pt-6">
+        <div className="flex items-center justify-between gap-3">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
-          <p className="font-mono text-[10px] tracking-[1px] text-(--neutral-400)">{item.token}</p>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-lg font-bold" style={{ color: item.bg }}>
+              {item.hex}
+            </span>
+            <CopyValue value={item.hex} className="size-4 text-(--text-disabled)" />
+          </div>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold" style={{ color: item.bg }}>
-            {item.hex}
-          </span>
-          <CopyValue value={item.hex} className="size-5 text-(--neutral-400)" />
-        </div>
+        <p className="font-mono text-xs tracking-[1px] text-(--text-disabled)">{item.token}</p>
       </div>
     </div>
   );
@@ -162,77 +153,106 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
 
 function GradientCard({ item }: { item: (typeof gradients)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div className="flex h-48 flex-col justify-between rounded-md p-4" style={{ background: item.bg }}>
-        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
+        <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-xs font-bold tracking-[1px] text-white uppercase backdrop-blur-[2px]">
           Linear 135°
         </span>
         <div className="flex items-end justify-between">
-          <span className="font-sans text-[10px] tracking-[0.5px] text-white/90">Start: {item.start}</span>
-          <span className="font-sans text-[10px] tracking-[0.5px] text-white/90">End: {item.end}</span>
+          <span className="font-sans text-xs tracking-[0.5px] text-white/90 uppercase">Start: {item.start}</span>
+          <span className="font-sans text-xs tracking-[0.5px] text-white/90 uppercase">End: {item.end}</span>
         </div>
       </div>
       <div className="flex items-end justify-between pt-6">
         <div className="flex flex-col gap-1">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
-          <p className="font-mono text-[10px] tracking-[1px] text-(--neutral-400)">{item.token}</p>
+          <p className="font-mono text-xs tracking-[1px] text-(--text-disabled)">{item.token}</p>
         </div>
-        <CopyValue value={`${item.start} → ${item.end}`} className="size-5 text-(--neutral-400)" />
+        {/* 其他卡複製色碼，這裡複製整段漸層 —— 一樣是「貼進 CSS 就能用」。 */}
+        <CopyValue
+          value={`linear-gradient(135deg, ${item.start} 0%, ${item.end} 100%)`}
+          label={`Copy ${item.name}`}
+          className="size-4 text-(--text-disabled)"
+        />
       </div>
     </div>
   );
 }
 
-function SemanticCard({ item }: { item: (typeof semantics)[number] }) {
+function SemanticCard({ item, mode }: { item: Semantic; mode: "light" | "dark" }) {
   const Icon = item.icon;
+  const dark = mode === "dark";
+  const color = dark ? item.dark : item.light;
+  // 色塊是同一個顏色 10% 疊在那個模式的卡片底色上 —— 暗色模式疊在 #0b0b14
+  // 上，不是疊在透明上，不然它會透出亮色的底。
+  const surface = dark ? "#0B0B14" : "#FFFFFF";
+
   return (
-    <div className="flex h-[265px] flex-col justify-between rounded-lg border border-[rgba(226,232,240,0.5)] bg-(--fc-glass-bg) p-5 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
-      <div className="flex h-32 items-center justify-center rounded-md" style={{ background: item.tint }}>
-        <Icon className="size-9" style={{ color: item.color }} aria-hidden={true} />
+    <div
+      className="flex h-[265px] flex-col justify-between rounded-lg border p-5 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)]"
+      style={{
+        background: surface,
+        borderColor: dark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.5)",
+      }}
+    >
+      <div
+        className="flex h-32 items-center justify-center rounded-md"
+        style={{ background: `color-mix(in srgb, ${color} 10%, ${surface})` }}
+      >
+        <Icon className="size-9" style={{ color }} aria-hidden={true} />
       </div>
-      <div className="flex flex-col gap-3 border-t border-(--neutral-100) pt-3">
+      <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <p className="text-lg text-(--fc-heading-strong)">{item.name}</p>
+          <p className="text-lg" style={{ color: dark ? "#F0F0F5" : "var(--fc-heading-strong)" }}>
+            {item.name}
+          </p>
           <div className="flex items-center gap-2">
-            <span className="text-sm font-bold" style={{ color: item.color }}>
-              {item.hex}
+            <span className="text-sm font-bold" style={{ color }}>
+              {color}
             </span>
-            <CopyValue value={item.hex} className="size-5 text-(--neutral-400)" />
+            {/* 複製鍵跟著卡片的模式走，不然暗卡上會有一顆看不見的按鈕。 */}
+            <CopyValue value={color} label={`Copy ${item.name} ${mode}`} className="size-4 text-(--text-disabled)" />
           </div>
         </div>
-        <p className="font-mono text-[10px] tracking-[-0.25px] text-(--neutral-400)">{item.token}</p>
+        {/* 分隔線在名稱與 token 之間，不是在色塊底下。 */}
+        <p
+          className="border-t pt-3 font-mono text-xs tracking-[-0.25px]"
+          style={{
+            borderColor: dark ? "rgba(255,255,255,0.08)" : "var(--fc-hairline)",
+            color: "var(--text-disabled)",
+          }}
+        >
+          {item.token}
+        </p>
       </div>
     </div>
   );
 }
 
-function NeutralSwatch({ item }: { item: (typeof neutrals)[number] }) {
+function NeutralSwatch({ item }: { item: Neutral }) {
   return (
     <div className="flex flex-col gap-3">
       <div
         className={`flex h-[100px] flex-col justify-between rounded-md p-3 shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)] ${
           item.border ? "border border-(--neutral-200)" : ""
         }`}
-        style={{ background: `var(--neutral-${item.step})` }}
+        style={{ background: item.hex }}
       >
         <span />
-        <div className="flex items-center gap-1">
-          <span
-            className={`font-mono text-[9px] tracking-[0.9px] ${
-              item.light ? "text-white/40" : "text-[#475569]/60"
-            }`}
-          >
-            Neutral-{item.step}
-          </span>
-          <CopyValue
-            value={`var(--neutral-${item.step})`}
-            className={`size-2.5 ${item.light ? "text-white/60" : "text-[#475569]/60"}`}
-          />
+        {/* 標籤與複製鍵坐在色塊裡，顏色跟著色塊深淺走，而且是實色不是半透明：
+            #71718A 與 #8F8FA8 這兩塊中間調上，白與墨都得用到滿才過得了 4.5，
+            半透明的版本最低只有 2.4。清楚優先於低調。 */}
+        <div className="flex items-center gap-1" style={{ color: item.onDark ? "#ffffff" : "#1a1a2e" }}>
+          <span className="font-mono text-xs tracking-[0.9px] uppercase">{item.token}</span>
         </div>
       </div>
       <div className="flex flex-col gap-1">
-        <p className="text-xs font-bold text-(--fc-heading-strong)">{item.hex}</p>
-        <p className="text-[10px] leading-tight text-(--neutral-500)">{item.desc}</p>
+        {/* 複製鍵跟著色碼走，跟品牌卡、語意卡、漸層卡同一個位置、同一種內容。 */}
+        <div className="flex items-center gap-2">
+          <p className="text-sm font-bold text-(--fc-heading-strong)">{item.hex}</p>
+          <CopyValue value={item.hex} label={`Copy ${item.hex}`} className="size-4 text-(--text-disabled)" />
+        </div>
+        <p className="text-xs leading-snug text-(--fc-body)">{item.desc}</p>
       </div>
     </div>
   );
@@ -254,41 +274,39 @@ export default function FoundationsColorPage() {
       {/* Foundation Anchor */}
       <Reveal>
       <section className="flex flex-col gap-8">
-        <SectionRule title="Foundation Anchor 基礎錨點" color="var(--neutral-700)" />
-        <div className="flex flex-col gap-8 rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-center">
+        <SectionRule title="Foundation Anchor 基礎錨點" color="var(--fc-anchor-grey)" />
+        {/* 色票與右邊那一欄上下切齊：原本色票固定 256 高、垂直置中，夾在 340 高的
+            欄位中間，上下各浮出 42 —— 整塊裡只有它沒有貼齊內距。 */}
+        <div className="flex flex-col gap-8 rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-stretch">
           <div
-            className="relative flex h-64 w-full shrink-0 flex-col justify-between overflow-hidden rounded-[16px] p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] lg:w-[268px]"
+            className="relative flex h-64 w-full shrink-0 flex-col justify-between overflow-hidden rounded-[16px] p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] lg:h-auto lg:w-[268px]"
             style={{ background: "var(--fc-anchor-grey)" }}
           >
-            <div
+            {/* 檔案在卡片右上放了一個淡到幾乎看不見的量體圖形（1275:14114），
+                不是一團光暈 —— 它給這塊深灰一點結構，而不是一塊髒污。 */}
+            <Building2
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 top-0 size-40 rounded-full opacity-20 blur-2xl"
-              style={{ background: "radial-gradient(circle, white 0%, transparent 70%)" }}
+              className="pointer-events-none absolute -top-2 right-2 size-32 text-white/[0.07]"
+              strokeWidth={1.5}
             />
             <div className="flex items-start justify-between">
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-xs font-bold tracking-[1px] text-white uppercase backdrop-blur-[2px]">
                 System Anchor
               </span>
-              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-[10px] font-bold tracking-[1px] text-white backdrop-blur-[2px]">
+              <span className="inline-flex items-center rounded-full border border-white/20 bg-white/15 px-3 py-1.5 font-sans text-xs font-bold tracking-[1px] text-white uppercase backdrop-blur-[2px]">
                 Core
               </span>
             </div>
-            <div className="flex items-end justify-between">
-              <div className="flex flex-col gap-1">
-                <p className="font-sans text-3xl leading-tight text-white">
-                  Anchor
-                  <br />
-                  Grey
-                </p>
-                <p className="font-sans text-[10px] tracking-[1px] text-white/60">
-                  --SYSTEM-
-                  <br />
-                  ANCHOR
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-bold text-white">#515353</span>
-                <CopyValue value="#515353" className="size-5 text-white/70" />
+            {/* 名字不折行，所以它自己佔一行；十六進位與 token 併到下面那一行，
+                兩邊各據一端。 */}
+            <div className="flex flex-col gap-2">
+              <p className="font-sans text-3xl leading-tight whitespace-nowrap text-white">Anchor Grey</p>
+              <div className="flex items-center justify-between gap-3">
+                <p className="font-sans text-xs tracking-[0.5px] whitespace-nowrap text-white/70">--SYSTEM-ANCHOR</p>
+                <div className="flex shrink-0 items-center gap-2">
+                  <span className="text-lg font-bold text-white">#515353</span>
+                  <CopyValue value="#515353" className="size-4 text-white/70" />
+                </div>
               </div>
             </div>
           </div>
@@ -302,11 +320,21 @@ export default function FoundationsColorPage() {
               </p>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {/* 這三格原本穿的是 slate 那一階（#f8fafc / #94a3b8），跟整站的
+                  淡紫灰不是同一種灰，而且 10px 的說明用 #94a3b8 壓在 #f8fafc
+                  上只有 2.2:1，實際上讀不到。改穿系統自己的那組：底色是頁面
+                  底色，字是 text-primary / text-secondary，圖形則用這一段在講
+                  的定錨灰本人。 */}
               {anchorFeatures.map((f) => (
-                <div key={f.title} className="flex flex-col gap-2 rounded-md border border-(--neutral-100) bg-(--neutral-50) p-4">
-                  <f.icon className="size-4 text-(--neutral-400)" aria-hidden={true} />
-                  <p className="pt-1 text-xs font-bold text-(--neutral-700)">{f.title}</p>
-                  <p className="text-[10px] leading-relaxed text-(--neutral-400)">{f.desc}</p>
+                <div
+                  key={f.title}
+                  // 用 --fc-*（文件站自己的、只有亮色一組）而不是 --bg-base：
+                  // 那組會隨 .dark 翻面，這三格就會在一個沒翻面的頁面裡變黑。
+                  className="flex flex-col gap-2 rounded-md border border-(--fc-hairline) bg-(--fc-page-bg) p-4"
+                >
+                  <f.icon className="size-4 text-(--text-disabled)" aria-hidden={true} />
+                  <p className="pt-1 text-xs font-bold text-(--fc-heading-strong)">{f.title}</p>
+                  <p className="text-xs leading-relaxed text-(--fc-body)">{f.desc}</p>
                 </div>
               ))}
             </div>
@@ -318,7 +346,7 @@ export default function FoundationsColorPage() {
       {/* Core Brand */}
       <Reveal>
       <section className="flex flex-col gap-8">
-        <SectionRule title="Core Brand 品牌核心" color="var(--neutral-700)" />
+        <SectionRule title="Core Brand 品牌核心" color="var(--fc-anchor-grey)" />
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
           {coreBrand.map((item) => (
             <BrandCard key={item.name} item={item} />
@@ -343,9 +371,15 @@ export default function FoundationsColorPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Semantic Indicators 語意狀態色" color="var(--fc-anchor-grey)" />
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
-          {semantics.map((item) => (
-            <SemanticCard key={item.name} item={item} />
+        <div className="flex flex-col gap-6">
+          {/* 420 寬時兩欄會把「Success #4F805C ⧉」那一列擠到需要 153、只有
+              124 可用 —— 窄螢幕一欄就好。 */}
+          {(["light", "dark"] as const).map((mode) => (
+            <div key={mode} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {semantics.map((item) => (
+                <SemanticCard key={`${mode}-${item.name}`} item={item} mode={mode} />
+              ))}
+            </div>
           ))}
         </div>
       </section>
@@ -355,10 +389,10 @@ export default function FoundationsColorPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Neutral Palette 中性色階" color="var(--fc-anchor-grey)" />
-        <div className="overflow-x-auto rounded-lg border border-(--fc-glass-border) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+        <div className="overflow-x-auto rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
           <div className="grid min-w-[600px] grid-cols-5 gap-x-6 gap-y-10">
             {neutrals.map((item) => (
-              <NeutralSwatch key={item.step} item={item} />
+              <NeutralSwatch key={`${item.token}-${item.hex}`} item={item} />
             ))}
           </div>
         </div>

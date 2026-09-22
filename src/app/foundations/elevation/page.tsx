@@ -1,5 +1,6 @@
 import { Box, Diamond, Layers } from "lucide-react";
 import { CopyValue } from "@/components/foundations/copy-value";
+import { tableCardClass, tableCardStyle, tableHeadCell, tableHeadClass, tableHeadStyle, tableRowClass } from "@/components/foundations/table-chrome";
 import { Reveal } from "@/components/motion/reveal";
 
 type ElevationRow = {
@@ -90,7 +91,7 @@ function SectionHeading({ title }: { title: string }) {
 
 function ElevationRowView({ row }: { row: ElevationRow }) {
   return (
-    <div className={`grid ${tableGridCols} items-center gap-x-4 border-t border-[#f4f4f5] px-8 py-6 first:border-t-0`}>
+    <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-6`}>
       <span
         className="w-fit rounded-xs px-2 py-1 font-sans text-[10px] font-bold tracking-[-0.5px]"
         style={{ background: row.categoryBg, color: row.categoryColor }}
@@ -184,15 +185,15 @@ export default function FoundationsElevationPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Elevation Scale Table 光學高度規範表" />
-        <div className="overflow-x-auto rounded-3xl border bg-white" style={{ borderColor: "rgba(201,196,212,0.15)" }}>
+        <div className={tableCardClass} style={tableCardStyle}>
           <div className="min-w-[880px]">
-            <div className={`grid ${tableGridCols} gap-x-4 border-b px-8 py-5`} style={{ background: "#f3f4f3", borderColor: "rgba(228,228,231,0.5)" }}>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Category</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Level</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Token</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">第一層：環境光 (Ambient)</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">第二層：方向光 (Directional)</span>
-              <span className="font-sans text-[11px] font-bold tracking-[1.1px] text-(--neutral-400)">Recommended Usage</span>
+            <div className={`grid ${tableGridCols} gap-x-4 ${tableHeadClass}`} style={tableHeadStyle}>
+              <span className={tableHeadCell}>Category</span>
+              <span className={tableHeadCell}>Level</span>
+              <span className={tableHeadCell}>Token</span>
+              <span className={tableHeadCell}>第一層：環境光 (Ambient)</span>
+              <span className={tableHeadCell}>第二層：方向光 (Directional)</span>
+              <span className={tableHeadCell}>Recommended Usage</span>
             </div>
             <div>
               {elevationScale.map((row) => (

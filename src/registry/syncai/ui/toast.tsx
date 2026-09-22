@@ -102,9 +102,14 @@ const motionClass = cn(
   "motion-reduce:animate-none",
 );
 
-/** 325:4596 — one line on an inverted chip: dark on light, light on dark. */
+/**
+ * 325:4596 — one line on an inverted chip: dark on light, light on dark.
+ *
+ * 上下內距是檔案 17 的一半：一行字的貼片不需要 58 的高度，橫向維持 17 讓兩端
+ * 的留白照舊。
+ */
 const simpleClass =
-  "pointer-events-auto flex w-fit max-w-full items-center rounded-[8px] border border-(--toast-border) bg-(--toast-simple-bg) p-[17px] font-sans text-[16px]/[24px] text-(--toast-simple-fg) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]";
+  "pointer-events-auto flex w-fit max-w-full items-center rounded-[8px] border border-(--toast-border) bg-(--toast-simple-bg) px-[17px] py-[8.5px] font-sans text-[16px]/[24px] text-(--toast-simple-fg) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]";
 
 export interface ToastProps extends React.ComponentProps<typeof ToastPrimitive.Root> {
   variant?: ToastVariant;
