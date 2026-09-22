@@ -53,6 +53,15 @@
   --brand-tint-soft: #ccc9e5;
   --brand-tint-strong: #7b72c4;
   --brand-glow: #9d95d1;
+  /* The slider's track ramp: -lavender opens it on light, -soft on dark, and
+     both close on --brand-active. Syncrobotic's two are the file's own, so it
+     renders the drawn colours exactly. No white-mix reproduces them — they are
+     more saturated than the brand, not just lighter, and the closest mix is
+     ~46/255 out — so the sub-brands instead lighten their own primary to the
+     same OKLab lightness, 0.60 and 0.65, which keeps the ramp theirs rather
+     than leaving it purple. */
+  --brand-lavender: #7b68ee;
+  --brand-lavender-soft: #8c78f5;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
   --semantic-error: #af5a5a;
@@ -207,6 +216,316 @@
   --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --cbx-item-hover-fg: var(--brand-active);
   --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+
+  /* ---- DateTime Pickers field (Figma Components > DateTime Pickers —
+     library 75:1105, website page 143:3314) ----
+     Same construction as the Combobox field but its own values: a softer
+     4px/-4px shadow in light, and in dark a --brand-glow border with a 40px
+     brand halo rather than the Combobox's tint-strong edge.
+     NOTE: the file sets the value text to 14px in light and 16px in dark for
+     the same field. Reproduced through --dtp-size so it is one edit to unify
+     if that turns out to be an authoring slip. */
+  --dtp-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --dtp-bg: linear-gradient(139.27deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --dtp-blur: 8px;
+  --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --dtp-inset: inset 0 0 #0000;
+  --dtp-fg: #1a1c1c;
+  --dtp-size: 14px;
+  --dtp-tracking: -0.35px;
+  --dtp-text-shadow: none;
+  --dtp-icon-opacity: 1;
+
+  /* ---- Calendar panel (Figma — website 859:11813 light / 859:11933 dark) ----
+     The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
+     re-themes; everything else is mode-specific. Light fades outside days with
+     opacity on a purple-grey, dark uses a solid dim slate instead. */
+  --cal-bg: rgba(255, 255, 255, 0.7);
+  --cal-border: rgba(201, 196, 212, 0.15);
+  --cal-blur: 8px;
+  --cal-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.2);
+  --cal-caption-fg: #1a1c1c;
+  --cal-weekday-fg: #777482;
+  --cal-day-fg: #1a1c1c;
+  --cal-outside-fg: #786b93;
+  --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
+  --cal-range-fg: var(--brand-btn-mid);
+  --cal-outside-opacity: 0.3;
+  --cal-selected-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --cal-selected-text-shadow: none;
+
+  /* ---- Time picker dials (Figma — website 859:13468 light / 859:13519 dark) ----
+     The file gives the dial no background of its own — it sits on the preview
+     panel — so the popover here borrows the calendar's --cal-* panel instead,
+     which a floating layer needs. */
+  --tp-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.2);
+  --tp-label-fg: var(--brand-active);
+  --tp-item-fg: #474552;
+  /* Brand-derived so the tabs re-theme the centre pill; at 24% over the
+     panel this lands on the same #f7f5ff the fixed lavender rendered. */
+  --tp-selected-bg: color-mix(in srgb, var(--brand-active-tint) 24%, transparent);
+  --tp-selected-fg: var(--brand-btn-mid);
+  --tp-sep-fg: #474552;
+
+  /* File Upload — library 322:2172. The dropzone and row surfaces are
+     brand-derived; the error red, the progress sheen and the neutral greys are
+     fixed, as they are elsewhere in this file. */
+  --fu-zone-bg: #ffffff;
+  --fu-zone-border: color-mix(in srgb, var(--brand-btn-mid) 20%, transparent);
+  --fu-zone-shadow: 0 0 #0000;
+  --fu-zone-blur: 0px;
+  --fu-icon-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-icon-fg: var(--brand-active);
+  --fu-label-fg: #1a1a2e;
+  --fu-hint-fg: #73738c;
+  --fu-row-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --fu-row-shadow: 0 0 #0000;
+  --fu-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-tile-fg: var(--brand-active);
+  --fu-name-fg: #515353;
+  --fu-meta-fg: #717171;
+  --fu-action-fg: #717171;
+  --fu-track-bg: #e8e8e8;
+  --fu-progress: linear-gradient(to right, var(--brand-active) 0%, #7b68ee 50%, var(--brand-active) 100%);
+  --fu-percent-fg: var(--brand-btn-mid);
+  --fu-glass-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --fu-glass-blur: 0px;
+  --fu-pending-bg: #ffffff;
+  --fu-pending-border: rgba(201, 196, 212, 0.2);
+  --fu-pending-opacity: 0.6;
+  --fu-pending-meta-fg: #474552;
+  --fu-error-bg: #ffffff;
+  --fu-error-border: #ff6f63;
+  --fu-error-tile-bg: rgba(192, 57, 43, 0.1);
+  --fu-error-fg: #c0392b;
+  --fu-retry-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-retry-fg: var(--brand-active);
+  --fu-append-fg: var(--brand-active);
+
+  /* Input — website page 59:1790 against library 14:101. The field border and
+     the error glow are brand-derived; the greys and the error red are fixed. */
+  --in-px: 17px;
+  --in-bg: #ffffff;
+  --in-bg-image: none;
+  --in-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --in-blur: 0px;
+  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --in-inset: inset 0 0 #0000;
+  --in-fg: #515353;
+  --in-placeholder: #717171;
+  --in-label-fg: #1a1a2e;
+  --in-label-muted-fg: #8f8fa8;
+  --in-helper-fg: #717171;
+  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-overlay: rgba(255, 255, 255, 0.5);
+  --in-disabled-fg: #737685;
+  --in-error: #c0392b;
+  --in-error-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
+     page 75:3366. Ring, dot and glows are brand-derived; the neutral border
+     and the error red are fixed. */
+  --rd-border: #737685;
+  --rd-bg: transparent;
+  --rd-shadow: 0 0 #0000;
+  --rd-checked-border: var(--brand-active);
+  --rd-checked-shadow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-dot: var(--brand-active);
+  --rd-dot-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-hover-border: var(--brand-active);
+  --rd-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --rd-hover-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-error-border: #c0392b;
+  --rd-error-bg: rgba(192, 57, 43, 0.05);
+  --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
+  --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --rd-disabled-opacity: 0.4;
+  --rd-label-disabled-fg: #8f8fa8;
+
+  /* Select — website page 75:2582 against library 20:4329. The trigger is
+     close to the Input field but not the same surface: a white gradient behind
+     the tint-soft border rather than solid white behind a brand one. */
+  --sel-px: 17px;
+  --sel-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --sel-bg-image: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --sel-blur: 5px;
+  --sel-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --sel-inset: inset 0 0 #0000;
+  --sel-fg: #515353;
+  --sel-placeholder: #717171;
+  --sel-label-fg: #1a1a2e;
+  --sel-label-muted-fg: #8f8fa8;
+  --sel-disabled-bg: rgba(255, 255, 255, 0.5);
+  --sel-disabled-border: rgba(195, 198, 214, 0.2);
+  --sel-disabled-fg: #737685;
+  --sel-error: #c0392b;
+  --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
+  /* The count badge is the brand at 85% over white — the #6d63b5 both
+     824:11143 and 824:11254 draw, so it is the same colour in either mode. */
+  --sel-badge-bg: color-mix(in srgb, var(--brand-active) 85%, #ffffff);
+  --sel-badge-fg: #ffffff;
+  --sel-badge-size: 24px;
+  --sel-badge-text: 10px;
+  --sel-badge-leading: 15px;
+  --sel-badge-shadow: 0 0 #0000;
+  --sel-check-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --sel-helper-size: 14px;
+  --sel-helper-tracking: 0;
+  --sel-value-shadow: none;
+  /* Hover — 20:10729. The border goes to full brand, the blur deepens from 5
+     to 8, and the value takes the brand colour. */
+  --sel-hover-border: var(--brand-active);
+  --sel-hover-blur: 8px;
+  --sel-hover-shadow: 0 0 7.5px 0 rgba(0, 0, 0, 0.08);
+  --sel-hover-inset: inset 0 0 #0000;
+  --sel-hover-fg: var(--brand-active);
+  /* Focused — 20:10732. The file marks focus with the border going to full
+     brand and the open drop, not a ring. (Its trigger also sits at 20% opacity
+     there, which dims the artwork to show off the list; that is not a spec.) */
+  --sel-focus-border: var(--brand-active);
+  --sel-focus-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --sel-focus-inset: inset 0 0 #0000;
+  /* No ring on light: the border alone goes #dcdaed -> #5347a8, 5.40:1
+     between the two states, which already reads as a focus change. */
+  --sel-focus-ring: none;
+  /* Expanded — 20:10731. The panel is attached under the trigger rather than
+     floating, so the pair reads as one card: the trigger squares its bottom
+     corners while open and the panel squares its top. */
+  --sel-open-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --sel-open-inset: inset 0 0 #0000;
+  --sel-panel-bg: #ffffff;
+  --sel-panel-bg-image: none;
+  --sel-panel-blur: 5px;
+  --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
+  --sel-item-fg: #434654;
+  --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --sel-item-active-fg: var(--brand-active);
+  --sel-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --sel-item-hover-fg: var(--brand-active);
+  /* Check Select expanded — 25:2743. Its panel and rows differ from the single
+     select's: a heavier drop, a visible border, two-line rows at 14/10, and a
+     20px box on the left instead of a tick on the right. */
+  --sel-check-panel-border: rgba(255, 255, 255, 0.5);
+  --sel-check-panel-blur: 8px;
+  --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --sel-check-title-fg: #434654;
+  --sel-check-title-active-fg: #041b3c;
+  --sel-check-caption-fg: #434654;
+  --sel-check-caption-opacity: 0.4;
+  --sel-check-caption-active-opacity: 0.6;
+  --sel-box-border: rgba(115, 118, 133, 0.3);
+  --sel-box-bg: rgba(255, 255, 255, 0.05);
+  --sel-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --sel-box-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
+  --sel-box-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  /* Slider — library 71:622's state matrix, laid out by website page
+     134:2054. Where the two disagree the library wins: it is the component
+     definition, and its every glow sits at 8% against the page's
+     30/40/60/80/90%. That 8% is not a flattened export — the library renders
+     #f1f0f5 just outside the thumb against an #f8f8f8 canvas — so a state is
+     carried by the thumb's rim and the track, with the glow only a whisper
+     behind it.
+     Track and thumb are separate surfaces: the track is a neutral rail that
+     only error and disabled repaint, while every lit state moves on the
+     thumb's glow alone. */
+  --sl-track-bg: #e2e8f0;
+  /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
+     so hover reads on the thumb and the 1px ring alone. */
+  --sl-track-hover-bg: var(--sl-track-bg);
+  --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-track-error-bg: #fee2e2;
+  --sl-track-disabled-bg: #e2e8f0;
+  --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
+  --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-range-error: #c0392b;
+  /* A ramp, not a flat fill — the file draws error flat, but next to the
+     brand's ramp that read as a different kind of object. Derived from the
+     error colour itself: the rail opens a shade lighter and the thumb closes
+     a shade darker, at the same OKLab spread the brand ramp uses (+0.14 and
+     -0.15) rather than at a second hand-picked pair of reds. */
+  --sl-range-error-ramp: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--sl-range-error) 70%, #ffffff) 0%,
+    var(--sl-range-error) 100%
+  );
+  --sl-thumb: linear-gradient(135deg, var(--brand-btn-from) 0%, var(--brand-btn-to) 100%);
+  --sl-thumb-inset: inset 0 2px 4px 0 rgba(255, 255, 255, 0.08);
+  --sl-thumb-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-hover-shadow: 0 0 25px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-ring: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --sl-thumb-focus-border: var(--brand-active);
+  --sl-thumb-focus-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-error: #c0392b;
+  --sl-thumb-error-to: color-mix(in oklab, var(--sl-thumb-error) 75%, #000000);
+  --sl-thumb-error-ramp: linear-gradient(
+    135deg,
+    var(--sl-thumb-error) 0%,
+    var(--sl-thumb-error-to) 100%
+  );
+  --sl-thumb-error-shadow: 0 0 15px 0 rgba(255, 111, 99, 0.08);
+  --sl-thumb-disabled: #94a3b8;
+  --sl-tick: var(--brand-lavender);
+  --sl-tip-bg: var(--brand-active);
+  --sl-tip-fg: #ffffff;
+  /* drop-shadow() takes no spread radius; the light pill has no drop. */
+  --sl-tip-shadow: 0 0 0 #0000;
+  --sl-disabled-opacity: 0.4;
+  /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
+     x on/off matrix. The library flattens every alpha to 8%, as it does for
+     Slider; the page carries the real ones, so the page wins.
+     The control is two surfaces: a 48x24 rail and a 20x20 thumb inset 2px,
+     each with its own fill, drop and inner light. */
+  --sw-track-off: #e2e2e2;
+  --sw-track-off-inset: inset 0 1px 2px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --sw-track-on: linear-gradient(135deg, var(--brand-btn-mid) 0%, var(--brand-btn-from) 100%);
+  --sw-track-on-glow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sw-track-on-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3), inset 0 0 10px 0 rgba(255, 255, 255, 0.1);
+  /* 62:427 and 62:433 give hover a wider drop — 25px against the resting 15,
+     and a 6px one on the off rail that is not there at all otherwise. Their
+     alphas are among the ones the library flattens and the page has no hover
+     row, so the resting alphas carry over and only the blur moves. */
+  --sw-track-on-glow-hover: 0 0 25px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sw-track-off-hover: 0 0 6px 0 color-mix(in srgb, var(--brand-btn-mid) 25%, transparent);
+  --sw-track-error-glow: 0 0 15px 0 rgba(186, 26, 26, 0.4), 0 0 0 0.5px rgba(186, 26, 26, 0.5);
+  --sw-thumb-off: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
+  --sw-thumb-off-shadow: 0 2px 2.5px 0 rgba(0, 0, 0, 0.2);
+  --sw-thumb-off-inset: inset 0 0.5px 0.5px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -0.5px 1px 0 rgba(0, 0, 0, 0.1);
+  --sw-thumb-on: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 100%);
+  --sw-thumb-on-shadow: -2px 0 10px 0 rgba(0, 0, 0, 0.15), 0 0 15px 0 rgba(255, 255, 255, 0.5);
+  --sw-thumb-on-inset: inset 0 0.5px 0.5px 0 #ffffff;
+  /* 62:294's specular dot: the file carries it as an inline SVG radial laid
+     over the thumb at 60% opacity, so the two multiply into one stop here. */
+  --sw-thumb-spec: radial-gradient(
+    19.8px 19.8px at 6px 6px,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  --sw-track-error: #ff6f63;
+  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  /* Light dims to 30% and washes the colour out with it; dark only dims. */
+  --sw-disabled-opacity: 0.3;
+  --sw-disabled-filter: saturate(0);
+  --sw-row-bg: #ffffff;
+  --sw-card-bg: #ffffff;
+  --sw-card-border: rgba(201, 196, 212, 0.15);
+  --sw-label-fg: #1a1a2e;
+  --sw-label-muted-fg: #8f8fa8;
+  --sw-label-error-fg: #c0392b;
+  --sw-desc-fg: #565670;
+  --rd-title-fg: #1a1a2e;
+  --rd-desc-fg: #434654;
+  --rd-card-bg: #ffffff;
+  --rd-card-border: #e2e8f0;
+  --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --rd-card-idle-bg: #f8fafc;
+  --rd-card-idle-border: #e2e8f0;
+  --rd-card-idle-shadow: 0 0 #0000;
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
@@ -667,6 +986,328 @@
   --cbx-item-hover-fg: #ffffff;
   --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
 
+  /* ---- DateTime Pickers field (Figma Components > DateTime Pickers —
+     library 75:1105, website page 143:3314) ----
+     Same construction as the Combobox field but its own values: a softer
+     4px/-4px shadow in light, and in dark a --brand-glow border with a 40px
+     brand halo rather than the Combobox's tint-strong edge.
+     NOTE: the file sets the value text to 14px in light and 16px in dark for
+     the same field. Reproduced through --dtp-size so it is one edit to unify
+     if that turns out to be an authoring slip. */
+  --dtp-border: color-mix(in srgb, var(--brand-glow) 40%, transparent);
+  --dtp-bg: linear-gradient(139.27deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --dtp-blur: 16px;
+  /* The dark field carries no outer glow — 143:3784's "Shadow" is the inset
+     one below, plus the text-shadow. */
+  --dtp-shadow: 0 0 #0000;
+  --dtp-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --dtp-fg: #ffffff;
+  --dtp-size: 16px;
+  --dtp-tracking: 0px;
+  --dtp-text-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  --dtp-icon-opacity: 0.8;
+
+  /* ---- Calendar panel (Figma — website 859:11813 light / 859:11933 dark) ----
+     The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
+     re-themes; everything else is mode-specific. Light fades outside days with
+     opacity on a purple-grey, dark uses a solid dim slate instead. */
+  --cal-bg: rgba(15, 23, 42, 0.4);
+  --cal-border: rgba(255, 255, 255, 0.05);
+  --cal-blur: 12px;
+  --cal-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --cal-caption-fg: #ffffff;
+  --cal-weekday-fg: #475569;
+  --cal-day-fg: #cbd5e1;
+  --cal-outside-fg: #334155;
+  --cal-range-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --cal-range-fg: #ffffff;
+  --cal-outside-opacity: 1;
+  --cal-selected-shadow: 0 0 10px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --cal-selected-text-shadow: 0 0 12px rgba(199, 191, 255, 0.5);
+
+  /* ---- Time picker dials (Figma — website 859:13468 light / 859:13519 dark) ----
+     The file gives the dial no background of its own — it sits on the preview
+     panel — so the popover here borrows the calendar's --cal-* panel instead,
+     which a floating layer needs. */
+  --tp-shadow: 0 25px 50px 0 color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --tp-label-fg: rgba(255, 255, 255, 0.8);
+  --tp-item-fg: #cbd5e1;
+  --tp-selected-bg: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --tp-selected-fg: #ffffff;
+  --tp-sep-fg: #334155;
+
+  /* File Upload — library 322:2172, dark half. */
+  --fu-zone-bg: rgba(255, 255, 255, 0.05);
+  --fu-zone-border: rgba(255, 255, 255, 0.2);
+  /* 0.15 per the website page (413:14176); the library draws the same zone
+     at 0.08, and its AppendTrigger too, which shares this token. */
+  --fu-zone-shadow: 0 0 25px 0 rgba(199, 191, 255, 0.15);
+  --fu-zone-blur: 6px;
+  --fu-icon-bg: rgba(255, 255, 255, 0.05);
+  --fu-icon-fg: #ffffff;
+  --fu-label-fg: #f0f0f5;
+  --fu-hint-fg: #838393;
+  --fu-row-bg: #2a2446;
+  --fu-row-border: rgba(255, 255, 255, 0.05);
+  --fu-row-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
+  --fu-tile-bg: color-mix(in srgb, var(--brand-active-tint) 10%, transparent);
+  --fu-tile-fg: #ffffff;
+  --fu-name-fg: #ffffff;
+  --fu-meta-fg: rgba(255, 255, 255, 0.5);
+  --fu-action-fg: rgba(255, 255, 255, 0.85);
+  --fu-track-bg: rgba(255, 255, 255, 0.1);
+  --fu-progress: linear-gradient(to right, #7b68ee 0%, #c7bfff 50%, #7b68ee 100%);
+  --fu-percent-fg: #ffffff;
+  --fu-glass-shadow: 0 0 25px 0 rgba(199, 191, 255, 0.08);
+  --fu-glass-blur: 12px;
+  --fu-pending-bg: rgba(255, 255, 255, 0.05);
+  --fu-pending-border: rgba(255, 255, 255, 0.1);
+  --fu-pending-opacity: 0.4;
+  --fu-pending-meta-fg: rgba(255, 255, 255, 0.5);
+  --fu-error-bg: rgba(255, 255, 255, 0.05);
+  --fu-error-border: #ff5252;
+  --fu-error-tile-bg: rgba(255, 111, 99, 0.1);
+  --fu-error-fg: #ff5252;
+  --fu-retry-bg: color-mix(in srgb, var(--brand-active-tint) 10%, transparent);
+  --fu-retry-fg: #ffffff;
+  --fu-append-fg: #ffffff;
+
+  /* Input — 59:1790, dark half. */
+  --in-px: 21px;
+  --in-bg: transparent;
+  --in-bg-image: linear-gradient(146.5deg, rgba(53, 45, 108, 0.25) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --in-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
+  --in-blur: 16px;
+  --in-shadow: 0 0 #0000;
+  --in-inset: inset 0 0 20px 1px rgba(255, 255, 255, 0.05);
+  --in-fg: #ffffff;
+  --in-placeholder: rgba(255, 255, 255, 0.55);
+  --in-label-fg: #f0f0f5;
+  --in-label-muted-fg: #71718a;
+  --in-helper-fg: rgba(255, 255, 255, 0.55);
+  --in-disabled-border: rgba(255, 255, 255, 0.2);
+  --in-disabled-overlay: rgba(0, 0, 0, 0.4);
+  --in-disabled-fg: rgba(255, 255, 255, 0.9);
+  --in-error: #ff5252;
+  /* The dark error field carries no outer glow — 840:10998 keeps only the
+     inset highlight the default field has. */
+  --in-error-shadow: 0 0 #0000;
+
+  /* Radio — library 20:13493, dark half. */
+  --rd-border: #c3c6d6;
+  --rd-bg: transparent;
+  --rd-shadow: 0 0 #0000;
+  --rd-checked-border: var(--brand-glow);
+  --rd-checked-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active-dark) 8%, transparent);
+  /* The file draws this dot at #7b6fce; --brand-tint-strong lands within a few
+     channel units of it and follows the brand tabs, which a literal would not. */
+  --rd-dot: var(--brand-tint-strong);
+  --rd-dot-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active-dark) 8%, transparent),
+    0 0 5px 0 rgba(255, 255, 255, 0.08);
+  --rd-hover-border: var(--brand-glow);
+  --rd-hover-bg: color-mix(in srgb, var(--brand-active-dark) 10%, transparent);
+  --rd-hover-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active-dark) 8%, transparent);
+  --rd-error-border: #ff5252;
+  --rd-error-bg: rgba(255, 82, 82, 0.2);
+  --rd-error-dot-shadow: 0 0 15px 0 rgba(255, 82, 82, 0.3);
+  --rd-focus-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  --rd-disabled-opacity: 0.3;
+  --rd-label-disabled-fg: #8f8fa8;
+
+  /* Select — 75:2582, dark half. */
+  --sel-px: 21px;
+  --sel-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
+  --sel-bg-image: linear-gradient(
+    143.62deg,
+    color-mix(in srgb, var(--brand-active) 25%, transparent) 0%,
+    rgba(13, 17, 23, 0.85) 100%
+  );
+  --sel-blur: 16px;
+  --sel-shadow: 0 0 #0000;
+  --sel-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --sel-fg: #ffffff;
+  --sel-placeholder: rgba(255, 255, 255, 0.55);
+  --sel-label-fg: rgba(240, 240, 245, 0.9);
+  --sel-label-muted-fg: #71718a;
+  --sel-disabled-bg: rgba(0, 0, 0, 0.4);
+  --sel-disabled-border: rgba(255, 255, 255, 0.2);
+  --sel-disabled-fg: rgba(255, 255, 255, 0.9);
+  --sel-error: #ff5252;
+  --sel-error-inset: inset 0 0 #0000;
+  --sel-badge-bg: color-mix(in srgb, var(--brand-active) 85%, #ffffff);
+  --sel-badge-fg: #ffffff;
+  --sel-badge-size: 28px;
+  --sel-badge-text: 12px;
+  --sel-badge-leading: 16px;
+  --sel-badge-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 60%, transparent);
+  --sel-check-border: rgba(255, 255, 255, 0.2);
+  --sel-helper-size: 12px;
+  --sel-helper-tracking: -0.25px;
+  --sel-value-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  /* Hover — 20:10736. */
+  --sel-hover-border: var(--brand-glow);
+  --sel-hover-blur: 16px;
+  --sel-hover-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-hover-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  --sel-hover-fg: #f0f0f5;
+  /* Focused — 20:10739. */
+  --sel-focus-border: var(--brand-glow);
+  --sel-focus-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-focus-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  /* Dark needs a ring the file does not draw. Its focus border only goes from
+     the brand at 65% to the brand at 100% — 1.93:1 between the two states,
+     against the 3:1 WCAG 2.4.11 asks for — and the drop it pairs that with is
+     black, so it disappears against the panel. The ring restores the change
+     the light border makes on its own. */
+  --sel-focus-ring: 2px solid var(--brand-glow);
+  /* Expanded — 20:10738. */
+  --sel-open-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-open-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  --sel-panel-bg: transparent;
+  --sel-panel-bg-image: linear-gradient(
+    134.77deg,
+    color-mix(in srgb, var(--brand-active) 25%, transparent) 0%,
+    rgba(13, 17, 23, 0.85) 100%
+  );
+  --sel-panel-blur: 16px;
+  --sel-panel-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-item-fg: #ffffff;
+  --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --sel-item-active-fg: #ffffff;
+  --sel-item-hover-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
+  --sel-item-hover-fg: #ffffff;
+  /* Check Select expanded — 25:2750. */
+  --sel-check-panel-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
+  --sel-check-panel-blur: 16px;
+  --sel-check-panel-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
+  --sel-check-title-fg: #ffffff;
+  --sel-check-title-active-fg: #ffffff;
+  --sel-check-caption-fg: rgba(255, 255, 255, 0.9);
+  --sel-check-caption-opacity: 1;
+  --sel-check-caption-active-opacity: 1;
+  --sel-box-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
+  --sel-box-bg: rgba(255, 255, 255, 0.05);
+  --sel-box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+  --sel-box-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.08);
+  --sel-box-checked-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  /* Slider — library 71:622's state matrix, laid out by website page
+     134:2054. Where the two disagree the library wins: it is the component
+     definition, and its every glow sits at 8% against the page's
+     30/40/60/80/90%. That 8% is not a flattened export — the library renders
+     #f1f0f5 just outside the thumb against an #f8f8f8 canvas — so a state is
+     carried by the thumb's rim and the track, with the glow only a whisper
+     behind it.
+     Track and thumb are separate surfaces: the track is a neutral rail that
+     only error and disabled repaint, while every lit state moves on the
+     thumb's glow alone. */
+  --sl-track-bg: rgba(255, 255, 255, 0.2);
+  --sl-track-hover-bg: rgba(255, 255, 255, 0.2);
+  --sl-track-hover-ring: 0 0 #0000;
+  /* 71:1044 — not the generic white rail the multi-variant export showed;
+     Error tints the whole rail with its own colour at 15%. */
+  --sl-track-error-bg: color-mix(in srgb, var(--sl-range-error) 15%, transparent);
+  --sl-track-disabled-bg: rgba(255, 255, 255, 0.2);
+  --sl-range: linear-gradient(to right, var(--brand-lavender-soft) 0%, var(--brand-active) 100%);
+  --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-range-error: #ff5252;
+  /* A ramp, not a flat fill — the file draws error flat, but next to the
+     brand's ramp that read as a different kind of object. Derived from the
+     error colour itself: the rail opens a shade lighter and the thumb closes
+     a shade darker, at the same OKLab spread the brand ramp uses (+0.14 and
+     -0.15) rather than at a second hand-picked pair of reds. */
+  --sl-range-error-ramp: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--sl-range-error) 70%, #ffffff) 0%,
+    var(--sl-range-error) 100%
+  );
+  --sl-thumb: linear-gradient(135deg, var(--brand-btn-from) 0%, var(--brand-btn-to) 100%);
+  --sl-thumb-inset: inset 0 2px 4px 0 rgba(255, 255, 255, 0.08);
+  --sl-thumb-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-hover-shadow: 0 0 30px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-shadow: 0 0 35px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-ring: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  /* 71:1043 rims the focused thumb in the brand at full strength, the same
+     colour light uses; measured off its render the ring is #5347a8. Asked
+     for over the lit brand this carried for a while, which read 2.48:1
+     against the panel and 1.40:1 against the thumb it rims. */
+  --sl-thumb-focus-border: var(--brand-active);
+  --sl-thumb-focus-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  /* Darker than the rail it caps, unlike light's, which shares the rail's
+     colour: on this panel the same control read far lighter in error than in
+     any other state. Both ends given outright here rather than derived —
+     these two are the ones asked for. */
+  --sl-thumb-error: #ff4f4f;
+  --sl-thumb-error-to: #993131;
+  --sl-thumb-error-ramp: linear-gradient(
+    135deg,
+    var(--sl-thumb-error) 0%,
+    var(--sl-thumb-error-to) 100%
+  );
+  --sl-thumb-error-shadow: 0 0 15px 0 rgba(255, 111, 99, 0.08);
+  --sl-thumb-disabled: #9da0a6;
+  --sl-tick: var(--brand-lavender);
+  --sl-tip-bg: var(--brand-active);
+  --sl-tip-fg: #ffffff;
+  /* drop-shadow() takes no spread radius, so this one is written without it. */
+  --sl-tip-shadow: 0 0 7.5px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-disabled-opacity: 0.4;
+  /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
+     x on/off matrix. The library flattens every alpha to 8%, as it does for
+     Slider; the page carries the real ones, so the page wins.
+     The control is two surfaces: a 48x24 rail and a 20x20 thumb inset 2px,
+     each with its own fill, drop and inner light. */
+  --sw-track-off: rgba(255, 255, 255, 0.05);
+  --sw-track-off-inset: inset 0 1px 3px 0 rgba(0, 0, 0, 0.5), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  /* The file lifts both stops off light's ramp — #3b2e8f/#5347a8 become
+     #443798/#5c50b2. An OKLab lift of 5% reproduces them to within 4/255 and
+     keeps the sub-brands following their own. */
+  --sw-track-on: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--brand-btn-mid) 95%, #ffffff) 0%,
+    color-mix(in oklab, var(--brand-btn-from) 95%, #ffffff) 100%
+  );
+  --sw-track-on-glow: 0 0 30px 0 color-mix(in srgb, var(--brand-active) 80%, transparent),
+    0 0 0 0.5px rgba(255, 255, 255, 0.2);
+  --sw-track-on-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+  /* Dark's hover drop is the 30px it already rests at, so only the off rail
+     gains anything here. */
+  --sw-track-on-glow-hover: var(--sw-track-on-glow);
+  --sw-track-off-hover: 0 0 6px 0 rgba(255, 255, 255, 0.12);
+  --sw-track-error-glow: 0 0 30px 0 rgba(186, 26, 26, 0.8), 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+  --sw-thumb-off: linear-gradient(to bottom, #e2e2e2 0%, #9a9a9a 100%);
+  --sw-thumb-off-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.4);
+  --sw-thumb-off-inset: inset 0 0.5px 0.5px 0 rgba(255, 255, 255, 0.4);
+  --sw-thumb-on: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 100%);
+  --sw-thumb-on-shadow: -2px 0 10px 0 rgba(0, 0, 0, 0.15), 0 0 15px 0 rgba(255, 255, 255, 0.5);
+  --sw-thumb-on-inset: inset 0 0.5px 0.5px 0 #ffffff;
+  /* 62:294's specular dot: the file carries it as an inline SVG radial laid
+     over the thumb at 60% opacity, so the two multiply into one stop here. */
+  --sw-thumb-spec: radial-gradient(
+    19.8px 19.8px at 6px 6px,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  --sw-track-error: #ff6f63;
+  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --sw-disabled-opacity: 0.2;
+  --sw-disabled-filter: none;
+  --sw-row-bg: transparent;
+  --sw-card-bg: rgba(29, 48, 82, 0.3);
+  --sw-card-border: rgba(178, 197, 255, 0.1);
+  --sw-label-fg: #f0f0f5;
+  --sw-label-muted-fg: #71718a;
+  --sw-label-error-fg: #ff5252;
+  --sw-desc-fg: #b0b0c4;
+  --rd-title-fg: #f0f0f5;
+  --rd-desc-fg: rgba(255, 255, 255, 0.9);
+  --rd-card-bg: rgba(29, 48, 82, 0.3);
+  --rd-card-border: rgba(178, 197, 255, 0.1);
+  --rd-card-shadow: 0 0 #0000;
+  --rd-card-idle-bg: #0f172a;
+  --rd-card-idle-border: rgba(255, 255, 255, 0.05);
+  --rd-card-idle-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
+
   --card-hairline: rgba(255, 255, 255, 0.08);
 
   --progress-track: rgba(255, 255, 255, 0.05);
@@ -919,6 +1560,316 @@
   --cbx-item-hover-fg: var(--brand-active);
   --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
 
+  /* ---- DateTime Pickers field (Figma Components > DateTime Pickers —
+     library 75:1105, website page 143:3314) ----
+     Same construction as the Combobox field but its own values: a softer
+     4px/-4px shadow in light, and in dark a --brand-glow border with a 40px
+     brand halo rather than the Combobox's tint-strong edge.
+     NOTE: the file sets the value text to 14px in light and 16px in dark for
+     the same field. Reproduced through --dtp-size so it is one edit to unify
+     if that turns out to be an authoring slip. */
+  --dtp-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --dtp-bg: linear-gradient(139.27deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --dtp-blur: 8px;
+  --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --dtp-inset: inset 0 0 #0000;
+  --dtp-fg: #1a1c1c;
+  --dtp-size: 14px;
+  --dtp-tracking: -0.35px;
+  --dtp-text-shadow: none;
+  --dtp-icon-opacity: 1;
+
+  /* ---- Calendar panel (Figma — website 859:11813 light / 859:11933 dark) ----
+     The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
+     re-themes; everything else is mode-specific. Light fades outside days with
+     opacity on a purple-grey, dark uses a solid dim slate instead. */
+  --cal-bg: rgba(255, 255, 255, 0.7);
+  --cal-border: rgba(201, 196, 212, 0.15);
+  --cal-blur: 8px;
+  --cal-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.2);
+  --cal-caption-fg: #1a1c1c;
+  --cal-weekday-fg: #777482;
+  --cal-day-fg: #1a1c1c;
+  --cal-outside-fg: #786b93;
+  --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
+  --cal-range-fg: var(--brand-btn-mid);
+  --cal-outside-opacity: 0.3;
+  --cal-selected-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --cal-selected-text-shadow: none;
+
+  /* ---- Time picker dials (Figma — website 859:13468 light / 859:13519 dark) ----
+     The file gives the dial no background of its own — it sits on the preview
+     panel — so the popover here borrows the calendar's --cal-* panel instead,
+     which a floating layer needs. */
+  --tp-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.2);
+  --tp-label-fg: var(--brand-active);
+  --tp-item-fg: #474552;
+  /* Brand-derived so the tabs re-theme the centre pill; at 24% over the
+     panel this lands on the same #f7f5ff the fixed lavender rendered. */
+  --tp-selected-bg: color-mix(in srgb, var(--brand-active-tint) 24%, transparent);
+  --tp-selected-fg: var(--brand-btn-mid);
+  --tp-sep-fg: #474552;
+
+  /* File Upload — library 322:2172. The dropzone and row surfaces are
+     brand-derived; the error red, the progress sheen and the neutral greys are
+     fixed, as they are elsewhere in this file. */
+  --fu-zone-bg: #ffffff;
+  --fu-zone-border: color-mix(in srgb, var(--brand-btn-mid) 20%, transparent);
+  --fu-zone-shadow: 0 0 #0000;
+  --fu-zone-blur: 0px;
+  --fu-icon-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-icon-fg: var(--brand-active);
+  --fu-label-fg: #1a1a2e;
+  --fu-hint-fg: #73738c;
+  --fu-row-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --fu-row-shadow: 0 0 #0000;
+  --fu-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-tile-fg: var(--brand-active);
+  --fu-name-fg: #515353;
+  --fu-meta-fg: #717171;
+  --fu-action-fg: #717171;
+  --fu-track-bg: #e8e8e8;
+  --fu-progress: linear-gradient(to right, var(--brand-active) 0%, #7b68ee 50%, var(--brand-active) 100%);
+  --fu-percent-fg: var(--brand-btn-mid);
+  --fu-glass-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --fu-glass-blur: 0px;
+  --fu-pending-bg: #ffffff;
+  --fu-pending-border: rgba(201, 196, 212, 0.2);
+  --fu-pending-opacity: 0.6;
+  --fu-pending-meta-fg: #474552;
+  --fu-error-bg: #ffffff;
+  --fu-error-border: #ff6f63;
+  --fu-error-tile-bg: rgba(192, 57, 43, 0.1);
+  --fu-error-fg: #c0392b;
+  --fu-retry-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --fu-retry-fg: var(--brand-active);
+  --fu-append-fg: var(--brand-active);
+
+  /* Input — website page 59:1790 against library 14:101. The field border and
+     the error glow are brand-derived; the greys and the error red are fixed. */
+  --in-px: 17px;
+  --in-bg: #ffffff;
+  --in-bg-image: none;
+  --in-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --in-blur: 0px;
+  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --in-inset: inset 0 0 #0000;
+  --in-fg: #515353;
+  --in-placeholder: #717171;
+  --in-label-fg: #1a1a2e;
+  --in-label-muted-fg: #8f8fa8;
+  --in-helper-fg: #717171;
+  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-overlay: rgba(255, 255, 255, 0.5);
+  --in-disabled-fg: #737685;
+  --in-error: #c0392b;
+  --in-error-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
+     page 75:3366. Ring, dot and glows are brand-derived; the neutral border
+     and the error red are fixed. */
+  --rd-border: #737685;
+  --rd-bg: transparent;
+  --rd-shadow: 0 0 #0000;
+  --rd-checked-border: var(--brand-active);
+  --rd-checked-shadow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-dot: var(--brand-active);
+  --rd-dot-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-hover-border: var(--brand-active);
+  --rd-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --rd-hover-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --rd-error-border: #c0392b;
+  --rd-error-bg: rgba(192, 57, 43, 0.05);
+  --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
+  --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --rd-disabled-opacity: 0.4;
+  --rd-label-disabled-fg: #8f8fa8;
+
+  /* Select — website page 75:2582 against library 20:4329. The trigger is
+     close to the Input field but not the same surface: a white gradient behind
+     the tint-soft border rather than solid white behind a brand one. */
+  --sel-px: 17px;
+  --sel-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --sel-bg-image: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
+  --sel-blur: 5px;
+  --sel-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --sel-inset: inset 0 0 #0000;
+  --sel-fg: #515353;
+  --sel-placeholder: #717171;
+  --sel-label-fg: #1a1a2e;
+  --sel-label-muted-fg: #8f8fa8;
+  --sel-disabled-bg: rgba(255, 255, 255, 0.5);
+  --sel-disabled-border: rgba(195, 198, 214, 0.2);
+  --sel-disabled-fg: #737685;
+  --sel-error: #c0392b;
+  --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
+  /* The count badge is the brand at 85% over white — the #6d63b5 both
+     824:11143 and 824:11254 draw, so it is the same colour in either mode. */
+  --sel-badge-bg: color-mix(in srgb, var(--brand-active) 85%, #ffffff);
+  --sel-badge-fg: #ffffff;
+  --sel-badge-size: 24px;
+  --sel-badge-text: 10px;
+  --sel-badge-leading: 15px;
+  --sel-badge-shadow: 0 0 #0000;
+  --sel-check-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
+  --sel-helper-size: 14px;
+  --sel-helper-tracking: 0;
+  --sel-value-shadow: none;
+  /* Hover — 20:10729. The border goes to full brand, the blur deepens from 5
+     to 8, and the value takes the brand colour. */
+  --sel-hover-border: var(--brand-active);
+  --sel-hover-blur: 8px;
+  --sel-hover-shadow: 0 0 7.5px 0 rgba(0, 0, 0, 0.08);
+  --sel-hover-inset: inset 0 0 #0000;
+  --sel-hover-fg: var(--brand-active);
+  /* Focused — 20:10732. The file marks focus with the border going to full
+     brand and the open drop, not a ring. (Its trigger also sits at 20% opacity
+     there, which dims the artwork to show off the list; that is not a spec.) */
+  --sel-focus-border: var(--brand-active);
+  --sel-focus-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --sel-focus-inset: inset 0 0 #0000;
+  /* No ring on light: the border alone goes #dcdaed -> #5347a8, 5.40:1
+     between the two states, which already reads as a focus change. */
+  --sel-focus-ring: none;
+  /* Expanded — 20:10731. The panel is attached under the trigger rather than
+     floating, so the pair reads as one card: the trigger squares its bottom
+     corners while open and the panel squares its top. */
+  --sel-open-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --sel-open-inset: inset 0 0 #0000;
+  --sel-panel-bg: #ffffff;
+  --sel-panel-bg-image: none;
+  --sel-panel-blur: 5px;
+  --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
+  --sel-item-fg: #434654;
+  --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --sel-item-active-fg: var(--brand-active);
+  --sel-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --sel-item-hover-fg: var(--brand-active);
+  /* Check Select expanded — 25:2743. Its panel and rows differ from the single
+     select's: a heavier drop, a visible border, two-line rows at 14/10, and a
+     20px box on the left instead of a tick on the right. */
+  --sel-check-panel-border: rgba(255, 255, 255, 0.5);
+  --sel-check-panel-blur: 8px;
+  --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --sel-check-title-fg: #434654;
+  --sel-check-title-active-fg: #041b3c;
+  --sel-check-caption-fg: #434654;
+  --sel-check-caption-opacity: 0.4;
+  --sel-check-caption-active-opacity: 0.6;
+  --sel-box-border: rgba(115, 118, 133, 0.3);
+  --sel-box-bg: rgba(255, 255, 255, 0.05);
+  --sel-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --sel-box-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
+  --sel-box-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  /* Slider — library 71:622's state matrix, laid out by website page
+     134:2054. Where the two disagree the library wins: it is the component
+     definition, and its every glow sits at 8% against the page's
+     30/40/60/80/90%. That 8% is not a flattened export — the library renders
+     #f1f0f5 just outside the thumb against an #f8f8f8 canvas — so a state is
+     carried by the thumb's rim and the track, with the glow only a whisper
+     behind it.
+     Track and thumb are separate surfaces: the track is a neutral rail that
+     only error and disabled repaint, while every lit state moves on the
+     thumb's glow alone. */
+  --sl-track-bg: #e2e8f0;
+  /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
+     so hover reads on the thumb and the 1px ring alone. */
+  --sl-track-hover-bg: var(--sl-track-bg);
+  --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-track-error-bg: #fee2e2;
+  --sl-track-disabled-bg: #e2e8f0;
+  --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
+  --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-range-error: #c0392b;
+  /* A ramp, not a flat fill — the file draws error flat, but next to the
+     brand's ramp that read as a different kind of object. Derived from the
+     error colour itself: the rail opens a shade lighter and the thumb closes
+     a shade darker, at the same OKLab spread the brand ramp uses (+0.14 and
+     -0.15) rather than at a second hand-picked pair of reds. */
+  --sl-range-error-ramp: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--sl-range-error) 70%, #ffffff) 0%,
+    var(--sl-range-error) 100%
+  );
+  --sl-thumb: linear-gradient(135deg, var(--brand-btn-from) 0%, var(--brand-btn-to) 100%);
+  --sl-thumb-inset: inset 0 2px 4px 0 rgba(255, 255, 255, 0.08);
+  --sl-thumb-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-hover-shadow: 0 0 25px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-active-ring: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --sl-thumb-focus-border: var(--brand-active);
+  --sl-thumb-focus-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --sl-thumb-error: #c0392b;
+  --sl-thumb-error-to: color-mix(in oklab, var(--sl-thumb-error) 75%, #000000);
+  --sl-thumb-error-ramp: linear-gradient(
+    135deg,
+    var(--sl-thumb-error) 0%,
+    var(--sl-thumb-error-to) 100%
+  );
+  --sl-thumb-error-shadow: 0 0 15px 0 rgba(255, 111, 99, 0.08);
+  --sl-thumb-disabled: #94a3b8;
+  --sl-tick: var(--brand-lavender);
+  --sl-tip-bg: var(--brand-active);
+  --sl-tip-fg: #ffffff;
+  /* drop-shadow() takes no spread radius; the light pill has no drop. */
+  --sl-tip-shadow: 0 0 0 #0000;
+  --sl-disabled-opacity: 0.4;
+  /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
+     x on/off matrix. The library flattens every alpha to 8%, as it does for
+     Slider; the page carries the real ones, so the page wins.
+     The control is two surfaces: a 48x24 rail and a 20x20 thumb inset 2px,
+     each with its own fill, drop and inner light. */
+  --sw-track-off: #e2e2e2;
+  --sw-track-off-inset: inset 0 1px 2px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --sw-track-on: linear-gradient(135deg, var(--brand-btn-mid) 0%, var(--brand-btn-from) 100%);
+  --sw-track-on-glow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sw-track-on-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3), inset 0 0 10px 0 rgba(255, 255, 255, 0.1);
+  /* 62:427 and 62:433 give hover a wider drop — 25px against the resting 15,
+     and a 6px one on the off rail that is not there at all otherwise. Their
+     alphas are among the ones the library flattens and the page has no hover
+     row, so the resting alphas carry over and only the blur moves. */
+  --sw-track-on-glow-hover: 0 0 25px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
+    0 0 0 0.5px color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sw-track-off-hover: 0 0 6px 0 color-mix(in srgb, var(--brand-btn-mid) 25%, transparent);
+  --sw-track-error-glow: 0 0 15px 0 rgba(186, 26, 26, 0.4), 0 0 0 0.5px rgba(186, 26, 26, 0.5);
+  --sw-thumb-off: linear-gradient(to bottom, #ffffff 0%, #f0f0f0 100%);
+  --sw-thumb-off-shadow: 0 2px 2.5px 0 rgba(0, 0, 0, 0.2);
+  --sw-thumb-off-inset: inset 0 0.5px 0.5px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -0.5px 1px 0 rgba(0, 0, 0, 0.1);
+  --sw-thumb-on: linear-gradient(to bottom, #ffffff 0%, #e8e8e8 100%);
+  --sw-thumb-on-shadow: -2px 0 10px 0 rgba(0, 0, 0, 0.15), 0 0 15px 0 rgba(255, 255, 255, 0.5);
+  --sw-thumb-on-inset: inset 0 0.5px 0.5px 0 #ffffff;
+  /* 62:294's specular dot: the file carries it as an inline SVG radial laid
+     over the thumb at 60% opacity, so the two multiply into one stop here. */
+  --sw-thumb-spec: radial-gradient(
+    19.8px 19.8px at 6px 6px,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  --sw-track-error: #ff6f63;
+  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  /* Light dims to 30% and washes the colour out with it; dark only dims. */
+  --sw-disabled-opacity: 0.3;
+  --sw-disabled-filter: saturate(0);
+  --sw-row-bg: #ffffff;
+  --sw-card-bg: #ffffff;
+  --sw-card-border: rgba(201, 196, 212, 0.15);
+  --sw-label-fg: #1a1a2e;
+  --sw-label-muted-fg: #8f8fa8;
+  --sw-label-error-fg: #c0392b;
+  --sw-desc-fg: #565670;
+  --rd-title-fg: #1a1a2e;
+  --rd-desc-fg: #434654;
+  --rd-card-bg: #ffffff;
+  --rd-card-border: #e2e8f0;
+  --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --rd-card-idle-bg: #f8fafc;
+  --rd-card-idle-border: #e2e8f0;
+  --rd-card-idle-shadow: 0 0 #0000;
+
   --card-hairline: rgba(59, 46, 143, 0.05);
 
   --progress-track: #f3f4f3;
@@ -1030,6 +1981,8 @@
   --brand-tint-soft: color-mix(in oklab, var(--brand-orbie) 28%, #ffffff);
   --brand-tint-strong: color-mix(in oklab, var(--brand-orbie) 75%, #ffffff);
   --brand-glow: color-mix(in oklab, var(--brand-orbie) 55%, #ffffff);
+  --brand-lavender: color-mix(in oklab, var(--brand-orbie) 74%, #ffffff);
+  --brand-lavender-soft: color-mix(in oklab, var(--brand-orbie) 65%, #ffffff);
 }
 
 [data-brand="localmind"] {
@@ -1043,6 +1996,8 @@
   --brand-tint-soft: color-mix(in oklab, var(--brand-localmind) 28%, #ffffff);
   --brand-tint-strong: color-mix(in oklab, var(--brand-localmind) 75%, #ffffff);
   --brand-glow: color-mix(in oklab, var(--brand-localmind) 55%, #ffffff);
+  --brand-lavender: color-mix(in oklab, var(--brand-localmind) 74%, #ffffff);
+  --brand-lavender-soft: color-mix(in oklab, var(--brand-localmind) 65%, #ffffff);
 }
 
 /* The Primary button paints a background *image*, so it covers --primary and

@@ -16,7 +16,7 @@ describe("Input", () => {
 
   it("applies invalid styling via aria-invalid", () => {
     render(<Input aria-invalid placeholder="err" />);
-    expect(screen.getByPlaceholderText("err")).toHaveClass("aria-invalid:border-destructive");
+    expect(screen.getByPlaceholderText("err")).toHaveClass("aria-invalid:border-[color:var(--in-error)]");
   });
 
   it("disables the field", () => {

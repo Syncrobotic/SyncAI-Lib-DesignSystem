@@ -18,9 +18,13 @@ export function PreviewPanel({
     <div
       className={cn(
         "flex min-h-[240px] items-center justify-center rounded-[24px] border p-10",
+        // Both panels carry the same 1px shadow in the file (413:14162 /
+        // 413:14174). The dark one was on Tailwind's shadow-2xl, an order of
+        // magnitude heavier, which read as a lighting difference between the
+        // two modes rather than the same panel in two palettes.
         dark
-          ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]"
-          : "light border-(--neutral-100) bg-white shadow-[0_1px_1px_0_rgba(0,0,0,0.05)]",
+          ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
+          : "light border-(--neutral-100) bg-white shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]",
         className,
       )}
     >
@@ -45,6 +49,7 @@ export function ShowcaseSection({
   code,
   codeMeta,
   codeFooter,
+  previewClassName,
   children,
 }: {
   title: string;
@@ -53,6 +58,9 @@ export function ShowcaseSection({
   codeMeta?: string;
   /** Bottom-left status text in the code window's footer. */
   codeFooter?: string;
+  /** Overrides the two-up preview grid — e.g. `sm:grid-cols-1` for a demo whose
+   *  popover is wider than half the content column. */
+  previewClassName?: string;
   children: React.ReactNode;
 }) {
   const [numberPart, labelPart] = splitTitle(title);
@@ -99,7 +107,7 @@ export function ShowcaseSection({
       </div>
 
       {tab === "preview" ? (
-        <div className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2">{children}</div>
+        <div className={cn("grid w-full grid-cols-1 gap-8 sm:grid-cols-2", previewClassName)}>{children}</div>
       ) : (
         // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345
         // A code "window": traffic lights and a title in the top bar, the snippet in

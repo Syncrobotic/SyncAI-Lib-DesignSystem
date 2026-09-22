@@ -1,3 +1,6 @@
+"use client";
+
+import * as React from "react";
 import { CircleAlert, Eye, EyeOff, Minus, Plus, Search } from "lucide-react";
 import { Input, Textarea, inputVariants } from "@/registry/syncai/ui/input";
 import { BrandScope } from "@/components/components/brand-tabs";
@@ -11,10 +14,10 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
-        tone === "default" && "text-foreground",
-        tone === "muted" && "text-muted-foreground",
-        tone === "error" && "text-destructive",
+        "font-sans text-[14px]/[normal] font-bold uppercase",
+        tone === "default" && "text-[color:var(--in-label-fg)]",
+        tone === "muted" && "text-[color:var(--in-label-muted-fg)]",
+        tone === "error" && "text-[color:var(--in-error)]",
       )}
     >
       {children}
@@ -24,7 +27,12 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
 
 function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
   return (
-    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+    <p
+      className={cn(
+        "font-sans text-[14px]/[24px]",
+        error ? "text-[color:var(--in-error)]" : "text-[color:var(--in-helper-fg)]",
+      )}
+    >
       {children}
     </p>
   );
@@ -59,7 +67,7 @@ function Field({
 
 function TextInputDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label="提示文字 PLACEHOLDER">
         <Input placeholder="請輸入內容..." />
       </Field>
@@ -74,7 +82,7 @@ function TextInputDemo({ dark }: { dark?: boolean }) {
         <div className="relative">
           <Input aria-invalid defaultValue={dark ? "重大錯誤" : "無效的數據格式"} className="pr-9" />
           <CircleAlert
-            className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-destructive"
+            className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
             aria-hidden="true"
           />
         </div>
@@ -87,7 +95,7 @@ function TextInputDemo({ dark }: { dark?: boolean }) {
 
 function TextareaDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label="提示文字 PLACEHOLDER">
         <Textarea placeholder={dark ? "輸入日誌..." : "請輸入詳細描述..."} />
       </Field>
@@ -101,7 +109,7 @@ function TextareaDemo({ dark }: { dark?: boolean }) {
       <Field
         label="錯誤狀態 ERROR"
         tone="error"
-        aside={<span className="font-sans text-[11px] text-muted-foreground">{dark ? "200 / 200 字" : "200/200"}</span>}
+        aside={<span className="font-sans text-[12px] text-[color:var(--in-helper-fg)]">{dark ? "200 / 200 字" : "200/200"}</span>}
         helper={undefined}
       >
         <Textarea aria-invalid defaultValue={dark ? "FATAL_ERROR: 溢位錯誤" : "內容已超過最大字數限制，請刪減部分內容以繼續..."} />
@@ -112,36 +120,64 @@ function TextareaDemo({ dark }: { dark?: boolean }) {
 
 /* --------------------------------- 03. Number Input --------------------------------- */
 
-function NumberStepper({ defaultValue, disabled, invalid }: { defaultValue: number; disabled?: boolean; invalid?: boolean }) {
+function NumberStepper({
+  defaultValue,
+  disabled,
+  invalid,
+  step = 1,
+}: {
+  defaultValue: number;
+  disabled?: boolean;
+  invalid?: boolean;
+  step?: number;
+}) {
+  // Held as text so a half-typed "-" or "1." survives; the buttons parse it.
+  const [text, setText] = React.useState(String(defaultValue));
+
+  const nudge = (delta: number) =>
+    setText((current) => {
+      const parsed = Number(current);
+      const base = Number.isFinite(parsed) ? parsed : 0;
+      // Keep 75.5 + 1 from landing on 76.50000000000001.
+      return String(Math.round((base + delta) * 1e6) / 1e6);
+    });
+
+  const buttonClass =
+    "flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[color:var(--in-placeholder)] outline-none transition-colors hover:text-[color:var(--in-fg)] focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:text-[color:var(--in-disabled-fg)]";
+
   return (
     <div
       aria-invalid={invalid || undefined}
       className={cn(
         inputVariants({ inputSize: "default" }),
         "items-center gap-1 px-1.5",
-        disabled && "cursor-not-allowed bg-muted opacity-50",
+        disabled &&
+          "cursor-not-allowed border-[color:var(--in-disabled-border)] bg-[image:none] bg-[color:var(--in-disabled-overlay)] shadow-none",
       )}
     >
       <button
         type="button"
         disabled={disabled}
-        tabIndex={-1}
-        className="flex size-7 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none"
+        aria-label="減少"
+        onClick={() => nudge(-step)}
+        className={buttonClass}
       >
         <Minus className="size-3.5" aria-hidden="true" />
       </button>
       <input
         type="text"
-        readOnly
+        inputMode="decimal"
         disabled={disabled}
-        defaultValue={defaultValue}
-        className="w-full flex-1 border-0 bg-transparent p-0 text-center text-sm text-foreground outline-none disabled:cursor-not-allowed"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        className="w-full flex-1 border-0 bg-transparent p-0 text-center text-[16px] text-[color:var(--in-fg)] outline-none disabled:cursor-not-allowed disabled:text-[color:var(--in-disabled-fg)]"
       />
       <button
         type="button"
         disabled={disabled}
-        tabIndex={-1}
-        className="flex size-7 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:pointer-events-none"
+        aria-label="增加"
+        onClick={() => nudge(step)}
+        className={buttonClass}
       >
         <Plus className="size-3.5" aria-hidden="true" />
       </button>
@@ -151,7 +187,7 @@ function NumberStepper({ defaultValue, disabled, invalid }: { defaultValue: numb
 
 function NumberInputDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label="預設狀態 DEFAULT">
         <NumberStepper defaultValue={dark ? 75.5 : 42} />
       </Field>
@@ -172,7 +208,7 @@ function PasswordField({
   value,
   disabled,
   invalid,
-  revealed,
+  revealed: revealedDefault,
 }: {
   placeholder?: string;
   value?: string;
@@ -180,30 +216,41 @@ function PasswordField({
   invalid?: boolean;
   revealed?: boolean;
 }) {
+  const [revealed, setRevealed] = React.useState(revealedDefault ?? false);
   const EyeIcon = revealed ? Eye : EyeOff;
+
   return (
     <div className="relative">
       <Input
-        type="text"
+        type={revealed ? "text" : "password"}
         placeholder={placeholder}
         defaultValue={value}
         disabled={disabled}
         aria-invalid={invalid || undefined}
-        className="pr-9"
+        className="pr-10"
       />
       {invalid ? (
         <CircleAlert
-          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-destructive"
+          className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
           aria-hidden="true"
         />
       ) : (
-        <EyeIcon
-          className={cn(
-            "absolute top-1/2 right-3 size-4 -translate-y-1/2",
-            disabled ? "text-muted-foreground/50" : "text-muted-foreground",
-          )}
-          aria-hidden="true"
-        />
+        <button
+          type="button"
+          disabled={disabled}
+          aria-pressed={revealed}
+          aria-label={revealed ? "隱藏密碼" : "顯示密碼"}
+          onClick={() => setRevealed((current) => !current)}
+          className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+        >
+          <EyeIcon
+            className={cn(
+              "size-5",
+              disabled ? "text-[color:var(--in-disabled-fg)]" : "text-[color:var(--in-placeholder)]",
+            )}
+            aria-hidden="true"
+          />
+        </button>
       )}
     </div>
   );
@@ -211,7 +258,7 @@ function PasswordField({
 
 function PasswordInputDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label={dark ? "提示文字 PLACEHOLDER" : "預設狀態 DEFAULT"}>
         <PasswordField placeholder="請輸入密碼..." revealed={dark} />
       </Field>
@@ -231,18 +278,18 @@ function SearchField({ placeholder, value, invalid }: { placeholder?: string; va
   return (
     <div className="relative">
       <Search
-        className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+        className="pointer-events-none absolute top-1/2 left-[var(--in-px)] z-10 size-5 -translate-y-1/2 text-[color:var(--in-placeholder)]"
         aria-hidden="true"
       />
       <Input
         placeholder={placeholder}
         defaultValue={value}
         aria-invalid={invalid || undefined}
-        className={cn("pl-9", invalid && "pr-9")}
+        className={cn("pl-[calc(var(--in-px)+28px)]", invalid && "pr-10")}
       />
       {invalid ? (
         <CircleAlert
-          className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-destructive"
+          className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
           aria-hidden="true"
         />
       ) : null}
@@ -252,7 +299,7 @@ function SearchField({ placeholder, value, invalid }: { placeholder?: string; va
 
 function SearchInputDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label="提示文字 PLACEHOLDER">
         <SearchField placeholder="輸入關鍵字..." />
       </Field>
@@ -265,29 +312,86 @@ function SearchInputDemo({ dark }: { dark?: boolean }) {
 
 /* --------------------------------- 06. OTP/PIN Input --------------------------------- */
 
-function OtpBox({ value, invalid, focused }: { value?: string; invalid?: boolean; focused?: boolean }) {
-  return (
-    <input
-      type="text"
-      readOnly
-      inputMode="numeric"
-      maxLength={1}
-      defaultValue={value}
-      aria-invalid={invalid || undefined}
-      className={cn(
-        inputVariants({ inputSize: "default" }),
-        "size-11 shrink-0 px-0 text-center text-base font-bold",
-        focused && "border-ring ring-[3px] ring-ring/50",
-      )}
-    />
-  );
-}
+const OtpBox = React.forwardRef<HTMLInputElement, React.ComponentProps<"input"> & { invalid?: boolean }>(
+  function OtpBox({ invalid, className, ...props }, ref) {
+    return (
+      <input
+        ref={ref}
+        type="text"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={1}
+        aria-invalid={invalid || undefined}
+        onFocus={(event) => event.target.select()}
+        className={cn(
+          inputVariants({ inputSize: "default" }),
+          // The field grows to 48 when invalid to clear its 2px border; a PIN box
+          // has to stay square, so it keeps its own height in that state too.
+          "size-11 shrink-0 px-0 text-center text-[16px] font-bold aria-invalid:h-11",
+          className,
+        )}
+        {...props}
+      />
+    );
+  },
+);
 
-function OtpRow({ values, focusIndex, invalid }: { values: string[]; focusIndex?: number; invalid?: boolean }) {
+function OtpRow({ values: initialValues, invalid }: { values: string[]; invalid?: boolean }) {
+  const [values, setValues] = React.useState(initialValues);
+  const boxes = React.useRef<Array<HTMLInputElement | null>>([]);
+
+  const focusBox = (index: number) =>
+    boxes.current[Math.max(0, Math.min(values.length - 1, index))]?.focus();
+
+  // One handler covers typing and pasting: a paste arrives as several digits at
+  // once and fills forward from the box it landed in.
+  const write = (index: number, raw: string) => {
+    const digits = raw.replace(/\D/g, "");
+    if (!digits) {
+      setValues((current) => current.map((v, i) => (i === index ? "" : v)));
+      return;
+    }
+    setValues((current) => {
+      const next = [...current];
+      for (let i = 0; i < digits.length && index + i < next.length; i += 1) {
+        next[index + i] = digits[i];
+      }
+      return next;
+    });
+    focusBox(index + digits.length);
+  };
+
+  const handleKeyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Backspace" && !values[index]) {
+      event.preventDefault();
+      setValues((current) => current.map((v, i) => (i === index - 1 ? "" : v)));
+      focusBox(index - 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      focusBox(index - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      focusBox(index + 1);
+    }
+  };
+
   return (
     <div className="flex gap-2">
       {values.map((value, index) => (
-        <OtpBox key={index} value={value} invalid={invalid} focused={focusIndex === index} />
+        <OtpBox
+          key={index}
+          ref={(node) => {
+            boxes.current[index] = node;
+          }}
+          value={value}
+          invalid={invalid}
+          onChange={(event) => write(index, event.target.value)}
+          onKeyDown={(event) => handleKeyDown(index, event)}
+          onPaste={(event) => {
+            event.preventDefault();
+            write(index, event.clipboardData.getData("text"));
+          }}
+        />
       ))}
     </div>
   );
@@ -295,12 +399,9 @@ function OtpRow({ values, focusIndex, invalid }: { values: string[]; focusIndex?
 
 function OtpInputDemo({ dark }: { dark?: boolean }) {
   return (
-    <div className="flex w-full flex-col gap-7">
+    <div className="flex w-full flex-col gap-6">
       <Field label="預設狀態 DEFAULT">
         <OtpRow values={["", "", "", "", "", ""]} />
-      </Field>
-      <Field label="焦點狀態 FOCUS">
-        <OtpRow values={dark ? ["", "", "", "", "", ""] : ["4", "", "", "", "", ""]} focusIndex={1} />
       </Field>
       <Field
         label="驗證錯誤 ERROR"
@@ -326,8 +427,7 @@ export default function InputPage() {
           </p>
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Input</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            輸入組件是系統展現交互精確度的關鍵，我們將其視為一個具備即時感知能力的模塊，透過精細的狀態反饋，確保用戶在輸入複雜指令或數據時，始終維持流暢的認知節奏。
-          </p>
+            Input 是系統展現交互精確度與數據收集的關鍵原子元件，被視為一個具備即時感知能力的智慧模塊，透過精細的狀態反饋，以及前/後置圖示與輔助提示字，確保使用者在輸入複雜指令或數據時，始終維持流暢的認知節奏。</p>
         </header>
       </Reveal>
 
@@ -407,7 +507,7 @@ export default function InputPage() {
           <Reveal>
             <ShowcaseSection
               title="06. OTP/PIN Input"
-              code={`<OtpRow values={["", "", "", "", "", ""]} />\n<OtpRow values={["4", "", "", "", "", ""]} focusIndex={1} />\n<OtpRow values={["9", "0", "2", "1", "", ""]} invalid />`}
+              code={`<OtpRow values={["", "", "", "", "", ""]} />\n<OtpRow values={["9", "0", "2", "1", "", ""]} invalid />`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
                 <OtpInputDemo />

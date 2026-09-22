@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
@@ -70,7 +70,8 @@ function ComboboxEmpty({ children }: { children: React.ReactNode }) {
 /* --------------------------------------- Combobox --------------------------------------- */
 
 export interface ComboboxProps
-  extends Omit<React.ComponentPropsWithoutRef<"button">, "onChange" | "value" | "defaultValue"> {
+  extends Omit<React.ComponentPropsWithoutRef<"div">, "onChange" | "value" | "defaultValue"> {
+  disabled?: boolean;
   options: ComboboxOption[];
   /** Controlled selected value. */
   value?: string;
@@ -78,7 +79,6 @@ export interface ComboboxProps
   defaultValue?: string;
   onValueChange?: (value: string) => void;
   placeholder?: string;
-  searchPlaceholder?: string;
   emptyMessage?: string;
   /** Controlled popover open state. */
   open?: boolean;
@@ -92,9 +92,12 @@ export interface ComboboxProps
 }
 
 /**
- * A searchable single-select combobox: visually a Select-style trigger that,
- * once opened, reveals a text input for live filtering the option list —
- * built on Radix `Popover` rather than Radix `Select` so the listbox can be
+ * A searchable single-select combobox. The field itself is the text input —
+ * Figma's expanded state (library 226:512) types into the field with the list
+ * attached beneath it, rather than revealing a separate search row — so the
+ * input shows the selected label when closed and the query while open.
+ *
+ * Built on Radix `Popover` rather than Radix `Select` so the listbox can be
  * arbitrary filtered content instead of a fixed set of `Select.Item`s.
  */
 function Combobox({
@@ -103,7 +106,6 @@ function Combobox({
   defaultValue,
   onValueChange,
   placeholder = "Select Parameters...",
-  searchPlaceholder = "Search...",
   emptyMessage = "No results found.",
   disabled,
   open,
@@ -114,6 +116,7 @@ function Combobox({
   endAdornment,
   className,
   id,
+  "aria-invalid": ariaInvalid,
   ...props
 }: ComboboxProps) {
   const generatedId = React.useId();
@@ -125,17 +128,21 @@ function Combobox({
   const [query, setQuery] = React.useState("");
   const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const fieldRef = React.useRef<HTMLDivElement>(null);
 
   const filtered = React.useMemo(() => filterOptions(options, query), [options, query]);
   const selectedOption = options.find((option) => option.value === selectedValue);
 
   function handleOpenChange(next: boolean) {
-    setUncontrolledOpen(next);
-    onOpenChange?.(next);
-    if (next) {
+    // Only clear on the closed -> open transition. Typing calls this with `true`
+    // on every keystroke now that the field is the input, and clearing there
+    // would wipe the query as it was being typed.
+    if (next && !isOpen) {
       setQuery("");
       setActiveIndex(0);
     }
+    setUncontrolledOpen(next);
+    onOpenChange?.(next);
   }
 
   function commit(option: ComboboxOption) {
@@ -163,58 +170,69 @@ function Combobox({
 
   return (
     <PopoverPrimitive.Root open={isOpen} onOpenChange={handleOpenChange}>
-      <PopoverPrimitive.Trigger asChild>
-        <button
-          type="button"
-          role="combobox"
-          aria-expanded={isOpen}
-          aria-controls={listId}
+      <PopoverPrimitive.Anchor asChild>
+        <div
+          ref={fieldRef}
           data-slot="combobox-trigger"
-          disabled={disabled}
+          // Radix stamps data-state on a Trigger, not an Anchor; the open styling
+          // (square bottom corners, brand border) hangs off this.
+          data-state={isOpen ? "open" : "closed"}
+          aria-invalid={ariaInvalid}
+          onMouseDown={(event) => {
+            if (disabled) return;
+            // Let a click anywhere in the field focus the input and open the list,
+            // without stealing the caret when the input itself was clicked.
+            if (event.target !== inputRef.current) {
+              event.preventDefault();
+              inputRef.current?.focus();
+            }
+            handleOpenChange(true);
+          }}
           className={cn(triggerClass, className)}
           {...props}
         >
-          <span className="flex min-w-0 flex-1 items-center gap-3 truncate">
-            {startAdornment}
-            <span className={cn("truncate", !selectedOption && "text-[color:var(--cbx-placeholder-fg)]")}>
-              {selectedOption ? selectedOption.label : placeholder}
-            </span>
-          </span>
+          {startAdornment}
+          <input
+            ref={inputRef}
+            role="combobox"
+            aria-expanded={isOpen}
+            aria-controls={listId}
+            aria-autocomplete="list"
+            aria-activedescendant={
+              isOpen && filtered[activeIndex] ? `${listId}-opt-${activeIndex}` : undefined
+            }
+            aria-invalid={ariaInvalid}
+            disabled={disabled}
+            value={isOpen ? query : (selectedOption?.label ?? "")}
+            placeholder={selectedOption ? selectedOption.label : placeholder}
+            onFocus={() => handleOpenChange(true)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setActiveIndex(0);
+              handleOpenChange(true);
+            }}
+            onKeyDown={handleKeyDown}
+            data-slot="combobox-input"
+            className="min-w-0 flex-1 bg-transparent text-[inherit] outline-none placeholder:text-[color:var(--cbx-placeholder-fg)] disabled:cursor-not-allowed"
+          />
           {endAdornment}
           <ChevronDown className="size-5 shrink-0" aria-hidden="true" />
-        </button>
-      </PopoverPrimitive.Trigger>
+        </div>
+      </PopoverPrimitive.Anchor>
       <PopoverPrimitive.Portal container={container}>
         <PopoverPrimitive.Content
           data-slot="combobox-content"
           align="start"
           sideOffset={0}
           className={popoverContentClass}
-          onOpenAutoFocus={(event) => {
-            event.preventDefault();
-            inputRef.current?.focus();
+          onOpenAutoFocus={(event) => event.preventDefault()}
+          onCloseAutoFocus={(event) => event.preventDefault()}
+          onInteractOutside={(event) => {
+            if (fieldRef.current?.contains(event.target as Node)) {
+              event.preventDefault();
+            }
           }}
         >
-          {/* The file has no search row — its Dropdown types into the trigger — so
-              this keeps the component's own model but wears the list's tokens. */}
-          <div className="mb-1 flex items-center gap-2 rounded-[4px] px-4">
-            <Search
-              className="size-4 shrink-0 text-[color:var(--cbx-placeholder-fg)]"
-              aria-hidden="true"
-            />
-            <input
-              ref={inputRef}
-              value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setActiveIndex(0);
-              }}
-              onKeyDown={handleKeyDown}
-              placeholder={searchPlaceholder}
-              data-slot="combobox-search"
-              className="h-9 w-full bg-transparent text-[16px]/[20px] text-[color:var(--cbx-item-fg)] outline-none placeholder:text-[color:var(--cbx-placeholder-fg)]"
-            />
-          </div>
           <div id={listId} role="listbox" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
             {filtered.length === 0 ? (
               <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
@@ -224,6 +242,7 @@ function Combobox({
                 return (
                   <div
                     key={option.value}
+                    id={`${listId}-opt-${index}`}
                     role="option"
                     aria-selected={selected}
                     aria-disabled={option.disabled}
@@ -394,10 +413,13 @@ function Autocomplete({
           data-disabled={disabled ? "" : undefined}
           aria-disabled={disabled}
           className={cn(
-            // h-10 with centred items rather than the file's h-40/py-13: the chips are
-            // 30px, so the stated padding cannot hold them and Figma's fixed height wins.
-            "flex h-10 w-full items-center gap-2 overflow-hidden rounded-[8px] border " +
-              "px-[var(--cbx-chips-px)] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
+            // The file only ever draws two chips on one 40px row, so it says nothing
+            // about overflow. min-h-10 with py-[3px] keeps that row exactly 40px tall
+            // — the chip is 32px (7 + 16 + 7 + its 1px border) and the row adds its own
+            // 1px — while letting further chips wrap onto new rows instead of being
+            // clipped, which is what h-10 + overflow-hidden was doing.
+            "flex min-h-10 w-full flex-wrap items-center gap-2 rounded-[8px] border " +
+              "px-[var(--cbx-chips-px)] py-[3px] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
               "border-[color:var(--cbx-chips-border)] bg-[image:var(--cbx-chips-bg)] " +
               "backdrop-blur-[var(--cbx-chips-blur)] " +
               "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-chips-shadow),var(--cbx-chips-ring)] " +

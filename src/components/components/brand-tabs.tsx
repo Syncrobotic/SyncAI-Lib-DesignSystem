@@ -42,7 +42,7 @@ export function BrandScope({
           --btn-glow-primary-default), so it re-themes with the brand for free.
           flex-1 gives the three equal widths, so unlike the old underline strip
           nothing resizes when the bold moves between labels. */}
-      <div className="flex w-[300px] items-center justify-center rounded-full border border-white/60 bg-white p-[3px] backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]">
+      <div className="flex w-[360px] items-center justify-center rounded-full border border-white/80 bg-white/60 p-[3px] backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]">
         {brands.map(({ id, label }) => {
           const isActive = id === brand;
           return (

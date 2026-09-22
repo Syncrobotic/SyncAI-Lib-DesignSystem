@@ -20,17 +20,19 @@ const options: ComboboxOption[] = [
 ];
 
 describe("Combobox", () => {
-  it("renders the trigger with a placeholder and default data attributes", () => {
+  it("renders the field as a combobox input showing the placeholder", () => {
     render(<Combobox options={options} placeholder="Select Parameters..." />);
-    const trigger = screen.getByRole("combobox");
-    expect(trigger).toHaveAttribute("data-slot", "combobox-trigger");
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByText("Select Parameters...")).toBeInTheDocument();
+    const input = screen.getByRole("combobox");
+    expect(input).toHaveAttribute("data-slot", "combobox-input");
+    expect(input).toHaveAttribute("aria-expanded", "false");
+    expect(input).toHaveAttribute("placeholder", "Select Parameters...");
+    expect(input).toHaveValue("");
+    expect(input.closest("[data-slot='combobox-trigger']")).not.toBeNull();
   });
 
-  it("shows the selected option's label instead of the placeholder", () => {
+  it("shows the selected option's label as the field's value", () => {
     render(<Combobox options={options} defaultValue="beta" placeholder="Select Parameters..." />);
-    expect(screen.getByText("Beta Channel")).toBeInTheDocument();
+    expect(screen.getByRole("combobox")).toHaveValue("Beta Channel");
   });
 
   it("marks the trigger disabled", () => {
@@ -40,21 +42,25 @@ describe("Combobox", () => {
 
   it("applies invalid styling via aria-invalid", () => {
     render(<Combobox options={options} aria-invalid />);
-    const trigger = screen.getByRole("combobox");
-    expect(trigger).toHaveAttribute("aria-invalid", "true");
-    expect(trigger).toHaveClass("aria-invalid:border-[color:var(--cbx-error-border)]");
+    const input = screen.getByRole("combobox");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    // The error border is painted on the field, which is the input's wrapper.
+    const field = input.closest("[data-slot='combobox-trigger']");
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveClass("aria-invalid:border-[color:var(--cbx-error-border)]");
   });
 
   it("opens on click, filters options by typing, and commits a selection", () => {
     const onValueChange = vi.fn();
     render(<Combobox options={options} onValueChange={onValueChange} />);
 
-    fireEvent.click(screen.getByRole("combobox"));
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
     expect(screen.getByText("Alpha Channel")).toBeInTheDocument();
     expect(screen.getByText("Beta Channel")).toBeInTheDocument();
 
-    const search = screen.getByPlaceholderText("Search...");
-    fireEvent.change(search, { target: { value: "gam" } });
+    // Typing happens in the field itself — there is no separate search row.
+    fireEvent.change(input, { target: { value: "gam" } });
     expect(screen.queryByText("Alpha Channel")).not.toBeInTheDocument();
     expect(screen.getByText("Gamma Channel")).toBeInTheDocument();
 
@@ -64,8 +70,9 @@ describe("Combobox", () => {
 
   it("shows the empty message when no option matches the query", () => {
     render(<Combobox options={options} emptyMessage="No results found." />);
-    fireEvent.click(screen.getByRole("combobox"));
-    fireEvent.change(screen.getByPlaceholderText("Search..."), { target: { value: "zzz" } });
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "zzz" } });
     expect(screen.getByText("No results found.")).toBeInTheDocument();
   });
 });

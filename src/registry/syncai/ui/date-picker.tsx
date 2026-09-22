@@ -6,7 +6,6 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import type { DateRange } from "react-day-picker";
 
 import { cn } from "@/lib/utils";
-import { inputVariants } from "@/registry/syncai/ui/input";
 import { Calendar } from "@/registry/syncai/ui/calendar";
 
 export type { DateRange };
@@ -23,7 +22,19 @@ function formatISODate(date?: Date) {
 const popoverContentClass =
   "z-50 w-fit outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=top]:slide-in-from-bottom-2";
 
-const triggerClass = "cursor-pointer justify-between disabled:cursor-not-allowed";
+// SyncAI Component Library › DateTime Pickers › field
+// Figma — library 75:1105, website page 143:3314. Shares the Combobox field's
+// construction but not its values, so it carries its own --dtp-* tokens rather
+// than reusing --cbx-*.
+export const dateTimeFieldClass =
+  "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] border px-[17px] " +
+  "text-[length:var(--dtp-size)]/[20px] tracking-[var(--dtp-tracking)] outline-none " +
+  "transition-[color,box-shadow,border-color] duration-200 ease-out " +
+  "border-[color:var(--dtp-border)] bg-[image:var(--dtp-bg)] backdrop-blur-[var(--dtp-blur)] " +
+  "text-[color:var(--dtp-fg)] [text-shadow:var(--dtp-text-shadow)] " +
+  "not-disabled:shadow-[var(--dtp-shadow),var(--dtp-inset)] " +
+  "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
+  "disabled:cursor-not-allowed disabled:opacity-50";
 
 /* --------------------------------------- DatePicker --------------------------------------- */
 
@@ -37,6 +48,10 @@ export interface DatePickerProps extends Omit<React.ComponentProps<"button">, "v
   /** Uncontrolled initial popover open state. */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Passed through to the popover: set false to keep it on `side` even when
+   *  that overflows the viewport. Useful when the surrounding layout reserves
+   *  the popover's space and a flip would leave that reservation empty. */
+  avoidCollisions?: boolean;
   /** Portal mount node for the popover content (defaults to `document.body`). */
   container?: HTMLElement | null;
 }
@@ -51,11 +66,23 @@ function DatePicker({
   open,
   defaultOpen = false,
   onOpenChange,
+  avoidCollisions,
   container,
   ...props
 }: DatePickerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
   const isOpen = open ?? uncontrolledOpen;
+
+  // A showcase can render a picker already open. Radix focuses content on
+  // mount, so several open at once would fight over focus and yank the page to
+  // whichever mounted last — suppress it for that first paint only, leaving
+  // user-initiated opens to focus normally.
+  const openedOnMountRef = React.useRef(isOpen);
+  function handleOpenAutoFocus(event: Event) {
+    if (!openedOnMountRef.current) return;
+    openedOnMountRef.current = false;
+    event.preventDefault();
+  }
   const [internal, setInternal] = React.useState<Date | undefined>(defaultValue);
   const selected = value ?? internal;
 
@@ -77,18 +104,24 @@ function DatePicker({
           type="button"
           data-slot="date-picker-trigger"
           disabled={disabled}
-          className={cn(inputVariants(), triggerClass, className)}
+          className={cn(dateTimeFieldClass, className)}
           {...props}
         >
-          <span className={cn("truncate", !selected && "text-muted-foreground")}>
+          <span className={cn("truncate", !selected && "opacity-60")}>
             {selected ? formatISODate(selected) : placeholder}
           </span>
-          <CalendarDays className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <CalendarDays className="size-5 shrink-0 opacity-[var(--dtp-icon-opacity)]" aria-hidden="true" />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
-        <PopoverPrimitive.Content align="start" sideOffset={8} className={popoverContentClass}>
-          <div className="rounded-[12px] border border-border/60 bg-popover/95 p-[21px] text-popover-foreground shadow-e3 backdrop-blur-[12px]">
+        <PopoverPrimitive.Content
+          align="start"
+          sideOffset={8}
+          avoidCollisions={avoidCollisions}
+          onOpenAutoFocus={handleOpenAutoFocus}
+          className={popoverContentClass}
+        >
+          <div className="rounded-[12px] border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-[21px] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
             <Calendar mode="single" cellSize="sm" selected={selected} onSelect={handleSelect} defaultMonth={selected} />
           </div>
         </PopoverPrimitive.Content>
@@ -104,12 +137,18 @@ export interface DateRangePickerProps
   value?: DateRange;
   defaultValue?: DateRange;
   onChange?: (range: DateRange | undefined) => void;
+  /** How long the completed range stays visible before the popover closes. */
+  closeDelay?: number;
   placeholder?: string;
   /** Controlled popover open state. */
   open?: boolean;
   /** Uncontrolled initial popover open state. */
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Passed through to the popover: set false to keep it on `side` even when
+   *  that overflows the viewport. Useful when the surrounding layout reserves
+   *  the popover's space and a flip would leave that reservation empty. */
+  avoidCollisions?: boolean;
   /** Portal mount node for the popover content (defaults to `document.body`). */
   container?: HTMLElement | null;
 }
@@ -119,31 +158,79 @@ function DateRangePicker({
   defaultValue,
   onChange,
   placeholder = "Select date range...",
+  closeDelay = 700,
   disabled,
   className,
   open,
   defaultOpen = false,
   onOpenChange,
+  avoidCollisions,
   container,
   ...props
 }: DateRangePickerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
   const isOpen = open ?? uncontrolledOpen;
+
+  // A showcase can render a picker already open. Radix focuses content on
+  // mount, so several open at once would fight over focus and yank the page to
+  // whichever mounted last — suppress it for that first paint only, leaving
+  // user-initiated opens to focus normally.
+  const openedOnMountRef = React.useRef(isOpen);
+  function handleOpenAutoFocus(event: Event) {
+    if (!openedOnMountRef.current) return;
+    openedOnMountRef.current = false;
+    event.preventDefault();
+  }
   const [internal, setInternal] = React.useState<DateRange | undefined>(defaultValue);
   const range = value ?? internal;
 
+  // react-day-picker adjusts an existing complete range in place rather than
+  // starting a new one: clicking a fresh start day keeps the old end, so the
+  // very first click already produced {from, to} and closed the popover before
+  // an end could be picked. Drive the two-click flow here instead — the first
+  // click after opening always begins a new range, the second completes it.
+  const [awaitingEnd, setAwaitingEnd] = React.useState(false);
+  const closeTimerRef = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  React.useEffect(() => () => clearTimeout(closeTimerRef.current), []);
+
   function handleOpenChange(next: boolean) {
+    clearTimeout(closeTimerRef.current);
+    if (next) setAwaitingEnd(false);
     setUncontrolledOpen(next);
     onOpenChange?.(next);
   }
 
-  function handleSelect(next: DateRange | undefined) {
+  function commit(next: DateRange | undefined) {
     setInternal(next);
     onChange?.(next);
-    if (next?.from && next?.to) handleOpenChange(false);
+  }
+
+  function handleSelect(_next: DateRange | undefined, day: Date) {
+    clearTimeout(closeTimerRef.current);
+    if (!awaitingEnd) {
+      commit({ from: day, to: undefined });
+      setAwaitingEnd(true);
+      return;
+    }
+    // Picking backwards is a normal way to correct the start, so order the two
+    // clicks rather than rejecting the second.
+    const from = range?.from ?? day;
+    const [start, end] = day < from ? [day, from] : [from, day];
+    commit({ from: start, to: end });
+    setAwaitingEnd(false);
+    // Hold the completed range on screen for a beat. Closing on the instant the
+    // second date lands gives no confirmation of what was actually picked, and
+    // the panel is the only place the range is drawn.
+    closeTimerRef.current = setTimeout(() => handleOpenChange(false), closeDelay);
   }
 
   const label = range?.from ? `${formatISODate(range.from)}~${range.to ? formatISODate(range.to) : "…"}` : "";
+
+  // react-day-picker renders no modifiers at all for a range whose end is still
+  // open, so between the two clicks the calendar would show nothing while the
+  // field already reads "2024-10-09~…". Hand it a single-day range instead: the
+  // start draws as one pill, which is what a chosen start with no end is.
+  const shownRange = range?.from && !range.to ? { from: range.from, to: range.from } : range;
 
   return (
     <PopoverPrimitive.Root open={isOpen} onOpenChange={handleOpenChange}>
@@ -152,22 +239,28 @@ function DateRangePicker({
           type="button"
           data-slot="date-range-picker-trigger"
           disabled={disabled}
-          className={cn(inputVariants(), triggerClass, className)}
+          className={cn(dateTimeFieldClass, className)}
           {...props}
         >
           <span className={cn("truncate", !label && "text-muted-foreground")}>{label || placeholder}</span>
-          <CalendarDays className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <CalendarDays className="size-5 shrink-0 opacity-[var(--dtp-icon-opacity)]" aria-hidden="true" />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
-        <PopoverPrimitive.Content align="start" sideOffset={8} className={popoverContentClass}>
-          <div className="rounded-[8px] border border-primary/10 bg-popover/95 p-8 text-popover-foreground shadow-e3">
+        <PopoverPrimitive.Content
+          align="start"
+          sideOffset={8}
+          avoidCollisions={avoidCollisions}
+          onOpenAutoFocus={handleOpenAutoFocus}
+          className={popoverContentClass}
+        >
+          <div className="overflow-hidden rounded-[12px] border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
             <Calendar
               mode="range"
               cellSize="lg"
               numberOfMonths={2}
               hideWeekdays
-              selected={range}
+              selected={shownRange}
               onSelect={handleSelect}
               defaultMonth={range?.from}
             />

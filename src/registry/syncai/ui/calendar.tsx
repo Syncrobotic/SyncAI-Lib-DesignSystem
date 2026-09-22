@@ -11,24 +11,92 @@ export type CalendarProps = DayPickerProps & {
   cellSize?: "sm" | "lg";
 };
 
-const navButtonClass =
-  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-foreground/70 outline-none transition-colors hover:bg-primary/10 hover:text-foreground disabled:pointer-events-none disabled:opacity-30";
+// The caption's chevron promised a month/year picker that did not exist. The
+// panel it opens is rendered from the caption but positioned against `month`,
+// so it covers the day grid rather than pushing it down.
+const MonthPickerContext = React.createContext<{
+  open: boolean;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
+} | null>(null);
 
-function CalendarNavButton({ direction }: { direction: "previous" | "next" }) {
+const MONTH_LABELS = Array.from({ length: 12 }, (_, month) =>
+  new Date(2024, month, 1).toLocaleDateString("en-US", { month: "short" }),
+);
+
+function MonthYearPanel({ month }: { month: Date }) {
+  const { goToMonth } = useDayPicker();
+  const picker = React.useContext(MonthPickerContext);
+  const [year, setYear] = React.useState(month.getFullYear());
+
+  return (
+    <div
+      data-slot="calendar-month-picker"
+      className="absolute inset-x-0 bottom-0 top-12 z-10 flex flex-col gap-3 rounded-[8px] bg-[color:var(--popover)] p-2"
+    >
+      <div className="flex items-center justify-between px-1">
+        <button
+          type="button"
+          className={navButtonClass}
+          aria-label="Previous year"
+          onClick={() => setYear((y) => y - 1)}
+        >
+          <ChevronLeft className="size-3.5" aria-hidden="true" />
+        </button>
+        <span className="font-sans text-sm font-bold text-foreground tabular-nums">{year}</span>
+        <button
+          type="button"
+          className={navButtonClass}
+          aria-label="Next year"
+          onClick={() => setYear((y) => y + 1)}
+        >
+          <ChevronRight className="size-3.5" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="grid flex-1 grid-cols-3 gap-1">
+        {MONTH_LABELS.map((label, index) => {
+          const isCurrent = index === month.getMonth() && year === month.getFullYear();
+          return (
+            <button
+              key={label}
+              type="button"
+              aria-current={isCurrent ? "true" : undefined}
+              onClick={() => {
+                goToMonth(new Date(year, index, 1));
+                picker?.setOpen(false);
+              }}
+              className={cn(
+                "flex cursor-pointer items-center justify-center rounded-[8px] font-sans text-sm outline-none transition-colors",
+                "hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50",
+                isCurrent ? "bg-primary font-bold text-primary-foreground" : "text-foreground",
+              )}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const navButtonClass =
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[color:var(--cal-caption-fg)] outline-none transition-colors hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-30";
+
+function CalendarNavButton({ direction, large }: { direction: "previous" | "next"; large?: boolean }) {
   const { previousMonth, nextMonth, goToMonth } = useDayPicker();
   const target = direction === "previous" ? previousMonth : nextMonth;
   return (
     <button
       type="button"
-      className={navButtonClass}
+      className={cn(navButtonClass, large && "size-9")}
       disabled={!target}
       aria-label={direction === "previous" ? "Previous month" : "Next month"}
       onClick={() => target && goToMonth(target)}
     >
       {direction === "previous" ? (
-        <ChevronLeft className="size-3.5" aria-hidden="true" />
+        <ChevronLeft className="size-5" aria-hidden="true" />
       ) : (
-        <ChevronRight className="size-3.5" aria-hidden="true" />
+        <ChevronRight className="size-5" aria-hidden="true" />
       )}
     </button>
   );
@@ -36,40 +104,67 @@ function CalendarNavButton({ direction }: { direction: "previous" | "next" }) {
 
 function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthCaptionProps) {
   const { months } = useDayPicker();
+  const picker = React.useContext(MonthPickerContext);
   const isFirst = displayIndex === 0;
   const isLast = displayIndex === months.length - 1;
   const label = calendarMonth.date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
   if (months.length === 1) {
+    const isOpen = picker?.open ?? false;
     return (
       <div className={cn("flex h-8 items-center justify-between px-1", className)}>
-        <span className="inline-flex items-center gap-1.5 font-sans text-base font-bold text-foreground">
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-label={`${label} — choose month and year`}
+          onClick={() => picker?.setOpen((value) => !value)}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-md font-sans text-[16px]/[24px] font-bold text-[color:var(--cal-caption-fg)] outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
           {label}
-          <ChevronDown className="size-3 text-foreground/50" aria-hidden="true" />
-        </span>
+          <ChevronDown
+            className={cn("size-5 opacity-70 transition-transform", isOpen && "rotate-180")}
+            aria-hidden="true"
+          />
+        </button>
         <span className="flex items-center gap-1.5">
           <CalendarNavButton direction="previous" />
           <CalendarNavButton direction="next" />
         </span>
+        {isOpen ? <MonthYearPanel month={calendarMonth.date} /> : null}
       </div>
     );
   }
 
+  // Range caption: a 36px band with the month centred between a real nav button
+  // on the outer edge and a matching spacer on the inner one, so both months
+  // centre their label identically. Figma places the two labels ~11px off centre
+  // in opposite directions, which reads as hand placement rather than intent.
   return (
-    <div className={cn("flex h-8 items-center gap-2 px-1", className)}>
-      {isFirst ? <CalendarNavButton direction="previous" /> : null}
-      <span className={cn("font-sans text-[18px] font-bold text-foreground", isLast && "ml-auto")}>{label}</span>
-      {isLast ? <CalendarNavButton direction="next" /> : null}
+    <div className={cn("flex h-9 items-center", className)}>
+      {isFirst ? <CalendarNavButton direction="previous" large /> : <span className="size-9 shrink-0" />}
+      <span className="flex-1 text-center font-sans text-[16px]/[24px] font-bold text-[color:var(--cal-caption-fg)]">
+        {label}
+      </span>
+      {isLast ? <CalendarNavButton direction="next" large /> : <span className="size-9 shrink-0" />}
     </div>
   );
 }
 
 const cellSizeClass = { sm: "size-9", lg: "size-11" };
 
+// Every range surface is painted on the day button rather than its cell, so a
+// range end keeps its own rounded pill. The file leaves a 3px gutter between
+// each day, but the run of days in a row is joined here instead: the buttons
+// span the full cell and only the ends are rounded.
 const rangeEndsClass =
-  "rounded-[8px] bg-[image:linear-gradient(135deg,var(--primary)_0%,var(--brand-btn-to)_100%)] font-bold text-primary-foreground shadow-e2 [&_button]:text-primary-foreground";
+  "[&_button]:rounded-[8px] [&_button]:bg-[image:linear-gradient(135deg,var(--brand-btn-from)_0%,var(--brand-btn-to)_100%)] " +
+  "[&_button]:shadow-[var(--cal-selected-shadow)] [&_button]:text-white [&_button]:[text-shadow:var(--cal-selected-text-shadow)]";
 
 function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = true, ...props }: CalendarProps) {
+  // The range layout is not the single calendar scaled up: the file (859:12579)
+  // splits it into two 359.5px columns divided by a 1px rule, each carrying its
+  // own 32px padding, with no padding on the panel itself.
+  const isWide = cellSize === "lg";
   // In range mode, react-day-picker marks *every* day between `from` and
   // `to` as `selected` (not just the endpoints) so it can be combined with
   // `range_start` / `range_middle` / `range_end`. Giving `selected` its own
@@ -78,8 +173,10 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
   // once. Only single/multiple selection modes need `selected` to carry the
   // strong "picked" visual — range mode leaves it to the range_* modifiers.
   const isRange = props.mode === "range";
+  const [monthPickerOpen, setMonthPickerOpen] = React.useState(false);
 
   return (
+    <MonthPickerContext.Provider value={{ open: monthPickerOpen, setOpen: setMonthPickerOpen }}>
     <DayPicker
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
@@ -90,24 +187,44 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
       }}
       classNames={{
         root: "w-fit",
-        months: "flex flex-col gap-8 sm:flex-row sm:gap-12",
-        month: "flex flex-col gap-4",
-        month_grid: "w-full border-separate border-spacing-y-1",
+        months: isWide
+          // 359.5 + 1px rule + 359.5 = the 720 the file draws. box-sizing is
+          // border-box, so the second column carries the rule inside an extra
+          // pixel of width rather than giving up one of its own.
+          ? "flex [&>*]:w-[359.5px] [&>*+*]:w-[360.5px] [&>*+*]:border-l [&>*+*]:border-[color:var(--cal-border)]"
+          : "flex flex-col gap-8 sm:flex-row sm:gap-12",
+        month: cn("relative flex flex-col", isWide ? "gap-8 p-8" : "gap-4"),
+        month_grid: cn("w-full border-separate", isWide ? "border-spacing-y-0" : "border-spacing-y-1"),
         weekdays: "flex",
-        weekday: "flex-1 pb-2 text-center font-sans text-[10px] font-bold tracking-wide text-muted-foreground uppercase",
+        weekday: "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal text-[color:var(--cal-weekday-fg)] uppercase",
         weeks: "flex flex-col gap-1",
         week: "flex w-full",
-        day: "p-0 text-center align-middle",
+        day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),
         day_button: cn(
-          "mx-auto flex items-center justify-center rounded-[8px] font-sans text-sm font-normal text-foreground outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
-          cellSizeClass[cellSize],
+          "mx-auto flex items-center justify-center rounded-[8px] font-sans text-[14px]/[20px] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
+          // Range cells are 44 tall and fill their column, so consecutive days
+          // in a row meet with no seam.
+          isWide ? "h-11 w-full" : cellSizeClass[cellSize],
         ),
         range_start: rangeEndsClass,
         range_end: rangeEndsClass,
-        range_middle: "bg-primary/10 font-semibold text-primary [&_button]:text-primary",
+        // Not on an outside day: the file leaves the neighbouring month's dates
+        // plain even where they fall inside the range. react-day-picker adds no
+        // classes of its own, so `outside` below carries a plain marker class
+        // for this to hang on.
+        // Square, so neighbours merge into one bar rather than pinching at the
+        // 8px radius day_button carries for hover; the ends of the range are
+        // rounded by range_start / range_end.
+        range_middle:
+          "[&:not(.day-outside)_button]:rounded-none [&:not(.day-outside)_button]:bg-[var(--cal-range-bg)] " +
+          "[&:not(.day-outside)_button]:font-semibold [&:not(.day-outside)_button]:text-[color:var(--cal-range-fg)]",
         selected: isRange ? "" : rangeEndsClass,
         today: "",
-        outside: "text-muted-foreground/40",
+        // Dims the number rather than the cell, so a range end landing on an
+        // outside day keeps its pill. The marker class is what range_middle
+        // tests against.
+        outside:
+          "day-outside [&_button]:text-[color:var(--cal-outside-fg)] [&_button]:opacity-[var(--cal-outside-opacity)]",
         disabled: "text-muted-foreground/30 pointer-events-none",
         hidden: "invisible",
         ...classNames,
@@ -118,6 +235,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
       hideNavigation
       {...props}
     />
+    </MonthPickerContext.Provider>
   );
 }
 

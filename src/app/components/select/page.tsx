@@ -14,10 +14,10 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-sans text-xs font-bold tracking-[0.4px] uppercase",
-        tone === "default" && "text-foreground",
-        tone === "muted" && "text-muted-foreground",
-        tone === "error" && "text-destructive",
+        "px-1 font-sans text-[14px]/[normal] font-bold uppercase",
+        tone === "default" && "text-[color:var(--sel-label-fg)]",
+        tone === "muted" && "text-[color:var(--sel-label-muted-fg)]",
+        tone === "error" && "text-[color:var(--sel-error)]",
       )}
     >
       {children}
@@ -27,7 +27,12 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
 
 function HelperText({ error, children }: { error?: boolean; children: React.ReactNode }) {
   return (
-    <p className={cn("font-sans text-xs leading-relaxed", error ? "text-destructive" : "text-muted-foreground")}>
+    <p
+      className={cn(
+        "px-1 font-sans text-[length:var(--sel-helper-size)]/[15px] tracking-[var(--sel-helper-tracking)]",
+        error ? "text-[color:var(--sel-error)]" : "text-[color:var(--sel-placeholder)]",
+      )}
+    >
       {children}
     </p>
   );
@@ -55,15 +60,31 @@ function Field({
 
 /* -------------------------------- 01. Single Select -------------------------------- */
 
-function SingleSelectDemo({ dark }: { dark?: boolean }) {
+/**
+ * Radix portals the popup to document.body, which escapes the `.dark` class on
+ * the dark PreviewPanel — the panel then renders the light palette while its
+ * own trigger is dark. Mounting an empty node inside the panel and portaling
+ * into it keeps the two in the same scope.
+ */
+function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
   return (
-    <div className="flex w-full flex-col gap-7">
+    <>
+      {children(container)}
+      <div ref={setContainer} />
+    </>
+  );
+}
+
+function SingleSelectDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
+  return (
+    <div className="flex w-full flex-col gap-8">
       <Field label="預設狀態 DEFAULT">
         <Select defaultValue={dark ? "beta" : undefined}>
           <SelectTrigger>
             <SelectValue placeholder="Select Parameters..." />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent container={container}>
             <SelectItem value="alpha">Alpha Channel</SelectItem>
             <SelectItem value="beta">Beta Channel</SelectItem>
             <SelectItem value="gamma">Gamma Channel</SelectItem>
@@ -71,12 +92,12 @@ function SingleSelectDemo({ dark }: { dark?: boolean }) {
         </Select>
       </Field>
       <Field label="禁用狀態 DISABLED" tone="muted">
-        <Select disabled>
+        <Select disabled defaultValue="locked">
           <SelectTrigger>
-            <Lock className="size-4 shrink-0" aria-hidden="true" />
+            <Lock className="size-3 shrink-0" aria-hidden="true" />
             <SelectValue placeholder="Inaccessible Tier" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent container={container}>
             <SelectItem value="locked">Inaccessible Tier</SelectItem>
           </SelectContent>
         </Select>
@@ -91,9 +112,9 @@ function SingleSelectDemo({ dark }: { dark?: boolean }) {
         <Select defaultValue="corrupted">
           <SelectTrigger aria-invalid>
             <SelectValue placeholder="Corrupted Fragment" />
-            <CircleAlert className="ml-auto size-4 shrink-0 text-destructive" aria-hidden="true" />
+            <CircleAlert className="ml-auto size-5 shrink-0 text-[color:var(--sel-error)]" aria-hidden="true" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent container={container}>
             <SelectItem value="corrupted">Corrupted Fragment</SelectItem>
           </SelectContent>
         </Select>
@@ -105,9 +126,9 @@ function SingleSelectDemo({ dark }: { dark?: boolean }) {
 /* --------------------------------- 02. Check Select --------------------------------- */
 
 const layerOptions = [
-  { value: "spectral", label: "Active Spectral Layers" },
-  { value: "caustic", label: "Caustic Focus" },
-  { value: "iterative", label: "Iterative Convergence" },
+  { value: "spectral", label: "Active Spectral Layers", caption: "High Focus" },
+  { value: "caustic", label: "Caustic Focus", caption: "Internal Glow" },
+  { value: "iterative", label: "Iterative Convergence", caption: "Abbe Correction" },
 ];
 
 /**
@@ -121,10 +142,14 @@ const layerOptions = [
 function CheckableSelectItem({
   value,
   onToggle,
+  checked,
+  className,
   children,
 }: {
   value: string;
   onToggle: (value: string) => void;
+  checked?: boolean;
+  className?: string;
   children: React.ReactNode;
 }) {
   const pointerTypeRef = useRef<string>("touch");
@@ -137,6 +162,8 @@ function CheckableSelectItem({
   return (
     <SelectItem
       value={value}
+      data-checked={checked || undefined}
+      className={className}
       onPointerDown={(event) => {
         pointerTypeRef.current = event.pointerType;
       }}
@@ -155,21 +182,19 @@ function CheckableSelectItem({
   );
 }
 
-function LayerCheckbox({ checked, dark }: { checked: boolean; dark?: boolean }) {
+function LayerCheckbox({ checked }: { checked: boolean }) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-4 shrink-0 items-center justify-center rounded-[5px] border",
+        "flex size-5 shrink-0 items-center justify-center rounded-[8px] border backdrop-blur-[2px]",
         checked
-          ? "border-transparent bg-primary text-primary-foreground"
-          : dark
-            ? "border-white/20"
-            : "border-input",
+          ? "border-transparent bg-[color:var(--sel-badge-bg)] text-[color:var(--sel-badge-fg)] shadow-[var(--sel-box-checked-shadow)]"
+          : "border-[color:var(--sel-box-border)] bg-[color:var(--sel-box-bg)] shadow-[var(--sel-box-shadow),var(--sel-box-inset)]",
       )}
     >
       {checked ? (
-        <svg viewBox="0 0 14 14" className="size-2.5" fill="none" stroke="currentColor" strokeWidth={2}>
+        <svg viewBox="0 0 14 14" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2}>
           <path d="M2.5 7.5L5.5 10.5L11.5 3.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ) : null}
@@ -177,14 +202,45 @@ function LayerCheckbox({ checked, dark }: { checked: boolean; dark?: boolean }) 
   );
 }
 
+/** A Check Select row: 20px box, then a 14/20 title over a 10/13.5 caption. */
+function LayerOption({ label, caption, checked }: { label: string; caption: string; checked: boolean }) {
+  return (
+    <span className="flex w-full items-center gap-3">
+      <LayerCheckbox checked={checked} />
+      <span className="flex min-w-0 flex-col">
+        <span
+          className={cn(
+            "truncate font-sans text-[14px]/[20px]",
+            checked
+              ? "text-[color:var(--sel-check-title-active-fg)]"
+              : "text-[color:var(--sel-check-title-fg)]",
+          )}
+        >
+          {label}
+        </span>
+        <span
+          className="truncate font-sans text-[10px]/[13.5px] uppercase text-[color:var(--sel-check-caption-fg)]"
+          style={{
+            opacity: checked
+              ? "var(--sel-check-caption-active-opacity)"
+              : "var(--sel-check-caption-opacity)",
+          }}
+        >
+          {caption}
+        </span>
+      </span>
+    </span>
+  );
+}
+
 function CheckSelectField({
   label,
   variant,
-  dark,
+  container,
 }: {
   label: string;
   variant: "summary" | "concatenated";
-  dark?: boolean;
+  container?: HTMLDivElement | null;
 }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<string[]>(
@@ -206,17 +262,32 @@ function CheckSelectField({
       <Select open={open} onOpenChange={setOpen} value="__multi-select__">
         <SelectTrigger>
           {variant === "summary" ? (
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
+            <span className="flex size-[var(--sel-badge-size)] shrink-0 items-center justify-center rounded-full bg-[color:var(--sel-badge-bg)] text-[length:var(--sel-badge-text)]/[var(--sel-badge-leading)] text-[color:var(--sel-badge-fg)] shadow-[var(--sel-badge-shadow)]">
               {selected.length}
             </span>
           ) : null}
           <SelectValue>{variant === "summary" ? firstLabel : selectedLabels.join(",")}</SelectValue>
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent
+          container={container}
+          className={cn(
+            "flex flex-col gap-1 border-[color:var(--sel-check-panel-border)]",
+            "backdrop-blur-[var(--sel-check-panel-blur)] shadow-[var(--sel-check-panel-shadow)]",
+          )}
+        >
           {layerOptions.map((option) => (
-            <CheckableSelectItem key={option.value} value={option.value} onToggle={toggle}>
-              <LayerCheckbox checked={selected.includes(option.value)} dark={dark} />
-              {option.label}
+            <CheckableSelectItem
+              key={option.value}
+              value={option.value}
+              onToggle={toggle}
+              checked={selected.includes(option.value)}
+              className="gap-3 not-data-[highlighted]:data-[checked]:bg-[color:var(--sel-check-item-active-bg)]"
+            >
+              <LayerOption
+                label={option.label}
+                caption={option.caption}
+                checked={selected.includes(option.value)}
+              />
             </CheckableSelectItem>
           ))}
         </SelectContent>
@@ -225,18 +296,18 @@ function CheckSelectField({
   );
 }
 
-function CheckSelectDemo({ dark }: { dark?: boolean }) {
+function CheckSelectDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full flex-col gap-7">
-      <CheckSelectField label="摺疊狀態 COLLAPSED (SUMMARY)" variant="summary" dark={dark} />
-      <CheckSelectField label="摺疊狀態 COLLAPSED (Concatenated)" variant="concatenated" dark={dark} />
+    <div className="flex w-full flex-col gap-8">
+      <CheckSelectField label="摺疊狀態 COLLAPSED (SUMMARY)" variant="summary" container={container} />
+      <CheckSelectField label="摺疊狀態 COLLAPSED (Concatenated)" variant="concatenated" container={container} />
       <Field label="禁用狀態 DISABLED" tone="muted">
-        <Select disabled>
+        <Select disabled defaultValue="locked">
           <SelectTrigger>
-            <Lock className="size-4 shrink-0" aria-hidden="true" />
+            <Lock className="size-3 shrink-0" aria-hidden="true" />
             <SelectValue placeholder="Locked Selection Layer" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent container={container}>
             <SelectItem value="locked">Locked Selection Layer</SelectItem>
           </SelectContent>
         </Select>
@@ -251,9 +322,9 @@ function CheckSelectDemo({ dark }: { dark?: boolean }) {
         <Select defaultValue="corrupted">
           <SelectTrigger aria-invalid>
             <SelectValue placeholder="Corrupted Fragment" />
-            <CircleAlert className="ml-auto size-4 shrink-0 text-destructive" aria-hidden="true" />
+            <CircleAlert className="ml-auto size-5 shrink-0 text-[color:var(--sel-error)]" aria-hidden="true" />
           </SelectTrigger>
-          <SelectContent>
+          <SelectContent container={container}>
             <SelectItem value="corrupted">Corrupted Fragment</SelectItem>
           </SelectContent>
         </Select>
@@ -286,13 +357,13 @@ export default function SelectPage() {
           <Reveal>
             <ShowcaseSection
               title="01. Single Select"
-              code={`<Select>\n  <SelectTrigger>\n    <SelectValue placeholder="Select Parameters..." />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value="alpha">Alpha Channel</SelectItem>\n  </SelectContent>\n</Select>\n<Select disabled>...</Select>\n<Select>\n  <SelectTrigger aria-invalid>...</SelectTrigger>\n</Select>`}
+              code={`<Select>\n  <SelectTrigger>\n    <SelectValue placeholder="Select Parameters..." />\n  </SelectTrigger>\n  <SelectContent container={container}>\n    <SelectItem value="alpha">Alpha Channel</SelectItem>\n  </SelectContent>\n</Select>\n<Select disabled>...</Select>\n<Select>\n  <SelectTrigger aria-invalid>...</SelectTrigger>\n</Select>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <SingleSelectDemo />
+                <PortalHost>{(c) => <SingleSelectDemo container={c} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
-                <SingleSelectDemo dark />
+                <PortalHost>{(c) => <SingleSelectDemo dark container={c} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -300,13 +371,13 @@ export default function SelectPage() {
           <Reveal>
             <ShowcaseSection
               title="02. Check Select"
-              code={`<Select value={selected[0] ?? ""} open={open} onOpenChange={setOpen}>\n  <SelectTrigger>\n    <span className="badge">{selected.length}</span>\n    <SelectValue>{firstLabel}</SelectValue>\n  </SelectTrigger>\n  <SelectContent>\n    {options.map((o) => (\n      <SelectItem value={o.value} onSelect={(e) => { e.preventDefault(); toggle(o.value); }}>\n        <LayerCheckbox checked={selected.includes(o.value)} />\n        {o.label}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>`}
+              code={`<Select value={selected[0] ?? ""} open={open} onOpenChange={setOpen}>\n  <SelectTrigger>\n    <span className="badge">{selected.length}</span>\n    <SelectValue>{firstLabel}</SelectValue>\n  </SelectTrigger>\n  <SelectContent container={container}>\n    {options.map((o) => (\n      <SelectItem value={o.value} onSelect={(e) => { e.preventDefault(); toggle(o.value); }}>\n        <LayerCheckbox checked={selected.includes(o.value)} />\n        {o.label}\n      </SelectItem>\n    ))}\n  </SelectContent>\n</Select>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <CheckSelectDemo />
+                <PortalHost>{(c) => <CheckSelectDemo container={c} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
-                <CheckSelectDemo dark />
+                <PortalHost>{(c) => <CheckSelectDemo dark container={c} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

@@ -3,14 +3,48 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
+// SyncAI Component Library › Input
+// Figma — website page 59:1790 against library 14:101.
+//
+// The field is one surface driven by --in-*: a solid white card on light, and
+// on dark a blurred gradient behind a lavender border with an inset highlight.
+// The two modes do not even share horizontal padding (17 vs 21), so that is a
+// token too rather than a value repeated in a dark: variant.
+//
+// Disabled and error are the file's own two departures from the default field:
+// disabled swaps the border and lays a wash over the surface, error goes to a
+// 2px red border and — on dark — trades the inset for a brand-coloured glow.
+
 const inputVariants = cva(
-  "flex w-full min-w-0 rounded-md border border-input bg-background text-foreground shadow-e1 outline-none transition-[color,box-shadow,border-color] duration-200 ease-out placeholder:text-muted-foreground selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-[3px] aria-invalid:ring-destructive/20",
+  [
+    "flex w-full min-w-0 items-center rounded-[8px] border outline-none",
+    "px-[var(--in-px)] font-sans text-[16px] transition-[color,box-shadow,border-color] duration-200 ease-out",
+    "border-[color:var(--in-border)] bg-[color:var(--in-bg)] bg-[image:var(--in-bg-image)]",
+    "backdrop-blur-[var(--in-blur)] text-[color:var(--in-fg)]",
+    "shadow-[var(--in-shadow),var(--in-inset)]",
+    "placeholder:text-[color:var(--in-placeholder)]",
+    // The design system never uses the browser's number spinner — where a
+    // stepper is wanted it draws its own, in the field's own colours.
+    "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
+    "selection:bg-primary selection:text-primary-foreground",
+    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    // Disabled: the file keeps the text legible and washes the surface instead.
+    "disabled:cursor-not-allowed disabled:border-[color:var(--in-disabled-border)]",
+    "disabled:bg-[image:none] disabled:bg-[color:var(--in-disabled-overlay)]",
+    "disabled:text-[color:var(--in-disabled-fg)] disabled:shadow-none",
+    // Error outranks the rest on specificity rather than on emit order.
+    "aria-invalid:border-2 aria-invalid:border-[color:var(--in-error)]",
+    "aria-invalid:shadow-[var(--in-error-shadow),var(--in-inset)]",
+    "aria-invalid:focus-visible:border-[color:var(--in-error)] aria-invalid:focus-visible:ring-[color:var(--in-error)]/20",
+  ].join(" "),
   {
     variants: {
       inputSize: {
-        default: "h-10 px-3.5 py-2 text-sm",
-        sm: "h-8 rounded px-3 text-xs",
-        lg: "h-12 px-4 text-base",
+        // 40 by default; the error field's 2px border takes it to 48, which is
+        // what the file draws.
+        default: "h-10 leading-[24px] aria-invalid:h-12",
+        sm: "h-8 rounded-[6px] text-[14px]",
+        lg: "h-12 text-[16px]",
       },
     },
     defaultVariants: { inputSize: "default" },
@@ -37,7 +71,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
       data-input-variant="textarea"
       className={cn(
         inputVariants({ inputSize: "default" }),
-        "h-auto min-h-25 resize-none py-3.5 leading-relaxed",
+        "h-auto min-h-25 resize-none py-[14px] leading-[24px] aria-invalid:h-auto",
         className,
       )}
       {...props}

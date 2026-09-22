@@ -72,7 +72,7 @@ describe("Select", () => {
         </SelectContent>
       </Select>,
     );
-    expect(screen.getByRole("combobox")).toHaveClass("aria-invalid:border-destructive");
+    expect(screen.getByRole("combobox")).toHaveClass("aria-invalid:border-[color:var(--sel-error)]");
   });
 
   it("renders items when open", () => {

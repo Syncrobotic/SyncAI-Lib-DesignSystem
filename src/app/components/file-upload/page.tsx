@@ -15,7 +15,7 @@ export default function FileUploadPage() {
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">File Upload</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             File Upload
-            用於引導使用者選擇、拖曳本地檔案並上傳至伺服器，承載了使用者將本地端數據傳輸至雲端伺服器的橋樑，在體驗設計上，必須給予極高透明度的進度提示，否則使用者極易產生「系統是不是卡住了」的焦慮感。
+            是用於引導使用者選擇、拖曳本地檔案並安全上傳至伺服器的橋樑元件，作為本地端數據傳輸至雲端的媒介，在體驗設計上必須給予極高透明度的進度提示與檔案校驗反饋，以消除使用者在上傳大體量數據時的系統卡頓焦慮。
           </p>
         </header>
       </Reveal>
@@ -42,10 +42,12 @@ export default function FileUploadPage() {
               title="02. Button"
               code={`<FileUploadButton onFilesSelected={(files) => console.log(files)}>\n  Choose File\n</FileUploadButton>`}
             >
-              <PreviewPanel>
+              {/* The file draws this panel at 106 tall — just the button and its
+                  padding — so it hugs rather than taking PreviewPanel's floor. */}
+              <PreviewPanel className="min-h-0">
                 <FileUploadButton />
               </PreviewPanel>
-              <PreviewPanel dark>
+              <PreviewPanel dark className="min-h-0">
                 <FileUploadButton />
               </PreviewPanel>
             </ShowcaseSection>
