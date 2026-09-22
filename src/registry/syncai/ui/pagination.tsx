@@ -2,6 +2,7 @@ import * as React from "react";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, MoreHorizontal } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 
 /* ---------------------------------------------------------------------------
  * Pagination — follows the Figma "Pagination" spec (node 338:5708). Lets
@@ -34,7 +35,12 @@ function Pagination({ className, ...props }: React.ComponentProps<"nav">) {
     <nav
       aria-label="pagination"
       data-slot="pagination"
-      className={cn("mx-auto flex w-full justify-center", className)}
+      // No mx-auto: with w-full it does nothing, and a caller that narrows
+      // this to w-fit inside a justify-between row gets a pager that floats in
+      // the leftover space instead of sitting at the end of it — the auto
+      // margins eat the free space on both sides. w-full + justify-center
+      // still centres it on its own.
+      className={cn("flex w-full justify-center", className)}
       {...props}
     />
   );
@@ -63,10 +69,23 @@ function PaginationLink({ className, isActive, disabled, ...props }: PaginationL
       data-active={isActive || undefined}
       disabled={disabled}
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center rounded-md font-sans text-sm font-bold transition-colors duration-200 ease-out disabled:pointer-events-none disabled:opacity-30",
+        // 245:1619 — a 32 box on an 8 radius. rounded-md is 12 on this scale,
+        // so the corner is stated by its token. Only the current page is bold;
+        // the rest are regular, which is what separates them at a glance
+        // before the fill does.
+        "inline-flex size-8 shrink-0 items-center justify-center rounded-sm font-sans text-sm transition-colors duration-200 ease-out",
+        "focus-visible:bg-(--pg-item-hover-bg) focus-visible:ring-1 focus-visible:ring-(--pg-item-ring) focus-visible:outline-none",
         isActive
-          ? "border border-primary/30 bg-primary bg-[image:var(--btn-gradient-primary)] text-primary-foreground shadow-[var(--btn-glow-primary)]"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+          ? // The active page is the Primary button's ramp, hairline and glow
+            // — 245:1578 samples #4e42a2 to #32276f along 135deg, which is
+            // --btn-gradient-primary exactly.
+            "border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] font-bold text-white shadow-[var(--btn-glow-primary)]"
+          : // Hover lays a wash under the number and leaves its colour alone.
+            "text-(--pg-item-fg) hover:bg-(--pg-item-hover-bg)",
+        // The matrix marks disabled "no show" — a control at the end of the
+        // range is taken away, not dimmed — but a consumer that would rather
+        // keep the row from reflowing can still disable one.
+        "disabled:pointer-events-none disabled:opacity-30",
         className,
       )}
       {...props}
@@ -85,7 +104,13 @@ function PaginationNavButton({ className, label, children, ...props }: Paginatio
       aria-label={label}
       data-slot="pagination-nav-button"
       className={cn(
-        "inline-flex size-8 shrink-0 items-center justify-center rounded text-muted-foreground transition-colors duration-200 ease-out hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-30",
+        // Same 32 box and same wash as a page number, so a chevron and a digit
+        // sit on one rhythm. 851:10920 draws the chevron at 20 among the
+        // numbers; the data-intensive row runs it at 16 (851:10980), which is
+        // a caller's override rather than a second size here.
+        "inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-(--pg-item-fg) transition-colors duration-200 ease-out",
+        "hover:bg-(--pg-item-hover-bg) focus-visible:bg-(--pg-item-hover-bg) focus-visible:ring-1 focus-visible:ring-(--pg-item-ring) focus-visible:outline-none",
+        "disabled:pointer-events-none disabled:opacity-30 [&_svg]:size-5",
         className,
       )}
       {...props}
@@ -98,7 +123,7 @@ function PaginationNavButton({ className, label, children, ...props }: Paginatio
 function PaginationFirst({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <PaginationNavButton label="第一頁" className={className} {...props}>
-      <ChevronsLeft className="size-4" aria-hidden="true" />
+      <ChevronsLeft aria-hidden="true" />
     </PaginationNavButton>
   );
 }
@@ -106,7 +131,7 @@ function PaginationFirst({ className, ...props }: React.ComponentProps<"button">
 function PaginationPrevious({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <PaginationNavButton label="上一頁" className={className} {...props}>
-      <ChevronLeft className="size-4" aria-hidden="true" />
+      <ChevronLeft aria-hidden="true" />
     </PaginationNavButton>
   );
 }
@@ -114,7 +139,7 @@ function PaginationPrevious({ className, ...props }: React.ComponentProps<"butto
 function PaginationNext({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <PaginationNavButton label="下一頁" className={className} {...props}>
-      <ChevronRight className="size-4" aria-hidden="true" />
+      <ChevronRight aria-hidden="true" />
     </PaginationNavButton>
   );
 }
@@ -122,7 +147,7 @@ function PaginationNext({ className, ...props }: React.ComponentProps<"button">)
 function PaginationLast({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <PaginationNavButton label="最後一頁" className={className} {...props}>
-      <ChevronsRight className="size-4" aria-hidden="true" />
+      <ChevronsRight aria-hidden="true" />
     </PaginationNavButton>
   );
 }
@@ -132,7 +157,7 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
     <span
       aria-hidden="true"
       data-slot="pagination-ellipsis"
-      className={cn("flex size-8 items-center justify-center text-muted-foreground", className)}
+      className={cn("flex size-8 items-center justify-center text-(--pg-item-fg)", className)}
       {...props}
     >
       <MoreHorizontal className="size-4" aria-hidden="true" />
@@ -141,8 +166,63 @@ function PaginationEllipsis({ className, ...props }: React.ComponentProps<"span"
   );
 }
 
+interface PaginationPageSizeProps extends Omit<React.ComponentProps<"div">, "onChange"> {
+  /** Rows shown per page. */
+  value: number;
+  onValueChange: (value: number) => void;
+  /** Sizes to offer; defaults to the file's 10 / 20 / 50. */
+  options?: number[];
+  /** Appended after the number in the trigger and the rows, e.g. " 筆". */
+  suffix?: string;
+  label?: React.ReactNode;
+  /** Where to portal the menu — an element inside a scoped `.light`/`.dark`
+   *  subtree, or the menu lands on document.body in the wrong palette. */
+  container?: HTMLElement | null;
+}
+
+/** The "Rows Per Page" block both mocks draw beside the pager: a 12px label 8
+ *  from a 70x36 trigger (851:10956 / 966:448). It lives here so the grid's
+ *  footer and a pager built by hand cannot drift apart — they already had,
+ *  down to the menu's row height. */
+function PaginationPageSize({
+  value,
+  onValueChange,
+  options = [10, 20, 50],
+  suffix = "",
+  label = "Rows Per Page",
+  container,
+  className,
+  ...props
+}: PaginationPageSizeProps) {
+  return (
+    <div data-slot="pagination-page-size" className={cn("flex items-center gap-2", className)} {...props}>
+      <span className="font-sans text-xs leading-4 text-(--pg-meta-fg)">{label}</span>
+      <Select value={String(value)} onValueChange={(next) => onValueChange(Number(next))}>
+        <SelectTrigger className="h-9 w-fit min-w-[70px] gap-1.5 px-3 text-sm" aria-label="每頁筆數">
+          <SelectValue>
+            {value}
+            {suffix}
+          </SelectValue>
+        </SelectTrigger>
+        <SelectContent container={container}>
+          {options.map((size) => (
+            // A page-size menu holds two-character options, so it does not
+            // need the 44px rows Select defaults to. Scoped here rather than
+            // changed on Select, which other pages size to their own spec.
+            <SelectItem key={size} value={String(size)} className="px-3 py-1.5 text-sm/[20px]">
+              {size}
+              {suffix}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
 export {
   Pagination,
+  PaginationPageSize,
   PaginationContent,
   PaginationItem,
   PaginationLink,

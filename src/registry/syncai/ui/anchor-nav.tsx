@@ -32,9 +32,11 @@ import { cn } from "@/lib/utils";
  * (controlled) unless given an explicit `active` prop, and can be indented
  * one level as a nested sub-section via the `nested` prop.
  *
- * Colors are read from the shared --primary/--muted-foreground/--border
- * tokens (see globals.css), so AnchorNav automatically follows the docs'
- * forced `.light`/`.dark` preview-panel scoping without any `dark:` variants.
+ * Colours are --an-* custom properties scoped per :root/.dark/.light (see
+ * globals.css), so AnchorNav follows the docs' forced `.light`/`.dark`
+ * preview panels without any `dark:` variants. The one exception is the
+ * active capsule, which borrows the Primary button's ramp and glow rather
+ * than restating them.
  * ------------------------------------------------------------------------- */
 
 type AnchorNavVariant = "vertical" | "horizontal" | "marketing";
@@ -43,6 +45,7 @@ interface AnchorNavContextValue {
   variant: AnchorNavVariant;
   activeHref?: string;
   onNavigate?: (href: string) => void;
+  scrollRoot?: HTMLElement | null;
 }
 
 const AnchorNavContext = React.createContext<AnchorNavContextValue>({ variant: "vertical" });
@@ -58,13 +61,19 @@ function useAnchorNavContext() {
  * `undefined` (and does nothing) when `hrefs` is omitted, so callers that
  * only need the controlled `activeHref` prop pay no observer cost.
  */
-function useScrollSpy(hrefs: string[] | undefined, offset: number) {
+function useScrollSpy(hrefs: string[] | undefined, offset: number, root: Element | null) {
   const [activeHref, setActiveHref] = React.useState<string | undefined>(undefined);
+  // The effect keys off the joined hrefs rather than the array — a caller
+  // passing a fresh literal every render would otherwise re-subscribe every
+  // render — and reads the list back out of that key, so there is one source
+  // of truth and no ref to smuggle it in.
+  const key = hrefs?.join("|") ?? "";
 
   React.useEffect(() => {
-    if (!hrefs || hrefs.length === 0 || typeof document === "undefined") return;
+    if (!key || typeof document === "undefined") return;
+    const list = key.split("|");
 
-    const targets = hrefs
+    const targets = list
       .map((href) => ({ href, el: document.querySelector(href) }))
       .filter((target): target is { href: string; el: Element } => Boolean(target.el));
     if (targets.length === 0) return;
@@ -78,22 +87,79 @@ function useScrollSpy(hrefs: string[] | undefined, offset: number) {
         const match = targets.find((target) => target.el === visible[0].target);
         if (match) setActiveHref(match.href);
       },
-      { rootMargin: `-${offset}px 0px -70% 0px`, threshold: 0 },
+      // `root` lets the sections live in their own scroller instead of the
+      // page — without it every section of a scrolled panel counts as
+      // on-screen at once and the spy never moves.
+      { root, rootMargin: `-${offset}px 0px -70% 0px`, threshold: 0 },
     );
 
     targets.forEach((target) => observer.observe(target.el));
     return () => observer.disconnect();
-  }, [hrefs, offset]);
+  }, [key, offset, root]);
 
   return activeHref;
+}
+
+/**
+ * Measures the active item inside the nav so a single marker can travel
+ * between items instead of being torn down with one and rebuilt on the next.
+ * That teardown was what made switching look abrupt: the rail segment blinked
+ * from row to row and the capsule's gradient — a background-image, which no
+ * transition interpolates — snapped on and off.
+ *
+ * The nav is held in state rather than a ref so the effect can depend on it,
+ * and the measurement lands inside a rAF so nothing sets state straight from
+ * the effect body. The marker is only rendered once measured, so it mounts at
+ * its final place and animates only on the moves after that.
+ */
+function useActiveMarker(navEl: HTMLElement | null, variant: AnchorNavVariant, activeHref: string | undefined) {
+  const [marker, setMarker] = React.useState<{ start: number; cross: number; size: number } | null>(null);
+
+  React.useEffect(() => {
+    if (!navEl) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const item = navEl.querySelector<HTMLElement>('[data-slot="anchor-nav-item"][data-active]');
+        if (!item) {
+          setMarker(null);
+          return;
+        }
+        setMarker(
+          variant === "vertical"
+            ? { start: item.offsetTop, cross: 0, size: item.offsetHeight }
+            : { start: item.offsetLeft, cross: item.offsetTop, size: item.offsetWidth },
+        );
+      });
+    };
+    measure();
+    // Re-measure when the nav reflows: a wrapped row, a font swap, a panel
+    // resized under it. The observer fires once on attach, which is the
+    // first measurement.
+    const observer = new ResizeObserver(measure);
+    observer.observe(navEl);
+    return () => {
+      cancelAnimationFrame(raf);
+      observer.disconnect();
+    };
+  }, [navEl, variant, activeHref]);
+
+  return marker;
 }
 
 const anchorNavVariants = cva("relative flex", {
   variants: {
     variant: {
-      vertical: "flex-col items-start gap-8 border-l border-border py-4 pl-[17px]",
-      horizontal:
-        "w-fit items-center gap-0 rounded-full border border-white/60 bg-primary/[0.06] p-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
+      // 418:14700 — a 1px rail, items 32 apart, 16 down the top and bottom
+      // and the labels 17 clear of the line.
+      vertical: "flex-col items-start gap-8 border-l border-(--an-rail) py-4 pl-[17px]",
+      // 418:14671 — a 5px track around tabs that touch, over a 6px blur.
+      horizontal: [
+        "w-fit items-center gap-0 rounded-full p-[5px]",
+        "border border-(--an-track-border) bg-(--an-track-bg)",
+        "shadow-[var(--an-track-shadow)] backdrop-blur-[6px]",
+      ].join(" "),
       marketing: "items-center gap-6",
     },
   },
@@ -107,6 +173,9 @@ export interface AnchorNavProps extends React.ComponentProps<"nav">, VariantProp
   spyHrefs?: string[];
   /** Pixels to shrink the observed viewport by from the top — offsets a sticky header. */
   spyOffset?: number;
+  /** The element the sections scroll inside, if not the page. Both the scrollspy and
+   *  the click-to-scroll use it, so a demo or a panel can hold its own scroller. */
+  scrollRoot?: HTMLElement | null;
   /** Fires whenever an item is activated, whether by click or by the scrollspy. */
   onNavigate?: (href: string) => void;
 }
@@ -116,23 +185,55 @@ function AnchorNav({
   activeHref: activeHrefProp,
   spyHrefs,
   spyOffset = 96,
+  scrollRoot = null,
   onNavigate,
   className,
   children,
   ...props
 }: AnchorNavProps) {
-  const spiedHref = useScrollSpy(activeHrefProp ? undefined : spyHrefs, spyOffset);
+  const spiedHref = useScrollSpy(activeHrefProp ? undefined : spyHrefs, spyOffset, scrollRoot);
   const activeHref = activeHrefProp ?? spiedHref;
   const resolvedVariant = variant ?? "vertical";
+  const [navEl, setNavEl] = React.useState<HTMLElement | null>(null);
+  const marker = useActiveMarker(navEl, resolvedVariant, activeHref);
 
   return (
-    <AnchorNavContext.Provider value={{ variant: resolvedVariant, activeHref, onNavigate }}>
+    <AnchorNavContext.Provider value={{ variant: resolvedVariant, activeHref, onNavigate, scrollRoot }}>
       <nav
+        ref={setNavEl}
         data-slot="anchor-nav"
         data-variant={resolvedVariant}
         className={cn(anchorNavVariants({ variant: resolvedVariant }), className)}
         {...props}
       >
+        {/* First in the DOM, and unpositioned relative to the items, so the
+            labels paint over it. */}
+        {marker && resolvedVariant === "vertical" ? (
+          <span
+            data-slot="anchor-nav-marker"
+            aria-hidden="true"
+            // 418:14709 — a square 2px segment of the rail, the length of the
+            // row, glowing. It stays the brand on dark, where the label has
+            // gone white, so it is --an-marker and not the mode-flipping
+            // --primary. -1px of left puts it over the rail's own hairline.
+            className="pointer-events-none absolute top-0 left-[-1px] w-0.5 bg-(--an-marker) shadow-[var(--an-marker-glow)] transition-[transform,height] duration-300 ease-standard"
+            style={{ height: marker.size, transform: `translateY(${marker.start}px)` }}
+          />
+        ) : null}
+        {marker && resolvedVariant === "horizontal" ? (
+          <span
+            data-slot="anchor-nav-marker"
+            aria-hidden="true"
+            // The capsule is the Primary button's own ramp, border and glow —
+            // 418:14672's gradient and 0 10px 30px -10px drop are exactly
+            // --btn-gradient-primary and --btn-glow-primary — plus the inset
+            // highlight along its top edge. --btn-border-primary, not
+            // primary/30: --primary lightens on dark and the file keeps this
+            // hairline at rgba(83,71,168,.3) in both.
+            className="pointer-events-none absolute top-0 left-0 h-10 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary),inset_0_1px_1px_1px_rgba(255,255,255,0.2)] transition-[transform,width] duration-300 ease-standard"
+            style={{ width: marker.size, transform: `translate(${marker.start}px, ${marker.cross}px)` }}
+          />
+        ) : null}
         {children}
       </nav>
     </AnchorNavContext.Provider>
@@ -140,13 +241,23 @@ function AnchorNav({
 }
 
 const anchorNavItemVariants = cva(
-  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-sans outline-none transition-[color,background-color,box-shadow] duration-200 ease-out focus-visible:ring-[3px] focus-visible:ring-ring/50",
+  // The label's colour rides the marker: same 300ms and same curve, so a tab
+  // going white and the capsule arriving under it are one movement rather than
+  // two that finish 100ms apart.
+  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-sans outline-none transition-[color,background-color,box-shadow] duration-300 ease-standard focus-visible:ring-[3px] focus-visible:ring-ring/50",
   {
     variants: {
       variant: {
-        vertical: "w-full text-sm text-muted-foreground hover:text-foreground",
-        horizontal: "justify-center rounded-full px-8 py-2.5 text-sm text-muted-foreground hover:text-foreground",
-        marketing: "text-xs text-muted-foreground hover:text-foreground",
+        // 418:14701 — each row is a 24 box holding a 14/20 label.
+        vertical: "h-6 w-full text-sm leading-5 text-(--an-item-fg)",
+        // 418:14672 — 40 tall with 32 of side padding around a 14/20 label.
+        // The height is fixed rather than left to the padding because only the
+        // active tab has a border: without it that tab would measure 42 and
+        // the track would jump 2px every time the selection moved.
+        horizontal: "h-10 justify-center rounded-full px-8 text-sm leading-5 text-(--an-tab-fg)",
+        // 418:14742 — 12/18, and "active" here is simply the full-strength
+        // colour against the others' 80%.
+        marketing: "text-xs leading-[18px] text-(--an-link-fg)",
       },
       active: {
         true: "",
@@ -158,14 +269,20 @@ const anchorNavItemVariants = cva(
       },
     },
     compoundVariants: [
-      { variant: "vertical", active: true, className: "text-primary" },
-      {
-        variant: "horizontal",
-        active: true,
-        className:
-          "border border-primary/30 bg-primary bg-[image:var(--btn-gradient-primary)] font-bold text-primary-foreground shadow-[var(--btn-glow-primary)]",
-      },
-      { variant: "marketing", active: true, className: "text-foreground" },
+      // Hover belongs to the rows that are not already there. On the active
+      // capsule it was repainting a white label with the brand — purple text
+      // on a purple fill — because a hover: variant outranks the plain colour
+      // the active compound sets.
+      { variant: "vertical", active: false, className: "hover:text-(--an-item-active-fg)" },
+      { variant: "horizontal", active: false, className: "hover:text-(--an-item-active-fg)" },
+      { variant: "marketing", active: false, className: "hover:text-(--an-link-active-fg)" },
+
+      { variant: "vertical", active: true, className: "text-(--an-item-active-fg)" },
+      // The capsule itself is drawn once by the nav and slid between tabs, so
+      // the active tab carries only its label colour. The label stays regular
+      // weight; the fill is what marks it.
+      { variant: "horizontal", active: true, className: "text-white" },
+      { variant: "marketing", active: true, className: "text-(--an-link-active-fg)" },
       { variant: "vertical", nested: true, className: "pl-4 text-xs" },
     ],
     defaultVariants: { variant: "vertical", active: false, nested: false },
@@ -191,20 +308,25 @@ function AnchorNavItem({
   onClick,
   ...props
 }: AnchorNavItemProps) {
-  const { variant, activeHref, onNavigate } = useAnchorNavContext();
+  const { variant, activeHref, onNavigate, scrollRoot } = useAnchorNavContext();
   const isActive = active ?? activeHref === href;
 
   function handleClick(event: React.MouseEvent<HTMLAnchorElement>) {
     onClick?.(event);
     if (event.defaultPrevented) return;
     onNavigate?.(href);
-    if (href.startsWith("#") && typeof document !== "undefined") {
-      const target = document.querySelector(href);
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+    if (!href.startsWith("#") || typeof document === "undefined") return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    event.preventDefault();
+    if (scrollRoot) {
+      // scrollIntoView would walk every scrollable ancestor and drag the page
+      // along with the panel; inside a known scroller, move just that one.
+      const top = target.getBoundingClientRect().top - scrollRoot.getBoundingClientRect().top + scrollRoot.scrollTop;
+      scrollRoot.scrollTo({ top, behavior: "smooth" });
+      return;
     }
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   return (
@@ -220,12 +342,6 @@ function AnchorNavItem({
       {...props}
     >
       {children}
-      {variant === "vertical" && isActive ? (
-        <span
-          aria-hidden="true"
-          className="absolute top-0 -left-[18px] h-full w-0.5 rounded-full bg-primary shadow-[0_0_8px_0_color-mix(in_srgb,var(--brand-active)_50%,transparent)]"
-        />
-      ) : null}
     </a>
   );
 }

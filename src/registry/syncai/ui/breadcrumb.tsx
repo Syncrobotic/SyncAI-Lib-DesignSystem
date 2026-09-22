@@ -1,10 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { Slot as SlotPrimitive, DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
+import { Slot as SlotPrimitive } from "radix-ui";
 import { ChevronRight, MoreHorizontal } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncai/ui/dropdown-menu";
 
 /* ---------------------------------------------------------------------------
  * Breadcrumb — follows the Figma "Breadcrumbs" spec (node 321:3705). A linear,
@@ -68,7 +74,14 @@ function BreadcrumbLink({ asChild, className, ...props }: BreadcrumbLinkProps) {
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "inline-flex items-center gap-1.5 transition-colors hover:text-(--breadcrumb-current-fg) [&_svg]:size-3.5 [&_svg]:shrink-0",
+        // 218:478 draws hover as an underline as well as a colour; no
+        // underline here by choice, so hover is the colour change alone. The
+        // file has no pressed state for a crumb, so it borrows the one
+        // Button's Link variant uses for the same job: light carries on down
+        // the brand ramp, dark drops white's opacity. `not-active` keeps
+        // hover from tying with it rather than trusting Tailwind's order.
+        "inline-flex items-center gap-1.5 transition-colors [&_svg]:size-3.5 [&_svg]:shrink-0",
+        "hover:not-active:text-(--breadcrumb-current-fg) active:text-(--breadcrumb-pressed-fg)",
         className,
       )}
       {...props}
@@ -83,6 +96,10 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
+      // 218:478's ACTIVE row draws the current crumb bold as well as
+      // coloured. It stays regular here by choice: the colour alone already
+      // separates it, and now that hover underlines, a hovered link and the
+      // current crumb no longer read the same.
       className={cn("inline-flex items-center gap-1.5 font-normal text-(--breadcrumb-current-fg)", className)}
       {...props}
     />
@@ -95,7 +112,8 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("flex items-center text-(--breadcrumb-separator-fg) [&>svg]:size-3.5", className)}
+      // 321:3864 draws the chevron at 8 tall, not the 14 a default icon is.
+      className={cn("flex items-center text-(--breadcrumb-separator-fg) [&>svg]:size-2", className)}
       {...props}
     >
       {children ?? <ChevronRight />}
@@ -106,9 +124,13 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
 interface BreadcrumbEllipsisProps extends React.ComponentProps<"span"> {
   /** Hidden ancestor crumbs, revealed in a dropdown when provided. */
   items?: { label: string; href?: string }[];
+  /** Where to portal the menu. Radix sends it to document.body by default, which
+   *  escapes a scoped `.light`/`.dark` subtree and leaves the menu in the wrong
+   *  palette — pass an element inside that subtree to keep it there. */
+  container?: HTMLElement | null;
 }
 
-function BreadcrumbEllipsis({ items, className, ...props }: BreadcrumbEllipsisProps) {
+function BreadcrumbEllipsis({ items, container, className, ...props }: BreadcrumbEllipsisProps) {
   const trigger = (
     <span
       data-slot="breadcrumb-ellipsis"
@@ -116,9 +138,17 @@ function BreadcrumbEllipsis({ items, className, ...props }: BreadcrumbEllipsisPr
       tabIndex={items?.length ? 0 : undefined}
       aria-hidden={items?.length ? undefined : "true"}
       className={cn(
-        "flex h-5 w-8 items-center justify-center rounded-md bg-(--breadcrumb-ellipsis-bg) text-(--breadcrumb-link-fg) outline-none transition-colors",
-        items?.length &&
+        // 321:3814 — 32x20 at a 6 radius. rounded-md is 12 on this scale, so
+        // the corner is stated outright.
+        "flex h-5 w-8 items-center justify-center rounded-[6px] outline-none transition-colors",
+        "bg-(--breadcrumb-ellipsis-bg) text-(--breadcrumb-ellipsis-fg)",
+        items?.length && [
           "cursor-pointer hover:text-(--breadcrumb-current-fg) focus-visible:ring-2 focus-visible:ring-ring/50",
+          // Radix marks the trigger while its menu is up. Dropdown's button
+          // deepens its fill and border for exactly this, and the chip was the
+          // one trigger that looked the same open as closed.
+          "data-[state=open]:bg-(--breadcrumb-ellipsis-open-bg) data-[state=open]:text-(--breadcrumb-current-fg)",
+        ],
         className,
       )}
       {...props}
@@ -130,29 +160,25 @@ function BreadcrumbEllipsis({ items, className, ...props }: BreadcrumbEllipsisPr
 
   if (!items?.length) return trigger;
 
+  // The menu is the shared DropdownMenu, not a second copy of its styling:
+  // this used to restate the popover surface, the item rows and the animations
+  // inline, which is how it drifted out of step with the real menu.
   return (
-    <DropdownMenuPrimitive.Root>
-      <DropdownMenuPrimitive.Trigger asChild>{trigger}</DropdownMenuPrimitive.Trigger>
-      <DropdownMenuPrimitive.Portal>
-        <DropdownMenuPrimitive.Content
-          align="start"
-          sideOffset={6}
-          className="z-50 min-w-32 rounded-md border border-input bg-popover p-1 text-popover-foreground shadow-e2 outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95"
-        >
-          {items.map((it) => (
-            <DropdownMenuPrimitive.Item
-              key={it.label}
-              className="flex cursor-pointer items-center rounded-sm px-2 py-1.5 font-sans text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground"
-              onSelect={() => {
-                if (it.href) window.location.assign(it.href);
-              }}
-            >
-              {it.label}
-            </DropdownMenuPrimitive.Item>
-          ))}
-        </DropdownMenuPrimitive.Content>
-      </DropdownMenuPrimitive.Portal>
-    </DropdownMenuPrimitive.Root>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
+      <DropdownMenuContent align="start" container={container}>
+        {items.map((it) => (
+          <DropdownMenuItem
+            key={it.label}
+            onSelect={() => {
+              if (it.href) window.location.assign(it.href);
+            }}
+          >
+            {it.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

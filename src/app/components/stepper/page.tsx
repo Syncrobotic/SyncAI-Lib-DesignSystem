@@ -1,91 +1,91 @@
-import {
-  Stepper,
-  StepperItem,
-  StepperContent,
-  StepperTitle,
-  StepperDescription,
-} from "@/registry/syncai/ui/stepper";
-import { Progress } from "@/registry/syncai/ui/progress";
+"use client";
+
+import * as React from "react";
+import { Stepper, StepperItem, StepperContent, StepperTitle } from "@/registry/syncai/ui/stepper";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
-/* --------------------------------------------- 01. Horizontal Stepper --------------------------------------------- */
+/* --------------------------------------------- 01. Horizontal ---------------------------------------------
+ * 1032:11695 — four steps in a row with each label beside its node, the line
+ * running from one label to the next node. Two are done, the third is in
+ * progress and the fourth has not been reached. */
+
+const STEPS = [
+  { status: "completed" as const, step: 1, label: "基礎設定" },
+  { status: "completed" as const, step: 2, label: "規則參數" },
+  { status: "current" as const, step: "03", label: "生效排程" },
+  { status: "upcoming" as const, step: "04", label: "總覽確認" },
+];
+
+/**
+ * Progress and attention are two different things. `status` is how far the
+ * flow has got — a finished step stays finished whether or not you are
+ * looking at it — and what clicking changes is which step is *selected*,
+ * which the matrix lists as an interaction beside hover and focus rather than
+ * a state.
+ *
+ * Which steps answer at all is the matrix's own answer: Completed and Active
+ * each carry all four interactions, Upcoming only Default. So everything up
+ * to and including the step in progress can be selected, and only what lies
+ * ahead takes no handler, leaving its node a div.
+ */
+function useStepFlow() {
+  // Nothing is selected to begin with, which is how the file's own two
+  // sections render: 1032:11695 and 1596:11888 both draw the step in progress
+  // at #5347A8, the Default fill, not the deeper one Selected takes. Starting
+  // it selected put the exception on screen at rest and left the default fill
+  // with nowhere to appear.
+  const [selected, setSelected] = React.useState<number | null>(null);
+  return STEPS.map((item, index) => ({
+    ...item,
+    selected: index === selected,
+    onClick: item.status === "upcoming" ? undefined : () => setSelected(index),
+  }));
+}
 
 function HorizontalDemo() {
+  const steps = useStepFlow();
   return (
-    <Stepper className="mx-auto w-full max-w-2xl">
-      <StepperItem status="completed" step={1}>
-        <StepperContent>
-          <StepperTitle>Configuration</StepperTitle>
-        </StepperContent>
-      </StepperItem>
-      <StepperItem status="current" step={2}>
-        <StepperContent>
-          <StepperTitle>Security Audit</StepperTitle>
-        </StepperContent>
-      </StepperItem>
-      <StepperItem status="upcoming" step={3}>
-        <StepperContent>
-          <StepperTitle>Deployment</StepperTitle>
-        </StepperContent>
-      </StepperItem>
+    <Stepper className="w-full">
+      {steps.map((item) => (
+        <StepperItem
+          key={item.label}
+          status={item.status}
+          step={item.step}
+          selected={item.selected}
+          onClick={item.onClick}
+        >
+          <StepperContent>
+            <StepperTitle>{item.label}</StepperTitle>
+          </StepperContent>
+        </StepperItem>
+      ))}
     </Stepper>
   );
 }
 
-/* --------------------------------------------- 02. Vertical Stepper --------------------------------------------- */
+/* ---------------------------------------------- 02. Vertical ----------------------------------------------
+ * 1596:11888 — the same four steps and the same row, but each item stacks:
+ * the node with its label under it. "Vertical" names the item's own axis, not
+ * the flow's, which is why the line still runs across. */
 
-function LatencyPanel({ dark }: { dark?: boolean }) {
+function StackedLabelDemo() {
+  const steps = useStepFlow();
   return (
-    <div
-      className={cn(
-        "flex w-full flex-col gap-2 rounded-lg border border-dashed p-[17px] backdrop-blur-md",
-        dark
-          ? "border-white/20 bg-gradient-to-br from-white/10 to-white/[0.02]"
-          : "border-[rgba(59,46,143,0.2)] bg-gradient-to-br from-white/40 to-white/[0.05]",
-      )}
-    >
-      <Progress value={65} size="sm" glow aria-label="Latency check" />
-      <div className="flex items-center justify-between">
-        <span
-          className={cn(
-            "font-sans text-[8px] font-extrabold tracking-[1.1px]",
-            dark ? "text-white/60" : "text-(--fc-anchor-grey)/60",
-          )}
+    <Stepper labelPlacement="below" className="w-full">
+      {steps.map((item) => (
+        <StepperItem
+          key={item.label}
+          status={item.status}
+          step={item.step}
+          selected={item.selected}
+          onClick={item.onClick}
         >
-          Latency Check
-        </span>
-        <span className={cn("font-sans text-[10px] font-bold", dark ? "text-white" : "text-(--fc-heading-strong)")}>65%</span>
-      </div>
-    </div>
-  );
-}
-
-function VerticalDemo({ dark }: { dark?: boolean }) {
-  return (
-    <Stepper orientation="vertical" className="w-full">
-      <StepperItem status="completed" step={1}>
-        <StepperContent>
-          <StepperTitle>User Identity</StepperTitle>
-          <StepperDescription className="tracking-[1.1px]">Verified via Biometric API</StepperDescription>
-        </StepperContent>
-      </StepperItem>
-      <StepperItem status="current" step={2}>
-        <StepperContent className="gap-4">
-          <div className="flex flex-col gap-1">
-            <StepperTitle className="font-black">System Overload Check</StepperTitle>
-            <StepperDescription>Validating clusters in EU-West-1...</StepperDescription>
-          </div>
-          <LatencyPanel dark={dark} />
-        </StepperContent>
-      </StepperItem>
-      <StepperItem status="upcoming" step={3}>
-        <StepperContent>
-          <StepperTitle>Grant Access</StepperTitle>
-          <StepperDescription className="tracking-[1.1px]">Awaiting clearance</StepperDescription>
-        </StepperContent>
-      </StepperItem>
+          <StepperContent>
+            <StepperTitle>{item.label}</StepperTitle>
+          </StepperContent>
+        </StepperItem>
+      ))}
     </Stepper>
   );
 }
@@ -111,8 +111,8 @@ export default function StepperPage() {
       <div className="flex flex-col gap-32">
         <Reveal>
           <ShowcaseSection
-            title="01. Horizontal Stepper"
-            code={`<Stepper>\n  <StepperItem status="completed" step={1}>\n    <StepperContent>\n      <StepperTitle>Configuration</StepperTitle>\n    </StepperContent>\n  </StepperItem>\n  <StepperItem status="current" step={2}>\n    <StepperContent>\n      <StepperTitle>Security Audit</StepperTitle>\n    </StepperContent>\n  </StepperItem>\n  <StepperItem status="upcoming" step={3}>\n    <StepperContent>\n      <StepperTitle>Deployment</StepperTitle>\n    </StepperContent>\n  </StepperItem>\n</Stepper>`}
+            title="01. Horizontal"
+            code={`{/* 標籤在節點右側，線從標籤接到下一個節點 */}\n<Stepper>\n  <StepperItem status="completed" step={1}>\n    <StepperContent><StepperTitle>基礎設定</StepperTitle></StepperContent>\n  </StepperItem>\n  <StepperItem status="current" step="03">\n    <StepperContent><StepperTitle>生效排程</StepperTitle></StepperContent>\n  </StepperItem>\n  <StepperItem status="upcoming" step="04">\n    <StepperContent><StepperTitle>總覽確認</StepperTitle></StepperContent>\n  </StepperItem>\n</Stepper>`}
           >
             <PreviewPanel className="flex-col items-stretch sm:col-span-2">
               <HorizontalDemo />
@@ -125,14 +125,14 @@ export default function StepperPage() {
 
         <Reveal>
           <ShowcaseSection
-            title="02. Vertical Stepper"
-            code={`<Stepper orientation="vertical">\n  <StepperItem status="completed" step={1}>\n    <StepperContent>\n      <StepperTitle>User Identity</StepperTitle>\n      <StepperDescription>Verified via Biometric API</StepperDescription>\n    </StepperContent>\n  </StepperItem>\n  <StepperItem status="current" step={2}>\n    <StepperContent>\n      <StepperTitle>System Overload Check</StepperTitle>\n      <StepperDescription>Validating clusters in EU-West-1...</StepperDescription>\n      {/* progress panel: LATENCY CHECK — 65% */}\n    </StepperContent>\n  </StepperItem>\n  <StepperItem status="upcoming" step={3}>\n    <StepperContent>\n      <StepperTitle>Grant Access</StepperTitle>\n      <StepperDescription>Awaiting clearance</StepperDescription>\n    </StepperContent>\n  </StepperItem>\n</Stepper>`}
+            title="02. Vertical"
+            code={`{/* 同一列，但每個項目自己是直的：節點在上、標籤在下 */}\n<Stepper labelPlacement="below">\n  <StepperItem status="completed" step={1}>\n    <StepperContent><StepperTitle>基礎設定</StepperTitle></StepperContent>\n  </StepperItem>\n  ...\n</Stepper>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
-              <VerticalDemo />
+            <PreviewPanel className="flex-col items-stretch sm:col-span-2">
+              <StackedLabelDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
-              <VerticalDemo dark />
+            <PreviewPanel dark className="flex-col items-stretch sm:col-span-2">
+              <StackedLabelDemo />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>

@@ -1,14 +1,22 @@
 "use client";
 
 import * as React from "react";
-import { ChevronLeft, ChevronRight, GripVertical } from "lucide-react";
+import { GripVertical } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncai/ui/table";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { Button, type ButtonProps } from "@/registry/syncai/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationPageSize,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/registry/syncai/ui/pagination";
 
 /* ---------------------------------------------------------------------------
  * DataGrid — an advanced, data-dense grid built on top of the Table
@@ -416,83 +424,44 @@ export function DataGrid<TData>({
 
       {!hidePagination ? (
         <div data-slot="data-grid-pagination" className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="font-sans text-xs text-muted-foreground">Rows Per Page</span>
-            <Select
-              value={String(pageSize)}
-              onValueChange={(value) => {
-                setPageSize(Number(value));
-                setPage(1);
-              }}
-            >
-              <SelectTrigger className="h-9 w-fit min-w-[64px] gap-1.5 px-3 text-sm" aria-label="每頁筆數">
-                <SelectValue>
-                  {pageSize}
-                  {pageSizeSuffix ?? ""}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent container={portalContainer}>
-                {pageSizeOptions.map((size) => (
-                  // A page-size menu holds two-character options, so it does not
-                  // need the 44px rows the Select defaults to. Scoped here
-                  // rather than changed on Select, which other pages size to
-                  // their own spec.
-                  <SelectItem key={size} value={String(size)} className="px-3 py-1.5 text-sm/[20px]">
-                    {size}
-                    {pageSizeSuffix ?? ""}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
-              aria-label="上一頁"
-              className="inline-flex size-8 items-center justify-center rounded-[6.4px] text-(--dg-page-fg) transition-colors hover:bg-(--dg-page-bg) disabled:pointer-events-none disabled:opacity-30"
-            >
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </button>
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-              <button
-                key={p}
-                type="button"
-                onClick={() => setPage(p)}
-                aria-current={p === currentPage ? "page" : undefined}
-                className={cn(
-                  // 974:542 — 32px on a 6.4px radius, not the 12px rounded-md
-                  // resolves to here. The current page is the Primary button's
-                  // own ramp with its border and inset highlight, so it
-                  // re-themes with the brand; the rest are #474552 at 14px,
-                  // against the current one's bold 16.
-                  //
-                  // The file gives every other page a resting tint as well.
-                  // Asked for on hover only, so the tint moved there and the
-                  // rest of the strip sits on the card — which also stops the
-                  // pager reading as a row of filled boxes with one of them
-                  // merely darker. The prev/next arrows follow, or they would
-                  // be the only tinted things left.
-                  "inline-flex size-8 items-center justify-center rounded-[6.4px] font-sans transition-colors",
-                  p === currentPage
-                    ? "border-[0.8px] border-[color:var(--btn-border-primary)] bg-[image:var(--btn-gradient-primary)] text-[16px]/[24px] font-bold text-white shadow-[inset_0_0.8px_0.8px_0_rgba(255,255,255,0.08)]"
-                    : "text-[14px]/[19.2px] text-(--dg-page-fg) hover:bg-(--dg-page-bg)",
-                )}
-              >
-                {p}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={currentPage === totalPages}
-              aria-label="下一頁"
-              className="inline-flex size-8 items-center justify-center rounded-[6.4px] text-(--dg-page-fg) transition-colors hover:bg-(--dg-page-bg) disabled:pointer-events-none disabled:opacity-30"
-            >
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
+          <PaginationPageSize
+            value={pageSize}
+            onValueChange={(next) => {
+              setPageSize(next);
+              setPage(1);
+            }}
+            options={pageSizeOptions}
+            suffix={pageSizeSuffix ?? ""}
+            container={portalContainer}
+          />
+          {/* 974:542 is the same 192-wide strip Pagination draws — 32 boxes
+              40 apart, the current one filled — so this renders that component
+              rather than a second copy of it. The copy had drifted to a 6.4
+              radius, 4 of gap and a 16px current page, all of which are the
+              spec's 8 / 8 / 14 seen at 80%. */}
+          <Pagination className="w-fit">
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious
+                  disabled={currentPage === 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                />
+              </PaginationItem>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                <PaginationItem key={p}>
+                  <PaginationLink isActive={p === currentPage} onClick={() => setPage(p)}>
+                    {p}
+                  </PaginationLink>
+                </PaginationItem>
+              ))}
+              <PaginationItem>
+                <PaginationNext
+                  disabled={currentPage === totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </div>
       ) : null}
     </div>

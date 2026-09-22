@@ -94,6 +94,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Dropdown", true),
       item("Menu", true),
       item("Anchor Nav", true),
+      item("Top Bar", true),
     ],
   },
   {

@@ -57,52 +57,93 @@ export type StepperOrientation = "horizontal" | "vertical";
 export interface StepperProps extends Omit<React.ComponentProps<"ol">, "children"> {
   /** Layout axis — cloned onto every direct StepperItem child. */
   orientation?: StepperOrientation;
+  /** Where each item's label sits relative to its node in a horizontal flow.
+   *  Cloned onto the children the same way. */
+  labelPlacement?: "beside" | "below";
   children?: React.ReactNode;
 }
 
-function Stepper({ className, orientation = "horizontal", children, ...props }: StepperProps) {
+function Stepper({ className, orientation = "horizontal", labelPlacement = "beside", children, ...props }: StepperProps) {
   return (
     <ol
       data-slot="stepper"
       data-orientation={orientation}
-      className={cn("flex w-full", orientation === "horizontal" ? "items-start" : "flex-col", className)}
+      className={cn(
+        "flex w-full",
+        orientation === "horizontal" ? (labelPlacement === "below" ? "items-start" : "items-center") : "flex-col",
+        className,
+      )}
       {...props}
     >
       {React.Children.map(children, (child) =>
-        React.isValidElement<StepperItemProps>(child) ? React.cloneElement(child, { orientation }) : child,
+        React.isValidElement<StepperItemProps>(child) ? React.cloneElement(child, { orientation, labelPlacement }) : child,
       )}
     </ol>
   );
 }
 
+/* Each status carries its own fill, the lighter one it takes under the
+ * pointer and the deeper one it takes pressed, plus the colour its focus ring
+ * is drawn in — which 1456:406 makes the node's own fill rather than a shared
+ * accent. They go through --stepper-ring-* so the one shared focus rule can
+ * read them. */
 const indicatorStatusClass: Record<StepperStatus, string> = {
-  completed: "border border-(--stepper-completed-border) bg-(--stepper-completed-bg) text-(--stepper-completed-fg)",
-  current:
-    "border border-(--stepper-current-border) bg-(--stepper-current-bg) bg-[image:var(--stepper-current-image)] text-lg font-bold text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]",
-  upcoming: "border border-(--stepper-upcoming-border) bg-(--stepper-upcoming-bg) text-sm text-(--stepper-upcoming-fg)",
-  error: "border-transparent bg-destructive text-destructive-foreground",
+  completed:
+    "bg-(--stepper-completed-bg) text-(--stepper-completed-fg) [--stepper-ring:var(--stepper-completed-bg)]",
+  current: "bg-(--stepper-current-bg) text-(--stepper-current-fg) [--stepper-ring:var(--stepper-current-bg)]",
+  upcoming:
+    "border border-(--stepper-upcoming-border) bg-(--stepper-upcoming-bg) text-(--stepper-upcoming-fg) [--stepper-ring:var(--stepper-upcoming-border)]",
+  error: "bg-destructive text-destructive-foreground [--stepper-ring:var(--destructive)]",
+};
+
+/** The fills a pointer brings out, only where the file draws them. */
+const indicatorInteractiveClass: Record<StepperStatus, string> = {
+  completed: "hover:bg-(--stepper-completed-bg-hover) active:bg-(--stepper-completed-bg-active)",
+  current: "hover:bg-(--stepper-current-bg-hover) active:bg-(--stepper-current-bg-active)",
+  upcoming: "",
+  error: "",
+};
+
+/** The file's "Selected" row: the step you are looking at, held at the deeper
+ *  fill rather than flashed there by a press. It is an interaction, not a
+ *  state — a selected step keeps whatever progress it had. */
+const indicatorSelectedClass: Record<StepperStatus, string> = {
+  completed: "bg-(--stepper-completed-bg-active)",
+  current: "bg-(--stepper-current-bg-active)",
+  upcoming: "",
+  error: "",
 };
 
 export interface StepperIndicatorProps extends Omit<React.ComponentPropsWithoutRef<"div">, "onClick"> {
   status: StepperStatus;
   onClick?: () => void;
   disabled?: boolean;
+  /** The step being looked at — the file's "Selected" interaction. */
+  selected?: boolean;
 }
 
-function StepperIndicator({ className, status, onClick, disabled, children, ...props }: StepperIndicatorProps) {
+function StepperIndicator({ className, status, onClick, disabled, selected, children, ...props }: StepperIndicatorProps) {
   const clickable = Boolean(onClick) && !disabled;
   const glyph =
     status === "completed" ? (
-      <Check className="size-4" strokeWidth={3} aria-hidden="true" />
+      <Check className="size-4" strokeWidth={2.5} aria-hidden="true" />
     ) : status === "error" ? (
       <X className="size-4" strokeWidth={3} aria-hidden="true" />
     ) : (
       children
     );
   const indicatorClassName = cn(
-    "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-xl font-sans font-bold transition-[filter,box-shadow] duration-200",
+    // 1449:26 — a 32 box on an 8 radius, not the 40 on 12 this had.
+    "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-sm font-sans text-sm font-bold transition-[background-color,box-shadow] duration-200",
     indicatorStatusClass[status],
-    clickable && "cursor-pointer hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+    selected && indicatorSelectedClass[status],
+    clickable && [
+      "cursor-pointer",
+      indicatorInteractiveClass[status],
+      // The ring is the node's own colour, set off from it by the surface it
+      // sits on — 1450:46 draws that gap rather than a halo.
+      "focus-visible:ring-2 focus-visible:ring-(--stepper-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-(--background) focus-visible:outline-none",
+    ],
     onClick && disabled && "cursor-not-allowed opacity-50",
     className,
   );
@@ -112,6 +153,7 @@ function StepperIndicator({ className, status, onClick, disabled, children, ...p
       <button
         data-slot="stepper-indicator"
         data-status={status}
+        data-selected={selected || undefined}
         type="button"
         aria-current={status === "current" ? "step" : undefined}
         onClick={onClick}
@@ -128,6 +170,7 @@ function StepperIndicator({ className, status, onClick, disabled, children, ...p
     <div
       data-slot="stepper-indicator"
       data-status={status}
+      data-selected={selected || undefined}
       aria-current={status === "current" ? "step" : undefined}
       className={indicatorClassName}
       {...props}
@@ -137,16 +180,38 @@ function StepperIndicator({ className, status, onClick, disabled, children, ...p
   );
 }
 
-function StepperConnector({ className, orientation = "horizontal" }: { className?: string; orientation?: StepperOrientation }) {
+function StepperConnector({
+  className,
+  orientation = "horizontal",
+}: {
+  className?: string;
+  /** `inline` is the horizontal flow's label-beside form, where the line is a
+   *  sibling filling what is left of the row rather than an overlay. */
+  orientation?: StepperOrientation | "inline";
+}) {
   return (
     <span
       data-slot="stepper-connector"
       aria-hidden="true"
       className={cn(
-        "bg-(--stepper-connector-track) transition-colors duration-300 group-data-[status=completed]:bg-(--stepper-connector-fill)",
+        // 1449:75 gives the line the status of the step it leaves, all three
+        // of them: green out of a finished step, the accent out of the one in
+        // progress, and the faint track only ahead of both. It is 2px, not a
+        // hairline.
+        "bg-(--stepper-line-upcoming) transition-colors duration-300",
+        "group-data-[status=completed]:bg-(--stepper-line-completed) group-data-[status=current]:bg-(--stepper-line-current)",
         orientation === "horizontal"
-          ? "absolute top-5 left-1/2 z-0 h-px w-full group-last:invisible"
-          : "z-0 w-0.5 flex-1 group-last:invisible",
+          ? // The line stops clear of both nodes rather than running under
+            // them: 1596:11888 leaves 30 between a node's edge and the line,
+            // and the node is 32, so it starts 46 past the centre and ends 46
+            // before the next one — measured from the centre, so the gap holds
+            // whatever width the item takes.
+            "absolute top-4 left-[calc(50%+46px)] z-0 h-0.5 w-[calc(100%-92px)] -translate-y-px group-last:invisible"
+          : orientation === "inline"
+            ? // Beside the label, the line is a sibling filling what is left of
+              // the row, with air at both ends (1032:11695).
+              "z-0 mr-3 ml-4 h-0.5 flex-1 group-last:hidden"
+            : "z-0 w-0.5 flex-1 group-last:invisible",
         className,
       )}
     />
@@ -161,8 +226,16 @@ export interface StepperItemProps extends Omit<React.ComponentProps<"li">, "onCl
   /** Presence makes the indicator a real, focusable `<button>` (jump back to a completed step). */
   onClick?: () => void;
   disabled?: boolean;
+  /** The step being looked at. Progress is `status`; this is which one has
+   *  focus of attention, and the two move independently. */
+  selected?: boolean;
   /** Set automatically by the parent Stepper — not meant to be passed by hand. */
   orientation?: StepperOrientation;
+  /** Where the label sits relative to the node in a horizontal flow. The file
+   *  draws both: beside it in "01. Horizontal" (1032:11695) and under it in
+   *  "02. Vertical" (1596:11888), which names the item's own axis rather than
+   *  the flow's. Ignored when the flow itself is vertical. */
+  labelPlacement?: "beside" | "below";
 }
 
 function StepperItem({
@@ -171,36 +244,60 @@ function StepperItem({
   step,
   onClick,
   disabled,
+  selected,
   orientation = "horizontal",
+  labelPlacement = "beside",
   children,
   ...props
 }: StepperItemProps) {
+  const below = orientation === "horizontal" && labelPlacement === "below";
   return (
     <li
       data-slot="stepper-item"
       data-status={status}
       data-orientation={orientation}
+      data-label={orientation === "horizontal" ? labelPlacement : undefined}
       className={cn(
         "group relative flex",
-        orientation === "horizontal" ? "flex-1 flex-col items-center" : "items-start gap-6",
+        orientation === "horizontal"
+          ? below
+            ? "flex-1 flex-col items-center"
+            : // The last item has no line to stretch, so it sizes to its own
+              // label instead of taking an equal share of the row.
+              "min-w-0 flex-1 items-center gap-3 last:flex-none"
+          : "items-start gap-6",
         className,
       )}
       {...props}
     >
       {orientation === "horizontal" ? (
-        <>
-          <StepperConnector orientation={orientation} />
-          <StepperIndicator status={status} onClick={onClick} disabled={disabled}>
-            {step}
-          </StepperIndicator>
-          <div data-slot="stepper-item-body" className="flex flex-col items-center pt-4 text-center">
-            {children}
-          </div>
-        </>
+        below ? (
+          <>
+            <StepperConnector orientation={orientation} />
+            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
+              {step}
+            </StepperIndicator>
+            <div data-slot="stepper-item-body" className="flex flex-col items-center pt-2 text-center">
+              {children}
+            </div>
+          </>
+        ) : (
+          <>
+            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
+              {step}
+            </StepperIndicator>
+            {/* The label sits between the node and the line, so the connector
+                is a flex sibling here rather than an absolute overlay. */}
+            <div data-slot="stepper-item-body" className="shrink-0">
+              {children}
+            </div>
+            <StepperConnector orientation="inline" />
+          </>
+        )
       ) : (
         <>
           <div data-slot="stepper-rail" className="flex shrink-0 flex-col items-center self-stretch">
-            <StepperIndicator status={status} onClick={onClick} disabled={disabled}>
+            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
               {step}
             </StepperIndicator>
             <StepperConnector orientation={orientation} />

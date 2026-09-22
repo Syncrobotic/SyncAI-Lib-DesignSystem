@@ -45,14 +45,62 @@ const TabsSizeContext = React.createContext<TabsSize>("md");
 const tabsListVariants = cva("relative inline-flex w-fit items-center", {
   variants: {
     variant: {
-      underline: "w-full gap-1 border-b border-border",
+      // The rule runs under the tabs themselves, not the width of
+      // whatever holds them.
+      underline: "w-fit gap-1 border-b border-(--tab-track-line)",
       capsule:
-        "gap-0 rounded-full border border-white/60 bg-primary/[0.06] p-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
+        "gap-0 rounded-full border border-(--tab-track-border) bg-(--tab-track-bg) p-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
       enclosed: "gap-1 rounded-lg border border-border bg-muted/50 p-1",
     },
   },
   defaultVariants: { variant: "underline" },
 });
+
+/**
+ * Measures the active trigger so one marker can travel between tabs instead of
+ * each trigger drawing its own and blinking on. Radix swaps `data-state` on
+ * the triggers, so a MutationObserver on that attribute is what says "the
+ * selection moved"; the list is held in state rather than a ref so the effect
+ * can depend on it, and the measurement lands inside a rAF so nothing sets
+ * state straight from the effect body.
+ */
+function useActiveTab(listEl: HTMLElement | null) {
+  const [marker, setMarker] = React.useState<{ left: number; width: number } | null>(null);
+
+  React.useEffect(() => {
+    if (!listEl) return;
+    let raf = 0;
+    const measure = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const active = listEl.querySelector<HTMLElement>('[data-slot="tabs-trigger"][data-state="active"]');
+        if (!active) return setMarker(null);
+        // Rects, not offsetLeft/offsetWidth: those round to whole pixels, and
+        // three flex tabs in a 320 track are 103.7 wide, so the capsule's pill
+        // came out 104 and hung 0.3px over the tab beside it — visible in dark,
+        // where a hovered neighbour is a pale slab against the gradient.
+        const box = active.getBoundingClientRect();
+        const track = listEl.getBoundingClientRect();
+        // clientLeft because the marker is positioned against the track's
+        // padding box while a rect measures its border box, and both tracks
+        // are drawn with a 1px border.
+        setMarker({ left: box.left - track.left - listEl.clientLeft + listEl.scrollLeft, width: box.width });
+      });
+    };
+    measure();
+    const mutations = new MutationObserver(measure);
+    mutations.observe(listEl, { attributes: true, subtree: true, attributeFilter: ["data-state"] });
+    const resize = new ResizeObserver(measure);
+    resize.observe(listEl);
+    return () => {
+      cancelAnimationFrame(raf);
+      mutations.disconnect();
+      resize.disconnect();
+    };
+  }, [listEl]);
+
+  return marker;
+}
 
 export interface TabsListProps
   extends React.ComponentProps<typeof TabsPrimitive.List>,
@@ -60,33 +108,84 @@ export interface TabsListProps
   size?: TabsSize;
 }
 
-function TabsList({ className, variant = "underline", size = "md", ...props }: TabsListProps) {
+function TabsList({ className, variant = "underline", size = "md", children, ...props }: TabsListProps) {
+  const [listEl, setListEl] = React.useState<HTMLElement | null>(null);
+  const marker = useActiveTab(listEl);
+  const resolved = variant ?? "underline";
+
   return (
-    <TabsVariantContext.Provider value={variant ?? "underline"}>
+    <TabsVariantContext.Provider value={resolved}>
       <TabsSizeContext.Provider value={size}>
         <TabsPrimitive.List
+          ref={setListEl}
           data-slot="tabs-list"
           data-variant={variant}
           data-size={size}
           className={cn(tabsListVariants({ variant }), className)}
           {...props}
-        />
+        >
+          {/* First in the DOM and unpositioned relative to the triggers, so the
+              labels paint over it. It only renders once measured, so it starts
+              where it belongs and animates only on the moves after that. */}
+          {marker && resolved === "underline" ? (
+            <span
+              data-slot="tabs-marker"
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-1 rounded-t-full bg-[image:var(--tab-active-line)] transition-[transform,width] duration-300 ease-standard motion-reduce:transition-none"
+              style={{ width: marker.width, transform: `translateX(${marker.left}px)` }}
+            />
+          ) : null}
+          {marker && resolved === "capsule" ? (
+            <span
+              data-slot="tabs-marker"
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[5px] bottom-[5px] left-0 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary)] transition-[transform,width] duration-300 ease-standard motion-reduce:transition-none"
+              style={{ width: marker.width, transform: `translateX(${marker.left}px)` }}
+            />
+          ) : null}
+          {children}
+        </TabsPrimitive.List>
       </TabsSizeContext.Provider>
     </TabsVariantContext.Provider>
   );
 }
 
 const tabsTriggerVariants = cva(
-  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-muted-foreground outline-none transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:ring-[3px] focus-visible:ring-ring/50",
+  // 201:722 / 202:1159 — a resting tab is --tab-fg and hover lifts it, rather
+  // than the muted-to-foreground pair this used. Focus rings in the brand's
+  // 50%, the same ring the rest of the system draws.
+  // The hovered label's colour and the timing live on the variants: capsule
+  // hands its label to a pill that takes 300ms to arrive, and neither is true
+  // of the other two.
+  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-(--tab-fg) outline-none transition-[color,background-color,border-color,box-shadow,transform] ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:ring-2 focus-visible:ring-(--tab-ring)",
   {
     variants: {
       variant: {
         underline:
-          "relative rounded-t-xs hover:text-foreground data-[state=active]:font-medium data-[state=active]:text-primary",
+          "relative rounded-t-xs duration-200 hover:text-(--tab-hover-fg) data-[state=active]:font-bold data-[state=active]:text-(--tab-active-fg)",
+        // The pill itself is drawn once by the list and slid between tabs, so
+        // an active tab carries only its label.
+        // Hover takes the label to the brand rather than --tab-hover-fg: that
+        // token is the brand over 50% white, a lift away from a muted rest
+        // colour, but --tab-fg is #515353, so it landed the hovered label
+        // paler than the tabs beside it. At full brand the row previews what
+        // selecting it does. The brand switcher's strip draws the same hover.
+        //
+        // The label also waits out the pill: at duration-200 against a 300ms
+        // travel, the tab being selected was white with the pill two tabs away
+        // and the tab being left had gone grey with the pill still on it.
+        // 150 of delay then 150 of fade hands the white over where the pill
+        // is. Hover has nothing to wait for and takes the delay back off —
+        // except on the active tab, which the pointer is sitting on at the
+        // moment it stops being hoverable.
+        // The wash is a layer of its own, inset 3px, rather than the button's
+        // own background: tabs in this track touch, so a full-bleed wash met
+        // the active pill edge to edge and the two read as one shape. Its own
+        // transition also keeps it out of the label's delayed crossover.
         capsule:
-          "rounded-full hover:text-foreground data-[state=active]:border data-[state=active]:border-primary/30 data-[state=active]:bg-primary data-[state=active]:bg-[image:var(--btn-gradient-primary)] data-[state=active]:font-bold data-[state=active]:text-primary-foreground data-[state=active]:shadow-[var(--btn-glow-primary)]",
+          "relative z-10 rounded-full duration-150 delay-150 motion-reduce:transition-none hover:text-(--tab-active-fg) hover:delay-0 before:pointer-events-none before:absolute before:inset-y-0 before:inset-x-[3px] before:-z-10 before:rounded-full before:bg-(--tab-capsule-hover-bg) before:opacity-0 before:transition-opacity before:duration-150 before:ease-out hover:before:opacity-100 motion-reduce:before:transition-none data-[state=active]:font-bold data-[state=active]:text-white data-[state=active]:hover:text-white data-[state=active]:hover:delay-150 data-[state=active]:hover:before:opacity-0",
         enclosed:
-          "rounded-md hover:text-foreground data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-e1",
+          "rounded-md duration-200 hover:text-(--tab-hover-fg) data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-e1",
       },
       size: {
         sm: "text-xs",
@@ -130,7 +229,15 @@ function TabsTrigger({ className, variant, size, children, ...props }: TabsTrigg
       {resolvedVariant === "underline" ? (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1 origin-center scale-x-0 rounded-t-full bg-gradient-to-r from-primary via-primary/90 to-(--brand-btn-to) opacity-0 shadow-[0_0_10px_0_color-mix(in_srgb,var(--brand-active)_60%,transparent)] transition-[transform,opacity] duration-300 ease-out group-data-[state=active]:scale-x-100 group-data-[state=active]:opacity-100"
+          // 202:1157 draws a line under a hovered tab too, thinner and in the
+          // brand's 50% — the same colour the label takes — where the active
+          // one is the Primary ramp ending at --brand-btn-to.
+          // Hover only: the active line is the list's own marker now, so this
+          // one would sit under it.
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-center scale-x-0 rounded-t-full bg-(--tab-hover-line) opacity-0 transition-[transform,opacity] duration-300 ease-out",
+            "group-hover:scale-x-100 group-hover:opacity-100 group-data-[state=active]:hidden",
+          )}
         />
       ) : null}
     </TabsPrimitive.Trigger>

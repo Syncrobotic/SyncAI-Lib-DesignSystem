@@ -620,9 +620,48 @@
      fit. Scoped per :root/.dark/.light for the same forced-light-panel
      reason as Badge/Chip/Divider/Skeleton/Avatar/Card/Progress above. */
   --breadcrumb-link-fg: #515353;
-  --breadcrumb-current-fg: var(--brand-syncrobotic);
-  --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
+  --breadcrumb-current-fg: var(--brand-active);
+  /* 321:3813's slash. The file tints the chevron separator paler —
+     rgba(201,196,212,.6) on 321:3865 — but a separator is a separator, and
+     the pale lavender all but disappears behind a 5x8 glyph. One value. */
+  --breadcrumb-separator-fg: #767676;
   --breadcrumb-ellipsis-bg: #f3f4f3;
+  /* The file's matrix (218:478) states default, hover and active for the
+     link and nothing for the ellipsis, but leaving the chip inert while its
+     menu is open makes it the one trigger in the system that gives no sign it
+     did anything. It takes the same brand wash a menu row's hover uses, so
+     "the brand, lightly" means one thing across the system. */
+  --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  /* 321:3816 fills the dots with #787583 in both modes. */
+  --breadcrumb-ellipsis-fg: #787583;
+  /* Pressed, in the register Button's Link variant uses for the same job:
+     light shifts hue down the brand ramp, dark shifts white's opacity. */
+  --breadcrumb-pressed-fg: var(--brand-btn-to);
+  /* ---- Pagination (website 338:5708 / library 245:401) ----
+     245:1619's matrix draws a 32 page button in five states. Default is a
+     bare number, hover lays a wash under it — #f6f6fa light is the brand at
+     5% — active is the Primary button's own ramp, and focused is that wash
+     plus a ring, in the same pair the menus use (#a9a3d3 / #55557d). The
+     disabled row is marked "no show": a control at the end of the range is
+     taken away rather than dimmed. */
+  --pg-item-fg: #515353;
+  --pg-item-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --pg-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --pg-meta-fg: #515353;
+  /* ---- Sidebar (website 394:10728 / library 302:924) ----
+     302:922 and 302:923 give the nav row four states. Hover and active share
+     one wash — #f6f6fa light is the brand at 5%, #1d2044 dark is the brand at
+     20% — and what separates them is a 4px brand bar down the left edge and
+     the label going brand and bold. Focused draws no fill, only a ring at the
+     brand's 50%. The rail's toggle (308:665) is a circle that only shows its
+     fill under the pointer, and only appears once the sidebar itself is
+     hovered. */
+  --sb-item-fg: #515353;
+  --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --sb-item-active-fg: var(--brand-active);
+  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-toggle-hover-bg: rgba(0, 0, 0, 0.1);
+  --sb-toggle-active-bg: rgba(0, 0, 0, 0.2);
 
   /* ---- Tooltip (Figma Components > Tooltip, node 175:5978) ----
      The surface deliberately inverts against the ambient theme — a dark,
@@ -870,31 +909,100 @@
   --timeline-latest-fg: #7d3d4a;
 
   /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
-     The 40px rounded-square node swaps fill/border per step status: a soft
-     brand tint for `completed` (plus a Check glyph), a diagonal brand
-     gradient for `current` (the raw export's own angle, distinct from
-     `--btn-gradient-primary`), and a near-invisible outline for `upcoming`.
-     The connector between two nodes reads as "traversed" (opaque) once the
-     step to its start is completed, else as a faint "not yet reached"
-     track — driven live off the previous node's `data-status` via
-     `group-data-*`, not a static per-item prop. `error` reuses the shared
-     --destructive tokens directly (no dedicated custom property), same as
-     Timeline's error state. Scoped per :root/.dark/.light for the same
-     forced-light-panel reason as Badge/Chip/Card/Progress/Timeline above. */
-  --stepper-completed-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --stepper-completed-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --stepper-completed-fg: var(--brand-syncrobotic);
-  --stepper-current-bg: var(--brand-syncrobotic);
-  --stepper-current-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --stepper-current-image: linear-gradient(111deg, var(--brand-active) 0%, var(--brand-btn-mid) 50%, var(--brand-btn-to) 100%);
+     1456:406 lays the node out as three states across four interactions. A
+     finished step is the system's own success green, the one in progress is
+     the brand, and one not reached yet is an outlined box. Hover lightens the
+     fill and pressing deepens it — the file's "Selected" row — and Focused
+     rings the node in its own colour with a gap, which is why each status
+     carries its ring alongside its fill. The connector between two nodes
+     takes the status of the step it leaves, driven live off that node's
+     `data-status` via `group-data-*`. `error` reuses the shared --destructive
+     tokens directly, same as Timeline's error state. Scoped per
+     :root/.dark/.light for the same forced-light-panel reason as the rest. */
+  --stepper-completed-bg: #4f805c;
+  --stepper-completed-bg-hover: color-mix(in srgb, #4f805c 40%, #ffffff);
+  --stepper-completed-bg-active: #3c6949;
+  --stepper-completed-fg: #ffffff;
+  --stepper-current-bg: var(--brand-active);
+  --stepper-current-bg-hover: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
+  --stepper-current-bg-active: color-mix(in srgb, var(--brand-active) 80%, #000000);
+  --stepper-current-fg: #ffffff;
   --stepper-upcoming-bg: #ffffff;
-  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
-  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
-  --stepper-connector-fill: color-mix(in srgb, var(--brand-active) 85%, transparent);
-  --stepper-connector-track: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --stepper-title-completed-fg: #515353;
-  --stepper-title-current-fg: var(--brand-syncrobotic);
-  --stepper-title-upcoming-fg: #64748b;
+  --stepper-upcoming-border: #e1e1ea;
+  --stepper-upcoming-fg: #757586;
+  --stepper-line-completed: #4f805c;
+  --stepper-line-current: var(--brand-active);
+  --stepper-line-upcoming: #e1e1ea;
+  --stepper-title-completed-fg: #4f805c;
+  --stepper-title-current-fg: var(--brand-active);
+  --stepper-title-upcoming-fg: #757586;
+  /* ---- Tabs (website 299:4529 / library 200:264) ----
+     Both variants carry four states. A resting tab is #515353; hover lifts it
+     to the brand at 50% and, on the Ghost Line, draws that same 50% under it
+     (202:1157); Active is the brand in bold over the Primary ramp's own
+     underline, ending at --brand-btn-to (202:1155). The Floating Capsule
+     answers hover with a pale brand pill — #e8e7f1 is the brand at 12% over
+     white, and dark's #272f40 is white at 10% (201:723 / 201:732). */
+  --tab-fg: #515353;
+  --tab-hover-fg: color-mix(in srgb, var(--brand-active) 50%, #ffffff);
+  --tab-active-fg: var(--brand-active);
+  --tab-hover-line: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-capsule-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent);
+  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  /* 202:1155 samples the active line at #4e42a3 -> #3c2f90 -> #2d2464, which
+     is the Primary ramp read left to right rather than down the diagonal. */
+  --tab-active-line: linear-gradient(
+    90deg,
+    var(--brand-active) 0%,
+    var(--brand-btn-mid) 50%,
+    var(--brand-btn-to) 100%
+  );
+  --tab-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --tab-track-border: rgba(255, 255, 255, 0.6);
+  --tab-track-line: #e1e1ea;
+
+  /* ---- Top Bar (website 389:10021; instances 854:11335 / 389:10116 /
+     855:11368 / 854:11600 / 854:11618 / 389:10156) ----
+     A 16-radius shell with a hairline edge rather than a full-bleed header:
+     the file draws the bar as a floating specimen, and the transparent
+     variant keeps that shape once it frosts on scroll. Nav links are the
+     anchor grey held back to 80% and the selection is the brand with a 2px
+     rule; dark hands both to white, the way Tabs does. */
+  --tbar-bg: #ffffff;
+  --tbar-border: rgba(0, 0, 0, 0.05);
+  --tbar-glass-bg: rgba(255, 255, 255, 0.6);
+  --tbar-link-fg: color-mix(in srgb, #515353 80%, transparent);
+  /* 312:5188 — hover is the brand at half strength, not a darker grey; the
+     glyph buttons keep the full-strength colour, since a 20px icon fading is
+     not a hover so much as a disable. */
+  --tbar-link-hover-fg: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tbar-icon-hover-fg: #515353;
+  /* 312:5200 / 312:5198 — the same 2px outline in both modes. */
+  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-link-active-fg: var(--brand-active);
+  --tbar-link-active-line: var(--brand-active);
+  --tbar-icon-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --tbar-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tbar-title-fg: #515353;
+  /* The workspace chip (291:607) is the system's glass overlay: a white rake
+     over whatever is behind it, on a lilac hairline. */
+  --tbar-chip-fg: #515353;
+  --tbar-chip-border: rgba(204, 201, 229, 0.68);
+  --tbar-chip-bg: linear-gradient(
+    116deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  --tbar-chip-blur: 5px;
+  --tbar-chip-shadow: 0 0 #0000;
+
+  /* The scrollbar is chrome too: the thumb is the brand held well back, the
+     way every other resting affordance in the system is, and the track stays
+     out of the way. Firefox and Chrome take `scrollbar-color`; Safari needs
+     the WebKit pseudo-elements, so both are written in @layer base. */
+  --scrollbar-thumb: color-mix(in srgb, var(--brand-active) 28%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
+  --scrollbar-track: transparent;
 
   /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
      The "sidebar-mock" file-browser shell reads lighter than --card, and the
@@ -902,6 +1010,53 @@
      than tinting with --primary — both deviate from the generic semantic
      tokens, so they get dedicated tokens scoped per :root/.dark/.light for
      the same forced-light-panel reason as Badge/Chip/Card/Timeline above. */
+  /* ---- Anchor Nav (website 418:14584 / library 332:481) ----
+     Three shells: the horizontal capsule track (418:14671), the vertical
+     rail (418:14700) and the marketing row (418:14741). The active capsule
+     is the Button's own ramp and glow, so it is not restated here. */
+  --an-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --an-track-border: rgba(255, 255, 255, 0.6);
+  --an-track-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --an-tab-fg: #515353;
+  --an-rail: rgba(201, 196, 212, 0.3);
+  --an-item-fg: #515353;
+  --an-item-active-fg: var(--brand-active);
+  /* The marker stays the brand in both modes — 418:14727 keeps #5347A8 on
+     dark where the label goes white — and only its glow changes. */
+  --an-marker: var(--brand-active);
+  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  /* See the dark scope: 80% against 100% of the same grey is not a state.
+     Light takes the brand instead, which is what the vertical rail already
+     uses to mark its active row. */
+  --an-link-fg: rgba(81, 83, 83, 0.8);
+  --an-link-active-fg: var(--brand-active);
+  /* ---- Menu surface (website 403:12619 / library 312:2708) ----
+     The one menu skin in the system: Menu draws it standing still and
+     DropdownMenu mounts it in a popper, so both read as the same object.
+     403:12708 — a glass panel, not the opaque popover it was using: a
+     translucent fill behind a blur, a brand hairline, 9 of padding and a 12
+     radius. Rows are 8/4 on a 6 radius, 2 apart, and the highlighted one is
+     the brand itself. */
+  --menu-surface-bg: rgba(255, 255, 255, 0.7);
+  --menu-surface-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --menu-surface-blur: 12px;
+  /* The file draws no shadow, and on a white page the hairline alone is
+     enough. A menu is still a floating layer, though, so it casts the same
+     cool shadow the preview panels do — just enough to say it is above the
+     page rather than cut into it. */
+  --menu-surface-shadow:
+    0 12px 32px -10px rgba(11, 17, 32, 0.18), 0 2px 6px -2px rgba(11, 17, 32, 0.08);
+  --menu-item-fg: #515353;
+  /* 312:3881 documents five row states. Hover is a brand wash, not the brand
+     itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
+     row a mock is pointing at — is the brand solid. Focused draws no fill at
+     all, just a 2px ring at #a9a3d3, which is the brand at 50%. */
+  --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --menu-item-active-bg: var(--brand-active);
+  --menu-item-active-fg: #ffffff;
+  --menu-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --menu-separator: rgba(81, 83, 83, 0.1);
+  --menu-label-fg: #767676;
   /* ---- Tree View (website 500:7936 / library 558:988) ----
      866:12046 — the card around the rows is TreeView's own, not the preview
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
@@ -1024,8 +1179,6 @@
   /* Pager buttons. 974:542 gives the inactive ones a bare tint and #474552
      text; the current page is the Primary button's ramp, so it needs no token
      of its own. */
-  --dg-page-bg: color-mix(in srgb, var(--brand-active) 4%, transparent);
-  --dg-page-fg: #474552;
   --tb-frozen-bg: #ffffff;
   --tb-frozen-shadow: inset -8px 0 15px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
 
@@ -1184,7 +1337,12 @@
   --skeleton-bg: rgba(255, 255, 255, 0.1);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 
-  --avatar-fallback-bg: #756dbb;
+  /* The brand, lightened, rather than the brand's own lavender written out:
+     #756dbb was a literal, so a fallback avatar stayed Syncrobotic purple on
+     dark whichever brand the page was switched to. 80% of --brand-active over
+     white lands on #756cb9, which is that colour to within ΔOK 0.004, and
+     follows the switch. */
+  --avatar-fallback-bg: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
   --avatar-fallback-fg: #ffffff;
   --avatar-overflow-bg: #1e1a4a;
   --avatar-overflow-fg: #ffffff;
@@ -1677,21 +1835,133 @@
   --timeline-pill-current-fg: #0b1120;
   --timeline-latest-fg: #d4a0a0;
 
-  --stepper-completed-bg: rgba(255, 255, 255, 0.55);
-  --stepper-completed-border: transparent;
+  /* Dark keeps the green but lifts it, and hands "in progress" to white
+     rather than the brand — 1449:50 fills the node white with a dark number,
+     and 1449:71 runs its connector in grey. Hover and pressed both brighten
+     here, where light's deepen. */
+  --stepper-completed-bg: #5e8669;
+  --stepper-completed-bg-hover: #6ea57d;
+  --stepper-completed-bg-active: #78b98c;
   --stepper-completed-fg: #ffffff;
-  --stepper-current-bg: rgba(255, 255, 255, 0.2);
-  --stepper-current-border: #ffffff;
-  --stepper-current-image: none;
-  --stepper-upcoming-bg: rgba(255, 255, 255, 0.1);
-  --stepper-upcoming-border: rgba(255, 255, 255, 0.2);
-  --stepper-upcoming-fg: rgba(255, 255, 255, 0.5);
-  --stepper-connector-fill: rgba(255, 255, 255, 0.8);
-  --stepper-connector-track: rgba(255, 255, 255, 0.2);
-  --stepper-title-completed-fg: rgba(255, 255, 255, 0.7);
-  --stepper-title-current-fg: #ffffff;
-  --stepper-title-upcoming-fg: rgba(255, 255, 255, 0.5);
+  --stepper-current-bg: #f0f0f5;
+  --stepper-current-bg-hover: #c2c3c7;
+  --stepper-current-bg-active: #ffffff;
+  --stepper-current-fg: var(--neutral-900);
+  --stepper-upcoming-bg: #1a192b;
+  --stepper-upcoming-border: #2e2d48;
+  --stepper-upcoming-fg: #8a89a6;
+  --stepper-line-completed: #4f805c;
+  --stepper-line-current: #6d7079;
+  --stepper-line-upcoming: #201e35;
+  --stepper-title-completed-fg: #5e8669;
+  --stepper-title-current-fg: #f0f0f5;
+  --stepper-title-upcoming-fg: #8a89a6;
+  /* ---- Tabs (website 299:4529 / library 200:264) ----
+     Dark hands the accent to white and keeps the brand for the line it draws
+     under a hovered tab (about 40% there, where light takes 50%). */
+  --tab-fg: rgba(255, 255, 255, 0.6);
+  --tab-hover-fg: rgba(255, 255, 255, 0.85);
+  --tab-active-fg: #ffffff;
+  --tab-hover-line: color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --tab-capsule-hover-bg: rgba(255, 255, 255, 0.1);
+  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-active-line: linear-gradient(
+    90deg,
+    var(--brand-active) 0%,
+    var(--brand-btn-mid) 50%,
+    var(--brand-btn-to) 100%
+  );
+  /* The capsule's edge is barely there on dark — white at 60% was drawing a
+     bright ring where the file leaves a hairline you have to look for. */
+  --tab-track-bg: rgba(255, 255, 255, 0.04);
+  --tab-track-border: rgba(255, 255, 255, 0.06);
+  --tab-track-line: rgba(255, 255, 255, 0.1);
 
+  /* ---- Top Bar ---- (854:11394 / 854:11584 for the dark pair) */
+  --tbar-bg: var(--neutral-900);
+  --tbar-border: rgba(255, 255, 255, 0.1);
+  /* 389:10158 frosts to #0e121d over the page's own #0b1120; stated with an
+     alpha so it still reads as glass over a hero rather than a flat slab. */
+  --tbar-glass-bg: rgba(14, 18, 29, 0.72);
+  --tbar-link-fg: rgba(255, 255, 255, 0.8);
+  /* 312:5192 — white at half, which reads as a dim rather than a lift; it is
+     what the file draws. */
+  --tbar-link-hover-fg: rgba(255, 255, 255, 0.5);
+  --tbar-icon-hover-fg: #ffffff;
+  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-link-active-fg: #ffffff;
+  --tbar-link-active-line: #ffffff;
+  --tbar-icon-hover-bg: rgba(255, 255, 255, 0.1);
+  --tbar-title-fg: #ffffff;
+  --tbar-chip-fg: #e5e1ea;
+  --tbar-chip-border: rgba(157, 149, 209, 0.65);
+  --tbar-chip-bg: linear-gradient(
+    118deg,
+    rgba(83, 71, 168, 0.25) 0%,
+    rgba(13, 17, 23, 0.85) 100%
+  );
+  --tbar-chip-blur: 16px;
+  --tbar-chip-shadow: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+  --scrollbar-track: transparent;
+
+  --an-track-bg: rgba(0, 0, 0, 0.4);
+  --an-track-border: rgba(255, 255, 255, 0.05);
+  /* 418:14682 carries no drop on dark. */
+  --an-track-shadow: 0 0 #0000;
+  --an-tab-fg: rgba(255, 255, 255, 0.55);
+  --an-rail: rgba(255, 255, 255, 0.1);
+  /* 418:14722 sets #7B8EA8, a steel blue that belongs to no family here —
+     every other dark secondary in the system is this lavender grey. */
+  --an-item-fg: #b0b0c4;
+  --an-item-active-fg: #ffffff;
+  --an-marker: var(--brand-active);
+  --an-marker-glow: 0 0 8px 0 var(--brand-active);
+  /* The file puts these 20% apart — 80% against full — which is not enough
+     to read as "you are here". The resting link drops to the 55% the capsule
+     track's own inactive tab uses, so the active one stands clear. */
+  --an-link-fg: rgba(255, 255, 255, 0.55);
+  --an-link-active-fg: #ffffff;
+  /* 5% white over --neutral-900 lands on #171d2b, which is what the file
+     renders (312:4730) — the surface colour is right. What the file cannot
+     show is that a blur has nothing to work with over a flat panel, so the
+     menu arrived as a barely-there step off the background. The fill and the
+     blur stay as drawn; the separation comes from the edge and the shadow
+     below, which is what a floating layer would do anyway. */
+  /* The file fills the dark menu with 5% white, which over --neutral-900
+     lands on #171d2b — exactly what 312:4730 renders. But a wash of white is
+     a wash of whatever is behind it: the moment the menu overhangs its panel
+     onto the page, the fill turns pale and the white rows on it disappear.
+     This is the same colour with the backdrop taken out of the equation —
+     89% of #191e2d composites to #171d2c over the panel and stays dark
+     anywhere else, while the 11% left keeps the blur worth having. */
+  --menu-surface-bg: rgba(25, 30, 45, 0.89);
+  --menu-surface-border: rgba(255, 255, 255, 0.14);
+  /* 403:12739 blurs harder on dark — there is more behind it to soften. */
+  --menu-surface-blur: 20px;
+  /* Dark needs the cast shadow to do the work light gets from contrast: a
+     deep, wide pool that darkens the panel under the menu, plus a 1px inner
+     highlight along the top edge — the lit rim that reads as glass. */
+  --menu-surface-shadow:
+    0 18px 44px -12px rgba(0, 0, 0, 0.75), 0 4px 12px -6px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  --menu-item-fg: rgba(255, 255, 255, 0.8);
+  /* The dark half of the same matrix: hover is #1d2044, the brand at 20% —
+     twice light's, since the same 10% would vanish against the panel. */
+  --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  /* 403:12746 holds the brand back to 80% so the row sits in the glass
+     rather than on top of it. */
+  --menu-item-active-bg: color-mix(in srgb, var(--brand-active) 80%, transparent);
+  --menu-item-active-fg: #ffffff;
+  /* Flat, not a mix: 312:3881 draws #55557d, which is lighter than any blend
+     of the brand into this background would land. */
+  --menu-item-ring: #55557d;
+  /* The file gives no dark divider; this is the hairline its own surface
+     border uses, which is the family the rest of the dark scope is in. */
+  --menu-separator: rgba(255, 255, 255, 0.1);
+  --menu-label-fg: rgba(255, 255, 255, 0.5);
   --tree-shell-bg: #1e1a36;
   --tree-shell-border: rgba(255, 255, 255, 0.05);
   --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
@@ -1769,15 +2039,34 @@
   --tb-row-outline: color-mix(in srgb, var(--brand-active) 20%, transparent);
   /* See :root. */
   /* See :root. On dark the file tints with white rather than brand. */
-  --dg-page-bg: rgba(255, 255, 255, 0.05);
-  --dg-page-fg: #c9c4d4;
   --tb-frozen-bg: var(--neutral-900);
   --tb-frozen-shadow: inset -10px 0 18px -10px rgba(0, 0, 0, 0.55);
 
   --breadcrumb-link-fg: rgba(255, 255, 255, 0.7);
   --breadcrumb-current-fg: #ffffff;
-  --breadcrumb-separator-fg: rgba(120, 117, 131, 0.4);
+  --breadcrumb-separator-fg: #8e8d9c;
   --breadcrumb-ellipsis-bg: rgba(232, 232, 232, 0.1);
+  /* 20% on dark, like the menu rows: the same 10% disappears against the
+     panel. */
+  --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --breadcrumb-ellipsis-fg: #787583;
+  /* Pressed, in the register Button's Link variant uses for the same job:
+     light shifts hue down the brand ramp, dark shifts white's opacity. */
+  --breadcrumb-pressed-fg: rgba(255, 255, 255, 0.6);
+  /* ---- Pagination (website 338:5708 / library 245:401) ---- */
+  --pg-item-fg: rgba(255, 255, 255, 0.8);
+  /* White, not the brand: 245:1610's dark hover reads #1b2335 over the panel,
+     which is white at 5%. */
+  --pg-item-hover-bg: rgba(255, 255, 255, 0.05);
+  --pg-item-ring: #55557d;
+  --pg-meta-fg: rgba(255, 255, 255, 0.5);
+  /* ---- Sidebar (website 394:10728 / library 302:924) ---- */
+  --sb-item-fg: rgba(255, 255, 255, 0.6);
+  --sb-item-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --sb-item-active-fg: #ffffff;
+  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-toggle-hover-bg: rgba(255, 255, 255, 0.13);
+  --sb-toggle-active-bg: rgba(255, 255, 255, 0.28);
 
   --tooltip-bg: rgba(255, 255, 255, 0.9);
   --tooltip-fg: #0f172a;
@@ -2436,21 +2725,140 @@
      come from Badge itself. */
   --timeline-latest-fg: #7d3d4a;
 
-  --stepper-completed-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --stepper-completed-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --stepper-completed-fg: var(--brand-syncrobotic);
-  --stepper-current-bg: var(--brand-syncrobotic);
-  --stepper-current-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --stepper-current-image: linear-gradient(111deg, var(--brand-active) 0%, var(--brand-btn-mid) 50%, var(--brand-btn-to) 100%);
+  /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
+     Same values as :root; see the prose there. */
+  --stepper-completed-bg: #4f805c;
+  --stepper-completed-bg-hover: color-mix(in srgb, #4f805c 40%, #ffffff);
+  --stepper-completed-bg-active: #3c6949;
+  --stepper-completed-fg: #ffffff;
+  --stepper-current-bg: var(--brand-active);
+  --stepper-current-bg-hover: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
+  --stepper-current-bg-active: color-mix(in srgb, var(--brand-active) 80%, #000000);
+  --stepper-current-fg: #ffffff;
   --stepper-upcoming-bg: #ffffff;
-  --stepper-upcoming-border: rgba(81, 83, 83, 0.2);
-  --stepper-upcoming-fg: rgba(81, 83, 83, 0.5);
-  --stepper-connector-fill: color-mix(in srgb, var(--brand-active) 85%, transparent);
-  --stepper-connector-track: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --stepper-title-completed-fg: #515353;
-  --stepper-title-current-fg: var(--brand-syncrobotic);
-  --stepper-title-upcoming-fg: #64748b;
+  --stepper-upcoming-border: #e1e1ea;
+  --stepper-upcoming-fg: #757586;
+  --stepper-line-completed: #4f805c;
+  --stepper-line-current: var(--brand-active);
+  --stepper-line-upcoming: #e1e1ea;
+  --stepper-title-completed-fg: #4f805c;
+  --stepper-title-current-fg: var(--brand-active);
+  --stepper-title-upcoming-fg: #757586;
+  /* ---- Tabs (website 299:4529 / library 200:264) ----
+     Both variants carry four states. A resting tab is #515353; hover lifts it
+     to the brand at 50% and, on the Ghost Line, draws that same 50% under it
+     (202:1157); Active is the brand in bold over the Primary ramp's own
+     underline, ending at --brand-btn-to (202:1155). The Floating Capsule
+     answers hover with a pale brand pill — #e8e7f1 is the brand at 12% over
+     white, and dark's #272f40 is white at 10% (201:723 / 201:732). */
+  --tab-fg: #515353;
+  --tab-hover-fg: color-mix(in srgb, var(--brand-active) 50%, #ffffff);
+  --tab-active-fg: var(--brand-active);
+  --tab-hover-line: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-capsule-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent);
+  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  /* 202:1155 samples the active line at #4e42a3 -> #3c2f90 -> #2d2464, which
+     is the Primary ramp read left to right rather than down the diagonal. */
+  --tab-active-line: linear-gradient(
+    90deg,
+    var(--brand-active) 0%,
+    var(--brand-btn-mid) 50%,
+    var(--brand-btn-to) 100%
+  );
+  --tab-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --tab-track-border: rgba(255, 255, 255, 0.6);
+  --tab-track-line: #e1e1ea;
 
+  /* ---- Top Bar (website 389:10021; instances 854:11335 / 389:10116 /
+     855:11368 / 854:11600 / 854:11618 / 389:10156) ----
+     A 16-radius shell with a hairline edge rather than a full-bleed header:
+     the file draws the bar as a floating specimen, and the transparent
+     variant keeps that shape once it frosts on scroll. Nav links are the
+     anchor grey held back to 80% and the selection is the brand with a 2px
+     rule; dark hands both to white, the way Tabs does. */
+  --tbar-bg: #ffffff;
+  --tbar-border: rgba(0, 0, 0, 0.05);
+  --tbar-glass-bg: rgba(255, 255, 255, 0.6);
+  --tbar-link-fg: color-mix(in srgb, #515353 80%, transparent);
+  /* 312:5188 — hover is the brand at half strength, not a darker grey; the
+     glyph buttons keep the full-strength colour, since a 20px icon fading is
+     not a hover so much as a disable. */
+  --tbar-link-hover-fg: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tbar-icon-hover-fg: #515353;
+  /* 312:5200 / 312:5198 — the same 2px outline in both modes. */
+  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-link-active-fg: var(--brand-active);
+  --tbar-link-active-line: var(--brand-active);
+  --tbar-icon-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --tbar-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tbar-title-fg: #515353;
+  /* The workspace chip (291:607) is the system's glass overlay: a white rake
+     over whatever is behind it, on a lilac hairline. */
+  --tbar-chip-fg: #515353;
+  --tbar-chip-border: rgba(204, 201, 229, 0.68);
+  --tbar-chip-bg: linear-gradient(
+    116deg,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  --tbar-chip-blur: 5px;
+  --tbar-chip-shadow: 0 0 #0000;
+
+  /* The scrollbar is chrome too: the thumb is the brand held well back, the
+     way every other resting affordance in the system is, and the track stays
+     out of the way. Firefox and Chrome take `scrollbar-color`; Safari needs
+     the WebKit pseudo-elements, so both are written in @layer base. */
+  --scrollbar-thumb: color-mix(in srgb, var(--brand-active) 28%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
+  --scrollbar-track: transparent;
+
+  /* ---- Anchor Nav (website 418:14584 / library 332:481) ----
+     Three shells: the horizontal capsule track (418:14671), the vertical
+     rail (418:14700) and the marketing row (418:14741). The active capsule
+     is the Button's own ramp and glow, so it is not restated here. */
+  --an-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
+  --an-track-border: rgba(255, 255, 255, 0.6);
+  --an-track-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --an-tab-fg: #515353;
+  --an-rail: rgba(201, 196, 212, 0.3);
+  --an-item-fg: #515353;
+  --an-item-active-fg: var(--brand-active);
+  /* The marker stays the brand in both modes — 418:14727 keeps #5347A8 on
+     dark where the label goes white — and only its glow changes. */
+  --an-marker: var(--brand-active);
+  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  /* See the dark scope: 80% against 100% of the same grey is not a state.
+     Light takes the brand instead, which is what the vertical rail already
+     uses to mark its active row. */
+  --an-link-fg: rgba(81, 83, 83, 0.8);
+  --an-link-active-fg: var(--brand-active);
+  /* ---- Menu surface (website 403:12619 / library 312:2708) ----
+     The one menu skin in the system: Menu draws it standing still and
+     DropdownMenu mounts it in a popper, so both read as the same object.
+     403:12708 — a glass panel, not the opaque popover it was using: a
+     translucent fill behind a blur, a brand hairline, 9 of padding and a 12
+     radius. Rows are 8/4 on a 6 radius, 2 apart, and the highlighted one is
+     the brand itself. */
+  --menu-surface-bg: rgba(255, 255, 255, 0.7);
+  --menu-surface-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --menu-surface-blur: 12px;
+  /* The file draws no shadow, and on a white page the hairline alone is
+     enough. A menu is still a floating layer, though, so it casts the same
+     cool shadow the preview panels do — just enough to say it is above the
+     page rather than cut into it. */
+  --menu-surface-shadow:
+    0 12px 32px -10px rgba(11, 17, 32, 0.18), 0 2px 6px -2px rgba(11, 17, 32, 0.08);
+  --menu-item-fg: #515353;
+  /* 312:3881 documents five row states. Hover is a brand wash, not the brand
+     itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
+     row a mock is pointing at — is the brand solid. Focused draws no fill at
+     all, just a 2px ring at #a9a3d3, which is the brand at 50%. */
+  --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --menu-item-active-bg: var(--brand-active);
+  --menu-item-active-fg: #ffffff;
+  --menu-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --menu-separator: rgba(81, 83, 83, 0.1);
+  --menu-label-fg: #767676;
   /* ---- Tree View (website 500:7936 / library 558:988) ----
      866:12046 — the card around the rows is TreeView's own, not the preview
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
@@ -2570,15 +2978,52 @@
   /* Pager buttons. 974:542 gives the inactive ones a bare tint and #474552
      text; the current page is the Primary button's ramp, so it needs no token
      of its own. */
-  --dg-page-bg: color-mix(in srgb, var(--brand-active) 4%, transparent);
-  --dg-page-fg: #474552;
   --tb-frozen-bg: #ffffff;
   --tb-frozen-shadow: inset -8px 0 15px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
 
   --breadcrumb-link-fg: #515353;
-  --breadcrumb-current-fg: var(--brand-syncrobotic);
-  --breadcrumb-separator-fg: rgba(201, 196, 212, 0.4);
+  --breadcrumb-current-fg: var(--brand-active);
+  /* 321:3813's slash. The file tints the chevron separator paler —
+     rgba(201,196,212,.6) on 321:3865 — but a separator is a separator, and
+     the pale lavender all but disappears behind a 5x8 glyph. One value. */
+  --breadcrumb-separator-fg: #767676;
   --breadcrumb-ellipsis-bg: #f3f4f3;
+  /* The file's matrix (218:478) states default, hover and active for the
+     link and nothing for the ellipsis, but leaving the chip inert while its
+     menu is open makes it the one trigger in the system that gives no sign it
+     did anything. It takes the same brand wash a menu row's hover uses, so
+     "the brand, lightly" means one thing across the system. */
+  --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  /* 321:3816 fills the dots with #787583 in both modes. */
+  --breadcrumb-ellipsis-fg: #787583;
+  /* Pressed, in the register Button's Link variant uses for the same job:
+     light shifts hue down the brand ramp, dark shifts white's opacity. */
+  --breadcrumb-pressed-fg: var(--brand-btn-to);
+  /* ---- Pagination (website 338:5708 / library 245:401) ----
+     245:1619's matrix draws a 32 page button in five states. Default is a
+     bare number, hover lays a wash under it — #f6f6fa light is the brand at
+     5% — active is the Primary button's own ramp, and focused is that wash
+     plus a ring, in the same pair the menus use (#a9a3d3 / #55557d). The
+     disabled row is marked "no show": a control at the end of the range is
+     taken away rather than dimmed. */
+  --pg-item-fg: #515353;
+  --pg-item-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --pg-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --pg-meta-fg: #515353;
+  /* ---- Sidebar (website 394:10728 / library 302:924) ----
+     302:922 and 302:923 give the nav row four states. Hover and active share
+     one wash — #f6f6fa light is the brand at 5%, #1d2044 dark is the brand at
+     20% — and what separates them is a 4px brand bar down the left edge and
+     the label going brand and bold. Focused draws no fill, only a ring at the
+     brand's 50%. The rail's toggle (308:665) is a circle that only shows its
+     fill under the pointer, and only appears once the sidebar itself is
+     hovered. */
+  --sb-item-fg: #515353;
+  --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --sb-item-active-fg: var(--brand-active);
+  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-toggle-hover-bg: rgba(0, 0, 0, 0.1);
+  --sb-toggle-active-bg: rgba(0, 0, 0, 0.2);
 
   --tooltip-bg: rgba(15, 23, 42, 0.95);
   --tooltip-fg: #ffffff;
@@ -2871,6 +3316,39 @@
 @layer base {
   * { @apply border-border; }
   body { @apply bg-background text-foreground antialiased; }
+
+  /* Scrollbars, in the system's own colours. `scrollbar-color` is inherited,
+     so declaring it wherever the palette is declared — :root, .dark, .light —
+     is what gets a dark panel's own scrolling regions a dark scrollbar. The
+     WebKit block is for Safari, which supports neither property; its thumb is
+     inset with a transparent border so the bar reads as a pill in a gutter
+     rather than as a full-width slab. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    background-clip: padding-box;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background-color: var(--scrollbar-thumb-hover); }
+  ::-webkit-scrollbar-corner { background: transparent; }
+}
+
+/* The brand switcher's pill is measured, so it cannot be painted on the first
+   frame; it fades up instead of snapping in a frame late. Scale rather than a
+   plain fade so it reads as the pill settling onto the tab. */
+/* `scale` as its own property, not inside `transform`: the pill's transform
+   carries the translate that positions it, and animating that away would slide
+   it in from the left edge of the track. */
+@keyframes brand-pill-in {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
 }
 
 @keyframes cascade-rise {

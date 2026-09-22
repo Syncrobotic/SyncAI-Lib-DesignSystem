@@ -72,10 +72,16 @@ describe("Sidebar", () => {
     const root = screen.getByTestId("sidebar");
     expect(root).toHaveAttribute("data-collapsed", "true");
     expect(root).toHaveClass("w-[72px]");
-    expect(screen.queryByText("Components")).not.toBeInTheDocument();
-    expect(screen.queryByText("FOUNDATIONS")).not.toBeInTheDocument();
-    expect(screen.queryByText("Top Bar")).not.toBeInTheDocument();
-    expect(screen.queryByText("View GitHub")).not.toBeInTheDocument();
+    // The wordmark and the eyebrow stay in the DOM so they can shrink with the
+    // rail rather than vanishing a frame before it; they are hidden from the
+    // accessibility tree and measure nothing.
+    expect(screen.getByText("Components").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByText("FOUNDATIONS").closest("[aria-hidden]")).toHaveAttribute("aria-hidden", "true");
+    // A nested list stays mounted so it can animate shut, but goes inert: out
+    // of the tab order and out of the accessibility tree while it is closed.
+    expect(screen.getByText("Top Bar").closest("[inert]")).toBeInTheDocument();
+    // The action is unmounted outright — it has no room for its label here.
+    expect(screen.queryByText("View Github")).not.toBeInTheDocument();
   });
 
   it("still renders SidebarUser's avatar slot without the name/role text when collapsed", () => {

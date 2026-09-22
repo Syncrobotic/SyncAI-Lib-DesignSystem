@@ -1,12 +1,12 @@
 "use client";
 
-import { FileText, IdCard, KeyRound, Settings } from "lucide-react";
-import { Button } from "@/registry/syncai/ui/button";
+import { FileText, IdCard, KeyRound, Settings, Trash2 } from "lucide-react";
 import {
   Menu,
   MenuItem,
   MenuLabel,
   MenuSeparator,
+  MenuShortcut,
   MenuSub,
   MenuSubContent,
   MenuSubTrigger,
@@ -14,28 +14,25 @@ import {
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 
-/**
- * Menu is a purely static layout component — it has no trigger, no open
- * state and no floating logic of its own. Every showcase below composes it
- * with a plain (disabled) `Button` purely to echo the Figma mock of "this is
- * what a container like Dropdown mounts inside its popover" — the button
- * itself never opens or closes anything here.
- */
-function MenuTrigger() {
-  return (
-    <Button variant="secondary" disabled>
-      Menu
-    </Button>
-  );
-}
+/* ---------------------------------------------------------------------------
+ * The four compositions 409:13345 draws — Basic, Dividers, Section Headers,
+ * Sub-menu — plus the disabled and destructive rows the component carries and
+ * the file does not.
+ *
+ * Menu shows them standing still. The file puts a button above each panel, but
+ * Menu owns no trigger and no floating logic, so there is nothing here to
+ * click: that is Dropdown's half of the pair, and the same four compositions
+ * open from a trigger on its page. The two wear one skin, exported from
+ * menu.tsx and imported by dropdown-menu.tsx.
+ * ------------------------------------------------------------------------- */
 
 /* ------------------------------------ 01. Basic ------------------------------------ */
 
 function BasicMenu() {
   return (
-    <Menu className="w-44">
+    <Menu>
       <MenuItem>個人資訊</MenuItem>
-      <MenuItem highlighted>通知設定</MenuItem>
+      <MenuItem>通知設定</MenuItem>
       <MenuItem>API Key</MenuItem>
       <MenuItem>隱私權條款</MenuItem>
       <MenuItem>法律宣告</MenuItem>
@@ -48,12 +45,12 @@ function BasicMenu() {
 
 function DividerMenu() {
   return (
-    <Menu className="w-44">
+    <Menu>
       <MenuItem>
         <IdCard aria-hidden="true" />
         個人資訊
       </MenuItem>
-      <MenuItem highlighted>
+      <MenuItem>
         <Settings aria-hidden="true" />
         通知設定
       </MenuItem>
@@ -82,13 +79,13 @@ function DividerMenu() {
 
 function SectionHeaderMenu() {
   return (
-    <Menu className="w-44">
+    <Menu>
       <MenuLabel>Personal</MenuLabel>
       <MenuItem>
         <IdCard aria-hidden="true" />
         個人資訊
       </MenuItem>
-      <MenuItem highlighted>
+      <MenuItem>
         <Settings aria-hidden="true" />
         通知設定
       </MenuItem>
@@ -117,19 +114,22 @@ function SectionHeaderMenu() {
 
 function SubMenu() {
   return (
-    <Menu className="w-44">
+    <Menu>
       <MenuItem>
         <IdCard aria-hidden="true" />
         個人資訊
       </MenuItem>
-      <MenuSub open>
-        <MenuSubTrigger highlighted>
+      {/* MenuSub is Menu's own nesting: it tracks open/closed and puts the
+          nested panel at `left-full` with plain CSS. No portal, no popper —
+          Menu does not know where its container placed it on screen. */}
+      <MenuSub>
+        <MenuSubTrigger>
           <Settings aria-hidden="true" />
           通知設定
         </MenuSubTrigger>
         <MenuSubContent>
           <MenuItem>應用通知</MenuItem>
-          <MenuItem highlighted>推播設定</MenuItem>
+          <MenuItem>推播設定</MenuItem>
           <MenuItem>團隊動態</MenuItem>
         </MenuSubContent>
       </MenuSub>
@@ -154,6 +154,33 @@ function SubMenu() {
   );
 }
 
+/* ------------------------------ 05. Disabled & Destructive ------------------------------ */
+
+/** The rows the file's four compositions do not cover — the library's state
+ *  matrix has no destructive style and no shortcut, so these are the code
+ *  side's own and sit in a section of their own rather than being mixed into
+ *  the four above. */
+function StatusMenu() {
+  return (
+    <Menu>
+      <MenuItem>
+        <KeyRound aria-hidden="true" />
+        API Key
+        <MenuShortcut>⌘K</MenuShortcut>
+      </MenuItem>
+      <MenuItem disabled>
+        <FileText aria-hidden="true" />
+        匯出報表
+      </MenuItem>
+      <MenuSeparator />
+      <MenuItem variant="destructive">
+        <Trash2 aria-hidden="true" />
+        刪除工作區
+      </MenuItem>
+    </Menu>
+  );
+}
+
 /* --------------------------------------- Page ---------------------------------------- */
 
 export default function MenuPage() {
@@ -166,7 +193,7 @@ export default function MenuPage() {
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Menu
             用於縱向展示一系列具備關聯性的操作指令、跳轉連結或狀態切換。它是一個純靜態佈局元件，不自帶任何彈窗彈出邏輯，完全依賴父級容器（如
-            Dropdown、Sidebar）來決定其呈現方式。
+            Dropdown、Sidebar、Command Palette）來決定其呈現方式；Dropdown 的浮層內裝的就是這一塊，兩者共用同一套表面樣式。
           </p>
         </header>
       </Reveal>
@@ -178,17 +205,11 @@ export default function MenuPage() {
             title="01. Basic"
             code={`<Menu>\n  <MenuItem>個人資訊</MenuItem>\n  <MenuItem>通知設定</MenuItem>\n  <MenuItem>API Key</MenuItem>\n  <MenuItem>隱私權條款</MenuItem>\n  <MenuItem>法律宣告</MenuItem>\n  <MenuItem>免責聲明</MenuItem>\n</Menu>`}
           >
-            <PreviewPanel className="min-h-85 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <BasicMenu />
-              </div>
+            <PreviewPanel>
+              <BasicMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-85 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <BasicMenu />
-              </div>
+            <PreviewPanel dark>
+              <BasicMenu />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
@@ -198,17 +219,11 @@ export default function MenuPage() {
             title="02. Dividers"
             code={`<Menu>\n  <MenuItem><IdCard />個人資訊</MenuItem>\n  <MenuItem><Settings />通知設定</MenuItem>\n  <MenuItem><KeyRound />API Key</MenuItem>\n  <MenuSeparator />\n  <MenuItem><FileText />隱私權條款</MenuItem>\n  <MenuItem><FileText />法律宣告</MenuItem>\n  <MenuItem><FileText />免責聲明</MenuItem>\n</Menu>`}
           >
-            <PreviewPanel className="min-h-100 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <DividerMenu />
-              </div>
+            <PreviewPanel>
+              <DividerMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-100 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <DividerMenu />
-              </div>
+            <PreviewPanel dark>
+              <DividerMenu />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
@@ -218,17 +233,11 @@ export default function MenuPage() {
             title="03. Section Headers"
             code={`<Menu>\n  <MenuLabel>Personal</MenuLabel>\n  <MenuItem><IdCard />個人資訊</MenuItem>\n  <MenuItem><Settings />通知設定</MenuItem>\n  <MenuItem><KeyRound />API Key</MenuItem>\n  <MenuLabel>Documentation</MenuLabel>\n  <MenuItem><FileText />隱私權條款</MenuItem>\n  <MenuItem><FileText />法律宣告</MenuItem>\n  <MenuItem><FileText />免責聲明</MenuItem>\n</Menu>`}
           >
-            <PreviewPanel className="min-h-110 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <SectionHeaderMenu />
-              </div>
+            <PreviewPanel>
+              <SectionHeaderMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-110 items-start justify-center pt-16">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <SectionHeaderMenu />
-              </div>
+            <PreviewPanel dark>
+              <SectionHeaderMenu />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
@@ -236,19 +245,27 @@ export default function MenuPage() {
         <Reveal>
           <ShowcaseSection
             title="04. Sub-menu"
-            code={`<Menu>\n  <MenuItem><IdCard />個人資訊</MenuItem>\n  <MenuSub>\n    <MenuSubTrigger><Settings />通知設定</MenuSubTrigger>\n    <MenuSubContent>\n      <MenuItem>應用通知</MenuItem>\n      <MenuItem>推播設定</MenuItem>\n      <MenuItem>團隊動態</MenuItem>\n    </MenuSubContent>\n  </MenuSub>\n  <MenuItem><KeyRound />API Key</MenuItem>\n  <MenuSeparator />\n  <MenuItem><FileText />隱私權條款</MenuItem>\n  <MenuItem><FileText />法律宣告</MenuItem>\n  <MenuItem><FileText />免責聲明</MenuItem>\n</Menu>`}
+            code={`{/* 巢狀是 Menu 自己的：MenuSub 只記開合，MenuSubContent 用 left-full 定位，\n    沒有 portal、也沒有浮層計算。 */}\n<Menu>\n  <MenuItem><IdCard />個人資訊</MenuItem>\n  <MenuSub>\n    <MenuSubTrigger><Settings />通知設定</MenuSubTrigger>\n    <MenuSubContent>\n      <MenuItem>應用通知</MenuItem>\n      <MenuItem>推播設定</MenuItem>\n      <MenuItem>團隊動態</MenuItem>\n    </MenuSubContent>\n  </MenuSub>\n  <MenuItem><KeyRound />API Key</MenuItem>\n  <MenuSeparator />\n  <MenuItem><FileText />隱私權條款</MenuItem>\n  <MenuItem><FileText />法律宣告</MenuItem>\n  <MenuItem><FileText />免責聲明</MenuItem>\n</Menu>`}
           >
-            <PreviewPanel className="min-h-110 w-full items-start justify-center pt-16 sm:col-span-2">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <SubMenu />
-              </div>
+            <PreviewPanel>
+              <SubMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-110 w-full items-start justify-center pt-16 sm:col-span-2">
-              <div className="flex flex-col items-center gap-2">
-                <MenuTrigger />
-                <SubMenu />
-              </div>
+            <PreviewPanel dark>
+              <SubMenu />
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
+
+        <Reveal>
+          <ShowcaseSection
+            title="05. Disabled & Destructive"
+            code={`{/* 設計稿的四組沒有涵蓋這三種列，目前是程式端的延伸。 */}\n<Menu>\n  <MenuItem>\n    <KeyRound />API Key\n    <MenuShortcut>⌘K</MenuShortcut>\n  </MenuItem>\n  <MenuItem disabled><FileText />匯出報表</MenuItem>\n  <MenuSeparator />\n  <MenuItem variant="destructive"><Trash2 />刪除工作區</MenuItem>\n</Menu>`}
+          >
+            <PreviewPanel>
+              <StatusMenu />
+            </PreviewPanel>
+            <PreviewPanel dark>
+              <StatusMenu />
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>

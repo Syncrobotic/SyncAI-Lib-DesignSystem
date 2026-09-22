@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -32,6 +32,60 @@ import { cn } from "@/lib/utils";
  * forced `.light`/`.dark` preview-panel scoping without any `dark:` variants.
  * ------------------------------------------------------------------------- */
 
+/** Text that shrinks to nothing rather than disappearing. A width of `auto`
+ *  cannot be transitioned, so the label rides a grid column going 1fr to 0fr —
+ *  the same trick the nested reveal uses vertically. Unmounting it instead was
+ *  what made collapsing the rail pop: the width animated for 350ms while
+ *  everything inside it left on the first frame. */
+function SidebarLabel({
+  hidden,
+  axis = "x",
+  className,
+  ...props
+}: React.ComponentProps<"span"> & { hidden?: boolean; axis?: "x" | "y" }) {
+  return (
+    <span
+      aria-hidden={hidden || undefined}
+      className={cn(
+        // minmax(0, …) rather than a bare fr: a track's automatic minimum is
+        // min-content, and the label's own padding counts towards that, so it
+        // stopped shrinking with 16px still on the clock.
+        "grid transition-[grid-template-columns,grid-template-rows,opacity] duration-350 ease-standard motion-reduce:transition-none",
+        axis === "x" && "min-w-0",
+        axis === "x" && (hidden ? "grid-cols-[minmax(0,0fr)] opacity-0" : "grid-cols-[minmax(0,1fr)] opacity-100"),
+        // An eyebrow collapses upwards instead: in the rail it has no width to
+        // give, only the line it takes up between the divider and the icons.
+        axis === "y" && (hidden ? "grid-rows-[minmax(0,0fr)] opacity-0" : "grid-rows-[minmax(0,1fr)] opacity-100"),
+      )}
+    >
+      <span className={cn("min-w-0 overflow-hidden whitespace-nowrap", className)} {...props} />
+    </span>
+  );
+}
+
+/** The nav row, in the four states 302:922 and 302:923 lay out. Hover and
+ *  active share one wash; the bar down the left edge and the label going brand
+ *  and bold are what tell them apart, which is why `active` adds to this
+ *  string rather than replacing its fill. The bar is inset from the row's top
+ *  and bottom, so it is drawn rather than borrowed from border-left, which
+ *  would run the full height and eat into the box. */
+const sidebarRowClass =
+  "relative flex w-full cursor-pointer items-center rounded-[4px] font-sans transition-colors outline-none " +
+  "text-(--sb-item-fg) hover:bg-(--sb-item-bg) focus-visible:ring-1 focus-visible:ring-(--sb-item-ring)";
+
+/** The current page: the wash, the label in brand and bold, and a 4px brand
+ *  bar down the whole left edge. The row clips to its own radius, so the bar
+ *  follows the corners instead of squaring them off. */
+const sidebarRowActiveClass =
+  // Every row, selected or not, keeps the same 4 on all four corners.
+  "overflow-hidden bg-(--sb-item-bg) font-bold text-(--sb-item-active-fg) " +
+  "before:absolute before:inset-y-0 before:left-0 before:w-1 before:bg-(--brand-active) before:content-['']";
+
+/** A parent that is merely open, or the branch the current page sits in:
+ *  307:1892 gives it the brand and nothing else — no wash, no bar. Those
+ *  belong to the row you are actually on, which is one of its children. */
+const sidebarRowBranchClass = "text-(--sb-item-active-fg)";
+
 interface SidebarContextValue {
   collapsed: boolean;
 }
@@ -54,7 +108,7 @@ function Sidebar({ collapsed = false, className, children, ...props }: SidebarPr
         data-slot="sidebar"
         data-collapsed={collapsed || undefined}
         className={cn(
-          "flex h-full flex-col overflow-hidden rounded-xl border border-(--card-hairline) bg-card text-card-foreground shadow-e1 transition-[width] duration-200 ease-out",
+          "group/sidebar flex h-full flex-col overflow-hidden rounded-xl border border-(--card-hairline) bg-card text-card-foreground shadow-e1 transition-[width] duration-350 ease-standard motion-reduce:transition-none",
           collapsed ? "w-[72px]" : "w-64",
           className,
         )}
@@ -72,8 +126,11 @@ function SidebarHeader({ className, children, ...props }: React.ComponentProps<"
     <div
       data-slot="sidebar-header"
       className={cn(
-        "flex w-full shrink-0 items-start gap-2 py-4",
-        collapsed ? "justify-center px-2" : "pr-4 pl-6",
+        "flex w-full shrink-0 items-start py-4",
+        // The brand stays mounted so it can shrink with the rail, which left
+        // the header's gap behind it: 8px of nothing beside a centred toggle
+        // is 8px of lean.
+        collapsed ? "justify-center gap-0 px-2" : "gap-2 pr-4 pl-6",
         className,
       )}
       {...props}
@@ -88,14 +145,24 @@ export interface SidebarBrandProps extends Omit<React.ComponentProps<"div">, "ti
   version?: React.ReactNode;
 }
 
-/** Hidden entirely in the collapsed rail — there isn't room for wordmark text. */
+/** Shrinks away in the collapsed rail — there isn't room for wordmark text,
+ *  but it leaves with the width rather than before it. */
 function SidebarBrand({ title, version, className, ...props }: SidebarBrandProps) {
   const { collapsed } = useSidebarContext();
-  if (collapsed) return null;
   return (
-    <div data-slot="sidebar-brand" className={cn("flex min-w-0 flex-1 flex-col items-start", className)} {...props}>
-      <h2 className="w-full truncate font-sans text-lg font-bold text-primary">{title}</h2>
-      {version ? <p className="font-sans text-xs text-muted-foreground/80">{version}</p> : null}
+    <div
+      data-slot="sidebar-brand"
+      className={cn("flex min-w-0 flex-col items-start", collapsed ? "flex-none" : "flex-1", className)}
+      {...props}
+    >
+      <SidebarLabel hidden={collapsed} className="font-sans text-lg font-bold text-primary">
+        {title}
+      </SidebarLabel>
+      {version ? (
+        <SidebarLabel hidden={collapsed} className="font-sans text-xs text-muted-foreground/80">
+          {version}
+        </SidebarLabel>
+      ) : null}
     </div>
   );
 }
@@ -106,7 +173,7 @@ function SidebarToggle({
   ...props
 }: Omit<React.ComponentProps<"button">, "children">) {
   const { collapsed } = useSidebarContext();
-  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
+
   return (
     <button
       data-slot="sidebar-toggle"
@@ -114,21 +181,64 @@ function SidebarToggle({
       aria-label={collapsed ? "展開側邊欄" : "收合側邊欄"}
       onClick={onClick}
       className={cn(
-        "flex size-5 shrink-0 cursor-pointer items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground",
+        // 308:665 — the toggle is a circle that shows its fill only under the
+        // pointer, and the whole control only appears once the sidebar is
+        // hovered. Focus brings it back too, or it would be unreachable by
+        // keyboard.
+        "flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-(--sb-item-fg)",
+        // The rail's hamburger is the only way back, so it is always there;
+        // 308:665 only hides the expanded panel's arrow until the sidebar is
+        // hovered. Focus brings that one back too, or it would be unreachable
+        // by keyboard.
+        "transition-[opacity,background-color]",
+        !collapsed && "opacity-0 group-hover/sidebar:opacity-100 focus-visible:opacity-100",
+        "hover:bg-(--sb-toggle-hover-bg) active:bg-(--sb-toggle-active-bg)",
+        "focus-visible:ring-1 focus-visible:ring-(--sb-item-ring) focus-visible:outline-none",
         className,
       )}
       {...props}
     >
-      <Icon className="size-full" aria-hidden="true" />
+      {/* 308:665 draws two glyphs, not one icon flipped: the rail carries a
+          hamburger to open, and the expanded panel a chevron tucked against a
+          pair of rules to put it away. That second one is the file's own path
+          — no lucide icon draws it — so it is inlined, in currentColor. */}
+      {collapsed ? (
+        <Menu className="size-4" aria-hidden="true" />
+      ) : (
+        <svg
+          viewBox="0 0 21 20"
+          fill="none"
+          stroke="currentColor"
+          // The path carries stroke-opacity 0.8, so the glyph sits a shade
+          // under the row colour it inherits rather than matching it outright.
+          strokeOpacity={0.8}
+          strokeWidth={1.8}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="size-5"
+          aria-hidden="true"
+        >
+          <path d="M7.67008 6.66992L4.33008 9.99992L7.67008 13.3299" />
+          <path d="M12 2.5V17.5" />
+          <path d="M15.5 2.5V17.5" />
+        </svg>
+      )}
     </button>
   );
 }
 
 function SidebarNav({ className, ...props }: React.ComponentProps<"nav">) {
+  const { collapsed } = useSidebarContext();
   return (
     <nav
       data-slot="sidebar-nav"
-      className={cn("flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 pt-5", className)}
+      className={cn(
+        "flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-5 transition-[padding] duration-350 ease-standard",
+        // 72 of rail less 18 either side leaves the 36 chip the file draws, so
+        // a full-width row needs no width of its own to animate.
+        collapsed ? "px-[18px]" : "px-4",
+        className,
+      )}
       {...props}
     />
   );
@@ -150,24 +260,38 @@ function SidebarSection({ label, className, children, ...props }: SidebarSection
     <div
       data-slot="sidebar-section"
       className={cn(
-        "flex w-full flex-col gap-4",
-        collapsed && label && "not-first:mt-1 not-first:border-t not-first:border-border not-first:pt-3",
+        "flex w-full flex-col",
+        // The nav already sets 24 between sections, so the divider takes the
+        // same 24 underneath it and sits centred in the gap rather than
+        // hugging the icons below it.
+        collapsed && label && "not-first:border-t not-first:border-border not-first:pt-6",
         className,
       )}
       {...props}
     >
-      {label && !collapsed ? (
-        <p className="w-full font-sans text-[10px] tracking-[1px] text-muted-foreground/50">{label}</p>
+      {label ? (
+        // The 16 under the eyebrow lives inside its collapsing box, like the
+        // 16 beside a row's label: as a gap on the section it would outlive
+        // the text and leave the divider sitting 16 off centre.
+        <SidebarLabel
+          axis="y"
+          hidden={collapsed}
+          className="pb-4 font-sans text-[10px] tracking-[1px] text-muted-foreground/50"
+        >
+          {label}
+        </SidebarLabel>
       ) : null}
       <div className="flex w-full flex-col items-end gap-1">{children}</div>
     </div>
   );
 }
 
-export interface SidebarGroupProps extends Omit<React.ComponentProps<"details">, "children" | "title"> {
+export interface SidebarGroupProps
+  extends Omit<React.ComponentProps<"button">, "children" | "title" | "type"> {
   icon?: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
   label: React.ReactNode;
-  /** Tints the summary row itself as the current selection (a leaf item with no nested list). */
+  /** Marks this branch as the one holding the current page — or, with no
+   *  children, marks the row itself as the current page. */
   active?: boolean;
   defaultOpen?: boolean;
   /** Nested SidebarNestedItem rows, revealed when the group is open. */
@@ -175,11 +299,15 @@ export interface SidebarGroupProps extends Omit<React.ComponentProps<"details">,
 }
 
 /**
- * A single category row. Renders as a native `<details>`/`<summary>` so it
- * works with zero JS — clicking the summary toggles the chevron and reveals
- * `children` (SidebarNestedItem rows) indented under a hairline rail. With
- * no `children` it behaves like a flat, clickable top-level item (the
- * "Standard Permanent" Figma variant never expands anything).
+ * A single category row: an icon, a label and — when it has children — a
+ * chevron that reveals them under a hairline rail. With no children it is a
+ * flat, clickable top-level item (the "Standard Permanent" variant never
+ * expands anything).
+ *
+ * This was a native <details>/<summary>, which needed no JS but could only
+ * snap open. The reveal is a grid row going 0fr to 1fr instead, which is the
+ * one way to transition to a height nobody has measured; the button keeps the
+ * expanded/collapsed state in aria-expanded, which <summary> gave for free.
  */
 function SidebarGroup({
   icon: Icon,
@@ -188,58 +316,103 @@ function SidebarGroup({
   defaultOpen,
   className,
   children,
+  onClick,
   ...props
 }: SidebarGroupProps) {
   const { collapsed } = useSidebarContext();
   const hasChildren = Boolean(children);
-
-  if (collapsed) {
-    return (
-      <div
-        data-slot="sidebar-group"
-        data-state={active ? "active" : undefined}
-        className="flex h-9 w-full items-center justify-center"
-      >
-        {Icon ? (
-          <Icon className={cn("size-5", active ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-        ) : null}
-      </div>
-    );
-  }
+  const [open, setOpen] = React.useState(Boolean(defaultOpen));
+  const showChildren = hasChildren && open && !collapsed;
 
   return (
-    <details
+    <div
       data-slot="sidebar-group"
       data-state={active ? "active" : undefined}
-      className={cn("group flex w-full flex-col items-end", className)}
-      open={defaultOpen}
-      {...props}
+      data-open={showChildren ? "" : undefined}
+      className={cn("flex w-full flex-col items-end", className)}
     >
-      <summary
+      {/* One row in both states, rather than a button in the panel and a inert
+          div in the rail. It is what makes the rail clickable, and what lets
+          the label retract into the icon instead of the whole row being
+          swapped for a different one mid-transition. */}
+      <button
+        type="button"
+        data-slot="sidebar-group-trigger"
+        aria-expanded={hasChildren && !collapsed ? open : undefined}
+        onClick={(event) => {
+          onClick?.(event);
+          if (event.defaultPrevented || !hasChildren || collapsed) return;
+          setOpen((value) => !value);
+        }}
         className={cn(
-          "flex h-9 w-full cursor-pointer list-none items-center justify-between rounded-[2px] px-3 py-2 font-sans text-sm transition-colors [&::-webkit-details-marker]:hidden",
-          active
-            ? "border-l-4 border-primary bg-primary/5 font-bold text-primary"
-            : "text-muted-foreground hover:text-foreground",
+          sidebarRowClass,
+          "h-9 text-sm transition-[background-color,color,border-radius] duration-350 ease-standard",
+          // The rail's chip is rounder than a row in the panel: 8, against 4.
+          collapsed ? "justify-center rounded-[8px] px-0" : "justify-between px-3",
+          active &&
+            (collapsed
+              ? "bg-(--brand-active) text-white hover:bg-(--brand-active)"
+              : // A group with children never wears the selection itself — the
+                // child does — so `active` only lifts its colour. Without
+                // children it is a leaf, and the selection is its own.
+                hasChildren
+                ? sidebarRowBranchClass
+                : sidebarRowActiveClass),
         )}
+        {...props}
       >
-        <span className="flex items-center gap-4">
-          {Icon ? <Icon className="size-5" aria-hidden="true" /> : null}
-          {label}
+        <span className="flex min-w-0 items-center">
+          {Icon ? <Icon className="size-5 shrink-0" aria-hidden="true" /> : null}
+          {/* The 16 of gap lives inside the collapsing box, so it leaves with
+              the text rather than holding the icon off centre. */}
+          <SidebarLabel hidden={collapsed} className="pl-4 text-left">
+            {label}
+          </SidebarLabel>
         </span>
         {hasChildren ? (
-          <ChevronDown
-            className="size-2.5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          />
+          <SidebarLabel hidden={collapsed}>
+            <ChevronDown
+              className={cn(
+                "size-2.5 shrink-0 transition-transform duration-350 ease-standard",
+                showChildren && "rotate-180",
+              )}
+              aria-hidden="true"
+            />
+          </SidebarLabel>
         ) : null}
-      </summary>
+      </button>
       {hasChildren ? (
-        <div className="flex w-full flex-col items-start gap-1 border-l border-border py-1 pl-[29px]">
-          {children}
+        <div
+          className={cn(
+            // The rows carry the height; the content fades and lifts with them
+            // so the reveal reads as one movement settling rather than a block
+            // sliding out. One curve both ways — accelerating on the way out
+            // made the close snap away at the end.
+            "grid w-full transition-[grid-template-rows] duration-350 ease-standard motion-reduce:transition-none",
+            showChildren ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          )}
+        >
+          <div
+            // Closed, the list is still in the DOM so it can animate; `inert`
+            // takes it out of the tab order and the accessibility tree while
+            // it is, which `overflow-hidden` on its own does not.
+            inert={!showChildren}
+            className={cn(
+              "overflow-hidden transition-[opacity,transform] duration-350 ease-standard motion-reduce:transition-none",
+              showChildren ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0",
+            )}
+          >
+            {/* 906:13422 — the children sit 4 under the row. The rail is
+                indented 20 from the row's edge and the rows another 29 from
+                the rail, so the active child's bar reads as its own mark
+                rather than a thickening of the rail. */}
+            <div className="mt-1 ml-5 flex flex-col items-start gap-1 border-l border-border py-1 pl-[29px]">
+              {children}
+            </div>
+          </div>
         </div>
       ) : null}
-    </details>
+    </div>
   );
 }
 
@@ -254,10 +427,12 @@ function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemPro
       data-slot="sidebar-nested-item"
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex h-[30px] w-full items-center rounded-r border-l-4 px-3 font-sans text-xs transition-colors",
-        active
-          ? "border-primary bg-primary/5 font-bold text-primary"
-          : "border-transparent text-muted-foreground hover:text-foreground",
+        sidebarRowClass,
+        // 906:13424 — a child's label starts at the row's own left edge; only
+        // the current one is pushed in, by the bar and the padding that
+        // follows it.
+        "h-[30px] text-xs",
+        active ? cn(sidebarRowActiveClass, "pl-3") : "pl-0",
         className,
       )}
       {...props}
@@ -269,7 +444,10 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
-      className={cn("flex w-full shrink-0 flex-col items-center border-t border-border", className)}
+      // 307:1718 puts the hairline under the action, not over it: the button
+      // belongs to the nav above, and the account row is what the line sets
+      // apart. `divide-y` draws it between whatever children a caller passes.
+      className={cn("flex w-full shrink-0 flex-col items-center divide-y divide-border", className)}
       {...props}
     />
   );
@@ -279,11 +457,11 @@ function SidebarAction({ className, children, ...props }: React.ComponentProps<"
   const { collapsed } = useSidebarContext();
   if (collapsed) return null;
   return (
-    <div className="w-full p-6 pb-2">
+    <div className="w-full px-6 pt-4 pb-4">
       <a
         data-slot="sidebar-action"
         className={cn(
-          "flex items-center justify-center gap-2 rounded-lg border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary backdrop-blur-sm transition-colors hover:bg-primary/10",
+          "flex items-center justify-center gap-2 rounded-sm border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary backdrop-blur-sm transition-colors hover:bg-primary/10",
           className,
         )}
         {...props}
@@ -314,7 +492,9 @@ function SidebarUser({ name, role, avatar, action, className, ...props }: Sideba
       )}
       {...props}
     >
-      <div className={cn("flex min-w-0 items-center gap-4", collapsed && "flex-col gap-2")}>
+      {/* 307:1718's rail keeps only the trailing action — an avatar with no
+          name beside it says nothing the icons above it have not. */}
+      <div className={cn("flex min-w-0 items-center gap-4", collapsed && "hidden")}>
         {avatar}
         {!collapsed ? (
           <div className="flex min-w-0 flex-col items-start leading-none tracking-[0.6px]">

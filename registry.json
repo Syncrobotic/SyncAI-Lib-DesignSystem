@@ -207,7 +207,7 @@
       "title": "Data Grid",
       "description": "SyncAI advanced data grid built on the Table primitives: sortable columns with a directional chevron, checkbox row selection with a select-all header and a selection-driven contextual toolbar, a search + import/export/add toolbar, drag-to-reorder rows, a sticky/frozen leading column, and a rows-per-page + pager footer.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": ["table", "checkbox", "input", "button", "select"],
+      "registryDependencies": ["table", "checkbox", "input", "button", "select", "pagination"],
       "files": [
         { "path": "src/registry/syncai/ui/data-grid.tsx", "type": "registry:ui" }
       ]
@@ -361,7 +361,7 @@
       "title": "Pagination",
       "description": "SyncAI Pagination primitives (Pagination/PaginationContent/PaginationItem/PaginationLink/PaginationFirst/PaginationPrevious/PaginationNext/PaginationLast/PaginationEllipsis) for stepping through a set of related pages — a plain numbered switcher, or first/prev/next/last jump controls paired with a page-size selector for data-heavy tables.",
       "dependencies": ["lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["select"],
       "files": [
         { "path": "src/registry/syncai/ui/pagination.tsx", "type": "registry:ui" }
       ]
@@ -383,7 +383,7 @@
       "title": "Dropdown Menu",
       "description": "SyncAI Dropdown Menu primitives built on Radix DropdownMenu — Trigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Shortcut/Sub for collecting a set of commands or navigation links into a transient, non-modal overlay, with icons, destructive/disabled items, section labels/dividers, and nested submenus.",
       "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": [],
+      "registryDependencies": ["menu"],
       "files": [
         { "path": "src/registry/syncai/ui/dropdown-menu.tsx", "type": "registry:ui" }
       ]

@@ -110,10 +110,13 @@ export default function TabsPage() {
               title="02. Ghost Line"
               code={`<Tabs defaultValue="p1">\n  <TabsList variant="underline">\n    <TabsTrigger value="p1">Properties</TabsTrigger>\n    <TabsTrigger value="p2">Properties</TabsTrigger>\n    <TabsTrigger value="p3">Properties</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="q1">\n  <TabsList variant="underline">\n    <TabsTrigger value="q1">\n      <Clock />\n      Properties\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
             >
-              <PreviewPanel className="flex-col items-stretch gap-8">
+              {/* 201:433 gives the line tabs a 578-wide preview; three tabs
+                  with icons measure 492, so a half-column panel cuts the last
+                  one off. */}
+              <PreviewPanel className="flex-col items-stretch gap-8 sm:col-span-2">
                 <UnderlineDemo />
               </PreviewPanel>
-              <PreviewPanel dark className="flex-col items-stretch gap-8">
+              <PreviewPanel dark className="flex-col items-stretch gap-8 sm:col-span-2">
                 <UnderlineDemo />
               </PreviewPanel>
             </ShowcaseSection>

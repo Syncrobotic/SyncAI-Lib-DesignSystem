@@ -5,6 +5,13 @@ import { Check, ChevronRight, Circle } from "lucide-react";
 import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import {
+  menuItemClass,
+  menuItemDestructiveClass,
+  menuLabelClass,
+  menuSeparatorClass,
+  menuSurfaceClass,
+} from "@/registry/syncai/ui/menu";
 
 function DropdownMenu({ ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
   return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />;
@@ -24,7 +31,10 @@ function DropdownMenuGroup({ ...props }: React.ComponentProps<typeof DropdownMen
 
 function DropdownMenuContent({
   className,
-  sideOffset = 8,
+  // 4 clear of the trigger — the library puts every menu at y=44 under a 40
+  // tall button (312:4039, 312:4105, 312:4384, 312:4667). The website mock
+  // draws 8; the library is the component's own spec, so 4 wins.
+  sideOffset = 4,
   container,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.Content> & {
@@ -36,7 +46,12 @@ function DropdownMenuContent({
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
         className={cn(
-          "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-e1 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          menuSurfaceClass,
+          // The skin is Menu's; what Dropdown adds is the floating behaviour.
+          // overflow-hidden is Dropdown's own: it keeps the rows inside the
+          // radius while the panel zooms. Menu cannot take it — its sub-menu
+          // is a CSS-positioned child and would be clipped away.
+          "z-50 overflow-hidden data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           className,
         )}
         {...props}
@@ -60,7 +75,13 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground data-[variant=destructive]:[&_svg]:text-destructive",
+        menuItemClass,
+        // The same string Menu uses, applied the same way, so a destructive
+        // row reads identically whether it is standing still or in a popper.
+        // Stated as a class rather than a data-[variant=destructive]: prefix
+        // because only some of it was prefixed before: the row kept the
+        // brand's highlight and the brand's pressed fill under a red label.
+        variant === "destructive" && menuItemDestructiveClass,
         className,
       )}
       {...props}
@@ -78,7 +99,9 @@ function DropdownMenuCheckboxItem({
     <DropdownMenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-2 rounded-md py-2 pr-2 pl-8 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        menuItemClass,
+        // The indicator lives in the row's left padding, so that side grows.
+        "py-1 pr-2 pl-8",
         className,
       )}
       checked={checked}
@@ -107,7 +130,9 @@ function DropdownMenuRadioItem({
     <DropdownMenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-2 rounded-md py-2 pr-2 pl-8 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        menuItemClass,
+        // The indicator lives in the row's left padding, so that side grows.
+        "py-1 pr-2 pl-8",
         className,
       )}
       {...props}
@@ -132,7 +157,7 @@ function DropdownMenuLabel({
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-2 py-1.5 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 data-[inset]:pl-8",
+        menuLabelClass,
         className,
       )}
       {...props}
@@ -144,7 +169,7 @@ function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typ
   return (
     <DropdownMenuPrimitive.Separator
       data-slot="dropdown-menu-separator"
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn(menuSeparatorClass, className)}
       {...props}
     />
   );
@@ -175,19 +200,36 @@ function DropdownMenuSubTrigger({
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm outline-none select-none focus:bg-accent focus:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        menuItemClass,
+        "data-[state=open]:bg-(--menu-item-active-bg) data-[state=open]:text-(--menu-item-active-fg)",
         className,
       )}
       {...props}
     >
       {children}
-      <ChevronRight className="ml-auto opacity-60" aria-hidden="true" />
+      {/* 312:4677 — a 12 icon, three quarters of the 16 a leading icon takes.
+          The 4.3x7 the website mock reports (858:11969) is the drawn stroke
+          inside that box, not the box, which is what had it down at 8. */}
+      <ChevronRight className="ml-auto size-3" aria-hidden="true" />
     </DropdownMenuPrimitive.SubTrigger>
   );
 }
 
 function DropdownMenuSubContent({
   className,
+  // Radix leaves a sub-menu flush against its parent. The library sets it 4
+  // clear in both modes (312:4670 ends at 138.1 with its sub at 142.1;
+  // 312:4747 ends at 146 with its sub at 150) — the same 4 as trigger to menu,
+  // so one gap reads through both levels.
+  //
+  // 14, not 4: the offset is measured from the sub-trigger row, which sits 10
+  // inside the panel's right edge (9 of padding plus the hairline). The extra
+  // 10 is what makes the visible gap between the two panels the intended 4.
+  sideOffset = 14,
+  // The library drops the sub-menu 8 below its trigger row rather than
+  // top-aligning the two (312:4711 at y=90 against a row at 83; 312:4731 at 91
+  // against 83), which keeps the two panels' corners from meeting.
+  alignOffset = 8,
   container,
   ...props
 }: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent> & {
@@ -197,8 +239,15 @@ function DropdownMenuSubContent({
     <DropdownMenuPrimitive.Portal container={container}>
       <DropdownMenuPrimitive.SubContent
         data-slot="dropdown-menu-sub-content"
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
         className={cn(
-          "z-50 min-w-[8rem] overflow-hidden rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-e1 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          menuSurfaceClass,
+          // The skin is Menu's; what Dropdown adds is the floating behaviour.
+          // overflow-hidden is Dropdown's own: it keeps the rows inside the
+          // radius while the panel zooms. Menu cannot take it — its sub-menu
+          // is a CSS-positioned child and would be clipped away.
+          "z-50 overflow-hidden data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           className,
         )}
         {...props}

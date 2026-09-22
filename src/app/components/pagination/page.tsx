@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import {
   Pagination,
   PaginationContent,
@@ -8,36 +9,59 @@ import {
   PaginationLast,
   PaginationLink,
   PaginationNext,
+  PaginationPageSize,
   PaginationPrevious,
 } from "@/registry/syncai/ui/pagination";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
+
+/**
+ * Radix portals a Select's menu to `document.body`, which escapes the `.dark`
+ * class scoped to the dark `PreviewPanel` and leaves it wearing the light
+ * palette. Mounting an empty anchor inside the panel and portaling into that
+ * keeps it in the right scope.
+ */
+function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setContainer} />
+      {children(container)}
+    </>
+  );
+}
 
 /* --------------------------------------- 01. Standard Numbers --------------------------------------- */
 /* Verbatim from Figma "Pagination" (node 338:5708): a plain three-page switcher —
    previous chevron, the active page, two inactive pages, next chevron. */
 
+const PAGES = [1, 2, 3];
+
 function StandardNumbersDemo() {
+  const [page, setPage] = React.useState(1);
+
   return (
     <Pagination className="w-fit">
       <PaginationContent>
         <PaginationItem>
-          <PaginationPrevious />
+          {/* 851:10919 draws both chevrons while page one is active, so this
+              section disables at the edges rather than hiding, which is what
+              the denser row below does instead. */}
+          <PaginationPrevious disabled={page === 1} onClick={() => setPage((p) => Math.max(1, p - 1))} />
         </PaginationItem>
+        {PAGES.map((n) => (
+          <PaginationItem key={n}>
+            <PaginationLink isActive={n === page} onClick={() => setPage(n)}>
+              {n}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
         <PaginationItem>
-          <PaginationLink isActive>1</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink>2</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationLink>3</PaginationLink>
-        </PaginationItem>
-        <PaginationItem>
-          <PaginationNext />
+          <PaginationNext
+            disabled={page === PAGES.length}
+            onClick={() => setPage((p) => Math.min(PAGES.length, p + 1))}
+          />
         </PaginationItem>
       </PaginationContent>
     </Pagination>
@@ -45,59 +69,86 @@ function StandardNumbersDemo() {
 }
 
 /* ---------------------------------------- 02. Data Intensive ---------------------------------------- */
-/* Verbatim from Figma: a "Rows Per Page" selector paired with first/prev/next/last
-   jump controls and a "Page [n] of [total]" indicator — the light panel shows the
-   first/previous controls in their disabled (already-at-edge) state, the dark panel
-   shows them enabled, so both states are visible across the pair. */
+/* 338:5824 — a "Rows Per Page" selector on the left, and on the right the
+   page indicator between its jump controls. The light panel sits on page one,
+   where the file hides first/previous rather than dimming them; the dark one
+   is mid-range, so the pair shows the row both ways. */
 
-function DataIntensiveDemo({ dark }: { dark?: boolean }) {
-  const labelClass = cn("font-sans text-xs capitalize", dark ? "text-white/40" : "text-(--fc-anchor-grey)");
-  const pageLabelClass = cn("font-sans text-xs", dark ? "text-white/60" : "text-(--fc-anchor-grey)");
+/* 851:10955 runs the chevrons at 16 here rather than the 20 they take among
+   the numbers — a denser row, next to a 36-tall input. */
+const COMPACT_ICON = "[&_svg]:size-4";
+
+function DataIntensiveDemo({
+  initialPage = 1,
+  total = 12,
+  container,
+}: {
+  initialPage?: number;
+  total?: number;
+  container?: HTMLDivElement | null;
+}) {
+  const labelClass = "font-sans text-xs leading-4 text-(--pg-meta-fg)";
+  const [page, setPage] = React.useState(initialPage);
+  // The field keeps its own draft so a half-typed number is not clamped on
+  // every keystroke; it is committed on Enter or on leaving, and every control
+  // that moves the page writes it back, which is why no effect syncs them.
+  const [draft, setDraft] = React.useState(String(initialPage));
+  const [pageSize, setPageSize] = React.useState(10);
+
+  function goTo(next: number) {
+    const clamped = Math.min(total, Math.max(1, next));
+    setPage(clamped);
+    setDraft(String(clamped));
+  }
+
+  function commitDraft() {
+    const parsed = Number.parseInt(draft, 10);
+    goTo(Number.isNaN(parsed) ? page : parsed);
+  }
 
   return (
     <div className="flex w-full flex-wrap items-center justify-between gap-6">
-      <div className="flex items-center gap-2">
-        <span className={labelClass}>Rows Per Page</span>
-        <Select defaultValue="10">
-          <SelectTrigger className="h-9 w-[84px] gap-1 px-3 text-xs" aria-label="每頁筆數">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {[10, 20, 50].map((size) => (
-              <SelectItem key={size} value={String(size)}>
-                {size}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </div>
+      <PaginationPageSize value={pageSize} onValueChange={setPageSize} container={container} />
 
       <Pagination className="w-fit">
         <PaginationContent>
+          {/* 245:1589 marks the disabled state "no show", and 851:10966 duly
+              hides first/previous on page one rather than dimming them. */}
+          {page > 1 ? (
+            <>
+              <PaginationItem>
+                <PaginationFirst className={COMPACT_ICON} onClick={() => goTo(1)} />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationPrevious className={COMPACT_ICON} onClick={() => goTo(page - 1)} />
+              </PaginationItem>
+            </>
+          ) : null}
           <PaginationItem>
-            <PaginationFirst disabled={!dark} />
-          </PaginationItem>
-          <PaginationItem>
-            <PaginationPrevious disabled={!dark} />
-          </PaginationItem>
-          <PaginationItem>
-            <div className="flex items-center gap-2 px-2">
-              <span className={pageLabelClass}>Page</span>
+            {/* 851:10971 — Page / input / of 12 on 8 gaps, inside 16 of side
+                margin, so the block measures 146. */}
+            <div className="mx-4 flex items-center gap-2">
+              <span className={labelClass}>Page</span>
               <input
                 type="text"
-                readOnly
-                value={3}
+                inputMode="numeric"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value.replace(/[^0-9]/g, ""))}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") commitDraft();
+                }}
+                onBlur={commitDraft}
                 aria-label="目前頁碼"
-                className="h-9 w-11 rounded-lg border border-primary/20 bg-background text-center font-sans text-sm text-foreground shadow-e1 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="h-9 w-[42px] rounded-sm border border-input bg-background text-center font-sans text-sm text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
-              <span className={pageLabelClass}>of 12</span>
+              <span className={labelClass}>of {total}</span>
             </div>
           </PaginationItem>
           <PaginationItem>
-            <PaginationNext />
+            <PaginationNext className={COMPACT_ICON} disabled={page === total} onClick={() => goTo(page + 1)} />
           </PaginationItem>
           <PaginationItem>
-            <PaginationLast />
+            <PaginationLast className={COMPACT_ICON} disabled={page === total} onClick={() => goTo(total)} />
           </PaginationItem>
         </PaginationContent>
       </Pagination>
@@ -141,13 +192,18 @@ export default function PaginationPage() {
           <Reveal>
             <ShowcaseSection
               title="02. Data Intensive"
-              code={`<div className="flex items-center gap-2">\n  <span>Rows Per Page</span>\n  <Select defaultValue="10">\n    <SelectTrigger><SelectValue /></SelectTrigger>\n    <SelectContent>\n      <SelectItem value="10">10</SelectItem>\n      <SelectItem value="20">20</SelectItem>\n      <SelectItem value="50">50</SelectItem>\n    </SelectContent>\n  </Select>\n</div>\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationFirst disabled={page === 1} /></PaginationItem>\n    <PaginationItem><PaginationPrevious disabled={page === 1} /></PaginationItem>\n    <PaginationItem>Page {page} of {totalPages}</PaginationItem>\n    <PaginationItem><PaginationNext disabled={page === totalPages} /></PaginationItem>\n    <PaginationItem><PaginationLast disabled={page === totalPages} /></PaginationItem>\n  </PaginationContent>\n</Pagination>`}
+              code={`{/* 標籤 + 每頁筆數下拉是共用的一塊，Data Grid 的 footer 用的是同一個 */}\n<PaginationPageSize value={pageSize} onValueChange={setPageSize} />\n\n<Pagination>\n  <PaginationContent>\n    <PaginationItem><PaginationFirst disabled={page === 1} /></PaginationItem>\n    <PaginationItem><PaginationPrevious disabled={page === 1} /></PaginationItem>\n    <PaginationItem>Page {page} of {totalPages}</PaginationItem>\n    <PaginationItem><PaginationNext disabled={page === totalPages} /></PaginationItem>\n    <PaginationItem><PaginationLast disabled={page === totalPages} /></PaginationItem>\n  </PaginationContent>\n</Pagination>`}
             >
-              <PreviewPanel className="sm:col-span-2">
-                <DataIntensiveDemo />
+              {/* Tall enough for the page-size menu to open inside the panel:
+                  portalled into it, a menu that overhangs would take the
+                  page's own light background through its translucent fill. */}
+              <PreviewPanel className="min-h-80 sm:col-span-2">
+                <PortalHost>{(container) => <DataIntensiveDemo container={container} />}</PortalHost>
               </PreviewPanel>
-              <PreviewPanel dark className="sm:col-span-2">
-                <DataIntensiveDemo dark />
+              <PreviewPanel dark className="min-h-80 sm:col-span-2">
+                {/* Page 4 of 12, so the pair also shows the row with its
+                    first/previous controls present. */}
+                <PortalHost>{(container) => <DataIntensiveDemo initialPage={4} container={container} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

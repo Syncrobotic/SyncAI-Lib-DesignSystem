@@ -1,3 +1,7 @@
+"use client";
+
+import * as React from "react";
+
 import {
   Breadcrumb,
   BreadcrumbEllipsis,
@@ -14,27 +18,65 @@ import { Reveal } from "@/components/motion/reveal";
 /* --------------------------------- Shared demo copy --------------------------------- */
 /* Verbatim from Figma "Breadcrumbs" (node 321:3705): both separator sections show
    the same two-row pairing — a plain "Home / Foundations / Breadcrumbs" trail, and
-   the same trail with an intermediate ancestor collapsed behind an ellipsis. */
+   the same trail with an intermediate ancestor collapsed behind an ellipsis.
 
-function CrumbRow({ separator, collapsed }: { separator?: React.ReactNode; collapsed?: boolean }) {
+   The trail is illustrative — this page is not actually under /foundations — so
+   the crumbs do not navigate; without the preventDefault an href="#" would jerk
+   the docs page to the top on every click. The ellipsis, though, is the one part
+   of a breadcrumb that does something in place, so it is given its hidden
+   ancestors and opens them. */
+
+const hiddenAncestors = [{ label: "Design System" }, { label: "Guidelines" }];
+
+/**
+ * Radix portals menu content to document.body, which escapes the `.light`/
+ * `.dark` class the PreviewPanel scopes its palette with — the ellipsis menu
+ * opened from the dark panel came out white. Mounting an empty anchor inside
+ * the panel and portaling into that keeps it in the right scope. Same pattern
+ * as the Dropdown and Datepicker pages.
+ */
+function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
+  const [container, setContainer] = React.useState<HTMLDivElement | null>(null);
+  return (
+    <>
+      <div ref={setContainer} />
+      {children(container)}
+    </>
+  );
+}
+
+function CrumbRow({
+  separator,
+  collapsed,
+  container,
+}: {
+  separator?: React.ReactNode;
+  collapsed?: boolean;
+  container?: HTMLDivElement | null;
+}) {
   const sep = <BreadcrumbSeparator>{separator}</BreadcrumbSeparator>;
+  const hold = (event: React.MouseEvent) => event.preventDefault();
   return (
     <Breadcrumb>
       <BreadcrumbList className="flex-nowrap">
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Home</BreadcrumbLink>
+          <BreadcrumbLink href="#" onClick={hold}>
+            Home
+          </BreadcrumbLink>
         </BreadcrumbItem>
         {sep}
         {collapsed ? (
           <>
             <BreadcrumbItem>
-              <BreadcrumbEllipsis />
+              <BreadcrumbEllipsis items={hiddenAncestors} container={container} />
             </BreadcrumbItem>
             {sep}
           </>
         ) : null}
         <BreadcrumbItem>
-          <BreadcrumbLink href="#">Foundations</BreadcrumbLink>
+          <BreadcrumbLink href="#" onClick={hold}>
+            Foundations
+          </BreadcrumbLink>
         </BreadcrumbItem>
         {sep}
         <BreadcrumbItem>
@@ -47,22 +89,24 @@ function CrumbRow({ separator, collapsed }: { separator?: React.ReactNode; colla
 
 /* --------------------------------------- 01. Slash --------------------------------------- */
 
-function SlashDemo() {
+function SlashDemo({ container }: { container?: HTMLDivElement | null }) {
   return (
     <div className="flex w-full flex-col items-start gap-4">
       <CrumbRow separator="/" />
-      <CrumbRow separator="/" collapsed />
+      <CrumbRow separator="/" collapsed container={container} />
     </div>
   );
 }
 
 /* -------------------------------------- 02. Chevron -------------------------------------- */
 
-function ChevronDemo() {
+function ChevronDemo({ container }: { container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full flex-col items-start gap-8">
+    // gap-4 like the slash demo: the file sets the two rows 16 apart in one
+    // section and 32 in the other, which is drift rather than a distinction.
+    <div className="flex w-full flex-col items-start gap-4">
       <CrumbRow />
-      <CrumbRow collapsed />
+      <CrumbRow collapsed container={container} />
     </div>
   );
 }
@@ -88,13 +132,13 @@ export default function BreadcrumbsPage() {
           <Reveal>
             <ShowcaseSection
               title="01. Slash"
-              code={`<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator>/</BreadcrumbSeparator>\n    <BreadcrumbItem><BreadcrumbLink href="/foundations">Foundations</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator>/</BreadcrumbSeparator>\n    <BreadcrumbItem><BreadcrumbPage>Breadcrumbs</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n\n{/* Collapsed ancestor */}\n<BreadcrumbItem><BreadcrumbEllipsis /></BreadcrumbItem>`}
+              code={`<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator>/</BreadcrumbSeparator>\n    <BreadcrumbItem><BreadcrumbLink href="/foundations">Foundations</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator>/</BreadcrumbSeparator>\n    <BreadcrumbItem><BreadcrumbPage>Breadcrumbs</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n\n{/* Collapsed ancestors — give the ellipsis the crumbs it stands for and\n    it opens them in a menu; omit items and it is decoration. */}\n<BreadcrumbItem>\n  <BreadcrumbEllipsis items={[{ label: "Design System", href: "/" }]} />\n</BreadcrumbItem>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <SlashDemo />
+                <PortalHost>{(container) => <SlashDemo container={container} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
-                <SlashDemo />
+                <PortalHost>{(container) => <SlashDemo container={container} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -105,10 +149,10 @@ export default function BreadcrumbsPage() {
               code={`<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem><BreadcrumbLink href="/">Home</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbLink href="/foundations">Foundations</BreadcrumbLink></BreadcrumbItem>\n    <BreadcrumbSeparator />\n    <BreadcrumbItem><BreadcrumbPage>Breadcrumbs</BreadcrumbPage></BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <ChevronDemo />
+                <PortalHost>{(container) => <ChevronDemo container={container} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
-                <ChevronDemo />
+                <PortalHost>{(container) => <ChevronDemo container={container} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

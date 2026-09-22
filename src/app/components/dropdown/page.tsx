@@ -16,7 +16,6 @@ import {
 } from "@/registry/syncai/ui/dropdown-menu";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
 /**
  * Radix Popovers/Menus portal their content to `document.body` by default,
@@ -37,21 +36,16 @@ function PortalHost({ children }: { children: (container: HTMLDivElement | null)
 }
 
 /**
- * Every showcase below keeps its menu permanently open (`open` with no
- * `onOpenChange`) so the docs page can render the expanded state as a static
- * screenshot rather than requiring a click. `modal={false}` stops Radix from
- * trapping focus / disabling body pointer-events, since several of these
- * "always open" menus coexist on one page.
+ * The menus behave the way they would in a real page: closed until the trigger
+ * is clicked, closing again on select or on a click outside. The highlighted
+ * row 403:12746 draws is what hover and keyboard navigation produce, so no demo
+ * paints one in — pointing at a row is what shows that state.
+ *
+ * `modal={false}` is the one concession to the docs: eight menus share this
+ * page, and a modal menu would aria-hide the rest of it and lock body scroll
+ * while it is open.
  */
-const menuRootProps = { open: true, modal: false } as const;
-const preventAutoFocus = { onCloseAutoFocus: (event: Event) => event.preventDefault() };
-
-/** Forces the vivid "focused row" look the design calls out on one item per menu. */
-function highlight(active?: boolean) {
-  return active
-    ? "bg-primary text-primary-foreground focus:bg-primary focus:text-primary-foreground data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground data-[state=open]:bg-primary data-[state=open]:text-primary-foreground [&_svg]:text-primary-foreground"
-    : undefined;
-}
+const menuRootProps = { modal: false } as const;
 
 function MenuTrigger() {
   return (
@@ -67,9 +61,9 @@ function BasicMenu({ container }: { container?: HTMLDivElement | null }) {
   return (
     <DropdownMenu {...menuRootProps}>
       <MenuTrigger />
-      <DropdownMenuContent container={container} align="start" className="w-44" {...preventAutoFocus}>
+      <DropdownMenuContent container={container} align="start">
         <DropdownMenuItem>個人資訊</DropdownMenuItem>
-        <DropdownMenuItem className={highlight(true)}>通知設定</DropdownMenuItem>
+        <DropdownMenuItem>通知設定</DropdownMenuItem>
         <DropdownMenuItem>API Key</DropdownMenuItem>
         <DropdownMenuItem>隱私權條款</DropdownMenuItem>
         <DropdownMenuItem>法律宣告</DropdownMenuItem>
@@ -85,12 +79,12 @@ function DividerMenu({ container }: { container?: HTMLDivElement | null }) {
   return (
     <DropdownMenu {...menuRootProps}>
       <MenuTrigger />
-      <DropdownMenuContent container={container} align="start" className="w-44" {...preventAutoFocus}>
+      <DropdownMenuContent container={container} align="start">
         <DropdownMenuItem>
           <IdCard aria-hidden="true" />
           個人資訊
         </DropdownMenuItem>
-        <DropdownMenuItem className={highlight(true)}>
+        <DropdownMenuItem>
           <Settings aria-hidden="true" />
           通知設定
         </DropdownMenuItem>
@@ -122,13 +116,13 @@ function SectionHeaderMenu({ container }: { container?: HTMLDivElement | null })
   return (
     <DropdownMenu {...menuRootProps}>
       <MenuTrigger />
-      <DropdownMenuContent container={container} align="start" className="w-44" {...preventAutoFocus}>
+      <DropdownMenuContent container={container} align="start">
         <DropdownMenuLabel>Personal</DropdownMenuLabel>
         <DropdownMenuItem>
           <IdCard aria-hidden="true" />
           個人資訊
         </DropdownMenuItem>
-        <DropdownMenuItem className={highlight(true)}>
+        <DropdownMenuItem>
           <Settings aria-hidden="true" />
           通知設定
         </DropdownMenuItem>
@@ -160,19 +154,19 @@ function SubMenu({ container }: { container?: HTMLDivElement | null }) {
   return (
     <DropdownMenu {...menuRootProps}>
       <MenuTrigger />
-      <DropdownMenuContent container={container} align="start" className="w-44" {...preventAutoFocus}>
+      <DropdownMenuContent container={container} align="start">
         <DropdownMenuItem>
           <IdCard aria-hidden="true" />
           個人資訊
         </DropdownMenuItem>
-        <DropdownMenuSub open>
-          <DropdownMenuSubTrigger className={highlight(true)}>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>
             <Settings aria-hidden="true" />
             通知設定
           </DropdownMenuSubTrigger>
-          <DropdownMenuSubContent container={container} {...preventAutoFocus}>
+          <DropdownMenuSubContent container={container}>
             <DropdownMenuItem>應用通知</DropdownMenuItem>
-            <DropdownMenuItem className={highlight(true)}>推播設定</DropdownMenuItem>
+            <DropdownMenuItem>推播設定</DropdownMenuItem>
             <DropdownMenuItem>團隊動態</DropdownMenuItem>
           </DropdownMenuSubContent>
         </DropdownMenuSub>
@@ -221,10 +215,10 @@ export default function DropdownPage() {
             title="01. Basic"
             code={`<DropdownMenu>\n  <DropdownMenuTrigger asChild>\n    <Button variant="secondary">Dropdown</Button>\n  </DropdownMenuTrigger>\n  <DropdownMenuContent align="start">\n    <DropdownMenuItem>個人資訊</DropdownMenuItem>\n    <DropdownMenuItem>通知設定</DropdownMenuItem>\n    <DropdownMenuItem>API Key</DropdownMenuItem>\n    <DropdownMenuItem>隱私權條款</DropdownMenuItem>\n    <DropdownMenuItem>法律宣告</DropdownMenuItem>\n    <DropdownMenuItem>免責聲明</DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>`}
           >
-            <PreviewPanel className="min-h-85 items-start justify-center pt-16">
+            <PreviewPanel>
               <BasicMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-85 items-start justify-center pt-16">
+            <PreviewPanel dark>
               <PortalHost>{(container) => <BasicMenu container={container} />}</PortalHost>
             </PreviewPanel>
           </ShowcaseSection>
@@ -235,10 +229,10 @@ export default function DropdownPage() {
             title="02. Dividers"
             code={`<DropdownMenuContent align="start">\n  <DropdownMenuItem><IdCard />個人資訊</DropdownMenuItem>\n  <DropdownMenuItem><Settings />通知設定</DropdownMenuItem>\n  <DropdownMenuItem><KeyRound />API Key</DropdownMenuItem>\n  <DropdownMenuSeparator />\n  <DropdownMenuItem><FileText />隱私權條款</DropdownMenuItem>\n  <DropdownMenuItem><FileText />法律宣告</DropdownMenuItem>\n  <DropdownMenuItem><FileText />免責聲明</DropdownMenuItem>\n</DropdownMenuContent>`}
           >
-            <PreviewPanel className="min-h-100 items-start justify-center pt-16">
+            <PreviewPanel>
               <DividerMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-100 items-start justify-center pt-16">
+            <PreviewPanel dark>
               <PortalHost>{(container) => <DividerMenu container={container} />}</PortalHost>
             </PreviewPanel>
           </ShowcaseSection>
@@ -249,10 +243,10 @@ export default function DropdownPage() {
             title="03. Section Headers"
             code={`<DropdownMenuContent align="start">\n  <DropdownMenuLabel>Personal</DropdownMenuLabel>\n  <DropdownMenuItem><IdCard />個人資訊</DropdownMenuItem>\n  <DropdownMenuItem><Settings />通知設定</DropdownMenuItem>\n  <DropdownMenuItem><KeyRound />API Key</DropdownMenuItem>\n  <DropdownMenuLabel>Documentation</DropdownMenuLabel>\n  <DropdownMenuItem><FileText />隱私權條款</DropdownMenuItem>\n  <DropdownMenuItem><FileText />法律宣告</DropdownMenuItem>\n  <DropdownMenuItem><FileText />免責聲明</DropdownMenuItem>\n</DropdownMenuContent>`}
           >
-            <PreviewPanel className="min-h-110 items-start justify-center pt-16">
+            <PreviewPanel>
               <SectionHeaderMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-110 items-start justify-center pt-16">
+            <PreviewPanel dark>
               <PortalHost>{(container) => <SectionHeaderMenu container={container} />}</PortalHost>
             </PreviewPanel>
           </ShowcaseSection>
@@ -263,10 +257,10 @@ export default function DropdownPage() {
             title="04. Sub-menu"
             code={`<DropdownMenuContent align="start">\n  <DropdownMenuItem><IdCard />個人資訊</DropdownMenuItem>\n  <DropdownMenuSub>\n    <DropdownMenuSubTrigger><Settings />通知設定</DropdownMenuSubTrigger>\n    <DropdownMenuSubContent>\n      <DropdownMenuItem>應用通知</DropdownMenuItem>\n      <DropdownMenuItem>推播設定</DropdownMenuItem>\n      <DropdownMenuItem>團隊動態</DropdownMenuItem>\n    </DropdownMenuSubContent>\n  </DropdownMenuSub>\n  <DropdownMenuItem><KeyRound />API Key</DropdownMenuItem>\n  <DropdownMenuSeparator />\n  <DropdownMenuItem><FileText />隱私權條款</DropdownMenuItem>\n  <DropdownMenuItem><FileText />法律宣告</DropdownMenuItem>\n  <DropdownMenuItem><FileText />免責聲明</DropdownMenuItem>\n</DropdownMenuContent>`}
           >
-            <PreviewPanel className={cn("min-h-110 w-full items-start justify-center pt-16 sm:col-span-2")}>
+            <PreviewPanel>
               <SubMenu />
             </PreviewPanel>
-            <PreviewPanel dark className="min-h-110 w-full items-start justify-center pt-16 sm:col-span-2">
+            <PreviewPanel dark>
               <PortalHost>{(container) => <SubMenu container={container} />}</PortalHost>
             </PreviewPanel>
           </ShowcaseSection>

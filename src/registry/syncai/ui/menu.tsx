@@ -15,17 +15,58 @@ import { cn } from "@/lib/utils";
  * where it's presented. Because of that, `MenuSub`'s nested content is
  * positioned with plain CSS (`absolute left-full`) rather than Radix's
  * Popper — Menu itself doesn't know where its parent placed it on screen.
+ *
+ * Menu also owns the skin both it and DropdownMenu wear. The four strings
+ * below are the whole of it, and dropdown-menu.tsx imports them rather than
+ * restating them — which is how the two drifted apart before, Menu keeping
+ * the generic popover look while Dropdown was taken to the Figma spec
+ * (website 403:12619 / library 312:2708). Colours come from --menu-* custom
+ * properties scoped per :root/.dark/.light in globals.css, so a menu follows
+ * the docs' forced light/dark panels without any `dark:` variants.
  */
+
+/** The panel: 9 of padding on a 12 radius, a hairline and a blurred fill. */
+export const menuSurfaceClass =
+  "flex min-w-24 flex-col gap-0.5 rounded-xl border border-(--menu-surface-border) bg-(--menu-surface-bg) p-[9px] text-sm text-(--menu-item-fg) shadow-[var(--menu-surface-shadow)] backdrop-blur-[var(--menu-surface-blur)]";
+
+/** A row: 8/4 on a 6 radius, 12 from its icon, and the five states 312:3881
+ *  lays out — default, hover, active, focused, disabled.
+ *
+ *  Hover is a wash of the brand, not the brand: `data-[highlighted]` is the
+ *  same state, since that is what Radix sets when a DropdownMenu is driven by
+ *  pointer or keyboard, where `hover` alone covers a Menu sitting still.
+ *  Active is the row pressed — the same solid fill an open
+ *  sub-trigger wears. It is spelled twice, once plain and once compounded
+ *  with data-[highlighted], because a Radix row is highlighted the whole time
+ *  the pointer is on it: the single-variant rules tie on specificity and the
+ *  highlight, sorting later, kept its tint under a label that had already
+ *  gone white. The compound outranks it, so pressing a row looks the same
+ *  whether the menu is Radix's or Menu's own. Focused is a ring and no fill — the one place this differs
+ *  from the file is that a keyboard-focused row keeps its highlight tint
+ *  underneath the ring, because Radix highlights and focuses in one move. */
+export const menuItemClass =
+  "relative flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2 py-1 leading-5 outline-none select-none hover:bg-(--menu-item-hover-bg) data-[highlighted]:bg-(--menu-item-hover-bg) focus-visible:ring-2 focus-visible:ring-(--menu-item-ring) active:bg-(--menu-item-active-bg) active:text-(--menu-item-active-fg) data-[highlighted]:active:bg-(--menu-item-active-bg) data-[highlighted]:active:text-(--menu-item-active-fg) data-[state=active]:bg-(--menu-item-active-bg) data-[state=active]:text-(--menu-item-active-fg) data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+
+/** A section heading: 10/15 with 0.5 tracking, 4 clear of the rows. */
+export const menuLabelClass =
+  "my-0.5 p-2 font-sans text-[10px] leading-[15px] tracking-[0.5px] text-(--menu-label-fg) first:mt-0 data-[inset]:pl-8";
+
+/** A divider: a hairline with 8 clear on each side. */
+export const menuSeparatorClass = "pointer-events-none my-[6px] h-px w-full bg-(--menu-separator)";
+
+/** A row that destroys something: the same five states in the destructive
+ *  ramp instead of the brand's. Every one of them has to be restated, since a
+ *  row left to menuItemClass alone would highlight and press in brand purple
+ *  while its label stayed red. */
+export const menuItemDestructiveClass =
+  "text-destructive hover:bg-destructive/10 data-[highlighted]:bg-destructive/10 focus-visible:ring-destructive/50 active:bg-destructive active:text-destructive-foreground data-[highlighted]:active:bg-destructive data-[highlighted]:active:text-destructive-foreground data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground";
 
 function Menu({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="menu"
       role="menu"
-      className={cn(
-        "flex w-full min-w-32 flex-col gap-0.5 rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-e1",
-        className,
-      )}
+      className={cn(menuSurfaceClass, className)}
       {...props}
     />
   );
@@ -46,10 +87,7 @@ function MenuLabel({
     <div
       data-slot="menu-label"
       data-inset={inset}
-      className={cn(
-        "px-2 py-1.5 font-sans text-[10px] font-bold tracking-[0.5px] text-muted-foreground/70 data-[inset]:pl-8",
-        className,
-      )}
+      className={cn(menuLabelClass, className)}
       {...props}
     />
   );
@@ -61,7 +99,7 @@ function MenuSeparator({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="menu-separator"
       role="separator"
       aria-orientation="horizontal"
-      className={cn("pointer-events-none -mx-1 my-1 h-px bg-border", className)}
+      className={cn(menuSeparatorClass, className)}
       {...props}
     />
   );
@@ -71,22 +109,18 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn("ml-auto font-sans text-xs tracking-widest text-muted-foreground", className)}
+      // Opacity rather than a colour of its own, so the shortcut follows the
+      // row into white when the row is pointed at.
+      className={cn("ml-auto font-sans text-xs tracking-widest opacity-60", className)}
       {...props}
     />
   );
 }
 
-/** Shared visual treatment for both plain items and sub-triggers. */
-const menuItemClasses =
-  "relative flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground data-[highlighted]:bg-primary data-[highlighted]:text-primary-foreground data-[highlighted]:[&_svg]:text-primary-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&_svg:not([class*='text-'])]:text-muted-foreground";
-
 interface MenuItemProps extends React.ComponentProps<"div"> {
   asChild?: boolean;
   inset?: boolean;
   disabled?: boolean;
-  /** Forces the "focused row" look the docs use to demo the highlighted state without requiring real focus/hover. */
-  highlighted?: boolean;
   variant?: "default" | "destructive";
 }
 
@@ -95,7 +129,6 @@ function MenuItem({
   asChild = false,
   inset,
   disabled,
-  highlighted,
   variant = "default",
   ...props
 }: MenuItemProps) {
@@ -107,13 +140,11 @@ function MenuItem({
       data-inset={inset}
       data-variant={variant}
       data-disabled={disabled ? "" : undefined}
-      data-highlighted={highlighted ? "" : undefined}
       aria-disabled={disabled || undefined}
       tabIndex={disabled ? undefined : 0}
       className={cn(
-        menuItemClasses,
-        variant === "destructive" &&
-          "text-destructive hover:bg-destructive/10 hover:text-destructive focus-visible:bg-destructive/10 focus-visible:text-destructive data-[highlighted]:bg-destructive data-[highlighted]:text-destructive-foreground [&_svg]:text-destructive",
+        menuItemClass,
+        variant === "destructive" && menuItemDestructiveClass,
         className,
       )}
       {...props}
@@ -146,20 +177,52 @@ interface MenuSubProps extends React.ComponentProps<"div"> {
   onOpenChange?: (open: boolean) => void;
 }
 
+/** How long the pointer may be outside the pair before the sub-menu closes.
+ *  Long enough to cut a corner on the way down to a row, short enough that a
+ *  menu left behind does not linger. */
+const SUB_CLOSE_DELAY = 220;
+
 function MenuSub({ open: openProp, defaultOpen = false, onOpenChange, className, ...props }: MenuSubProps) {
   const [openState, setOpenState] = React.useState(defaultOpen);
   const open = openProp ?? openState;
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = React.useCallback(() => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  }, []);
+
   const setOpen = React.useCallback(
     (next: boolean) => {
+      cancelClose();
       setOpenState(next);
       onOpenChange?.(next);
     },
-    [onOpenChange],
+    [cancelClose, onOpenChange],
   );
+
+  React.useEffect(() => cancelClose, [cancelClose]);
 
   return (
     <MenuSubContext.Provider value={{ open, setOpen }}>
-      <div data-slot="menu-sub" className={cn("relative", className)} {...props} />
+      <div
+        data-slot="menu-sub"
+        // Opened on the trigger's mouseenter, so it has to close when the
+        // pointer leaves the pair — otherwise the first hover leaves it open
+        // for good. On a delay, though: the pointer travelling from the
+        // trigger to a row further down the sub-menu clips the rows in
+        // between, and closing on the first frame outside would pull the menu
+        // out from under it. Coming back cancels the close.
+        onMouseEnter={cancelClose}
+        onMouseLeave={() => {
+          cancelClose();
+          closeTimer.current = setTimeout(() => setOpenState(false), SUB_CLOSE_DELAY);
+        }}
+        className={cn("relative", className)}
+        {...props}
+      />
     </MenuSubContext.Provider>
   );
 }
@@ -168,9 +231,8 @@ function MenuSubTrigger({
   className,
   children,
   inset,
-  highlighted,
   ...props
-}: React.ComponentProps<"div"> & { inset?: boolean; highlighted?: boolean }) {
+}: React.ComponentProps<"div"> & { inset?: boolean }) {
   const { open, setOpen } = useMenuSubContext("MenuSubTrigger");
   return (
     <div
@@ -180,19 +242,19 @@ function MenuSubTrigger({
       aria-expanded={open}
       data-state={open ? "open" : "closed"}
       data-inset={inset}
-      data-highlighted={highlighted ? "" : undefined}
       tabIndex={0}
       onClick={() => setOpen(!open)}
       onMouseEnter={() => setOpen(true)}
       className={cn(
-        menuItemClasses,
-        "data-[state=open]:bg-accent data-[state=open]:text-accent-foreground",
+        menuItemClass,
+        "data-[state=open]:bg-(--menu-item-active-bg) data-[state=open]:text-(--menu-item-active-fg)",
         className,
       )}
       {...props}
     >
       {children}
-      <ChevronRight className="ml-auto opacity-60" aria-hidden="true" />
+      {/* 312:4677 — a 12 box, three quarters of a leading icon's 16. */}
+      <ChevronRight className="ml-auto size-3" aria-hidden="true" />
     </div>
   );
 }
@@ -201,16 +263,23 @@ function MenuSubContent({ className, ...props }: React.ComponentProps<"div">) {
   const { open } = useMenuSubContext("MenuSubContent");
   if (!open) return null;
   return (
-    <div
-      data-slot="menu-sub-content"
-      role="menu"
-      data-state="open"
-      className={cn(
-        "absolute top-0 left-full z-10 ml-1.5 flex min-w-32 flex-col gap-0.5 rounded-lg border border-input bg-popover p-1 text-popover-foreground shadow-e1",
-        className,
-      )}
-      {...props}
-    />
+    // The gap is padding on a wrapper, not a margin on the panel, so the
+    // pointer crossing it is still inside the sub-menu. As a margin it was
+    // dead space belonging to the parent menu, and reaching for the second
+    // level meant leaving the pair — the menu closed before it could be
+    // clicked. 312:4670 -> 312:4711: 4 clear of the parent panel, dropped 8 so
+    // the two panels' corners do not meet; left-full is the trigger row's
+    // right edge, which sits 10 inside the panel (9 of padding plus the
+    // hairline), so the 14 carries that 10 as well.
+    <div data-slot="menu-sub-bridge" className="absolute top-2 left-full z-10 pl-[14px]">
+      <div
+        data-slot="menu-sub-content"
+        role="menu"
+        data-state="open"
+        className={cn(menuSurfaceClass, className)}
+        {...props}
+      />
+    </div>
   );
 }
 
