@@ -686,7 +686,12 @@
      brand's 50%. The rail's toggle (308:665) is a circle that only shows its
      fill under the pointer, and only appears once the sidebar itself is
      hovered. */
-  --sb-item-fg: #515353;
+  /* 父層用文件站導覽的同一個灰（#605d7a，6.3:1），元件與文件站的分類同色。 */
+  --sb-item-fg: #605d7a;
+  /* 子項目再退一階：#76738c 在白底上是 4.56:1 —— 這是還過得了 AA 的最淡一階，
+     再淡就低於 4.5（例如 --neutral-400 只有 2.7:1，導覽字不能用）。
+     三層因此讀得出來：父 6.3 → 子 4.6 → 被選到的品牌紫 7.4。 */
+  --sb-nested-fg: #76738c;
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --sb-item-active-fg: var(--brand-active);
   --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
@@ -2344,6 +2349,7 @@
   --pg-meta-fg: rgba(255, 255, 255, 0.5);
   /* ---- Sidebar (website 394:10728 / library 302:924) ---- */
   --sb-item-fg: rgba(255, 255, 255, 0.6);
+  --sb-nested-fg: rgba(255, 255, 255, 0.45);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sb-item-active-fg: #ffffff;
   --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
@@ -3452,7 +3458,12 @@
      brand's 50%. The rail's toggle (308:665) is a circle that only shows its
      fill under the pointer, and only appears once the sidebar itself is
      hovered. */
-  --sb-item-fg: #515353;
+  /* 父層用文件站導覽的同一個灰（#605d7a，6.3:1），元件與文件站的分類同色。 */
+  --sb-item-fg: #605d7a;
+  /* 子項目再退一階：#76738c 在白底上是 4.56:1 —— 這是還過得了 AA 的最淡一階，
+     再淡就低於 4.5（例如 --neutral-400 只有 2.7:1，導覽字不能用）。
+     三層因此讀得出來：父 6.3 → 子 4.6 → 被選到的品牌紫 7.4。 */
+  --sb-nested-fg: #76738c;
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --sb-item-active-fg: var(--brand-active);
   --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);

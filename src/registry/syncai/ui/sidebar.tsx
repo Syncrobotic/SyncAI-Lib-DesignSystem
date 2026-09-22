@@ -433,7 +433,7 @@ function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemPro
         // follows it.
         // 字級刻意離開檔案的 12px：子項目跟父項目一樣是導覽文字，12 在桌機上
         // 讀起來比它該有的層級更小一階。收到 14（列高 30 → 32 跟著長）。
-        "h-8 text-sm",
+        "h-8 text-sm text-(--sb-nested-fg)",
         active ? cn(sidebarRowActiveClass, "pl-3") : "pl-0",
         className,
       )}
