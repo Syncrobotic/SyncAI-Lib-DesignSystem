@@ -6,7 +6,7 @@ import { Slot as SlotPrimitive } from "radix-ui";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[16.5px] font-bold tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:pointer-events-none disabled:not-aria-busy:opacity-[var(--btn-disabled-opacity,0.5)] disabled:not-aria-busy:saturate-[var(--btn-disabled-saturate,1)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[1.2] font-bold tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:pointer-events-none disabled:not-aria-busy:opacity-[var(--btn-disabled-opacity,0.5)] disabled:not-aria-busy:saturate-[var(--btn-disabled-saturate,1)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
   {
     variants: {
       variant: {
@@ -62,7 +62,7 @@ const buttonVariants = cva(
           "[--sec-bg:color-mix(in_srgb,var(--brand-active)_5%,transparent)] [--sec-border:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-fg:var(--brand-active)] [--sec-shadow:0_0_#0000] " +
           "[--sec-bg-hover:color-mix(in_srgb,var(--brand-active)_12%,transparent)] [--sec-border-hover:color-mix(in_srgb,var(--brand-active)_40%,transparent)] [--sec-shadow-hover:0_0_#0000] " +
           "[--sec-bg-active:color-mix(in_srgb,var(--brand-active)_18%,transparent)] [--sec-border-active:color-mix(in_srgb,var(--brand-active)_20%,transparent)] [--sec-shadow-active:inset_0_2px_4px_0_color-mix(in_srgb,var(--brand-active)_8%,transparent)] " +
-          "[--sec-bg-disabled:rgba(0,0,0,0.05)] [--sec-border-disabled:transparent] [--sec-fg-disabled:#637795] [--btn-disabled-opacity:0.3] " +
+          "[--sec-bg-disabled:rgba(0,0,0,0.05)] [--sec-border-disabled:transparent] [--sec-fg-disabled:var(--text-disabled)] [--btn-disabled-opacity:0.3] " +
           "dark:[--sec-bg:rgba(255,255,255,0.05)] dark:[--sec-border:rgba(255,255,255,0.2)] dark:[--sec-fg:rgba(255,255,255,0.9)] dark:[--sec-shadow:0_0_15px_0_rgba(255,255,255,0.08)] " +
           "dark:[--sec-bg-hover:rgba(241,223,255,0.12)] dark:[--sec-border-hover:rgba(241,223,255,0.85)] dark:[--sec-shadow-hover:0_0_15px_0_rgba(241,223,255,0.08)] " +
           "dark:[--sec-bg-active:rgba(241,223,255,0.18)] dark:[--sec-border-active:rgba(241,223,255,0.9)] dark:[--sec-shadow-active:0_0_#0000] " +
@@ -82,7 +82,7 @@ const buttonVariants = cva(
           "[--btn-disabled-opacity:0.25] text-[var(--ghost-fg)] " +
           "hover:bg-[var(--ghost-bg-hover)] active:bg-[var(--ghost-bg-active)] active:text-[var(--ghost-fg-active)] " +
           "dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_50%,transparent)] dark:focus-visible:not-active:bg-[rgba(241,223,255,0.06)] " +
-          "disabled:not-aria-busy:text-[#637795]",
+          "disabled:not-aria-busy:text-(--text-disabled)",
         // SyncAI Component Library › Button › Variant=Link
         // Figma — light: 8:238/244/250/258/265 · dark: 8:376/382/388/396/403
         // The two modes diverge here (light shifts hue, dark shifts white's
@@ -100,11 +100,11 @@ const buttonVariants = cva(
           "[--btn-disabled-opacity:0.3] disabled:not-aria-busy:text-[var(--link-fg-disabled)] disabled:not-aria-busy:no-underline",
       },
       size: {
-        default: "h-10 px-[21px] py-2 has-[>svg]:px-4",
+        default: "h-10 px-5 py-2 has-[>svg]:px-4",
         // No `rounded` or `tracking` override here: Figma keeps small on the same
         // 8px radius and the same 1.1px track as the other two.
-        sm: "h-8 gap-1.5 px-[13px] text-[12px]/[16.5px] has-[>svg]:px-2.5",
-        lg: "h-12 px-[25px] text-[16px]/[16.5px] has-[>svg]:px-5",
+        sm: "h-8 gap-1.5 px-3 text-[12px]/[1.2] has-[>svg]:px-2.5",
+        lg: "h-12 px-6 text-[16px]/[1.2] has-[>svg]:px-5",
         icon: "size-10",
       },
     },
@@ -114,7 +114,7 @@ const buttonVariants = cva(
     // `has-[>svg]:` padding needs its own reset: twMerge treats a different
     // modifier as a different class, and `&:has(>svg)` outranks `p-0` anyway.
     compoundVariants: [
-      { variant: "link", class: "h-auto rounded-[4px] p-0 has-[>svg]:p-0" },
+      { variant: "link", class: "h-auto rounded-xs p-0 has-[>svg]:p-0" },
     ],
     defaultVariants: { variant: "default", size: "default" },
   },

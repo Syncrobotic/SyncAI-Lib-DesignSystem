@@ -136,7 +136,7 @@ function StatisticsCard() {
           {barData.map((bar) => (
             <div key={bar.label} className="flex w-[67px] shrink-0 flex-col items-center gap-2">
               <div
-                className="w-6 rounded-t-[4px] bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[#7b68ee]"
+                className="w-6 rounded-t-xs bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[#7b68ee]"
                 style={{ height: `${bar.height}px` }}
               />
               <span className="font-sans text-[10px] leading-normal text-(--cd-bar-label)">{bar.label}</span>
@@ -257,7 +257,7 @@ function NotificationsCard() {
               both land on tokens the system already has, to the channel. */}
           <Badge
             variant={n.tag === "Security" ? "success" : "info"}
-            className="h-5 shrink-0 rounded-[8px] px-4 text-[10px] leading-4 normal-case"
+            className="h-5 shrink-0 rounded-sm px-4 text-[10px] leading-4 normal-case"
           >
             {n.tag}
           </Badge>

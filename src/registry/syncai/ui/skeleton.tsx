@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * - Circle (avatar): `rounded-full size-12`
  * - Text line: `h-4 w-32 rounded-md` (stack a few, varying widths, for a
  *   paragraph)
- * - Block (media/card): `h-24 w-40 rounded-lg`
+ * - Block (media/card): `h-24 w-40 rounded-xl`
  *
  * See Figma Components > Skeleton, node 441:6816.
  */
@@ -20,7 +20,7 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="skeleton"
       aria-hidden="true"
       className={cn(
-        "relative isolate block shrink-0 overflow-hidden rounded-lg bg-(--skeleton-bg)",
+        "relative isolate block shrink-0 overflow-hidden rounded-xl bg-(--skeleton-bg)",
         "after:absolute after:inset-0 after:-translate-x-full after:animate-skeleton-shimmer after:bg-(image:--skeleton-shimmer) after:content-['']",
         className,
       )}

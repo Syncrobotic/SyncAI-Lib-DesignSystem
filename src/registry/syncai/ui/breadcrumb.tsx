@@ -143,7 +143,7 @@ function BreadcrumbEllipsis({ items, container, className, ...props }: Breadcrum
       className={cn(
         // 321:3814 — 32x20 at a 6 radius. rounded-md is 12 on this scale, so
         // the corner is stated outright.
-        "flex h-5 w-8 items-center justify-center rounded-[6px] outline-none transition-colors",
+        "flex h-5 w-8 items-center justify-center rounded-sm outline-none transition-colors",
         "bg-(--breadcrumb-ellipsis-bg) text-(--breadcrumb-ellipsis-fg)",
         items?.length && [
           "cursor-pointer hover:text-(--breadcrumb-current-fg) focus-visible:ring-2 focus-visible:ring-ring/50",

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 
 const selectTriggerVariants = cva(
   [
-    "group/trigger flex w-full items-center justify-between gap-2 rounded-[8px] border outline-none",
+    "group/trigger flex w-full items-center justify-between gap-2 rounded-sm border outline-none",
     "px-[var(--sel-px)] font-sans transition-[color,box-shadow,border-color] duration-200 ease-out",
     "border-[color:var(--sel-border)] bg-[image:var(--sel-bg-image)] backdrop-blur-[var(--sel-blur)]",
     "text-[color:var(--sel-fg)] [text-shadow:var(--sel-value-shadow)] shadow-[var(--sel-shadow),var(--sel-inset)]",
@@ -47,7 +47,7 @@ const selectTriggerVariants = cva(
     variants: {
       selectSize: {
         default: "h-10 text-[16px]",
-        sm: "h-8 rounded-[6px] text-[14px]",
+        sm: "h-8 rounded-sm text-[14px]",
         lg: "h-12 text-[16px]",
       },
     },
@@ -159,9 +159,9 @@ function SelectContent({
           // meet on carries no border and no radius, and the outline runs
           // unbroken around the pair. Both ends are spelled out because the
           // panel flips above the trigger when there is no room below.
-          "border border-[color:var(--sel-border)] p-[9px]",
-          "data-[side=bottom]:rounded-t-none data-[side=bottom]:rounded-b-[8px] data-[side=bottom]:border-t-0",
-          "data-[side=top]:rounded-b-none data-[side=top]:rounded-t-[8px] data-[side=top]:border-b-0",
+          "border border-[color:var(--sel-border)] p-2",
+          "data-[side=bottom]:rounded-t-none data-[side=bottom]:rounded-b-sm data-[side=bottom]:border-t-0",
+          "data-[side=top]:rounded-b-none data-[side=top]:rounded-t-sm data-[side=top]:border-b-0",
           "bg-[color:var(--sel-panel-bg)] bg-[image:var(--sel-panel-bg-image)]",
           "backdrop-blur-[var(--sel-panel-blur)] shadow-[var(--sel-panel-shadow)]",
           "data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -203,8 +203,8 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-pointer items-center gap-3 rounded-[4px] px-4 py-3 outline-none select-none",
-        "font-sans text-[16px]/[20px] text-[color:var(--sel-item-fg)]",
+        "relative flex w-full cursor-pointer items-center gap-3 rounded-xs px-4 py-3 outline-none select-none",
+        "font-sans text-[16px]/[1.2] text-[color:var(--sel-item-fg)]",
         // Hover and selection are separate tints in the file, and a row can be
         // both — hover wins, so selection is scoped to a row that is not
         // highlighted rather than relying on which utility Tailwind emits last.

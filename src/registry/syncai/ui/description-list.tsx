@@ -58,7 +58,7 @@ const descriptionItemVariants = cva("", {
     variant: {
       // 372:8708 — 13px below the text and a rule under every row, the last
       // one included; it had been dropping the final rule and its padding.
-      horizontal: "flex items-center justify-between gap-4 border-b border-(--dl-rule) pb-[13px]",
+      horizontal: "flex items-center justify-between gap-4 border-b border-(--dl-rule) pb-3",
       vertical: "flex flex-col items-start gap-2",
       grid: "flex flex-col items-start gap-2",
     },

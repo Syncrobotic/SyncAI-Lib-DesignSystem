@@ -173,7 +173,7 @@ function DialColumn({
         style={{ paddingTop: EDGE_PAD, paddingBottom: EDGE_PAD }}
         className={cn(
           "flex h-[256px] w-16 snap-y snap-mandatory flex-col items-center gap-1 overflow-y-auto",
-          "rounded-[8px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+          "rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
           "cursor-grab active:cursor-grabbing select-none",
           // Hide the scrollbar without losing the scrolling itself.
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -196,10 +196,10 @@ function DialColumn({
               aria-selected={isSelected}
               onClick={() => onChange(entry)}
               className={cn(
-                "flex h-12 w-full shrink-0 snap-center items-center justify-center font-sans text-[24px]/[32px] tabular-nums",
+                "flex h-12 w-full shrink-0 snap-center items-center justify-center font-sans text-[24px]/[1.2] tabular-nums",
                 isSelected
-                  ? "rounded-[8px] bg-[var(--tp-selected-bg)] text-[color:var(--tp-selected-fg)]"
-                  : "rounded-[4px] text-[color:var(--tp-item-fg)] opacity-40",
+                  ? "rounded-sm bg-[var(--tp-selected-bg)] text-[color:var(--tp-selected-fg)]"
+                  : "rounded-xs text-[color:var(--tp-item-fg)] opacity-40",
               )}
             >
               {pad(entry)}
@@ -218,9 +218,12 @@ const LABEL_BLOCK = 31;
 
 function Separator() {
   return (
+    // spec-exempt（字級）：這個 36px 不是字級，是一個配合滾輪高度的符號。選中那
+    // 一列的數字是 24px，冒號比它大一階半，三欄的間隔才壓得住；收到字級表上的
+    // 24 會讓分隔符與數字同大小，看起來像第四欄數字。稽核掃描會跳過這一處。
     <span
       style={{ marginTop: LABEL_BLOCK, height: VIEWPORT_HEIGHT }}
-      className="flex items-center font-brand text-[36px]/[40px] font-bold text-[color:var(--tp-sep-fg)]"
+      className="flex items-center font-brand text-[36px]/[1.1] font-bold text-[color:var(--tp-sep-fg)]"
       aria-hidden="true"
     >
       :
@@ -232,7 +235,7 @@ function DigitalDial({ value, onChange }: { value: TimeValue; onChange: (value: 
   return (
     <div
       data-slot="time-picker-dial"
-      className="flex items-center gap-6 rounded-[12px] border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] px-8 py-[31px] shadow-[var(--tp-shadow)] backdrop-blur-[var(--cal-blur)]"
+      className="flex items-center gap-6 rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] px-8 py-8 shadow-[var(--tp-shadow)] backdrop-blur-[var(--cal-blur)]"
     >
       <DialColumn label="Hours" value={value.hours} max={24} onChange={(hours) => onChange({ ...value, hours })} />
       <Separator />

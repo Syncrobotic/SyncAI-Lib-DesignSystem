@@ -160,7 +160,7 @@ function ChartTooltipContent({
     const content = labelFormatter ? labelFormatter(label, payload) : label;
     if (!content) return null;
 
-    return <p className="font-sans text-[11px] font-bold text-(--ch-tip-label)">{content}</p>;
+    return <p className="font-sans text-[12px] font-bold text-(--ch-tip-label)">{content}</p>;
   }, [label, labelFormatter, payload, hideLabel]);
 
   if (!active || !payload?.length) return null;
@@ -172,7 +172,7 @@ function ChartTooltipContent({
       // hairline, not the opaque popover this was borrowing. No min-width: the
       // file's box is 92 wide because that is what its rows measure.
       className={cn(
-        "flex flex-col gap-1.5 rounded-[8px] border px-[10px] py-2",
+        "flex flex-col gap-1.5 rounded-sm border px-3 py-2",
         "border-(--ch-tip-border) bg-(--ch-tip-bg) shadow-(--ch-tip-shadow) backdrop-blur-[2.5px]",
         className,
       )}
@@ -203,7 +203,7 @@ function ChartTooltipContent({
               ) : null}
               {/* One line, name then value — 410:5661 reads "User 892" rather
                   than pushing the number to a right edge. */}
-              <span className="font-sans text-[11px] whitespace-nowrap text-(--ch-tip-fg)">
+              <span className="font-sans text-[12px] whitespace-nowrap text-(--ch-tip-fg)">
                 {itemConfig?.label ?? key}{" "}
                 {typeof item.value === "number" ? item.value.toLocaleString() : item.value}
               </span>
@@ -264,7 +264,7 @@ function ChartLegendContent({ className, hideIcon = false, payload, nameKey, lay
                 style={{ backgroundColor: swatchColor(item.color, itemConfig?.color) }}
               />
             ) : null}
-            <span className="font-sans text-[11px] text-(--ch-legend)">{itemConfig?.label ?? item.value}</span>
+            <span className="font-sans text-[12px] text-(--ch-legend)">{itemConfig?.label ?? item.value}</span>
           </div>
         );
       })}

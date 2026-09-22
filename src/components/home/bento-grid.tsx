@@ -31,7 +31,7 @@ function CardShell({
 }) {
   return (
     <div
-      className={`relative flex flex-col gap-4 overflow-hidden rounded-xl border border-[rgba(83,71,168,0.1)] bg-white p-8 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg ${className}`}
+      className={`relative flex flex-col gap-4 overflow-hidden rounded-md border border-[rgba(83,71,168,0.1)] bg-white p-8 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg ${className}`}
     >
       {children}
     </div>
@@ -87,7 +87,7 @@ export function BentoGrid() {
 
       {/* Column 2: component logic (dark) + accessibility */}
       <StaggerItem className="flex flex-col gap-6">
-        <div className="relative h-125 overflow-hidden rounded-xl bg-[#2d2463]">
+        <div className="relative h-125 overflow-hidden rounded-md bg-[#2d2463]">
           <div className="absolute inset-0 opacity-60">
             <Image
               src="/brand/component-logic.png"
@@ -141,7 +141,7 @@ export function BentoGrid() {
         </CardShell>
 
         <div
-          className="flex min-h-105 flex-1 flex-col justify-between rounded-2xl p-10 shadow-[0_20px_25px_-5px_rgba(83,71,168,0.2),0_8px_10px_-6px_rgba(83,71,168,0.2)]"
+          className="flex min-h-105 flex-1 flex-col justify-between rounded-lg p-10 shadow-[0_20px_25px_-5px_rgba(83,71,168,0.2),0_8px_10px_-6px_rgba(83,71,168,0.2)]"
           style={{
             backgroundImage:
               "linear-gradient(151deg, #5347a8 47.653%, #393172 99.654%)",
@@ -176,7 +176,7 @@ export function BentoGrid() {
 
             <button
               type="button"
-              className="font-sans inline-flex h-10 w-fit items-center justify-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 text-sm tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
+              className="font-sans inline-flex h-10 w-fit items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 text-sm tracking-[1.4px] text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)] backdrop-blur-sm"
             >
               看看我們改了什麼
               <ArrowRight className="size-3" aria-hidden="true" />

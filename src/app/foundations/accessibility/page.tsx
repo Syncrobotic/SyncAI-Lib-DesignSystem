@@ -136,7 +136,7 @@ function CardHeading({ title }: { title: string }) {
 
 function ContrastSwatchView({ swatch }: { swatch: ContrastSwatch }) {
   return (
-    <div className="flex min-h-[200px] flex-col gap-4 rounded-2xl p-6" style={{ background: swatch.bg }}>
+    <div className="flex min-h-[200px] flex-col gap-4 rounded-lg p-6" style={{ background: swatch.bg }}>
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
           <span className="text-sm font-medium text-white/80">{swatch.label}</span>
@@ -165,7 +165,7 @@ function KeyboardItemView({ item }: { item: KeyboardItem }) {
   const Icon = item.icon;
   return (
     <div className="flex items-start gap-4">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgba(59,46,143,0.1)" }}>
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-md" style={{ background: "rgba(59,46,143,0.1)" }}>
         <Icon className="size-5 text-(--brand-syncrobotic)" aria-hidden />
       </div>
       <div className="flex flex-col gap-1">
@@ -198,7 +198,7 @@ function PathBox({ label, variant }: { label: string; variant: "active" | "defau
 
 function ScreenReaderCardView({ card }: { card: ScreenReaderCard }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border bg-white p-6" style={{ borderColor: "rgba(201,196,212,0.05)" }}>
+    <div className="flex flex-col gap-2 rounded-xl border bg-white p-6" style={{ borderColor: "rgba(201,196,212,0.05)" }}>
       <div className="flex items-center gap-3">
         <span className="rounded-xs bg-[#d6cffd] px-2 py-0.5 text-[10px] font-bold text-[#5b577e]">{card.tag}</span>
         <span className="font-sans text-sm font-bold text-(--brand-syncrobotic)">{card.title}</span>
@@ -302,13 +302,13 @@ export default function FoundationsAccessibilityPage() {
       <Stagger whileInView className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* 1. Color Contrast */}
         <StaggerItem
-          className="flex flex-col gap-8 rounded-3xl border p-10 lg:col-span-8"
+          className="flex flex-col gap-8 rounded-xl border p-10 lg:col-span-8"
           style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}
         >
           <div className="flex items-center justify-between gap-4">
             <CardHeading title="色彩對比度" />
             <span
-              className="rounded-xl px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--brand-syncrobotic)"
+              className="rounded-md px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--brand-syncrobotic)"
               style={{ background: "rgba(59,46,143,0.1)" }}
             >
               WCAG 2.1
@@ -325,7 +325,7 @@ export default function FoundationsAccessibilityPage() {
 
         {/* 2. Text Readability */}
         <StaggerItem
-          className="flex flex-col gap-6 rounded-3xl border bg-white p-10 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:col-span-4"
+          className="flex flex-col gap-6 rounded-xl border bg-white p-10 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:col-span-4"
           style={{ borderColor: "rgba(201,196,212,0.1)" }}
         >
           <CardHeading title="文字可讀性" />
@@ -337,7 +337,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 3. Keyboard Navigation */}
-        <StaggerItem className="flex flex-col gap-8 rounded-3xl border bg-white p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-8 rounded-xl border bg-white p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col gap-8">
               <CardHeading title="鍵盤導覽規則與路徑" />
@@ -348,12 +348,12 @@ export default function FoundationsAccessibilityPage() {
               </div>
             </div>
             <div
-              className="flex flex-col justify-center gap-4 rounded-2xl border p-8"
+              className="flex flex-col justify-center gap-4 rounded-lg border p-8"
               style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.2)" }}
             >
               <span className="font-sans text-[11px] tracking-[1.1px] text-(--fc-eyebrow)">系統導覽路徑圖解</span>
               <div
-                className="rounded-lg border bg-white p-6"
+                className="rounded-xl border bg-white p-6"
                 style={{ borderColor: "rgba(201,196,212,0.1)", boxShadow: "inset 0px 2px 4px 0px rgba(0,0,0,0.05)" }}
               >
                 <div className="grid grid-cols-3 gap-4">
@@ -366,7 +366,7 @@ export default function FoundationsAccessibilityPage() {
                   <PathBox label="4. Footer" variant="default" />
                 </div>
               </div>
-              <div className="rounded-lg p-4" style={{ background: "#1a1c1c" }}>
+              <div className="rounded-xl p-4" style={{ background: "#1a1c1c" }}>
                 <pre className="overflow-x-auto font-mono text-[11px] leading-[1.45] whitespace-pre text-[#e4dfff]">{focusVisibleCode}</pre>
               </div>
             </div>
@@ -374,7 +374,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 4. Touch Target Specs */}
-        <StaggerItem className="relative flex flex-col gap-4 overflow-hidden rounded-3xl p-8 sm:p-10 lg:col-span-6" style={{ background: "#e8e8e8" }}>
+        <StaggerItem className="relative flex flex-col gap-4 overflow-hidden rounded-xl p-8 sm:p-10 lg:col-span-6" style={{ background: "#e8e8e8" }}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-4 bottom-0 size-48 opacity-40"
@@ -397,7 +397,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 5. Screen Reader Support */}
-        <StaggerItem className="flex flex-col gap-6 rounded-3xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-6 rounded-xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.1)" }}>
           <CardHeading title="螢幕閱讀器支持" />
           <div className="flex flex-col gap-4">
             {screenReaderCards.map((card) => (
@@ -407,7 +407,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 6. Developer Checklist */}
-        <StaggerItem className="flex flex-col gap-10 rounded-3xl p-8 sm:p-12 lg:col-span-12" style={{ background: "#2f3131" }}>
+        <StaggerItem className="flex flex-col gap-10 rounded-xl p-8 sm:p-12 lg:col-span-12" style={{ background: "#2f3131" }}>
           <h2 className="font-brand text-3xl font-bold text-[#f0f1f0] sm:text-[32px]">開發者實作</h2>
           <div className="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2">
             {checklistItems.map((item) => (

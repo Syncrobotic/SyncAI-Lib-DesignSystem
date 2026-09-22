@@ -70,7 +70,7 @@ function SidebarLabel({
  *  and bottom, so it is drawn rather than borrowed from border-left, which
  *  would run the full height and eat into the box. */
 const sidebarRowClass =
-  "relative flex w-full cursor-pointer items-center rounded-[4px] font-sans transition-colors outline-none " +
+  "relative flex w-full cursor-pointer items-center rounded-xs font-sans transition-colors outline-none " +
   "text-(--sb-item-fg) hover:bg-(--sb-item-bg) focus-visible:ring-1 focus-visible:ring-(--sb-item-ring)";
 
 /** The current page: the wash, the label in brand and bold, and a 4px brand
@@ -108,7 +108,7 @@ function Sidebar({ collapsed = false, className, children, ...props }: SidebarPr
         data-slot="sidebar"
         data-collapsed={collapsed || undefined}
         className={cn(
-          "group/sidebar flex h-full flex-col overflow-hidden rounded-xl border border-(--card-hairline) bg-card text-card-foreground shadow-e1 transition-[width] duration-350 ease-standard motion-reduce:transition-none",
+          "group/sidebar flex h-full flex-col overflow-hidden rounded-md border border-(--card-hairline) bg-card text-card-foreground shadow-e1 transition-[width] duration-350 ease-standard motion-reduce:transition-none",
           collapsed ? "w-[72px]" : "w-64",
           className,
         )}
@@ -236,7 +236,7 @@ function SidebarNav({ className, ...props }: React.ComponentProps<"nav">) {
         "flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pt-5 transition-[padding] duration-350 ease-standard",
         // 72 of rail less 18 either side leaves the 36 chip the file draws, so
         // a full-width row needs no width of its own to animate.
-        collapsed ? "px-[18px]" : "px-4",
+        collapsed ? "px-4" : "px-4",
         className,
       )}
       {...props}
@@ -348,7 +348,7 @@ function SidebarGroup({
           sidebarRowClass,
           "h-9 text-sm transition-[background-color,color,border-radius] duration-350 ease-standard",
           // The rail's chip is rounder than a row in the panel: 8, against 4.
-          collapsed ? "justify-center rounded-[8px] px-0" : "justify-between px-3",
+          collapsed ? "justify-center rounded-sm px-0" : "justify-between px-3",
           active &&
             (collapsed
               ? "bg-(--brand-active) text-white hover:bg-(--brand-active)"
@@ -406,7 +406,7 @@ function SidebarGroup({
                 indented 20 from the row's edge and the rows another 29 from
                 the rail, so the active child's bar reads as its own mark
                 rather than a thickening of the rail. */}
-            <div className="mt-1 ml-5 flex flex-col items-start gap-1 border-l border-border py-1 pl-[29px]">
+            <div className="mt-1 ml-5 flex flex-col items-start gap-1 border-l border-border py-1 pl-7">
               {children}
             </div>
           </div>

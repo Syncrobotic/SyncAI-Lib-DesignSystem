@@ -17,8 +17,8 @@ export interface ComboboxOption {
 // Colours, padding and blur all come from --cbx-* because the two modes diverge
 // past what a `dark:` pair would keep readable — see the token block's note.
 const triggerClass =
-  "flex h-10 w-full items-center justify-between gap-2 rounded-[8px] border px-[var(--cbx-px)] " +
-  "text-[16px]/[20px] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
+  "flex h-10 w-full items-center justify-between gap-2 rounded-sm border px-[var(--cbx-px)] " +
+  "text-[16px]/[1.5] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
   "border-[color:var(--cbx-border)] bg-[image:var(--cbx-bg)] backdrop-blur-[var(--cbx-blur)] " +
   "text-[color:var(--cbx-value-fg)] [text-shadow:var(--cbx-text-shadow)] " +
   "not-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
@@ -38,15 +38,15 @@ const triggerClass =
 // The file draws the list joined to the field — square top corners, no gap — so
 // the popover opens at sideOffset 0 and only rounds its bottom.
 const popoverContentClass =
-  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden border border-transparent p-[9px] " +
-  "rounded-t-none rounded-b-[8px] bg-[image:var(--cbx-list-bg)] backdrop-blur-[var(--cbx-blur)] " +
+  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden border border-transparent p-2 " +
+  "rounded-t-none rounded-b-sm bg-[image:var(--cbx-list-bg)] backdrop-blur-[var(--cbx-blur)] " +
   "shadow-[var(--cbx-list-shadow)] outline-none " +
   "data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 " +
-  "data-[state=open]:fade-in-0 data-[side=top]:rounded-b-none data-[side=top]:rounded-t-[8px]";
+  "data-[state=open]:fade-in-0 data-[side=top]:rounded-b-none data-[side=top]:rounded-t-sm";
 
 const listItemClass =
-  "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] " +
-  "px-4 py-3 text-[16px]/[20px] text-[color:var(--cbx-item-fg)] select-none " +
+  "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-xs " +
+  "px-4 py-3 text-[16px]/[1.2] text-[color:var(--cbx-item-fg)] select-none " +
   "data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
 function normalize(value: string) {
@@ -414,12 +414,12 @@ function Autocomplete({
           aria-disabled={disabled}
           className={cn(
             // The file only ever draws two chips on one 40px row, so it says nothing
-            // about overflow. min-h-10 with py-[3px] keeps that row exactly 40px tall
+            // about overflow. min-h-10 with py-1 keeps that row exactly 40px tall
             // — the chip is 32px (7 + 16 + 7 + its 1px border) and the row adds its own
             // 1px — while letting further chips wrap onto new rows instead of being
             // clipped, which is what h-10 + overflow-hidden was doing.
-            "flex min-h-10 w-full flex-wrap items-center gap-2 rounded-[8px] border " +
-              "px-[var(--cbx-chips-px)] py-[3px] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
+            "flex min-h-10 w-full flex-wrap items-center gap-2 rounded-sm border " +
+              "px-[var(--cbx-chips-px)] py-1 outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
               "border-[color:var(--cbx-chips-border)] bg-[image:var(--cbx-chips-bg)] " +
               "backdrop-blur-[var(--cbx-chips-blur)] " +
               "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-chips-shadow),var(--cbx-chips-ring)] " +
@@ -443,8 +443,8 @@ function Autocomplete({
               key={option.value}
               data-slot="autocomplete-chip"
               className={cn(
-                "inline-flex shrink-0 items-center gap-2 rounded-[12px] border py-[7px]",
-                "pl-[var(--cbx-chip-pl)] pr-[var(--cbx-chip-pr)] text-[12px]/[16px]",
+                "inline-flex shrink-0 items-center gap-2 rounded-md border py-2",
+                "pl-[var(--cbx-chip-pl)] pr-[var(--cbx-chip-pr)] text-[12px]/[1.2]",
                 "border-[color:var(--cbx-chip-border)] bg-[var(--cbx-chip-bg)] text-[color:var(--cbx-chip-fg)]",
                 "backdrop-blur-[var(--cbx-chip-blur)] shadow-[var(--cbx-chip-shadow)] [text-shadow:var(--cbx-text-shadow)]",
               )}
@@ -479,7 +479,7 @@ function Autocomplete({
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
             data-slot="autocomplete-input"
-            className="min-w-[60px] flex-1 bg-transparent pl-2 text-[12px]/[16px] text-[color:var(--cbx-value-fg)] outline-none placeholder:text-[color:var(--cbx-add-fg)] disabled:cursor-not-allowed"
+            className="min-w-[60px] flex-1 bg-transparent pl-2 text-[12px]/[1.2] text-[color:var(--cbx-value-fg)] outline-none placeholder:text-[color:var(--cbx-add-fg)] disabled:cursor-not-allowed"
           />
           {selectedValues.length > 0 && !disabled ? (
             <button

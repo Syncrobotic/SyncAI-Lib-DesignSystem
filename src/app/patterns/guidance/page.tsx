@@ -122,7 +122,7 @@ function FeatureTourDemo() {
   return (
     <div className="flex w-full max-w-[560px] flex-col items-center gap-6">
       {/* 一排真的按得到的工具列 —— 導覽要指著實際的東西，不然講的是空話。 */}
-      <div className="flex items-center gap-2 rounded-[8px] border border-(--fc-hairline) p-2">
+      <div className="flex items-center gap-2 rounded-sm border border-(--fc-hairline) p-2">
         {TOUR.map((item, index) => {
           const Icon = item.icon;
           const active = spot === index;

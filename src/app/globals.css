@@ -113,6 +113,10 @@
   --brand-chart-2-bright: #a8edfa;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
+  /* 壓在警示金上的字色。Alert 用 #2b2110、Badge 用 #333333，同一個角色兩個值；
+     而且它不能吃 --text-primary —— 那個在深色模式會翻成淺色，貼在依然明亮的
+     #fbbf24 上就讀不到了。所以是一個三個模式同值的獨立 token。 */
+  --on-warning: #2b2110;
   --semantic-error: #c0392b;
   --semantic-info: #5676ab;
 
@@ -140,6 +144,17 @@
   --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
+
+  /* Chip 的語意底色（Figma › SyncAI Component Library › Chip ›
+     Semantic Indicators 235:1463，量到的是 success #4f805c、error #af5a5a、
+     info #5676ab）。刻意不吃 --semantic-*：
+     一、Figma 的 error 是 #af5a5a，比系統統一過的 #c0392b 悶一階；
+     二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
+         亮色系（#4ade80 / #ff5252 / #60a5fa）。
+     所以三個模式下都是同一組值。 */
+  --chip-success-bg: #4f805c;
+  --chip-error-bg: #af5a5a;
+  --chip-info-bg: #5676ab;
 
   /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
      A single wash-neutral tone tuned per surface (see .dark/.light below)
@@ -1492,6 +1507,17 @@
   --chip-secondary-bg-active: rgba(255, 255, 255, 0.3);
   --chip-secondary-fg-active: rgba(255, 255, 255, 0.7);
 
+  /* Chip 的語意底色（Figma › SyncAI Component Library › Chip ›
+     Semantic Indicators 235:1463，量到的是 success #4f805c、error #af5a5a、
+     info #5676ab）。刻意不吃 --semantic-*：
+     一、Figma 的 error 是 #af5a5a，比系統統一過的 #c0392b 悶一階；
+     二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
+         亮色系（#4ade80 / #ff5252 / #60a5fa）。
+     所以三個模式下都是同一組值。 */
+  --chip-success-bg: #4f805c;
+  --chip-error-bg: #af5a5a;
+  --chip-info-bg: #5676ab;
+
   --divider-color: rgba(255, 255, 255, 0.2);
 
   --skeleton-bg: rgba(255, 255, 255, 0.1);
@@ -2485,6 +2511,17 @@
   --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
+
+  /* Chip 的語意底色（Figma › SyncAI Component Library › Chip ›
+     Semantic Indicators 235:1463，量到的是 success #4f805c、error #af5a5a、
+     info #5676ab）。刻意不吃 --semantic-*：
+     一、Figma 的 error 是 #af5a5a，比系統統一過的 #c0392b 悶一階；
+     二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
+         亮色系（#4ade80 / #ff5252 / #60a5fa）。
+     所以三個模式下都是同一組值。 */
+  --chip-success-bg: #4f805c;
+  --chip-error-bg: #af5a5a;
+  --chip-info-bg: #5676ab;
 
   --divider-color: rgba(139, 150, 163, 0.7);
 
@@ -3671,9 +3708,23 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
 
-  --radius-sm: calc(var(--radius) - 4px);
+  /* 圓角梯子。原本是 0 / 4 / 8 / 12 / 24 / 9999 六階，12 到 24 之間空一大段，
+     結果每一個需要「面板」尺度的元件都自己選了 16：Dialog、Drawer、Table 的
+     外卡、Empty State、Top Bar 全部寫死 16px，誰也沒有名字可以指。中間補一階
+     之後，名字與數值重新對齊，rounded-lg 是 16、rounded-xl 是 24：
+
+       none 0 · xs 4 · sm 8 · md 12 · lg 16 · xl 24 · 2xl 32 · full 9999
+
+     2xl 是為 Dialog size=lg 的 32 補的，同樣是先前無處可指的值。舊寫法裡的
+     rounded-xl（Tailwind 預設 12px）與 rounded-3xl（24px）都已搬到新名字上，
+     所以同一個值不再有兩個名稱。 */
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 12px);
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
   --radius-full: 9999px;
 
   --shadow-e1: var(--elevation-1);

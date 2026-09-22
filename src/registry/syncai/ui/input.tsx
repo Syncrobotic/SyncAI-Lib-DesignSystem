@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 const inputVariants = cva(
   [
-    "flex w-full min-w-0 items-center rounded-[8px] border outline-none",
+    "flex w-full min-w-0 items-center rounded-sm border outline-none",
     "px-[var(--in-px)] font-sans text-[16px] transition-[color,box-shadow,border-color] duration-200 ease-out",
     "border-[color:var(--in-border)] bg-[color:var(--in-bg)] bg-[image:var(--in-bg-image)]",
     "backdrop-blur-[var(--in-blur)] text-[color:var(--in-fg)]",
@@ -42,8 +42,8 @@ const inputVariants = cva(
       inputSize: {
         // 40 by default; the error field's 2px border takes it to 48, which is
         // what the file draws.
-        default: "h-10 leading-[24px] aria-invalid:h-12",
-        sm: "h-8 rounded-[6px] text-[14px]",
+        default: "h-10 leading-[1.5] aria-invalid:h-12",
+        sm: "h-8 rounded-sm text-[14px]",
         lg: "h-12 text-[16px]",
       },
     },
@@ -71,7 +71,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
       data-input-variant="textarea"
       className={cn(
         inputVariants({ inputSize: "default" }),
-        "h-auto min-h-25 resize-none py-[14px] leading-[24px] aria-invalid:h-auto",
+        "h-auto min-h-25 resize-none py-4 leading-[1.5] aria-invalid:h-auto",
         className,
       )}
       {...props}

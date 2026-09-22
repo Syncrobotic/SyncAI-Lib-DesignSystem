@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
  * `.light`/`.dark` preview-panel scoping without any `dark:` variants.
  * ------------------------------------------------------------------------- */
 
-const cardVariants = cva("flex flex-col gap-6 rounded-[24px] py-6 text-card-foreground", {
+const cardVariants = cva("flex flex-col gap-6 rounded-xl py-6 text-card-foreground", {
   variants: {
     variant: {
       flat: "bg-card",
@@ -107,7 +107,7 @@ function CardRow({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-row"
       className={cn(
-        "flex items-center gap-4 rounded-[12px] border p-[17px]",
+        "flex items-center gap-4 rounded-md border p-4",
         "border-(--cd-row-border) bg-(--cd-row-bg) shadow-(--cd-row-shadow)",
         className,
       )}
@@ -116,10 +116,12 @@ function CardRow({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
+/* 三顆點原本是 #22c55e 與 #eab308——Tailwind 調色盤的綠和黃，跟系統自己的
+   語意色不是同一個。改吃 token：亮色是 #4f805c / #d4a520，暗色會跟著翻面。 */
 const cardMediaStatusClass = {
-  online: "bg-[#22c55e]",
+  online: "bg-(--color-success)",
   offline: "bg-(--neutral-400)",
-  busy: "bg-[#eab308]",
+  busy: "bg-(--color-warning)",
 } as const;
 
 export interface CardMediaProps extends React.ComponentProps<"div"> {
@@ -133,13 +135,13 @@ function CardMedia({ className, status, children, ...props }: CardMediaProps) {
     // 4px past the thumbnail's right and bottom edges, so an overflow-hidden on
     // the same box that rounds the image cuts the dot down to a quarter circle.
     <div data-slot="card-media" className={cn("relative size-16 shrink-0", className)} {...props}>
-      <div className="absolute inset-0 overflow-hidden rounded-xl">{children}</div>
+      <div className="absolute inset-0 overflow-hidden rounded-md">{children}</div>
       {status ? (
         <span
           data-slot="card-media-status"
           data-status={status}
           className={cn(
-            "absolute -right-1 -bottom-1 size-4 rounded-xl border-2 border-(--cd-bg)",
+            "absolute -right-1 -bottom-1 size-4 rounded-md border-2 border-(--cd-bg)",
             cardMediaStatusClass[status],
           )}
           aria-hidden="true"

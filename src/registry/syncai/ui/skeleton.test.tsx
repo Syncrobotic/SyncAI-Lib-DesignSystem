@@ -26,6 +26,6 @@ describe("Skeleton", () => {
 
   it("merges a caller className with the base classes", () => {
     render(<Skeleton data-testid="skeleton" className="mt-4" />);
-    expect(screen.getByTestId("skeleton")).toHaveClass("mt-4", "rounded-lg");
+    expect(screen.getByTestId("skeleton")).toHaveClass("mt-4", "rounded-xl");
   });
 });

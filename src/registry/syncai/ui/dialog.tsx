@@ -62,7 +62,7 @@ const dialogSurfaceVariants = cva(
   // The rhythm between blocks is one number per size, published as --dlg-gap
   // so the header can keep the same beat between its title and description
   // without being told which size it is in.
-  "flex w-full flex-col gap-[var(--dlg-gap)] rounded-[var(--dlg-radius)] border border-(--dlg-border) bg-(--dlg-surface) p-[25px] text-(--dlg-body) shadow-[var(--dlg-box-shadow)] backdrop-blur-[var(--dlg-blur)]",
+  "flex w-full flex-col gap-[var(--dlg-gap)] rounded-[var(--dlg-radius)] border border-(--dlg-border) bg-(--dlg-surface) p-6 text-(--dlg-body) shadow-[var(--dlg-box-shadow)] backdrop-blur-[var(--dlg-blur)]",
   {
     variants: {
       size: {
@@ -71,9 +71,9 @@ const dialogSurfaceVariants = cva(
         // one pair of shadows; the form (293:4339) is 600 on a 32 radius,
         // breathing at 24, under a heavier set. Each size publishes its own
         // rhythm, radius and shadow so the parts inside can follow.
-        sm: "max-w-[360px] [--dlg-gap:16px] [--dlg-radius:16px] [--dlg-box-shadow:var(--dlg-shadow)]",
-        default: "max-w-[480px] [--dlg-gap:16px] [--dlg-radius:16px] [--dlg-box-shadow:var(--dlg-shadow)]",
-        lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:32px] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
+        sm: "max-w-[360px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
+        default: "max-w-[480px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
+        lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:var(--radius-2xl)] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
       },
     },
     defaultVariants: { size: "default" },
@@ -208,7 +208,7 @@ function DialogFooter({ className, divider = false, ...props }: DialogFooterProp
       data-slot="dialog-footer"
       className={cn(
         "flex items-center justify-end",
-        divider ? "gap-4 border-t border-(--dlg-divider) pt-[25px]" : "gap-2 pt-2",
+        divider ? "gap-4 border-t border-(--dlg-divider) pt-6" : "gap-2 pt-2",
         className,
       )}
       {...props}
@@ -220,7 +220,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("font-sans text-[18px]/[24px] font-medium text-(--dlg-title)", className)}
+      className={cn("font-sans text-[18px]/[1.2] font-medium text-(--dlg-title)", className)}
       {...props}
     />
   );

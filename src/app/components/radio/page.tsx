@@ -99,7 +99,7 @@ function DescriptionCard({ value, title, description }: DescriptionItem) {
   return (
     <label
       className={cn(
-        "group flex w-full cursor-pointer items-start gap-5 rounded-[12px] border p-[17px] transition-colors",
+        "group flex w-full cursor-pointer items-start gap-5 rounded-md border p-[17px] transition-colors",
         "border-[color:var(--rd-card-idle-border)] bg-[color:var(--rd-card-idle-bg)] shadow-[var(--rd-card-idle-shadow)]",
         "has-data-[state=checked]:border-[color:var(--rd-card-border)]",
         "has-data-[state=checked]:bg-[color:var(--rd-card-bg)]",
@@ -173,7 +173,7 @@ function LayoutVariationsDemo() {
         <RadioGroup
           aria-labelledby={horizontalId}
           defaultValue="auto"
-          className="flex items-center gap-8 rounded-lg bg-[color:var(--rd-card-idle-bg)] p-6"
+          className="flex items-center gap-8 rounded-xl bg-[color:var(--rd-card-idle-bg)] p-6"
         >
           <LabeledRadio value="auto" label="Auto" />
           <LabeledRadio value="manual" label="Manual" />
@@ -190,7 +190,7 @@ function LayoutVariationsDemo() {
         <RadioGroup
           aria-labelledby={verticalId}
           defaultValue="cloud"
-          className="flex flex-col gap-4 rounded-lg bg-[color:var(--rd-card-idle-bg)] p-6"
+          className="flex flex-col gap-4 rounded-xl bg-[color:var(--rd-card-idle-bg)] p-6"
         >
           <LabeledRadioStack value="cloud" label="Cloud Architecture" />
           <LabeledRadioStack value="local" label="Local Instance" />

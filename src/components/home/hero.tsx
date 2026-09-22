@@ -47,7 +47,7 @@ export function Hero() {
         <StaggerItem className="flex w-full flex-wrap items-start gap-4 pt-6">
           <Link
             href="/start"
-            className="relative flex h-12 items-center justify-center overflow-hidden rounded-lg border border-[rgba(83,71,168,0.3)] px-6 text-base tracking-[1.4px] text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]"
+            className="relative flex h-12 items-center justify-center overflow-hidden rounded-xl border border-[rgba(83,71,168,0.3)] px-6 text-base tracking-[1.4px] text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]"
             style={{
               backgroundImage:
                 "linear-gradient(129deg, #5347a8 0%, #3b2e8f 50%, #2d2463 100%)",
@@ -61,7 +61,7 @@ export function Hero() {
           </Link>
           <Link
             href="#"
-            className="flex h-12 items-center justify-center rounded-lg border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.05)] px-6 text-base tracking-[1.4px] text-[#3b2e8f] backdrop-blur-sm"
+            className="flex h-12 items-center justify-center rounded-xl border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.05)] px-6 text-base tracking-[1.4px] text-[#3b2e8f] backdrop-blur-sm"
           >
             瀏覽組件庫
           </Link>

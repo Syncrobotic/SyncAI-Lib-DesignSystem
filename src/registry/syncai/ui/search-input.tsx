@@ -51,6 +51,8 @@ function SearchInput({
         onChange={(event) => onValueChange(event.target.value)}
         className={cn(
           "pl-[calc(var(--in-px)+28px)]",
+          // spec-exempt（間距）：下面的 68 是「清除鍵 + 錯誤圖示」並排時算出來的
+          // 讓位寬度，在 4 的格線上，但不等於任何一個間距 token。
           // Room for whichever affordances are showing. An invalid query that
           // still has text in it is exactly the one worth clearing, so the two
           // sit side by side rather than one replacing the other.
@@ -69,7 +71,7 @@ function SearchInput({
           data-slot="search-input-clear"
           className={cn(
             "absolute top-1/2 z-10 flex size-5 -translate-y-1/2 items-center justify-center",
-            "rounded-[4px] text-[color:var(--in-placeholder)] opacity-70 transition-opacity",
+            "rounded-xs text-[color:var(--in-placeholder)] opacity-70 transition-opacity",
             "hover:opacity-100 focus-visible:opacity-100",
             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-active)",
             invalid ? "right-10" : "right-3",

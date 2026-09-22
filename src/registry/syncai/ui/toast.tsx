@@ -109,7 +109,7 @@ const motionClass = cn(
  * 的留白照舊。
  */
 const simpleClass =
-  "pointer-events-auto flex w-fit max-w-full items-center rounded-[8px] border border-(--toast-border) bg-(--toast-simple-bg) px-[17px] py-[8.5px] font-sans text-[16px]/[24px] text-(--toast-simple-fg) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]";
+  "pointer-events-auto flex w-fit max-w-full items-center rounded-sm border border-(--toast-border) bg-(--toast-simple-bg) px-4 py-2 font-sans text-[16px]/[24px] text-(--toast-simple-fg) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]";
 
 export interface ToastProps extends React.ComponentProps<typeof ToastPrimitive.Root> {
   variant?: ToastVariant;

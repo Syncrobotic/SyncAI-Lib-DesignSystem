@@ -106,7 +106,7 @@ function EasingCurve({ path }: { path: string }) {
 
 function EasingCardView({ card }: { card: EasingCard }) {
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-[rgba(201,196,212,0.15)] bg-white p-8">
+    <div className="flex flex-col gap-6 rounded-lg border border-[rgba(201,196,212,0.15)] bg-white p-8">
       <div className="flex flex-col gap-1">
         <h4 className="text-lg font-bold text-[#1a1c1c]">{card.name}</h4>
         <p className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{card.token}</p>
@@ -137,7 +137,7 @@ const implementationCode = `/* 進場範例 */
 function ImplementationGuide() {
   return (
     <div
-      className="w-full overflow-hidden rounded-2xl border backdrop-blur-[6px]"
+      className="w-full overflow-hidden rounded-lg border backdrop-blur-[6px]"
       style={{
         background: "rgba(42,39,63,0.95)",
         borderColor: "rgba(59,46,143,0.2)",
@@ -265,7 +265,7 @@ export default function FoundationsMotionPage() {
             </div>
           </div>
           <div
-            className="flex flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl border p-12"
+            className="flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-12"
             style={{ background: "#ebeaf2", borderColor: "rgba(201,196,212,0.15)" }}
           >
             <div
@@ -294,10 +294,10 @@ export default function FoundationsMotionPage() {
         <SectionHeading title="Exit 退場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div
-            className="flex aspect-square items-center justify-center self-start rounded-3xl border-2 border-dashed bg-white p-0.5"
+            className="flex aspect-square items-center justify-center self-start rounded-xl border-2 border-dashed bg-white p-0.5"
             style={{ borderColor: "rgba(201,196,212,0.15)" }}
           >
-            <div className="flex size-32 items-center justify-center rounded-xl bg-[#f3f4f3]">
+            <div className="flex size-32 items-center justify-center rounded-md bg-[#f3f4f3]">
               <X className="motion-safe:animate-exit-pulse size-5 text-[#94a3b8]" aria-hidden />
             </div>
           </div>

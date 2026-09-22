@@ -33,11 +33,11 @@ const avatarVariants = cva(
   {
     variants: {
       size: {
-        xs: "size-6 text-[9px]",
+        xs: "size-6 text-[10px]",
         sm: "size-8 text-[12px]",
         md: "size-10 text-[14px]",
         lg: "size-12 text-base",
-        xl: "size-16 text-[22px]",
+        xl: "size-16 text-[24px]",
       },
       shape: {
         circle: "rounded-full",

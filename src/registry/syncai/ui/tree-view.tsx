@@ -259,7 +259,7 @@ function TreeView({
         "flex w-full flex-col",
         bordered &&
           // 866:12046 — 12 radius, 12 of vertical padding, and its own drop.
-          "overflow-hidden rounded-xl border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-[var(--tree-shell-shadow)]",
+          "overflow-hidden rounded-md border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-[var(--tree-shell-shadow)]",
         className,
       )}
     >

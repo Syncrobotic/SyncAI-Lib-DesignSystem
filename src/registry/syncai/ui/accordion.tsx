@@ -148,8 +148,8 @@ function AccordionTrigger({ className, children, icon = "plus", ...props }: Acco
         data-slot="accordion-trigger"
         className={cn(
           "group/ac flex flex-1 items-center justify-between gap-4 text-left outline-none",
-          "font-sans text-[16px] leading-[24px] font-semibold text-[color:var(--ac-x-fg)]",
-          "px-[25px] py-[9px]",
+          "font-sans text-[16px] leading-[1.5] font-semibold text-[color:var(--ac-x-fg)]",
+          "px-6 py-2",
           // 300 and the standard curve throughout, so the label, the wash, the
           // glyph and the panel below all travel together. font-weight is in
           // the list because the sans is variable — measured going 600 → 700
@@ -173,7 +173,7 @@ function AccordionTrigger({ className, children, icon = "plus", ...props }: Acco
           "data-[state=open]:font-bold",
           "data-[state=open]:border-b data-[state=open]:border-[color:var(--ac-head-rule)]",
           "data-[state=open]:rounded-t-[calc(var(--ac-radius)-1px)]",
-          "data-[state=open]:px-[24px] data-[state=open]:pt-[8px] data-[state=open]:pb-[9px]",
+          "data-[state=open]:px-[24px] data-[state=open]:pt-[8px] data-[state=open]:pb-2",
           // Disabled drops to regular weight and the file's tighter leading. It
           // reaches that leading's 4px back through the padding, because the
           // file gets there instead by pinning the row to a fixed height — 58
@@ -182,7 +182,7 @@ function AccordionTrigger({ className, children, icon = "plus", ...props }: Acco
           // amount in each mode. The row's tallest content is the 21px lock,
           // one more than the label's leading, so 10.5 + 21 + 10.5 + 2 of
           // border keeps it level with the 44 the other four states work out to.
-          "disabled:cursor-not-allowed disabled:leading-[20px] disabled:font-normal disabled:py-[10.5px]",
+          "disabled:cursor-not-allowed disabled:leading-[20px] disabled:font-normal disabled:py-3",
           className,
         )}
         {...props}
@@ -226,7 +226,7 @@ function AccordionContent({ className, children, ...props }: React.ComponentProp
           "bg-[color:var(--ac-body-bg)] p-4 backdrop-blur-[var(--ac-body-blur)]",
           // 211:2102 runs the two paragraphs as consecutive lines of one block,
           // so they sit on the 20px leading with nothing between them.
-          "font-sans text-[14px] leading-[20px] text-[color:var(--ac-body-fg)]",
+          "font-sans text-[14px] leading-[1.5] text-[color:var(--ac-body-fg)]",
           className,
         )}
       >

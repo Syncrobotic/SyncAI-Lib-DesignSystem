@@ -242,7 +242,7 @@ function PasswordField({
           aria-pressed={revealed}
           aria-label={revealed ? "隱藏密碼" : "顯示密碼"}
           onClick={() => setRevealed((current) => !current)}
-          className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
+          className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
         >
           <EyeIcon
             className={cn(

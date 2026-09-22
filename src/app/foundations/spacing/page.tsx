@@ -186,7 +186,7 @@ export default function FoundationsSpacingPage() {
                 建議做法
               </span>
             </div>
-            <div className="flex flex-col gap-2 rounded-3xl bg-white p-8">
+            <div className="flex flex-col gap-2 rounded-xl bg-white p-8">
               <h4 className="text-base font-bold text-(--fc-heading-strong)">使用 4 與 8 的倍數</h4>
               <p className="pb-4 text-sm leading-[1.4] text-(--fc-body)">
                 在定義大型功能區塊時，請保留充足的邊距，讓各個主要章節擁有明確的分界，確保視覺動線清晰不擁擠，所有的間距都必須統一符合網格邏輯，確保畫面上所有的空間跳轉都有跡可循。
@@ -227,7 +227,7 @@ export default function FoundationsSpacingPage() {
                 避諱做法
               </span>
             </div>
-            <div className="flex flex-col gap-2 rounded-3xl bg-white p-8">
+            <div className="flex flex-col gap-2 rounded-xl bg-white p-8">
               <h4 className="text-base font-bold text-(--fc-heading-strong)">避免使用任意值</h4>
               <p className="pb-4 text-sm leading-[1.4] text-(--fc-body)">
                 禁止隨意輸入數值（例如 7, 13, 22）。所有的間距必須從定義好的間距階層表（Spacing Scale）中挑選，不可自創數值，維持整齊的比例是展現專業的關鍵。

@@ -191,7 +191,7 @@ function ChartCard({
     <div
       className={cn(
         dark ? "dark" : "light",
-        "flex w-full flex-col gap-2 overflow-hidden rounded-[12px] border",
+        "flex w-full flex-col gap-2 overflow-hidden rounded-md border",
         "border-(--ch-card-border) bg-(--ch-card-bg) shadow-(--ch-card-shadow)",
         className,
       )}

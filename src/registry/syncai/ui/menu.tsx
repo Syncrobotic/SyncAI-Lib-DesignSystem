@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
 
 /** The panel: 9 of padding on a 12 radius, a hairline and a blurred fill. */
 export const menuSurfaceClass =
-  "flex min-w-24 flex-col gap-0.5 rounded-xl border border-(--menu-surface-border) bg-(--menu-surface-bg) p-[9px] text-sm text-(--menu-item-fg) shadow-[var(--menu-surface-shadow)] backdrop-blur-[var(--menu-surface-blur)]";
+  "flex min-w-24 flex-col gap-0.5 rounded-md border border-(--menu-surface-border) bg-(--menu-surface-bg) p-2 text-sm text-(--menu-item-fg) shadow-[var(--menu-surface-shadow)] backdrop-blur-[var(--menu-surface-blur)]";
 
 /** A row: 8/4 on a 6 radius, 12 from its icon, and the five states 312:3881
  *  lays out — default, hover, active, focused, disabled.
@@ -45,14 +45,14 @@ export const menuSurfaceClass =
  *  from the file is that a keyboard-focused row keeps its highlight tint
  *  underneath the ring, because Radix highlights and focuses in one move. */
 export const menuItemClass =
-  "relative flex w-full cursor-pointer items-center gap-3 rounded-[6px] px-2 py-1 leading-5 outline-none select-none hover:bg-(--menu-item-hover-bg) data-[highlighted]:bg-(--menu-item-hover-bg) focus-visible:ring-2 focus-visible:ring-(--menu-item-ring) active:bg-(--menu-item-active-bg) active:text-(--menu-item-active-fg) data-[highlighted]:active:bg-(--menu-item-active-bg) data-[highlighted]:active:text-(--menu-item-active-fg) data-[state=active]:bg-(--menu-item-active-bg) data-[state=active]:text-(--menu-item-active-fg) data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative flex w-full cursor-pointer items-center gap-3 rounded-sm px-2 py-1 leading-5 outline-none select-none hover:bg-(--menu-item-hover-bg) data-[highlighted]:bg-(--menu-item-hover-bg) focus-visible:ring-2 focus-visible:ring-(--menu-item-ring) active:bg-(--menu-item-active-bg) active:text-(--menu-item-active-fg) data-[highlighted]:active:bg-(--menu-item-active-bg) data-[highlighted]:active:text-(--menu-item-active-fg) data-[state=active]:bg-(--menu-item-active-bg) data-[state=active]:text-(--menu-item-active-fg) data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 /** A section heading: 10/15 with 0.5 tracking, 4 clear of the rows. */
 export const menuLabelClass =
-  "my-0.5 p-2 font-sans text-[10px] leading-[15px] tracking-[0.5px] text-(--menu-label-fg) first:mt-0 data-[inset]:pl-8";
+  "my-0.5 p-2 font-sans text-[10px] leading-[1.2] tracking-[0.5px] text-(--menu-label-fg) first:mt-0 data-[inset]:pl-8";
 
 /** A divider: a hairline with 8 clear on each side. */
-export const menuSeparatorClass = "pointer-events-none my-[6px] h-px w-full bg-(--menu-separator)";
+export const menuSeparatorClass = "pointer-events-none my-2 h-px w-full bg-(--menu-separator)";
 
 /** A row that destroys something: the same five states in the destructive
  *  ramp instead of the brand's. Every one of them has to be restated, since a
@@ -271,7 +271,7 @@ function MenuSubContent({ className, ...props }: React.ComponentProps<"div">) {
     // the two panels' corners do not meet; left-full is the trigger row's
     // right edge, which sits 10 inside the panel (9 of padding plus the
     // hairline), so the 14 carries that 10 as well.
-    <div data-slot="menu-sub-bridge" className="absolute top-2 left-full z-10 pl-[14px]">
+    <div data-slot="menu-sub-bridge" className="absolute top-2 left-full z-10 pl-4">
       <div
         data-slot="menu-sub-content"
         role="menu"

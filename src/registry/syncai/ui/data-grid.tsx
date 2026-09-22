@@ -237,7 +237,7 @@ export function DataGrid<TData>({
         showContextualToolbar ? (
           <div
             data-slot="data-grid-contextual-toolbar"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
           >
             <p className="font-sans text-sm font-bold text-primary">已選取 {selectedCount} 個項目</p>
             <div className="flex items-center gap-2">

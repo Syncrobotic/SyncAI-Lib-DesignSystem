@@ -16,9 +16,12 @@ const chipVariants = cva(
         // `.dark` ancestor (including a globally dark <html>), which would
         // leak dark colors into a docs page's forced-light preview panel.
         secondary: "bg-(--chip-secondary-bg) text-(--chip-secondary-fg)",
-        success: "bg-(--semantic-success) text-white",
-        error: "bg-(--semantic-error) text-white",
-        info: "bg-(--semantic-info) text-white",
+        // 語意色走 chip 自己的 token，不是全站的 --semantic-*：Figma
+        // （235:1463 Semantic Indicators）的 error 比系統的 #c0392b 悶一階，
+        // 而且這三顆在深色面板上用的是同一組值，不跟著翻成亮色系。
+        success: "bg-(--chip-success-bg) text-white",
+        error: "bg-(--chip-error-bg) text-white",
+        info: "bg-(--chip-info-bg) text-white",
       },
       size: {
         lg: "h-10 px-4",

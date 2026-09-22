@@ -123,7 +123,7 @@ function SectionRule({ title, color }: { title: string; color: string }) {
 
 function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div
         className="flex h-48 flex-col justify-between rounded-md p-4"
         style={{ background: item.bg }}
@@ -153,7 +153,7 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
 
 function GradientCard({ item }: { item: (typeof gradients)[number] }) {
   return (
-    <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+    <div className="flex flex-col overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-[17px] shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
       <div className="flex h-48 flex-col justify-between rounded-md p-4" style={{ background: item.bg }}>
         <span className="inline-flex w-fit items-center rounded-full border border-white/20 bg-white/15 px-2.5 py-1 font-sans text-xs font-bold tracking-[1px] text-white uppercase backdrop-blur-[2px]">
           Linear 135°
@@ -189,7 +189,7 @@ function SemanticCard({ item, mode }: { item: Semantic; mode: "light" | "dark" }
 
   return (
     <div
-      className="flex h-[265px] flex-col justify-between rounded-lg border p-5 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)]"
+      className="flex h-[265px] flex-col justify-between rounded-xl border p-5 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)]"
       style={{
         background: surface,
         borderColor: dark ? "rgba(255,255,255,0.08)" : "rgba(226,232,240,0.5)",
@@ -277,9 +277,9 @@ export default function FoundationsColorPage() {
         <SectionRule title="Foundation Anchor 基礎錨點" color="var(--fc-anchor-grey)" />
         {/* 色票與右邊那一欄上下切齊：原本色票固定 256 高、垂直置中，夾在 340 高的
             欄位中間，上下各浮出 42 —— 整塊裡只有它沒有貼齊內距。 */}
-        <div className="flex flex-col gap-8 rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-stretch">
+        <div className="flex flex-col gap-8 rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-stretch">
           <div
-            className="relative flex h-64 w-full shrink-0 flex-col justify-between overflow-hidden rounded-[16px] p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] lg:h-auto lg:w-[268px]"
+            className="relative flex h-64 w-full shrink-0 flex-col justify-between overflow-hidden rounded-lg p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] lg:h-auto lg:w-[268px]"
             style={{ background: "var(--fc-anchor-grey)" }}
           >
             {/* 檔案在卡片右上放了一個淡到幾乎看不見的量體圖形（1275:14114），
@@ -389,7 +389,7 @@ export default function FoundationsColorPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Neutral Palette 中性色階" color="var(--fc-anchor-grey)" />
-        <div className="overflow-x-auto rounded-lg border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+        <div className="overflow-x-auto rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
           <div className="grid min-w-[600px] grid-cols-5 gap-x-6 gap-y-10">
             {neutrals.map((item) => (
               <NeutralSwatch key={`${item.token}-${item.hex}`} item={item} />

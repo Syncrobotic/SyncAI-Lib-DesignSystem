@@ -17,7 +17,7 @@ export function PreviewPanel({
   return (
     <div
       className={cn(
-        "flex min-h-[240px] items-center justify-center rounded-[24px] border p-10",
+        "flex min-h-[240px] items-center justify-center rounded-xl border p-10",
         // Both panels carry the same 1px shadow in the file (413:14162 /
         // 413:14174). The dark one was on Tailwind's shadow-2xl, an order of
         // magnitude heavier, which read as a lighting difference between the
@@ -131,7 +131,7 @@ export function ShowcaseSection({
         // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345
         // A code "window": traffic lights and a title in the top bar, the snippet in
         // the middle, a status line and a copy control along the bottom.
-        <div className="flex w-full flex-col overflow-hidden rounded-[16px] border border-[rgba(59,46,143,0.2)] bg-[rgba(42,39,63,0.95)] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] backdrop-blur-[6px]">
+        <div className="flex w-full flex-col overflow-hidden rounded-lg border border-[rgba(59,46,143,0.2)] bg-[rgba(42,39,63,0.95)] shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] backdrop-blur-[6px]">
           <div className="flex items-center justify-between border-b border-white/10 bg-white/5 px-6 pt-4 pb-[17px]">
             <div className="flex items-center gap-4">
               <div className="flex gap-1.5" aria-hidden="true">

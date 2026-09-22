@@ -259,7 +259,7 @@ function LoadingOverlay({
           // The file's gap is 20, but the indicator's box overshoots its outer
           // ring by 2.5 a side, so 20 of layout draws as 22.5 of air. 16 puts
           // the word back where the file has it.
-          "relative flex h-[180px] w-[220px] flex-col items-center justify-center gap-4 rounded-[20px] border border-(--lo-card-border) bg-(--lo-card-bg) p-5 shadow-[var(--lo-card-shadow)] backdrop-blur-[12px]",
+          "relative flex h-[180px] w-[220px] flex-col items-center justify-center gap-4 rounded-xl border border-(--lo-card-border) bg-(--lo-card-bg) p-5 shadow-[var(--lo-card-shadow)] backdrop-blur-[12px]",
           "animate-lo-card",
         )}
       >

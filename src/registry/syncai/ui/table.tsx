@@ -56,7 +56,7 @@ function Table({
     <div
       data-slot="table-container"
       data-bordered={bordered || undefined}
-      className={cn(bordered && "rounded-2xl border border-border shadow-e1", containerClassName)}
+      className={cn(bordered && "rounded-lg border border-border shadow-e1", containerClassName)}
     >
       <div className="w-full overflow-x-auto">
         <table data-slot="table" className={cn("w-full caption-bottom border-collapse text-sm", className)} {...props} />
@@ -131,7 +131,7 @@ function TableRow({
         // border because a border on a row in a border-collapse table would
         // move the rows; outline is drawn outside the layout and follows the
         // radius, so nothing shifts on hover.
-        "[tbody_&]:hover:rounded-[4px] [tbody_&]:hover:outline [tbody_&]:hover:outline-1 [tbody_&]:hover:-outline-offset-1 [tbody_&]:hover:outline-(--tb-row-outline)",
+        "[tbody_&]:hover:rounded-xs [tbody_&]:hover:outline [tbody_&]:hover:outline-1 [tbody_&]:hover:-outline-offset-1 [tbody_&]:hover:outline-(--tb-row-outline)",
         className,
       )}
       {...props}
@@ -185,7 +185,7 @@ function TableHead({
         // 278:3155 — 40 tall (36 compact), padded 16 across, 12px bold at
         // 1.5px tracking, and only the outer top corners rounded 8.
         // rounded-*-sm, not -lg: this project sets --radius to 12px and derives
-        // --radius-lg as radius+12, so rounded-lg is 24px here rather than
+        // --radius-lg as radius+12, so rounded-xl is 24px here rather than
         // Tailwind's stock 8 — which is what made the header corners bulge.
         // --radius-sm is radius-4, so it lands on the file's 8 exactly.
         "relative bg-(--tb-head-bg) px-4 py-0 align-middle font-bold text-xs tracking-[1.5px] whitespace-nowrap text-(--tb-head-fg) first:rounded-tl-sm last:rounded-tr-sm",

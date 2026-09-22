@@ -42,7 +42,7 @@ function BreakpointRowView({ row }: { row: BreakpointRow }) {
 
 function StackVisual() {
   return (
-    <div className="flex h-24 w-full flex-col justify-center gap-2 rounded-lg p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
+    <div className="flex h-24 w-full flex-col justify-center gap-2 rounded-xl p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
       <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
       <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
       <div className="h-4 w-full rounded-xs" style={{ background: "#d8d5e9" }} />
@@ -52,7 +52,7 @@ function StackVisual() {
 
 function HorizontalVisual() {
   return (
-    <div className="flex h-24 w-full gap-2 rounded-lg p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
+    <div className="flex h-24 w-full gap-2 rounded-xl p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
       <div className="h-full flex-1 rounded-xs" style={{ background: "var(--brand-syncrobotic)" }} />
       <div className="h-full flex-1 rounded-xs" style={{ background: "var(--brand-syncrobotic)" }} />
       <div className="h-full flex-1 rounded-xs" style={{ background: "var(--brand-syncrobotic)" }} />
@@ -62,7 +62,7 @@ function HorizontalVisual() {
 
 function AdaptiveVisual() {
   return (
-    <div className="relative h-24 w-full overflow-hidden rounded-lg" style={{ background: "rgba(216,213,233,0.3)" }}>
+    <div className="relative h-24 w-full overflow-hidden rounded-xl" style={{ background: "rgba(216,213,233,0.3)" }}>
       <div className="absolute inset-y-0 left-0 w-8" style={{ background: "var(--brand-syncrobotic)" }} aria-hidden="true" />
       <div className="flex size-full items-center justify-center">
         <div className="h-12 w-[113px] rounded-xs" style={{ background: "#d8d5e9" }} />
@@ -102,7 +102,7 @@ const reflowCases: ReflowCase[] = [
 function ReflowCaseCard({ item }: { item: ReflowCase }) {
   return (
     <div
-      className="flex flex-col gap-2 rounded-xl border bg-white p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
+      className="flex flex-col gap-2 rounded-md border bg-white p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
       style={{ borderColor: "#e0e7ff" }}
     >
       {item.visual}
@@ -129,7 +129,7 @@ const implementationCode = `:root {
 function ImplementationGuide() {
   return (
     <div
-      className="w-full overflow-hidden rounded-2xl border backdrop-blur-[6px]"
+      className="w-full overflow-hidden rounded-lg border backdrop-blur-[6px]"
       style={{
         background: "rgba(42,39,63,0.95)",
         borderColor: "rgba(59,46,143,0.2)",
@@ -181,7 +181,7 @@ export default function FoundationsBreakpointsPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Content Reflow Logic 佈局邏輯" />
-        <div className="rounded-tl-lg rounded-tr-lg rounded-br-lg px-8 py-12" style={{ background: "#ebeaf2" }}>
+        <div className="rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "#ebeaf2" }}>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {reflowCases.map((item) => (
               <ReflowCaseCard key={item.key} item={item} />

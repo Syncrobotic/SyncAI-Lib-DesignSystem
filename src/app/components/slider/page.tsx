@@ -78,7 +78,7 @@ function TooltipDemo() {
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute -translate-x-1/2 rounded-[4px] px-2 py-1",
+          "pointer-events-none absolute -translate-x-1/2 rounded-xs px-2 py-1",
           // Measured up from the track's centre — half the thumb, then the 8px
           // gap — so it holds that gap as the thumb grows under it.
           "bottom-[calc(50%+17px)] group-hover:bottom-[calc(50%+19px)] group-active:bottom-[calc(50%+19.25px)]",

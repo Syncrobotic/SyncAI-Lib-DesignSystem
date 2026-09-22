@@ -192,7 +192,7 @@ function DividerLabel({ label }: { label: string }) {
 
 function FontCard({ item }: { item: FontShowcase }) {
   return (
-    <div className="flex flex-col gap-10 rounded-3xl border border-[rgba(201,196,212,0.15)] bg-white p-8 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:p-10">
+    <div className="flex flex-col gap-10 rounded-xl border border-[rgba(201,196,212,0.15)] bg-white p-8 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:p-10">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <p className={`${item.familyClass} ${item.weightClass} text-3xl text-(--fc-heading-strong)`}>{item.name}</p>
@@ -290,7 +290,7 @@ function ResponsiveDemo({ mode }: { mode: ScaleMode }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div
-        className="relative overflow-hidden rounded-lg border border-(--fc-hairline) bg-white motion-reduce:transition-none"
+        className="relative overflow-hidden rounded-xl border border-(--fc-hairline) bg-white motion-reduce:transition-none"
         style={{
           width: mobile ? 100 : 200,
           height: 208,
@@ -479,7 +479,7 @@ export default function FoundationsTypographyPage() {
             原本這裡是 #f3f4f3 —— 偏綠的灰，在一整頁淡紫裡自己一國。寫成品牌紫
             疊在頁面底色上，比釘死兩個十六進位更跟得住 token。 */}
         <div
-          className="flex h-64 items-center justify-center gap-8 rounded-3xl border p-8"
+          className="flex h-64 items-center justify-center gap-8 rounded-xl border p-8"
           style={{
             background:
               "linear-gradient(135deg, color-mix(in srgb, var(--brand-syncrobotic) 6%, var(--fc-page-bg)) 0%, color-mix(in srgb, var(--brand-syncrobotic) 9%, var(--fc-page-bg)) 100%)",

@@ -27,7 +27,7 @@ const popoverContentClass =
 // construction but not its values, so it carries its own --dtp-* tokens rather
 // than reusing --cbx-*.
 export const dateTimeFieldClass =
-  "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-[8px] border px-[17px] " +
+  "flex h-10 w-full cursor-pointer items-center justify-between gap-2 rounded-sm border px-4 " +
   "text-[length:var(--dtp-size)]/[20px] tracking-[var(--dtp-tracking)] outline-none " +
   "transition-[color,box-shadow,border-color] duration-200 ease-out " +
   "border-[color:var(--dtp-border)] bg-[image:var(--dtp-bg)] backdrop-blur-[var(--dtp-blur)] " +
@@ -121,7 +121,7 @@ function DatePicker({
           onOpenAutoFocus={handleOpenAutoFocus}
           className={popoverContentClass}
         >
-          <div className="rounded-[12px] border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-[21px] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
+          <div className="rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-5 shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
             <Calendar mode="single" cellSize="sm" selected={selected} onSelect={handleSelect} defaultMonth={selected} />
           </div>
         </PopoverPrimitive.Content>
@@ -254,7 +254,7 @@ function DateRangePicker({
           onOpenAutoFocus={handleOpenAutoFocus}
           className={popoverContentClass}
         >
-          <div className="overflow-hidden rounded-[12px] border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
+          <div className="overflow-hidden rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
             <Calendar
               mode="range"
               cellSize="lg"

@@ -298,11 +298,11 @@ function TransparentDemo() {
           stays scenery: the blur has to have an edge to catch, or the frosted
           state looks the same as the transparent one. */}
       <div className="flex flex-col gap-4 px-8 pt-10 pb-8" aria-hidden="true">
-        <div className="h-28 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.04]" />
+        <div className="h-28 rounded-md bg-black/[0.04] dark:bg-white/[0.04]" />
         <div className="grid grid-cols-3 gap-4">
-          <div className="h-20 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.04]" />
-          <div className="h-20 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.04]" />
-          <div className="h-20 rounded-[12px] bg-black/[0.04] dark:bg-white/[0.04]" />
+          <div className="h-20 rounded-md bg-black/[0.04] dark:bg-white/[0.04]" />
+          <div className="h-20 rounded-md bg-black/[0.04] dark:bg-white/[0.04]" />
+          <div className="h-20 rounded-md bg-black/[0.04] dark:bg-white/[0.04]" />
         </div>
       </div>
       </div>

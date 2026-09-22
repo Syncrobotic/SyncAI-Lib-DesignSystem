@@ -30,7 +30,7 @@ import { SearchInput } from "@/registry/syncai/ui/search-input";
  * ------------------------------------------------------------------------- */
 
 const topBarVariants = cva(
-  "flex w-full items-center gap-6 rounded-[16px] border px-[25px] transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-standard",
+  "flex w-full items-center gap-6 rounded-lg border px-6 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ease-standard",
   {
     variants: {
       size: {
@@ -141,7 +141,7 @@ function TopBarLink({ className, active, asChild = false, ...props }: TopBarLink
         // does nothing; the bracket form says which. The style has to be
         // restated too, or the base `outline-none` leaves it at style: none
         // and a 2px outline in the right colour draws nothing at all.
-        "focus-visible:rounded-[8px] focus-visible:outline-2 focus-visible:[outline-style:solid] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--tbar-focus-ring)]",
+        "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:[outline-style:solid] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--tbar-focus-ring)]",
         active && "border-(--tbar-link-active-line) font-bold text-(--tbar-link-active-fg)",
         className,
       )}
@@ -162,13 +162,13 @@ function TopBarWorkspace({ className, children, ...props }: React.ComponentProps
       type="button"
       data-slot="top-bar-workspace"
       className={cn(
-        "flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-[8px] border border-(--tbar-chip-border) px-[9px]",
+        "flex h-8 shrink-0 cursor-pointer items-center gap-1 rounded-sm border border-(--tbar-chip-border) px-2",
         "bg-[image:var(--tbar-chip-bg)] shadow-[var(--tbar-chip-shadow)] backdrop-blur-[var(--tbar-chip-blur)]",
         // The file sets 10/15 in a 28 chip, which was legible beside a 12px
         // nav and is not beside a 16px one. 14/20 in a 32 chip keeps it the
         // quieter of the two without making it a label you have to lean in
         // for; the padding goes horizontal-only so the height rules.
-        "font-sans text-[14px]/[20px] whitespace-nowrap text-(--tbar-chip-fg) outline-none",
+        "font-sans text-[14px]/[1.2] whitespace-nowrap text-(--tbar-chip-fg) outline-none",
         "transition-[border-color,box-shadow] duration-200 ease-out",
         "hover:border-(--tbar-link-active-line) focus-visible:ring-2 focus-visible:ring-(--tbar-ring)",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0",

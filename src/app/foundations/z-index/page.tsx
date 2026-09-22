@@ -160,7 +160,7 @@ export default function FoundationsZIndexPage() {
               >
                 <div className={isoFace}>
                   <div
-                    className="relative flex size-full items-end rounded-lg p-4.25"
+                    className="relative flex size-full items-end rounded-xl p-4.25"
                     style={{
                       background: layer.bg,
                       border: `${layer.borderWidth ?? 1}px solid ${layer.border}`,
@@ -169,7 +169,7 @@ export default function FoundationsZIndexPage() {
                     }}
                   >
                     {layer.shadow ? (
-                      <div className="absolute inset-0 rounded-lg" style={{ boxShadow: layer.shadow }} aria-hidden="true" />
+                      <div className="absolute inset-0 rounded-xl" style={{ boxShadow: layer.shadow }} aria-hidden="true" />
                     ) : null}
                     {layer.label ? (
                       <span

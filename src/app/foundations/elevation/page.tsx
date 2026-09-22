@@ -221,7 +221,7 @@ export default function FoundationsElevationPage() {
                 <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--neutral-400)">
                   Elev-1: 漂浮
                 </span>
-                <span className="rounded-xl bg-[#f4f4f5] px-2 py-0.5 text-center text-[9px] font-bold text-[#71717a]">
+                <span className="rounded-md bg-[#f4f4f5] px-2 py-0.5 text-center text-[9px] font-bold text-[#71717a]">
                   Category: Raised
                 </span>
               </div>
@@ -246,7 +246,7 @@ export default function FoundationsElevationPage() {
                   Elev-2: 懸浮
                 </span>
                 <span
-                  className="rounded-xl px-2 py-0.5 text-center text-[9px] font-bold"
+                  className="rounded-md px-2 py-0.5 text-center text-[9px] font-bold"
                   style={{ background: "rgba(59,46,143,0.05)", color: "rgba(59,46,143,0.6)" }}
                 >
                   Category: Overlay-SM
@@ -277,7 +277,7 @@ export default function FoundationsElevationPage() {
                 <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[#3b2e8f]">
                   Elev-Max: 覆蓋
                 </span>
-                <span className="rounded-xl bg-[#3b2e8f] px-2 py-0.5 text-center text-[9px] font-bold text-white">
+                <span className="rounded-md bg-[#3b2e8f] px-2 py-0.5 text-center text-[9px] font-bold text-white">
                   Category: Sticky
                 </span>
               </div>

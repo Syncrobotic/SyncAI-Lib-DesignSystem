@@ -28,7 +28,7 @@ import { cn } from "@/lib/utils";
 //    the control's actual value.
 
 const checkboxClasses = cn(
-  "peer group relative flex size-5 shrink-0 items-center justify-center rounded-[8px] border",
+  "peer group relative flex size-5 shrink-0 items-center justify-center rounded-sm border",
   "backdrop-blur-[2px] outline-2 outline-offset-[3px] outline-transparent",
   "transition-[color,background-color,border-color,box-shadow,outline-color] duration-200 ease-out",
   "focus-visible:outline-[color:var(--cb-ring)]",

@@ -30,18 +30,22 @@ export interface SegmentedProps
 // chip is absolutely positioned inside a fixed-width cell and its example never moves
 // the selection; here a segment would grow 4px on selection and shove its neighbours
 // sideways.
+// 軌道原本穿 #e5e7eb / #f5f5f5 / #2a2446 這組寫死的 slate，跟系統自己的淡紫灰
+// 不是同一種灰。改吃 token：亮色的底是頁面底色（#f5f4fa，跟 #f5f5f5 差不到一階，
+// 但帶著系統的紫），深色的底是面板色（#161626，跟原本同值），框線兩個模式都交給
+// --border，跟 Card、Table 同一條線。
 const trackClasses =
-  "inline-flex h-[36px] items-center rounded-[8px] border px-[2px] py-px " +
-  "border-[#e5e7eb] bg-[#f5f5f5] dark:border-[#2a2446] dark:bg-[#161626]";
+  "inline-flex h-[36px] items-center rounded-sm border border-border px-1 py-px " +
+  "bg-(--bg-base) dark:bg-(--bg-surface)";
 
 const itemClasses =
-  "flex h-[32px] cursor-pointer items-center rounded-[8px] border border-transparent px-[17px] " +
-  "text-[12px] font-bold capitalize leading-[16px] outline-none transition-colors " +
+  "flex h-[32px] cursor-pointer items-center rounded-sm border border-transparent px-4 " +
+  "text-[12px] font-bold capitalize leading-[1.2] outline-none transition-colors " +
   "focus-visible:ring-2 focus-visible:ring-ring/50 " +
   "disabled:pointer-events-none disabled:opacity-40 " +
   // Unselected. Hover is scoped to `data-[state=off]` so it never ties with the
   // selected background on specificity.
-  "data-[state=off]:text-[#636b78] dark:data-[state=off]:text-[#9ca3af] " +
+  "data-[state=off]:text-(--text-secondary) " +
   "data-[state=off]:hover:bg-[color-mix(in_srgb,var(--brand-active)_10%,transparent)] data-[state=off]:hover:text-[var(--brand-active)] " +
   "dark:data-[state=off]:hover:bg-white/10 dark:data-[state=off]:hover:text-white " +
   // Selected.

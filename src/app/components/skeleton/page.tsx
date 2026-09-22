@@ -60,13 +60,13 @@ function ListItemSkeleton({
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-4 rounded-xl p-4.25",
+        "flex w-full items-center gap-4 rounded-md p-4.25",
         dark
           ? "border border-white/5 bg-[#0f172a] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]"
           : "border border-primary/20 bg-primary/5",
       )}
     >
-      <Skeleton className="size-12 rounded-xl" />
+      <Skeleton className="size-12 rounded-md" />
       <div className="flex flex-1 flex-col gap-2">
         <Skeleton className="h-3 rounded-sm" style={{ width: titleWidth }} />
         <Skeleton className="h-2 rounded-sm" style={{ width: subtitleWidth }} />
@@ -121,7 +121,7 @@ export default function SkeletonPage() {
         <Reveal>
           <ShowcaseSection
             title="02. Use Cases"
-            code={`<div className="flex items-center gap-4 rounded-xl border p-4.25">\n  <Skeleton className="size-12 rounded-xl" />\n  <div className="flex flex-1 flex-col gap-2">\n    <Skeleton className="h-3 w-12.5" />\n    <Skeleton className="h-2 w-25" />\n  </div>\n  <Skeleton className="h-6 w-16 rounded-full" />\n</div>`}
+            code={`<div className="flex items-center gap-4 rounded-md border p-4.25">\n  <Skeleton className="size-12 rounded-md" />\n  <div className="flex flex-1 flex-col gap-2">\n    <Skeleton className="h-3 w-12.5" />\n    <Skeleton className="h-2 w-25" />\n  </div>\n  <Skeleton className="h-6 w-16 rounded-full" />\n</div>`}
           >
             <PreviewPanel>
               <UseCasesDemo />

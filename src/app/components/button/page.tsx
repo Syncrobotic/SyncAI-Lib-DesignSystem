@@ -74,7 +74,7 @@ export default function ButtonPage() {
 
       {/* Hero */}
       <section className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12">
-        <div className="dark relative flex h-[276px] flex-col items-center justify-center gap-4 overflow-hidden rounded-[24px] bg-(--neutral-900) lg:col-span-7">
+        <div className="dark relative flex h-[276px] flex-col items-center justify-center gap-4 overflow-hidden rounded-xl bg-(--neutral-900) lg:col-span-7">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-60"
@@ -111,7 +111,7 @@ export default function ButtonPage() {
             Secondary Surface
           </Button>
         </div>
-        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-[24px] bg-[#ebeaf2] p-12 lg:col-span-5">
+        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-xl bg-[#ebeaf2] p-12 lg:col-span-5">
           <h4 className="font-sans text-lg font-bold text-(--fc-heading-strong)">Viscous Interaction</h4>
           <p className="font-sans text-sm leading-[1.625] text-(--neutral-500)">
             懸停效果模擬液體受引力影響的微幅拉伸。Secondary 採用玻璃磨砂質感，模擬半透明液膜的邊緣折射。

@@ -29,7 +29,7 @@ function StateRow({
   const active = tone === "error" ? checked : true;
 
   return (
-    <div className="flex w-full items-center justify-between rounded-[4px] bg-[color:var(--sw-row-bg)] p-4">
+    <div className="flex w-full items-center justify-between rounded-xs bg-[color:var(--sw-row-bg)] p-4">
       <p
         className={cn(
           "font-sans text-[12px]/[16px] font-normal tracking-[0.6px] transition-colors duration-200",
@@ -70,7 +70,7 @@ function Card({ className, children }: { className?: string; children: React.Rea
   return (
     <div
       className={cn(
-        "flex w-full items-center justify-between rounded-[8px] border",
+        "flex w-full items-center justify-between rounded-sm border",
         "border-[color:var(--sw-card-border)] bg-[color:var(--sw-card-bg)]",
         className,
       )}
@@ -166,7 +166,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="02. Label Only"
-              code={`<div className="flex items-center justify-between rounded-lg border px-[17px] py-[13px]">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
+              code={`<div className="flex items-center justify-between rounded-xl border px-[17px] py-[13px]">\n  <span>顯示所有通知</span>\n  <Switch defaultChecked />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch gap-4">
                 <LabelOnlyDemo />
@@ -180,7 +180,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="03. With Description"
-              code={`<div className="flex items-center justify-between rounded-lg border p-[21px]">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
+              code={`<div className="flex items-center justify-between rounded-xl border p-[21px]">\n  <span>\n    <span className="font-bold">省電模式</span>\n    <span className="text-muted-foreground">降低背景活動與動態效果以延長續航力</span>\n  </span>\n  <Switch />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch">
                 <WithDescriptionDemo />
@@ -194,7 +194,7 @@ export default function SwitchPage() {
           <Reveal>
             <ShowcaseSection
               title="04. Multi-line Description"
-              code={`<div className="flex items-start justify-between gap-8 rounded-lg border p-[25px]">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
+              code={`<div className="flex items-start justify-between gap-8 rounded-xl border p-[25px]">\n  <span>\n    <span className="font-bold">進階數據收集與分析</span>\n    <span className="text-muted-foreground">啟動此功能後，系統將自動收集匿名化的操作指標與性能軌跡...</span>\n  </span>\n  <Switch defaultChecked />\n</div>`}
             >
               <PreviewPanel className="flex-col items-stretch">
                 <MultiLineDescriptionDemo />

@@ -155,7 +155,7 @@ function ActionButton({ onClick }: { onClick?: React.MouseEventHandler }) {
     <button
       type="button"
       onClick={onClick}
-      className="rounded-[4px] p-1.5 text-(--cb-table-head-fg) transition-colors hover:text-(--cb-label-fg)"
+      className="rounded-xs p-1.5 text-(--cb-table-head-fg) transition-colors hover:text-(--cb-label-fg)"
       aria-label="Row actions"
     >
       <svg viewBox="0 0 3 12" fill="currentColor" aria-hidden="true" className="h-3 w-[3px]">
@@ -223,7 +223,7 @@ function TableDemo() {
                 <td
                   className={cn(
                     cell,
-                    "border-l border-l-transparent group-hover:rounded-l-[4px] group-hover:border-l-(--cb-table-row-border)",
+                    "border-l border-l-transparent group-hover:rounded-l-xs group-hover:border-l-(--cb-table-row-border)",
                   )}
                 >
                   <Checkbox
@@ -238,7 +238,7 @@ function TableDemo() {
                   className={cn(
                     cell,
                     "border-r border-r-transparent text-right",
-                    "group-hover:rounded-r-[4px] group-hover:border-r-(--cb-table-row-border)",
+                    "group-hover:rounded-r-xs group-hover:border-r-(--cb-table-row-border)",
                   )}
                 >
                   <ActionButton onClick={(event) => event.stopPropagation()} />

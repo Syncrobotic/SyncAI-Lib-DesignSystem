@@ -187,7 +187,7 @@ function LayerCheckbox({ checked }: { checked: boolean }) {
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-5 shrink-0 items-center justify-center rounded-[8px] border backdrop-blur-[2px]",
+        "flex size-5 shrink-0 items-center justify-center rounded-sm border backdrop-blur-[2px]",
         checked
           ? "border-transparent bg-[color:var(--sel-badge-bg)] text-[color:var(--sel-badge-fg)] shadow-[var(--sel-box-checked-shadow)]"
           : "border-[color:var(--sel-box-border)] bg-[color:var(--sel-box-bg)] shadow-[var(--sel-box-shadow),var(--sel-box-inset)]",

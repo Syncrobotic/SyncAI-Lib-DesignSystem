@@ -41,7 +41,7 @@ const AlertContext = React.createContext<{ variant: AlertVariant; tone: AlertTon
 const alertVariants = cva(
   // 998:12159 — 8 of radius, 17/13 of padding, one hairline for every hue,
   // and the close pushed to the far edge.
-  "relative flex w-full items-start justify-between gap-2 rounded-[8px] border border-(--alert-border) px-[17px] py-[13px] font-sans backdrop-blur-[3px]",
+  "relative flex w-full items-start justify-between gap-2 rounded-sm border border-(--alert-border) px-4 py-3 font-sans backdrop-blur-[3px]",
   {
     variants: {
       variant: {
@@ -71,7 +71,7 @@ const alertVariants = cva(
       // gold fill, everything else goes white).
       { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
       { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
-      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-[#2b2110]" },
+      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-(--on-warning)" },
       { variant: "error", tone: "solid", className: "bg-(--destructive) text-(--destructive-foreground)" },
       { variant: "neutral", tone: "solid", className: "bg-(--neutral-700) text-white" },
     ],
@@ -144,7 +144,7 @@ function AlertIcon({ icon, className, ...props }: AlertIconProps) {
   return (
     <span
       data-slot="alert-icon-tile"
-      className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", tone === "soft" ? softFg[variant] : "text-current")}
+      className={cn("flex size-10 shrink-0 items-center justify-center rounded-md", tone === "soft" ? softFg[variant] : "text-current")}
     >
       <Icon aria-hidden="true" data-slot="alert-icon" className={cn("size-[30px]", className)} {...props} />
     </span>
@@ -171,7 +171,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
         // 998:12164 gives the heading a 16 line box, not the font's own
         // normal — which on a stack that can set CJK is nearer 22 and made
         // every alert 7 too tall.
-        tone === "hint" ? "font-sans text-[18px]/[24px] font-medium" : "font-sans text-[14px]/[16px] font-bold",
+        tone === "hint" ? "font-sans text-[18px]/[1.2] font-medium" : "font-sans text-[14px]/[1.2] font-bold",
         tone === "solid" ? "text-current" : "text-(--alert-title-fg)",
         className,
       )}
@@ -186,7 +186,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="alert-description"
       className={cn(
-        tone === "hint" ? "font-sans text-[16px]/[24px]" : "font-sans text-[12px]/[24px]",
+        tone === "hint" ? "font-sans text-[16px]/[1.5]" : "font-sans text-[12px]/[1.5]",
         tone === "solid" ? "text-current/90" : "text-(--alert-description-fg)",
         className,
       )}

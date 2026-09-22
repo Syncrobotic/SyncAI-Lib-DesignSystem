@@ -49,8 +49,8 @@ const tabsListVariants = cva("relative inline-flex w-fit items-center", {
       // whatever holds them.
       underline: "w-fit gap-1 border-b border-(--tab-track-line)",
       capsule:
-        "gap-0 rounded-full border border-(--tab-track-border) bg-(--tab-track-bg) p-[5px] shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
-      enclosed: "gap-1 rounded-lg border border-border bg-muted/50 p-1",
+        "gap-0 rounded-full border border-(--tab-track-border) bg-(--tab-track-bg) p-1 shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
+      enclosed: "gap-1 rounded-xl border border-border bg-muted/50 p-1",
     },
   },
   defaultVariants: { variant: "underline" },

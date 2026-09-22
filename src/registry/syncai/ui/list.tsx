@@ -39,7 +39,7 @@ import { cn } from "@/lib/utils";
 const listVariants = cva("flex w-full list-none flex-col", {
   variants: {
     variant: {
-      divided: "overflow-hidden rounded-xl border border-(--card-hairline) bg-card shadow-e1",
+      divided: "overflow-hidden rounded-md border border-(--card-hairline) bg-card shadow-e1",
       // 4 between cards. The file draws 8; the smaller gap is a deliberate
       // tightening of the stack on top of it.
       card: "gap-1",
@@ -94,12 +94,12 @@ const itemActive = {
 const listItemVariants = cva("flex w-full items-center gap-4 text-left", {
   variants: {
     variant: {
-      // The shell is rounded-xl with overflow-hidden, so a square row loses its
+      // The shell is rounded-md with overflow-hidden, so a square row loses its
       // fill — and, on dark Active, its hairline — inside the four corner arcs,
       // which is what made the corners read as a different colour. 11 is the
       // shell's 12 less its own 1px border.
-      divided: "p-[17px] first:rounded-t-[11px] last:rounded-b-[11px]",
-      card: "rounded-xl border border-(--ls-card-border) bg-(--ls-card-bg) p-[17px] shadow-[var(--ls-card-shadow)]",
+      divided: "p-4 first:rounded-t-md last:rounded-b-md",
+      card: "rounded-md border border-(--ls-card-border) bg-(--ls-card-bg) p-4 shadow-[var(--ls-card-shadow)]",
     },
     interactive: {
       true: [
@@ -249,7 +249,7 @@ function ListItemMeta({ className, ...props }: React.ComponentProps<"p">) {
       data-slot="list-item-meta"
       // 12/18. No pt: the stack's own gap-1 already spaces it, and the extra 4
       // was pushing the row past the height the file draws.
-      className={cn("text-xs leading-[18px] text-(--ls-meta-fg)", className)}
+      className={cn("text-xs leading-[1.5] text-(--ls-meta-fg)", className)}
       {...props}
     />
   );

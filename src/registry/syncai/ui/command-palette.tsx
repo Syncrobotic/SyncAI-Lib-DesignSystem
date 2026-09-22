@@ -59,8 +59,8 @@ function CommandPaletteKbd({ className, ...props }: React.ComponentProps<"span">
     <span
       data-slot="command-palette-kbd"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-[4px] border border-(--cmd-kbd-border) bg-(--cmd-kbd-bg) px-1.5 py-0.5",
-        "font-sans text-[11px] font-medium whitespace-nowrap text-(--cmd-kbd-fg)",
+        "inline-flex shrink-0 items-center justify-center rounded-xs border border-(--cmd-kbd-border) bg-(--cmd-kbd-bg) px-1.5 py-0.5",
+        "font-sans text-[12px] font-medium whitespace-nowrap text-(--cmd-kbd-fg)",
         className,
       )}
       {...props}
@@ -74,8 +74,8 @@ function CommandPaletteKeyBadge({ className, ...props }: React.ComponentProps<"s
     <span
       data-slot="command-palette-key-badge"
       className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-[4px] border border-(--cmd-key-border) bg-(--cmd-key-bg)",
-        "font-sans text-[11px] font-semibold text-(--cmd-key-fg) shadow-[var(--cmd-key-shadow)]",
+        "flex size-6 shrink-0 items-center justify-center rounded-xs border border-(--cmd-key-border) bg-(--cmd-key-bg)",
+        "font-sans text-[12px] font-semibold text-(--cmd-key-fg) shadow-[var(--cmd-key-shadow)]",
         className,
       )}
       {...props}
@@ -89,7 +89,7 @@ function CommandPaletteFooter({ className, ...props }: React.ComponentProps<"div
       data-slot="command-palette-footer"
       className={cn(
         "flex h-10 shrink-0 items-center justify-center gap-4 border-t border-(--cmd-border) bg-(--cmd-footer-bg)",
-        "font-sans text-[11px] text-(--cmd-footer-fg)",
+        "font-sans text-[12px] text-(--cmd-footer-fg)",
         className,
       )}
       {...props}
@@ -225,7 +225,7 @@ function CommandPaletteSurface({
     <div
       data-slot="command-palette-surface"
       className={cn(
-        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-xl border border-(--cmd-border) bg-(--cmd-surface) shadow-e2",
+        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-md border border-(--cmd-border) bg-(--cmd-surface) shadow-e2",
         className,
       )}
       {...props}
@@ -301,7 +301,7 @@ function CommandPaletteSurface({
                       {Icon ? (
                         <span
                           className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-[6px]",
+                            "flex size-8 shrink-0 items-center justify-center rounded-sm",
                             active
                               ? "bg-(--cmd-active-tile-bg) text-(--cmd-active-tile-fg)"
                               : "bg-(--cmd-tile-bg) text-(--cmd-tile-fg)",

@@ -60,11 +60,11 @@ function createEntry(file: File, simulate: boolean): UploadEntry {
 
 /* --------------------------------------- Pieces -------------------------------------- */
 
-const tileClass = "flex size-[30px] shrink-0 items-center justify-center rounded-[3px]";
-const nameClass = "truncate font-sans text-[14px]/[20px] font-bold text-[color:var(--fu-name-fg)]";
+const tileClass = "flex size-[30px] shrink-0 items-center justify-center rounded-xs";
+const nameClass = "truncate font-sans text-[14px]/[1.2] font-bold text-[color:var(--fu-name-fg)]";
 const metaClass = "truncate font-sans text-[10px]/[15px] tracking-[0.5px]";
 const actionClass =
-  "flex shrink-0 cursor-pointer items-center justify-center rounded-[6px] p-2 outline-none transition-opacity " +
+  "flex shrink-0 cursor-pointer items-center justify-center rounded-sm p-2 outline-none transition-opacity " +
   "text-[color:var(--fu-action-fg)] hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/50 opacity-85";
 
 /** The 30px paperclip tile that leads every row. */
@@ -79,11 +79,11 @@ function ProgressTrack({ value }: { value?: number }) {
       aria-valuenow={value === undefined ? undefined : Math.round(value)}
       aria-valuemin={value === undefined ? undefined : 0}
       aria-valuemax={value === undefined ? undefined : 100}
-      className="h-1 w-full min-w-px flex-1 overflow-hidden rounded-[12px] bg-[color:var(--fu-track-bg)]"
+      className="h-1 w-full min-w-px flex-1 overflow-hidden rounded-md bg-[color:var(--fu-track-bg)]"
     >
       {value === undefined ? null : (
         <div
-          className="h-full rounded-[12px] bg-[image:var(--fu-progress)] transition-[width] duration-200 ease-out"
+          className="h-full rounded-md bg-[image:var(--fu-progress)] transition-[width] duration-200 ease-out"
           style={{ width: `${value}%` }}
         />
       )}
@@ -193,7 +193,7 @@ function FileUpload({
   };
 
   const zoneClass = cn(
-    "w-full rounded-[8px] border-2 border-dashed outline-none transition-colors",
+    "w-full rounded-sm border-2 border-dashed outline-none transition-colors",
     "border-[color:var(--fu-zone-border)] bg-[color:var(--fu-zone-bg)]",
     "shadow-[var(--fu-zone-shadow)] backdrop-blur-[var(--fu-zone-blur)]",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
@@ -229,13 +229,13 @@ function FileUpload({
           data-dragging={dragging || undefined}
           data-slot="file-upload-dropzone"
           {...dropHandlers}
-          className={cn(zoneClass, "flex flex-col items-center justify-center px-[26px] py-[43.44px] text-center")}
+          className={cn(zoneClass, "flex flex-col items-center justify-center px-6 py-11 text-center")}
         >
-          <div className="mb-4 flex size-16 items-center justify-center rounded-[12px] bg-[color:var(--fu-icon-bg)]">
+          <div className="mb-4 flex size-16 items-center justify-center rounded-md bg-[color:var(--fu-icon-bg)]">
             <UploadCloud className="size-6 text-[color:var(--fu-icon-fg)]" aria-hidden="true" />
           </div>
           <p className="mb-1 font-sans text-[16px]/[24px] font-medium text-[color:var(--fu-label-fg)]">{label}</p>
-          <p className="font-sans text-[12px]/[16px] text-[color:var(--fu-hint-fg)]">{hint}</p>
+          <p className="font-sans text-[12px]/[1.5] text-[color:var(--fu-hint-fg)]">{hint}</p>
         </div>
       ) : (
         <>
@@ -255,10 +255,10 @@ function FileUpload({
             data-dragging={dragging || undefined}
             data-slot="file-upload-append"
             {...dropHandlers}
-            className={cn(zoneClass, "flex flex-col items-center justify-center gap-2 p-[26px]")}
+            className={cn(zoneClass, "flex flex-col items-center justify-center gap-2 p-6")}
           >
             <Plus className="size-5 text-[color:var(--fu-append-fg)]" aria-hidden="true" />
-            <span className="font-sans text-[12px]/[16px] font-bold tracking-[1.2px] text-[color:var(--fu-append-fg)]">
+            <span className="font-sans text-[12px]/[1.2] font-bold tracking-[1.2px] text-[color:var(--fu-append-fg)]">
               Add More Files
             </span>
           </div>
@@ -288,7 +288,7 @@ function FileRow({
         data-slot="file-upload-row"
         data-status="error"
         className={cn(
-          "flex w-full items-center gap-4 rounded-[8px] border-2 p-[18px]",
+          "flex w-full items-center gap-4 rounded-sm border-2 p-4",
           "border-[color:var(--fu-error-border)] bg-[color:var(--fu-error-bg)]",
           "shadow-[var(--fu-glass-shadow)] backdrop-blur-[var(--fu-glass-blur)]",
         )}
@@ -305,7 +305,7 @@ function FileRow({
             type="button"
             onClick={onRetry}
             className={cn(
-              "flex cursor-pointer items-center gap-1 rounded-[12px] px-3 py-1 outline-none",
+              "flex cursor-pointer items-center gap-1 rounded-md px-3 py-1 outline-none",
               "bg-[color:var(--fu-retry-bg)] focus-visible:ring-2 focus-visible:ring-ring/50",
             )}
           >
@@ -330,7 +330,7 @@ function FileRow({
         data-status="pending"
         style={{ opacity: "var(--fu-pending-opacity)" }}
         className={cn(
-          "flex w-full flex-col gap-2 rounded-[8px] border p-[17px]",
+          "flex w-full flex-col gap-2 rounded-sm border p-4",
           "border-[color:var(--fu-pending-border)] bg-[color:var(--fu-pending-bg)]",
           "shadow-[var(--fu-glass-shadow)] backdrop-blur-[var(--fu-glass-blur)]",
         )}
@@ -359,7 +359,7 @@ function FileRow({
       data-slot="file-upload-row"
       data-status={status}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-[12px] border p-[17px]",
+        "flex w-full flex-col gap-2 rounded-md border p-4",
         "border-[color:var(--fu-row-border)] bg-[color:var(--fu-row-bg)] shadow-[var(--fu-row-shadow)]",
       )}
     >

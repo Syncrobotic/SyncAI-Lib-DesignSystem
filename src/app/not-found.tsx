@@ -25,7 +25,7 @@ export default function NotFound() {
             />
           </div>
 
-          <div className="flex size-20 items-center justify-center rounded-2xl border border-[rgba(83,71,168,0.15)] bg-[rgba(83,71,168,0.08)] text-[#5347a8]">
+          <div className="flex size-20 items-center justify-center rounded-lg border border-[rgba(83,71,168,0.15)] bg-[rgba(83,71,168,0.08)] text-[#5347a8]">
             <Compass className="size-9" aria-hidden="true" />
           </div>
 

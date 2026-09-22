@@ -31,7 +31,7 @@ function MonthYearPanel({ month }: { month: Date }) {
   return (
     <div
       data-slot="calendar-month-picker"
-      className="absolute inset-x-0 bottom-0 top-12 z-10 flex flex-col gap-3 rounded-[8px] bg-[color:var(--popover)] p-2"
+      className="absolute inset-x-0 bottom-0 top-12 z-10 flex flex-col gap-3 rounded-sm bg-[color:var(--popover)] p-2"
     >
       <div className="flex items-center justify-between px-1">
         <button
@@ -65,7 +65,7 @@ function MonthYearPanel({ month }: { month: Date }) {
                 picker?.setOpen(false);
               }}
               className={cn(
-                "flex cursor-pointer items-center justify-center rounded-[8px] font-sans text-sm outline-none transition-colors",
+                "flex cursor-pointer items-center justify-center rounded-sm font-sans text-sm outline-none transition-colors",
                 "hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50",
                 isCurrent ? "bg-primary font-bold text-primary-foreground" : "text-foreground",
               )}
@@ -157,7 +157,7 @@ const cellSizeClass = { sm: "size-9", lg: "size-11" };
 // each day, but the run of days in a row is joined here instead: the buttons
 // span the full cell and only the ends are rounded.
 const rangeEndsClass =
-  "[&_button]:rounded-[8px] [&_button]:bg-[image:linear-gradient(135deg,var(--brand-btn-from)_0%,var(--brand-btn-to)_100%)] " +
+  "[&_button]:rounded-sm [&_button]:bg-[image:linear-gradient(135deg,var(--brand-btn-from)_0%,var(--brand-btn-to)_100%)] " +
   "[&_button]:shadow-[var(--cal-selected-shadow)] [&_button]:text-white [&_button]:[text-shadow:var(--cal-selected-text-shadow)]";
 
 function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = true, ...props }: CalendarProps) {
@@ -201,7 +201,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         week: "flex w-full",
         day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),
         day_button: cn(
-          "mx-auto flex items-center justify-center rounded-[8px] font-sans text-[14px]/[20px] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
+          "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
           // Range cells are 44 tall and fill their column, so consecutive days
           // in a row meet with no seam.
           isWide ? "h-11 w-full" : cellSizeClass[cellSize],

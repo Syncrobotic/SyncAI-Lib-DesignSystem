@@ -177,10 +177,10 @@ const anchorNavVariants = cva("relative flex", {
     variant: {
       // 418:14700 — a 1px rail, items 32 apart, 16 down the top and bottom
       // and the labels 17 clear of the line.
-      vertical: "flex-col items-start gap-8 border-l border-(--an-rail) py-4 pl-[17px]",
+      vertical: "flex-col items-start gap-8 border-l border-(--an-rail) py-4 pl-4",
       // 418:14671 — a 5px track around tabs that touch, over a 6px blur.
       horizontal: [
-        "w-fit items-center gap-0 rounded-full p-[5px]",
+        "w-fit items-center gap-0 rounded-full p-1",
         "border border-(--an-track-border) bg-(--an-track-bg)",
         "shadow-[var(--an-track-shadow)] backdrop-blur-[6px]",
       ].join(" "),
@@ -281,7 +281,7 @@ const anchorNavItemVariants = cva(
         horizontal: "h-10 justify-center rounded-full px-8 text-sm leading-5 text-(--an-tab-fg)",
         // 418:14742 — 12/18, and "active" here is simply the full-strength
         // colour against the others' 80%.
-        marketing: "text-xs leading-[18px] text-(--an-link-fg)",
+        marketing: "text-xs leading-[1.5] text-(--an-link-fg)",
       },
       active: {
         true: "",

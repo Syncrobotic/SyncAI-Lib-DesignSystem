@@ -286,7 +286,7 @@ function NotificationsDemo() {
   return (
     <div className="flex w-full flex-col gap-6">
       {/* 一個假的產品外框，因為這三種通知的差別就在它們各自待在哪裡。 */}
-      <div className="flex flex-col overflow-hidden rounded-2xl border border-(--fc-hairline)">
+      <div className="flex flex-col overflow-hidden rounded-lg border border-(--fc-hairline)">
         {banner ? (
           /* 全域 Banner：影響所有人、跟單一操作無關的事，橫跨整個畫面頂端。 */
           <Alert variant="warning" className="rounded-none border-x-0 border-t-0">

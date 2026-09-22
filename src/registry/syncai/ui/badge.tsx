@@ -36,7 +36,7 @@ const badgeVariants = cva(
       // Solid tone — filled background, high-contrast text.
       { variant: "primary", tone: "solid", className: "bg-(--brand-syncrobotic) text-white" },
       { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
-      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-[#333333]" },
+      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-(--on-warning)" },
       { variant: "error", tone: "solid", className: "bg-(--semantic-error) text-white" },
       { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
 
@@ -74,7 +74,7 @@ const badgeVariants = cva(
       },
 
       // Circular numeric/counter badges use a smaller, tighter type scale.
-      { shape: "circle", size: "sm", className: "size-5 text-[8.33px] normal-case tracking-normal" },
+      { shape: "circle", size: "sm", className: "size-5 text-[10px] normal-case tracking-normal" },
       { shape: "circle", size: "md", className: "size-6 text-[10px] normal-case tracking-normal" },
       { shape: "circle", size: "lg", className: "size-8 text-xs normal-case tracking-normal" },
     ],

@@ -63,12 +63,12 @@ const drawerContentVariants = cva(
   {
     variants: {
       side: {
-        top: "inset-x-0 top-0 rounded-b-2xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
+        top: "inset-x-0 top-0 rounded-b-lg [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
         bottom:
-          "inset-x-0 bottom-0 rounded-t-2xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
-        left: "inset-y-0 left-0 rounded-r-2xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
+          "inset-x-0 bottom-0 rounded-t-lg [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
+        left: "inset-y-0 left-0 rounded-r-lg [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
         right:
-          "inset-y-0 right-0 rounded-l-2xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
+          "inset-y-0 right-0 rounded-l-lg [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
       },
       size: {
         sm: "",

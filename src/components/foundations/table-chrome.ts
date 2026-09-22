@@ -21,7 +21,7 @@
 export const tableHeadBg = "color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff)";
 
 /** 外層卡片。窄螢幕橫向捲動，圓角與框線跟其他 Foundations 卡片同一階。 */
-export const tableCardClass = "overflow-x-auto rounded-3xl border bg-white";
+export const tableCardClass = "overflow-x-auto rounded-xl border bg-white";
 export const tableCardStyle = { borderColor: "var(--fc-hairline)" } as const;
 
 /** 表頭那一列（欄寬與 gap 由各頁補）。 */

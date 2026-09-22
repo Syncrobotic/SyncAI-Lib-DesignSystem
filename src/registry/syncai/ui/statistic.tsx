@@ -34,7 +34,7 @@ const statisticVariants = cva(
     // mock 491:7886 draws 12; every other card in the file, Gradient included,
     // draws 24, so the component keeps one radius rather than changing shape
     // between modes.)
-    "flex w-full flex-col gap-4 rounded-3xl p-[25px]",
+    "flex w-full flex-col gap-4 rounded-xl p-6",
     // The file groups the value and its timestamp into one block 4 apart and
     // sets that block 16 from the header, so a meta directly under a value
     // closes the 16 back down to 4 rather than the caller wrapping them.
@@ -90,7 +90,7 @@ function StatisticIcon({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="statistic-icon"
       className={cn(
-        "flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary [&_svg]:size-5",
+        "flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary [&_svg]:size-5",
         className,
       )}
       {...props}
@@ -109,7 +109,7 @@ function StatisticLabel({ className, ...props }: React.ComponentProps<"p">) {
         // No uppercase transform: the file sets the labels in caps, but the
         // house rule is initial capital and the rest lower, so the label reads
         // as it is written. The 0.55 tracking stays — it is the file's.
-        "font-sans text-sm leading-[16.5px] font-bold tracking-[0.55px] text-(--statistic-label-fg)",
+        "font-sans text-sm leading-[1.2] font-bold tracking-[0.55px] text-(--statistic-label-fg)",
         className,
       )}
       {...props}
@@ -131,7 +131,7 @@ function StatisticValue({ value, prefix, suffix, className, ...props }: Statisti
   return (
     <p
       data-slot="statistic-value"
-      className={cn("font-sans text-[40px] leading-10 font-bold text-(--statistic-value-fg)", className)}
+      className={cn("font-sans text-[32px]/[1.2] font-bold text-(--statistic-value-fg)", className)}
       {...props}
     >
       {prefix}
@@ -144,7 +144,7 @@ function StatisticValue({ value, prefix, suffix, className, ...props }: Statisti
 /* ---------------------------------------------------- Trend ---------------------------------------------------- */
 
 const statisticTrendVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-xl px-2 py-0.5 font-sans text-xs leading-4 font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-md px-2 py-0.5 font-sans text-xs leading-4 font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       direction: {

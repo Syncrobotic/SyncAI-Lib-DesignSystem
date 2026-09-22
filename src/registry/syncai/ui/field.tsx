@@ -68,7 +68,7 @@ function Field({ id, label, hint, error, required, className, children, ...props
           id={`${id}-help`}
           data-slot={error ? "field-error" : "field-hint"}
           role={error ? "alert" : undefined}
-          className={cn("font-sans text-[12px]/[20px]", error ? "text-[color:var(--in-error)]" : "text-(--fc-body)")}
+          className={cn("font-sans text-[12px]/[1.5]", error ? "text-[color:var(--in-error)]" : "text-(--fc-body)")}
         >
           {message}
         </p>

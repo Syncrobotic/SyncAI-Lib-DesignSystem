@@ -41,7 +41,7 @@ describe("Table", () => {
     rerender(<BasicTable bordered />);
     const borderedContainer = screen.getByRole("table").closest('[data-slot="table-container"]');
     expect(borderedContainer).toHaveAttribute("data-bordered", "true");
-    expect(borderedContainer).toHaveClass("rounded-2xl", "border");
+    expect(borderedContainer).toHaveClass("rounded-lg", "border");
   });
 
   it("marks a row as selected via data-state and tints it", () => {
