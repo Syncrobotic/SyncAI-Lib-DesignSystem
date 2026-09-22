@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/registry/syncai/ui/button";
 import { LoadingOverlay, type LoadingOverlayState } from "@/registry/syncai/ui/loading-overlay";
 import { BrandScope, useBrand } from "@/components/components/brand-tabs";
@@ -50,6 +51,23 @@ function ShowcaseDemo({ dark }: { dark?: boolean }) {
     timers.current.push(setTimeout(() => setState(null), WORK + SETTLE));
   };
 
+  /* 示範專用的退出口。元件本身沒有關閉鍵 —— 它擋住整個視窗就是它的工作 ——
+     但在文件頁上被擋住的人是來看它的，所以這裡補一顆，Esc 也收。 */
+  const stop = React.useCallback(() => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+    setState(null);
+  }, []);
+
+  React.useEffect(() => {
+    if (state === null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") stop();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [state, stop]);
+
   return (
     <>
       <Button onClick={run}>Show</Button>
@@ -59,6 +77,24 @@ function ShowcaseDemo({ dark }: { dark?: boolean }) {
         {...scope}
         className={cn("font-sans", scope.className)}
       />
+      {/* 關閉鍵要跟遮罩一樣掛在 body 上。留在頁面樹裡的話，z-index 只在預覽
+          面板自己的堆疊脈絡裡有效，會被 body 層的遮罩整個蓋住 —— 按不到。 */}
+      {state !== null && typeof document !== "undefined"
+        ? createPortal(
+            <button
+              type="button"
+              onClick={stop}
+              className={cn(
+                "fixed top-6 right-6 z-[101] rounded-full border px-4 py-2 font-sans text-xs font-bold tracking-[1px]",
+                "border-white/25 bg-black/40 text-white backdrop-blur-[4px] transition-colors",
+                "hover:bg-black/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+              )}
+            >
+              關閉示範 · Esc
+            </button>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
@@ -84,7 +120,7 @@ export default function LoadingOverlayPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Loading Overlay</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Loading Overlay</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Loading Overlay
             用於在高風險或不可中斷的長時間非同步操作中，暫時阻斷全站使用者操作的強阻斷式安全元件，透過一層帶有模糊效果的半透明遮罩壁壘與中央旋轉指示器，強制鎖定使用者的滑鼠與鍵盤事件，以維持數據安全性並防止重複提交
