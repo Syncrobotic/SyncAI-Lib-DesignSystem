@@ -5,16 +5,22 @@
 
 :root {
   /* ---- Neutral scale (Figma) ---- */
-  --neutral-50: #f8fafc;
-  --neutral-100: #f1f5f9;
-  --neutral-200: #e2e8f0;
-  --neutral-300: #cbd5e1;
-  --neutral-400: #94a3b8;
-  --neutral-500: #64748b;
-  --neutral-600: #334155;
-  --neutral-700: #1e293b;
-  --neutral-800: #151d2e;
-  --neutral-900: #0b1120;
+  /* 中性灰階。原本整條是 Tailwind 的 slate（色相 210–223，偏青），而 Color 頁
+     宣告的中性色是淡紫灰（色相 247）—— 同一個系統裡兩套灰，元件只要吃了這條
+     就在淡紫的頁面上看起來偏青（Radio 的說明卡、Slider 的軌道最明顯）。
+     色相移到 248、飽和度砍掉約一半、每一階的亮度不動，所以對比度不變。
+     三端點直接落在文件已經宣告的值上：50 是亮色頁面底、800 是深色面板、
+     900 是深色頁面底。 */
+  --neutral-50: #f5f4fa;
+  --neutral-100: #f3f3f7;
+  --neutral-200: #e6e5ed;
+  --neutral-300: #d2d0dc;
+  --neutral-400: #9f9cb0;
+  --neutral-500: #706d82;
+  --neutral-600: #3d3b4d;
+  --neutral-700: #272534;
+  --neutral-800: #161626;
+  --neutral-900: #0b0b14;
 
   /* 介面的底色與文字 —— Foundations › Color「中性色階」列的那一組，按角色
      命名而不是按階數。每一個值系統裡早就在用（元件層的 --cb-*、--in-* 等都
@@ -159,7 +165,7 @@
   /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
      A single wash-neutral tone tuned per surface (see .dark/.light below)
      so the rule reads as structure, not as visual noise. */
-  --divider-color: rgba(139, 150, 163, 0.7);
+  --divider-color: color-mix(in srgb, var(--neutral-400) 70%, transparent);
 
   /* ---- Skeleton loader (Figma Components > Skeleton, node 441:6816) ----
      Base tint + sweeping highlight gradient, scoped per :root/.dark/.light
@@ -182,7 +188,7 @@
   --avatar-status-online: #22c55e;
   --avatar-status-busy: #ef4444;
   --avatar-status-away: #f59e0b;
-  --avatar-status-offline: #94a3b8;
+  --avatar-status-offline: var(--neutral-400);
 
   /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
      website page 75:3025) ----
@@ -215,14 +221,14 @@
   --cb-label-muted-fg: #737685;
   --cb-label-error-fg: #c0392b;
   --cb-desc-fg: #565670;
-  --cb-rule: rgba(195, 198, 214, 0.1);
-  --cb-table-head-rule: #f1f5f9;
-  --cb-table-head-fg: #64748b;
-  --cb-table-rule: #f8fafc;
+  --cb-rule: rgba(210, 208, 220, 0.1);
+  --cb-table-head-rule: var(--neutral-100);
+  --cb-table-head-fg: var(--neutral-500);
+  --cb-table-rule: var(--neutral-50);
   --cb-table-cell-fg: #515353;
   --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cb-table-row-border: #e0e8ef;
+  --cb-table-row-border: var(--neutral-200);
 
   /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
      library 229:378, website page 335:4584) ----
@@ -245,7 +251,7 @@
   --cbx-value-fg: #1a1a2e;
   --cbx-placeholder-fg: #747676;
   --cbx-text-shadow: none;
-  --cbx-disabled-border: rgba(195, 198, 214, 0.2);
+  --cbx-disabled-border: rgba(210, 208, 220, 0.2);
   --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
   --cbx-disabled-fg: #737685;
   --cbx-error-border: #c0392b;
@@ -267,7 +273,7 @@
   --cbx-chip-blur: 4px;
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
-  --cbx-add-fg: #686f97;
+  --cbx-add-fg: var(--neutral-500);
   --cbx-hover-border: var(--brand-active);
   --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
   --cbx-hover-fg: var(--brand-active);
@@ -381,7 +387,7 @@
   --in-label-fg: #1a1a2e;
   --in-label-muted-fg: #8f8fa8;
   --in-helper-fg: #717171;
-  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-border: rgba(210, 208, 220, 0.2);
   --in-disabled-overlay: rgba(255, 255, 255, 0.5);
   --in-disabled-fg: #737685;
   --in-error: #c0392b;
@@ -421,7 +427,7 @@
   --sel-label-fg: #1a1a2e;
   --sel-label-muted-fg: #8f8fa8;
   --sel-disabled-bg: rgba(255, 255, 255, 0.5);
-  --sel-disabled-border: rgba(195, 198, 214, 0.2);
+  --sel-disabled-border: rgba(210, 208, 220, 0.2);
   --sel-disabled-fg: #737685;
   --sel-error: #c0392b;
   --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
@@ -479,7 +485,7 @@
   --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
   --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sel-check-title-fg: #434654;
-  --sel-check-title-active-fg: #041b3c;
+  --sel-check-title-active-fg: var(--text-primary);
   --sel-check-caption-fg: #434654;
   --sel-check-caption-opacity: 0.4;
   --sel-check-caption-active-opacity: 0.6;
@@ -498,13 +504,13 @@
      Track and thumb are separate surfaces: the track is a neutral rail that
      only error and disabled repaint, while every lit state moves on the
      thumb's glow alone. */
-  --sl-track-bg: #e2e8f0;
+  --sl-track-bg: var(--neutral-200);
   /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
      so hover reads on the thumb and the 1px ring alone. */
   --sl-track-hover-bg: var(--sl-track-bg);
   --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-track-error-bg: #fee2e2;
-  --sl-track-disabled-bg: #e2e8f0;
+  --sl-track-disabled-bg: var(--neutral-200);
   --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
   --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-range-error: #c0392b;
@@ -534,7 +540,7 @@
     var(--sl-thumb-error-to) 100%
   );
   --sl-thumb-error-shadow: 0 0 15px 0 rgba(255, 111, 99, 0.08);
-  --sl-thumb-disabled: #94a3b8;
+  --sl-thumb-disabled: var(--neutral-400);
   --sl-tick: var(--brand-lavender);
   --sl-tip-bg: var(--brand-active);
   --sl-tip-fg: #ffffff;
@@ -589,10 +595,10 @@
   --rd-title-fg: #1a1a2e;
   --rd-desc-fg: #434654;
   --rd-card-bg: #ffffff;
-  --rd-card-border: #e2e8f0;
+  --rd-card-border: var(--neutral-200);
   --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  --rd-card-idle-bg: #f8fafc;
-  --rd-card-idle-border: #e2e8f0;
+  --rd-card-idle-bg: var(--neutral-50);
+  --rd-card-idle-border: var(--neutral-200);
   --rd-card-idle-shadow: 0 0 #0000;
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
@@ -626,7 +632,7 @@
   --progress-circular-label: var(--brand-active);
   /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
      under its percentage, 799:11636. */
-  --progress-label-fg: rgba(11, 17, 32, 0.6);
+  --progress-label-fg: rgba(11, 11, 20, 0.6);
   --progress-value-fg: #1a1c1c;
   --progress-caption-fg: #515353;
 
@@ -693,12 +699,12 @@
      mode — so it reads as a high-contrast overlay no matter which surface it
      sits above. Scoped per :root/.dark/.light for the same forced-light-panel
      reason as Badge/Chip/Divider/Skeleton/Avatar above. */
-  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-bg: rgba(22, 22, 38, 0.95);
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
   /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
      shape where it meets a chip that is 95% of itself. */
-  --tooltip-arrow: #0f172a;
+  --tooltip-arrow: var(--neutral-800);
 
   /* ---- Toast (Figma Components > Toast, node 325:4387) ----
      Semantic-variant surfaces (success/info/warning/error) share the same
@@ -843,10 +849,10 @@
   /* ---- Foundations chrome (Figma "Website" page shell) ---- */
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
-  --fc-section-rule: rgba(220,226,235,0.7);
-  --fc-section-number: #c0c5ce;
+  --fc-section-rule: rgba(230, 229, 237, 0.7);
+  --fc-section-number: var(--neutral-300);
   --fc-glass-bg: rgba(255,255,255,0.7);
-  --fc-glass-border: rgba(14,116,144,0.1);
+  --fc-glass-border: var(--fc-hairline);
   --fc-nav-muted: #605d7a;
   --fc-nav-active: #1a1633;
   --fc-sidebar-heading: #2d2463;
@@ -935,9 +941,9 @@
      The rail and its three node states, off 493:8701. The bordered card the
      component used to draw is not Timeline's — 493:8700 is the preview panel
      itself — so the shell tokens are gone with it. */
-  --timeline-connector: #e5e7eb;
+  --timeline-connector: var(--neutral-200);
   --timeline-node-bg: #ffffff;
-  --timeline-node-border: #d1d5db;
+  --timeline-node-border: var(--neutral-300);
   --timeline-done-bg: #4f805c;
   --timeline-done-fg: #ffffff;
   /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
@@ -947,11 +953,11 @@
   --timeline-title-fg: #1a1a2e;
   --timeline-time-fg: #7468c2;
   --timeline-body-fg: #565670;
-  --timeline-bullet-fg: #6b7280;
+  --timeline-bullet-fg: var(--neutral-500);
   /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
      tag beside the newest release (493:8537). */
-  --timeline-pill-bg: #f3f4f6;
-  --timeline-pill-fg: #4b5563;
+  --timeline-pill-bg: var(--neutral-100);
+  --timeline-pill-fg: var(--neutral-600);
   --timeline-pill-current-bg: var(--brand-active);
   --timeline-pill-current-fg: #ffffff;
   /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
@@ -1064,8 +1070,8 @@
      (#1a1535) with a darker footer, and the row that is highlighted there
      takes white rather than the brand. */
   --cmd-surface: #ffffff;
-  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (#e2e8f0): two
-     units of green and three of blue apart, and one source beats two. The
+  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (now #e6e5ed,
+     since the ramp moved off slate onto the lilac neutral axis). The
      footer and the key badge come off the same scale for the same reason. */
   --cmd-border: var(--neutral-200);
   --cmd-footer-bg: var(--neutral-50);
@@ -1123,15 +1129,18 @@
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
      #dbdbdb. Ink at 25% dims the page just as clearly. */
+  /* 遮罩只有兩階，而且兩階同色：一般的遮擋（對話框、抽屜、指令面板）與
+     全視窗阻斷（Loading Overlay）。亮色用系統墨色，深色用頁面底色。 */
   --scrim: rgba(26, 26, 46, 0.25);
+  --scrim-strong: rgba(26, 26, 46, 0.55);
 
   /* ---- Drawer (website 451:7766; the library's own matrix at 355:216) ----
      Unlike the dialog, the drawer is not glass: it is an opaque sheet against
      the edge of the screen, divided by a hairline under its header and above
      its footer. */
   --drw-surface: #ffffff;
-  --drw-divider: #e8eef4;
-  --drw-title: #0f172a;
+  --drw-divider: var(--neutral-200);
+  --drw-title: var(--neutral-800);
   /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
      muted-foreground the component was borrowing. */
   --drw-body: #515353;
@@ -1149,7 +1158,7 @@
      The system's hard block: a scrim over the whole window with a glass card
      in the middle of it. Light dims to black at half and blurs 5 behind it,
      and the card is white glass on a brand edge (1966:391). */
-  --lo-scrim: rgba(0, 0, 0, 0.5);
+  --lo-scrim: var(--scrim-strong);
   --lo-scrim-blur: 5px;
   --lo-bloom: none;
   --lo-card-bg: rgba(255, 255, 255, 0.9);
@@ -1205,7 +1214,7 @@
      cool shadow the preview panels do — just enough to say it is above the
      page rather than cut into it. */
   --menu-surface-shadow:
-    0 12px 32px -10px rgba(11, 17, 32, 0.18), 0 2px 6px -2px rgba(11, 17, 32, 0.08);
+    0 12px 32px -10px rgba(11, 11, 20, 0.18), 0 2px 6px -2px rgba(11, 11, 20, 0.08);
   --menu-item-fg: #515353;
   /* 312:3881 documents five row states. Hover is a brand wash, not the brand
      itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
@@ -1222,7 +1231,7 @@
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
      its radius. */
   --tree-shell-bg: #ffffff;
-  --tree-shell-border: #e5e7eb;
+  --tree-shell-border: var(--neutral-200);
   --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
   --tree-label-fg: #515353;
   --tree-meta-fg: #717171;
@@ -1286,7 +1295,7 @@
   --ls-title-fg: #1a1c1c;
   --ls-body-fg: #373750;
   --ls-meta-fg: #41378c;
-  --ls-card-border: #e2e8f0;
+  --ls-card-border: var(--neutral-200);
   --ls-card-bg: #ffffff;
   --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   /* Hover and Active, off the library's 5-state matrix (116:409 divided,
@@ -1306,19 +1315,25 @@
   --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ls-card-active-border: var(--brand-active);
   --ls-card-active-shadow: 0 0 #0000;
-  --es-tile-bg: color-mix(in srgb, #515353 10%, transparent);
+  /* 圖示磚刻意是中性的，不是品牌淡調。File Upload、Command Palette、List 的
+     磚之所以帶品牌色，是因為那些磚可互動或代表啟用中的狀態；Empty State 的
+     圖示純粹是裝飾，而這個元件裡通常還有一顆紫色 CTA —— 磚也染紫的話，構圖
+     裡最大、最上面的那個紫色物件反而是不能點的。
+     用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
+     #e9eaea，在淡紫的頁面上帶綠味。 */
+  --es-tile-bg: var(--neutral-100);
   --es-glyph: #515353;
   --es-title-fg: #1a1c1c;
   --es-body-fg: #565670;
   --dl-term-fg: #1a1c1c;
   --dl-detail-fg: #565670;
   --dl-rule: rgba(201, 196, 212, 0.15);
-  --dl-lead-fg: #c0c5ce;
+  --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
-  --tb-head-bg: #f2f3f8;
+  --tb-head-bg: var(--neutral-100);
   --tb-head-fg: #6b6e78;
-  --tb-head-border: #f1f5f9;
-  --tb-row-border: #f8fafc;
+  --tb-head-border: var(--neutral-100);
+  --tb-row-border: var(--neutral-50);
   --tb-cell-fg: #515353;
   /* Row fills. Same values the Checkbox page's Table Integration uses
      (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
@@ -1328,7 +1343,7 @@
   --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
      leaving it a bare fill. Same value the Checkbox page uses. */
-  --tb-row-outline: #e0e8ef;
+  --tb-row-outline: var(--neutral-200);
   /* The frozen column has to occlude what scrolls under it, so unlike
      266:1839 — which is transparent because nothing scrolls in a mock — it
      takes the panel's own surface. --background was wrong here: that is the
@@ -1382,7 +1397,7 @@
   --ac-body-fg: #474552;
   /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
   --ac-disabled-radius: 8px;
-  --ac-disabled-border: rgba(195, 198, 214, 0.2);
+  --ac-disabled-border: rgba(210, 208, 220, 0.2);
   --ac-disabled-fg: #737685;
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
   --ac-disabled-opacity: 0.6;
@@ -1405,7 +1420,7 @@
   --cd-meta: #565670;
   --cd-time: #6d6a7a;
   --cd-row-bg: #ffffff;
-  --cd-row-border: #e2e8f0;
+  --cd-row-border: var(--neutral-200);
   --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --cd-bar-label: #4d4d4d;
 
@@ -1530,13 +1545,13 @@
      follows the switch. */
   --avatar-fallback-bg: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
   --avatar-fallback-fg: #ffffff;
-  --avatar-overflow-bg: #1e1a4a;
+  --avatar-overflow-bg: var(--neutral-700);
   --avatar-overflow-fg: #ffffff;
   --avatar-ring-color: var(--neutral-900);
   --avatar-status-online: #22c55e;
   --avatar-status-busy: #ef4444;
   --avatar-status-away: #f59e0b;
-  --avatar-status-offline: #94a3b8;
+  --avatar-status-offline: var(--neutral-400);
 
   /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
      website page 75:3025) ----
@@ -1547,7 +1562,7 @@
      the design file specifies independently of the global text tokens.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Avatar above. */
-  --cb-border: rgba(178, 197, 255, 0.2);
+  --cb-border: color-mix(in srgb, var(--brand-syncrobotic) 55%, transparent);
   --cb-overlay: rgba(255, 255, 255, 0.05);
   --cb-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.4);
   --cb-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.1);
@@ -1566,7 +1581,7 @@
   --cb-error-dot-shadow: 0 0 10px 0 #ba1a1a;
   --cb-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
   --cb-label-fg: #f0f0f5;
-  --cb-label-muted-fg: rgba(195, 198, 214, 0.6);
+  --cb-label-muted-fg: rgba(210, 208, 220, 0.6);
   --cb-label-error-fg: rgba(255, 82, 82, 0.9);
   --cb-desc-fg: #b0b0c4;
   --cb-rule: rgba(255, 255, 255, 0.1);
@@ -1592,7 +1607,7 @@
   --cbx-label-error-fg: #ff5252;
   --cbx-px: 21px;
   --cbx-border: color-mix(in srgb, var(--brand-tint-strong) 65%, transparent);
-  --cbx-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-blur: 16px;
   --cbx-shadow: 0 0 #0000;
   --cbx-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
@@ -1609,7 +1624,7 @@
   --cbx-helper-tracking: -0.25px;
   --cbx-chips-px: 11px;
   --cbx-chips-border: color-mix(in srgb, var(--brand-tint-strong) 65%, transparent);
-  --cbx-chips-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-chips-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-chips-blur: 16px;
   --cbx-chips-shadow: 0 0 #0000;
   --cbx-chips-ring: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
@@ -1623,12 +1638,12 @@
   --cbx-chip-remove-opacity: 0.9;
   --cbx-add-fg: rgba(255, 255, 255, 0.6);
   --cbx-hover-border: var(--brand-tint-strong);
-  --cbx-hover-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-hover-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-hover-fg: #f0f0f5;
   --cbx-hover-shadow: 0 0 30px 0 color-mix(in srgb, var(--brand-glow) 8%, transparent);
   --cbx-open-border: var(--brand-tint-strong);
   --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-glow) 8%, transparent), 0 0 30px 0 color-mix(in srgb, var(--brand-glow) 8%, transparent);
-  --cbx-list-bg: linear-gradient(134.63deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --cbx-list-bg: linear-gradient(134.63deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-list-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
   --cbx-item-fg: #ffffff;
   --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
@@ -1644,7 +1659,7 @@
      the same field. Reproduced through --dtp-size so it is one edit to unify
      if that turns out to be an authoring slip. */
   --dtp-border: color-mix(in srgb, var(--brand-glow) 40%, transparent);
-  --dtp-bg: linear-gradient(139.27deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --dtp-bg: linear-gradient(139.27deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --dtp-blur: 16px;
   /* The dark field carries no outer glow — 143:3784's "Shadow" is the inset
      one below, plus the text-shadow. */
@@ -1660,14 +1675,14 @@
      The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
      re-themes; everything else is mode-specific. Light fades outside days with
      opacity on a purple-grey, dark uses a solid dim slate instead. */
-  --cal-bg: rgba(15, 23, 42, 0.4);
+  --cal-bg: rgba(22, 22, 38, 0.4);
   --cal-border: rgba(255, 255, 255, 0.05);
   --cal-blur: 12px;
   --cal-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-active) 25%, transparent);
   --cal-caption-fg: #ffffff;
-  --cal-weekday-fg: #475569;
-  --cal-day-fg: #cbd5e1;
-  --cal-outside-fg: #334155;
+  --cal-weekday-fg: var(--neutral-500);
+  --cal-day-fg: var(--neutral-300);
+  --cal-outside-fg: var(--neutral-600);
   --cal-range-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --cal-range-fg: #ffffff;
   --cal-outside-opacity: 1;
@@ -1680,10 +1695,10 @@
      which a floating layer needs. */
   --tp-shadow: 0 25px 50px 0 color-mix(in srgb, var(--brand-active) 25%, transparent);
   --tp-label-fg: rgba(255, 255, 255, 0.8);
-  --tp-item-fg: #cbd5e1;
+  --tp-item-fg: var(--neutral-300);
   --tp-selected-bg: color-mix(in srgb, var(--brand-active) 40%, transparent);
   --tp-selected-fg: #ffffff;
-  --tp-sep-fg: #334155;
+  --tp-sep-fg: var(--neutral-600);
 
   /* File Upload — library 322:2172, dark half. */
   --fu-zone-bg: rgba(255, 255, 255, 0.05);
@@ -1696,7 +1711,7 @@
   --fu-icon-fg: #ffffff;
   --fu-label-fg: #f0f0f5;
   --fu-hint-fg: #838393;
-  --fu-row-bg: #2a2446;
+  --fu-row-bg: var(--neutral-700);
   --fu-row-border: rgba(255, 255, 255, 0.05);
   --fu-row-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
   --fu-tile-bg: color-mix(in srgb, var(--brand-active-tint) 10%, transparent);
@@ -1724,7 +1739,7 @@
   /* Input — 59:1790, dark half. */
   --in-px: 21px;
   --in-bg: transparent;
-  --in-bg-image: linear-gradient(146.5deg, rgba(53, 45, 108, 0.25) 0%, rgba(13, 17, 23, 0.85) 100%);
+  --in-bg-image: linear-gradient(146.5deg, rgba(53, 45, 108, 0.25) 0%, rgba(11, 11, 20, 0.85) 100%);
   --in-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
   --in-blur: 16px;
   --in-shadow: 0 0 #0000;
@@ -1743,7 +1758,7 @@
   --in-error-shadow: 0 0 #0000;
 
   /* Radio — library 20:13493, dark half. */
-  --rd-border: #c3c6d6;
+  --rd-border: var(--neutral-300);
   --rd-bg: transparent;
   --rd-shadow: 0 0 #0000;
   --rd-checked-border: var(--brand-glow);
@@ -1769,7 +1784,7 @@
   --sel-bg-image: linear-gradient(
     143.62deg,
     color-mix(in srgb, var(--brand-active) 25%, transparent) 0%,
-    rgba(13, 17, 23, 0.85) 100%
+    rgba(11, 11, 20, 0.85) 100%
   );
   --sel-blur: 16px;
   --sel-shadow: 0 0 #0000;
@@ -1816,7 +1831,7 @@
   --sel-panel-bg-image: linear-gradient(
     134.77deg,
     color-mix(in srgb, var(--brand-active) 25%, transparent) 0%,
-    rgba(13, 17, 23, 0.85) 100%
+    rgba(11, 11, 20, 0.85) 100%
   );
   --sel-panel-blur: 16px;
   --sel-panel-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
@@ -1942,18 +1957,18 @@
   --sw-disabled-opacity: 0.2;
   --sw-disabled-filter: none;
   --sw-row-bg: transparent;
-  --sw-card-bg: rgba(29, 48, 82, 0.3);
-  --sw-card-border: rgba(178, 197, 255, 0.1);
+  --sw-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
+  --sw-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
   --sw-label-fg: #f0f0f5;
   --sw-label-muted-fg: #71718a;
   --sw-label-error-fg: #ff5252;
   --sw-desc-fg: #b0b0c4;
   --rd-title-fg: #f0f0f5;
   --rd-desc-fg: rgba(255, 255, 255, 0.9);
-  --rd-card-bg: rgba(29, 48, 82, 0.3);
-  --rd-card-border: rgba(178, 197, 255, 0.1);
+  --rd-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
+  --rd-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
   --rd-card-shadow: 0 0 #0000;
-  --rd-card-idle-bg: #0f172a;
+  --rd-card-idle-bg: var(--neutral-800);
   --rd-card-idle-border: rgba(255, 255, 255, 0.05);
   --rd-card-idle-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
 
@@ -1981,9 +1996,9 @@
   --progress-value-fg: #ffffff;
   --progress-caption-fg: rgba(255, 255, 255, 0.6);
 
-  --spinner-overlay-bg: rgba(11, 17, 32, 0.6);
+  --spinner-overlay-bg: rgba(11, 11, 20, 0.6);
 
-  --statistic-card-bg: #1e1a36;
+  --statistic-card-bg: var(--neutral-800);
   --statistic-card-border: rgba(255, 255, 255, 0.05);
   /* 491:7886 drops two layers here where light has one thin one. */
   --statistic-card-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.1), 0 4px 3px 0 rgba(0, 0, 0, 0.1);
@@ -2005,9 +2020,9 @@
   --statistic-trend-up-bg: #4f805c;
   --statistic-trend-down-bg: #c0392b;
 
-  --timeline-connector: #334155;
-  --timeline-node-bg: #0f172a;
-  --timeline-node-border: #475569;
+  --timeline-connector: var(--neutral-600);
+  --timeline-node-bg: var(--neutral-800);
+  --timeline-node-border: var(--neutral-600);
   --timeline-done-bg: #4ade80;
   --timeline-done-fg: #ffffff;
   /* Dark drops the brand for plain white here, 493:8784. */
@@ -2016,11 +2031,11 @@
   --timeline-title-fg: #f0f0f5;
   --timeline-time-fg: #b4a8e8;
   --timeline-body-fg: #b0b0c4;
-  --timeline-bullet-fg: #94a3b8;
-  --timeline-pill-bg: #1e293b;
-  --timeline-pill-fg: #94a3b8;
+  --timeline-bullet-fg: var(--neutral-400);
+  --timeline-pill-bg: var(--neutral-700);
+  --timeline-pill-fg: var(--neutral-400);
   --timeline-pill-current-bg: #ffffff;
-  --timeline-pill-current-fg: #0b1120;
+  --timeline-pill-current-fg: var(--neutral-900);
   --timeline-latest-fg: #d4a0a0;
 
   /* Dark keeps the green but lifts it, and hands "in progress" to white
@@ -2035,12 +2050,12 @@
   --stepper-current-bg-hover: #c2c3c7;
   --stepper-current-bg-active: #ffffff;
   --stepper-current-fg: var(--neutral-900);
-  --stepper-upcoming-bg: #1a192b;
-  --stepper-upcoming-border: #2e2d48;
+  --stepper-upcoming-bg: var(--neutral-800);
+  --stepper-upcoming-border: var(--neutral-700);
   --stepper-upcoming-fg: #8a89a6;
   --stepper-line-completed: #4f805c;
   --stepper-line-current: #6d7079;
-  --stepper-line-upcoming: #201e35;
+  --stepper-line-upcoming: var(--neutral-700);
   --stepper-title-completed-fg: #5e8669;
   --stepper-title-current-fg: #f0f0f5;
   --stepper-title-upcoming-fg: #8a89a6;
@@ -2068,9 +2083,10 @@
   /* ---- Top Bar ---- (854:11394 / 854:11584 for the dark pair) */
   --tbar-bg: var(--neutral-900);
   --tbar-border: rgba(255, 255, 255, 0.1);
-  /* 389:10158 frosts to #0e121d over the page's own #0b1120; stated with an
+  /* 389:10158 frosts to #0e121d over the page's own ground (now #0b0b14,
+     --neutral-900); stated with an
      alpha so it still reads as glass over a hero rather than a flat slab. */
-  --tbar-glass-bg: rgba(14, 18, 29, 0.72);
+  --tbar-glass-bg: rgba(11, 11, 20, 0.72);
   --tbar-link-fg: rgba(255, 255, 255, 0.8);
   /* 312:5192 — white at half, which reads as a dim rather than a lift; it is
      what the file draws. */
@@ -2086,7 +2102,7 @@
   --tbar-chip-bg: linear-gradient(
     118deg,
     rgba(83, 71, 168, 0.25) 0%,
-    rgba(13, 17, 23, 0.85) 100%
+    rgba(11, 11, 20, 0.85) 100%
   );
   --tbar-chip-blur: 16px;
   --tbar-chip-shadow: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
@@ -2096,15 +2112,15 @@
   --scrollbar-track: transparent;
 
   /* ---- Command Palette ---- (870:12459 / 870:12938) */
-  --cmd-surface: #1a1535;
-  --cmd-border: #2b2458;
-  --cmd-footer-bg: #14102a;
+  --cmd-surface: var(--neutral-800);
+  --cmd-border: var(--neutral-700);
+  --cmd-footer-bg: color-mix(in srgb, var(--neutral-800) 55%, var(--neutral-900));
   --cmd-footer-fg: rgba(255, 255, 255, 0.7);
   --cmd-placeholder: rgba(255, 255, 255, 0.6);
   --cmd-heading: rgba(255, 255, 255, 0.5);
   --cmd-title: #ffffff;
   --cmd-desc: rgba(255, 255, 255, 0.7);
-  --cmd-tile-bg: #0f0b26;
+  --cmd-tile-bg: color-mix(in srgb, var(--neutral-800) 55%, var(--neutral-900));
   --cmd-tile-fg: #ffffff;
   --cmd-row-active-bg: rgba(255, 255, 255, 0.1);
   /* The stripe goes white here, not brand: the tile beside it is already the
@@ -2121,14 +2137,14 @@
   --cmd-kbd-bg: rgba(255, 255, 255, 0.06);
   --cmd-kbd-border: transparent;
   --cmd-kbd-fg: rgba(230, 225, 255, 0.7);
-  --cmd-key-bg: #26233b;
+  --cmd-key-bg: var(--neutral-700);
   --cmd-key-border: rgba(255, 255, 255, 0.1);
   --cmd-key-fg: rgba(255, 255, 255, 0.7);
   --cmd-key-shadow: 0 0 #0000;
   --cmd-fade: linear-gradient(180deg, rgba(26, 21, 53, 0) 0%, #1a1535 100%);
 
   /* ---- Dialog ---- (293:4324 / 293:4351) */
-  --dlg-surface: #1e1a36;
+  --dlg-surface: var(--neutral-800);
   --dlg-border: rgba(255, 255, 255, 0.1);
   --dlg-blur: 30px;
   --dlg-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 25%, transparent);
@@ -2137,10 +2153,11 @@
   --dlg-body: #b0b0c4;
   --dlg-divider: rgba(255, 255, 255, 0.08);
   /* Dark's panels are opaque, so the scrim can be as deep as it likes. */
-  --scrim: rgba(0, 0, 0, 0.55);
+  --scrim: rgba(11, 11, 20, 0.55);
+  --scrim-strong: rgba(11, 11, 20, 0.85);
 
   /* ---- Drawer ---- (355:1839) */
-  --drw-surface: #1e1a36;
+  --drw-surface: var(--neutral-800);
   --drw-divider: #403d54;
   --drw-title: #f0f0f5;
   /* The file leaves #515353 in the dark variant too, which on this panel is
@@ -2157,7 +2174,7 @@
   /* ---- Loading Overlay ---- (1966:455 / 1966:512) — dark does not blur the
      page away, it drowns it at 85%, and blooms the brand out of the middle
      once the work lands. The tick inverts: a white disc with a dark check. */
-  --lo-scrim: rgba(15, 11, 38, 0.85);
+  --lo-scrim: var(--scrim-strong);
   --lo-scrim-blur: 0px;
   --lo-bloom: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(83, 71, 168, 0.12), rgba(15, 11, 38, 0));
   --lo-card-bg: rgba(255, 255, 255, 0.05);
@@ -2202,7 +2219,7 @@
      This is the same colour with the backdrop taken out of the equation —
      89% of #191e2d composites to #171d2c over the panel and stays dark
      anywhere else, while the 11% left keeps the blur worth having. */
-  --menu-surface-bg: rgba(25, 30, 45, 0.89);
+  --menu-surface-bg: rgba(22, 22, 38, 0.89);
   --menu-surface-border: rgba(255, 255, 255, 0.14);
   /* 403:12739 blurs harder on dark — there is more behind it to soften. */
   --menu-surface-blur: 20px;
@@ -2227,7 +2244,7 @@
      border uses, which is the family the rest of the dark scope is in. */
   --menu-separator: rgba(255, 255, 255, 0.1);
   --menu-label-fg: rgba(255, 255, 255, 0.5);
-  --tree-shell-bg: #1e1a36;
+  --tree-shell-bg: var(--neutral-800);
   --tree-shell-border: rgba(255, 255, 255, 0.05);
   --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
   --tree-label-fg: rgba(255, 255, 255, 0.9);
@@ -2250,7 +2267,7 @@
      #10B981, #F59E0B. */
   --chart-1-bright: var(--brand-chart-bright-dark);
   --chart-grid: rgba(255, 255, 255, 0.1);
-  --chart-track: #404759;
+  --chart-track: var(--neutral-600);
 
   /* ---- Table (website 188:6444 / library 107:930) ----
      Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
@@ -2265,9 +2282,9 @@
   /* See :root. */
   --ls-title-fg: #f0f0ff;
   --ls-body-fg: #c8c8dc;
-  --ls-meta-fg: #aab4d2;
+  --ls-meta-fg: var(--text-secondary);
   --ls-card-border: rgba(255, 255, 255, 0.1);
-  --ls-card-bg: #17152e;
+  --ls-card-bg: var(--neutral-800);
   --ls-card-shadow: 0 0 #0000;
   /* See :root — but dark inverts the pair. Here the press is the *brighter*
      of the two, because on a dark ground a wash of white is what reads as
@@ -2277,14 +2294,14 @@
   --ls-row-active-bg: #443e5c;
   --ls-row-active-ring: #9d95d1;
   --ls-row-active-title: #c4b5fd;
-  --ls-card-hover-bg: #2a2446;
+  --ls-card-hover-bg: var(--neutral-700);
   --ls-card-hover-border: rgba(255, 255, 255, 0.05);
   --ls-card-hover-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
   --ls-card-active-bg: rgba(255, 255, 255, 0.1);
   --ls-card-active-border: rgba(157, 149, 209, 0.6);
   --ls-card-active-shadow: 0 4px 40px 0 rgba(83, 71, 168, 0.08);
-  --es-tile-bg: rgba(255, 255, 255, 0.1);
-  --es-glyph: #ffffff;
+  --es-tile-bg: var(--neutral-800);
+  --es-glyph: var(--text-secondary);
   --es-title-fg: #f0f0ff;
   --es-body-fg: #b0b0c4;
   --dl-term-fg: #f0f0ff;
@@ -2292,9 +2309,9 @@
   --dl-rule: rgba(255, 255, 255, 0.1);
   --dl-lead-fg: #6b7086;
   --dl-accent-fg: var(--brand-active-dark);
-  --tb-head-bg: #1b2233;
+  --tb-head-bg: var(--neutral-800);
   --tb-head-fg: #9397a0;
-  --tb-head-border: #374356;
+  --tb-head-border: var(--neutral-600);
   --tb-row-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --tb-cell-fg: #f0f0f5;
   /* See :root. On dark the tints are white rather than brand. */
@@ -2334,7 +2351,7 @@
   --sb-toggle-active-bg: rgba(255, 255, 255, 0.28);
 
   --tooltip-bg: rgba(255, 255, 255, 0.9);
-  --tooltip-fg: #0f172a;
+  --tooltip-fg: var(--neutral-800);
   --tooltip-border: rgba(201, 196, 212, 0.15);
   --tooltip-arrow: #e7e8ea;
 
@@ -2393,7 +2410,7 @@
      The hover and open label is #a59edb in the file, off the ramp for the same
      reason; --brand-glow lightened 10% lands on #a69fd6, dOK 0.0087 - closer
      than the Radio page's accepted #7b6fce -> --brand-tint-strong at 0.0185. */
-  --ac-bg: #0f172a;
+  --ac-bg: var(--neutral-800);
   --ac-border: var(--neutral-700);
   --ac-fg: #ffffff;
   --ac-shadow: 0 0 #0000;
@@ -2404,7 +2421,7 @@
   --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
     0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
-  --ac-open-bg: #020617;
+  --ac-open-bg: var(--neutral-900);
   --ac-open-border: color-mix(in srgb, var(--brand-active) 50%, transparent);
   --ac-open-fg: color-mix(in oklab, var(--brand-glow) 90%, #ffffff);
   --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
@@ -2422,21 +2439,20 @@
   --ac-disabled-wash: rgba(0, 0, 0, 0.4);
 
   /* ---- Card - see :root ----
-     #161626 rather than --neutral-800's #151d2e: the file gives the card its
-     own near-neutral panel, a touch warmer than the slate the rest of the dark
-     scope is built on, and the difference is visible against the page. */
-  --cd-bg: #161626;
+     卡片自己的面板色。灰階搬到淡紫軸之後 --neutral-800 就是 #161626，所以這
+     裡不再是「偏離色階的一個例外」，而是同一個值 —— 直接指過去。 */
+  --cd-bg: var(--neutral-800);
   --cd-border: rgba(255, 255, 255, 0.1);
   --cd-title: #f0f0ff;
   --cd-meta: #b0b0c4;
-  --cd-time: #94a3b8;
-  --cd-row-bg: #17152e;
+  --cd-time: var(--neutral-400);
+  --cd-row-bg: var(--neutral-800);
   --cd-row-border: rgba(255, 255, 255, 0.1);
   --cd-row-shadow: 0 0 #0000;
   --cd-bar-label: #cccccc;
 
   /* ---- Chart card - see :root ---- */
-  --ch-card-bg: #161626;
+  --ch-card-bg: var(--neutral-800);
   --ch-card-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
   --ch-title: #f0f0ff;
@@ -2445,7 +2461,7 @@
   --ch-axis-y: rgba(255, 255, 255, 0.5);
   --ch-axis-x: rgba(255, 255, 255, 0.5);
   --ch-legend: rgba(255, 255, 255, 0.8);
-  --ch-tip-bg: rgba(30, 41, 59, 0.8);
+  --ch-tip-bg: rgba(39, 37, 52, 0.8);
   --ch-tip-border: rgba(255, 255, 255, 0.15);
   --ch-tip-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.08);
   --ch-tip-label: #ffffff;
@@ -2457,7 +2473,7 @@
   --ch-gauge-to: var(--brand-chart-bright-dark);
   --ch-gauge2-from: color-mix(in oklab, var(--chart-2) 45%, #ffffff);
   --ch-gauge2-to: var(--chart-2);
-  --ch-slice-gap: #0f1426;
+  --ch-slice-gap: var(--neutral-800);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -2523,7 +2539,7 @@
   --chip-error-bg: #af5a5a;
   --chip-info-bg: #5676ab;
 
-  --divider-color: rgba(139, 150, 163, 0.7);
+  --divider-color: color-mix(in srgb, var(--neutral-400) 70%, transparent);
 
   --skeleton-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
@@ -2536,7 +2552,7 @@
   --avatar-status-online: #22c55e;
   --avatar-status-busy: #ef4444;
   --avatar-status-away: #f59e0b;
-  --avatar-status-offline: #94a3b8;
+  --avatar-status-offline: var(--neutral-400);
 
   /* ---- Checkbox (Figma Components > Checkbox — library node 31:964,
      website page 75:3025) ----
@@ -2569,14 +2585,14 @@
   --cb-label-muted-fg: #737685;
   --cb-label-error-fg: #c0392b;
   --cb-desc-fg: #565670;
-  --cb-rule: rgba(195, 198, 214, 0.1);
-  --cb-table-head-rule: #f1f5f9;
-  --cb-table-head-fg: #64748b;
-  --cb-table-rule: #f8fafc;
+  --cb-rule: rgba(210, 208, 220, 0.1);
+  --cb-table-head-rule: var(--neutral-100);
+  --cb-table-head-fg: var(--neutral-500);
+  --cb-table-rule: var(--neutral-50);
   --cb-table-cell-fg: #515353;
   --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cb-table-row-border: #e0e8ef;
+  --cb-table-row-border: var(--neutral-200);
 
   /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
      library 229:378, website page 335:4584) ----
@@ -2599,7 +2615,7 @@
   --cbx-value-fg: #1a1a2e;
   --cbx-placeholder-fg: #747676;
   --cbx-text-shadow: none;
-  --cbx-disabled-border: rgba(195, 198, 214, 0.2);
+  --cbx-disabled-border: rgba(210, 208, 220, 0.2);
   --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
   --cbx-disabled-fg: #737685;
   --cbx-error-border: #c0392b;
@@ -2621,7 +2637,7 @@
   --cbx-chip-blur: 4px;
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
-  --cbx-add-fg: #686f97;
+  --cbx-add-fg: var(--neutral-500);
   --cbx-hover-border: var(--brand-active);
   --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
   --cbx-hover-fg: var(--brand-active);
@@ -2735,7 +2751,7 @@
   --in-label-fg: #1a1a2e;
   --in-label-muted-fg: #8f8fa8;
   --in-helper-fg: #717171;
-  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-border: rgba(210, 208, 220, 0.2);
   --in-disabled-overlay: rgba(255, 255, 255, 0.5);
   --in-disabled-fg: #737685;
   --in-error: #c0392b;
@@ -2775,7 +2791,7 @@
   --sel-label-fg: #1a1a2e;
   --sel-label-muted-fg: #8f8fa8;
   --sel-disabled-bg: rgba(255, 255, 255, 0.5);
-  --sel-disabled-border: rgba(195, 198, 214, 0.2);
+  --sel-disabled-border: rgba(210, 208, 220, 0.2);
   --sel-disabled-fg: #737685;
   --sel-error: #c0392b;
   --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
@@ -2833,7 +2849,7 @@
   --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
   --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sel-check-title-fg: #434654;
-  --sel-check-title-active-fg: #041b3c;
+  --sel-check-title-active-fg: var(--text-primary);
   --sel-check-caption-fg: #434654;
   --sel-check-caption-opacity: 0.4;
   --sel-check-caption-active-opacity: 0.6;
@@ -2852,13 +2868,13 @@
      Track and thumb are separate surfaces: the track is a neutral rail that
      only error and disabled repaint, while every lit state moves on the
      thumb's glow alone. */
-  --sl-track-bg: #e2e8f0;
+  --sl-track-bg: var(--neutral-200);
   /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
      so hover reads on the thumb and the 1px ring alone. */
   --sl-track-hover-bg: var(--sl-track-bg);
   --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-track-error-bg: #fee2e2;
-  --sl-track-disabled-bg: #e2e8f0;
+  --sl-track-disabled-bg: var(--neutral-200);
   --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
   --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-range-error: #c0392b;
@@ -2888,7 +2904,7 @@
     var(--sl-thumb-error-to) 100%
   );
   --sl-thumb-error-shadow: 0 0 15px 0 rgba(255, 111, 99, 0.08);
-  --sl-thumb-disabled: #94a3b8;
+  --sl-thumb-disabled: var(--neutral-400);
   --sl-tick: var(--brand-lavender);
   --sl-tip-bg: var(--brand-active);
   --sl-tip-fg: #ffffff;
@@ -2943,10 +2959,10 @@
   --rd-title-fg: #1a1a2e;
   --rd-desc-fg: #434654;
   --rd-card-bg: #ffffff;
-  --rd-card-border: #e2e8f0;
+  --rd-card-border: var(--neutral-200);
   --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  --rd-card-idle-bg: #f8fafc;
-  --rd-card-idle-border: #e2e8f0;
+  --rd-card-idle-bg: var(--neutral-50);
+  --rd-card-idle-border: var(--neutral-200);
   --rd-card-idle-shadow: 0 0 #0000;
 
   --card-hairline: rgba(59, 46, 143, 0.05);
@@ -2969,7 +2985,7 @@
   --progress-circular-label: var(--brand-active);
   /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
      under its percentage, 799:11636. */
-  --progress-label-fg: rgba(11, 17, 32, 0.6);
+  --progress-label-fg: rgba(11, 11, 20, 0.6);
   --progress-value-fg: #1a1c1c;
   --progress-caption-fg: #515353;
 
@@ -3001,9 +3017,9 @@
      The rail and its three node states, off 493:8701. The bordered card the
      component used to draw is not Timeline's — 493:8700 is the preview panel
      itself — so the shell tokens are gone with it. */
-  --timeline-connector: #e5e7eb;
+  --timeline-connector: var(--neutral-200);
   --timeline-node-bg: #ffffff;
-  --timeline-node-border: #d1d5db;
+  --timeline-node-border: var(--neutral-300);
   --timeline-done-bg: #4f805c;
   --timeline-done-fg: #ffffff;
   /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
@@ -3013,11 +3029,11 @@
   --timeline-title-fg: #1a1a2e;
   --timeline-time-fg: #7468c2;
   --timeline-body-fg: #565670;
-  --timeline-bullet-fg: #6b7280;
+  --timeline-bullet-fg: var(--neutral-500);
   /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
      tag beside the newest release (493:8537). */
-  --timeline-pill-bg: #f3f4f6;
-  --timeline-pill-fg: #4b5563;
+  --timeline-pill-bg: var(--neutral-100);
+  --timeline-pill-fg: var(--neutral-600);
   --timeline-pill-current-bg: var(--brand-active);
   --timeline-pill-current-fg: #ffffff;
   /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
@@ -3121,8 +3137,8 @@
      (#1a1535) with a darker footer, and the row that is highlighted there
      takes white rather than the brand. */
   --cmd-surface: #ffffff;
-  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (#e2e8f0): two
-     units of green and three of blue apart, and one source beats two. The
+  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (now #e6e5ed,
+     since the ramp moved off slate onto the lilac neutral axis). The
      footer and the key badge come off the same scale for the same reason. */
   --cmd-border: var(--neutral-200);
   --cmd-footer-bg: var(--neutral-50);
@@ -3180,15 +3196,18 @@
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
      #dbdbdb. Ink at 25% dims the page just as clearly. */
+  /* 遮罩只有兩階，而且兩階同色：一般的遮擋（對話框、抽屜、指令面板）與
+     全視窗阻斷（Loading Overlay）。亮色用系統墨色，深色用頁面底色。 */
   --scrim: rgba(26, 26, 46, 0.25);
+  --scrim-strong: rgba(26, 26, 46, 0.55);
 
   /* ---- Drawer (website 451:7766; the library's own matrix at 355:216) ----
      Unlike the dialog, the drawer is not glass: it is an opaque sheet against
      the edge of the screen, divided by a hairline under its header and above
      its footer. */
   --drw-surface: #ffffff;
-  --drw-divider: #e8eef4;
-  --drw-title: #0f172a;
+  --drw-divider: var(--neutral-200);
+  --drw-title: var(--neutral-800);
   /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
      muted-foreground the component was borrowing. */
   --drw-body: #515353;
@@ -3206,7 +3225,7 @@
      The system's hard block: a scrim over the whole window with a glass card
      in the middle of it. Light dims to black at half and blurs 5 behind it,
      and the card is white glass on a brand edge (1966:391). */
-  --lo-scrim: rgba(0, 0, 0, 0.5);
+  --lo-scrim: var(--scrim-strong);
   --lo-scrim-blur: 5px;
   --lo-bloom: none;
   --lo-card-bg: rgba(255, 255, 255, 0.9);
@@ -3256,7 +3275,7 @@
      cool shadow the preview panels do — just enough to say it is above the
      page rather than cut into it. */
   --menu-surface-shadow:
-    0 12px 32px -10px rgba(11, 17, 32, 0.18), 0 2px 6px -2px rgba(11, 17, 32, 0.08);
+    0 12px 32px -10px rgba(11, 11, 20, 0.18), 0 2px 6px -2px rgba(11, 11, 20, 0.08);
   --menu-item-fg: #515353;
   /* 312:3881 documents five row states. Hover is a brand wash, not the brand
      itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
@@ -3273,7 +3292,7 @@
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
      its radius. */
   --tree-shell-bg: #ffffff;
-  --tree-shell-border: #e5e7eb;
+  --tree-shell-border: var(--neutral-200);
   --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
   --tree-label-fg: #515353;
   --tree-meta-fg: #717171;
@@ -3334,7 +3353,7 @@
   --ls-title-fg: #1a1c1c;
   --ls-body-fg: #373750;
   --ls-meta-fg: #41378c;
-  --ls-card-border: #e2e8f0;
+  --ls-card-border: var(--neutral-200);
   --ls-card-bg: #ffffff;
   --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   /* Hover and Active, off the library's 5-state matrix (116:409 divided,
@@ -3354,19 +3373,25 @@
   --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ls-card-active-border: var(--brand-active);
   --ls-card-active-shadow: 0 0 #0000;
-  --es-tile-bg: color-mix(in srgb, #515353 10%, transparent);
+  /* 圖示磚刻意是中性的，不是品牌淡調。File Upload、Command Palette、List 的
+     磚之所以帶品牌色，是因為那些磚可互動或代表啟用中的狀態；Empty State 的
+     圖示純粹是裝飾，而這個元件裡通常還有一顆紫色 CTA —— 磚也染紫的話，構圖
+     裡最大、最上面的那個紫色物件反而是不能點的。
+     用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
+     #e9eaea，在淡紫的頁面上帶綠味。 */
+  --es-tile-bg: var(--neutral-100);
   --es-glyph: #515353;
   --es-title-fg: #1a1c1c;
   --es-body-fg: #565670;
   --dl-term-fg: #1a1c1c;
   --dl-detail-fg: #565670;
   --dl-rule: rgba(201, 196, 212, 0.15);
-  --dl-lead-fg: #c0c5ce;
+  --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
-  --tb-head-bg: #f2f3f8;
+  --tb-head-bg: var(--neutral-100);
   --tb-head-fg: #6b6e78;
-  --tb-head-border: #f1f5f9;
-  --tb-row-border: #f8fafc;
+  --tb-head-border: var(--neutral-100);
+  --tb-row-border: var(--neutral-50);
   --tb-cell-fg: #515353;
   /* Row fills. Same values the Checkbox page's Table Integration uses
      (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
@@ -3376,7 +3401,7 @@
   --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
      leaving it a bare fill. Same value the Checkbox page uses. */
-  --tb-row-outline: #e0e8ef;
+  --tb-row-outline: var(--neutral-200);
   /* The frozen column has to occlude what scrolls under it, so unlike
      266:1839 — which is transparent because nothing scrolls in a mock — it
      takes the panel's own surface. --background was wrong here: that is the
@@ -3434,12 +3459,12 @@
   --sb-toggle-hover-bg: rgba(0, 0, 0, 0.1);
   --sb-toggle-active-bg: rgba(0, 0, 0, 0.2);
 
-  --tooltip-bg: rgba(15, 23, 42, 0.95);
+  --tooltip-bg: rgba(22, 22, 38, 0.95);
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
   /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
      shape where it meets a chip that is 95% of itself. */
-  --tooltip-arrow: #0f172a;
+  --tooltip-arrow: var(--neutral-800);
 
   /* The semantic toast is Alert's card (998:12021 is the same node family as
      998:12156), so its colours are --alert-*. What is left here is 325:4596's
@@ -3535,7 +3560,7 @@
   --ac-body-fg: #474552;
   /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
   --ac-disabled-radius: 8px;
-  --ac-disabled-border: rgba(195, 198, 214, 0.2);
+  --ac-disabled-border: rgba(210, 208, 220, 0.2);
   --ac-disabled-fg: #737685;
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
   --ac-disabled-opacity: 0.6;
@@ -3558,7 +3583,7 @@
   --cd-meta: #565670;
   --cd-time: #6d6a7a;
   --cd-row-bg: #ffffff;
-  --cd-row-border: #e2e8f0;
+  --cd-row-border: var(--neutral-200);
   --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --cd-bar-label: #4d4d4d;
 

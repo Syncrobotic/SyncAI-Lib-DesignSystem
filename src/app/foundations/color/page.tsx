@@ -111,6 +111,46 @@ const neutrals: Neutral[] = [
   { token: "text-disabled", hex: "#8F8FA8", desc: "亮背景模式禁用狀態文字", onDark: false },
 ];
 
+/* 元件真正吃的那條灰階。角色色（上面那兩排）講的是「這個顏色負責什麼」，
+   這條講的是「中間的階要用哪一個」—— 兩者必須同一個色相，否則同一頁上會
+   出現兩種灰。三個端點就是角色色本人：50 是亮色頁面底、800 是深色面板、
+   900 是深色頁面底。 */
+type RampStep = { step: string; hex: string; role?: string };
+
+const neutralRamp: RampStep[] = [
+  { step: "50", hex: "#F5F4FA", role: "= bg-base（亮）" },
+  { step: "100", hex: "#F3F3F7" },
+  { step: "200", hex: "#E6E5ED" },
+  { step: "300", hex: "#D2D0DC" },
+  { step: "400", hex: "#9F9CB0" },
+  { step: "500", hex: "#706D82" },
+  { step: "600", hex: "#3D3B4D" },
+  { step: "700", hex: "#272534" },
+  { step: "800", hex: "#161626", role: "= bg-surface（暗）" },
+  { step: "900", hex: "#0B0B14", role: "= bg-base（暗）" },
+];
+
+function RampSwatch({ item }: { item: RampStep }) {
+  const light = Number(item.step) <= 300;
+  return (
+    <div className="flex flex-col gap-2">
+      <div
+        className="flex h-20 items-end rounded-sm p-2"
+        style={{ background: item.hex, border: light ? "1px solid var(--fc-hairline)" : undefined }}
+      >
+        <span className="font-mono text-[10px]" style={{ color: light ? "#1a1a2e" : "#ffffff" }}>
+          {item.hex}
+        </span>
+      </div>
+      <div className="flex items-center gap-1.5">
+        <span className="font-sans text-[10px] whitespace-nowrap text-(--fc-heading-strong)">--neutral-{item.step}</span>
+        <CopyValue value={`var(--neutral-${item.step})`} className="size-3 text-(--text-disabled)" />
+      </div>
+      {item.role ? <span className="font-sans text-[10px] text-(--text-disabled)">{item.role}</span> : null}
+    </div>
+  );
+}
+
 function SectionRule({ title, color }: { title: string; color: string }) {
   return (
     <div className="flex w-full items-center border-b pb-[9px]" style={{ borderColor: "var(--fc-section-rule)" }}>
@@ -394,6 +434,21 @@ export default function FoundationsColorPage() {
             {neutrals.map((item) => (
               <NeutralSwatch key={`${item.token}-${item.hex}`} item={item} />
             ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <p className="max-w-[68ch] text-sm leading-[1.6] text-(--fc-body)">
+            上面兩排是<strong>角色</strong>——每個顏色負責什麼；下面這條是元件實際取用的<strong>階</strong>。
+            兩者必須落在同一個色相上，否則同一個畫面裡會出現兩種灰。三個端點就是角色色本人：
+            50 是亮色頁面底、800 是深色面板、900 是深色頁面底。
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
+            <div className="grid min-w-[860px] grid-cols-10 gap-x-3">
+              {neutralRamp.map((item) => (
+                <RampSwatch key={item.step} item={item} />
+              ))}
+            </div>
           </div>
         </div>
       </section>
