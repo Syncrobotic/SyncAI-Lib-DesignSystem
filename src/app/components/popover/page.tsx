@@ -1,161 +1,175 @@
 "use client";
 
+import * as React from "react";
 import { Copy, Lightbulb, Pencil, Trash2 } from "lucide-react";
 import { Button } from "@/registry/syncai/ui/button";
 import { Input } from "@/registry/syncai/ui/input";
-import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from "@/registry/syncai/ui/popover";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverItem,
+  PopoverTrigger,
+} from "@/registry/syncai/ui/popover";
+import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-/* ------------------------------------------------------------------------
- * Static surface mocks
+/* ---------------------------------------------------------------------------
+ * Website 166:5690 — 01 Action Menu (166:5777), 02 Micro Form (166:5824) and
+ * 03 Guidance Hint (166:5836). Each is a trigger with a 256 panel under it,
+ * which is what a popover is: it opens where it was asked for.
  *
- * Radix Popover always portals `PopoverContent` to `document.body`, which
- * escapes the docs' forced `.light` / `.dark` `PreviewPanel` scope — an
- * "opened" popover rendered that way would follow the page's global theme
- * instead of the panel it's supposed to be shown in. To faithfully show the
- * Figma spec's permanently-open light + dark surfaces side by side, these
- * mocks reproduce the exact `PopoverContent` visual (same tokens, radius,
- * shadow) as plain, non-portaled markup that lives inside the panel's DOM
- * subtree. A genuinely interactive Popover is demonstrated separately in
- * "04. Live Example" below.
- * ---------------------------------------------------------------------- */
+ * The panel portals to the body, so it carries the panel's mode and the
+ * strip's brand with it the way the dialog and drawer do.
+ * ------------------------------------------------------------------------- */
 
-function MockSurface({ className, children }: { className?: string; children: React.ReactNode }) {
+function useScope(dark?: boolean) {
+  const brand = useBrand();
+  return { className: dark ? "dark" : "light", "data-brand": brand } as const;
+}
+
+/* ------------------------------ 01. Action Menu ------------------------------ */
+
+function ActionMenuDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
+  const [ran, setRan] = React.useState<string | null>(null);
+
   return (
-    <div className={cn("w-64 rounded-xl border border-input bg-popover text-popover-foreground shadow-e2", className)}>
-      {children}
+    <div className="flex flex-col items-center gap-3">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button>更多操作</Button>
+        </PopoverTrigger>
+        <PopoverContent align="start" {...scope} className={scope.className}>
+          <PopoverClose asChild>
+            <PopoverItem onClick={() => setRan("編輯")}>
+              <Pencil aria-hidden="true" />
+              編輯
+            </PopoverItem>
+          </PopoverClose>
+          <PopoverClose asChild>
+            <PopoverItem onClick={() => setRan("複製")}>
+              <Copy aria-hidden="true" />
+              複製
+            </PopoverItem>
+          </PopoverClose>
+          <PopoverClose asChild>
+            <PopoverItem destructive onClick={() => setRan("刪除")}>
+              <Trash2 aria-hidden="true" />
+              刪除
+            </PopoverItem>
+          </PopoverClose>
+        </PopoverContent>
+      </Popover>
+      <p className="h-4 font-sans text-xs text-(--fc-body)">{ran ? `已執行：${ran}` : null}</p>
     </div>
   );
 }
 
-function MockStack({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col items-start gap-2">{children}</div>;
-}
+/* ------------------------------ 02. Micro Form ------------------------------- */
 
-/* --------------------------------- 01. Action Menu --------------------------------- */
+function MicroFormDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
+  const [name, setName] = React.useState("");
+  const [saved, setSaved] = React.useState<string | null>(null);
+  const id = `rename-${dark ? "dark" : "light"}`;
 
-function MockMenuItem({
-  icon: Icon,
-  destructive,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
-  destructive?: boolean;
-  children: React.ReactNode;
-}) {
   return (
-    <div
-      className={cn(
-        "flex items-center gap-3 rounded-md px-3 py-2 font-sans text-sm",
-        destructive ? "text-destructive" : "text-foreground",
-      )}
-    >
-      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-      {children}
+    <div className="flex flex-col items-center gap-3">
+      <Popover>
+        <PopoverTrigger asChild>
+          <Button>重新命名</Button>
+        </PopoverTrigger>
+        {/* 166:5824 — a form popover breathes at 16 rather than the menu's 8. */}
+        <PopoverContent align="start" {...scope} className={cn("flex flex-col gap-4 p-4", scope.className)}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor={id} className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
+              節點名稱
+            </label>
+            <Input id={id} value={name} onChange={(event) => setName(event.target.value)} placeholder="請輸入內容..." />
+          </div>
+          <PopoverClose asChild>
+            <Button size="sm" className="w-full" onClick={() => setSaved(name || "Primary_Core_v2")}>
+              儲存
+            </Button>
+          </PopoverClose>
+        </PopoverContent>
+      </Popover>
+      <p className="h-4 font-sans text-xs text-(--fc-body)">{saved ? `已儲存：${saved}` : null}</p>
     </div>
   );
 }
 
-function ActionMenuMock() {
-  return (
-    <MockStack>
-      <Button size="lg">Label</Button>
-      <MockSurface className="flex flex-col gap-1 p-1">
-        <MockMenuItem icon={Pencil}>編輯</MockMenuItem>
-        <MockMenuItem icon={Copy}>複製</MockMenuItem>
-        <MockMenuItem icon={Trash2} destructive>
-          刪除
-        </MockMenuItem>
-      </MockSurface>
-    </MockStack>
-  );
-}
+/* ----------------------------- 03. Guidance Hint ----------------------------- */
 
-/* --------------------------------- 02. Micro Form --------------------------------- */
+function GuidanceHintDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
 
-function MicroFormMock() {
-  return (
-    <MockStack>
-      <Button size="lg">Label</Button>
-      <MockSurface className="flex flex-col gap-4 p-4">
-        <div className="flex flex-col gap-2">
-          <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">重新命名</p>
-          <Input placeholder="請輸入名稱..." />
-        </div>
-        <Button size="sm" className="w-full">
-          確定
-        </Button>
-      </MockSurface>
-    </MockStack>
-  );
-}
-
-/* --------------------------------- 03. Guidance Hint --------------------------------- */
-
-function GuidanceHintMock() {
-  return (
-    <MockStack>
-      <Button size="lg">Label</Button>
-      <MockSurface className="flex flex-col gap-4 p-5">
-        <div className="flex items-start gap-3">
-          <Lightbulb className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <p className="font-sans text-xs leading-[1.625] text-foreground">這是一個新功能的提示說明。</p>
-        </div>
-        <Button variant="secondary" size="sm" className="w-full">
-          知道了
-        </Button>
-      </MockSurface>
-    </MockStack>
-  );
-}
-
-/* ----------------------------- 04. Live Example ----------------------------- */
-
-function LiveMenuItem({
-  icon: Icon,
-  destructive,
-  children,
-}: {
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
-  destructive?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <PopoverClose asChild>
-      <button
-        type="button"
-        className={cn(
-          "flex w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-left font-sans text-sm outline-none select-none hover:bg-accent hover:text-accent-foreground",
-          destructive ? "text-destructive hover:bg-destructive/10 hover:text-destructive" : "text-foreground",
-        )}
-      >
-        <Icon className="size-3.5 shrink-0" aria-hidden="true" />
-        {children}
-      </button>
-    </PopoverClose>
-  );
-}
-
-function LiveActionMenuDemo({ dark }: { dark?: boolean }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button size="lg">Label</Button>
+        <Button>新功能</Button>
       </PopoverTrigger>
-      <PopoverContent showArrow align="start" className={cn("flex w-64 flex-col gap-1 p-1", dark && "dark")}>
-        <LiveMenuItem icon={Pencil}>編輯</LiveMenuItem>
-        <LiveMenuItem icon={Copy}>複製</LiveMenuItem>
-        <LiveMenuItem icon={Trash2} destructive>
-          刪除
-        </LiveMenuItem>
+      {/* 166:5836 — the roomiest of the three: 20 all round. */}
+      <PopoverContent align="start" {...scope} className={cn("flex flex-col gap-4 p-5", scope.className)}>
+        <p className="flex items-start gap-3 font-sans text-[14px]/[20px] text-(--menu-item-fg)">
+          {/* Same colour as the words it sits with, like a menu row's glyph. */}
+          <Lightbulb className="size-[18px] shrink-0" aria-hidden="true" />
+          這是一個新功能的提示說明。
+        </p>
+        <PopoverClose asChild>
+          <Button size="sm" className="w-full">
+            知道了
+          </Button>
+        </PopoverClose>
       </PopoverContent>
     </Popover>
   );
 }
 
-/* --------------------------------------- Page ---------------------------------------- */
+/* ---------------------------------- Page ------------------------------------- */
+
+const actionMenuCode = `<Popover>
+  <PopoverTrigger asChild>
+    <Button>更多操作</Button>
+  </PopoverTrigger>
+  <PopoverContent align="start">
+    <PopoverClose asChild>
+      <PopoverItem><Pencil />編輯</PopoverItem>
+    </PopoverClose>
+    <PopoverClose asChild>
+      <PopoverItem><Copy />複製</PopoverItem>
+    </PopoverClose>
+    {/* 刪除走自己的紅 (#c0392b) */}
+    <PopoverClose asChild>
+      <PopoverItem destructive><Trash2 />刪除</PopoverItem>
+    </PopoverClose>
+  </PopoverContent>
+</Popover>`;
+
+const microFormCode = `{/* 表單型的內距是 16，選單型是 8 */}
+<PopoverContent align="start" className="flex flex-col gap-4 p-4">
+  <div className="flex flex-col gap-2">
+    <label htmlFor="rename">節點名稱</label>
+    <Input id="rename" placeholder="請輸入內容..." />
+  </div>
+  <PopoverClose asChild>
+    <Button size="sm" className="w-full">儲存</Button>
+  </PopoverClose>
+</PopoverContent>`;
+
+const guidanceCode = `{/* 提示型的內距是 20 */}
+<PopoverContent align="start" className="flex flex-col gap-4 p-5">
+  <p className="flex items-start gap-3 text-[14px]/[20px]">
+    <Lightbulb className="size-[18px]" />
+    這是一個新功能的提示說明。
+  </p>
+  <PopoverClose asChild>
+    <Button size="sm" className="w-full">知道了</Button>
+  </PopoverClose>
+</PopoverContent>`;
 
 export default function PopoverPage() {
   return (
@@ -165,70 +179,61 @@ export default function PopoverPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Popover</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Popover是當用戶點擊特定元素時，在該元素周圍原地浮起一個微型面板，以提供延伸資訊或專屬的操作組合，且不中斷用戶當前的主要工作流，作為一個上下文相關的容器，Popover
-            遵循原地觸發、聚焦操作、隨點隨關的原則，能有效收納次要的複雜表單或設定項目。
+            Popover
+            是當使用者點擊特定元素時，在該元素周圍原地浮起一個微型面板的非阻斷式容器，作為一個強烈的上下文相關載體，遵循原地觸發、聚焦操作、隨點隨關的原則，能有效在不中斷用戶當前主要工作流的前提下，收納次要的複雜表單或設定項目。
           </p>
         </header>
       </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Action Menu"
-            code={`<Popover>\n  <PopoverTrigger asChild>\n    <Button>Label</Button>\n  </PopoverTrigger>\n  <PopoverContent align="start" className="w-64 flex flex-col gap-1 p-1">\n    <PopoverClose asChild>\n      <button><Pencil /> 編輯</button>\n    </PopoverClose>\n    <PopoverClose asChild>\n      <button><Copy /> 複製</button>\n    </PopoverClose>\n    <PopoverClose asChild>\n      <button className="text-destructive"><Trash2 /> 刪除</button>\n    </PopoverClose>\n  </PopoverContent>\n</Popover>`}
-          >
-            <PreviewPanel className="items-start justify-center">
-              <ActionMenuMock />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start justify-center">
-              <ActionMenuMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Action Menu"
+              code={actionMenuCode}
+              codeFooter="點按鈕打開；選一列就執行並關閉，點面板外面也會關。"
+            >
+              <PreviewPanel className="min-h-[250px] items-start justify-center pt-12">
+                <ActionMenuDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[250px] items-start justify-center pt-12">
+                <ActionMenuDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Micro Form"
-            code={`<Popover>\n  <PopoverTrigger asChild>\n    <Button>Label</Button>\n  </PopoverTrigger>\n  <PopoverContent className="w-64 flex flex-col gap-4 p-4">\n    <Field label="重新命名">\n      <Input placeholder="請輸入名稱..." />\n    </Field>\n    <Button size="sm" className="w-full">確定</Button>\n  </PopoverContent>\n</Popover>`}
-          >
-            <PreviewPanel className="items-start justify-center">
-              <MicroFormMock />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start justify-center">
-              <MicroFormMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Micro Form"
+              code={microFormCode}
+              codeFooter="放得下一個小表單，但不值得為它開一個 Dialog。"
+            >
+              <PreviewPanel className="min-h-[290px] items-start justify-center pt-12">
+                <MicroFormDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[290px] items-start justify-center pt-12">
+                <MicroFormDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="03. Guidance Hint"
-            code={`<Popover>\n  <PopoverTrigger asChild>\n    <Button>Label</Button>\n  </PopoverTrigger>\n  <PopoverContent className="w-64 flex flex-col gap-4 p-5">\n    <div className="flex items-start gap-3">\n      <Lightbulb />\n      <p>這是一個新功能的提示說明。</p>\n    </div>\n    <Button variant="secondary" size="sm" className="w-full">知道了</Button>\n  </PopoverContent>\n</Popover>`}
-          >
-            <PreviewPanel className="items-start justify-center">
-              <GuidanceHintMock />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start justify-center">
-              <GuidanceHintMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Live Example"
-            code={`<Popover>\n  <PopoverTrigger asChild>\n    <Button>Label</Button>\n  </PopoverTrigger>\n  <PopoverContent showArrow align="start" className="w-64 flex flex-col gap-1 p-1">\n    <PopoverClose asChild>\n      <button><Pencil /> 編輯</button>\n    </PopoverClose>\n    <PopoverClose asChild>\n      <button><Copy /> 複製</button>\n    </PopoverClose>\n    <PopoverClose asChild>\n      <button className="text-destructive"><Trash2 /> 刪除</button>\n    </PopoverClose>\n  </PopoverContent>\n</Popover>`}
-          >
-            <PreviewPanel className="items-start justify-center">
-              <LiveActionMenuDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-start justify-center">
-              <LiveActionMenuDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="03. Guidance Hint"
+              code={guidanceCode}
+              codeFooter="一句話的引導與一顆確認鍵。"
+            >
+              <PreviewPanel className="min-h-[250px] items-start justify-center pt-12">
+                <GuidanceHintDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[250px] items-start justify-center pt-12">
+                <GuidanceHintDemo dark />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

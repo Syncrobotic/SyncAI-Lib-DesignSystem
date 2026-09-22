@@ -1,132 +1,153 @@
 "use client";
 
+import * as React from "react";
 import { CircleAlert } from "lucide-react";
 import { Button } from "@/registry/syncai/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncai/ui/tooltip";
+import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-/* ------------------------------------------------------------------------
- * Static surface mocks
+/* ---------------------------------------------------------------------------
+ * Website 175:5978 — 01 None (175:6062), then the four sides: 02 Arrow Top
+ * (175:6082), 03 Arrow Bottom (175:6101), 04 Arrow Left (175:6120) and 05
+ * Arrow Right (175:6139).
  *
- * Radix Tooltip always portals `TooltipContent` to `document.body`, which
- * escapes the docs' forced `.light` / `.dark` `PreviewPanel` scope — a
- * permanently-open tooltip rendered that way would follow the page's global
- * theme instead of the panel it's supposed to be shown in. To faithfully
- * show the Figma spec's permanently-open light + dark surfaces side by side,
- * these mocks reproduce the exact `TooltipContent` visual (same tokens,
- * radius, shadow, arrow) as plain, non-portaled markup that lives inside the
- * panel's DOM subtree. A genuinely interactive Tooltip is demonstrated
- * separately in "06. Live Example" below.
- * ---------------------------------------------------------------------- */
+ * A tooltip belongs to hover and to focus, and it still answers both here. But
+ * a page you read with a pointer that is busy scrolling needs one that stays
+ * put, so a click on the trigger pins it open and another click lets it go —
+ * the same "press it and the component appears" the rest of these pages use.
+ *
+ * The chip portals to the body, so it carries the panel's mode and the strip's
+ * brand with it.
+ * ------------------------------------------------------------------------- */
 
-type ArrowDirection = "up" | "down" | "left" | "right";
-
-const arrowPosition: Record<ArrowDirection, string> = {
-  up: "left-1/2 top-[-5px] -translate-x-1/2 border-x-6 border-b-8",
-  down: "left-1/2 bottom-[-5px] -translate-x-1/2 border-x-6 border-t-8",
-  left: "left-[-5px] top-1/2 -translate-y-1/2 border-y-6 border-r-8",
-  right: "right-[-5px] top-1/2 -translate-y-1/2 border-y-6 border-l-8",
-};
-
-const arrowColorStyle: Record<ArrowDirection, React.CSSProperties> = {
-  up: { borderBottomColor: "var(--tooltip-bg)" },
-  down: { borderTopColor: "var(--tooltip-bg)" },
-  left: { borderRightColor: "var(--tooltip-bg)" },
-  right: { borderLeftColor: "var(--tooltip-bg)" },
-};
-
-function MockArrow({ direction }: { direction: ArrowDirection }) {
-  return (
-    <div
-      className={cn("absolute size-0 border-transparent", arrowPosition[direction])}
-      style={arrowColorStyle[direction]}
-      aria-hidden="true"
-    />
-  );
+function useScope(dark?: boolean) {
+  const brand = useBrand();
+  return { className: dark ? "dark" : "light", "data-brand": brand } as const;
 }
 
-function MockBubble({ arrow, children }: { arrow?: ArrowDirection; children: React.ReactNode }) {
+type Side = "top" | "right" | "bottom" | "left";
+
+/** One trigger and the chip it shows. Hover and focus open it; a click keeps
+ *  it open until the next click. */
+function TooltipDemo({
+  dark,
+  side,
+  showArrow = true,
+  label = "Tooltip text",
+  children,
+}: {
+  dark?: boolean;
+  side: Side;
+  showArrow?: boolean;
+  label?: string;
+  children: React.ReactNode;
+}) {
+  const scope = useScope(dark);
+  const [pinned, setPinned] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const trigger = React.useRef<HTMLSpanElement>(null);
+
+  // Pinned is a state the page put the tooltip in, so anything the reader does
+  // next takes it back out: a press anywhere else, or Escape.
+  React.useEffect(() => {
+    if (!pinned) return;
+    const away = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (trigger.current?.contains(target ?? null)) return;
+      if (target?.closest?.('[data-slot="tooltip-content"]')) return;
+      setPinned(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPinned(false);
+    };
+    document.addEventListener("pointerdown", away, true);
+    document.addEventListener("keydown", escape, true);
+    return () => {
+      document.removeEventListener("pointerdown", away, true);
+      document.removeEventListener("keydown", escape, true);
+    };
+  }, [pinned]);
+
   return (
-    <div className="relative flex items-center rounded-lg border border-(--tooltip-border) bg-(--tooltip-bg) px-[25px] py-[13px] font-sans text-xs whitespace-nowrap text-(--tooltip-fg) shadow-e2 backdrop-blur-[12px]">
-      {children}
-      {arrow ? <MockArrow direction={arrow} /> : null}
-    </div>
-  );
-}
-
-/* --------------------------------- 01. None --------------------------------- */
-
-function NoneMock() {
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <MockBubble>無箭頭的極簡提示</MockBubble>
-      <CircleAlert className="size-5 text-muted-foreground" aria-hidden="true" />
-    </div>
-  );
-}
-
-/* ------------------------------- 02. Arrow Top ------------------------------- */
-
-function ArrowTopMock() {
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <Button size="lg">Label</Button>
-      <MockBubble arrow="up">Tooltip text</MockBubble>
-    </div>
-  );
-}
-
-/* ------------------------------ 03. Arrow Bottom ------------------------------ */
-
-function ArrowBottomMock() {
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <MockBubble arrow="down">Tooltip text</MockBubble>
-      <Button size="lg">Label</Button>
-    </div>
-  );
-}
-
-/* ------------------------------- 04. Arrow Left ------------------------------- */
-
-function ArrowLeftMock() {
-  return (
-    <div className="flex items-center gap-2">
-      <Button size="lg">Label</Button>
-      <MockBubble arrow="left">Tooltip text</MockBubble>
-    </div>
-  );
-}
-
-/* ------------------------------ 05. Arrow Right ------------------------------ */
-
-function ArrowRightMock() {
-  return (
-    <div className="flex items-center gap-2">
-      <MockBubble arrow="right">Tooltip text</MockBubble>
-      <Button size="lg">Label</Button>
-    </div>
-  );
-}
-
-/* ----------------------------- 06. Live Example ----------------------------- */
-
-function LiveTooltipDemo({ dark }: { dark?: boolean }) {
-  return (
-    <Tooltip>
+    <Tooltip open={pinned || hovered} onOpenChange={setHovered}>
       <TooltipTrigger asChild>
-        <Button size="lg">Hover me</Button>
+        <span ref={trigger} onClick={() => setPinned((open) => !open)}>
+          {children}
+        </span>
       </TooltipTrigger>
-      <TooltipContent showArrow side="bottom" className={cn(dark && "dark")}>
-        Tooltip text
+      <TooltipContent
+        side={side}
+        showArrow={showArrow}
+        {...scope}
+        className={cn("flex h-7 items-center", scope.className)}
+      >
+        {label}
       </TooltipContent>
     </Tooltip>
   );
 }
 
-/* --------------------------------------- Page ---------------------------------------- */
+/** 175:6066 — the icon that carries a hidden function, which is the case a
+ *  tooltip exists for. */
+function HintIcon() {
+  return (
+    <button
+      type="button"
+      aria-label="What is this?"
+      className="flex size-5 items-center justify-center rounded-full text-(--fc-body) outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+    >
+      <CircleAlert className="size-5" aria-hidden="true" />
+    </button>
+  );
+}
+
+/* ---------------------------------- Page ------------------------------------- */
+
+const noneCode = `{/* 沒有箭頭：貼著元素本身，用最小的存在感補一句話 */}
+<Tooltip>
+  <TooltipTrigger asChild>
+    <button aria-label="What is this?"><CircleAlert /></button>
+  </TooltipTrigger>
+  <TooltipContent side="top">無箭頭的極簡提示</TooltipContent>
+</Tooltip>`;
+
+const arrowCode = `{/* 四個方向共用同一塊貼片，差別只有 side 與那支 12x6 的箭頭 */}
+<Tooltip>
+  <TooltipTrigger asChild>
+    <Button>Label</Button>
+  </TooltipTrigger>
+  <TooltipContent side="bottom" showArrow>Tooltip text</TooltipContent>
+</Tooltip>`;
+
+const SECTIONS: { title: string; side: Side; code: string; footer: string }[] = [
+  {
+    title: "02. Arrow Top",
+    side: "bottom",
+    code: arrowCode,
+    footer: "箭頭在貼片頂端、指回上方的觸發元素。",
+  },
+  {
+    title: "03. Arrow Bottom",
+    side: "top",
+    code: arrowCode.replace('side="bottom"', 'side="top"'),
+    footer: "貼片落在元素上方，箭頭朝下。",
+  },
+  {
+    title: "04. Arrow Left",
+    side: "right",
+    code: arrowCode.replace('side="bottom"', 'side="right"'),
+    footer: "空間往右，箭頭在左側指回元素。",
+  },
+  {
+    title: "05. Arrow Right",
+    side: "left",
+    code: arrowCode.replace('side="bottom"', 'side="left"'),
+    footer: "空間往左，箭頭在右側指回元素。",
+  },
+];
 
 export default function TooltipPage() {
   return (
@@ -136,98 +157,52 @@ export default function TooltipPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Tooltip</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Tooltip是當用戶的滑鼠懸停（Hover）或聚焦（Focus）於某個特定元素時，提供即時性文字補充說明，通常用於解釋 icon
-            的隱含功能、被省略的長文本、或是非直覺的數據專有名詞，在不佔用、不破壞既有介面空間的前提下，提供最低成本的輔助導航。
+            Tooltip 是當使用者的滑鼠懸停或鍵盤聚焦於某個特定元素時，提供即時性文字補充說明的極輕量元件，專門用於解釋 Icon
+            的隱含功能、被省略的長文本、或是非直覺的數據專有名詞，旨在不佔用、不破壞既有介面空間的前提下，提供最低成本的輔助導航。
           </p>
         </header>
       </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. None"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <button><CircleAlert /></button>\n  </TooltipTrigger>\n  <TooltipContent>無箭頭的極簡提示</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <NoneMock />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <NoneMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. None"
+              code={noneCode}
+              codeFooter="滑過、用鍵盤聚焦，或直接點一下讓它留著；再點一次、點旁邊，或按 Esc 都會收起來。"
+            >
+              <PreviewPanel className="min-h-[200px] items-center justify-center">
+                <TooltipDemo side="top" showArrow={false} label="無箭頭的極簡提示">
+                  <HintIcon />
+                </TooltipDemo>
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[200px] items-center justify-center">
+                <TooltipDemo dark side="top" showArrow={false} label="無箭頭的極簡提示">
+                  <HintIcon />
+                </TooltipDemo>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Arrow Top"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <Button>Label</Button>\n  </TooltipTrigger>\n  <TooltipContent showArrow side="bottom">Tooltip text</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <ArrowTopMock />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <ArrowTopMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="03. Arrow Bottom"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <Button>Label</Button>\n  </TooltipTrigger>\n  <TooltipContent showArrow side="top">Tooltip text</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <ArrowBottomMock />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <ArrowBottomMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="04. Arrow Left"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <Button>Label</Button>\n  </TooltipTrigger>\n  <TooltipContent showArrow side="right">Tooltip text</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <ArrowLeftMock />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <ArrowLeftMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="05. Arrow Right"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <Button>Label</Button>\n  </TooltipTrigger>\n  <TooltipContent showArrow side="left">Tooltip text</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <ArrowRightMock />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <ArrowRightMock />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="06. Live Example"
-            code={`<Tooltip>\n  <TooltipTrigger asChild>\n    <Button>Hover me</Button>\n  </TooltipTrigger>\n  <TooltipContent showArrow side="bottom">Tooltip text</TooltipContent>\n</Tooltip>`}
-          >
-            <PreviewPanel>
-              <LiveTooltipDemo />
-            </PreviewPanel>
-            <PreviewPanel dark>
-              <LiveTooltipDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          {SECTIONS.map((section) => (
+            <Reveal key={section.title}>
+              <ShowcaseSection title={section.title} code={section.code} codeFooter={section.footer}>
+                <PreviewPanel className="min-h-[200px] items-center justify-center">
+                  <TooltipDemo side={section.side}>
+                    <Button>Label</Button>
+                  </TooltipDemo>
+                </PreviewPanel>
+                <PreviewPanel dark className="min-h-[200px] items-center justify-center">
+                  <TooltipDemo dark side={section.side}>
+                    <Button>Label</Button>
+                  </TooltipDemo>
+                </PreviewPanel>
+              </ShowcaseSection>
+            </Reveal>
+          ))}
+        </div>
+      </BrandScope>
     </div>
   );
 }

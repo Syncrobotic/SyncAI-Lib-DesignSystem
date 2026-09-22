@@ -17,7 +17,8 @@ describe("Alert", () => {
         Saved
       </Alert>,
     );
-    expect(screen.getByTestId("alert")).toHaveClass("bg-(--alert-success-bg)", "border-(--alert-success-border)");
+    // 998:12159 gives every hue the same hairline; only the tint changes.
+    expect(screen.getByTestId("alert")).toHaveClass("bg-(--alert-success-bg)", "border-(--alert-border)");
   });
 
   it("applies solid tone fill classes", () => {
@@ -30,22 +31,26 @@ describe("Alert", () => {
   });
 
   it("renders the status icon inferred from the parent variant", () => {
-    render(
+    const { container } = render(
       <Alert variant="warning">
         <AlertIcon data-testid="icon" />
       </Alert>,
     );
-    expect(screen.getByTestId("icon")).toHaveClass("text-(--alert-warning-fg)");
+    // The hue is on the 40px tile the glyph sits in (998:12161); the glyph
+    // itself just takes the size.
+    expect(container.querySelector('[data-slot="alert-icon-tile"]')).toHaveClass("text-(--alert-warning-icon-fg)");
+    expect(screen.getByTestId("icon")).toHaveClass("size-[30px]");
   });
 
-  it("title/description pick up the variant's foreground via context", () => {
+  it("keeps the words neutral and lets the glyph carry the status", () => {
     render(
       <Alert variant="info">
         <AlertTitle>Heads up</AlertTitle>
         <AlertDescription>Details here.</AlertDescription>
       </Alert>,
     );
-    expect(screen.getByText("Heads up")).toHaveClass("text-(--alert-info-fg)");
+    // 998:12165 — the heading is ink, not the hue.
+    expect(screen.getByText("Heads up")).toHaveClass("text-(--alert-title-fg)");
     expect(screen.getByText("Details here.")).toHaveClass("text-(--alert-description-fg)");
   });
 

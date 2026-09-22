@@ -46,7 +46,7 @@ function DrawerOverlay({ className, ...props }: React.ComponentProps<typeof Dial
     <DialogPrimitive.Overlay
       data-slot="drawer-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/50 backdrop-blur-[6px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "fixed inset-0 z-50 bg-(--scrim) backdrop-blur-[6px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         className,
       )}
       {...props}
@@ -55,16 +55,20 @@ function DrawerOverlay({ className, ...props }: React.ComponentProps<typeof Dial
 }
 
 const drawerContentVariants = cva(
-  "fixed z-50 flex flex-col gap-6 bg-popover p-6 text-popover-foreground shadow-e2 outline-none duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+  // 24 of padding all round, and the header and footer heights the sheet
+  // publishes for its own parts: 72/80 down an edge (355:1726), 60/60 across
+  // one (355:2111), where the header also loses its rule. Only the corners
+  // that face the page are rounded — the two against the screen edge are not.
+  "group/drawer fixed z-50 flex flex-col bg-(--drw-surface) p-6 text-foreground shadow-e2 outline-none duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
   {
     variants: {
       side: {
-        top: "inset-x-0 top-0 border-b border-input data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
+        top: "inset-x-0 top-0 rounded-b-2xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
         bottom:
-          "inset-x-0 bottom-0 border-t border-input data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
-        left: "inset-y-0 left-0 border-r border-input data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
+          "inset-x-0 bottom-0 rounded-t-2xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
+        left: "inset-y-0 left-0 rounded-r-2xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
         right:
-          "inset-y-0 right-0 border-l border-input data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
+          "inset-y-0 right-0 rounded-l-2xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
       },
       size: {
         sm: "",
@@ -73,12 +77,15 @@ const drawerContentVariants = cva(
       },
     },
     compoundVariants: [
+      // 355:1769 / 355:1784 / 355:1799 — 320, 480, 640 down an edge.
       { side: ["left", "right"], size: "sm", className: "w-[320px] max-w-[85vw]" },
-      { side: ["left", "right"], size: "default", className: "w-[400px] max-w-[85vw]" },
-      { side: ["left", "right"], size: "lg", className: "w-[560px] max-w-[90vw]" },
+      { side: ["left", "right"], size: "default", className: "w-[480px] max-w-[85vw]" },
+      { side: ["left", "right"], size: "lg", className: "w-[640px] max-w-[90vw]" },
+      // 355:2110 gives the horizontal drawer 305; the other two keep its
+      // proportions, since the file only draws the middle one.
       { side: ["top", "bottom"], size: "sm", className: "h-[240px] max-h-[85vh]" },
-      { side: ["top", "bottom"], size: "default", className: "h-[320px] max-h-[85vh]" },
-      { side: ["top", "bottom"], size: "lg", className: "h-[440px] max-h-[90vh]" },
+      { side: ["top", "bottom"], size: "default", className: "h-[305px] max-h-[85vh]" },
+      { side: ["top", "bottom"], size: "lg", className: "h-[420px] max-h-[90vh]" },
     ],
     defaultVariants: { side: "right", size: "default" },
   },
@@ -113,31 +120,81 @@ function DrawerContent({
         {...props}
       >
         {children}
-        {showClose ? (
-          <DialogPrimitive.Close
-            data-slot="drawer-close-button"
-            className="absolute top-5 right-5 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-3.5"
-          >
-            <X aria-hidden="true" />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        ) : null}
+        {showClose ? <DrawerCloseButton /> : null}
       </DialogPrimitive.Content>
     </DrawerPortal>
   );
 }
 
-function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+/** 1070:553 — the 20px dismiss sits in the header row, aligned with the title. */
+function DrawerCloseButton({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return (
-    <div data-slot="drawer-header" className={cn("flex flex-col gap-2 pr-6 text-left", className)} {...props} />
+    <DialogPrimitive.Close
+      data-slot="drawer-close-button"
+      className={cn(
+        "absolute top-6 right-6 flex h-[var(--drw-head-h)] cursor-pointer items-center rounded-xs text-(--drw-title) opacity-70 outline-none",
+        "transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-5",
+        className,
+      )}
+      {...props}
+    >
+      <X aria-hidden="true" />
+      <span className="sr-only">Close</span>
+    </DialogPrimitive.Close>
   );
 }
 
+/** 355:1726 — the title row: one line, its own height, a rule under it on the
+ *  sides that have one. */
+function DrawerHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-header"
+      className={cn(
+        "flex h-[var(--drw-head-h,72px)] shrink-0 items-center pr-8 text-left",
+        "border-b-[length:var(--drw-head-rule,1px)] border-(--drw-divider)",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** Everything between the two rules, scrolling when there is more of it than
+ *  the sheet is tall (355:1730). */
+function DrawerBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="drawer-body"
+      className={cn(
+        // 16 between fields (355:1730), and the scroller reaches 8 past the
+        // sheet's padding on each side so a focused field's ring is not
+        // clipped by it — overflow-y also clips x.
+        "-mx-2 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-2 py-6",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * 355:1736 — the footer is the sheet's own height, ruled off, and its two
+ * buttons share the width. Across an edge (355:2121) there is less of it and
+ * the pair sits in the middle at a fixed width instead.
+ */
 function DrawerFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="drawer-footer"
-      className={cn("mt-auto flex items-center justify-end gap-4 border-t border-border pt-6", className)}
+      className={cn(
+        "mt-auto flex h-[var(--drw-foot-h,80px)] shrink-0 items-center gap-4 border-t border-(--drw-divider)",
+        "[&>*]:flex-1",
+        "group-data-[side=top]/drawer:justify-center group-data-[side=bottom]/drawer:justify-center",
+        "group-data-[side=top]/drawer:[&>*]:w-[120px] group-data-[side=bottom]/drawer:[&>*]:w-[120px]",
+        "group-data-[side=top]/drawer:[&>*]:flex-none group-data-[side=bottom]/drawer:[&>*]:flex-none",
+        className,
+      )}
       {...props}
     />
   );
@@ -147,7 +204,7 @@ function DrawerTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="drawer-title"
-      className={cn("font-sans text-base font-normal text-foreground", className)}
+      className={cn("font-sans text-[18px] font-medium text-(--drw-title)", className)}
       {...props}
     />
   );
@@ -157,7 +214,7 @@ function DrawerDescription({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DialogPrimitive.Description
       data-slot="drawer-description"
-      className={cn("font-sans text-base leading-relaxed text-muted-foreground", className)}
+      className={cn("font-sans text-[16px]/[24px] text-(--drw-body)", className)}
       {...props}
     />
   );
@@ -170,7 +227,9 @@ export {
   DrawerClose,
   DrawerTrigger,
   DrawerContent,
+  DrawerCloseButton,
   DrawerHeader,
+  DrawerBody,
   DrawerFooter,
   DrawerTitle,
   DrawerDescription,

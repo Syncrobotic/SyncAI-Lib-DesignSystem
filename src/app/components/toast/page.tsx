@@ -1,6 +1,7 @@
 "use client";
 
-import { X } from "lucide-react";
+import * as React from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/registry/syncai/ui/button";
 import {
   Toast,
@@ -8,170 +9,222 @@ import {
   ToastClose,
   ToastDescription,
   ToastIcon,
+  ToastMain,
   ToastProvider,
   ToastTitle,
   ToastViewport,
-  toastVariants,
-  useToastQueue,
+  type ToastPosition,
   type ToastVariant,
 } from "@/registry/syncai/ui/toast";
+import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
-/* ------------------------------------------------------------------------
- * Static surface mocks
+/* ---------------------------------------------------------------------------
+ * Website 325:4387 — 01 Semantic Variants (998:12018) and 02 Simple
+ * (325:4585).
  *
- * Unlike Dialog/Tooltip, Radix `Toast.Root` portals into whichever DOM node
- * registers itself as the `ToastViewport` (found via ref) rather than
- * `document.body` — so a real, mounted `<Toast>` *would* actually render
- * correctly-themed inside a `.light`/`.dark` `PreviewPanel`. Even so, these
- * sections reproduce the Figma spec's permanently-open (non-dismissing,
- * non-auto-expiring) surfaces, so they're built from the same
- * `toastVariants`/`ToastIcon`/`ToastTitle`/`ToastDescription` primitives the
- * real Toast uses (`ToastTitle`/`ToastDescription` are plain, context-free
- * elements upstream, and `ToastIcon` accepts an explicit `variant`), just
- * wrapped in a plain, non-portaled `<div>` instead of `Toast.Root` (which
- * requires a `ToastProvider` ancestor). A genuinely interactive,
- * auto-dismissing Toast is demonstrated separately in "03. Live Example"
- * below.
- * ---------------------------------------------------------------------- */
+ * A toast lives at the edge of the window, not inside a preview frame, so the
+ * page works the way the component does: each section is buttons, and what
+ * they raise appears where a toast actually appears. The six positions of 02
+ * each get their own provider and viewport, all of them on the body — a
+ * `fixed` viewport left in the page would measure itself against whichever
+ * ancestor happens to establish a containing block.
+ *
+ * Leaving the panel means leaving its scope, so every toast carries the
+ * panel's mode and the strip's brand with it.
+ * ------------------------------------------------------------------------- */
 
-function MockCloseIcon() {
-  return (
-    <span aria-hidden="true" className="shrink-0 opacity-70 [&_svg]:size-3.5">
-      <X />
-    </span>
-  );
-}
-
-function MockToastRow({
-  variant,
-  title,
-  description,
-}: {
-  variant: Exclude<ToastVariant, "simple">;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className={cn(toastVariants({ variant }))}>
-      <ToastIcon variant={variant} />
-      <ToastBody>
-        <ToastTitle variant={variant}>{title}</ToastTitle>
-        <ToastDescription variant={variant}>{description}</ToastDescription>
-      </ToastBody>
-      <MockCloseIcon />
-    </div>
-  );
-}
-
-function MockSimpleToast({ children }: { children: React.ReactNode }) {
-  return (
-    <div className={cn(toastVariants({ variant: "simple" }), "w-fit")}>
-      <ToastDescription variant="simple">{children}</ToastDescription>
-    </div>
-  );
-}
-
-function PositionChip({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] backdrop-blur-sm",
-        dark
-          ? "border-white/20 bg-white/5 text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)]"
-          : "border-primary/20 bg-primary/5 text-primary",
-      )}
-    >
-      {children}
-    </span>
-  );
-}
-
-/* --------------------------------- 01. Semantic Variants --------------------------------- */
-
-const semanticVariants: { variant: Exclude<ToastVariant, "simple">; title: string; description: string }[] = [
-  { variant: "success", title: "Success", description: "Profile updated successfully." },
-  { variant: "info", title: "Information", description: "New sync cycle starting." },
-  { variant: "warning", title: "Warning", description: "Storage nearing capacity." },
-  { variant: "error", title: "Error", description: "Connection failed. Retry?" },
+const POSITIONS: { id: ToastPosition; label: string }[] = [
+  { id: "top-left", label: "Top Left" },
+  { id: "top-center", label: "Top Center" },
+  { id: "top-right", label: "Top Right" },
+  { id: "bottom-left", label: "Bottom Left" },
+  { id: "bottom-center", label: "Bottom Center" },
+  { id: "bottom-right", label: "Bottom Right" },
 ];
 
-function SemanticVariantsDemo() {
+/** How long a toast stands before it takes itself away. */
+const DURATION = 4000;
+
+type Fired = {
+  id: number;
+  position: ToastPosition;
+  variant: ToastVariant;
+  title?: string;
+  description: string;
+  scope: { className: string; "data-brand": string };
+};
+
+const StageContext = React.createContext<(toast: Omit<Fired, "id">) => void>(() => {});
+
+/** True once there is a document to portal into, without setting state in an
+ *  effect. */
+function useIsClient() {
+  return React.useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
+function useScope(dark?: boolean) {
+  const brand = useBrand();
+  return { className: dark ? "dark" : "light", "data-brand": brand } as const;
+}
+
+/** One provider and viewport per position, all on the body. */
+function ToastStage({ children }: { children: React.ReactNode }) {
+  const isClient = useIsClient();
+  const [fired, setFired] = React.useState<Fired[]>([]);
+  const nextId = React.useRef(0);
+
+  const fire = React.useCallback((toast: Omit<Fired, "id">) => {
+    const id = nextId.current++;
+    setFired((all) => [...all, { id, ...toast }]);
+  }, []);
+
+  const drop = React.useCallback((id: number) => {
+    setFired((all) => all.filter((toast) => toast.id !== id));
+  }, []);
+
   return (
-    <div className="flex w-full flex-col gap-2">
-      {semanticVariants.map((s) => (
-        <MockToastRow key={s.variant} variant={s.variant} title={s.title} description={s.description} />
+    <>
+      <StageContext.Provider value={fire}>{children}</StageContext.Provider>
+      {isClient
+        ? createPortal(
+            <>
+              {POSITIONS.map(({ id: position }) => (
+                <ToastProvider key={position} duration={DURATION} swipeDirection="right">
+                  {fired
+                    .filter((toast) => toast.position === position)
+                    .map((toast) => (
+                      <Toast
+                        key={toast.id}
+                        variant={toast.variant}
+                        {...toast.scope}
+                        className={toast.scope.className}
+                        onOpenChange={(open) => {
+                          if (!open) drop(toast.id);
+                        }}
+                      >
+                        {toast.variant === "simple" ? (
+                          <ToastDescription>{toast.description}</ToastDescription>
+                        ) : (
+                          <>
+                            <ToastMain>
+                              <ToastIcon />
+                              <ToastBody>
+                                <ToastTitle>{toast.title}</ToastTitle>
+                                <ToastDescription>{toast.description}</ToastDescription>
+                              </ToastBody>
+                            </ToastMain>
+                            <ToastClose />
+                          </>
+                        )}
+                      </Toast>
+                    ))}
+                  <ToastViewport position={position} />
+                </ToastProvider>
+              ))}
+            </>,
+            document.body,
+          )
+        : null}
+    </>
+  );
+}
+
+/* --------------------------- 01. Semantic Variants --------------------------- */
+
+const SEMANTIC: { variant: Exclude<ToastVariant, "simple">; label: string; title: string; description: string }[] = [
+  { variant: "success", label: "Success", title: "Success", description: "Profile updated successfully." },
+  { variant: "info", label: "Info", title: "Information", description: "New sync cycle starting." },
+  { variant: "warning", label: "Warning", title: "Warning", description: "Storage nearing capacity." },
+  { variant: "error", label: "Error", title: "Error", description: "Connection failed. Retry?" },
+];
+
+function SemanticDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
+  const fire = React.useContext(StageContext);
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {SEMANTIC.map((item) => (
+        <Button
+          key={item.variant}
+          variant="secondary"
+          onClick={() =>
+            fire({
+              // 998:12018 stacks these at the top of the frame, and that is
+              // where a status toast belongs: out of the way of the work.
+              position: "top-right",
+              variant: item.variant,
+              title: item.title,
+              description: item.description,
+              scope,
+            })
+          }
+        >
+          {item.label}
+        </Button>
       ))}
     </div>
   );
 }
 
-/* -------------------------------------- 02. Simple -------------------------------------- */
+/* -------------------------------- 02. Simple --------------------------------- */
 
 function SimpleDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
+  const fire = React.useContext(StageContext);
+
   return (
-    <div className="flex w-full flex-col items-start gap-2">
-      <div className="flex flex-wrap items-start gap-2">
-        <PositionChip dark={dark}>Top Left</PositionChip>
-        <PositionChip dark={dark}>Top Center</PositionChip>
-        <PositionChip dark={dark}>Top Right</PositionChip>
-      </div>
-      <div className="flex flex-wrap items-start gap-2">
-        <PositionChip dark={dark}>Bottom Left</PositionChip>
-        <PositionChip dark={dark}>Bottom Center</PositionChip>
-      </div>
-      <PositionChip dark={dark}>Bottom Right</PositionChip>
-      <MockSimpleToast>Message sent to archives.</MockSimpleToast>
+    <div className="flex max-w-[350px] flex-wrap items-center justify-center gap-2">
+      {POSITIONS.map((position) => (
+        <Button
+          key={position.id}
+          variant="secondary"
+          onClick={() =>
+            fire({
+              position: position.id,
+              variant: "simple",
+              description: "Message sent to archives.",
+              scope,
+            })
+          }
+        >
+          {position.label}
+        </Button>
+      ))}
     </div>
   );
 }
 
-/* ----------------------------------- 03. Live Example ----------------------------------- */
+/* ---------------------------------- Page ------------------------------------- */
 
-function LiveToastDemo() {
-  const { toasts, show, dismiss } = useToastQueue();
+const semanticCode = `{/* 四個語意色共用 Alert 的卡片：40 的圖示框、14 bold 標題、12/24 訊息 */}
+<ToastProvider duration={4000}>
+  <Toast variant="success" onOpenChange={(open) => !open && drop(id)}>
+    <ToastMain>
+      <ToastIcon />
+      <ToastBody>
+        <ToastTitle>Success</ToastTitle>
+        <ToastDescription>Profile updated successfully.</ToastDescription>
+      </ToastBody>
+    </ToastMain>
+    <ToastClose />
+  </Toast>
+  <ToastViewport position="top-right" />
+</ToastProvider>`;
 
-  return (
-    <ToastProvider>
-      <Button
-        onClick={() =>
-          show({
-            variant: "success",
-            title: "Success",
-            description: "Profile updated successfully.",
-            duration: 4000,
-          })
-        }
-      >
-        Trigger Toast
-      </Button>
-      {toasts.map((t) => (
-        <Toast
-          key={t.id}
-          variant={t.variant}
-          duration={t.duration}
-          onOpenChange={(open) => {
-            // Delay the state removal past the exit transition (~200ms)
-            // so the animate-out/fade-out classes get to finish playing.
-            if (!open) setTimeout(() => dismiss(t.id), 200);
-          }}
-        >
-          <ToastIcon />
-          <ToastBody>
-            {t.title ? <ToastTitle>{t.title}</ToastTitle> : null}
-            {t.description ? <ToastDescription>{t.description}</ToastDescription> : null}
-          </ToastBody>
-          <ToastClose />
-        </Toast>
-      ))}
-      <ToastViewport />
-    </ToastProvider>
-  );
-}
-
-/* --------------------------------------- Page ---------------------------------------- */
+const simpleCode = `{/* 只有一行字的反色貼片，六個位置各自一個 viewport */}
+<ToastProvider duration={4000}>
+  <Toast variant="simple">
+    <ToastDescription>Message sent to archives.</ToastDescription>
+  </Toast>
+  <ToastViewport position="top-left" />
+</ToastProvider>`;
 
 export default function ToastPage() {
   return (
@@ -181,57 +234,48 @@ export default function ToastPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Toast</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Toast 用於向使用者提供操作後的即時非阻斷式反饋，不會像 Modal / Dialog
-            一樣強制中斷使用者的工作流程，而是默默出現在畫面的邊緣，並在設定的時間（例如 3 到 5
-            秒）後自動淡出。
+            Toast 用於向使用者提供操作後即時、非阻斷式狀態回饋的懸浮貼片，默默出現在畫面的邊緣，並在設定的時間（例如 3 到 5
+            秒）後自動淡出，不佔用任何版面空間。
           </p>
         </header>
       </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Semantic Variants"
-            code={`<Toast variant="success">\n  <ToastIcon />\n  <ToastBody>\n    <ToastTitle>Success</ToastTitle>\n    <ToastDescription>Profile updated successfully.</ToastDescription>\n  </ToastBody>\n  <ToastClose />\n</Toast>\n<Toast variant="info">...</Toast>\n<Toast variant="warning">...</Toast>\n<Toast variant="error">...</Toast>`}
-          >
-            <PreviewPanel className="items-center justify-center">
-              <SemanticVariantsDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-center justify-center">
-              <SemanticVariantsDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <ToastStage>
+          <div className="flex flex-col gap-32">
+            <Reveal>
+              <ShowcaseSection
+                title="01. Semantic Variants"
+                code={semanticCode}
+                codeFooter="一個語意色一顆按鈕；按下去貼片會從畫面右上角落下，四秒後自己收掉，也可以直接關掉或往右滑走。"
+              >
+                <PreviewPanel className="min-h-[180px] items-center justify-center">
+                  <SemanticDemo />
+                </PreviewPanel>
+                <PreviewPanel dark className="min-h-[180px] items-center justify-center">
+                  <SemanticDemo dark />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Simple"
-            code={`<ToastViewport position="top-left" />\n<ToastViewport position="top-center" />\n<ToastViewport position="top-right" />\n<ToastViewport position="bottom-left" />\n<ToastViewport position="bottom-center" />\n<ToastViewport position="bottom-right" />\n\n<Toast variant="simple">\n  <ToastDescription>Message sent to archives.</ToastDescription>\n</Toast>`}
-          >
-            <PreviewPanel className="min-h-70 items-center justify-center">
-              <SimpleDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="min-h-70 items-center justify-center">
-              <SimpleDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="03. Live Example"
-            code={`const { toasts, show, dismiss } = useToastQueue();\n\n<Button onClick={() => show({ variant: "success", title: "Success", description: "Profile updated successfully." })}>\n  Trigger Toast\n</Button>\n\n<ToastProvider>\n  {toasts.map((t) => (\n    <Toast key={t.id} variant={t.variant} onOpenChange={(open) => !open && dismiss(t.id)}>\n      <ToastIcon />\n      <ToastBody>\n        <ToastTitle>{t.title}</ToastTitle>\n        <ToastDescription>{t.description}</ToastDescription>\n      </ToastBody>\n      <ToastClose />\n    </Toast>\n  ))}\n  <ToastViewport />\n</ToastProvider>`}
-          >
-            <PreviewPanel className="items-center justify-center">
-              <LiveToastDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-center justify-center">
-              <LiveToastDemo />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+            <Reveal>
+              <ShowcaseSection
+                title="02. Simple"
+                code={simpleCode}
+                codeFooter="沒有語意色的版本：一行字的反色貼片，六顆按鈕各自把它送到畫面的一個角落。"
+              >
+                <PreviewPanel className="min-h-[180px] items-center justify-center">
+                  <SimpleDemo />
+                </PreviewPanel>
+                <PreviewPanel dark className="min-h-[180px] items-center justify-center">
+                  <SimpleDemo dark />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </Reveal>
+          </div>
+        </ToastStage>
+      </BrandScope>
     </div>
   );
 }

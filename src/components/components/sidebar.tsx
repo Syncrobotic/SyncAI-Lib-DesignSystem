@@ -109,7 +109,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Drawer", true),
       item("Inline Alert", true),
       item("Command Palette", true),
-      item("Spinner", true),
+      item("Loading Overlay", true),
     ],
   },
 ];

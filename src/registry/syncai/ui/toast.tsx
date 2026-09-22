@@ -2,36 +2,41 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { CircleCheck, CircleX, Info, TriangleAlert, X, type LucideIcon } from "lucide-react";
 import { Toast as ToastPrimitive } from "radix-ui";
 
+import {
+  Alert,
+  AlertBody,
+  AlertClose,
+  AlertDescription,
+  AlertIcon,
+  AlertMain,
+  AlertTitle,
+  type AlertVariant,
+} from "@/registry/syncai/ui/alert";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
- * Toast — the system's ambient, non-blocking post-action feedback. Follows
- * the Figma "Toast" spec (node 325:4387): unlike Modal/Dialog, a Toast never
- * interrupts the user's current workflow — it quietly appears at the edge of
- * the screen and auto-dismisses after a set duration (e.g. 3–5s).
+ * Toast — the system's ambient, non-blocking post-action feedback (website
+ * 325:4387). It never interrupts what the user is doing: it appears at an edge
+ * of the window and takes itself away again after a few seconds.
  *
- * Built on Radix `Toast` (unified `radix-ui` package) for auto-dismiss
- * timing, swipe-to-dismiss, and screen-reader announcement. Unlike Dialog/
- * Tooltip, Radix's `Toast.Root` portals into whichever DOM node registered
- * itself as the `ToastViewport` (found via ref), *not* `document.body` — so
- * as long as `ToastViewport` lives inside a themed ancestor (e.g. the docs'
- * forced `.light`/`.dark` scope), toasts triggered from within it render
- * correctly-themed with no extra plumbing.
+ * The file draws two kinds. 998:12021 and its siblings are the semantic card —
+ * a 40 tile with a 30 glyph, a 14 bold title over a 12/24 message, a 16
+ * dismiss, tinted glass on a hairline — which is the same card 998:12156 gives
+ * Inline Alert, down to the node family. So it is the same component here:
+ * Radix's Root, Title, Description and Close hand over to Alert's parts with
+ * `asChild`, and the two cannot drift. 325:4596 is the other kind: a plain
+ * inverted chip carrying one line and nothing else.
  *
- * Semantic-variant surfaces (success/info/warning/error) share one tinted
- * overlay background across both themes, but title/description foreground
- * flips per theme — a vivid status hue on light surfaces, plain white (title)
- * / 70%-white (description) on dark surfaces — via the --toast-*-fg tokens.
- * The icon reuses the title's color. The icon-less "simple" variant instead
- * uses an always-inverted neutral chip (dark chip in light mode, light chip
- * in dark mode), the same idea as Tooltip's inversion but with its own
- * dedicated --toast-simple-bg/-fg tokens per the Figma spec.
+ * Built on Radix `Toast` for the timing, the swipe and the announcement.
+ * Unlike Dialog, a Root portals into whichever node registered itself as the
+ * Viewport rather than into the body, so a viewport placed inside a themed
+ * scope gives its toasts that scope for free — and one placed on the body
+ * takes the scope each toast carries itself.
  * ------------------------------------------------------------------------- */
 
-type ToastVariant = "success" | "info" | "warning" | "error" | "simple";
+type ToastVariant = AlertVariant | "simple";
 
 const ToastVariantContext = React.createContext<ToastVariant>("simple");
 
@@ -39,22 +44,29 @@ function ToastProvider({ ...props }: React.ComponentProps<typeof ToastPrimitive.
   return <ToastPrimitive.Provider data-slot="toast-provider" {...props} />;
 }
 
+/** Six places a toast can live, from 02 Simple (325:4587). The viewport also
+ *  tells its toasts which edge they arrive from. */
 const toastViewportVariants = cva(
-  "pointer-events-none fixed z-(--z-index-toast) flex w-full max-w-[380px] flex-col gap-2 p-6 outline-none",
+  "group/toast-viewport pointer-events-none fixed z-(--z-index-toast) flex w-full max-w-[380px] flex-col gap-2 p-6 outline-none",
   {
     variants: {
       position: {
-        "top-left": "top-0 left-0",
-        "top-center": "top-0 left-1/2 -translate-x-1/2",
-        "top-right": "top-0 right-0",
-        "bottom-left": "bottom-0 left-0",
-        "bottom-center": "bottom-0 left-1/2 -translate-x-1/2",
-        "bottom-right": "bottom-0 right-0",
+        // The column is 380 wide but a toast is narrower, so it has to sit
+        // against the edge its viewport does — left in a 380 box on the right
+        // of the window is not the right of the window.
+        "top-left": "top-0 left-0 items-start",
+        "top-center": "top-0 left-1/2 -translate-x-1/2 items-center",
+        "top-right": "top-0 right-0 items-end",
+        "bottom-left": "bottom-0 left-0 flex-col-reverse items-start",
+        "bottom-center": "bottom-0 left-1/2 -translate-x-1/2 flex-col-reverse items-center",
+        "bottom-right": "bottom-0 right-0 flex-col-reverse items-end",
       },
     },
     defaultVariants: { position: "bottom-right" },
   },
 );
+
+export type ToastPosition = NonNullable<VariantProps<typeof toastViewportVariants>["position"]>;
 
 export interface ToastViewportProps
   extends React.ComponentProps<typeof ToastPrimitive.Viewport>,
@@ -71,131 +83,87 @@ function ToastViewport({ className, position = "bottom-right", ...props }: Toast
   );
 }
 
-const toastVariants = cva(
-  "pointer-events-auto relative flex w-full items-start gap-2 rounded-lg border border-(--toast-border) p-[17px] font-sans shadow-e2 backdrop-blur-md data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[transform_200ms_ease-out] data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-80 data-[state=open]:fade-in-0 data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-top-full sm:data-[state=open]:slide-in-from-bottom-full",
-  {
-    variants: {
-      variant: {
-        success: "bg-(--toast-success-bg)",
-        info: "bg-(--toast-info-bg)",
-        warning: "bg-(--toast-warning-bg)",
-        error: "bg-(--toast-error-bg)",
-        simple: "border-transparent bg-(--toast-simple-bg)",
-      },
-    },
-    defaultVariants: { variant: "simple" },
-  },
+/** Arriving and leaving: from the edge the viewport sits on, never across the
+ *  middle of the window. */
+const motionClass = cn(
+  "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:duration-300 data-[state=open]:[animation-timing-function:var(--easing-decelerate)]",
+  "data-[state=closed]:animate-out data-[state=closed]:fade-out-80 data-[state=closed]:duration-200 data-[state=closed]:[animation-timing-function:var(--easing-accelerate)]",
+  "group-data-[position^=top]/toast-viewport:data-[state=open]:slide-in-from-top-4",
+  "group-data-[position^=bottom]/toast-viewport:data-[state=open]:slide-in-from-bottom-4",
+  "group-data-[position^=top]/toast-viewport:data-[state=closed]:slide-out-to-top-4",
+  "group-data-[position^=bottom]/toast-viewport:data-[state=closed]:slide-out-to-bottom-4",
+  "data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-[transform_200ms_ease-out]",
+  "data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=move]:transition-none",
+  "motion-reduce:animate-none",
 );
 
-export interface ToastProps
-  extends React.ComponentProps<typeof ToastPrimitive.Root>,
-    VariantProps<typeof toastVariants> {}
+/** 325:4596 — one line on an inverted chip: dark on light, light on dark. */
+const simpleClass =
+  "pointer-events-auto flex w-fit max-w-full items-center rounded-[8px] border border-(--toast-border) bg-(--toast-simple-bg) p-[17px] font-sans text-[16px]/[24px] text-(--toast-simple-fg) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]";
 
-function Toast({ className, variant = "simple", children, ...props }: ToastProps) {
-  return (
-    <ToastPrimitive.Root
-      data-slot="toast"
-      data-variant={variant}
-      className={cn(toastVariants({ variant }), className)}
-      {...props}
-    >
-      <ToastVariantContext.Provider value={variant ?? "simple"}>{children}</ToastVariantContext.Provider>
-    </ToastPrimitive.Root>
-  );
-}
-
-const statusIcon: Record<Exclude<ToastVariant, "simple">, LucideIcon> = {
-  success: CircleCheck,
-  info: Info,
-  warning: TriangleAlert,
-  error: CircleX,
-};
-
-const statusIconFg: Record<Exclude<ToastVariant, "simple">, string> = {
-  success: "text-(--toast-success-fg)",
-  info: "text-(--toast-info-fg)",
-  warning: "text-(--toast-warning-fg)",
-  error: "text-(--toast-error-fg)",
-};
-
-export interface ToastIconProps extends React.ComponentProps<"svg"> {
+export interface ToastProps extends React.ComponentProps<typeof ToastPrimitive.Root> {
   variant?: ToastVariant;
 }
 
-/** Status glyph matching the Toast's variant color. Renders nothing for the icon-less "simple" variant. */
-function ToastIcon({ variant, className, ...props }: ToastIconProps) {
-  const ctxVariant = React.useContext(ToastVariantContext);
-  const resolved = variant ?? ctxVariant;
-  if (resolved === "simple") return null;
-  const Icon = statusIcon[resolved];
-  return (
-    <Icon
-      aria-hidden="true"
-      data-slot="toast-icon"
-      className={cn("size-5 shrink-0", statusIconFg[resolved], className)}
-      {...props}
-    />
-  );
+function Toast({ className, variant = "simple", children, ...props }: ToastProps) {
+  const body =
+    variant === "simple" ? (
+      <ToastPrimitive.Root
+        data-slot="toast"
+        data-variant="simple"
+        className={cn(simpleClass, motionClass, className)}
+        {...props}
+      >
+        {children}
+      </ToastPrimitive.Root>
+    ) : (
+      // The card is Alert's, so a semantic toast and a semantic alert are the
+      // same object wherever they are raised.
+      <ToastPrimitive.Root asChild data-slot="toast" data-variant={variant} {...props}>
+        <Alert variant={variant} className={cn("pointer-events-auto w-[300px]", motionClass, className)}>
+          {children}
+        </Alert>
+      </ToastPrimitive.Root>
+    );
+
+  return <ToastVariantContext.Provider value={variant}>{body}</ToastVariantContext.Provider>;
 }
 
-const toastTitleVariants = cva("font-sans text-base leading-6 font-normal", {
-  variants: {
-    variant: {
-      success: "text-(--toast-success-fg)",
-      info: "text-(--toast-info-fg)",
-      warning: "text-(--toast-warning-fg)",
-      error: "text-(--toast-error-fg)",
-      simple: "text-(--toast-simple-fg)",
-    },
-  },
-  defaultVariants: { variant: "simple" },
-});
-
-function ToastTitle({
-  className,
-  variant,
-  ...props
-}: React.ComponentProps<typeof ToastPrimitive.Title> & VariantProps<typeof toastTitleVariants>) {
-  const ctxVariant = React.useContext(ToastVariantContext);
-  return (
-    <ToastPrimitive.Title
-      data-slot="toast-title"
-      className={cn(toastTitleVariants({ variant: variant ?? ctxVariant }), className)}
-      {...props}
-    />
-  );
+/** The status glyph on its tile. Nothing for the chip, which has none. */
+function ToastIcon({ className, ...props }: React.ComponentProps<typeof AlertIcon>) {
+  const variant = React.useContext(ToastVariantContext);
+  if (variant === "simple") return null;
+  return <AlertIcon className={className} {...props} />;
 }
 
-const toastDescriptionVariants = cva("font-sans text-base leading-6 font-normal", {
-  variants: {
-    variant: {
-      success: "text-(--toast-description-fg)",
-      info: "text-(--toast-description-fg)",
-      warning: "text-(--toast-description-fg)",
-      error: "text-(--toast-description-fg)",
-      simple: "text-(--toast-simple-fg)",
-    },
-  },
-  defaultVariants: { variant: "simple" },
-});
-
-function ToastDescription({
-  className,
-  variant,
-  ...props
-}: React.ComponentProps<typeof ToastPrimitive.Description> & VariantProps<typeof toastDescriptionVariants>) {
-  const ctxVariant = React.useContext(ToastVariantContext);
-  return (
-    <ToastPrimitive.Description
-      data-slot="toast-description"
-      className={cn(toastDescriptionVariants({ variant: variant ?? ctxVariant }), className)}
-      {...props}
-    />
-  );
+function ToastMain({ className, ...props }: React.ComponentProps<"div">) {
+  return <AlertMain data-slot="toast-main" className={className} {...props} />;
 }
 
 function ToastBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="toast-body" className={cn("flex flex-1 flex-col gap-0.5", className)} {...props} />;
+  return <AlertBody data-slot="toast-body" className={className} {...props} />;
+}
+
+function ToastTitle({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Title>) {
+  return (
+    <ToastPrimitive.Title asChild data-slot="toast-title">
+      <AlertTitle className={className} {...props} />
+    </ToastPrimitive.Title>
+  );
+}
+
+function ToastDescription({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Description>) {
+  const variant = React.useContext(ToastVariantContext);
+  if (variant === "simple") {
+    return (
+      <ToastPrimitive.Description data-slot="toast-description" className={cn("min-w-0", className)} {...props} />
+    );
+  }
+  return (
+    <ToastPrimitive.Description asChild data-slot="toast-description">
+      <AlertDescription className={className} {...props} />
+    </ToastPrimitive.Description>
+  );
 }
 
 function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Action>) {
@@ -213,26 +181,17 @@ function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastP
 
 function ToastClose({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Close>) {
   return (
-    <ToastPrimitive.Close
-      data-slot="toast-close"
-      className={cn(
-        "shrink-0 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-3.5",
-        className,
-      )}
-      {...props}
-    >
-      <X aria-hidden="true" />
-      <span className="sr-only">Close</span>
+    <ToastPrimitive.Close asChild data-slot="toast-close">
+      <AlertClose className={className} {...props} />
     </ToastPrimitive.Close>
   );
 }
 
 /* -----------------------------------------------------------------------
- * useToastQueue — a small, local (non-global) imperative toast queue for
- * driving a real `<Toast>`/`<ToastViewport>` pair from a "trigger" button.
- * Deliberately not a module-level singleton store: each call owns its own
- * state, so multiple independent demos (e.g. a light-panel example and a
- * dark-panel example) can each keep their own queue without cross-talk.
+ * useToastQueue — a small, local (non-global) imperative queue for driving a
+ * real Toast/Viewport pair from a trigger. Deliberately not a module-level
+ * singleton: each call owns its own state, so independent demos keep their
+ * own queues without cross-talk.
  * -------------------------------------------------------------------- */
 
 export interface ToastQueueItem {
@@ -265,12 +224,12 @@ export {
   ToastProvider,
   ToastViewport,
   ToastIcon,
+  ToastMain,
   ToastTitle,
   ToastDescription,
   ToastBody,
   ToastAction,
   ToastClose,
-  toastVariants,
   toastViewportVariants,
 };
 export type { ToastVariant };

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 
+import { menuItemClass, menuSurfaceClass } from "@/registry/syncai/ui/menu";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
@@ -69,7 +70,19 @@ function PopoverContent({
         side={side}
         sideOffset={sideOffset}
         className={cn(
-          "z-50 w-72 rounded-xl border border-input bg-popover p-4 text-popover-foreground shadow-e2 outline-none data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          // The panel is Menu's panel: the same 12 radius, 9 of padding,
+          // hairline, blur and drop, imported rather than restated so the two
+          // cannot drift the way Menu and Dropdown once did.
+          menuSurfaceClass,
+          "z-50 w-64 font-sans outline-none",
+          // It grows out of the corner nearest the trigger rather than out of
+          // its own middle — Radix publishes that origin, and using it is what
+          // makes the panel look like it came from the button.
+          "origin-(--radix-popover-content-transform-origin)",
+          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=open]:duration-200 data-[state=open]:[animation-timing-function:var(--easing-decelerate)]",
+          "data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=closed]:duration-150 data-[state=closed]:[animation-timing-function:var(--easing-accelerate)]",
+          "data-[side=bottom]:slide-in-from-top-1 data-[side=left]:slide-in-from-right-1 data-[side=right]:slide-in-from-left-1 data-[side=top]:slide-in-from-bottom-1",
+          "motion-reduce:animate-none",
           className,
         )}
         {...props}
@@ -78,7 +91,7 @@ function PopoverContent({
         {showArrow ? (
           <PopoverPrimitive.Arrow
             data-slot="popover-arrow"
-            className="fill-popover stroke-input"
+            className="fill-(--menu-surface-bg) stroke-(--menu-surface-border)"
             width={14}
             height={7}
             strokeWidth={1}
@@ -89,4 +102,40 @@ function PopoverContent({
   );
 }
 
-export { Popover, PopoverTrigger, PopoverAnchor, PopoverPortal, PopoverContent, PopoverClose };
+/**
+ * 166:5780 — a row in an action popover: a 14 glyph, 12 of gap, 14/20 of
+ * label, on a 4 radius. `destructive` swaps the hue for the one the file gives
+ * 刪除.
+ */
+export interface PopoverItemProps extends React.ComponentProps<"button"> {
+  destructive?: boolean;
+  /** Marks the row as the selected one, the way MenuItem's `active` does. */
+  active?: boolean;
+}
+
+function PopoverItem({ className, destructive, active, ...props }: PopoverItemProps) {
+  return (
+    <button
+      type="button"
+      data-slot="popover-item"
+      data-destructive={destructive || undefined}
+      data-state={active ? "active" : undefined}
+      className={cn(
+        // Every row is a MenuItem — geometry, states and tokens all come from
+        // the string Menu exports, so a row reads the same whichever panel it
+        // was opened in.
+        menuItemClass,
+        "text-left font-sans transition-colors duration-150 ease-out",
+        // The glyph takes the row's colour, as MenuItem's does — nothing here
+        // sets it. What stays the popover's own is 刪除's hue: the file's red
+        // rather than the muted --destructive MenuItem's destructive rows wear.
+        destructive &&
+          "text-(--pop-destructive-fg) hover:bg-(--pop-destructive-hover-bg) focus-visible:ring-(--pop-destructive-ring) active:bg-(--pop-destructive-fg) active:text-white data-[state=active]:bg-(--pop-destructive-fg) data-[state=active]:text-white",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export { Popover, PopoverTrigger, PopoverAnchor, PopoverPortal, PopoverContent, PopoverClose, PopoverItem };

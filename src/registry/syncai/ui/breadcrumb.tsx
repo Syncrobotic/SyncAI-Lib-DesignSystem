@@ -122,8 +122,11 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
 }
 
 interface BreadcrumbEllipsisProps extends React.ComponentProps<"span"> {
-  /** Hidden ancestor crumbs, revealed in a dropdown when provided. */
-  items?: { label: string; href?: string }[];
+  /** Hidden ancestor crumbs, revealed in a dropdown when provided. A crumb
+   *  navigates by `href`, or by `onSelect` when the move happens in the app
+   *  rather than the address bar — a client router, or a file browser whose
+   *  whole trail is state. */
+  items?: { label: string; href?: string; onSelect?: () => void }[];
   /** Where to portal the menu. Radix sends it to document.body by default, which
    *  escapes a scoped `.light`/`.dark` subtree and leaves the menu in the wrong
    *  palette — pass an element inside that subtree to keep it there. */
@@ -171,6 +174,7 @@ function BreadcrumbEllipsis({ items, container, className, ...props }: Breadcrum
           <DropdownMenuItem
             key={it.label}
             onSelect={() => {
+              if (it.onSelect) return it.onSelect();
               if (it.href) window.location.assign(it.href);
             }}
           >

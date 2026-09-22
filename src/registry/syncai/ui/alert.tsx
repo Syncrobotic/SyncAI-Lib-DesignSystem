@@ -31,47 +31,53 @@ import { cn } from "@/lib/utils";
  * ------------------------------------------------------------------------- */
 
 type AlertVariant = "info" | "success" | "warning" | "error" | "neutral";
-type AlertTone = "solid" | "soft";
+type AlertTone = "solid" | "soft" | "hint";
 
 const AlertContext = React.createContext<{ variant: AlertVariant; tone: AlertTone }>({
   variant: "info",
   tone: "soft",
 });
 
-const alertVariants = cva("relative flex w-full items-start gap-3 rounded-lg border p-4 font-sans", {
-  variants: {
-    variant: {
-      info: "",
-      success: "",
-      warning: "",
-      error: "",
-      neutral: "",
+const alertVariants = cva(
+  // 998:12159 — 8 of radius, 17/13 of padding, one hairline for every hue,
+  // and the close pushed to the far edge.
+  "relative flex w-full items-start justify-between gap-2 rounded-[8px] border border-(--alert-border) px-[17px] py-[13px] font-sans backdrop-blur-[3px]",
+  {
+    variants: {
+      variant: {
+        info: "",
+        success: "",
+        warning: "",
+        error: "",
+        neutral: "",
+      },
+      tone: {
+        solid: "border-transparent",
+        soft: "",
+        // 872:13215 — the text-only card: white glass, no tint, a lift
+        // instead of a hue.
+        hint: "border-(--alert-hint-border) bg-(--alert-hint-bg) shadow-[var(--alert-hint-shadow)] backdrop-blur-[6px]",
+      },
     },
-    tone: {
-      solid: "border-transparent",
-      soft: "",
-    },
-  },
-  compoundVariants: [
-    // Soft tone — tinted background + matching hairline border, vivid text
-    // color supplied to children via context (see `softFg` below).
-    { variant: "info", tone: "soft", className: "bg-(--alert-info-bg) border-(--alert-info-border)" },
-    { variant: "success", tone: "soft", className: "bg-(--alert-success-bg) border-(--alert-success-border)" },
-    { variant: "warning", tone: "soft", className: "bg-(--alert-warning-bg) border-(--alert-warning-border)" },
-    { variant: "error", tone: "soft", className: "bg-(--alert-error-bg) border-(--alert-error-border)" },
-    { variant: "neutral", tone: "soft", className: "bg-(--alert-neutral-bg) border-(--alert-neutral-border)" },
+    compoundVariants: [
+      { variant: "info", tone: "soft", className: "bg-(--alert-info-bg)" },
+      { variant: "success", tone: "soft", className: "bg-(--alert-success-bg)" },
+      { variant: "warning", tone: "soft", className: "bg-(--alert-warning-bg)" },
+      { variant: "error", tone: "soft", className: "bg-(--alert-error-bg)" },
+      { variant: "neutral", tone: "soft", className: "bg-(--alert-neutral-bg)" },
 
-    // Solid tone — filled background, high-contrast text (mirrors Badge's
-    // solid tone: warning keeps a dark foreground for contrast against its
-    // gold fill, everything else goes white).
-    { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
-    { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
-    { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-[#2b2110]" },
-    { variant: "error", tone: "solid", className: "bg-(--destructive) text-(--destructive-foreground)" },
-    { variant: "neutral", tone: "solid", className: "bg-(--neutral-700) text-white" },
-  ],
-  defaultVariants: { variant: "info", tone: "soft" },
-});
+      // Solid tone — filled background, high-contrast text (mirrors Badge's
+      // solid tone: warning keeps a dark foreground for contrast against its
+      // gold fill, everything else goes white).
+      { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
+      { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
+      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-[#2b2110]" },
+      { variant: "error", tone: "solid", className: "bg-(--destructive) text-(--destructive-foreground)" },
+      { variant: "neutral", tone: "solid", className: "bg-(--neutral-700) text-white" },
+    ],
+    defaultVariants: { variant: "info", tone: "soft" },
+  },
+);
 
 export interface AlertProps extends React.ComponentProps<"div">, VariantProps<typeof alertVariants> {}
 
@@ -100,14 +106,14 @@ const statusIcon: Record<AlertVariant, LucideIcon> = {
   neutral: Megaphone,
 };
 
-// Shared soft-tone foreground per variant — reused by both AlertIcon and
-// AlertTitle so the glyph and heading always read as the same vivid hue.
+// The vivid hue per variant. Only the glyph wears it now — the heading is
+// ink, the way 998:12165 draws it.
 const softFg: Record<AlertVariant, string> = {
-  info: "text-(--alert-info-fg)",
-  success: "text-(--alert-success-fg)",
-  warning: "text-(--alert-warning-fg)",
-  error: "text-(--alert-error-fg)",
-  neutral: "text-(--alert-neutral-fg)",
+  info: "text-(--alert-info-icon-fg)",
+  success: "text-(--alert-success-icon-fg)",
+  warning: "text-(--alert-warning-icon-fg)",
+  error: "text-(--alert-error-icon-fg)",
+  neutral: "text-(--alert-neutral-icon-fg)",
 };
 
 export interface AlertIconProps extends React.ComponentProps<"svg"> {
@@ -115,30 +121,60 @@ export interface AlertIconProps extends React.ComponentProps<"svg"> {
   icon?: LucideIcon;
 }
 
-/** Leading status glyph. Optional — omit `<AlertIcon />` from the composition for an icon-less alert. */
+/**
+ * Leading status glyph. 998:12161 gives it a 40 box on a 12 radius holding a
+ * 30 glyph; the hint card (872:13220) has no box and a 20 glyph, since there
+ * is no status to carry.
+ */
 function AlertIcon({ icon, className, ...props }: AlertIconProps) {
   const { variant, tone } = React.useContext(AlertContext);
   const Icon = icon ?? statusIcon[variant];
+
+  if (tone === "hint") {
+    return (
+      <Icon
+        aria-hidden="true"
+        data-slot="alert-icon"
+        className={cn("size-5 shrink-0 text-(--alert-hint-icon-fg)", className)}
+        {...props}
+      />
+    );
+  }
+
   return (
-    <Icon
-      aria-hidden="true"
-      data-slot="alert-icon"
-      className={cn("mt-0.5 size-5 shrink-0", tone === "soft" ? softFg[variant] : "text-current", className)}
-      {...props}
-    />
+    <span
+      data-slot="alert-icon-tile"
+      className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", tone === "soft" ? softFg[variant] : "text-current")}
+    >
+      <Icon aria-hidden="true" data-slot="alert-icon" className={cn("size-[30px]", className)} {...props} />
+    </span>
   );
 }
 
 function AlertBody({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-body" className={cn("flex min-w-0 flex-1 flex-col gap-1", className)} {...props} />;
+  return <div data-slot="alert-body" className={cn("flex min-w-0 flex-1 flex-col", className)} {...props} />;
+}
+
+/** The glyph and the words travel together; the close sits apart from them. */
+function AlertMain({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="alert-main" className={cn("flex min-w-0 flex-1 items-center gap-2", className)} {...props} />;
 }
 
 function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
-  const { variant, tone } = React.useContext(AlertContext);
+  const { tone } = React.useContext(AlertContext);
   return (
     <p
       data-slot="alert-title"
-      className={cn("font-sans text-sm leading-5 font-bold", tone === "solid" ? "text-current" : softFg[variant], className)}
+      className={cn(
+        // The hue is on the glyph; the heading is ink (998:12165), or the
+        // card's own 18/medium when there is no status to show.
+        // 998:12164 gives the heading a 16 line box, not the font's own
+        // normal — which on a stack that can set CJK is nearer 22 and made
+        // every alert 7 too tall.
+        tone === "hint" ? "font-sans text-[18px]/[24px] font-medium" : "font-sans text-[14px]/[16px] font-bold",
+        tone === "solid" ? "text-current" : "text-(--alert-title-fg)",
+        className,
+      )}
       {...props}
     />
   );
@@ -150,7 +186,7 @@ function AlertDescription({ className, ...props }: React.ComponentProps<"p">) {
     <p
       data-slot="alert-description"
       className={cn(
-        "font-sans text-sm leading-5",
+        tone === "hint" ? "font-sans text-[16px]/[24px]" : "font-sans text-[12px]/[24px]",
         tone === "solid" ? "text-current/90" : "text-(--alert-description-fg)",
         className,
       )}
@@ -184,7 +220,7 @@ function AlertClose({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="alert-close"
       className={cn(
-        "shrink-0 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-4",
+        "shrink-0 cursor-pointer rounded-xs text-(--alert-close-fg) opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-4",
         className,
       )}
       {...props}
@@ -198,6 +234,7 @@ function AlertClose({ className, ...props }: React.ComponentProps<"button">) {
 export {
   Alert,
   AlertIcon,
+  AlertMain,
   AlertBody,
   AlertTitle,
   AlertDescription,

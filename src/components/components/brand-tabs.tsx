@@ -23,6 +23,14 @@ const brands = [
 
 export type Brand = (typeof brands)[number]["id"];
 
+/** Lets a preview that has to leave the scope — a dialog portalled to the body,
+ *  say — carry the chosen brand with it as `data-brand`. */
+const BrandContext = React.createContext<Brand>("syncrobotic");
+
+export function useBrand() {
+  return React.useContext(BrandContext);
+}
+
 /** Wraps a page's showcase so the tab strip and the previews share one brand. */
 export function BrandScope({
   defaultBrand = "syncrobotic",
@@ -70,6 +78,7 @@ export function BrandScope({
   }, [track, brand]);
 
   return (
+    <BrandContext.Provider value={brand}>
     <div data-brand={brand} className={cn("flex flex-col gap-16", className)}>
       {/* Figma — website 1468:14286. A white capsule holding three equal pills;
           the active one is painted with the Primary button's own ramp, border and
@@ -145,5 +154,6 @@ export function BrandScope({
       </Reveal>
       {children}
     </div>
+    </BrandContext.Provider>
   );
 }

@@ -42,7 +42,7 @@ function DialogOverlay({ className, ...props }: React.ComponentProps<typeof Dial
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/50 backdrop-blur-[6px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "fixed inset-0 z-50 bg-(--scrim) backdrop-blur-[6px] data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         className,
       )}
       {...props}
@@ -50,12 +50,42 @@ function DialogOverlay({ className, ...props }: React.ComponentProps<typeof Dial
   );
 }
 
-const dialogContentVariants = cva(
-  "fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-2xl border border-input bg-popover p-6 text-popover-foreground shadow-e2 duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+/**
+ * The panel itself, without the portal or the overlay — 293:4312: 25 of
+ * padding, 16 between blocks, a 16 radius, and glass rather than a flat card.
+ *
+ * `DialogSurface` renders it on its own, for a page that wants to show a
+ * dialog sitting open inside a themed scope, where a portal would escape it.
+ * `DialogContent` is the same surface in a Radix Dialog.
+ */
+const dialogSurfaceVariants = cva(
+  // The rhythm between blocks is one number per size, published as --dlg-gap
+  // so the header can keep the same beat between its title and description
+  // without being told which size it is in.
+  "flex w-full flex-col gap-[var(--dlg-gap)] rounded-[var(--dlg-radius)] border border-(--dlg-border) bg-(--dlg-surface) p-[25px] text-(--dlg-body) shadow-[var(--dlg-box-shadow)] backdrop-blur-[var(--dlg-blur)]",
   {
     variants: {
       size: {
-        sm: "max-w-[400px]",
+        // The two dialogs the file draws are not the same shell at two widths:
+        // the alert (293:4312) is 360 on a 16 radius, breathing at 16, under
+        // one pair of shadows; the form (293:4339) is 600 on a 32 radius,
+        // breathing at 24, under a heavier set. Each size publishes its own
+        // rhythm, radius and shadow so the parts inside can follow.
+        sm: "max-w-[360px] [--dlg-gap:16px] [--dlg-radius:16px] [--dlg-box-shadow:var(--dlg-shadow)]",
+        default: "max-w-[480px] [--dlg-gap:16px] [--dlg-radius:16px] [--dlg-box-shadow:var(--dlg-shadow)]",
+        lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:32px] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
+      },
+    },
+    defaultVariants: { size: "default" },
+  },
+);
+
+const dialogContentVariants = cva(
+  "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 duration-200 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+  {
+    variants: {
+      size: {
+        sm: "max-w-[360px]",
         default: "max-w-[480px]",
         lg: "max-w-[600px]",
       },
@@ -63,6 +93,42 @@ const dialogContentVariants = cva(
     defaultVariants: { size: "default" },
   },
 );
+
+export interface DialogSurfaceProps
+  extends React.ComponentProps<"div">,
+    VariantProps<typeof dialogSurfaceVariants> {
+  /**
+   * Wraps the surface in a dialog root of its own, so DialogTitle,
+   * DialogDescription and DialogClose work in a surface that is not inside a
+   * real dialog — they are Radix parts and throw without that context.
+   * `DialogContent` leaves this off: it already has a root, and a second one
+   * would swallow the close.
+   */
+  standalone?: boolean;
+}
+
+function DialogSurface({ className, size = "default", standalone = false, children, ...props }: DialogSurfaceProps) {
+  const surface = (
+    <div
+      data-slot="dialog-surface"
+      data-size={size}
+      className={cn(dialogSurfaceVariants({ size }), className)}
+      {...props}
+    >
+      {children}
+    </div>
+  );
+
+  // The root renders no DOM of its own, and open/modal={false} means it traps
+  // nothing and locks nothing — it is there purely to carry the context.
+  return standalone ? (
+    <DialogPrimitive.Root open modal={false}>
+      {surface}
+    </DialogPrimitive.Root>
+  ) : (
+    surface
+  );
+}
 
 export interface DialogContentProps
   extends React.ComponentProps<typeof DialogPrimitive.Content>,
@@ -90,32 +156,61 @@ function DialogContent({
         className={cn(dialogContentVariants({ size }), className)}
         {...props}
       >
-        {children}
-        {showClose ? (
-          <DialogPrimitive.Close
-            data-slot="dialog-close-button"
-            className="absolute top-5 right-5 rounded-xs opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-3.5"
-          >
-            <X aria-hidden="true" />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        ) : null}
+        <DialogSurface size={size} className="relative max-w-none">
+          {children}
+          {showClose ? <DialogCloseButton /> : null}
+        </DialogSurface>
       </DialogPrimitive.Content>
     </DialogPortal>
   );
 }
 
-function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+/** 293:4343 — the 14px dismiss in the title row, not floating over the corner. */
+function DialogCloseButton({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Close>) {
   return (
-    <div data-slot="dialog-header" className={cn("flex flex-col gap-2 pr-6 text-left", className)} {...props} />
+    <DialogPrimitive.Close
+      data-slot="dialog-close-button"
+      className={cn(
+        "absolute top-[25px] right-[25px] cursor-pointer rounded-xs text-(--dlg-body) opacity-70 outline-none",
+        "transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-3.5",
+        className,
+      )}
+      {...props}
+    >
+      <X aria-hidden="true" />
+      <span className="sr-only">Close</span>
+    </DialogPrimitive.Close>
   );
 }
 
-function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
+function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="dialog-header"
+      className={cn("flex flex-col gap-[var(--dlg-gap,16px)] pr-8 text-left", className)}
+      {...props}
+    />
+  );
+}
+
+export interface DialogFooterProps extends React.ComponentProps<"div"> {
+  /**
+   * 293:4347 — a form's footer is fenced off by a rule and sits 25 below it;
+   * an alert's (293:4319) is neither, just 8 of air under the body. The rule
+   * carries the wider gap with it, since the two always travel together.
+   */
+  divider?: boolean;
+}
+
+function DialogFooter({ className, divider = false, ...props }: DialogFooterProps) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("flex items-center justify-end gap-4 border-t border-border pt-6", className)}
+      className={cn(
+        "flex items-center justify-end",
+        divider ? "gap-4 border-t border-(--dlg-divider) pt-[25px]" : "gap-2 pt-2",
+        className,
+      )}
       {...props}
     />
   );
@@ -125,7 +220,7 @@ function DialogTitle({ className, ...props }: React.ComponentProps<typeof Dialog
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("font-sans text-base font-normal text-foreground", className)}
+      className={cn("font-sans text-[18px]/[24px] font-medium text-(--dlg-title)", className)}
       {...props}
     />
   );
@@ -135,7 +230,7 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("font-sans text-base leading-relaxed text-muted-foreground", className)}
+      className={cn("font-sans text-[16px] leading-[var(--dlg-body-leading,24px)] text-(--dlg-body)", className)}
       {...props}
     />
   );
@@ -143,6 +238,8 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
 
 export {
   Dialog,
+  DialogSurface,
+  DialogCloseButton,
   DialogPortal,
   DialogOverlay,
   DialogClose,
@@ -153,4 +250,5 @@ export {
   DialogTitle,
   DialogDescription,
   dialogContentVariants,
+  dialogSurfaceVariants,
 };

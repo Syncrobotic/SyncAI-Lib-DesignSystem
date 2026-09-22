@@ -15,10 +15,11 @@ import { cn } from "@/lib/utils";
  *
  * `tone` reads color from `currentColor`, so most tones simply set a text
  * color utility (`text-primary`, `text-muted-foreground`, ...) rather than
- * introducing new scoped custom properties — the one exception is the
- * `LoadingOverlay` scrim, which *is* scoped per :root/.dark/.light for the
- * same forced-light-preview-panel reason documented on Badge/Progress/Card
- * above (see `--spinner-overlay-bg` in globals.css).
+ * introducing new scoped custom properties.
+ *
+ * The blocking full-window overlay that used to live here is its own
+ * component now (`loading-overlay.tsx`, library 670:75): it has a Figma frame,
+ * its own indicator and a second state, and shares nothing with this ring.
  *
  * Reduced motion: the spin animation is the plain Tailwind `animate-spin`
  * utility. It is not special-cased here because `globals.css` already
@@ -115,40 +116,4 @@ function Spinner({ className, size = "md", tone = "primary", label, "aria-label"
   );
 }
 
-/* ------------------------------------ LoadingOverlay ------------------------------------ */
-
-export interface LoadingOverlayProps extends React.ComponentProps<"div"> {
-  /** Whether the scrim + centered spinner render over `children`. */
-  loading?: boolean;
-  label?: React.ReactNode;
-  size?: SpinnerSize;
-  tone?: SpinnerTone;
-}
-
-function LoadingOverlay({
-  className,
-  loading = true,
-  label,
-  size = "lg",
-  tone = "primary",
-  children,
-  ...props
-}: LoadingOverlayProps) {
-  return (
-    <div data-slot="loading-overlay" className={cn("relative", className)} {...props}>
-      <div
-        aria-hidden={loading || undefined}
-        className={cn("transition-opacity duration-200", loading && "pointer-events-none opacity-40 select-none")}
-      >
-        {children}
-      </div>
-      {loading ? (
-        <div className="absolute inset-0 flex items-center justify-center rounded-[inherit] bg-(--spinner-overlay-bg) backdrop-blur-[1px]">
-          <Spinner size={size} tone={tone} label={label} />
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-export { Spinner, LoadingOverlay, spinnerToneVariants };
+export { Spinner, spinnerToneVariants };

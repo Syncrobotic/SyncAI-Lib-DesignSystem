@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { Spinner, LoadingOverlay } from "./spinner";
+import { Spinner } from "./spinner";
 
 describe("Spinner", () => {
   it("renders with the base data-slot, role=status and a default accessible name", () => {
@@ -54,31 +54,3 @@ describe("Spinner", () => {
   });
 });
 
-describe("LoadingOverlay", () => {
-  it("dims and disables interaction with the children while loading", () => {
-    render(
-      <LoadingOverlay loading data-testid="overlay">
-        <button type="button">Save</button>
-      </LoadingOverlay>,
-    );
-    const overlay = screen.getByTestId("overlay");
-    expect(overlay).toHaveAttribute("data-slot", "loading-overlay");
-    expect(screen.getByRole("status")).toBeInTheDocument();
-
-    const content = screen.getByText("Save").closest("div");
-    expect(content).toHaveClass("pointer-events-none", "opacity-40");
-    expect(content).toHaveAttribute("aria-hidden", "true");
-  });
-
-  it("renders plain children with no scrim/spinner when not loading", () => {
-    render(
-      <LoadingOverlay loading={false} data-testid="overlay">
-        <button type="button">Save</button>
-      </LoadingOverlay>,
-    );
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    const content = screen.getByText("Save").closest("div");
-    expect(content).not.toHaveClass("pointer-events-none");
-    expect(content).not.toHaveAttribute("aria-hidden");
-  });
-});

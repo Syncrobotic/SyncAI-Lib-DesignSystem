@@ -1,9 +1,18 @@
 "use client";
 
+import * as React from "react";
 import { Button } from "@/registry/syncai/ui/button";
-import { Input } from "@/registry/syncai/ui/input";
+import { Input, Textarea } from "@/registry/syncai/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/syncai/ui/select";
 import {
   Drawer,
+  DrawerBody,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
@@ -12,96 +21,122 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from "@/registry/syncai/ui/drawer";
+import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
-import { cn } from "@/lib/utils";
 
-/* ------------------------------------------------------------------------
- * Static surface mocks
+/* ---------------------------------------------------------------------------
+ * Website 451:7766 draws this page as two rows of triggers — four sides and
+ * three sizes — and the drawer they open is the library's own (355:216): a
+ * header with a dismiss, a ruled body of fields, and a footer whose two
+ * buttons share the width.
  *
- * Radix Dialog (the primitive Drawer is built on) always portals
- * `DrawerContent` to `document.body`, which escapes the docs' forced
- * `.light` / `.dark` `PreviewPanel` scope. The Figma spec itself doesn't
- * render an opened drawer surface in "01. Sides" / "02. Sizes" — it shows a
- * row of labeled pill triggers per variant, side by side in light + dark
- * panels. These mocks reproduce that exact pill visual as plain,
- * non-portaled markup that lives inside the panel's DOM subtree. A
- * genuinely interactive, sliding Drawer is demonstrated separately in
- * "03. Live Example" below.
- * ---------------------------------------------------------------------- */
+ * Like the dialog page, a drawer leaves every scope the preview provides on
+ * its way to the body, so each one carries its scope with it.
+ * ------------------------------------------------------------------------- */
 
-function VariantChip({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
+function useScope(dark?: boolean) {
+  const brand = useBrand();
+  return { className: dark ? "dark" : "light", "data-brand": brand } as const;
+}
+
+const SELECT_OPTIONS = [
+  { value: "operator", label: "Operator" },
+  { value: "viewer", label: "Viewer" },
+  { value: "admin", label: "Admin" },
+];
+
+/** 355:1730 — the form every drawer in the library carries. The select panel
+ *  is portalled into the drawer rather than the body, or it would leave the
+ *  scope the drawer is carrying and come back in the light palette. */
+function EditUserForm({ id, container }: { id: string; container?: HTMLElement | null }) {
+  const [role, setRole] = React.useState("");
   return (
-    <span
-      className={cn(
-        "inline-flex h-10 items-center justify-center rounded-lg border px-5 font-sans text-sm font-bold tracking-[1.1px] backdrop-blur-sm",
-        dark
-          ? "border-white/20 bg-white/5 text-white/90 shadow-[0_0_15px_0_rgba(255,255,255,0.05)]"
-          : "border-primary/20 bg-primary/5 text-primary",
-      )}
-    >
+    <>
+      <div className="flex flex-col gap-2">
+        <FieldLabel htmlFor={`${id}-name`}>名稱</FieldLabel>
+        <Input id={`${id}-name`} placeholder="請輸入內容..." />
+      </div>
+      <div className="flex flex-col gap-2">
+        <FieldLabel htmlFor={`${id}-email`}>電子郵件</FieldLabel>
+        <Input id={`${id}-email`} type="email" placeholder="請輸入內容..." />
+      </div>
+      <div className="flex flex-col gap-2">
+        <FieldLabel htmlFor={`${id}-bio`}>簡介</FieldLabel>
+        <Textarea id={`${id}-bio`} placeholder="請輸入內容..." />
+      </div>
+      <div className="flex flex-col gap-2">
+        <FieldLabel htmlFor={`${id}-role`}>權限</FieldLabel>
+        <Select value={role} onValueChange={setRole}>
+          <SelectTrigger id={`${id}-role`}>
+            <SelectValue placeholder="Select Parameters..." />
+          </SelectTrigger>
+          <SelectContent container={container}>
+            {SELECT_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    </>
+  );
+}
+
+function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
+  return (
+    <label htmlFor={htmlFor} className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
       {children}
-    </span>
+    </label>
   );
 }
 
-/* ----------------------------------- 01. Sides ----------------------------------- */
-
-function SidesDemo({ dark }: { dark?: boolean }) {
-  return (
-    <div className="flex flex-wrap items-start gap-2">
-      <VariantChip dark={dark}>Top</VariantChip>
-      <VariantChip dark={dark}>Right</VariantChip>
-      <VariantChip dark={dark}>Bottom</VariantChip>
-      <VariantChip dark={dark}>Left</VariantChip>
-    </div>
-  );
-}
-
-/* ----------------------------------- 02. Sizes ----------------------------------- */
-
-function SizesDemo({ dark }: { dark?: boolean }) {
-  return (
-    <div className="flex flex-wrap items-start gap-2">
-      <VariantChip dark={dark}>Large</VariantChip>
-      {/* Matches the Figma spec's dark-panel label verbatim (light panel reads "Medium"). */}
-      <VariantChip dark={dark}>{dark ? "Mediumt" : "Medium"}</VariantChip>
-      <VariantChip dark={dark}>Small</VariantChip>
-    </div>
-  );
-}
-
-/* ----------------------------------- 03. Live Example ----------------------------------- */
-
-function LiveEditNodeDrawer({ dark }: { dark?: boolean }) {
+/** One trigger and the drawer it opens. */
+function DrawerDemo({
+  label,
+  side,
+  size,
+  dark,
+}: {
+  label: string;
+  side?: "top" | "right" | "bottom" | "left";
+  size?: "sm" | "default" | "lg";
+  dark?: boolean;
+}) {
+  const scope = useScope(dark);
+  const [sheet, setSheet] = React.useState<HTMLDivElement | null>(null);
+  const id = `${side ?? "right"}-${size ?? "default"}-${dark ? "dark" : "light"}`;
+  const horizontal = side === "top" || side === "bottom";
   return (
     <Drawer>
       <DrawerTrigger asChild>
-        <Button>編輯節點屬性</Button>
+        <Button variant="secondary">{label}</Button>
       </DrawerTrigger>
-      <DrawerContent side="right" size="default" className={cn(dark && "dark")}>
+      <DrawerContent ref={setSheet} side={side} size={size} {...scope} overlayClassName={scope.className}>
         <DrawerHeader>
-          <DrawerTitle>編輯節點屬性</DrawerTitle>
+          <DrawerTitle>{horizontal ? "Drawer" : "編輯使用者"}</DrawerTitle>
         </DrawerHeader>
-        <DrawerDescription>
-          在不離開目前頁面的前提下，調整此節點的詳細設定，變更會在儲存後立即套用。
-        </DrawerDescription>
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">節點名稱</p>
-            <Input defaultValue="Primary_Core_v2" />
-          </div>
-          <div className="flex flex-col gap-2">
-            <p className="font-sans text-xs font-bold tracking-[0.4px] text-foreground">節點描述</p>
-            <Input placeholder="請輸入內容..." />
-          </div>
-        </div>
+        {/* 355:2115 puts prose in the drawer that comes across an edge and the
+            form in the one that comes down a side — a sheet 305 tall has room
+            to read in, not to fill in. */}
+        <DrawerBody>
+          {horizontal ? (
+            <DrawerDescription>
+              Drawer
+              是一個自螢幕邊緣滑出的懸浮容器，用於承載與當前頁面脈絡強烈相關的次要任務、詳細資訊或擴充表單，核心價值在於不離開當前頁面的前提下，完成複雜子任務，不會像
+              Modal 完全阻斷使用者的視線與專注力，又能提供極大的物理空間。
+            </DrawerDescription>
+          ) : (
+            <EditUserForm id={id} container={sheet} />
+          )}
+        </DrawerBody>
         <DrawerFooter>
           <DrawerClose asChild>
             <Button variant="ghost">取消</Button>
           </DrawerClose>
           <DrawerClose asChild>
-            <Button>儲存變更</Button>
+            <Button>確認送出</Button>
           </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
@@ -109,7 +144,27 @@ function LiveEditNodeDrawer({ dark }: { dark?: boolean }) {
   );
 }
 
-/* --------------------------------------- Page ---------------------------------------- */
+/* ---------------------------------- Page ------------------------------------- */
+
+const sidesCode = `{/* 四個邊各自的滑出方向 */}
+<Drawer>
+  <DrawerTrigger asChild><Button variant="secondary">Right</Button></DrawerTrigger>
+  <DrawerContent side="right">
+    <DrawerHeader>
+      <DrawerTitle>編輯使用者</DrawerTitle>
+    </DrawerHeader>
+    <DrawerBody>{/* 名稱、電子郵件、簡介、權限 */}</DrawerBody>
+    <DrawerFooter>
+      <DrawerClose asChild><Button variant="ghost">取消</Button></DrawerClose>
+      <DrawerClose asChild><Button>確認送出</Button></DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>`;
+
+const sizesCode = `{/* 355:1769 / 355:1784 / 355:1799 — 320 / 480 / 640 */}
+<DrawerContent side="right" size="sm">…</DrawerContent>
+<DrawerContent side="right" size="default">…</DrawerContent>
+<DrawerContent side="right" size="lg">…</DrawerContent>`;
 
 export default function DrawerPage() {
   return (
@@ -119,56 +174,65 @@ export default function DrawerPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-6xl font-black tracking-[2px] text-(--fc-anchor-grey)">Drawer</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Drawer 是一個自螢幕邊緣滑出的懸浮容器，用於承載與當前頁面脈絡強烈相關的次要任務、詳細資訊或擴充表單，核心價值在於不離開當前頁面的前提下，完成複雜子任務，不會像
-            Modal完全阻斷使用者的視線與專注力，又能提供極大的物理空間。
+            Drawer
+            是一個自螢幕邊緣滑出的半阻斷懸浮容器，用於承載與當前頁面脈絡強烈相關的次要任務、詳細資訊或擴充表單，其核心價值在於不離開當前頁面的前提下完成複雜子任務，避免了 Dialog
+            完全阻斷視線的壓迫感，同時能提供極大的物理空間。
           </p>
         </header>
       </Reveal>
 
-      {/* Showcase sections */}
-      <div className="flex flex-col gap-32">
-        <Reveal>
-          <ShowcaseSection
-            title="01. Sides"
-            code={`<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Top</Button>\n  </DrawerTrigger>\n  <DrawerContent side="top">...</DrawerContent>\n</Drawer>\n\n<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Right</Button>\n  </DrawerTrigger>\n  <DrawerContent side="right">...</DrawerContent>\n</Drawer>\n\n<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Bottom</Button>\n  </DrawerTrigger>\n  <DrawerContent side="bottom">...</DrawerContent>\n</Drawer>\n\n<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Left</Button>\n  </DrawerTrigger>\n  <DrawerContent side="left">...</DrawerContent>\n</Drawer>`}
-          >
-            <PreviewPanel className="items-center justify-center">
-              <SidesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-center justify-center">
-              <SidesDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
+      {/* Brand switcher + the previews it re-themes */}
+      <BrandScope>
+        <div className="flex flex-col gap-32">
+          <Reveal>
+            <ShowcaseSection
+              title="01. Sides"
+              code={sidesCode}
+              codeFooter="四個方向共用同一個面板：直立的兩側是 480 寬、標題列下有分隔線；橫向的兩側是 305 高，標題列沒有分隔線，頁尾按鈕改為置中固定寬。"
+            >
+              <PreviewPanel className="min-h-[180px] items-center justify-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <DrawerDemo label="Top" side="top" />
+                  <DrawerDemo label="Right" side="right" />
+                  <DrawerDemo label="Bottom" side="bottom" />
+                  <DrawerDemo label="Left" side="left" />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[180px] items-center justify-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <DrawerDemo label="Top" side="top" dark />
+                  <DrawerDemo label="Right" side="right" dark />
+                  <DrawerDemo label="Bottom" side="bottom" dark />
+                  <DrawerDemo label="Left" side="left" dark />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
 
-        <Reveal>
-          <ShowcaseSection
-            title="02. Sizes"
-            code={`<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Large</Button>\n  </DrawerTrigger>\n  <DrawerContent size="lg">...</DrawerContent>\n</Drawer>\n\n<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Medium</Button>\n  </DrawerTrigger>\n  <DrawerContent size="default">...</DrawerContent>\n</Drawer>\n\n<Drawer>\n  <DrawerTrigger asChild>\n    <Button>Small</Button>\n  </DrawerTrigger>\n  <DrawerContent size="sm">...</DrawerContent>\n</Drawer>`}
-          >
-            <PreviewPanel className="items-center justify-center">
-              <SizesDemo />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-center justify-center">
-              <SizesDemo dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-
-        <Reveal>
-          <ShowcaseSection
-            title="03. Live Example"
-            code={`<Drawer>\n  <DrawerTrigger asChild>\n    <Button>編輯節點屬性</Button>\n  </DrawerTrigger>\n  <DrawerContent side="right" size="default">\n    <DrawerHeader>\n      <DrawerTitle>編輯節點屬性</DrawerTitle>\n    </DrawerHeader>\n    <DrawerDescription>\n      在不離開目前頁面的前提下，調整此節點的詳細設定，變更會在儲存後立即套用。\n    </DrawerDescription>\n    <Field label="節點名稱">\n      <Input defaultValue="Primary_Core_v2" />\n    </Field>\n    <Field label="節點描述">\n      <Input placeholder="請輸入內容..." />\n    </Field>\n    <DrawerFooter>\n      <DrawerClose asChild>\n        <Button variant="ghost">取消</Button>\n      </DrawerClose>\n      <Button>儲存變更</Button>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>`}
-          >
-            <PreviewPanel className="items-center justify-center">
-              <LiveEditNodeDrawer />
-            </PreviewPanel>
-            <PreviewPanel dark className="items-center justify-center">
-              <LiveEditNodeDrawer dark />
-            </PreviewPanel>
-          </ShowcaseSection>
-        </Reveal>
-      </div>
+          <Reveal>
+            <ShowcaseSection
+              title="02. Sizes"
+              code={sizesCode}
+              codeFooter="沿著邊的三個寬度：320、480、640。橫向抽屜則是同一組比例的高度。"
+            >
+              <PreviewPanel className="min-h-[180px] items-center justify-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <DrawerDemo label="Small" size="sm" />
+                  <DrawerDemo label="Medium" size="default" />
+                  <DrawerDemo label="Large" size="lg" />
+                </div>
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-[180px] items-center justify-center">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <DrawerDemo label="Small" size="sm" dark />
+                  <DrawerDemo label="Medium" size="default" dark />
+                  <DrawerDemo label="Large" size="lg" dark />
+                </div>
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+        </div>
+      </BrandScope>
     </div>
   );
 }

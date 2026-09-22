@@ -672,6 +672,9 @@
   --tooltip-bg: rgba(15, 23, 42, 0.95);
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
+  /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
+     shape where it meets a chip that is 95% of itself. */
+  --tooltip-arrow: #0f172a;
 
   /* ---- Toast (Figma Components > Toast, node 325:4387) ----
      Semantic-variant surfaces (success/info/warning/error) share the same
@@ -685,16 +688,11 @@
      inversion above, but its own dedicated tokens/values per the Figma spec.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Tooltip above. */
-  --toast-border: rgba(201, 196, 212, 0.15);
-  --toast-success-bg: rgba(100, 211, 122, 0.2);
-  --toast-success-fg: #64d37a;
-  --toast-info-bg: rgba(90, 141, 202, 0.2);
-  --toast-info-fg: #5a8dca;
-  --toast-warning-bg: rgba(240, 191, 96, 0.2);
-  --toast-warning-fg: #f0bf60;
-  --toast-error-bg: rgba(255, 111, 99, 0.2);
-  --toast-error-fg: #ff6f63;
-  --toast-description-fg: #515353;
+  /* The semantic toast is Alert's card (998:12021 is the same node family as
+     998:12156), so its colours are --alert-*. What is left here is 325:4596's
+     chip, which is the one thing only a toast has: an inverted slab carrying
+     a single line. */
+  --toast-border: var(--alert-border);
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
 
@@ -706,22 +704,44 @@
      Toast's translucent overlay, since an inline alert sits inline in page
      content instead of floating above it. Scoped per :root/.dark/.light
      for the same forced-light-panel reason as Badge/Toast above. */
-  --alert-info-bg: #e5ecf5;
-  --alert-info-border: rgba(86, 118, 171, 0.35);
-  --alert-info-fg: #3d5585;
-  --alert-success-bg: #edf2ee;
-  --alert-success-border: rgba(79, 128, 92, 0.35);
-  --alert-success-fg: #3d6647;
-  --alert-warning-bg: #f6f0e2;
-  --alert-warning-border: rgba(212, 165, 32, 0.35);
-  --alert-warning-fg: #7a5c10;
-  --alert-error-bg: #f7e8e8;
-  --alert-error-border: rgba(175, 90, 90, 0.35);
-  --alert-error-fg: #7d3d4a;
+  /* 998:12159 — the tint is the semantic hue at 20% over white, all four on
+     one lilac hairline rather than a border per hue, and the title is ink
+     rather than the hue: the glyph carries the status, the words carry the
+     message. */
+  --alert-border: rgba(201, 196, 212, 0.15);
+  --alert-title-fg: #1a1a2e;
+  --alert-description-fg: #565670;
+  --alert-close-fg: #1a1a2e;
+  /* 998:12159 does not paint an opaque fill: the hue at 20% sits over white at
+     80%, which is why it also carries a 3px blur. Mixing into a translucent
+     white keeps that — the panel lets a little of the page through and the
+     blur softens it, while the ink on top is unchanged. */
+  --alert-info-bg: color-mix(in srgb, var(--semantic-info) 20%, rgba(255, 255, 255, 0.82));
+  --alert-info-fg: var(--semantic-info);
+  --alert-success-bg: color-mix(in srgb, var(--semantic-success) 20%, rgba(255, 255, 255, 0.82));
+  --alert-success-fg: var(--semantic-success);
+  --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
+  --alert-warning-fg: var(--semantic-warning);
+  /* The file's red here is the destructive ramp's own, not the muted
+     --semantic-error the rest of the system's tints use. */
+  --alert-error-bg: color-mix(in srgb, #be372d 20%, rgba(255, 255, 255, 0.82));
+  --alert-error-fg: #be372d;
   --alert-neutral-bg: var(--neutral-100);
-  --alert-neutral-border: var(--neutral-200);
   --alert-neutral-fg: var(--neutral-600);
-  --alert-description-fg: #515353;
+  /* The glyph takes the hue in light; dark overrides all five to white. */
+  --alert-info-icon-fg: var(--alert-info-fg);
+  --alert-success-icon-fg: var(--alert-success-fg);
+  --alert-warning-icon-fg: var(--alert-warning-fg);
+  --alert-error-icon-fg: var(--alert-error-fg);
+  --alert-neutral-icon-fg: var(--alert-neutral-fg);
+  /* 872:13215 — the text-only card is not tinted at all: white glass on a
+     white edge, lifted rather than coloured. */
+  --alert-hint-bg: rgba(255, 255, 255, 0.6);
+  --alert-hint-border: rgba(255, 255, 255, 0.5);
+  --alert-hint-icon-fg: var(--brand-active);
+  --alert-hint-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.4);
 
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
@@ -1003,6 +1023,115 @@
   --scrollbar-thumb: color-mix(in srgb, var(--brand-active) 28%, transparent);
   --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
   --scrollbar-track: transparent;
+
+  /* ---- Command Palette (website 554:7970; the two surfaces at 870:12350 and
+     870:12459, the scrolling pair at 870:12568 / 870:12938) ----
+     A palette is its own surface rather than a popover: white on a hairline
+     that doubles as the divider between search, list and footer, with the
+     highlighted row washed in the brand and marked by a stripe down its left
+     edge. Dark is not the same colours inverted — it is a deep indigo panel
+     (#1a1535) with a darker footer, and the row that is highlighted there
+     takes white rather than the brand. */
+  --cmd-surface: #ffffff;
+  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (#e2e8f0): two
+     units of green and three of blue apart, and one source beats two. The
+     footer and the key badge come off the same scale for the same reason. */
+  --cmd-border: var(--neutral-200);
+  --cmd-footer-bg: var(--neutral-50);
+  --cmd-footer-fg: #515353;
+  --cmd-placeholder: #717171;
+  --cmd-heading: #767676;
+  --cmd-title: #515353;
+  --cmd-desc: rgba(81, 83, 83, 0.8);
+  --cmd-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --cmd-tile-fg: var(--brand-active);
+  --cmd-row-active-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  --cmd-stripe: var(--brand-active);
+  --cmd-active-title: var(--brand-active);
+  --cmd-active-desc: color-mix(in srgb, var(--brand-active) 90%, transparent);
+  --cmd-active-tile-bg: var(--brand-active);
+  --cmd-active-tile-fg: #ffffff;
+  --cmd-kbd-bg: var(--neutral-100);
+  --cmd-kbd-border: rgba(0, 0, 0, 0.05);
+  /* The file sets #5a6776 here, a blue grey from a family this component uses
+     nowhere else — every other grey in it is the neutral one. The chip takes
+     the same value as a row's description instead. */
+  --cmd-kbd-fg: rgba(81, 83, 83, 0.8);
+  --cmd-key-bg: #ffffff;
+  --cmd-key-border: var(--neutral-300);
+  --cmd-key-fg: #717171;
+  --cmd-key-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  /* 870:12651 — the 8px fade along the bottom of a scrolling list, so the row
+     under the cut reads as continuing rather than as ending. */
+  --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+
+  /* ---- Dialog (website 293:4016; 01 Alert at 293:4312 / 293:4324, 02 Form at
+     293:4339 / 293:4351) ----
+     The dialog is glass rather than a flat card: white at 72% over a 30px
+     blur, on a lilac hairline, under two shadows — a neutral drop and a wider
+     brand-tinted one that is what makes it read as lifted off the page. Dark
+     trades the pair for a single brand glow around an opaque panel. */
+  /* 293:4312 sets 72%, but it draws the dialog over a plain light page. Over
+     a scrim it read grey; 88% keeps the glass — what is behind still blurs
+     through — while the panel itself stays the white the file shows. */
+  --dlg-surface: rgba(255, 255, 255, 0.88);
+  --dlg-border: rgba(201, 196, 212, 0.15);
+  --dlg-blur: 30px;
+  --dlg-shadow:
+    0 12px 24px -6px rgba(0, 0, 0, 0.05),
+    0 25px 50px -12px color-mix(in srgb, var(--brand-active) 12%, transparent);
+  /* 293:4340 — the form's own, scaled to a dialog three times the area. */
+  --dlg-shadow-lg:
+    0 20px 40px -10px rgba(0, 0, 0, 0.08),
+    0 40px 80px -20px color-mix(in srgb, var(--brand-active) 15%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brand-active) 2%, transparent);
+  --dlg-title: #1a1a2e;
+  --dlg-body: #565670;
+  --dlg-divider: rgba(201, 196, 212, 0.1);
+  /* One scrim for everything that dims the page — dialog, drawer, command
+     palette. It has to be light because the dialog over it is not opaque:
+     black at 50% read straight through the glass and turned a white dialog
+     #dbdbdb. Ink at 25% dims the page just as clearly. */
+  --scrim: rgba(26, 26, 46, 0.25);
+
+  /* ---- Drawer (website 451:7766; the library's own matrix at 355:216) ----
+     Unlike the dialog, the drawer is not glass: it is an opaque sheet against
+     the edge of the screen, divided by a hairline under its header and above
+     its footer. */
+  --drw-surface: #ffffff;
+  --drw-divider: #e8eef4;
+  --drw-title: #0f172a;
+  /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
+     muted-foreground the component was borrowing. */
+  --drw-body: #515353;
+
+  /* ---- Popover (website 166:5690) ----
+     A micro-surface that floats where it was opened: white glass on a barely
+     there indigo edge, under two soft drops. */
+  /* The panel and its rows are the menu's (--menu-surface-* / --menu-item-*);
+     what stays here is the two hues 166:5780 gives the popover alone. */
+  --pop-destructive-fg: #c0392b;
+  --pop-destructive-hover-bg: color-mix(in srgb, var(--pop-destructive-fg) 10%, transparent);
+  --pop-destructive-ring: color-mix(in srgb, var(--pop-destructive-fg) 50%, transparent);
+
+  /* ---- Loading Overlay (library 670:75 / website 678:8430) ----
+     The system's hard block: a scrim over the whole window with a glass card
+     in the middle of it. Light dims to black at half and blurs 5 behind it,
+     and the card is white glass on a brand edge (1966:391). */
+  --lo-scrim: rgba(0, 0, 0, 0.5);
+  --lo-scrim-blur: 5px;
+  --lo-bloom: none;
+  --lo-card-bg: rgba(255, 255, 255, 0.9);
+  --lo-card-border: rgba(83, 71, 168, 0.2);
+  --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --lo-ring-outer: rgba(84, 71, 168, 0.2);
+  --lo-ring-mid: #5447a8;
+  --lo-ring-inner: #5447a8;
+  --lo-dot: #5347a8;
+  --lo-label: #515353;
+  --lo-success-bg: #22c55e;
+  --lo-success-border: rgba(34, 197, 94, 0.85);
+  --lo-success-check: #ffffff;
 
   /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
      The "sidebar-mock" file-browser shell reads lighter than --card, and the
@@ -1907,6 +2036,83 @@
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   --scrollbar-track: transparent;
 
+  /* ---- Command Palette ---- (870:12459 / 870:12938) */
+  --cmd-surface: #1a1535;
+  --cmd-border: #2b2458;
+  --cmd-footer-bg: #14102a;
+  --cmd-footer-fg: rgba(255, 255, 255, 0.7);
+  --cmd-placeholder: rgba(255, 255, 255, 0.6);
+  --cmd-heading: rgba(255, 255, 255, 0.5);
+  --cmd-title: #ffffff;
+  --cmd-desc: rgba(255, 255, 255, 0.7);
+  --cmd-tile-bg: #0f0b26;
+  --cmd-tile-fg: #ffffff;
+  --cmd-row-active-bg: rgba(255, 255, 255, 0.1);
+  /* The stripe goes white here, not brand: the tile beside it is already the
+     brand, and a brand stripe on a brand tile reads as one smear. */
+  --cmd-stripe: #ffffff;
+  --cmd-active-title: #ffffff;
+  --cmd-active-desc: rgba(255, 255, 255, 0.8);
+  --cmd-active-tile-bg: var(--brand-active);
+  --cmd-active-tile-fg: #ffffff;
+  /* The dark instance leaves the chip unfilled, which turns the same element
+     into plain text in one mode and a chip in the other. 6% of white is the
+     least that reads as a chip against both the panel and the 10% wash on the
+     highlighted row. */
+  --cmd-kbd-bg: rgba(255, 255, 255, 0.06);
+  --cmd-kbd-border: transparent;
+  --cmd-kbd-fg: rgba(230, 225, 255, 0.7);
+  --cmd-key-bg: #26233b;
+  --cmd-key-border: rgba(255, 255, 255, 0.1);
+  --cmd-key-fg: rgba(255, 255, 255, 0.7);
+  --cmd-key-shadow: 0 0 #0000;
+  --cmd-fade: linear-gradient(180deg, rgba(26, 21, 53, 0) 0%, #1a1535 100%);
+
+  /* ---- Dialog ---- (293:4324 / 293:4351) */
+  --dlg-surface: #1e1a36;
+  --dlg-border: rgba(255, 255, 255, 0.1);
+  --dlg-blur: 30px;
+  --dlg-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --dlg-shadow-lg: 0 0 40px color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --dlg-title: #f0f0f5;
+  --dlg-body: #b0b0c4;
+  --dlg-divider: rgba(255, 255, 255, 0.08);
+  /* Dark's panels are opaque, so the scrim can be as deep as it likes. */
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  /* ---- Drawer ---- (355:1839) */
+  --drw-surface: #1e1a36;
+  --drw-divider: #403d54;
+  --drw-title: #f0f0f5;
+  /* The file leaves #515353 in the dark variant too, which on this panel is
+     barely legible; dark takes the secondary white the rest of the system
+     uses for prose. */
+  --drw-body: rgba(255, 255, 255, 0.7);
+
+  /* ---- Popover ---- (166:5794) — 5% of white over the page, not a panel
+     colour of its own, which is why it needs the blur to hold together. */
+  --pop-destructive-fg: #ff5252;
+  --pop-destructive-hover-bg: color-mix(in srgb, var(--pop-destructive-fg) 20%, transparent);
+  --pop-destructive-ring: color-mix(in srgb, var(--pop-destructive-fg) 50%, transparent);
+
+  /* ---- Loading Overlay ---- (1966:455 / 1966:512) — dark does not blur the
+     page away, it drowns it at 85%, and blooms the brand out of the middle
+     once the work lands. The tick inverts: a white disc with a dark check. */
+  --lo-scrim: rgba(15, 11, 38, 0.85);
+  --lo-scrim-blur: 0px;
+  --lo-bloom: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(83, 71, 168, 0.12), rgba(15, 11, 38, 0));
+  --lo-card-bg: rgba(255, 255, 255, 0.05);
+  --lo-card-border: rgba(139, 127, 245, 0.25);
+  --lo-card-shadow: none;
+  --lo-ring-outer: rgba(139, 127, 245, 0.65);
+  --lo-ring-mid: #8b7ff5;
+  --lo-ring-inner: #c4b5fd;
+  --lo-dot: #8b7ff5;
+  --lo-label: #ffffff;
+  --lo-success-bg: #ffffff;
+  --lo-success-border: #ffffff;
+  --lo-success-check: #403c59;
+
   --an-track-bg: rgba(0, 0, 0, 0.4);
   --an-track-border: rgba(255, 255, 255, 0.05);
   /* 418:14682 carries no drop on dark. */
@@ -2071,34 +2277,51 @@
   --tooltip-bg: rgba(255, 255, 255, 0.9);
   --tooltip-fg: #0f172a;
   --tooltip-border: rgba(201, 196, 212, 0.15);
+  --tooltip-arrow: #e7e8ea;
 
-  --toast-border: rgba(255, 255, 255, 0.1);
-  --toast-success-fg: #ffffff;
-  --toast-info-fg: #ffffff;
-  --toast-warning-fg: #ffffff;
-  --toast-error-fg: #ffffff;
-  --toast-description-fg: rgba(255, 255, 255, 0.7);
+  /* Dark inverts the chip the other way: white, with the page's own ink on it
+     (sampled off 325:4607). */
+  --toast-border: var(--alert-border);
   --toast-simple-bg: #ffffff;
-  --toast-simple-fg: #515353;
+  --toast-simple-fg: var(--neutral-900);
 
   /* Inline Alert — desaturated tint per semantic hue, same reasoning as
      Badge's dark "soft" tone above. */
-  --alert-info-bg: rgba(86, 118, 171, 0.18);
-  --alert-info-border: rgba(86, 118, 171, 0.4);
-  --alert-info-fg: #8aaad4;
-  --alert-success-bg: rgba(79, 128, 92, 0.18);
-  --alert-success-border: rgba(79, 128, 92, 0.4);
-  --alert-success-fg: #8ec5a0;
-  --alert-warning-bg: rgba(212, 165, 32, 0.18);
-  --alert-warning-border: rgba(212, 165, 32, 0.4);
-  --alert-warning-fg: #d4b040;
-  --alert-error-bg: rgba(175, 90, 90, 0.18);
-  --alert-error-border: rgba(175, 90, 90, 0.4);
-  --alert-error-fg: #d4a0a0;
+  /* 998:12209 — dark does not desaturate, it darkens: the hue goes bright
+     (the 400s) for the glyph and is buried under black for the tint. */
+  --alert-border: rgba(255, 255, 255, 0.1);
+  --alert-title-fg: #f0f0f5;
+  --alert-description-fg: rgba(176, 176, 196, 0.7);
+  /* The dismiss inherited the page's ink on dark, which on a fill this deep
+     was all but invisible. */
+  --alert-close-fg: #f0f0f5;
+  /* Same reasoning as light: the file's dark fill is a hue at 70% under black
+     at 70%, so a tenth of what is behind comes through. */
+  --alert-info-bg: rgba(21, 37, 56, 0.9);
+  --alert-info-fg: #60a5fa;
+  --alert-success-bg: rgba(17, 48, 30, 0.9);
+  --alert-success-fg: #4ade80;
+  --alert-warning-bg: rgba(54, 42, 10, 0.9);
+  --alert-warning-fg: #fbbf24;
+  --alert-error-bg: rgba(55, 19, 20, 0.9);
+  --alert-error-fg: #ff5252;
   --alert-neutral-bg: rgba(255, 255, 255, 0.06);
-  --alert-neutral-border: rgba(255, 255, 255, 0.14);
   --alert-neutral-fg: rgba(255, 255, 255, 0.85);
-  --alert-description-fg: rgba(255, 255, 255, 0.7);
+  /* On these deep tints the vivid hue reads as a second colour competing with
+     the words; dark's glyph is white, like its heading. */
+  --alert-info-icon-fg: #ffffff;
+  --alert-success-icon-fg: #ffffff;
+  --alert-warning-icon-fg: #ffffff;
+  --alert-error-icon-fg: #ffffff;
+  --alert-neutral-icon-fg: #ffffff;
+  --alert-hint-bg: rgba(255, 255, 255, 0.04);
+  --alert-hint-border: rgba(255, 255, 255, 0.08);
+  /* The brand purple has nothing to sit against on 4% of white; dark's hint
+     glyph is plain white. */
+  --alert-hint-icon-fg: #ffffff;
+  --alert-hint-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.04);
 
   /* ---- Collapse / Accordion - see :root ----
      The file paints the dark hover glow, the open header's wash and its rule in
@@ -2812,6 +3035,115 @@
   --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
   --scrollbar-track: transparent;
 
+  /* ---- Command Palette (website 554:7970; the two surfaces at 870:12350 and
+     870:12459, the scrolling pair at 870:12568 / 870:12938) ----
+     A palette is its own surface rather than a popover: white on a hairline
+     that doubles as the divider between search, list and footer, with the
+     highlighted row washed in the brand and marked by a stripe down its left
+     edge. Dark is not the same colours inverted — it is a deep indigo panel
+     (#1a1535) with a darker footer, and the row that is highlighted there
+     takes white rather than the brand. */
+  --cmd-surface: #ffffff;
+  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (#e2e8f0): two
+     units of green and three of blue apart, and one source beats two. The
+     footer and the key badge come off the same scale for the same reason. */
+  --cmd-border: var(--neutral-200);
+  --cmd-footer-bg: var(--neutral-50);
+  --cmd-footer-fg: #515353;
+  --cmd-placeholder: #717171;
+  --cmd-heading: #767676;
+  --cmd-title: #515353;
+  --cmd-desc: rgba(81, 83, 83, 0.8);
+  --cmd-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --cmd-tile-fg: var(--brand-active);
+  --cmd-row-active-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
+  --cmd-stripe: var(--brand-active);
+  --cmd-active-title: var(--brand-active);
+  --cmd-active-desc: color-mix(in srgb, var(--brand-active) 90%, transparent);
+  --cmd-active-tile-bg: var(--brand-active);
+  --cmd-active-tile-fg: #ffffff;
+  --cmd-kbd-bg: var(--neutral-100);
+  --cmd-kbd-border: rgba(0, 0, 0, 0.05);
+  /* The file sets #5a6776 here, a blue grey from a family this component uses
+     nowhere else — every other grey in it is the neutral one. The chip takes
+     the same value as a row's description instead. */
+  --cmd-kbd-fg: rgba(81, 83, 83, 0.8);
+  --cmd-key-bg: #ffffff;
+  --cmd-key-border: var(--neutral-300);
+  --cmd-key-fg: #717171;
+  --cmd-key-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  /* 870:12651 — the 8px fade along the bottom of a scrolling list, so the row
+     under the cut reads as continuing rather than as ending. */
+  --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+
+  /* ---- Dialog (website 293:4016; 01 Alert at 293:4312 / 293:4324, 02 Form at
+     293:4339 / 293:4351) ----
+     The dialog is glass rather than a flat card: white at 72% over a 30px
+     blur, on a lilac hairline, under two shadows — a neutral drop and a wider
+     brand-tinted one that is what makes it read as lifted off the page. Dark
+     trades the pair for a single brand glow around an opaque panel. */
+  /* 293:4312 sets 72%, but it draws the dialog over a plain light page. Over
+     a scrim it read grey; 88% keeps the glass — what is behind still blurs
+     through — while the panel itself stays the white the file shows. */
+  --dlg-surface: rgba(255, 255, 255, 0.88);
+  --dlg-border: rgba(201, 196, 212, 0.15);
+  --dlg-blur: 30px;
+  --dlg-shadow:
+    0 12px 24px -6px rgba(0, 0, 0, 0.05),
+    0 25px 50px -12px color-mix(in srgb, var(--brand-active) 12%, transparent);
+  /* 293:4340 — the form's own, scaled to a dialog three times the area. */
+  --dlg-shadow-lg:
+    0 20px 40px -10px rgba(0, 0, 0, 0.08),
+    0 40px 80px -20px color-mix(in srgb, var(--brand-active) 15%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--brand-active) 2%, transparent);
+  --dlg-title: #1a1a2e;
+  --dlg-body: #565670;
+  --dlg-divider: rgba(201, 196, 212, 0.1);
+  /* One scrim for everything that dims the page — dialog, drawer, command
+     palette. It has to be light because the dialog over it is not opaque:
+     black at 50% read straight through the glass and turned a white dialog
+     #dbdbdb. Ink at 25% dims the page just as clearly. */
+  --scrim: rgba(26, 26, 46, 0.25);
+
+  /* ---- Drawer (website 451:7766; the library's own matrix at 355:216) ----
+     Unlike the dialog, the drawer is not glass: it is an opaque sheet against
+     the edge of the screen, divided by a hairline under its header and above
+     its footer. */
+  --drw-surface: #ffffff;
+  --drw-divider: #e8eef4;
+  --drw-title: #0f172a;
+  /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
+     muted-foreground the component was borrowing. */
+  --drw-body: #515353;
+
+  /* ---- Popover (website 166:5690) ----
+     A micro-surface that floats where it was opened: white glass on a barely
+     there indigo edge, under two soft drops. */
+  /* The panel and its rows are the menu's (--menu-surface-* / --menu-item-*);
+     what stays here is the two hues 166:5780 gives the popover alone. */
+  --pop-destructive-fg: #c0392b;
+  --pop-destructive-hover-bg: color-mix(in srgb, var(--pop-destructive-fg) 10%, transparent);
+  --pop-destructive-ring: color-mix(in srgb, var(--pop-destructive-fg) 50%, transparent);
+
+  /* ---- Loading Overlay (library 670:75 / website 678:8430) ----
+     The system's hard block: a scrim over the whole window with a glass card
+     in the middle of it. Light dims to black at half and blurs 5 behind it,
+     and the card is white glass on a brand edge (1966:391). */
+  --lo-scrim: rgba(0, 0, 0, 0.5);
+  --lo-scrim-blur: 5px;
+  --lo-bloom: none;
+  --lo-card-bg: rgba(255, 255, 255, 0.9);
+  --lo-card-border: rgba(83, 71, 168, 0.2);
+  --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --lo-ring-outer: rgba(84, 71, 168, 0.2);
+  --lo-ring-mid: #5447a8;
+  --lo-ring-inner: #5447a8;
+  --lo-dot: #5347a8;
+  --lo-label: #515353;
+  --lo-success-bg: #22c55e;
+  --lo-success-border: rgba(34, 197, 94, 0.85);
+  --lo-success-check: #ffffff;
+
   /* ---- Anchor Nav (website 418:14584 / library 332:481) ----
      Three shells: the horizontal capsule track (418:14671), the vertical
      rail (418:14700) and the marketing row (418:14741). The active capsule
@@ -3028,38 +3360,58 @@
   --tooltip-bg: rgba(15, 23, 42, 0.95);
   --tooltip-fg: #ffffff;
   --tooltip-border: rgba(201, 196, 212, 0.15);
+  /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
+     shape where it meets a chip that is 95% of itself. */
+  --tooltip-arrow: #0f172a;
 
-  --toast-border: rgba(201, 196, 212, 0.15);
-  --toast-success-bg: rgba(100, 211, 122, 0.2);
-  --toast-success-fg: #64d37a;
-  --toast-info-bg: rgba(90, 141, 202, 0.2);
-  --toast-info-fg: #5a8dca;
-  --toast-warning-bg: rgba(240, 191, 96, 0.2);
-  --toast-warning-fg: #f0bf60;
-  --toast-error-bg: rgba(255, 111, 99, 0.2);
-  --toast-error-fg: #ff6f63;
-  --toast-description-fg: #515353;
+  /* The semantic toast is Alert's card (998:12021 is the same node family as
+     998:12156), so its colours are --alert-*. What is left here is 325:4596's
+     chip, which is the one thing only a toast has: an inverted slab carrying
+     a single line. */
+  --toast-border: var(--alert-border);
   --toast-simple-bg: rgba(81, 83, 83, 0.9);
   --toast-simple-fg: #ffffff;
 
   /* Re-declare the light Inline Alert tint for the same reason as Badge's
      light "soft" tone re-declaration above. */
-  --alert-info-bg: #e5ecf5;
-  --alert-info-border: rgba(86, 118, 171, 0.35);
-  --alert-info-fg: #3d5585;
-  --alert-success-bg: #edf2ee;
-  --alert-success-border: rgba(79, 128, 92, 0.35);
-  --alert-success-fg: #3d6647;
-  --alert-warning-bg: #f6f0e2;
-  --alert-warning-border: rgba(212, 165, 32, 0.35);
-  --alert-warning-fg: #7a5c10;
-  --alert-error-bg: #f7e8e8;
-  --alert-error-border: rgba(175, 90, 90, 0.35);
-  --alert-error-fg: #7d3d4a;
+  /* 998:12159 — the tint is the semantic hue at 20% over white, all four on
+     one lilac hairline rather than a border per hue, and the title is ink
+     rather than the hue: the glyph carries the status, the words carry the
+     message. */
+  --alert-border: rgba(201, 196, 212, 0.15);
+  --alert-title-fg: #1a1a2e;
+  --alert-description-fg: #565670;
+  --alert-close-fg: #1a1a2e;
+  /* 998:12159 does not paint an opaque fill: the hue at 20% sits over white at
+     80%, which is why it also carries a 3px blur. Mixing into a translucent
+     white keeps that — the panel lets a little of the page through and the
+     blur softens it, while the ink on top is unchanged. */
+  --alert-info-bg: color-mix(in srgb, var(--semantic-info) 20%, rgba(255, 255, 255, 0.82));
+  --alert-info-fg: var(--semantic-info);
+  --alert-success-bg: color-mix(in srgb, var(--semantic-success) 20%, rgba(255, 255, 255, 0.82));
+  --alert-success-fg: var(--semantic-success);
+  --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
+  --alert-warning-fg: var(--semantic-warning);
+  /* The file's red here is the destructive ramp's own, not the muted
+     --semantic-error the rest of the system's tints use. */
+  --alert-error-bg: color-mix(in srgb, #be372d 20%, rgba(255, 255, 255, 0.82));
+  --alert-error-fg: #be372d;
   --alert-neutral-bg: var(--neutral-100);
-  --alert-neutral-border: var(--neutral-200);
   --alert-neutral-fg: var(--neutral-600);
-  --alert-description-fg: #515353;
+  /* The glyph takes the hue in light; dark overrides all five to white. */
+  --alert-info-icon-fg: var(--alert-info-fg);
+  --alert-success-icon-fg: var(--alert-success-fg);
+  --alert-warning-icon-fg: var(--alert-warning-fg);
+  --alert-error-icon-fg: var(--alert-error-fg);
+  --alert-neutral-icon-fg: var(--alert-neutral-fg);
+  /* 872:13215 — the text-only card is not tinted at all: white glass on a
+     white edge, lifted rather than coloured. */
+  --alert-hint-bg: rgba(255, 255, 255, 0.6);
+  --alert-hint-border: rgba(255, 255, 255, 0.5);
+  --alert-hint-icon-fg: var(--brand-active);
+  --alert-hint-shadow:
+    0 4px 12px -2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 1px rgba(255, 255, 255, 0.4);
 
   /* ---- Collapse / Accordion (Figma website 308:4992, library 211:1506) ----
      A 5-state x 2-mode matrix: Default, Hover, Focused, Active (open) and
@@ -3311,6 +3663,29 @@
      travel on so the three read as one gesture. */
   --animate-accordion-down: accordion-down var(--duration-300) var(--easing-decelerate);
   --animate-accordion-up: accordion-up var(--duration-200) var(--easing-accelerate);
+
+  /* ---- Loading Overlay (library 670:75) ----
+     One 4s cycle that everything shares, played as the file plays it: the card
+     scales in, the rings sweep and settle, the caption dims, all of it holds,
+     and then it starts again. Exported the prototype to video and matched it
+     frame by frame. */
+  /* A pass is 2s, which puts the rings at 170.343, -255.514 and 425.857 degrees
+     of it — none of them a whole turn, so carrying them by that figure would
+     jump at every loop. Each is carried by a whole turn instead, over the time
+     that same rate would take: 360/170.343*2 and so on. */
+  --animate-lo-orbit-outer: lo-orbit 4.227s linear infinite;
+  --animate-lo-orbit-mid: lo-orbit-reverse 2.818s linear infinite;
+  --animate-lo-orbit-inner: lo-orbit 1.691s linear infinite;
+  --animate-lo-orbit-swing: lo-orbit-swing 2s linear infinite;
+  --animate-lo-dot: lo-dot-pulse 2s ease-in-out infinite;
+  /* The caption arrives once and then breathes on the same beat as a pass:
+     dimming and coming back is what reads as still working. */
+  --animate-lo-label: lo-label-in 0.75s linear both, lo-label-breathe 2s ease-in-out 0.75s infinite;
+  /* The card and the tick arrive once. The file loops them because a Figma
+     timeline has to loop something; a wait does not re-open its own card. */
+  --animate-lo-card: lo-card-in 500ms var(--easing-decelerate) both;
+  /* The word under the rings changes with them, rather than cutting. */
+  --animate-lo-swap: lo-swap 300ms var(--easing-decelerate) both;
 }
 
 @layer base {
@@ -3394,6 +3769,151 @@
 @keyframes accordion-up {
   from { height: var(--radix-accordion-content-height); }
   to { height: 0; }
+}
+
+/* Loading Overlay. The rings are <g> elements inside one SVG, so they turn
+   around the artwork's own centre (34.5,34.5 of the view box) rather than the
+   bounding box of the arc each one draws.
+
+   Tracking the inner arc through the prototype export frame by frame gives a
+   sweep that accelerates the whole way — 0° at 0.25s, 9 at 0.5, 35 at 0.75, 73
+   at 1.0, 127 at 1.25, 201 at 1.5, 297 at 1.75, its full 424 at 2.0 — and then
+   holds still for the back half of the 4s cycle. The acceleration is the
+   character of the thing and is kept; the hold is not, because a wait that
+   stops dead for two seconds at a time reads as hung rather than working.
+
+   So each ring is two layers: lo-orbit carries it round at its own constant
+   rate, and lo-orbit-swing adds a periodic offset on top whose slope makes the
+   pace breathe — a tenth of the mean rate at the start of each pass, nearly
+   twice it in the middle. The offset and its slope both come back to where
+   they started every 2s, so the rings never reset and never stall. */
+@keyframes lo-orbit {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lo-orbit-reverse {
+  to { transform: rotate(-360deg); }
+}
+
+/* -0.143 * sin(2*pi*t): the swing whose slope is the pace above. Sampled every
+   eightieth of the pass, because the keyframes in between are interpolated in
+   a straight line: at every eighth, the corners of that polygon changed the
+   speed by two thirds of its own average in a single frame — exactly the hitch
+   the swing exists to remove. At this spacing the worst frame-to-frame change
+   is a few per cent. */
+@keyframes lo-orbit-swing {
+  0% { transform: rotate(0deg); }
+  1.25% { transform: rotate(calc(var(--lo-sweep) * -0.0112)); }
+  2.5% { transform: rotate(calc(var(--lo-sweep) * -0.0224)); }
+  3.75% { transform: rotate(calc(var(--lo-sweep) * -0.0334)); }
+  5% { transform: rotate(calc(var(--lo-sweep) * -0.0442)); }
+  6.25% { transform: rotate(calc(var(--lo-sweep) * -0.0547)); }
+  7.5% { transform: rotate(calc(var(--lo-sweep) * -0.0649)); }
+  8.75% { transform: rotate(calc(var(--lo-sweep) * -0.0747)); }
+  10% { transform: rotate(calc(var(--lo-sweep) * -0.0841)); }
+  11.25% { transform: rotate(calc(var(--lo-sweep) * -0.0929)); }
+  12.5% { transform: rotate(calc(var(--lo-sweep) * -0.1011)); }
+  13.75% { transform: rotate(calc(var(--lo-sweep) * -0.1087)); }
+  15% { transform: rotate(calc(var(--lo-sweep) * -0.1157)); }
+  16.25% { transform: rotate(calc(var(--lo-sweep) * -0.1219)); }
+  17.5% { transform: rotate(calc(var(--lo-sweep) * -0.1274)); }
+  18.75% { transform: rotate(calc(var(--lo-sweep) * -0.1321)); }
+  20% { transform: rotate(calc(var(--lo-sweep) * -0.1360)); }
+  21.25% { transform: rotate(calc(var(--lo-sweep) * -0.1390)); }
+  22.5% { transform: rotate(calc(var(--lo-sweep) * -0.1412)); }
+  23.75% { transform: rotate(calc(var(--lo-sweep) * -0.1426)); }
+  25% { transform: rotate(calc(var(--lo-sweep) * -0.1430)); }
+  26.25% { transform: rotate(calc(var(--lo-sweep) * -0.1426)); }
+  27.5% { transform: rotate(calc(var(--lo-sweep) * -0.1412)); }
+  28.75% { transform: rotate(calc(var(--lo-sweep) * -0.1390)); }
+  30% { transform: rotate(calc(var(--lo-sweep) * -0.1360)); }
+  31.25% { transform: rotate(calc(var(--lo-sweep) * -0.1321)); }
+  32.5% { transform: rotate(calc(var(--lo-sweep) * -0.1274)); }
+  33.75% { transform: rotate(calc(var(--lo-sweep) * -0.1219)); }
+  35% { transform: rotate(calc(var(--lo-sweep) * -0.1157)); }
+  36.25% { transform: rotate(calc(var(--lo-sweep) * -0.1087)); }
+  37.5% { transform: rotate(calc(var(--lo-sweep) * -0.1011)); }
+  38.75% { transform: rotate(calc(var(--lo-sweep) * -0.0929)); }
+  40% { transform: rotate(calc(var(--lo-sweep) * -0.0841)); }
+  41.25% { transform: rotate(calc(var(--lo-sweep) * -0.0747)); }
+  42.5% { transform: rotate(calc(var(--lo-sweep) * -0.0649)); }
+  43.75% { transform: rotate(calc(var(--lo-sweep) * -0.0547)); }
+  45% { transform: rotate(calc(var(--lo-sweep) * -0.0442)); }
+  46.25% { transform: rotate(calc(var(--lo-sweep) * -0.0334)); }
+  47.5% { transform: rotate(calc(var(--lo-sweep) * -0.0224)); }
+  48.75% { transform: rotate(calc(var(--lo-sweep) * -0.0112)); }
+  50% { transform: rotate(0deg); }
+  51.25% { transform: rotate(calc(var(--lo-sweep) * 0.0112)); }
+  52.5% { transform: rotate(calc(var(--lo-sweep) * 0.0224)); }
+  53.75% { transform: rotate(calc(var(--lo-sweep) * 0.0334)); }
+  55% { transform: rotate(calc(var(--lo-sweep) * 0.0442)); }
+  56.25% { transform: rotate(calc(var(--lo-sweep) * 0.0547)); }
+  57.5% { transform: rotate(calc(var(--lo-sweep) * 0.0649)); }
+  58.75% { transform: rotate(calc(var(--lo-sweep) * 0.0747)); }
+  60% { transform: rotate(calc(var(--lo-sweep) * 0.0841)); }
+  61.25% { transform: rotate(calc(var(--lo-sweep) * 0.0929)); }
+  62.5% { transform: rotate(calc(var(--lo-sweep) * 0.1011)); }
+  63.75% { transform: rotate(calc(var(--lo-sweep) * 0.1087)); }
+  65% { transform: rotate(calc(var(--lo-sweep) * 0.1157)); }
+  66.25% { transform: rotate(calc(var(--lo-sweep) * 0.1219)); }
+  67.5% { transform: rotate(calc(var(--lo-sweep) * 0.1274)); }
+  68.75% { transform: rotate(calc(var(--lo-sweep) * 0.1321)); }
+  70% { transform: rotate(calc(var(--lo-sweep) * 0.1360)); }
+  71.25% { transform: rotate(calc(var(--lo-sweep) * 0.1390)); }
+  72.5% { transform: rotate(calc(var(--lo-sweep) * 0.1412)); }
+  73.75% { transform: rotate(calc(var(--lo-sweep) * 0.1426)); }
+  75% { transform: rotate(calc(var(--lo-sweep) * 0.1430)); }
+  76.25% { transform: rotate(calc(var(--lo-sweep) * 0.1426)); }
+  77.5% { transform: rotate(calc(var(--lo-sweep) * 0.1412)); }
+  78.75% { transform: rotate(calc(var(--lo-sweep) * 0.1390)); }
+  80% { transform: rotate(calc(var(--lo-sweep) * 0.1360)); }
+  81.25% { transform: rotate(calc(var(--lo-sweep) * 0.1321)); }
+  82.5% { transform: rotate(calc(var(--lo-sweep) * 0.1274)); }
+  83.75% { transform: rotate(calc(var(--lo-sweep) * 0.1219)); }
+  85% { transform: rotate(calc(var(--lo-sweep) * 0.1157)); }
+  86.25% { transform: rotate(calc(var(--lo-sweep) * 0.1087)); }
+  87.5% { transform: rotate(calc(var(--lo-sweep) * 0.1011)); }
+  88.75% { transform: rotate(calc(var(--lo-sweep) * 0.0929)); }
+  90% { transform: rotate(calc(var(--lo-sweep) * 0.0841)); }
+  91.25% { transform: rotate(calc(var(--lo-sweep) * 0.0747)); }
+  92.5% { transform: rotate(calc(var(--lo-sweep) * 0.0649)); }
+  93.75% { transform: rotate(calc(var(--lo-sweep) * 0.0547)); }
+  95% { transform: rotate(calc(var(--lo-sweep) * 0.0442)); }
+  96.25% { transform: rotate(calc(var(--lo-sweep) * 0.0334)); }
+  97.5% { transform: rotate(calc(var(--lo-sweep) * 0.0224)); }
+  98.75% { transform: rotate(calc(var(--lo-sweep) * 0.0112)); }
+  100% { transform: rotate(0deg); }
+}
+
+/* 1966:398 — the caption arrives a beat after the card, on the file's own
+   ramp: nothing for the first 0.4s of the cycle, full by 0.75s. */
+@keyframes lo-label-in {
+  0%, 53% { opacity: 0; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { opacity: 1; }
+}
+
+/* The file then drops it to a quarter and leaves it there, which reads as
+   finished rather than working. It comes back up instead, once a pass. */
+@keyframes lo-label-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* 1966:396 gives the dot one pulse per cycle and then a long hold. The hold
+   went the way the rings' did: it breathes once a pass instead. */
+@keyframes lo-dot-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+
+@keyframes lo-swap {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lo-card-in {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: none; }
 }
 
 .animate-page-enter {

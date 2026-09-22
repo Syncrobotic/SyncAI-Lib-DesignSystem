@@ -63,28 +63,32 @@ function TooltipContent({
   className,
   align = "center",
   side = "top",
-  sideOffset = 8,
+  // 175:6086 keeps the chip 8 from its trigger and lets the arrow live in that
+  // gap. Radix adds the arrow's own 6 to whatever offset it is given, so an
+  // arrowed chip asks for 2.
+  sideOffset,
   container,
   showArrow = false,
   children,
   ...props
 }: TooltipContentProps) {
+  const offset = sideOffset ?? (showArrow ? 2 : 8);
   return (
     <TooltipPortal container={container}>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         align={align}
         side={side}
-        sideOffset={sideOffset}
+        sideOffset={offset}
         className={cn(
-          "z-50 w-fit max-w-[280px] origin-(--radix-tooltip-content-transform-origin) rounded-lg border border-(--tooltip-border) bg-(--tooltip-bg) px-[25px] py-[13px] font-sans text-xs leading-5 text-balance text-(--tooltip-fg) shadow-e2 backdrop-blur-[12px] outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+          "z-50 w-fit max-w-[280px] origin-(--radix-tooltip-content-transform-origin) rounded-[8px] border border-(--tooltip-border) bg-(--tooltip-bg) px-[25px] py-[13px] font-sans text-xs leading-5 text-balance text-(--tooltip-fg) shadow-e2 backdrop-blur-[12px] outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
           className,
         )}
         {...props}
       >
         {children}
         {showArrow ? (
-          <TooltipPrimitive.Arrow data-slot="tooltip-arrow" className="fill-(--tooltip-bg)" width={12} height={6} />
+          <TooltipPrimitive.Arrow data-slot="tooltip-arrow" className="fill-(--tooltip-arrow)" width={12} height={6} />
         ) : null}
       </TooltipPrimitive.Content>
     </TooltipPortal>
