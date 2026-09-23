@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, useState, useSyncExternalStore } from "react";
+import { Children, createContext, isValidElement, useContext, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -41,6 +41,16 @@ function useIsClient() {
  */
 /** 藏起來但留著位子。pointer-events 一併關掉，免得看不見的那塊還能被點到。 */
 export const hiddenPanelClass = "invisible pointer-events-none";
+
+/**
+ * 這一段是不是「成對的亮／暗面板」。ShowcaseSection 算出來，面板自己讀。
+ *
+ * 藏一塊只有在它有雙胞胎時才成立。Patterns 那四頁的示範從頭到尾只寫了一塊
+ * （沒有 dark 的那一半），照成對的規則走的話整頁在深色下會空掉 —— 而且不會報錯，
+ * 只是什麼都不見。沒有雙胞胎時，那一塊就是「這一段的示範」本身：永遠露出來，而且
+ * 不鎖 .light，跟著頁面的主題走。
+ */
+const PairedPanels = createContext(false);
 
 export function usePanelVisible(dark?: boolean, both?: boolean) {
   const { resolvedTheme } = useTheme();
@@ -87,7 +97,9 @@ export function PreviewPanel({
   className?: string;
   children: React.ReactNode;
 }) {
-  const visible = usePanelVisible(dark, both);
+  const paired = useContext(PairedPanels);
+  const matches = usePanelVisible(dark, both);
+  const visible = !paired || matches;
 
   return (
     <div
@@ -99,9 +111,13 @@ export function PreviewPanel({
         // 413:14174). The dark one was on Tailwind's shadow-2xl, an order of
         // magnitude heavier, which read as a lighting difference between the
         // two modes rather than the same panel in two palettes.
-        dark
-          ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
-          : "light border-(--neutral-100) bg-(--bg-surface) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]",
+        !paired
+          ? // 沒有雙胞胎：不鎖範圍，底與細線都吃會翻面的 token，示範因此跟著
+            // 頁面的主題走，而不是在深色頁上留一塊白板。
+            "border-(--fc-hairline) bg-(--bg-surface) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
+          : dark
+            ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
+            : "light border-(--neutral-100) bg-(--bg-surface) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]",
         className,
       )}
     >
@@ -249,6 +265,7 @@ export function ShowcaseSection({
   };
 
   return (
+    <PairedPanels.Provider value={paired}>
     <section className="flex w-full flex-col gap-8">
       <div className="flex items-center justify-between border-b border-(--fc-section-rule) pb-2">
         {/* Website file 312:5534 — the leading number is Medium and grey, the label
@@ -355,5 +372,6 @@ export function ShowcaseSection({
         </div>
       )}
     </section>
+    </PairedPanels.Provider>
   );
 }

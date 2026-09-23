@@ -406,7 +406,9 @@
   --in-fg: #515353;
   --in-placeholder: #717171;
   --in-label-fg: #1a1a2e;
-  --in-label-muted-fg: #8f8fa8;
+  /* 必填星號。原本吃 --text-disabled 那一階，量到亮 3.15:1、暗 3.77:1 —— 星號
+     是「這欄必填」這個資訊，不是裝飾。收到中性階中段，仍然比標籤弱一階。 */
+  --in-label-muted-fg: var(--neutral-500);
   --in-helper-fg: #717171;
   --in-disabled-border: rgba(210, 208, 220, 0.2);
   --in-disabled-overlay: rgba(255, 255, 255, 0.5);
@@ -1845,7 +1847,8 @@
   --fu-icon-bg: rgba(255, 255, 255, 0.05);
   --fu-icon-fg: #ffffff;
   --fu-label-fg: #f0f0f5;
-  --fu-hint-fg: #838393;
+  /* #838393 壓在上傳區的 #222231 上是 4.22:1，12px 要 4.5。 */
+  --fu-hint-fg: var(--neutral-400);
   --fu-row-bg: var(--neutral-700);
   --fu-row-border: rgba(255, 255, 255, 0.05);
   --fu-row-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
@@ -1882,7 +1885,7 @@
   --in-fg: #ffffff;
   --in-placeholder: rgba(255, 255, 255, 0.55);
   --in-label-fg: #f0f0f5;
-  --in-label-muted-fg: #71718a;
+  --in-label-muted-fg: var(--neutral-400);
   --in-helper-fg: rgba(255, 255, 255, 0.55);
   --in-disabled-border: rgba(255, 255, 255, 0.2);
   --in-disabled-overlay: rgba(0, 0, 0, 0.4);
@@ -2970,7 +2973,9 @@
   --in-fg: #515353;
   --in-placeholder: #717171;
   --in-label-fg: #1a1a2e;
-  --in-label-muted-fg: #8f8fa8;
+  /* 必填星號。原本吃 --text-disabled 那一階，量到亮 3.15:1、暗 3.77:1 —— 星號
+     是「這欄必填」這個資訊，不是裝飾。收到中性階中段，仍然比標籤弱一階。 */
+  --in-label-muted-fg: var(--neutral-500);
   --in-helper-fg: #717171;
   --in-disabled-border: rgba(210, 208, 220, 0.2);
   --in-disabled-overlay: rgba(255, 255, 255, 0.5);
@@ -4281,6 +4286,7 @@
     scroll-behavior: auto !important;
   }
 }
+
 
 
 
