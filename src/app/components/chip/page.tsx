@@ -8,28 +8,24 @@ import { Reveal } from "@/components/motion/reveal";
 /* --------------------------------------- 01. Sizing --------------------------------------- */
 
 // Interactive on purpose: Chip only takes its hover/active treatment when it has an
-// onClick or a selected value, so a purely decorative demo would never show the
-// states the component actually has. Secondary is the variant whose selected look
-// differs, so that is where the toggle reads.
+// onClick, so a purely decorative demo would never show the states the component
+// actually has.
+//
+// 三列只差在尺寸 —— 每一列都是 Primary 配一顆未選取的 Secondary。中間那顆
+// Secondary 原本預設是選取狀態（為了讓選取的樣子不用點就看得到），但選取的
+// Secondary 填的就是品牌紫，跟 Primary 長得一樣，於是這一段看起來是「四紫兩白」，
+// 讀者無從知道為什麼中間那列不一樣。選取狀態靠點擊自己看，不預設在這裡。
 const SIZES = ["lg", "md", "sm"] as const;
 
 function SizingDemo() {
-  const [selected, setSelected] = useState<Record<string, boolean>>({ "secondary-md": true });
-  const toggle = (key: string) => setSelected((s) => ({ ...s, [key]: !s[key] }));
-
   return (
     <div className="flex flex-col items-center gap-6">
       {SIZES.map((size) => (
         <div key={size} className="flex items-center gap-6">
-          <Chip size={size} onClick={() => toggle(`primary-${size}`)}>
+          <Chip size={size} onClick={() => {}}>
             Chip
           </Chip>
-          <Chip
-            size={size}
-            variant="secondary"
-            selected={selected[`secondary-${size}`] ?? false}
-            onClick={() => toggle(`secondary-${size}`)}
-          >
+          <Chip size={size} variant="secondary" onClick={() => {}}>
             Chip
           </Chip>
         </div>
@@ -105,7 +101,7 @@ export default function ChipPage() {
         <Reveal>
           <ShowcaseSection
             title="01. Sizing"
-            code={`<Chip size="lg" onClick={handle}>Chip</Chip>\n<Chip size="lg" variant="secondary" selected={on} onClick={toggle}>\n  Chip\n</Chip>`}
+            code={`<Chip size="lg" onClick={handle}>Chip</Chip>\n<Chip size="lg" variant="secondary" onClick={handle}>Chip</Chip>`}
           >
             <PreviewPanel>
               <SizingDemo />
@@ -143,6 +139,7 @@ export default function ChipPage() {
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
+
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, cloneElement, isValidElement, useState, useSyncExternalStore } from "react";
+import { Children, isValidElement, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -185,23 +185,30 @@ export function ShowcaseSection({
   // 這一段的每一塊面板：是不是面板、在當下主題會不會露出來、以及它該站在
   // 哪一列。成對的亮／暗面板疊在同一列的同一格 —— 藏起來的那塊留著位子，所以
   // 按月亮時沒有任何東西的尺寸會變（見 usePanelVisible 上面的說明）。
+  // 只認 props 上的 dark / both，不認元件本身。多數元件頁是 server component，
+  // 它們寫下的 <PreviewPanel> 傳到這裡已經是 client reference，child.type 跟這個
+  // 模組裡的 PreviewPanel 不是同一個東西（只有 "use client" 的頁面才相等）——
+  // 拿 type 判斷會在一半的頁面失效。
+  //
+  // 而「一對亮／暗面板」只要看得到暗的那塊就成立了：<PreviewPanel dark> 一定明寫
+  // dark，亮的那塊寫 <PreviewPanel>（不帶 prop）。所以規則是：這一段只要有人帶著
+  // dark，就當成成對的面板 —— 單欄，暗的那塊跟在它前面那塊的同一列。
   const items = Children.toArray(children).map((child) => {
     if (!isValidElement<{ dark?: boolean; both?: boolean }>(child)) {
-      return { panel: false, dark: false, both: false, visible: true };
+      return { dark: false, both: false };
     }
-    const dark = Boolean(child.props.dark);
-    const both = Boolean(child.props.both);
-    const panel = "dark" in child.props || "both" in child.props;
-    return { panel, dark, both, visible: !panel || both || dark === isDark };
+    return { dark: Boolean(child.props.dark), both: Boolean(child.props.both) };
   });
-  const hiddenPanels = items.filter((it) => !it.visible).length;
-  // 亮的那塊開一列，暗的那塊跟上去；不是面板的東西自己一列，免得疊到別人身上。
+  const paired = items.some((it) => it.dark) && !items.some((it) => it.both);
+  // 亮的那塊開一列，暗的那塊跟上去。
   let row = 0;
   const rows = items.map((it) => {
-    if (!it.panel || !it.dark || row === 0) row += 1;
+    if (!it.dark || row === 0) row += 1;
     return row;
   });
-  const visiblePanels = items.filter((it) => it.visible).length;
+  const visiblePanels = paired
+    ? items.filter((it) => it.dark === isDark).length
+    : items.length;
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -245,21 +252,36 @@ export function ShowcaseSection({
         <div
           className={cn(
             "grid w-full grid-cols-1 gap-8",
-            // 有東西被藏起來 = 這一段是成對的亮／暗面板，那就單欄，成對的兩塊
-            // 疊在同一格；沒有東西被藏（整段都是 both、或根本不是面板）才分欄。
-            hiddenPanels === 0 && visiblePanels > 1 && "sm:grid-cols-2",
+            // 成對的亮／暗面板就單欄，兩塊疊在同一格；沒有配對（整段都是 both、
+            // 或根本不是面板）才分欄。
+            !paired && visiblePanels > 1 && "sm:grid-cols-2",
             previewClassName,
           )}
         >
-          {hiddenPanels === 0
+          {!paired
             ? children
-            : Children.map(children, (child, i) =>
-                isValidElement<{ className?: string }>(child)
-                  ? cloneElement(child, {
-                      className: cn(child.props.className, "col-start-1", rowClass[rows[i]] ?? "row-start-1"),
-                    })
-                  : child,
-              )}
+            : Children.map(children, (child, i) => (
+                // 位置放在外面包一層，不是直接加在面板身上：有些頁面會傳
+                // className="sm:col-span-1" 給 PreviewPanel，而 col-span 產生的是
+                // grid-column 簡寫，會把 col-start-1 洗掉 —— 兩塊於是各自被丟到
+                // 隱式欄，又變回左右並排。包一層之後誰也蓋不到誰。
+                //
+                // 藏起來那塊的外框也要關掉指標：面板自己有 invisible 與
+                // pointer-events-none，但外框沒有，它仍然是一個蓋在同一格上的
+                // 可命中區塊。DOM 順序是「亮的在前、暗的在後」，所以亮色模式下
+                // 那層空外框正好壓在看得見的面板上 —— chip 之類的 hover / active
+                // 全被它吃掉，看起來就是「亮色模式沒有狀態樣式」。
+                <div
+                  key={i}
+                  className={cn(
+                    "col-start-1",
+                    rowClass[rows[i]] ?? "row-start-1",
+                    items[i].dark !== isDark && "pointer-events-none",
+                  )}
+                >
+                  {child}
+                </div>
+              ))}
         </div>
       ) : (
         // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345
