@@ -211,7 +211,7 @@ export default function DashboardTemplate() {
   return (
     // 整頁只有一個垂直間距：16。段與段、卡與卡都一樣，版面才讀得出是同一套
     // 節奏；頁面四周留 24。
-    <div className="flex flex-col gap-4 px-10 py-6">
+    <div className="flex flex-col gap-4 px-6 py-6 sm:px-10">
       {/* 頁首：標題說明這是哪一頁，右邊是這一頁的動作。 */}
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
@@ -230,7 +230,9 @@ export default function DashboardTemplate() {
           <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">概覽</h1>
           <p className="font-sans text-sm text-(--fc-body)">Syncrobotic Drive・{RANGE_LABEL[range]}</p>
         </div>
-        <div className="flex items-center gap-3">
+        {/* 窄螢幕上這三個控制項排不下（Select 160 + 兩顆按鈕約 420，390 的畫面
+            扣掉留白只剩 342）—— 讓它們自己換行，而不是把整頁推出去。 */}
+        <div className="flex flex-wrap items-center gap-3">
           <Select value={range} onValueChange={(next) => setRange(next as Range)}>
             <SelectTrigger aria-label="時間範圍" className="w-[160px]">
               <SelectValue />
@@ -269,7 +271,7 @@ export default function DashboardTemplate() {
       ) : null}
 
       {/* 四個關鍵數字：一行讀完這個月發生了什麼。 */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* 這一排是「掃一眼就好」的數字，不是要讀的圖表：內距與行距都比元件
             預設緊一階（24→20、16→12），四張並排時整排矮 30px。 */}
         {STATS.map((stat) => (
@@ -339,7 +341,9 @@ export default function DashboardTemplate() {
         </Card>
 
       {/* 兩張清單並排，等高：左邊是需要人動手的，右邊是已經發生的。 */}
-      <div className="grid items-stretch gap-4 xl:h-[360px] xl:grid-cols-2">
+      {/* grid-cols-[minmax(0,1fr)]：軌道的自動最小寬是 min-content，卡片裡有一行
+          擠不下的標題或標籤就會把整欄推寬。手機那一欄也要明寫，不然整頁橫向溢出。 */}
+      <div className="grid grid-cols-[minmax(0,1fr)] items-stretch gap-4 xl:h-[360px] xl:grid-cols-2">
           {/* 待處理：這一頁上唯一需要人動手的地方。 */}
         <Card variant="outlined" className="h-full min-h-0 gap-4 p-6">
             <CardHeader className="p-0">

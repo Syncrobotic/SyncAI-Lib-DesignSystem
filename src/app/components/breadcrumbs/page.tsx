@@ -58,7 +58,9 @@ function CrumbRow({
   const hold = (event: React.MouseEvent) => event.preventDefault();
   return (
     <Breadcrumb>
-      <BreadcrumbList className="flex-nowrap">
+      {/* 桌機維持一行（這一段要看的是省略號怎麼收攏祖先），窄螢幕讓它換行，
+          不然三層麵包屑會把整頁推寬。 */}
+      <BreadcrumbList className="flex-wrap sm:flex-nowrap">
         <BreadcrumbItem>
           <BreadcrumbLink href="#" onClick={hold}>
             Home

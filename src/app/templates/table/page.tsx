@@ -315,7 +315,7 @@ export default function DataTableTemplate() {
   ];
 
   return (
-    <div ref={setHost} className="flex flex-col gap-4 px-10 py-6">
+    <div ref={setHost} className="flex flex-col gap-4 px-6 py-6 sm:px-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">訂單</h1>

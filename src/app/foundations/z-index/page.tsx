@@ -150,7 +150,9 @@ export default function FoundationsZIndexPage() {
           </ul>
         </div>
 
-        <div className="flex h-72 items-center justify-center lg:col-span-7">
+        {/* 等角堆疊的板子用負的 inset 往兩側各撐出 60，在窄螢幕上會超出版面。
+            它是插圖，窄的時候切掉兩側比把整頁推寬好。 */}
+        <div className="flex h-72 items-center justify-center overflow-hidden lg:col-span-7">
           <div className="relative size-72">
             {layers.map((layer) => (
               <div

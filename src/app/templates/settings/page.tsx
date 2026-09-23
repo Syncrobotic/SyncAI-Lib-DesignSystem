@@ -192,12 +192,14 @@ export default function SettingsTemplate() {
   };
 
   return (
-    <div className="flex flex-col gap-8 px-10 py-10">
+    <div className="flex flex-col gap-8 px-6 py-10 sm:px-10">
       <header className="flex flex-col gap-1">
         <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">設定</h1>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[152px_minmax(0,1fr)] xl:grid-cols-[152px_minmax(0,760px)]">
+      {/* 手機那一欄也要 minmax(0,1fr)：格線軌道的自動最小寬是 min-content，裡面
+          有一個撐得開的控制項就會把整欄推寬，整頁跟著橫向溢出。 */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[152px_minmax(0,1fr)] xl:grid-cols-[152px_minmax(0,760px)]">
         {/* 左邊那條說明這頁有幾段、現在讀到哪 —— 設定頁長，捲起來很容易迷路。 */}
         <div className="hidden lg:block">
           <div className="sticky top-24">

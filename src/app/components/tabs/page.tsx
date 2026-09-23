@@ -97,10 +97,16 @@ export default function TabsPage() {
               code={`<Tabs defaultValue="a1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="a1">Archived</TabsTrigger>\n    <TabsTrigger value="a2">Archived</TabsTrigger>\n    <TabsTrigger value="a3">Archived</TabsTrigger>\n  </TabsList>\n</Tabs>\n<Tabs defaultValue="b1">\n  <TabsList variant="capsule">\n    <TabsTrigger value="b1">\n      <Clock />\n      Archived\n    </TabsTrigger>\n    ...\n  </TabsList>\n</Tabs>`}
             >
               <PreviewPanel className="flex-col items-center gap-8">
-                <CapsuleDemo />
+                {/* 頁籤不換行 —— 換行的頁籤讀起來就不是一列了。窄螢幕改成在自己的框裡
+                    橫向捲動，而不是把整頁推寬。 */}
+                <div className="w-full overflow-x-auto">
+                  <CapsuleDemo />
+                </div>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-center gap-8">
-                <CapsuleDemo />
+                <div className="w-full overflow-x-auto">
+                  <CapsuleDemo />
+                </div>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
@@ -114,10 +120,14 @@ export default function TabsPage() {
                   with icons measure 492, so a half-column panel cuts the last
                   one off. */}
               <PreviewPanel className="flex-col items-stretch gap-8 sm:col-span-2">
-                <UnderlineDemo />
+                <div className="w-full overflow-x-auto">
+                  <UnderlineDemo />
+                </div>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8 sm:col-span-2">
-                <UnderlineDemo />
+                <div className="w-full overflow-x-auto">
+                  <UnderlineDemo />
+                </div>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

@@ -90,10 +90,12 @@ export function BrandScope({
           the page is: every section under it is revealed on entry, and the one
           control above them used to be painted at full strength on the first
           frame. */}
-      <Reveal className="w-fit">
+      {/* 360 是檔案給的寬度，但在 390 的畫面上內容欄只有 342 —— 固定寬會把整頁
+          推出去。改成上限：桌機仍然是 360，窄螢幕跟著縮，三個標籤本來就是 flex-1。 */}
+      <Reveal className="w-full max-w-[360px]">
       <div
         ref={setTrack}
-        className="relative flex w-[360px] items-center justify-center rounded-full border border-(--fc-capsule-border) bg-(--fc-capsule-bg) p-1 backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
+        className="relative flex w-full items-center justify-center rounded-full border border-(--fc-capsule-border) bg-(--fc-capsule-bg) p-1 backdrop-blur-[6px] drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
       >
         {/* One pill that travels, rather than a fresh one appearing on the tab
             you clicked — the same movement Tabs' own marker makes. First in

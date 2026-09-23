@@ -252,7 +252,9 @@ function CreateAndRename() {
 
   return (
     <>
-      <div className="grid w-full gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+      {/* 手機那一欄也要 minmax(0,1fr)：軌道的自動最小寬是 min-content，表單裡有一行
+          擠不下的東西就會把整欄推寬，整頁跟著橫向溢出。 */}
+      <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <form noValidate onSubmit={submit} className="flex flex-col gap-6">
           <Field id="create-name" label="姓名" required error={errors.name} hint="之後隨時可以改。">
             <Input
