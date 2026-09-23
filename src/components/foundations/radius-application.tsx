@@ -33,10 +33,10 @@ import { SearchInput } from "@/registry/syncai/ui/search-input";
  */
 
 /** 示範舞台的底色，跟這一頁其他兩個示範區塊同一階。 */
-const stage = { background: "var(--neutral-200)" } as const;
+const stage = { background: "var(--fc-stage)" } as const;
 
 const caption = "text-center text-xs leading-[1.6] text-(--fc-body)";
-const stageLabel = "font-sans text-sm tracking-[1.6px] text-(--neutral-400)";
+const stageLabel = "font-sans text-sm tracking-[1.6px] text-(--fc-body)";
 
 export function RadiusApplication() {
   const [query, setQuery] = React.useState("");

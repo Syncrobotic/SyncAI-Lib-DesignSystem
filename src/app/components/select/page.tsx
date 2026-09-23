@@ -341,7 +341,7 @@ export default function SelectPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Select</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Select</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             選擇組件是系統中處理結構化決策的核心媒介，當輸入選項超過三項或需要節省介面空間時，選擇組件透過下拉式清單提供預定義的選項，在減少用戶的輸入負擔，同時確保輸入數據的格式高度統一，維持系統數據的一致性。
           </p>

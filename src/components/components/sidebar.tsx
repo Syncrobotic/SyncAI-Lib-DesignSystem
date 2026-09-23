@@ -134,7 +134,7 @@ export function ComponentsSidebar() {
   // so a fixed aside scrolled away with the content instead of floating, and since
   // fixed takes no layout space main started at x=0 underneath it.
   return (
-    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-white lg:block lg:z-20">
+    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:block lg:z-20">
       <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col">
         <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-4">
           <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
@@ -145,7 +145,7 @@ export function ComponentsSidebar() {
           {groups.map((group) => {
             const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
             const isOpen = groupActive || (!anyActive && group.key === "basic");
-            const summaryColorClass = isOpen ? 'text-[var(--brand-syncrobotic)] font-bold' : 'text-[var(--fc-nav-muted)] font-normal hover:text-[var(--brand-syncrobotic)]';
+            const summaryColorClass = isOpen ? 'text-[var(--fc-brand-ink)] font-bold' : 'text-[var(--fc-nav-muted)] font-normal hover:text-[var(--fc-brand-ink)]';
             return (
               <details key={group.key} className="group mb-2" open={isOpen}>
                 <summary
@@ -160,7 +160,9 @@ export function ComponentsSidebar() {
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="ml-3 flex flex-col gap-1 border-l border-(--neutral-100) py-1 pl-4">
+                {/* --neutral-100 在兩個模式是同一個 #f3f3f7（色階本來就不翻面），畫在深色
+                    側邊欄上就是一條近乎白的直線，比它旁邊的項目還搶眼。細線走 hairline。 */}
+                <div className="ml-3 flex flex-col gap-1 border-l border-(--fc-hairline) py-1 pl-4">
                   {group.items.map((it) => {
                     const href = `/components/${it.slug}`;
                     const active = pathname === href;
@@ -172,7 +174,10 @@ export function ComponentsSidebar() {
                         className={cn(
                           "flex h-8 items-center rounded-r border-l-4 px-3 font-sans text-sm transition-colors",
                           active
-                            ? "border-primary bg-primary/5 font-bold text-primary"
+                            // bg-primary/5 在亮色是一層看得出來的淡紫（5% 疊白），
+                            // 深色疊在 #161626 上幾乎沒有。--sb-item-bg 兩邊各有一份
+                            // （亮 5%、深 20%），選取列才會兩個模式都有底。
+                            ? "border-primary bg-(--sb-item-bg) font-bold text-primary"
                             : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
                           !it.ready && !active && "opacity-70",
                         )}
@@ -192,7 +197,7 @@ export function ComponentsSidebar() {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

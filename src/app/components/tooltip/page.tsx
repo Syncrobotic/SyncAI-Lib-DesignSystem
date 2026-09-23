@@ -155,7 +155,7 @@ export default function TooltipPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Tooltip</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Tooltip</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Tooltip 是當使用者的滑鼠懸停或鍵盤聚焦於某個特定元素時，提供即時性文字補充說明的極輕量元件，專門用於解釋 Icon
             的隱含功能、被省略的長文本、或是非直覺的數據專有名詞，旨在不佔用、不破壞既有介面空間的前提下，提供最低成本的輔助導航。

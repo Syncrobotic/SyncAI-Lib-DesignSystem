@@ -84,8 +84,8 @@ function SectionHeading({ title }: { title: string }) {
 function DurationRowView({ row }: { row: DurationRow }) {
   return (
     <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
-      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--neutral-100)] px-2 py-1">
-        <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
+      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--fc-chip-bg)] px-2 py-1">
+        <span className="font-mono text-xs font-bold text-(--fc-brand-ink)">{row.token}</span>
         <CopyValue value={row.cssVar} className="size-3 text-(--neutral-400)" />
       </div>
       <span className="text-sm text-[var(--fc-heading-strong)]">{row.value}</span>
@@ -106,10 +106,10 @@ function EasingCurve({ path }: { path: string }) {
 
 function EasingCardView({ card }: { card: EasingCard }) {
   return (
-    <div className="flex flex-col gap-6 rounded-lg border border-[rgba(201,196,212,0.15)] bg-white p-8">
+    <div className="flex flex-col gap-6 rounded-lg border border-[rgba(201,196,212,0.15)] bg-(--bg-surface) p-8">
       <div className="flex flex-col gap-1">
         <h4 className="text-lg font-bold text-[var(--fc-heading-strong)]">{card.name}</h4>
-        <p className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{card.token}</p>
+        <p className="font-mono text-xs font-bold text-(--fc-brand-ink)">{card.token}</p>
         <p className="font-mono text-xs text-[var(--fc-body)]">{card.code}</p>
       </div>
       <EasingCurve path={card.path} />
@@ -157,14 +157,14 @@ function ImplementationGuide() {
         </div>
         <div className="flex items-start gap-4">
           <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--brand-active-tint)]">CSS Variables</span>
-          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-500)]">Tailwind Config</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-400)]">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
         <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[var(--brand-active-tint)]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-sans text-[10px] font-medium text-[var(--neutral-500)]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[var(--neutral-400)]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
           <CopyValue value={implementationCode} className="size-3 text-[var(--neutral-400)]" label="Copy implementation guide code" />
           <span className="font-sans text-[12px] font-bold text-[var(--neutral-400)]">Copy Code</span>
@@ -185,12 +185,12 @@ function EnterIconRow({
 }) {
   return (
     <div className="flex items-start gap-6">
-      <div className="flex size-12 shrink-0 items-center justify-center rounded bg-[var(--neutral-200)]">
-        <Icon className="size-4.5 text-(--brand-syncrobotic)" aria-hidden />
+      <div className="flex size-12 shrink-0 items-center justify-center rounded bg-[var(--fc-stage)]">
+        <Icon className="size-4.5 text-(--fc-brand-ink)" aria-hidden />
       </div>
       <div className="flex flex-col gap-1.5">
         <h4 className="text-lg font-bold text-[var(--fc-eyebrow)]">{title}</h4>
-        <p className="max-w-[357px] text-sm leading-[1.625] text-[var(--neutral-600)]">{children}</p>
+        <p className="max-w-[357px] text-sm leading-[1.625] text-(--text-secondary)">{children}</p>
       </div>
     </div>
   );
@@ -202,7 +202,7 @@ export default function FoundationsMotionPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Motion</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Motion</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             動效是 SyncAI 系統的空間語言，透過物理感的位移與流暢的移動，定義了組件間的因果關係與層次流動，藉由一致的轉場節奏，在確保操作俐落感的同時，也賦予介面如同精密機械般連貫且穩定的運作質感。
           </p>
@@ -215,7 +215,7 @@ export default function FoundationsMotionPage() {
         <SectionHeading title="Duration 持續時間" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
           <div className="flex flex-col gap-4 lg:col-span-1">
-            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">Timing Tokens</h3>
+            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--fc-brand-ink)">Timing Tokens</h3>
             <p className="text-base leading-[1.625] text-(--fc-body)">
               為了確保操作體驗的一致性，系統內所有互動轉場必須嚴格對應至這四組基礎持續時間，以此構建出層次分明且具備邏輯律動感的介面語言。
             </p>
@@ -255,7 +255,7 @@ export default function FoundationsMotionPage() {
         <SectionHeading title="Enter 進場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div className="flex flex-col gap-8">
-            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">進場邏輯</h3>
+            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--fc-brand-ink)">進場邏輯</h3>
             <div className="flex flex-col gap-8">
               <EnterIconRow icon={ArrowUp} title="Slide Up + Fade In">
                 頁面內容的標準進場方式，元件向上移動 24px，同時透明度由 0% 轉變為 100%，搭配<b className="font-bold">Easing-Standard</b>
@@ -267,22 +267,22 @@ export default function FoundationsMotionPage() {
             </div>
           </div>
           <div
-            className="flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-12"
-            style={{ background: "var(--neutral-200)", borderColor: "rgba(201,196,212,0.15)" }}
+            className="light flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-12"
+            style={{ background: "var(--fc-stage)", borderColor: "rgba(201,196,212,0.15)" }}
           >
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.3s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[var(--neutral-200)] bg-white shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.6s" }}
             />
-            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-[var(--neutral-400)]">
+            <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-(--fc-body)">
               Cascade Entry Preview
             </span>
           </div>
@@ -296,15 +296,15 @@ export default function FoundationsMotionPage() {
         <SectionHeading title="Exit 退場" />
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2">
           <div
-            className="flex aspect-square items-center justify-center self-start rounded-xl border-2 border-dashed bg-white p-0.5"
+            className="flex aspect-square items-center justify-center self-start rounded-xl border-2 border-dashed bg-(--bg-surface) p-0.5"
             style={{ borderColor: "rgba(201,196,212,0.15)" }}
           >
-            <div className="flex size-32 items-center justify-center rounded-md bg-[var(--neutral-100)]">
+            <div className="flex size-32 items-center justify-center rounded-md bg-[var(--fc-chip-bg)]">
               <X className="motion-safe:animate-exit-pulse size-5 text-[var(--neutral-400)]" aria-hidden />
             </div>
           </div>
           <div className="flex flex-col gap-8 md:pl-12">
-            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">退場邏輯</h3>
+            <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--fc-brand-ink)">退場邏輯</h3>
             <div className="flex flex-col gap-8">
               <EnterIconRow icon={Minimize2} title="Scale Down + Fade Out">
                 預設的退場模式，元件縮小至 90%，同時伴隨透明度淡出，透過視覺縮小模擬物件向背景層深處退去的物理現象，強化 Z 軸的空間連貫性，暗示該資訊已被收納或暫時隱藏。

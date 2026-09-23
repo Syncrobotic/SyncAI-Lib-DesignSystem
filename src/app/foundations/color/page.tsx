@@ -185,9 +185,10 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
         <div className="flex items-center justify-between gap-3">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
           <div className="flex shrink-0 items-center gap-2">
-            <span className="text-lg font-bold" style={{ color: item.bg }}>
-              {item.hex}
-            </span>
+            {/* 色碼原本印成品牌色本人，深色翻面後壓在深底上只有 2.5～3.8:1。
+                顏色上面那塊 h-48 的色票已經講完了，色碼跟著內文走就好 ——
+                跟下面「中性色階」那張卡的色碼同一種寫法。 */}
+            <span className="text-lg font-bold text-(--fc-heading-strong)">{item.hex}</span>
             <CopyValue value={item.hex} className="size-4 text-(--text-disabled)" />
           </div>
         </div>
@@ -249,7 +250,9 @@ function SemanticCard({ item, mode }: { item: Semantic; mode: "light" | "dark" }
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
-          <p className="text-lg" style={{ color: dark ? "#F0F0F5" : "var(--fc-heading-strong)" }}>
+          {/* 卡片自己畫底（白／#0B0B14），所以字色也只能是字面值：--fc-heading-strong
+              會跟著整頁翻面，亮卡上就會變成淺灰壓白。 */}
+          <p className="text-lg" style={{ color: dark ? "#F0F0F5" : "#1a1a2e" }}>
             {item.name}
           </p>
           <div className="flex items-center gap-2">
@@ -310,7 +313,7 @@ export default function FoundationsColorPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Color</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Color</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 介面邏輯下的系統性核心色彩方案，採用生物發光 (Bioluminescent)作為設計語彙，將光影轉化為可精確計算的色彩標記（Tokens），這賦予數位元件深邃且具生命力的視覺層次，更透過極細的發光邊界與智慧對比調節，確保資訊在多樣化的物理情境與設備中，依然能達成最精準的傳達。
           </p>
@@ -326,7 +329,10 @@ export default function FoundationsColorPage() {
         <div className="flex flex-col gap-8 rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] lg:flex-row lg:items-stretch">
           <div
             className="relative flex h-64 w-full shrink-0 flex-col justify-between overflow-hidden rounded-lg p-6 shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] lg:h-auto lg:w-[268px]"
-            style={{ background: "var(--fc-anchor-grey)" }}
+            /* spec-exempt（色）：這張色票畫的就是 #515353 本人 —— 它印在卡片上、
+               也是這一段在講的值。--fc-anchor-grey 是文件站的「標題灰」，深色下
+               會翻成淺階；色票跟著翻就等於這張卡在說謊。 */
+            style={{ background: "#515353" }}
           >
             {/* 檔案在卡片右上放了一個淡到幾乎看不見的量體圖形（1275:14114），
                 不是一團光暈 —— 它給這塊深灰一點結構，而不是一塊髒污。 */}

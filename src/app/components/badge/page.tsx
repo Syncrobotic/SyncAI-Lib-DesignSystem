@@ -121,7 +121,7 @@ export default function BadgePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Badge</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Badge</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Badge
             用於提供即時狀態提示與數量標示的緊湊型元件，主要分為兩大應用變體：一是獨立存在、帶有文字且與語意色綁定的獨立標籤，專門用於屬性分類；二是絕對定位於其他容器右上角的依附徽章，專門用於數字通知或輕量化的紅點提示，旨在引導視覺焦點而避免造成資訊干擾。

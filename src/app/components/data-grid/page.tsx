@@ -102,7 +102,7 @@ export default function DataGridPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Data Grid</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Data Grid</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Data Grid 專為處理海量數據與執行複雜業務流程而設計，在頁面中是一個絕對獨立存在、權重最高的實體個體，作為後台管理系統、ERP 或
             CRM 的核心資訊，Data Grid 不僅能消化長列表資料，更透過動態操控行為，賦予使用者自由重組數據視圖、實現高效批次處理的絕對權力。

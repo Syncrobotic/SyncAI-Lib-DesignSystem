@@ -17,11 +17,14 @@
  * 東西 —— 放在這裡改一次就看得到一次。
  */
 
-/** 表頭帶。品牌紫疊白：比表格內容的白深一階，也比頁面底色深，兩邊都分得出來。 */
-export const tableHeadBg = "color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff)";
+/** 表頭帶。品牌紫疊白：比表格內容的白深一階，也比頁面底色深，兩邊都分得出來。
+    深色模式的那一份住在 globals.css 的 .dark 裡；這裡帶著亮色的 fallback，
+    所以就算 CSS 晚一步編進去，表頭也不會變成透明。 */
+export const tableHeadBg =
+  "var(--fc-table-head-bg, color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff))";
 
 /** 外層卡片。窄螢幕橫向捲動，圓角與框線跟其他 Foundations 卡片同一階。 */
-export const tableCardClass = "overflow-x-auto rounded-xl border bg-white";
+export const tableCardClass = "overflow-x-auto rounded-xl border bg-[var(--fc-table-card-bg,#ffffff)]";
 export const tableCardStyle = { borderColor: "var(--fc-hairline)" } as const;
 
 /** 表頭那一列（欄寬與 gap 由各頁補）。 */

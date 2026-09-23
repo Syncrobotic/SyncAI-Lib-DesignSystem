@@ -123,6 +123,13 @@
      而且它不能吃 --text-primary —— 那個在深色模式會翻成淺色，貼在依然明亮的
      #fbbf24 上就讀不到了。所以是一個三個模式同值的獨立 token。 */
   --on-warning: #2b2110;
+  /* 同樣的道理擴到另外三個語意色。實心 Badge 一直是「語意底 + 白字」，在亮色
+     模式沒事（#4f805c 配白是 5.1:1），但深色模式的語意色是另一組亮值，白字
+     壓上去只剩 1.7～3.2:1。所以壓在實心語意底上的字色也是 token，跟著模式
+     翻面：亮底壓墨、沉底壓白。 */
+  --on-success: #ffffff;
+  --on-error: #ffffff;
+  --on-info: #ffffff;
   --semantic-error: #c0392b;
   --semantic-info: #5676ab;
 
@@ -855,7 +862,32 @@
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
   --fc-section-rule: rgba(230, 229, 237, 0.7);
-  --fc-section-number: var(--neutral-300);
+  /* 章節編號原本是 --neutral-300，在 #f5f4fa 的頁面底上只有 1.39:1 —— 它不是
+     裝飾，是「這是第幾段」這個資訊，量到近乎看不見就等於沒有。改到中性階中段，
+     兩個模式同一階，維持「比標題安靜」但讀得到。 */
+  --fc-section-number: var(--neutral-500);
+  /* 章節標題的品牌字。深色下 #5347a8 壓在 #0b0b14 上只有 2.64:1，所以它是
+     token 而不是直接寫 --brand-syncrobotic，深色那份換成品牌淺階。 */
+  /* 文件站自己的品牌字色。頁面上的品牌紫是寫在 --brand-syncrobotic 上的，但那
+     是「品牌的紫」不是「壓在頁面底上的字」—— 深色翻面後它在 #0b0b14 上只有
+     2.64:1。所以文件站的品牌字走這一個 token，深色那份換成品牌的亮階。 */
+  --fc-brand-ink: var(--brand-syncrobotic);
+  /* 小標籤色被當底用的時候，壓在上面的字。 */
+  --fc-eyebrow-on: #ffffff;
+  /* 示範用的凹槽底（Foundations 各頁的舞台）與 token 藥丸底。原本各頁直接寫
+     --neutral-200 / --neutral-100：那兩階在深色下不會翻面，整頁翻黑後只剩它
+     們是亮的，而壓在上面的字已經翻成淺色了。 */
+  --fc-stage: var(--neutral-200);
+  --fc-chip-bg: var(--neutral-100);
+  /* 切品牌色那條 capsule 的底與邊。亮色是「霧面白疊在淺灰頁面上」—— 比頁面
+     亮一階、邊界靠一圈更白的框。深色不能照抄那兩個白：60% 白疊在 #0b0b14 上
+     是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
+  --fc-capsule-bg: rgba(255, 255, 255, 0.6);
+  --fc-capsule-border: rgba(255, 255, 255, 0.8);
+  /* 規範表的卡片底與表頭帶（實際取用處在 table-chrome.ts，那裡帶著亮色的
+     fallback，所以這兩行只是把值宣告在根上）。 */
+  --fc-table-card-bg: #ffffff;
+  --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff);
   --fc-glass-bg: rgba(255,255,255,0.7);
   --fc-glass-border: var(--fc-hairline);
   --fc-nav-muted: #605d7a;
@@ -867,6 +899,9 @@
   --fc-body: #565670;
   --fc-heading-strong: #1a1a2e;
   --fc-anchor-grey: #515353;
+  /* 每一頁 64px 的大標。亮色穿定錨灰 —— 那是檔案給頁首的顏色；深色不能跟著
+     翻成 --neutral-300，那個值比內文的 #f0f0f5 還暗一階，標題會比內文輕。 */
+  --fc-page-title: var(--fc-anchor-grey);
   --fc-tab-rule: rgba(201, 196, 212, 0.2);
 
   /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
@@ -1480,6 +1515,49 @@
   --text-disabled: #71718a;
   color-scheme: dark;
 
+  /* ---- 文件站自己的外框（--fc-*）在深色下的對應值 ----
+     這一組原本只有亮色一份：站上那顆月亮切下去時，元件全部翻面，但頁面底、
+     內文、側邊欄與標題還留在亮色的值上 —— 亮紫底配淺灰字，整站讀不了。
+     值的來源一律是系統已經有的：頁面底與面板吃中性階的兩端，文字吃
+     --text-*，品牌字吃 --brand-active-tint，分隔線改成白色的低透明度
+     （深色上的細線只能加光，不能加墨）。 */
+  --fc-page-bg: var(--neutral-900);
+  --fc-hairline: rgba(255, 255, 255, 0.08);
+  --fc-section-rule: rgba(255, 255, 255, 0.12);
+  /* 深色底要再淺一階才追得上亮色那份的 4.5:1（--neutral-500 在 #0b0b14 上是
+     3.9:1）。編號與標題的階差還在：標題是品牌淺階，比編號亮一倍。 */
+  --fc-section-number: var(--neutral-400);
+  /* 不是最淺的 --brand-active-tint：那個在 #0b0b14 上是 14:1，看起來就是白字，
+     品牌紫的個性整個掉了。--brand-active-dark（按鈕在深色下的底）是 6:1，
+     讀得到，而且還看得出是紫的。 */
+  --fc-brand-ink: var(--brand-active-dark);
+  --fc-eyebrow: var(--brand-active-dark);
+  --fc-eyebrow-on: var(--neutral-900);
+  /* 凹槽比頁面底高一點點就好：舞台上放的是 --bg-surface 的卡，卡要浮在它上面，
+     所以舞台不能比卡亮 —— 亮色模式的關係（卡浮在較深的舞台上）原樣保留。 */
+  --fc-stage: color-mix(in srgb, var(--neutral-800) 35%, var(--neutral-900));
+  --fc-chip-bg: rgba(255, 255, 255, 0.06);
+  /* 亮色那邊 capsule 比頁面亮一階、邊界幾乎看不見；深色要維持同一種關係，
+     所以底要站得住（面板色的九成，跟側邊欄同一階），邊只是收個口。 */
+  --fc-capsule-bg: color-mix(in srgb, var(--neutral-800) 90%, transparent);
+  --fc-capsule-border: rgba(255, 255, 255, 0.08);
+  /* 規範表在深色下不能留著白卡：整頁翻面後那張表會變成畫面上唯一的白光板，
+     而表頭帶（品牌紫疊白）在深色頁上的對比只剩 1.7:1。卡片吃面板色，表頭帶
+     改成品牌紫疊在高一階的中性上 —— 還是比卡片亮一階，關係不變。 */
+  --fc-table-card-bg: var(--neutral-800);
+  --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 24%, var(--neutral-700));
+  --fc-glass-bg: color-mix(in srgb, var(--neutral-800) 70%, transparent);
+  --fc-tab-rule: rgba(255, 255, 255, 0.12);
+  --fc-nav-muted: var(--text-secondary);
+  --fc-nav-active: var(--text-primary);
+  --fc-sidebar-heading: var(--brand-active-tint);
+  --fc-body: var(--text-secondary);
+  --fc-heading-strong: var(--text-primary);
+  /* 定錨灰在深色下不能維持 #515353（在 #0b0b14 上只有 1.9:1）；改用中性階的
+     淺階，保留「灰」的語氣而不是直接翻成白。 */
+  --fc-anchor-grey: var(--neutral-300);
+  --fc-page-title: var(--text-primary);
+
   /* 語意色在暗色模式是另一組值（Color 頁 1275:14281 上下兩列畫的就是這件
      事）：同一個 token，亮底上是沉的，暗底上要亮得起來。元件層本來就各自
      寫著這四個值，現在它們有同一個來源。 */
@@ -1487,6 +1565,12 @@
   --semantic-warning: #fbbf24;
   --semantic-error: #ff5252;
   --semantic-info: #60a5fa;
+  /* 這四個值亮到可以當暗底上的「字」，反過來說就不能再壓白字。實心語意標籤
+     的字色在這裡翻成墨（#4ade80 配墨是 11.3:1，配白只有 1.7:1）。警示金本來
+     就壓墨，不用再寫一次。 */
+  --on-success: var(--neutral-900);
+  --on-error: var(--neutral-900);
+  --on-info: var(--neutral-900);
   /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
   --background: var(--neutral-900);
   --foreground: var(--neutral-100);
@@ -2349,7 +2433,9 @@
   --pg-meta-fg: rgba(255, 255, 255, 0.5);
   /* ---- Sidebar (website 394:10728 / library 302:924) ---- */
   --sb-item-fg: rgba(255, 255, 255, 0.6);
-  --sb-nested-fg: rgba(255, 255, 255, 0.45);
+  /* 0.45 疊在 #161626 上量到 4.49:1，差 0.01 過不了 AA；0.47 肉眼分不出來，
+     但父／子的階差還在（0.6 對 0.47）。 */
+  --sb-nested-fg: rgba(255, 255, 255, 0.47);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sb-item-active-fg: #ffffff;
   --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
@@ -2373,7 +2459,9 @@
      (the 400s) for the glyph and is buried under black for the tint. */
   --alert-border: rgba(255, 255, 255, 0.1);
   --alert-title-fg: #f0f0f5;
-  --alert-description-fg: rgba(176, 176, 196, 0.7);
+  /* 0.7 疊在語意色最暗的那張底（警示的 #32270b）上是 4.15:1；0.8 補到 4.8，
+     跟標題（不透明）之間的階差還在。 */
+  --alert-description-fg: rgba(176, 176, 196, 0.8);
   /* The dismiss inherited the page's ink on dark, which on a fill this deep
      was all but invisible. */
   --alert-close-fg: #f0f0f5;
@@ -2493,6 +2581,52 @@
   --text-primary: #1a1a2e;
   --text-secondary: #565670;
   --text-disabled: #8f8fa8;
+  /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
+     把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺
+     灰 —— 亮底配淺字。這裡把整組補齊，.light 才是一個完整的亮色範圍。 */
+  --fc-page-bg: #f5f4fa;
+  --fc-hairline: rgba(83,71,168,0.1);
+  --fc-section-rule: rgba(230, 229, 237, 0.7);
+  --fc-section-number: var(--neutral-500);
+  --fc-brand-ink: var(--brand-syncrobotic);
+  --fc-eyebrow-on: #ffffff;
+  --fc-stage: var(--neutral-200);
+  --fc-chip-bg: var(--neutral-100);
+  /* 切品牌色那條 capsule 的底與邊。亮色是「霧面白疊在淺灰頁面上」—— 比頁面
+     亮一階、邊界靠一圈更白的框。深色不能照抄那兩個白：60% 白疊在 #0b0b14 上
+     是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
+  --fc-capsule-bg: rgba(255, 255, 255, 0.6);
+  --fc-capsule-border: rgba(255, 255, 255, 0.8);
+  --fc-table-card-bg: #ffffff;
+  --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff);
+  --fc-glass-bg: rgba(255,255,255,0.7);
+  --fc-glass-border: var(--fc-hairline);
+  --fc-nav-muted: #605d7a;
+  --fc-nav-active: #1a1633;
+  --fc-sidebar-heading: #2d2463;
+  --fc-eyebrow: #3b2e8f;
+  --fc-body: #565670;
+  --fc-heading-strong: #1a1a2e;
+  --fc-anchor-grey: #515353;
+  /* 每一頁 64px 的大標。亮色穿定錨灰 —— 那是檔案給頁首的顏色；深色不能跟著
+     翻成 --neutral-300，那個值比內文的 #f0f0f5 還暗一階，標題會比內文輕。 */
+  --fc-page-title: var(--fc-anchor-grey);
+  --fc-tab-rule: rgba(201, 196, 212, 0.2);
+  --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
+  --fc-orbie-light: #00a3ff;
+  --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
+  --fc-localmind-light: #a29bfe;
+  --fc-gradient-localmind: linear-gradient(137.4deg, var(--brand-localmind) 0%, var(--fc-localmind-light) 100%);
+
+  /* 語意色的亮色那一列也要回得來：.light 只補了文字與底，沒補語意色時，暗色
+     頁裡被強制打亮的預覽框會拿到 .dark 的 #4ade80／#ff5252，一框之內兩套語意。 */
+  --semantic-success: #4f805c;
+  --semantic-warning: #d4a520;
+  --semantic-error: #c0392b;
+  --semantic-info: #5676ab;
+  --on-success: #ffffff;
+  --on-error: #ffffff;
+  --on-info: #ffffff;
   color-scheme: light;
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);

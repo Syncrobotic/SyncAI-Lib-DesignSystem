@@ -177,7 +177,7 @@ export default function PopoverPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Popover</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Popover</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Popover
             是當使用者點擊特定元素時，在該元素周圍原地浮起一個微型面板的非阻斷式容器，作為一個強烈的上下文相關載體，遵循原地觸發、聚焦操作、隨點隨關的原則，能有效在不中斷用戶當前主要工作流的前提下，收納次要的複雜表單或設定項目。

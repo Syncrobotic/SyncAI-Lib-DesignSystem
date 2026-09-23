@@ -785,7 +785,7 @@ export default function FormsPatternPage() {
     <div className="flex flex-col gap-16 pt-8">
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">{label}</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">{label}</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">{blurb}</p>
         </header>
       </Reveal>

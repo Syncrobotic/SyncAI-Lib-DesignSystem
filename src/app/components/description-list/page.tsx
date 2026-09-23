@@ -122,7 +122,7 @@ export default function DescriptionListPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Description List</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Description List</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Description List 是一種結構化的資訊展示元件，用於呈現一組或多組鍵值對對應的唯讀數據，通常成組出現，擁有嚴格的對齊線與視覺階層，專注於在緊湊的版面中，為審批、詳情或個人資料提供高可讀性、高掃視性的資料檢視體驗。
           </p>

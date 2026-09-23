@@ -20,7 +20,7 @@ export function Hero() {
 
       <Stagger className="flex w-full flex-col items-start gap-6">
         <StaggerItem>
-          <span className="font-sans inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.5px] text-[var(--brand-syncrobotic)]">
+          <span className="font-sans inline-flex items-center gap-2 rounded-full border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.1)] px-3.5 py-1.5 text-[10px] font-bold tracking-[0.5px] text-[var(--fc-brand-ink)]">
             認識SYNCROBOTIC
             <ArrowRight className="size-2.5" aria-hidden="true" />
           </span>
@@ -29,19 +29,19 @@ export function Hero() {
         <StaggerItem className="w-full">
           {/* spec-exempt（字級）：首頁大標是展示級，字級表最大到 H1 64；
           這裡的 44 / 56 / 72 是跟著斷點長的一條自己的梯子。 */}
-          <h1 className="font-brand w-full text-[44px] font-medium leading-[1.1] tracking-[-1.2px] text-[var(--neutral-700)] sm:text-[56px] sm:leading-[1.1] sm:tracking-[-1.5px] lg:text-[72px] lg:leading-22.5 lg:tracking-[-1.8px]">
+          <h1 className="font-brand w-full text-[44px] font-medium leading-[1.1] tracking-[-1.2px] text-(--text-primary) sm:text-[56px] sm:leading-[1.1] sm:tracking-[-1.5px] lg:text-[72px] lg:leading-22.5 lg:tracking-[-1.8px]">
             <span className="block">對接設計與開發：</span>
             <span className="block">
               <span className="bg-linear-to-r from-[var(--brand-syncrobotic)] to-[var(--brand-active-tint)] bg-clip-text text-transparent">
                 SYNCROBOTIC團隊
               </span>
-              <span className="text-[var(--neutral-700)]">的協作橋樑。</span>
+              <span className="text-(--text-primary)">的協作橋樑。</span>
             </span>
           </h1>
         </StaggerItem>
 
         <StaggerItem>
-          <p className="max-w-3xl pt-2 text-lg leading-[1.6] text-[var(--neutral-600)] sm:text-xl sm:leading-[32.5px]">
+          <p className="max-w-3xl pt-2 text-lg leading-[1.6] text-(--text-secondary) sm:text-xl sm:leading-[32.5px]">
             建立跨品牌的開發準則，使 UI 組件與規範保持同步；省下重複操作的時間，將心力留給真正重要的產品創新。
           </p>
         </StaggerItem>

@@ -80,7 +80,7 @@ describe("Card", () => {
     const media = screen.getByTestId("media");
     const dot = media.querySelector('[data-slot="card-media-status"]');
     expect(dot).toHaveAttribute("data-status", "online");
-    expect(dot).toHaveClass("bg-(--color-success)");
+    expect(dot).toHaveClass("bg-(--semantic-success)");
   });
 
   it("omits the status dot when none is passed", () => {

@@ -189,7 +189,7 @@ export default function MenuPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Menu</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Menu</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Menu
             用於縱向展示一系列具備關聯性的操作指令、跳轉連結或狀態切換。它是一個純靜態佈局元件，不自帶任何彈窗彈出邏輯，完全依賴父級容器（如

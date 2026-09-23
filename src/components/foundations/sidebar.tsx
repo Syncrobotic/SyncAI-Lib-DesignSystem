@@ -35,7 +35,7 @@ export function FoundationsSidebar() {
     // Was lg:fixed, which took it out of the flow and left <main> the whole
     // row — its centred column then started 7px inside the rail and ran under
     // it. In the flow with a sticky inner, the same as the components rail.
-    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-white lg:block lg:z-20">
+    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:block lg:z-20">
       <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col overflow-y-auto">
         <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
           <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Foundations</h2>
@@ -69,7 +69,7 @@ export function FoundationsSidebar() {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

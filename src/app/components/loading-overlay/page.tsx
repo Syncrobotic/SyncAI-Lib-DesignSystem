@@ -120,7 +120,7 @@ export default function LoadingOverlayPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Loading Overlay</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Loading Overlay</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Loading Overlay
             用於在高風險或不可中斷的長時間非同步操作中，暫時阻斷全站使用者操作的強阻斷式安全元件，透過一層帶有模糊效果的半透明遮罩壁壘與中央旋轉指示器，強制鎖定使用者的滑鼠與鍵盤事件，以維持數據安全性並防止重複提交

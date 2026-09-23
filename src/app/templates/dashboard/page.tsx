@@ -227,7 +227,7 @@ export default function DashboardTemplate() {
               </BreadcrumbItem>
             </BreadcrumbList>
           </Breadcrumb>
-          <h1 className="font-sans text-2xl font-bold text-(--fc-anchor-grey)">概覽</h1>
+          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">概覽</h1>
           <p className="font-sans text-sm text-(--fc-body)">Syncrobotic Drive・{RANGE_LABEL[range]}</p>
         </div>
         <div className="flex items-center gap-3">

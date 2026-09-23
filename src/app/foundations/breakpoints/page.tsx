@@ -32,8 +32,8 @@ function SectionHeading({ title }: { title: string }) {
 function BreakpointRowView({ row }: { row: BreakpointRow }) {
   return (
     <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-5`}>
-      <span className="font-sans text-sm text-(--brand-syncrobotic)">{row.token}</span>
-      <span className={`font-mono text-sm ${row.widthMuted ? "text-[var(--neutral-400)]" : "text-(--fc-anchor-grey)"}`}>{row.width}</span>
+      <span className="font-sans text-sm text-(--fc-brand-ink)">{row.token}</span>
+      <span className={`font-mono text-sm ${row.widthMuted ? "text-(--fc-body)" : "text-(--fc-anchor-grey)"}`}>{row.width}</span>
       <span className="text-sm text-(--fc-anchor-grey)">{row.columns}</span>
       <span className="text-sm text-(--fc-anchor-grey)">{row.gutter}</span>
     </div>
@@ -102,12 +102,12 @@ const reflowCases: ReflowCase[] = [
 function ReflowCaseCard({ item }: { item: ReflowCase }) {
   return (
     <div
-      className="flex flex-col gap-2 rounded-md border bg-white p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
+      className="flex flex-col gap-2 rounded-md border bg-(--bg-surface) p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
       style={{ borderColor: "var(--brand-active-tint)" }}
     >
       {item.visual}
-      <h4 className="pt-2 text-sm text-(--brand-syncrobotic)">{item.title}</h4>
-      <p className="text-xs leading-[1.625] text-[var(--neutral-500)]">{item.description}</p>
+      <h4 className="pt-2 text-sm text-(--fc-brand-ink)">{item.title}</h4>
+      <p className="text-xs leading-[1.625] text-(--text-secondary)">{item.description}</p>
     </div>
   );
 }
@@ -149,14 +149,14 @@ function ImplementationGuide() {
         </div>
         <div className="flex items-start gap-4">
           <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--brand-active-tint)]">CSS Variables</span>
-          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-500)]">Tailwind Config</span>
+          <span className="font-sans text-[12px] font-bold tracking-[1.1px] text-[var(--neutral-400)]">Tailwind Config</span>
         </div>
       </div>
       <div className="overflow-x-auto p-8">
         <pre className="font-mono text-sm leading-[1.625] whitespace-pre text-[var(--brand-active-tint)]">{implementationCode}</pre>
       </div>
       <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 py-3">
-        <span className="font-sans text-[10px] font-medium text-[var(--neutral-500)]">v2.4.0 • Easing Tokens</span>
+        <span className="font-sans text-[10px] font-medium text-[var(--neutral-400)]">v2.4.0 • Easing Tokens</span>
         <div className="flex items-center gap-2">
           <CopyValue value={implementationCode} className="size-3 text-[var(--neutral-400)]" label="Copy implementation guide code" />
           <span className="font-sans text-[12px] font-bold text-[var(--neutral-400)]">Copy Code</span>
@@ -172,7 +172,7 @@ export default function FoundationsBreakpointsPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Breakpoints</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Breakpoints</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的佈局邏輯優先確保專業生產力環境的完整體驗，定義了四個核心空間閾值，規範介面如何從寬闊的專業視圖，優雅地轉化為緊湊的移動視圖。
           </p>
@@ -183,7 +183,8 @@ export default function FoundationsBreakpointsPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Content Reflow Logic 佈局邏輯" />
-        <div className="rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "var(--neutral-200)" }}>
+        {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
+        <div className="light rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "var(--fc-stage)" }}>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {reflowCases.map((item) => (
               <ReflowCaseCard key={item.key} item={item} />

@@ -194,7 +194,7 @@ export default function SettingsTemplate() {
   return (
     <div className="flex flex-col gap-8 px-10 py-10">
       <header className="flex flex-col gap-1">
-        <h1 className="font-sans text-2xl font-bold text-(--fc-anchor-grey)">設定</h1>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">設定</h1>
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[152px_minmax(0,1fr)] xl:grid-cols-[152px_minmax(0,760px)]">

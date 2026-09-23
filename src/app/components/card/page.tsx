@@ -14,7 +14,7 @@ import { Button } from "@/registry/syncai/ui/button";
 import { Input } from "@/registry/syncai/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
 import { Segmented } from "@/registry/syncai/ui/segmented";
-import { ShowcaseSection } from "@/components/components/showcase-section";
+import { PanelScope, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -25,14 +25,10 @@ import { cn } from "@/lib/utils";
  * The cards are the preview here. The file lays them straight into the
  * content column, two to a row — 465 / 464 / 464 / 456 wide against gaps of
  * 32 / 32 / 32 / 48 — with no panel behind them, because the card already
- * supplies the surface that every other component page needs a panel for. The
- * light/dark wrappers below therefore carry the token scope and nothing else.
+ * supplies the surface that every other component page needs a panel for. So
+ * instead of PreviewPanel these use PanelScope — the same「跟當下主題不符的
+ * 那一塊不畫」規則，但只帶 token 範圍，沒有框、沒有底、沒有內距。
  * ------------------------------------------------------------------------ */
-
-/** Token scope only — no fill, no border, no padding. See the note above. */
-function Scope({ dark, children }: { dark?: boolean; children: React.ReactNode }) {
-  return <div className={dark ? "dark" : "light"}>{children}</div>;
-}
 
 /* --------------------------------- Demo thumbnail sources --------------------------------- */
 /* Stylized abstract "device photo" placeholders, inlined as SVG data URIs —
@@ -312,7 +308,7 @@ function MediaListCard({ dark }: { dark?: boolean }) {
               // No scrim: the plate underneath is already the file's grey, so
               // the glyph goes dark on it rather than light through a wash.
               <span className="absolute inset-0 flex items-center justify-center">
-                <VideoOff className="size-[17px] text-[var(--neutral-500)]" aria-hidden="true" />
+                <VideoOff className="size-[17px] text-(--text-secondary)" aria-hidden="true" />
               </span>
             ) : null}
           </CardMedia>
@@ -393,7 +389,7 @@ export default function CardPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Card</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Card</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Card卡片是資訊載體與空間容器，透過明確的物理邊界，將異質、不相關的數據進行結構化封裝，在資訊密集的介面中建立清晰的視覺層級，作為介面的樂高積木，卡片能將複雜的圖表、表單或清單優雅地包裹，透過嚴謹的幾何外殼，它不僅能幫助用戶大腦快速對齊資訊、降低視覺疲勞，更能要在維持全站視覺一致性的同時，賦予頁面極致的排版彈性。
           </p>
@@ -406,12 +402,12 @@ export default function CardPage() {
             title="01. Statistics"
             code={`<Card>\n  <div className="flex items-center justify-between px-4 py-4">\n    <div>\n      <p className="text-sm font-bold">Simple Bar</p>\n      <p className="text-xs text-(--cd-meta)">過去 30 天</p>\n    </div>\n    <Segmented options={periods} defaultValue="monthly" />\n  </div>\n  <div className="h-[173px] p-4">{chart}</div>\n</Card>`}
           >
-            <Scope>
+            <PanelScope>
               <StatisticsCard />
-            </Scope>
-            <Scope dark>
+            </PanelScope>
+            <PanelScope dark>
               <StatisticsCard />
-            </Scope>
+            </PanelScope>
           </ShowcaseSection>
         </Reveal>
 
@@ -420,12 +416,12 @@ export default function CardPage() {
             title="02. Notifications"
             code={`<Card className="p-8">\n  <CardHeader className="px-2">\n    <CardTitle>通知中心</CardTitle>\n    <Button variant="ghost" size="sm">View All <ArrowRight /></Button>\n  </CardHeader>\n  <CardContent className="h-[250px] overflow-hidden">\n    <CardRow>\n      <div className="flex-1">…</div>\n      <Badge variant="success">Security</Badge>\n    </CardRow>\n  </CardContent>\n</Card>`}
           >
-            <Scope>
+            <PanelScope>
               <NotificationsCard />
-            </Scope>
-            <Scope dark>
+            </PanelScope>
+            <PanelScope dark>
               <NotificationsCard />
-            </Scope>
+            </PanelScope>
           </ShowcaseSection>
         </Reveal>
 
@@ -434,12 +430,12 @@ export default function CardPage() {
             title="03. Media Lists"
             code={`<CardRow className="gap-6">\n  <CardMedia status="online">\n    <Image src={thumb} alt="" fill />\n  </CardMedia>\n  <div className="flex-1">\n    <p className="text-base font-bold">HQ-3F-Conf-East-02</p>\n    <p className="text-xs text-(--cd-meta)">運行時間：12d 05h 30m</p>\n  </div>\n</CardRow>`}
           >
-            <Scope>
+            <PanelScope>
               <MediaListCard />
-            </Scope>
-            <Scope dark>
+            </PanelScope>
+            <PanelScope dark>
               <MediaListCard dark />
-            </Scope>
+            </PanelScope>
           </ShowcaseSection>
         </Reveal>
 
@@ -448,12 +444,12 @@ export default function CardPage() {
             title="04. Forms"
             code={`<Card>\n  <div className="border-b border-(--cd-border) px-8 py-4">\n    <CardTitle>Deploy New Unit</CardTitle>\n    <CardDescription>Configure the parameters…</CardDescription>\n  </div>\n  <div className="flex flex-col gap-6 p-8">{fields}</div>\n  <div className="flex justify-end gap-4 border-t border-(--cd-border) px-8 py-4">\n    <Button variant="secondary" size="sm">Cancel</Button>\n    <Button size="sm">Submit</Button>\n  </div>\n</Card>`}
           >
-            <Scope>
+            <PanelScope>
               <FormCard idPrefix="light" />
-            </Scope>
-            <Scope dark>
+            </PanelScope>
+            <PanelScope dark>
               <FormCard idPrefix="dark" />
-            </Scope>
+            </PanelScope>
           </ShowcaseSection>
         </Reveal>
       </div>

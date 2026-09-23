@@ -10,7 +10,7 @@ const changelog = [
     version: "v1.0.2",
     date: "Jul 24, 2026",
     title: "視覺層次重構",
-    badgeClass: "bg-white text-[var(--brand-syncrobotic)]",
+    badgeClass: "bg-(--bg-surface) text-[var(--fc-brand-ink)]",
     bordered: true,
   },
   {
@@ -31,7 +31,7 @@ function CardShell({
 }) {
   return (
     <div
-      className={`relative flex flex-col gap-4 overflow-hidden rounded-md border border-[rgba(83,71,168,0.1)] bg-white p-8 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg ${className}`}
+      className={`relative flex flex-col gap-4 overflow-hidden rounded-md border border-[rgba(83,71,168,0.1)] bg-(--bg-surface) p-8 transition-transform duration-200 ease-out motion-safe:hover:-translate-y-1 hover:shadow-lg ${className}`}
     >
       {children}
     </div>
@@ -39,7 +39,7 @@ function CardShell({
 }
 
 function CardIcon({ children }: { children: React.ReactNode }) {
-  return <div className="text-[var(--brand-syncrobotic)]">{children}</div>;
+  return <div className="text-[var(--fc-brand-ink)]">{children}</div>;
 }
 
 export function BentoGrid() {
@@ -51,8 +51,8 @@ export function BentoGrid() {
           <CardIcon>
             <Palette className="size-7.5" aria-hidden="true" />
           </CardIcon>
-          <h3 className="text-2xl leading-8 text-[var(--neutral-700)]">動態色彩系統</h3>
-          <p className="text-base leading-6.5 text-[var(--neutral-600)]">
+          <h3 className="text-2xl leading-8 text-(--text-primary)">動態色彩系統</h3>
+          <p className="text-base leading-6.5 text-(--text-secondary)">
             透過跨品牌的語意色階與層次感系統，讓品牌個性輕鬆轉換，不只是顏色，更是視覺層次。
           </p>
           <BrandSegmented />
@@ -71,16 +71,16 @@ export function BentoGrid() {
           <CardIcon>
             <Type className="size-7.5" aria-hidden="true" />
           </CardIcon>
-          <h3 className="text-2xl leading-8 text-[var(--neutral-700)]">品牌字體排版</h3>
-          <p className="text-base leading-6.5 text-[var(--neutral-600)]">
+          <h3 className="text-2xl leading-8 text-(--text-primary)">品牌字體排版</h3>
+          <p className="text-base leading-6.5 text-(--text-secondary)">
             定義各產品品牌的字體階層架構，確保跨螢幕、跨裝置上的最佳閱讀體驗與視覺一致性。
           </p>
           <div className="flex flex-col gap-4 border-t border-[rgba(83,71,168,0.05)] pt-8">
-            <p className="font-brand text-[64px] font-black leading-none tracking-[-2px] text-[var(--neutral-600)]">
+            <p className="font-brand text-[64px] font-black leading-none tracking-[-2px] text-(--text-secondary)">
               Headline 1
             </p>
-            <p className="text-[32px] text-[var(--neutral-600)]">Subtitle 1</p>
-            <p className="text-lg text-[var(--neutral-600)]">Body text specimen</p>
+            <p className="text-[32px] text-(--text-secondary)">Subtitle 1</p>
+            <p className="text-lg text-(--text-secondary)">Body text specimen</p>
           </div>
         </CardShell>
       </StaggerItem>
@@ -111,8 +111,8 @@ export function BentoGrid() {
           <CardIcon>
             <Accessibility className="size-7.5" aria-hidden="true" />
           </CardIcon>
-          <h3 className="text-2xl leading-8 text-[var(--neutral-700)]">全方位包容性</h3>
-          <p className="text-base leading-6.5 text-[var(--neutral-600)]">
+          <h3 className="text-2xl leading-8 text-(--text-primary)">全方位包容性</h3>
+          <p className="text-base leading-6.5 text-(--text-secondary)">
             將國際無障礙標準 WCAG 2.1 融入核心結構，讓每一位使用者都能享受到流暢且高品質的產品體驗。
           </p>
         </CardShell>
@@ -124,15 +124,15 @@ export function BentoGrid() {
           <CardIcon>
             <LayoutGrid className="size-7.5" aria-hidden="true" />
           </CardIcon>
-          <h3 className="text-2xl leading-8 text-[var(--neutral-700)]">跨品牌組件庫</h3>
-          <p className="text-base leading-6.5 text-[var(--neutral-600)]">
+          <h3 className="text-2xl leading-8 text-(--text-primary)">跨品牌組件庫</h3>
+          <p className="text-base leading-6.5 text-(--text-secondary)">
             收錄超過 50 個功能性 UI 零件，透過 Design Tokens 實現跨品牌風格的瞬間轉換，無縫適配您的產品線。
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             {chips.map((chip) => (
               <span
                 key={chip}
-                className="font-sans rounded border border-[rgba(83,71,168,0.1)] bg-[rgba(83,71,168,0.05)] px-3 py-1 text-[10px] font-bold text-[var(--brand-syncrobotic)]"
+                className="font-sans rounded border border-[rgba(83,71,168,0.1)] bg-[rgba(83,71,168,0.05)] px-3 py-1 text-[10px] font-bold text-[var(--fc-brand-ink)]"
               >
                 {chip}
               </span>

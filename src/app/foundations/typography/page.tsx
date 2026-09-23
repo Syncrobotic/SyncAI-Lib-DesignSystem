@@ -192,7 +192,7 @@ function DividerLabel({ label }: { label: string }) {
 
 function FontCard({ item }: { item: FontShowcase }) {
   return (
-    <div className="flex flex-col gap-10 rounded-xl border border-[rgba(201,196,212,0.15)] bg-white p-8 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:p-10">
+    <div className="flex flex-col gap-10 rounded-xl border border-[rgba(201,196,212,0.15)] bg-(--bg-surface) p-8 shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)] sm:p-10">
       <div className="flex items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
           <p className={`${item.familyClass} ${item.weightClass} text-[32px] text-(--fc-heading-strong)`}>{item.name}</p>
@@ -291,7 +291,7 @@ function ResponsiveDemo({ mode }: { mode: ScaleMode }) {
   return (
     <div className="flex flex-col items-center gap-4">
       <div
-        className="relative overflow-hidden rounded-xl border border-(--fc-hairline) bg-white motion-reduce:transition-none"
+        className="relative overflow-hidden rounded-xl border border-(--fc-hairline) bg-(--bg-surface) motion-reduce:transition-none"
         style={{
           width: mobile ? 100 : 200,
           height: 208,
@@ -395,7 +395,7 @@ export default function FoundationsTypographyPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Typography</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Typography</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的字體系統由品牌張力與功能精準雙軸構成，透過雙字體架構建立視覺對比，標題使用具張力的設計字體強化品牌個性，內文則回歸系統級的功能性字體，確保系統在處理系統監控與行政管理介面等複雜資訊時，仍能保有極高的辨識效率。
           </p>

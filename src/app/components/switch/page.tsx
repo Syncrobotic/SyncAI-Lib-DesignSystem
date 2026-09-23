@@ -139,7 +139,7 @@ export default function SwitchPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Switch</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Switch</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Switch用於即時改變單一設定狀態的高頻互動元件，主要處理二元對立的決策（如：開啟/關閉、啟用/停用），核心特性在於即時生效性，用戶切換後，系統應立即執行變更，無需點擊額外的儲存或確定按鈕。
           </p>

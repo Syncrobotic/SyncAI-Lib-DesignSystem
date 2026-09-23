@@ -188,7 +188,7 @@ export default function ComboboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">
             Combobox / Autocomplete
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">

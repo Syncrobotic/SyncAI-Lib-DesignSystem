@@ -240,7 +240,7 @@ export default function TimelinePage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Timeline</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Timeline</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Timeline
             是用於將非同步的事件、任務或歷史紀錄，依據時間先後順序進行垂直或水平鏈接呈現的追溯元件，透過節點、連線與狀態色票的緊密結合，能將破碎的系統日誌或歷史版本，轉化為具備高易讀性的流暢故事線。

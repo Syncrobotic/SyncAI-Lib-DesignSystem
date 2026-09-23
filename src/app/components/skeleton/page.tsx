@@ -94,7 +94,7 @@ export default function SkeletonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Skeleton</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Skeleton</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Skeleton
             用於在頁面資料尚未載入完全時，預先展示內容的粗略結構佈局，透過與真實組件高度相似的幾何形狀與動態漸層光暈，提供流暢的載入過渡體驗，從而降低等待的焦慮感。

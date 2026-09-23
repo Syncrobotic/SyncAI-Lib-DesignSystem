@@ -13,7 +13,7 @@ export function TemplatesSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-white lg:z-20 lg:block">
+    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:z-20 lg:block">
       <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col overflow-y-auto">
         <div className="flex flex-col items-start gap-1 px-6 pt-10 pb-8">
           <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Templates</h2>
@@ -49,7 +49,7 @@ export function TemplatesSidebar() {
             href="https://github.com"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-white"
+            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
           >
             <GitFork className="size-3.5" aria-hidden="true" />
             View GitHub

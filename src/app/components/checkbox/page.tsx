@@ -260,7 +260,7 @@ export default function CheckboxPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">
             Checkbox
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">

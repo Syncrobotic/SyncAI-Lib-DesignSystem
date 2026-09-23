@@ -19,7 +19,7 @@ type ElevationRow = {
 const elevationScale: ElevationRow[] = [
   {
     category: "Surface",
-    categoryBg: "var(--neutral-200)",
+    categoryBg: "var(--fc-chip-bg)",
     categoryColor: "var(--fc-heading-strong)",
     level: "Elev-0",
     token: "--elevation-0",
@@ -29,7 +29,7 @@ const elevationScale: ElevationRow[] = [
   },
   {
     category: "Raised",
-    categoryBg: "rgba(59,46,143,0.1)",
+    categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 10%, transparent)",
     categoryColor: "var(--fc-eyebrow)",
     level: "Elev-1",
     token: "--elevation-1",
@@ -41,7 +41,7 @@ const elevationScale: ElevationRow[] = [
   },
   {
     category: "Overlay-SM",
-    categoryBg: "rgba(59,46,143,0.2)",
+    categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 20%, transparent)",
     categoryColor: "var(--fc-eyebrow)",
     level: "Elev-2",
     token: "--elevation-2",
@@ -53,8 +53,8 @@ const elevationScale: ElevationRow[] = [
   },
   {
     category: "Overlay-LG",
-    categoryBg: "rgba(59,46,143,0.8)",
-    categoryColor: "#ffffff",
+    categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 80%, transparent)",
+    categoryColor: "var(--fc-eyebrow-on)",
     level: "Elev-3",
     token: "--elevation-3",
     ambient: "0 12px 24px (10%)",
@@ -99,17 +99,17 @@ function ElevationRowView({ row }: { row: ElevationRow }) {
         {row.category}
       </span>
       <span className="text-sm text-[var(--fc-heading-strong)]">{row.level}</span>
-      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--neutral-100)] px-2 py-1">
+      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--fc-chip-bg)] px-2 py-1">
         <span className="font-mono text-[12px] text-[var(--fc-heading-strong)]">{row.token}</span>
         <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
       </div>
       <div className="flex flex-col gap-0.5 opacity-60">
-        <span className="text-[12px] text-[var(--neutral-600)]">{row.ambient}</span>
-        {row.ambientHex ? <span className="text-[10px] text-[var(--neutral-600)] opacity-60">HEX: {row.ambientHex}</span> : null}
+        <span className="text-[12px] text-(--text-secondary)">{row.ambient}</span>
+        {row.ambientHex ? <span className="text-[10px] text-(--text-secondary) opacity-60">HEX: {row.ambientHex}</span> : null}
       </div>
       <div className="flex flex-col gap-0.5 opacity-60">
-        <span className="text-[12px] text-[var(--neutral-600)]">{row.directional}</span>
-        {row.directionalHex ? <span className="text-[10px] text-[var(--neutral-600)] opacity-60">HEX: {row.directionalHex}</span> : null}
+        <span className="text-[12px] text-(--text-secondary)">{row.directional}</span>
+        {row.directionalHex ? <span className="text-[10px] text-(--text-secondary) opacity-60">HEX: {row.directionalHex}</span> : null}
       </div>
       <span className="pr-4 text-sm leading-[1.4] text-[var(--fc-body)]">{row.usage}</span>
     </div>
@@ -122,7 +122,7 @@ export default function FoundationsElevationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Elevation</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Elevation</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             定義資訊階層的靈魂，介面是一個具備深度與物理邏輯的立體空間，透過模擬真實世界的光影交織，高度系統賦予了組件重量與距離，讓使用者能直觀地分辨資訊的優先權，確保在高密度資訊佈局下，介面依然保有精緻的空間通透感，並傳達出精準且具層次結構的系統語義。
           </p>
@@ -133,7 +133,7 @@ export default function FoundationsElevationPage() {
       <Reveal>
       <section className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-1">
-          <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--brand-syncrobotic)">Elevation Strategy</h3>
+          <h3 className="font-sans text-xl font-medium tracking-[-0.75px] text-(--fc-brand-ink)">Elevation Strategy</h3>
           <p className="text-base leading-[1.625] text-(--fc-body)">
             將 UI 拆解為相互連動的功能層級，透過一致的投影擴散度與背景模糊材質，定義組件如何與底層畫布互動、如何升起以獲得焦點，以及如何覆蓋全域以處理緊急資訊，引導使用者行為的空間座標系，確保每一次的層次跳轉都符合直覺。
           </p>
@@ -159,19 +159,20 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
 
-        <div className="flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "var(--neutral-200)" }}>
+        {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
+        <div className="light flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "var(--fc-stage)" }}>
           <div className="grid w-full grid-cols-3 gap-4">
-            <div className="flex h-[182px] items-center justify-center rounded-xs border border-[rgba(201,196,212,0.3)] bg-white">
-              <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--neutral-400)">Surface</span>
+            <div className="flex h-[182px] items-center justify-center rounded-xs border border-[rgba(201,196,212,0.3)] bg-(--bg-surface)">
+              <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--fc-body)">Surface</span>
             </div>
             <div
-              className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[5px]"
+              className="flex h-[182px] items-center justify-center rounded-xs bg-(--bg-surface) backdrop-blur-[5px]"
               style={{ boxShadow: "var(--shadow-e1)" }}
             >
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Raised</span>
             </div>
             <div
-              className="flex h-[182px] items-center justify-center rounded-xs bg-white backdrop-blur-[12.5px]"
+              className="flex h-[182px] items-center justify-center rounded-xs bg-(--bg-surface) backdrop-blur-[12.5px]"
               style={{ boxShadow: "var(--shadow-e3)" }}
             >
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Overlay</span>
@@ -213,21 +214,21 @@ export default function FoundationsElevationPage() {
           {/* Elev-1 Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="relative flex h-64 items-center justify-center rounded-md border border-[rgba(0,0,0,0.05)] bg-white"
+              className="light relative flex h-64 items-center justify-center rounded-md border border-[rgba(0,0,0,0.05)] bg-(--bg-surface)"
               style={{ boxShadow: "var(--shadow-e1), inset 0px 0.5px 0px 0px rgba(255,255,255,0.8)" }}
             >
               <div className="flex flex-col items-center gap-1">
-                <Box className="size-7.5 text-(--neutral-400)" aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--neutral-400)">
+                <Box className="size-7.5 text-(--fc-body)" aria-hidden="true" />
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--fc-body)">
                   Elev-1: 漂浮
                 </span>
-                <span className="rounded-md bg-[var(--neutral-100)] px-2 py-0.5 text-center text-[10px] font-bold text-[var(--neutral-500)]">
+                <span className="rounded-md bg-[var(--fc-chip-bg)] px-2 py-0.5 text-center text-[10px] font-bold text-(--text-secondary)">
                   Category: Raised
                 </span>
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <h4 className="text-lg font-bold text-(--brand-syncrobotic)">資源卡片與按鈕</h4>
+              <h4 className="text-lg font-bold text-(--fc-brand-ink)">資源卡片與按鈕</h4>
               <p className="text-sm leading-[1.625] text-(--fc-body)">
                 建立基礎的可操作感，當元件與背景顏色接近時，透過微弱的陰影邊界引導使用者識別互動區域，維持介面的輕盈與簡潔。
               </p>
@@ -237,24 +238,27 @@ export default function FoundationsElevationPage() {
           {/* Elev-2 Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="flex h-64 items-center justify-center rounded-md border backdrop-blur-[5px]"
-              style={{ background: "rgba(255,255,255,0.7)", borderColor: "rgba(59,46,143,0.05)", boxShadow: "var(--shadow-e2)" }}
+              className="light flex h-64 items-center justify-center rounded-md border backdrop-blur-[5px]"
+              /* 這張卡本來就是「70% 白疊在頁面底上」的毛玻璃；頁面翻黑之後底下是黑的，
+                 卡就變成一塊中灰。它被鎖在 light 範圍裡，所以把當初疊出來的結果直接
+                 寫成不透明值 —— 亮色模式看到的仍是同一個顏色。 */
+              style={{ background: "color-mix(in srgb, #ffffff 70%, #f5f4fa)", borderColor: "rgba(59,46,143,0.05)", boxShadow: "var(--shadow-e2)" }}
             >
               <div className="flex flex-col items-center gap-1">
-                <Layers className="size-7.5" style={{ color: "rgba(59,46,143,0.6)" }} aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px]" style={{ color: "rgba(59,46,143,0.6)" }}>
+                <Layers className="size-7.5 text-(--fc-eyebrow)" aria-hidden="true" />
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--fc-eyebrow)">
                   Elev-2: 懸浮
                 </span>
                 <span
                   className="rounded-md px-2 py-0.5 text-center text-[10px] font-bold"
-                  style={{ background: "rgba(59,46,143,0.05)", color: "rgba(59,46,143,0.6)" }}
+                  style={{ background: "rgba(59,46,143,0.05)", color: "var(--fc-eyebrow)" }}
                 >
                   Category: Overlay-SM
                 </span>
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <h4 className="text-lg font-bold text-(--brand-syncrobotic)">上下文選單</h4>
+              <h4 className="text-lg font-bold text-(--fc-brand-ink)">上下文選單</h4>
               <p className="text-sm leading-[1.625] text-(--fc-body)">
                 用於臨時出現的輔助操作，較大的陰影範圍暗示選單已脫離畫布平面，在視覺上與底層內容產生明確位階，確保操作流暢且不干擾主線任務。
               </p>
@@ -264,7 +268,7 @@ export default function FoundationsElevationPage() {
           {/* Elev-Max Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="relative flex h-64 items-center justify-center overflow-hidden rounded-md bg-white"
+              className="light relative flex h-64 items-center justify-center overflow-hidden rounded-md bg-(--bg-surface)"
               style={{ boxShadow: "var(--shadow-emax)" }}
             >
               <div
@@ -277,13 +281,13 @@ export default function FoundationsElevationPage() {
                 <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[var(--fc-eyebrow)]">
                   Elev-Max: 覆蓋
                 </span>
-                <span className="rounded-md bg-[var(--fc-eyebrow)] px-2 py-0.5 text-center text-[10px] font-bold text-white">
+                <span className="rounded-md bg-[var(--fc-eyebrow)] px-2 py-0.5 text-center text-[10px] font-bold text-[var(--fc-eyebrow-on)]">
                   Category: Sticky
                 </span>
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
-              <h4 className="text-lg font-bold text-(--brand-syncrobotic)">優先覆蓋層</h4>
+              <h4 className="text-lg font-bold text-(--fc-brand-ink)">優先覆蓋層</h4>
               <p className="text-sm leading-[1.625] text-(--fc-body)">
                 用於全域通知或緊急警告，極大的高度落差象徵「絕對優先級」，強迫使用者暫停當前動作並專注處理當前訊息，是系統中層級最高的視覺警告。
               </p>

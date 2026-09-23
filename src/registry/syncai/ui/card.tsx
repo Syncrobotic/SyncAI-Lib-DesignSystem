@@ -122,9 +122,9 @@ function CardRow({ className, ...props }: React.ComponentProps<"div">) {
 /* 三顆點原本是 #22c55e 與 #eab308——Tailwind 調色盤的綠和黃，跟系統自己的
    語意色不是同一個。改吃 token：亮色是 #4f805c / #d4a520，暗色會跟著翻面。 */
 const cardMediaStatusClass = {
-  online: "bg-(--color-success)",
+  online: "bg-(--semantic-success)",
   offline: "bg-(--neutral-400)",
-  busy: "bg-(--color-warning)",
+  busy: "bg-(--semantic-warning)",
 } as const;
 
 export interface CardMediaProps extends React.ComponentProps<"div"> {

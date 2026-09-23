@@ -66,12 +66,15 @@ const alertVariants = cva(
       { variant: "error", tone: "soft", className: "bg-(--alert-error-bg)" },
       { variant: "neutral", tone: "soft", className: "bg-(--alert-neutral-bg)" },
 
-      // Solid tone — filled background, high-contrast text (mirrors Badge's
-      // solid tone: warning keeps a dark foreground for contrast against its
-      // gold fill, everything else goes white).
-      { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
-      { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
-      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-(--on-warning)" },
+      // Solid tone — filled background (mirrors Badge's solid tone). The ink is
+      // a token, never `text-white`: the semantic fills are dark in light mode
+      // and bright in dark mode, so the ink flips with them. The fills read
+      // --semantic-* rather than Tailwind's --color-* alias — the alias is
+      // declared once on :root, so it resolves there and inherits the page's
+      // theme into a forced-light panel.
+      { variant: "info", tone: "solid", className: "bg-(--semantic-info) text-(--on-info)" },
+      { variant: "success", tone: "solid", className: "bg-(--semantic-success) text-(--on-success)" },
+      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning) text-(--on-warning)" },
       { variant: "error", tone: "solid", className: "bg-(--destructive) text-(--destructive-foreground)" },
       { variant: "neutral", tone: "solid", className: "bg-(--neutral-700) text-white" },
     ],

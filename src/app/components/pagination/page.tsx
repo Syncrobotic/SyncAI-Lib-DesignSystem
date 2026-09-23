@@ -164,7 +164,7 @@ export default function PaginationPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Pagination</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Pagination</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Pagination
             允許使用者在一組相關的分割頁面之間進行前後切換、精準跳轉或檢視當前進度，通常固定配置於資料列表的正下方，具備明確的橫向佈局與點擊熱區，可以是純粹的數字頁碼切換，也可以結合每頁筆數調整提供高效率的資料瀏覽體驗。

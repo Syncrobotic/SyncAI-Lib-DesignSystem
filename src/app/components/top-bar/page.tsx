@@ -402,7 +402,7 @@ export default function TopBarPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Top Bar</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Top Bar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Top Bar
             是在頁面最頂部提供恆常視覺錨點的系統框架，旨在引導使用者在不同核心模組間切換，並承載如搜尋、個人設定、通知中心等全域性操作，其視覺風格必須高度內斂、結構高度模組化，以確保不會搶奪主畫面內容的專注度。

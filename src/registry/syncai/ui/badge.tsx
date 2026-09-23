@@ -33,12 +33,15 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // Solid tone — filled background, high-contrast text.
+      // Solid tone — filled background. The ink is a token, not `text-white`:
+      // the semantic fills are darker than the text in light mode and brighter
+      // than it in dark mode, so the ink has to flip with them (see --on-* in
+      // globals.css).
       { variant: "primary", tone: "solid", className: "bg-(--brand-syncrobotic) text-white" },
-      { variant: "success", tone: "solid", className: "bg-(--color-success) text-white" },
-      { variant: "warning", tone: "solid", className: "bg-(--color-warning) text-(--on-warning)" },
-      { variant: "error", tone: "solid", className: "bg-(--semantic-error) text-white" },
-      { variant: "info", tone: "solid", className: "bg-(--color-info) text-white" },
+      { variant: "success", tone: "solid", className: "bg-(--semantic-success) text-(--on-success)" },
+      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning) text-(--on-warning)" },
+      { variant: "error", tone: "solid", className: "bg-(--semantic-error) text-(--on-error)" },
+      { variant: "info", tone: "solid", className: "bg-(--semantic-info) text-(--on-info)" },
 
       // Soft tone — tinted background, colored text. Colors come from CSS
       // custom properties scoped per :root/.dark/.light (see globals.css)

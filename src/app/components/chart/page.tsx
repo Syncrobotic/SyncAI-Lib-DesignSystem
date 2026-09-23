@@ -29,7 +29,7 @@ import {
 } from "@/registry/syncai/ui/chart";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 import { BrandScope } from "@/components/components/brand-tabs";
-import { ShowcaseSection } from "@/components/components/showcase-section";
+import { ShowcaseSection, usePanelVisible } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -183,6 +183,9 @@ function ChartCard({
   className?: string;
 }) {
   const [selected, setSelected] = React.useState<RangeOption>(range ?? (dark ? "1Y" : "30D"));
+  // 跟 PreviewPanel 同一條規則：跟當下主題不符的那一張圖表不畫。
+  const visible = usePanelVisible(dark);
+  if (!visible) return null;
   return (
     // 410:5557 / 410:5592 — the chart card is its own shell, not the docs'
     // preview panel: 12px corners, a hairline and a single 2px drop, against
@@ -380,7 +383,7 @@ export default function ChartPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Chart</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Chart</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Chart
             將複雜的結構化數據轉化為高效視覺訊號的核心分子元件，核心任務是消除資訊噪聲，提供直覺洞察，專注於數據在畫布內的幾何精準呈現，包含折線圖、柱狀圖、放射圖等多元變體。

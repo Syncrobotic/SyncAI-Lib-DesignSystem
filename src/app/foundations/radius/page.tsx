@@ -114,7 +114,7 @@ export default function FoundationsRadiusPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Radius</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Radius</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             在 SyncAI 的系統中，圓角是視覺風格的點綴，透過標準化的圓角變數，在編輯佈局中精確傳達空間深度、元素關聯性以及組件的預期功能。
           </p>
@@ -152,14 +152,14 @@ export default function FoundationsRadiusPage() {
           {/* Do */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="size-5" style={{ color: "var(--semantic-success)" }} aria-hidden="true" />
-              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
+              <CheckCircle2 className="size-5" style={{ color: "var(--badge-success-soft-fg)" }} aria-hidden="true" />
+              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--badge-success-soft-fg)" }}>
                 建議做法
               </span>
             </div>
-            <div className="flex flex-col gap-6 rounded-xl bg-white p-8">
+            <div className="flex flex-col gap-6 rounded-xl bg-(--bg-surface) p-8">
               <div className="flex flex-col gap-2">
-                <h4 className="text-base font-bold" style={{ color: "var(--brand-syncrobotic)" }}>
+                <h4 className="text-base font-bold" style={{ color: "var(--fc-brand-ink)" }}>
                   維持同心圓邏輯
                 </h4>
                 <p className="text-sm leading-[1.4] text-(--fc-body)">
@@ -175,7 +175,7 @@ export default function FoundationsRadiusPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <h4 className="text-base font-bold" style={{ color: "var(--brand-syncrobotic)" }}>
+                <h4 className="text-base font-bold" style={{ color: "var(--fc-brand-ink)" }}>
                   遵循圓角規格
                 </h4>
                 <p className="text-sm leading-[1.4] text-(--fc-body)">
@@ -193,9 +193,9 @@ export default function FoundationsRadiusPage() {
                 避諱做法
               </span>
             </div>
-            <div className="flex flex-col gap-6 rounded-xl bg-white p-8">
+            <div className="flex flex-col gap-6 rounded-xl bg-(--bg-surface) p-8">
               <div className="flex flex-col gap-2">
-                <h4 className="text-base font-bold" style={{ color: "var(--brand-syncrobotic)" }}>
+                <h4 className="text-base font-bold" style={{ color: "var(--fc-brand-ink)" }}>
                   不一致的層疊設定
                 </h4>
                 <p className="text-sm leading-[1.4] text-(--fc-body)">
@@ -211,7 +211,7 @@ export default function FoundationsRadiusPage() {
                 </div>
               </div>
               <div className="flex flex-col gap-2">
-                <h4 className="text-base font-bold" style={{ color: "var(--brand-syncrobotic)" }}>
+                <h4 className="text-base font-bold" style={{ color: "var(--fc-brand-ink)" }}>
                   極端風格混用
                 </h4>
                 <p className="text-sm leading-[1.4] text-(--fc-body)">

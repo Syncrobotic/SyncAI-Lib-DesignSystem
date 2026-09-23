@@ -60,8 +60,8 @@ const progressIndicatorVariants = cva(
     variants: {
       status: {
         default: "bg-gradient-to-r from-(--progress-fill-from) via-(--progress-fill-via) to-(--progress-fill-to)",
-        success: "bg-(--color-success)",
-        warning: "bg-(--color-warning)",
+        success: "bg-(--semantic-success)",
+        warning: "bg-(--semantic-warning)",
         error: "bg-(--semantic-error)",
       },
       size: {
@@ -186,8 +186,8 @@ function CircularProgress({
             stroke={status === "default" ? `url(#${gradientId})` : undefined}
             className={cn(
               "transition-[stroke-dashoffset] ease-out [transition-duration:var(--progress-duration,500ms)]",
-              status === "success" && "stroke-(--color-success)",
-              status === "warning" && "stroke-(--color-warning)",
+              status === "success" && "stroke-(--semantic-success)",
+              status === "warning" && "stroke-(--semantic-warning)",
               status === "error" && "stroke-(--semantic-error)",
             )}
           />

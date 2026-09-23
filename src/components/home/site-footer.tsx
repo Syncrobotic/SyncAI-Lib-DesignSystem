@@ -4,7 +4,7 @@ const links = ["Privacy Policy", "Terms of Service", "Changelog", "Contact Suppo
 
 export function SiteFooter() {
   return (
-    <footer className="w-full border-t border-[rgba(83,71,168,0.1)] bg-white px-6 py-6 sm:px-12">
+    <footer className="w-full border-t border-[rgba(83,71,168,0.1)] bg-(--bg-surface) px-6 py-6 sm:px-12">
       <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
         <div className="flex flex-col items-start gap-1">
           <Logo variant="footer" />
@@ -14,7 +14,7 @@ export function SiteFooter() {
         </div>
         <nav className="font-sans flex flex-wrap gap-8 text-xs text-[var(--fc-nav-muted)]">
           {links.map((link) => (
-            <a key={link} href="#" className="hover:text-[var(--neutral-700)]">
+            <a key={link} href="#" className="hover:text-(--text-primary)">
               {link}
             </a>
           ))}

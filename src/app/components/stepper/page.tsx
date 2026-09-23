@@ -98,7 +98,7 @@ export default function StepperPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Stepper</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Stepper</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Stepper
             用於引導使用者按照特定的順序完成多步驟任務，將大型表單或繁瑣流程切分為數個步驟階段，並提供清晰的進度反饋，與進度條不同，Stepper

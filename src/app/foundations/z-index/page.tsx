@@ -52,7 +52,7 @@ function ZIndexRowView({ row }: { row: ZIndexRow }) {
   return (
     <div className={`grid ${tableGridCols} gap-x-4 ${tableRowClass} py-6`}>
       <div className="flex w-fit items-center gap-1.5">
-        <span className="font-mono text-xs font-bold text-(--brand-syncrobotic)">{row.token}</span>
+        <span className="font-mono text-xs font-bold text-(--fc-brand-ink)">{row.token}</span>
         <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
       </div>
       <span className="text-xs text-[var(--fc-body)]">{row.value}</span>
@@ -89,7 +89,7 @@ const layers: Layer[] = [
     bg: "rgba(255,255,255,0.4)",
     border: "rgba(201,196,212,0.15)",
     blur: "2px",
-    labelColor: "rgba(59,46,143,0.4)",
+    labelColor: "var(--fc-eyebrow)",
   },
   {
     key: "dropdown",
@@ -98,7 +98,7 @@ const layers: Layer[] = [
     bg: "rgba(255,255,255,0.6)",
     border: "rgba(201,196,212,0.15)",
     blur: "6px",
-    labelColor: "rgba(59,46,143,0.6)",
+    labelColor: "var(--fc-eyebrow)",
   },
   {
     key: "modal",
@@ -119,7 +119,7 @@ export default function FoundationsZIndexPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Z-index</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Z-index</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             空間階層定義了組件如何在介面的垂直維度中生存，確保每一個物件在 Z 軸上的位置都有跡可循，透過精確的數值分配，消除了視覺上的衝突，並為使用者構建出可預測的互動行為與極致清晰的視覺結構。
           </p>
@@ -128,9 +128,10 @@ export default function FoundationsZIndexPage() {
 
       {/* Isometric Visualization */}
       <Reveal>
-      <section className="grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "var(--neutral-200)" }}>
+      {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
+      <section className="light grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "var(--fc-stage)" }}>
         <div className="flex flex-col gap-6 self-center lg:col-span-5">
-          <h3 className="font-sans text-[32px] font-extrabold text-(--brand-syncrobotic)">視覺堆疊順序</h3>
+          <h3 className="font-sans text-[32px] font-extrabold text-(--fc-brand-ink)">視覺堆疊順序</h3>
           <p className="text-base leading-[1.625] text-(--fc-body)">
             從最底層到最上層的通知，每一個平面在垂直空間中都擁有其專屬的預留位置。
           </p>

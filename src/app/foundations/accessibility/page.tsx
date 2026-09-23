@@ -20,7 +20,9 @@ const contrastSwatches: ContrastSwatch[] = [
     description: "確保品牌主色在白色背景上具備足夠的辨識度，適用於標題與強調元素。",
   },
   {
-    bg: "var(--fc-anchor-grey)",
+    // spec-exempt（色）：色票畫的是 #515353 本人（右邊那行 hex 就是它），
+    // 而 7.74:1 是它對白底量出來的數字。跟著主題翻面會讓這個數字失真。
+    bg: "#515353",
     label: "Anchor Grey",
     hex: "#515353",
     ratio: "7.74 : 1",
@@ -154,7 +156,7 @@ function ContrastSwatchView({ swatch }: { swatch: ContrastSwatch }) {
 function TextRuleView({ rule }: { rule: TextRule }) {
   return (
     <div className={`flex flex-col gap-1.5 ${rule.bordered ? "border-b pb-4" : ""}`} style={{ borderColor: "rgba(201,196,212,0.1)" }}>
-      <span className="font-sans text-xs font-bold text-(--brand-syncrobotic)">{rule.eyebrow}</span>
+      <span className="font-sans text-xs font-bold text-(--fc-brand-ink)">{rule.eyebrow}</span>
       <p className={rule.large ? "text-lg leading-[1.25] font-bold text-(--fc-body)" : "text-sm leading-[1.625] text-(--fc-body)"}>
         {rule.value}
       </p>
@@ -167,10 +169,10 @@ function KeyboardItemView({ item }: { item: KeyboardItem }) {
   return (
     <div className="flex items-start gap-4">
       <div className="flex size-10 shrink-0 items-center justify-center rounded-md" style={{ background: "rgba(59,46,143,0.1)" }}>
-        <Icon className="size-5 text-(--brand-syncrobotic)" aria-hidden />
+        <Icon className="size-5 text-(--fc-brand-ink)" aria-hidden />
       </div>
       <div className="flex flex-col gap-1">
-        <h4 className="font-sans text-lg font-bold text-(--brand-syncrobotic)">{item.title}</h4>
+        <h4 className="font-sans text-lg font-bold text-(--fc-brand-ink)">{item.title}</h4>
         <p className="max-w-[320px] text-sm leading-[1.625] text-(--fc-body)">{item.description}</p>
       </div>
     </div>
@@ -188,7 +190,7 @@ function PathBox({ label, variant }: { label: string; variant: "active" | "defau
       className={`flex h-[52px] items-center justify-center rounded-xs px-1 text-center text-[10px] ${styles[variant]}`}
       style={{
         borderColor: variant === "active" ? "var(--fc-eyebrow)" : variant === "default" ? "var(--neutral-300)" : undefined,
-        background: variant === "muted" ? "var(--neutral-200)" : undefined,
+        background: variant === "muted" ? "var(--fc-stage)" : undefined,
         color: variant === "active" ? "var(--fc-eyebrow)" : "var(--fc-body)",
       }}
     >
@@ -199,10 +201,12 @@ function PathBox({ label, variant }: { label: string; variant: "active" | "defau
 
 function ScreenReaderCardView({ card }: { card: ScreenReaderCard }) {
   return (
-    <div className="flex flex-col gap-2 rounded-xl border bg-white p-6" style={{ borderColor: "rgba(201,196,212,0.05)" }}>
+    <div className="flex flex-col gap-2 rounded-xl border bg-(--bg-surface) p-6" style={{ borderColor: "rgba(201,196,212,0.05)" }}>
       <div className="flex items-center gap-3">
-        <span className="rounded-xs bg-(--brand-active-tint) px-2 py-0.5 text-[10px] font-bold text-(--fc-body)">{card.tag}</span>
-        <span className="font-sans text-sm font-bold text-(--brand-syncrobotic)">{card.title}</span>
+        {/* 底色在兩個模式都是淡紫（--brand-active-tint 不翻面），所以字色也固定壓墨：
+              跟著 --fc-body 走的話，深色下會變成淺灰壓淡紫，1.5:1。 */}
+        <span className="rounded-xs bg-(--brand-active-tint) px-2 py-0.5 text-[10px] font-bold text-(--neutral-800)">{card.tag}</span>
+        <span className="font-sans text-sm font-bold text-(--fc-brand-ink)">{card.title}</span>
       </div>
       <p className="text-sm leading-[1.625] text-(--fc-body)">{card.description}</p>
     </div>
@@ -238,7 +242,7 @@ function TouchTargetSample({
   return (
     <div className="flex flex-col items-center gap-4">
       <div
-        className={`relative flex items-center justify-center rounded ${isPrimary ? "" : "border bg-white"}`}
+        className={`relative flex items-center justify-center rounded ${isPrimary ? "" : "border bg-(--bg-surface)"}`}
         style={{
           width: size,
           height: size,
@@ -249,14 +253,14 @@ function TouchTargetSample({
             : "0px 1px 1px 0px rgba(0,0,0,0.05)",
         }}
       >
-        <Hand className={isPrimary ? "size-4 text-white" : "size-4.5 text-(--brand-syncrobotic)"} aria-hidden />
+        <Hand className={isPrimary ? "size-4 text-white" : "size-4.5 text-(--fc-brand-ink)"} aria-hidden />
         <span
-          className={`absolute top-1 left-1 font-mono text-[10px] font-black ${isPrimary ? "text-white" : "text-(--brand-syncrobotic)"}`}
+          className={`absolute top-1 left-1 font-mono text-[10px] font-black ${isPrimary ? "text-white" : "text-(--fc-brand-ink)"}`}
         >
           {size}
         </span>
         <span
-          className={`absolute right-1 bottom-1 font-mono text-[10px] font-black ${isPrimary ? "text-white" : "text-(--brand-syncrobotic)"}`}
+          className={`absolute right-1 bottom-1 font-mono text-[10px] font-black ${isPrimary ? "text-white" : "text-(--fc-brand-ink)"}`}
         >
           {size}
         </span>
@@ -292,7 +296,7 @@ export default function FoundationsAccessibilityPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Accessibility</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Accessibility</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的設計核心在於確保每一位使用者，無論其身體能力或環境限制，都能流暢地與我們的數位介面互動，我們遵循 WCAG 2.1 標準，將無障礙視為設計卓越的必要條件。
           </p>
@@ -304,12 +308,12 @@ export default function FoundationsAccessibilityPage() {
         {/* 1. Color Contrast */}
         <StaggerItem
           className="flex flex-col gap-8 rounded-xl border p-10 lg:col-span-8"
-          style={{ background: "var(--neutral-200)", borderColor: "rgba(201,196,212,0.1)" }}
+          style={{ background: "var(--fc-stage)", borderColor: "rgba(201,196,212,0.1)" }}
         >
           <div className="flex items-center justify-between gap-4">
             <CardHeading title="色彩對比度" />
             <span
-              className="rounded-md px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--brand-syncrobotic)"
+              className="rounded-md px-3 py-1 text-center font-sans text-[10px] leading-[1.5] font-black tracking-[1px] text-(--fc-brand-ink)"
               style={{ background: "rgba(59,46,143,0.1)" }}
             >
               WCAG 2.1
@@ -326,7 +330,7 @@ export default function FoundationsAccessibilityPage() {
 
         {/* 2. Text Readability */}
         <StaggerItem
-          className="flex flex-col gap-6 rounded-xl border bg-white p-10 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:col-span-4"
+          className="flex flex-col gap-6 rounded-xl border bg-(--bg-surface) p-10 drop-shadow-[0px_1px_1px_rgba(0,0,0,0.05)] lg:col-span-4"
           style={{ borderColor: "rgba(201,196,212,0.1)" }}
         >
           <CardHeading title="文字可讀性" />
@@ -338,7 +342,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 3. Keyboard Navigation */}
-        <StaggerItem className="flex flex-col gap-8 rounded-xl border bg-white p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-8 rounded-xl border bg-(--bg-surface) p-8 sm:p-12 lg:col-span-12" style={{ borderColor: "rgba(201,196,212,0.1)" }}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="flex flex-col gap-8">
               <CardHeading title="鍵盤導覽規則與路徑" />
@@ -350,11 +354,11 @@ export default function FoundationsAccessibilityPage() {
             </div>
             <div
               className="flex flex-col justify-center gap-4 rounded-lg border p-8"
-              style={{ background: "var(--neutral-200)", borderColor: "rgba(201,196,212,0.2)" }}
+              style={{ background: "var(--fc-stage)", borderColor: "rgba(201,196,212,0.2)" }}
             >
               <span className="font-sans text-[12px] tracking-[1.1px] text-(--fc-eyebrow)">系統導覽路徑圖解</span>
               <div
-                className="rounded-xl border bg-white p-6"
+                className="rounded-xl border bg-(--bg-surface) p-6"
                 style={{ borderColor: "rgba(201,196,212,0.1)", boxShadow: "inset 0px 2px 4px 0px rgba(0,0,0,0.05)" }}
               >
                 <div className="grid grid-cols-3 gap-4">
@@ -375,7 +379,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 4. Touch Target Specs */}
-        <StaggerItem className="relative flex flex-col gap-4 overflow-hidden rounded-xl p-8 sm:p-10 lg:col-span-6" style={{ background: "var(--neutral-200)" }}>
+        <StaggerItem className="relative flex flex-col gap-4 overflow-hidden rounded-xl p-8 sm:p-10 lg:col-span-6" style={{ background: "var(--fc-stage)" }}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -right-4 bottom-0 size-48 opacity-40"
@@ -398,7 +402,7 @@ export default function FoundationsAccessibilityPage() {
         </StaggerItem>
 
         {/* 5. Screen Reader Support */}
-        <StaggerItem className="flex flex-col gap-6 rounded-xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "var(--neutral-200)", borderColor: "rgba(201,196,212,0.1)" }}>
+        <StaggerItem className="flex flex-col gap-6 rounded-xl border p-8 sm:p-10 lg:col-span-6" style={{ background: "var(--fc-stage)", borderColor: "rgba(201,196,212,0.1)" }}>
           <CardHeading title="螢幕閱讀器支持" />
           <div className="flex flex-col gap-4">
             {screenReaderCards.map((card) => (

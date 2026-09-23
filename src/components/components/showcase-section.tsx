@@ -1,19 +1,78 @@
 "use client";
 
-import { useState } from "react";
+import { Children, isValidElement, useState, useSyncExternalStore } from "react";
+import { useTheme } from "next-themes";
 import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 
-export function PreviewPanel({
+/**
+ * 一個示範面板。頁面照舊同時寫亮色與深色兩塊，由這裡決定顯示哪一塊：
+ * 跟當下主題不符的那一塊不渲染。
+ *
+ * 理由是切到深色之後，並排的那半邊白色不再是說明而是噪音 —— 讀者是來看元件
+ * 的，不是來看主題比較的，而比較本來就有右上角那顆月亮可以按。
+ *
+ * `both` 是逃生口，給「主題本身就是內容」的地方用：Color 頁的中性色階、
+ * Elevation 的陰影對照，那些段落的兩排就是要同時看得到。
+ */
+/** 伺服器繪製時是 false，掛載之後是 true —— 用來擋住主題造成的 hydration 不一致，
+ *  而且不必在 effect 裡 setState。 */
+function useIsClient() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+}
+
+/**
+ * 這一塊該不該畫出來。PreviewPanel 自己用，也給那幾頁自己捲的示範框用
+ * （Card 頁的 Scope、Chart 頁的 ChartCard）—— 判斷只有一份。
+ */
+export function usePanelVisible(dark?: boolean, both?: boolean) {
+  const { resolvedTheme } = useTheme();
+  // 伺服器與第一次繪製時還不知道主題；先照亮色那一份畫，避免 hydration 不一致。
+  const isDark = useIsClient() && resolvedTheme === "dark";
+  return Boolean(both) || Boolean(dark) === isDark;
+}
+
+/**
+ * 只有 token 範圍、沒有框沒有底的那一種示範塊（Card 頁用）。
+ *
+ * 它是元件而不是把 usePanelVisible 直接搬去頁面裡用 —— 那些頁是 server
+ * component，hook 過不了那條界線（會變成「從伺服器呼叫 client function」）。
+ * 元件可以過，所以判斷留在這一側。
+ */
+export function PanelScope({
   dark,
+  both,
   className,
   children,
 }: {
   dark?: boolean;
+  both?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
+  if (!usePanelVisible(dark, both)) return null;
+  return <div className={cn(dark ? "dark" : "light", className)}>{children}</div>;
+}
+
+export function PreviewPanel({
+  dark,
+  both,
+  className,
+  children,
+}: {
+  dark?: boolean;
+  /** 不跟著主題走，兩塊都留著。 */
+  both?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  if (!usePanelVisible(dark, both)) return null;
+
   return (
     <div
       className={cn(
@@ -24,7 +83,7 @@ export function PreviewPanel({
         // two modes rather than the same panel in two palettes.
         dark
           ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
-          : "light border-(--neutral-100) bg-white shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]",
+          : "light border-(--neutral-100) bg-(--bg-surface) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]",
         className,
       )}
     >
@@ -51,7 +110,7 @@ export function SectionHeading({ title, children }: { title: string; children?: 
     <div className="flex items-center justify-between border-b border-(--fc-section-rule) pb-2">
       <h2 className="flex items-baseline gap-2 font-sans text-xl/[normal] tracking-[-0.02px]">
         {numberPart ? <span className="font-medium text-(--fc-section-number)">{numberPart}</span> : null}
-        <span className="font-bold text-(--brand-syncrobotic)">{labelPart}</span>
+        <span className="font-bold text-(--fc-brand-ink)">{labelPart}</span>
       </h2>
       {children}
     </div>
@@ -86,6 +145,15 @@ export function ShowcaseSection({
   const sectionNumber = numberPart;
   const sectionLabel = labelPart;
   const [tab, setTab] = useState<"preview" | "code">("preview");
+  const { resolvedTheme } = useTheme();
+  const isDark = useIsClient() && resolvedTheme === "dark";
+  // 數這一段實際會畫出幾塊面板：跟著主題之後通常是一塊。
+  const visiblePanels = Children.toArray(children).filter((child) => {
+    if (!isValidElement<{ dark?: boolean; both?: boolean }>(child)) return true;
+    if (child.props.both) return true;
+    if (typeof child.props.dark === "undefined" && !isDark) return true;
+    return Boolean(child.props.dark) === isDark;
+  }).length;
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -112,7 +180,7 @@ export function ShowcaseSection({
           {sectionNumber ? (
             <span className="font-medium text-(--fc-section-number)">{sectionNumber}</span>
           ) : null}
-          <span className="font-bold text-(--brand-syncrobotic)">{sectionLabel}</span>
+          <span className="font-bold text-(--fc-brand-ink)">{sectionLabel}</span>
         </h2>
         {/* Site chrome, not a preview: pin the accent so the brand tabs above
             do not recolour the page's own controls. */}
@@ -126,7 +194,17 @@ export function ShowcaseSection({
       </div>
 
       {tab === "preview" ? (
-        <div className={cn("grid w-full grid-cols-1 gap-8 sm:grid-cols-2", previewClassName)}>{children}</div>
+        <div
+          className={cn(
+            "grid w-full grid-cols-1 gap-8",
+            // 兩塊都在時才分欄：跟著主題之後多數區段只剩一塊，留著兩欄會讓
+            // 示範縮在左半邊、右半邊開天窗。
+            visiblePanels > 1 && "sm:grid-cols-2",
+            previewClassName,
+          )}
+        >
+          {children}
+        </div>
       ) : (
         // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345
         // A code "window": traffic lights and a title in the top bar, the snippet in
@@ -160,7 +238,7 @@ export function ShowcaseSection({
           </pre>
 
           <div className="flex items-center justify-between border-t border-white/10 bg-white/5 px-6 pt-3 pb-3">
-            <span className="font-sans text-[10px] font-medium leading-[15px] text-[var(--neutral-500)]">{codeFooter}</span>
+            <span className="font-sans text-[10px] font-medium leading-[15px] text-[var(--neutral-400)]">{codeFooter}</span>
             <button
               type="button"
               onClick={copy}

@@ -64,7 +64,7 @@ export default function ButtonPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Button</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Button</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
             Button
             是介面中承載使用者意志與觸發行為最核心的互動基礎，設計核心在於明確的意圖傳達與紮實的物理回饋，透過精密定義的色彩對比、空間高度、微互動曲線與禁用狀態，確保使用者在執行任何關鍵任務時，皆能獲得高度確定的操作反饋與流暢感。
@@ -111,9 +111,9 @@ export default function ButtonPage() {
             Secondary Surface
           </Button>
         </div>
-        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-xl bg-[var(--neutral-200)] p-12 lg:col-span-5">
+        <div className="flex h-[276px] flex-col justify-center gap-2 rounded-xl bg-[var(--fc-stage)] p-12 lg:col-span-5">
           <h4 className="font-sans text-lg font-bold text-(--fc-heading-strong)">Viscous Interaction</h4>
-          <p className="font-sans text-sm leading-[1.625] text-(--neutral-500)">
+          <p className="font-sans text-sm leading-[1.625] text-(--fc-body)">
             懸停效果模擬液體受引力影響的微幅拉伸。Secondary 採用玻璃磨砂質感，模擬半透明液膜的邊緣折射。
           </p>
         </div>

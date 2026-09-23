@@ -128,7 +128,7 @@ export default function FoundationsSpacingPage() {
       {/* Page header */}
       <Reveal>
         <header className="flex flex-col gap-5">
-          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-anchor-grey)">Spacing</h1>
+          <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Spacing</h1>
           <p className="text-lg leading-[1.6] text-(--fc-body)">
             SyncAI 的間距邏輯建立於嚴謹的 8px 基礎網格之上，確保生態系中的每個元素皆具備數學般的精確度，為了因應高密度的工業介面需求，系統同時納入
             4px 作為最小增量單位（微網格），用以處理極細微的組件對齊，透過 4px 與 8px
@@ -181,12 +181,12 @@ export default function FoundationsSpacingPage() {
           {/* Do */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <CheckCircle2 className="size-5" style={{ color: "var(--semantic-success)" }} aria-hidden="true" />
-              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--semantic-success)" }}>
+              <CheckCircle2 className="size-5" style={{ color: "var(--badge-success-soft-fg)" }} aria-hidden="true" />
+              <span className="font-sans text-sm font-bold tracking-[1.4px]" style={{ color: "var(--badge-success-soft-fg)" }}>
                 建議做法
               </span>
             </div>
-            <div className="flex flex-col gap-2 rounded-xl bg-white p-8">
+            <div className="flex flex-col gap-2 rounded-xl bg-(--bg-surface) p-8">
               <h4 className="text-base font-bold text-(--fc-heading-strong)">使用 4 與 8 的倍數</h4>
               <p className="pb-4 text-sm leading-[1.4] text-(--fc-body)">
                 在定義大型功能區塊時，請保留充足的邊距，讓各個主要章節擁有明確的分界，確保視覺動線清晰不擁擠，所有的間距都必須統一符合網格邏輯，確保畫面上所有的空間跳轉都有跡可循。
@@ -195,11 +195,11 @@ export default function FoundationsSpacingPage() {
                 <div
                   className="flex h-12 items-center justify-center rounded-xs border-2 border-dashed p-0.5"
                   style={{
-                    background: "color-mix(in srgb, var(--brand-syncrobotic) 10%, transparent)",
-                    borderColor: "color-mix(in srgb, var(--brand-syncrobotic) 20%, transparent)",
+                    background: "color-mix(in srgb, var(--fc-brand-ink) 10%, transparent)",
+                    borderColor: "color-mix(in srgb, var(--fc-brand-ink) 20%, transparent)",
                   }}
                 >
-                  <span className="font-sans text-xs" style={{ color: "var(--brand-syncrobotic)" }}>
+                  <span className="font-sans text-xs" style={{ color: "var(--fc-brand-ink)" }}>
                     64px padding
                   </span>
                 </div>
@@ -207,11 +207,11 @@ export default function FoundationsSpacingPage() {
                 <div
                   className="flex h-12 items-center justify-center rounded-xs border-2 border-dashed p-0.5"
                   style={{
-                    background: "color-mix(in srgb, var(--brand-syncrobotic) 10%, transparent)",
-                    borderColor: "color-mix(in srgb, var(--brand-syncrobotic) 20%, transparent)",
+                    background: "color-mix(in srgb, var(--fc-brand-ink) 10%, transparent)",
+                    borderColor: "color-mix(in srgb, var(--fc-brand-ink) 20%, transparent)",
                   }}
                 >
-                  <span className="font-sans text-xs" style={{ color: "var(--brand-syncrobotic)" }}>
+                  <span className="font-sans text-xs" style={{ color: "var(--fc-brand-ink)" }}>
                     32px margin-top
                   </span>
                 </div>
@@ -227,7 +227,7 @@ export default function FoundationsSpacingPage() {
                 避諱做法
               </span>
             </div>
-            <div className="flex flex-col gap-2 rounded-xl bg-white p-8">
+            <div className="flex flex-col gap-2 rounded-xl bg-(--bg-surface) p-8">
               <h4 className="text-base font-bold text-(--fc-heading-strong)">避免使用任意值</h4>
               <p className="pb-4 text-sm leading-[1.4] text-(--fc-body)">
                 禁止隨意輸入數值（例如 7, 13, 22）。所有的間距必須從定義好的間距階層表（Spacing Scale）中挑選，不可自創數值，維持整齊的比例是展現專業的關鍵。

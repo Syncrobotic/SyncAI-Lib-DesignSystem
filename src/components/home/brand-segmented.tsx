@@ -21,7 +21,7 @@ export function BrandSegmented() {
               "relative h-8 shrink-0 rounded-xl px-6 text-xs font-bold capitalize tracking-[0.132px] transition-colors",
               isActive
                 ? "border border-[rgba(83,71,168,0.3)] px-6 text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]"
-                : "text-[var(--neutral-500)] hover:text-[var(--brand-syncrobotic)]",
+                : "text-(--text-secondary) hover:text-[var(--fc-brand-ink)]",
             )}
             style={
               isActive
