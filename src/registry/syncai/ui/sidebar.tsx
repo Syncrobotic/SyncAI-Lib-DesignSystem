@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ChevronDown, Menu } from "lucide-react";
+import { Slot as SlotPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
@@ -418,12 +419,16 @@ function SidebarGroup({
 
 export interface SidebarNestedItemProps extends React.ComponentProps<"a"> {
   active?: boolean;
+  /** Hands the styles to the child — a framework's own Link, typically.
+   *  跟 TopBarLink 同一個約定。 */
+  asChild?: boolean;
 }
 
 /** An indented child link under an open SidebarGroup. */
-function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemProps) {
+function SidebarNestedItem({ active, asChild = false, className, ...props }: SidebarNestedItemProps) {
+  const Comp = asChild ? SlotPrimitive.Root : "a";
   return (
-    <a
+    <Comp
       data-slot="sidebar-nested-item"
       aria-current={active ? "page" : undefined}
       className={cn(

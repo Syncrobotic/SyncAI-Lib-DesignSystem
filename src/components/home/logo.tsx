@@ -1,16 +1,38 @@
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+
+/* --------------------------------------------------------------------------
+ * 標誌。
+ *
+ * 兩個檔案都是單色的 SVG，而且裡面本來就留了 fill="var(--fill-0, …)" 的鉤子 ——
+ * 但它們是用 <img> 載進來的，SVG 因此是另一份文件，讀不到頁面上的 CSS 變數，那個
+ * 鉤子永遠只會落到 fallback。結果是深色模式下導覽列的標誌仍然是 #5347A8，壓在
+ * #0b0b14 上只有 2.6:1，看起來就是一塊暗掉的紫。
+ *
+ * 改成拿 SVG 當遮罩、底色吃 currentColor：檔案還是外部檔（不進 bundle），顏色則
+ * 由 token 決定，亮色是品牌紫／定錨灰，深色兩個都翻白。連帶 Top Bar 元件頁那幾個
+ * 深色預覽框裡的標誌也會跟著對，因為 .dark 範圍就在它們身上。
+ *
+ * mask-size 用 100% 100% 而不是 contain：原檔寫著 preserveAspectRatio="none"，
+ * 文字標在 88x9 的框裡本來就比它的 viewBox 比例略扁，contain 會把它還原成 94 寬。
+ * ------------------------------------------------------------------------ */
 
 const variants = {
   nav: {
     mark: "/brand/syncrobotic-mark-nav.svg",
     wordmark: "/brand/syncrobotic-wordmark-nav.svg",
+    color: "text-(--fc-logo-fg)",
   },
   footer: {
     mark: "/brand/syncrobotic-mark.svg",
     wordmark: "/brand/syncrobotic-wordmark.svg",
+    color: "text-(--fc-logo-footer-fg)",
   },
 } as const;
+
+function maskStyle(src: string): React.CSSProperties {
+  const value = `url(${src}) center / 100% 100% no-repeat`;
+  return { mask: value, WebkitMask: value };
+}
 
 export function Logo({
   variant = "nav",
@@ -19,19 +41,16 @@ export function Logo({
   variant?: keyof typeof variants;
   className?: string;
 }) {
-  const { mark, wordmark } = variants[variant];
+  const { mark, wordmark, color } = variants[variant];
 
   return (
-    <span className={cn("flex h-7 items-center gap-2", className)}>
-      <Image src={mark} alt="" width={18} height={21} className="h-[21px] w-auto" priority />
-      <Image
-        src={wordmark}
-        alt="SYNCROBOTIC"
-        width={88}
-        height={9}
-        className="h-[9px] w-auto"
-        priority
-      />
+    <span
+      role="img"
+      aria-label="SYNCROBOTIC"
+      className={cn("flex h-7 items-center gap-2", color, className)}
+    >
+      <span aria-hidden="true" className="block h-[21px] w-[18px] shrink-0 bg-current" style={maskStyle(mark)} />
+      <span aria-hidden="true" className="block h-[9px] w-[88px] shrink-0 bg-current" style={maskStyle(wordmark)} />
     </span>
   );
 }

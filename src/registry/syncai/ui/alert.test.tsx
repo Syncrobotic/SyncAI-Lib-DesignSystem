@@ -27,7 +27,9 @@ describe("Alert", () => {
         Failed
       </Alert>,
     );
-    expect(screen.getByTestId("alert")).toHaveClass("bg-(--destructive)", "text-(--destructive-foreground)");
+    // 實心錯誤跟 Badge 走同一個填色（--semantic-error-fill），不再吃 --destructive
+    // —— 那個 token 的深色值是另一個紅，會讓同一個語意在三個元件上有三種紅。
+    expect(screen.getByTestId("alert")).toHaveClass("bg-(--semantic-error-fill)", "text-(--on-error)");
   });
 
   it("renders the status icon inferred from the parent variant", () => {

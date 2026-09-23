@@ -279,9 +279,12 @@ const anchorNavItemVariants = cva(
         // active tab has a border: without it that tab would measure 42 and
         // the track would jump 2px every time the selection moved.
         horizontal: "h-10 justify-center rounded-full px-8 text-sm leading-[1.2] text-(--an-tab-fg)",
-        // 418:14742 — 12/18, and "active" here is simply the full-strength
-        // colour against the others' 80%.
-        marketing: "text-xs leading-[1.5] text-(--an-link-fg)",
+        // 333:1810 / 333:1822 — 16/18（原本寫 12/18，是把 18 那個行高當成字級讀
+        // 了；註解引用的 418:14742 在檔案裡已經不存在）。"active" 就是全強度的
+        // 顏色，對比其他項目的 80%（深色是 55%）。
+        // 字級與行高寫成 text-base/[18px] 的合體形式：tailwind-merge 把字級與
+        // leading 當同一組，拆開寫的話 leading 會被字級的預設行高吃掉。
+        marketing: "text-base/[18px] text-(--an-link-fg)",
       },
       active: {
         true: "",

@@ -885,6 +885,11 @@
   /* 文件站自己的品牌字色。頁面上的品牌紫是寫在 --brand-syncrobotic 上的，但那
      是「品牌的紫」不是「壓在頁面底上的字」—— 深色翻面後它在 #0b0b14 上只有
      2.64:1。所以文件站的品牌字走這一個 token，深色那份換成品牌的亮階。 */
+  /* 標誌的顏色。兩個檔案都是單色的 SVG，載進來之後用 mask 塗色（見 logo.tsx）：
+     <img> 讀不到頁面的 CSS 變數，所以原本檔案裡那個 var(--fill-0, …) 的鉤子永遠
+     只會落到 fallback，深色模式下就是一塊深紫壓在近黑上。 */
+  --fc-logo-fg: #5347a8;
+  --fc-logo-footer-fg: #515353;
   --fc-brand-ink: var(--brand-syncrobotic);
   /* 小標籤色被當底用的時候，壓在上面的字。 */
   --fc-eyebrow-on: #ffffff;
@@ -1562,6 +1567,9 @@
   /* 不是最淺的 --brand-active-tint：那個在 #0b0b14 上是 14:1，看起來就是白字，
      品牌紫的個性整個掉了。--brand-active-dark（按鈕在深色下的底）是 6:1，
      讀得到，而且還看得出是紫的。 */
+  /* 深色下兩個標誌都翻成白：品牌紫壓在 #0b0b14 上只有 2.6:1，定錨灰更低。 */
+  --fc-logo-fg: #ffffff;
+  --fc-logo-footer-fg: #ffffff;
   --fc-brand-ink: var(--brand-active-dark);
   --fc-eyebrow: var(--brand-active-dark);
   --fc-eyebrow-on: var(--neutral-900);
@@ -2626,6 +2634,11 @@
   --fc-hairline: rgba(83,71,168,0.1);
   --fc-section-rule: rgba(230, 229, 237, 0.7);
   --fc-section-number: var(--neutral-500);
+  /* 標誌的顏色。兩個檔案都是單色的 SVG，載進來之後用 mask 塗色（見 logo.tsx）：
+     <img> 讀不到頁面的 CSS 變數，所以原本檔案裡那個 var(--fill-0, …) 的鉤子永遠
+     只會落到 fallback，深色模式下就是一塊深紫壓在近黑上。 */
+  --fc-logo-fg: #5347a8;
+  --fc-logo-footer-fg: #515353;
   --fc-brand-ink: var(--brand-syncrobotic);
   --fc-eyebrow-on: #ffffff;
   --fc-stage: var(--neutral-200);
@@ -4268,6 +4281,7 @@
     scroll-behavior: auto !important;
   }
 }
+
 
 
 

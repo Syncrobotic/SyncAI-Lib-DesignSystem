@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Blocks, SlidersHorizontal, Table2, Compass, Layers, GitFork } from "lucide-react";
 import {
-  Blocks,
-  SlidersHorizontal,
-  Table2,
-  Compass,
-  Layers,
-  GitFork,
-  ChevronDown,
-} from "lucide-react";
+  Sidebar,
+  SidebarAction,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarNav,
+  SidebarNestedItem,
+  SidebarSection,
+} from "@/registry/syncai/ui/sidebar";
 import { cn } from "@/lib/utils";
 
 type ComponentItem = { label: string; slug: string; ready?: boolean };
@@ -122,89 +125,76 @@ const groups: ComponentGroup[] = groupsInSourceOrder.map((group) => ({
 
 export function ComponentsSidebar() {
   const pathname = usePathname();
-  const anyActive = groups.some((g) => g.items.some((it) => pathname === `/components/${it.slug}`));
+  const activeGroup = groups.find((g) => g.items.some((it) => pathname === `/components/${it.slug}`));
+  // 沒有任何一頁命中時（例如 /components 本身）預設攤開第一組。
+  const openKey = activeGroup?.key ?? "basic";
 
-  // Two nested boxes on purpose. The <aside> is `self-stretch`, so its white fill
-  // and right hairline run the whole height of the row and the page's purple never
-  // shows beneath the nav. The inner rail is what actually sticks — and because its
-  // containing block is the (full-height) aside, sticky clamps it to the bottom of
-  // the row, which is exactly where the footer starts.
+  // Two nested boxes on purpose. The <aside> is `self-stretch`, so its fill and
+  // right hairline run the whole height of the row and the page's purple never
+  // shows beneath the nav. The inner box is what actually sticks — and because
+  // its containing block is the (full-height) aside, sticky clamps it to the
+  // bottom of the row, which is exactly where the footer starts.
   //
-  // sticky, not fixed: an ancestor transform gives a fixed child a containing block,
-  // so a fixed aside scrolled away with the content instead of floating, and since
-  // fixed takes no layout space main started at x=0 underneath it.
+  // sticky, not fixed: an ancestor transform gives a fixed child a containing
+  // block, so a fixed aside scrolled away with the content instead of floating,
+  // and since fixed takes no layout space main started at x=0 underneath it.
+  //
+  // Sidebar 本身畫的是一張有圓角、外框與陰影的卡（元件頁的示範就是那個樣子）；
+  // 文件站要的是貼齊版面、只有右側一條細線的欄，所以外觀那幾項在這裡關掉，
+  // 留下它的結構與互動。
   return (
     <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:block lg:z-20">
-      <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col">
-        <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-4">
-          <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
-          <p className="font-sans text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
-        </div>
+      <div className="sticky top-16 h-[min(calc(100dvh-4rem),100%)]">
+        <Sidebar className="w-full rounded-none border-0 bg-transparent shadow-none">
+          <SidebarHeader>
+            <SidebarBrand title="Components" version="v1.0.4-alpha" />
+          </SidebarHeader>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-4 pb-4">
-          {groups.map((group) => {
-            const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
-            const isOpen = groupActive || (!anyActive && group.key === "basic");
-            const summaryColorClass = isOpen ? 'text-[var(--fc-brand-ink)] font-bold' : 'text-[var(--fc-nav-muted)] font-normal hover:text-[var(--fc-brand-ink)]';
-            return (
-              <details key={group.key} className="group mb-2" open={isOpen}>
-                <summary
-                  className={`flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-sans text-sm transition-colors [&::-webkit-details-marker]:hidden ${summaryColorClass}`}
-                >
-                  <span className="flex items-center gap-4">
-                    <group.icon className="size-5 text-current" aria-hidden="true" />
-                    {group.label}
-                  </span>
-                  <ChevronDown
-                    className="size-3 shrink-0 transition-transform group-open:rotate-180 text-current"
-                    aria-hidden="true"
-                  />
-                </summary>
-                {/* --neutral-100 在兩個模式是同一個 #f3f3f7（色階本來就不翻面），畫在深色
-                    側邊欄上就是一條近乎白的直線，比它旁邊的項目還搶眼。細線走 hairline。 */}
-                <div className="ml-3 flex flex-col gap-1 border-l border-(--fc-hairline) py-1 pl-4">
-                  {group.items.map((it) => {
-                    const href = `/components/${it.slug}`;
-                    const active = pathname === href;
-                    return (
-                      <Link
-                        key={it.slug}
-                        href={href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "flex h-8 items-center rounded-r border-l-4 px-3 font-sans text-sm transition-colors",
-                          active
-                            // bg-primary/5 在亮色是一層看得出來的淡紫（5% 疊白），
-                            // 深色疊在 #161626 上幾乎沒有。--sb-item-bg 兩邊各有一份
-                            // （亮 5%、深 20%），選取列才會兩個模式都有底。
-                            ? "border-primary bg-(--sb-item-bg) font-bold text-primary"
-                            : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
-                          !it.ready && !active && "opacity-70",
-                        )}
-                      >
-                        {it.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </details>
-            );
-          })}
-        </nav>
+          <SidebarNav>
+            {/* 全部群組收在同一個沒有標籤的 Section 裡：SidebarNav 的 gap-6 是給
+                「一疊分類」用的，文件站只有一疊，交給 Section 內部的 gap-1。 */}
+            <SidebarSection>
+              {groups.map((group) => {
+                const groupActive = group.key === activeGroup?.key;
+                return (
+                  // SidebarGroup 的開合是自己的 state，defaultOpen 只在掛載時讀一次。
+                  // key 帶上當下該攤開的是哪一組，換頁換組時整批重掛，defaultOpen 才會
+                  // 重新生效 —— 同一組之內換頁 key 不變，使用者手動收合的狀態也就留著。
+                  <SidebarGroup
+                    key={`${group.key}:${openKey}`}
+                    icon={group.icon}
+                    label={group.label}
+                    active={groupActive}
+                    defaultOpen={group.key === openKey}
+                  >
+                    {group.items.map((it) => {
+                      const href = `/components/${it.slug}`;
+                      const active = pathname === href;
+                      return (
+                        <SidebarNestedItem
+                          key={it.slug}
+                          asChild
+                          active={active}
+                          className={cn(!it.ready && !active && "opacity-70")}
+                        >
+                          <Link href={href}>{it.label}</Link>
+                        </SidebarNestedItem>
+                      );
+                    })}
+                  </SidebarGroup>
+                );
+              })}
+            </SidebarSection>
+          </SidebarNav>
 
-        <div className="shrink-0 p-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
-          >
-            <GitFork className="size-3.5" aria-hidden="true" />
-            View GitHub
-          </a>
-        </div>
+          <SidebarFooter>
+            <SidebarAction href="https://github.com" target="_blank" rel="noreferrer">
+              <GitFork className="size-3.5" aria-hidden="true" />
+              View GitHub
+            </SidebarAction>
+          </SidebarFooter>
+        </Sidebar>
       </div>
     </aside>
   );
 }
-
