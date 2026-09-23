@@ -24,8 +24,10 @@ const triggerClass =
   "not-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
   "not-disabled:hover:border-[color:var(--cbx-hover-border)] not-disabled:hover:bg-[image:var(--cbx-hover-bg)] " +
   "not-disabled:hover:text-[color:var(--cbx-hover-fg)] not-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
-  "data-[state=open]:rounded-b-none data-[state=open]:border-[color:var(--cbx-open-border)] " +
+  "data-[state=open]:border-[color:var(--cbx-open-border)] " +
   "data-[state=open]:shadow-[var(--cbx-open-ring)] " +
+  "data-[panel-side=bottom]:data-[state=open]:rounded-b-none data-[panel-side=bottom]:data-[state=open]:border-b-0 " +
+  "data-[panel-side=top]:data-[state=open]:rounded-t-none data-[panel-side=top]:data-[state=open]:border-t-0 " +
   "focus-visible:border-[color:var(--cbx-open-border)] focus-visible:shadow-[var(--cbx-open-ring)] " +
   // Disabled drops the glass for a flat veil and desaturates, which is what the
   // file's white `mix-blend-saturation` layer does.
@@ -38,16 +40,55 @@ const triggerClass =
 // The file draws the list joined to the field — square top corners, no gap — so
 // the popover opens at sideOffset 0 and only rounds its bottom.
 const popoverContentClass =
-  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden border border-transparent p-2 " +
-  "rounded-t-none rounded-b-sm bg-[image:var(--cbx-list-bg)] backdrop-blur-[var(--cbx-blur)] " +
+  "z-50 w-[var(--radix-popper-anchor-width)] overflow-hidden p-2 " +
+  "border border-[color:var(--cbx-open-border)] " +
+  "bg-[image:var(--cbx-list-bg)] backdrop-blur-[var(--cbx-blur)] " +
   "shadow-[var(--cbx-list-shadow)] outline-none " +
+  "data-[side=bottom]:rounded-t-none data-[side=bottom]:rounded-b-sm data-[side=bottom]:border-t-0 " +
+  "data-[side=top]:rounded-b-none data-[side=top]:rounded-t-sm data-[side=top]:border-b-0 " +
   "data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 " +
-  "data-[state=open]:fade-in-0 data-[side=top]:rounded-b-none data-[side=top]:rounded-t-sm";
+  "data-[state=open]:fade-in-0";
 
 const listItemClass =
   "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-xs " +
   "px-4 py-3 text-[16px]/[1.2] text-[color:var(--cbx-item-fg)] select-none " +
   "data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+
+/**
+ * 把面板實際開在哪一側寫回欄位上。欄位在 CSS 裡讀不到 data-side —— 那個屬性在
+ * 被 portal 出去的面板上 —— 而繞一圈 React state 會讓接縫晚一幀，看起來像閃一下。
+ * 直接寫 DOM 屬性，跟面板落在同一次繪製。作法與 Select 相同。
+ */
+function usePanelSide(
+  open: boolean,
+  fieldRef: React.RefObject<HTMLDivElement | null>,
+  contentSlot: string,
+) {
+  React.useEffect(() => {
+    const field = fieldRef.current;
+    if (!open || !field) return;
+    let observer: MutationObserver | undefined;
+    let frame = 0;
+    // Radix 會在這之後的幾幀才把面板掛上並量好，所以找不到就下一幀再找。
+    const attach = () => {
+      const panel = document.querySelector<HTMLElement>(`[data-slot="${contentSlot}"]`);
+      if (!panel) {
+        frame = requestAnimationFrame(attach);
+        return;
+      }
+      const read = () => field.setAttribute("data-panel-side", panel.getAttribute("data-side") ?? "bottom");
+      read();
+      observer = new MutationObserver(read);
+      observer.observe(panel, { attributes: true, attributeFilter: ["data-side"] });
+    };
+    attach();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      field.removeAttribute("data-panel-side");
+    };
+  }, [open, fieldRef, contentSlot]);
+}
 
 function normalize(value: string) {
   return value.trim().toLowerCase();
@@ -129,6 +170,7 @@ function Combobox({
   const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const fieldRef = React.useRef<HTMLDivElement>(null);
+  usePanelSide(isOpen, fieldRef, "combobox-content");
 
   const filtered = React.useMemo(() => filterOptions(options, query), [options, query]);
   const selectedOption = options.find((option) => option.value === selectedValue);
@@ -233,7 +275,7 @@ function Combobox({
             }
           }}
         >
-          <div id={listId} role="listbox" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
+          <div id={listId} role="listbox" className="flex max-h-64 flex-col overflow-y-auto">
             {filtered.length === 0 ? (
               <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
             ) : (
@@ -331,6 +373,7 @@ function Autocomplete({
   const [activeIndex, setActiveIndex] = React.useState(0);
   const inputRef = React.useRef<HTMLInputElement>(null);
   const anchorRef = React.useRef<HTMLDivElement>(null);
+  usePanelSide(isOpen, anchorRef, "autocomplete-content");
 
   const available = React.useMemo(
     () => options.filter((option) => !selectedValues.includes(option.value)),
@@ -425,8 +468,10 @@ function Autocomplete({
               "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-chips-shadow),var(--cbx-chips-ring)] " +
               "not-data-disabled:hover:border-[color:var(--cbx-hover-border)] " +
               "not-data-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
-              "data-[state=open]:rounded-b-none data-[state=open]:border-[color:var(--cbx-open-border)] " +
+              "data-[state=open]:border-[color:var(--cbx-open-border)] " +
               "data-[state=open]:shadow-[var(--cbx-open-ring)] " +
+              "data-[panel-side=bottom]:data-[state=open]:rounded-b-none data-[panel-side=bottom]:data-[state=open]:border-b-0 " +
+              "data-[panel-side=top]:data-[state=open]:rounded-t-none data-[panel-side=top]:data-[state=open]:border-t-0 " +
               "has-[input:focus-visible]:border-[color:var(--cbx-open-border)] " +
               "has-[input:focus-visible]:shadow-[var(--cbx-open-ring)] " +
               "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:shadow-[var(--cbx-error-inset)] " +
@@ -508,7 +553,7 @@ function Autocomplete({
             }
           }}
         >
-          <div id={listId} role="listbox" className="flex max-h-64 flex-col gap-1 overflow-y-auto">
+          <div id={listId} role="listbox" className="flex max-h-64 flex-col overflow-y-auto">
             {rowCount === 0 ? (
               <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
             ) : (

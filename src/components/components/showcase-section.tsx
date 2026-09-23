@@ -135,6 +135,31 @@ export function SectionHeading({ title, children }: { title: string; children?: 
   );
 }
 
+/**
+ * 開發模式的護欄：面板一旦被包在一層 <div> 裡，這一段就不算「成對」—— 兩塊面板
+ * 仍會各自決定藏不藏，但藏起來的那塊是 visibility:hidden，在包裝那層的排版裡照樣
+ * 佔著位子，畫面上就多出一塊空方框（Description List 的 Grid 踩過一次）。
+ *
+ * 這種失效不會報錯，只會多一塊空白，所以在這裡主動喊一聲。只看結構、不量版面：
+ * 直接子項不是面板，但它底下有面板，就是包過頭了。
+ */
+function warnIfPanelsAreWrapped(title: string, children: React.ReactNode) {
+  if (process.env.NODE_ENV !== "development") return;
+  Children.toArray(children).forEach((child) => {
+    if (!isValidElement<{ dark?: boolean; both?: boolean; children?: React.ReactNode }>(child)) return;
+    if ("dark" in child.props || "both" in child.props) return;
+    const nested = Children.toArray(child.props.children).some(
+      (grand) => isValidElement<{ dark?: boolean }>(grand) && "dark" in grand.props,
+    );
+    if (nested) {
+      console.warn(
+        `[ShowcaseSection] 「${title}」的 PreviewPanel 被包在一層裡。面板必須是 ShowcaseSection ` +
+          "的直接子項，否則成對的亮／暗面板不會疊在一起，藏起來的那塊會留下一塊空方框。",
+      );
+    }
+  });
+}
+
 /* row-start-N 要寫成字面值，Tailwind 才掃得到；一段裡不會有超過十二對面板。 */
 const rowClass = [
   "row-start-1",
@@ -193,6 +218,7 @@ export function ShowcaseSection({
   // 而「一對亮／暗面板」只要看得到暗的那塊就成立了：<PreviewPanel dark> 一定明寫
   // dark，亮的那塊寫 <PreviewPanel>（不帶 prop）。所以規則是：這一段只要有人帶著
   // dark，就當成成對的面板 —— 單欄，暗的那塊跟在它前面那塊的同一列。
+  warnIfPanelsAreWrapped(title, children);
   const items = Children.toArray(children).map((child) => {
     if (!isValidElement<{ dark?: boolean; both?: boolean }>(child)) {
       return { dark: false, both: false };

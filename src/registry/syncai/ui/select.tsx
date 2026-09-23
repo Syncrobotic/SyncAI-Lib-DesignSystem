@@ -151,7 +151,9 @@ function SelectContent({
       <SelectPrimitive.Content
         data-slot="select-content"
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) overflow-hidden",
+          // 跟 Combobox 同一個上限：清單區最高 16rem（面板含 p-2 就是 17rem），
+          // 超過就捲，不再一路長到可視高度為止。兩者的長清單行為因此一致。
+          "relative z-50 max-h-[min(17rem,var(--radix-select-content-available-height))] overflow-hidden",
           "w-[var(--radix-select-trigger-width)]",
           // Bottom corners only: the trigger above squares its own while open,
           // so the two read as one card rather than a floating panel.

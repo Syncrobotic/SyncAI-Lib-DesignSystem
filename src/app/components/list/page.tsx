@@ -118,15 +118,18 @@ export default function ListPage() {
 
       {/* Showcase sections */}
       <div className="flex flex-col gap-32">
+        {/* 這兩段的 List 照檔案固定 420 寬（max-w-105），撐不滿面板 —— 所以是
+            items-center 而不是 items-stretch，不然元件會貼在左邊、右半邊開天窗。
+            其他資料展示頁的示範本來就是滿寬的，那些維持 stretch。 */}
         <Reveal>
           <ShowcaseSection
             title="01. Divided Style"
             code={`<List variant="divided">\n  <ListItem interactive>\n    <ListItemLeading>\n      <Package />\n    </ListItemLeading>\n    <ListItemContent>\n      <ListItemTitle>Security Breach Detected</ListItemTitle>\n      <ListItemDescription>Unauthorized access attempt</ListItemDescription>\n      <ListItemMeta>2 min ago</ListItemMeta>\n    </ListItemContent>\n    <ListItemTrailing>\n      <ChevronRight />\n    </ListItemTrailing>\n  </ListItem>\n  <ListItem interactive>...</ListItem>\n</List>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
+            <PreviewPanel className="flex-col items-center">
               <DividedDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
+            <PreviewPanel dark className="flex-col items-center">
               <DividedDemo dark />
             </PreviewPanel>
           </ShowcaseSection>
@@ -137,10 +140,10 @@ export default function ListPage() {
             title="02. Card Style"
             code={`<List variant="card">\n  <ListItem variant="card" interactive selected={checked} onClick={toggle} role="checkbox" aria-checked={checked}>\n    <ListItemLeading>\n      <Checkbox checked={checked} tabIndex={-1} aria-hidden="true" />\n    </ListItemLeading>\n    <ListItemContent>\n      <ListItemTitle>Security Breach Detected</ListItemTitle>\n      <ListItemDescription>Unauthorized access attempt in Sector-G.</ListItemDescription>\n      <ListItemMeta>2 min ago</ListItemMeta>\n    </ListItemContent>\n  </ListItem>\n  <ListItem variant="card" interactive>...</ListItem>\n</List>`}
           >
-            <PreviewPanel className="flex-col items-stretch">
+            <PreviewPanel className="flex-col items-center">
               <CardStyleDemo />
             </PreviewPanel>
-            <PreviewPanel dark className="flex-col items-stretch">
+            <PreviewPanel dark className="flex-col items-center">
               <CardStyleDemo />
             </PreviewPanel>
           </ShowcaseSection>

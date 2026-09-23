@@ -170,14 +170,17 @@ export default function DescriptionListPage() {
             title="03. Grid"
             code={`<DescriptionList variant="grid">\n  <DescriptionItem variant="grid">\n    <DescriptionTerm>MODEL TYPE</DescriptionTerm>\n    <DescriptionDetails>Neural-Sync-V4</DescriptionDetails>\n  </DescriptionItem>\n  <DescriptionItem variant="grid">\n    <DescriptionTerm>PARAMETERS</DescriptionTerm>\n    <DescriptionDetails>175B (Optimized)</DescriptionDetails>\n  </DescriptionItem>\n  {/* ...CONTEXT WINDOW, THROUGHPUT, ARCHITECTURE, QUANTIZATION */}\n</DescriptionList>`}
           >
-            <div className="sm:col-span-2 flex w-full flex-col gap-8">
-              <PreviewPanel className="w-full items-stretch">
-                <GridDemo />
-              </PreviewPanel>
-              <PreviewPanel dark className="w-full items-stretch">
-                <GridDemo />
-              </PreviewPanel>
-            </div>
+            {/* 兩塊面板必須是 ShowcaseSection 的直接子項：配對與疊放的判斷只看
+                直接子項，包一層 div 之後這一段就不算「成對」，於是藏起來的那塊
+                照樣佔著自己的高度加一個 gap，亮色下會看到一塊空白的方框。
+                原本那層 div 是為了讓 Grid 這一段橫跨兩欄並直向排列 —— 成對的
+                面板現在本來就是單欄、疊在同一格，那層包裝不再需要。 */}
+            <PreviewPanel className="w-full items-stretch">
+              <GridDemo />
+            </PreviewPanel>
+            <PreviewPanel dark className="w-full items-stretch">
+              <GridDemo />
+            </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
       </div>

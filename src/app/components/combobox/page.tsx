@@ -69,14 +69,21 @@ function Field({
  * would escape the `.dark` class scoped to the dark `PreviewPanel` wrapper —
  * breaking the CSS custom properties (`--popover`, `--background`, etc.) that
  * depend on inheriting from a `.dark` ancestor. Mounting an empty anchor
- * `<div>` *inside* the dark panel and portaling into it keeps the popover
- * content within the correct inherited scope.
+ * `<div>` *inside* the panel and portaling into it keeps the popover content
+ * within the correct inherited scope.
+ *
+ * 亮色那一塊也要一個：這一頁包在 BrandScope 裡，data-brand 跟 .dark 一樣是掛在
+ * 面板這一層的，飄到 body 的清單同樣讀不到，換品牌時只有欄位會變色。
+ *
+ * 錨點用 display:contents：面板是 flex-col gap-8，一個零高度的子項照樣會吃掉一
+ * 個 32px 的間距 —— 深色那塊原本就因此比亮色高 32。contents 不產生盒子，也就不
+ * 是 flex 項目；portal 的內容自己是 fixed 定位，不受影響。
  */
 function PortalHost({ children }: { children: (container: HTMLDivElement | null) => React.ReactNode }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   return (
     <>
-      <div ref={setContainer} />
+      <div ref={setContainer} className="contents" />
       {children(container)}
     </>
   );
@@ -207,7 +214,7 @@ export default function ComboboxPage() {
               code={`<Combobox\n  options={channelOptions}\n  defaultValue="beta"\n  onValueChange={(value) => console.log(value)}\n/>\n<Combobox options={channelOptions} disabled placeholder="Disabled Selection" />\n<Combobox options={corruptedOption} aria-invalid />`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <ComboboxDemo />
+                <PortalHost>{(container) => <ComboboxDemo container={container} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
                 <PortalHost>{(container) => <ComboboxDemo dark container={container} />}</PortalHost>
@@ -221,7 +228,7 @@ export default function ComboboxPage() {
               code={`<Autocomplete\n  options={tierOptions}\n  defaultValue={["tier-01", "spectrum"]}\n  onValueChange={(values) => console.log(values)}\n  creatable\n/>\n<Autocomplete options={tierOptions} disabled placeholder="Disabled Selection" />`}
             >
               <PreviewPanel className="flex-col items-stretch gap-8">
-                <AutocompleteDemo />
+                <PortalHost>{(container) => <AutocompleteDemo container={container} />}</PortalHost>
               </PreviewPanel>
               <PreviewPanel dark className="flex-col items-stretch gap-8">
                 <PortalHost>{(container) => <AutocompleteDemo dark container={container} />}</PortalHost>

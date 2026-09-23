@@ -53,9 +53,13 @@ function DemoPage({
       <div className="flex flex-col gap-8">
         {sections.map((section) => (
           <section key={section.id} id={section.id} className="flex flex-col gap-2">
-            <h4 className="font-sans text-sm font-bold text-(--an-item-active-fg)">{section.title}</h4>
+            {/* 這一段是示範用的假內文，不是 Anchor Nav 元件本身的一部分。原本寫
+                text-xs（12px）—— 字級表上 12 只是 Body Small 的手機值，桌面那一欄是
+                14，所以這裡在桌面尺寸讀起來比站上任何內文都小一階。改成 Body Small
+                的桌面值 14/1.5；標題跟著上一階到 Body Medium 16，兩者才拉得開。 */}
+            <h4 className="font-sans text-base font-bold text-(--an-item-active-fg)">{section.title}</h4>
             {section.body.map((line) => (
-              <p key={line} className="text-xs leading-[18px] text-(--an-link-fg)">
+              <p key={line} className="text-sm/[1.5] text-(--an-link-fg)">
                 {line}
               </p>
             ))}
