@@ -433,7 +433,7 @@ function SidebarNestedItem({ active, className, ...props }: SidebarNestedItemPro
         // follows it.
         // 字級刻意離開檔案的 12px：子項目跟父項目一樣是導覽文字，12 在桌機上
         // 讀起來比它該有的層級更小一階。收到 14（列高 30 → 32 跟著長）。
-        "h-8 text-sm text-(--sb-nested-fg)",
+        "h-8 text-sm text-[color:var(--sb-nested-fg,var(--sb-item-fg))]",
         active ? cn(sidebarRowActiveClass, "pl-3") : "pl-0",
         className,
       )}
@@ -499,7 +499,7 @@ function SidebarUser({ name, role, avatar, action, className, ...props }: Sideba
       <div className={cn("flex min-w-0 items-center gap-4", collapsed && "hidden")}>
         {avatar}
         {!collapsed ? (
-          <div className="flex min-w-0 flex-col items-start leading-none tracking-[0.6px]">
+          <div className="flex min-w-0 flex-col items-start leading-[1.2] tracking-[0.6px]">
             <span className="truncate font-sans text-xs font-semibold text-foreground">{name}</span>
             {role ? <span className="truncate font-sans text-[10px] text-muted-foreground/70">{role}</span> : null}
           </div>

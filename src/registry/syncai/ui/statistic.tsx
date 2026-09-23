@@ -144,7 +144,7 @@ function StatisticValue({ value, prefix, suffix, className, ...props }: Statisti
 /* ---------------------------------------------------- Trend ---------------------------------------------------- */
 
 const statisticTrendVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-md px-2 py-0.5 font-sans text-xs leading-4 font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
+  "inline-flex w-fit shrink-0 items-center gap-0.5 rounded-md px-2 py-0.5 font-sans text-xs leading-[1.2] font-bold text-white [&_svg]:size-3 [&_svg]:shrink-0",
   {
     variants: {
       direction: {
@@ -184,7 +184,7 @@ function StatisticTrend({ direction = "up", value, icon = false, className, ...p
 
 function StatisticMeta({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p data-slot="statistic-meta" className={cn("font-sans text-xs leading-4 text-(--statistic-meta-fg)", className)} {...props} />
+    <p data-slot="statistic-meta" className={cn("font-sans text-xs leading-[1.5] text-(--statistic-meta-fg)", className)} {...props} />
   );
 }
 
@@ -208,7 +208,9 @@ function StatisticSparkline({ data, className, ...props }: StatisticSparklinePro
   // chart margin).
   return (
     <div data-slot="statistic-sparkline" className={cn("w-full pt-2", className)} {...props}>
-      <ChartContainer config={sparklineConfig} className="h-12 w-full">
+      {/* 走勢在 KPI 卡裡是配角：它只要說明方向，不是拿來讀值的，所以從 48
+          收到 40 —— 一張卡少 8px，四張排在一起看得出來。 */}
+      <ChartContainer config={sparklineConfig} className="h-10 w-full">
         <LineChart data={data.map((value, i) => ({ i, value }))} margin={{ top: 2, right: 2, bottom: 2, left: 2 }}>
           {/* A sparkline is about shape, not level, so the band is the series'
               own min..max. Recharts would otherwise anchor the axis at zero and

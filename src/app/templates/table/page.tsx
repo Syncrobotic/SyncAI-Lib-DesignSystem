@@ -6,6 +6,7 @@ import { Download, FolderInput, MoreVertical, Plus, Trash2 } from "lucide-react"
 import { Badge } from "@/registry/syncai/ui/badge";
 import { Button } from "@/registry/syncai/ui/button";
 import { Chip } from "@/registry/syncai/ui/chip";
+import { Card, CardContent } from "@/registry/syncai/ui/card";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
 import {
   DescriptionDetails,
@@ -267,7 +268,9 @@ export default function DataTableTemplate() {
       accessor: (order) => <span className="font-bold text-(--fc-anchor-grey)">{order.id}</span>,
       sortable: true,
       sortValue: (order) => order.id,
-      frozen: true,
+      // 不凍結：這張表在 1280 以上完全放得下（量到表格 894、容器 894），
+      // 凍結欄留下的那條陰影與接縫因此是白付的成本 —— 它是為了「捲出去時
+      // 還看得到是哪一筆」而存在的，而這裡沒有捲出去。
     },
     {
       id: "customer",
@@ -312,13 +315,10 @@ export default function DataTableTemplate() {
   ];
 
   return (
-    <div ref={setHost} className="flex flex-col gap-6 px-10 py-10">
+    <div ref={setHost} className="flex flex-col gap-4 px-10 py-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="font-sans text-2xl font-bold text-(--fc-anchor-grey)">訂單</h1>
-          <p className="font-sans text-sm text-(--fc-body)">
-            {rows.length === orders.length ? `共 ${orders.length} 筆` : `${orders.length} 筆中的 ${rows.length} 筆`}
-          </p>
         </div>
         <div className="flex items-center gap-3">
           <Button variant="secondary">
@@ -332,118 +332,123 @@ export default function DataTableTemplate() {
         </div>
       </header>
 
-      {/* 先問「找什麼」，再問「縮到哪裡」。 */}
-      <div className="flex flex-col gap-3">
-        <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
-          <SearchInput
-            value={query}
-            onValueChange={setQuery}
-            placeholder="搜尋訂單編號、顧客或 email..."
-            aria-label="搜尋訂單"
-          />
-          <Select value={channel} onValueChange={setChannel}>
-            <SelectTrigger aria-label="通路">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent container={host}>
-              <SelectItem value={ANY}>所有通路</SelectItem>
-              {CHANNELS.map((item) => (
-                <SelectItem key={item} value={item}>
-                  {item}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          <Select value={status} onValueChange={setStatus}>
-            <SelectTrigger aria-label="狀態">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent container={host}>
-              <SelectItem value={ANY}>所有狀態</SelectItem>
-              {STATUSES.map((item) => (
-                <SelectItem key={item} value={item}>
-                  {item}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
 
-        {/* 生效中的條件要看得見，也要能一個一個拿掉。沒有條件時這一列不存在。 */}
-        {active.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2">
-            {active.map((item) => (
-              <Chip key={item.key} variant="primary" size="md" onDismiss={item.clear}>
-                {item.label}
-              </Chip>
-            ))}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setQuery("");
-                setChannel(ANY);
-                setStatus(ANY);
-              }}
-            >
-              清除全部
-            </Button>
+      {/* 一張卡裝完整件事：先問「找什麼」，再看結果，最後翻頁。表格自己帶了
+          選取、分頁與每頁筆數，勾起來之後上緣換成批次動作。 */}
+      <Card variant="outlined" className="gap-4 p-6">
+        <CardContent className="flex flex-col gap-4 p-0">
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <SearchInput
+              value={query}
+              onValueChange={setQuery}
+              placeholder="搜尋訂單編號、顧客或 email..."
+              aria-label="搜尋訂單"
+            />
+            <Select value={channel} onValueChange={setChannel}>
+              <SelectTrigger aria-label="通路">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent container={host}>
+                <SelectItem value={ANY}>所有通路</SelectItem>
+                {CHANNELS.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {item}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={status} onValueChange={setStatus}>
+              <SelectTrigger aria-label="狀態">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent container={host}>
+                <SelectItem value={ANY}>所有狀態</SelectItem>
+                {STATUSES.map((item) => (
+                  <SelectItem key={item} value={item}>
+                    {item}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
-        ) : null}
-      </div>
 
-      {/* 表格自己帶了選取、分頁與每頁筆數；勾起來之後上緣換成批次動作。 */}
-      <DataGrid
-        data={rows}
-        columns={columns}
-        getRowId={(order) => order.id}
-        hideToolbar
-        selectable
-        defaultSelectedIds={picked}
-        onSelectedIdsChange={setPicked}
-        portalContainer={host}
-        rowActionsLabel="操作"
-        pageSize={8}
-        pageSizeOptions={[8, 12, 24]}
-        pageSizeSuffix=" 筆"
-        emptyMessage="這組條件沒有符合的訂單"
-        contextualActions={[
-          { label: "標記為已出貨", icon: FolderInput, onClick: () => ship(picked) },
-          { label: "匯出選取", icon: Download, onClick: () => notify({ variant: "simple", position: "bottom-center", body: `開始匯出 ${picked.length} 筆訂單` }) },
-          { label: "刪除", icon: Trash2, variant: "destructive", onClick: () => remove(picked) },
-        ]}
-        rowActions={(order) => (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+          {/* 生效中的條件要看得見，也要能一個一個拿掉。沒有條件時這一列不存在。 */}
+          {active.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-2">
+              {active.map((item) => (
+                <Chip key={item.key} variant="primary" size="md" onDismiss={item.clear}>
+                  {item.label}
+                </Chip>
+              ))}
               <Button
                 variant="ghost"
-                size="icon"
-                aria-label={`${order.id} 的操作`}
-                className="size-7 rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                size="sm"
+                onClick={() => {
+                  setQuery("");
+                  setChannel(ANY);
+                  setStatus(ANY);
+                }}
               >
-                <MoreVertical aria-hidden="true" />
+                清除全部
               </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" container={host}>
-              <DropdownMenuItem onSelect={() => setOpen(order)}>查看詳情</DropdownMenuItem>
-              <DropdownMenuItem disabled={order.status !== "處理中"} onSelect={() => ship([order.id])}>
-                標記為已出貨
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={() =>
-                  notify({ variant: "simple", position: "bottom-center", body: `已複製訂單編號 ${order.id}` })
-                }
-              >
-                複製訂單編號
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => remove([order.id])}>
-                刪除訂單
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      />
+            </div>
+          ) : null}
+        </div>
+
+        <DataGrid
+          data={rows}
+          columns={columns}
+          getRowId={(order) => order.id}
+          hideToolbar
+          selectable
+          defaultSelectedIds={picked}
+          onSelectedIdsChange={setPicked}
+          portalContainer={host}
+          rowActionsLabel="操作"
+          pageSize={8}
+          pageSizeOptions={[8, 12, 24]}
+          pageSizeSuffix=" 筆"
+          emptyMessage="這組條件沒有符合的訂單"
+          contextualActions={[
+            { label: "標記為已出貨", icon: FolderInput, onClick: () => ship(picked) },
+            { label: "匯出選取", icon: Download, onClick: () => notify({ variant: "simple", position: "bottom-center", body: `開始匯出 ${picked.length} 筆訂單` }) },
+            { label: "刪除", icon: Trash2, variant: "destructive", onClick: () => remove(picked) },
+          ]}
+          rowActions={(order) => (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={`${order.id} 的操作`}
+                  className="size-7 rounded text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <MoreVertical aria-hidden="true" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" container={host}>
+                <DropdownMenuItem onSelect={() => setOpen(order)}>查看詳情</DropdownMenuItem>
+                <DropdownMenuItem disabled={order.status !== "處理中"} onSelect={() => ship([order.id])}>
+                  標記為已出貨
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={() =>
+                    notify({ variant: "simple", position: "bottom-center", body: `已複製訂單編號 ${order.id}` })
+                  }
+                >
+                  複製訂單編號
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem variant="destructive" onSelect={() => remove([order.id])}>
+                  刪除訂單
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+        />
+        </CardContent>
+      </Card>
 
       {/* 一筆的全部從右邊滑出來，清單留在原地 —— 看完一筆還要回到同一個位置。 */}
       <Drawer open={open !== null} onOpenChange={(next) => (next ? null : setOpen(null))}>

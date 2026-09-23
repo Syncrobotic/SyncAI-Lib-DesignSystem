@@ -224,7 +224,7 @@ function ListItemTitle({ className, ...props }: React.ComponentProps<"p">) {
       // no redirect in play this falls through to the resting colour.
       // 16/24 — leading after the size class, or text-base's own would win.
       className={cn(
-        "truncate font-sans text-base font-bold leading-6 text-[color:var(--ls-x-title-fg,var(--ls-title-fg))]",
+        "truncate font-sans text-base font-bold leading-[1.2] text-[color:var(--ls-x-title-fg,var(--ls-title-fg))]",
         className,
       )}
       {...props}
@@ -237,7 +237,7 @@ function ListItemDescription({ className, ...props }: React.ComponentProps<"p">)
     <p
       data-slot="list-item-description"
       // 14/20.
-      className={cn("truncate text-sm leading-5 text-(--ls-body-fg)", className)}
+      className={cn("truncate text-sm leading-[1.2] text-(--ls-body-fg)", className)}
       {...props}
     />
   );

@@ -193,10 +193,9 @@ function TimelineTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="timeline-title"
-      // leading-6: the title's line is what the node is centred against, so it
-      // matches the 24 the node measures. The version feed's own titles
-      // already sit on 24, which is why its nodes were aligned and the
-      // history feed's were 18 low.
+      // spec-exempt（行高）：leading-6 是承重的 —— 節點的圓心就是對著標題這一行
+      // 的 24 去置中的（版本那一欄的標題本來就在 24 上，所以它的節點對齊，而
+      // 歷史那一欄低了 18）。收到字級表的 1.2（16.8）會讓所有節點掉 3.6px。
       className={cn("font-sans text-sm leading-6 font-bold text-(--timeline-title-fg)", className)}
       {...props}
     />
@@ -223,7 +222,7 @@ function TimelineDescription({ className, ...props }: React.ComponentProps<"p">)
       // Same story: the file runs the history description at 1.4 and the
       // changelog body at 1.5, both 14px. One leading for both, stated in
       // pixels so it lands on 20 rather than 1.4's 19.6 or 1.5's 21.
-      className={cn("text-sm leading-5 text-(--timeline-body-fg)", className)}
+      className={cn("text-sm leading-[1.5] text-(--timeline-body-fg)", className)}
       {...props}
     />
   );

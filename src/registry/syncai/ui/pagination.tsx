@@ -196,7 +196,7 @@ function PaginationPageSize({
 }: PaginationPageSizeProps) {
   return (
     <div data-slot="pagination-page-size" className={cn("flex items-center gap-2", className)} {...props}>
-      <span className="font-sans text-xs leading-4 text-(--pg-meta-fg)">{label}</span>
+      <span className="font-sans text-xs leading-[1.2] text-(--pg-meta-fg)">{label}</span>
       <Select value={String(value)} onValueChange={(next) => onValueChange(Number(next))}>
         <SelectTrigger className="h-9 w-fit min-w-[70px] gap-1.5 px-3 text-sm" aria-label="每頁筆數">
           <SelectValue>

@@ -151,6 +151,9 @@ export default function SettingsTemplate() {
   const [digest, setDigest] = React.useState(false);
   const [twoFactor, setTwoFactor] = React.useState(true);
   const [timeoutMinutes, setTimeoutMinutes] = React.useState("30 分鐘");
+  const [invite, setInvite] = React.useState("");
+  const [inviteRole, setInviteRole] = React.useState("可檢視");
+  const [invited, setInvited] = React.useState<string[]>([]);
   const [typed, setTyped] = React.useState("");
   const [deleted, setDeleted] = React.useState(false);
 
@@ -192,10 +195,9 @@ export default function SettingsTemplate() {
     <div className="flex flex-col gap-8 px-10 py-10">
       <header className="flex flex-col gap-1">
         <h1 className="font-sans text-2xl font-bold text-(--fc-anchor-grey)">設定</h1>
-        <p className="font-sans text-sm text-(--fc-body)">這一頁沒有送出鍵：離開欄位或切換開關的當下就會存。</p>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)] xl:grid-cols-[220px_minmax(0,760px)]">
+      <div className="grid gap-8 lg:grid-cols-[152px_minmax(0,1fr)] xl:grid-cols-[152px_minmax(0,760px)]">
         {/* 左邊那條說明這頁有幾段、現在讀到哪 —— 設定頁長，捲起來很容易迷路。 */}
         <div className="hidden lg:block">
           <div className="sticky top-24">
@@ -344,11 +346,85 @@ export default function SettingsTemplate() {
           <SettingsSection id="members" title="成員" description="誰看得到這個工作區，以及他們能做什麼。">
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-4">
-                <p className="font-sans text-sm text-(--fc-body)">4 位成員・1 位邀請中</p>
-                <Button variant="secondary" size="sm">
-                  <Plus aria-hidden="true" />
-                  邀請成員
-                </Button>
+                <p className="font-sans text-sm text-(--fc-body)">
+                  4 位成員・{1 + invited.length} 位邀請中
+                </p>
+                {/* 邀請是一件要填東西的事，不是一個開關 —— 交給對話框，
+                    清單留在原地。 */}
+                <Dialog onOpenChange={(next) => { if (next) { setInvite(""); setInviteRole("可檢視"); } }}>
+                  <DialogTrigger asChild>
+                    <Button variant="secondary" size="sm">
+                      <Plus aria-hidden="true" />
+                      邀請成員
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent size="sm">
+                    <form
+                      noValidate
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        const email = invite.trim();
+                        if (!email.includes("@")) return;
+                        setInvited((list) => [...list, email]);
+                      }}
+                      className="flex flex-col gap-6"
+                    >
+                      <DialogHeader>
+                        <DialogTitle>邀請成員</DialogTitle>
+                        <DialogDescription>
+                          對方會收到一封信，接受之後才會出現在成員清單裡。
+                        </DialogDescription>
+                      </DialogHeader>
+
+                      <Field
+                        id="invite-email"
+                        label="Email"
+                        hint="一次一位；之後可以再改權限。"
+                        error={invite && !invite.includes("@") ? "這不是一個 email 位址。" : undefined}
+                      >
+                        <Input
+                          {...fieldControlProps("invite-email", {
+                            error: invite && !invite.includes("@") ? "x" : undefined,
+                            hint: true,
+                          })}
+                          type="email"
+                          value={invite}
+                          autoFocus
+                          autoComplete="off"
+                          placeholder="name@example.com"
+                          onChange={(event) => setInvite(event.target.value)}
+                        />
+                      </Field>
+
+                      <Field id="invite-role" label="權限">
+                        <Select value={inviteRole} onValueChange={setInviteRole}>
+                          <SelectTrigger id="invite-role" aria-label="權限">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="可檢視">可檢視</SelectItem>
+                            <SelectItem value="可編輯">可編輯</SelectItem>
+                            <SelectItem value="管理員">管理員</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </Field>
+
+                      <DialogFooter divider>
+                        <DialogClose asChild>
+                          <Button type="button" variant="secondary">
+                            取消
+                          </Button>
+                        </DialogClose>
+                        <DialogClose asChild>
+                          <Button type="submit" disabled={!invite.includes("@")}>
+                            <Mail aria-hidden="true" />
+                            寄出邀請
+                          </Button>
+                        </DialogClose>
+                      </DialogFooter>
+                    </form>
+                  </DialogContent>
+                </Dialog>
               </div>
               <List variant="divided">
                 {MEMBERS.map((member) => (

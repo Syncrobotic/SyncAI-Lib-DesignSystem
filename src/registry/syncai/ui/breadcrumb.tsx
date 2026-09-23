@@ -112,8 +112,9 @@ function BreadcrumbSeparator({ children, className, ...props }: React.ComponentP
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      // 321:3864 draws the chevron at 8 tall, not the 14 a default icon is.
-      className={cn("flex items-center text-(--breadcrumb-separator-fg) [&>svg]:size-2", className)}
+      // 檔案（321:3864）把分隔的箭頭畫成 8 —— 放在 14px 的麵包屑字旁邊太細，
+      // 在實際頁面上幾乎看不出方向。收到 12，跟字的關係才讀得出來。
+      className={cn("flex items-center text-(--breadcrumb-separator-fg) [&>svg]:size-3", className)}
       {...props}
     >
       {children ?? <ChevronRight />}

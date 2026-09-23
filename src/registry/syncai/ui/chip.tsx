@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const chipVariants = cva(
-  "inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full font-sans text-sm leading-5 font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[18px]",
+  "inline-flex w-fit shrink-0 items-center gap-2 whitespace-nowrap rounded-full font-sans text-sm leading-[1.2] font-bold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[18px]",
   {
     variants: {
       variant: {

@@ -173,7 +173,7 @@ export function ComponentsSidebar() {
                           "flex h-8 items-center rounded-r border-l-4 px-3 font-sans text-sm transition-colors",
                           active
                             ? "border-primary bg-primary/5 font-bold text-primary"
-                            : "border-transparent text-(--sb-nested-fg) hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
+                            : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
                           !it.ready && !active && "opacity-70",
                         )}
                       >

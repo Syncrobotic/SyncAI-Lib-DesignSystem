@@ -204,11 +204,11 @@ function CircularProgress({
       {showLabel && !indeterminate ? (
         // 361:8016 — 24/28 black over a 12/16 caption, both centred in the ring.
         <div className="absolute flex flex-col items-center justify-center">
-          <span className="font-sans text-2xl leading-7 font-black text-(--progress-circular-label)">
+          <span className="font-sans text-2xl leading-[1.2] font-black text-(--progress-circular-label)">
             {Math.round(pct)}%
           </span>
           {caption ? (
-            <span className="font-sans text-xs leading-4 text-(--progress-caption-fg)">{caption}</span>
+            <span className="font-sans text-xs leading-[1.2] text-(--progress-caption-fg)">{caption}</span>
           ) : null}
         </div>
       ) : null}

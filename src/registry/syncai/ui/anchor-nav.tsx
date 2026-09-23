@@ -273,12 +273,12 @@ const anchorNavItemVariants = cva(
     variants: {
       variant: {
         // 418:14701 — each row is a 24 box holding a 14/20 label.
-        vertical: "h-6 w-full text-sm leading-5 text-(--an-item-fg)",
+        vertical: "h-6 w-full text-sm leading-[1.2] text-(--an-item-fg)",
         // 418:14672 — 40 tall with 32 of side padding around a 14/20 label.
         // The height is fixed rather than left to the padding because only the
         // active tab has a border: without it that tab would measure 42 and
         // the track would jump 2px every time the selection moved.
-        horizontal: "h-10 justify-center rounded-full px-8 text-sm leading-5 text-(--an-tab-fg)",
+        horizontal: "h-10 justify-center rounded-full px-8 text-sm leading-[1.2] text-(--an-tab-fg)",
         // 418:14742 — 12/18, and "active" here is simply the full-strength
         // colour against the others' 80%.
         marketing: "text-xs leading-[1.5] text-(--an-link-fg)",

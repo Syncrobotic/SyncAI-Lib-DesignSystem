@@ -413,7 +413,14 @@ export function DataGrid<TData>({
                         // sits behind this cell's opaque background and would
                         // otherwise skip the frozen column.
                         col.frozen &&
-                          "sticky left-0 z-10 bg-(--tb-frozen-bg) shadow-[var(--tb-frozen-shadow)] group-hover/row:bg-[image:linear-gradient(var(--tb-row-hover-bg),var(--tb-row-hover-bg))]",
+                          [
+                            "sticky left-0 z-10 bg-(--tb-frozen-bg) shadow-[var(--tb-frozen-shadow)]",
+                            "group-hover/row:bg-[image:linear-gradient(var(--tb-row-hover-bg),var(--tb-row-hover-bg))]",
+                            // 選取跟 hover 是同一個問題：這一格的底是不透明的，
+                            // 會蓋掉整列的選取色，讓被勾起來的列中間開一個白洞。
+                            // 寫在 hover 之後，選取時才不會被 hover 的 5% 蓋過去。
+                            "group-data-[state=selected]/row:bg-[image:linear-gradient(var(--tb-row-selected-bg),var(--tb-row-selected-bg))]",
+                          ].join(" "),
                         col.className,
                       )}
                     >

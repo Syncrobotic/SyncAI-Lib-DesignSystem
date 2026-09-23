@@ -77,7 +77,10 @@ function CardTitle({ className, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-title"
-      className={cn("font-sans text-lg leading-7 font-bold text-(--cd-title)", className)}
+      // 行高寫成 text-lg/[1.2] 的合體寫法，不是分開的 leading-[1.2]：
+      // tailwind-merge 把字級與行高視為同一組，呼叫端只要傳一個 text-base
+      // 進來就會把分開寫的 leading 整個吃掉，標題的行高悄悄回到 1.5。
+      className={cn("font-sans text-lg/[1.2] font-bold text-(--cd-title)", className)}
       {...props}
     />
   );
@@ -85,7 +88,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<"p">) {
 
 function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p data-slot="card-description" className={cn("text-xs leading-4 text-(--cd-meta)", className)} {...props} />
+    <p data-slot="card-description" className={cn("text-xs leading-[1.5] text-(--cd-meta)", className)} {...props} />
   );
 }
 

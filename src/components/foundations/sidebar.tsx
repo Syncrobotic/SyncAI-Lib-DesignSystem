@@ -54,7 +54,7 @@ export function FoundationsSidebar() {
                   "flex items-center gap-4 rounded-r border-l-4 py-2 pl-4 pr-3 font-sans text-sm transition-colors",
                   active
                     ? "border-primary bg-primary/5 font-bold text-primary"
-                    : "border-transparent text-(--sb-nested-fg) hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
+                    : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
                 )}
               >
                 <Icon className="size-5" aria-hidden="true" />

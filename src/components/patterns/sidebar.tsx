@@ -27,7 +27,7 @@ export function PatternsSidebar() {
               "flex items-center gap-4 rounded-r border-l-4 py-2 pr-3 pl-4 font-sans text-sm transition-colors",
               active
                 ? "border-primary bg-primary/5 font-bold text-primary"
-                : "border-transparent text-(--sb-nested-fg)",
+                : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))]",
               ready && !active && "hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
               // Listed so the shape of the section is visible, but not a route yet.
               !ready && "cursor-default opacity-45",
