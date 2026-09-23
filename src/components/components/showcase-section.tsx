@@ -101,7 +101,7 @@ export function PreviewPanel({
         // two modes rather than the same panel in two palettes.
         dark
           ? "dark border-(--neutral-700) bg-(--neutral-900) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]"
-          : "light border-(--neutral-100) bg-(--bg-surface) shadow-[0_1px_2px_0_rgba(0,0,0,0.08)]",
+          : "light border-(--neutral-100) bg-(--bg-surface) shadow-[0_1px_1px_0_rgba(0,0,0,0.08)]",
         className,
       )}
     >

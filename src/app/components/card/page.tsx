@@ -247,11 +247,11 @@ function NotificationsCard() {
             <p className="font-sans text-[10px] leading-[15px] text-(--cd-time)">{n.time}</p>
           </div>
           {/* 495:8815 / 495:8818 — Security is the file's green, not its red;
-              both land on tokens the system already has, to the channel. */}
-          <Badge
-            variant={n.tag === "Security" ? "success" : "info"}
-            className="h-5 shrink-0 rounded-sm px-4 text-[10px] leading-4 normal-case"
-          >
+              both land on tokens the system already has, to the channel.
+              尺寸走 Badge 自己的 md：h-6 + px-4 + 12px，沒有字距也不改大小寫 ——
+              先前那三項「偏離 sm」的覆寫，本來就是 md 的值。改用 md 之後
+              className 只剩 shrink-0，這顆徽章完全是系統登記的尺寸。 */}
+          <Badge variant={n.tag === "Security" ? "success" : "info"} className="shrink-0">
             {n.tag}
           </Badge>
         </CardRow>

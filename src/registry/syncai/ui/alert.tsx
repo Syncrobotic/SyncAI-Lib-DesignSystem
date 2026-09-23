@@ -72,10 +72,12 @@ const alertVariants = cva(
       // --semantic-* rather than Tailwind's --color-* alias — the alias is
       // declared once on :root, so it resolves there and inherits the page's
       // theme into a forced-light panel.
-      { variant: "info", tone: "solid", className: "bg-(--semantic-info) text-(--on-info)" },
-      { variant: "success", tone: "solid", className: "bg-(--semantic-success) text-(--on-success)" },
-      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning) text-(--on-warning)" },
-      { variant: "error", tone: "solid", className: "bg-(--destructive) text-(--destructive-foreground)" },
+      { variant: "info", tone: "solid", className: "bg-(--semantic-info-fill) text-(--on-info)" },
+      { variant: "success", tone: "solid", className: "bg-(--semantic-success-fill) text-(--on-success)" },
+      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning-fill) text-(--on-warning)" },
+      // error 原本走 --destructive —— 那個 token 的深色值是 #c97a7a，於是深色下同一個
+      // 「實心錯誤」在 Alert、Badge、Chip 上是三個不同的紅。改成跟 Badge 同一個填色。
+      { variant: "error", tone: "solid", className: "bg-(--semantic-error-fill) text-(--on-error)" },
       { variant: "neutral", tone: "solid", className: "bg-(--neutral-700) text-white" },
     ],
     defaultVariants: { variant: "info", tone: "soft" },

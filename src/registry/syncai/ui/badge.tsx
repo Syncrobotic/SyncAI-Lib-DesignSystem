@@ -33,15 +33,15 @@ const badgeVariants = cva(
       },
     },
     compoundVariants: [
-      // Solid tone — filled background. The ink is a token, not `text-white`:
-      // the semantic fills are darker than the text in light mode and brighter
-      // than it in dark mode, so the ink has to flip with them (see --on-* in
-      // globals.css).
+      // Solid tone — filled background. 底走 --semantic-*-fill 而不是 --semantic-*：
+      // 後者在深色是另一組亮值，那組是給「壓在暗底上的字與圖示」用的，當成填色
+      // 用會讓深色的實心徽章變成螢光綠／螢光藍，而且跟 Chip 的同語意實心底對不上
+      // （Chip 兩個模式同值）。填色兩個模式同值，壓在上面的字也就固定（--on-*）。
       { variant: "primary", tone: "solid", className: "bg-(--brand-syncrobotic) text-white" },
-      { variant: "success", tone: "solid", className: "bg-(--semantic-success) text-(--on-success)" },
-      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning) text-(--on-warning)" },
-      { variant: "error", tone: "solid", className: "bg-(--semantic-error) text-(--on-error)" },
-      { variant: "info", tone: "solid", className: "bg-(--semantic-info) text-(--on-info)" },
+      { variant: "success", tone: "solid", className: "bg-(--semantic-success-fill) text-(--on-success)" },
+      { variant: "warning", tone: "solid", className: "bg-(--semantic-warning-fill) text-(--on-warning)" },
+      { variant: "error", tone: "solid", className: "bg-(--semantic-error-fill) text-(--on-error)" },
+      { variant: "info", tone: "solid", className: "bg-(--semantic-info-fill) text-(--on-info)" },
 
       // Soft tone — tinted background, colored text. Colors come from CSS
       // custom properties scoped per :root/.dark/.light (see globals.css)

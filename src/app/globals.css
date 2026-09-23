@@ -119,14 +119,24 @@
   --brand-chart-2-bright: #a8edfa;
   --semantic-success: #4f805c;
   --semantic-warning: #d4a520;
-  /* 壓在警示金上的字色。Alert 用 #2b2110、Badge 用 #333333，同一個角色兩個值；
-     而且它不能吃 --text-primary —— 那個在深色模式會翻成淺色，貼在依然明亮的
-     #fbbf24 上就讀不到了。所以是一個三個模式同值的獨立 token。 */
-  --on-warning: #2b2110;
+  /* 壓在警示金上的字色。四個語意色裡只有警示的底夠亮，白字在 #d4a520 上是
+     2.28:1，所以只有它壓墨。值取 Badge 那一節（214:1052 / 214:1077）的 #333 ——
+     檔案上 Alert 那一節寫的是 #2b2110，同一個角色兩個值，這裡收成 Badge 的。
+     它不能吃 --text-primary：那個在深色模式會翻成淺色，貼在依然明亮的警示金上
+     就讀不到了，所以是一個三個模式同值的獨立 token。 */
+  --on-warning: #333333;
   /* 同樣的道理擴到另外三個語意色。實心 Badge 一直是「語意底 + 白字」，在亮色
      模式沒事（#4f805c 配白是 5.1:1），但深色模式的語意色是另一組亮值，白字
      壓上去只剩 1.7～3.2:1。所以壓在實心語意底上的字色也是 token，跟著模式
      翻面：亮底壓墨、沉底壓白。 */
+  /* 實心語意底。跟 --semantic-* 分開是因為那一組在深色會翻成另一組亮值，那組值
+     是給「壓在暗底上的字與圖示」用的（Color 頁畫的就是這件事）；當成填色用，深色
+     模式的實心徽章就會變成螢光綠、螢光藍。填色在兩個模式同值 —— Chip 早就是這樣
+     （它的三個語意底在三個範圍裡都是同一個值，那組值是對著檔案的深色節點量的）。 */
+  --semantic-success-fill: #4f805c;
+  --semantic-warning-fill: #d4a520;
+  --semantic-error-fill: #af5a5a;
+  --semantic-info-fill: #5676ab;
   --on-success: #ffffff;
   --on-error: #ffffff;
   --on-info: #ffffff;
@@ -144,7 +154,11 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: var(--semantic-error);
+  /* 214:1060 —— 跟實心那顆同一個紅，不是語意紅 #c0392b。
+     spec-exempt（對比）：#af5a5a 壓在 #f7e8e8 上是 3.98:1，12px 粗體要 4.5。
+     換成 #c0392b 可以到 4.61，但同一列裡實心的底就會跟柔和的字變成兩個紅 ——
+     決定照檔案走，同色優先。柔和徽章是輔助標示，不是唯一的訊息來源。 */
+  --badge-error-soft-fg: #af5a5a;
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
@@ -1593,12 +1607,8 @@
   --semantic-warning: #fbbf24;
   --semantic-error: #ff5252;
   --semantic-info: #60a5fa;
-  /* 這四個值亮到可以當暗底上的「字」，反過來說就不能再壓白字。實心語意標籤
-     的字色在這裡翻成墨（#4ade80 配墨是 11.3:1，配白只有 1.7:1）。警示金本來
-     就壓墨，不用再寫一次。 */
-  --on-success: var(--neutral-900);
-  --on-error: var(--neutral-900);
-  --on-info: var(--neutral-900);
+  /* --semantic-* 在這裡是另一組亮值，但那是給字與圖示用的；實心元件的填色走
+     --semantic-*-fill，兩個模式同值，所以壓在上面的字也就維持白（見 :root）。 */
   /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
   --background: var(--neutral-900);
   --foreground: var(--neutral-100);
@@ -2670,6 +2680,14 @@
   --semantic-warning: #d4a520;
   --semantic-error: #c0392b;
   --semantic-info: #5676ab;
+  /* 實心語意底。跟 --semantic-* 分開是因為那一組在深色會翻成另一組亮值，那組值
+     是給「壓在暗底上的字與圖示」用的（Color 頁畫的就是這件事）；當成填色用，深色
+     模式的實心徽章就會變成螢光綠、螢光藍。填色在兩個模式同值 —— Chip 早就是這樣
+     （它的三個語意底在三個範圍裡都是同一個值，那組值是對著檔案的深色節點量的）。 */
+  --semantic-success-fill: #4f805c;
+  --semantic-warning-fill: #d4a520;
+  --semantic-error-fill: #af5a5a;
+  --semantic-info-fill: #5676ab;
   --on-success: #ffffff;
   --on-error: #ffffff;
   --on-info: #ffffff;
@@ -2704,7 +2722,11 @@
   --badge-warning-soft-bg: #f6f0e2;
   --badge-warning-soft-fg: #7a5c10;
   --badge-error-soft-bg: #f7e8e8;
-  --badge-error-soft-fg: var(--semantic-error);
+  /* 214:1060 —— 跟實心那顆同一個紅，不是語意紅 #c0392b。
+     spec-exempt（對比）：#af5a5a 壓在 #f7e8e8 上是 3.98:1，12px 粗體要 4.5。
+     換成 #c0392b 可以到 4.61，但同一列裡實心的底就會跟柔和的字變成兩個紅 ——
+     決定照檔案走，同色優先。柔和徽章是輔助標示，不是唯一的訊息來源。 */
+  --badge-error-soft-fg: #af5a5a;
   --badge-info-soft-bg: #e5ecf5;
   --badge-info-soft-fg: #3d5585;
 
@@ -4246,3 +4268,6 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+
