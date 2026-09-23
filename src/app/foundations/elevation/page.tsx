@@ -13,6 +13,9 @@ type ElevationRow = {
   ambientHex?: string;
   directional: string;
   directionalHex?: string;
+  /** 深色模式這一階站的表面 —— 那邊的高度不是靠陰影，是靠面的亮度。 */
+  surface: string;
+  surfaceToken: string;
   usage: string;
 };
 
@@ -23,6 +26,8 @@ const elevationScale: ElevationRow[] = [
     categoryColor: "var(--fc-heading-strong)",
     level: "Elev-0",
     token: "--elevation-0",
+    surface: "#0B0B14",
+    surfaceToken: "--fc-elev-0",
     ambient: "none",
     directional: "none",
     usage: "頁面背景、側邊欄、靜態輸入框。",
@@ -30,9 +35,11 @@ const elevationScale: ElevationRow[] = [
   {
     category: "Raised",
     categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 10%, transparent)",
-    categoryColor: "var(--fc-eyebrow)",
+    categoryColor: "var(--fc-plate-label)",
     level: "Elev-1",
     token: "--elevation-1",
+    surface: "#161626",
+    surfaceToken: "--fc-elev-1",
     ambient: "0 2px 4px (4%)",
     ambientHex: "var(--fc-heading-strong)",
     directional: "0 1px 2px (2%)",
@@ -42,9 +49,11 @@ const elevationScale: ElevationRow[] = [
   {
     category: "Overlay-SM",
     categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 20%, transparent)",
-    categoryColor: "var(--fc-eyebrow)",
+    categoryColor: "var(--fc-plate-label)",
     level: "Elev-2",
     token: "--elevation-2",
+    surface: "#1E1D2D",
+    surfaceToken: "--fc-elev-2",
     ambient: "0 4px 12px (6%)",
     ambientHex: "var(--fc-heading-strong)",
     directional: "0 2px 4px (4%)",
@@ -53,10 +62,12 @@ const elevationScale: ElevationRow[] = [
   },
   {
     category: "Overlay-LG",
-    categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 80%, transparent)",
+    categoryBg: "color-mix(in srgb, var(--fc-eyebrow) 90%, transparent)",
     categoryColor: "var(--fc-eyebrow-on)",
     level: "Elev-3",
     token: "--elevation-3",
+    surface: "#272534",
+    surfaceToken: "--fc-elev-3",
     ambient: "0 12px 24px (10%)",
     ambientHex: "var(--fc-heading-strong)",
     directional: "0 8px 16px (8%)",
@@ -69,6 +80,8 @@ const elevationScale: ElevationRow[] = [
     categoryColor: "var(--neutral-100)",
     level: "Elev-Max",
     token: "--elevation-max",
+    surface: "#3D3B4D",
+    surfaceToken: "--fc-elev-max",
     ambient: "0 24px 48px (15%)",
     ambientHex: "var(--fc-heading-strong)",
     directional: "0 16px 32px (12%)",
@@ -77,7 +90,7 @@ const elevationScale: ElevationRow[] = [
   },
 ];
 
-const tableGridCols = "grid-cols-[104px_112px_140px_164px_164px_1fr]";
+const tableGridCols = "grid-cols-[104px_112px_176px_164px_164px_1fr]";
 
 function SectionHeading({ title }: { title: string }) {
   return (
@@ -99,9 +112,21 @@ function ElevationRowView({ row }: { row: ElevationRow }) {
         {row.category}
       </span>
       <span className="text-sm text-[var(--fc-heading-strong)]">{row.level}</span>
-      <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--fc-chip-bg)] px-2 py-1">
-        <span className="font-mono text-[12px] text-[var(--fc-heading-strong)]">{row.token}</span>
-        <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
+      {/* Token 與它在深色下站的那個面併成一欄：多開一欄會把表格推到要橫向捲動，
+          而這兩件事講的本來就是同一階 —— 亮色靠陰影、深色靠面的亮度。 */}
+      <div className="flex flex-col items-start gap-1.5">
+        <div className="flex w-fit items-center gap-1.5 rounded-xs bg-[var(--fc-chip-bg)] px-2 py-1">
+          <span className="font-mono text-[12px] text-[var(--fc-heading-strong)]">{row.token}</span>
+          <CopyValue value={row.token} className="size-3 text-(--neutral-400)" />
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span
+            className="size-3.5 shrink-0 rounded-xs border border-(--fc-hairline)"
+            style={{ background: `var(${row.surfaceToken})` }}
+            aria-hidden="true"
+          />
+          <span className="font-mono text-[10px] text-(--text-secondary)">深色 {row.surface}</span>
+        </div>
       </div>
       <div className="flex flex-col gap-0.5 opacity-60">
         <span className="text-[12px] text-(--text-secondary)">{row.ambient}</span>
@@ -137,6 +162,12 @@ export default function FoundationsElevationPage() {
           <p className="text-base leading-[1.625] text-(--fc-body)">
             將 UI 拆解為相互連動的功能層級，透過一致的投影擴散度與背景模糊材質，定義組件如何與底層畫布互動、如何升起以獲得焦點，以及如何覆蓋全域以處理緊急資訊，引導使用者行為的空間座標系，確保每一次的層次跳轉都符合直覺。
           </p>
+          {/* 這一段是深色模式才需要講的規則：同一個階梯，兩種表達方式。 */}
+          <p className="text-base leading-[1.625] text-(--fc-body)">
+            深色模式不使用同一組陰影。上表的投影是 4%～15% 的黑墨，壓在近黑的頁面上等於不存在，因此深色下的高度改由
+            <span className="font-bold text-(--fc-heading-strong)">表面亮度</span>
+            表達：越高的層級，面越淺。每一階對應的表面值列在規範表的 Token 欄位下方。
+          </p>
           <div className="grid grid-cols-1 gap-6 pt-2 sm:grid-cols-3 lg:grid-cols-1">
             <div className="flex flex-col gap-2">
               <h4 className="font-sans text-sm font-bold tracking-[1.4px] text-(--fc-eyebrow)">01. Surface</h4>
@@ -159,20 +190,19 @@ export default function FoundationsElevationPage() {
           </div>
         </div>
 
-        {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
-        <div className="light flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "var(--fc-stage)" }}>
+        <div className="flex items-center rounded-md p-6 lg:col-span-2" style={{ background: "var(--fc-stage)" }}>
           <div className="grid w-full grid-cols-3 gap-4">
-            <div className="flex h-[182px] items-center justify-center rounded-xs border border-[rgba(201,196,212,0.3)] bg-(--bg-surface)">
+            <div className="flex h-[182px] items-center justify-center rounded-xs border border-(--fc-hairline) bg-(--fc-elev-0)">
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-(--fc-body)">Surface</span>
             </div>
             <div
-              className="flex h-[182px] items-center justify-center rounded-xs bg-(--bg-surface) backdrop-blur-[5px]"
+              className="flex h-[182px] items-center justify-center rounded-xs bg-(--fc-elev-1) backdrop-blur-[5px]"
               style={{ boxShadow: "var(--shadow-e1)" }}
             >
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Raised</span>
             </div>
             <div
-              className="flex h-[182px] items-center justify-center rounded-xs bg-(--bg-surface) backdrop-blur-[12.5px]"
+              className="flex h-[182px] items-center justify-center rounded-xs bg-(--fc-elev-3) backdrop-blur-[12.5px]"
               style={{ boxShadow: "var(--shadow-e3)" }}
             >
               <span className="font-sans text-[10px] font-bold tracking-[1px] text-[var(--fc-eyebrow)]">Overlay</span>
@@ -187,11 +217,11 @@ export default function FoundationsElevationPage() {
       <section className="flex flex-col gap-8">
         <SectionHeading title="Elevation Scale Table 光學高度規範表" />
         <div className={tableCardClass} style={tableCardStyle}>
-          <div className="min-w-[880px]">
+          <div className="min-w-[920px]">
             <div className={`grid ${tableGridCols} gap-x-4 ${tableHeadClass}`} style={tableHeadStyle}>
               <span className={tableHeadCell}>Category</span>
               <span className={tableHeadCell}>Level</span>
-              <span className={tableHeadCell}>Token</span>
+              <span className={tableHeadCell}>Token / 深色表面</span>
               <span className={tableHeadCell}>第一層：環境光 (Ambient)</span>
               <span className={tableHeadCell}>第二層：方向光 (Directional)</span>
               <span className={tableHeadCell}>Recommended Usage</span>
@@ -214,7 +244,7 @@ export default function FoundationsElevationPage() {
           {/* Elev-1 Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="light relative flex h-64 items-center justify-center rounded-md border border-[rgba(0,0,0,0.05)] bg-(--bg-surface)"
+              className="relative flex h-64 items-center justify-center rounded-md border border-(--fc-hairline) bg-(--fc-elev-1)"
               style={{ boxShadow: "var(--shadow-e1), inset 0px 0.5px 0px 0px rgba(255,255,255,0.8)" }}
             >
               <div className="flex flex-col items-center gap-1">
@@ -238,11 +268,8 @@ export default function FoundationsElevationPage() {
           {/* Elev-2 Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="light flex h-64 items-center justify-center rounded-md border backdrop-blur-[5px]"
-              /* 這張卡本來就是「70% 白疊在頁面底上」的毛玻璃；頁面翻黑之後底下是黑的，
-                 卡就變成一塊中灰。它被鎖在 light 範圍裡，所以把當初疊出來的結果直接
-                 寫成不透明值 —— 亮色模式看到的仍是同一個顏色。 */
-              style={{ background: "color-mix(in srgb, #ffffff 70%, #f5f4fa)", borderColor: "rgba(59,46,143,0.05)", boxShadow: "var(--shadow-e2)" }}
+              className="flex h-64 items-center justify-center rounded-md border border-(--fc-hairline) backdrop-blur-[5px]"
+              style={{ background: "var(--fc-elev-2)", boxShadow: "var(--shadow-e2)" }}
             >
               <div className="flex flex-col items-center gap-1">
                 <Layers className="size-7.5 text-(--fc-eyebrow)" aria-hidden="true" />
@@ -268,7 +295,7 @@ export default function FoundationsElevationPage() {
           {/* Elev-Max Card */}
           <div className="flex flex-col gap-6">
             <div
-              className="light relative flex h-64 items-center justify-center overflow-hidden rounded-md bg-(--bg-surface)"
+              className="relative flex h-64 items-center justify-center overflow-hidden rounded-md border border-(--fc-hairline) bg-(--fc-elev-max)"
               style={{ boxShadow: "var(--shadow-emax)" }}
             >
               <div
@@ -277,8 +304,8 @@ export default function FoundationsElevationPage() {
                 aria-hidden="true"
               />
               <div className="relative flex flex-col items-center gap-1">
-                <Diamond className="size-7.5 text-[var(--fc-eyebrow)]" aria-hidden="true" />
-                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-[var(--fc-eyebrow)]">
+                <Diamond className="size-7.5 text-(--fc-plate-label)" aria-hidden="true" />
+                <span className="pt-1 text-center font-sans text-[10px] font-black tracking-[1px] text-(--fc-plate-label)">
                   Elev-Max: 覆蓋
                 </span>
                 <span className="rounded-md bg-[var(--fc-eyebrow)] px-2 py-0.5 text-center text-[10px] font-bold text-[var(--fc-eyebrow-on)]">

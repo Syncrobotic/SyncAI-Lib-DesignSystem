@@ -371,7 +371,11 @@ export default function FoundationsAccessibilityPage() {
                   <PathBox label="4. Footer" variant="default" />
                 </div>
               </div>
-              <div className="rounded-xl p-4" style={{ background: "var(--fc-heading-strong)" }}>
+              {/* 程式碼視窗的底是固定的深色，兩個模式都一樣 —— 跟 Motion / Breakpoints 那兩個
+                  視窗同一個值。原本寫的是 --fc-heading-strong，那是「最強的字色」：亮色下它
+                  剛好是 #1a1a2e，看起來像深色視窗，但深色模式一翻面就變成 #f0f0f5，
+                  整塊翻成白的，上面那行淺紫的程式碼跟著讀不到。字色不能拿來當底。 */}
+              <div className="rounded-xl p-4" style={{ background: "rgba(42,39,63,0.95)" }}>
                 <pre className="overflow-x-auto font-mono text-[12px] leading-[1.45] whitespace-pre text-(--brand-active-tint)">{focusVisibleCode}</pre>
               </div>
             </div>

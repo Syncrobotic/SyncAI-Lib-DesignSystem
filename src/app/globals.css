@@ -884,6 +884,24 @@
      是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
   --fc-capsule-bg: rgba(255, 255, 255, 0.6);
   --fc-capsule-border: rgba(255, 255, 255, 0.8);
+  /* 示範用的假內容條（斷點頁的版面示意）。原本寫死 --neutral-300 —— 色階不
+     翻面，畫在深色卡上就是幾條亮灰。 */
+  --fc-placeholder: var(--neutral-300);
+  /* Z-index 頁那疊等角玻璃板。亮色是白色半透明疊在淺灰上；深色要反過來，
+     白色壓到很低的透明度才會是「一層薄玻璃」而不是一塊亮板。 */
+  --fc-plate-1: rgba(255, 255, 255, 0.4);
+  --fc-plate-2: rgba(255, 255, 255, 0.6);
+  --fc-plate-3: rgba(255, 255, 255, 0.8);
+  /* 板子上的字。亮色是白板壓深紫；深色的板子本身是深的，字要往亮的走。 */
+  --fc-plate-label: var(--fc-eyebrow);
+  /* 高度階梯的表面色。亮色模式下每一階都是同一張白紙 —— 撐出高度的是陰影；
+     深色模式的陰影是 4～15% 的黑墨，壓在近黑的頁面上等於沒有，所以那邊改由
+     表面亮度表達：越高的面越淺。Elevation 頁的插圖與規範表都讀這一組。 */
+  --fc-elev-0: var(--bg-surface);
+  --fc-elev-1: var(--bg-surface);
+  --fc-elev-2: color-mix(in srgb, #ffffff 70%, var(--bg-base));
+  --fc-elev-3: var(--bg-surface);
+  --fc-elev-max: var(--bg-surface);
   /* 規範表的卡片底與表頭帶（實際取用處在 table-chrome.ts，那裡帶著亮色的
      fallback，所以這兩行只是把值宣告在根上）。 */
   --fc-table-card-bg: #ffffff;
@@ -1541,6 +1559,16 @@
      所以底要站得住（面板色的九成，跟側邊欄同一階），邊只是收個口。 */
   --fc-capsule-bg: color-mix(in srgb, var(--neutral-800) 90%, transparent);
   --fc-capsule-border: rgba(255, 255, 255, 0.08);
+  --fc-placeholder: rgba(255, 255, 255, 0.14);
+  --fc-plate-1: rgba(255, 255, 255, 0.06);
+  --fc-plate-2: rgba(255, 255, 255, 0.10);
+  --fc-plate-3: rgba(255, 255, 255, 0.16);
+  --fc-plate-label: var(--brand-active-tint);
+  --fc-elev-0: var(--neutral-900);
+  --fc-elev-1: var(--neutral-800);
+  --fc-elev-2: color-mix(in srgb, var(--neutral-700) 50%, var(--neutral-800));
+  --fc-elev-3: var(--neutral-700);
+  --fc-elev-max: var(--neutral-600);
   /* 規範表在深色下不能留著白卡：整頁翻面後那張表會變成畫面上唯一的白光板，
      而表頭帶（品牌紫疊白）在深色頁上的對比只剩 1.7:1。卡片吃面板色，表頭帶
      改成品牌紫疊在高一階的中性上 —— 還是比卡片亮一階，關係不變。 */
@@ -2597,6 +2625,24 @@
      是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
   --fc-capsule-bg: rgba(255, 255, 255, 0.6);
   --fc-capsule-border: rgba(255, 255, 255, 0.8);
+  /* 示範用的假內容條（斷點頁的版面示意）。原本寫死 --neutral-300 —— 色階不
+     翻面，畫在深色卡上就是幾條亮灰。 */
+  --fc-placeholder: var(--neutral-300);
+  /* Z-index 頁那疊等角玻璃板。亮色是白色半透明疊在淺灰上；深色要反過來，
+     白色壓到很低的透明度才會是「一層薄玻璃」而不是一塊亮板。 */
+  --fc-plate-1: rgba(255, 255, 255, 0.4);
+  --fc-plate-2: rgba(255, 255, 255, 0.6);
+  --fc-plate-3: rgba(255, 255, 255, 0.8);
+  /* 板子上的字。亮色是白板壓深紫；深色的板子本身是深的，字要往亮的走。 */
+  --fc-plate-label: var(--fc-eyebrow);
+  /* 高度階梯的表面色。亮色模式下每一階都是同一張白紙 —— 撐出高度的是陰影；
+     深色模式的陰影是 4～15% 的黑墨，壓在近黑的頁面上等於沒有，所以那邊改由
+     表面亮度表達：越高的面越淺。Elevation 頁的插圖與規範表都讀這一組。 */
+  --fc-elev-0: var(--bg-surface);
+  --fc-elev-1: var(--bg-surface);
+  --fc-elev-2: color-mix(in srgb, #ffffff 70%, var(--bg-base));
+  --fc-elev-3: var(--bg-surface);
+  --fc-elev-max: var(--bg-surface);
   --fc-table-card-bg: #ffffff;
   --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff);
   --fc-glass-bg: rgba(255,255,255,0.7);

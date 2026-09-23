@@ -58,8 +58,11 @@ export function BentoGrid() {
           <BrandSegmented />
           <div className="flex gap-4 pt-2">
             <span className="size-12 rounded-full border border-white bg-[var(--brand-syncrobotic)] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]" />
-            <span className="size-12 rounded-full border border-white bg-[var(--fc-sidebar-heading)] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]" />
-            <span className="size-12 rounded-full border border-white bg-[var(--fc-anchor-grey)] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]" />
+            {/* spec-exempt（色碼）：這三顆是色票，畫的是那三個值本人。原本後兩顆吃
+                --fc-sidebar-heading 與 --fc-anchor-grey —— 那兩個是文件站的「標題色」，
+                深色下會翻成淺階，於是同一組色票在深色模式變成另外三個顏色。 */}
+            <span className="size-12 rounded-full border border-white bg-[#2d2463] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]" />
+            <span className="size-12 rounded-full border border-white bg-[#515353] shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]" />
           </div>
           <Palette
             aria-hidden="true"
@@ -87,7 +90,9 @@ export function BentoGrid() {
 
       {/* Column 2: component logic (dark) + accessibility */}
       <StaggerItem className="flex flex-col gap-6">
-        <div className="relative h-125 overflow-hidden rounded-md bg-[var(--fc-sidebar-heading)]">
+        {/* 這塊是圖片的襯底（圖只有 60% 不透明），不是會跟著主題走的面板；吃標題色的話
+            深色模式會翻成淡紫，整張圖被洗白。 */}
+        <div className="relative h-125 overflow-hidden rounded-md bg-[#2d2463]">
           <div className="absolute inset-0 opacity-60">
             <Image
               src="/brand/component-logic.png"

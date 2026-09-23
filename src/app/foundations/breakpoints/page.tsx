@@ -43,9 +43,9 @@ function BreakpointRowView({ row }: { row: BreakpointRow }) {
 function StackVisual() {
   return (
     <div className="flex h-24 w-full flex-col justify-center gap-2 rounded-xl p-3" style={{ background: "rgba(216,213,233,0.3)" }}>
-      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
-      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
-      <div className="h-4 w-full rounded-xs" style={{ background: "var(--neutral-300)" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--fc-placeholder)" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--fc-placeholder)" }} />
+      <div className="h-4 w-full rounded-xs" style={{ background: "var(--fc-placeholder)" }} />
     </div>
   );
 }
@@ -65,7 +65,7 @@ function AdaptiveVisual() {
     <div className="relative h-24 w-full overflow-hidden rounded-xl" style={{ background: "rgba(216,213,233,0.3)" }}>
       <div className="absolute inset-y-0 left-0 w-8" style={{ background: "var(--brand-syncrobotic)" }} aria-hidden="true" />
       <div className="flex size-full items-center justify-center">
-        <div className="h-12 w-[113px] rounded-xs" style={{ background: "var(--neutral-300)" }} />
+        <div className="h-12 w-[113px] rounded-xs" style={{ background: "var(--fc-placeholder)" }} />
       </div>
     </div>
   );
@@ -102,8 +102,7 @@ const reflowCases: ReflowCase[] = [
 function ReflowCaseCard({ item }: { item: ReflowCase }) {
   return (
     <div
-      className="flex flex-col gap-2 rounded-md border bg-(--bg-surface) p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
-      style={{ borderColor: "var(--brand-active-tint)" }}
+      className="flex flex-col gap-2 rounded-md border border-(--fc-hairline) bg-(--bg-surface) p-6 shadow-[0px_1px_1px_0px_rgba(0,0,0,0.05)]"
     >
       {item.visual}
       <h4 className="pt-2 text-sm text-(--fc-brand-ink)">{item.title}</h4>
@@ -183,8 +182,7 @@ export default function FoundationsBreakpointsPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionHeading title="Content Reflow Logic 佈局邏輯" />
-        {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
-        <div className="light rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "var(--fc-stage)" }}>
+                <div className="rounded-tl-xl rounded-tr-xl rounded-br-xl px-8 py-12" style={{ background: "var(--fc-stage)" }}>
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
             {reflowCases.map((item) => (
               <ReflowCaseCard key={item.key} item={item} />

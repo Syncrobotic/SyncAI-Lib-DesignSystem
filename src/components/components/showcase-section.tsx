@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, useState, useSyncExternalStore } from "react";
+import { Children, cloneElement, isValidElement, useState, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,9 +27,21 @@ function useIsClient() {
 }
 
 /**
- * 這一塊該不該畫出來。PreviewPanel 自己用，也給那幾頁自己捲的示範框用
- * （Card 頁的 Scope、Chart 頁的 ChartCard）—— 判斷只有一份。
+ * 這一塊在當下主題要不要露出來。PreviewPanel 自己用，也給那幾頁自己捲的示範框
+ * 用（Card 頁的 PanelScope、Chart 頁的 ChartCard）—— 判斷只有一份。
+ *
+ * 回傳「要不要露出來」而不是「要不要 return null」，藏法也不是 display:none —— 
+ * 兩者都會讓切主題變成一次重建。量過三種：
+ *   卸掉重掛        主執行緒停 210ms
+ *   display:none    停 265ms（尺寸歸零，recharts 露出來時要重量一次）
+ *   visibility      最差的一幀 17ms
+ * 差別在版面有沒有動。ShowcaseSection 把同一段的兩塊疊在同一個格子裡，藏起來的
+ * 那塊照樣佔位、尺寸不變，所以按下月亮時沒有任何東西需要重新量、重新掛，只是
+ * 換哪一塊看得見。
  */
+/** 藏起來但留著位子。pointer-events 一併關掉，免得看不見的那塊還能被點到。 */
+export const hiddenPanelClass = "invisible pointer-events-none";
+
 export function usePanelVisible(dark?: boolean, both?: boolean) {
   const { resolvedTheme } = useTheme();
   // 伺服器與第一次繪製時還不知道主題；先照亮色那一份畫，避免 hydration 不一致。
@@ -55,8 +67,12 @@ export function PanelScope({
   className?: string;
   children: React.ReactNode;
 }) {
-  if (!usePanelVisible(dark, both)) return null;
-  return <div className={cn(dark ? "dark" : "light", className)}>{children}</div>;
+  const visible = usePanelVisible(dark, both);
+  return (
+    <div aria-hidden={!visible} className={cn(!visible && hiddenPanelClass, dark ? "dark" : "light", className)}>
+      {children}
+    </div>
+  );
 }
 
 export function PreviewPanel({
@@ -71,11 +87,13 @@ export function PreviewPanel({
   className?: string;
   children: React.ReactNode;
 }) {
-  if (!usePanelVisible(dark, both)) return null;
+  const visible = usePanelVisible(dark, both);
 
   return (
     <div
+      aria-hidden={!visible}
       className={cn(
+        !visible && hiddenPanelClass,
         "flex min-h-[240px] items-center justify-center rounded-xl border p-10",
         // Both panels carry the same 1px shadow in the file (413:14162 /
         // 413:14174). The dark one was on Tailwind's shadow-2xl, an order of
@@ -117,6 +135,23 @@ export function SectionHeading({ title, children }: { title: string; children?: 
   );
 }
 
+/* row-start-N 要寫成字面值，Tailwind 才掃得到；一段裡不會有超過十二對面板。 */
+const rowClass = [
+  "row-start-1",
+  "row-start-1",
+  "row-start-2",
+  "row-start-3",
+  "row-start-4",
+  "row-start-5",
+  "row-start-6",
+  "row-start-7",
+  "row-start-8",
+  "row-start-9",
+  "row-start-10",
+  "row-start-11",
+  "row-start-12",
+];
+
 const viewTabs = [
   { value: "preview", label: "Preview" },
   { value: "code", label: "Code" },
@@ -147,13 +182,26 @@ export function ShowcaseSection({
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const { resolvedTheme } = useTheme();
   const isDark = useIsClient() && resolvedTheme === "dark";
-  // 數這一段實際會畫出幾塊面板：跟著主題之後通常是一塊。
-  const visiblePanels = Children.toArray(children).filter((child) => {
-    if (!isValidElement<{ dark?: boolean; both?: boolean }>(child)) return true;
-    if (child.props.both) return true;
-    if (typeof child.props.dark === "undefined" && !isDark) return true;
-    return Boolean(child.props.dark) === isDark;
-  }).length;
+  // 這一段的每一塊面板：是不是面板、在當下主題會不會露出來、以及它該站在
+  // 哪一列。成對的亮／暗面板疊在同一列的同一格 —— 藏起來的那塊留著位子，所以
+  // 按月亮時沒有任何東西的尺寸會變（見 usePanelVisible 上面的說明）。
+  const items = Children.toArray(children).map((child) => {
+    if (!isValidElement<{ dark?: boolean; both?: boolean }>(child)) {
+      return { panel: false, dark: false, both: false, visible: true };
+    }
+    const dark = Boolean(child.props.dark);
+    const both = Boolean(child.props.both);
+    const panel = "dark" in child.props || "both" in child.props;
+    return { panel, dark, both, visible: !panel || both || dark === isDark };
+  });
+  const hiddenPanels = items.filter((it) => !it.visible).length;
+  // 亮的那塊開一列，暗的那塊跟上去；不是面板的東西自己一列，免得疊到別人身上。
+  let row = 0;
+  const rows = items.map((it) => {
+    if (!it.panel || !it.dark || row === 0) row += 1;
+    return row;
+  });
+  const visiblePanels = items.filter((it) => it.visible).length;
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -197,13 +245,21 @@ export function ShowcaseSection({
         <div
           className={cn(
             "grid w-full grid-cols-1 gap-8",
-            // 兩塊都在時才分欄：跟著主題之後多數區段只剩一塊，留著兩欄會讓
-            // 示範縮在左半邊、右半邊開天窗。
-            visiblePanels > 1 && "sm:grid-cols-2",
+            // 有東西被藏起來 = 這一段是成對的亮／暗面板，那就單欄，成對的兩塊
+            // 疊在同一格；沒有東西被藏（整段都是 both、或根本不是面板）才分欄。
+            hiddenPanels === 0 && visiblePanels > 1 && "sm:grid-cols-2",
             previewClassName,
           )}
         >
-          {children}
+          {hiddenPanels === 0
+            ? children
+            : Children.map(children, (child, i) =>
+                isValidElement<{ className?: string }>(child)
+                  ? cloneElement(child, {
+                      className: cn(child.props.className, "col-start-1", rowClass[rows[i]] ?? "row-start-1"),
+                    })
+                  : child,
+              )}
         </div>
       ) : (
         // SyncAI Design System Website › 02-1-3-component-button(code) › 41:1345

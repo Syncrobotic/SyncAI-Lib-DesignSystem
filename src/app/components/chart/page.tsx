@@ -29,7 +29,7 @@ import {
 } from "@/registry/syncai/ui/chart";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 import { BrandScope } from "@/components/components/brand-tabs";
-import { ShowcaseSection, usePanelVisible } from "@/components/components/showcase-section";
+import { hiddenPanelClass, ShowcaseSection, usePanelVisible } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -183,16 +183,18 @@ function ChartCard({
   className?: string;
 }) {
   const [selected, setSelected] = React.useState<RangeOption>(range ?? (dark ? "1Y" : "30D"));
-  // 跟 PreviewPanel 同一條規則：跟當下主題不符的那一張圖表不畫。
+  // 跟 PreviewPanel 同一條規則：跟當下主題不符的那一張圖表藏起來（不是卸掉 ——
+  // 卸掉會讓每次切主題都重建十二張 recharts 圖表）。
   const visible = usePanelVisible(dark);
-  if (!visible) return null;
   return (
     // 410:5557 / 410:5592 — the chart card is its own shell, not the docs'
     // preview panel: 12px corners, a hairline and a single 2px drop, against
     // the Card page's 24px glass. The zones are the file's own — a 16/12/8
     // header, then the plot inset 40 on the left for the value axis.
     <div
+      aria-hidden={!visible}
       className={cn(
+        !visible && hiddenPanelClass,
         dark ? "dark" : "light",
         "flex w-full flex-col gap-2 overflow-hidden rounded-md border",
         "border-(--ch-card-border) bg-(--ch-card-bg) shadow-(--ch-card-shadow)",

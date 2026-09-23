@@ -267,19 +267,19 @@ export default function FoundationsMotionPage() {
             </div>
           </div>
           <div
-            className="light flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border p-12"
-            style={{ background: "var(--fc-stage)", borderColor: "rgba(201,196,212,0.15)" }}
+            className="flex flex-col items-center justify-center gap-4 overflow-hidden rounded-xl border border-(--fc-hairline) p-12"
+            style={{ background: "var(--fc-stage)" }}
           >
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-(--fc-hairline) bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-full rounded border border-(--fc-hairline) bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.3s" }}
             />
             <div
-              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-[var(--neutral-200)] bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
+              className="motion-safe:animate-cascade-rise h-12 w-[75%] rounded border border-(--fc-hairline) bg-(--bg-surface) shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]"
               style={{ animationDelay: "0.6s" }}
             />
             <span className="pt-2 font-sans text-[10px] font-bold tracking-[0.96px] text-(--fc-body)">

@@ -79,36 +79,36 @@ const layers: Layer[] = [
   {
     key: "base",
     inset: "73px -59.65px -73px -59.65px",
-    bg: "rgba(59,46,143,0.05)",
-    border: "rgba(59,46,143,0.1)",
+    bg: "color-mix(in srgb, var(--fc-eyebrow) 5%, transparent)",
+    border: "color-mix(in srgb, var(--fc-eyebrow) 10%, transparent)",
   },
   {
     key: "sticky",
     label: "Sticky",
     inset: "30.57px -59.65px -30.57px -59.65px",
-    bg: "rgba(255,255,255,0.4)",
-    border: "rgba(201,196,212,0.15)",
+    bg: "var(--fc-plate-1)",
+    border: "var(--fc-hairline)",
     blur: "2px",
-    labelColor: "var(--fc-eyebrow)",
+    labelColor: "var(--fc-plate-label)",
   },
   {
     key: "dropdown",
     label: "Dropdowns",
     inset: "-11.86px -59.65px 11.86px -59.65px",
-    bg: "rgba(255,255,255,0.6)",
-    border: "rgba(201,196,212,0.15)",
+    bg: "var(--fc-plate-2)",
+    border: "var(--fc-hairline)",
     blur: "6px",
-    labelColor: "var(--fc-eyebrow)",
+    labelColor: "var(--fc-plate-label)",
   },
   {
     key: "modal",
     label: "Modal",
     inset: "-54.28px -59.65px 54.28px -59.65px",
-    bg: "rgba(255,255,255,0.8)",
-    border: "rgba(59,46,143,0.2)",
+    bg: "var(--fc-plate-3)",
+    border: "color-mix(in srgb, var(--fc-eyebrow) 20%, transparent)",
     borderWidth: 2,
     blur: "8px",
-    labelColor: "var(--fc-eyebrow)",
+    labelColor: "var(--fc-plate-label)",
     shadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
   },
 ];
@@ -128,8 +128,7 @@ export default function FoundationsZIndexPage() {
 
       {/* Isometric Visualization */}
       <Reveal>
-      {/* light：這一塊畫的是「白色毛玻璃疊在淺灰上、用深色陰影撐出高度」，光學本身就是亮色的。整頁翻黑時它留在亮色範圍裡，當成一張有框的插圖看。 */}
-      <section className="light grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "var(--fc-stage)" }}>
+      <section className="grid grid-cols-1 gap-8 rounded-md px-8 py-8 lg:grid-cols-12" style={{ background: "var(--fc-stage)" }}>
         <div className="flex flex-col gap-6 self-center lg:col-span-5">
           <h3 className="font-sans text-[32px] font-extrabold text-(--fc-brand-ink)">視覺堆疊順序</h3>
           <p className="text-base leading-[1.625] text-(--fc-body)">
@@ -141,11 +140,11 @@ export default function FoundationsZIndexPage() {
               <span className="text-sm text-[var(--fc-heading-strong)]">覆蓋層 (Toast/Modal)</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="size-3 shrink-0 rounded-full" style={{ background: "rgba(59,46,143,0.6)" }} aria-hidden="true" />
+              <span className="size-3 shrink-0 rounded-full" style={{ background: "color-mix(in srgb, var(--fc-eyebrow) 60%, transparent)" }} aria-hidden="true" />
               <span className="text-sm text-[var(--fc-heading-strong)]">工具層 (Sticky/Dropdown)</span>
             </li>
             <li className="flex items-center gap-3">
-              <span className="size-3 shrink-0 rounded-full" style={{ background: "rgba(59,46,143,0.2)" }} aria-hidden="true" />
+              <span className="size-3 shrink-0 rounded-full" style={{ background: "color-mix(in srgb, var(--fc-eyebrow) 20%, transparent)" }} aria-hidden="true" />
               <span className="text-sm text-[var(--fc-heading-strong)]">基礎層 (Base)</span>
             </li>
           </ul>
@@ -197,7 +196,7 @@ export default function FoundationsZIndexPage() {
                     style={{ boxShadow: "0 25px 30px -12px rgba(0,0,0,0.36)" }}
                     aria-hidden="true"
                   />
-                  <span className="relative font-sans text-[10px] tracking-[-0.5px] text-white">Toast</span>
+                  <span className="relative font-sans text-[10px] tracking-[-0.5px] text-(--fc-eyebrow-on)">Toast</span>
                 </div>
               </div>
             </div>
