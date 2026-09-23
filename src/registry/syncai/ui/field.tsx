@@ -42,6 +42,9 @@ function Field({ id, label, hint, error, required, className, children, ...props
     <div data-slot="field" data-invalid={error ? true : undefined} className={cn("flex flex-col gap-2", className)} {...props}>
       {label ? (
         <label
+          // 標籤自己也帶 id：radiogroup、checkbox 群組這種不能被 <label for>
+          // 指到的控制項，只能反過來用 aria-labelledby 指這裡。
+          id={`${id}-label`}
           htmlFor={id}
           data-slot="field-label"
           className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]"

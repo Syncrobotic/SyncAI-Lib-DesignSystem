@@ -2,8 +2,10 @@ import Image from "next/image";
 import { ArrowRight, VideoOff } from "lucide-react";
 import {
   Card,
+  CardAction,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardMedia,
   CardRow,
@@ -11,9 +13,11 @@ import {
 } from "@/registry/syncai/ui/card";
 import { Badge } from "@/registry/syncai/ui/badge";
 import { Button } from "@/registry/syncai/ui/button";
+import { Field } from "@/registry/syncai/ui/field";
 import { Input } from "@/registry/syncai/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
 import { Segmented } from "@/registry/syncai/ui/segmented";
+import { CardBarChart } from "@/components/components/card-bar-chart";
 import { PanelScope, ShowcaseSection } from "@/components/components/showcase-section";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
@@ -109,40 +113,30 @@ const periods = [
   { value: "yearly", label: "Yearly" },
 ];
 
-function StatisticsCard() {
+function StatisticsCard({ id }: { id: string }) {
   return (
     <Card className="w-full gap-0 py-0">
-      {/* Header-Zone 524:248 — its own 16/14 padding, not the shell's. */}
-      <div className="flex items-center justify-between gap-4 px-4 py-4">
-        <div className="flex shrink-0 flex-col gap-0.5">
-          <p className="font-sans text-[14px] leading-4 font-bold whitespace-nowrap text-(--cd-title)">
-            Simple Bar
-          </p>
-          <p className="font-sans text-[12px] leading-[14px] whitespace-nowrap text-(--cd-meta)">過去 30 天</p>
-        </div>
+      {/* Header-Zone 524:248 — its own 16/14 padding, not the shell's。標題／副標
+          走 CardTitle + CardDescription，右邊的控制項走 CardAction（CardHeader 看到
+          card-action 這個 slot 就自己開成兩欄）。 */}
+      <CardHeader className="items-center gap-x-4 gap-y-0.5 px-4 py-4">
+        <CardTitle className="text-[14px]/[16px] whitespace-nowrap">Simple Bar</CardTitle>
+        <CardDescription className="text-[12px]/[14px] whitespace-nowrap">過去 30 天</CardDescription>
         {/* 524:252 is 42 tall against the shared component's 36, and the
             70px Header-Zone is measured off it — at 36 the zone comes to 64. */}
-        <Segmented
-          aria-label="Period"
-          options={periods}
-          defaultValue="monthly"
-          className="h-[42px] shrink-0 p-1"
-        />
-      </div>
+        <CardAction className="self-center">
+          <Segmented
+            aria-label="Period"
+            options={periods}
+            defaultValue="monthly"
+            className="h-[42px] shrink-0 p-1"
+          />
+        </CardAction>
+      </CardHeader>
       {/* Content-Slot 524:253 — 173 tall with the plot inset 16 all round. */}
-      <div className="h-[173px] overflow-hidden px-4 py-4">
-        <div className="flex h-[141px] w-full items-end justify-between">
-          {barData.map((bar) => (
-            <div key={bar.label} className="flex w-[67px] shrink-0 flex-col items-center gap-2">
-              <div
-                className="w-6 rounded-t-xs bg-gradient-to-b from-(--brand-syncrobotic) from-[63.043%] to-[var(--brand-active)]"
-                style={{ height: `${bar.height}px` }}
-              />
-              <span className="font-sans text-[10px] leading-normal text-(--cd-bar-label)">{bar.label}</span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <CardContent className="h-[173px] overflow-hidden px-4 py-4">
+        <CardBarChart data={barData} id={id} />
+      </CardContent>
     </Card>
   );
 }
@@ -328,36 +322,33 @@ function MediaListCard({ dark }: { dark?: boolean }) {
 /* 162:5103 — three zones divided by hairlines: a 32px header, a 32px body on a
    24px gap, and a footer at 32/24 with its actions to the right. */
 
-function Field({ label, htmlFor, children }: { label: string; htmlFor: string; children: React.ReactNode }) {
-  return (
-    <div className="flex w-full flex-col gap-2">
-      <label htmlFor={htmlFor} className="font-sans text-[14px] leading-4 font-bold text-(--cd-title)">
-        {label}
-      </label>
-      {children}
-    </div>
-  );
-}
-
 function FormCard({ idPrefix }: { idPrefix: string }) {
   return (
     <Card className="w-full gap-0 py-0">
-      <div className="flex flex-col border-b border-(--cd-border) px-8 py-4">
-        <CardTitle className="text-[18px] leading-[28px]">Deploy New Unit</CardTitle>
-        <CardDescription className="text-[12px] leading-[16px]">
+      {/* pb-4! 蓋掉 CardHeader 的 [.border-b]:pb-6：那條規則是給「有分隔線就多留
+          一點」用的，但檔案這一區上下都是 16。兩者權重相同，只能靠 important 定勝負。 */}
+      <CardHeader className="gap-0 border-b border-(--cd-border) py-4 pb-4!">
+        <CardTitle className="text-[18px]/[28px]">Deploy New Unit</CardTitle>
+        <CardDescription className="text-[12px]/[16px]">
           Configure the parameters for unit initialization.
         </CardDescription>
-      </div>
+      </CardHeader>
       <div className="flex flex-col gap-6 p-8">
-        <Field label="Unit Designation" htmlFor={`${idPrefix}-unit`}>
+        <Field label="Unit Designation" id={`${idPrefix}-unit`}>
           <Input id={`${idPrefix}-unit`} placeholder="e.g. VECTOR-01" />
         </Field>
-        <Field label="Sector Assignment" htmlFor={`${idPrefix}-sector`}>
+        <Field label="Sector Assignment" id={`${idPrefix}-sector`}>
           <Input id={`${idPrefix}-sector`} defaultValue="Main Laboratory (Alpha)" />
         </Field>
-        <div className="flex flex-col gap-4">
-          <span className="font-sans text-[14px] leading-4 font-bold text-(--cd-title)">Priority Level</span>
-          <RadioGroup defaultValue="routine" className="flex flex-row items-center gap-6">
+        {/* 同一張表單裡的第三個欄位，標籤沒有理由自己寫一份 —— 走 Field，跟上面
+            兩欄同一個字級與顏色。radiogroup 不是 <label for> 指得到的東西（它是
+            div），所以名字靠 aria-labelledby 指回 Field 的標籤。 */}
+        <Field id={`${idPrefix}-priority`} label="Priority Level" className="gap-4">
+          <RadioGroup
+            defaultValue="routine"
+            aria-labelledby={`${idPrefix}-priority-label`}
+            className="flex flex-row items-center gap-6"
+          >
             <label className="flex items-center gap-2 font-sans text-sm leading-4 font-medium text-(--cd-title)">
               <RadioGroupItem value="routine" id={`${idPrefix}-routine`} />
               Routine
@@ -367,16 +358,16 @@ function FormCard({ idPrefix }: { idPrefix: string }) {
               Urgent
             </label>
           </RadioGroup>
-        </div>
+        </Field>
       </div>
-      <div className="flex items-center justify-end gap-4 border-t border-(--cd-border) px-8 py-4">
+      <CardFooter className="justify-end border-t border-(--cd-border) py-4 pt-4!">
         <Button variant="secondary" size="sm">
           Cancel
         </Button>
         <Button variant="default" size="sm">
           Submit
         </Button>
-      </div>
+      </CardFooter>
     </Card>
   );
 }
@@ -403,10 +394,12 @@ export default function CardPage() {
             code={`<Card>\n  <div className="flex items-center justify-between px-4 py-4">\n    <div>\n      <p className="text-sm font-bold">Simple Bar</p>\n      <p className="text-xs text-(--cd-meta)">過去 30 天</p>\n    </div>\n    <Segmented options={periods} defaultValue="monthly" />\n  </div>\n  <div className="h-[173px] p-4">{chart}</div>\n</Card>`}
           >
             <PanelScope>
-              <StatisticsCard />
+              {/* 兩張圖各自的 <defs> 需要不同的 id —— url(#id) 取文件裡第一個
+                  同名的，共用會讓深色那張也吃到亮色那張的漸層。 */}
+              <StatisticsCard id="stat-light" />
             </PanelScope>
             <PanelScope dark>
-              <StatisticsCard />
+              <StatisticsCard id="stat-dark" />
             </PanelScope>
           </ShowcaseSection>
         </Reveal>
