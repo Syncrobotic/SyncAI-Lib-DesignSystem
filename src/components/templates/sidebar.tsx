@@ -5,57 +5,75 @@ import { usePathname } from "next/navigation";
 import { GitFork } from "lucide-react";
 import { TEMPLATE_PAGES } from "@/components/templates/templates";
 import { cn } from "@/lib/utils";
+import {
+  Sidebar,
+  SidebarAction,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarNav,
+  SidebarSection,
+} from "@/registry/syncai/ui/sidebar";
 
-/** The same flat rail the rest of the site uses. Templates have no sections
- *  inside them to link to — a template is one page — so the rail is the whole
- *  of this section's navigation. */
-export function TemplatesSidebar() {
+/** 跟這個站其他幾條一樣是一層清單。Templates 裡面沒有可以連過去的小節 ——
+ *  一份範本就是一頁 —— 所以這條就是這一段導覽的全部。 */
+
+/** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。
+ *  兩邊共用同一段 body，改一次兩邊都動到。 */
+export type SidebarVariant = "rail" | "drawer";
+
+export function TemplatesSidebar({ variant = "rail" }: { variant?: SidebarVariant }) {
   const pathname = usePathname();
+
+  // 跟 Components 那條一樣，畫在 Sidebar 元件上：外觀那幾項（圓角、外框、陰影）
+  // 在這裡關掉，貼齊版面只留右側一條細線，結構與互動留著。這一段沒有分類，所以
+  // 每一頁就是一列沒有子項的 SidebarGroup —— 元件本來就把它當扁平項目處理。
+  const body = (
+    <Sidebar
+      className={cn(
+        "w-full rounded-none border-0 bg-transparent shadow-none",
+        variant === "drawer" && "h-full",
+      )}
+    >
+      {/* 抽屜裡上面那層已經標出在哪個區段了（而且是選取狀態），這裡不再說
+          第二次 —— 手機的畫面高度得留給清單。 */}
+      {variant === "drawer" ? null : (
+        <SidebarHeader>
+          <SidebarBrand title="Templates" version="v1.0.4-alpha" />
+        </SidebarHeader>
+      )}
+
+      <SidebarNav>
+        <SidebarSection>
+          {TEMPLATE_PAGES.map(({ slug, label, icon }) => {
+            const href = `/templates/${slug}`;
+            const active = pathname === href;
+            return (
+              <SidebarGroup key={slug} asChild icon={icon} label={label} active={active}>
+                <Link href={href} aria-current={active ? "page" : undefined} />
+              </SidebarGroup>
+            );
+          })}
+        </SidebarSection>
+      </SidebarNav>
+
+      <SidebarFooter>
+        <SidebarAction href="https://github.com" target="_blank" rel="noreferrer">
+          <GitFork className="size-3.5" aria-hidden="true" />
+          View GitHub
+        </SidebarAction>
+      </SidebarFooter>
+    </Sidebar>
+  );
+
+  if (variant === "drawer") {
+    return <div className="h-full bg-(--bg-surface)">{body}</div>;
+  }
 
   return (
     <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:z-20 lg:block">
-      <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col overflow-y-auto">
-        <div className="flex flex-col items-start gap-1 px-6 pt-10 pb-8">
-          <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Templates</h2>
-          <p className="font-sans text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
-        </div>
-
-        <nav className="flex flex-col gap-1 px-4">
-          {TEMPLATE_PAGES.map(({ slug, label, icon: Icon }) => {
-            const href = `/templates/${slug}`;
-            const active = pathname === href;
-
-            return (
-              <Link
-                key={slug}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-4 rounded-r border-l-4 py-2 pr-3 pl-4 font-sans text-sm transition-colors",
-                  active
-                    ? "border-primary bg-primary/5 font-bold text-primary"
-                    : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
-                )}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-                {label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="mt-auto p-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
-          >
-            <GitFork className="size-3.5" aria-hidden="true" />
-            View GitHub
-          </a>
-        </div>
-      </div>
+      <div className="sticky top-16 h-[min(calc(100dvh-4rem),100%)]">{body}</div>
     </aside>
   );
 }

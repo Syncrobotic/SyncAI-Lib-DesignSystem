@@ -297,6 +297,9 @@ export interface SidebarGroupProps
   defaultOpen?: boolean;
   /** Nested SidebarNestedItem rows, revealed when the group is open. */
   children?: React.ReactNode;
+  /** 把這一列交給 children 那個元素去渲染（框架的 Link，或一個 aria-disabled 的
+   *  span）。只有「沒有子項的扁平列」用得上 —— 跟 SidebarNestedItem 同一個約定。 */
+  asChild?: boolean;
 }
 
 /**
@@ -315,15 +318,20 @@ function SidebarGroup({
   label,
   active,
   defaultOpen,
+  asChild = false,
   className,
   children,
   onClick,
   ...props
 }: SidebarGroupProps) {
   const { collapsed } = useSidebarContext();
-  const hasChildren = Boolean(children);
+  // asChild 時 children 是要被合併進去的那個元素（通常是框架的 Link），不是巢狀
+  // 子項 —— 一個連結不會同時是一個可以展開的分類。
+  const nested = asChild ? null : children;
+  const hasChildren = Boolean(nested);
   const [open, setOpen] = React.useState(Boolean(defaultOpen));
   const showChildren = hasChildren && open && !collapsed;
+  const Comp = asChild ? SlotPrimitive.Root : "button";
 
   return (
     <div
@@ -336,8 +344,8 @@ function SidebarGroup({
           div in the rail. It is what makes the rail clickable, and what lets
           the label retract into the icon instead of the whole row being
           swapped for a different one mid-transition. */}
-      <button
-        type="button"
+      <Comp
+        {...(asChild ? null : { type: "button" as const })}
         data-slot="sidebar-group-trigger"
         aria-expanded={hasChildren && !collapsed ? open : undefined}
         onClick={(event) => {
@@ -362,6 +370,9 @@ function SidebarGroup({
         )}
         {...props}
       >
+        {/* Slottable 標出「要被合併的元素在這裡」，其餘的兄弟節點就變成它的內容
+            —— 呼叫端只要給一個空的 <Link href>，圖示與標籤仍然由這裡排。 */}
+        {asChild ? <SlotPrimitive.Slottable>{children}</SlotPrimitive.Slottable> : null}
         <span className="flex min-w-0 items-center">
           {Icon ? <Icon className="size-5 shrink-0" aria-hidden="true" /> : null}
           {/* The 16 of gap lives inside the collapsing box, so it leaves with
@@ -381,7 +392,7 @@ function SidebarGroup({
             />
           </SidebarLabel>
         ) : null}
-      </button>
+      </Comp>
       {hasChildren ? (
         <div
           className={cn(
@@ -408,7 +419,7 @@ function SidebarGroup({
                 the rail, so the active child's bar reads as its own mark
                 rather than a thickening of the rail. */}
             <div className="mt-1 ml-5 flex flex-col items-start gap-1 border-l border-border py-1 pl-7">
-              {children}
+              {nested}
             </div>
           </div>
         </div>

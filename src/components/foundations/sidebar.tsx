@@ -2,19 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { GitFork } from "lucide-react";
 import {
   Accessibility,
   Grid3x3,
+  Hash,
   Layers,
   Palette,
   Ruler,
   Sparkles,
   SquareStack,
   Type,
-  GitFork,
-  Hash,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  Sidebar,
+  SidebarAction,
+  SidebarBrand,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarNav,
+  SidebarSection,
+} from "@/registry/syncai/ui/sidebar";
 
 const topics = [
   { href: "/foundations/color", label: "Color", icon: Palette },
@@ -28,54 +38,60 @@ const topics = [
   { href: "/foundations/accessibility", label: "Accessibility", icon: Accessibility },
 ] as const;
 
-export function FoundationsSidebar() {
+/** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。
+ *  兩邊共用同一段 body，改一次兩邊都動到。 */
+export type SidebarVariant = "rail" | "drawer";
+
+export function FoundationsSidebar({ variant = "rail" }: { variant?: SidebarVariant }) {
   const pathname = usePathname();
 
-  return (
-    // Was lg:fixed, which took it out of the flow and left <main> the whole
-    // row — its centred column then started 7px inside the rail and ran under
-    // it. In the flow with a sticky inner, the same as the components rail.
-    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:block lg:z-20">
-      <div className="sticky top-16 flex h-[min(calc(100dvh-4rem),100%)] flex-col overflow-y-auto">
-        <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
-          <h2 className="font-sans text-lg font-bold text-(--fc-sidebar-heading)">Foundations</h2>
-          <p className="font-sans text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
-        </div>
+  // 跟 Components 那條一樣，畫在 Sidebar 元件上：外觀那幾項（圓角、外框、陰影）
+  // 在這裡關掉，貼齊版面只留右側一條細線，結構與互動留著。這一段沒有分類，所以
+  // 每一頁就是一列沒有子項的 SidebarGroup —— 元件本來就把它當扁平項目處理。
+  const body = (
+    <Sidebar
+      className={cn(
+        "w-full rounded-none border-0 bg-transparent shadow-none",
+        variant === "drawer" && "h-full",
+      )}
+    >
+      {/* 抽屜裡上面那層已經標出在哪個區段了（而且是選取狀態），這裡不再說
+          第二次 —— 手機的畫面高度得留給清單。 */}
+      {variant === "drawer" ? null : (
+        <SidebarHeader>
+          <SidebarBrand title="Foundations" version="v1.0.4-alpha" />
+        </SidebarHeader>
+      )}
 
-        <nav className="flex flex-col gap-1 px-4">
-          {topics.map(({ href, label, icon: Icon }) => {
+      <SidebarNav>
+        <SidebarSection>
+          {topics.map(({ href, label, icon }) => {
             const active = pathname === href;
             return (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "flex items-center gap-4 rounded-r border-l-4 py-2 pl-4 pr-3 font-sans text-sm transition-colors",
-                  active
-                    ? "border-primary bg-primary/5 font-bold text-primary"
-                    : "border-transparent text-[color:var(--sb-nested-fg,var(--sb-item-fg))] hover:bg-(--sb-item-bg) hover:text-(--sb-item-active-fg)",
-                )}
-              >
-                <Icon className="size-5" aria-hidden="true" />
-                {label}
-              </Link>
+              <SidebarGroup key={href} asChild icon={icon} label={label} active={active}>
+                <Link href={href} aria-current={active ? "page" : undefined} />
+              </SidebarGroup>
             );
           })}
-        </nav>
+        </SidebarSection>
+      </SidebarNav>
 
-        <div className="mt-auto p-6">
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center justify-center gap-2 rounded-xs border border-(--fc-hairline) bg-[var(--fc-page-bg)] py-2 font-sans text-xs font-bold tracking-[1.2px] text-primary transition-colors hover:bg-(--bg-surface)"
-          >
-            <GitFork className="size-3.5" aria-hidden="true" />
-            View GitHub
-          </a>
-        </div>
-      </div>
+      <SidebarFooter>
+        <SidebarAction href="https://github.com" target="_blank" rel="noreferrer">
+          <GitFork className="size-3.5" aria-hidden="true" />
+          View GitHub
+        </SidebarAction>
+      </SidebarFooter>
+    </Sidebar>
+  );
+
+  if (variant === "drawer") {
+    return <div className="h-full bg-(--bg-surface)">{body}</div>;
+  }
+
+  return (
+    <aside className="hidden w-64 shrink-0 self-stretch border-r border-(--fc-hairline) bg-(--bg-surface) lg:z-20 lg:block">
+      <div className="sticky top-16 h-[min(calc(100dvh-4rem),100%)]">{body}</div>
     </aside>
   );
 }
