@@ -1,6 +1,11 @@
 import { Logo } from "@/components/home/logo";
 
-const links = ["Privacy Policy", "Terms of Service", "Changelog", "Contact Support"];
+// 只留有頁面可去的。Changelog 從頁尾拿掉（首頁那張卡本來就指過去），Contact
+// Support 沒有對應的窗口，留著等於一顆假按鈕。
+const links = [
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Terms of Service", href: "/terms" },
+];
 
 export function SiteFooter() {
   return (
@@ -14,8 +19,8 @@ export function SiteFooter() {
         </div>
         <nav className="font-sans flex flex-wrap gap-8 text-xs text-[var(--fc-nav-muted)]">
           {links.map((link) => (
-            <a key={link} href="#" className="hover:text-(--text-primary)">
-              {link}
+            <a key={link.label} href={link.href} className="hover:text-(--text-primary)">
+              {link.label}
             </a>
           ))}
         </nav>
