@@ -3,17 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GitFork } from "lucide-react";
-import {
-  Accessibility,
-  Grid3x3,
-  Hash,
-  Layers,
-  Palette,
-  Ruler,
-  Sparkles,
-  SquareStack,
-  Type,
-} from "lucide-react";
+import { FOUNDATION_PAGES as topics } from "@/components/foundations/foundation-pages";
 import { cn } from "@/lib/utils";
 import {
   Sidebar,
@@ -25,18 +15,6 @@ import {
   SidebarNav,
   SidebarSection,
 } from "@/registry/syncai/ui/sidebar";
-
-const topics = [
-  { href: "/foundations/color", label: "Color", icon: Palette },
-  { href: "/foundations/typography", label: "Typography", icon: Type },
-  { href: "/foundations/spacing", label: "Spacing", icon: Ruler },
-  { href: "/foundations/radius", label: "Radius", icon: SquareStack },
-  { href: "/foundations/elevation", label: "Elevation", icon: Layers },
-  { href: "/foundations/motion", label: "Motion", icon: Sparkles },
-  { href: "/foundations/z-index", label: "Z-index", icon: Hash },
-  { href: "/foundations/breakpoints", label: "Breakpoints", icon: Grid3x3 },
-  { href: "/foundations/accessibility", label: "Accessibility", icon: Accessibility },
-] as const;
 
 /** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。
  *  兩邊共用同一段 body，改一次兩邊都動到。 */
@@ -59,7 +37,7 @@ export function FoundationsSidebar({ variant = "rail" }: { variant?: SidebarVari
           第二次 —— 手機的畫面高度得留給清單。 */}
       {variant === "drawer" ? null : (
         <SidebarHeader>
-          <SidebarBrand title="Foundations" version="v1.0.4-alpha" />
+          <SidebarBrand title="Foundations" />
         </SidebarHeader>
       )}
 

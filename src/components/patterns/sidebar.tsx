@@ -40,7 +40,7 @@ export function PatternsSidebar({ variant = "rail" }: { variant?: SidebarVariant
           第二次 —— 手機的畫面高度得留給清單。 */}
       {variant === "drawer" ? null : (
         <SidebarHeader>
-          <SidebarBrand title="Patterns" version="v1.0.4-alpha" />
+          <SidebarBrand title="Patterns" />
         </SidebarHeader>
       )}
 

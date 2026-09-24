@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Blocks, SlidersHorizontal, Table2, Compass, Layers, GitFork } from "lucide-react";
+import { GitFork } from "lucide-react";
 import {
   Sidebar,
   SidebarAction,
@@ -14,114 +14,8 @@ import {
   SidebarNestedItem,
   SidebarSection,
 } from "@/registry/syncai/ui/sidebar";
+import { COMPONENT_GROUPS as groups } from "@/components/components/component-pages";
 import { cn } from "@/lib/utils";
-
-type ComponentItem = { label: string; slug: string; ready?: boolean };
-type ComponentGroup = {
-  key: string;
-  label: string;
-  icon: typeof Blocks;
-  items: ComponentItem[];
-};
-
-function slugify(label: string) {
-  return label
-    .toLowerCase()
-    .replace(/\s+/g, "-")
-    .replace(/\//g, "-");
-}
-
-function item(label: string, ready = false): ComponentItem {
-  return { label, slug: slugify(label), ready };
-}
-
-const groupsInSourceOrder: ComponentGroup[] = [
-  {
-    key: "basic",
-    label: "基礎元素",
-    icon: Blocks,
-    items: [
-      item("Button", true),
-      item("Badge", true),
-      item("Chip", true),
-      item("Divider", true),
-      item("Skeleton", true),
-      item("Avatar", true),
-    ],
-  },
-  {
-    key: "forms",
-    label: "表單輸入",
-    icon: SlidersHorizontal,
-    items: [
-      item("Input", true),
-      item("Select", true),
-      item("Combobox", true),
-      item("Checkbox", true),
-      item("Radio", true),
-      item("Switch", true),
-      item("Slider", true),
-      item("DatePicker", true),
-      item("File Upload", true),
-    ],
-  },
-  {
-    key: "data",
-    label: "資料展示",
-    icon: Table2,
-    items: [
-      item("Table", true),
-      item("Data Grid", true),
-      item("List", true),
-      item("Card", true),
-      item("Description List", true),
-      item("Accordion", true),
-      item("Chart", true),
-      item("Statistic", true),
-      item("Timeline", true),
-      item("Tree View", true),
-      item("Empty State", true),
-      item("Progress", true),
-    ],
-  },
-  {
-    key: "navigation",
-    label: "導航",
-    icon: Compass,
-    items: [
-      item("Tabs", true),
-      item("Breadcrumbs", true),
-      item("Pagination", true),
-      item("Stepper", true),
-      item("Sidebar", true),
-      item("Dropdown", true),
-      item("Menu", true),
-      item("Anchor Nav", true),
-      item("Top Bar", true),
-    ],
-  },
-  {
-    key: "overlay",
-    label: "反饋",
-    icon: Layers,
-    items: [
-      item("Dialog", true),
-      item("Popover", true),
-      item("Tooltip", true),
-      item("Toast", true),
-      item("Drawer", true),
-      item("Inline Alert", true),
-      item("Command Palette", true),
-      item("Loading Overlay", true),
-    ],
-  },
-];
-
-/** Alphabetical within each group; the group order itself is deliberate. */
-const groups: ComponentGroup[] = groupsInSourceOrder.map((group) => ({
-  ...group,
-  items: [...group.items].sort((a, b) => a.label.localeCompare(b.label, "en")),
-}));
 
 /** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。 */
 export type SidebarVariant = "rail" | "drawer";
@@ -151,7 +45,7 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
           第二次 —— 手機的畫面高度得留給清單。 */}
       {variant === "drawer" ? null : (
         <SidebarHeader>
-          <SidebarBrand title="Components" version="v1.0.4-alpha" />
+          <SidebarBrand title="Components" />
         </SidebarHeader>
       )}
 
