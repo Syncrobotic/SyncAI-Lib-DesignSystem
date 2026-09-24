@@ -240,7 +240,9 @@ export function DataGrid<TData>({
             className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
           >
             <p className="font-sans text-sm font-bold text-primary">已選取 {selectedCount} 個項目</p>
-            <div className="flex items-center gap-2">
+            {/* 跟上面那條一樣：窄螢幕上「已選取 N 個」先佔一列，動作那組接著自己
+                一列平分，不然整排溢出這張選取條。 */}
+            <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
               {contextualActions!.map((action) => (
                 <Button
                   key={action.label}
@@ -248,15 +250,18 @@ export function DataGrid<TData>({
                   size="sm"
                   variant={action.variant ?? "secondary"}
                   onClick={action.onClick}
+                  className="min-w-0 flex-1 px-2 sm:flex-none sm:px-3"
                 >
-                  {action.icon ? <action.icon className="size-3.5" aria-hidden="true" /> : null}
+                  {action.icon ? (
+                    <action.icon className="hidden size-3.5 shrink-0 sm:block" aria-hidden="true" />
+                  ) : null}
                   {action.label}
                 </Button>
               ))}
               <button
                 type="button"
                 onClick={clearSelection}
-                className="px-3 font-sans text-xs font-bold tracking-[0.02em] text-primary hover:underline"
+                className="shrink-0 px-3 font-sans text-xs font-bold tracking-[0.02em] text-primary hover:underline"
               >
                 取消
               </button>
@@ -264,7 +269,10 @@ export function DataGrid<TData>({
           </div>
         ) : (
           <div data-slot="data-grid-toolbar" className="flex flex-wrap items-center justify-between gap-3">
-            <div className="w-full max-w-[320px]">
+            {/* 搜尋框吃掉這一列剩下的寬度（basis 200 是它願意被擠到的下限，
+                再窄就整個換行自己佔一列）。原本是固定 320 —— 中等寬度的畫面上
+                它右邊留一段空白、按鈕卻已經被擠到下一列，看起來是壞的。 */}
+            <div className="min-w-0 flex-1 basis-[200px]">
               <SearchInput
                 value={search}
                 onValueChange={(next) => {
@@ -277,7 +285,10 @@ export function DataGrid<TData>({
               />
             </div>
             {toolbarActions?.length ? (
-              <div className="flex items-center gap-2">
+              // 窄螢幕上搜尋框會佔掉一整列，剩下的寬度裝不下三顆原尺寸的按鈕
+              // （不處理的話整排溢出卡片右緣）。所以在這裡動作那組自己也是一整
+              // 列，三顆平分它 —— 比讓它們折成兩三列整齊。寬螢幕維持原樣。
+              <div className="flex w-full min-w-0 items-center gap-2 sm:w-auto">
                 {toolbarActions.map((action) => (
                   <Button
                     key={action.label}
@@ -286,8 +297,14 @@ export function DataGrid<TData>({
                     // at sm these sat at 32 beside a 40px field.
                     variant={action.variant ?? "secondary"}
                     onClick={action.onClick}
+                    className="min-w-0 flex-1 px-2 sm:flex-none sm:px-4"
                   >
-                    {action.icon ? <action.icon className="size-3.5" aria-hidden="true" /> : null}
+                    {/* 窄螢幕只留字。三顆按鈕平分一列之後，一顆大約 76 寬，
+                        扣掉內距裝不下「圖示 + 四個字」—— 圖示被壓成一條線，還
+                        不如收起來，標籤本來就把事情講清楚了。 */}
+                    {action.icon ? (
+                      <action.icon className="hidden size-3.5 shrink-0 sm:block" aria-hidden="true" />
+                    ) : null}
                     {action.label}
                   </Button>
                 ))}
