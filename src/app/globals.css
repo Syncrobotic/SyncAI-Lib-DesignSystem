@@ -1240,7 +1240,10 @@
   --lo-scrim: var(--scrim-strong);
   --lo-scrim-blur: 5px;
   --lo-bloom: none;
-  --lo-card-bg: rgba(255, 255, 255, 0.9);
+  /* 0.9 的白疊在 55% 的深色遮罩上，實際畫出來是 #f2f2f3 —— 在亮色模式下那張卡
+     讀起來是灰的，不是白的。收到 0.97（畫出來 #fbfbfb），毛玻璃的質感留著，
+     但卡片本身是白的。 */
+  --lo-card-bg: rgba(255, 255, 255, 0.97);
   --lo-card-border: rgba(83, 71, 168, 0.2);
   --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
   --lo-ring-outer: rgba(84, 71, 168, 0.2);
@@ -3454,7 +3457,10 @@
   --lo-scrim: var(--scrim-strong);
   --lo-scrim-blur: 5px;
   --lo-bloom: none;
-  --lo-card-bg: rgba(255, 255, 255, 0.9);
+  /* 0.9 的白疊在 55% 的深色遮罩上，實際畫出來是 #f2f2f3 —— 在亮色模式下那張卡
+     讀起來是灰的，不是白的。收到 0.97（畫出來 #fbfbfb），毛玻璃的質感留著，
+     但卡片本身是白的。 */
+  --lo-card-bg: rgba(255, 255, 255, 0.97);
   --lo-card-border: rgba(83, 71, 168, 0.2);
   --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
   --lo-ring-outer: rgba(84, 71, 168, 0.2);

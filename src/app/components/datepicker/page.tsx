@@ -101,7 +101,7 @@ const demoTime = { hours: 8, minutes: 28, seconds: 43 };
 
 function DatePickerDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-2">
+    <div className="mx-auto flex w-full max-w-[320px] flex-col gap-2">
       <FieldLabel dark={dark}>Date Pickers</FieldLabel>
       <DatePicker defaultValue={demoDate} avoidCollisions={false} container={container} />
     </div>
@@ -111,15 +111,13 @@ function DatePickerDemo({ dark, container }: { dark?: boolean; container?: HTMLD
 /* ------------------------------------ 02. Date Range Picker ------------------------------------ */
 
 function DateRangePickerDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
-  // The panel is full width here (see the section's previewClassName), so the
-  // demo claims the popover's own 722px and centres that, rather than letting a
-  // 320px field sit alone on the left with the calendar hanging off it.
+  // 欄位跟 01、03 一樣置中，三段才對得齊。兩個月的日曆有 722 寬、欄位只有
+  // 320，所以這裡的日曆改成 center 對齊 —— 維持 start 的話它會從欄位左緣往右
+  // 長出面板外。
   return (
-    <div className="mx-auto flex w-full max-w-[722px] flex-col gap-2">
+    <div className="mx-auto flex w-full max-w-[320px] flex-col gap-2">
       <FieldLabel dark={dark}>Date Range Picker</FieldLabel>
-      <div className="max-w-[320px]">
-        <DateRangePicker defaultValue={demoRange} avoidCollisions={false} container={container} />
-      </div>
+      <DateRangePicker align="center" defaultValue={demoRange} avoidCollisions={false} container={container} />
     </div>
   );
 }
@@ -128,7 +126,7 @@ function DateRangePickerDemo({ dark, container }: { dark?: boolean; container?: 
 
 function TimePickerDemo({ dark, container }: { dark?: boolean; container?: HTMLDivElement | null }) {
   return (
-    <div className="flex w-full max-w-[320px] flex-col gap-2">
+    <div className="mx-auto flex w-full max-w-[320px] flex-col gap-2">
       <FieldLabel dark={dark}>Time Pickers</FieldLabel>
       <TimePicker defaultValue={demoTime} avoidCollisions={false} container={container} />
     </div>

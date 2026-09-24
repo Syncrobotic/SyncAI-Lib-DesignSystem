@@ -60,7 +60,10 @@ function DefaultStatesDemo() {
 // so Radix owns the state and the demo actually toggles.
 function DescriptionDemo({ dark }: { dark?: boolean }) {
   return (
-    <label className="flex w-full cursor-pointer items-start gap-4">
+    // 面板永遠是整欄寬（成對的預覽疊在同一格，不分兩欄），所以有最大寬度的
+    // 示範要自己置中 —— 不然在寬一點的畫面上它就黏在左邊，右半邊整片空的。
+    // 20 的勾選框 + 16 的間距 + 301 的文字 = 337。
+    <label className="mx-auto flex w-full max-w-[337px] cursor-pointer items-start gap-4">
       <span className="flex h-[22px] w-5 shrink-0 flex-col items-start pt-0.5">
         <Checkbox defaultChecked />
       </span>
@@ -103,7 +106,7 @@ function GroupStyleDemo({ dark }: { dark?: boolean }) {
   const noneChecked = !checked.some(Boolean);
 
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-[320px] flex-col gap-4">
       <label className="flex cursor-pointer items-center gap-3 border-b border-(--cb-rule) pb-3">
         <Checkbox
           checked={allChecked ? true : noneChecked ? false : "indeterminate"}
@@ -177,8 +180,11 @@ function TableDemo() {
   const [selected, setSelected] = React.useState([false, true, true, true]);
 
   return (
-    <div className="w-full overflow-x-auto">
-      <table className="w-[372px] max-w-full table-fixed border-separate border-spacing-0 text-left">
+    // 表格不收 max-w-full：table-fixed 的欄寬是寫死的 52/160/160，整張縮到比
+    // 372 窄的時候欄位不會跟著縮，而是溢出被切掉（390 上 Actions 整欄不見）。
+    // 讓它保持 372，外面那層才真的有東西可以捲。
+    <div className="mx-auto w-full max-w-[372px] overflow-x-auto">
+      <table className="w-[372px] table-fixed border-separate border-spacing-0 text-left">
         <thead>
           <tr>
             {tableColumns.map((column) => (

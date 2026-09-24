@@ -151,6 +151,10 @@ export interface DateRangePickerProps
   avoidCollisions?: boolean;
   /** Portal mount node for the popover content (defaults to `document.body`). */
   container?: HTMLElement | null;
+  /** 日曆相對於欄位的對齊。預設 start（檔案畫的樣子）；兩個月的日曆有 722 寬，
+   *  欄位只有 320，所以呼叫端如果是把欄位置中擺的，center 才不會讓日曆整片往
+   *  右邊長出去。 */
+  align?: "start" | "center" | "end";
 }
 
 function DateRangePicker({
@@ -166,6 +170,7 @@ function DateRangePicker({
   onOpenChange,
   avoidCollisions,
   container,
+  align = "start",
   ...props
 }: DateRangePickerProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
@@ -248,7 +253,7 @@ function DateRangePicker({
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
         <PopoverPrimitive.Content
-          align="start"
+          align={align}
           sideOffset={8}
           avoidCollisions={avoidCollisions}
           onOpenAutoFocus={handleOpenAutoFocus}
