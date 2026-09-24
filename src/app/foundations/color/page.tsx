@@ -91,29 +91,32 @@ const semantics: Semantic[] = [
   { name: "Info", token: "--semantic-info", icon: Info, light: "#5676AB", dark: "#60A5FA" },
 ];
 
-/* 中性色階按角色命名，不按階數：一排暗色模式，一排亮色模式，兩排位置一一
-   對應（1275:14422）。`onDark` 決定色塊裡那行標籤要用深的還是淺的。 */
-type Neutral = { token: string; hex: string; desc: string; onDark: boolean; border?: boolean };
+/* 中性色階按角色命名，不按階數（1275:14422）。
+ *
+ * 原本是十個色票排成 5×2 的網格：同一個角色在兩個模式各佔一塊，名字重複出現兩次，
+ * 哪一塊是亮、哪一塊是暗只能靠描述文字分辨。改成一列一個角色、兩欄兩個模式 ——
+ * 讀者要知道的本來就是「同一個角色在兩個模式分別長什麼樣」，那就讓它們並排。 */
+type NeutralRole = {
+  token: string;
+  /** 亮色模式的值。 */
+  light: string;
+  /** 深色模式的值。 */
+  dark: string;
+  desc: string;
+};
 
 /* spec-exempt（色碼）：這一頁在展示顏色本身，下面這些陣列裡的十六進位是「要
    被印出來的內容」，不是樣式 —— 指回 token 的話，色票會變成用自己證明自己，
    而且標籤會印出 var(--…) 這串字。 */
-const neutrals: Neutral[] = [
-  { token: "bg-base", hex: "#0B0B14", desc: "暗背景模式內容背景，頁面最底層", onDark: true },
-  // 檔案的暗色那一列把它寫成 bg-surface0，亮色那一列寫 bg-surface —— 同一個
-  // 角色，兩個名字。程式裡只有 --bg-surface，所以這裡兩列都用它。
-  { token: "bg-surface", hex: "#161626", desc: "暗背景模式選單背景、卡片背景", onDark: true },
-  { token: "text-primary", hex: "#F0F0F5", desc: "暗背景模式主要文字、標題", onDark: false, border: true },
-  { token: "text-secondary", hex: "#B0B0C4", desc: "暗背景模式次要文字、描述內容、圖示", onDark: false },
-  { token: "text-disabled", hex: "#71718A", desc: "暗背景模式禁用狀態文字", onDark: true },
-  { token: "bg-base", hex: "#F5F4FA", desc: "亮背景模式內容背景，頁面最底層", onDark: false, border: true },
-  { token: "bg-surface", hex: "#FFFFFF", desc: "亮背景模式選單背景、卡片背景", onDark: false, border: true },
-  { token: "text-primary", hex: "#1A1A2E", desc: "亮背景模式主要文字、標題", onDark: true },
-  { token: "text-secondary", hex: "#565670", desc: "亮背景模式次要文字、描述內容、圖示", onDark: true },
-  // #8F8FA8 是中間調：白字在上面只有 3.15，墨字有 5.0 —— 這一塊要用墨。
-  { token: "text-disabled", hex: "#8F8FA8", desc: "亮背景模式禁用狀態文字", onDark: false },
+const neutralRoles: NeutralRole[] = [
+  { token: "--bg-base", light: "#F5F4FA", dark: "#0B0B14", desc: "頁面最底層的內容背景" },
+  // 檔案的暗色那一列把它寫成 bg-surface0，亮色那一列寫 bg-surface —— 同一個角色，
+  // 兩個名字。程式裡只有 --bg-surface。
+  { token: "--bg-surface", light: "#FFFFFF", dark: "#161626", desc: "選單與卡片的表面" },
+  { token: "--text-primary", light: "#1A1A2E", dark: "#F0F0F5", desc: "主要文字、標題" },
+  { token: "--text-secondary", light: "#565670", dark: "#B0B0C4", desc: "次要文字、描述、圖示" },
+  { token: "--text-disabled", light: "#8F8FA8", dark: "#71718A", desc: "禁用狀態的文字" },
 ];
-
 /* 元件真正吃的那條灰階。角色色（上面那兩排）講的是「這個顏色負責什麼」，
    這條講的是「中間的階要用哪一個」—— 兩者必須同一個色相，否則同一頁上會
    出現兩種灰。三個端點就是角色色本人：50 是亮色頁面底、800 是深色面板、
@@ -141,7 +144,7 @@ function RampSwatch({ item }: { item: RampStep }) {
   return (
     <div className="flex flex-col gap-2">
       <div
-        className="flex h-20 items-end rounded-sm p-2"
+        className="flex h-14 items-end rounded-sm p-2"
         style={{ background: item.hex, border: light ? "1px solid var(--fc-hairline)" : undefined }}
       >
         <span className="font-mono text-[10px]" style={{ color: light ? "#1a1a2e" : "#ffffff" }}>
@@ -282,31 +285,47 @@ function SemanticCard({ item, mode }: { item: Semantic; mode: "light" | "dark" }
   );
 }
 
-function NeutralSwatch({ item }: { item: Neutral }) {
+/* 角色只給一顆點加色碼，不給色票。
+ *
+ * 顏色長什麼樣子由下面那條階梯負責 —— 這張表要回答的是「這個角色在這個模式是哪一
+ * 個值」，那是查表，不是看色。原本一格是 200×48 的色塊，十格就是半個畫面，而那半
+ * 個畫面講的事階梯已經講過一次了。
+ *
+ * 點給 --fc-hairline 的細線：白那一端在亮色頁上、黑那一端在深色頁上，沒有線就是
+ * 一個看不見的圓。 */
+function RoleValue({ hex }: { hex: string }) {
   return (
-    <div className="flex flex-col gap-3">
-      <div
-        className={`flex h-[100px] flex-col justify-between rounded-md p-3 shadow-[inset_0_2px_4px_0_rgba(0,0,0,0.05)] ${
-          item.border ? "border border-(--neutral-200)" : ""
-        }`}
-        style={{ background: item.hex }}
-      >
-        <span />
-        {/* 標籤與複製鍵坐在色塊裡，顏色跟著色塊深淺走，而且是實色不是半透明：
-            #71718A 與 #8F8FA8 這兩塊中間調上，白與墨都得用到滿才過得了 4.5，
-            半透明的版本最低只有 2.4。清楚優先於低調。 */}
-        <div className="flex items-center gap-1" style={{ color: item.onDark ? "#ffffff" : "#1a1a2e" }}>
-          <span className="font-mono text-xs tracking-[0.9px] uppercase">{item.token}</span>
-        </div>
-      </div>
-      <div className="flex flex-col gap-1">
-        {/* 複製鍵跟著色碼走，跟品牌卡、語意卡、漸層卡同一個位置、同一種內容。 */}
-        <div className="flex items-center gap-2">
-          <p className="text-sm font-bold text-(--fc-heading-strong)">{item.hex}</p>
-          <CopyValue value={item.hex} label={`Copy ${item.hex}`} className="size-4 text-(--text-disabled)" />
+    <div className="flex min-w-0 items-center gap-2">
+      <span
+        aria-hidden="true"
+        className="size-4 shrink-0 rounded-full"
+        style={{ background: hex, border: "1px solid var(--fc-hairline)" }}
+      />
+      <span className="font-mono text-xs text-(--fc-heading-strong)">{hex}</span>
+      <CopyValue value={hex} label={`Copy ${hex}`} className="size-3.5 shrink-0 text-(--text-disabled)" />
+    </div>
+  );
+}
+
+function NeutralRoleRow({ item }: { item: NeutralRole }) {
+  return (
+    // 一列三格：角色在左，兩個模式緊接在後。三欄都給固定寬度而不是讓角色那欄吃掉
+    // 剩下的空間 —— 拉開之後三欄各據一方，眼睛要橫越半個畫面才把它們連起來。
+    // 窄螢幕疊成上下三段，配對關係還在。
+    <div className="grid grid-cols-1 items-center gap-2 border-t border-(--fc-hairline) py-3 first:border-t-0 sm:grid-cols-[minmax(0,300px)_170px_170px] sm:gap-6">
+      <div className="flex min-w-0 flex-col">
+        <div className="flex items-center gap-1.5">
+          <span className="font-mono text-xs text-(--fc-heading-strong)">{item.token}</span>
+          <CopyValue
+            value={`var(${item.token})`}
+            label={`Copy var(${item.token})`}
+            className="size-3.5 shrink-0 text-(--text-disabled)"
+          />
         </div>
         <p className="text-xs leading-snug text-(--fc-body)">{item.desc}</p>
       </div>
+      <RoleValue hex={item.light} />
+      <RoleValue hex={item.dark} />
     </div>
   );
 }
@@ -447,20 +466,33 @@ export default function FoundationsColorPage() {
       <Reveal>
       <section className="flex flex-col gap-8">
         <SectionRule title="Neutral Palette 中性色階" color="var(--fc-anchor-grey)" />
-        <div className="overflow-x-auto rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
-          <div className="grid min-w-[600px] grid-cols-5 gap-x-6 gap-y-10">
-            {neutrals.map((item) => (
-              <NeutralSwatch key={`${item.token}-${item.hex}`} item={item} />
-            ))}
+
+        {/* 兩塊東西，各自有標題：上面是「角色」（誰負責什麼），下面是「階」（元件
+            實際取用哪一格）。原本兩塊長得一模一樣、中間夾一段解說，讀者分不出它們
+            的關係。 */}
+        <div className="flex flex-col gap-4">
+          {/* 不放說明段落：欄標（TOKEN / LIGHT / DARK）與 token 名自己的描述已經把
+              這張表在講什麼說完了，再寫一段是同一件事說兩次。 */}
+          <h4 className="font-sans text-base font-bold text-(--fc-heading-strong)">角色</h4>
+          <div className="rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) px-6 py-5 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px] sm:px-8">
+            {/* 欄標只在能並排的寬度出現；疊起來的時候每一格自己帶色碼，不需要它。 */}
+            <div className="hidden grid-cols-[minmax(0,300px)_170px_170px] gap-6 pb-2 font-sans text-[10px] tracking-[1.5px] text-(--text-secondary) uppercase sm:grid">
+              <span>Token</span>
+              <span>Light</span>
+              <span>Dark</span>
+            </div>
+            <div className="flex flex-col">
+              {neutralRoles.map((item) => (
+                <NeutralRoleRow key={item.token} item={item} />
+              ))}
+            </div>
           </div>
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="max-w-[68ch] text-sm leading-[1.6] text-(--fc-body)">
-            上面兩排是<strong>角色</strong>——每個顏色負責什麼；下面這條是元件實際取用的<strong>階</strong>。
-            兩者必須落在同一個色相上，否則同一個畫面裡會出現兩種灰。三個端點就是角色色本人：
-            50 是亮色頁面底、800 是深色面板、900 是深色頁面底。
-          </p>
+          {/* 同上：三個端點跟角色的對應關係印在色票底下（「= bg-base（亮）」那幾
+              行），不需要再用一段文字重講一次。 */}
+          <h4 className="font-sans text-base font-bold text-(--fc-heading-strong)">階</h4>
           <div className="overflow-x-auto rounded-xl border border-(--fc-hairline) bg-(--fc-glass-bg) p-8 shadow-[0_4px_20px_0_rgba(0,0,0,0.03)] backdrop-blur-[10px]">
             <div className="grid min-w-[860px] grid-cols-10 gap-x-3">
               {neutralRamp.map((item) => (
