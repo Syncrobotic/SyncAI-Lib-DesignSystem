@@ -32,7 +32,7 @@ export function FoundationsSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:block">
+    <aside className="hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:fixed lg:top-16 lg:left-0 lg:block lg:z-20">
       <div className="flex min-h-full flex-col">
         <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
           <h2 className="font-ui text-lg font-bold text-(--fc-sidebar-heading)">Foundations</h2>

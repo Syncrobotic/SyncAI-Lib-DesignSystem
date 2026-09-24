@@ -1,5 +1,6 @@
 "use client";
 
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -35,7 +36,7 @@ function item(label: string, ready = false): ComponentItem {
 const groups: ComponentGroup[] = [
   {
     key: "basic",
-    label: "基礎 Basic",
+    label: "基礎元素",
     icon: Blocks,
     items: [
       item("Button", true),
@@ -48,7 +49,7 @@ const groups: ComponentGroup[] = [
   },
   {
     key: "forms",
-    label: "表單 Forms",
+    label: "表單輸入",
     icon: SlidersHorizontal,
     items: [
       item("Input", true),
@@ -64,7 +65,7 @@ const groups: ComponentGroup[] = [
   },
   {
     key: "data",
-    label: "資料 Data",
+    label: "資料展示",
     icon: Table2,
     items: [
       item("Table", true),
@@ -83,7 +84,7 @@ const groups: ComponentGroup[] = [
   },
   {
     key: "navigation",
-    label: "導航 Navigation",
+    label: "導航",
     icon: Compass,
     items: [
       item("Tabs", true),
@@ -98,7 +99,7 @@ const groups: ComponentGroup[] = [
   },
   {
     key: "overlay",
-    label: "浮層 Overlay",
+    label: "反饋",
     icon: Layers,
     items: [
       item("Dialog", true),
@@ -115,27 +116,41 @@ const groups: ComponentGroup[] = [
 
 export function ComponentsSidebar() {
   const pathname = usePathname();
+  const asideRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    // keep legacy behaviour for dynamic pages, but Foundations-style uses CSS sticky
+    const aside = asideRef.current;
+    if (!aside) return;
+    // Nothing else required; CSS handles sticky behaviour similar to FoundationsSidebar
+  }, []);
+
+  const anyActive = groups.some((g) => g.items.some((it) => pathname === `/components/${it.slug}`));
 
   return (
-    <aside className="sticky top-16 hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:block">
+    <aside ref={asideRef} className="hidden h-[calc(100dvh-4rem)] w-64 shrink-0 overflow-y-auto border-r border-(--fc-hairline) bg-white lg:fixed lg:top-16 lg:left-0 lg:block lg:z-20">
       <div className="flex min-h-full flex-col">
         <div className="flex flex-col items-start gap-1 px-6 pb-8 pt-10">
           <h2 className="font-ui text-lg font-bold text-(--fc-sidebar-heading)">Components</h2>
           <p className="font-ui text-xs text-(--fc-nav-muted) opacity-60">v1.0.4-alpha</p>
         </div>
 
-        <nav className="flex flex-col gap-1 px-4 pb-8">
+        <nav className="flex flex-col gap-1 px-4">
           {groups.map((group) => {
             const groupActive = group.items.some((it) => pathname === `/components/${it.slug}`);
+            const isOpen = groupActive || (!anyActive && group.key === "basic");
+            const summaryColorClass = isOpen ? 'text-[#5347A8] font-bold' : 'text-[#605D7A] font-normal hover:text-[#5347A8]';
             return (
-              <details key={group.key} className="group" open={groupActive || group.key === "basic"}>
-                <summary className="flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-ui text-sm font-bold text-(--fc-nav-muted) transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+              <details key={group.key} className="group mb-2" open={isOpen}>
+                <summary
+                  className={`flex h-9 cursor-pointer list-none items-center justify-between rounded px-3 py-2 font-ui text-sm transition-colors [&::-webkit-details-marker]:hidden ${summaryColorClass}`}
+                >
                   <span className="flex items-center gap-4">
-                    <group.icon className="size-5" aria-hidden="true" />
+                    <group.icon className="size-5 text-current" aria-hidden="true" />
                     {group.label}
                   </span>
                   <ChevronDown
-                    className="size-3 shrink-0 text-(--fc-nav-muted) transition-transform group-open:rotate-180"
+                    className="size-3 shrink-0 transition-transform group-open:rotate-180 text-current"
                     aria-hidden="true"
                   />
                 </summary>
@@ -181,3 +196,4 @@ export function ComponentsSidebar() {
     </aside>
   );
 }
+

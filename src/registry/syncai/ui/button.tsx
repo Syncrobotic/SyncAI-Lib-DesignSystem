@@ -10,12 +10,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "border border-primary/30 bg-primary bg-[image:var(--btn-gradient-primary)] text-primary-foreground shadow-[var(--btn-glow-primary)] hover:brightness-110",
+          default:
+            "border border-primary/30 bg-primary bg-[image:var(--btn-gradient-primary)] text-white shadow-[var(--btn-glow-primary)] hover:bg-[image:linear-gradient(90deg,#6859D3,#3B2E8F)] active:bg-[image:linear-gradient(90deg,#403782,#2B2269,#1C163D)]",
         destructive:
-          "border border-destructive/30 bg-destructive bg-[image:var(--btn-gradient-destructive)] text-destructive-foreground shadow-[var(--btn-glow-destructive)] hover:brightness-110",
+          "border border-destructive/30 bg-destructive bg-[image:var(--btn-gradient-destructive)] text-white shadow-[var(--btn-glow-destructive)] hover:brightness-110",
         outline: "border bg-background shadow-e1 hover:bg-accent hover:text-accent-foreground",
-        secondary: "border border-primary/20 bg-primary/5 text-primary backdrop-blur-sm hover:bg-primary/10",
+        secondary:
+          "border border-white/20 bg-white/5 text-white backdrop-blur-sm shadow-[0_7.5px_20px_rgba(0,0,0,0.05)] hover:bg-[rgba(241,223,255,0.12)] hover:border-[rgba(241,223,255,0.85)] active:bg-[rgba(241,223,255,0.18)] active:border-[rgba(241,223,255,0.9)]",
+        secondaryLight:
+          "rounded-[8px] border border-[rgba(83,71,168,0.2)] bg-[rgba(83,71,168,0.05)] text-[#3B2E8F] backdrop-blur-[4px] shadow-[0_7.5px_20px_rgba(0,0,0,0.05)] hover:bg-[rgba(83,71,168,0.12)] hover:border-[rgba(83,71,168,0.4)] active:bg-[rgba(83,71,168,0.18)] active:border-[rgba(83,71,168,0.2)]",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },

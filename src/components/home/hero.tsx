@@ -46,7 +46,7 @@ export function Hero() {
 
         <StaggerItem className="flex w-full flex-wrap items-start gap-4 pt-6">
           <Link
-            href="#"
+            href="/start"
             className="relative flex h-12 items-center justify-center overflow-hidden rounded-lg border border-[rgba(83,71,168,0.3)] px-6 text-base uppercase tracking-[1.4px] text-white shadow-[0_10px_30px_-10px_rgba(45,36,99,0.4)]"
             style={{
               backgroundImage:

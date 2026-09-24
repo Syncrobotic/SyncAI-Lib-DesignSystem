@@ -85,6 +85,16 @@ export default function ButtonPage() {
             className="pointer-events-none absolute inset-0 opacity-60"
             style={{ background: "radial-gradient(circle at 30% 20%, rgba(83,71,168,0.25) 0%, transparent 60%)" }}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(135deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 24px), radial-gradient(circle at 70% 80%, rgba(255,255,255,0.02), transparent 40%)",
+              mixBlendMode: "overlay",
+              opacity: 0.8,
+            }}
+          />
           <Button size="lg" className="relative w-full max-w-[286px]">
             Execute Primary Flux
           </Button>
@@ -132,7 +142,7 @@ export default function ButtonPage() {
         <Reveal>
           <ShowcaseSection title="02. Secondary" code={'<Button variant="secondary">Secondary Flux</Button>'}>
             <PreviewPanel>
-              <Button variant="secondary" size="lg">
+              <Button variant="secondaryLight" size="lg">
                 Secondary Flux
               </Button>
             </PreviewPanel>
