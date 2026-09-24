@@ -8,10 +8,17 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "SyncAI button with variants, sizes, loading and asChild.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/button.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/button.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -19,10 +26,15 @@
       "type": "registry:ui",
       "title": "Badge",
       "description": "SyncAI badge with semantic color variants, solid/soft tones, sizes, pill/circle shapes and a bare notification dot.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/badge.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/badge.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -30,10 +42,16 @@
       "type": "registry:ui",
       "title": "Chip",
       "description": "SyncAI chip with primary/secondary/semantic color variants, sizes, a keyboard-accessible selectable/toggle state and a dismiss (×) control.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/chip.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/chip.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -41,10 +59,44 @@
       "type": "registry:ui",
       "title": "Divider",
       "description": "SyncAI divider built on Radix Separator with horizontal/vertical orientations, small/medium/large structural weight and a centered/left/right \"with label\" variant.",
-      "dependencies": ["radix-ui", "class-variance-authority"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/divider.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "SyncAI Field — the shell a form control sits in: label, required mark, the control, and one line that is either a hint or the reason it was refused, with the aria wiring between them.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/syncai/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "loading-overlay",
+      "type": "registry:ui",
+      "title": "Loading Overlay",
+      "description": "SyncAI Loading Overlay — the blocking full-window scrim and glass card for long, uninterruptible async work: three counter-rotating rings around a pulsing dot, a caption, and a complete state that resolves to a tick.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/syncai/ui/loading-overlay.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -55,7 +107,10 @@
       "dependencies": [],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/skeleton.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -63,10 +118,17 @@
       "type": "registry:ui",
       "title": "Avatar",
       "description": "SyncAI avatar built on Radix Avatar with image/initials/icon fallback, sizes, circle/rounded-square shapes, an optional presence status dot, and an overlapping AvatarGroup with +N overflow.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/avatar.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -74,10 +136,15 @@
       "type": "registry:ui",
       "title": "Input",
       "description": "SyncAI text input and textarea with size and invalid/disabled states.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/input.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/input.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -85,10 +152,17 @@
       "type": "registry:ui",
       "title": "Select",
       "description": "SyncAI select built on Radix Select with size, invalid and disabled states.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/select.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/select.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -96,10 +170,16 @@
       "type": "registry:ui",
       "title": "Combobox",
       "description": "SyncAI searchable combobox and multi-select autocomplete (with creatable chips) built on Radix Popover.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/combobox.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -107,10 +187,16 @@
       "type": "registry:ui",
       "title": "Checkbox",
       "description": "SyncAI checkbox built on Radix Checkbox with checked, indeterminate, disabled and invalid states.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/checkbox.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -118,10 +204,15 @@
       "type": "registry:ui",
       "title": "Radio Group",
       "description": "SyncAI radio group built on Radix RadioGroup with checked, disabled and invalid states.",
-      "dependencies": ["radix-ui"],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/radio-group.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -129,10 +220,15 @@
       "type": "registry:ui",
       "title": "Switch",
       "description": "SyncAI switch built on Radix Switch with checked, disabled and invalid states.",
-      "dependencies": ["radix-ui"],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/switch.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/switch.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -140,10 +236,15 @@
       "type": "registry:ui",
       "title": "Slider",
       "description": "SyncAI slider built on Radix Slider with single/range values, sizes, disabled and invalid states.",
-      "dependencies": ["radix-ui"],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/slider.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/slider.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -151,10 +252,16 @@
       "type": "registry:ui",
       "title": "Calendar",
       "description": "SyncAI calendar built on react-day-picker with single and range selection.",
-      "dependencies": ["react-day-picker", "lucide-react"],
+      "dependencies": [
+        "react-day-picker",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/calendar.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/calendar.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -162,10 +269,20 @@
       "type": "registry:ui",
       "title": "Date Picker",
       "description": "SyncAI date & date-range picker combining an Input trigger with a Popover Calendar.",
-      "dependencies": ["radix-ui", "react-day-picker", "lucide-react"],
-      "registryDependencies": ["calendar", "input"],
+      "dependencies": [
+        "radix-ui",
+        "react-day-picker",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "calendar",
+        "input"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/date-picker.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -173,10 +290,18 @@
       "type": "registry:ui",
       "title": "Time Picker",
       "description": "SyncAI digital time picker with an Input trigger and Popover hour/minute/second dials.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": ["input"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "input"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/time-picker.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/time-picker.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -184,10 +309,17 @@
       "type": "registry:ui",
       "title": "File Upload",
       "description": "SyncAI drag-and-drop file upload dropzone with a file list (progress, success/error) plus a compact button trigger.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["button"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/file-upload.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/file-upload.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -195,10 +327,15 @@
       "type": "registry:ui",
       "title": "Table",
       "description": "SyncAI data table primitives (Table/TableHeader/TableBody/TableFooter/TableRow/TableHead/TableCell/TableCaption) with a tinted header, hairline row dividers, hover/selected row states, a bordered card shell, striped rows, sortable headers with a directional chevron, and per-cell alignment.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/table.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/table.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -206,10 +343,22 @@
       "type": "registry:ui",
       "title": "Data Grid",
       "description": "SyncAI advanced data grid built on the Table primitives: sortable columns with a directional chevron, checkbox row selection with a select-all header and a selection-driven contextual toolbar, a search + import/export/add toolbar, drag-to-reorder rows, a sticky/frozen leading column, and a rows-per-page + pager footer.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["table", "checkbox", "input", "button", "select"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "table",
+        "checkbox",
+        "input",
+        "button",
+        "select",
+        "pagination"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/data-grid.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/data-grid.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -217,10 +366,15 @@
       "type": "registry:ui",
       "title": "List",
       "description": "SyncAI list primitives (List/ListItem/ListItemLeading/ListItemContent/ListItemTitle/ListItemDescription/ListItemMeta/ListItemTrailing) with a divided single-shell variant and a card-per-row variant, plus interactive/selected row states.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/list.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/list.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -228,10 +382,15 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "SyncAI card content-container primitives (Card/CardHeader/CardTitle/CardDescription/CardAction/CardMedia/CardContent/CardFooter) with flat/outlined/elevated shell variants, an optional hover lift, and a media thumbnail slot with a presence/status dot.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/card.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/card.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -239,10 +398,16 @@
       "type": "registry:ui",
       "title": "Empty State",
       "description": "SyncAI empty state guidance component — an icon chip + title + description + optional action button(s) for no-data, no-results, error, and onboarding scenarios, in lg/md/sm sizes and stacked/inline orientations.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/empty-state.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/empty-state.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -250,10 +415,15 @@
       "type": "registry:ui",
       "title": "Description List",
       "description": "SyncAI description list primitives (DescriptionList/DescriptionItem/DescriptionTerm/DescriptionDetails) built on semantic dl/dt/dd, with horizontal (divided row), vertical (stacked), and grid (3-column) layout variants for read-only title/content data.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/description-list.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/description-list.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -261,10 +431,17 @@
       "type": "registry:ui",
       "title": "Accordion",
       "description": "SyncAI Accordion/Collapse built on Radix Accordion — separated/bordered/filled panel variants, single (mutually-exclusive) or multiple (independent) open behavior, an animated rotating chevron, and a disabled lock-glyph state.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/accordion.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -272,10 +449,16 @@
       "type": "registry:ui",
       "title": "Progress",
       "description": "SyncAI Progress built on Radix Progress — a linear track/gradient-fill bar with sm/md/lg sizes, plus a hand-built SVG CircularProgress ring with an optional centered percentage label. Both support success/warning/error semantic fills and an indeterminate state.",
-      "dependencies": ["radix-ui", "class-variance-authority"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/progress.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/progress.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -283,10 +466,16 @@
       "type": "registry:ui",
       "title": "Statistic",
       "description": "SyncAI Statistic/KPI — a high-impact numeral display with label, optional prefix/suffix, an up/down trend delta pill (success/error), an optional leading icon, and an optional mini sparkline, in plain/card/gradient shell variants.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/statistic.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/statistic.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -294,10 +483,15 @@
       "type": "registry:ui",
       "title": "Chart",
       "description": "SyncAI Chart — a themed Recharts wrapper (ChartContainer/ChartTooltip/ChartTooltipContent/ChartLegend/ChartLegendContent) mapping data series onto brand/semantic color tokens, for line, area, vertical/horizontal bar (simple/clustered/stacked), pie/donut, and radial (single/stacked/clustered) charts.",
-      "dependencies": ["recharts"],
+      "dependencies": [
+        "recharts"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/chart.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/chart.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -305,10 +499,16 @@
       "type": "registry:ui",
       "title": "Timeline",
       "description": "SyncAI Timeline primitives (Timeline/TimelineItem/TimelineItemLabel/TimelineContent/TimelineHeader/TimelineTitle/TimelineTime/TimelineDescription) linking events, tasks, or a history log in vertical order, with done/current/pending/error node states and default/compact rail sizes.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/timeline.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/timeline.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -316,10 +516,17 @@
       "type": "registry:ui",
       "title": "Tree View",
       "description": "SyncAI TreeView — a recursive folder/file hierarchy browser with expand/collapse, an optional icon + byte-size display, an active-row highlight, and a checkable multi-select mode with parent/indeterminate propagation across descendants. Full roving-tabindex keyboard navigation (arrows, Home/End, Enter/Space).",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": ["checkbox"],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "checkbox"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/tree-view.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/tree-view.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -327,10 +534,30 @@
       "type": "registry:ui",
       "title": "Tabs",
       "description": "SyncAI Tabs built on Radix Tabs — underline (Ghost Line), capsule (Floating Capsule) and enclosed shell variants, sm/md/lg sizes, an animated gradient active indicator, icon/badge composition via children, and a disabled trigger state.",
-      "dependencies": ["radix-ui", "class-variance-authority"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/tabs.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "SyncAI Segmented control — a single-select track of mutually exclusive options with controlled/uncontrolled selection, radiogroup semantics, arrow-key roving focus (Home/End included) and per-option disabling.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/syncai/ui/segmented.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -338,10 +565,16 @@
       "type": "registry:ui",
       "title": "Breadcrumb",
       "description": "SyncAI Breadcrumb primitives (Breadcrumb/BreadcrumbList/BreadcrumbItem/BreadcrumbLink/BreadcrumbPage/BreadcrumbSeparator/BreadcrumbEllipsis) tracing the current page's position in the site hierarchy, with slash or chevron separators and a collapsible ellipsis (optional dropdown of hidden ancestors).",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/breadcrumb.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/breadcrumb.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -349,10 +582,17 @@
       "type": "registry:ui",
       "title": "Pagination",
       "description": "SyncAI Pagination primitives (Pagination/PaginationContent/PaginationItem/PaginationLink/PaginationFirst/PaginationPrevious/PaginationNext/PaginationLast/PaginationEllipsis) for stepping through a set of related pages — a plain numbered switcher, or first/prev/next/last jump controls paired with a page-size selector for data-heavy tables.",
-      "dependencies": ["lucide-react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "select"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/pagination.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -360,10 +600,15 @@
       "type": "registry:ui",
       "title": "Stepper",
       "description": "SyncAI Stepper primitives (Stepper/StepperItem/StepperIndicator/StepperConnector/StepperContent/StepperTitle/StepperDescription) guiding a user through a multi-step task, with completed/current/upcoming/error node states, a connector that lights up as steps complete, horizontal/vertical orientation and optional clickable steps.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/stepper.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/stepper.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -371,10 +616,18 @@
       "type": "registry:ui",
       "title": "Dropdown Menu",
       "description": "SyncAI Dropdown Menu primitives built on Radix DropdownMenu — Trigger/Content/Item/CheckboxItem/RadioGroup/RadioItem/Label/Separator/Shortcut/Sub for collecting a set of commands or navigation links into a transient, non-modal overlay, with icons, destructive/disabled items, section labels/dividers, and nested submenus.",
-      "dependencies": ["radix-ui", "lucide-react"],
-      "registryDependencies": [],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "menu"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/dropdown-menu.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -382,10 +635,16 @@
       "type": "registry:ui",
       "title": "Menu",
       "description": "SyncAI Menu primitives — Item/Group/Label/Separator/Shortcut/Sub for vertically listing a set of related commands, links or state toggles. A purely static layout building block with no built-in floating/portal logic; the parent container (Dropdown, Sidebar, Command Palette, ...) decides how it is presented.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/menu.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/menu.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -393,10 +652,15 @@
       "type": "registry:ui",
       "title": "Sidebar",
       "description": "SyncAI Sidebar — a persistent primary-navigation shell (Header/Brand/Toggle, Nav/Section/Group, NestedItem, Footer/Action/User) with collapsible details/summary categories, active leaf and nested-item states, and an icon-only collapsed \"rail\" state.",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/sidebar.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -404,10 +668,15 @@
       "type": "registry:ui",
       "title": "Anchor Nav",
       "description": "SyncAI Anchor Nav — an in-page table-of-contents element with vertical rail, horizontal capsule and marketing-landing shells, a glowing active-section indicator, nested sub-items, and a built-in click-to-scroll / IntersectionObserver scrollspy link to the page.",
-      "dependencies": ["class-variance-authority"],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/anchor-nav.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/anchor-nav.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -415,10 +684,17 @@
       "type": "registry:ui",
       "title": "Dialog",
       "description": "SyncAI Dialog (Modal) — a Radix-powered, page-topmost overlay for interrupting the current flow to confirm a destructive action, collect required input, or surface critical information, with an animated overlay/content pair, sm/default/lg sizes, and a built-in close control.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/dialog.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -426,10 +702,17 @@
       "type": "registry:ui",
       "title": "Drawer",
       "description": "SyncAI Drawer — a Radix-powered, screen-edge sliding surface for secondary tasks, details, or expanded forms tied to the current page context, with configurable top/right/bottom/left sides, sm/default/lg sizes, an animated overlay/content pair, and a built-in close control.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/drawer.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/drawer.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -437,10 +720,15 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "SyncAI Popover — a Radix-powered, origin-anchored micro-surface for supplementary actions, forms, or hints that float in place around their trigger without interrupting the current workflow, with configurable side/align placement, an optional arrow, and animated open/close.",
-      "dependencies": ["radix-ui"],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/popover.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/popover.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -448,21 +736,35 @@
       "type": "registry:ui",
       "title": "Tooltip",
       "description": "SyncAI Tooltip — a Radix-powered hover/focus micro-explainer whose surface inverts against the ambient theme (dark chip in light mode, light chip in dark mode), with configurable side/align placement, an optional arrow, and animated open/close.",
-      "dependencies": ["radix-ui"],
+      "dependencies": [
+        "radix-ui"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/tooltip.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "SyncAI Toast — a Radix-powered, non-blocking ambient feedback surface that appears at the screen edge and auto-dismisses, with success/info/warning/error and icon-less \"simple\" variants, swipe-to-dismiss, configurable viewport position, and a small useToastQueue hook for driving it imperatively.",
-      "dependencies": ["radix-ui", "class-variance-authority", "lucide-react"],
-      "registryDependencies": [],
+      "description": "SyncAI Toast — ambient, non-blocking post-action feedback on Radix Toast: six viewport positions, a semantic card that is Alert's own, and an inverted single-line chip.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "alert"
+      ],
       "files": [
-        { "path": "src/registry/syncai/ui/toast.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/toast.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -470,10 +772,16 @@
       "type": "registry:ui",
       "title": "Inline Alert",
       "description": "SyncAI inline status banner (Alert/AlertTitle/AlertDescription) with info/success/warning/error/neutral variants, solid/soft tones, an optional leading status icon, and optional action/dismiss slots — for in-flow page notices rather than Toast's floating ambient feedback.",
-      "dependencies": ["class-variance-authority", "lucide-react"],
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/alert.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/alert.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
@@ -481,21 +789,32 @@
       "type": "registry:ui",
       "title": "Command Palette",
       "description": "SyncAI Command Palette — a Radix-powered, global spotlight-style modal with a search input, a filterable and keyboard-navigable (↑↓/Enter) command list grouped by category, per-item icon/label/description/keyboard-shortcut hint, a no-results empty state, and a footer navigation legend.",
-      "dependencies": ["radix-ui", "lucide-react"],
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/command-palette.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
       ]
     },
     {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",
-      "description": "SyncAI Spinner — a compact currentColor SVG ring loading indicator with xs–xl sizes, primary/current/muted/on-brand/semantic tones, an optional visible label, and a LoadingOverlay wrapper that scrims and centers a spinner over in-flight content.",
-      "dependencies": ["class-variance-authority"],
+      "description": "SyncAI Spinner — a compact currentColor SVG ring loading indicator with xs–xl sizes, primary/current/muted/on-brand/semantic tones and an optional visible label, for inline and in-button use.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [],
       "files": [
-        { "path": "src/registry/syncai/ui/spinner.tsx", "type": "registry:ui" }
+        {
+          "path": "src/registry/syncai/ui/spinner.tsx",
+          "type": "registry:ui"
+        }
       ]
     }
   ]
