@@ -944,6 +944,13 @@
   --fc-tab-rule: rgba(201, 196, 212, 0.2);
 
   /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
+  /* 首頁大標「SYNCROBOTIC團隊」那一段的漸層。原本兩個模式共用
+     --brand-syncrobotic → --brand-active-tint，而那兩個值各有一端會死在自己的底
+     上：亮色的尾端 #dcd6ff 對 #f5f4fa 只有 1.27:1，深色的起點 #5347a8 對 #0b0b14
+     只有 2.64:1（大字的門檻是 3）。所以兩個模式各走自己的一段，值都取自既有的品牌
+     色階，兩端都在門檻之上。 */
+  --fc-hero-gradient-from: var(--brand-btn-to); /* #2d2463 — 12.4:1 */
+  --fc-hero-gradient-to: var(--brand-syncrobotic); /* #5347a8 — 6.8:1 */
   --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
   --fc-orbie-light: #00a3ff;
   --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
@@ -1605,6 +1612,9 @@
   --fc-tab-rule: rgba(255, 255, 255, 0.12);
   --fc-nav-muted: var(--text-secondary);
   --fc-nav-active: var(--text-primary);
+  /* 深色反過來走品牌的亮階（見 :root 的說明）。 */
+  --fc-hero-gradient-from: var(--brand-active-dark); /* #8d80ef — 6.0:1 */
+  --fc-hero-gradient-to: var(--brand-active-tint); /* #dcd6ff — 14.1:1 */
   --fc-sidebar-heading: var(--brand-active-tint);
   --fc-body: var(--text-secondary);
   --fc-heading-strong: var(--text-primary);
@@ -2687,6 +2697,13 @@
      翻成 --neutral-300，那個值比內文的 #f0f0f5 還暗一階，標題會比內文輕。 */
   --fc-page-title: var(--fc-anchor-grey);
   --fc-tab-rule: rgba(201, 196, 212, 0.2);
+  /* 首頁大標「SYNCROBOTIC團隊」那一段的漸層。原本兩個模式共用
+     --brand-syncrobotic → --brand-active-tint，而那兩個值各有一端會死在自己的底
+     上：亮色的尾端 #dcd6ff 對 #f5f4fa 只有 1.27:1，深色的起點 #5347a8 對 #0b0b14
+     只有 2.64:1（大字的門檻是 3）。所以兩個模式各走自己的一段，值都取自既有的品牌
+     色階，兩端都在門檻之上。 */
+  --fc-hero-gradient-from: var(--brand-btn-to); /* #2d2463 — 12.4:1 */
+  --fc-hero-gradient-to: var(--brand-syncrobotic); /* #5347a8 — 6.8:1 */
   --fc-gradient-syncrobotic: linear-gradient(137.4deg, var(--brand-syncrobotic) 0%, var(--fc-sidebar-heading) 100%);
   --fc-orbie-light: #00a3ff;
   --fc-gradient-orbie: linear-gradient(137.4deg, var(--brand-orbie) 0%, var(--fc-orbie-light) 100%);
@@ -4002,6 +4019,14 @@
   --animate-cascade-rise: cascade-rise 3.2s var(--easing-standard) infinite;
   --animate-exit-pulse: exit-pulse 2.6s var(--easing-accelerate) infinite;
 
+  /* ---- Hero (首頁) ----
+     標題那段品牌漸層有一條亮帶掃過。6 秒配 300% 的底圖寬度 —— 第一版是 9 秒配
+     200%，亮帶的行程只有一個字寬，看不太出來。背景那層飄動的線在 canvas 上自己
+     算（見 floating-lines.tsx），不走 CSS 動畫。
+     prefers-reduced-motion 由檔尾那個總開關關掉。 */
+  --animate-hero-sweep: hero-sweep 6s var(--easing-standard) infinite;
+
+
   /* ---- Page transition (App Router `template.tsx`) ---- */
   --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
 
@@ -4097,6 +4122,16 @@
 @keyframes page-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-sweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @keyframes skeleton-shimmer {
