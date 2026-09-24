@@ -2,10 +2,16 @@
 
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown, Menu, Search } from "lucide-react";
 import { Slot as SlotPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncai/ui/dropdown-menu";
 import { SearchInput } from "@/registry/syncai/ui/search-input";
 
 /* ---------------------------------------------------------------------------
@@ -82,13 +88,106 @@ function TopBarTitle({ className, ...props }: React.ComponentProps<"h2">) {
   );
 }
 
-function TopBarNav({ className, ...props }: React.ComponentProps<"nav">) {
+export interface TopBarNavProps extends React.ComponentProps<"nav"> {
+  /** 窄螢幕（md 以下）把這排連結收成一顆漢堡。一條有四、五個去處的導覽在手機
+   *  寬度上排不下 —— 不收的話每一項會被壓成省略號，或整排推出畫面。
+   *
+   *  預設關著：有些呼叫端在外層就處理掉了（這個站的 SiteNav 自己有一顆漢堡，
+   *  導覽是 hidden lg:flex），再收一次會出現兩顆。 */
+  collapsible?: boolean;
+  /** 收起來的分界點，預設 md。整頁寬的頁首用 md 就好；如果這條 bar 活在一個更窄
+   *  的容器裡（例如文件站的預覽框），就往上調到容器真的裝得下整排為止。 */
+  collapseAt?: keyof typeof collapseClasses;
+  /** 漢堡的可及名稱。 */
+  collapseLabel?: string;
+}
+
+/* 分界點得是寫死的字串，Tailwind 掃的是原始碼，組出來的 class 名它看不到。 */
+const collapseClasses = {
+  sm: { nav: "max-sm:order-first", links: "hidden sm:contents", trigger: "sm:hidden" },
+  md: { nav: "max-md:order-first", links: "hidden md:contents", trigger: "md:hidden" },
+  lg: { nav: "max-lg:order-first", links: "hidden lg:contents", trigger: "lg:hidden" },
+  xl: { nav: "max-xl:order-first", links: "hidden xl:contents", trigger: "xl:hidden" },
+} as const;
+
+function TopBarNav({
+  className,
+  collapsible = false,
+  collapseAt = "md",
+  collapseLabel = "開啟導覽",
+  children,
+  ...props
+}: TopBarNavProps) {
+  const at = collapseClasses[collapseAt];
+  const items = React.Children.toArray(children).filter(React.isValidElement);
+  // 一、兩個去處在手機上還排得下，收成漢堡反而多一次點擊。
+  const collapse = collapsible && items.length > 2;
+
   return (
+    // 漢堡留在同一個 <nav> 裡，不是它的兄弟節點 —— 呼叫端的 inert、aria-label
+    // 與「搜尋展開時整排讓位」那組 class 都掛在 <nav> 上，拆出去的話漢堡不會
+    // 跟著讓位，搜尋框掃出來時會壓到它。位置改用 order 排，不用改 DOM。
+    //
+    // contents（不是 flex）：md 以上這層要消失在排版裡，連結才仍然是 nav 的
+    // 直接子項，gap-6 才數得到它們。
     <nav
       data-slot="top-bar-nav"
-      className={cn("flex min-w-0 items-center gap-6", className)}
+      className={cn(
+        "flex min-w-0 items-center gap-6",
+        // 收起來的時候整條 nav 只剩那顆漢堡，把它排到最前面 —— 手機上的頁首，
+        // 漢堡慣例在標誌左邊。order 只在同一層的兄弟之間有效，所以 nav 要跟
+        // 標誌是同一層（01、02、06 是 bar 的直接子項，03 是跟標誌同一個 group）。
+        collapse && at.nav,
+        className,
+      )}
       {...props}
-    />
+    >
+      {collapse ? <span className={at.links}>{children}</span> : children}
+      {collapse ? <TopBarNavMenu items={items} label={collapseLabel} triggerClassName={at.trigger} /> : null}
+    </nav>
+  );
+}
+
+/** 收起來的那排導覽。項目直接讀 TopBarLink 的 props —— 不比對 child.type：跨
+ *  RSC 邊界時 TopBarLink 會是 client reference，型別比對會全部落空。 */
+function TopBarNavMenu({
+  items,
+  label,
+  triggerClassName,
+}: {
+  items: React.ReactElement[];
+  label: string;
+  triggerClassName: string;
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <TopBarIconButton aria-label={label} className={triggerClassName}>
+          <Menu aria-hidden="true" />
+        </TopBarIconButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        {items.map((item, index) => {
+          const props = item.props as TopBarLinkProps;
+          // asChild 的連結（框架的 Link）原樣交給選單項目，href 與 onClick 都在
+          // 它自己身上；一般的就照 props 重畫一個 <a>。
+          const slotted = props.asChild ? (React.Children.only(props.children) as React.ReactElement) : null;
+          return (
+            <DropdownMenuItem key={index} asChild>
+              {slotted ? (
+                React.cloneElement(slotted, {
+                  "aria-current": props.active ? "page" : undefined,
+                } as React.HTMLAttributes<HTMLElement>)
+              ) : (
+                <a href={props.href} onClick={props.onClick} aria-current={props.active ? "page" : undefined}>
+                  {props.children}
+                </a>
+              )}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 

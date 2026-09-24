@@ -65,6 +65,18 @@ function Bell({ className }: { className?: string }) {
  */
 const LOGO = "dark:brightness-0 dark:invert";
 
+// 窄螢幕只留圖記：字標 88 寬，在 390 的頁首上一個人吃掉四分之一，而這幾條
+// bar 上該留著的（導覽、搜尋、帳號、主要動作）都比它急。
+const MARK_ONLY = "hidden sm:block";
+
+// 文件站的預覽框比整頁窄得多：量到 01 那條整排要 778 的框，而面板到了 xl
+// 才有 880。所以這裡把分界點往上調到 xl —— 元件本身的預設仍然是 md。
+const COLLAPSE_AT = "xl" as const;
+
+// 收起來之後漢堡與標誌之間要是 16，跟站台頁首一致（SiteNav 是 gap-4 lg:gap-10），
+// 不是 bar 桌機版的 24 —— 下面那幾條 bar（與 03 的那個 group）因此都帶著
+// max-xl:gap-4。class 寫死在各自的 className 上，Tailwind 掃的是原始碼。
+
 /**
  * Radix portals a menu to `document.body`, which escapes the `.dark` class on
  * the dark panel and leaves it wearing the light palette. Mounting an anchor
@@ -114,12 +126,17 @@ function StandardGlobalDemo({ container }: { container?: HTMLDivElement | null }
   const [searching, setSearching] = React.useState(false);
 
   return (
-    <TopBar className="justify-between">
-      <TopBarGroup>
-        <Logo className={LOGO} />
+    <TopBar className="justify-between max-xl:gap-4">
+      {/* 窄畫面上漢堡排到最前面（order），但 bar 是 justify-between —— 空白
+          會平均分到每個縫隙，標誌就被推到中間。把剩下的空白全給標誌右邊，
+          漢堡與標誌才貼在一起，動作那組仍然靠右。 */}
+      <TopBarGroup className="max-xl:mr-auto">
+        <Logo className={LOGO} wordmarkClassName={MARK_ONLY} />
+        {/* 工作區膠囊在手機上收起來：這條 bar 上標誌、導覽、搜尋、通知與帳號
+            都得留著，膠囊是其中最能等的一個（切換工作區不是每天做的事）。 */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <TopBarWorkspace>{workspace}</TopBarWorkspace>
+            <TopBarWorkspace className="hidden sm:inline-flex">{workspace}</TopBarWorkspace>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" container={container}>
             {WORKSPACES.map((name) => (
@@ -132,6 +149,8 @@ function StandardGlobalDemo({ container }: { container?: HTMLDivElement | null }
       </TopBarGroup>
 
       <TopBarNav
+        collapsible
+        collapseAt={COLLAPSE_AT}
         aria-label="產品導覽"
         inert={searching}
         className={cn(NAV_YIELD, searching ? "opacity-0" : "opacity-100 delay-150")}
@@ -161,9 +180,12 @@ function TabbedDemo() {
   const links = useNav(PRODUCT_NAV, "Foundations");
 
   return (
-    <TopBar size="md" className="justify-between">
-      <Logo className={LOGO} />
-      <TopBarNav aria-label="產品導覽">
+    <TopBar size="md" className="justify-between max-xl:gap-4">
+      {/* 窄畫面上漢堡排到最前面（order），但 bar 是 justify-between —— 空白
+          會平均分到每個縫隙，標誌就被推到中間。把剩下的空白全給標誌右邊，
+          漢堡與標誌才貼在一起，動作那組仍然靠右。 */}
+      <Logo className={cn(LOGO, "max-xl:mr-auto")} wordmarkClassName={MARK_ONLY} />
+      <TopBarNav collapsible collapseAt={COLLAPSE_AT} aria-label="產品導覽">
         {links.map((link) => (
           <TopBarLink key={link.label} href="#" active={link.active} onClick={link.onClick}>
             {link.label}
@@ -186,9 +208,11 @@ function ContextualActionDemo() {
 
   return (
     <TopBar className="justify-between">
-      <TopBarGroup className="gap-8">
-        <Logo className={LOGO} />
+      <TopBarGroup className="gap-8 max-xl:gap-4">
+        <Logo className={LOGO} wordmarkClassName={MARK_ONLY} />
         <TopBarNav
+          collapsible
+          collapseAt={COLLAPSE_AT}
           aria-label="產品導覽"
           inert={searching}
           className={cn(NAV_YIELD, searching ? "opacity-0" : "opacity-100 delay-150")}
@@ -244,9 +268,9 @@ function WorkspaceDemo() {
 function MinimalPublicDemo() {
   return (
     <TopBar size="md" className="justify-between">
-      <Logo className={LOGO} />
+      <Logo className={LOGO} wordmarkClassName={MARK_ONLY} />
       {/* 291:727 spaces this cluster at 24 rather than the 16 the others use */}
-      <TopBarGroup className="gap-6">
+      <TopBarGroup className="gap-3 sm:gap-6">
         <TopBarIconButton aria-label="切換語言">
           <Globe aria-hidden="true" />
         </TopBarIconButton>
@@ -283,16 +307,22 @@ function TransparentDemo() {
         className="absolute inset-x-0 inset-y-6 overflow-y-auto"
       >
       <div className="sticky top-0 z-10 px-5">
-        <TopBar surface={scrolled ? "glass" : "transparent"} className="justify-between">
-          <Logo className={LOGO} />
-          <TopBarGroup className="gap-6">
+        <TopBar surface={scrolled ? "glass" : "transparent"} className="justify-between max-xl:gap-4">
+          <Logo className={cn(LOGO, "max-xl:mr-auto")} wordmarkClassName={MARK_ONLY} />
+          {/* 這排本來就是一條導覽（只是原本借了 TopBarGroup 排版），改成
+              TopBarNav 之後窄螢幕會自己收成漢堡，Free Trial 留在外面 —— 行銷頁
+              的主要動作不該藏進選單裡。
+              直接掛在 bar 上而不是包一層 group：漢堡要排到標誌左邊，order 只在
+              同一層有效。md:ml-auto 補回原本 group 的效果（標誌靠左，導覽與按鈕
+              貼在右邊），bar 自己的 gap-6 就是原本 group 的 gap-6。 */}
+          <TopBarNav collapsible collapseAt={COLLAPSE_AT} aria-label="產品導覽" className="xl:ml-auto">
             {MARKETING_NAV.map((label) => (
               <TopBarLink key={label} href="#" onClick={(event) => event.preventDefault()}>
                 {label}
               </TopBarLink>
             ))}
-            <Button>Free Trial</Button>
-          </TopBarGroup>
+          </TopBarNav>
+          <Button>Free Trial</Button>
         </TopBar>
       </div>
 
@@ -418,10 +448,10 @@ export default function TopBarPage() {
               {/* Tall enough, and top-aligned, for the workspace menu to open
                   inside the panel: portalled into it, a menu that overhung
                   would take the page's own background through its blur. */}
-              <PreviewPanel className="min-h-[260px] items-start py-10">
+              <PreviewPanel className="min-h-[260px] items-start px-4 py-10 sm:px-10">
                 <PortalHost>{(container) => <StandardGlobalDemo container={container} />}</PortalHost>
               </PreviewPanel>
-              <PreviewPanel dark className="min-h-[260px] items-start py-10">
+              <PreviewPanel dark className="min-h-[260px] items-start px-4 py-10 sm:px-10">
                 <PortalHost>{(container) => <StandardGlobalDemo container={container} />}</PortalHost>
               </PreviewPanel>
             </ShowcaseSection>
@@ -429,10 +459,10 @@ export default function TopBarPage() {
 
           <Reveal>
             <ShowcaseSection title="02. Tabbed Navigation Top Bar" code={tabbedCode} previewClassName="sm:grid-cols-1">
-              <PreviewPanel className="min-h-0 py-10">
+              <PreviewPanel className="min-h-0 px-4 py-10 sm:px-10">
                 <TabbedDemo />
               </PreviewPanel>
-              <PreviewPanel dark className="min-h-0 py-10">
+              <PreviewPanel dark className="min-h-0 px-4 py-10 sm:px-10">
                 <TabbedDemo />
               </PreviewPanel>
             </ShowcaseSection>
@@ -440,10 +470,10 @@ export default function TopBarPage() {
 
           <Reveal>
             <ShowcaseSection title="03. Contextual Action Bar" code={actionCode} previewClassName="sm:grid-cols-1">
-              <PreviewPanel className="min-h-0 py-10">
+              <PreviewPanel className="min-h-0 px-4 py-10 sm:px-10">
                 <ContextualActionDemo />
               </PreviewPanel>
-              <PreviewPanel dark className="min-h-0 py-10">
+              <PreviewPanel dark className="min-h-0 px-4 py-10 sm:px-10">
                 <ContextualActionDemo />
               </PreviewPanel>
             </ShowcaseSection>
@@ -456,10 +486,10 @@ export default function TopBarPage() {
               codeFooter="各模組的深層功能內頁，不顯示 Logo，讓使用者能迅速確認當前業務上下文。"
               previewClassName="sm:grid-cols-1"
             >
-              <PreviewPanel className="min-h-0 py-10">
+              <PreviewPanel className="min-h-0 px-4 py-10 sm:px-10">
                 <WorkspaceDemo />
               </PreviewPanel>
-              <PreviewPanel dark className="min-h-0 py-10">
+              <PreviewPanel dark className="min-h-0 px-4 py-10 sm:px-10">
                 <WorkspaceDemo />
               </PreviewPanel>
             </ShowcaseSection>
@@ -472,10 +502,10 @@ export default function TopBarPage() {
               codeFooter="用於登入頁、註冊頁或新手引導的 Onboarding 獨立流程。"
               previewClassName="sm:grid-cols-1"
             >
-              <PreviewPanel className="min-h-0 py-10">
+              <PreviewPanel className="min-h-0 px-4 py-10 sm:px-10">
                 <MinimalPublicDemo />
               </PreviewPanel>
-              <PreviewPanel dark className="min-h-0 py-10">
+              <PreviewPanel dark className="min-h-0 px-4 py-10 sm:px-10">
                 <MinimalPublicDemo />
               </PreviewPanel>
             </ShowcaseSection>

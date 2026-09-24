@@ -37,9 +37,13 @@ function maskStyle(src: string): React.CSSProperties {
 export function Logo({
   variant = "nav",
   className,
+  wordmarkClassName,
 }: {
   variant?: keyof typeof variants;
   className?: string;
+  /** 給字標單獨的 class —— 窄螢幕上常見的作法是只留圖記（`hidden sm:block`）。
+   *  字標是 88 寬，在 390 的頁首上它一個人就吃掉四分之一。 */
+  wordmarkClassName?: string;
 }) {
   const { mark, wordmark, color } = variants[variant];
 
@@ -50,7 +54,11 @@ export function Logo({
       className={cn("flex h-7 items-center gap-2", color, className)}
     >
       <span aria-hidden="true" className="block h-[21px] w-[18px] shrink-0 bg-current" style={maskStyle(mark)} />
-      <span aria-hidden="true" className="block h-[9px] w-[88px] shrink-0 bg-current" style={maskStyle(wordmark)} />
+      <span
+        aria-hidden="true"
+        className={cn("block h-[9px] w-[88px] shrink-0 bg-current", wordmarkClassName)}
+        style={maskStyle(wordmark)}
+      />
     </span>
   );
 }
