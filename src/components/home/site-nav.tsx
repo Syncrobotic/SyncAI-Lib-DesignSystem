@@ -7,13 +7,13 @@ import { useTheme } from "next-themes";
 import { Logo } from "@/components/home/logo";
 import { MobileMenu } from "@/components/site/mobile-menu";
 import { SITE_NAV_LINKS } from "@/components/site/nav-links";
+import { SiteSearch } from "@/components/site/site-search";
 import {
   TopBar,
   TopBarGroup,
   TopBarIconButton,
   TopBarLink,
   TopBarNav,
-  TopBarSearch,
 } from "@/registry/syncai/ui/top-bar";
 
 /* The site's own header, wearing the Top Bar component rather than a private
@@ -77,7 +77,7 @@ export function SiteNav() {
               magnifier now, like every bar on the Top Bar page: the field
               sweeps out over the middle of the header, where there is nothing
               to move out of its way. */}
-          <TopBarSearch className="hidden sm:flex" />
+          <SiteSearch className="hidden sm:flex" />
           <ThemeControl />
           <TopBarIconButton aria-label="切換語言">
             <Globe aria-hidden="true" />

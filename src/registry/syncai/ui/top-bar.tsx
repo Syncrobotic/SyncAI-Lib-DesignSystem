@@ -320,6 +320,15 @@ export interface TopBarSearchProps {
   /** How wide the field sweeps out to. */
   openWidth?: number;
   className?: string;
+  /** 受控的輸入值。不給的話欄位自己記著（純裝飾用）。 */
+  value?: string;
+  onValueChange?: (value: string) => void;
+  /** 按下 Enter。呼叫端拿它去跳轉或送查詢。 */
+  onSubmit?: (value: string) => void;
+  /** 欄位底下的結果面板。只有欄位開著、而且有輸入時才掛上去。 */
+  results?: React.ReactNode;
+  /** 先於元件自己的 Escape 處理跑；呼叫端 preventDefault 就由它接手。 */
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
 }
 
 /**
@@ -350,11 +359,22 @@ function TopBarSearch({
   label = "搜尋",
   openWidth = 260,
   className,
+  value,
+  onValueChange,
+  onSubmit,
+  results,
+  onKeyDown,
 }: TopBarSearchProps) {
   const [ownOpen, setOwnOpen] = React.useState(false);
-  const [query, setQuery] = React.useState("");
+  const [ownQuery, setOwnQuery] = React.useState("");
   const field = React.useRef<HTMLInputElement>(null);
   const open = openProp ?? ownOpen;
+  const query = value ?? ownQuery;
+
+  const setQuery = (next: string) => {
+    if (value === undefined) setOwnQuery(next);
+    onValueChange?.(next);
+  };
 
   const setOpen = (next: boolean) => {
     setOwnOpen(next);
@@ -401,6 +421,9 @@ function TopBarSearch({
           className="transition-[width] duration-300 ease-standard motion-reduce:transition-none"
           style={{ width: open ? openWidth : 0 }}
           onKeyDown={(event) => {
+            onKeyDown?.(event);
+            if (event.defaultPrevented) return;
+            if (event.key === "Enter") onSubmit?.(query);
             if (event.key === "Escape") {
               setQuery("");
               setOpen(false);
@@ -410,6 +433,14 @@ function TopBarSearch({
             if (query === "") setOpen(false);
           }}
         />
+
+        {/* 結果面板掛在欄位下面，靠右對齊它 —— 欄位是從右往左掃出來的，靠左會在
+            掃動的過程中跟著跑。 */}
+        {results && open && query !== "" ? (
+          <div data-slot="top-bar-search-results" className="absolute top-full right-0 z-50 pt-2">
+            {results}
+          </div>
+        ) : null}
       </div>
     </div>
   );
