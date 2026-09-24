@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { Globe, Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Logo } from "@/components/home/logo";
+import { MobileMenu } from "@/components/site/mobile-menu";
+import { SITE_NAV_LINKS } from "@/components/site/nav-links";
 import {
   TopBar,
   TopBarGroup,
@@ -24,13 +26,6 @@ import {
  * the file's floating specimen: it sticks to the top with only its bottom edge
  * drawn, and its side padding is dropped so the row inside can hold the site's
  * own 1600 measure. */
-
-const navLinks: { href: string; label: string; section?: string }[] = [
-  { href: "/foundations", label: "Foundations", section: "/foundations" },
-  { href: "/components/button", label: "Components", section: "/components" },
-  { href: "/patterns/forms", label: "Patterns", section: "/patterns" },
-  { href: "/templates/dashboard", label: "Templates", section: "/templates" },
-];
 
 function ThemeControl() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -57,13 +52,14 @@ export function SiteNav() {
       className="sticky top-0 z-30 rounded-none border-x-0 border-t-0 px-0"
     >
       <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-6 px-6 sm:px-12">
-        <TopBarGroup className="gap-10">
+        <TopBarGroup className="gap-4 lg:gap-10">
+          <MobileMenu />
           <Link href="/" aria-label="SYNCROBOTIC home">
             <Logo variant="nav" />
           </Link>
           <TopBarNav aria-label="主要導覽" className="hidden lg:flex">
-            {navLinks.map((link) => {
-              const active = link.section !== undefined && pathname.startsWith(link.section);
+            {SITE_NAV_LINKS.map((link) => {
+              const active = pathname.startsWith(link.section);
               return (
                 <TopBarLink key={link.label} asChild active={active}>
                   <Link href={link.href} aria-current={active ? "page" : undefined}>
