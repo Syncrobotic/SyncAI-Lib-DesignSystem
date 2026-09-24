@@ -182,7 +182,9 @@ function BrandCard({ item }: { item: (typeof coreBrand)[number] }) {
       {/* 色碼跟著名字走，token 自己一行：--LOCALMIND-PRIMARY 這種長度跟色碼
           並排時只剩 4px，看起來像要撞上去（--SYNCROBOTIC-PRIMARY 根本是 0）。 */}
       <div className="flex flex-col gap-1 pt-6">
-        <div className="flex items-center justify-between gap-3">
+        {/* flex-wrap：768 上三張卡並排時，名字加色碼加複製鍵排不下（量到溢出
+            5～15px），不換行的話會擠出卡片。 */}
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <p className="text-base text-(--fc-heading-strong)">{item.name}</p>
           <div className="flex shrink-0 items-center gap-2">
             {/* 色碼原本印成品牌色本人，深色翻面後壓在深底上只有 2.5～3.8:1。
@@ -249,7 +251,9 @@ function SemanticCard({ item, mode }: { item: Semantic; mode: "light" | "dark" }
         <Icon className="size-9" style={{ color }} aria-hidden={true} />
       </div>
       <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between">
+        {/* flex-wrap：1024 上八張卡並排時，名字加色碼加複製鍵排不下（量到溢出
+            2～34px），不換行的話會擠出卡片。 */}
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           {/* 卡片自己畫底（白／#0B0B14），所以字色也只能是字面值：--fc-heading-strong
               會跟著整頁翻面，亮卡上就會變成淺灰壓白。 */}
           <p className="text-lg" style={{ color: dark ? "#F0F0F5" : "#1a1a2e" }}>
@@ -353,7 +357,9 @@ export default function FoundationsColorPage() {
                 兩邊各據一端。 */}
             <div className="flex flex-col gap-2">
               <p className="font-sans text-[32px] leading-tight whitespace-nowrap text-white">Anchor Grey</p>
-              <div className="flex items-center justify-between gap-3">
+              {/* flex-wrap：390 上「--SYSTEM-ANCHOR」（nowrap）加色碼加複製鍵排不下，
+                  不換行的話會溢出卡片 8px。 */}
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                 <p className="font-sans text-xs tracking-[0.5px] whitespace-nowrap text-white/70">--SYSTEM-ANCHOR</p>
                 <div className="flex shrink-0 items-center gap-2">
                   <span className="text-lg font-bold text-white">#515353</span>
