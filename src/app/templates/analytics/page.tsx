@@ -255,6 +255,9 @@ function scoreTone(score: number) {
 
 /* --- 分頁二：轉換漏斗 ---------------------------------------------------- */
 
+/** 低於這個比率，那一階的徽章轉紅。任意值 —— 見下面渲染處的說明。 */
+const STEP_RATE_ALERT = 65;
+
 /** 漏斗的每一階。step 轉換率是「相對前一階」，overall 是「相對註冊」——
  *  兩個都要，不然看不出是這一步爛還是前面就已經流光了。 */
 const FUNNEL = [
@@ -802,8 +805,15 @@ export default function AnalyticsTemplate() {
                           {stage.users.toLocaleString("en-US")}
                         </span>
                         {/* 第一階沒有「相對前一階」可言，印 100% 會讓人以為那是達成率。 */}
+                        {/* 65 是任意值。資料裡沒有任何東西定義「多少算不好」，這條
+                            線是挑出來的，剛好讓最後兩階變紅；64.0 變成 65.1 顏色就
+                            會翻掉，而那不代表任何事。留著是明確的決定（沿用既有的
+                            畫面），不是因為它有依據。
+                            要接上真實依據的話，資料裡已經有前期（STAGE_COMPARE 的
+                            previous），改成「本期低於前期才標」就是有根據的比較 ——
+                            代價是四階有三階會紅，訊號反而變弱。 */}
                         {index === 0 ? null : (
-                          <Badge variant={stage.stepRate < 65 ? "error" : "info"} tone="soft" size="md">
+                          <Badge variant={stage.stepRate < STEP_RATE_ALERT ? "error" : "info"} tone="soft" size="md">
                             {stage.stepRate.toFixed(1)}%
                           </Badge>
                         )}
