@@ -16,14 +16,6 @@ import {
   AlertTitle,
 } from "@/registry/syncai/ui/alert";
 import { Badge } from "@/registry/syncai/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/registry/syncai/ui/breadcrumb";
 import { Button } from "@/registry/syncai/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import {
@@ -506,30 +498,19 @@ export default function BillingTemplate() {
       className="flex flex-col gap-4 px-6 py-6 sm:px-10"
     >
       <header className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="#">Syncrobotic Cloud</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>用量與帳務</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-          {/* 四顆膠囊在 390 要 468，畫面扣掉留白只剩 342 —— 整條讓它自己橫捲，
-              而不是把頁面推寬。負邊距讓它捲到螢幕邊緣，才看得出後面還有東西。
-              膠囊的滑動標記是絕對定位的，所以是捲動不是換行。 */}
-          <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
-            <TabsList variant="capsule" className="w-fit">
-              {VIEWS.map((v) => (
-                <TabsTrigger key={v.value} value={v.value}>
-                  {v.tab}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
+        {/* 分頁在最上面。拿掉了「Syncrobotic Cloud › …」那條麵包屑 —— 範本就是
+            整頁本身，沒有可以往上走的層級，那條路徑是裝飾。 */}
+        {/* 四顆膠囊在 390 要 468，畫面扣掉留白只剩 342 —— 整條讓它自己橫捲，
+            而不是把頁面推寬。負邊距讓它捲到螢幕邊緣，才看得出後面還有東西。
+            膠囊的滑動標記是絕對定位的，所以是捲動不是換行。 */}
+        <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
+          <TabsList variant="capsule" className="w-fit">
+            {VIEWS.map((v) => (
+              <TabsTrigger key={v.value} value={v.value}>
+                {v.tab}
+              </TabsTrigger>
+            ))}
+          </TabsList>
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">

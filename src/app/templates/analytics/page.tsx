@@ -29,14 +29,6 @@ import {
 } from "@/registry/syncai/ui/alert";
 import { Avatar } from "@/registry/syncai/ui/avatar";
 import { Badge } from "@/registry/syncai/ui/badge";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/registry/syncai/ui/breadcrumb";
 import { Button } from "@/registry/syncai/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import {
@@ -630,26 +622,15 @@ export default function AnalyticsTemplate() {
       {/* 麵包屑、分頁、標題是一組：先說在哪裡，再選看哪一件事，最後才是那件事
           的名字。分頁因此排在標題上面，而不是被公告擠到下面去。 */}
       <header className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3">
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="#">Syncrobotic Cloud</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbPage>數據分析</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-          <TabsList variant="capsule" className="self-start">
-            {VIEWS.map((v) => (
-              <TabsTrigger key={v.value} value={v.value}>
-                {v.tab}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
+        {/* 分頁在最上面。拿掉了「Syncrobotic Cloud › …」那條麵包屑 —— 範本就是
+            整頁本身，沒有可以往上走的層級，那條路徑是裝飾。 */}
+        <TabsList variant="capsule" className="self-start">
+          {VIEWS.map((v) => (
+            <TabsTrigger key={v.value} value={v.value}>
+              {v.tab}
+            </TabsTrigger>
+          ))}
+        </TabsList>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-1">
             <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
