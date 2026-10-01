@@ -546,7 +546,7 @@ function ProfileForm({
           {dirty ? "有尚未儲存的變更。" : "目前沒有變更。"}
         </span>
       </div>
-      <Divider />
+      <Divider className="bg-(--fc-hairline)" />
       {facts}
     </div>
   );
@@ -1555,15 +1555,20 @@ export default function UsersTemplate() {
                           </span>
                         </TableCell>
                         {ACTIONS.map((action) => (
-                          <TableCell key={action.id} className="w-34 text-center">
-                            <Checkbox
-                              checked={has(activeRole, module.id, action.id)}
-                              disabled={activeRole === "owner"}
-                              onCheckedChange={(next) =>
-                                toggleGrant(activeRole, module.id, action.id, next === true)
-                              }
-                              aria-label={`${roleOf(activeRole).name}：${module.name} · ${action.name}`}
-                            />
+                          <TableCell
+                            key={action.id}
+                            className="w-34 text-center [&:has([role=checkbox])]:w-34 [&:has([role=checkbox])]:px-4"
+                          >
+                            <span className="flex justify-center">
+                              <Checkbox
+                                checked={has(activeRole, module.id, action.id)}
+                                disabled={activeRole === "owner"}
+                                onCheckedChange={(next) =>
+                                  toggleGrant(activeRole, module.id, action.id, next === true)
+                                }
+                                aria-label={`${roleOf(activeRole).name}：${module.name} · ${action.name}`}
+                              />
+                            </span>
                           </TableCell>
                         ))}
                       </TableRow>
@@ -1577,7 +1582,7 @@ export default function UsersTemplate() {
                   的內文，所以這裡要反過來 —— 沒有底線、兩欄、整塊降到 text-xs
                   的次要色。同樣的左對齊排版只要變這三件事，就不會再被當成表格
                   多出來的四列。 */}
-              <Divider />
+              <Divider className="bg-(--fc-hairline)" />
               <DescriptionList className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-2">
                 {ACTIONS.map((a) => (
                   <DescriptionItem key={a.id} className="justify-start gap-3 border-b-0 pb-0">
@@ -1880,7 +1885,7 @@ export default function UsersTemplate() {
 
               {isMe ? (
                 <>
-                  <Divider />
+                  <Divider className="bg-(--fc-hairline)" />
                   <span className="font-sans text-sm font-bold">變更密碼</span>
                   <PasswordForm
                     onDone={() => {
