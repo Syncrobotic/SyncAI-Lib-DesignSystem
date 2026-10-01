@@ -9,7 +9,10 @@ const chipVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-(--brand-syncrobotic) text-white",
+        // --brand-active，不是 --brand-syncrobotic：這顆是「主要」籌碼，
+        // 在哪個品牌底下就該是那個品牌的色。Syncrobotic 的 --brand-active
+        // 就是 --brand-syncrobotic，所以那一檔外觀不變。
+        primary: "bg-(--brand-active) text-white",
         // Soft tone — tinted background, colored text. Colors come from CSS
         // custom properties scoped per :root/.dark/.light (see globals.css)
         // rather than Tailwind's `dark:` variant: `dark:` matches *any*
@@ -60,7 +63,7 @@ const chipVariants = cva(
       },
       // A selected/toggled secondary chip flips to a filled look so the
       // active state reads clearly against the neutral, unselected chips.
-      { variant: "secondary", selected: true, className: "bg-(--brand-syncrobotic) text-white" },
+      { variant: "secondary", selected: true, className: "bg-(--brand-active) text-white" },
       // ...and once filled, it takes the filled interaction treatment.
       {
         variant: "secondary",

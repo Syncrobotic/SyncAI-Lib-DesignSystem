@@ -37,7 +37,8 @@ const badgeVariants = cva(
       // 後者在深色是另一組亮值，那組是給「壓在暗底上的字與圖示」用的，當成填色
       // 用會讓深色的實心徽章變成螢光綠／螢光藍，而且跟 Chip 的同語意實心底對不上
       // （Chip 兩個模式同值）。填色兩個模式同值，壓在上面的字也就固定（--on-*）。
-      { variant: "primary", tone: "solid", className: "bg-(--brand-syncrobotic) text-white" },
+      // 同 Chip：主要徽章跟著當下品牌，不是永遠 Syncrobotic 紫。
+      { variant: "primary", tone: "solid", className: "bg-(--brand-active) text-white" },
       { variant: "success", tone: "solid", className: "bg-(--semantic-success-fill) text-(--on-success)" },
       { variant: "warning", tone: "solid", className: "bg-(--semantic-warning-fill) text-(--on-warning)" },
       { variant: "error", tone: "solid", className: "bg-(--semantic-error-fill) text-(--on-error)" },
