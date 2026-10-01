@@ -16,14 +16,6 @@ import {
 } from "lucide-react";
 import { CartesianGrid, Legend, Line, LineChart, XAxis, YAxis } from "recharts";
 
-import {
-  Alert,
-  AlertBody,
-  AlertDescription,
-  AlertIcon,
-  AlertMain,
-  AlertTitle,
-} from "@/registry/syncai/ui/alert";
 import { Avatar } from "@/registry/syncai/ui/avatar";
 import { Badge } from "@/registry/syncai/ui/badge";
 import { Button } from "@/registry/syncai/ui/button";
@@ -109,10 +101,10 @@ import {
  * ------------------------------------------------------------------------- */
 
 const VIEWS = [
-  { value: "pipeline", tab: "交易看板", title: "銷售管道與交易看板", lead: "把案子往後推，每一欄的預計總額跟著算" },
-  { value: "account", tab: "客戶 360", title: "客戶全景與活動時間軸", lead: "接手的人一眼看完這個客戶發生過什麼" },
-  { value: "leads", tab: "名單評分", title: "潛在客戶評分與分配", lead: "熱度分數、來源、以及怎麼派給業務" },
-  { value: "forecast", tab: "業績預測", title: "銷售業績與預測戰情室", lead: "配額達成、加權預測、個人排行" },
+  { value: "pipeline", tab: "交易看板", title: "銷售管道與交易看板" },
+  { value: "account", tab: "客戶 360", title: "客戶全景與活動時間軸" },
+  { value: "leads", tab: "名單評分", title: "潛在客戶評分與分配" },
+  { value: "forecast", tab: "業績預測", title: "銷售業績與預測戰情室" },
 ] as const;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
@@ -551,26 +543,11 @@ export default function CrmTemplate() {
             ))}
           </TabsList>
         </div>
-        <div className="flex flex-col gap-1">
-          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-          <p className="font-sans text-sm text-(--fc-body)">{current.lead}</p>
-        </div>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
       </header>
 
       {/* ---- 交易看板 ----------------------------------------------------- */}
       <TabsContent value="pipeline" className="flex flex-col gap-4">
-        <Alert variant="info">
-          <AlertMain>
-            <AlertIcon />
-            <AlertBody>
-              <AlertTitle>拖曳，或用卡片上的選單</AlertTitle>
-              <AlertDescription>
-                卡片可以拖到別的欄位。只能拖的看板對鍵盤與讀屏使用者等於不能用，所以每張卡片的選單裡也列得出所有階段。
-              </AlertDescription>
-            </AlertBody>
-          </AlertMain>
-        </Alert>
-
         {/* 看板自己橫捲：六欄各 260 要 1600，而內容區只有 1043。關在自己的框裡捲，
             頁面本身不會被推寬。 */}
         <div className="-mx-6 overflow-x-auto px-6 pb-2 sm:mx-0 sm:px-0">

@@ -106,11 +106,11 @@ import {
  * ------------------------------------------------------------------------- */
 
 const VIEWS = [
-  { value: "matrix", tab: "庫存總覽", title: "多倉庫存動態", lead: "現有、預留、可用與安全線，切倉看或合併看" },
-  { value: "reorder", tab: "補貨警示", title: "庫存偏低與採購建議", lead: "低於安全線的品項、預估售罄天數、建議採購量" },
-  { value: "transfer", tab: "調撥", title: "庫存調撥與跨倉轉移", lead: "發起調撥、追蹤物流、簽收時校對數量" },
-  { value: "receiving", tab: "進貨驗收", title: "採購單比對與入庫", lead: "實到對預計、瑕疵標記、一鍵入庫" },
-  { value: "lots", tab: "批號效期", title: "批號與有效期限追蹤", lead: "即期警示、先進先出、退貨追溯" },
+  { value: "matrix", tab: "庫存總覽", title: "多倉庫存動態" },
+  { value: "reorder", tab: "補貨警示", title: "庫存偏低與採購建議" },
+  { value: "transfer", tab: "調撥", title: "庫存調撥與跨倉轉移" },
+  { value: "receiving", tab: "進貨驗收", title: "採購單比對與入庫" },
+  { value: "lots", tab: "批號效期", title: "批號與有效期限追蹤" },
 ] as const;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
@@ -625,10 +625,7 @@ export default function InventoryTemplate() {
             ))}
           </TabsList>
         </div>
-        <div className="flex flex-col gap-1">
-          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-          <p className="font-sans text-sm text-(--fc-body)">{current.lead}</p>
-        </div>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
       </header>
 
       {/* ---- 庫存總覽 ----------------------------------------------------- */}
@@ -672,7 +669,6 @@ export default function InventoryTemplate() {
             );
           })}
           </div>
-          <p className="font-sans text-xs text-(--text-secondary)">點一張卡片，下面的清單只留那個水位的品項。</p>
         </div>
 
         <Card variant="outlined" className="gap-4 p-6">

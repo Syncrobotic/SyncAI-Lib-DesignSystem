@@ -89,19 +89,16 @@ const VIEWS = [
     value: "core",
     tab: "核心數據",
     title: "產品核心數據與風險監控",
-    lead: "產品團隊日常的 KPI 戰情室",
   },
   {
     value: "funnel",
     tab: "轉換漏斗",
     title: "新用戶轉換漏斗",
-    lead: "新用戶從註冊到成為活躍用戶，流失在哪一步",
   },
   {
     value: "events",
     tab: "事件總覽",
     title: "數據事件總覽",
-    lead: "埋點系統的維護 —— 把 Event Catalog 當成資產",
   },
 ] as const;
 
@@ -674,12 +671,7 @@ export default function AnalyticsTemplate() {
           ))}
         </TabsList>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-            <p className="font-sans text-sm text-(--fc-body)">
-              {current.lead}・{RANGE_LABEL[range]}
-            </p>
-          </div>
+          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
         <div className="flex flex-wrap items-center gap-3">
           <Select value={range} onValueChange={(next) => setRange(next as Range)}>
             <SelectTrigger aria-label="時間範圍" className="w-[160px]">

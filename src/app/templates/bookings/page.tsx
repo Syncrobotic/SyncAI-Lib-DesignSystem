@@ -83,10 +83,10 @@ import {
  * ------------------------------------------------------------------------- */
 
 const VIEWS = [
-  { value: "book", tab: "預約流程", title: "多步驟服務預約", lead: "選服務、選人、選時間、留資料、付款，一條路走完" },
-  { value: "availability", tab: "可預約時段", title: "服務人員的時段設定", lead: "每週固定時段、場次之間的緩衝、臨時不開放的日子" },
-  { value: "manage", tab: "我的預約", title: "預約管理與改期取消", lead: "顧客自己改時間或取消，不用打電話" },
-  { value: "resources", tab: "資源調度", title: "資源與空間調度", lead: "會議室、器材、車輛的數量控管與衝突檢查" },
+  { value: "book", tab: "預約流程", title: "多步驟服務預約" },
+  { value: "availability", tab: "可預約時段", title: "服務人員的時段設定" },
+  { value: "manage", tab: "我的預約", title: "預約管理與改期取消" },
+  { value: "resources", tab: "資源調度", title: "資源與空間調度" },
 ] as const;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
@@ -478,14 +478,9 @@ export default function BookingsTemplate() {
             ))}
           </TabsList>
         </div>
-        <div className="flex flex-col gap-1">
-          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">
-            {(VIEWS.find((v) => v.value === view) ?? VIEWS[0]).title}
-          </h1>
-          <p className="font-sans text-sm text-(--fc-body)">
-            {(VIEWS.find((v) => v.value === view) ?? VIEWS[0]).lead}
-          </p>
-        </div>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">
+          {(VIEWS.find((v) => v.value === view) ?? VIEWS[0]).title}
+        </h1>
       </header>
 
       {/* ---- 預約流程 ----------------------------------------------------- */}

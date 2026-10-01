@@ -123,10 +123,10 @@ import {
  * ------------------------------------------------------------------------- */
 
 const VIEWS = [
-  { value: "explorer", tab: "檔案瀏覽", title: "雲端檔案瀏覽", lead: "網格與清單兩種看法、資料夾層級、批次操作與篩選" },
-  { value: "upload", tab: "上傳", title: "多檔案拖曳上傳", lead: "拖進來就開始傳，每一個檔案各自的進度與結果" },
-  { value: "details", tab: "詳情與版本", title: "檔案詳細資訊與版本歷史", lead: "中繼資料、版本紀錄與還原、操作日誌" },
-  { value: "share", tab: "分享與權限", title: "檔案權限與外連管理", lead: "邀請成員、設定權限、產生公開連結" },
+  { value: "explorer", tab: "檔案瀏覽", title: "雲端檔案瀏覽" },
+  { value: "upload", tab: "上傳", title: "多檔案拖曳上傳" },
+  { value: "details", tab: "詳情與版本", title: "檔案詳細資訊與版本歷史" },
+  { value: "share", tab: "分享與權限", title: "檔案權限與外連管理" },
 ] as const;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
@@ -434,10 +434,7 @@ export default function FilesTemplate() {
             ))}
           </TabsList>
         </div>
-        <div className="flex flex-col gap-1">
-          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-          <p className="font-sans text-sm text-(--fc-body)">{current.lead}</p>
-        </div>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
       </header>
 
       {/* ---- 檔案瀏覽 ----------------------------------------------------- */}
@@ -776,9 +773,6 @@ export default function FilesTemplate() {
             </List>
           </CardContent>
         </Card>
-        <p className="font-sans text-sm text-(--text-secondary)">
-          點一列會從右邊滑出詳細資訊。清單留在原地 —— 看完一個接著看下一個，不用每次回到列表重新找位置。
-        </p>
       </TabsContent>
 
       {/* ---- 分享與權限 --------------------------------------------------- */}

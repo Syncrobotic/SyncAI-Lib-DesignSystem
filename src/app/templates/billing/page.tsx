@@ -77,25 +77,21 @@ const VIEWS = [
     value: "usage",
     tab: "用量與台帳",
     title: "用量計費與台帳明細",
-    lead: "這個週期用掉多少、還剩多少、超出去要付多少",
   },
   {
     value: "payment",
     tab: "支付方式",
     title: "支付方式與扣款維護",
-    lead: "綁定與更換付款方式，處理過期的卡片與失敗的扣款",
   },
   {
     value: "invoices",
     tab: "發票與交易",
     title: "發票與交易歷史紀錄",
-    lead: "下載過往發票，查看每一次扣款的結果",
   },
   {
     value: "revenue",
     tab: "營運戰情室",
     title: "平台營運與收入戰情室",
-    lead: "給平台管理員：全站的收入、流失與訂閱狀態",
   },
 ] as const;
 
@@ -513,12 +509,7 @@ export default function BillingTemplate() {
           </TabsList>
         </div>
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-            <p className="font-sans text-sm text-(--fc-body)">
-              {current.lead}・{CYCLE_LABEL[cycle]}
-            </p>
-          </div>
+          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
           <div className="flex flex-wrap items-center gap-3">
             <Select value={cycle} onValueChange={(next) => setCycle(next as Cycle)}>
               <SelectTrigger aria-label="計費週期" className="w-[160px]">
