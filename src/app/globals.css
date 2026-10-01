@@ -3,7 +3,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
-:root {
+/* `, [data-brand]` 不是為了提高權重，是為了讓這一整塊「重新算一次」。
+   一個 custom property 的 var() 在宣告它的那個元素上就替換完了：
+   `--primary: var(--brand-active)` 寫在 :root，算出來的是 :root 當下的品牌色，
+   後代繼承到的是那個已經定案的值。所以底下的 [data-brand] 重新指 --brand-active
+   時，兩百多個指向品牌色的語意別名全都不動 —— 量到 --brand-active 已經變成
+   #0047c7，--primary 還是 #5347a8。
+   把選擇器也掛上 [data-brand]，這些宣告就會在品牌範圍那個元素上再算一次，這次
+   用的是它自己的 --brand-active。深色與 .light 各自也要跟著掛，不然品牌範圍會
+   拿到亮色的值蓋掉繼承來的深色值。 */
+:root,
+[data-brand] {
   /* ---- Neutral scale (Figma) ---- */
   /* 中性灰階。原本整條是 Tailwind 的 slate（色相 210–223，偏青），而 Color 頁
      宣告的中性色是淡紫灰（色相 247）—— 同一個系統裡兩套灰，元件只要吃了這條
@@ -167,7 +177,10 @@
      secondary chip neutralizes to a glass pill on dark surfaces, so it must
      be re-declared per :root/.dark/.light rather than via Tailwind `dark:`. */
   --chip-secondary-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --chip-secondary-fg: var(--brand-syncrobotic);
+  /* --brand-active，不是 --brand-syncrobotic：底色上一行就是跟著當下品牌走的，
+     字卻釘在 Syncrobotic，換到 Orbie 會變成藍底配紫字。Syncrobotic 的
+     --brand-active 就是 --brand-syncrobotic，所以那一檔的外觀不變。 */
+  --chip-secondary-fg: var(--brand-active);
   --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
@@ -1554,7 +1567,8 @@
   --ch-slice-gap: #ffffff;
 }
 
-.dark {
+.dark,
+.dark [data-brand] {
 
   /* Color 頁「中性色階」的暗色那一列。 */
   --bg-base: #0b0b14;
@@ -2635,7 +2649,8 @@
 /* Forces a light token scope regardless of the ancestor theme.
    Used by the docs "light" preview panel so components render their
    light appearance even when the global theme is dark. */
-.light {
+.light,
+.light [data-brand] {
 
   /* 同一組的亮色那一列 —— 強制 .light 的預覽框裡要回得來。 */
   --bg-base: #f5f4fa;
@@ -2767,7 +2782,10 @@
   --badge-info-soft-fg: #3d5585;
 
   --chip-secondary-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --chip-secondary-fg: var(--brand-syncrobotic);
+  /* --brand-active，不是 --brand-syncrobotic：底色上一行就是跟著當下品牌走的，
+     字卻釘在 Syncrobotic，換到 Orbie 會變成藍底配紫字。Syncrobotic 的
+     --brand-active 就是 --brand-syncrobotic，所以那一檔的外觀不變。 */
+  --chip-secondary-fg: var(--brand-active);
   --chip-secondary-bg-hover: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --chip-secondary-bg-active: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --chip-secondary-fg-active: rgba(89, 76, 179, 0.7);
@@ -3935,6 +3953,31 @@
     var(--brand-btn-to) 100%
   );
   --btn-border-primary: color-mix(in srgb, var(--brand-active) 30%, transparent);
+
+  /* 同樣的理由，同樣的修法。一個 custom property 的 var() 是在「宣告它的那個
+     元素」上就替換完的 —— `--primary: var(--brand-active)` 寫在 :root，算出來的
+     就是 :root 當下的 --brand-active，後代把那個「已經算完的值」繼承下去。所以
+     底下的 [data-brand] 重新指 --brand-active，讀別名的元件一律不跟著換：量到
+     --brand-active 變成 #0047c7 的同時，--primary 還是 #5347a8。
+     凡是語意別名指向品牌色的，都得在這個範圍裡重新宣告一次。 */
+  --primary: var(--brand-active);
+  --ring: var(--brand-active);
+  --breadcrumb-current-fg: var(--brand-active);
+  --sb-item-active-fg: var(--brand-active);
+  --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
+  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+}
+
+/* 深色那一側的值跟亮色不同（有幾個根本不是品牌色），所以不能只寫一份。
+   `.dark [data-brand]` 的權重 0,2,0 壓得過上面的 0,1,0。 */
+.dark [data-brand] {
+  --primary: var(--brand-active-dark);
+  --ring: var(--brand-active-dark);
+  /* 深色的麵包屑與側邊欄選中列是白字壓在品牌色上，本來就不跟著換色 —— 這裡
+     重寫一次只是因為上面那條會蓋掉繼承來的值。 */
+  --breadcrumb-current-fg: #ffffff;
+  --sb-item-active-fg: #ffffff;
+  --sb-item-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
 }
 
 /* Hover and active are only specified for Syncrobotic, so the sub-brands derive
