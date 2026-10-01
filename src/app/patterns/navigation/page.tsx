@@ -263,21 +263,73 @@ function TabbedPageDemo() {
 
 /* ----------------------------- 04. 頁內導覽 --------------------------------- */
 
+/** 段落要夠長，這一段才示範得出東西。捲動偵測的前提是「真的捲得動」—— 四段各兩
+ *  行的話整個框只捲得了 50px，中間那兩段永遠擠不進觀測帶，點了也不會亮。
+ *
+ *  最後一段刻意比前面長：捲到底時元件會把最後一段鎖成選中（文件的尾巴常常短到
+ *  永遠爬不到觀測帶，那是對的），而倒數第二段的視窗就是「它的頂端」到「捲動極
+ *  限」之間那一段。尾巴太短的話這個視窗會窄到幾乎按不到。 */
 const DOC_SECTIONS = [
-  { id: "overview", label: "總覽", body: "這份文件說明資料保留政策的適用範圍、保留期限與刪除方式。" },
-  { id: "retention", label: "保留期限", body: "交易紀錄保留七年，操作日誌保留十八個月，暫存檔案保留三十天。" },
-  { id: "deletion", label: "刪除方式", body: "到期的資料先標記為待刪，七天後才真正移除，期間可以還原。" },
-  { id: "export", label: "匯出與攜出", body: "帳號擁有者可以在刪除之前把整份資料匯出成 CSV 或 JSON。" },
+  {
+    id: "overview",
+    label: "總覽",
+    body: [
+      "這份文件說明資料保留政策的適用範圍、保留期限與刪除方式，適用於所有在 Syncrobotic Cloud 上建立的工作區。",
+      "政策以工作區為單位生效。同一個帳號底下的不同工作區可以各自設定，彼此不互相影響。",
+      "變更政策只會影響之後產生的資料；已經進入保留期的資料仍然照原本的期限走完。",
+    ],
+  },
+  {
+    id: "retention",
+    label: "保留期限",
+    body: [
+      "交易紀錄保留七年，這是會計法規要求的下限，不開放調短。",
+      "操作日誌保留十八個月。十八個月以上的稽核需求請在到期前匯出，到期之後無法回溯。",
+      "暫存檔案保留三十天，包含上傳失敗的分段與預覽產生的縮圖。",
+      "保留期從資料建立的那一刻起算，不是從最後一次存取起算。",
+    ],
+  },
+  {
+    id: "deletion",
+    label: "刪除方式",
+    body: [
+      "到期的資料先標記為待刪，七天之後才真正移除。這七天內可以由工作區擁有者還原。",
+      "真正移除是不可逆的：主資料庫、備份與搜尋索引會在同一個批次裡一起清掉。",
+      "刪除排程每天凌晨三點執行一次，所以實際移除時間會落在到期後第七到第八天之間。",
+    ],
+  },
+  {
+    id: "export",
+    label: "匯出與攜出",
+    body: [
+      "帳號擁有者可以在資料被刪除之前，把整份工作區匯出成 CSV 或 JSON。",
+      "匯出是非同步的：送出之後會收到一封信，連結有效期七天。",
+      "單次匯出上限是 2 GB。超過的話系統會自動拆成多個檔案，編號照時間順序。",
+      "匯出不會延長保留期限 —— 匯出完成與否，刪除排程照常執行。",
+      "匯出檔案本身也受保留政策管轄：產生之後存在暫存區，三十天後與其他暫存檔一起清掉。",
+      "需要長期保存的話請自行下載保管，系統不提供第二次重新產生同一份匯出。",
+    ],
+  },
 ];
+
 
 function OnPageNavDemo() {
   const [root, setRoot] = React.useState<HTMLDivElement | null>(null);
 
   return (
     <div className="flex w-full flex-col gap-3">
-      {/* 捲動偵測要給它一個捲動容器。整頁捲的時候不用傳，這裡是框裡的一小塊，
-          所以把那塊的節點交給 scrollRoot，高亮才會跟著框裡的捲動走而不是整頁。 */}
-      <AnchorNav variant="horizontal" spyHrefs={DOC_SECTIONS.map((s) => `#${s.id}`)} scrollRoot={root}>
+      {/* 兩個參數都要給對，少一個高亮就不會動。
+          scrollRoot：整頁捲的時候不用傳，這裡是框裡的一小塊，不傳的話觀測的是
+          整頁的捲動，而這個框捲到哪它都不知道。
+          spyOffset：預設 96，那是為整頁留頂欄的高度。觀測帶是「容器高 − offset
+          − 底下 70%」，框只有 256 高的話 256−96−179 是負的，等於沒有帶，spy 永遠
+          不會觸發 —— 看起來就是分頁點了沒反應。框內捲動給 0。 */}
+      <AnchorNav
+        variant="horizontal"
+        spyHrefs={DOC_SECTIONS.map((s) => `#${s.id}`)}
+        spyOffset={0}
+        scrollRoot={root}
+      >
         {DOC_SECTIONS.map((section) => (
           <AnchorNavItem key={section.id} href={`#${section.id}`}>
             {section.label}
@@ -287,12 +339,16 @@ function OnPageNavDemo() {
 
       <div
         ref={setRoot}
-        className="flex h-48 flex-col gap-6 overflow-y-auto rounded-md border border-(--fc-hairline) p-5"
+        className="flex h-64 flex-col gap-6 overflow-y-auto rounded-md border border-(--fc-hairline) p-5"
       >
         {DOC_SECTIONS.map((section) => (
           <section key={section.id} id={section.id} className="flex flex-col gap-2">
             <h4 className="font-sans text-sm font-bold text-(--fc-page-title)">{section.label}</h4>
-            <p className="font-sans text-sm text-(--text-secondary)">{section.body}</p>
+            {section.body.map((line) => (
+              <p key={line} className="font-sans text-sm text-(--text-secondary)">
+                {line}
+              </p>
+            ))}
           </section>
         ))}
       </div>
@@ -416,6 +472,8 @@ const onPageNavCode = `{/* 整頁捲動時不用傳 scrollRoot；這裡是框裡
 <AnchorNav
   variant="horizontal"
   spyHrefs={sections.map((s) => \`#\${s.id}\`)}
+  {/* 預設 96 是給整頁留頂欄的；框內捲動要給 0，否則觀測帶會是負的 */}
+  spyOffset={0}
   scrollRoot={root}
 >
   {sections.map((s) => (
