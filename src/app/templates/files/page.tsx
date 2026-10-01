@@ -18,14 +18,6 @@ import {
   Trash2,
 } from "lucide-react";
 
-import {
-  Alert,
-  AlertBody,
-  AlertDescription,
-  AlertIcon,
-  AlertMain,
-  AlertTitle,
-} from "@/registry/syncai/ui/alert";
 import { Avatar } from "@/registry/syncai/ui/avatar";
 import { Badge } from "@/registry/syncai/ui/badge";
 import {
@@ -675,20 +667,20 @@ export default function FilesTemplate() {
 
       {/* ---- 上傳 --------------------------------------------------------- */}
       <TabsContent value="upload" className="flex flex-col gap-4">
-        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <Card variant="outlined" className="gap-4 p-6">
+        <Card variant="outlined" className="gap-4 p-6">
             <CardHeader className="p-0">
               <CardTitle className="text-base/[1.2]">拖進來，或點一下選檔</CardTitle>
             </CardHeader>
             <CardContent className="p-0">
               {/* FileUpload 本身就有拖曳區、逐檔進度、成功／失敗與重試，不另外做
-                  一個。accept 與 hint 寫的是同一組限制，才不會畫面說可以、選了
-                  又被擋。 */}
+                  一個。限制也寫在它自己的 hint 上，不另外開一張「上傳規則」的卡
+                  —— 規則要在要用到的地方被看到，放在旁邊那一格等於沒放。
+                  accept 與 hint 是同一組限制，才不會畫面說可以、選了又被擋。 */}
               <FileUpload
                 multiple
                 accept=".pdf,.png,.jpg,.jpeg,.svg,.mp4,.xlsx"
                 label="把檔案拖到這裡，或點一下選擇"
-                hint="PDF、PNG、JPG、SVG、MP4、XLSX，單檔最大 200 MB"
+                hint="PDF、PNG、JPG、SVG、MP4、XLSX・單檔 200 MB・一次最多 20 個・拖整個資料夾會保留層級"
                 onFilesSelected={(list) =>
                   notify({
                     variant: "simple",
@@ -698,45 +690,7 @@ export default function FilesTemplate() {
                 }
               />
             </CardContent>
-          </Card>
-
-          <Card variant="outlined" className="gap-4 p-6">
-            <CardHeader className="p-0">
-              <CardTitle className="text-base/[1.2]">上傳規則</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4 p-0">
-              <Alert variant="info">
-                <AlertMain>
-                  <AlertIcon />
-                  <AlertBody>
-                    <AlertTitle>失敗了可以只重試那一個</AlertTitle>
-                    <AlertDescription>
-                      每個檔案各自有自己的進度與結果。其中一個失敗不會影響其他檔案，那一列會出現重試。
-                    </AlertDescription>
-                  </AlertBody>
-                </AlertMain>
-              </Alert>
-              <DescriptionList>
-                <DescriptionItem>
-                  <DescriptionTerm>可接受格式</DescriptionTerm>
-                  <DescriptionDetails>PDF・PNG・JPG・SVG・MP4・XLSX</DescriptionDetails>
-                </DescriptionItem>
-                <DescriptionItem>
-                  <DescriptionTerm>單檔上限</DescriptionTerm>
-                  <DescriptionDetails>200 MB</DescriptionDetails>
-                </DescriptionItem>
-                <DescriptionItem>
-                  <DescriptionTerm>一次可傳</DescriptionTerm>
-                  <DescriptionDetails>最多 20 個檔案</DescriptionDetails>
-                </DescriptionItem>
-                <DescriptionItem>
-                  <DescriptionTerm>資料夾</DescriptionTerm>
-                  <DescriptionDetails>拖整個資料夾進來會保留層級</DescriptionDetails>
-                </DescriptionItem>
-              </DescriptionList>
-            </CardContent>
-          </Card>
-        </div>
+        </Card>
       </TabsContent>
 
       {/* ---- 詳情與版本 --------------------------------------------------- */}
