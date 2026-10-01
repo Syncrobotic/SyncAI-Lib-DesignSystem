@@ -608,15 +608,18 @@ export default function FilesTemplate() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    {/* 欄寬 = 內容需要 + 平均的一份。勾選欄與操作欄裝的是固定大小
+                        的控制項，跟著一起加寬只會變成兩塊空白，所以它們留自己該有
+                        的寬度，剩下的 416 由五個資料欄平分。 */}
                     <TableHead className="w-12" aria-label="選取" />
-                    <TableHead className="w-80">名稱</TableHead>
-                    <TableHead className="w-32">類型</TableHead>
-                    <TableHead align="right" className="w-28">
+                    <TableHead className="w-62">名稱</TableHead>
+                    <TableHead className="w-38">類型</TableHead>
+                    <TableHead align="right" className="w-40">
                       大小
                     </TableHead>
-                    <TableHead className="w-36">擁有者</TableHead>
-                    <TableHead className="w-40">修改時間</TableHead>
-                    <TableHead align="right" className="w-24">
+                    <TableHead className="w-46">擁有者</TableHead>
+                    <TableHead className="w-46">修改時間</TableHead>
+                    <TableHead align="right" className="w-20">
                       操作
                     </TableHead>
                   </TableRow>
