@@ -6,6 +6,7 @@ import {
   Download,
   KeyRound,
   Laptop,
+  Lock,
   LogOut,
   Mail,
   MoreVertical,
@@ -77,6 +78,7 @@ import {
   ListItemContent,
   ListItemDescription,
   ListItemLeading,
+  ListItemMeta,
   ListItemTitle,
   ListItemTrailing,
 } from "@/registry/syncai/ui/list";
@@ -557,7 +559,7 @@ function ProfileForm({
 
 /* --- 變更密碼 ----------------------------------------------------------- */
 
-function PasswordForm({ onDone }: { onDone: () => void }) {
+function PasswordForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
   const [current, setCurrent] = React.useState("");
   const [next, setNext] = React.useState("");
   const [again, setAgain] = React.useState("");
@@ -618,20 +620,15 @@ function PasswordForm({ onDone }: { onDone: () => void }) {
           onChange={(event) => setAgain(event.target.value)}
         />
       </Field>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button
-          disabled={!ready}
-          onClick={() => {
-            setCurrent("");
-            setNext("");
-            setAgain("");
-            onDone();
-          }}
-        >
+      <DialogFooter>
+        <span className="mr-auto font-sans text-sm text-(--text-secondary)">更新後其他裝置會被登出。</span>
+        <Button variant="secondary" onClick={onCancel}>
+          取消
+        </Button>
+        <Button disabled={!ready} onClick={onDone}>
           更新密碼
         </Button>
-        <span className="font-sans text-sm text-(--text-secondary)">更新後其他裝置會被登出。</span>
-      </div>
+      </DialogFooter>
     </div>
   );
 }
@@ -670,6 +667,7 @@ export default function UsersTemplate() {
   const [profileId, setProfileId] = React.useState<string>(ME);
   const [sessions, setSessions] = React.useState(INITIAL_SESSIONS);
   const [apiKeys, setApiKeys] = React.useState(INITIAL_KEYS);
+  const [passwordOpen, setPasswordOpen] = React.useState(false);
   const [newKeyOpen, setNewKeyOpen] = React.useState(false);
   const [newKeyLabel, setNewKeyLabel] = React.useState("");
   const [newKeyScope, setNewKeyScope] = React.useState(KEY_SCOPES[0].value);
@@ -1812,7 +1810,9 @@ export default function UsersTemplate() {
           </CardContent>
         </Card>
 
-        <div className="grid items-start gap-4 lg:grid-cols-2">
+        {/* 單欄的時候也要 minmax(0,1fr)：預設的 auto 欄會被右欄裝置清單那行
+            「IP（地點）· 時間」撐到 max-content，兩張卡在 390 都跟著變 405 寬。 */}
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-2">
           <Card variant="outlined" className="gap-4 p-6">
             <CardHeader className="p-0">
               <CardTitle className="text-base/[1.2]">個人資料</CardTitle>
@@ -1886,172 +1886,168 @@ export default function UsersTemplate() {
             </CardContent>
           </Card>
 
-          <Card variant="outlined" className="gap-4 p-6">
-            <CardHeader className="p-0">
-              <CardTitle className="text-base/[1.2]">帳號安全</CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-4 p-0">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className="flex items-center gap-2 font-sans text-sm font-bold">
-                    <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-                    兩階段驗證（TOTP）
-                  </span>
-                  <span className="font-sans text-sm text-(--text-secondary)">
-                    {profile.mfa
-                      ? "已綁定驗證器 App，登入時需要六位數字。"
-                      : "尚未綁定。目前只有密碼一道，是帳號最常見的失守點。"}
-                  </span>
+          {/* 右欄兩張疊著：個人資料那張本來就比帳號安全高出一截，密碼搬進對話
+              框之後差更多。把裝置清單從整頁寬移上來，兩欄的高度才接得上，下面也
+              不會留一條橫跨整頁的空白。 */}
+          <div className="flex flex-col gap-4">
+            <Card variant="outlined" className="gap-4 p-6">
+              <CardHeader className="p-0">
+                <CardTitle className="text-base/[1.2]">帳號安全</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-4 p-0">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <span className="flex items-center gap-2 font-sans text-sm font-bold">
+                      <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
+                      兩階段驗證（TOTP）
+                    </span>
+                    <span className="font-sans text-sm text-(--text-secondary)">
+                      {profile.mfa
+                        ? "已綁定驗證器 App，登入時需要六位數字。"
+                        : "尚未綁定。目前只有密碼一道，是帳號最常見的失守點。"}
+                    </span>
+                  </div>
+                  {isMe ? (
+                    <Switch
+                      checked={profile.mfa}
+                      onCheckedChange={(next) => toggleMfa(next)}
+                      aria-label="兩階段驗證"
+                    />
+                  ) : (
+                    <Badge variant={profile.mfa ? "success" : "error"} tone="soft" size="md">
+                      {profile.mfa ? "已啟用" : "未啟用"}
+                    </Badge>
+                  )}
                 </div>
-                {isMe ? (
-                  <Switch
-                    checked={profile.mfa}
-                    onCheckedChange={(next) => toggleMfa(next)}
-                    aria-label="兩階段驗證"
-                  />
-                ) : (
-                  <Badge variant={profile.mfa ? "success" : "error"} tone="soft" size="md">
-                    {profile.mfa ? "已啟用" : "未啟用"}
-                  </Badge>
-                )}
-              </div>
 
-              {profile.mfa ? (
-                <DescriptionList>
-                  <DescriptionItem>
-                    <DescriptionTerm>備援方式</DescriptionTerm>
-                    <DescriptionDetails>簡訊（末三碼 ···417）</DescriptionDetails>
-                  </DescriptionItem>
-                  <DescriptionItem>
-                    <DescriptionTerm>尚未使用的備援碼</DescriptionTerm>
-                    <DescriptionDetails>8 / 10 組</DescriptionDetails>
-                  </DescriptionItem>
-                </DescriptionList>
-              ) : null}
+                {profile.mfa ? (
+                  <DescriptionList>
+                    <DescriptionItem>
+                      <DescriptionTerm>備援方式</DescriptionTerm>
+                      <DescriptionDetails>簡訊（末三碼 ···417）</DescriptionDetails>
+                    </DescriptionItem>
+                    <DescriptionItem>
+                      <DescriptionTerm>尚未使用的備援碼</DescriptionTerm>
+                      <DescriptionDetails>8 / 10 組</DescriptionDetails>
+                    </DescriptionItem>
+                  </DescriptionList>
+                ) : null}
 
-              {!isMe ? (
-                <div className="flex flex-wrap gap-3">
-                  <Button variant="secondary" size="sm" onClick={() => sendReset(profile)}>
-                    <Mail className="size-3.5 shrink-0" aria-hidden="true" />
-                    寄送密碼重設信
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    disabled={profile.sessions === 0}
-                    onClick={() => forceLogout(profile)}
-                  >
-                    <LogOut className="size-3.5 shrink-0" aria-hidden="true" />
-                    強制登出（{profile.sessions} 台）
-                  </Button>
+                <Divider className="bg-(--fc-hairline)" />
+
+                {/* 密碼。「強制登出」不放這裡 —— 它已經在下面那張裝置卡的抬頭上，
+                    同一個動作出現兩次只會讓人懷疑兩顆是不是做不同的事。 */}
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <span className="flex items-center gap-2 font-sans text-sm font-bold">
+                      <Lock className="size-4 shrink-0" aria-hidden="true" />
+                      密碼
+                    </span>
+                    <span className="font-sans text-sm text-(--text-secondary)">
+                      {isMe ? "上次更新於 2026-04-02。" : "管理員不能代設密碼，只能寄一封重設信給本人。"}
+                    </span>
+                  </div>
+                  {isMe ? (
+                    <Button variant="secondary" size="sm" onClick={() => setPasswordOpen(true)}>
+                      變更密碼
+                    </Button>
+                  ) : (
+                    <Button variant="secondary" size="sm" onClick={() => sendReset(profile)}>
+                      <Mail className="size-3.5 shrink-0" aria-hidden="true" />
+                      寄送重設信
+                    </Button>
+                  )}
                 </div>
-              ) : null}
+              </CardContent>
+            </Card>
 
+            <Card variant="outlined" className="gap-4 p-6">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 p-0">
+                <CardTitle className="text-base/[1.2]">登入中的裝置</CardTitle>
               {isMe ? (
-                <>
-                  <Divider className="bg-(--fc-hairline)" />
-                  <span className="font-sans text-sm font-bold">變更密碼</span>
-                  <PasswordForm
-                    onDone={() => {
-                      log("變更密碼", profile.name, "success", [
-                        { field: "密碼", before: "上次更新 2026-04-02", after: `更新於 ${stamp()}` },
-                        { field: "其他裝置", before: String(otherSessions.length), after: "0（已登出）" },
-                      ]);
-                      setSessions((all) => all.filter((s) => s.current));
-                      setMembers((all) => all.map((m) => (m.id === ME ? { ...m, sessions: 1 } : m)));
-                      notify({
-                        variant: "success",
-                        position: "top-right",
-                        title: "密碼已更新",
-                        body: "其他裝置都已登出，目前這一台保留著。",
-                      });
-                    }}
-                  />
-                </>
-              ) : null}
-            </CardContent>
-          </Card>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={otherSessions.length === 0}
+                  onClick={revokeAllSessions}
+                >
+                  <LogOut className="size-3.5 shrink-0" aria-hidden="true" />
+                  登出其他 {otherSessions.length} 台
+                </Button>
+              ) : (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={profile.sessions === 0}
+                  onClick={() => forceLogout(profile)}
+                >
+                  <LogOut className="size-3.5 shrink-0" aria-hidden="true" />
+                  強制登出所有裝置
+                </Button>
+              )}
+            </CardHeader>
+            <CardContent className="p-0">
+              {isMe ? (
+                <List>
+                  {sessions.map((s) => (
+                    <ListItem key={s.id}>
+                      <ListItemLeading>
+                        {s.kind === "phone" ? (
+                          <Smartphone className="size-5" aria-hidden="true" />
+                        ) : (
+                          <Laptop className="size-5" aria-hidden="true" />
+                        )}
+                      </ListItemLeading>
+                      <ListItemContent>
+                        <ListItemTitle>
+                          {s.device}
+                          {s.current ? (
+                            <Badge variant="success" tone="soft" size="sm" shape="rounded" className="ml-2">
+                              目前這一台
+                            </Badge>
+                          ) : null}
+                        </ListItemTitle>
+                        {/* 兩行不是一行：半欄寬裝不下「系統・瀏覽器・IP・地點・
+                            時間」，擠成一行就會被截掉後半，而被截掉的正好是認得
+                            出這台裝置是不是自己的那幾個欄位。 */}
+                        <ListItemDescription>
+                          {s.os} · {s.browser}
+                        </ListItemDescription>
+                        <ListItemMeta>
+                          {s.ip}（{s.place}）· {s.at}
+                        </ListItemMeta>
+                      </ListItemContent>
+                      <ListItemTrailing>
+                        {/* 不給「登出目前這一台」—— 按了會把自己踢出去，而使用者想
+                            做的是登出別的裝置。 */}
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          disabled={s.current}
+                          onClick={() => revokeSession(s)}
+                        >
+                          {s.current ? "使用中" : "登出"}
+                        </Button>
+                      </ListItemTrailing>
+                    </ListItem>
+                  ))}
+                </List>
+              ) : (
+                <EmptyState
+                  variant="no-data"
+                  size="md"
+                  title={
+                    profile.sessions > 0
+                      ? `${profile.name} 目前有 ${profile.sessions} 台裝置登入中`
+                      : `${profile.name} 目前沒有裝置登入`
+                  }
+                  description="裝置的詳細資訊只有本人看得到；管理員能做的是把它們全部登出。"
+                />
+              )}
+              </CardContent>
+            </Card>
+          </div>
         </div>
-
-        <Card variant="outlined" className="gap-4 p-6">
-          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 p-0">
-            <CardTitle className="text-base/[1.2]">登入中的裝置</CardTitle>
-            {isMe ? (
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={otherSessions.length === 0}
-                onClick={revokeAllSessions}
-              >
-                <LogOut className="size-3.5 shrink-0" aria-hidden="true" />
-                登出其他 {otherSessions.length} 台
-              </Button>
-            ) : (
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={profile.sessions === 0}
-                onClick={() => forceLogout(profile)}
-              >
-                <LogOut className="size-3.5 shrink-0" aria-hidden="true" />
-                強制登出所有裝置
-              </Button>
-            )}
-          </CardHeader>
-          <CardContent className="p-0">
-            {isMe ? (
-              <List>
-                {sessions.map((s) => (
-                  <ListItem key={s.id}>
-                    <ListItemLeading>
-                      {s.kind === "phone" ? (
-                        <Smartphone className="size-5" aria-hidden="true" />
-                      ) : (
-                        <Laptop className="size-5" aria-hidden="true" />
-                      )}
-                    </ListItemLeading>
-                    <ListItemContent>
-                      <ListItemTitle>
-                        {s.device}
-                        {s.current ? (
-                          <Badge variant="success" tone="soft" size="sm" shape="rounded" className="ml-2">
-                            目前這一台
-                          </Badge>
-                        ) : null}
-                      </ListItemTitle>
-                      <ListItemDescription>
-                        {s.os} · {s.browser} · {s.ip}（{s.place}）· {s.at}
-                      </ListItemDescription>
-                    </ListItemContent>
-                    <ListItemTrailing>
-                      {/* 不給「登出目前這一台」—— 按了會把自己踢出去，而使用者想
-                          做的是登出別的裝置。 */}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        disabled={s.current}
-                        onClick={() => revokeSession(s)}
-                      >
-                        {s.current ? "使用中" : "登出"}
-                      </Button>
-                    </ListItemTrailing>
-                  </ListItem>
-                ))}
-              </List>
-            ) : (
-              <EmptyState
-                variant="no-data"
-                size="md"
-                title={
-                  profile.sessions > 0
-                    ? `${profile.name} 目前有 ${profile.sessions} 台裝置登入中`
-                    : `${profile.name} 目前沒有裝置登入`
-                }
-                description="裝置的詳細資訊只有本人看得到；管理員能做的是把它們全部登出。"
-              />
-            )}
-          </CardContent>
-        </Card>
 
         <Card variant="outlined" className="gap-4 p-6">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 p-0">
@@ -2216,6 +2212,35 @@ export default function UsersTemplate() {
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
+
+      {/* ---- 變更密碼 ----------------------------------------------------- */}
+      {/* 對話框關掉就整個卸載，草稿不會留到下一次打開。 */}
+      <Dialog open={passwordOpen} onOpenChange={setPasswordOpen}>
+        <DialogContent container={host}>
+          <DialogHeader>
+            <DialogTitle>變更密碼</DialogTitle>
+            <DialogDescription>上次更新於 2026-04-02。</DialogDescription>
+          </DialogHeader>
+          <PasswordForm
+            onCancel={() => setPasswordOpen(false)}
+            onDone={() => {
+              log("變更密碼", profile.name, "success", [
+                { field: "密碼", before: "上次更新 2026-04-02", after: `更新於 ${stamp()}` },
+                { field: "其他裝置", before: String(otherSessions.length), after: "0（已登出）" },
+              ]);
+              setSessions((all) => all.filter((s) => s.current));
+              setMembers((all) => all.map((m) => (m.id === ME ? { ...m, sessions: 1 } : m)));
+              setPasswordOpen(false);
+              notify({
+                variant: "success",
+                position: "top-right",
+                title: "密碼已更新",
+                body: "其他裝置都已登出，目前這一台保留著。",
+              });
+            }}
+          />
+        </DialogContent>
+      </Dialog>
 
       {/* ---- 建立 API 金鑰 ------------------------------------------------ */}
       <Dialog open={newKeyOpen} onOpenChange={setNewKeyOpen}>
