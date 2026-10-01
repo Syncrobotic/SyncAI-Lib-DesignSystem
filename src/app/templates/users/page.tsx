@@ -4,6 +4,8 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import {
   Download,
+  Eye,
+  EyeOff,
   KeyRound,
   Laptop,
   Lock,
@@ -559,6 +561,47 @@ function ProfileForm({
 
 /* --- 變更密碼 ----------------------------------------------------------- */
 
+/** 密碼欄位加一顆眼睛。版面與圖示沿用 Input 文件頁（components/input）那一段
+ *  示範的寫法 —— 同一件事在站上只該長一個樣子，不另外發明一種。
+ *  差一點：欄位無效時那顆眼睛也留著。文件頁的示範在無效時把位置讓給錯誤圖示，
+ *  但這裡的錯誤是「兩次打的不一樣」，而想知道自己到底打了什麼，正是這個時候最
+ *  需要看明碼。Field 的紅框與訊息已經把錯誤講清楚了，位置也不衝突。 */
+function PasswordField({
+  id,
+  value,
+  onValueChange,
+  invalid,
+}: {
+  id: string;
+  value: string;
+  onValueChange: (next: string) => void;
+  invalid?: boolean;
+}) {
+  const [revealed, setRevealed] = React.useState(false);
+  const EyeIcon = revealed ? Eye : EyeOff;
+
+  return (
+    <div className="relative">
+      <Input
+        {...fieldControlProps(id, { error: invalid ? "x" : undefined })}
+        type={revealed ? "text" : "password"}
+        value={value}
+        onChange={(event) => onValueChange(event.target.value)}
+        className="pr-10"
+      />
+      <button
+        type="button"
+        aria-pressed={revealed}
+        aria-label={revealed ? "隱藏密碼" : "顯示密碼"}
+        onClick={() => setRevealed((current) => !current)}
+        className="absolute top-1/2 right-3 z-10 flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+      >
+        <EyeIcon className="size-5 text-[color:var(--in-placeholder)]" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 function PasswordForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => void }) {
   const [current, setCurrent] = React.useState("");
   const [next, setNext] = React.useState("");
@@ -572,20 +615,10 @@ function PasswordForm({ onDone, onCancel }: { onDone: () => void; onCancel: () =
   return (
     <div className="flex flex-col gap-4">
       <Field id="pw-now" label="目前的密碼">
-        <Input
-          {...fieldControlProps("pw-now")}
-          type="password"
-          value={current}
-          onChange={(event) => setCurrent(event.target.value)}
-        />
+        <PasswordField id="pw-now" value={current} onValueChange={setCurrent} />
       </Field>
       <Field id="pw-new" label="新密碼">
-        <Input
-          {...fieldControlProps("pw-new")}
-          type="password"
-          value={next}
-          onChange={(event) => setNext(event.target.value)}
-        />
+        <PasswordField id="pw-new" value={next} onValueChange={setNext} />
       </Field>
       {/* 強度條就是下面那四條規則過了幾條，沒有另外一個看不見的分數。 */}
       <div className="flex flex-col gap-2">
@@ -613,12 +646,7 @@ function PasswordForm({ onDone, onCancel }: { onDone: () => void; onCancel: () =
         </ul>
       </div>
       <Field id="pw-again" label="再輸入一次新密碼" error={mismatch ? "兩次輸入的密碼不一樣。" : undefined}>
-        <Input
-          {...fieldControlProps("pw-again", { error: mismatch ? "x" : undefined })}
-          type="password"
-          value={again}
-          onChange={(event) => setAgain(event.target.value)}
-        />
+        <PasswordField id="pw-again" value={again} onValueChange={setAgain} invalid={mismatch} />
       </Field>
       <DialogFooter>
         <span className="mr-auto font-sans text-sm text-(--text-secondary)">更新後其他裝置會被登出。</span>
