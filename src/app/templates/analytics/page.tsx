@@ -115,84 +115,143 @@ const RANGE_LABEL: Record<Range, string> = {
   "90d": "過去 90 天",
 };
 
-/* --- 分頁一：核心數據 ---------------------------------------------------- */
+/* --- 一份資料 ------------------------------------------------------------
+ * 這一頁所有的比率、漏斗、圖表與排行，全部從下面這兩組「數人頭」的紀錄算出來：
+ * 每個期間各階段有多少人，以及最後一期各來源分群各有多少人。
+ *
+ * 不存任何比率。62.4% 不是填的，是 15,475 / 24,800；漏斗的每一階轉換率是兩個
+ * 人數相除；「本期對前期」是同一條序列往前錯一格。這樣分頁之間不可能對不上 ——
+ * 它們讀的是同一組數字。
+ * ------------------------------------------------------------------------ */
 
-/** 三個核心比率加一個量體。比率放前面 —— 量體漲了但比率跌了是最常見的誤判。
- *  中文與術語分成兩個欄位，卡片裡各佔一行：寫成一個字串的話，窄卡片會從詞中間
- *  斷開（「功能採用 / 率」），而且四張的標籤行數會 2 行 3 行混著，數值的基線就
- *  對不齊了。 */
-const KPIS = [
-  {
-    label: "啟用率",
-    term: "Activation",
-    value: "62.4",
-    suffix: "%",
-    trend: { direction: "up" as const, value: "4.1%" },
-    spark: [51, 53, 52, 56, 58, 57, 60, 62],
-  },
-  {
-    label: "7 日留存",
-    term: "Retention",
-    value: "41.8",
-    suffix: "%",
-    trend: { direction: "down" as const, value: "2.3%" },
-    spark: [48, 47, 46, 46, 44, 43, 42, 42],
-  },
-  {
-    label: "功能採用率",
-    term: "Adoption",
-    value: "28.6",
-    suffix: "%",
-    trend: { direction: "up" as const, value: "6.5%" },
-    spark: [19, 21, 20, 23, 24, 26, 27, 29],
-  },
-  {
-    label: "週活躍用戶",
-    term: "WAU",
-    value: "18,420",
-    trend: { direction: "up" as const, value: "3.2%" },
-    spark: [16100, 16400, 16900, 17200, 17400, 17900, 18100, 18420],
-  },
-];
-
-/** 三條比率放同一張圖：留存往下、採用往上，交叉的那幾週正是 Signal Backlog
- *  上分數最高的那幾筆訊號發生的時間。 */
-type RatePoint = { x: string; activation: number; retention: number; adoption: number };
-
-const ratePoints = (rows: [string, number, number, number][]): RatePoint[] =>
-  rows.map(([x, activation, retention, adoption]) => ({ x, activation, retention, adoption }));
-
-const RATE_TREND: Record<Range, RatePoint[]> = {
-  "7d": ratePoints([
-    ["9/18", 55.2, 49.6, 19.8],
-    ["9/19", 58.4, 47.1, 21.6],
-    ["9/20", 53.9, 48.3, 24.9],
-    ["9/21", 60.7, 44.8, 22.4],
-    ["9/22", 57.1, 45.9, 26.8],
-    ["9/23", 63.8, 42.7, 25.3],
-    ["9/24", 62.4, 41.8, 28.6],
-  ]),
-  "30d": ratePoints([
-    ["第 1 週", 41.6, 58.9, 9.2],
-    ["第 2 週", 49.8, 54.2, 14.7],
-    ["第 3 週", 44.3, 49.6, 19.1],
-    ["第 4 週", 56.7, 45.1, 23.8],
-    ["本週", 62.4, 41.8, 28.6],
-  ]),
-  "90d": ratePoints([
-    ["7月初", 34.2, 63.5, 6.1],
-    ["7月底", 45.8, 57.2, 11.4],
-    ["8月初", 39.6, 59.8, 15.9],
-    ["8月底", 52.1, 50.4, 18.2],
-    ["9月初", 57.9, 46.7, 24.5],
-    ["9月底", 62.4, 41.8, 28.6],
-  ]),
+/** 一個期間的人頭數。由寬到窄：註冊 ⊇ 驗證 ⊇ 完成設定 ⊇ 建立專案 ⊇ 邀請夥伴。 */
+type Period = {
+  x: string;
+  signups: number;
+  verified: number;
+  setup: number;
+  project: number;
+  invited: number;
+  /** 7 日內回訪的人數。 */
+  retained: number;
+  /** 用過核心功能的人數。 */
+  adopted: number;
+  wau: number;
 };
+
+const period = (
+  x: string,
+  signups: number,
+  verified: number,
+  setup: number,
+  project: number,
+  invited: number,
+  retained: number,
+  adopted: number,
+  wau: number,
+): Period => ({ x, signups, verified, setup, project, invited, retained, adopted, wau });
+
+const PERIODS: Record<Range, Period[]> = {
+  "7d": [
+    period("9/18", 3_420, 2_820, 1_888, 1_364, 836, 1_697, 677, 17_900),
+    period("9/19", 3_510, 2_880, 2_051, 1_486, 912, 1_651, 758, 17_980),
+    period("9/20", 3_380, 2_760, 1_822, 1_286, 779, 1_632, 841, 18_040),
+    period("9/21", 3_610, 2_970, 2_191, 1_612, 1_003, 1_617, 809, 18_130),
+    period("9/22", 3_540, 2_900, 2_021, 1_452, 889, 1_625, 949, 18_240),
+    period("9/23", 3_660, 3_010, 2_335, 1_746, 1_095, 1_563, 926, 18_330),
+    period("9/24", 3_680, 2_940, 2_296, 1_546, 916, 1_538, 1_052, 18_420),
+  ],
+  "30d": [
+    period("第 1 週", 5_900, 4_900, 2_454, 1_792, 1_124, 3_475, 543, 17_200),
+    period("第 2 週", 6_050, 5_010, 3_013, 2_230, 1_427, 3_279, 889, 17_500),
+    period("第 3 週", 6_180, 5_070, 2_738, 1_971, 1_244, 3_065, 1_180, 17_800),
+    period("第 4 週", 6_300, 5_200, 3_572, 2_679, 1_740, 2_841, 1_499, 18_100),
+    period("本週", 6_370, 5_100, 3_975, 2_676, 1_588, 2_663, 1_822, 18_420),
+  ],
+  "90d": [
+    period("7月初", 21_400, 17_655, 7_319, 5_855, 4_039, 13_589, 1_305, 15_200),
+    period("7月底", 22_100, 18_122, 10_122, 8_098, 5_587, 12_641, 2_519, 15_900),
+    period("8月初", 22_900, 18_778, 9_068, 7_254, 4_933, 13_694, 3_641, 16_400),
+    period("8月底", 23_600, 19_352, 12_296, 9_837, 6_689, 11_894, 4_295, 17_100),
+    period("9月初", 24_200, 19_990, 14_012, 11_280, 7_676, 11_301, 5_929, 17_800),
+    period("9月底", 24_800, 19_840, 15_475, 10_420, 6_180, 10_366, 7_093, 18_420),
+  ],
+};
+
+/** 各來源分群：名稱與目標是固定的，人頭數每個時間範圍各一組 —— 因為「最後一期」
+ *  在 7 天、30 天、90 天下是不同的一期。每一組的兩個加總都必須對得上那一期：
+ *
+ *    signups 合計   = 該期註冊數
+ *    converted 合計 = 該期「建立第一個專案」人數
+ *
+ *  對不上的話，分群比例與群組轉換率就會跟漏斗各說各話 —— 切個範圍就露餡。 */
+const SEGMENT_META = [
+  { key: "selfServe", label: "自助註冊", stuck: "驗證信箱", target: 35 },
+  { key: "sales", label: "銷售導入", stuck: "建立第一個專案", target: 70 },
+  { key: "referral", label: "夥伴推薦", stuck: "邀請第一位夥伴", target: 65 },
+  { key: "campaign", label: "活動名單", stuck: "完成初始設定", target: 35 },
+] as const;
+
+const SEGMENT_COUNTS: Record<Range, { signups: number; converted: number }[]> = {
+  // 合計 3,680 / 1,546
+  "7d": [
+    { signups: 2_134, converted: 598 },
+    { signups: 699, converted: 503 },
+    { signups: 515, converted: 319 },
+    { signups: 332, converted: 126 },
+  ],
+  // 合計 6,370 / 2,676
+  "30d": [
+    { signups: 3_695, converted: 1_035 },
+    { signups: 1_210, converted: 871 },
+    { signups: 892, converted: 553 },
+    { signups: 573, converted: 217 },
+  ],
+  // 合計 24,800 / 10,420
+  "90d": [
+    { signups: 14_384, converted: 4_028 },
+    { signups: 4_712, converted: 3_393 },
+    { signups: 3_472, converted: 2_153 },
+    { signups: 2_232, converted: 846 },
+  ],
+};
+
+/** 漏斗的五階，名稱與它讀的欄位綁在一起 —— 改順序不會讓名稱與數字錯開。 */
+const FUNNEL_STEPS = [
+  { key: "signups", label: "完成註冊" },
+  { key: "verified", label: "驗證信箱" },
+  { key: "setup", label: "完成初始設定" },
+  { key: "project", label: "建立第一個專案" },
+  { key: "invited", label: "邀請第一位夥伴" },
+] as const;
+
+const pct = (part: number, whole: number) => (whole > 0 ? (part / whole) * 100 : 0);
+const round1 = (n: number) => Math.round(n * 10) / 10;
 
 const RATE_CONFIG = {
   activation: { label: "啟用率", color: "var(--chart-1)" },
   retention: { label: "留存率", color: "var(--chart-2)" },
   adoption: { label: "採用率", color: "var(--chart-3)" },
+} satisfies ChartConfig;
+
+const CONVERSION_CONFIG = {
+  current: { label: "本期", color: "var(--chart-1)" },
+  previous: { label: "前一期", color: "var(--chart-2)" },
+} satisfies ChartConfig;
+
+// 分群的標籤從 SEGMENTS 來，色票依序 1-4（globals.css：Series 1 是品牌的
+// --primary，2-4 是固定的 #06B6D4 / #10B981 / #F59E0B）。
+const SEGMENT_CONFIG = {
+  share: { label: "佔比" },
+  selfServe: { label: SEGMENT_META[0].label, color: "var(--chart-1)" },
+  sales: { label: SEGMENT_META[1].label, color: "var(--chart-2)" },
+  referral: { label: SEGMENT_META[2].label, color: "var(--chart-3)" },
+  campaign: { label: SEGMENT_META[3].label, color: "var(--chart-4)" },
+} satisfies ChartConfig;
+
+const STAGE_CONFIG = {
+  current: { label: "本期", color: "var(--chart-1)" },
+  previous: { label: "前一期", color: "var(--chart-2)" },
 } satisfies ChartConfig;
 
 /** Signal Backlog。分數不是嚴重度的同義詞 —— 它是「影響人數 × 偏離幅度 ×
@@ -253,148 +312,9 @@ function scoreTone(score: number) {
   return "info" as const;
 }
 
-/* --- 分頁二：轉換漏斗 ---------------------------------------------------- */
-
 /** 低於這個比率，那一階的徽章轉紅。任意值 —— 見下面渲染處的說明。 */
 const STEP_RATE_ALERT = 65;
 
-/** 漏斗的每一階。step 轉換率是「相對前一階」，overall 是「相對註冊」——
- *  兩個都要，不然看不出是這一步爛還是前面就已經流光了。 */
-const FUNNEL = [
-  { step: "完成註冊", users: 24800, stepRate: 100, overall: 100 },
-  { step: "驗證信箱", users: 19840, stepRate: 80.0, overall: 80.0 },
-  { step: "完成初始設定", users: 16270, stepRate: 82.0, overall: 65.6 },
-  { step: "建立第一個專案", users: 10420, stepRate: 64.0, overall: 42.0 },
-  { step: "邀請第一位夥伴", users: 6180, stepRate: 59.3, overall: 24.9 },
-];
-
-/** 整體轉換率的走勢，本期疊前期 —— 面積圖讀的是「差距有沒有在收斂」。 */
-type ConversionPoint = { x: string; current: number; previous: number };
-
-const conversionPoints = (rows: [string, number, number][]): ConversionPoint[] =>
-  rows.map(([x, current, previous]) => ({ x, current, previous }));
-
-const CONVERSION: Record<Range, ConversionPoint[]> = {
-  "7d": conversionPoints([
-    ["9/18", 18.6, 27.4],
-    ["9/19", 22.9, 26.1],
-    ["9/20", 20.4, 28.8],
-    ["9/21", 27.8, 25.3],
-    ["9/22", 23.1, 29.6],
-    ["9/23", 28.6, 24.9],
-    ["9/24", 24.9, 26.7],
-  ]),
-  "30d": conversionPoints([
-    ["第 1 週", 36.8, 28.4],
-    ["第 2 週", 31.2, 29.7],
-    ["第 3 週", 33.5, 27.1],
-    ["第 4 週", 27.4, 28.9],
-    ["本週", 24.9, 26.7],
-  ]),
-  "90d": conversionPoints([
-    ["7月初", 42.3, 30.1],
-    ["7月底", 35.6, 28.8],
-    ["8月初", 38.9, 29.4],
-    ["8月底", 30.2, 27.6],
-    ["9月初", 27.1, 28.3],
-    ["9月底", 24.9, 26.7],
-  ]),
-};
-
-// 色票依序使用：Series 1 是品牌的 --primary，2-4 是固定的 #06B6D4 / #10B981 /
-// #F59E0B（globals.css 的 --chart-* 區塊寫明了）。兩個系列就用 1 和 2 —— 跳到 4
-// 會在只有兩條的圖上冒出第四個系列的顏色。
-const CONVERSION_CONFIG = {
-  current: { label: "本期", color: "var(--chart-1)" },
-  previous: { label: "前期", color: "var(--chart-2)" },
-} satisfies ChartConfig;
-
-/** 分群比例：誰進來的。比例本身不是問題，問題是佔比最大的那一群轉換率最低 ——
- *  所以這張甜甜圈要跟右邊那張放射圖一起讀。中心印總註冊數，因為「58%」在沒有
- *  分母的時候說明不了任何事。key 用拉丁字是因為圖表的色票走 --color-{key}。 */
-const SEGMENT_MIX = [
-  { key: "selfServe", share: 58 },
-  { key: "sales", share: 19 },
-  { key: "referral", share: 14 },
-  { key: "campaign", share: 9 },
-];
-
-const SIGNUP_TOTAL = 24800;
-
-/** 各分群的轉換率與這一季的目標。一群一個圓環，用的是 registry 的
- *  CircularProgress —— 這個系統已經有圓環了，不需要為了一張卡片再畫一個。 */
-const SEGMENT_TARGETS = [
-  { name: "selfServe", rate: 21.4, target: 35 },
-  { name: "sales", rate: 41.2, target: 40 },
-  { name: "referral", rate: 33.6, target: 35 },
-] as const;
-
-/** 環的顏色就講一件事：離目標多遠。達標是 success，差 5pt 以內還救得回來是
- *  warning，再多就是 error —— 全部標成同一個「未達標」會把差 1.4 和差 13.6 講成
- *  同一件事。 */
-function targetStatus(rate: number, target: number) {
-  if (rate >= target) return "success" as const;
-  return rate >= target - 5 ? ("warning" as const) : ("error" as const);
-}
-
-/** 每一階的轉換率，本期對前期。前三階大致持平，第四階「建立第一個專案」掉了
- *  16.5pt —— 成對的長條把「哪一階退步最多」放在同一個座標上比，比兩張圖來回
- *  對照快。 */
-const STAGE_COMPARE = [
-  { stage: "驗證信箱", current: 80.0, previous: 82.6 },
-  { stage: "初始設定", current: 82.0, previous: 79.4 },
-  { stage: "建立專案", current: 64.0, previous: 80.5 },
-  { stage: "邀請夥伴", current: 59.3, previous: 68.1 },
-];
-
-const SEGMENT_CONFIG = {
-  share: { label: "佔比" },
-  selfServe: { label: "自助註冊", color: "var(--chart-1)" },
-  sales: { label: "銷售導入", color: "var(--chart-2)" },
-  referral: { label: "夥伴推薦", color: "var(--chart-3)" },
-  campaign: { label: "活動名單", color: "var(--chart-4)" },
-} satisfies ChartConfig;
-
-// 色票依序使用：Series 1 是品牌的 --primary，2-4 是固定的
-// #06B6D4 / #10B981 / #F59E0B（globals.css 的 --chart-* 區塊寫明了）。
-// 兩個系列就用 1 和 2，跳到 4 會在只有兩條的圖上冒出第四個系列的顏色。
-const STAGE_CONFIG = {
-  current: { label: "本期", color: "var(--chart-1)" },
-  previous: { label: "前期", color: "var(--chart-2)" },
-} satisfies ChartConfig;
-
-/** 群組表格。風險不是自己填的標籤 —— 它是「轉換率低於整體」加上「卡住的那一步
- *  集中在同一階」兩個條件同時成立才標。 */
-const COHORTS = [
-  {
-    cohort: "9 月・自助註冊",
-    signups: 14384,
-    activation: 21.4,
-    stuck: "驗證信箱",
-    risk: { label: "高風險", tone: "error" as const },
-  },
-  {
-    cohort: "9 月・活動名單",
-    signups: 2232,
-    activation: 18.9,
-    stuck: "完成初始設定",
-    risk: { label: "高風險", tone: "error" as const },
-  },
-  {
-    cohort: "9 月・夥伴推薦",
-    signups: 3472,
-    activation: 33.6,
-    stuck: "邀請第一位夥伴",
-    risk: { label: "觀察中", tone: "warning" as const },
-  },
-  {
-    cohort: "9 月・銷售導入",
-    signups: 4712,
-    activation: 41.2,
-    stuck: "建立第一個專案",
-    risk: { label: "健康", tone: "success" as const },
-  },
-];
 
 /* --- 分頁三：事件總覽 ---------------------------------------------------- */
 
@@ -505,6 +425,125 @@ export default function AnalyticsTemplate() {
   // 新掛載，選取才會歸零。代價是頁碼與排序一起重置，對「做完一批就換一批」的
   // 流程來說是對的。
   const [gridKey, setGridKey] = React.useState(0);
+
+  /* --- 全部從 PERIODS / SEGMENTS 算出來 --------------------------------
+   * 下面沒有一個數字是填的。換時間範圍，整頁跟著換，因為它們讀的是同一組
+   * 人頭數。 */
+  const series = PERIODS[range];
+  const now = series[series.length - 1];
+  const before = series[series.length - 2] ?? now;
+
+  /** 三條核心比率的序列 —— 折線圖與 KPI 的走勢圖讀的是同一份。 */
+  const rateSeries = series.map((p) => ({
+    x: p.x,
+    activation: round1(pct(p.setup, p.signups)),
+    retention: round1(pct(p.retained, p.signups)),
+    adoption: round1(pct(p.adopted, p.signups)),
+  }));
+
+  const kpis = [
+    {
+      label: "啟用率",
+      term: "Activation",
+      value: round1(pct(now.setup, now.signups)).toFixed(1),
+      suffix: "%",
+      prev: pct(before.setup, before.signups),
+      curr: pct(now.setup, now.signups),
+      spark: rateSeries.map((r) => r.activation),
+    },
+    {
+      label: "7 日留存",
+      term: "Retention",
+      value: round1(pct(now.retained, now.signups)).toFixed(1),
+      suffix: "%",
+      prev: pct(before.retained, before.signups),
+      curr: pct(now.retained, now.signups),
+      spark: rateSeries.map((r) => r.retention),
+    },
+    {
+      label: "功能採用率",
+      term: "Adoption",
+      value: round1(pct(now.adopted, now.signups)).toFixed(1),
+      suffix: "%",
+      prev: pct(before.adopted, before.signups),
+      curr: pct(now.adopted, now.signups),
+      spark: rateSeries.map((r) => r.adoption),
+    },
+    {
+      label: "週活躍用戶",
+      term: "WAU",
+      value: now.wau.toLocaleString("en-US"),
+      suffix: undefined,
+      prev: before.wau,
+      curr: now.wau,
+      spark: series.map((p) => p.wau),
+    },
+  ];
+
+  /** 漏斗：每一階的人數直接取，step 是「相對前一階」、overall 是「相對註冊」。 */
+  const funnel = FUNNEL_STEPS.map((step, i) => {
+    const users = now[step.key];
+    const prevUsers = i === 0 ? users : now[FUNNEL_STEPS[i - 1].key];
+    return {
+      step: step.label,
+      users,
+      stepRate: round1(pct(users, prevUsers)),
+      overall: round1(pct(users, now.signups)),
+    };
+  });
+
+  /** 各階段本期對前一期。兩邊都是算出來的，不是兩組各自填的數字。 */
+  const stageCompare = FUNNEL_STEPS.slice(1).map((step, i) => {
+    const prevKey = FUNNEL_STEPS[i].key;
+    return {
+      stage: step.label.replace("完成", "").replace("第一個", "").replace("第一位", ""),
+      current: round1(pct(now[step.key], now[prevKey])),
+      previous: round1(pct(before[step.key], before[prevKey])),
+    };
+  });
+
+  /** 整體轉換率：走完五階的比例。前一期就是同一條序列往前錯一格 —— 不是另外
+   *  編一組數字。 */
+  const conversion = series.map((p, i) => {
+    const back = series[i - 1] ?? p;
+    return {
+      x: p.x,
+      current: round1(pct(p.invited, p.signups)),
+      previous: round1(pct(back.invited, back.signups)),
+    };
+  });
+
+  const signupTotal = now.signups;
+  const segments = SEGMENT_META.map((m, i) => ({ ...m, ...SEGMENT_COUNTS[range][i] }));
+  const segmentMix = segments.map((s) => ({ key: s.key, share: round1(pct(s.signups, signupTotal)) }));
+  const cohorts = segments.map((s) => {
+    // 分群的 converted 數的是「建立第一個專案」，所以要跟漏斗同一階的整體比 ——
+    // 拿它去比啟用率（完成設定）是兩個不同的指標，四群會全部看起來不及格。
+    const rate = round1(pct(s.converted, s.signups));
+    const whole = round1(pct(now.project, now.signups));
+    return {
+      cohort: `本期・${s.label}`,
+      signups: s.signups,
+      activation: rate,
+      stuck: s.stuck,
+      // 風險不是填的標籤：低於整體才算，差距超過 10pt 就是高風險。
+      risk:
+        rate >= whole
+          ? { label: "健康", tone: "success" as const }
+          : whole - rate > 10
+            ? { label: "高風險", tone: "error" as const }
+            : { label: "觀察中", tone: "warning" as const },
+    };
+  });
+  const segmentTargets = segments.slice(0, 3).map((s) => ({
+    name: s.key,
+    rate: round1(pct(s.converted, s.signups)),
+    target: s.target,
+  }));
+
+  /** 環的顏色講的是離目標多遠：達標 success、差 5pt 以內 warning、再多就 error。 */
+  const targetStatus = (rate: number, target: number) =>
+    rate >= target ? ("success" as const) : rate >= target - 5 ? ("warning" as const) : ("error" as const);
 
   const current = VIEWS.find((v) => v.value === view) ?? VIEWS[0];
 
@@ -681,7 +720,7 @@ export default function AnalyticsTemplate() {
         {/* ---- 核心數據 ------------------------------------------------ */}
         <TabsContent value="core" className="flex flex-col gap-4">
           <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {KPIS.map((kpi) => (
+            {kpis.map((kpi) => (
               <Statistic key={kpi.label} variant="card" className="gap-3 p-5">
                 <StatisticHeader>
                   {/* 固定兩行：中文一行、術語一行，中文整串不斷開。四張因此等高
@@ -690,7 +729,11 @@ export default function AnalyticsTemplate() {
                     <span className="block whitespace-nowrap">{kpi.label}</span>
                     <span className="block whitespace-nowrap">{kpi.term}</span>
                   </StatisticLabel>
-                  <StatisticTrend direction={kpi.trend.direction} value={kpi.trend.value} />
+                  {/* 漲跌與幅度都是跟前一期相減算的，不是寫在資料裡的字串。 */}
+                  <StatisticTrend
+                    direction={kpi.curr >= kpi.prev ? "up" : "down"}
+                    value={`${Math.abs(round1(kpi.curr - kpi.prev))}${kpi.suffix === "%" ? "pt" : ""}`}
+                  />
                 </StatisticHeader>
                 <StatisticValue value={kpi.value} suffix={kpi.suffix} />
                 <StatisticSparkline data={kpi.spark} />
@@ -704,7 +747,7 @@ export default function AnalyticsTemplate() {
             </CardHeader>
             <CardContent className="h-[280px] p-0">
               <ChartContainer config={RATE_CONFIG} className="h-full">
-                <LineChart data={RATE_TREND[range]} margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
+                <LineChart data={rateSeries} margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="x" tickLine={false} axisLine={false} tickMargin={8} fontSize={10} interval={0} />
                   <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={10} width={40} unit="%" />
@@ -796,7 +839,7 @@ export default function AnalyticsTemplate() {
                 <CardTitle className="text-base/[1.2]">轉換漏斗</CardTitle>
               </CardHeader>
               <CardContent className="flex flex-col gap-4 p-0">
-                {FUNNEL.map((stage, index) => (
+                {funnel.map((stage, index) => (
                   <div key={stage.step} className="flex flex-col gap-2">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-sans text-sm text-(--fc-body)">{stage.step}</span>
@@ -840,8 +883,8 @@ export default function AnalyticsTemplate() {
                         查不到而回退成原始值（selfServe）。留空才會用 item.name
                         去查，拿到中文標籤。 */}
                     <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                    <Pie data={SEGMENT_MIX} dataKey="share" nameKey="key" innerRadius={58} outerRadius={86} strokeWidth={2}>
-                      {SEGMENT_MIX.map((entry) => (
+                    <Pie data={segmentMix} dataKey="share" nameKey="key" innerRadius={58} outerRadius={86} strokeWidth={2}>
+                      {segmentMix.map((entry) => (
                         <Cell key={entry.key} fill={`var(--color-${entry.key})`} />
                       ))}
                     </Pie>
@@ -852,7 +895,7 @@ export default function AnalyticsTemplate() {
                     畫在 SVG 裡的，字級與字重跟不上頁面的字體級距。 */}
                 <div className="pointer-events-none absolute inset-x-0 top-0 flex h-[calc(100%-2rem)] flex-col items-center justify-center gap-0.5">
                   <span className="font-sans text-xl font-bold tabular-nums text-(--fc-page-title)">
-                    {SIGNUP_TOTAL.toLocaleString("en-US")}
+                    {signupTotal.toLocaleString("en-US")}
                   </span>
                   <span className="font-sans text-xs text-(--text-secondary)">總註冊</span>
                 </div>
@@ -866,7 +909,7 @@ export default function AnalyticsTemplate() {
             </CardHeader>
             <CardContent className="h-[280px] p-0">
               <ChartContainer config={CONVERSION_CONFIG} className="h-full">
-                <AreaChart data={CONVERSION[range]} margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
+                <AreaChart data={conversion} margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
                   <CartesianGrid vertical={false} />
                   <XAxis dataKey="x" tickLine={false} axisLine={false} tickMargin={8} fontSize={10} interval={0} />
                   <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={10} width={40} unit="%" />
@@ -904,7 +947,7 @@ export default function AnalyticsTemplate() {
               <CardContent className="h-[280px] p-0">
                 <ChartContainer config={STAGE_CONFIG} className="h-full">
                   {/* 成對的長條讀成一個讀數，所以組內只留 2，要拉開的是組與組之間。 */}
-                  <BarChart data={STAGE_COMPARE} margin={{ top: 8, right: 24, left: 8, bottom: 0 }} barGap={2} barCategoryGap="24%">
+                  <BarChart data={stageCompare} margin={{ top: 8, right: 24, left: 8, bottom: 0 }} barGap={2} barCategoryGap="24%">
                     <CartesianGrid vertical={false} />
                     <XAxis dataKey="stage" tickLine={false} axisLine={false} tickMargin={8} fontSize={10} interval={0} />
                     <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={10} width={40} unit="%" />
@@ -927,7 +970,7 @@ export default function AnalyticsTemplate() {
                 {/* 窄螢幕一欄一個環：lg 的環是 128，三個並排要 384，390 的卡片
                     內容區只有 294。 */}
                 <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-6 sm:grid-cols-3">
-                  {SEGMENT_TARGETS.map((entry) => {
+                  {segmentTargets.map((entry) => {
                     const gap = +(entry.rate - entry.target).toFixed(1);
                     return (
                       <div key={entry.name} className="flex flex-col items-center gap-3">
@@ -978,7 +1021,7 @@ export default function AnalyticsTemplate() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {COHORTS.map((cohort) => (
+                  {cohorts.map((cohort) => (
                     <TableRow key={cohort.cohort}>
                       <TableCell>{cohort.cohort}</TableCell>
                       <TableCell align="right" className="tabular-nums">
