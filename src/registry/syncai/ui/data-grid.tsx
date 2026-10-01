@@ -38,7 +38,9 @@ export type DataGridColumn<TData> = {
   align?: "left" | "center" | "right";
   /** Enables a clickable, chevron-affordance sortable header. */
   sortable?: boolean;
-  /** Value used for sort comparisons; falls back to `accessor`'s return value. */
+  /** The column's plain value — used for sort comparisons and for the toolbar
+   *  search. Falls back to `accessor`'s return value, which only reads as text
+   *  for a column that renders plain text. */
   sortValue?: (row: TData) => string | number;
   /** Pins the column to the left edge with a scroll shadow (Figma "Frozen Columns"). */
   frozen?: boolean;
@@ -151,8 +153,19 @@ export function DataGrid<TData>({
   const filteredRows = React.useMemo(() => {
     const query = search.trim().toLowerCase();
     if (!query) return orderedRows;
+    // `sortValue` first, `accessor` only as the fallback. A column that renders
+    // a rich cell — an avatar beside a name, a Badge, a link — returns an
+    // element from `accessor`, and `String(element)` is "[object Object]", so
+    // searching the thing most worth searching for used to match nothing. A
+    // column that already declares the plain value it sorts by has told us what
+    // its text is; a column that renders plain text is unaffected either way.
     return orderedRows.filter((row) =>
-      columns.some((col) => String(col.accessor(row) ?? "").toLowerCase().includes(query)),
+      columns.some((col) => {
+        const value = col.sortValue ? col.sortValue(row) : col.accessor(row);
+        return String(value ?? "")
+          .toLowerCase()
+          .includes(query);
+      }),
     );
   }, [orderedRows, search, columns]);
 

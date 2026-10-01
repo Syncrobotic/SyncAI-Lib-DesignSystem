@@ -59,6 +59,32 @@ describe("DataGrid", () => {
     expect(screen.queryByText("人物靠近告警")).not.toBeInTheDocument();
   });
 
+  it("searches a column that renders a rich cell, via its sortValue", () => {
+    // The cell is an element, so `String(accessor(row))` is "[object Object]";
+    // the column's sortValue is what carries its text.
+    const rich: DataGridColumn<Alert>[] = [
+      {
+        id: "name",
+        header: "告警名稱",
+        accessor: (row) => <span>{row.name}</span>,
+        sortValue: (row) => row.name,
+      },
+      { id: "count", header: "次數", accessor: (row) => row.count },
+    ];
+    render(
+      <DataGrid
+        columns={rich}
+        data={rows}
+        getRowId={(r) => r.id}
+        pageSize={10}
+        toolbarActions={[{ label: "新增項目" }]}
+      />,
+    );
+    fireEvent.change(screen.getByPlaceholderText("輸入關鍵字..."), { target: { value: "生產" } });
+    expect(screen.getByText("生產環境告警")).toBeInTheDocument();
+    expect(screen.queryByText("人物靠近告警")).not.toBeInTheDocument();
+  });
+
   it("selects rows via checkbox, supports select-all, and reports selection changes", () => {
     const onSelectedIdsChange = vi.fn();
     render(
