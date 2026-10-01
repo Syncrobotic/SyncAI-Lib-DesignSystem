@@ -54,6 +54,9 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/registry/syncai/ui/dropdown-menu";
 import {
@@ -780,6 +783,30 @@ export default function UsersTemplate() {
     clearPicked();
   };
 
+  /** 把一個人換到另一個角色。權限矩陣改的是「這個角色能做什麼」，這裡改的是
+   *  「這個人是哪個角色」—— 兩件事都要做得到，權限頁才不是一張唯讀的表。
+   *  角色一換，權限頁那兩個角色的人數、名冊的角色欄、個人檔案的角色都跟著動，
+   *  因為它們都是從同一份名冊算的。 */
+  const setRoleFor = (id: string, next: RoleId) => {
+    const m = members.find((x) => x.id === id);
+    if (!m || m.role === next) return;
+    setMembers((all) => all.map((x) => (x.id === id ? { ...x, role: next } : x)));
+    log("指派角色", m.name, "warning", [
+      { field: "角色", before: roleOf(m.role).name, after: roleOf(next).name },
+    ]);
+    notify({
+      variant: "warning",
+      position: "top-right",
+      title: `${m.name} 已改為「${roleOf(next).name}」`,
+      body: `這個人能做的事改成跟「${roleOf(next).name}」一樣，變更已寫入稽核日誌。`,
+    });
+  };
+
+  /** 擁有者只有一位，而且換人是「移交擁有權」那條流程的事，不是從選單裡挑一個
+   *  —— 挑走了就沒有人能把帳號收回來。所以這張清單不包含擁有者，而擁有者本人
+   *  也不給改。 */
+  const assignableRoles = ROLES.filter((r) => r.id !== "owner");
+
   const exportMembers = (rows: Member[]) => {
     log("匯出資料", `成員名冊 · ${rows.length} 筆`, "warning", [
       { field: "匯出筆數", before: "—", after: String(rows.length) },
@@ -1387,6 +1414,23 @@ export default function UsersTemplate() {
                       <DropdownMenuItem onSelect={() => openProfile(row.id)}>
                         檢視個人檔案與安全性
                       </DropdownMenuItem>
+                      <DropdownMenuSub>
+                        <DropdownMenuSubTrigger disabled={row.role === "owner"}>
+                          {row.role === "owner" ? "擁有者不能改角色" : "變更角色"}
+                        </DropdownMenuSubTrigger>
+                        <DropdownMenuSubContent container={host}>
+                          {assignableRoles.map((r) => (
+                            <DropdownMenuItem
+                              key={r.id}
+                              disabled={r.id === row.role}
+                              onSelect={() => setRoleFor(row.id, r.id)}
+                            >
+                              {r.name}
+                              {r.id === row.role ? "（目前）" : ""}
+                            </DropdownMenuItem>
+                          ))}
+                        </DropdownMenuSubContent>
+                      </DropdownMenuSub>
                       <DropdownMenuItem
                         onSelect={() => {
                           setActiveRole(row.role);
@@ -1784,7 +1828,27 @@ export default function UsersTemplate() {
                     <DescriptionList>
                       <DescriptionItem>
                         <DescriptionTerm>角色</DescriptionTerm>
-                        <DescriptionDetails>{roleOf(profile.role).name}</DescriptionDetails>
+                        <DescriptionDetails>
+                          {profile.role === "owner" ? (
+                            roleOf(profile.role).name
+                          ) : (
+                            <Select
+                              value={profile.role}
+                              onValueChange={(next) => setRoleFor(profile.id, next as RoleId)}
+                            >
+                              <SelectTrigger aria-label={`${profile.name} 的角色`} className="w-[160px]">
+                                <SelectValue />
+                              </SelectTrigger>
+                              <SelectContent container={host}>
+                                {assignableRoles.map((r) => (
+                                  <SelectItem key={r.id} value={r.id}>
+                                    {r.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        </DescriptionDetails>
                       </DescriptionItem>
                       <DescriptionItem>
                         <DescriptionTerm>加入日期</DescriptionTerm>
