@@ -277,7 +277,11 @@ function SidebarSection({ label, className, children, ...props }: SidebarSection
         <SidebarLabel
           axis="y"
           hidden={collapsed}
-          className="pb-4 font-sans text-[10px] tracking-[1px] text-muted-foreground/50"
+          // 不透明度不是這裡的工具：10px 的字壓到 50% 之後，疊在側邊欄的白底上
+          // 量到 2.01:1，深色是 2.62:1，兩邊都遠低於 AA 要的 4.5。全不透明的
+          // --muted-foreground 本來就是「次要但讀得到」那一階（5.00 / 6.68），
+          // 這一行要的就是它。
+          className="pb-4 font-sans text-[10px] tracking-[1px] text-muted-foreground"
         >
           {label}
         </SidebarLabel>
@@ -517,7 +521,8 @@ function SidebarUser({ name, role, avatar, action, className, ...props }: Sideba
         {!collapsed ? (
           <div className="flex min-w-0 flex-col items-start leading-[1.2] tracking-[0.6px]">
             <span className="truncate font-sans text-xs font-semibold text-foreground">{name}</span>
-            {role ? <span className="truncate font-sans text-[10px] text-muted-foreground/70">{role}</span> : null}
+            {/* 同上：70% 在亮色是 2.80:1。層級靠的是字級與字重，不是把字調淡。 */}
+            {role ? <span className="truncate font-sans text-[10px] text-muted-foreground">{role}</span> : null}
           </div>
         ) : null}
       </div>
