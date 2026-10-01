@@ -93,15 +93,21 @@ function useScrollSpy(hrefs: string[] | undefined, offset: number, root: Element
       return true;
     };
 
+    // 選哪一段，只有這一條規則：帶子起點之上最後一個段落。observer 與捲動事件
+    // 都叫它，所以兩邊永遠一致 —— 各算各的會在交界處互相覆蓋，高亮來回跳。
+    const resolveByPosition = () => {
+      const band = (root ? root.getBoundingClientRect().top : 0) + offset;
+      let current = targets[0];
+      for (const target of targets) {
+        if (target.el.getBoundingClientRect().top - 1 <= band) current = target;
+      }
+      setActiveHref(current.href);
+    };
+
     const observer = new IntersectionObserver(
-      (entries) => {
+      () => {
         if (resolveBottom()) return;
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible.length === 0) return;
-        const match = targets.find((target) => target.el === visible[0].target);
-        if (match) setActiveHref(match.href);
+        resolveByPosition();
       },
       // `root` lets the sections live in their own scroller instead of the
       // page — without it every section of a scrolled panel counts as
@@ -112,7 +118,15 @@ function useScrollSpy(hrefs: string[] | undefined, offset: number, root: Element
     targets.forEach((target) => observer.observe(target.el));
 
     const scroller: HTMLElement | Window = (root as HTMLElement | null) ?? window;
-    const onScroll = () => resolveBottom();
+    // 捲動時也重算，不是只問「是不是到底了」。observer 只在「進出觀測帶」的那一
+    // 刻回報，而 resolveBottom 會在捲到底時把最後一段鎖成選中 —— 接著從底部往回
+    // 捲一小段，或點一下倒數第二個錨點（它本來就落在底部附近），帶子裡的段落從
+    // 頭到尾沒換過，observer 一次都不會觸發，鎖定就解不開：畫面捲走了，高亮卻留
+    // 在最後一段。
+    const onScroll = () => {
+      if (resolveBottom()) return;
+      resolveByPosition();
+    };
     scroller.addEventListener("scroll", onScroll, { passive: true });
 
     return () => {
