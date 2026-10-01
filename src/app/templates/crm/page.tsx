@@ -556,9 +556,15 @@ export default function CrmTemplate() {
               <div
                 key={stage.id}
                 className={
+                  // 欄位自己是一個淺色的盤子，白色的交易卡擺在上面 —— 沒有底的
+                  // 話卡片直接浮在頁面底色上，一欄從哪裡開始到哪裡結束看不出來，
+                  // 拖過去的時候也沒有一塊看得見的落點。
+                  // 亮色的 --fc-chip-bg 跟頁面底色只差一階，光靠填色看不出欄位
+                  // 範圍，所以再加一條髮絲邊界；深色那一側填色本來就夠，邊界只是
+                  // 讓兩個主題長得一樣。
                   overStage === stage.id
-                    ? "flex w-[260px] shrink-0 flex-col gap-3 rounded-lg p-2 ring-2 ring-(--brand-active)"
-                    : "flex w-[260px] shrink-0 flex-col gap-3 rounded-lg p-2"
+                    ? "flex w-[260px] shrink-0 flex-col gap-3 rounded-lg border border-(--fc-hairline) bg-(--fc-chip-bg) p-3 ring-2 ring-(--brand-active)"
+                    : "flex w-[260px] shrink-0 flex-col gap-3 rounded-lg border border-(--fc-hairline) bg-(--fc-chip-bg) p-3"
                 }
                 onDragOver={(e) => {
                   e.preventDefault();
