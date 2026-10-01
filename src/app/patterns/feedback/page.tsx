@@ -25,6 +25,9 @@ import {
   DialogTrigger,
 } from "@/registry/syncai/ui/dialog";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
+import { LoadingOverlay } from "@/registry/syncai/ui/loading-overlay";
+import { Progress } from "@/registry/syncai/ui/progress";
+import { Skeleton } from "@/registry/syncai/ui/skeleton";
 import { Field, fieldControlProps } from "@/registry/syncai/ui/field";
 import { FileUpload, FileUploadButton } from "@/registry/syncai/ui/file-upload";
 import { Input } from "@/registry/syncai/ui/input";
@@ -416,7 +419,68 @@ function NotificationsDemo() {
   );
 }
 
-/* ------------------------- 03. Confirmation Dialogs ------------------------- */
+/* ---------------------------- 03. Loading States ---------------------------- */
+
+/** 四種「正在忙」，差別在兩個問題：知不知道還要多久，以及這段時間裡其他地方還能
+ *  不能用。最後一種是整頁阻斷 —— LoadingOverlay 會 portal 到 body、鎖住捲動、吞掉
+ *  Tab，所以它是最後手段而不是預設值，而且這裡只能點開 1.6 秒，常駐會把文件頁
+ *  一起鎖死。 */
+function LoadingStatesDemo() {
+  const [busy, setBusy] = React.useState(false);
+
+  React.useEffect(() => {
+    if (!busy) return;
+    const timer = setTimeout(() => setBusy(false), 1600);
+    return () => clearTimeout(timer);
+  }, [busy]);
+
+  return (
+    <div className="grid w-full grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 sm:grid-cols-2">
+      <div className="flex flex-col gap-3">
+        <span className="font-sans text-sm font-bold">Skeleton — 版面已知、資料未到</span>
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-4 w-2/3" />
+          <Skeleton className="h-4 w-full" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+        <span className="font-sans text-xs text-(--text-secondary)">
+          先把形狀畫出來，資料到了就填進去，畫面不會跳。不知道會載入成什麼形狀就不要用 —— 骨架等於先承諾了版面。
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span className="font-sans text-sm font-bold">Progress — 知道還剩多少</span>
+        <Progress value={64} aria-label="上傳進度" />
+        <span className="font-sans text-xs text-(--text-secondary)">
+          有分母就把分母說出來。其實不知道進度的時候別假裝 —— 假的進度條走到 90% 卡住，比沒有更傷信任。
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span className="font-sans text-sm font-bold">Button loading — 只有那一顆在忙</span>
+        <Button loading className="self-start">
+          儲存中
+        </Button>
+        <span className="font-sans text-xs text-(--text-secondary)">
+          畫面其他地方照常可用，順便擋掉連點兩次。會跑很久的事不要用 —— 按鈕轉超過幾秒，使用者會以為當掉了。
+        </span>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        <span className="font-sans text-sm font-bold">Loading Overlay — 整頁都不能動</span>
+        <Button variant="secondary" className="self-start" onClick={() => setBusy(true)}>
+          產生月結報表
+        </Button>
+        <span className="font-sans text-xs text-(--text-secondary)">
+          它鎖住捲動與 Tab，送出之後在等伺服器、期間按什麼都只會更糟的時候才用。只有一塊在重算就別用它。
+        </span>
+        <LoadingOverlay open={busy} label="產生中…" />
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------- 04. Confirmation Dialogs ------------------------- */
 
 const FOLDER = "Marketing-2026";
 
@@ -595,6 +659,18 @@ function ConfirmationDemo() {
 
 /* ---------------------------------- Code ------------------------------------ */
 
+const loadingCode = `{/* 版面已知、資料未到 */}
+<Skeleton className="h-4 w-2/3" />
+
+{/* 知道還剩多少 —— 有分母就把分母說出來 */}
+<Progress value={64} aria-label="上傳進度" />
+
+{/* 只有那一顆在忙，其他地方照常 */}
+<Button loading>儲存中</Button>
+
+{/* 整頁都不能動：它 portal 到 body、鎖住捲動與 Tab。最後手段。 */}
+<LoadingOverlay open={busy} label="產生中…" />`;
+
 const emptyCode = `{/* 三種空不是同一種空 */}
 {first ? (
   /* 第一次來的空，出口就是這個區塊本身 —— 不必先讀說明再去別的地方找按鈕 */
@@ -743,9 +819,25 @@ export default function FeedbackPatternPage() {
           </Reveal>
 
           <Reveal>
+            <div id="loading" className="scroll-mt-24">
+              <ShowcaseSection
+                title="03. Loading States"
+                uses={["Skeleton", "Progress", "Button", "Loading Overlay"]}
+                code={loadingCode}
+                codeFooter="兩個問題決定用哪一種：知不知道還要多久，以及這段時間裡其他地方還能不能用。只有最後一種是「整頁都不行」—— 它鎖住整份文件，所以是最後手段，不是預設值。"
+                previewClassName="sm:grid-cols-1"
+              >
+                <PreviewPanel className="min-h-0 items-start py-8">
+                  <LoadingStatesDemo />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </div>
+          </Reveal>
+
+          <Reveal>
             <div id="confirmation" className="scroll-mt-24">
               <ShowcaseSection
-                title="03. Confirmation Dialogs"
+                title="04. Confirmation Dialogs"
                 uses={["Dialog", "Field", "Input", "Inline Alert", "Toast", "Button"]}
                 code={confirmCode}
                 codeFooter="兩顆按鈕動的是同一份已上傳檔案清單，清單上方的上傳按鈕隨時把檔案補回來：可復原的直接做、Toast 附「復原」；不可逆的先問，而且要把資料夾名稱打對，主要動作才按得下去。"
