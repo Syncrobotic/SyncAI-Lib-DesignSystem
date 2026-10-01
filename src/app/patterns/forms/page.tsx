@@ -797,6 +797,7 @@ export default function FormsPatternPage() {
         <Reveal>
           <ShowcaseSection
             title="01. Create & Rename"
+            uses={["Field", "Input", "Select", "Switch", "Button", "Dialog", "List", "Badge"]}
             code={createCode}
             codeFooter="直接按「新增聯絡人」會看到三個必填欄位一起亮起來、游標停在第一個；填好送出，聯絡人會出現在右邊，再用同一套規則的 Dialog 版改名（同名會被擋下來）。"
             previewClassName="sm:grid-cols-1"
@@ -810,6 +811,7 @@ export default function FormsPatternPage() {
         <Reveal>
           <ShowcaseSection
             title="02. Settings that Save Themselves"
+            uses={["Switch", "Field", "Input", "Select", "List", "Button", "Dialog"]}
             code={settingsCode}
             codeFooter="三組設定、四種控制項：文字欄位離開時存、開關與下拉切了就存，每一列自己回報「儲存中…→ 已儲存」。最後一列是即時儲存的邊界 —— 刪除帳號要先問過。"
             previewClassName="sm:grid-cols-1"

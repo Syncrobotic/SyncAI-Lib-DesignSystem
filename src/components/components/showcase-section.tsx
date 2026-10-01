@@ -1,9 +1,11 @@
 "use client";
 
 import { Children, createContext, isValidElement, useContext, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Copy, Check } from "lucide-react";
+import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { COMPONENT_BY_LABEL, type ComponentLabel } from "@/components/components/component-pages";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 
 /**
@@ -176,6 +178,47 @@ function warnIfPanelsAreWrapped(title: string, children: React.ReactNode) {
   });
 }
 
+/**
+ * 一段組合用到的元件，每一顆都連到它自己的文件頁。
+ *
+ * 這是 Patterns 跟另外兩區的差別所在：元件頁講一個東西的所有狀態，範本給一整頁，
+ * 而組合要回答的是「這一塊是由什麼湊出來的」—— 那件事光看預覽認不出來，看程式碼
+ * 又太慢。名字從 component-pages.ts 查，拼錯會在建置時就爆。
+ */
+function ComponentInventory({ uses }: { uses: ComponentLabel[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span className="font-sans text-xs font-bold tracking-[0.5px] text-(--text-secondary)">
+        由這些元件組成
+      </span>
+      {uses.map((label) => {
+        const item = COMPONENT_BY_LABEL[label];
+        return item?.ready ? (
+          <Link
+            key={label}
+            href={`/components/${item.slug}`}
+            className="group inline-flex items-center gap-1 rounded-full border border-(--fc-hairline) px-3 py-1 font-sans text-xs font-medium text-(--fc-brand-ink) transition-colors hover:border-(--fc-brand-ink)/40 hover:bg-(--fc-chip-bg)"
+          >
+            {label}
+            <ArrowUpRight
+              className="size-3 shrink-0 opacity-50 transition-opacity group-hover:opacity-100"
+              aria-hidden="true"
+            />
+          </Link>
+        ) : (
+          // 還沒有文件頁的元件照樣列出來 —— 它仍然是這個組合的一部分，只是連不出去。
+          <span
+            key={label}
+            className="inline-flex items-center rounded-full border border-(--fc-hairline) px-3 py-1 font-sans text-xs font-medium text-(--text-secondary)"
+          >
+            {label}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 /* row-start-N 要寫成字面值，Tailwind 才掃得到；一段裡不會有超過十二對面板。 */
 const rowClass = [
   "row-start-1",
@@ -200,6 +243,7 @@ const viewTabs = [
 
 export function ShowcaseSection({
   title,
+  uses,
   code,
   codeMeta,
   codeFooter,
@@ -207,6 +251,10 @@ export function ShowcaseSection({
   children,
 }: {
   title: string;
+  /** 這一段是由哪些元件組成的，用元件頁上的名字寫（例如 "Data Grid"）。
+   *  Patterns 的每一段都該列 —— 一個組合的重點就是它由什麼湊成，而光看畫面
+   *  認不出來。元件頁不用傳：那裡只有一個元件，列它自己沒有意義。 */
+  uses?: ComponentLabel[];
   code: string;
   /** Top-right label in the code window's title bar. */
   codeMeta?: string;
@@ -290,6 +338,8 @@ export function ShowcaseSection({
           onValueChange={(next) => setTab(next as "preview" | "code")}
         />
       </div>
+
+      {uses?.length ? <ComponentInventory uses={uses} /> : null}
 
       {tab === "preview" ? (
         <div

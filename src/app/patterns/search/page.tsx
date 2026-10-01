@@ -870,6 +870,7 @@ export default function SearchPatternPage() {
             <div id="advanced-filter" className="scroll-mt-24">
               <ShowcaseSection
                 title="01. Advanced Filter"
+                uses={["Search Input", "Select", "Chip", "Table", "Pagination", "Dropdown", "Button", "Badge"]}
                 code={filterCode}
                 codeFooter="搜尋框同時找訂單編號與客戶，兩個下拉再往下收窄；每個條件都變成一顆可以拿掉的 Chip，每一列都能複製、出貨或刪除，縮到空的時候直接換成能按的出口。"
                 previewClassName="sm:grid-cols-1"
@@ -885,6 +886,7 @@ export default function SearchPatternPage() {
             <div id="autocomplete" className="scroll-mt-24">
               <ShowcaseSection
                 title="02. Autocomplete / Typeahead"
+                uses={["Search Input", "Popover", "List", "Badge", "Empty State"]}
                 code={typeaheadCode}
                 codeFooter="點一下看最近搜尋與熱門，打字換成符合的訂單與客戶；上下鍵移動、Enter 選取、Esc 收起，游標全程留在欄位裡。"
                 previewClassName="sm:grid-cols-1"
@@ -900,6 +902,7 @@ export default function SearchPatternPage() {
             <div id="no-results" className="scroll-mt-24">
               <ShowcaseSection
                 title="03. No Results Found"
+                uses={["Empty State", "Search Input", "Chip", "Table", "Button"]}
                 code={noResultsCode}
                 codeFooter="一開始就是找不到的狀態：說清楚找不到什麼、為什麼，然後給兩條出路 —— 清掉條件，或換一個真的找得到的關鍵字。"
                 previewClassName="sm:grid-cols-1"

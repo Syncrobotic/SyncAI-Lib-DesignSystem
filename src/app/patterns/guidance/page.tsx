@@ -270,6 +270,7 @@ export default function GuidancePatternPage() {
             <div id="onboarding" className="scroll-mt-24">
               <ShowcaseSection
                 title="01. Onboarding"
+                uses={["Stepper", "Button", "Inline Alert"]}
                 code={onboardingCode}
                 codeFooter="第一次來的人給整段流程：走到哪一步看得見，走過的回得去，隨時能略過，走完要有一句話收尾 —— 不然使用者不知道自己做完了沒有。"
                 previewClassName="sm:grid-cols-1"
@@ -285,6 +286,7 @@ export default function GuidancePatternPage() {
             <div id="feature-tours" className="scroll-mt-24">
               <ShowcaseSection
                 title="02. Feature Tours"
+                uses={["Popover", "Stepper", "Button"]}
                 code={tourCode}
                 codeFooter="已經在用的人只要知道新的那一顆在哪裡：氣泡直接指著那顆按鈕，一次講一件事，當下那顆亮起來，並且說清楚走到第幾站、還能不能不看。"
                 previewClassName="sm:grid-cols-1"

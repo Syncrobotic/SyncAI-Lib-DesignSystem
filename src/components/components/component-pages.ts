@@ -108,3 +108,11 @@ export const COMPONENT_GROUPS: ComponentGroup[] = groupsInSourceOrder.map((group
   ...group,
   items: [...group.items].sort((a, b) => a.label.localeCompare(b.label, "en")),
 }));
+
+/** 用元件名查它的文件頁。Patterns 的每一段都會列出自己由哪些元件組成，連結從這裡
+ *  來 —— 打錯名字會在建置時就爆，而不是上線後連到 404。 */
+export const COMPONENT_BY_LABEL: Record<string, ComponentItem> = Object.fromEntries(
+  groupsInSourceOrder.flatMap((group) => group.items.map((item) => [item.label, item])),
+);
+
+export type ComponentLabel = keyof typeof COMPONENT_BY_LABEL;

@@ -714,6 +714,7 @@ export default function FeedbackPatternPage() {
             <div id="empty-states" className="scroll-mt-24">
               <ShowcaseSection
                 title="01. Empty States"
+                uses={["Empty State", "File Upload", "Segmented", "Button"]}
                 code={emptyCode}
                 codeFooter="三種空各有各的話要說：第一次來的空狀態直接就是可以拖放的上傳區，被清空要說清楚是誰什麼時候清的，沒有權限則把區塊留在原地但按不動 —— 不能假裝成「還沒有資料」。"
                 previewClassName="sm:grid-cols-1"
@@ -729,6 +730,7 @@ export default function FeedbackPatternPage() {
             <div id="notifications" className="scroll-mt-24">
               <ShowcaseSection
                 title="02. Notifications & Toasts"
+                uses={["Toast", "Top Bar", "Popover", "List", "Badge", "Empty State", "Button"]}
                 code={notificationCode}
                 codeFooter="三種抵達方式圍著同一塊上傳區：影響所有人的用頂端 Banner，剛上傳完的事用 Toast（真的拖一個檔案進去就會看到），不急但要留著的收進鈴鐺後面的通知中心。"
                 previewClassName="sm:grid-cols-1"
@@ -744,6 +746,7 @@ export default function FeedbackPatternPage() {
             <div id="confirmation" className="scroll-mt-24">
               <ShowcaseSection
                 title="03. Confirmation Dialogs"
+                uses={["Dialog", "Field", "Input", "Inline Alert", "Toast", "Button"]}
                 code={confirmCode}
                 codeFooter="兩顆按鈕動的是同一份已上傳檔案清單，清單上方的上傳按鈕隨時把檔案補回來：可復原的直接做、Toast 附「復原」；不可逆的先問，而且要把資料夾名稱打對，主要動作才按得下去。"
                 previewClassName="sm:grid-cols-1"
