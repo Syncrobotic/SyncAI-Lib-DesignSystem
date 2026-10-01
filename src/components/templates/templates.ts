@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { CalendarCheck, ChartNoAxesCombined, Contact, FolderOpen, ReceiptText } from "lucide-react";
+import { Boxes, CalendarCheck, ChartNoAxesCombined, Contact, FolderOpen, ReceiptText } from "lucide-react";
 
 /**
  * The templates. A template is a whole page — the last step after Components
@@ -25,6 +25,7 @@ export const TEMPLATE_PAGES: TemplatePage[] = [
   { slug: "bookings", label: "Bookings", zh: "預約與排程", icon: CalendarCheck },
   { slug: "crm", label: "CRM", zh: "客戶與銷售", icon: Contact },
   { slug: "files", label: "Files", zh: "檔案管理", icon: FolderOpen },
+  { slug: "inventory", label: "Inventory", zh: "庫存管理", icon: Boxes },
 ];
 
 /** A template by slug. The rail and the page read the same entry. */
