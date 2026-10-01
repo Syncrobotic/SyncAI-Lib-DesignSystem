@@ -5,11 +5,18 @@ import { Download, MoreVertical, Plus, Share2, UserRoundX } from "lucide-react";
 
 import { Avatar } from "@/registry/syncai/ui/avatar";
 import { Badge } from "@/registry/syncai/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/registry/syncai/ui/breadcrumb";
 import { Button } from "@/registry/syncai/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
-import { Progress } from "@/registry/syncai/ui/progress";
 import {
   DescriptionDetails,
   DescriptionItem,
@@ -63,7 +70,71 @@ import { Reveal } from "@/components/motion/reveal";
  * 每一塊都只組既有元件，不寫尺寸、圓角或色票字面值。
  * ------------------------------------------------------------------------- */
 
-/* ----------------------------- 01. 指標列 ----------------------------------- */
+/* ----------------------------- 01. 頁面抬頭 --------------------------------- */
+
+function PageHeaderDemo() {
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <Breadcrumb>
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">專案</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#">2026 設計系統</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>成員</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* 標題與動作同一列、靠兩端。動作不另起一列 —— 另起一列的話，「這是什麼」
+          跟「我能做什麼」之間就隔了一段空白，眼睛要走兩趟。 */}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <h3 className="font-sans text-2xl font-bold text-(--fc-page-title)">團隊成員</h3>
+            <Badge variant="info" tone="soft" size="md">
+              14 人
+            </Badge>
+          </div>
+          <p className="font-sans text-sm text-(--text-secondary)">分布在 5 個部門・2 人待接受邀請</p>
+        </div>
+
+        {/* 一顆主要動作，其餘收進選單。並排三顆以上的話，使用者得先讀完才知道
+            哪顆是這一頁要他做的事。 */}
+        <div className="flex shrink-0 items-center gap-2">
+          <Button variant="secondary" size="sm">
+            <Download className="size-3.5 shrink-0" aria-hidden="true" />
+            匯出
+          </Button>
+          <Button size="sm">
+            <Plus className="size-3.5 shrink-0" aria-hidden="true" />
+            邀請成員
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="sm" aria-label="更多操作">
+                <MoreVertical className="size-4" aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem>批次匯入 CSV</DropdownMenuItem>
+              <DropdownMenuItem>同步 LDAP 目錄</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>封存這個團隊</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ----------------------------- 02. 指標列 ----------------------------------- */
 
 /** 一張卡要嘛有方向（交給 StatisticTrend），要嘛是「方向說錯話」的那種（交給
  *  success Badge）—— 寫成辨識聯集，兩組欄位就不會同時出現，`metric.dir` 一判斷
@@ -108,7 +179,7 @@ function MetricRowDemo() {
   );
 }
 
-/* --------------------------- 02. 資料表工具列 -------------------------------- */
+/* --------------------------- 03. 資料表工具列 -------------------------------- */
 
 type Member = {
   id: string;
@@ -220,7 +291,7 @@ function TableToolbarDemo() {
   );
 }
 
-/* ----------------------------- 03. 卡片清單 --------------------------------- */
+/* ----------------------------- 04. 卡片清單 --------------------------------- */
 
 const CARDS = [
   { id: "u-02", name: "阮亭安", initials: "阮", title: "產品經理", dept: "產品", team: "核心體驗", role: "管理員", status: "active" as const, seen: "2026-09-30 17:51" },
@@ -290,7 +361,7 @@ function CardListDemo() {
   );
 }
 
-/* ----------------------------- 04. 側邊詳情 --------------------------------- */
+/* ----------------------------- 05. 側邊詳情 --------------------------------- */
 
 const TRAIL = [
   { what: "更新權限", who: "阮亭安", when: "2026-09-30 18:44" },
@@ -375,71 +446,23 @@ function DetailDrawerDemo() {
   );
 }
 
-/* ----------------------------- 05. 用量與配額 -------------------------------- */
-
-/** 一條進度條說不完一份配額：使用者要的是「還剩多少」跟「超過會怎樣」。所以每一
- *  列都是三件事 —— 用掉的量對分母、剩下的量，以及快滿時換掉那條的顏色。 */
-const QUOTAS = [
-  { label: "儲存空間", used: 184, cap: 200, unit: " GB", note: "超過之後不能再上傳，既有檔案不受影響。" },
-  { label: "API 呼叫", used: 612_000, cap: 1_000_000, unit: " 次／月", note: "超量每萬次 NT$120，不會中斷服務。" },
-  { label: "席次", used: 14, cap: 25, unit: " 位", note: "滿了之後新邀請會排進候補。" },
-];
-
-const NUM = new Intl.NumberFormat("zh-TW");
-
-function QuotaDemo() {
-  return (
-    <div className="flex w-full flex-col gap-6">
-      {QUOTAS.map((quota) => {
-        const pct = Math.round((quota.used / quota.cap) * 100);
-        // 門檻是寫出來的，不是感覺出來的：九成以上換色，因為那是「該處理了」的
-        // 線，而不是「差不多滿了」這種各人解讀不同的印象。
-        const status = pct >= 90 ? "error" : pct >= 75 ? "warning" : "default";
-        return (
-          <div key={quota.label} className="flex flex-col gap-2">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="font-sans text-sm font-bold">{quota.label}</span>
-              <span className="font-sans text-sm tabular-nums text-(--text-secondary)">
-                {NUM.format(quota.used)} / {NUM.format(quota.cap)}
-                {quota.unit}
-                <span className="ml-2 font-bold text-(--fc-page-title)">{pct}%</span>
-              </span>
-            </div>
-            <Progress value={pct} status={status} aria-label={`${quota.label}已用 ${pct}%`} />
-            <div className="flex flex-wrap items-center gap-2">
-              {pct >= 90 ? (
-                <Badge variant="error" tone="soft" size="md">
-                  只剩 {NUM.format(quota.cap - quota.used)}
-                  {quota.unit}
-                </Badge>
-              ) : null}
-              <span className="font-sans text-xs text-(--text-secondary)">{quota.note}</span>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
 /* ---------------------------------- Code ------------------------------------ */
 
-const quotaCode = `{quotas.map((quota) => {
-  const pct = Math.round((quota.used / quota.cap) * 100);
-  // 門檻是定好的數字，不是看起來快滿了就改
-  const status = pct >= 90 ? "error" : pct >= 75 ? "warning" : "default";
-  return (
-    <div key={quota.label} className="flex flex-col gap-2">
-      <div className="flex items-baseline justify-between">
-        <span>{quota.label}</span>
-        <span className="tabular-nums">{used} / {cap}{quota.unit} <b>{pct}%</b></span>
-      </div>
-      <Progress value={pct} status={status} aria-label={quota.label + ' 已用 ' + pct + '%'} />
-      {pct >= 90 ? <Badge variant="error" tone="soft">只剩 …</Badge> : null}
-      <span>{quota.note}</span>
-    </div>
-  );
-})}`;
+const pageHeaderCode = `<Breadcrumb>…</Breadcrumb>
+
+<div className="flex flex-wrap items-start justify-between gap-4">
+  <div>
+    <h1>團隊成員</h1>
+    <Badge variant="info" tone="soft">14 人</Badge>
+    <p>分布在 5 個部門・2 人待接受邀請</p>
+  </div>
+  {/* 一顆主要動作，其餘收進選單 */}
+  <div className="flex items-center gap-2">
+    <Button variant="secondary" size="sm">匯出</Button>
+    <Button size="sm">邀請成員</Button>
+    <DropdownMenu>…</DropdownMenu>
+  </div>
+</div>`;
 
 const metricRowCode = `<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
   {metrics.map((metric) => (
@@ -534,9 +557,25 @@ export default function DataDisplayPatternPage() {
       <BrandScope>
         <div className="flex flex-col gap-32">
           <Reveal>
+            <div id="page-header" className="scroll-mt-24">
+              <ShowcaseSection
+                title="01. Page Header"
+                uses={["Breadcrumbs", "Badge", "Button", "Dropdown"]}
+                code={pageHeaderCode}
+                codeFooter="麵包屑說你在哪裡、標題說這是什麼、右邊那排說你在這裡能做什麼。主要動作只留一顆，其餘收進選單 —— 並排三顆以上，使用者得先讀完才知道哪顆是這一頁要他做的事。"
+                previewClassName="sm:grid-cols-1"
+              >
+                <PreviewPanel className="min-h-0 items-start py-8">
+                  <PageHeaderDemo />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </div>
+          </Reveal>
+
+          <Reveal>
             <div id="metric-row" className="scroll-mt-24">
               <ShowcaseSection
-                title="01. Metric Row"
+                title="02. Metric Row"
                 uses={["Statistic", "Chart"]}
                 code={metricRowCode}
                 codeFooter="四張等寬等高，標籤一律不斷詞，數值才落在同一條基線上。走勢線是配角，只說方向不拿來讀值。最後一張刻意不用 StatisticTrend：它看方向給顏色，而流失率下降是好消息 —— 一整排裡有一張紅的會先被看到，然後被讀成這裡有問題。"
@@ -552,7 +591,7 @@ export default function DataDisplayPatternPage() {
           <Reveal>
             <div id="table-toolbar" className="scroll-mt-24">
               <ShowcaseSection
-                title="02. Table Toolbar"
+                title="03. Table Toolbar"
                 uses={["Data Grid", "Avatar", "Badge", "Dropdown", "Button", "Pagination"]}
                 code={tableToolbarCode}
                 codeFooter="勾一列試試：搜尋那一排會整列換成批次動作，數量寫在最左邊。兩套動作不並存 —— 並存的話，使用者得自己判斷哪一顆會作用在勾起來的那幾列上。"
@@ -568,7 +607,7 @@ export default function DataDisplayPatternPage() {
           <Reveal>
             <div id="card-list" className="scroll-mt-24">
               <ShowcaseSection
-                title="03. Card List"
+                title="04. Card List"
                 uses={["Card", "Avatar", "Badge", "Checkbox", "Description List", "Button"]}
                 code={cardListCode}
                 codeFooter="同一批資料換個樣子，但不換能力：卡片上也有勾選框，不然切到卡片檢視就等於失去批次動作。一張卡片放兩三條事實就夠 —— 要比對欄位的時候，回去用表格。"
@@ -582,25 +621,9 @@ export default function DataDisplayPatternPage() {
           </Reveal>
 
           <Reveal>
-            <div id="quota" className="scroll-mt-24">
-              <ShowcaseSection
-                title="05. Quota & Usage"
-                uses={["Progress", "Badge"]}
-                code={quotaCode}
-                codeFooter="一條進度條只說了「用掉這麼多」。使用者真正要的是分母、剩下多少，以及超過會怎樣 —— 三件事都要寫出來。換色的門檻是定好的數字（75% 留意、90% 該處理），不是看起來快滿了就改。"
-                previewClassName="sm:grid-cols-1"
-              >
-                <PreviewPanel className="min-h-0 items-start py-8">
-                  <QuotaDemo />
-                </PreviewPanel>
-              </ShowcaseSection>
-            </div>
-          </Reveal>
-
-          <Reveal>
             <div id="detail-drawer" className="scroll-mt-24">
               <ShowcaseSection
-                title="06. Detail Drawer"
+                title="05. Detail Drawer"
                 uses={["Drawer", "Description List", "Timeline", "Badge", "Button"]}
                 code={detailDrawerCode}
                 codeFooter="清單留在原地，細節從右邊滑出來。裡面的兩種資料分開擺：不會變的事實用詞條列，會累積的經過用時間軸 —— 混在一起，讀者得自己分辨哪幾行是現況、哪幾行是歷史。"

@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BellRing, ClipboardList, GraduationCap, Search } from "lucide-react";
+import { BellRing, ClipboardList, GraduationCap, LayoutDashboard, Search } from "lucide-react";
 
 /**
  * The patterns. A pattern is a recurring composition — which components solve a
@@ -118,6 +118,47 @@ export const PATTERN_PAGES: PatternPage[] = [
         label: "Confirmation Dialogs",
         zh: "刪除與危險操作確認",
         blurb: "不可逆操作的二次驗證，例如要求輸入專案名稱才能刪除。",
+      },
+    ],
+  },
+  {
+    slug: "data-display",
+    label: "Data Display",
+    zh: "資料呈現",
+    icon: LayoutDashboard,
+    ready: true,
+    blurb:
+      "把已經存在的資料擺上畫面的幾種組合 —— 一頁的抬頭、一排指標、一張可以批次處理的表、一列卡片，以及點開之後從旁邊滑出來的那一份細節。這一家都不是在請使用者做事，是在把東西給他看。",
+    sections: [
+      {
+        slug: "page-header",
+        label: "Page Header",
+        zh: "頁面抬頭",
+        blurb: "麵包屑說你在哪裡、標題說這是什麼、右邊那排說你在這裡能做什麼。",
+      },
+      {
+        slug: "metric-row",
+        label: "Metric Row",
+        zh: "指標列",
+        blurb: "一排等高的數字卡：名稱、值、跟前一期的增減，以及一條只說方向的走勢。",
+      },
+      {
+        slug: "table-toolbar",
+        label: "Table Toolbar",
+        zh: "資料表工具列",
+        blurb: "搜尋與動作併成一列，勾起資料列之後整列換成批次動作。",
+      },
+      {
+        slug: "card-list",
+        label: "Card List",
+        zh: "卡片清單",
+        blurb: "同一批資料換成卡片：頭像、狀態、兩三個事實，加一顆往下走的按鈕。",
+      },
+      {
+        slug: "detail-drawer",
+        label: "Detail Drawer",
+        zh: "側邊詳情",
+        blurb: "清單留在原地，細節從右邊滑出來 —— 中繼資料用詞條列，經過用時間軸。",
       },
     ],
   },
