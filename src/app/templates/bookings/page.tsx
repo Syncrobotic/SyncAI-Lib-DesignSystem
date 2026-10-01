@@ -863,7 +863,11 @@ export default function BookingsTemplate() {
                           setRules((all) => all.map((r, i) => (i === index ? { ...r, from: next } : r)))
                         }
                       >
-                        <SelectTrigger aria-label={`${rule.day}開始時間`} className="w-[108px]">
+                        {/* 120 不是 108：Select 的左右內距在亮色是 17、深色是
+                            21（--sel-px 兩個主題的規格值不同），而 108 是照亮色
+                            量的 —— 深色就差 2px，09:00 的最後一個 0 被切掉。寬度
+                            要照比較寬的那一邊給。 */}
+                        <SelectTrigger aria-label={`${rule.day}開始時間`} className="w-[120px]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent container={host}>
@@ -881,7 +885,7 @@ export default function BookingsTemplate() {
                           setRules((all) => all.map((r, i) => (i === index ? { ...r, to: next } : r)))
                         }
                       >
-                        <SelectTrigger aria-label={`${rule.day}結束時間`} className="w-[108px]">
+                        <SelectTrigger aria-label={`${rule.day}結束時間`} className="w-[120px]">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent container={host}>
