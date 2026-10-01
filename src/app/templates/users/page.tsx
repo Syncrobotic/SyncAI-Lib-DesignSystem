@@ -78,7 +78,6 @@ import {
   ListItemTrailing,
 } from "@/registry/syncai/ui/list";
 import { Progress } from "@/registry/syncai/ui/progress";
-import { Segmented } from "@/registry/syncai/ui/segmented";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 import {
   Statistic,
@@ -122,30 +121,10 @@ import {
  * ------------------------------------------------------------------------- */
 
 const VIEWS = [
-  {
-    value: "directory",
-    tab: "成員名冊",
-    title: "團隊成員名冊與目錄",
-    lead: "表格與卡片兩種看法、搜尋與動態篩選、批次匯出與批次停權",
-  },
-  {
-    value: "roles",
-    tab: "角色與權限",
-    title: "角色與權限設定 Matrix",
-    lead: "每個角色對每個模組的讀取、寫入、刪除、匯出，與權限之間的相依關係",
-  },
-  {
-    value: "audit",
-    tab: "稽核日誌",
-    title: "操作歷史與資安審計日誌",
-    lead: "時間、操作者、來源 IP、裝置與瀏覽器，以及每一筆變更的前後對照",
-  },
-  {
-    value: "security",
-    tab: "個人與安全",
-    title: "成員個人檔案與帳號安全性",
-    lead: "基本資料、兩階段驗證、登入中的裝置、密碼與 API 金鑰",
-  },
+  { value: "directory", tab: "成員名冊", title: "團隊成員名冊與目錄" },
+  { value: "roles", tab: "角色與權限", title: "角色與權限設定 Matrix" },
+  { value: "audit", tab: "稽核日誌", title: "操作歷史與資安審計日誌" },
+  { value: "security", tab: "個人與安全", title: "成員個人檔案與帳號安全性" },
 ] as const;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
@@ -668,7 +647,6 @@ export default function UsersTemplate() {
   const [entries, setEntries] = React.useState(INITIAL_ENTRIES);
 
   // 名冊
-  const [layout, setLayout] = React.useState("table");
   const [query, setQuery] = React.useState("");
   const [dept, setDept] = React.useState("any");
   const [roleFilter, setRoleFilter] = React.useState("any");
@@ -1199,29 +1177,21 @@ export default function UsersTemplate() {
             ))}
           </TabsList>
         </div>
-        <div className="flex flex-col gap-1">
-          <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
-          <p className="font-sans text-sm text-(--fc-body)">{current.lead}</p>
-        </div>
+        <h1 className="font-sans text-2xl font-bold text-(--fc-page-title)">{current.title}</h1>
       </header>
 
       {/* ---- 成員名冊 ----------------------------------------------------- */}
       <TabsContent value="directory" className="flex flex-col gap-4">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {[
-            { label: "成員總數", term: "Total members", value: counts.all, note: `分布在 ${DEPTS.length} 個部門` },
-            { label: "啟用中", term: "Active", value: counts.active, note: "可以正常登入" },
-            { label: "待接受邀請", term: "Pending", value: counts.pending, note: "邀請信已寄出" },
-            { label: "已停權", term: "Suspended", value: counts.suspended, note: "保留資料但擋下登入" },
+            { label: "成員總數", value: counts.all, note: `分布在 ${DEPTS.length} 個部門` },
+            { label: "啟用中", value: counts.active, note: "可以正常登入" },
+            { label: "待接受邀請", value: counts.pending, note: "邀請信已寄出" },
+            { label: "已停權", value: counts.suspended, note: "保留資料但擋下登入" },
           ].map((stat) => (
-            <Statistic key={stat.term} variant="card" className="gap-3 p-5">
+            <Statistic key={stat.label} variant="card" className="gap-3 p-5">
               <StatisticHeader>
-                {/* 固定兩行：中文一行、術語一行，都不斷詞 —— 四張才等高而且數值
-                    落在同一條基線上。 */}
-                <StatisticLabel>
-                  <span className="block whitespace-nowrap">{stat.label}</span>
-                  <span className="block whitespace-nowrap">{stat.term}</span>
-                </StatisticLabel>
+                <StatisticLabel className="whitespace-nowrap">{stat.label}</StatisticLabel>
               </StatisticHeader>
               <StatisticValue value={stat.value} suffix="人" />
               <p className="font-sans text-xs text-(--text-secondary)">{stat.note}</p>
@@ -1254,21 +1224,14 @@ export default function UsersTemplate() {
         ) : null}
 
         <Card variant="outlined" className="gap-4 p-6">
-          <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 p-0">
+          <CardHeader className="p-0">
             <CardTitle className="text-base/[1.2]">成員目錄</CardTitle>
-            <Segmented
-              options={[
-                { value: "table", label: "表格" },
-                { value: "cards", label: "卡片" },
-              ]}
-              value={layout}
-              onValueChange={setLayout}
-            />
           </CardHeader>
 
           <CardContent className="flex flex-col gap-4 p-0">
-            {/* 搜尋與篩選放在卡片抬頭，不是 DataGrid 自己的工具列 —— 表格跟卡片
-                共用同一組條件，切換看法不應該把剛剛篩的東西清掉。 */}
+            {/* 搜尋與篩選放在卡片抬頭，不是 DataGrid 自己的工具列：工具列的搜尋
+                只比對欄位算出來的值，這裡要連信箱、小組一起比，而且批次動作那一列
+                要跟篩選條件待在一起。 */}
             <div className="flex flex-wrap items-center gap-3">
               <div className="min-w-0 flex-1 basis-[220px]">
                 <Input
@@ -1399,7 +1362,7 @@ export default function UsersTemplate() {
                   </Button>
                 }
               />
-            ) : layout === "table" ? (
+            ) : (
               <DataGrid
                 key={gridKey}
                 columns={memberColumns}
@@ -1454,64 +1417,6 @@ export default function UsersTemplate() {
                   </DropdownMenu>
                 )}
               />
-            ) : (
-              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {shown.map((m) => {
-                  const on = picked.includes(m.id);
-                  return (
-                    <Card key={m.id} variant="outlined" className="gap-4 p-5">
-                      <CardHeader className="flex flex-row items-start justify-between gap-3 p-0">
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Avatar size="lg" initials={m.initials} alt={m.name} />
-                          <span className="flex min-w-0 flex-col">
-                            <span className="truncate font-sans text-base font-bold">{m.name}</span>
-                            <span className="truncate font-sans text-xs text-(--text-secondary)">{m.title}</span>
-                          </span>
-                        </span>
-                        <Checkbox
-                          checked={on}
-                          onCheckedChange={() =>
-                            setPicked((all) => (on ? all.filter((x) => x !== m.id) : [...all, m.id]))
-                          }
-                          aria-label={`選取 ${m.name}`}
-                        />
-                      </CardHeader>
-                      <CardContent className="flex flex-col gap-3 p-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant={STATUS_TONE[m.status]} tone="soft" size="md">
-                            {STATUS_LABEL[m.status]}
-                          </Badge>
-                          <Badge variant={m.role === "owner" ? "primary" : "info"} tone="soft" size="md">
-                            {roleOf(m.role).name}
-                          </Badge>
-                          {!m.mfa && m.status !== "suspended" ? (
-                            <Badge variant="error" tone="soft" size="md">
-                              未啟用 2FA
-                            </Badge>
-                          ) : null}
-                        </div>
-                        <DescriptionList>
-                          <DescriptionItem>
-                            <DescriptionTerm>部門</DescriptionTerm>
-                            <DescriptionDetails>
-                              {m.dept} · {m.team}
-                            </DescriptionDetails>
-                          </DescriptionItem>
-                          <DescriptionItem>
-                            <DescriptionTerm>最後登入</DescriptionTerm>
-                            <DescriptionDetails>
-                              {m.lastSeen === "—" ? "尚未登入" : m.lastSeen}
-                            </DescriptionDetails>
-                          </DescriptionItem>
-                        </DescriptionList>
-                        <Button variant="secondary" size="sm" onClick={() => openProfile(m.id)}>
-                          檢視個人檔案與安全性
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
             )}
           </CardContent>
         </Card>
@@ -1519,22 +1424,11 @@ export default function UsersTemplate() {
 
       {/* ---- 角色與權限 --------------------------------------------------- */}
       <TabsContent value="roles" className="flex flex-col gap-4">
-        <Alert variant="info">
-          <AlertMain>
-            <AlertIcon />
-            <AlertBody>
-              <AlertTitle>四個動作之間有先後，勾選時會自動補齊</AlertTitle>
-              <AlertDescription>
-                沒有「讀取」就談不上「寫入」，沒有「寫入」就談不上「刪除」，沒有「讀取」也匯不出東西。
-                勾一格會一併開啟它需要的前提，取消一格會一併關掉靠它成立的動作 —— 每一次連動都會說出改了哪幾格。
-              </AlertDescription>
-            </AlertBody>
-          </AlertMain>
-        </Alert>
-
-        {/* 單欄的時候也要 minmax(0,1fr)：預設的 auto 欄會被右邊那張權限表
-            撐到 max-content，兩張卡片在 390 都跟著變 533 寬，整頁往右漏。 */}
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
+        {/* 單欄的時候也要 minmax(0,1fr)：預設的 auto 欄會被右邊那張權限表撐到
+            max-content，兩張卡片在 390 都跟著變 533 寬，整頁往右漏。
+            items-start 是不要把兩張卡拉成等高 —— 角色清單比權限表短，拉齊只會在
+            它下面留一塊空的卡片底色。 */}
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
           <Card variant="outlined" className="gap-4 p-6">
             <CardHeader className="p-0">
               <CardTitle className="text-base/[1.2]">角色</CardTitle>
@@ -1643,15 +1537,10 @@ export default function UsersTemplate() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-52">模組</TableHead>
+                      <TableHead className="w-57">模組</TableHead>
                       {ACTIONS.map((a) => (
-                        <TableHead key={a.id} className="w-35 text-center">
-                          <span className="flex flex-col items-center gap-0.5">
-                            <span>{a.name}</span>
-                            <span className="font-sans text-xs font-normal text-(--text-secondary)">
-                              {a.needs ? `需要${actionOf(a.needs).name}` : "最基本"}
-                            </span>
-                          </span>
+                        <TableHead key={a.id} className="w-34 text-center">
+                          {a.name}
                         </TableHead>
                       ))}
                     </TableRow>
@@ -1659,14 +1548,14 @@ export default function UsersTemplate() {
                   <TableBody>
                     {MODULES.map((module) => (
                       <TableRow key={module.id}>
-                        <TableCell className="w-52">
+                        <TableCell className="w-57">
                           <span className="flex flex-col">
                             <span className="font-sans text-sm font-bold">{module.name}</span>
                             <span className="font-sans text-xs text-(--text-secondary)">{module.note}</span>
                           </span>
                         </TableCell>
                         {ACTIONS.map((action) => (
-                          <TableCell key={action.id} className="w-35 text-center">
+                          <TableCell key={action.id} className="w-34 text-center">
                             <Checkbox
                               checked={has(activeRole, module.id, action.id)}
                               disabled={activeRole === "owner"}
@@ -1683,13 +1572,24 @@ export default function UsersTemplate() {
                 </Table>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              {/* 四個動作的意思與先後關係只講一次，就在這裡。
+                  它是註腳不是資料：上面那張表每列都有底線、粗體名稱、text-base
+                  的內文，所以這裡要反過來 —— 沒有底線、兩欄、整塊降到 text-xs
+                  的次要色。同樣的左對齊排版只要變這三件事，就不會再被當成表格
+                  多出來的四列。 */}
+              <Divider />
+              <DescriptionList className="grid grid-cols-1 gap-x-10 gap-y-2 sm:grid-cols-2">
                 {ACTIONS.map((a) => (
-                  <Chip key={a.id} variant="secondary" size="sm">
-                    {a.name}：{a.hint}
-                  </Chip>
+                  <DescriptionItem key={a.id} className="justify-start gap-3 border-b-0 pb-0">
+                    <DescriptionTerm className="w-12 shrink-0 text-xs tracking-[0.5px] text-(--text-secondary)">
+                      {a.name}
+                    </DescriptionTerm>
+                    <DescriptionDetails className="text-left text-xs text-(--text-secondary)">
+                      {a.hint}
+                    </DescriptionDetails>
+                  </DescriptionItem>
                 ))}
-              </div>
+              </DescriptionList>
             </CardContent>
           </Card>
         </div>
@@ -1737,11 +1637,6 @@ export default function UsersTemplate() {
           </CardHeader>
 
           <CardContent className="flex flex-col gap-4 p-0">
-            <p className="font-sans text-sm text-(--text-secondary)">
-              {auditRows.length} 筆紀錄
-              {added > 0 ? `，其中 ${added} 筆是這次操作新增的` : ""}。日誌只增不減，不開放編輯或刪除。
-            </p>
-
             {auditRows.length === 0 ? (
               <EmptyState
                 variant="no-results"
@@ -2091,12 +1986,7 @@ export default function UsersTemplate() {
 
         <Card variant="outlined" className="gap-4 p-6">
           <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 p-0">
-            <div className="flex min-w-0 flex-col gap-1">
-              <CardTitle className="text-base/[1.2]">API 金鑰</CardTitle>
-              <p className="font-sans text-sm text-(--text-secondary)">
-                金鑰繞過兩階段驗證，等於一把長期有效的鑰匙 —— 不用的就撤銷掉。
-              </p>
-            </div>
+            <CardTitle className="text-base/[1.2]">API 金鑰</CardTitle>
             {isMe ? (
               <Button variant="secondary" size="sm" onClick={() => setNewKeyOpen(true)}>
                 <Plus className="size-3.5 shrink-0" aria-hidden="true" />
