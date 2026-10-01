@@ -4028,7 +4028,12 @@
 
 
   /* ---- Page transition (App Router `template.tsx`) ---- */
-  --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) both;
+  /* backwards，不是 both。both 會把動畫的終點值永久保留在元素上 —— 終點的
+     translateY(0) 序列化成 identity matrix，而有 transform 的元素就是它所有
+     position: fixed 後代的包含塊。整頁的外框掛著這個動畫，於是頁內 portal 出來
+     的對話框不是對齊視窗中心，而是對齊整頁高度的中心（量到 731 而不是 500）。
+     backwards 只在延遲期間套用起點值，結束後不留任何東西，進場動畫完全一樣。 */
+  --animate-page-enter: page-enter var(--duration-300) var(--easing-decelerate) backwards;
 
   /* ---- Skeleton shimmer sweep (Components > Skeleton) ---- */
   --animate-skeleton-shimmer: skeleton-shimmer 1.8s var(--easing-standard) infinite;
