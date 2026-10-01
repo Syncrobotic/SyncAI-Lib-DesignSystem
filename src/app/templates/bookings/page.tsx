@@ -458,6 +458,26 @@ export default function BookingsTemplate() {
     return index < furthest ? "completed" : "upcoming";
   };
 
+  const stepper = (orientation: "horizontal" | "vertical", labelPlacement: "beside" | "below") => (
+    <Stepper orientation={orientation} labelPlacement={labelPlacement} className="w-full">
+      {STEPS.map((label, index) => (
+        <StepperItem
+          key={label}
+          step={index + 1}
+          status={stepStatus(index)}
+          selected={index === step}
+          // 走過的步驟可以點回去改，還沒走到的不行 —— 一條可以回頭的路，比一條
+          // 只能往前的路好用得多。改期時服務與人員是固定的，那兩步不該點得回去。
+          onClick={stepStatus(index) === "completed" && !rescheduling ? () => setStep(index) : undefined}
+        >
+          <StepperContent>
+            <StepperTitle>{label}</StepperTitle>
+          </StepperContent>
+        </StepperItem>
+      ))}
+    </Stepper>
+  );
+
   return (
     <Tabs
       ref={setHost}
@@ -522,26 +542,20 @@ export default function BookingsTemplate() {
 
             <Card variant="outlined" className="gap-4 p-6">
               <CardContent className="p-0">
-                {/* 走過的步驟可以點回去改，還沒走到的不行 —— 一條可以回頭的路，
-                    比一條只能往前的路好用得多。 */}
-                <Stepper className="w-full">
-                  {STEPS.map((label, index) => (
-                    <StepperItem
-                      key={label}
-                      step={index + 1}
-                      status={stepStatus(index)}
-                      selected={index === step}
-                      // 改期時服務與人員是固定的，那兩步不該點得回去。
-                      onClick={
-                        stepStatus(index) === "completed" && !rescheduling ? () => setStep(index) : undefined
-                      }
-                    >
-                      <StepperContent>
-                        <StepperTitle>{label}</StepperTitle>
-                      </StepperContent>
-                    </StepperItem>
-                  ))}
-                </Stepper>
+                {/* 三種排法都畫出來，用 CSS 切。判準是連接線還剩多少 —— 那條線
+                    就是 Stepper 在講的事情（走到哪了），擠成 0 就等於沒有進度。
+                    量出來的三段：
+                      xl 以上  標籤並排。五個「節點 + 標籤」要 564 寬，xl 以下
+                               連接線開始被吃掉，1180 就剩 0。
+                      sm ～ xl 標籤放節點下方（元件文件叫 Vertical）。列寬改由最
+                               寬的標籤決定，連接線回到 10〜67。
+                      sm 以下  真的直排，一步一列。below 撐到 600 還有 8px，540
+                               就標籤斷行、連接線歸零。
+                    labelPlacement 是 prop 不是 class，用 JS 量視窗會在 SSR 與第
+                    一次繪製之間閃一下，所以交給斷點。 */}
+                <div className="sm:hidden">{stepper("vertical", "beside")}</div>
+                <div className="hidden sm:block xl:hidden">{stepper("horizontal", "below")}</div>
+                <div className="hidden xl:block">{stepper("horizontal", "beside")}</div>
               </CardContent>
             </Card>
 
