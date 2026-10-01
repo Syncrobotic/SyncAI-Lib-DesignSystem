@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { BellRing, ClipboardList, GraduationCap, LayoutDashboard, Search } from "lucide-react";
+import { BellRing, ClipboardList, GraduationCap, LayoutDashboard, PanelsTopLeft, Search } from "lucide-react";
 
 /**
  * The patterns. A pattern is a recurring composition — which components solve a
@@ -40,6 +40,82 @@ export type PatternPage = {
 };
 
 export const PATTERN_PAGES: PatternPage[] = [
+  {
+    slug: "navigation",
+    label: "Navigation & Shell",
+    zh: "導覽與骨架",
+    icon: PanelsTopLeft,
+    ready: true,
+    blurb:
+      "一個產品的第一個組合是「人在哪裡、怎麼去別的地方」，而這件事沒有單一元件答得出來 —— 側邊欄自己是一根柱子，頂欄自己是一條橫桿，要先架起來才有「頁面」這個東西。這一家是那座骨架，加上在骨架裡移動的幾種方式。",
+    sections: [
+      {
+        slug: "app-shell",
+        label: "App Shell",
+        zh: "應用程式外框",
+        blurb: "側邊欄、頂欄與麵包屑合起來的那座框：三個都在說位置，但問的不是同一個問題。",
+      },
+      {
+        slug: "page-header",
+        label: "Page Header",
+        zh: "頁面抬頭",
+        blurb: "麵包屑說你在哪裡、標題說這是什麼、右邊那排說你在這裡能做什麼。",
+      },
+      {
+        slug: "tabbed-page",
+        label: "Tabbed Page",
+        zh: "分頁式頁面",
+        blurb: "同一個對象的不同面，切換器在標題之上，標題跟著分頁換。",
+      },
+      {
+        slug: "on-page-nav",
+        label: "On-page Navigation",
+        zh: "頁內導覽",
+        blurb: "一頁長到要捲好幾個畫面時，上面那排就是這一頁的目錄。",
+      },
+      {
+        slug: "command-palette",
+        label: "Command Palette",
+        zh: "全域指令",
+        blurb: "⌘K：一個輸入框同時負責「去哪裡」與「做什麼」，靠分組分開兩者。",
+      },
+    ],
+  },
+  {
+    slug: "data-display",
+    label: "Data Display",
+    zh: "資料呈現",
+    icon: LayoutDashboard,
+    ready: true,
+    blurb:
+      "把已經存在的資料擺上畫面的幾種組合 —— 一排指標、一張可以批次處理的表、一列卡片，以及點開之後從旁邊滑出來的那一份細節。這一家都不是在請使用者做事，是在把東西給他看。",
+    sections: [
+      {
+        slug: "metric-row",
+        label: "Metric Row",
+        zh: "指標列",
+        blurb: "一排等高的數字卡：名稱、值、跟前一期的增減，以及一條只說方向的走勢。",
+      },
+      {
+        slug: "table-toolbar",
+        label: "Table Toolbar",
+        zh: "資料表工具列",
+        blurb: "搜尋與動作併成一列，勾起資料列之後整列換成批次動作。",
+      },
+      {
+        slug: "card-list",
+        label: "Card List",
+        zh: "卡片清單",
+        blurb: "同一批資料換成卡片：頭像、狀態、兩三個事實，加一顆往下走的按鈕。",
+      },
+      {
+        slug: "detail-drawer",
+        label: "Detail Drawer",
+        zh: "側邊詳情",
+        blurb: "清單留在原地，細節從右邊滑出來 —— 中繼資料用詞條列，經過用時間軸。",
+      },
+    ],
+  },
   {
     slug: "forms",
     label: "Data Entry",
@@ -118,47 +194,6 @@ export const PATTERN_PAGES: PatternPage[] = [
         label: "Confirmation Dialogs",
         zh: "刪除與危險操作確認",
         blurb: "不可逆操作的二次驗證，例如要求輸入專案名稱才能刪除。",
-      },
-    ],
-  },
-  {
-    slug: "data-display",
-    label: "Data Display",
-    zh: "資料呈現",
-    icon: LayoutDashboard,
-    ready: true,
-    blurb:
-      "把已經存在的資料擺上畫面的幾種組合 —— 一頁的抬頭、一排指標、一張可以批次處理的表、一列卡片，以及點開之後從旁邊滑出來的那一份細節。這一家都不是在請使用者做事，是在把東西給他看。",
-    sections: [
-      {
-        slug: "page-header",
-        label: "Page Header",
-        zh: "頁面抬頭",
-        blurb: "麵包屑說你在哪裡、標題說這是什麼、右邊那排說你在這裡能做什麼。",
-      },
-      {
-        slug: "metric-row",
-        label: "Metric Row",
-        zh: "指標列",
-        blurb: "一排等高的數字卡：名稱、值、跟前一期的增減，以及一條只說方向的走勢。",
-      },
-      {
-        slug: "table-toolbar",
-        label: "Table Toolbar",
-        zh: "資料表工具列",
-        blurb: "搜尋與動作併成一列，勾起資料列之後整列換成批次動作。",
-      },
-      {
-        slug: "card-list",
-        label: "Card List",
-        zh: "卡片清單",
-        blurb: "同一批資料換成卡片：頭像、狀態、兩三個事實，加一顆往下走的按鈕。",
-      },
-      {
-        slug: "detail-drawer",
-        label: "Detail Drawer",
-        zh: "側邊詳情",
-        blurb: "清單留在原地，細節從右邊滑出來 —— 中繼資料用詞條列，經過用時間軸。",
       },
     ],
   },
