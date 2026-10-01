@@ -88,7 +88,7 @@ export const PATTERN_PAGES: PatternPage[] = [
     icon: LayoutDashboard,
     ready: true,
     blurb:
-      "把已經存在的資料擺上畫面的幾種組合 —— 一排指標、一張可以批次處理的表、一列卡片，以及點開之後從旁邊滑出來的那一份細節。這一家都不是在請使用者做事，是在把東西給他看。",
+      "把已經存在的資料擺上畫面的幾種組合 —— 一排指標、一條用量、一張可以批次處理的表、一列卡片，以及點開之後從旁邊滑出來的那一份細節。這一家都不是在請使用者做事，是在把東西給他看。",
     sections: [
       {
         slug: "metric-row",
@@ -107,6 +107,12 @@ export const PATTERN_PAGES: PatternPage[] = [
         label: "Card List",
         zh: "卡片清單",
         blurb: "同一批資料換成卡片：頭像、狀態、兩三個事實，加一顆往下走的按鈕。",
+      },
+      {
+        slug: "quota",
+        label: "Quota & Usage",
+        zh: "用量與配額",
+        blurb: "用掉多少、還剩多少、超過會怎樣 —— 一條進度條說不完，要有分母與門檻。",
       },
       {
         slug: "detail-drawer",
@@ -188,6 +194,12 @@ export const PATTERN_PAGES: PatternPage[] = [
         label: "Notifications & Toasts",
         zh: "通知與推播系統",
         blurb: "全域 Banner、右上角 Toast 浮動提示，以及站內通知中心。",
+      },
+      {
+        slug: "loading",
+        label: "Loading States",
+        zh: "載入中",
+        blurb: "知不知道還要多久、這段時間還能不能做別的事 —— 兩個問題決定用哪一種。",
       },
       {
         slug: "confirmation",

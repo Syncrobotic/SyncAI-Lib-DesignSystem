@@ -9,6 +9,7 @@ import { Button } from "@/registry/syncai/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
+import { Progress } from "@/registry/syncai/ui/progress";
 import {
   DescriptionDetails,
   DescriptionItem,
@@ -289,7 +290,7 @@ function CardListDemo() {
   );
 }
 
-/* ----------------------------- 04. 側邊詳情 --------------------------------- */
+/* ----------------------------- 05. 側邊詳情 --------------------------------- */
 
 const TRAIL = [
   { what: "更新權限", who: "阮亭安", when: "2026-09-30 18:44" },
@@ -374,7 +375,71 @@ function DetailDrawerDemo() {
   );
 }
 
+/* ----------------------------- 04. 用量與配額 -------------------------------- */
+
+/** 一條進度條說不完一份配額：使用者要的是「還剩多少」跟「超過會怎樣」。所以每一
+ *  列都是三件事 —— 用掉的量對分母、剩下的量，以及快滿時換掉那條的顏色。 */
+const QUOTAS = [
+  { label: "儲存空間", used: 184, cap: 200, unit: " GB", note: "超過之後不能再上傳，既有檔案不受影響。" },
+  { label: "API 呼叫", used: 612_000, cap: 1_000_000, unit: " 次／月", note: "超量每萬次 NT$120，不會中斷服務。" },
+  { label: "席次", used: 14, cap: 25, unit: " 位", note: "滿了之後新邀請會排進候補。" },
+];
+
+const NUM = new Intl.NumberFormat("zh-TW");
+
+function QuotaDemo() {
+  return (
+    <div className="flex w-full flex-col gap-6">
+      {QUOTAS.map((quota) => {
+        const pct = Math.round((quota.used / quota.cap) * 100);
+        // 門檻是寫出來的，不是感覺出來的：九成以上換色，因為那是「該處理了」的
+        // 線，而不是「差不多滿了」這種各人解讀不同的印象。
+        const status = pct >= 90 ? "error" : pct >= 75 ? "warning" : "default";
+        return (
+          <div key={quota.label} className="flex flex-col gap-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="font-sans text-sm font-bold">{quota.label}</span>
+              <span className="font-sans text-sm tabular-nums text-(--text-secondary)">
+                {NUM.format(quota.used)} / {NUM.format(quota.cap)}
+                {quota.unit}
+                <span className="ml-2 font-bold text-(--fc-page-title)">{pct}%</span>
+              </span>
+            </div>
+            <Progress value={pct} status={status} aria-label={`${quota.label}已用 ${pct}%`} />
+            <div className="flex flex-wrap items-center gap-2">
+              {pct >= 90 ? (
+                <Badge variant="error" tone="soft" size="md">
+                  只剩 {NUM.format(quota.cap - quota.used)}
+                  {quota.unit}
+                </Badge>
+              ) : null}
+              <span className="font-sans text-xs text-(--text-secondary)">{quota.note}</span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /* ---------------------------------- Code ------------------------------------ */
+
+const quotaCode = `{quotas.map((quota) => {
+  const pct = Math.round((quota.used / quota.cap) * 100);
+  // 門檻是定好的數字，不是看起來快滿了就改
+  const status = pct >= 90 ? "error" : pct >= 75 ? "warning" : "default";
+  return (
+    <div key={quota.label} className="flex flex-col gap-2">
+      <div className="flex items-baseline justify-between">
+        <span>{quota.label}</span>
+        <span className="tabular-nums">{used} / {cap}{quota.unit} <b>{pct}%</b></span>
+      </div>
+      <Progress value={pct} status={status} aria-label={quota.label + ' 已用 ' + pct + '%'} />
+      {pct >= 90 ? <Badge variant="error" tone="soft">只剩 …</Badge> : null}
+      <span>{quota.note}</span>
+    </div>
+  );
+})}`;
 
 const metricRowCode = `<div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
   {metrics.map((metric) => (
@@ -517,9 +582,25 @@ export default function DataDisplayPatternPage() {
           </Reveal>
 
           <Reveal>
+            <div id="quota" className="scroll-mt-24">
+              <ShowcaseSection
+                title="04. Quota & Usage"
+                uses={["Progress", "Badge"]}
+                code={quotaCode}
+                codeFooter="一條進度條只說了「用掉這麼多」。使用者真正要的是分母、剩下多少，以及超過會怎樣 —— 三件事都要寫出來。換色的門檻是定好的數字（75% 留意、90% 該處理），不是看起來快滿了就改。"
+                previewClassName="sm:grid-cols-1"
+              >
+                <PreviewPanel className="min-h-0 items-start py-8">
+                  <QuotaDemo />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </div>
+          </Reveal>
+
+          <Reveal>
             <div id="detail-drawer" className="scroll-mt-24">
               <ShowcaseSection
-                title="04. Detail Drawer"
+                title="05. Detail Drawer"
                 uses={["Drawer", "Description List", "Timeline", "Badge", "Button"]}
                 code={detailDrawerCode}
                 codeFooter="清單留在原地，細節從右邊滑出來。裡面的兩種資料分開擺：不會變的事實用詞條列，會累積的經過用時間軸 —— 混在一起，讀者得自己分辨哪幾行是現況、哪幾行是歷史。"
