@@ -917,12 +917,7 @@ export default function BillingTemplate() {
           {REVENUE_STATS.map((stat) => (
             <Statistic key={stat.term} variant="card" className="gap-3 p-5">
               <StatisticHeader>
-                {/* 固定兩行：中文一行、術語一行，都不斷詞 —— 跟 Analytics 那一頁
-                    同一套，四張才等高而且數值落在同一條基線上。 */}
-                <StatisticLabel>
-                  <span className="block whitespace-nowrap">{stat.label}</span>
-                  <span className="block whitespace-nowrap">{stat.term}</span>
-                </StatisticLabel>
+                <StatisticLabel className="whitespace-nowrap">{stat.label}</StatisticLabel>
                 {stat.trend ? (
                   <StatisticTrend direction={stat.trend.direction} value={stat.trend.value} />
                 ) : (

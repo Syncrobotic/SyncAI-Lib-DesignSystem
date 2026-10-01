@@ -910,10 +910,7 @@ export default function CrmTemplate() {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Statistic variant="card" className="gap-3 p-5">
             <StatisticHeader>
-              <StatisticLabel>
-                <span className="block whitespace-nowrap">加權預測</span>
-                <span className="block whitespace-nowrap">Weighted Pipeline</span>
-              </StatisticLabel>
+              <StatisticLabel className="whitespace-nowrap">加權預測</StatisticLabel>
             </StatisticHeader>
             <StatisticValue value={M(weighted)} />
             <StatisticSparkline data={[5.1, 5.4, 5.9, 6.2, 6.0, 6.4, 6.6, weighted / 1_000_000]} />
@@ -921,10 +918,7 @@ export default function CrmTemplate() {
           {TEAM_STATS.map((stat) => (
             <Statistic key={stat.term} variant="card" className="gap-3 p-5">
               <StatisticHeader>
-                <StatisticLabel>
-                  <span className="block whitespace-nowrap">{stat.label}</span>
-                  <span className="block whitespace-nowrap">{stat.term}</span>
-                </StatisticLabel>
+                <StatisticLabel className="whitespace-nowrap">{stat.label}</StatisticLabel>
                 {stat.trend ? (
                   <StatisticTrend direction={stat.trend.direction} value={stat.trend.value} />
                 ) : stat.good ? (

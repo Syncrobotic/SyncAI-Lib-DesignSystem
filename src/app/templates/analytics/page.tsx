@@ -715,12 +715,7 @@ export default function AnalyticsTemplate() {
             {kpis.map((kpi) => (
               <Statistic key={kpi.label} variant="card" className="gap-3 p-5">
                 <StatisticHeader>
-                  {/* 固定兩行：中文一行、術語一行，中文整串不斷開。四張因此等高
-                      而且數值落在同一條基線上。 */}
-                  <StatisticLabel>
-                    <span className="block whitespace-nowrap">{kpi.label}</span>
-                    <span className="block whitespace-nowrap">{kpi.term}</span>
-                  </StatisticLabel>
+                  <StatisticLabel className="whitespace-nowrap">{kpi.label}</StatisticLabel>
                   {/* 漲跌與幅度都是跟前一期相減算的，不是寫在資料裡的字串。 */}
                   <StatisticTrend
                     direction={kpi.curr >= kpi.prev ? "up" : "down"}
