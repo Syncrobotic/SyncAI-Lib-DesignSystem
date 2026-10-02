@@ -137,6 +137,7 @@ export default function AccordionPage() {
               // previews of a block sit 32px apart. The grid's own gap-8 is
               // the column figure, so only the row gap needs saying.
               previewClassName="gap-y-6"
+              pairColumns={2}
               code={`<Accordion type="multiple">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger>Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">
@@ -158,6 +159,7 @@ export default function AccordionPage() {
             <ShowcaseSection
               title="02. Accordion"
               previewClassName="gap-y-6"
+              pairColumns={2}
               code={`{/* icon="chevron" swaps the plus/minus pair for a chevron that turns over */}\n<Accordion type="single" collapsible>\n  <AccordionItem value="standard-1">\n    <AccordionTrigger icon="chevron">Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="prismatic">\n    <AccordionTrigger icon="chevron">Prismatic Expansion</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n  <AccordionItem value="legacy" disabled>\n    <AccordionTrigger icon="chevron" disabled>Legacy Protocol</AccordionTrigger>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">
@@ -179,6 +181,7 @@ export default function AccordionPage() {
             <ShowcaseSection
               title="03. Leading Icon"
               previewClassName="gap-y-6"
+              pairColumns={2}
               code={`{/* iconSide="start" puts the glyph in front of the label */}\n<Accordion type="multiple">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger iconSide="start">Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">
@@ -200,6 +203,7 @@ export default function AccordionPage() {
             <ShowcaseSection
               title="04. Divided"
               previewClassName="gap-y-6"
+              pairColumns={2}
               code={`{/* variant="divided" trades the shells for one hairline between panels */}\n<Accordion type="single" collapsible variant="divided">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger>Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n</Accordion>\n\n{/* the two axes compose */}\n<Accordion type="single" collapsible variant="divided">\n  <AccordionItem value="standard-1">\n    <AccordionTrigger icon="chevron" iconSide="start">Standard Configuration</AccordionTrigger>\n    <AccordionContent>...</AccordionContent>\n  </AccordionItem>\n</Accordion>`}
             >
               <PreviewPanel className="flex-col items-stretch">

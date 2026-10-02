@@ -219,6 +219,21 @@ function ComponentInventory({ uses }: { uses: ComponentLabel[] }) {
   );
 }
 
+/* 成對面板左右放時，每一對落在哪一欄、哪一列。寫成字面值 Tailwind 才掃得到。
+ *
+ * 窄螢幕一律維持單欄（外層的 col-start-1 / row-start-N），sm 以上才由這兩組蓋過
+ * 去。不能只寫 col-start-2 不帶斷點 —— grid-cols-1 的時候那一塊會自己長出一個隱
+ * 式欄，整頁就橫捲了。 */
+const colStartSm = ["sm:col-start-1", "sm:col-start-2"];
+const rowStartSm = [
+  "sm:row-start-1",
+  "sm:row-start-2",
+  "sm:row-start-3",
+  "sm:row-start-4",
+  "sm:row-start-5",
+  "sm:row-start-6",
+];
+
 /* row-start-N 要寫成字面值，Tailwind 才掃得到；一段裡不會有超過十二對面板。 */
 const rowClass = [
   "row-start-1",
@@ -248,6 +263,7 @@ export function ShowcaseSection({
   codeMeta,
   codeFooter,
   previewClassName,
+  pairColumns = 1,
   children,
 }: {
   title: string;
@@ -263,6 +279,12 @@ export function ShowcaseSection({
   /** Overrides the two-up preview grid — e.g. `sm:grid-cols-1` for a demo whose
    *  popover is wider than half the content column. */
   previewClassName?: string;
+  /** 成對的亮／暗面板要排成幾欄。預設 1：每一對自成一列，一段裡的兩個區塊上下
+   *  排，這是全站的既定版型。給 2 的話兩個區塊在 sm 以上左右並排 —— 適合兩塊只
+   *  差一個 prop、要擺在一起比的段落。窄螢幕照樣疊回單欄。
+   *
+   *  只影響同一段裡「對與對」之間的排法；一對的亮塊與暗塊永遠疊在同一格。 */
+  pairColumns?: 1 | 2;
   children: React.ReactNode;
 }) {
   const [numberPart, labelPart] = splitTitle(title);
@@ -290,15 +312,19 @@ export function ShowcaseSection({
     return { dark: Boolean(child.props.dark), both: Boolean(child.props.both) };
   });
   const paired = items.some((it) => it.dark) && !items.some((it) => it.both);
-  // 亮的那塊開一列，暗的那塊跟上去。
-  let row = 0;
-  const rows = items.map((it) => {
-    if (!it.dark || row === 0) row += 1;
-    return row;
-  });
+  // 亮的那塊開一列，暗的那塊跟上去 —— 所以同一對的兩塊拿到同一個對號。
+  // 寫成每一塊各自把前面重摺一次，而不是在 map 外面放一個累加的 let：
+  // react-hooks/immutability 會擋後者（算出來的值在下一次繪製可能不一致）。
+  // 一段裡的面板是個位數，重摺的成本可以忽略。
+  const rows = items.map((_, i) =>
+    items.slice(0, i + 1).reduce((row, it) => (!it.dark || row === 0 ? row + 1 : row), 0),
+  );
   const visiblePanels = paired
     ? items.filter((it) => it.dark === isDark).length
     : items.length;
+  // 這一段總共有幾對。rows 是 1 起算的對號，所以最後一個就是對數。
+  const pairCount = rows.length ? rows[rows.length - 1] : 0;
+  const twoUp = paired && pairColumns === 2 && pairCount > 1;
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
@@ -348,6 +374,9 @@ export function ShowcaseSection({
             // 成對的亮／暗面板就單欄，兩塊疊在同一格；沒有配對（整段都是 both、
             // 或根本不是面板）才分欄。
             !paired && visiblePanels > 1 && "sm:grid-cols-2",
+            // pairColumns=2：對與對之間改成左右放。欄數開兩欄，實際落點由下面
+            // 每一對自己的 sm:col-start / sm:row-start 決定。
+            twoUp && "sm:grid-cols-2",
             previewClassName,
           )}
         >
@@ -367,8 +396,14 @@ export function ShowcaseSection({
                 <div
                   key={i}
                   className={cn(
+                    // 窄螢幕的落點：每一對自己一列，單欄。
                     "col-start-1",
                     rowClass[rows[i]] ?? "row-start-1",
+                    // sm 以上、而且這一段要左右放時，改由對號決定欄與列。兩塊
+                    // 疊在同一格靠的是「同一對拿到同一組座標」，而 rows[i] 對
+                    // 亮塊與暗塊給的是同一個值，所以這裡不必分辨是哪一塊。
+                    twoUp && colStartSm[(rows[i] - 1) % 2],
+                    twoUp && (rowStartSm[Math.floor((rows[i] - 1) / 2)] ?? "sm:row-start-1"),
                     items[i].dark !== isDark && "pointer-events-none",
                   )}
                 >
