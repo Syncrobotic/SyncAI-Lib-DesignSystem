@@ -408,28 +408,28 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": null
+        "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
       },
       {
         "name": "loading",
         "type": "boolean",
         "required": false,
         "default": "false",
-        "description": null
+        "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
       },
       {
         "name": "variant",
         "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
         "required": false,
         "default": "\"default\"",
-        "description": null
+        "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
       },
       {
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
         "required": false,
         "default": "\"default\"",
-        "description": null
+        "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
       }
     ]
   },
@@ -3214,28 +3214,28 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "type": "boolean",
         "required": false,
         "default": null,
-        "description": null
+        "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
       },
       {
         "name": "variant",
         "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
         "required": false,
         "default": null,
-        "description": null
+        "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
       },
       {
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
         "required": false,
         "default": null,
-        "description": null
+        "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
       },
       {
         "name": "loading",
         "type": "boolean",
         "required": false,
         "default": null,
-        "description": null
+        "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
       },
       {
         "name": "multiple",

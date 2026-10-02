@@ -9,6 +9,7 @@ const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[1.2] font-bold tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:pointer-events-none disabled:not-aria-busy:opacity-[var(--btn-disabled-opacity,0.5)] disabled:not-aria-busy:saturate-[var(--btn-disabled-saturate,1)] [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
   {
     variants: {
+      /** 這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。 */
       variant: {
         // SyncAI Component Library › Button › Variant=Primary
         // Figma — light: 8:132/126/120/102 · dark: 8:297/291/285
@@ -99,6 +100,7 @@ const buttonVariants = cva(
           "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_33.5%,transparent)] " +
           "[--btn-disabled-opacity:0.3] disabled:not-aria-busy:text-[var(--link-fg-disabled)] disabled:not-aria-busy:no-underline",
       },
+      /** 高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。 */
       size: {
         default: "h-10 px-5 py-2 has-[>svg]:px-4",
         // No `rounded` or `tracking` override here: Figma keeps small on the same
@@ -123,7 +125,9 @@ const buttonVariants = cva(
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
+  /** 把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。 */
   asChild?: boolean;
+  /** 換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。 */
   loading?: boolean;
 }
 
