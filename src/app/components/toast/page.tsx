@@ -5,7 +5,10 @@ import { createPortal } from "react-dom";
 import { Button } from "@/registry/syncai/ui/button";
 import {
   Toast,
+  ToastAction,
+  ToastActions,
   ToastBody,
+  ToastDismiss,
   ToastClose,
   ToastDescription,
   ToastIcon,
@@ -54,6 +57,8 @@ type Fired = {
   variant: ToastVariant;
   title?: string;
   description: string;
+  /** 一顆按鈕就只給 label；兩顆的時候再給 dismiss，它會是比較輕的那一顆。 */
+  actions?: { label: string; dismiss?: string };
   scope: { className: string; "data-brand": string };
 };
 
@@ -110,7 +115,17 @@ function ToastStage({ children }: { children: React.ReactNode }) {
                         }}
                       >
                         {toast.variant === "simple" ? (
-                          <ToastDescription>{toast.description}</ToastDescription>
+                          <>
+                            <ToastDescription>{toast.description}</ToastDescription>
+                            {/* 貼片本來就是一條橫的，所以按鈕直接跟在字後面，
+                                不包 ToastActions —— 那一列是給卡片用的，它會把
+                                按鈕推到下一行去。 */}
+                            {toast.actions ? (
+                              <ToastAction altText={toast.actions.label} tone="ghost" className="-mr-2 ml-3">
+                                {toast.actions.label}
+                              </ToastAction>
+                            ) : null}
+                          </>
                         ) : (
                           <>
                             <ToastMain>
@@ -118,6 +133,21 @@ function ToastStage({ children }: { children: React.ReactNode }) {
                               <ToastBody>
                                 <ToastTitle>{toast.title}</ToastTitle>
                                 <ToastDescription>{toast.description}</ToastDescription>
+                                {toast.actions ? (
+                                  <ToastActions>
+                                    {/* 兩顆的時候才把主要那顆填滿；只有一顆時沒有
+                                        誰比誰重的問題，描邊就夠。 */}
+                                    <ToastAction
+                                      altText={toast.actions.label}
+                                      tone={toast.actions.dismiss ? "solid" : "outline"}
+                                    >
+                                      {toast.actions.label}
+                                    </ToastAction>
+                                    {toast.actions.dismiss ? (
+                                      <ToastDismiss>{toast.actions.dismiss}</ToastDismiss>
+                                    ) : null}
+                                  </ToastActions>
+                                ) : null}
                               </ToastBody>
                             </ToastMain>
                             <ToastClose />
@@ -202,6 +232,57 @@ function SimpleDemo({ dark }: { dark?: boolean }) {
   );
 }
 
+/* ------------------------------ 03. With Actions ------------------------------ */
+
+/* 一顆按鈕是「順手做掉」，兩顆是「做，或不做」。兩顆以上就不該用 Toast 了 ——
+ * 貼片幾秒後會自己走掉，需要想一下的選擇放在這裡等於逼人搶時間。 */
+const WITH_ACTIONS: { label: string; fire: Omit<Fired, "id" | "scope"> }[] = [
+  {
+    label: "一顆按鈕",
+    fire: {
+      position: "top-right",
+      variant: "error",
+      title: "Sync failed",
+      description: "三個檔案沒有上傳成功。",
+      actions: { label: "重試" },
+    },
+  },
+  {
+    label: "兩顆按鈕",
+    fire: {
+      position: "top-right",
+      variant: "warning",
+      title: "已刪除 12 個檔案",
+      description: "可以在離開這一頁之前復原。",
+      actions: { label: "復原", dismiss: "略過" },
+    },
+  },
+  {
+    label: "貼片加按鈕",
+    fire: {
+      position: "bottom-center",
+      variant: "simple",
+      description: "訊息已送出",
+      actions: { label: "復原" },
+    },
+  },
+];
+
+function ActionsDemo({ dark }: { dark?: boolean }) {
+  const scope = useScope(dark);
+  const fire = React.useContext(StageContext);
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-2">
+      {WITH_ACTIONS.map((item) => (
+        <Button key={item.label} variant="secondary" onClick={() => fire({ ...item.fire, scope })}>
+          {item.label}
+        </Button>
+      ))}
+    </div>
+  );
+}
+
 /* ---------------------------------- Page ------------------------------------- */
 
 const semanticCode = `{/* 四個語意色共用 Alert 的卡片：40 的圖示框、14 bold 標題、12/24 訊息 */}
@@ -226,6 +307,45 @@ const simpleCode = `{/* 只有一行字的反色貼片，六個位置各自一�
   </Toast>
   <ToastViewport position="top-left" />
 </ToastProvider>`;
+
+const actionsCode = `{/* 一顆：描邊就夠，沒有誰比誰重的問題 */}
+<Toast variant="error">
+  <ToastMain>
+    <ToastIcon />
+    <ToastBody>
+      <ToastTitle>Sync failed</ToastTitle>
+      <ToastDescription>三個檔案沒有上傳成功。</ToastDescription>
+      <ToastActions>
+        <ToastAction altText="重試">重試</ToastAction>
+      </ToastActions>
+    </ToastBody>
+  </ToastMain>
+  <ToastClose />
+</Toast>
+
+{/* 兩顆：要被按的那顆填滿，另一顆留純文字。
+    「不要」那顆是 ToastDismiss（Radix 的 Close），不是第二顆 Action —— 
+    拿 Action 當取消，螢幕閱讀器會把它念成一個待辦動作。 */}
+<Toast variant="warning">
+  <ToastMain>
+    <ToastIcon />
+    <ToastBody>
+      <ToastTitle>已刪除 12 個檔案</ToastTitle>
+      <ToastDescription>可以在離開這一頁之前復原。</ToastDescription>
+      <ToastActions>
+        <ToastAction altText="復原" tone="solid">復原</ToastAction>
+        <ToastDismiss>略過</ToastDismiss>
+      </ToastActions>
+    </ToastBody>
+  </ToastMain>
+  <ToastClose />
+</Toast>
+
+{/* 反色貼片是一條橫的，按鈕直接跟在字後面，不包 ToastActions */}
+<Toast variant="simple">
+  <ToastDescription>訊息已送出</ToastDescription>
+  <ToastAction altText="復原" tone="ghost" className="-mr-2 ml-3">復原</ToastAction>
+</Toast>`;
 
 export default function ToastPage() {
   return (
@@ -274,12 +394,27 @@ export default function ToastPage() {
                 </PreviewPanel>
               </ShowcaseSection>
             </Reveal>
+
+            <Reveal>
+              <ShowcaseSection
+                title="03. With Actions"
+                code={actionsCode}
+                codeFooter="一顆按鈕是「順手做掉」，兩顆是「做，或不做」。再多就不該用 Toast —— 貼片幾秒後會自己走掉，需要想一下的選擇放在這裡等於逼人搶時間。"
+              >
+                <PreviewPanel className="min-h-[180px] items-center justify-center">
+                  <ActionsDemo />
+                </PreviewPanel>
+                <PreviewPanel dark className="min-h-[180px] items-center justify-center">
+                  <ActionsDemo dark />
+                </PreviewPanel>
+              </ShowcaseSection>
+            </Reveal>
           </div>
         </ToastStage>
       </BrandScope>
 
       <Reveal>
-        <PropsTable of={["ToastProvider", "ToastViewport", "Toast", "ToastIcon"]} />
+        <PropsTable of={["ToastProvider", "ToastViewport", "Toast", "ToastIcon", "ToastAction", "ToastDismiss"]} />
       </Reveal>
     </div>
   );

@@ -6498,9 +6498,21 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ToastActions": {
+    "file": "src/registry/syncai/ui/toast.tsx",
+    "props": []
+  },
   "ToastAction": {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
+      {
+        "origin": "own",
+        "name": "tone",
+        "type": "\"solid\" | \"ghost\" | \"outline\"",
+        "required": false,
+        "default": "\"outline\"",
+        "description": "這顆按鈕有多重。一顆按鈕時用 `outline` 就夠；兩顆的時候把要被按的那顆給 `solid`，另一顆留 `ghost`，讓眼睛一眼知道該按哪一顆。"
+      },
       {
         "origin": "forwarded",
         "name": "altText",
@@ -6509,6 +6521,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "default": null,
         "description": "A short description for an alternate way to carry out the action. For screen reader users who will not be able to navigate to the button easily/quickly."
       },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ToastDismiss": {
+    "file": "src/registry/syncai/ui/toast.tsx",
+    "props": [
       {
         "origin": "forwarded",
         "name": "asChild",

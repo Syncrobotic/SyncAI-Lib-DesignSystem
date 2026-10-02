@@ -6,6 +6,7 @@ import { Toast as ToastPrimitive } from "radix-ui";
 
 import {
   Alert,
+  AlertActions,
   AlertBody,
   AlertClose,
   AlertDescription,
@@ -176,14 +177,76 @@ function ToastDescription({ className, ...props }: React.ComponentProps<typeof T
   );
 }
 
-function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Action>) {
+/**
+ * 一列按鈕，放在訊息下面。
+ *
+ * 借 Alert 的那一列，跟 ToastMain / ToastBody / ToastTitle 借卡片的其他零件是
+ * 同一個理由：同一張卡片在 Alert 與 Toast 上必須長得一樣，而不是各畫一次。
+ *
+ * 放在 ToastBody 裡、描述的下面 —— 不是放在卡片的最外層。最外層那一格是留給
+ * 右上角那顆關閉用的，按鈕擠進去會跟它排在同一條水平線上。
+ */
+function ToastActions({ className, ...props }: React.ComponentProps<"div">) {
+  return <AlertActions data-slot="toast-actions" className={className} {...props} />;
+}
+
+/* 按鈕本身的尺寸與字級；三種強弱共用。 */
+const actionBase =
+  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-md px-3 font-sans text-xs font-bold tracking-[1.1px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+
+/**
+ * 實心那一階的底色。跟 Alert 的 solid tone 用同一組 token、同一組配對，所以
+ * 「實心的成功」在 Alert 與 Toast 上是同一個綠，不是兩個。
+ */
+const solidTone: Record<ToastVariant, string> = {
+  info: "bg-(--semantic-info-fill) text-(--on-info)",
+  success: "bg-(--semantic-success-fill) text-(--on-success)",
+  warning: "bg-(--semantic-warning-fill) text-(--on-warning)",
+  error: "bg-(--semantic-error-fill) text-(--on-error)",
+  neutral: "bg-(--neutral-700) text-white",
+  // 反色貼片上再反一次：貼片是深底白字，按鈕就是白底深字。
+  simple: "bg-(--toast-simple-fg) text-(--toast-simple-bg)",
+};
+
+/** 描邊與純文字這兩階都吃 currentColor，所以六種變體不必各寫一次，也不會在
+ *  深色下算錯 —— 文字顏色是卡片給的，按鈕只是跟著它走。 */
+const quietTone = {
+  outline: "border border-current/30 bg-transparent hover:bg-current/10",
+  ghost: "bg-transparent hover:bg-current/10",
+} as const;
+
+export interface ToastActionProps extends React.ComponentProps<typeof ToastPrimitive.Action> {
+  /** 這顆按鈕有多重。一顆按鈕時用 `outline` 就夠；兩顆的時候把要被按的那顆給
+   *  `solid`，另一顆留 `ghost`，讓眼睛一眼知道該按哪一顆。 */
+  tone?: "solid" | "outline" | "ghost";
+}
+
+function ToastAction({ className, tone = "outline", ...props }: ToastActionProps) {
+  const variant = React.useContext(ToastVariantContext);
   return (
     <ToastPrimitive.Action
       data-slot="toast-action"
-      className={cn(
-        "inline-flex h-8 shrink-0 items-center justify-center rounded-md border border-(--toast-border) bg-transparent px-3 font-sans text-xs font-bold tracking-[1.1px] outline-none transition-colors hover:bg-black/5 focus-visible:ring-[3px] focus-visible:ring-ring/50",
-        className,
-      )}
+      data-tone={tone}
+      className={cn(actionBase, tone === "solid" ? solidTone[variant] : quietTone[tone], className)}
+      {...props}
+    />
+  );
+}
+
+/**
+ * 兩顆按鈕時的那一顆「不要」。
+ *
+ * 它是 Radix 的 Close 而不是第二顆 Action —— 兩者對輔助科技不是同一件事：
+ * Action 是「做一件事」，要帶 altText 讓讀螢幕的人知道做什麼；關掉貼片則是
+ * Close。拿 Action 來當取消，螢幕閱讀器會把「略過」念成一個待辦動作。
+ *
+ * 預設是最輕的那一階，因為它永遠是兩顆裡比較不重要的那顆。
+ */
+function ToastDismiss({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Close>) {
+  return (
+    <ToastPrimitive.Close
+      data-slot="toast-dismiss"
+      className={cn(actionBase, quietTone.ghost, className)}
       {...props}
     />
   );
@@ -238,7 +301,9 @@ export {
   ToastTitle,
   ToastDescription,
   ToastBody,
+  ToastActions,
   ToastAction,
+  ToastDismiss,
   ToastClose,
   toastViewportVariants,
 };
