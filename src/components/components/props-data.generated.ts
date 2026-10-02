@@ -19,6 +19,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/accordion.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"boxed\" | \"divided\"",
+        "required": false,
+        "default": "\"boxed\"",
+        "description": "`boxed` draws each panel as its own shell, which is the Figma matrix. `divided` strips the shells and separates the panels with one hairline each instead — the same object in a list that has to stay quiet inside a card or a sidebar that is already drawing its own box."
+      },
+      {
         "origin": "forwarded",
         "name": "type",
         "type": "\"single\" | \"multiple\"",
@@ -123,6 +131,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"plus\"",
         "description": "211:1506 draws the plus/minus pair; the website page's second row of each section swaps it for a chevron that turns over. Nothing else changes."
+      },
+      {
+        "origin": "own",
+        "name": "iconSide",
+        "type": "\"start\" | \"end\"",
+        "required": false,
+        "default": "\"end\"",
+        "description": "Which end of the row the glyph sits on. `end` is the Figma matrix. `start` puts it in front of the label, which is what a nested or narrow list wants: the glyphs line up in a column the eye can run down, and the open panels are countable without reading a word."
       },
       {
         "origin": "forwarded",
