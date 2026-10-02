@@ -3,6 +3,8 @@
 // CI 會重跑一次並比對，所以忘了重跑會被擋下來。
 
 export type PropRow = {
+  /** own = 這個設計系統宣告的；forwarded = 從底層套件轉發的。 */
+  origin: "own" | "forwarded";
   name: string;
   type: string;
   required: boolean;
@@ -17,6 +19,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/accordion.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "type",
         "type": "\"single\" | \"multiple\"",
         "required": true,
@@ -24,6 +27,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string | string[]",
         "required": false,
@@ -31,6 +35,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The controlled stateful value of the accordion item whose content is expanded. The controlled stateful value of the accordion items whose contents are expanded."
       },
       {
+        "origin": "forwarded",
         "name": "defaultValue",
         "type": "string | string[]",
         "required": false,
@@ -38,6 +43,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The value of the item whose content is expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion. The value of the items whose contents are expanded when the accordion is initially rendered. Use `defaultValue` if you do not need to control the state of an accordion."
       },
       {
+        "origin": "forwarded",
         "name": "onValueChange",
         "type": "((value: string) => void) | ((value: string[]) => void)",
         "required": false,
@@ -45,6 +51,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The callback that fires when the state of the accordion changes."
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -52,6 +59,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether or not an accordion is disabled from user interaction."
       },
       {
+        "origin": "forwarded",
         "name": "orientation",
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
@@ -59,6 +67,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The layout in which the Accordion operates."
       },
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "Direction",
         "required": false,
@@ -66,6 +75,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The language read direction."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -78,6 +88,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/accordion.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": true,
@@ -85,6 +96,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A string value for the accordion item. All items within an accordion should use a unique value."
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -92,6 +104,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether or not an accordion item is disabled from user interaction."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -104,6 +117,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/accordion.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "icon",
         "type": "\"plus\" | \"chevron\"",
         "required": false,
@@ -111,6 +125,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "211:1506 draws the plus/minus pair; the website page's second row of each section swaps it for a chevron that turns over. Nothing else changes."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -123,6 +138,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/accordion.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -130,6 +146,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -142,6 +159,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"neutral\" | null",
         "required": false,
@@ -149,6 +167,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "tone",
         "type": "\"hint\" | \"solid\" | \"soft\" | null",
         "required": false,
@@ -161,6 +180,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
@@ -173,6 +193,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/anchor-nav.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "activeHref",
         "type": "string",
         "required": false,
@@ -180,6 +201,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Explicit, controlled active anchor (e.g. `\"#intro\"`). Disables the built-in scrollspy."
       },
       {
+        "origin": "own",
         "name": "spyHrefs",
         "type": "string[]",
         "required": false,
@@ -187,6 +209,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Section hrefs to observe for automatic scrollspy highlighting; ignored once `activeHref` is set."
       },
       {
+        "origin": "own",
         "name": "spyOffset",
         "type": "number",
         "required": false,
@@ -194,6 +217,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Pixels to shrink the observed viewport by from the top — offsets a sticky header."
       },
       {
+        "origin": "own",
         "name": "scrollRoot",
         "type": "HTMLElement | null",
         "required": false,
@@ -201,6 +225,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The element the sections scroll inside, if not the page. Both the scrollspy and the click-to-scroll use it, so a demo or a panel can hold its own scroller."
       },
       {
+        "origin": "own",
         "name": "onNavigate",
         "type": "((href: string) => void)",
         "required": false,
@@ -208,6 +233,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Fires whenever an item is activated, whether by click or by the scrollspy."
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"horizontal\" | \"vertical\" | \"marketing\" | null",
         "required": false,
@@ -220,6 +246,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/anchor-nav.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "href",
         "type": "string",
         "required": true,
@@ -227,6 +254,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -234,6 +262,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Explicit active override; otherwise derived from the parent AnchorNav's `activeHref`."
       },
       {
+        "origin": "own",
         "name": "nested",
         "type": "boolean | null",
         "required": false,
@@ -246,6 +275,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/avatar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "src",
         "type": "string",
         "required": false,
@@ -253,6 +283,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Image source. Falls back to `initials`/`icon` while loading or on error."
       },
       {
+        "origin": "own",
         "name": "alt",
         "type": "string",
         "required": false,
@@ -260,6 +291,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "initials",
         "type": "string",
         "required": false,
@@ -267,6 +299,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Plain-text fallback (e.g. initials, 1-2 characters). Rendered uppercase."
       },
       {
+        "origin": "own",
         "name": "icon",
         "type": "ReactNode",
         "required": false,
@@ -274,6 +307,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Icon fallback, used when no `initials` are supplied. Defaults to a generic user icon."
       },
       {
+        "origin": "own",
         "name": "status",
         "type": "AvatarStatus",
         "required": false,
@@ -281,6 +315,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Presence indicator dot, positioned at the bottom-right edge."
       },
       {
+        "origin": "own",
         "name": "delayMs",
         "type": "number",
         "required": false,
@@ -288,13 +323,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Forwarded to Radix `Avatar.Fallback` — delay (ms) before the fallback renders."
       },
       {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "size",
         "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | null",
         "required": false,
@@ -302,10 +331,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "shape",
         "type": "\"circle\" | \"square\" | null",
         "required": false,
         "default": "\"circle\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
         "description": null
       }
     ]
@@ -314,6 +352,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/avatar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "max",
         "type": "number",
         "required": false,
@@ -321,6 +360,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Maximum number of avatars to render before collapsing the rest into a \"+N\" overflow avatar."
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "AvatarSize",
         "required": false,
@@ -333,6 +373,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/badge.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "dot",
         "type": "boolean",
         "required": false,
@@ -340,6 +381,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a bare notification dot (no content) sized/positioned by the caller."
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | null",
         "required": false,
@@ -347,6 +389,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "tone",
         "type": "\"solid\" | \"soft\" | null",
         "required": false,
@@ -354,6 +397,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"md\" | \"lg\" | null",
         "required": false,
@@ -361,6 +405,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "shape",
         "type": "\"circle\" | \"square\" | \"rounded\" | null",
         "required": false,
@@ -373,6 +418,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/breadcrumb.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -385,6 +431,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/breadcrumb.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "items",
         "type": "{ label: string; href?: string | undefined; onSelect?: (() => void) | undefined; }[]",
         "required": false,
@@ -392,6 +439,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Hidden ancestor crumbs, revealed in a dropdown when provided. A crumb navigates by `href`, or by `onSelect` when the move happens in the app rather than the address bar — a client router, or a file browser whose whole trail is state."
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -404,6 +452,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/button.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -411,6 +460,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
       },
       {
+        "origin": "own",
         "name": "loading",
         "type": "boolean",
         "required": false,
@@ -418,6 +468,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
         "required": false,
@@ -425,6 +476,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
         "required": false,
@@ -437,6 +489,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/calendar.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "cellSize",
+        "type": "\"sm\" | \"lg\"",
+        "required": false,
+        "default": "\"sm\"",
+        "description": "Cell size — `sm` (36px, single date picker) or `lg` (44px, range picker)."
+      },
+      {
+        "origin": "forwarded",
         "name": "mode",
         "type": "\"single\" | \"multiple\" | \"range\"",
         "required": false,
@@ -444,6 +505,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Enable the selection of a single day, multiple days, or a range of days."
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -451,6 +513,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether the selection is required."
       },
       {
+        "origin": "forwarded",
         "name": "classNames",
         "type": "Partial<ClassNames>",
         "required": false,
@@ -458,6 +521,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Change the class names used by DayPicker. Use this prop when you need to change the default class names — for example, when importing the style via CSS modules or when using a CSS framework."
       },
       {
+        "origin": "forwarded",
         "name": "modifiersClassNames",
         "type": "ModifiersClassNames",
         "required": false,
@@ -465,6 +529,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Change the class name for the day matching the `modifiers`."
       },
       {
+        "origin": "forwarded",
         "name": "style",
         "type": "CSSProperties",
         "required": false,
@@ -472,6 +537,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Style to apply to the root element."
       },
       {
+        "origin": "forwarded",
         "name": "styles",
         "type": "Partial<Styles>",
         "required": false,
@@ -479,6 +545,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Change the inline styles of the HTML elements."
       },
       {
+        "origin": "forwarded",
         "name": "modifiersStyles",
         "type": "ModifiersStyles",
         "required": false,
@@ -486,6 +553,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Change the class name for the day matching the {@link modifiers}."
       },
       {
+        "origin": "forwarded",
         "name": "id",
         "type": "string",
         "required": false,
@@ -493,6 +561,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A unique id to add to the root element."
       },
       {
+        "origin": "forwarded",
         "name": "defaultMonth",
         "type": "Date",
         "required": false,
@@ -500,6 +569,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The initial month to show in the calendar. Use this prop to let DayPicker control the current month. If you need to set the month programmatically, use {@link month} and {@link onMonthChange}."
       },
       {
+        "origin": "forwarded",
         "name": "month",
         "type": "Date",
         "required": false,
@@ -507,6 +577,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The month displayed in the calendar. As opposed to `defaultMonth`, use this prop with `onMonthChange` to change the month programmatically."
       },
       {
+        "origin": "forwarded",
         "name": "numberOfMonths",
         "type": "number",
         "required": false,
@@ -514,6 +585,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The number of displayed months."
       },
       {
+        "origin": "forwarded",
         "name": "startMonth",
         "type": "Date",
         "required": false,
@@ -521,6 +593,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The earliest month to start the month navigation."
       },
       {
+        "origin": "forwarded",
         "name": "endMonth",
         "type": "Date",
         "required": false,
@@ -528,6 +601,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The latest month to end the month navigation."
       },
       {
+        "origin": "forwarded",
         "name": "pagedNavigation",
         "type": "boolean",
         "required": false,
@@ -535,6 +609,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Paginate the month navigation displaying the `numberOfMonths` at a time."
       },
       {
+        "origin": "forwarded",
         "name": "reverseMonths",
         "type": "boolean",
         "required": false,
@@ -542,6 +617,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Render the months in reversed order (when {@link numberOfMonths} is set) to display the most recent month first."
       },
       {
+        "origin": "forwarded",
         "name": "hideNavigation",
         "type": "boolean",
         "required": false,
@@ -549,6 +625,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Hide the navigation buttons. This prop won't disable the navigation: to disable the navigation, use {@link disableNavigation}."
       },
       {
+        "origin": "forwarded",
         "name": "disableNavigation",
         "type": "boolean",
         "required": false,
@@ -556,6 +633,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Disable the navigation between months. This prop won't hide the navigation: to hide the navigation, use {@link hideNavigation}."
       },
       {
+        "origin": "forwarded",
         "name": "captionLayout",
         "type": "\"label\" | \"dropdown\" | \"dropdown-months\" | \"dropdown-years\"",
         "required": false,
@@ -563,6 +641,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Show dropdowns to navigate between months or years. - `label`: Displays the month and year as a label. Default value. - `dropdown`: Displays dropdowns for both month and year navigation. - `dropdown-months`: Displays a dropdown only for the month navigation. - `dropdown-years`: Displays a dropdown only for the year navigation. **Note:** By default, showing the dropdown will set the {@link startMonth} to 100 years ago and {@link endMonth} to the end of the current year. You can override this behavior by explicitly setting `startMonth` and `endMonth`."
       },
       {
+        "origin": "forwarded",
         "name": "reverseYears",
         "type": "boolean",
         "required": false,
@@ -570,6 +649,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Reverse the order of years in the dropdown when using `captionLayout=\"dropdown\"` or `captionLayout=\"dropdown-years\"`."
       },
       {
+        "origin": "forwarded",
         "name": "navLayout",
         "type": "\"around\" | \"after\"",
         "required": false,
@@ -577,6 +657,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Adjust the positioning of the navigation buttons. - `around`: Displays the buttons on either side of the caption. - `after`: Displays the buttons after the caption. This ensures the tab order matches the visual order. If not set, DayPicker preserves its legacy layout, but the tab order may not align with the visual order when using `captionLayout=\"dropdown\"`."
       },
       {
+        "origin": "forwarded",
         "name": "fixedWeeks",
         "type": "boolean",
         "required": false,
@@ -584,6 +665,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Display always 6 weeks per each month, regardless of the month’s number of weeks. Weeks will be filled with the days from the next month."
       },
       {
+        "origin": "forwarded",
         "name": "hideWeekdays",
         "type": "boolean",
         "required": false,
@@ -591,6 +673,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Hide the row displaying the weekday row header."
       },
       {
+        "origin": "forwarded",
         "name": "showOutsideDays",
         "type": "boolean",
         "required": false,
@@ -598,6 +681,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Show the outside days (days falling in the next or the previous month). **Note:** when a {@link broadcastCalendar} is set, this prop defaults to true."
       },
       {
+        "origin": "forwarded",
         "name": "showWeekNumber",
         "type": "boolean",
         "required": false,
@@ -605,6 +689,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Show the week numbers column. Weeks are numbered according to the local week index."
       },
       {
+        "origin": "forwarded",
         "name": "animate",
         "type": "boolean",
         "required": false,
@@ -612,6 +697,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Animate navigating between months."
       },
       {
+        "origin": "forwarded",
         "name": "broadcastCalendar",
         "type": "boolean",
         "required": false,
@@ -619,6 +705,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Display the weeks in the month following the broadcast calendar. Setting this prop will ignore {@link weekStartsOn} (always Monday) and {@link showOutsideDays} will default to true."
       },
       {
+        "origin": "forwarded",
         "name": "ISOWeek",
         "type": "boolean",
         "required": false,
@@ -626,6 +713,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Use ISO week dates instead of the locale setting. Setting this prop will ignore `weekStartsOn` and `firstWeekContainsDate`."
       },
       {
+        "origin": "forwarded",
         "name": "timeZone",
         "type": "string",
         "required": false,
@@ -633,6 +721,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The time zone (IANA or UTC offset) to use in the calendar (experimental). See [Wikipedia](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) for the possible values."
       },
       {
+        "origin": "forwarded",
         "name": "noonSafe",
         "type": "boolean",
         "required": false,
@@ -640,6 +729,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Keep calendar math at noon in the configured {@link timeZone} to avoid historical second-level offsets drifting dates across midnight. This prop sets the time of the dates to noon (12:00)."
       },
       {
+        "origin": "forwarded",
         "name": "components",
         "type": "Partial<CustomComponents>",
         "required": false,
@@ -647,6 +737,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Change the components used for rendering the calendar elements."
       },
       {
+        "origin": "forwarded",
         "name": "footer",
         "type": "ReactNode",
         "required": false,
@@ -654,6 +745,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Add a footer to the calendar, acting as a live region. Use this prop to communicate the calendar's status to screen readers. Prefer strings over complex UI elements."
       },
       {
+        "origin": "forwarded",
         "name": "autoFocus",
         "type": "boolean",
         "required": false,
@@ -661,6 +753,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "When a selection mode is set, DayPicker will focus the first selected day (if set) or today's date (if not disabled). Use this prop when you need to focus DayPicker after a user action, for improved accessibility."
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "Matcher | Matcher[]",
         "required": false,
@@ -668,6 +761,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Apply the `disabled` modifier to the matching days. Disabled days cannot be selected when in a selection mode is set."
       },
       {
+        "origin": "forwarded",
         "name": "hidden",
         "type": "Matcher | Matcher[]",
         "required": false,
@@ -675,6 +769,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Apply the `hidden` modifier to the matching days. Will hide them from the calendar."
       },
       {
+        "origin": "forwarded",
         "name": "today",
         "type": "Date",
         "required": false,
@@ -682,6 +777,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The today’s date. Default is the current date. This date will get the `today` modifier to style the day."
       },
       {
+        "origin": "forwarded",
         "name": "modifiers",
         "type": "Record<string, Matcher | Matcher[] | undefined>",
         "required": false,
@@ -689,6 +785,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Add modifiers to the matching days."
       },
       {
+        "origin": "forwarded",
         "name": "labels",
         "type": "Partial<Labels>",
         "required": false,
@@ -696,6 +793,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Labels creators to override the defaults. Use this prop to customize the aria-label attributes in DayPicker."
       },
       {
+        "origin": "forwarded",
         "name": "formatters",
         "type": "Partial<Formatters>",
         "required": false,
@@ -703,6 +801,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Formatters used to format dates to strings. Use this prop to override the default functions."
       },
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "string",
         "required": false,
@@ -710,6 +809,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The text direction of the calendar. Use `ltr` for left-to-right (default) or `rtl` for right-to-left."
       },
       {
+        "origin": "forwarded",
         "name": "aria-label",
         "type": "string",
         "required": false,
@@ -717,6 +817,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The aria-label attribute to add to the container element."
       },
       {
+        "origin": "forwarded",
         "name": "aria-labelledby",
         "type": "string",
         "required": false,
@@ -724,6 +825,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The aria-labelledby attribute to add to the container element."
       },
       {
+        "origin": "forwarded",
         "name": "role",
         "type": "\"dialog\" | \"application\"",
         "required": false,
@@ -731,6 +833,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The role attribute to add to the container element."
       },
       {
+        "origin": "forwarded",
         "name": "nonce",
         "type": "string",
         "required": false,
@@ -738,6 +841,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A cryptographic nonce (\"number used once\") which can be used by Content Security Policy for the inline `style` attributes."
       },
       {
+        "origin": "forwarded",
         "name": "title",
         "type": "string",
         "required": false,
@@ -745,6 +849,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Add a `title` attribute to the container element."
       },
       {
+        "origin": "forwarded",
         "name": "lang",
         "type": "string",
         "required": false,
@@ -752,6 +857,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Add the language tag to the container element. When omitted, DayPicker uses the active locale code (`locale.code`). Set this prop to override the language tag."
       },
       {
+        "origin": "forwarded",
         "name": "locale",
         "type": "Partial<DayPickerLocale>",
         "required": false,
@@ -759,6 +865,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The locale object used to localize dates. Pass a locale from `react-day-picker/locale` to localize the calendar."
       },
       {
+        "origin": "forwarded",
         "name": "numerals",
         "type": "Numerals",
         "required": false,
@@ -766,6 +873,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The numeral system to use when formatting dates. - `latn`: Latin (Western Arabic) - `arab`: Arabic-Indic - `arabext`: Eastern Arabic-Indic (Persian) - `deva`: Devanagari - `beng`: Bengali - `guru`: Gurmukhi - `gujr`: Gujarati - `orya`: Oriya - `tamldec`: Tamil - `telu`: Telugu - `knda`: Kannada - `mlym`: Malayalam"
       },
       {
+        "origin": "forwarded",
         "name": "weekStartsOn",
         "type": "0 | 1 | 2 | 3 | 4 | 5 | 6",
         "required": false,
@@ -773,6 +881,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The index of the first day of the week (0 - Sunday). Overrides the locale's default."
       },
       {
+        "origin": "forwarded",
         "name": "firstWeekContainsDate",
         "type": "1 | 4",
         "required": false,
@@ -780,6 +889,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The day of January that is always in the first week of the year."
       },
       {
+        "origin": "forwarded",
         "name": "useAdditionalWeekYearTokens",
         "type": "boolean",
         "required": false,
@@ -787,6 +897,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Enable `DD` and `DDDD` for week year tokens when formatting or parsing dates."
       },
       {
+        "origin": "forwarded",
         "name": "useAdditionalDayOfYearTokens",
         "type": "boolean",
         "required": false,
@@ -794,6 +905,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Enable `YY` and `YYYY` for day of year tokens when formatting or parsing dates."
       },
       {
+        "origin": "forwarded",
         "name": "onMonthChange",
         "type": "MonthChangeEventHandler",
         "required": false,
@@ -801,6 +913,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event fired when the user navigates between months."
       },
       {
+        "origin": "forwarded",
         "name": "onNextClick",
         "type": "MonthChangeEventHandler",
         "required": false,
@@ -808,6 +921,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when the next month button is clicked."
       },
       {
+        "origin": "forwarded",
         "name": "onPrevClick",
         "type": "MonthChangeEventHandler",
         "required": false,
@@ -815,6 +929,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when the previous month button is clicked."
       },
       {
+        "origin": "forwarded",
         "name": "onDayClick",
         "type": "DayEventHandler<MouseEvent<Element, MouseEvent>>",
         "required": false,
@@ -822,6 +937,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when a day is clicked."
       },
       {
+        "origin": "forwarded",
         "name": "onDayFocus",
         "type": "DayEventHandler<FocusEvent<Element, Element>>",
         "required": false,
@@ -829,6 +945,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when a day is focused."
       },
       {
+        "origin": "forwarded",
         "name": "onDayBlur",
         "type": "DayEventHandler<FocusEvent<Element, Element>>",
         "required": false,
@@ -836,6 +953,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when a day is blurred."
       },
       {
+        "origin": "forwarded",
         "name": "onDayKeyDown",
         "type": "DayEventHandler<KeyboardEvent<Element>>",
         "required": false,
@@ -843,6 +961,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when a key is pressed on a day."
       },
       {
+        "origin": "forwarded",
         "name": "onDayMouseEnter",
         "type": "DayEventHandler<MouseEvent<Element, MouseEvent>>",
         "required": false,
@@ -850,6 +969,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when the mouse enters a day."
       },
       {
+        "origin": "forwarded",
         "name": "onDayMouseLeave",
         "type": "DayEventHandler<MouseEvent<Element, MouseEvent>>",
         "required": false,
@@ -857,18 +977,12 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler when the mouse leaves a day."
       },
       {
+        "origin": "forwarded",
         "name": "dateLib",
         "type": "Partial<DateLib>",
         "required": false,
         "default": null,
         "description": "Replace the default date library with a custom one. Experimental: not guaranteed to be stable (may not respect semver)."
-      },
-      {
-        "name": "cellSize",
-        "type": "\"sm\" | \"lg\"",
-        "required": false,
-        "default": "\"sm\"",
-        "description": "Cell size — `sm` (36px, single date picker) or `lg` (44px, range picker)."
       }
     ]
   },
@@ -876,6 +990,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/card.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"flat\" | \"outlined\" | \"elevated\" | null",
         "required": false,
@@ -883,6 +998,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "hoverable",
         "type": "boolean | null",
         "required": false,
@@ -895,6 +1011,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/card.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "status",
         "type": "\"online\" | \"busy\" | \"offline\"",
         "required": false,
@@ -907,6 +1024,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/chart.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "config",
         "type": "ChartConfig",
         "required": true,
@@ -919,6 +1037,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/chart.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -926,6 +1045,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "payload",
         "type": "readonly ChartTooltipPayloadItem[]",
         "required": false,
@@ -933,6 +1053,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -940,6 +1061,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "indicator",
         "type": "\"line\" | \"dot\" | \"dashed\"",
         "required": false,
@@ -947,6 +1069,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Swatch shape rendered ahead of each row. Defaults to a solid dot (matches the Figma spec)."
       },
       {
+        "origin": "own",
         "name": "hideLabel",
         "type": "boolean",
         "required": false,
@@ -954,6 +1077,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "hideIndicator",
         "type": "boolean",
         "required": false,
@@ -961,6 +1085,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "labelFormatter",
         "type": "((label: ReactNode, payload: readonly ChartTooltipPayloadItem[]) => ReactNode)",
         "required": false,
@@ -968,6 +1093,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "nameKey",
         "type": "string",
         "required": false,
@@ -975,6 +1101,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Overrides which config key each row resolves its label/color from (defaults to `dataKey`/`name`)."
       },
       {
+        "origin": "own",
         "name": "labelKey",
         "type": "string",
         "required": false,
@@ -987,6 +1114,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/chart.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "payload",
         "type": "readonly ChartLegendPayloadItem[]",
         "required": false,
@@ -994,6 +1122,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "hideIcon",
         "type": "boolean",
         "required": false,
@@ -1001,6 +1130,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "nameKey",
         "type": "string",
         "required": false,
@@ -1008,6 +1138,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "layout",
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
@@ -1020,6 +1151,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/checkbox.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "checked",
         "type": "CheckedState",
         "required": false,
@@ -1027,6 +1159,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultChecked",
         "type": "CheckedState",
         "required": false,
@@ -1034,6 +1167,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -1041,6 +1175,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onCheckedChange",
         "type": "((checked: CheckedState) => void)",
         "required": false,
@@ -1048,6 +1183,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -1060,6 +1196,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/chip.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "selected",
         "type": "boolean",
         "required": false,
@@ -1067,6 +1204,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled toggled/selected state. Presence of this prop (even `false`) makes the chip interactive."
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -1074,6 +1212,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Disables interaction (click, keyboard activation and dismiss)."
       },
       {
+        "origin": "own",
         "name": "onDismiss",
         "type": "((event: SyntheticEvent<Element, Event>) => void)",
         "required": false,
@@ -1081,6 +1220,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Shows a trailing dismiss (×) control; called when it's activated."
       },
       {
+        "origin": "own",
         "name": "dismissLabel",
         "type": "string",
         "required": false,
@@ -1088,6 +1228,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Accessible label for the dismiss control. Defaults to Traditional Chinese \"移除\"."
       },
       {
+        "origin": "own",
         "name": "onClick",
         "type": "MouseEventHandler<HTMLSpanElement>",
         "required": false,
@@ -1095,6 +1236,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"info\" | \"success\" | \"error\" | \"primary\" | \"secondary\" | null",
         "required": false,
@@ -1102,6 +1244,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"md\" | \"lg\" | null",
         "required": false,
@@ -1109,6 +1252,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "interactive",
         "type": "boolean | null",
         "required": false,
@@ -1121,6 +1265,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/combobox.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "options",
         "type": "ComboboxOption[]",
         "required": true,
@@ -1128,6 +1273,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -1135,6 +1281,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "value",
         "type": "string",
         "required": false,
@@ -1142,6 +1289,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled selected value."
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -1149,6 +1297,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial selected value."
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -1156,6 +1305,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1163,6 +1313,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "emptyMessage",
         "type": "string",
         "required": false,
@@ -1170,6 +1321,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1177,6 +1329,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled popover open state."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1184,6 +1337,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial popover open state."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1191,6 +1345,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -1198,6 +1353,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the popover content (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "startAdornment",
         "type": "ReactNode",
         "required": false,
@@ -1205,6 +1361,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "endAdornment",
         "type": "ReactNode",
         "required": false,
@@ -1217,6 +1374,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/combobox.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "options",
         "type": "ComboboxOption[]",
         "required": true,
@@ -1224,6 +1382,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "value",
         "type": "string[]",
         "required": false,
@@ -1231,6 +1390,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled selected values (chips)."
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "string[]",
         "required": false,
@@ -1238,6 +1398,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial selected values."
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "((values: string[]) => void)",
         "required": false,
@@ -1245,6 +1406,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1252,6 +1414,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "emptyMessage",
         "type": "string",
         "required": false,
@@ -1259,6 +1422,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -1266,6 +1430,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1273,6 +1438,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled popover open state."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1280,6 +1446,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial popover open state."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1287,6 +1454,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -1294,6 +1462,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the popover content (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "startAdornment",
         "type": "ReactNode",
         "required": false,
@@ -1301,6 +1470,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "creatable",
         "type": "boolean",
         "required": false,
@@ -1313,6 +1483,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1320,6 +1491,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1327,6 +1499,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1334,6 +1507,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "modal",
         "type": "boolean",
         "required": false,
@@ -1346,6 +1520,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -1358,6 +1533,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -1365,6 +1541,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -1377,6 +1554,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -1384,6 +1562,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -1396,6 +1575,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "groups",
         "type": "CommandPaletteGroupData[]",
         "required": true,
@@ -1403,6 +1583,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1410,6 +1591,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "searchShortcut",
         "type": "string | null",
         "required": false,
@@ -1417,6 +1599,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Static hint chip at the right of the search row. Pass `null` to hide."
       },
       {
+        "origin": "own",
         "name": "emptyMessage",
         "type": "string",
         "required": false,
@@ -1424,6 +1607,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showFooter",
         "type": "boolean",
         "required": false,
@@ -1431,6 +1615,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "listMaxHeight",
         "type": "number",
         "required": false,
@@ -1438,6 +1623,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Caps the list and lets it scroll — 320 is what 870:12575 draws."
       },
       {
+        "origin": "own",
         "name": "defaultActiveValue",
         "type": "string",
         "required": false,
@@ -1445,6 +1631,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Row highlighted before the keyboard has moved. Defaults to the first."
       },
       {
+        "origin": "own",
         "name": "onRun",
         "type": "((item: CommandPaletteItemData) => void)",
         "required": false,
@@ -1457,6 +1644,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "groups",
         "type": "CommandPaletteGroupData[]",
         "required": true,
@@ -1464,6 +1652,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -1471,6 +1660,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "overlayClassName",
         "type": "string",
         "required": false,
@@ -1478,6 +1668,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "title",
         "type": "string",
         "required": false,
@@ -1485,69 +1676,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "forceMount",
-        "type": "true",
-        "required": false,
-        "default": null,
-        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
-      },
-      {
-        "name": "deferPointerDownOutside",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
-      },
-      {
-        "name": "onEscapeKeyDown",
-        "type": "((event: KeyboardEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the escape key is down. Can be prevented."
-      },
-      {
-        "name": "onPointerDownOutside",
-        "type": "((event: PointerDownOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
-      },
-      {
-        "name": "onFocusOutside",
-        "type": "((event: FocusOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
-      },
-      {
-        "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
-      },
-      {
-        "name": "onOpenAutoFocus",
-        "type": "((event: Event) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when auto-focusing on open. Can be prevented."
-      },
-      {
-        "name": "onCloseAutoFocus",
-        "type": "((event: Event) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when auto-focusing on close. Can be prevented."
-      },
-      {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1555,6 +1684,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "searchShortcut",
         "type": "string | null",
         "required": false,
@@ -1562,6 +1692,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Static hint chip at the right of the search row. Pass `null` to hide."
       },
       {
+        "origin": "own",
         "name": "emptyMessage",
         "type": "string",
         "required": false,
@@ -1569,6 +1700,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showFooter",
         "type": "boolean",
         "required": false,
@@ -1576,6 +1708,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "listMaxHeight",
         "type": "number",
         "required": false,
@@ -1583,11 +1716,84 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Caps the list and lets it scroll — 320 is what 870:12575 draws."
       },
       {
+        "origin": "own",
         "name": "defaultActiveValue",
         "type": "string",
         "required": false,
         "default": null,
         "description": "Row highlighted before the keyboard has moved. Defaults to the first."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "deferPointerDownOutside",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the escape key is down. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on open. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onCloseAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on close. Can be prevented."
       }
     ]
   },
@@ -1595,6 +1801,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/data-grid.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "columns",
         "type": "DataGridColumn<TData>[]",
         "required": true,
@@ -1602,6 +1809,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "data",
         "type": "TData[]",
         "required": true,
@@ -1609,6 +1817,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "getRowId",
         "type": "(row: TData) => string",
         "required": true,
@@ -1616,6 +1825,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "containerClassName",
         "type": "string",
         "required": false,
@@ -1623,6 +1833,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "portalContainer",
         "type": "HTMLElement | null",
         "required": false,
@@ -1630,6 +1841,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the page-size menu. Radix portals it to document.body, which escapes a `.dark` scope — pass a node inside that scope and the menu keeps the palette its trigger is in."
       },
       {
+        "origin": "own",
         "name": "selectable",
         "type": "boolean",
         "required": false,
@@ -1637,6 +1849,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Adds a checkbox column with a header select-all control."
       },
       {
+        "origin": "own",
         "name": "defaultSelectedIds",
         "type": "string[]",
         "required": false,
@@ -1644,6 +1857,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onSelectedIdsChange",
         "type": "((ids: string[]) => void)",
         "required": false,
@@ -1651,6 +1865,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "reorderable",
         "type": "boolean",
         "required": false,
@@ -1658,6 +1873,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Adds a leading drag-handle column for manual row reordering (\"Column Management\")."
       },
       {
+        "origin": "own",
         "name": "rowActions",
         "type": "((row: TData) => ReactNode)",
         "required": false,
@@ -1665,6 +1881,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a trailing \"Actions\" column (typically a row-menu button)."
       },
       {
+        "origin": "own",
         "name": "rowActionsLabel",
         "type": "ReactNode",
         "required": false,
@@ -1672,6 +1889,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The trailing column's own header. English by default, so a grid whose other headers are written in another language can say so."
       },
       {
+        "origin": "own",
         "name": "searchPlaceholder",
         "type": "string",
         "required": false,
@@ -1679,6 +1897,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onSearchChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -1686,6 +1905,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "toolbarActions",
         "type": "DataGridAction[]",
         "required": false,
@@ -1693,6 +1913,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Default toolbar — search box + these action buttons."
       },
       {
+        "origin": "own",
         "name": "contextualActions",
         "type": "DataGridAction[]",
         "required": false,
@@ -1700,6 +1921,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Replaces the default toolbar with a selection-count bar + these actions once rows are selected."
       },
       {
+        "origin": "own",
         "name": "hideToolbar",
         "type": "boolean",
         "required": false,
@@ -1707,6 +1929,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "hidePagination",
         "type": "boolean",
         "required": false,
@@ -1714,6 +1937,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "pageSize",
         "type": "number",
         "required": false,
@@ -1721,6 +1945,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "pageSizeOptions",
         "type": "number[]",
         "required": false,
@@ -1728,6 +1953,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "pageSizeSuffix",
         "type": "string",
         "required": false,
@@ -1735,6 +1961,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "When set, the page-size control reads \"{n} items\" instead of a bare number."
       },
       {
+        "origin": "own",
         "name": "emptyMessage",
         "type": "string",
         "required": false,
@@ -1747,6 +1974,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/date-picker.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "Date",
         "required": false,
@@ -1754,6 +1982,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "Date",
         "required": false,
@@ -1761,6 +1990,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onChange",
         "type": "((date: Date | undefined) => void)",
         "required": false,
@@ -1768,6 +1998,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1775,6 +2006,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1782,6 +2014,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled popover open state."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1789,6 +2022,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial popover open state."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1796,6 +2030,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -1803,6 +2038,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Passed through to the popover: set false to keep it on `side` even when that overflows the viewport. Useful when the surrounding layout reserves the popover's space and a flip would leave that reservation empty."
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -1815,6 +2051,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/date-picker.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "DateRange",
         "required": false,
@@ -1822,6 +2059,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "DateRange",
         "required": false,
@@ -1829,6 +2067,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onChange",
         "type": "((range: DateRange | undefined) => void)",
         "required": false,
@@ -1836,6 +2075,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "closeDelay",
         "type": "number",
         "required": false,
@@ -1843,6 +2083,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "How long the completed range stays visible before the popover closes."
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -1850,6 +2091,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1857,6 +2099,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled popover open state."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1864,6 +2107,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial popover open state."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1871,6 +2115,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -1878,6 +2123,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Passed through to the popover: set false to keep it on `side` even when that overflows the viewport. Useful when the surrounding layout reserves the popover's space and a flip would leave that reservation empty."
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -1885,6 +2131,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the popover content (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -1897,6 +2144,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/description-list.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"grid\" | \"horizontal\" | \"vertical\" | null",
         "required": false,
@@ -1909,6 +2157,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/description-list.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"grid\" | \"horizontal\" | \"vertical\" | null",
         "required": false,
@@ -1921,6 +2170,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -1928,6 +2178,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -1935,6 +2186,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -1942,6 +2194,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "modal",
         "type": "boolean",
         "required": false,
@@ -1954,6 +2207,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -1966,6 +2220,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -1973,6 +2228,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -1985,6 +2241,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -1997,6 +2254,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2004,6 +2262,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2016,6 +2275,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "standalone",
         "type": "boolean",
         "required": false,
@@ -2023,6 +2283,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Wraps the surface in a dialog root of its own, so DialogTitle, DialogDescription and DialogClose work in a surface that is not inside a real dialog — they are Radix parts and throw without that context. `DialogContent` leaves this off: it already has a root, and a second one would swallow the close."
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | null",
         "required": false,
@@ -2035,6 +2296,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -2042,6 +2304,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showClose",
         "type": "boolean",
         "required": false,
@@ -2049,6 +2312,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "overlayClassName",
         "type": "string",
         "required": false,
@@ -2056,6 +2320,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "required": false,
+        "default": "\"default\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2063,6 +2336,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2070,6 +2344,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "deferPointerDownOutside",
         "type": "boolean",
         "required": false,
@@ -2077,6 +2352,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -2084,6 +2360,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the escape key is down. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -2091,6 +2368,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onFocusOutside",
         "type": "((event: FocusOutsideEvent) => void)",
         "required": false,
@@ -2098,6 +2376,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onInteractOutside",
         "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
         "required": false,
@@ -2105,6 +2384,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onOpenAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
@@ -2112,18 +2392,12 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when auto-focusing on open. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onCloseAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
         "default": null,
         "description": "Event handler called when auto-focusing on close. Can be prevented."
-      },
-      {
-        "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
-        "required": false,
-        "default": "\"default\"",
-        "description": null
       }
     ]
   },
@@ -2131,6 +2405,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2143,6 +2418,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "divider",
         "type": "boolean",
         "required": false,
@@ -2155,6 +2431,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2167,6 +2444,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2179,6 +2457,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/divider.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "decorative",
         "type": "boolean",
         "required": false,
@@ -2186,6 +2465,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Purely visual (default) vs. a semantic separator exposed to assistive tech."
       },
       {
+        "origin": "own",
         "name": "orientation",
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
@@ -2193,6 +2473,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Line orientation. Defaults to horizontal."
       },
       {
+        "origin": "own",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -2200,17 +2481,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Label alignment for the \"with text\" variant. Ignored when there are no children."
       },
       {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "weight",
         "type": "\"sm\" | \"md\" | \"lg\" | null",
         "required": false,
         "default": "\"sm\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
         "description": null
       }
     ]
@@ -2219,6 +2502,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -2226,6 +2510,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -2233,6 +2518,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -2240,6 +2526,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "modal",
         "type": "boolean",
         "required": false,
@@ -2252,6 +2539,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2264,6 +2552,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -2271,6 +2560,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2283,6 +2573,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2295,6 +2586,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2302,6 +2594,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2314,6 +2607,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -2321,6 +2615,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showClose",
         "type": "boolean",
         "required": false,
@@ -2328,6 +2623,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "overlayClassName",
         "type": "string",
         "required": false,
@@ -2335,69 +2631,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
-        "name": "forceMount",
-        "type": "true",
-        "required": false,
-        "default": null,
-        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
-      },
-      {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "deferPointerDownOutside",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
-      },
-      {
-        "name": "onEscapeKeyDown",
-        "type": "((event: KeyboardEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the escape key is down. Can be prevented."
-      },
-      {
-        "name": "onPointerDownOutside",
-        "type": "((event: PointerDownOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
-      },
-      {
-        "name": "onFocusOutside",
-        "type": "((event: FocusOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
-      },
-      {
-        "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
-      },
-      {
-        "name": "onOpenAutoFocus",
-        "type": "((event: Event) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when auto-focusing on open. Can be prevented."
-      },
-      {
-        "name": "onCloseAutoFocus",
-        "type": "((event: Event) => void)",
-        "required": false,
-        "default": null,
-        "description": "Event handler called when auto-focusing on close. Can be prevented."
-      },
-      {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | null",
         "required": false,
@@ -2405,11 +2639,84 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "side",
         "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | null",
         "required": false,
         "default": "\"right\"",
         "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "deferPointerDownOutside",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the escape key is down. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on open. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onCloseAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on close. Can be prevented."
       }
     ]
   },
@@ -2417,6 +2724,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2429,6 +2737,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2441,6 +2750,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/drawer.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2453,6 +2763,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "Direction",
         "required": false,
@@ -2460,6 +2771,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -2467,6 +2779,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -2474,6 +2787,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -2481,6 +2795,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "modal",
         "type": "boolean",
         "required": false,
@@ -2493,6 +2808,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -2500,6 +2816,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2512,6 +2829,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2524,6 +2842,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2536,6 +2855,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2543,6 +2871,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2550,6 +2879,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -2557,6 +2887,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -2564,6 +2895,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onFocusOutside",
         "type": "((event: FocusOutsideEvent) => void)",
         "required": false,
@@ -2571,6 +2903,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onInteractOutside",
         "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
         "required": false,
@@ -2578,6 +2911,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onCloseAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
@@ -2585,6 +2919,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when auto-focusing on close. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "loop",
         "type": "boolean",
         "required": false,
@@ -2592,6 +2927,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether keyboard navigation should loop around"
       },
       {
+        "origin": "forwarded",
         "name": "side",
         "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
         "required": false,
@@ -2599,6 +2935,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sideOffset",
         "type": "number",
         "required": false,
@@ -2606,6 +2943,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -2613,6 +2951,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "alignOffset",
         "type": "number",
         "required": false,
@@ -2620,6 +2959,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "arrowPadding",
         "type": "number",
         "required": false,
@@ -2627,6 +2967,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -2634,6 +2975,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionBoundary",
         "type": "Boundary | Boundary[]",
         "required": false,
@@ -2641,6 +2983,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionPadding",
         "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
         "required": false,
@@ -2648,6 +2991,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sticky",
         "type": "\"partial\" | \"always\"",
         "required": false,
@@ -2655,6 +2999,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "hideWhenDetached",
         "type": "boolean",
         "required": false,
@@ -2662,15 +3007,9 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "updatePositionStrategy",
         "type": "\"always\" | \"optimized\"",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "container",
-        "type": "HTMLElement | null",
         "required": false,
         "default": null,
         "description": null
@@ -2681,34 +3020,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
-        "name": "onSelect",
-        "type": "((event: Event) => void)",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "textValue",
-        "type": "string",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "inset",
         "type": "boolean",
         "required": false,
@@ -2716,10 +3028,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"default\" | \"destructive\"",
         "required": false,
         "default": "\"default\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textValue",
+        "type": "string",
+        "required": false,
+        "default": null,
         "description": null
       }
     ]
@@ -2728,6 +3073,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "onSelect",
         "type": "((event: Event) => void)",
         "required": false,
@@ -2735,6 +3081,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2742,6 +3089,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -2749,6 +3097,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "checked",
         "type": "CheckedState",
         "required": false,
@@ -2756,6 +3105,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "textValue",
         "type": "string",
         "required": false,
@@ -2763,6 +3113,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onCheckedChange",
         "type": "((checked: boolean) => void)",
         "required": false,
@@ -2775,6 +3126,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2782,6 +3134,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": false,
@@ -2789,6 +3142,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -2801,6 +3155,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": true,
@@ -2808,6 +3163,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onSelect",
         "type": "((event: Event) => void)",
         "required": false,
@@ -2815,6 +3171,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2822,6 +3179,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -2829,6 +3187,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "textValue",
         "type": "string",
         "required": false,
@@ -2841,14 +3200,16 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
-        "name": "asChild",
+        "origin": "own",
+        "name": "inset",
         "type": "boolean",
         "required": false,
         "default": null,
         "description": null
       },
       {
-        "name": "inset",
+        "origin": "forwarded",
+        "name": "asChild",
         "type": "boolean",
         "required": false,
         "default": null,
@@ -2860,6 +3221,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2872,6 +3234,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -2879,6 +3242,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -2886,6 +3250,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -2898,6 +3263,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "inset",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2905,6 +3279,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -2912,15 +3287,9 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "textValue",
         "type": "string",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "inset",
-        "type": "boolean",
         "required": false,
         "default": null,
         "description": null
@@ -2931,6 +3300,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -2938,6 +3316,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -2945,6 +3324,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -2952,6 +3332,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -2959,6 +3340,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onFocusOutside",
         "type": "((event: FocusOutsideEvent) => void)",
         "required": false,
@@ -2966,6 +3348,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onInteractOutside",
         "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
         "required": false,
@@ -2973,6 +3356,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "loop",
         "type": "boolean",
         "required": false,
@@ -2980,6 +3364,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether keyboard navigation should loop around"
       },
       {
+        "origin": "forwarded",
         "name": "sideOffset",
         "type": "number",
         "required": false,
@@ -2987,6 +3372,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "align",
         "type": "AlignSubContent",
         "required": false,
@@ -2994,6 +3380,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controls the direction the subcontent appears from its anchor menu item Default: start"
       },
       {
+        "origin": "forwarded",
         "name": "alignOffset",
         "type": "number",
         "required": false,
@@ -3001,6 +3388,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "arrowPadding",
         "type": "number",
         "required": false,
@@ -3008,6 +3396,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -3015,6 +3404,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionBoundary",
         "type": "Boundary | Boundary[]",
         "required": false,
@@ -3022,6 +3412,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionPadding",
         "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
         "required": false,
@@ -3029,6 +3420,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sticky",
         "type": "\"partial\" | \"always\"",
         "required": false,
@@ -3036,6 +3428,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "hideWhenDetached",
         "type": "boolean",
         "required": false,
@@ -3043,15 +3436,9 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "updatePositionStrategy",
         "type": "\"always\" | \"optimized\"",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "container",
-        "type": "HTMLElement | null",
         "required": false,
         "default": null,
         "description": null
@@ -3062,6 +3449,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/empty-state.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "title",
         "type": "ReactNode",
         "required": true,
@@ -3069,6 +3457,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "EmptyStateVariant",
         "required": false,
@@ -3076,6 +3465,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Semantic scenario — also selects the default icon + chip tone."
       },
       {
+        "origin": "own",
         "name": "icon",
         "type": "ReactNode",
         "required": false,
@@ -3083,6 +3473,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Overrides the variant's default icon (e.g. a lucide element or custom illustration)."
       },
       {
+        "origin": "own",
         "name": "description",
         "type": "ReactNode",
         "required": false,
@@ -3090,6 +3481,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "actions",
         "type": "ReactNode",
         "required": false,
@@ -3097,6 +3489,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Primary/secondary action button(s) rendered below the description."
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"md\" | \"lg\" | null",
         "required": false,
@@ -3104,6 +3497,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "orientation",
         "type": "\"stacked\" | \"inline\" | null",
         "required": false,
@@ -3116,6 +3510,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/field.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "id",
         "type": "string",
         "required": true,
@@ -3123,6 +3518,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The control's id; the message underneath takes `${id}-help`."
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -3130,6 +3526,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Rendered above the control. Pass an empty string for a field whose label lives somewhere else (a settings row, say) and keep the aria wiring."
       },
       {
+        "origin": "own",
         "name": "hint",
         "type": "ReactNode",
         "required": false,
@@ -3137,6 +3534,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "One line under the control, replaced by `error` when there is one."
       },
       {
+        "origin": "own",
         "name": "error",
         "type": "ReactNode",
         "required": false,
@@ -3144,6 +3542,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Marks the control invalid and replaces the hint."
       },
       {
+        "origin": "own",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -3156,6 +3555,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/file-upload.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "accept",
         "type": "string",
         "required": false,
@@ -3163,6 +3563,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Comma-separated MIME types / extensions accepted by the native file input."
       },
       {
+        "origin": "own",
         "name": "multiple",
         "type": "boolean",
         "required": false,
@@ -3170,6 +3571,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Allow selecting/dropping more than one file at a time."
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -3177,6 +3579,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "string",
         "required": false,
@@ -3184,6 +3587,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Primary dropzone label, e.g. \"Click to upload or drag and drop\"."
       },
       {
+        "origin": "own",
         "name": "hint",
         "type": "string",
         "required": false,
@@ -3191,6 +3595,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Secondary hint below the label, e.g. accepted formats + max size."
       },
       {
+        "origin": "own",
         "name": "onFilesSelected",
         "type": "((files: File[]) => void)",
         "required": false,
@@ -3198,6 +3603,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Fires with the raw `File[]` whenever new files are accepted."
       },
       {
+        "origin": "own",
         "name": "simulateUpload",
         "type": "boolean",
         "required": false,
@@ -3210,6 +3616,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/file-upload.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3217,6 +3624,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
         "required": false,
@@ -3224,6 +3632,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
         "required": false,
@@ -3231,6 +3640,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
       },
       {
+        "origin": "own",
         "name": "loading",
         "type": "boolean",
         "required": false,
@@ -3238,6 +3648,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
       },
       {
+        "origin": "own",
         "name": "multiple",
         "type": "boolean",
         "required": false,
@@ -3245,6 +3656,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Allow selecting/dropping more than one file at a time."
       },
       {
+        "origin": "own",
         "name": "accept",
         "type": "string",
         "required": false,
@@ -3252,6 +3664,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Comma-separated MIME types / extensions accepted by the native file input."
       },
       {
+        "origin": "own",
         "name": "onFilesSelected",
         "type": "((files: File[]) => void)",
         "required": false,
@@ -3264,6 +3677,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/input.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "inputSize",
         "type": "\"sm\" | \"lg\" | \"default\" | null",
         "required": false,
@@ -3276,6 +3690,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/list.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"divided\" | \"card\" | null",
         "required": false,
@@ -3288,6 +3703,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/list.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "interactive",
         "type": "boolean",
         "required": false,
@@ -3295,6 +3711,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Gives the row its hover and press treatment; with `onClick`, also makes it keyboard-actionable."
       },
       {
+        "origin": "own",
         "name": "selected",
         "type": "boolean",
         "required": false,
@@ -3302,6 +3719,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Holds the pressed treatment as the row's resting state — the current/checked item."
       },
       {
+        "origin": "own",
         "name": "onClick",
         "type": "MouseEventHandler<HTMLLIElement>",
         "required": false,
@@ -3309,6 +3727,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"divided\" | \"card\" | null",
         "required": false,
@@ -3321,6 +3740,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/loading-overlay.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "drawn",
         "type": "boolean",
         "required": false,
@@ -3333,6 +3753,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/loading-overlay.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -3340,6 +3761,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether the scrim and its card are on screen."
       },
       {
+        "origin": "own",
         "name": "state",
         "type": "LoadingOverlayState",
         "required": false,
@@ -3347,6 +3769,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "`loading` spins; `complete` ticks."
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -3354,6 +3777,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Caption under the rings."
       },
       {
+        "origin": "own",
         "name": "completeLabel",
         "type": "ReactNode",
         "required": false,
@@ -3361,6 +3785,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Caption under the tick."
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -3373,6 +3798,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "inset",
         "type": "boolean",
         "required": false,
@@ -3385,6 +3811,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3392,6 +3819,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "inset",
         "type": "boolean",
         "required": false,
@@ -3399,6 +3827,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -3406,6 +3835,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"default\" | \"destructive\"",
         "required": false,
@@ -3418,6 +3848,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -3425,6 +3856,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -3432,6 +3864,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -3444,6 +3877,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "inset",
         "type": "boolean",
         "required": false,
@@ -3456,6 +3890,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/pagination.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "isActive",
         "type": "boolean",
         "required": false,
@@ -3468,6 +3903,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/pagination.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "number",
         "required": true,
@@ -3475,6 +3911,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Rows shown per page."
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "(value: number) => void",
         "required": true,
@@ -3482,6 +3919,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "options",
         "type": "number[]",
         "required": false,
@@ -3489,6 +3927,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Sizes to offer; defaults to the file's 10 / 20 / 50."
       },
       {
+        "origin": "own",
         "name": "suffix",
         "type": "string",
         "required": false,
@@ -3496,6 +3935,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Appended after the number in the trigger and the rows, e.g. \" 筆\"."
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -3503,6 +3943,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -3515,6 +3956,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -3522,6 +3964,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -3529,6 +3972,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -3536,6 +3980,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "modal",
         "type": "boolean",
         "required": false,
@@ -3548,6 +3993,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3560,6 +4006,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3567,6 +4014,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "virtualRef",
         "type": "RefObject<Measurable>",
         "required": false,
@@ -3579,6 +4027,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -3586,6 +4035,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -3598,6 +4048,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3610,6 +4061,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -3617,6 +4069,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the popover surface (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "showArrow",
         "type": "boolean",
         "required": false,
@@ -3624,6 +4077,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a small triangle pointing back at the trigger."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -3631,6 +4085,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3638,6 +4093,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "deferPointerDownOutside",
         "type": "boolean",
         "required": false,
@@ -3645,6 +4101,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -3652,6 +4109,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the escape key is down. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -3659,6 +4117,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onFocusOutside",
         "type": "((event: FocusOutsideEvent) => void)",
         "required": false,
@@ -3666,6 +4125,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onInteractOutside",
         "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
         "required": false,
@@ -3673,6 +4133,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onOpenAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
@@ -3680,6 +4141,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when auto-focusing on open. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onCloseAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
@@ -3687,6 +4149,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when auto-focusing on close. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "side",
         "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
         "required": false,
@@ -3694,6 +4157,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sideOffset",
         "type": "number",
         "required": false,
@@ -3701,6 +4165,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -3708,6 +4173,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "alignOffset",
         "type": "number",
         "required": false,
@@ -3715,6 +4181,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "arrowPadding",
         "type": "number",
         "required": false,
@@ -3722,6 +4189,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -3729,6 +4197,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionBoundary",
         "type": "Boundary | Boundary[]",
         "required": false,
@@ -3736,6 +4205,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionPadding",
         "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
         "required": false,
@@ -3743,6 +4213,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sticky",
         "type": "\"partial\" | \"always\"",
         "required": false,
@@ -3750,6 +4221,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "hideWhenDetached",
         "type": "boolean",
         "required": false,
@@ -3757,6 +4229,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "updatePositionStrategy",
         "type": "\"always\" | \"optimized\"",
         "required": false,
@@ -3769,6 +4242,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/popover.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "destructive",
         "type": "boolean",
         "required": false,
@@ -3776,6 +4250,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -3788,6 +4263,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/progress.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "number | null",
         "required": false,
@@ -3795,6 +4271,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "status",
         "type": "ProgressStatus",
         "required": false,
@@ -3802,6 +4279,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Flat semantic fill instead of the brand gradient."
       },
       {
+        "origin": "own",
         "name": "glow",
         "type": "boolean",
         "required": false,
@@ -3809,6 +4287,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Adds a soft outer glow to the fill (used for the \"in-progress\" emphasis size in the Figma spec)."
       },
       {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3816,6 +4303,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "max",
         "type": "number",
         "required": false,
@@ -3823,15 +4311,9 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "getValueLabel",
         "type": "((value: number, max: number) => string)",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
         "required": false,
         "default": null,
         "description": null
@@ -3842,6 +4324,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/progress.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "number | null",
         "required": false,
@@ -3849,6 +4332,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "max",
         "type": "number",
         "required": false,
@@ -3856,6 +4340,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
@@ -3863,6 +4348,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "status",
         "type": "ProgressStatus",
         "required": false,
@@ -3870,6 +4356,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showLabel",
         "type": "boolean",
         "required": false,
@@ -3877,6 +4364,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Centers a rounded percentage readout — only really legible at `size=\"lg\"`."
       },
       {
+        "origin": "own",
         "name": "caption",
         "type": "ReactNode",
         "required": false,
@@ -3889,6 +4377,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/radio-group.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "name",
         "type": "string",
         "required": false,
@@ -3896,6 +4385,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -3903,6 +4393,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -3910,6 +4401,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "Direction",
         "required": false,
@@ -3917,6 +4409,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "orientation",
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
@@ -3924,6 +4417,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "loop",
         "type": "boolean",
         "required": false,
@@ -3931,6 +4425,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -3938,6 +4433,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string | null",
         "required": false,
@@ -3945,6 +4441,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -3952,6 +4449,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3964,6 +4462,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/radio-group.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": true,
@@ -3971,6 +4470,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -3978,6 +4478,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "checked",
         "type": "boolean",
         "required": false,
@@ -3985,6 +4486,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -3997,6 +4499,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/search-input.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "string",
         "required": true,
@@ -4004,6 +4507,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "(value: string) => void",
         "required": true,
@@ -4011,6 +4515,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "clearLabel",
         "type": "string",
         "required": false,
@@ -4018,6 +4523,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Accessible name for the clear button."
       },
       {
+        "origin": "own",
         "name": "inputSize",
         "type": "\"sm\" | \"lg\" | \"default\" | null",
         "required": false,
@@ -4030,6 +4536,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/segmented.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "options",
         "type": "SegmentedOption[]",
         "required": true,
@@ -4037,6 +4544,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "value",
         "type": "string",
         "required": false,
@@ -4044,6 +4552,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled selection. Pair with `onValueChange`."
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -4051,6 +4560,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial selection. Defaults to the first enabled option."
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -4063,6 +4573,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -4070,6 +4581,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -4077,6 +4589,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -4084,6 +4597,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "Direction",
         "required": false,
@@ -4091,6 +4605,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "name",
         "type": "string",
         "required": false,
@@ -4098,6 +4613,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "autoComplete",
         "type": "string",
         "required": false,
@@ -4105,6 +4621,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -4112,6 +4629,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -4119,6 +4637,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "form",
         "type": "string",
         "required": false,
@@ -4126,6 +4645,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": false,
@@ -4133,6 +4653,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -4140,6 +4661,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -4152,6 +4674,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4164,6 +4687,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "placeholder",
         "type": "ReactNode",
         "required": false,
@@ -4171,6 +4695,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4183,17 +4708,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "selectSize",
         "type": "\"sm\" | \"lg\" | \"default\" | null",
         "required": false,
         "default": "\"default\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
         "description": null
       }
     ]
@@ -4202,6 +4729,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Portal mount node (defaults to `document.body`). Pass a node inside the surrounding scope when the panel must inherit it — a body-level portal escapes `.dark` and renders the light palette."
+      },
+      {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -4209,6 +4745,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "onCloseAutoFocus",
         "type": "((event: Event) => void)",
         "required": false,
@@ -4216,6 +4753,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when auto-focusing on close. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -4223,6 +4761,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the escape key is down. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -4230,6 +4769,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "position",
         "type": "\"item-aligned\" | \"popper\"",
         "required": false,
@@ -4237,6 +4777,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4244,6 +4785,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "side",
         "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
         "required": false,
@@ -4251,6 +4793,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sideOffset",
         "type": "number",
         "required": false,
@@ -4258,6 +4801,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -4265,6 +4809,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "alignOffset",
         "type": "number",
         "required": false,
@@ -4272,6 +4817,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "arrowPadding",
         "type": "number",
         "required": false,
@@ -4279,6 +4825,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -4286,6 +4833,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionBoundary",
         "type": "Boundary | Boundary[]",
         "required": false,
@@ -4293,6 +4841,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionPadding",
         "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
         "required": false,
@@ -4300,6 +4849,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sticky",
         "type": "\"partial\" | \"always\"",
         "required": false,
@@ -4307,6 +4857,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "hideWhenDetached",
         "type": "boolean",
         "required": false,
@@ -4314,18 +4865,12 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "updatePositionStrategy",
         "type": "\"always\" | \"optimized\"",
         "required": false,
         "default": null,
         "description": null
-      },
-      {
-        "name": "container",
-        "type": "HTMLElement | null",
-        "required": false,
-        "default": null,
-        "description": "Portal mount node (defaults to `document.body`). Pass a node inside the surrounding scope when the panel must inherit it — a body-level portal escapes `.dark` and renders the light palette."
       }
     ]
   },
@@ -4333,6 +4878,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4345,6 +4891,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": true,
@@ -4352,6 +4899,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -4359,6 +4907,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "textValue",
         "type": "string",
         "required": false,
@@ -4366,6 +4915,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4378,6 +4928,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4390,6 +4941,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4402,6 +4954,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/select.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4414,6 +4967,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "collapsed",
         "type": "boolean",
         "required": false,
@@ -4426,6 +4980,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "title",
         "type": "ReactNode",
         "required": true,
@@ -4433,6 +4988,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "version",
         "type": "ReactNode",
         "required": false,
@@ -4445,6 +5001,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -4457,6 +5014,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": true,
@@ -4464,6 +5022,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "icon",
         "type": "ComponentType<{ className?: string | undefined; \"aria-hidden\"?: boolean | \"true\" | \"false\" | undefined; }>",
         "required": false,
@@ -4471,6 +5030,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -4478,6 +5038,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Marks this branch as the one holding the current page — or, with no children, marks the row itself as the current page."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -4485,6 +5046,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4497,6 +5059,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -4504,6 +5067,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4516,6 +5080,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "name",
         "type": "ReactNode",
         "required": true,
@@ -4523,6 +5088,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "role",
         "type": "ReactNode",
         "required": false,
@@ -4530,6 +5096,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "avatar",
         "type": "ReactNode",
         "required": false,
@@ -4537,6 +5104,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "action",
         "type": "ReactNode",
         "required": false,
@@ -4549,111 +5117,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/slider.tsx",
     "props": [
       {
-        "name": "name",
-        "type": "string",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "disabled",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "orientation",
-        "type": "\"horizontal\" | \"vertical\"",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "dir",
-        "type": "Direction",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "min",
-        "type": "number",
-        "required": false,
-        "default": "0",
-        "description": null
-      },
-      {
-        "name": "max",
-        "type": "number",
-        "required": false,
-        "default": "100",
-        "description": null
-      },
-      {
-        "name": "step",
-        "type": "number",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "minStepsBetweenThumbs",
-        "type": "number",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "value",
-        "type": "number[]",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "defaultValue",
-        "type": "number[]",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "onValueChange",
-        "type": "((value: number[]) => void)",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "onValueCommit",
-        "type": "((value: number[]) => void)",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "inverted",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "form",
-        "type": "string",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "size",
         "type": "SliderSize",
         "required": false,
@@ -4661,11 +5125,132 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "ticks",
         "type": "number",
         "required": false,
         "default": null,
         "description": "Renders the discrete tick rail the file draws 4px above the track."
+      },
+      {
+        "origin": "forwarded",
+        "name": "name",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "dir",
+        "type": "Direction",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": "100",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "minStepsBetweenThumbs",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "number[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultValue",
+        "type": "number[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onValueChange",
+        "type": "((value: number[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onValueCommit",
+        "type": "((value: number[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "inverted",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "form",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
       }
     ]
   },
@@ -4673,6 +5258,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/spinner.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "size",
         "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
         "required": false,
@@ -4680,6 +5266,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "tone",
         "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"current\" | \"muted\" | \"on-brand\" | null",
         "required": false,
@@ -4687,6 +5274,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -4694,6 +5282,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Visible caption rendered next to the ring (e.g. \"Uploading…\"). When omitted, `aria-label` (defaulting to \"Loading\") carries the accessible name instead — the ring itself is always `aria-hidden`."
       },
       {
+        "origin": "own",
         "name": "aria-label",
         "type": "string",
         "required": false,
@@ -4706,6 +5295,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/statistic.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "\"card\" | \"plain\" | \"gradient\" | null",
         "required": false,
@@ -4718,6 +5308,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/statistic.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "ReactNode",
         "required": true,
@@ -4725,6 +5316,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "prefix",
         "type": "ReactNode",
         "required": false,
@@ -4732,6 +5324,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Rendered before the value, e.g. a currency symbol (\"$\")."
       },
       {
+        "origin": "own",
         "name": "suffix",
         "type": "ReactNode",
         "required": false,
@@ -4744,6 +5337,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/statistic.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "string",
         "required": true,
@@ -4751,6 +5345,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The delta label, e.g. \"+12.5%\" — sign/formatting is the caller's responsibility."
       },
       {
+        "origin": "own",
         "name": "icon",
         "type": "boolean",
         "required": false,
@@ -4758,6 +5353,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Shows the up/down arrow glyph alongside the value. Off by default (matches the Figma spec's plain solid pill)."
       },
       {
+        "origin": "own",
         "name": "direction",
         "type": "\"up\" | \"down\" | null",
         "required": false,
@@ -4770,6 +5366,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/statistic.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "data",
         "type": "number[]",
         "required": true,
@@ -4782,6 +5379,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/stepper.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "orientation",
         "type": "StepperOrientation",
         "required": false,
@@ -4789,6 +5387,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Layout axis — cloned onto every direct StepperItem child."
       },
       {
+        "origin": "own",
         "name": "labelPlacement",
         "type": "\"beside\" | \"below\"",
         "required": false,
@@ -4801,6 +5400,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/stepper.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "status",
         "type": "StepperStatus",
         "required": true,
@@ -4808,6 +5408,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onClick",
         "type": "(() => void)",
         "required": false,
@@ -4815,6 +5416,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -4822,6 +5424,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "selected",
         "type": "boolean",
         "required": false,
@@ -4834,6 +5437,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/stepper.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "orientation",
         "type": "\"inline\" | StepperOrientation",
         "required": false,
@@ -4846,6 +5450,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/stepper.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "step",
         "type": "ReactNode",
         "required": true,
@@ -4853,6 +5458,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Step number (or custom node) shown for `current`/`upcoming` — ignored for `completed`/`error`, which render a glyph."
       },
       {
+        "origin": "own",
         "name": "status",
         "type": "StepperStatus",
         "required": false,
@@ -4860,6 +5466,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Node fill/border/glyph — where this step stands in the flow."
       },
       {
+        "origin": "own",
         "name": "onClick",
         "type": "(() => void)",
         "required": false,
@@ -4867,6 +5474,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Presence makes the indicator a real, focusable `<button>` (jump back to a completed step)."
       },
       {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,
@@ -4874,6 +5482,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "selected",
         "type": "boolean",
         "required": false,
@@ -4881,6 +5490,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The step being looked at. Progress is `status`; this is which one has focus of attention, and the two move independently."
       },
       {
+        "origin": "own",
         "name": "orientation",
         "type": "StepperOrientation",
         "required": false,
@@ -4888,6 +5498,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Set automatically by the parent Stepper — not meant to be passed by hand."
       },
       {
+        "origin": "own",
         "name": "labelPlacement",
         "type": "\"beside\" | \"below\"",
         "required": false,
@@ -4900,6 +5511,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/switch.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "checked",
         "type": "boolean",
         "required": false,
@@ -4907,6 +5519,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultChecked",
         "type": "boolean",
         "required": false,
@@ -4914,6 +5527,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "required",
         "type": "boolean",
         "required": false,
@@ -4921,6 +5535,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onCheckedChange",
         "type": "((checked: boolean) => void)",
         "required": false,
@@ -4928,6 +5543,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -4940,6 +5556,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "containerClassName",
         "type": "string",
         "required": false,
@@ -4947,6 +5564,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "bordered",
         "type": "boolean",
         "required": false,
@@ -4959,6 +5577,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "striped",
         "type": "boolean",
         "required": false,
@@ -4971,6 +5590,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "selected",
         "type": "boolean",
         "required": false,
@@ -4983,6 +5603,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "compact",
         "type": "boolean",
         "required": false,
@@ -4990,6 +5611,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Shrinks header height for dense/compact table layouts."
       },
       {
+        "origin": "own",
         "name": "sortable",
         "type": "boolean",
         "required": false,
@@ -4997,6 +5619,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a clickable header with a sort affordance icon."
       },
       {
+        "origin": "own",
         "name": "sorted",
         "type": "SortDirection",
         "required": false,
@@ -5004,6 +5627,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Current sort state — swaps the affordance for a directional arrow."
       },
       {
+        "origin": "own",
         "name": "onSort",
         "type": "(() => void)",
         "required": false,
@@ -5016,6 +5640,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "compact",
         "type": "boolean",
         "required": false,
@@ -5028,6 +5653,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tabs.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": false,
@@ -5035,6 +5661,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The value for the selected tab, if controlled"
       },
       {
+        "origin": "forwarded",
         "name": "defaultValue",
         "type": "string",
         "required": false,
@@ -5042,6 +5669,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The value of the tab to select by default, if uncontrolled"
       },
       {
+        "origin": "forwarded",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -5049,6 +5677,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A function called when a new tab is selected"
       },
       {
+        "origin": "forwarded",
         "name": "orientation",
         "type": "\"horizontal\" | \"vertical\"",
         "required": false,
@@ -5056,6 +5685,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The orientation the tabs are layed out. Mainly so arrow navigation is done accordingly (left & right vs. up & down)"
       },
       {
+        "origin": "forwarded",
         "name": "dir",
         "type": "Direction",
         "required": false,
@@ -5063,6 +5693,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The direction of navigation between toolbar items."
       },
       {
+        "origin": "forwarded",
         "name": "activationMode",
         "type": "\"manual\" | \"automatic\"",
         "required": false,
@@ -5070,6 +5701,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Whether a tab is activated automatically or manually."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5082,6 +5714,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tabs.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "size",
         "type": "TabsSize",
         "required": false,
@@ -5089,6 +5722,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"underline\" | \"capsule\" | \"enclosed\" | null",
+        "required": false,
+        "default": "\"underline\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "loop",
         "type": "boolean",
         "required": false,
@@ -5096,17 +5738,11 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
         "default": null,
-        "description": null
-      },
-      {
-        "name": "variant",
-        "type": "\"underline\" | \"capsule\" | \"enclosed\" | null",
-        "required": false,
-        "default": "\"underline\"",
         "description": null
       }
     ]
@@ -5115,20 +5751,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tabs.tsx",
     "props": [
       {
-        "name": "value",
-        "type": "string",
-        "required": true,
-        "default": null,
-        "description": null
-      },
-      {
-        "name": "asChild",
-        "type": "boolean",
-        "required": false,
-        "default": null,
-        "description": null
-      },
-      {
+        "origin": "own",
         "name": "variant",
         "type": "\"underline\" | \"capsule\" | \"enclosed\" | null",
         "required": false,
@@ -5136,8 +5759,25 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
         "required": false,
         "default": null,
         "description": null
@@ -5148,6 +5788,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tabs.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "value",
         "type": "string",
         "required": true,
@@ -5155,6 +5796,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -5162,6 +5804,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5174,6 +5817,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/time-picker.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "TimeValue",
         "required": true,
@@ -5181,6 +5825,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onChange",
         "type": "(value: TimeValue) => void",
         "required": true,
@@ -5193,6 +5838,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/time-picker.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "value",
         "type": "TimeValue",
         "required": false,
@@ -5200,6 +5846,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultValue",
         "type": "TimeValue",
         "required": false,
@@ -5207,6 +5854,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onChange",
         "type": "((value: TimeValue) => void)",
         "required": false,
@@ -5214,6 +5862,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -5221,6 +5870,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled popover open state."
       },
       {
+        "origin": "own",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -5228,6 +5878,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Uncontrolled initial popover open state."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -5235,6 +5886,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -5242,6 +5894,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Passed through to the popover: set false to keep it on `side` even when that overflows the viewport. Useful when the surrounding layout reserves the popover's space and a flip would leave that reservation empty."
       },
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -5254,6 +5907,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/timeline.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "status",
         "type": "TimelineStatus",
         "required": false,
@@ -5261,6 +5915,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Node fill/glyph — where this step stands relative to \"now\"."
       },
       {
+        "origin": "own",
         "name": "size",
         "type": "TimelineSize",
         "required": false,
@@ -5268,6 +5923,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Rail scale: `default` (history) or `compact` (version feed)."
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "ReactNode",
         "required": false,
@@ -5280,6 +5936,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "label",
         "type": "string",
         "required": false,
@@ -5287,6 +5944,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "An author-localized label for each toast. Used to help screen reader users associate the interruption with a toast."
       },
       {
+        "origin": "forwarded",
         "name": "duration",
         "type": "number",
         "required": false,
@@ -5294,6 +5952,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Time in milliseconds that each toast should remain visible for."
       },
       {
+        "origin": "forwarded",
         "name": "swipeDirection",
         "type": "SwipeDirection",
         "required": false,
@@ -5301,6 +5960,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Direction of pointer swipe that should close the toast."
       },
       {
+        "origin": "forwarded",
         "name": "swipeThreshold",
         "type": "number",
         "required": false,
@@ -5308,6 +5968,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Distance in pixels that the swipe must pass before a close is triggered."
       },
       {
+        "origin": "forwarded",
         "name": "announcerContainer",
         "type": "Element | DocumentFragment",
         "required": false,
@@ -5320,6 +5981,15 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "own",
+        "name": "position",
+        "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\" | null",
+        "required": false,
+        "default": "\"bottom-right\"",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
         "name": "hotkey",
         "type": "string[]",
         "required": false,
@@ -5327,6 +5997,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The keys to use as the keyboard shortcut that will move focus to the toast viewport."
       },
       {
+        "origin": "forwarded",
         "name": "label",
         "type": "string",
         "required": false,
@@ -5334,17 +6005,11 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "An author-localized label for the toast viewport to provide context for screen reader users when navigating page landmarks. The available `{hotkey}` placeholder will be replaced for you."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
         "default": null,
-        "description": null
-      },
-      {
-        "name": "position",
-        "type": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\" | null",
-        "required": false,
-        "default": "\"bottom-right\"",
         "description": null
       }
     ]
@@ -5353,6 +6018,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "variant",
         "type": "ToastVariant",
         "required": false,
@@ -5360,6 +6026,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -5367,6 +6034,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -5374,6 +6042,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -5381,6 +6050,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -5388,6 +6058,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "onPause",
         "type": "(() => void)",
         "required": false,
@@ -5395,6 +6066,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5402,6 +6074,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "type",
         "type": "\"foreground\" | \"background\"",
         "required": false,
@@ -5409,6 +6082,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -5416,6 +6090,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "duration",
         "type": "number",
         "required": false,
@@ -5423,6 +6098,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Time in milliseconds that toast should remain visible for. Overrides value given to `ToastProvider`."
       },
       {
+        "origin": "forwarded",
         "name": "onResume",
         "type": "(() => void)",
         "required": false,
@@ -5430,6 +6106,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onSwipeStart",
         "type": "((event: SwipeEvent) => void)",
         "required": false,
@@ -5437,6 +6114,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onSwipeMove",
         "type": "((event: SwipeEvent) => void)",
         "required": false,
@@ -5444,6 +6122,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onSwipeCancel",
         "type": "((event: SwipeEvent) => void)",
         "required": false,
@@ -5451,6 +6130,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onSwipeEnd",
         "type": "((event: SwipeEvent) => void)",
         "required": false,
@@ -5463,6 +6143,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "icon",
         "type": "LucideIcon",
         "required": false,
@@ -5475,6 +6156,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5487,6 +6169,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5499,6 +6182,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "altText",
         "type": "string",
         "required": true,
@@ -5506,6 +6190,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A short description for an alternate way to carry out the action. For screen reader users who will not be able to navigate to the button easily/quickly."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5518,6 +6203,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5530,6 +6216,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tooltip.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "delayDuration",
         "type": "number",
         "required": false,
@@ -5537,6 +6224,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The duration from when the pointer enters the trigger until the tooltip gets opened."
       },
       {
+        "origin": "forwarded",
         "name": "skipDelayDuration",
         "type": "number",
         "required": false,
@@ -5544,6 +6232,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "How much time a user has to enter another trigger without incurring a delay again."
       },
       {
+        "origin": "forwarded",
         "name": "disableHoverableContent",
         "type": "boolean",
         "required": false,
@@ -5556,6 +6245,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tooltip.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -5563,6 +6253,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "defaultOpen",
         "type": "boolean",
         "required": false,
@@ -5570,6 +6261,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -5577,6 +6269,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "delayDuration",
         "type": "number",
         "required": false,
@@ -5584,6 +6277,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "The duration from when the pointer enters the trigger until the tooltip gets opened. This will override the prop with the same name passed to Provider."
       },
       {
+        "origin": "forwarded",
         "name": "disableHoverableContent",
         "type": "boolean",
         "required": false,
@@ -5596,6 +6290,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tooltip.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5608,6 +6303,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tooltip.tsx",
     "props": [
       {
+        "origin": "forwarded",
         "name": "container",
         "type": "Element | DocumentFragment | null",
         "required": false,
@@ -5615,6 +6311,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Specify a container element to portal the content into."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -5627,6 +6324,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tooltip.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "container",
         "type": "HTMLElement | null",
         "required": false,
@@ -5634,6 +6332,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Portal mount node for the tooltip surface (defaults to `document.body`)."
       },
       {
+        "origin": "own",
         "name": "showArrow",
         "type": "boolean",
         "required": false,
@@ -5641,6 +6340,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a small triangle pointing back at the trigger."
       },
       {
+        "origin": "forwarded",
         "name": "forceMount",
         "type": "true",
         "required": false,
@@ -5648,6 +6348,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
       },
       {
+        "origin": "forwarded",
         "name": "aria-label",
         "type": "string",
         "required": false,
@@ -5655,6 +6356,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "A more descriptive label for accessibility purpose"
       },
       {
+        "origin": "forwarded",
         "name": "onEscapeKeyDown",
         "type": "((event: KeyboardEvent) => void)",
         "required": false,
@@ -5662,6 +6364,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the escape key is down. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "onPointerDownOutside",
         "type": "((event: PointerDownOutsideEvent) => void)",
         "required": false,
@@ -5669,6 +6372,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Event handler called when the a `pointerdown` event happens outside of the `Tooltip`. Can be prevented."
       },
       {
+        "origin": "forwarded",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5676,6 +6380,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "side",
         "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
         "required": false,
@@ -5683,6 +6388,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sideOffset",
         "type": "number",
         "required": false,
@@ -5690,6 +6396,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "align",
         "type": "\"center\" | \"start\" | \"end\"",
         "required": false,
@@ -5697,6 +6404,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "alignOffset",
         "type": "number",
         "required": false,
@@ -5704,6 +6412,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "arrowPadding",
         "type": "number",
         "required": false,
@@ -5711,6 +6420,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "avoidCollisions",
         "type": "boolean",
         "required": false,
@@ -5718,6 +6428,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionBoundary",
         "type": "Boundary | Boundary[]",
         "required": false,
@@ -5725,6 +6436,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "collisionPadding",
         "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
         "required": false,
@@ -5732,6 +6444,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "sticky",
         "type": "\"partial\" | \"always\"",
         "required": false,
@@ -5739,6 +6452,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "hideWhenDetached",
         "type": "boolean",
         "required": false,
@@ -5746,6 +6460,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "forwarded",
         "name": "updatePositionStrategy",
         "type": "\"always\" | \"optimized\"",
         "required": false,
@@ -5758,6 +6473,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/top-bar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "size",
         "type": "\"md\" | \"lg\" | null",
         "required": false,
@@ -5765,6 +6481,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "surface",
         "type": "\"solid\" | \"glass\" | \"transparent\" | null",
         "required": false,
@@ -5777,6 +6494,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/top-bar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "collapsible",
         "type": "boolean",
         "required": false,
@@ -5784,6 +6502,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "窄螢幕（md 以下）把這排連結收成一顆漢堡。一條有四、五個去處的導覽在手機 寬度上排不下 —— 不收的話每一項會被壓成省略號，或整排推出畫面。 預設關著：有些呼叫端在外層就處理掉了（這個站的 SiteNav 自己有一顆漢堡， 導覽是 hidden lg:flex），再收一次會出現兩顆。"
       },
       {
+        "origin": "own",
         "name": "collapseAt",
         "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
         "required": false,
@@ -5791,6 +6510,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "收起來的分界點，預設 md。整頁寬的頁首用 md 就好；如果這條 bar 活在一個更窄 的容器裡（例如文件站的預覽框），就往上調到容器真的裝得下整排為止。"
       },
       {
+        "origin": "own",
         "name": "collapseLabel",
         "type": "string",
         "required": false,
@@ -5803,6 +6523,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/top-bar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "active",
         "type": "boolean",
         "required": false,
@@ -5810,6 +6531,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "asChild",
         "type": "boolean",
         "required": false,
@@ -5822,6 +6544,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/top-bar.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "open",
         "type": "boolean",
         "required": false,
@@ -5829,6 +6552,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Controlled when the caller has something that must yield to the field."
       },
       {
+        "origin": "own",
         "name": "onOpenChange",
         "type": "((open: boolean) => void)",
         "required": false,
@@ -5836,6 +6560,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "placeholder",
         "type": "string",
         "required": false,
@@ -5843,6 +6568,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "label",
         "type": "string",
         "required": false,
@@ -5850,6 +6576,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "openWidth",
         "type": "number",
         "required": false,
@@ -5857,6 +6584,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "How wide the field sweeps out to."
       },
       {
+        "origin": "own",
         "name": "value",
         "type": "string",
         "required": false,
@@ -5864,6 +6592,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "受控的輸入值。不給的話欄位自己記著（純裝飾用）。"
       },
       {
+        "origin": "own",
         "name": "onValueChange",
         "type": "((value: string) => void)",
         "required": false,
@@ -5871,6 +6600,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onSubmit",
         "type": "((value: string) => void)",
         "required": false,
@@ -5878,6 +6608,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "按下 Enter。呼叫端拿它去跳轉或送查詢。"
       },
       {
+        "origin": "own",
         "name": "results",
         "type": "ReactNode",
         "required": false,
@@ -5885,6 +6616,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "欄位底下的結果面板。只有欄位開著、而且有輸入時才掛上去。"
       },
       {
+        "origin": "own",
         "name": "onKeyDown",
         "type": "KeyboardEventHandler<HTMLInputElement>",
         "required": false,
@@ -5897,6 +6629,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/tree-view.tsx",
     "props": [
       {
+        "origin": "own",
         "name": "data",
         "type": "TreeViewNode[]",
         "required": true,
@@ -5904,6 +6637,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "showIcons",
         "type": "boolean",
         "required": false,
@@ -5911,6 +6645,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a folder/file glyph per row. Defaults to true."
       },
       {
+        "origin": "own",
         "name": "showSize",
         "type": "boolean",
         "required": false,
@@ -5918,6 +6653,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders the trailing byte-size label. Defaults to `showIcons`."
       },
       {
+        "origin": "own",
         "name": "checkable",
         "type": "boolean",
         "required": false,
@@ -5925,6 +6661,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a tri-state Checkbox per row with parent/indeterminate propagation. Defaults to false."
       },
       {
+        "origin": "own",
         "name": "defaultExpandedIds",
         "type": "string[]",
         "required": false,
@@ -5932,6 +6669,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultSelectedId",
         "type": "string",
         "required": false,
@@ -5939,6 +6677,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onSelectedIdChange",
         "type": "((id: string | undefined) => void)",
         "required": false,
@@ -5946,6 +6685,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "defaultCheckedIds",
         "type": "string[]",
         "required": false,
@@ -5953,6 +6693,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "onCheckedIdsChange",
         "type": "((ids: string[]) => void)",
         "required": false,
@@ -5960,6 +6701,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       },
       {
+        "origin": "own",
         "name": "bordered",
         "type": "boolean",
         "required": false,
@@ -5967,6 +6709,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Wraps the tree in the rounded \"file browser\" shell shown in the Figma spec. Defaults to false."
       },
       {
+        "origin": "own",
         "name": "aria-label",
         "type": "string",
         "required": false,

@@ -155,7 +155,12 @@ for (const file of files) {
 
       const propType = checker.getTypeOfSymbolAtLocation(symbol, decl ?? node);
       const docs = ts.displayPartsToString(symbol.getDocumentationComment(checker)).replace(/\s+/g, " ").trim();
+      // 這個 prop 是這個設計系統自己加的，還是從底層套件（Radix 之類）轉發的。
+      // 兩種都該列 —— 轉發的確實能用 —— 但不該混在一起：薄包裝常常轉發十幾個
+      // 底層的逃生口，混排會把這個系統真正加的那三四個淹掉。
+      const declaredHere = (decl?.getSourceFile()?.fileName ?? "").includes("src/registry/");
       props.push({
+        origin: declaredHere ? "own" : "forwarded",
         name: symbol.name,
         type: renderType(propType),
         required: !(symbol.flags & ts.SymbolFlags.Optional),
@@ -166,7 +171,12 @@ for (const file of files) {
     // 只有 className / children 的零件沒有東西好說，不佔一張表。
     if (props.length === 0) return;
 
-    props.sort((a, b) => Number(b.required) - Number(a.required));
+    // 自訂的排前面，再來才是轉發的；同一組裡必填優先。字母序會把成對的 prop
+    // 拆開，所以組內維持原始碼順序。
+    props.sort(
+      (a, b) =>
+        Number(b.origin === "own") - Number(a.origin === "own") || Number(b.required) - Number(a.required),
+    );
     components[componentName] = { file: file.replace(/\\/g, "/"), props };
   });
 }
@@ -176,6 +186,8 @@ const header = `// 由 scripts/build-props.mjs 產生，不要手改。
 // CI 會重跑一次並比對，所以忘了重跑會被擋下來。
 
 export type PropRow = {
+  /** own = 這個設計系統宣告的；forwarded = 從底層套件轉發的。 */
+  origin: "own" | "forwarded";
   name: string;
   type: string;
   required: boolean;
