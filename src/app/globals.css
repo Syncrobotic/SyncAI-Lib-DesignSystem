@@ -1433,7 +1433,10 @@
   --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
   --tb-head-bg: var(--neutral-100);
-  --tb-head-fg: #6b6e78;
+  /* 原本是 #6b6e78，量到 4.60:1 —— 只比 AA 的 4.5 高 0.10，而這是 12px、字距
+     1.5px 的粗體灰字，讀起來是吃力的。改用系統既有的「次要但讀得到」那一階，
+     不另外發明一個顏色。 */
+  --tb-head-fg: var(--text-secondary);
   --tb-head-border: var(--neutral-100);
   --tb-row-border: var(--neutral-50);
   --tb-cell-fg: #515353;
@@ -2475,7 +2478,7 @@
   --dl-lead-fg: #6b7086;
   --dl-accent-fg: var(--brand-active-dark);
   --tb-head-bg: var(--neutral-800);
-  --tb-head-fg: #9397a0;
+  --tb-head-fg: var(--text-secondary);
   --tb-head-border: var(--neutral-600);
   --tb-row-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --tb-cell-fg: #f0f0f5;
@@ -3656,7 +3659,10 @@
   --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
   --tb-head-bg: var(--neutral-100);
-  --tb-head-fg: #6b6e78;
+  /* 原本是 #6b6e78，量到 4.60:1 —— 只比 AA 的 4.5 高 0.10，而這是 12px、字距
+     1.5px 的粗體灰字，讀起來是吃力的。改用系統既有的「次要但讀得到」那一階，
+     不另外發明一個顏色。 */
+  --tb-head-fg: var(--text-secondary);
   --tb-head-border: var(--neutral-100);
   --tb-row-border: var(--neutral-50);
   --tb-cell-fg: #515353;
