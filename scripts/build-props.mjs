@@ -168,8 +168,9 @@ for (const file of files) {
         description: docs || cvaDocs[symbol.name] || null,
       });
     }
-    // 只有 className / children 的零件沒有東西好說，不佔一張表。
-    if (props.length === 0) return;
+    // 一個 prop 都沒有的零件照樣收進來。頁面上「沒有 API 區」跟「這個元件沒有
+    // 自己的 prop」看起來一模一樣，而那是兩件事 —— 前者是漏掉了，後者是答案。
+    // Skeleton 就是後者：它是一個有樣式的 div，尺寸與形狀由 className 決定。
 
     // 自訂的排前面，再來才是轉發的；同一組裡必填優先。字母序會把成對的 prop
     // 拆開，所以組內維持原始碼順序。

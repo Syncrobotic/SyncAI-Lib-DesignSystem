@@ -189,6 +189,34 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "AlertBody": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertMain": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertTitle": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertDescription": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertActions": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertAction": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
+  "AlertClose": {
+    "file": "src/registry/syncai/ui/alert.tsx",
+    "props": []
+  },
   "AnchorNav": {
     "file": "src/registry/syncai/ui/anchor-nav.tsx",
     "props": [
@@ -414,6 +442,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Breadcrumb": {
+    "file": "src/registry/syncai/ui/breadcrumb.tsx",
+    "props": []
+  },
+  "BreadcrumbList": {
+    "file": "src/registry/syncai/ui/breadcrumb.tsx",
+    "props": []
+  },
+  "BreadcrumbItem": {
+    "file": "src/registry/syncai/ui/breadcrumb.tsx",
+    "props": []
+  },
   "BreadcrumbLink": {
     "file": "src/registry/syncai/ui/breadcrumb.tsx",
     "props": [
@@ -426,6 +466,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "BreadcrumbPage": {
+    "file": "src/registry/syncai/ui/breadcrumb.tsx",
+    "props": []
+  },
+  "BreadcrumbSeparator": {
+    "file": "src/registry/syncai/ui/breadcrumb.tsx",
+    "props": []
   },
   "BreadcrumbEllipsis": {
     "file": "src/registry/syncai/ui/breadcrumb.tsx",
@@ -1007,6 +1055,26 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "CardHeader": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
+  "CardTitle": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
+  "CardDescription": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
+  "CardAction": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
+  "CardRow": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
   "CardMedia": {
     "file": "src/registry/syncai/ui/card.tsx",
     "props": [
@@ -1019,6 +1087,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Renders a small presence/status dot in the media thumbnail's corner."
       }
     ]
+  },
+  "CardContent": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
+  },
+  "CardFooter": {
+    "file": "src/registry/syncai/ui/card.tsx",
+    "props": []
   },
   "ChartContainer": {
     "file": "src/registry/syncai/ui/chart.tsx",
@@ -1570,6 +1646,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "CommandPaletteKbd": {
+    "file": "src/registry/syncai/ui/command-palette.tsx",
+    "props": []
+  },
+  "CommandPaletteKeyBadge": {
+    "file": "src/registry/syncai/ui/command-palette.tsx",
+    "props": []
+  },
+  "CommandPaletteFooter": {
+    "file": "src/registry/syncai/ui/command-palette.tsx",
+    "props": []
   },
   "CommandPaletteSurface": {
     "file": "src/registry/syncai/ui/command-palette.tsx",
@@ -2166,6 +2254,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "DescriptionTerm": {
+    "file": "src/registry/syncai/ui/description-list.tsx",
+    "props": []
+  },
+  "DescriptionDetails": {
+    "file": "src/registry/syncai/ui/description-list.tsx",
+    "props": []
+  },
+  "DescriptionDot": {
+    "file": "src/registry/syncai/ui/description-list.tsx",
+    "props": []
+  },
   "Dialog": {
     "file": "src/registry/syncai/ui/dialog.tsx",
     "props": [
@@ -2413,6 +2513,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "DialogHeader": {
+    "file": "src/registry/syncai/ui/dialog.tsx",
+    "props": []
   },
   "DialogFooter": {
     "file": "src/registry/syncai/ui/dialog.tsx",
@@ -2732,6 +2836,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "DrawerHeader": {
+    "file": "src/registry/syncai/ui/drawer.tsx",
+    "props": []
+  },
+  "DrawerBody": {
+    "file": "src/registry/syncai/ui/drawer.tsx",
+    "props": []
+  },
+  "DrawerFooter": {
+    "file": "src/registry/syncai/ui/drawer.tsx",
+    "props": []
   },
   "DrawerTitle": {
     "file": "src/registry/syncai/ui/drawer.tsx",
@@ -3230,6 +3346,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "DropdownMenuShortcut": {
+    "file": "src/registry/syncai/ui/dropdown-menu.tsx",
+    "props": []
+  },
   "DropdownMenuSub": {
     "file": "src/registry/syncai/ui/dropdown-menu.tsx",
     "props": [
@@ -3686,6 +3806,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Textarea": {
+    "file": "src/registry/syncai/ui/input.tsx",
+    "props": []
+  },
   "List": {
     "file": "src/registry/syncai/ui/list.tsx",
     "props": [
@@ -3735,6 +3859,34 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "ListItemLeading": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "ListItemContent": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "ListItemTitle": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "ListItemDescription": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "ListItemMeta": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "ListItemTrailing": {
+    "file": "src/registry/syncai/ui/list.tsx",
+    "props": []
+  },
+  "OrbitalSpinner": {
+    "file": "src/registry/syncai/ui/loading-overlay.tsx",
+    "props": []
   },
   "SuccessMark": {
     "file": "src/registry/syncai/ui/loading-overlay.tsx",
@@ -3794,6 +3946,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Menu": {
+    "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
+  },
+  "MenuGroup": {
+    "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
+  },
   "MenuLabel": {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": [
@@ -3806,6 +3966,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "MenuSeparator": {
+    "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
+  },
+  "MenuShortcut": {
+    "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
   },
   "MenuItem": {
     "file": "src/registry/syncai/ui/menu.tsx",
@@ -3886,6 +4054,22 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "MenuSubContent": {
+    "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
+  },
+  "Pagination": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationContent": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationItem": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
   "PaginationLink": {
     "file": "src/registry/syncai/ui/pagination.tsx",
     "props": [
@@ -3898,6 +4082,26 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "PaginationFirst": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationPrevious": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationNext": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationLast": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
+  },
+  "PaginationEllipsis": {
+    "file": "src/registry/syncai/ui/pagination.tsx",
+    "props": []
   },
   "PaginationPageSize": {
     "file": "src/registry/syncai/ui/pagination.tsx",
@@ -4976,6 +5180,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "SidebarHeader": {
+    "file": "src/registry/syncai/ui/sidebar.tsx",
+    "props": []
+  },
   "SidebarBrand": {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
@@ -4996,6 +5204,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "SidebarToggle": {
+    "file": "src/registry/syncai/ui/sidebar.tsx",
+    "props": []
+  },
+  "SidebarNav": {
+    "file": "src/registry/syncai/ui/sidebar.tsx",
+    "props": []
   },
   "SidebarSection": {
     "file": "src/registry/syncai/ui/sidebar.tsx",
@@ -5076,6 +5292,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "SidebarFooter": {
+    "file": "src/registry/syncai/ui/sidebar.tsx",
+    "props": []
+  },
+  "SidebarAction": {
+    "file": "src/registry/syncai/ui/sidebar.tsx",
+    "props": []
+  },
   "SidebarUser": {
     "file": "src/registry/syncai/ui/sidebar.tsx",
     "props": [
@@ -5112,6 +5336,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Trailing affordance, e.g. a `MoreVertical`-triggered account menu."
       }
     ]
+  },
+  "Skeleton": {
+    "file": "src/registry/syncai/ui/skeleton.tsx",
+    "props": []
   },
   "Slider": {
     "file": "src/registry/syncai/ui/slider.tsx",
@@ -5304,6 +5532,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "StatisticHeader": {
+    "file": "src/registry/syncai/ui/statistic.tsx",
+    "props": []
+  },
+  "StatisticIcon": {
+    "file": "src/registry/syncai/ui/statistic.tsx",
+    "props": []
+  },
+  "StatisticLabel": {
+    "file": "src/registry/syncai/ui/statistic.tsx",
+    "props": []
+  },
   "StatisticValue": {
     "file": "src/registry/syncai/ui/statistic.tsx",
     "props": [
@@ -5361,6 +5601,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": null
       }
     ]
+  },
+  "StatisticMeta": {
+    "file": "src/registry/syncai/ui/statistic.tsx",
+    "props": []
   },
   "StatisticSparkline": {
     "file": "src/registry/syncai/ui/statistic.tsx",
@@ -5507,6 +5751,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "StepperContent": {
+    "file": "src/registry/syncai/ui/stepper.tsx",
+    "props": []
+  },
+  "StepperTitle": {
+    "file": "src/registry/syncai/ui/stepper.tsx",
+    "props": []
+  },
+  "StepperDescription": {
+    "file": "src/registry/syncai/ui/stepper.tsx",
+    "props": []
+  },
   "Switch": {
     "file": "src/registry/syncai/ui/switch.tsx",
     "props": [
@@ -5573,6 +5829,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "TableHeader": {
+    "file": "src/registry/syncai/ui/table.tsx",
+    "props": []
+  },
   "TableBody": {
     "file": "src/registry/syncai/ui/table.tsx",
     "props": [
@@ -5585,6 +5845,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Tints every other row for easier horizontal tracking across wide tables."
       }
     ]
+  },
+  "TableFooter": {
+    "file": "src/registry/syncai/ui/table.tsx",
+    "props": []
   },
   "TableRow": {
     "file": "src/registry/syncai/ui/table.tsx",
@@ -5648,6 +5912,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Shrinks cell padding to match a compact/dense table row."
       }
     ]
+  },
+  "TableCaption": {
+    "file": "src/registry/syncai/ui/table.tsx",
+    "props": []
   },
   "Tabs": {
     "file": "src/registry/syncai/ui/tabs.tsx",
@@ -5903,6 +6171,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Timeline": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
   "TimelineItem": {
     "file": "src/registry/syncai/ui/timeline.tsx",
     "props": [
@@ -5931,6 +6203,30 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Fixed-width leading column rendered before the rail (e.g. a version pill)."
       }
     ]
+  },
+  "TimelineItemLabel": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
+  "TimelineContent": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
+  "TimelineHeader": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
+  "TimelineTitle": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
+  "TimelineTime": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
+  },
+  "TimelineDescription": {
+    "file": "src/registry/syncai/ui/timeline.tsx",
+    "props": []
   },
   "ToastProvider": {
     "file": "src/registry/syncai/ui/toast.tsx",
@@ -6151,6 +6447,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Overrides the status glyph that would otherwise be inferred from the parent `<Alert variant>`."
       }
     ]
+  },
+  "ToastMain": {
+    "file": "src/registry/syncai/ui/toast.tsx",
+    "props": []
+  },
+  "ToastBody": {
+    "file": "src/registry/syncai/ui/toast.tsx",
+    "props": []
   },
   "ToastTitle": {
     "file": "src/registry/syncai/ui/toast.tsx",
@@ -6490,6 +6794,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "TopBarGroup": {
+    "file": "src/registry/syncai/ui/top-bar.tsx",
+    "props": []
+  },
+  "TopBarTitle": {
+    "file": "src/registry/syncai/ui/top-bar.tsx",
+    "props": []
+  },
   "TopBarNav": {
     "file": "src/registry/syncai/ui/top-bar.tsx",
     "props": [
@@ -6539,6 +6851,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Hands the styles to the child — a framework's own Link, typically."
       }
     ]
+  },
+  "TopBarWorkspace": {
+    "file": "src/registry/syncai/ui/top-bar.tsx",
+    "props": []
+  },
+  "TopBarIconButton": {
+    "file": "src/registry/syncai/ui/top-bar.tsx",
+    "props": []
   },
   "TopBarSearch": {
     "file": "src/registry/syncai/ui/top-bar.tsx",

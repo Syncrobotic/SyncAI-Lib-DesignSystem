@@ -1,5 +1,6 @@
 import { Skeleton } from "@/registry/syncai/ui/skeleton";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -132,6 +133,10 @@ export default function SkeletonPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Skeleton"]} />
+      </Reveal>
     </div>
   );
 }

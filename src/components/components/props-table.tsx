@@ -36,7 +36,9 @@ export function PropsTable({ of }: { of: string[] }) {
             {/* 自訂幾個、轉發幾個，先講清楚。薄包裝常常轉發十幾個底層的 prop，
                 不說的話讀者會以為那些都是這個系統設計的。 */}
             <span className="font-sans text-xs text-(--text-secondary)">
-              {data.props.filter((p) => p.origin === "own").length} 個自訂
+              {data.props.length === 0
+                ? "沒有自己的 prop"
+                : `${data.props.filter((p) => p.origin === "own").length} 個自訂`}
               {data.props.some((p) => p.origin === "forwarded")
                 ? `・${data.props.filter((p) => p.origin === "forwarded").length} 個轉發自底層元件`
                 : ""}
@@ -44,6 +46,15 @@ export function PropsTable({ of }: { of: string[] }) {
             </span>
           </div>
 
+          {/* 一個 prop 都沒有的元件也要說出來。空白的 API 區跟「忘了寫」長得
+              一樣，而「這個元件沒有自己的 prop」本身就是答案 —— 它是一個有樣式
+              的標籤，外觀交給 className，行為交給 HTML 標準屬性。 */}
+          {data.props.length === 0 ? (
+            <p className="font-sans text-sm text-(--text-secondary)">
+              這個元件沒有自己的 prop。外觀用 <code className="font-mono text-xs">className</code>{" "}
+              調整，其餘的行為跟一般的 HTML 元素一樣。
+            </p>
+          ) : (
           <div className="-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0">
             {/* table-fixed：宣告的欄寬才算數。auto layout 下每張表各自照自己的
                 內容算，所以同一個盤子裡兩張表的 Prop 欄會一個 181 一個 226 ——
@@ -112,6 +123,7 @@ export function PropsTable({ of }: { of: string[] }) {
               </TableBody>
             </Table>
           </div>
+          )}
         </div>
         ))}
       </div>
