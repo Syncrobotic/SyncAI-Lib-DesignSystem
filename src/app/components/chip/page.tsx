@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Chip } from "@/registry/syncai/ui/chip";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------------- 01. Sizing --------------------------------------- */
@@ -141,6 +142,10 @@ export default function ChipPage() {
         </Reveal>
 
       </div>
+
+      <Reveal>
+        <PropsTable of={["Chip"]} />
+      </Reveal>
     </div>
   );
 }

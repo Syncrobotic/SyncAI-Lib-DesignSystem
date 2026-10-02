@@ -5,6 +5,7 @@ import * as React from "react";
 import { AnchorNav, AnchorNavItem } from "@/registry/syncai/ui/anchor-nav";
 import { Button } from "@/registry/syncai/ui/button";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -308,6 +309,10 @@ export default function AnchorNavPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["AnchorNav", "AnchorNavItem"]} />
+      </Reveal>
     </div>
   );
 }

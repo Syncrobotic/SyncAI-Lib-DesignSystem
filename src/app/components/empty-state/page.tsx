@@ -2,6 +2,7 @@ import { Folder, Plus } from "lucide-react";
 import { Button } from "@/registry/syncai/ui/button";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------------- 01. Full Page --------------------------------------- */
@@ -131,6 +132,10 @@ export default function EmptyStatePage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["EmptyState"]} />
+      </Reveal>
     </div>
   );
 }

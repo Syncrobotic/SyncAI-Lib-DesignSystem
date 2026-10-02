@@ -13,6 +13,7 @@ import {
   StatisticSparkline,
 } from "@/registry/syncai/ui/statistic";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ------------------------------------------ Shared demo data ------------------------------------------
@@ -156,6 +157,10 @@ export default function StatisticPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Statistic", "StatisticValue", "StatisticTrend", "StatisticSparkline"]} />
+      </Reveal>
     </div>
   );
 }

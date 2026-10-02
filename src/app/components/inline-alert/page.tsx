@@ -15,6 +15,7 @@ import {
 } from "@/registry/syncai/ui/alert";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -269,6 +270,10 @@ export default function InlineAlertPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Alert", "AlertIcon"]} />
+      </Reveal>
     </div>
   );
 }

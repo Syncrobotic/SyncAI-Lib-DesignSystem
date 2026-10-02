@@ -1,6 +1,7 @@
 import { Bell, Eye, Mail } from "lucide-react";
 import { Badge } from "@/registry/syncai/ui/badge";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------------- 01. Sizing --------------------------------------- */
@@ -215,6 +216,10 @@ export default function BadgePage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Badge"]} />
+      </Reveal>
     </div>
   );
 }

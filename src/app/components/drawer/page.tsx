@@ -23,6 +23,7 @@ import {
 } from "@/registry/syncai/ui/drawer";
 import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ---------------------------------------------------------------------------
@@ -233,6 +234,10 @@ export default function DrawerPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Drawer", "DrawerContent"]} />
+      </Reveal>
     </div>
   );
 }

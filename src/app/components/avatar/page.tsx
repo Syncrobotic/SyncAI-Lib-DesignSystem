@@ -1,5 +1,6 @@
 import { Avatar, AvatarGroup } from "@/registry/syncai/ui/avatar";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -188,6 +189,10 @@ export default function AvatarPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Avatar", "AvatarGroup"]} />
+      </Reveal>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import {
   DescriptionDot,
 } from "@/registry/syncai/ui/description-list";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ------------------------------------------- 01. Horizontal ------------------------------------------- */
@@ -184,6 +185,10 @@ export default function DescriptionListPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["DescriptionList", "DescriptionItem"]} />
+      </Reveal>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 import { Progress, CircularProgress } from "@/registry/syncai/ui/progress";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ------------------------------------------ Motion ------------------------------------------
@@ -197,6 +198,10 @@ export default function ProgressPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Progress", "CircularProgress"]} />
+      </Reveal>
     </div>
   );
 }

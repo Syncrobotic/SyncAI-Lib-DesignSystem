@@ -5,6 +5,7 @@ import { DatePicker, DateRangePicker } from "@/registry/syncai/ui/date-picker";
 import { TimePicker } from "@/registry/syncai/ui/time-picker";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 // Figma — website page 143:3314. 14px bold uppercase with no tracking, in a
@@ -199,6 +200,10 @@ export default function DatePickerPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["DatePicker", "DateRangePicker"]} />
+      </Reveal>
     </div>
   );
 }

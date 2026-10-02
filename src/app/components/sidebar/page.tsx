@@ -18,6 +18,7 @@ import {
 import { Avatar } from "@/registry/syncai/ui/avatar";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------- Shared footer --------------------------------- */
@@ -203,6 +204,10 @@ export default function SidebarPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Sidebar", "SidebarBrand", "SidebarSection", "SidebarGroup", "SidebarNestedItem", "SidebarUser"]} />
+      </Reveal>
     </div>
   );
 }

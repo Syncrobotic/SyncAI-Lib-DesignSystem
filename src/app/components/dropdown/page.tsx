@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncai/ui/dropdown-menu";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -266,6 +267,10 @@ export default function DropdownPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["DropdownMenu", "DropdownMenuContent", "DropdownMenuItem", "DropdownMenuLabel", "DropdownMenuSubTrigger", "DropdownMenuSubContent"]} />
+      </Reveal>
     </div>
   );
 }

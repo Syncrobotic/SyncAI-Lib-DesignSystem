@@ -17,6 +17,7 @@ import {
 } from "@/registry/syncai/ui/command-palette";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ------------------------------------------------------------------------
@@ -138,6 +139,10 @@ export default function CommandPalettePage() {
         </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["CommandPalette", "CommandPaletteSurface", "CommandPaletteContent"]} />
+      </Reveal>
     </div>
   );
 }

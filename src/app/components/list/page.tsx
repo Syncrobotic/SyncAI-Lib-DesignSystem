@@ -14,6 +14,7 @@ import {
 } from "@/registry/syncai/ui/list";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -149,6 +150,10 @@ export default function ListPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["List", "ListItem"]} />
+      </Reveal>
     </div>
   );
 }

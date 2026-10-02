@@ -5,6 +5,7 @@ import { CircleAlert, Lock } from "lucide-react";
 import { Combobox, Autocomplete, type ComboboxOption } from "@/registry/syncai/ui/combobox";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -237,6 +238,10 @@ export default function ComboboxPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Combobox", "Autocomplete"]} />
+      </Reveal>
     </div>
   );
 }

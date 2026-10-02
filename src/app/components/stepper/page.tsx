@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Stepper, StepperItem, StepperContent, StepperTitle } from "@/registry/syncai/ui/stepper";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------------------- 01. Horizontal ---------------------------------------------
@@ -137,6 +138,10 @@ export default function StepperPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Stepper", "StepperIndicator", "StepperConnector", "StepperItem"]} />
+      </Reveal>
     </div>
   );
 }

@@ -30,6 +30,7 @@ import {
 import { Segmented } from "@/registry/syncai/ui/segmented";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { hiddenPanelClass, ShowcaseSection, usePanelVisible } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -762,6 +763,10 @@ export default function ChartPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["ChartContainer", "ChartTooltipContent", "ChartLegendContent"]} />
+      </Reveal>
     </div>
   );
 }

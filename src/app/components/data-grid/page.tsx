@@ -6,6 +6,7 @@ import { Button } from "@/registry/syncai/ui/button";
 import { DataGrid, type DataGridColumn } from "@/registry/syncai/ui/data-grid";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /* --------------------------------------- Shared demo data --------------------------------------- */
@@ -277,6 +278,10 @@ export default function DataGridPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["DataGrid"]} />
+      </Reveal>
     </div>
   );
 }

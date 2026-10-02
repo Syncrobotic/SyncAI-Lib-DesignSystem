@@ -14,6 +14,7 @@ import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { Switch } from "@/registry/syncai/ui/switch";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 function RowActions({
@@ -377,6 +378,10 @@ export default function TablePage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Table", "TableBody", "TableRow", "TableHead", "TableCell"]} />
+      </Reveal>
     </div>
   );
 }

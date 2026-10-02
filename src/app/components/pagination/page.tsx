@@ -14,6 +14,7 @@ import {
 } from "@/registry/syncai/ui/pagination";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 
 /**
@@ -209,6 +210,10 @@ export default function PaginationPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["PaginationLink", "PaginationPageSize"]} />
+      </Reveal>
     </div>
   );
 }

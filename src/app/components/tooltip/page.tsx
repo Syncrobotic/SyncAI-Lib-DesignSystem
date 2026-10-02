@@ -6,6 +6,7 @@ import { Button } from "@/registry/syncai/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncai/ui/tooltip";
 import { BrandScope, useBrand } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -203,6 +204,10 @@ export default function TooltipPage() {
           ))}
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["TooltipProvider", "TooltipContent"]} />
+      </Reveal>
     </div>
   );
 }

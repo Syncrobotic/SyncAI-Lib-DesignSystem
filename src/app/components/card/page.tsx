@@ -19,6 +19,7 @@ import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 import { CardBarChart } from "@/components/components/card-bar-chart";
 import { PanelScope, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -446,6 +447,10 @@ export default function CardPage() {
           </ShowcaseSection>
         </Reveal>
       </div>
+
+      <Reveal>
+        <PropsTable of={["Card", "CardMedia"]} />
+      </Reveal>
     </div>
   );
 }
