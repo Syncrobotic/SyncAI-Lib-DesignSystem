@@ -1,0 +1,143 @@
+"use client";
+
+import * as React from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------------------
+ * 一條橫向的捲軌。
+ *
+ * 總覽頁每一個分類都是一條，裝的卡片比軌道寬，多出來的往右捲。捲動停在卡片的
+ * 邊界上（snap），所以放開手之後不會停在半張卡上 —— 那是橫向清單最容易讓人
+ * 以為「後面沒有了」的狀態。
+ *
+ * 原生的捲軸在這裡關掉，改用兩顆按鈕。理由不是好看：這條軌道只有一行高，而
+ * 捲軸是 10px，等於把卡片下緣切掉一條。按鈕只在真的捲得動的時候出現，捲到底
+ * 的那一側會自己失效，所以它同時也是「還有沒有東西」的指示。
+ *
+ * 不藏任何東西：捲軌本身仍然可以用滑鼠滾輪、觸控板、觸控拖曳，鍵盤 Tab 進去
+ * 之後也能用方向鍵 —— 按鈕是多給的，不是唯一的路。
+ * ------------------------------------------------------------------------- */
+
+export function ScrollTrack({
+  /** 給按鈕的無障礙名稱用，例如「基礎元素」。 */
+  label,
+  className,
+  children,
+}: {
+  label: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  // 兩端都算「到底」是刻意的初值：還沒量之前先當作捲不動，按鈕就不會在第一幀
+  // 閃一下又消失。
+  const [edges, setEdges] = React.useState({ start: true, end: true });
+
+  const sync = React.useCallback(() => {
+    const el = ref.current;
+    if (!el) return;
+    // 1px 的寬容值：scrollLeft 在縮放與小數寬度下不會剛好等於 0 或 max，
+    // 嚴格比較會讓按鈕在捲到底時仍然是可按的。
+    const max = el.scrollWidth - el.clientWidth;
+    setEdges({ start: el.scrollLeft <= 1, end: el.scrollLeft >= max - 1 });
+  }, []);
+
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    sync();
+    // 卡片是圖文混排，字體載入與換行都會改變 scrollWidth，所以量一次不夠。
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    for (const child of Array.from(el.children)) observer.observe(child);
+    return () => observer.disconnect();
+  }, [sync]);
+
+  const page = (direction: 1 | -1) => {
+    const el = ref.current;
+    if (!el) return;
+    // 捲一個「版面」而不是一張卡：一次只走一張的話，要按很多下才到得了尾端。
+    // 留 0.85 的重疊，讓上一頁最後那張卡還看得見一點，知道自己是接著看的。
+    el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+
+  const scrollable = !(edges.start && edges.end);
+
+  return (
+    <div className={cn("relative", className)}>
+      <div
+        ref={ref}
+        onScroll={sync}
+        tabIndex={0}
+        role="group"
+        aria-label={label}
+        className={cn(
+          "flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth",
+          // 捲軸是給按鈕頂掉的，不是忘了處理。Firefox 吃 scrollbar-width，
+          // Safari 只認 ::-webkit-scrollbar，兩個都要寫。
+          "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          // 軌道往兩側頂出文字欄，卡片才貼著版心的邊緣開始，捲出去的部分一路
+          // 走到畫面邊。內距把第一張卡推回版心上，所以靜止時看起來仍然對齊。
+          "-mx-5 scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8",
+          // 鍵盤停在軌道上時要看得出來 —— 它是可以用方向鍵捲的。
+          "rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+          // 卡片有 hover 上浮，溢位被裁掉的話浮起來的那 4px 會被切平。
+          "py-2",
+        )}
+      >
+        {children}
+      </div>
+
+      {scrollable ? (
+        <div className="pointer-events-none absolute -top-11 right-0 flex gap-2">
+          <TrackButton
+            label={`${label}：上一批`}
+            disabled={edges.start}
+            onClick={() => page(-1)}
+            icon={ChevronLeft}
+          />
+          <TrackButton
+            label={`${label}：下一批`}
+            disabled={edges.end}
+            onClick={() => page(1)}
+            icon={ChevronRight}
+          />
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function TrackButton({
+  label,
+  disabled,
+  onClick,
+  icon: Icon,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  icon: typeof ChevronLeft;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className={cn(
+        "pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full",
+        "border border-(--fc-hairline) bg-(--bg-surface) text-(--fc-brand-ink)",
+        "transition-[color,border-color,opacity] duration-200 ease-standard",
+        "hover:border-(--fc-brand-ink)/40",
+        "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
+        // 到底的那一側留在原地但變淡：拿掉的話兩顆按鈕會左右跳動。
+        "disabled:cursor-default disabled:opacity-30 disabled:hover:border-(--fc-hairline)",
+      )}
+    >
+      <Icon className="size-4" aria-hidden="true" />
+    </button>
+  );
+}

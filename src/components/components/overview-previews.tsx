@@ -1,0 +1,488 @@
+"use client";
+
+/* Alert、Accordion、Statistic 這些在模組層呼叫 React.createContext，而
+ * createContext 在 server component 裡會直接丟錯。預覽本身沒有互動，
+ * 這條界線純粹是為了讓這些元件可以被匯入。
+ *
+ * 界線也決定了這個檔案怎麼對外：底下那張表沒有匯出。server component 跨界
+ * 拿到的只是 client reference，讀 PREVIEWS[label] 會是 undefined，而且不會
+ * 報錯 —— 44 張卡會安安靜靜地全部掉到預設的替代圖上。只有元件過得了界，所以
+ * 對外的是 <ComponentPreview>。 */
+
+import * as React from "react";
+import { Home, Search, Settings, Share2, Trash2 } from "lucide-react";
+
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
+import { Alert, AlertBody, AlertDescription, AlertIcon, AlertMain, AlertTitle } from "@/registry/syncai/ui/alert";
+import { AnchorNav, AnchorNavItem } from "@/registry/syncai/ui/anchor-nav";
+import { Avatar, AvatarGroup } from "@/registry/syncai/ui/avatar";
+import { Badge } from "@/registry/syncai/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/registry/syncai/ui/breadcrumb";
+import { Button } from "@/registry/syncai/ui/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
+import { Checkbox } from "@/registry/syncai/ui/checkbox";
+import { Combobox } from "@/registry/syncai/ui/combobox";
+import { CommandPaletteSurface } from "@/registry/syncai/ui/command-palette";
+import { DatePicker } from "@/registry/syncai/ui/date-picker";
+import { Chip } from "@/registry/syncai/ui/chip";
+import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm } from "@/registry/syncai/ui/description-list";
+import { DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
+import { Divider } from "@/registry/syncai/ui/divider";
+import { EmptyState } from "@/registry/syncai/ui/empty-state";
+import { FileUploadButton } from "@/registry/syncai/ui/file-upload";
+import { Input } from "@/registry/syncai/ui/input";
+import { List, ListItem, ListItemContent, ListItemTitle, ListItemDescription } from "@/registry/syncai/ui/list";
+import { OrbitalSpinner } from "@/registry/syncai/ui/loading-overlay";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@/registry/syncai/ui/pagination";
+import { menuItemClass, menuSeparatorClass, menuSurfaceClass } from "@/registry/syncai/ui/menu";
+import { Progress } from "@/registry/syncai/ui/progress";
+import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
+import { Select, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
+import { Skeleton } from "@/registry/syncai/ui/skeleton";
+import { Slider } from "@/registry/syncai/ui/slider";
+import { Statistic, StatisticLabel, StatisticValue } from "@/registry/syncai/ui/statistic";
+import { Stepper, StepperIndicator, StepperItem, StepperTitle } from "@/registry/syncai/ui/stepper";
+import { Switch } from "@/registry/syncai/ui/switch";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncai/ui/table";
+import { Tabs, TabsList, TabsTrigger } from "@/registry/syncai/ui/tabs";
+import { Timeline, TimelineContent, TimelineItem, TimelineTitle } from "@/registry/syncai/ui/timeline";
+import { TreeView } from "@/registry/syncai/ui/tree-view";
+import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------------------
+ * 總覽頁每張卡片中央那一個元件。
+ *
+ * 規則只有一條：預設型態，一個就好。不放變體、不放狀態矩陣 —— 那些是元件頁
+ * 自己的事，總覽頁要回答的是「這個系統裡有什麼」，而不是「它能長成幾種樣子」。
+ *
+ * 預覽一律不可互動（卡片本身是連結，點哪裡都該進元件頁），所以這裡只管長相。
+ *
+ * 有幾個元件在一張 224 寬的卡裡放不進原尺寸，或者根本不在版面裡 —— 浮層會
+ * portal 到 body、Sidebar 和 Top Bar 是整頁寬。那些用的是元件自己提供的靜態
+ * 零件（DialogSurface standalone、menuSurfaceClass、OrbitalSpinner），或是把
+ * 真的元件縮進框裡；沒有任何一張是重畫的仿品。唯一的例外標在各自的註解上。
+ * ------------------------------------------------------------------------- */
+
+/** 比卡片寬的元件縮進來看。寬度照原尺寸給，再整個縮小 —— 直接把元件壓窄會
+ *  觸發它自己的 RWD，看到的就不是預設型態了。 */
+function Shrink({ className, children }: { className: string; children: React.ReactNode }) {
+  return <div className={cn("max-w-full origin-center", className)}>{children}</div>;
+}
+
+const treeData = [
+  {
+    id: "src",
+    label: "src",
+    type: "folder" as const,
+    children: [
+      { id: "a", label: "index.tsx", type: "file" as const },
+      { id: "b", label: "utils.ts", type: "file" as const },
+    ],
+  },
+];
+
+const PREVIEWS: Record<string, React.ReactNode> = {
+  /* ------------------------------- 基礎元素 ------------------------------- */
+  Button: <Button>Button</Button>,
+  Badge: <Badge>Badge</Badge>,
+  Chip: <Chip>Chip</Chip>,
+  Divider: (
+    <div className="w-32">
+      <Divider />
+    </div>
+  ),
+  Skeleton: (
+    <div className="flex w-32 flex-col gap-2">
+      <Skeleton className="h-3 w-full" />
+      <Skeleton className="h-3 w-2/3" />
+    </div>
+  ),
+  Avatar: (
+    <AvatarGroup>
+      <Avatar initials="AC" />
+      <Avatar initials="BL" />
+      <Avatar initials="CW" />
+    </AvatarGroup>
+  ),
+
+  /* ------------------------------- 表單輸入 ------------------------------- */
+  Input: <Input placeholder="Placeholder" className="w-40" />,
+  Select: (
+    // 選單會 portal，關著的 trigger 才是這個元件的預設型態。
+    <Select>
+      <SelectTrigger className="w-40">
+        <SelectValue placeholder="Select" />
+      </SelectTrigger>
+    </Select>
+  ),
+  Combobox: (
+    <Combobox
+      className="w-40"
+      placeholder="Combobox"
+      options={[
+        { value: "a", label: "Alpha" },
+        { value: "b", label: "Beta" },
+      ]}
+    />
+  ),
+  Checkbox: (
+    <div className="flex items-center gap-2">
+      <Checkbox defaultChecked />
+      <span className="font-sans text-sm text-(--fc-body)">Checkbox</span>
+    </div>
+  ),
+  Radio: (
+    <RadioGroup defaultValue="a" className="flex items-center gap-2">
+      <RadioGroupItem value="a" />
+      <span className="font-sans text-sm text-(--fc-body)">Radio</span>
+    </RadioGroup>
+  ),
+  Switch: <Switch defaultChecked />,
+  Slider: (
+    <div className="w-36">
+      <Slider defaultValue={[60]} />
+    </div>
+  ),
+  DatePicker: (
+    <div className="w-40">
+      <DatePicker />
+    </div>
+  ),
+  "File Upload": <FileUploadButton variant="secondary">Choose file</FileUploadButton>,
+
+  /* ------------------------------- 資料展示 ------------------------------- */
+  Table: (
+    <Shrink className="w-[240px] scale-90">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>Ava</TableCell>
+            <TableCell>Owner</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Shrink>
+  ),
+  "Data Grid": (
+    <Shrink className="w-[240px] scale-90">
+      <Table bordered>
+        <TableHeader>
+          <TableRow>
+            <TableHead>ID</TableHead>
+            <TableHead>Status</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>#1041</TableCell>
+            <TableCell>
+              <Badge variant="success" tone="soft" size="sm">
+                Paid
+              </Badge>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Shrink>
+  ),
+  List: (
+    <div className="w-44">
+      <List>
+        <ListItem>
+          <ListItemContent>
+            <ListItemTitle>Ava Chen</ListItemTitle>
+            <ListItemDescription>Owner</ListItemDescription>
+          </ListItemContent>
+        </ListItem>
+      </List>
+    </div>
+  ),
+  Card: (
+    <Shrink className="w-[220px] scale-90">
+      <Card>
+        <CardHeader>
+          <CardTitle>Card</CardTitle>
+          <CardDescription>一張內容卡片</CardDescription>
+        </CardHeader>
+      </Card>
+    </Shrink>
+  ),
+  "Description List": (
+    <div className="w-40">
+      <DescriptionList>
+        <DescriptionItem>
+          <DescriptionTerm>方案</DescriptionTerm>
+          <DescriptionDetails>Pro</DescriptionDetails>
+        </DescriptionItem>
+        <DescriptionItem>
+          <DescriptionTerm>席次</DescriptionTerm>
+          <DescriptionDetails>24</DescriptionDetails>
+        </DescriptionItem>
+      </DescriptionList>
+    </div>
+  ),
+  Accordion: (
+    <div className="w-44">
+      <Accordion type="single" collapsible defaultValue="a">
+        <AccordionItem value="a">
+          <AccordionTrigger>Accordion</AccordionTrigger>
+          <AccordionContent>收納起來的內容。</AccordionContent>
+        </AccordionItem>
+      </Accordion>
+    </div>
+  ),
+  Chart: (
+    // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上
+    // 量出來是 0 高。這一張是唯一的仿品：用 Statistic 的走勢語彙畫一條靜態
+    // 折線，實際的 ChartContainer 請看元件頁。
+    <svg viewBox="0 0 120 48" className="w-36 text-(--brand-active)" aria-hidden="true">
+      <polyline
+        points="2,38 22,28 42,32 62,16 82,22 102,6 118,11"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  ),
+  Statistic: (
+    <div className="w-40">
+      <Statistic>
+        <StatisticLabel>Conversion</StatisticLabel>
+        <StatisticValue value="18.2" suffix="%" />
+      </Statistic>
+    </div>
+  ),
+  Timeline: (
+    <div className="w-40">
+      {/* 一個節點就夠：兩個的高度是卡片的一倍半，而總覽要看的是「它長這樣」。 */}
+      <Timeline>
+        <TimelineItem size="compact">
+          <TimelineContent>
+            <TimelineTitle>已出貨</TimelineTitle>
+          </TimelineContent>
+        </TimelineItem>
+      </Timeline>
+    </div>
+  ),
+  "Tree View": (
+    <div className="w-40">
+      <TreeView data={treeData} defaultExpandedIds={["src"]} />
+    </div>
+  ),
+  "Empty State": (
+    <Shrink className="w-[220px] scale-90">
+      <EmptyState size="sm" icon={<Search />} title="沒有結果" />
+    </Shrink>
+  ),
+  Progress: (
+    <div className="w-36">
+      <Progress value={62} />
+    </div>
+  ),
+
+  /* --------------------------------- 導航 --------------------------------- */
+  Tabs: (
+    <Tabs defaultValue="a">
+      <TabsList>
+        <TabsTrigger value="a">Overview</TabsTrigger>
+        <TabsTrigger value="b">Usage</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  ),
+  Breadcrumbs: (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Docs</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  Pagination: (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationLink isActive>
+            1
+          </PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink>2</PaginationLink>
+        </PaginationItem>
+        <PaginationItem>
+          <PaginationLink>3</PaginationLink>
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
+  ),
+  Stepper: (
+    <Shrink className="w-[220px] scale-90">
+      <Stepper>
+        <StepperItem step={1}>
+          <StepperIndicator status="completed" />
+          <StepperTitle>選方案</StepperTitle>
+        </StepperItem>
+        <StepperItem step={2}>
+          <StepperIndicator status="current" />
+          <StepperTitle>付款</StepperTitle>
+        </StepperItem>
+      </Stepper>
+    </Shrink>
+  ),
+  Sidebar: (
+    // 整頁高的導覽軌，縮成一張縮圖看它的形狀。
+    <div className="flex w-40 flex-col gap-2 rounded-lg border border-(--fc-hairline) bg-(--bg-surface) p-3">
+      <div className="flex items-center gap-2 font-sans text-xs font-bold text-(--fc-brand-ink)">
+        <Home className="size-3.5" aria-hidden="true" />
+        總覽
+      </div>
+      <div className="flex items-center gap-2 font-sans text-xs text-(--text-secondary)">
+        <Settings className="size-3.5" aria-hidden="true" />
+        設定
+      </div>
+      <div className="flex items-center gap-2 font-sans text-xs text-(--text-secondary)">
+        <Share2 className="size-3.5" aria-hidden="true" />
+        分享
+      </div>
+    </div>
+  ),
+  Dropdown: (
+    <div className={cn(menuSurfaceClass, "w-36 p-1")}>
+      <div className={menuItemClass}>重新命名</div>
+      <div className={menuSeparatorClass} />
+      <div className={menuItemClass}>複製連結</div>
+    </div>
+  ),
+  Menu: (
+    <div className={cn(menuSurfaceClass, "w-36 p-1")}>
+      <div className={menuItemClass}>
+        <Share2 className="size-4" aria-hidden="true" />
+        分享
+      </div>
+      <div className={menuItemClass}>
+        <Trash2 className="size-4" aria-hidden="true" />
+        刪除
+      </div>
+    </div>
+  ),
+  "Anchor Nav": (
+    <div className="w-36">
+      <AnchorNav>
+        <AnchorNavItem href="#a" active>
+          安裝
+        </AnchorNavItem>
+        <AnchorNavItem href="#b">用法</AnchorNavItem>
+      </AnchorNav>
+    </div>
+  ),
+  "Top Bar": (
+    <div className="flex w-44 items-center justify-between rounded-lg border border-(--fc-hairline) bg-(--bg-surface) px-3 py-2">
+      <span className="font-brand text-xs font-black tracking-[1px] text-(--fc-brand-ink)">SYNCAI</span>
+      <div className="flex items-center gap-2 text-(--text-secondary)">
+        <Search className="size-3.5" aria-hidden="true" />
+        <Avatar initials="AC" size="sm" />
+      </div>
+    </div>
+  ),
+
+  /* --------------------------------- 反饋 --------------------------------- */
+  Dialog: (
+    // standalone 就是給這種「不在真的對話框裡」的地方用的。
+    <Shrink className="w-[260px] scale-[0.78]">
+      <DialogSurface standalone size="sm">
+        <DialogHeader>
+          <DialogTitle>確認刪除？</DialogTitle>
+        </DialogHeader>
+      </DialogSurface>
+    </Shrink>
+  ),
+  Popover: (
+    <div className={cn(menuSurfaceClass, "w-40 p-3 font-sans text-xs text-(--fc-body)")}>
+      貼著某個元素浮出來的一小塊內容。
+    </div>
+  ),
+  Tooltip: (
+    <div className="rounded-md bg-(--neutral-900) px-2.5 py-1.5 font-sans text-xs text-white">提示文字</div>
+  ),
+  Toast: (
+    <Shrink className="w-[260px] scale-[0.82]">
+      <Alert variant="success">
+        <AlertMain>
+          <AlertIcon />
+          <AlertBody>
+            <AlertTitle>已儲存</AlertTitle>
+            <AlertDescription>變更已套用。</AlertDescription>
+          </AlertBody>
+        </AlertMain>
+      </Alert>
+    </Shrink>
+  ),
+  Drawer: (
+    <div className="flex h-24 w-40 overflow-hidden rounded-lg border border-(--fc-hairline)">
+      <div className="flex-1 bg-(--fc-stage)" />
+      <div className="w-20 border-l border-(--fc-hairline) bg-(--bg-surface) p-2">
+        <div className="mb-2 h-2 w-10 rounded-full bg-(--fc-hairline)" />
+        <div className="h-1.5 w-full rounded-full bg-(--fc-hairline)" />
+      </div>
+    </div>
+  ),
+  "Inline Alert": (
+    <Shrink className="w-[250px] scale-[0.82]">
+      <Alert variant="info">
+        <AlertMain>
+          <AlertIcon />
+          <AlertBody>
+            <AlertTitle>有新版本</AlertTitle>
+            <AlertDescription>重新整理即可更新。</AlertDescription>
+          </AlertBody>
+        </AlertMain>
+      </Alert>
+    </Shrink>
+  ),
+  "Command Palette": (
+    <Shrink className="w-[200px]">
+      <CommandPaletteSurface
+        showFooter={false}
+        listMaxHeight={64}
+        placeholder="輸入指令…"
+        groups={[
+          { heading: "前往", items: [{ value: "settings", label: "設定", icon: Settings }] },
+        ]}
+      />
+    </Shrink>
+  ),
+  "Loading Overlay": <OrbitalSpinner />,
+};
+
+/**
+ * 卡片中央的那一個元件。查不到就畫元件名，並在開發模式喊一聲 —— 空白的卡片
+ * 跟「這個元件還沒有預覽」長得一樣，而那是兩件事。
+ */
+export function ComponentPreview({ label }: { label: string }) {
+  const preview = PREVIEWS[label];
+
+  if (process.env.NODE_ENV === "development" && !preview) {
+    console.warn(`[components/overview] 「${label}」沒有預覽，請在 overview-previews.tsx 補一個預設型態。`);
+  }
+
+  return preview ?? <span className="font-mono text-xs text-(--text-secondary)">{label}</span>;
+}

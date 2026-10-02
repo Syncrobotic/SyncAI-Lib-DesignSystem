@@ -42,6 +42,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
     section: "Templates",
     keywords: "",
   })),
+  { title: "元件總覽", href: "/components", section: "Components", keywords: "overview 全部 all 目錄 gallery" },
   { title: "更新紀錄", href: "/changelog", section: "Changelog", keywords: "changelog 版本 release" },
 ];
 
