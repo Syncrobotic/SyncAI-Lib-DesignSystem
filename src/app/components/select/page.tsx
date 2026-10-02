@@ -5,6 +5,7 @@ import { CircleAlert, Lock } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
+import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -380,6 +381,10 @@ export default function SelectPage() {
           </Reveal>
         </div>
       </BrandScope>
+
+      <Reveal>
+        <PropsTable of={["Select", "SelectTrigger", "SelectContent", "SelectItem"]} />
+      </Reveal>
     </div>
   );
 }

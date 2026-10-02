@@ -65,3 +65,12 @@ jobs:
 
       - name: Build registry
         run: pnpm registry:build
+
+      # props 表是從元件型別產生的。改了元件卻沒重跑，表格就會開始說舊的 —— 這
+      # 一步重跑一次並要求沒有差異，所以忘記重跑會在 PR 上被擋下來，而不是悄悄
+      # 上線一份過期的 API 文件。
+      - name: Build props table
+        run: pnpm props:build
+
+      - name: Props table is up to date
+        run: git diff --exit-code src/components/components/props-data.generated.ts

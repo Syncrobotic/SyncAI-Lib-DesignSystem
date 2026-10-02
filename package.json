@@ -12,7 +12,8 @@
     "registry:build": "node scripts/build-registry.mjs && pnpm dlx shadcn@latest build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepare": "lefthook install || true"
+    "prepare": "lefthook install || true",
+    "props:build": "node scripts/build-props.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -50,6 +51,8 @@
     "vitest": "^4.1.9"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["lefthook"]
+    "onlyBuiltDependencies": [
+      "lefthook"
+    ]
   }
 }
