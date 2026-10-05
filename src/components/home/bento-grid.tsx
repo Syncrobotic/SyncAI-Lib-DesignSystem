@@ -127,7 +127,7 @@ export function BentoGrid() {
       <StaggerItem className="flex flex-col gap-6">
         <CardShell>
           <h3 className="text-2xl leading-8 text-(--text-primary)">
-            <CardLink href="/components/button">跨品牌組件庫</CardLink>
+            <CardLink href="/components">跨品牌組件庫</CardLink>
           </h3>
           <p className="text-base leading-6.5 text-(--text-secondary)">
             收錄 {COMPONENT_COUNT} 個功能性 UI 零件，透過 Design Tokens 實現跨品牌風格的瞬間轉換，無縫適配您的產品線。

@@ -61,7 +61,7 @@ export function Hero() {
               <Link href="/foundations/color">立即開始使用</Link>
             </Button>
             <Button asChild variant="secondary" size="lg">
-              <Link href="/components/button">瀏覽組件庫</Link>
+              <Link href="/components">瀏覽組件庫</Link>
             </Button>
           </StaggerItem>
         </Stagger>
