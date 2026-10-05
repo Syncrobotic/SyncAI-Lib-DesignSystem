@@ -478,10 +478,12 @@ const PREVIEWS: Record<string, Preview> = {
   "Command Palette": (
     // 群組標題固定佔 31px（pt-3 pb-1 加一行 10px 字），在這張卡裡放不下，收起來
     // 之後整個清單就裝得進去 —— 不必再關掉它的捲動、也就不會有半列被切掉。
-    <Shrink className="w-[200px] [&_[data-slot=command-palette-group]>p]:hidden">
+    // 標題收起來之後，最後一列會貼著面板下緣，方角頂著圓角收不乾淨 ——
+    // 補回一點下留白，那原本是標題在撐的。
+    <Shrink className="w-[200px] [&_[data-slot=command-palette-group]>p]:hidden [&_[data-slot=command-palette-list]]:pb-2">
       <CommandPaletteSurface
         showFooter={false}
-        listMaxHeight={56}
+        listMaxHeight={64}
         placeholder="輸入指令…"
         groups={[
           { heading: "前往", items: [{ value: "settings", label: "設定", icon: Settings }] },

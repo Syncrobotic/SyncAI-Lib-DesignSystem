@@ -1,5 +1,4 @@
 import { OverviewCard } from "@/components/components/overview-card";
-import { ScrollTrack } from "@/components/components/scroll-track";
 import { PatternPreview } from "@/components/patterns/pattern-previews";
 import { PATTERN_PAGES } from "@/components/patterns/patterns";
 import { Reveal } from "@/components/motion/reveal";
@@ -48,12 +47,16 @@ export default function PatternsOverviewPage() {
                 <span className="font-sans text-sm text-(--text-secondary)">{page.sections.length} 個</span>
               </div>
 
-              <ScrollTrack label={page.label}>
+              {/* 格線而不是捲軌。一個家族最多五個組合，兩三排就看完了 —— 橫向
+                  捲動是給四十幾個元件那種長列用的，在這裡只會把東西藏起來。
+                  窄螢幕一欄，sm 兩欄，lg 三欄。 */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {page.sections.map((section, index) => {
                   const id = `${page.slug}/${section.slug}`;
                   return (
                     <OverviewCard
                       key={id}
+                      layout="grid"
                       label={section.label}
                       caption={section.zh}
                       href={`/patterns/${page.slug}#${section.slug}`}
@@ -62,7 +65,7 @@ export default function PatternsOverviewPage() {
                     />
                   );
                 })}
-              </ScrollTrack>
+              </div>
             </section>
           </Reveal>
         ))}

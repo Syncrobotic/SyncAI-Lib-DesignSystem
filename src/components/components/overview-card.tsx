@@ -34,6 +34,7 @@ export function OverviewCard({
   href,
   preview,
   caption,
+  layout = "track",
   index = 0,
 }: {
   /** 卡片底下的名字，也是它的可及名稱。 */
@@ -43,6 +44,9 @@ export function OverviewCard({
   preview: React.ReactNode;
   /** 名字底下的第二行，Patterns 用來放中文名。 */
   caption?: string;
+  /** `track` 是橫向捲軌裡的一張（固定寬、吸附邊界）；`grid` 是格線裡的一格，
+   *  寬度交給格子決定。兩者只差在外框怎麼量，卡片裡面完全一樣。 */
+  layout?: "track" | "grid";
   index?: number;
 }) {
   const router = useRouter();
@@ -75,7 +79,7 @@ export function OverviewCard({
   return (
     // 一張一張浮上來，而不是整排同時出現。延遲到第九張就封頂，不然一排十二張
     // 的尾巴要等半秒才看得到，那不是節奏，是延遲。
-    <Reveal className="shrink-0 snap-start" delay={Math.min(index, 8) * 0.04}>
+    <Reveal className={layout === "track" ? "shrink-0 snap-start" : undefined} delay={Math.min(index, 8) * 0.04}>
     <div
       onPointerEnter={() => setActive(true)}
       onPointerLeave={() => setActive(false)}
@@ -86,7 +90,8 @@ export function OverviewCard({
         // 多一行說明就多一行的高度。不這麼做的話，預覽區會被那一行吃掉 12px，
         // 而卡片的尺寸是固定的 —— 被吃掉的部分只會變成裁切。
         caption ? "h-52" : "h-48",
-        "group/card relative flex w-56 flex-col overflow-hidden rounded-xl",
+        layout === "track" ? "w-56" : "w-full",
+        "group/card relative flex flex-col overflow-hidden rounded-xl",
         "border border-(--fc-hairline) bg-(--bg-surface)",
         "shadow-[0_1px_2px_0_rgba(0,0,0,0.06)]",
         // translate 在 Tailwind v4 是自己的屬性，不在 transform 底下 —— 過渡
