@@ -84,7 +84,11 @@ export function ScrollTrack({
         role="group"
         aria-label={label}
         className={cn(
-          "flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth",
+          // overflow-y 要明寫 hidden。只寫 overflow-x-auto 的話，另一軸的
+          // `visible` 會被採用值改成 `auto` —— 這條軌道於是多出一條垂直捲動，
+          // 而且真的捲得動：還沒進場的卡片帶著 slideUp 的 y:24 坐在下面，撐出
+          // 16px 的捲動範圍，橫向的卡片就變成可以上下滑。
+          "flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth",
           // 捲軸是給按鈕頂掉的，不是忘了處理。Firefox 吃 scrollbar-width，
           // Safari 只認 ::-webkit-scrollbar，兩個都要寫。
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
@@ -93,8 +97,12 @@ export function ScrollTrack({
           "-mx-5 scroll-px-5 px-5 sm:-mx-8 sm:scroll-px-8 sm:px-8",
           // 鍵盤停在軌道上時要看得出來 —— 它是可以用方向鍵捲的。
           "rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-          // 卡片有 hover 上浮，溢位被裁掉的話浮起來的那 4px 會被切平。
-          "py-2",
+          // 下緣要 24：還沒進場的卡片帶著 slideUp 的 y:24 坐在那裡，內距小於 24
+          // 就還是會多出可捲的範圍（hidden 擋得住滾輪，但程式與「捲到可見處」
+          // 仍然捲得動，畫面會莫名其妙跳一下）。這 24 同時夠 hover 陰影往下的
+          // 約 18px —— 裁切發生在 padding box 的邊緣，內距就是留給它的位置。
+          // 上緣 8 給 4px 的上浮。
+          "pt-2 pb-6",
           // 遮罩要跟著捲動改，所以走 style 而不是 class —— 它的值是兩個邊緣
           // 狀態算出來的，不是一組固定的可能性。
           "transition-[mask-image] duration-200 ease-standard",

@@ -471,7 +471,10 @@ const PREVIEWS: Record<string, Preview> = {
     </Shrink>
   ),
   "Command Palette": (
-    <Shrink className="w-[200px]">
+    // 清單在這裡不必自己捲 —— 預覽收得到指標，留一條 15px 的捲動區在卡片裡，
+    // 滑過去滾滾輪會捲到它而不是捲頁面。把它放高到不捲會讓整張面板超出卡片 9px，
+    // 所以是關掉捲動而不是撐開高度。
+    <Shrink className="w-[200px] [&_[data-slot=command-palette-list]]:overflow-hidden">
       <CommandPaletteSurface
         showFooter={false}
         listMaxHeight={64}
