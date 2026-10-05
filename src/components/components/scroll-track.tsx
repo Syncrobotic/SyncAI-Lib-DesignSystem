@@ -90,9 +90,18 @@ export function ScrollTrack({
   const page = (direction: 1 | -1) => {
     const el = ref.current;
     if (!el) return;
-    // 捲一個「版面」而不是一張卡：一次只走一張的話，要按很多下才到得了尾端。
-    // 留 0.85 的重疊，讓上一頁最後那張卡還看得見一點，知道自己是接著看的。
-    el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
+    // 一次兩張卡。原本捲的是將近一個版面，一下跳掉三四張，眼睛接不上前一批看
+    // 到哪裡。
+    //
+    // 步長從前兩張卡的左緣距離量，不是寫死 —— 那個差就是「卡寬加間距」，所以
+    // 它天生落在吸附點上，而且卡片換尺寸時不必回來改這裡。量不到就退回半個
+    // 版面，仍然比原本保守。
+    const [first, second] = Array.from(el.children);
+    const stride =
+      first && second
+        ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
+        : el.clientWidth / 2;
+    el.scrollBy({ left: direction * stride * 2, behavior: "smooth" });
   };
 
   // 捲得動的那一側讓卡片淡出去，告訴眼睛「這條還有」。只淡真的還有東西的那一
