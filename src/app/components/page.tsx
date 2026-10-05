@@ -31,7 +31,9 @@ export default function ComponentsOverviewPage() {
             Components
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            共 {total} 個元件，分成 {COMPONENT_GROUPS.length} 類，另有 {VARIANT_OPTION_COUNT} 種變體可選，卡片上只放預設型態，點進去才看得到全部。
+            提供 {total} 個現代化元件，劃分為 {COMPONENT_GROUPS.length} 大核心類別，並擴展出 {VARIANT_OPTION_COUNT}{" "}
+            種狀態變體，卡片預覽採用漸進式揭露設計，展示最經典的預設型態，點擊即可進入詳情頁，探索完整 States、API
+            與程式碼範例。
           </p>
         </header>
       </Reveal>
