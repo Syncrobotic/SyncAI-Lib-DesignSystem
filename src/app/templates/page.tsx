@@ -1,6 +1,6 @@
 import { OverviewCard } from "@/components/components/overview-card";
 import { TemplatePreview } from "@/components/templates/template-previews";
-import { TEMPLATE_PAGES } from "@/components/templates/templates";
+import { TEMPLATE_PAGES, TEMPLATE_VIEW_COUNT } from "@/components/templates/templates";
 import { Reveal } from "@/components/motion/reveal";
 
 /* ---------------------------------------------------------------------------
@@ -26,7 +26,7 @@ export default function TemplatesOverviewPage() {
             Templates
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            共 {TEMPLATE_PAGES.length} 個完整頁面，每一個都由元件與組合拼成，可以直接當成產品的起點，點進去看整頁。
+            共 {TEMPLATE_PAGES.length} 種情境、{TEMPLATE_VIEW_COUNT} 個檢視，每一種都是一整頁，由元件與組合拼起來，可以直接當成產品的起點。
           </p>
         </header>
       </Reveal>

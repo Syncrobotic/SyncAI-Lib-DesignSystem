@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, CalendarPlus, Check, Clock, MapPin, Plus, Trash2, Video } from "lucide-react";
@@ -82,12 +83,7 @@ import {
  * Dialog、List、Table、Chart、Alert、Badge、Chip、Avatar、Toast、Tabs、Button。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  { value: "book", tab: "預約流程", title: "多步驟服務預約" },
-  { value: "availability", tab: "可預約時段", title: "服務人員的時段設定" },
-  { value: "manage", tab: "我的預約", title: "預約管理與改期取消" },
-  { value: "resources", tab: "資源調度", title: "資源與空間調度" },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.bookings;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

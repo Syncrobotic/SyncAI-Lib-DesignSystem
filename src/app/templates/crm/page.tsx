@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
@@ -100,12 +101,7 @@ import {
  * Badge、Chip、Avatar、Toast、Tabs、Button。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  { value: "pipeline", tab: "交易看板", title: "銷售管道與交易看板" },
-  { value: "account", tab: "客戶 360", title: "客戶全景與活動時間軸" },
-  { value: "leads", tab: "名單評分", title: "潛在客戶評分與分配" },
-  { value: "forecast", tab: "業績預測", title: "銷售業績與預測戰情室" },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.crm;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

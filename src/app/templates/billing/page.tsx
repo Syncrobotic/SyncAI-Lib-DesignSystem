@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { CreditCard, Download, Landmark, MoreVertical, Plus, RefreshCw, Wallet } from "lucide-react";
@@ -72,28 +73,7 @@ import {
  * 有寫任何尺寸、圓角或色碼。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  {
-    value: "usage",
-    tab: "用量與台帳",
-    title: "用量計費與台帳明細",
-  },
-  {
-    value: "payment",
-    tab: "支付方式",
-    title: "支付方式與扣款維護",
-  },
-  {
-    value: "invoices",
-    tab: "發票與交易",
-    title: "發票與交易歷史紀錄",
-  },
-  {
-    value: "revenue",
-    tab: "營運戰情室",
-    title: "平台營運與收入戰情室",
-  },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.billing;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

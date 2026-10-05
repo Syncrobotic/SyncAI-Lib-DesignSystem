@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
@@ -127,12 +128,7 @@ import {
  * 示範資料裡的人名、信箱、IP 與裝置都是編出來的，不對應任何真實的人。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  { value: "directory", tab: "成員名冊", title: "團隊成員名冊與目錄" },
-  { value: "roles", tab: "角色與權限", title: "角色與權限設定 Matrix" },
-  { value: "audit", tab: "稽核日誌", title: "操作歷史與資安審計日誌" },
-  { value: "security", tab: "個人與安全", title: "成員個人檔案與帳號安全性" },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.users;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

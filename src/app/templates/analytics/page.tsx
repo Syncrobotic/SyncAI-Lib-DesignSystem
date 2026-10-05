@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { ArrowUpRight, Download, MoreVertical, UserRoundCog } from "lucide-react";
 import {
@@ -84,23 +85,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/regi
 
 /** 三個檢視。標題跟著分頁走 —— 麵包屑底下先選看哪一件事，再讀那件事的標題，
  *  所以 h1 不是固定的「數據分析」，那是麵包屑已經說過的話。 */
-const VIEWS = [
-  {
-    value: "core",
-    tab: "核心數據",
-    title: "產品核心數據與風險監控",
-  },
-  {
-    value: "funnel",
-    tab: "轉換漏斗",
-    title: "新用戶轉換漏斗",
-  },
-  {
-    value: "events",
-    tab: "事件總覽",
-    title: "數據事件總覽",
-  },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.analytics;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

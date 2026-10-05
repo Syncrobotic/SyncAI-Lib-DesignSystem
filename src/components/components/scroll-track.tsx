@@ -95,8 +95,6 @@ export function ScrollTrack({
     el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
   };
 
-  const scrollable = !(edges.start && edges.end);
-
   // 捲得動的那一側讓卡片淡出去，告訴眼睛「這條還有」。只淡真的還有東西的那一
   // 邊 —— 兩邊都淡的話，停在開頭時第一張卡會無緣無故缺一角。
   const fade = [
@@ -144,21 +142,27 @@ export function ScrollTrack({
         {children}
       </div>
 
-      {scrollable ? (
-        <div className="pointer-events-none absolute -top-11 right-0 flex gap-2">
-          <TrackButton
-            label={`${label}：上一批`}
-            disabled={edges.start}
-            onClick={() => page(-1)}
-            icon={ChevronLeft}
-          />
-          <TrackButton
-            label={`${label}：下一批`}
-            disabled={edges.end}
-            onClick={() => page(1)}
-            icon={ChevronRight}
-          />
-        </div>
+      {/* 箭頭貼在這條橫條的左右兩邊，而不是浮在它上面 —— 上面那一排是抬頭與
+          數量的位置，箭頭擺在那裡會把數字壓掉。
+          那一側沒有東西了就不畫，不是畫成灰的：一顆按不動的按鈕仍然要人先看
+          懂它按不動，而「不出現」本身就說完了。
+          垂直位置扣掉 8：捲軌的上下內距是 8 與 24（下面那段是留給 hover 陰影
+          的），所以卡片的中線比框的中線高 8。 */}
+      {!edges.start ? (
+        <TrackButton
+          label={`${label}：上一批`}
+          onClick={() => page(-1)}
+          icon={ChevronLeft}
+          className="left-0 -translate-x-1/2"
+        />
+      ) : null}
+      {!edges.end ? (
+        <TrackButton
+          label={`${label}：下一批`}
+          onClick={() => page(1)}
+          icon={ChevronRight}
+          className="right-0 translate-x-1/2"
+        />
       ) : null}
     </div>
   );
@@ -166,29 +170,29 @@ export function ScrollTrack({
 
 function TrackButton({
   label,
-  disabled,
   onClick,
   icon: Icon,
+  className,
 }: {
   label: string;
-  disabled: boolean;
   onClick: () => void;
   icon: typeof ChevronLeft;
+  className?: string;
 }) {
   return (
     <button
       type="button"
       aria-label={label}
-      disabled={disabled}
       onClick={onClick}
       className={cn(
-        "pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full",
+        "absolute top-1/2 z-20 -mt-2 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full",
         "border border-(--fc-hairline) bg-(--bg-surface) text-(--fc-brand-ink)",
-        "transition-[color,border-color,opacity] duration-200 ease-standard",
+        // 它壓在卡片上，所以要有一點浮起來的樣子，不然會像卡片自己的一塊。
+        "shadow-[0_4px_12px_-2px_rgba(0,0,0,0.12)]",
+        "transition-[color,border-color] duration-200 ease-standard",
         "hover:border-(--fc-brand-ink)/40",
         "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
-        // 到底的那一側留在原地但變淡：拿掉的話兩顆按鈕會左右跳動。
-        "disabled:cursor-default disabled:opacity-30 disabled:hover:border-(--fc-hairline)",
+        className,
       )}
     >
       <Icon className="size-4" aria-hidden="true" />

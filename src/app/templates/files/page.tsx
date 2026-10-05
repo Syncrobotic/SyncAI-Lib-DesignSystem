@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import {
@@ -114,12 +115,7 @@ import {
  * Breadcrumb、Alert、Badge、Chip、Avatar、Toast、Tabs、Button。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  { value: "explorer", tab: "檔案瀏覽", title: "雲端檔案瀏覽" },
-  { value: "upload", tab: "上傳", title: "多檔案拖曳上傳" },
-  { value: "details", tab: "詳情與版本", title: "檔案詳細資訊與版本歷史" },
-  { value: "share", tab: "分享與權限", title: "檔案權限與外連管理" },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.files;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 

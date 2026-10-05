@@ -1,5 +1,6 @@
 "use client";
 
+import { TEMPLATE_VIEWS } from "@/components/templates/templates";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeftRight, Check, FileClock, MoreVertical, PackageCheck, Plus, Truck } from "lucide-react";
@@ -105,13 +106,7 @@ import {
  * Badge、Chip、DropdownMenu、Toast、Tabs、Button。
  * ------------------------------------------------------------------------- */
 
-const VIEWS = [
-  { value: "matrix", tab: "庫存總覽", title: "多倉庫存動態" },
-  { value: "reorder", tab: "補貨警示", title: "庫存偏低與採購建議" },
-  { value: "transfer", tab: "調撥", title: "庫存調撥與跨倉轉移" },
-  { value: "receiving", tab: "進貨驗收", title: "採購單比對與入庫" },
-  { value: "lots", tab: "批號效期", title: "批號與有效期限追蹤" },
-] as const;
+const VIEWS = TEMPLATE_VIEWS.inventory;
 
 type ViewValue = (typeof VIEWS)[number]["value"];
 
