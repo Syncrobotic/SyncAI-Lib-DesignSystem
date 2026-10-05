@@ -15,7 +15,7 @@ import {
   SidebarSection,
 } from "@/registry/syncai/ui/sidebar";
 import { COMPONENT_GROUPS as groups } from "@/components/components/component-pages";
-import { variantCount } from "@/components/components/component-stats";
+import { VariantCount } from "@/components/components/variant-count";
 import { cn } from "@/lib/utils";
 
 /** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。 */
@@ -70,9 +70,6 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
                 {group.items.map((it) => {
                   const href = `/components/${it.slug}`;
                   const active = pathname === href;
-                  // 這個元件提供幾種變體。沒有的就不畫 —— 一個 0 要人讀完才知道
-                  // 它等於沒有，而留白已經說完了。
-                  const variants = variantCount(it);
                   return (
                     <SidebarNestedItem
                       key={it.slug}
@@ -80,31 +77,11 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
                       active={active}
                       className={cn(!it.ready && !active && "opacity-70")}
                     >
-                      {/* pr-3 對齊群組抬頭的收合箭頭：抬頭那一列有 12 的右內距，
+                                            {/* pr-3 對齊群組抬頭的收合箭頭：抬頭那一列有 12 的右內距，
                           而子項目沒有，不補的話數字會比箭頭多出去 12。 */}
                       <Link href={href} className="flex w-full items-center justify-between gap-2 pr-3">
                         <span className="truncate">{it.label}</span>
-                        {variants > 0 ? (
-                          // 給它一個底，是為了跟群組抬頭的收合箭頭分開。兩者同色、
-                          // 同大小又對齊在同一條垂直線上，掃過去會讀成同一種東西；
-                          // 有容器的讀作資料，沒容器的讀作可以按的控制項。
-                          //
-                          // 底色取自文字本身而不是固定的 token：選取中的那一列有自己
-                          // 的底，而那個底跟 --fc-chip-bg 幾乎同值（亮色量出來 1.03），
-                          // 藥丸在那一列會整個不見。用 current/10 的話，不管底下是白的、
-                          // 淺紫的還是深的，它都相對加深一階。
-                          //
-                          // 整體仍然很安靜 —— 做區分的是形狀，不是對比。墨維持滿版：
-                          // 85% 疊在這個底上，亮色量出來 4.49，差 0.01 過不了 AA。
-                          //
-                          // font-normal 釘住：目前這一列是粗體的，數字跟著粗起來就會
-                          // 跟其他列的數字長得不一樣，而它在每一列都是同一種東西。
-                          <span className="shrink-0 rounded-full bg-current/10 px-1.5 py-0.5 font-sans text-[11px] font-normal tabular-nums text-(--text-secondary)">
-                            {variants}
-                            {/* 單獨一個數字在讀屏上沒有意思，補一個看不見的單位。 */}
-                            <span className="sr-only"> 種變體</span>
-                          </span>
-                        ) : null}
+                        <VariantCount item={it} />
                       </Link>
                     </SidebarNestedItem>
                   );

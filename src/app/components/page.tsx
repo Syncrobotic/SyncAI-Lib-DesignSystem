@@ -2,6 +2,7 @@ import { COMPONENT_GROUPS } from "@/components/components/component-pages";
 import { VARIANT_OPTION_COUNT } from "@/components/components/component-stats";
 import { ComponentPreview } from "@/components/components/overview-previews";
 import { OverviewCard } from "@/components/components/overview-card";
+import { VariantCount } from "@/components/components/variant-count";
 import { ScrollTrack } from "@/components/components/scroll-track";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -56,6 +57,7 @@ export default function ComponentsOverviewPage() {
                     label={item.label}
                     href={`/components/${item.slug}`}
                     preview={<ComponentPreview label={item.label} />}
+                    meta={<VariantCount item={item} />}
                     index={index}
                   />
                 ))}

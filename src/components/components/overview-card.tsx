@@ -33,7 +33,7 @@ export function OverviewCard({
   label,
   href,
   preview,
-  caption,
+  meta,
   layout = "track",
   heightClass,
   index = 0,
@@ -43,8 +43,8 @@ export function OverviewCard({
   href: string;
   /** 卡片中央那一塊。由呼叫端給，所以元件總覽與 Patterns 總覽共用同一張卡。 */
   preview: React.ReactNode;
-  /** 名字底下的第二行，Patterns 用來放中文名。 */
-  caption?: string;
+  /** 名字右邊的一小塊，例如變體數量。 */
+  meta?: React.ReactNode;
   /** `track` 是橫向捲軌裡的一張（固定寬、吸附邊界）；`grid` 是格線裡的一格，
    *  寬度交給格子決定。兩者只差在外框怎麼量，卡片裡面完全一樣。 */
   layout?: "track" | "grid";
@@ -91,9 +91,7 @@ export function OverviewCard({
       onFocusCapture={() => setActive(true)}
       onBlurCapture={() => setActive(false)}
       className={cn(
-        // 多一行說明就多一行的高度。不這麼做的話，預覽區會被那一行吃掉 12px，
-        // 而卡片的尺寸是固定的 —— 被吃掉的部分只會變成裁切。
-        heightClass ?? (caption ? "h-52" : "h-48"),
+        heightClass ?? "h-48",
         layout === "track" ? "w-56" : "w-full",
         "group/card relative flex flex-col overflow-hidden rounded-xl",
         "border border-(--fc-hairline) bg-(--bg-surface)",
@@ -133,11 +131,9 @@ export function OverviewCard({
           一塊，看起來像元件的一部分。 */}
       {/* 不給它 position —— 有定位的連結層會畫在沒有定位的內容上面，所以這一條
           仍然是可以點的。加上 relative 的話它會蓋過連結，整條名字就變成死區。 */}
-      <div className="flex min-w-0 flex-col border-t border-(--fc-hairline) px-4 py-2.5">
+      <div className="flex min-w-0 items-center justify-between gap-2 border-t border-(--fc-hairline) px-4 py-2.5">
         <span className="truncate font-sans text-sm font-medium text-(--text-secondary)">{label}</span>
-        {caption ? (
-          <span className="truncate font-sans text-xs text-(--text-secondary)/70">{caption}</span>
-        ) : null}
+        {meta}
       </div>
     </div>
     </Reveal>
