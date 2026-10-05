@@ -2,7 +2,20 @@ import { Blocks, Compass, Layers, SlidersHorizontal, Table2 } from "lucide-react
 
 /* 元件頁的清單。側邊欄與站台搜尋讀同一份 —— 兩邊各寫一份的話，加一頁就會有一邊
  * 漏掉。 */
-export type ComponentItem = { label: string; slug: string; ready?: boolean };
+export type ComponentItem = {
+  label: string;
+  slug: string;
+  ready?: boolean;
+  /** 站台搜尋的額外比對字。
+   *
+   *  給兩種情況用：目錄上的名字跟程式裡的名字不一樣（Inline Alert 的元件叫
+   *  Alert，Radio 的元件叫 RadioGroup），以及中文 —— 搜尋比對的是標題，而標題
+   *  全是英文，所以打「警示」什麼都不會出來。
+   *
+   *  只寫查得到的事實：元件自己的匯出名，加上這個元件在系統裡的中文說法。不在
+   *  這裡替四十四個元件各編一個中文名，那是另一件事。 */
+  keywords?: string;
+};
 export type ComponentGroup = {
   key: string;
   label: string;
@@ -17,8 +30,8 @@ function slugify(label: string) {
     .replace(/\//g, "-");
 }
 
-function item(label: string, ready = false): ComponentItem {
-  return { label, slug: slugify(label), ready };
+function item(label: string, ready = false, keywords?: string): ComponentItem {
+  return { label, slug: slugify(label), ready, keywords };
 }
 
 const groupsInSourceOrder: ComponentGroup[] = [
@@ -44,10 +57,10 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Select", true),
       item("Combobox", true),
       item("Checkbox", true),
-      item("Radio", true),
+      item("Radio", true, "radio group radiogroup 單選"),
       item("Switch", true),
       item("Slider", true),
-      item("DatePicker", true),
+      item("DatePicker", true, "date picker 日期"),
       item("File Upload", true),
     ],
   },
@@ -76,11 +89,11 @@ const groupsInSourceOrder: ComponentGroup[] = [
     icon: Compass,
     items: [
       item("Tabs", true),
-      item("Breadcrumbs", true),
+      item("Breadcrumbs", true, "breadcrumb 麵包屑"),
       item("Pagination", true),
       item("Stepper", true),
       item("Sidebar", true),
-      item("Dropdown", true),
+      item("Dropdown", true, "dropdown menu dropdownmenu 下拉"),
       item("Menu", true),
       item("Anchor Nav", true),
       item("Top Bar", true),
@@ -96,7 +109,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Tooltip", true),
       item("Toast", true),
       item("Drawer", true),
-      item("Inline Alert", true),
+      item("Inline Alert", true, "alert 警示 提示 橫幅 banner"),
       item("Command Palette", true),
       item("Loading Overlay", true),
     ],

@@ -27,7 +27,9 @@ export const SEARCH_INDEX: SearchEntry[] = [
       title: item.label,
       href: `/components/${item.slug}`,
       section: "Components",
-      keywords: group.label,
+      // 分類名加上這個元件自己的別名，中間留一個空格 —— 比對是子字串，兩段
+      // 黏在一起會意外造出跨欄位的字。
+      keywords: [group.label, item.keywords].filter(Boolean).join(" "),
     })),
   ),
   ...PATTERN_PAGES.filter((page) => page.ready).map((page) => ({
