@@ -27,6 +27,22 @@ describe("VARIANT_OPTION_COUNT", () => {
     expect(loading?.type).toBe("boolean");
   });
 
+  it("具名別名要被展開，否則會安靜地少算", () => {
+    // 這幾個 prop 的型別本來印的是別名（TimelineSize、StepperStatus…），
+    // 於是數不到裡面的值 —— 總數少了五十幾個，而沒有任何地方會報錯。
+    // 產生腳本現在會把純字串字面值的聯集展開，這裡守住它。
+    const aliased: [string, string][] = [
+      ["TimelineItem", "size"],
+      ["StepperItem", "status"],
+      ["Avatar", "status"],
+      ["Toast", "variant"],
+    ];
+    for (const [component, prop] of aliased) {
+      const type = COMPONENT_PROPS[component]?.props.find((p) => p.name === prop)?.type ?? "";
+      expect(type).toMatch(/^"/);
+    }
+  });
+
   it("沒有變體的元件就是零", () => {
     const skeleton = COMPONENT_PROPS.Skeleton?.props ?? [];
     expect(skeleton.filter((p) => /\|/.test(p.type) && p.origin === "own")).toHaveLength(0);

@@ -39,8 +39,27 @@ const isForeign = (decl) => {
   return file.includes("/node_modules/@types/react/") || file.includes("/node_modules/typescript/");
 };
 
-/** 型別字串太長就折行讀不了；聯集值逐一列出來，其他的照原樣。 */
+/** 型別字串太長就折行讀不了；聯集值逐一列出來，其他的照原樣。
+ *
+ *  具名別名要展開。`status: StepperStatus` 在表上只是一個名字，讀者還得去翻它
+ *  是哪幾個值；而那幾個值正是這一欄要回答的事。TypeScript 預設會保留別名，所以
+ *  這裡自己走聯集的成員，確認它們都是字串字面值之後再接起來。
+ *
+ *  只展開「全是字串字面值」的聯集。混了物件或函式的聯集展開只會更難讀，那種就
+ *  讓別名留著。 */
 function renderType(type) {
+  if (type.isUnion?.()) {
+    const literals = type.types.filter((member) => member.isStringLiteral?.());
+    const rest = type.types.filter((member) => !member.isStringLiteral?.());
+    const nullish = rest.every(
+      (member) => (member.flags & (ts.TypeFlags.Null | ts.TypeFlags.Undefined)) !== 0,
+    );
+    if (literals.length > 1 && nullish) {
+      const values = literals.map((member) => JSON.stringify(member.value)).join(" | ");
+      const hasNull = rest.some((member) => (member.flags & ts.TypeFlags.Null) !== 0);
+      return hasNull ? `${values} | null` : values;
+    }
+  }
   const text = checker.typeToString(type, undefined, ts.TypeFormatFlags.NoTruncation);
   return text.replace(/ \| undefined$/, "").replace(/\s+/g, " ").trim();
 }

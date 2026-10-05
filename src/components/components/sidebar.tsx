@@ -15,6 +15,7 @@ import {
   SidebarSection,
 } from "@/registry/syncai/ui/sidebar";
 import { COMPONENT_GROUPS as groups } from "@/components/components/component-pages";
+import { variantCount } from "@/components/components/component-stats";
 import { cn } from "@/lib/utils";
 
 /** rail 是桌機那條（lg 以下整條收起來）；drawer 是同一份內容裝進抽屜給手機用。 */
@@ -69,6 +70,9 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
                 {group.items.map((it) => {
                   const href = `/components/${it.slug}`;
                   const active = pathname === href;
+                  // 這個元件提供幾種變體。沒有的就不畫 —— 一個 0 要人讀完才知道
+                  // 它等於沒有，而留白已經說完了。
+                  const variants = variantCount(it);
                   return (
                     <SidebarNestedItem
                       key={it.slug}
@@ -76,7 +80,16 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
                       active={active}
                       className={cn(!it.ready && !active && "opacity-70")}
                     >
-                      <Link href={href}>{it.label}</Link>
+                      <Link href={href} className="flex w-full items-center justify-between gap-2">
+                        <span className="truncate">{it.label}</span>
+                        {variants > 0 ? (
+                          <span className="shrink-0 font-sans text-xs tabular-nums text-(--text-secondary)">
+                            {variants}
+                            {/* 單獨一個數字在讀屏上沒有意思，補一個看不見的單位。 */}
+                            <span className="sr-only"> 種變體</span>
+                          </span>
+                        ) : null}
+                      </Link>
                     </SidebarNestedItem>
                   );
                 })}

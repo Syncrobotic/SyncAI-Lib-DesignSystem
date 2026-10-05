@@ -77,7 +77,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": "The language read direction."
@@ -353,7 +353,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "AvatarStatus",
+        "type": "\"online\" | \"away\" | \"busy\" | \"offline\"",
         "required": false,
         "default": null,
         "description": "Presence indicator dot, positioned at the bottom-right edge."
@@ -406,7 +406,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "AvatarSize",
+        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
         "required": false,
         "default": "\"md\"",
         "description": "Size applied to the generated \"+N\" overflow avatar — should match the group's members."
@@ -931,7 +931,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "numerals",
-        "type": "Numerals",
+        "type": "\"latn\" | \"arab\" | \"arabext\" | \"deva\" | \"geez\" | \"beng\" | \"guru\" | \"gujr\" | \"orya\" | \"tamldec\" | \"telu\" | \"knda\" | \"mlym\" | \"thai\" | \"mymr\" | \"khmr\" | \"laoo\" | \"tibt\"",
         "required": false,
         "default": null,
         "description": "The numeral system to use when formatting dates. - `latn`: Latin (Western Arabic) - `arab`: Arabic-Indic - `arabext`: Eastern Arabic-Indic (Persian) - `deva`: Devanagari - `beng`: Bengali - `guru`: Gurmukhi - `gujr`: Gujarati - `orya`: Oriya - `tamldec`: Tamil - `telu`: Telugu - `knda`: Kannada - `mlym`: Malayalam"
@@ -2897,7 +2897,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": null
@@ -3510,7 +3510,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "align",
-        "type": "AlignSubContent",
+        "type": "\"start\" | \"end\"",
         "required": false,
         "default": null,
         "description": "Controls the direction the subcontent appears from its anchor menu item Default: start"
@@ -3595,7 +3595,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "variant",
-        "type": "EmptyStateVariant",
+        "type": "\"error\" | \"no-data\" | \"no-results\" | \"onboarding\"",
         "required": false,
         "default": "\"no-data\"",
         "description": "Semantic scenario — also selects the default icon + chip tone."
@@ -3931,7 +3931,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "state",
-        "type": "LoadingOverlayState",
+        "type": "\"loading\" | \"complete\"",
         "required": false,
         "default": "\"loading\"",
         "description": "`loading` spins; `complete` ticks."
@@ -4493,7 +4493,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "ProgressStatus",
+        "type": "\"success\" | \"warning\" | \"error\" | \"default\"",
         "required": false,
         "default": "\"default\"",
         "description": "Flat semantic fill instead of the brand gradient."
@@ -4570,7 +4570,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "ProgressStatus",
+        "type": "\"success\" | \"warning\" | \"error\" | \"default\"",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -4623,7 +4623,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": null
@@ -4819,7 +4819,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": null
@@ -5363,7 +5363,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "SliderSize",
+        "type": "\"sm\" | \"default\"",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -5403,7 +5403,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": null
@@ -5641,7 +5641,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "orientation",
-        "type": "StepperOrientation",
+        "type": "\"horizontal\" | \"vertical\"",
         "required": false,
         "default": "\"horizontal\"",
         "description": "Layout axis — cloned onto every direct StepperItem child."
@@ -5662,7 +5662,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "StepperStatus",
+        "type": "\"error\" | \"current\" | \"completed\" | \"upcoming\"",
         "required": true,
         "default": null,
         "description": null
@@ -5699,7 +5699,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "orientation",
-        "type": "\"inline\" | StepperOrientation",
+        "type": "\"horizontal\" | \"vertical\" | \"inline\"",
         "required": false,
         "default": "\"horizontal\"",
         "description": "`inline` is the horizontal flow's label-beside form, where the line is a sibling filling what is left of the row rather than an overlay."
@@ -5720,7 +5720,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "StepperStatus",
+        "type": "\"error\" | \"current\" | \"completed\" | \"upcoming\"",
         "required": false,
         "default": "\"upcoming\"",
         "description": "Node fill/border/glyph — where this step stands in the flow."
@@ -5752,7 +5752,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "orientation",
-        "type": "StepperOrientation",
+        "type": "\"horizontal\" | \"vertical\"",
         "required": false,
         "default": "\"horizontal\"",
         "description": "Set automatically by the parent Stepper — not meant to be passed by hand."
@@ -5971,7 +5971,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "dir",
-        "type": "Direction",
+        "type": "\"ltr\" | \"rtl\"",
         "required": false,
         "default": null,
         "description": "The direction of navigation between toolbar items."
@@ -6000,7 +6000,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "TabsSize",
+        "type": "\"sm\" | \"md\" | \"lg\"",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -6197,7 +6197,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "TimelineStatus",
+        "type": "\"done\" | \"error\" | \"current\" | \"pending\"",
         "required": false,
         "default": "\"pending\"",
         "description": "Node fill/glyph — where this step stands relative to \"now\"."
@@ -6205,7 +6205,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "TimelineSize",
+        "type": "\"default\" | \"compact\"",
         "required": false,
         "default": "\"default\"",
         "description": "Rail scale: `default` (history) or `compact` (version feed)."
@@ -6266,7 +6266,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "swipeDirection",
-        "type": "SwipeDirection",
+        "type": "\"left\" | \"right\" | \"up\" | \"down\"",
         "required": false,
         "default": null,
         "description": "Direction of pointer swipe that should close the toast."
@@ -6332,7 +6332,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "variant",
-        "type": "ToastVariant",
+        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"neutral\" | \"simple\"",
         "required": false,
         "default": "\"simple\"",
         "description": null

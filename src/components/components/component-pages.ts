@@ -15,6 +15,11 @@ export type ComponentItem = {
    *  只寫查得到的事實：元件自己的匯出名，加上這個元件在系統裡的中文說法。不在
    *  這裡替四十四個元件各編一個中文名，那是另一件事。 */
   keywords?: string;
+  /** 這個元件在 registry 裡的檔名，只有跟 slug 不一樣時才寫。
+   *
+   *  數變體時要靠它找到對的檔案。對不上就會安靜地算成 0 —— 側邊欄少一個數字
+   *  不會有人發現，所以有一條測試在守這層對應。 */
+  source?: string;
 };
 export type ComponentGroup = {
   key: string;
@@ -30,8 +35,8 @@ function slugify(label: string) {
     .replace(/\//g, "-");
 }
 
-function item(label: string, ready = false, keywords?: string): ComponentItem {
-  return { label, slug: slugify(label), ready, keywords };
+function item(label: string, ready = false, keywords?: string, source?: string): ComponentItem {
+  return { label, slug: slugify(label), ready, keywords, source };
 }
 
 const groupsInSourceOrder: ComponentGroup[] = [
@@ -57,10 +62,10 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Select", true),
       item("Combobox", true),
       item("Checkbox", true),
-      item("Radio", true, "radio group radiogroup 單選"),
+      item("Radio", true, "radio group radiogroup 單選", "radio-group"),
       item("Switch", true),
       item("Slider", true),
-      item("DatePicker", true, "date picker 日期"),
+      item("DatePicker", true, "date picker 日期", "date-picker"),
       item("File Upload", true),
     ],
   },
@@ -89,11 +94,11 @@ const groupsInSourceOrder: ComponentGroup[] = [
     icon: Compass,
     items: [
       item("Tabs", true),
-      item("Breadcrumbs", true, "breadcrumb 麵包屑"),
+      item("Breadcrumbs", true, "breadcrumb 麵包屑", "breadcrumb"),
       item("Pagination", true),
       item("Stepper", true),
       item("Sidebar", true),
-      item("Dropdown", true, "dropdown menu dropdownmenu 下拉"),
+      item("Dropdown", true, "dropdown menu dropdownmenu 下拉", "dropdown-menu"),
       item("Menu", true),
       item("Anchor Nav", true),
       item("Top Bar", true),
@@ -109,7 +114,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Tooltip", true),
       item("Toast", true),
       item("Drawer", true),
-      item("Inline Alert", true, "alert 警示 提示 橫幅 banner"),
+      item("Inline Alert", true, "alert 警示 提示 橫幅 banner", "alert"),
       item("Command Palette", true),
       item("Loading Overlay", true),
     ],
@@ -129,3 +134,8 @@ export const COMPONENT_BY_LABEL: Record<string, ComponentItem> = Object.fromEntr
 );
 
 export type ComponentLabel = keyof typeof COMPONENT_BY_LABEL;
+
+/** 這個元件的程式在 registry 的哪個檔案。多數就是 slug。 */
+export function componentSource(item: ComponentItem) {
+  return item.source ?? item.slug;
+}

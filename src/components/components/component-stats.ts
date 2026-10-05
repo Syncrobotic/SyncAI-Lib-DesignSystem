@@ -37,3 +37,26 @@ export const VARIANT_OPTION_COUNT = Object.values(COMPONENT_PROPS).reduce(
     ),
   0,
 );
+
+/* ---------------------------------------------------------------------------
+ * 每個元件各自有幾個變體選項，給側邊欄用。
+ *
+ * props 表是以匯出的型別為單位的（Accordion、AccordionItem、AccordionTrigger
+ * 各一筆），而側邊欄的單位是元件，所以這裡照檔案彙總 —— 一個元件就是一個檔案，
+ * 它匯出的所有零件加起來才是這個元件提供的選擇。
+ * ------------------------------------------------------------------------- */
+
+const byFile = new Map<string, number>();
+for (const component of Object.values(COMPONENT_PROPS)) {
+  const file = component.file.split("/").pop()?.replace(/\.tsx$/, "") ?? "";
+  const n = component.props.reduce(
+    (total, prop) => total + (prop.origin === "own" ? optionsOf(prop.type) : 0),
+    0,
+  );
+  byFile.set(file, (byFile.get(file) ?? 0) + n);
+}
+
+/** 這個元件提供幾個變體選項。沒有變體的回 0，呼叫端自己決定要不要畫。 */
+export function variantCount(item: { slug: string; source?: string }) {
+  return byFile.get(item.source ?? item.slug) ?? 0;
+}
