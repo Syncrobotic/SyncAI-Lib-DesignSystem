@@ -55,6 +55,38 @@ export function ScrollTrack({
     return () => observer.disconnect();
   }, [sync]);
 
+  /* 滾輪在這條軌道上就是左右捲。
+   *
+   * 直立的滾輪在一條橫的東西上本來什麼也不會做，使用者只好去找那兩顆按鈕或
+   * 拖捲軸（而捲軸已經藏起來了）。所以把垂直的量轉成水平的量。
+   *
+   * 三件事決定它不會變成捲動陷阱：
+   *   · 捲到任一端就不攔截，手勢原樣還給頁面，頁面照常往下走。
+   *   · 觸控板本來就送得出水平量（deltaX），那種手勢直接放行走原生的。
+   *   · deltaMode 1 的滑鼠報的是「行」不是像素，要換算，否則一格只動 3px。
+   *
+   * 必須用原生監聽並指定 passive: false —— React 的 onWheel 是被動的，
+   * 在那裡呼叫 preventDefault 不會有任何作用，只會收到一則主控台警告。 */
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const onWheel = (event: WheelEvent) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 0) return;
+      const delta = event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY;
+      const atStart = delta < 0 && el.scrollLeft <= 0;
+      const atEnd = delta > 0 && el.scrollLeft >= max - 1;
+      if (atStart || atEnd) return;
+      event.preventDefault();
+      // instant，不是 CSS 的 scroll-smooth：平滑是給那兩顆按鈕一次跳一版用的，
+      // 滾輪要跟著手走，中間補一段動畫只會變成拖泥帶水。
+      el.scrollBy({ left: delta, behavior: "instant" });
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, []);
+
   const page = (direction: 1 | -1) => {
     const el = ref.current;
     if (!el) return;
