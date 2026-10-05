@@ -20,6 +20,30 @@ import { cn } from "@/lib/utils";
  * 之後也能用方向鍵 —— 按鈕是多給的，不是唯一的路。
  * ------------------------------------------------------------------------- */
 
+/**
+ * 把 CSS 的 cubic-bezier 字串變成可以取值的函式。
+ *
+ * 只解 x 用二分法，夠用而且短：一次捲動大約三十幀，每幀多算二十次加減法沒有
+ * 任何感覺，換到的是曲線跟 CSS 裡那條是同一條。解不出來就退回線性。
+ */
+function bezier(value: string): (t: number) => number {
+  const nums = value.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 4) return (t) => t;
+  const [x1, y1, x2, y2] = nums;
+  const curve = (a: number, b: number, t: number) =>
+    3 * a * (1 - t) ** 2 * t + 3 * b * (1 - t) * t ** 2 + t ** 3;
+  return (x) => {
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < 20; i += 1) {
+      const mid = (low + high) / 2;
+      if (curve(x1, x2, mid) < x) low = mid;
+      else high = mid;
+    }
+    return curve(y1, y2, (low + high) / 2);
+  };
+}
+
 export function ScrollTrack({
   /** 給按鈕的無障礙名稱用，例如「基礎元素」。 */
   label,
@@ -87,6 +111,57 @@ export function ScrollTrack({
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
+  /* 按箭頭時自己走動畫，而不是交給 scrollBy 的 smooth。
+   *
+   * 原生的平滑捲動沒有任何旋鈕：時間與曲線都是瀏覽器決定的，480px 大概兩百多
+   * 毫秒就到了，快到看不清楚自己走了多遠。這裡把時間拉到系統的 duration-slow，
+   * 曲線用系統的 easing-standard —— 兩個都是從 CSS 讀出來的，不是另外抄一份數
+   * 字放在 JS 裡等它們哪天對不起來。 */
+  const animation = React.useRef(0);
+
+  const glideTo = (el: HTMLDivElement, to: number) => {
+    cancelAnimationFrame(animation.current);
+    el.style.scrollSnapType = "";
+    const from = el.scrollLeft;
+    const distance = to - from;
+    if (Math.abs(distance) < 1) return;
+
+    const styles = getComputedStyle(el);
+    // 單位要看：這個 token 寫的是 500ms，但計算值會被瀏覽器正規化成 .5s，
+    // 直接 parseFloat 會拿到 0.5，動畫於是在半毫秒內跑完 —— 落點正確，卻完全
+    // 看不到它移動過。
+    const raw = styles.getPropertyValue("--duration-slow").trim();
+    const parsed = Number.parseFloat(raw);
+    const ms = Number.isFinite(parsed) && parsed > 0 ? (raw.endsWith("ms") ? parsed : parsed * 1000) : 500;
+    const ease = bezier(styles.getPropertyValue("--easing-standard"));
+
+    // 減少動態時直接到位。走一段縮短的動畫仍然是動畫，而這個設定的意思是不要。
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.scrollLeft = to;
+      return;
+    }
+
+
+    // 動畫期間關掉吸附。mandatory 會把每一幀設下去的位置都拉回最近的卡片邊界，
+    // 於是三十幀的曲線被量化成「0、240、480」三跳 —— 位置是對的，但看起來就是
+    // 瞬移。原生的 smooth 不會有這個問題，因為吸附與捲動都是瀏覽器自己在排。
+    // 終點本來就落在吸附點上，所以結束時把它放回去不會再跳一次。
+    el.style.scrollSnapType = "none";
+    const started = performance.now();
+    const frame = (now: number) => {
+      const t = Math.min(1, (now - started) / ms);
+      el.scrollLeft = from + distance * ease(t);
+      if (t < 1) {
+        animation.current = requestAnimationFrame(frame);
+      } else {
+        el.style.scrollSnapType = "";
+      }
+    };
+    animation.current = requestAnimationFrame(frame);
+  };
+
+  React.useEffect(() => () => cancelAnimationFrame(animation.current), []);
+
   const page = (direction: 1 | -1) => {
     const el = ref.current;
     if (!el) return;
@@ -101,7 +176,8 @@ export function ScrollTrack({
       first && second
         ? second.getBoundingClientRect().left - first.getBoundingClientRect().left
         : el.clientWidth / 2;
-    el.scrollBy({ left: direction * stride * 2, behavior: "smooth" });
+    const max = el.scrollWidth - el.clientWidth;
+    glideTo(el, Math.max(0, Math.min(max, el.scrollLeft + direction * stride * 2)));
   };
 
   // 捲得動的那一側讓卡片淡出去，告訴眼睛「這條還有」。只淡真的還有東西的那一
@@ -127,7 +203,7 @@ export function ScrollTrack({
           // `visible` 會被採用值改成 `auto` —— 這條軌道於是多出一條垂直捲動，
           // 而且真的捲得動：還沒進場的卡片帶著 slideUp 的 y:24 坐在下面，撐出
           // 16px 的捲動範圍，橫向的卡片就變成可以上下滑。
-          "flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden scroll-smooth",
+          "flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden",
           // 捲軸是給按鈕頂掉的，不是忘了處理。Firefox 吃 scrollbar-width，
           // Safari 只認 ::-webkit-scrollbar，兩個都要寫。
           "[scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
