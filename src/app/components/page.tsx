@@ -1,7 +1,5 @@
-import Link from "next/link";
-
 import { COMPONENT_GROUPS } from "@/components/components/component-pages";
-import { ComponentPreview } from "@/components/components/overview-previews";
+import { OverviewCard } from "@/components/components/overview-card";
 import { ScrollTrack } from "@/components/components/scroll-track";
 import { Reveal } from "@/components/motion/reveal";
 
@@ -18,41 +16,6 @@ import { Reveal } from "@/components/motion/reveal";
  * 每一類是一條橫向捲軌而不是換行的格線：格線會把「導航有 9 個」變成兩列高高低
  * 低的區塊，分類之間的比重就看不出來了。一類一行，橫著看完，跟目錄的形狀一致。
  * ------------------------------------------------------------------------- */
-
-function ComponentCard({ label, slug }: { label: string; slug: string }) {
-  return (
-    <Link
-      href={`/components/${slug}`}
-      className={[
-        "flex h-48 w-56 shrink-0 snap-start flex-col overflow-hidden rounded-xl",
-        "border border-(--fc-hairline) bg-(--bg-surface)",
-        "shadow-[0_1px_2px_0_rgba(0,0,0,0.06)]",
-        // translate 在 Tailwind v4 是自己的屬性，不在 transform 底下 —— 過渡
-        // 名單裡寫 transform 的話這個上浮永遠是瞬間完成的。
-        "transition-[translate,border-color,box-shadow] duration-200 ease-standard",
-        "hover:-translate-y-1 hover:border-(--fc-brand-ink)/40",
-        "hover:shadow-[0_8px_16px_-6px_rgba(0,0,0,0.12)]",
-        "motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        "focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none",
-      ].join(" ")}
-    >
-      {/* 上半：元件本身。整張卡是連結，所以預覽不吃指標也不進無障礙樹 ——
-          讀螢幕的人聽到的是元件名字，不是一個假的輸入框。 */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none flex flex-1 items-center justify-center overflow-hidden p-3 select-none"
-      >
-        <ComponentPreview label={label} />
-      </div>
-
-      {/* 下半：英文名。一條細線把它和預覽分開，否則元件自己的邊框會跟名字黏成
-          一塊，看起來像元件的一部分。 */}
-      <div className="border-t border-(--fc-hairline) px-4 py-2.5">
-        <span className="font-sans text-sm font-medium text-(--text-secondary)">{label}</span>
-      </div>
-    </Link>
-  );
-}
 
 export default function ComponentsOverviewPage() {
   const total = COMPONENT_GROUPS.reduce((n, group) => n + group.items.length, 0);
@@ -87,7 +50,7 @@ export default function ComponentsOverviewPage() {
 
               <ScrollTrack label={group.label}>
                 {group.items.map((item) => (
-                  <ComponentCard key={item.slug} label={item.label} slug={item.slug} />
+                  <OverviewCard key={item.slug} label={item.label} slug={item.slug} />
                 ))}
               </ScrollTrack>
             </section>
