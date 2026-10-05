@@ -80,10 +80,16 @@ export function ComponentsSidebar({ variant = "rail" }: { variant?: SidebarVaria
                       active={active}
                       className={cn(!it.ready && !active && "opacity-70")}
                     >
-                      <Link href={href} className="flex w-full items-center justify-between gap-2">
+                      {/* pr-3 對齊群組抬頭的收合箭頭：抬頭那一列有 12 的右內距，
+                          而子項目沒有，不補的話數字會比箭頭多出去 12。 */}
+                      <Link href={href} className="flex w-full items-center justify-between gap-2 pr-3">
                         <span className="truncate">{it.label}</span>
                         {variants > 0 ? (
-                          <span className="shrink-0 font-sans text-xs tabular-nums text-(--text-secondary)">
+                          // 85% 不是隨手挑的：這一列在亮色下的底是白的，80% 量出來
+                          // 4.31，已經低於 AA 的 4.5。85% 是亮色 4.90、深色 6.38。
+                          // font-normal 釘住：目前這一列是粗體的，數字跟著粗起來就會跟其他列
+                          // 的數字長得不一樣，而它在每一列都是同一種東西。
+                          <span className="shrink-0 font-sans text-xs font-normal tabular-nums text-(--text-secondary)/85">
                             {variants}
                             {/* 單獨一個數字在讀屏上沒有意思，補一個看不見的單位。 */}
                             <span className="sr-only"> 種變體</span>
