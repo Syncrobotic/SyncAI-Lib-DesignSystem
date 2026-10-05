@@ -64,7 +64,7 @@ export default function ComponentsOverviewPage() {
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">
             Components
           </h1>
-          <p className="max-w-[60ch] text-base leading-[1.6] text-(--fc-body)">
+          <p className="text-base leading-[1.6] text-(--fc-body)">
             {total} 個元件，分成五類。每張卡片只放該元件的預設型態 ——
             想看變體、狀態與完整的 API，點進去就是那一個元件自己的頁面。
           </p>
