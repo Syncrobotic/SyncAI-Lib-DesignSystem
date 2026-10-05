@@ -1,4 +1,5 @@
 import { COMPONENT_GROUPS } from "@/components/components/component-pages";
+import { VARIANT_OPTION_COUNT } from "@/components/components/component-stats";
 import { ComponentPreview } from "@/components/components/overview-previews";
 import { OverviewCard } from "@/components/components/overview-card";
 import { ScrollTrack } from "@/components/components/scroll-track";
@@ -29,7 +30,7 @@ export default function ComponentsOverviewPage() {
             Components
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            共 {total} 個元件，分成 {COMPONENT_GROUPS.length} 類，每張卡片只放預設型態，點進去可以看它的變體、狀態與完整的 API。
+            共 {total} 個元件，分成 {COMPONENT_GROUPS.length} 類，另有 {VARIANT_OPTION_COUNT} 種變體可選，卡片上只放預設型態，點進去才看得到全部。
           </p>
         </header>
       </Reveal>
