@@ -44,6 +44,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
   })),
   { title: "元件總覽", href: "/components", section: "Components", keywords: "overview 全部 all 目錄 gallery" },
   { title: "組合總覽", href: "/patterns", section: "Patterns", keywords: "overview 全部 all 目錄 gallery pattern" },
+  { title: "範本總覽", href: "/templates", section: "Templates", keywords: "overview 全部 all 目錄 gallery template" },
   { title: "更新紀錄", href: "/changelog", section: "Changelog", keywords: "changelog 版本 release" },
 ];
 

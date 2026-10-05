@@ -28,8 +28,7 @@ export default function PatternsOverviewPage() {
             Patterns
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            {total} 個組合，分成 {families.length} 個家族。一個 pattern 不是一個元件，而是「哪幾個元件一起解決哪一件事」——
-            所以它站在 Components（一個東西與它的所有狀態）與 Templates（一整頁）之間。點一張卡片就直接落在那一段上。
+            共 {total} 個組合，分成 {families.length} 個家族，每一個都是幾個元件一起解決一件事，點一張卡片就直接落在那一段上。
           </p>
         </header>
       </Reveal>
@@ -38,12 +37,11 @@ export default function PatternsOverviewPage() {
         {families.map((page) => (
           <Reveal key={page.slug}>
             <section className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-(--fc-section-rule) pb-2">
+              <div className="flex items-baseline justify-between gap-3 border-b border-(--fc-section-rule) pb-2">
                 <h2 className="flex items-center gap-2 font-sans text-xl/[normal] font-bold tracking-[-0.02px] text-(--fc-brand-ink)">
                   <page.icon className="size-5 shrink-0" aria-hidden="true" />
                   {page.label}
                 </h2>
-                <span className="font-sans text-sm text-(--text-secondary)">{page.zh}</span>
                 <span className="font-sans text-sm text-(--text-secondary)">{page.sections.length} 個</span>
               </div>
 
@@ -58,7 +56,6 @@ export default function PatternsOverviewPage() {
                       key={id}
                       layout="grid"
                       label={section.label}
-                      caption={section.zh}
                       href={`/patterns/${page.slug}#${section.slug}`}
                       preview={<PatternPreview id={id} label={section.label} />}
                       index={index}

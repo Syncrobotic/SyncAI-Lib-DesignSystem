@@ -35,6 +35,7 @@ export function OverviewCard({
   preview,
   caption,
   layout = "track",
+  heightClass,
   index = 0,
 }: {
   /** 卡片底下的名字，也是它的可及名稱。 */
@@ -47,6 +48,9 @@ export function OverviewCard({
   /** `track` 是橫向捲軌裡的一張（固定寬、吸附邊界）；`grid` 是格線裡的一格，
    *  寬度交給格子決定。兩者只差在外框怎麼量，卡片裡面完全一樣。 */
   layout?: "track" | "grid";
+  /** 覆寫卡片高度。Templates 放的是整頁的縮圖，需要接近頁面的比例，不是
+   *  元件那種一格一物的矮卡。 */
+  heightClass?: string;
   index?: number;
 }) {
   const router = useRouter();
@@ -89,7 +93,7 @@ export function OverviewCard({
       className={cn(
         // 多一行說明就多一行的高度。不這麼做的話，預覽區會被那一行吃掉 12px，
         // 而卡片的尺寸是固定的 —— 被吃掉的部分只會變成裁切。
-        caption ? "h-52" : "h-48",
+        heightClass ?? (caption ? "h-52" : "h-48"),
         layout === "track" ? "w-56" : "w-full",
         "group/card relative flex flex-col overflow-hidden rounded-xl",
         "border border-(--fc-hairline) bg-(--bg-surface)",

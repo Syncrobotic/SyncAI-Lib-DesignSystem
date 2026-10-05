@@ -29,8 +29,7 @@ export default function ComponentsOverviewPage() {
             Components
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            {total} 個元件，分成五類。每張卡片只放該元件的預設型態 ——
-            想看變體、狀態與完整的 API，點進去就是那一個元件自己的頁面。
+            共 {total} 個元件，分成 {COMPONENT_GROUPS.length} 類，每張卡片只放預設型態，點進去可以看它的變體、狀態與完整的 API。
           </p>
         </header>
       </Reveal>
@@ -41,7 +40,7 @@ export default function ComponentsOverviewPage() {
             <section className="flex flex-col gap-4">
               {/* 類別名稱與總數。數字是查 component-pages.ts 當場算的，不是
                   手寫的 —— 手寫的那一刻就開始等著過期。 */}
-              <div className="flex items-baseline gap-3 border-b border-(--fc-section-rule) pb-2">
+              <div className="flex items-baseline justify-between gap-3 border-b border-(--fc-section-rule) pb-2">
                 <h2 className="flex items-center gap-2 font-sans text-xl/[normal] font-bold tracking-[-0.02px] text-(--fc-brand-ink)">
                   <group.icon className="size-5 shrink-0" aria-hidden="true" />
                   {group.label}
