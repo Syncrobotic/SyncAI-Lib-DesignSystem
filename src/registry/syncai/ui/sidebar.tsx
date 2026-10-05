@@ -387,9 +387,12 @@ function SidebarGroup({
         </span>
         {hasChildren ? (
           <SidebarLabel hidden={collapsed}>
+            {/* 16，對齊這條軌自己的選單鈕。原本是 10 —— 全系統最小的一個箭頭，
+                而且是這個檔案裡唯一沒有標註 Figma 節點的尺寸，其餘的測量都有。
+                旁邊的分類圖示是 20，10 的箭頭在它旁邊讀起來不像一個可以按的東西。 */}
             <ChevronDown
               className={cn(
-                "size-2.5 shrink-0 transition-transform duration-350 ease-standard",
+                "size-4 shrink-0 transition-transform duration-350 ease-standard",
                 showChildren && "rotate-180",
               )}
               aria-hidden="true"
