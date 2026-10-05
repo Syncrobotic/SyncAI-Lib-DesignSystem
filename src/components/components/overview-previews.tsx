@@ -88,7 +88,12 @@ const treeData = [
   },
 ];
 
-const PREVIEWS: Record<string, React.ReactNode> = {
+/* 有些元件靜止的時候看不出它是做什麼的 —— 一個關著的開關跟一張貼紙沒兩樣。
+ * 這些寫成函式，吃卡片的 active（指標或鍵盤焦點在卡上）。切換的是元件自己的
+ * prop，動畫是元件本來就有的那一條，這裡沒有另外畫。 */
+type Preview = React.ReactNode | ((active: boolean) => React.ReactNode);
+
+const PREVIEWS: Record<string, Preview> = {
   /* ------------------------------- 基礎元素 ------------------------------- */
   Button: <Button>Button</Button>,
   Badge: <Badge>Badge</Badge>,
@@ -132,22 +137,28 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       ]}
     />
   ),
-  Checkbox: (
+  Checkbox: (active: boolean) => (
     <div className="flex items-center gap-2">
-      <Checkbox defaultChecked />
+      <Checkbox checked={active} />
       <span className="font-sans text-sm text-(--fc-body)">Checkbox</span>
     </div>
   ),
-  Radio: (
-    <RadioGroup defaultValue="a" className="flex items-center gap-2">
-      <RadioGroupItem value="a" />
-      <span className="font-sans text-sm text-(--fc-body)">Radio</span>
+  Radio: (active: boolean) => (
+    <RadioGroup value={active ? "b" : "a"} className="flex flex-col gap-2">
+      <label className="flex items-center gap-2 font-sans text-sm text-(--fc-body)">
+        <RadioGroupItem value="a" />
+        每月
+      </label>
+      <label className="flex items-center gap-2 font-sans text-sm text-(--fc-body)">
+        <RadioGroupItem value="b" />
+        每年
+      </label>
     </RadioGroup>
   ),
-  Switch: <Switch defaultChecked />,
-  Slider: (
+  Switch: (active: boolean) => <Switch checked={active} />,
+  Slider: (active: boolean) => (
     <div className="w-36">
-      <Slider defaultValue={[60]} />
+      <Slider value={[active ? 88 : 42]} />
     </div>
   ),
   DatePicker: (
@@ -234,9 +245,10 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       </DescriptionList>
     </div>
   ),
-  Accordion: (
+  Accordion: (active: boolean) => (
     <div className="w-44">
-      <Accordion type="single" collapsible defaultValue="a">
+      {/* 靜止時收著、指標過來才展開 —— 收合本來就是這個元件在做的事。 */}
+      <Accordion type="single" collapsible value={active ? "a" : ""}>
         <AccordionItem value="a">
           <AccordionTrigger>Accordion</AccordionTrigger>
           <AccordionContent>收納起來的內容。</AccordionContent>
@@ -289,15 +301,15 @@ const PREVIEWS: Record<string, React.ReactNode> = {
       <EmptyState size="sm" icon={<Search />} title="沒有結果" />
     </Shrink>
   ),
-  Progress: (
+  Progress: (active: boolean) => (
     <div className="w-36">
-      <Progress value={62} />
+      <Progress value={active ? 92 : 38} />
     </div>
   ),
 
   /* --------------------------------- 導航 --------------------------------- */
-  Tabs: (
-    <Tabs defaultValue="a">
+  Tabs: (active: boolean) => (
+    <Tabs value={active ? "b" : "a"}>
       <TabsList>
         <TabsTrigger value="a">Overview</TabsTrigger>
         <TabsTrigger value="b">Usage</TabsTrigger>
@@ -477,10 +489,11 @@ const PREVIEWS: Record<string, React.ReactNode> = {
  * 卡片中央的那一個元件。查不到就畫元件名，並在開發模式喊一聲 —— 空白的卡片
  * 跟「這個元件還沒有預覽」長得一樣，而那是兩件事。
  */
-export function ComponentPreview({ label }: { label: string }) {
-  const preview = PREVIEWS[label];
+export function ComponentPreview({ label, active = false }: { label: string; active?: boolean }) {
+  const entry = PREVIEWS[label];
+  const preview = typeof entry === "function" ? entry(active) : entry;
 
-  if (process.env.NODE_ENV === "development" && !preview) {
+  if (process.env.NODE_ENV === "development" && !entry) {
     console.warn(`[components/overview] 「${label}」沒有預覽，請在 overview-previews.tsx 補一個預設型態。`);
   }
 

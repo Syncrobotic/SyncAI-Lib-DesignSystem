@@ -65,6 +65,16 @@ export function ScrollTrack({
 
   const scrollable = !(edges.start && edges.end);
 
+  // 捲得動的那一側讓卡片淡出去，告訴眼睛「這條還有」。只淡真的還有東西的那一
+  // 邊 —— 兩邊都淡的話，停在開頭時第一張卡會無緣無故缺一角。
+  const fade = [
+    edges.start ? null : "transparent 0, #000 32px",
+    edges.end ? null : "#000 calc(100% - 32px), transparent 100%",
+  ].filter(Boolean);
+  const maskImage = fade.length
+    ? `linear-gradient(to right, ${[edges.start ? "#000 0" : null, ...fade].filter(Boolean).join(", ")})`
+    : undefined;
+
   return (
     <div className={cn("relative", className)}>
       <div
@@ -85,7 +95,11 @@ export function ScrollTrack({
           "rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
           // 卡片有 hover 上浮，溢位被裁掉的話浮起來的那 4px 會被切平。
           "py-2",
+          // 遮罩要跟著捲動改，所以走 style 而不是 class —— 它的值是兩個邊緣
+          // 狀態算出來的，不是一組固定的可能性。
+          "transition-[mask-image] duration-200 ease-standard",
         )}
+        style={maskImage ? { maskImage, WebkitMaskImage: maskImage } : undefined}
       >
         {children}
       </div>

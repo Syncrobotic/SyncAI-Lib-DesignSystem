@@ -49,8 +49,8 @@ export default function ComponentsOverviewPage() {
               </div>
 
               <ScrollTrack label={group.label}>
-                {group.items.map((item) => (
-                  <OverviewCard key={item.slug} label={item.label} slug={item.slug} />
+                {group.items.map((item, index) => (
+                  <OverviewCard key={item.slug} label={item.label} slug={item.slug} index={index} />
                 ))}
               </ScrollTrack>
             </section>

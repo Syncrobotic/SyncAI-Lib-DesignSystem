@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { ComponentPreview } from "@/components/components/overview-previews";
+import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
@@ -28,8 +29,11 @@ import { cn } from "@/lib/utils";
 
 const FOCUSABLE = 'a,button,input,select,textarea,summary,[contenteditable],[tabindex]:not([tabindex="-1"])';
 
-export function OverviewCard({ label, slug }: { label: string; slug: string }) {
+export function OverviewCard({ label, slug, index = 0 }: { label: string; slug: string; index?: number }) {
   const router = useRouter();
+  // 指標或鍵盤焦點停在這張卡上。交給預覽，讓會動的那幾個元件動起來 —— 動的是
+  // 元件自己的 prop（開關被打開、進度被推高），不是另外畫一套動畫。
+  const [active, setActive] = React.useState(false);
   const href = `/components/${slug}`;
   const preview = React.useRef<HTMLDivElement>(null);
 
@@ -55,9 +59,17 @@ export function OverviewCard({ label, slug }: { label: string; slug: string }) {
   }, []);
 
   return (
+    // 一張一張浮上來，而不是整排同時出現。延遲到第九張就封頂，不然一排十二張
+    // 的尾巴要等半秒才看得到，那不是節奏，是延遲。
+    <Reveal className="shrink-0 snap-start" delay={Math.min(index, 8) * 0.04}>
     <div
+      onPointerEnter={() => setActive(true)}
+      onPointerLeave={() => setActive(false)}
+      // 鍵盤走到這張卡時也要活起來，不然只有滑鼠使用者看得到。
+      onFocusCapture={() => setActive(true)}
+      onBlurCapture={() => setActive(false)}
       className={cn(
-        "group/card relative flex h-48 w-56 shrink-0 snap-start flex-col overflow-hidden rounded-xl",
+        "group/card relative flex h-48 w-56 flex-col overflow-hidden rounded-xl",
         "border border-(--fc-hairline) bg-(--bg-surface)",
         "shadow-[0_1px_2px_0_rgba(0,0,0,0.06)]",
         // translate 在 Tailwind v4 是自己的屬性，不在 transform 底下 —— 過渡
@@ -88,7 +100,7 @@ export function OverviewCard({ label, slug }: { label: string; slug: string }) {
         }}
         className="relative z-10 flex flex-1 items-center justify-center overflow-hidden p-3 select-none"
       >
-        <ComponentPreview label={label} />
+        <ComponentPreview label={label} active={active} />
       </div>
 
       {/* 下半：英文名。一條細線把它和預覽分開，否則元件自己的邊框會跟名字黏成
@@ -99,5 +111,6 @@ export function OverviewCard({ label, slug }: { label: string; slug: string }) {
         <span className="font-sans text-sm font-medium text-(--text-secondary)">{label}</span>
       </div>
     </div>
+    </Reveal>
   );
 }
