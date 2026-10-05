@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import { ComponentPreview } from "@/components/components/overview-previews";
+import { CardActive } from "@/components/components/card-active";
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
@@ -29,16 +29,30 @@ import { cn } from "@/lib/utils";
 
 const FOCUSABLE = 'a,button,input,select,textarea,summary,[contenteditable],[tabindex]:not([tabindex="-1"])';
 
-export function OverviewCard({ label, slug, index = 0 }: { label: string; slug: string; index?: number }) {
+export function OverviewCard({
+  label,
+  href,
+  preview,
+  caption,
+  index = 0,
+}: {
+  /** 卡片底下的名字，也是它的可及名稱。 */
+  label: string;
+  href: string;
+  /** 卡片中央那一塊。由呼叫端給，所以元件總覽與 Patterns 總覽共用同一張卡。 */
+  preview: React.ReactNode;
+  /** 名字底下的第二行，Patterns 用來放中文名。 */
+  caption?: string;
+  index?: number;
+}) {
   const router = useRouter();
-  // 指標或鍵盤焦點停在這張卡上。交給預覽，讓會動的那幾個元件動起來 —— 動的是
-  // 元件自己的 prop（開關被打開、進度被推高），不是另外畫一套動畫。
+  // 指標或鍵盤焦點停在這張卡上。透過 context 交給預覽，讓會動的那幾個元件動起來
+  // —— 動的是元件自己的 prop（開關被打開、進度被推高），不是另外畫一套動畫。
   const [active, setActive] = React.useState(false);
-  const href = `/components/${slug}`;
-  const preview = React.useRef<HTMLDivElement>(null);
+  const previewRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    const el = preview.current;
+    const el = previewRef.current;
     if (!el) return;
     // Radix 的零件掛載後會自己補 tabIndex（Select 的 trigger、Tabs 的每一顆），
     // 一次性清掉會被它們加回來，所以要盯著。但這個 observer 監看的正是自己要改
@@ -69,7 +83,10 @@ export function OverviewCard({ label, slug, index = 0 }: { label: string; slug: 
       onFocusCapture={() => setActive(true)}
       onBlurCapture={() => setActive(false)}
       className={cn(
-        "group/card relative flex h-48 w-56 flex-col overflow-hidden rounded-xl",
+        // 多一行說明就多一行的高度。不這麼做的話，預覽區會被那一行吃掉 12px，
+        // 而卡片的尺寸是固定的 —— 被吃掉的部分只會變成裁切。
+        caption ? "h-52" : "h-48",
+        "group/card relative flex w-56 flex-col overflow-hidden rounded-xl",
         "border border-(--fc-hairline) bg-(--bg-surface)",
         "shadow-[0_1px_2px_0_rgba(0,0,0,0.06)]",
         // translate 在 Tailwind v4 是自己的屬性，不在 transform 底下 —— 過渡
@@ -89,7 +106,7 @@ export function OverviewCard({ label, slug, index = 0 }: { label: string; slug: 
 
       {/* 上半：元件本身，疊在連結上面，所以它收得到指標。 */}
       <div
-        ref={preview}
+        ref={previewRef}
         aria-hidden="true"
         // 捕捉階段：在元件自己的 onClick 之前就接手，所以點 Switch 不會切開關、
         // 點 Select 不會展開選單，一律是「帶我去這個元件的頁面」。
@@ -100,15 +117,18 @@ export function OverviewCard({ label, slug, index = 0 }: { label: string; slug: 
         }}
         className="relative z-10 flex flex-1 items-center justify-center overflow-hidden p-3 select-none"
       >
-        <ComponentPreview label={label} active={active} />
+        <CardActive.Provider value={active}>{preview}</CardActive.Provider>
       </div>
 
       {/* 下半：英文名。一條細線把它和預覽分開，否則元件自己的邊框會跟名字黏成
           一塊，看起來像元件的一部分。 */}
       {/* 不給它 position —— 有定位的連結層會畫在沒有定位的內容上面，所以這一條
           仍然是可以點的。加上 relative 的話它會蓋過連結，整條名字就變成死區。 */}
-      <div className="border-t border-(--fc-hairline) px-4 py-2.5">
-        <span className="font-sans text-sm font-medium text-(--text-secondary)">{label}</span>
+      <div className="flex min-w-0 flex-col border-t border-(--fc-hairline) px-4 py-2.5">
+        <span className="truncate font-sans text-sm font-medium text-(--text-secondary)">{label}</span>
+        {caption ? (
+          <span className="truncate font-sans text-xs text-(--text-secondary)/70">{caption}</span>
+        ) : null}
       </div>
     </div>
     </Reveal>

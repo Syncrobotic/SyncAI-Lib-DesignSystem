@@ -3,6 +3,6 @@
 export const SITE_NAV_LINKS: { href: string; label: string; section: string }[] = [
   { href: "/foundations", label: "Foundations", section: "/foundations" },
   { href: "/components", label: "Components", section: "/components" },
-  { href: "/patterns/forms", label: "Patterns", section: "/patterns" },
+  { href: "/patterns", label: "Patterns", section: "/patterns" },
   { href: "/templates/analytics", label: "Templates", section: "/templates" },
 ];

@@ -48,12 +48,13 @@ import { Select, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select"
 import { Skeleton } from "@/registry/syncai/ui/skeleton";
 import { Slider } from "@/registry/syncai/ui/slider";
 import { Statistic, StatisticLabel, StatisticValue } from "@/registry/syncai/ui/statistic";
-import { Stepper, StepperIndicator, StepperItem, StepperTitle } from "@/registry/syncai/ui/stepper";
+import { Stepper, StepperContent, StepperItem, StepperTitle } from "@/registry/syncai/ui/stepper";
 import { Switch } from "@/registry/syncai/ui/switch";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncai/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/registry/syncai/ui/tabs";
 import { Timeline, TimelineContent, TimelineItem, TimelineTitle } from "@/registry/syncai/ui/timeline";
 import { TreeView } from "@/registry/syncai/ui/tree-view";
+import { useCardActive } from "@/components/components/card-active";
 import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
@@ -347,18 +348,22 @@ const PREVIEWS: Record<string, Preview> = {
     </Pagination>
   ),
   Stepper: (
-    <Shrink className="w-[220px] scale-90">
-      <Stepper>
-        <StepperItem step={1}>
-          <StepperIndicator status="completed" />
-          <StepperTitle>選方案</StepperTitle>
+    // 直向、status 掛在 item 上。橫排在 222 寬裡會把標題疊在一起，而另外放一個
+    // StepperIndicator 會多出一個空格子 —— item 自己就會畫指示器。
+    <div className="w-40">
+      <Stepper orientation="vertical">
+        <StepperItem step={1} status="completed" orientation="vertical">
+          <StepperContent>
+            <StepperTitle>選方案</StepperTitle>
+          </StepperContent>
         </StepperItem>
-        <StepperItem step={2}>
-          <StepperIndicator status="current" />
-          <StepperTitle>付款</StepperTitle>
+        <StepperItem step={2} status="current" orientation="vertical">
+          <StepperContent>
+            <StepperTitle>付款</StepperTitle>
+          </StepperContent>
         </StepperItem>
       </Stepper>
-    </Shrink>
+    </div>
   ),
   Sidebar: (
     // 整頁高的導覽軌，縮成一張縮圖看它的形狀。
@@ -471,13 +476,12 @@ const PREVIEWS: Record<string, Preview> = {
     </Shrink>
   ),
   "Command Palette": (
-    // 清單在這裡不必自己捲 —— 預覽收得到指標，留一條 15px 的捲動區在卡片裡，
-    // 滑過去滾滾輪會捲到它而不是捲頁面。把它放高到不捲會讓整張面板超出卡片 9px，
-    // 所以是關掉捲動而不是撐開高度。
-    <Shrink className="w-[200px] [&_[data-slot=command-palette-list]]:overflow-hidden">
+    // 群組標題固定佔 31px（pt-3 pb-1 加一行 10px 字），在這張卡裡放不下，收起來
+    // 之後整個清單就裝得進去 —— 不必再關掉它的捲動、也就不會有半列被切掉。
+    <Shrink className="w-[200px] [&_[data-slot=command-palette-group]>p]:hidden">
       <CommandPaletteSurface
         showFooter={false}
-        listMaxHeight={64}
+        listMaxHeight={56}
         placeholder="輸入指令…"
         groups={[
           { heading: "前往", items: [{ value: "settings", label: "設定", icon: Settings }] },
@@ -492,7 +496,8 @@ const PREVIEWS: Record<string, Preview> = {
  * 卡片中央的那一個元件。查不到就畫元件名，並在開發模式喊一聲 —— 空白的卡片
  * 跟「這個元件還沒有預覽」長得一樣，而那是兩件事。
  */
-export function ComponentPreview({ label, active = false }: { label: string; active?: boolean }) {
+export function ComponentPreview({ label }: { label: string }) {
+  const active = useCardActive();
   const entry = PREVIEWS[label];
   const preview = typeof entry === "function" ? entry(active) : entry;
 

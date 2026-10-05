@@ -1,4 +1,5 @@
 import { COMPONENT_GROUPS } from "@/components/components/component-pages";
+import { ComponentPreview } from "@/components/components/overview-previews";
 import { OverviewCard } from "@/components/components/overview-card";
 import { ScrollTrack } from "@/components/components/scroll-track";
 import { Reveal } from "@/components/motion/reveal";
@@ -50,7 +51,13 @@ export default function ComponentsOverviewPage() {
 
               <ScrollTrack label={group.label}>
                 {group.items.map((item, index) => (
-                  <OverviewCard key={item.slug} label={item.label} slug={item.slug} index={index} />
+                  <OverviewCard
+                    key={item.slug}
+                    label={item.label}
+                    href={`/components/${item.slug}`}
+                    preview={<ComponentPreview label={item.label} />}
+                    index={index}
+                  />
                 ))}
               </ScrollTrack>
             </section>

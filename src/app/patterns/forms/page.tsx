@@ -795,6 +795,7 @@ export default function FormsPatternPage() {
       <BrandScope>
         <div className="flex flex-col gap-32">
         <Reveal>
+          <div id="create-rename" className="scroll-mt-24">
           <ShowcaseSection
             title="01. Create & Rename"
             uses={["Field", "Input", "Select", "Switch", "Button", "Dialog", "List", "Badge"]}
@@ -806,9 +807,11 @@ export default function FormsPatternPage() {
               <CreateAndRename />
             </PreviewPanel>
           </ShowcaseSection>
+          </div>
         </Reveal>
 
         <Reveal>
+          <div id="settings" className="scroll-mt-24">
           <ShowcaseSection
             title="02. Settings that Save Themselves"
             uses={["Switch", "Field", "Input", "Select", "List", "Button", "Dialog"]}
@@ -820,6 +823,7 @@ export default function FormsPatternPage() {
               <SettingsScenario />
             </PreviewPanel>
           </ShowcaseSection>
+          </div>
         </Reveal>
         </div>
       </BrandScope>

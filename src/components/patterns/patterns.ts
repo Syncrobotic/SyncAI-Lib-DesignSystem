@@ -202,12 +202,6 @@ export const PATTERN_PAGES: PatternPage[] = [
         blurb: "知不知道還要多久、這段時間還能不能做別的事 —— 兩個問題決定用哪一種。",
       },
       {
-        slug: "loading",
-        label: "Loading States",
-        zh: "載入中",
-        blurb: "知不知道還要多久、這段時間還能不能做別的事 —— 兩個問題決定用哪一種。",
-      },
-      {
         slug: "confirmation",
         label: "Confirmation Dialogs",
         zh: "刪除與危險操作確認",
