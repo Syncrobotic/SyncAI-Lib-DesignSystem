@@ -26,7 +26,9 @@ export default function TemplatesOverviewPage() {
             Templates
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            共 {TEMPLATE_PAGES.length} 種情境、{TEMPLATE_VIEW_COUNT} 個檢視，每一種都是一整頁，由元件與組合拼起來，可以直接當成產品的起點。
+            涵蓋 {TEMPLATE_PAGES.length} 種高頻業務情境與 {TEMPLATE_VIEW_COUNT}{" "}
+            款完整頁面檢視，無縫整合 Foundations、Components 與
+            Patterns，提供可以直接作為產品開發起點的完整佈局，大幅縮短從原型設計到生產線上線的週期。
           </p>
         </header>
       </Reveal>

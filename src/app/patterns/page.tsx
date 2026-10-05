@@ -28,7 +28,8 @@ export default function PatternsOverviewPage() {
             Patterns
           </h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            共 {total} 個組合，分成 {families.length} 個家族，每一個都是幾個元件一起解決一件事，點一張卡片就直接落在那一段上。
+            嚴選 {total} 種標準化互動組合，歸納為 {families.length}{" "}
+            大情境家族，每一個 Pattern 皆由基礎元件組合而成，專注解決特定的使用者任務流程，卡片點擊即可流暢跳轉至對應情境的設計規範與開發解法。
           </p>
         </header>
       </Reveal>
