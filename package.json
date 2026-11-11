@@ -9,13 +9,14 @@
     "start": "next start -p 3000",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
-    "registry:build": "node scripts/build-registry.mjs && pnpm dlx shadcn@latest build",
+    "registry:build": "node scripts/build-registry.mjs && pnpm dlx shadcn@latest build && node scripts/link-registry.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "prepare": "lefthook install || true",
     "props:build": "node scripts/build-props.mjs",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "registry:check": "node scripts/check-registry.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

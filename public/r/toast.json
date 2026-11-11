@@ -9,7 +9,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "alert"
+    "http://localhost:3000/r/alert.json"
   ],
   "files": [
     {

@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "select"
+    "http://localhost:3000/r/select.json"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "calendar",
-    "input"
+    "http://localhost:3000/r/calendar.json",
+    "http://localhost:3000/r/input.json"
   ],
   "files": [
     {

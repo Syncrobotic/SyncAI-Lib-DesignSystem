@@ -32,11 +32,40 @@ pnpm registry:build   # regenerate public/r/*.json
 
 ## Using components (registry)
 
-Components are distributed as a shadcn registry. Consume them from another project:
+Components ship as a shadcn registry: 51 items, each one source you own rather
+than a package you depend on. Pull one into another project and its own
+dependencies come with it.
 
 ```bash
-npx shadcn@latest add https://<deployed-domain>/r/button.json
+npx shadcn@latest add https://<deployed-domain>/r/data-grid.json
 ```
+
+That single command writes eight files — `data-grid` plus the `table`,
+`checkbox`, `input`, `button`, `select`, `pagination` and `search-input` it is
+built from — and installs the npm packages they need. Imports are rewritten to
+your own `components` alias on the way in.
+
+### Publishing
+
+`registryDependencies` are written as bare names in `registry.json`, which keeps
+that file readable and tied to no particular domain. The build rewrites them
+into absolute URLs, so **the registry must be built with the domain it will be
+served from**:
+
+```bash
+REGISTRY_URL=https://<deployed-domain> pnpm registry:build
+```
+
+Skip that and the URLs point at `localhost:3000`, which is nobody's machine but
+yours. Worse, bare names resolve against shadcn's own registry, so a consumer
+installing SyncAI's `breadcrumb` would receive **shadcn's** `dropdown-menu`
+alongside it — a different file, silently, with no error. Every name this system
+shares with shadcn behaves that way: button, input, select, table, checkbox,
+pagination.
+
+`pnpm registry:check` guards the other half of this, and runs in CI: it fails
+when a component imports another one that is not listed in its
+`registryDependencies`, which compiles fine here and breaks on install.
 
 ## Project structure
 

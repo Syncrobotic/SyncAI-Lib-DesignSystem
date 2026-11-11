@@ -7,12 +7,13 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "table",
-    "checkbox",
-    "input",
-    "button",
-    "select",
-    "pagination"
+    "http://localhost:3000/r/table.json",
+    "http://localhost:3000/r/checkbox.json",
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/button.json",
+    "http://localhost:3000/r/select.json",
+    "http://localhost:3000/r/pagination.json",
+    "http://localhost:3000/r/search-input.json"
   ],
   "files": [
     {

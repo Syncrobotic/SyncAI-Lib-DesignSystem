@@ -7,7 +7,7 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "checkbox"
+    "http://localhost:3000/r/checkbox.json"
   ],
   "files": [
     {

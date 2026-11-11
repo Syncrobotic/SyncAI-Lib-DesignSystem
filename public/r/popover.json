@@ -6,7 +6,9 @@
   "dependencies": [
     "radix-ui"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/menu.json"
+  ],
   "files": [
     {
       "path": "src/registry/syncai/ui/popover.tsx",

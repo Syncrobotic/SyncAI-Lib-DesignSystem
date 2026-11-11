@@ -7,7 +7,9 @@
     "class-variance-authority",
     "lucide-react"
   ],
-  "registryDependencies": [],
+  "registryDependencies": [
+    "http://localhost:3000/r/chart.json"
+  ],
   "files": [
     {
       "path": "src/registry/syncai/ui/statistic.tsx",

@@ -8,7 +8,8 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "input"
+    "http://localhost:3000/r/input.json",
+    "http://localhost:3000/r/date-picker.json"
   ],
   "files": [
     {
