@@ -33,6 +33,20 @@ const BRAND = "SYNCROBOTIC Design System";
  *
  * 所以 appContentBg 給面板色（卡片、表格都正確），頁底另外用一條 CSS 蓋回來，
  * 蓋的對象是頁而不是卡：哪天這條規則失效，結果是頁面變白，不是卡片不見。 */
+/* 細線。
+ *
+ * 寫成不透明的實色，不是半透明的疊色 —— 表格有斑馬紋，同一條 10% 的線畫在白列
+ * 上是一個值、畫在淺灰列上是另一個值（量過：rgb(238,237,246) 對
+ * rgb(228,226,242)），一張表裡的線會深淺不一。實色到哪裡都一樣。
+ *
+ * 值取站上畫表格那條線：亮色是 --neutral-200，深色是 --fc-hairline
+ * （rgba(255,255,255,0.08)）壓在 --bg-surface 上算出來的結果。深色的細線是加光
+ * 不是加墨，所以不能直接把亮色那條調暗。 */
+export const HAIRLINE = {
+  light: "#e6e5ed", // --neutral-200
+  dark: "#292937", // rgba(255,255,255,0.08) over #161626
+};
+
 export const PAGE_BG = {
   light: "#f5f4fa", // --fc-page-bg
   dark: "#0b0b14", // --fc-page-bg (.dark) = --neutral-900
@@ -49,7 +63,7 @@ export const syncaiLight = create({
   appContentBg: "#ffffff", // --bg-surface：Docs 的示範卡與屬性表都吃這個，見下方 PAGE_BG
   appPreviewBg: "#ffffff", // --bg-surface
   appHoverBg: "rgba(83, 71, 168, 0.06)", // 站上列的 hover 是品牌色的低濃度混色
-  appBorderColor: "rgba(83, 71, 168, 0.1)", // --fc-hairline
+  appBorderColor: HAIRLINE.light,
   appBorderRadius: 12, // --radius
 
   fontBase: SANS,
@@ -65,12 +79,12 @@ export const syncaiLight = create({
   barSelectedColor: "#5347a8", // --brand-syncrobotic
 
   buttonBg: "#f5f4fa", // --bg-base
-  buttonBorder: "rgba(83, 71, 168, 0.1)",
+  buttonBorder: HAIRLINE.light,
   booleanBg: "#f3f3f7", // --neutral-100
   booleanSelectedBg: "#ffffff",
 
   inputBg: "#ffffff",
-  inputBorder: "rgba(83, 71, 168, 0.1)",
+  inputBorder: HAIRLINE.light,
   inputTextColor: "#1a1a2e",
   inputBorderRadius: 8, // --radius-sm
 });
@@ -88,7 +102,7 @@ export const syncaiDark = create({
   appContentBg: "#161626", // --bg-surface (.dark)：同上，卡片與表格是面板不是底
   appPreviewBg: "#161626",
   appHoverBg: "rgba(255, 255, 255, 0.06)", // --fc-chip-bg (.dark)
-  appBorderColor: "rgba(255, 255, 255, 0.08)", // --fc-hairline (.dark)：深色的細線只能加光
+  appBorderColor: HAIRLINE.dark,
   appBorderRadius: 12,
 
   fontBase: SANS,
@@ -104,12 +118,12 @@ export const syncaiDark = create({
   barSelectedColor: "#8d80ef",
 
   buttonBg: "#0b0b14",
-  buttonBorder: "rgba(255, 255, 255, 0.08)",
+  buttonBorder: HAIRLINE.dark,
   booleanBg: "rgba(255, 255, 255, 0.06)",
   booleanSelectedBg: "#272534", // --neutral-700
 
   inputBg: "#0b0b14",
-  inputBorder: "rgba(255, 255, 255, 0.08)",
+  inputBorder: HAIRLINE.dark,
   inputTextColor: "#f0f0f5",
   inputBorderRadius: 8,
 });

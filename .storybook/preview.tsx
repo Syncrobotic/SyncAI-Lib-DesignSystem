@@ -3,7 +3,7 @@ import type { Decorator, Preview } from "@storybook/nextjs-vite";
 import type { DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { Roboto, Smooch_Sans } from "next/font/google";
 
-import { PAGE_BG, syncaiDark, syncaiLight } from "./theme";
+import { HAIRLINE, PAGE_BG, syncaiDark, syncaiLight } from "./theme";
 import "../src/app/globals.css";
 
 /* ---------------------------------------------------------------------------
@@ -124,14 +124,36 @@ function DocsScope({ context, children }: React.PropsWithChildren<DocsContainerP
   return (
     <React.Suspense fallback={null}>
       <LazyDocsContainer context={context} theme={dark ? syncaiDark : syncaiLight}>
-        {/* 頁底蓋回淺灰（深色是 --neutral-900）—— 原因寫在 theme.ts 的 PAGE_BG。
-            .sbdocs-wrapper 是最外面那一層，示範卡與屬性表在它裡面，各自已經是
-            面板色了。 */}
-        <style>{`.sbdocs-wrapper{background:${dark ? PAGE_BG.dark : PAGE_BG.light};}`}</style>
+        <style>{docsCss(dark)}</style>
         {children}
       </LazyDocsContainer>
     </React.Suspense>
   );
+}
+
+/* Docs 這一頁有兩個地方不吃主題，只能用 CSS 補。
+ *
+ * 一是頁底：Storybook 只有一個 appContentBg，同時餵給頁底、示範卡與屬性表，給
+ * 同一個值的話卡片就不是卡片了。詳情在 theme.ts 的 PAGE_BG。蓋的是頁不是卡 ——
+ * 這條規則哪天失效，結果是頁面變白，不是卡片消失在底色裡。
+ *
+ * 二是屬性表：它的分隔線寫死 #e6e6e6，外框是一圈黑色半透明的陰影，兩個都不看
+ * 主題。結果是整個介面都在用同一條細線，只有這張表自己一套灰 —— 而且同一張表
+ * 在 Controls 面板裡用的又是主題的線，一個元件兩種長相。這裡把它接回 HAIRLINE。
+ *
+ * 外框改成實線的一圈，陰影只留亮色：黑色的模糊壓在 #0b0b14 上不會變成陰影，只
+ * 會把邊緣糊掉。 */
+function docsCss(dark: boolean) {
+  const line = dark ? HAIRLINE.dark : HAIRLINE.light;
+  const ring = dark
+    ? `0 0 0 1px ${line}`
+    : `0 1px 3px 0 rgba(26, 26, 46, 0.06), 0 0 0 1px ${line}`;
+
+  return `
+    .sbdocs-wrapper{background:${dark ? PAGE_BG.dark : PAGE_BG.light};}
+    .sb-argstableBlock tbody{box-shadow:${ring};}
+    .sb-argstableBlock-body tr:not(:first-child){border-top-color:${line};}
+  `;
 }
 
 const withScope: Decorator = (Story, context) => (
