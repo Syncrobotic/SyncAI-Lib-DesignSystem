@@ -1,0 +1,132 @@
+import * as React from "react";
+import type { Decorator, Preview } from "@storybook/nextjs-vite";
+import { Roboto, Smooch_Sans } from "next/font/google";
+
+import "../src/app/globals.css";
+
+/* ---------------------------------------------------------------------------
+ * Storybook 要跟文件站看到同一個元件，所以這裡把 app/layout.tsx 做的三件事補齊：
+ * 載入 globals.css（所有 token 都在那裡）、掛上兩支字體的變數、以及套上主題與
+ * 品牌的範圍。
+ *
+ * 主題與品牌都是工具列上的開關，而不是寫死的。這個系統的顏色不是常數：`.light`
+ * 與 `.dark` 各自宣告一整套 token，`data-brand` 再把 --brand-* 重新指向另一組，
+ * 所以同一顆按鈕在三個品牌 × 兩個主題下是六種長相。沙箱如果只能看其中一種，它
+ * 就說不出這個元件實際的樣子。
+ * ------------------------------------------------------------------------- */
+
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700", "900"],
+  variable: "--font-roboto",
+  display: "swap",
+});
+
+const smoochSans = Smooch_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700", "800", "900"],
+  variable: "--font-smooch-sans",
+  display: "swap",
+});
+
+/* 主題是 class 而不是媒體查詢 —— 整個系統都用 `.light` / `.dark` 的範圍，
+ * 深色面板才能出現在亮色頁面裡。這裡照同一套做。 */
+/* 真的寫成一個元件，而不是把 hooks 直接放進 decorator 的函式裡 ——
+ * decorator 是小寫開頭的函式，eslint 的 rules-of-hooks 不會把它當元件，
+ * 而 React 本身也不保證那樣呼叫 hooks 是安全的。 */
+function Scope({
+  theme,
+  brand,
+  children,
+}: {
+  theme: string;
+  brand: string;
+  children: React.ReactNode;
+}) {
+
+  /* 字體變數要掛在 html 上，不能跟主題一起放在這層 div。
+   *
+   * globals.css 在 @theme 裡寫 `--font-sans: var(--font-roboto), …`，而 @theme
+   * 等於 :root —— CSS 變數的代換發生在宣告處，所以 :root 讀不到掛在底下某個
+   * div 的 --font-roboto，--font-sans 就地凍結成 ui-sans-serif，整個沙箱的字
+   * 都會掉成系統字型而且不會有任何錯誤。
+   *
+   * 主題沒有這個問題：.light / .dark 是直接宣告一整套 token，不是別名。 */
+  React.useEffect(() => {
+    const html = document.documentElement;
+    const added = [roboto.variable, smoochSans.variable].filter((c) => !html.classList.contains(c));
+    html.classList.add(...added);
+    return () => html.classList.remove(...added);
+  }, []);
+
+  /* 主題也掛在 html 上，而不是只套在故事外面那層 div。
+   *
+   * 套在 div 上時，token 只對 div 以內有效，Storybook 自己的 body 仍然是亮的
+   * —— 深色故事的四周會露出一圈白邊。掛到 html 之後連畫布一起翻，而且跟真站
+   * 的做法一致（next-themes 也是寫在 html 上）。 */
+  React.useEffect(() => {
+    const html = document.documentElement;
+    html.classList.remove("light", "dark");
+    html.classList.add(theme);
+    document.body.style.background = "var(--bg-surface)";
+    document.body.style.color = "var(--text-primary)";
+  }, [theme]);
+
+  return (
+    <div data-brand={brand} style={{ padding: "2rem" }}>
+      {children}
+    </div>
+  );
+}
+
+const withScope: Decorator = (Story, context) => (
+  <Scope theme={context.globals.theme as string} brand={context.globals.brand as string}>
+    <Story />
+  </Scope>
+);
+
+const preview: Preview = {
+  decorators: [withScope],
+
+  globalTypes: {
+    theme: {
+      description: "亮色或深色",
+      toolbar: {
+        title: "主題",
+        icon: "circlehollow",
+        items: [
+          { value: "light", title: "亮色", icon: "sun" },
+          { value: "dark", title: "深色", icon: "moon" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    brand: {
+      description: "品牌調色盤",
+      toolbar: {
+        title: "品牌",
+        icon: "paintbrush",
+        items: [
+          { value: "syncrobotic", title: "SYNCROBOTIC" },
+          { value: "orbie", title: "ORBIE" },
+          { value: "localmind", title: "LOCALMIND" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+
+  initialGlobals: { theme: "light", brand: "syncrobotic" },
+
+  parameters: {
+    // 預設的那塊白底會蓋掉上面那層範圍的底色，兩者會打架。
+    backgrounds: { disable: true },
+    layout: "centered",
+    controls: {
+      matchers: { color: /(background|color)$/i, date: /Date$/i },
+    },
+    a11y: { test: "todo" },
+  },
+};
+
+export default preview;

@@ -47,3 +47,6 @@ next-env.d.ts
 /*.jpg
 /*.jpeg
 .playwright-mcp/
+
+*storybook.log
+storybook-static
