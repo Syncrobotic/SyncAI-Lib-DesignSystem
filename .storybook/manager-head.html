@@ -1,0 +1,16 @@
+<!--
+  外框的字體。
+
+  故事那一邊是 next/font 自己託管的 Roboto（preview.tsx 把變數掛到 html 上），
+  但 manager 是另一份文件，沒有 Next 的字體管線，theme.ts 裡的 fontBase 寫了
+  Roboto 也只會落到系統字型。這裡直接從 Google Fonts 載同一支，外框與故事的字
+  才會是同一個樣子。
+
+  只載 400/500/700：外框用不到 300 與 900，而每多一個字重就是一支要下載的檔。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap"
+  rel="stylesheet"
+/>

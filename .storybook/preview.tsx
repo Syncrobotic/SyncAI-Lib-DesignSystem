@@ -1,7 +1,9 @@
 import * as React from "react";
 import type { Decorator, Preview } from "@storybook/nextjs-vite";
+import type { DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { Roboto, Smooch_Sans } from "next/font/google";
 
+import { PAGE_BG, syncaiDark, syncaiLight } from "./theme";
 import "../src/app/globals.css";
 
 /* ---------------------------------------------------------------------------
@@ -79,6 +81,59 @@ function Scope({
   );
 }
 
+/* Docs 分頁是第三份外框：manager 是一份、故事是一份，而 Docs 那一頁的底、表格
+ * 與程式碼框是 DocsContainer 自己畫的，吃的是 Storybook 的主題物件，不是
+ * globals.css。不給它主題的話，切到深色時會變成「側邊欄黑的、文件頁白的、文件
+ * 頁裡的元件又是深色的」三層打架。
+ *
+ * 主題從 channel 上拿，因為 DocsContainer 不是 story，拿不到 context.globals。
+ * 初值要另外讀一次：setGlobals 在預覽啟動時就送出了，可能早於這個元件掛載 ——
+ * 只靠事件的話，帶著 globals=theme:dark 重新整理會停在亮色。
+ *
+ * DocsContainer 只能用 lazy 載。直接 import 的話，這支檔案是 vitest 那個
+ * storybook 專案的 setup，整包 docs blocks 會跟著被求值，而 button.stories 就
+ * 開始報 "Vitest failed to find the current suite" —— 13 個故事全部變成匯入失
+ * 敗。動態 import 之後它只會在真的開 Docs 分頁時才載，測試那條路徑碰不到。 */
+const LazyDocsContainer = React.lazy(() =>
+  import("@storybook/addon-docs/blocks").then((m) => ({ default: m.DocsContainer })),
+);
+
+function DocsScope({ context, children }: React.PropsWithChildren<DocsContainerProps>) {
+  const [theme, setTheme] = React.useState<string>(() => {
+    try {
+      return (context.getStoryContext(context.storyById()).globals?.theme as string) ?? "light";
+    } catch {
+      return "light";
+    }
+  });
+
+  React.useEffect(() => {
+    const onGlobals = ({ globals }: { globals?: Record<string, unknown> }) => {
+      if (typeof globals?.theme === "string") setTheme(globals.theme);
+    };
+    context.channel.on("globalsUpdated", onGlobals);
+    context.channel.on("setGlobals", onGlobals);
+    return () => {
+      context.channel.off("globalsUpdated", onGlobals);
+      context.channel.off("setGlobals", onGlobals);
+    };
+  }, [context]);
+
+  const dark = theme === "dark";
+
+  return (
+    <React.Suspense fallback={null}>
+      <LazyDocsContainer context={context} theme={dark ? syncaiDark : syncaiLight}>
+        {/* 頁底蓋回淺灰（深色是 --neutral-900）—— 原因寫在 theme.ts 的 PAGE_BG。
+            .sbdocs-wrapper 是最外面那一層，示範卡與屬性表在它裡面，各自已經是
+            面板色了。 */}
+        <style>{`.sbdocs-wrapper{background:${dark ? PAGE_BG.dark : PAGE_BG.light};}`}</style>
+        {children}
+      </LazyDocsContainer>
+    </React.Suspense>
+  );
+}
+
 const withScope: Decorator = (Story, context) => (
   <Scope theme={context.globals.theme as string} brand={context.globals.brand as string}>
     <Story />
@@ -122,6 +177,7 @@ const preview: Preview = {
     // 預設的那塊白底會蓋掉上面那層範圍的底色，兩者會打架。
     backgrounds: { disable: true },
     layout: "centered",
+    docs: { container: DocsScope },
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
