@@ -74,11 +74,22 @@ function Scope({
     document.body.style.color = "var(--text-primary)";
   }, [theme]);
 
-  return (
-    <div data-brand={brand} style={{ padding: "2rem" }}>
-      {children}
-    </div>
-  );
+  /* 品牌掛在 body 上，不是故事外面那層 div，也不是 html。
+   *
+   * 不能放 div：Radix 的下拉、彈出、對話框都 portal 到 body，落在那層 div 外
+   * 面，就吃不到品牌的 token —— 切到 ORBIE 時，觸發器是藍的，彈出來的面板還是
+   * 紫的。
+   *
+   * 不能放 html：globals.css 有一條 `.dark [data-brand]`，權重 0,2,0，刻意用來
+   * 壓過 `[data-brand]` 的 0,1,0。兩個屬性放在同一個元素上，那條後代選擇器就不
+   * 成立，深色配非預設品牌會整組掉回亮色的值。
+   *
+   * body 兩個條件都滿足：它是 html 的後代，而 portal 的內容是它的後代。 */
+  React.useEffect(() => {
+    document.body.setAttribute("data-brand", brand);
+  }, [brand]);
+
+  return <div style={{ padding: "2rem" }}>{children}</div>;
 }
 
 /* Docs 分頁是第三份外框：manager 是一份、故事是一份，而 Docs 那一頁的底、表格
