@@ -488,6 +488,20 @@
       ]
     },
     {
+      "name": "notification-center",
+      "type": "registry:ui",
+      "title": "Notification Center",
+      "description": "SyncAI notification centre — a 380-wide panel with an unread count, optional filter pills, a stack of read/unread cards and a footer link. Unread is carried by the card's own fill rather than a corner dot.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/registry/syncai/ui/notification-center.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",

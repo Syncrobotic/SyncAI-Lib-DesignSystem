@@ -80,6 +80,21 @@ export const Open: Story = {
 };
 
 /**
+ * 打過字之後的樣子。標題裡命中的那幾個字用品牌色標起來，頁尾的「N 個指令」換成
+ * 「N 個結果」。
+ *
+ * 標記用的是跟篩選同一套比對，所以「被標起來的字」永遠就是「讓這一列留下來的
+ * 字」—— 兩邊各寫一套的話，大小寫或空白一不一致就會出現「明明命中了卻沒標記」。
+ */
+export const Search_: Story = {
+  render: () => (
+    <div className="w-[36rem]">
+      <CommandPaletteSurface groups={GROUPS} defaultQuery="部署" />
+    </div>
+  ),
+};
+
+/**
  * 嵌在版面裡的面板版。沒有遮罩也沒有焦點鎖 —— 它就是一塊內容，適合放在搜尋頁或
  * 一個固定的側欄裡。
  */

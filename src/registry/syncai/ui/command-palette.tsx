@@ -8,14 +8,24 @@ import { cn } from "@/lib/utils";
 
 /* ---------------------------------------------------------------------------
  * Command Palette — the system's global, keyboard-first launcher.
- * Website 554:7970: 01 Standard (870:12350 light / 870:12459 dark) and
- * 02 Scrollable (870:12568 / 870:12938).
+ * Library 622:189: Command Palette 2469:864 (Standard / Search / Scrollable ×
+ * light / dark) and Command / Item 2468:208.
+ *
+ * 這一版對齊 2026-11 重畫過的元件庫。原本是照網站檔 554:7970 做的，差別不只是
+ * 顏色：
+ *
+ *  - 一列不再是固定 48 高，而是 px-12/py-10 由內容撐開；圖示也不再裝在一個 32
+ *    的方塊底裡，裸著放。
+ *  - 說明文字從「每一列都有」改成「只有被選到的那一列有」。
+ *  - 被選到的那一列不再是一片淡底加左緣色條，而是「透鏡」：亮色是浮起來的白
+ *    卡，深色是品牌漸層加背景模糊。檔案說它跟 Select 的選取項是同一種材質（
+ *    Select 目前還是單色淡底，兩邊還沒合流）。
+ *  - 那一列的快捷鍵換成「↵ 開啟」—— 它回答的是「現在按 Enter 會發生什麼」。
+ *  - 搜尋時，標題裡命中的字用品牌色標起來。
+ *  - 頁尾從置中的三段按鍵圖例，換成左邊一個數量、右邊「↑ ↓ 移動」。
  *
  * The surface is 600 wide and built from three bands divided by the same
- * hairline: a 56-tall search row, the grouped list, and a 40-tall footer of
- * key hints. A row is 48 tall — a 32 tile holding a 16 glyph, a title over a
- * description, and a shortcut chip — and the row the keyboard is on takes a
- * brand wash, a stripe down its left edge, a filled tile and brand text.
+ * hairline: a 60-tall search row, the grouped list, and the footer.
  *
  * `CommandPaletteSurface` is that surface on its own. `CommandPaletteContent`
  * mounts it in a Radix Dialog for the real thing (focus trap, scroll lock,
@@ -53,14 +63,15 @@ function CommandPaletteOverlay({ className, ...props }: React.ComponentProps<typ
   );
 }
 
-/** 870:12354 — the chip on the search row and on every row that has a shortcut. */
+/** 2468:146 / 2468:148 — the one key chip in the set. The search row's Esc, a
+ *  highlighted row's ↵ and the footer's ↑↓ are all this. */
 function CommandPaletteKbd({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="command-palette-kbd"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-xs border border-(--cmd-kbd-border) bg-(--cmd-kbd-bg) px-1.5 py-0.5",
-        "font-sans text-[12px] font-medium whitespace-nowrap text-(--cmd-kbd-fg)",
+        "inline-flex shrink-0 items-center justify-center rounded-xs border border-(--cmd-kbd-border) bg-(--cmd-kbd-bg) px-[5px] py-px",
+        "font-sans text-[11px]/[14px] font-medium whitespace-nowrap text-(--cmd-kbd-fg)",
         className,
       )}
       {...props}
@@ -68,46 +79,78 @@ function CommandPaletteKbd({ className, ...props }: React.ComponentProps<"span">
   );
 }
 
-/** 870:12423 — the square key badges in the footer's legend. */
-function CommandPaletteKeyBadge({ className, ...props }: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="command-palette-key-badge"
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-xs border border-(--cmd-key-border) bg-(--cmd-key-bg)",
-        "font-sans text-[12px] font-semibold text-(--cmd-key-fg) shadow-[var(--cmd-key-shadow)]",
-        className,
-      )}
-      {...props}
-    />
-  );
+/**
+ * @deprecated 舊版的頁尾有兩種按鍵樣式（列上的小籌碼與頁尾的方形徽章）；
+ * 2468:146 之後只剩一種。這個名字留著只是為了不讓已經裝過的人壞掉，它就是
+ * `CommandPaletteKbd`。
+ */
+const CommandPaletteKeyBadge = CommandPaletteKbd;
+
+export interface CommandPaletteFooterProps extends React.ComponentProps<"div"> {
+  /** 左邊那行字。預設是「N 個指令」，搜尋中則是「N 個結果」。 */
+  count?: number;
+  searching?: boolean;
 }
 
-function CommandPaletteFooter({ className, ...props }: React.ComponentProps<"div">) {
+/** 2469:277 — 左邊是數量，右邊是 ↑ ↓ 移動。舊版那條置中的三段式圖例沒有了。 */
+function CommandPaletteFooter({ count, searching, className, children, ...props }: CommandPaletteFooterProps) {
   return (
     <div
       data-slot="command-palette-footer"
       className={cn(
-        "flex h-10 shrink-0 items-center justify-center gap-4 border-t border-(--cmd-border) bg-(--cmd-footer-bg)",
-        "font-sans text-[12px] text-(--cmd-footer-fg)",
+        "flex shrink-0 items-center gap-1.5 border-t border-(--cmd-divider) bg-(--cmd-footer-bg) py-2.5 pr-4 pl-5",
+        "font-sans text-[12px]/[16px] text-(--cmd-footer-fg)",
         className,
       )}
       {...props}
     >
-      <span className="flex items-center gap-1.5">
-        <CommandPaletteKeyBadge>↑</CommandPaletteKeyBadge>
-        <CommandPaletteKeyBadge>↓</CommandPaletteKeyBadge>
-        導覽
+      <span className="min-w-0 flex-1 truncate">
+        {children ?? (typeof count === "number" ? `${count} 個${searching ? "結果" : "指令"}` : null)}
       </span>
-      <span className="flex items-center gap-1.5">
-        <CommandPaletteKeyBadge>↵</CommandPaletteKeyBadge>
-        選取
-      </span>
-      <span className="flex items-center gap-1.5">
-        <CommandPaletteKeyBadge>Esc</CommandPaletteKeyBadge>
-        關閉
-      </span>
+      <CommandPaletteKbd>↑</CommandPaletteKbd>
+      <CommandPaletteKbd>↓</CommandPaletteKbd>
+      移動
     </div>
+  );
+}
+
+/**
+ * 把標題裡比對到的那幾個字挑出來，交給呼叫端上色。
+ *
+ * 比對用的是 `normalize`，跟篩選同一套，所以「畫面上被標起來的」跟「讓這一列留
+ * 下來的」永遠是同一段字 —— 兩邊各寫一套比對的話，大小寫或空白一不一致就會出現
+ * 「明明命中了卻沒標記」。
+ *
+ * 只標第一個出現的位置。一個標題裡同一個詞出現兩次的情況很少，而全部標起來會讓
+ * 整列看起來像被螢光筆塗過。
+ */
+function splitMatch(label: string, query: string) {
+  const q = normalize(query);
+  if (!q) return null;
+  const at = normalize(label).indexOf(q);
+  if (at < 0) return null;
+  return {
+    before: label.slice(0, at),
+    match: label.slice(at, at + q.length),
+    after: label.slice(at + q.length),
+  };
+}
+
+/**
+ * 標題。搜尋時把命中的那一段換成品牌色。
+ *
+ * 被選到的那一列不標記 —— 它整行已經是品牌色了，再標一段只會讓同一行出現兩種
+ * 份量的同一個顏色。
+ */
+function renderLabel(label: string, query: string, active: boolean) {
+  const parts = active ? null : splitMatch(label, query);
+  if (!parts) return label;
+  return (
+    <>
+      {parts.before}
+      <span className="font-medium text-(--cmd-match)">{parts.match}</span>
+      {parts.after}
+    </>
   );
 }
 
@@ -161,8 +204,13 @@ export interface CommandPaletteSurfaceProps extends Omit<React.ComponentProps<"d
   listMaxHeight?: number;
   /** Row highlighted before the keyboard has moved. Defaults to the first. */
   defaultActiveValue?: string;
+  /** 一打開就帶著的查詢字。給「搜尋結果」那一型用 —— 它跟預設型態的差別就是
+   *  搜尋列裡有字，所以沒有這個就示範不出來。之後使用者照樣可以改。 */
+  defaultQuery?: string;
   /** Called after an item runs, e.g. to close the dialog around the surface. */
   onRun?: (item: CommandPaletteItemData) => void;
+  /** 被選到那一列尾端、↵ 旁邊的動詞。2468:181 寫的是「開啟」。 */
+  openLabel?: React.ReactNode;
 }
 
 /**
@@ -179,11 +227,13 @@ function CommandPaletteSurface({
   showFooter = true,
   listMaxHeight,
   defaultActiveValue,
+  defaultQuery = "",
   onRun,
+  openLabel = "開啟",
   className,
   ...props
 }: CommandPaletteSurfaceProps) {
-  const [query, setQuery] = React.useState("");
+  const [query, setQuery] = React.useState(defaultQuery);
   const [activeIndex, setActiveIndex] = React.useState(() => {
     if (!defaultActiveValue) return 0;
     const index = groups.flatMap((group) => group.items).findIndex((item) => item.value === defaultActiveValue);
@@ -225,14 +275,14 @@ function CommandPaletteSurface({
     <div
       data-slot="command-palette-surface"
       className={cn(
-        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-md border border-(--cmd-border) bg-(--cmd-surface) shadow-e2",
+        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-md border border-(--cmd-border) bg-(--cmd-surface) shadow-[var(--cmd-shadow)]",
         className,
       )}
       {...props}
     >
-      {/* 870:12351 — 56 tall, a 16 glyph, the query, and the ⌘K chip. */}
-      <div data-slot="command-palette-search-row" className="flex h-14 shrink-0 items-center gap-2 px-4">
-        <Search className="size-4 shrink-0 text-(--cmd-placeholder)" aria-hidden="true" />
+      {/* 2469:151 — 60 tall, a 20 glyph, the query at 17, and the Esc chip. */}
+      <div data-slot="command-palette-search-row" className="flex h-15 shrink-0 items-center gap-3 pr-4 pl-5">
+        <Search className="size-5 shrink-0 text-(--cmd-placeholder)" aria-hidden="true" />
         <input
           ref={inputRef}
           value={query}
@@ -241,12 +291,12 @@ function CommandPaletteSurface({
           placeholder={placeholder}
           aria-label={placeholder}
           data-slot="command-palette-input"
-          className="h-full min-w-0 flex-1 bg-transparent font-sans text-[16px] text-(--cmd-title) outline-none placeholder:text-(--cmd-placeholder)"
+          className="h-full min-w-0 flex-1 bg-transparent font-sans text-[17px]/[24px] text-(--cmd-title) outline-none placeholder:text-(--cmd-placeholder)"
         />
         {searchShortcut ? <CommandPaletteKbd>{searchShortcut}</CommandPaletteKbd> : null}
       </div>
 
-      <div className="border-t border-(--cmd-border)" />
+      <div className="border-t border-(--cmd-divider)" />
 
       {/* The fade is a sibling of the scroller rather than inside it, so it
           stays pinned to the bottom edge instead of scrolling away with the
@@ -256,7 +306,7 @@ function CommandPaletteSurface({
           data-slot="command-palette-list"
           role="listbox"
           aria-label={placeholder}
-          className="h-full overflow-y-auto"
+          className="h-full overflow-y-auto p-2"
           style={listMaxHeight ? { maxHeight: listMaxHeight } : undefined}
         >
           {flatItems.length === 0 ? (
@@ -266,8 +316,10 @@ function CommandPaletteSurface({
           ) : (
             filteredGroups.map((group) => (
               <div key={group.heading} data-slot="command-palette-group" role="group" aria-label={group.heading}>
-                {/* 870:12357 — 10/bold/uppercase, 12 above and 4 below. */}
-                <p className="pt-3 pb-1 pl-4 font-sans text-[10px] font-bold text-(--cmd-heading) uppercase">
+                {/* 2468:151 — 12/medium, 10 above and 6 below. 舊版是 10 的粗體
+                    全大寫；新版把它降回一般的小標，因為全大寫的中文不會變大寫，
+                    只會少掉字母大小寫原本給的那點層次。 */}
+                <p className="px-3 pt-2.5 pb-1.5 font-sans text-[12px]/[16px] font-medium text-(--cmd-heading)">
                   {group.heading}
                 </p>
                 {group.items.map((item) => {
@@ -287,55 +339,65 @@ function CommandPaletteSurface({
                       onMouseEnter={() => setActiveIndex(flatIndex)}
                       onClick={() => commit(item)}
                       className={cn(
-                        "relative flex h-12 w-full cursor-pointer items-center gap-3 px-4 select-none",
+                        "flex w-full cursor-pointer items-center gap-3 rounded-sm px-3 py-2.5 select-none",
                         // No separate hover: the pointer moves the highlight,
                         // so a hovered row *is* the current row. A hover wash
                         // underneath it could never be seen.
-                        active && "bg-(--cmd-row-active-bg)",
+                        //
+                        // 2468:169 / 2468:195 —「透鏡」。亮色是一塊浮起來的白
+                        // 卡，深色是品牌色的漸層加背景模糊；底色與底圖分成兩個
+                        // 屬性，每個模式只用得到其中一個。
+                        active && [
+                          "border border-(--cmd-active-border) bg-(--cmd-active-bg)",
+                          "bg-[image:var(--cmd-active-img)] shadow-[var(--cmd-active-shadow)]",
+                          "backdrop-blur-[var(--cmd-active-blur)]",
+                        ],
+                        // 沒被選到的那一列不畫框，但要留一條同寬的透明邊 ——
+                        // 不留的話，highlight 在列與列之間移動時每一列會各長高
+                        // 兩個像素，整張清單跟著抖。
+                        !active && "border border-transparent",
                         item.disabled && "pointer-events-none opacity-50",
                       )}
                     >
-                      {active ? (
-                        <span className="absolute inset-y-0 left-0 w-[3px] bg-(--cmd-stripe)" aria-hidden="true" />
-                      ) : null}
                       {Icon ? (
-                        <span
+                        <Icon
                           className={cn(
-                            "flex size-8 shrink-0 items-center justify-center rounded-sm",
-                            active
-                              ? "bg-(--cmd-active-tile-bg) text-(--cmd-active-tile-fg)"
-                              : "bg-(--cmd-tile-bg) text-(--cmd-tile-fg)",
+                            "size-5 shrink-0",
+                            active ? "text-(--cmd-active-title)" : "text-(--cmd-desc)",
                           )}
-                        >
-                          <Icon className="size-4" aria-hidden="true" />
-                        </span>
+                          aria-hidden="true"
+                        />
                       ) : null}
-                      <span className="flex min-w-0 flex-1 flex-col gap-1 text-left">
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
                         <span
                           className={cn(
-                            "truncate font-sans text-[14px]",
-                            active ? "font-bold text-(--cmd-active-title)" : "font-medium text-(--cmd-title)",
+                            "truncate font-sans text-[14px]/[20px]",
+                            active ? "font-medium text-(--cmd-active-title)" : "text-(--cmd-title)",
                           )}
                         >
-                          {item.label}
+                          {renderLabel(item.label, query, active)}
                         </span>
-                        {item.description ? (
-                          <span
-                            className={cn(
-                              "truncate font-sans text-[12px]",
-                              active ? "text-(--cmd-active-desc)" : "text-(--cmd-desc)",
-                            )}
-                          >
+                        {/* 說明只在被選到時出現。整張清單都掛著一行小字時，眼睛
+                            得逐列讀過去才找得到目標；只有當下那一列展開，清單就
+                            回到一欄可以用掃的標題。 */}
+                        {active && item.description ? (
+                          <span className="truncate font-sans text-[12px]/[16px] text-(--cmd-active-desc)">
                             {item.description}
                           </span>
                         ) : null}
                       </span>
-                      {item.shortcut ? (
-                        // The highlighted row drops the chip's own edge: the
-                        // wash behind it is doing that job already.
-                        <CommandPaletteKbd className={active ? "border-transparent" : undefined}>
+                      {active ? (
+                        // 2468:178 — 被選到的那一列把快捷鍵換成「怎麼執行它」。
+                        <span className="flex shrink-0 items-center gap-1.5 font-sans text-[12px]/[16px] text-(--cmd-active-desc)">
+                          <CommandPaletteKbd>↵</CommandPaletteKbd>
+                          {openLabel}
+                        </span>
+                      ) : item.shortcut ? (
+                        // 其餘的列：快捷鍵是純文字，不是籌碼。一整欄的籌碼比一整
+                        // 欄的字更搶眼，而這一欄只是附註。
+                        <span className="shrink-0 font-sans text-[12px]/[16px] whitespace-nowrap text-(--cmd-shortcut)">
                           {item.shortcut}
-                        </CommandPaletteKbd>
+                        </span>
                       ) : null}
                     </div>
                   );
@@ -352,7 +414,7 @@ function CommandPaletteSurface({
         ) : null}
       </div>
 
-      {showFooter ? <CommandPaletteFooter /> : null}
+      {showFooter ? <CommandPaletteFooter count={flatItems.length} searching={query.length > 0} /> : null}
     </div>
   );
 }
@@ -361,7 +423,14 @@ export interface CommandPaletteContentProps
   extends Omit<React.ComponentProps<typeof DialogPrimitive.Content>, "children">,
     Pick<
       CommandPaletteSurfaceProps,
-      "groups" | "placeholder" | "searchShortcut" | "emptyMessage" | "showFooter" | "listMaxHeight" | "defaultActiveValue"
+      | "groups"
+      | "placeholder"
+      | "searchShortcut"
+      | "emptyMessage"
+      | "showFooter"
+      | "listMaxHeight"
+      | "defaultActiveValue"
+      | "defaultQuery"
     > {
   /** Portal mount node (defaults to `document.body`). */
   container?: HTMLElement | null;
@@ -378,6 +447,7 @@ function CommandPaletteContent({
   showFooter = true,
   listMaxHeight = 320,
   defaultActiveValue,
+  defaultQuery,
   container,
   className,
   overlayClassName,
@@ -406,6 +476,7 @@ function CommandPaletteContent({
           showFooter={showFooter}
           listMaxHeight={listMaxHeight}
           defaultActiveValue={defaultActiveValue}
+          defaultQuery={defaultQuery}
           className="max-w-none"
         />
       </DialogPrimitive.Content>

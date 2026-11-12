@@ -1667,13 +1667,26 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/command-palette.tsx",
     "props": []
   },
-  "CommandPaletteKeyBadge": {
-    "file": "src/registry/syncai/ui/command-palette.tsx",
-    "props": []
-  },
   "CommandPaletteFooter": {
     "file": "src/registry/syncai/ui/command-palette.tsx",
-    "props": []
+    "props": [
+      {
+        "origin": "own",
+        "name": "count",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "左邊那行字。預設是「N 個指令」，搜尋中則是「N 個結果」。"
+      },
+      {
+        "origin": "own",
+        "name": "searching",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
   },
   "CommandPaletteSurface": {
     "file": "src/registry/syncai/ui/command-palette.tsx",
@@ -1736,11 +1749,27 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       },
       {
         "origin": "own",
+        "name": "defaultQuery",
+        "type": "string",
+        "required": false,
+        "default": "\"\"",
+        "description": "一打開就帶著的查詢字。給「搜尋結果」那一型用 —— 它跟預設型態的差別就是 搜尋列裡有字，所以沒有這個就示範不出來。之後使用者照樣可以改。"
+      },
+      {
+        "origin": "own",
         "name": "onRun",
         "type": "((item: CommandPaletteItemData) => void)",
         "required": false,
         "default": null,
         "description": "Called after an item runs, e.g. to close the dialog around the surface."
+      },
+      {
+        "origin": "own",
+        "name": "openLabel",
+        "type": "ReactNode",
+        "required": false,
+        "default": "\"開啟\"",
+        "description": "被選到那一列尾端、↵ 旁邊的動詞。2468:181 寫的是「開啟」。"
       }
     ]
   },
@@ -1826,6 +1855,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "Row highlighted before the keyboard has moved. Defaults to the first."
+      },
+      {
+        "origin": "own",
+        "name": "defaultQuery",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "一打開就帶著的查詢字。給「搜尋結果」那一型用 —— 它跟預設型態的差別就是 搜尋列裡有字，所以沒有這個就示範不出來。之後使用者照樣可以改。"
       },
       {
         "origin": "forwarded",
@@ -4072,6 +4109,126 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   },
   "MenuSubContent": {
     "file": "src/registry/syncai/ui/menu.tsx",
+    "props": []
+  },
+  "NotificationCenter": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCenterHeader": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCenterTitle": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCount": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "count",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "未讀數。0 的時候整顆不畫 —— 一個寫著 0 的紅點比沒有紅點更吵。"
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": "99",
+        "description": "超過這個數就顯示為 `{max}+`。預設 99。"
+      }
+    ]
+  },
+  "NotificationCenterAction": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationFilters": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationFilter": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": null
+      }
+    ]
+  },
+  "NotificationList": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCard": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"unread\" | \"read\"",
+        "required": false,
+        "default": "\"unread\"",
+        "description": "未讀的卡帶一層品牌色的薄底；已讀退回面板色。"
+      },
+      {
+        "origin": "own",
+        "name": "interactive",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "加上滑過與按下的反應。有 `onClick` 時也讓它變成鍵盤操作得到的控制項。"
+      },
+      {
+        "origin": "own",
+        "name": "onClick",
+        "type": "MouseEventHandler<HTMLLIElement>",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NotificationCardHeader": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCardTitle": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationNew": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCardDescription": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "muted",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "已讀的說明再淡一階。"
+      }
+    ]
+  },
+  "NotificationCardTime": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
+    "props": []
+  },
+  "NotificationCenterFooter": {
+    "file": "src/registry/syncai/ui/notification-center.tsx",
     "props": []
   },
   "Pagination": {

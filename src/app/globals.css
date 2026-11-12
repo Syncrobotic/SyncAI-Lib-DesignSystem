@@ -1160,46 +1160,93 @@
   --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
   --scrollbar-track: transparent;
 
-  /* ---- Command Palette (website 554:7970; the two surfaces at 870:12350 and
-     870:12459, the scrolling pair at 870:12568 / 870:12938) ----
-     A palette is its own surface rather than a popover: white on a hairline
-     that doubles as the divider between search, list and footer, with the
-     highlighted row washed in the brand and marked by a stripe down its left
-     edge. Dark is not the same colours inverted — it is a deep indigo panel
-     (#1a1535) with a darker footer, and the row that is highlighted there
-     takes white rather than the brand. */
+  /* ---- Command Palette (library 622:189 ——「元件 Components」那一段的
+     Command Palette 2469:864 與 Command / Item 2468:208) ----
+
+     這一組在 2026-11 重畫過。舊的那版來自網站檔 554:7970：一列固定 48 高，圖示
+     裝在一個 32 的方塊底裡，選中的那列是一片品牌色的淡底加左緣一條色條。新的版
+     本把那些全部拿掉 —— 圖示裸著放，列高由內容決定，而選中的那列改用「透鏡」：
+     亮色是一塊浮在清單上的白卡（框線加一道 1px 的陰影），深色是一層品牌色的漸層
+     配 16px 的背景模糊。
+
+     檔案說這個透鏡跟 Select 的選取項是同一種材質。Select 目前還是一片單色的淡
+     底，兩邊還沒合流；真要合流的話是改 --sel-item-*，不是把這裡改回去。 */
   --cmd-surface: #ffffff;
-  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (now #e6e5ed,
-     since the ramp moved off slate onto the lilac neutral axis). The
-     footer and the key badge come off the same scale for the same reason. */
+  /* 檔案畫 #e2e0ea，跟 --neutral-200（#e6e5ed）差四個單位，走同一條中性軸。 */
   --cmd-border: var(--neutral-200);
-  --cmd-footer-bg: var(--neutral-50);
-  --cmd-footer-fg: #515353;
-  --cmd-placeholder: #717171;
-  --cmd-heading: #767676;
-  --cmd-title: #515353;
-  --cmd-desc: rgba(81, 83, 83, 0.8);
-  --cmd-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
-  --cmd-tile-fg: var(--brand-active);
-  --cmd-row-active-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cmd-stripe: var(--brand-active);
+  /* 分隔線在亮色跟外框同值，深色不同 —— 深色的外框是品牌紫，線是白的低透明度。 */
+  --cmd-divider: var(--neutral-200);
+  --cmd-shadow: 0 16px 40px -12px rgba(51, 43, 102, 0.14), 0 1px 2px 0 rgba(26, 26, 46, 0.06);
+  --cmd-footer-bg: #fafafc;
+  --cmd-footer-fg: #6b6b80;
+  --cmd-placeholder: #6b6b80;
+  --cmd-heading: #6b6b80;
+  --cmd-title: #1a1a2e;
+  --cmd-desc: #6b6b80;
+  --cmd-shortcut: #6b6b80;
+  /* 搜尋時，標題裡比對到的那幾個字。 */
+  --cmd-match: var(--brand-active);
+
+  /* 透鏡。亮色是實色的卡，深色是漸層加模糊，所以底色與底圖分成兩個屬性 ——
+     一個模式用得到的那個，另一個就給 none/transparent。 */
+  --cmd-active-bg: #ffffff;
+  --cmd-active-img: none;
+  --cmd-active-border: rgba(204, 201, 229, 0.68);
+  --cmd-active-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --cmd-active-blur: 0px;
   --cmd-active-title: var(--brand-active);
-  --cmd-active-desc: color-mix(in srgb, var(--brand-active) 90%, transparent);
-  --cmd-active-tile-bg: var(--brand-active);
-  --cmd-active-tile-fg: #ffffff;
-  --cmd-kbd-bg: var(--neutral-100);
-  --cmd-kbd-border: rgba(0, 0, 0, 0.05);
-  /* The file sets #5a6776 here, a blue grey from a family this component uses
-     nowhere else — every other grey in it is the neutral one. The chip takes
-     the same value as a row's description instead. */
-  --cmd-kbd-fg: rgba(81, 83, 83, 0.8);
-  --cmd-key-bg: #ffffff;
-  --cmd-key-border: var(--neutral-300);
-  --cmd-key-fg: #717171;
-  --cmd-key-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  /* 870:12651 — the 8px fade along the bottom of a scrolling list, so the row
-     under the cut reads as continuing rather than as ending. */
+  --cmd-active-desc: #6b6b80;
+
+  /* 按鍵籌碼。新版只有這一種 —— 搜尋列的 Esc、列尾的 ↵、頁尾的 ↑↓ 共用它。 */
+  --cmd-kbd-bg: #ffffff;
+  --cmd-kbd-border: var(--neutral-200);
+  --cmd-kbd-fg: #6b6b80;
+
+  /* 捲動清單底部那道 8px 的淡出，讓被切斷的那一列讀起來像還有下文。 */
   --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+
+  /* ---- Notification Center (library 640:2840 —— Standard Feed 640:3524 /
+     640:3563，卡片的狀態矩陣在 664:184) ----
+
+     一張 380 寬的面板：頁首是標題加未讀數，清單是一疊卡，頁尾一條「看全部」。
+     未讀跟已讀差在卡的底色，不是一個小圓點 —— 整列都在說它沒讀過，掃的時候不用
+     去找那個點在哪。
+
+     深色的未讀卡多一條 5% 白的框線：#2a2446 壓在 #1e1a36 上只差一階，沒有那條線
+     兩張卡會黏成一塊。 */
+  --nc-surface: #ffffff;
+  --nc-radius: 16px;
+  --nc-shadow: 0 12px 24px 0 rgba(83, 71, 168, 0.08);
+  --nc-title-fg: #1a1a2e;
+  --nc-count-bg: var(--semantic-error-fill);
+  --nc-count-fg: #ffffff;
+  --nc-action-fg: rgba(83, 71, 168, 0.8);
+  --nc-action-hover-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --nc-divider: rgba(83, 71, 168, 0.1);
+  --nc-footer-fg: var(--brand-active);
+
+  /* 卡片。unread 帶一層品牌色的薄底，read 退回面板色。 */
+  --nc-card-unread-bg: #f5f3ff;
+  --nc-card-unread-border: transparent;
+  --nc-card-read-bg: #ffffff;
+  --nc-card-read-border: transparent;
+  --nc-card-fg: #1a1a2e;
+  --nc-card-desc-fg: #565670;
+  --nc-card-read-desc-fg: rgba(86, 86, 112, 0.8);
+  --nc-card-time-fg: rgba(83, 71, 168, 0.85);
+  /* hover 與 active 是同一層品牌色往上加濃度（10% → 18%），疊在卡自己的底色上，
+     所以 unread 與 read 兩種卡都用同一條規則。 */
+  --nc-card-hover-wash: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --nc-card-active-wash: color-mix(in srgb, var(--brand-active) 18%, transparent);
+  --nc-card-focus-border: var(--brand-active);
+  --nc-card-focus-shadow: 0 0 0 2px rgba(83, 71, 168, 0.08), 0 0 15px 0 rgba(83, 71, 168, 0.08);
+  --nc-new-bg: var(--semantic-success-fill);
+  --nc-new-fg: #ffffff;
+
+  /* 篩選膠囊（Grouped 那一版）。 */
+  --nc-filter-fg: var(--fc-nav-muted);
+  --nc-filter-active-bg: var(--brand-active);
+  --nc-filter-active-fg: #ffffff;
 
   /* ---- Dialog (website 293:4016; 01 Alert at 293:4312 / 293:4324, 02 Form at
      293:4339 / 293:4351) ----
@@ -2279,37 +2326,67 @@
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
   --scrollbar-track: transparent;
 
-  /* ---- Command Palette ---- (870:12459 / 870:12938) */
-  --cmd-surface: var(--neutral-800);
-  --cmd-border: var(--neutral-700);
-  --cmd-footer-bg: color-mix(in srgb, var(--neutral-800) 55%, var(--neutral-900));
-  --cmd-footer-fg: rgba(255, 255, 255, 0.7);
-  --cmd-placeholder: rgba(255, 255, 255, 0.6);
-  --cmd-heading: rgba(255, 255, 255, 0.5);
-  --cmd-title: #ffffff;
-  --cmd-desc: rgba(255, 255, 255, 0.7);
-  --cmd-tile-bg: color-mix(in srgb, var(--neutral-800) 55%, var(--neutral-900));
-  --cmd-tile-fg: #ffffff;
-  --cmd-row-active-bg: rgba(255, 255, 255, 0.1);
-  /* The stripe goes white here, not brand: the tile beside it is already the
-     brand, and a brand stripe on a brand tile reads as one smear. */
-  --cmd-stripe: #ffffff;
-  --cmd-active-title: #ffffff;
-  --cmd-active-desc: rgba(255, 255, 255, 0.8);
-  --cmd-active-tile-bg: var(--brand-active);
-  --cmd-active-tile-fg: #ffffff;
-  /* The dark instance leaves the chip unfilled, which turns the same element
-     into plain text in one mode and a chip in the other. 6% of white is the
-     least that reads as a chip against both the panel and the 10% wash on the
-     highlighted row. */
+  /* ---- Command Palette ---- (2469:284 / 2469:493 / 2469:716) */
+  --cmd-surface: #1a1535;
+  /* 深色的外框是品牌紫的三成，線是白的 8% —— 兩個不同值，所以 --cmd-divider
+     不能直接吃 --cmd-border。 */
+  --cmd-border: color-mix(in srgb, var(--brand-syncrobotic) 30%, transparent);
+  --cmd-divider: rgba(255, 255, 255, 0.08);
+  --cmd-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4);
+  --cmd-footer-bg: rgba(255, 255, 255, 0.03);
+  --cmd-footer-fg: var(--text-secondary);
+  --cmd-placeholder: var(--text-secondary);
+  --cmd-heading: var(--text-secondary);
+  --cmd-title: var(--text-primary);
+  --cmd-desc: var(--text-secondary);
+  --cmd-shortcut: var(--text-secondary);
+  /* #b8afff —— 在 --brand-active-dark (#8d80ef) 與 --brand-active-tint
+     (#dcd6ff) 中間，兩個現成的都對不上，所以照檔案寫實值。 */
+  --cmd-match: #b8afff;
+
+  /* 透鏡在深色是漸層加模糊，不是一塊實色的卡：底下那層清單要透得出來，不然它看
+     起來只是另一塊面板。 */
+  --cmd-active-bg: transparent;
+  --cmd-active-img: linear-gradient(180deg, rgba(83, 71, 168, 0.18) 0%, rgba(83, 71, 168, 0.07) 100%);
+  --cmd-active-border: rgba(157, 149, 209, 0.65);
+  --cmd-active-shadow: 0 0 #0000;
+  --cmd-active-blur: 16px;
+  --cmd-active-title: #b8afff;
+  --cmd-active-desc: var(--text-secondary);
+
   --cmd-kbd-bg: rgba(255, 255, 255, 0.06);
-  --cmd-kbd-border: transparent;
-  --cmd-kbd-fg: rgba(230, 225, 255, 0.7);
-  --cmd-key-bg: var(--neutral-700);
-  --cmd-key-border: rgba(255, 255, 255, 0.1);
-  --cmd-key-fg: rgba(255, 255, 255, 0.7);
-  --cmd-key-shadow: 0 0 #0000;
+  --cmd-kbd-border: rgba(255, 255, 255, 0.12);
+  --cmd-kbd-fg: var(--text-secondary);
+
   --cmd-fade: linear-gradient(180deg, rgba(26, 21, 53, 0) 0%, #1a1535 100%);
+
+  /* ---- Notification Center ---- (640:3563) */
+  --nc-surface: #1e1a36;
+  --nc-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.08);
+  --nc-title-fg: var(--text-primary);
+  --nc-action-fg: rgba(255, 255, 255, 0.8);
+  --nc-action-hover-bg: rgba(255, 255, 255, 0.06);
+  --nc-divider: rgba(255, 255, 255, 0.15);
+  /* 頁尾在深色是白的，不是品牌紫：#5347a8 壓在 #1e1a36 上只有 2.2:1。 */
+  --nc-footer-fg: #ffffff;
+
+  --nc-card-unread-bg: #2a2446;
+  --nc-card-unread-border: rgba(255, 255, 255, 0.05);
+  --nc-card-read-bg: #1e1a36;
+  --nc-card-read-border: transparent;
+  --nc-card-fg: var(--text-primary);
+  --nc-card-desc-fg: var(--text-secondary);
+  --nc-card-read-desc-fg: var(--text-secondary);
+  --nc-card-time-fg: #94a3b8;
+  /* 深色的細線與反饋只能加光，所以這裡疊的是白，不是品牌紫。 */
+  --nc-card-hover-wash: rgba(255, 255, 255, 0.06);
+  --nc-card-active-wash: rgba(255, 255, 255, 0.12);
+  --nc-card-focus-border: var(--brand-active-dark);
+  --nc-card-focus-shadow: 0 0 0 2px rgba(141, 128, 239, 0.18), 0 0 15px 0 rgba(141, 128, 239, 0.12);
+
+  --nc-filter-fg: var(--text-secondary);
+  --nc-filter-active-bg: var(--brand-active);
+  --nc-filter-active-fg: #ffffff;
 
   /* ---- Dialog ---- (293:4324 / 293:4351) */
   --dlg-surface: var(--neutral-800);
@@ -3395,46 +3472,60 @@
   --scrollbar-thumb-hover: color-mix(in srgb, var(--brand-active) 45%, transparent);
   --scrollbar-track: transparent;
 
-  /* ---- Command Palette (website 554:7970; the two surfaces at 870:12350 and
-     870:12459, the scrolling pair at 870:12568 / 870:12938) ----
-     A palette is its own surface rather than a popover: white on a hairline
-     that doubles as the divider between search, list and footer, with the
-     highlighted row washed in the brand and marked by a stripe down its left
-     edge. Dark is not the same colours inverted — it is a deep indigo panel
-     (#1a1535) with a darker footer, and the row that is highlighted there
-     takes white rather than the brand. */
+  /* ---- Command Palette ---- 值與 :root 那份相同，說明寫在那裡。這一份是給
+     「深色頁面裡強制亮色的預覽面板」用的，少了它那種面板會停在深色的值上。 */
   --cmd-surface: #ffffff;
-  /* Sampled at #e2e6ed, taken from the scale as --neutral-200 (now #e6e5ed,
-     since the ramp moved off slate onto the lilac neutral axis). The
-     footer and the key badge come off the same scale for the same reason. */
   --cmd-border: var(--neutral-200);
-  --cmd-footer-bg: var(--neutral-50);
-  --cmd-footer-fg: #515353;
-  --cmd-placeholder: #717171;
-  --cmd-heading: #767676;
-  --cmd-title: #515353;
-  --cmd-desc: rgba(81, 83, 83, 0.8);
-  --cmd-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
-  --cmd-tile-fg: var(--brand-active);
-  --cmd-row-active-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cmd-stripe: var(--brand-active);
+  --cmd-divider: var(--neutral-200);
+  --cmd-shadow: 0 16px 40px -12px rgba(51, 43, 102, 0.14), 0 1px 2px 0 rgba(26, 26, 46, 0.06);
+  --cmd-footer-bg: #fafafc;
+  --cmd-footer-fg: #6b6b80;
+  --cmd-placeholder: #6b6b80;
+  --cmd-heading: #6b6b80;
+  --cmd-title: #1a1a2e;
+  --cmd-desc: #6b6b80;
+  --cmd-shortcut: #6b6b80;
+  --cmd-match: var(--brand-active);
+  --cmd-active-bg: #ffffff;
+  --cmd-active-img: none;
+  --cmd-active-border: rgba(204, 201, 229, 0.68);
+  --cmd-active-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --cmd-active-blur: 0px;
   --cmd-active-title: var(--brand-active);
-  --cmd-active-desc: color-mix(in srgb, var(--brand-active) 90%, transparent);
-  --cmd-active-tile-bg: var(--brand-active);
-  --cmd-active-tile-fg: #ffffff;
-  --cmd-kbd-bg: var(--neutral-100);
-  --cmd-kbd-border: rgba(0, 0, 0, 0.05);
-  /* The file sets #5a6776 here, a blue grey from a family this component uses
-     nowhere else — every other grey in it is the neutral one. The chip takes
-     the same value as a row's description instead. */
-  --cmd-kbd-fg: rgba(81, 83, 83, 0.8);
-  --cmd-key-bg: #ffffff;
-  --cmd-key-border: var(--neutral-300);
-  --cmd-key-fg: #717171;
-  --cmd-key-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  /* 870:12651 — the 8px fade along the bottom of a scrolling list, so the row
-     under the cut reads as continuing rather than as ending. */
+  --cmd-active-desc: #6b6b80;
+  --cmd-kbd-bg: #ffffff;
+  --cmd-kbd-border: var(--neutral-200);
+  --cmd-kbd-fg: #6b6b80;
   --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+
+  /* ---- Notification Center ---- 同上，值與 :root 那份相同。 */
+  --nc-surface: #ffffff;
+  --nc-radius: 16px;
+  --nc-shadow: 0 12px 24px 0 rgba(83, 71, 168, 0.08);
+  --nc-title-fg: #1a1a2e;
+  --nc-count-bg: var(--semantic-error-fill);
+  --nc-count-fg: #ffffff;
+  --nc-action-fg: rgba(83, 71, 168, 0.8);
+  --nc-action-hover-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --nc-divider: rgba(83, 71, 168, 0.1);
+  --nc-footer-fg: var(--brand-active);
+  --nc-card-unread-bg: #f5f3ff;
+  --nc-card-unread-border: transparent;
+  --nc-card-read-bg: #ffffff;
+  --nc-card-read-border: transparent;
+  --nc-card-fg: #1a1a2e;
+  --nc-card-desc-fg: #565670;
+  --nc-card-read-desc-fg: rgba(86, 86, 112, 0.8);
+  --nc-card-time-fg: rgba(83, 71, 168, 0.85);
+  --nc-card-hover-wash: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --nc-card-active-wash: color-mix(in srgb, var(--brand-active) 18%, transparent);
+  --nc-card-focus-border: var(--brand-active);
+  --nc-card-focus-shadow: 0 0 0 2px rgba(83, 71, 168, 0.08), 0 0 15px 0 rgba(83, 71, 168, 0.08);
+  --nc-new-bg: var(--semantic-success-fill);
+  --nc-new-fg: #ffffff;
+  --nc-filter-fg: var(--fc-nav-muted);
+  --nc-filter-active-bg: var(--brand-active);
+  --nc-filter-active-fg: #ffffff;
 
   /* ---- Dialog (website 293:4016; 01 Alert at 293:4312 / 293:4324, 02 Form at
      293:4339 / 293:4351) ----

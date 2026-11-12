@@ -82,7 +82,11 @@ const standardCode = `const groups = [
   <CommandPaletteContent groups={groups} />
 </CommandPalette>`;
 
-const scrollableCode = `{/* 870:12575 — 清單固定 320 高，其餘捲動；底緣 8px 漸層代表下面還有 */}
+const searchCode = `{/* 2469:418 — 打過字之後：標題裡命中的那幾個字用品牌色標起來，
+    頁尾的「N 個指令」換成「N 個結果」 */}
+<CommandPaletteSurface groups={groups} defaultQuery="警報" />`;
+
+const scrollableCode = `{/* 2469:568 — 清單固定 320 高，其餘捲動；底緣 8px 漸層代表下面還有 */}
 <CommandPaletteSurface
   groups={groups}
   listMaxHeight={320}
@@ -124,7 +128,23 @@ export default function CommandPalettePage() {
 
         <Reveal>
           <ShowcaseSection
-            title="02. Scrollable"
+            title="02. Search"
+            code={searchCode}
+            previewClassName="sm:grid-cols-1"
+            codeFooter="標記的範圍跟篩選用的是同一套比對，所以「被標起來的字」永遠就是「讓這一列留下來的字」。被選到的那一列不標記 —— 它整行已經是品牌色了。"
+          >
+            <PreviewPanel className="min-h-0 items-start justify-center py-10">
+              <CommandPaletteSurface groups={STANDARD_GROUPS} defaultQuery="警報" />
+            </PreviewPanel>
+            <PreviewPanel dark className="min-h-0 items-start justify-center py-10">
+              <CommandPaletteSurface groups={STANDARD_GROUPS} defaultQuery="警報" />
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
+
+        <Reveal>
+          <ShowcaseSection
+            title="03. Scrollable"
             code={scrollableCode}
             previewClassName="sm:grid-cols-1"
             codeFooter="指令多到一個畫面放不下時，清單固定在 320 高並自行捲動，底緣的漸層表示下面還有。"
