@@ -148,9 +148,17 @@ function DocsScope({ context, children }: React.PropsWithChildren<DocsContainerP
  * 同一個值的話卡片就不是卡片了。詳情在 theme.ts 的 PAGE_BG。蓋的是頁不是卡 ——
  * 這條規則哪天失效，結果是頁面變白，不是卡片消失在底色裡。
  *
- * 二是屬性表：它的分隔線寫死 #e6e6e6，外框是一圈黑色半透明的陰影，兩個都不看
- * 主題。結果是整個介面都在用同一條細線，只有這張表自己一套灰 —— 而且同一張表
- * 在 Controls 面板裡用的又是主題的線，一個元件兩種長相。這裡把它接回 HAIRLINE。
+ * 二是屬性表。它有兩層問題：
+ *
+ * 分隔線寫死 #e6e6e6，外框是一圈黑色半透明的陰影，兩個都不看主題 —— 整個介面
+ * 都在用同一條細線，只有這張表自己一套灰。這裡把它接回 HAIRLINE。
+ *
+ * 然後是圓角。表格的框是四邊格子各自的 border 畫出來的，角落的格子同時帶著
+ * `appBorderRadius`；但表格是 border-collapse: collapse，而**在 collapse 之下
+ * border-radius 對框線不生效**，只有格子的底色會被圓角裁掉。結果是底是圓的、
+ * 線是直的，中間露出一塊楔形的頁底。把它改成 separate + border-spacing: 0：
+ * 幾何完全不變（每一條邊只有一邊在畫，不會有兩條線疊起來變粗），但圓角這下
+ * 對框線也生效了。
  *
  * 外框改成實線的一圈，陰影只留亮色：黑色的模糊壓在 #0b0b14 上不會變成陰影，只
  * 會把邊緣糊掉。 */
@@ -164,6 +172,7 @@ function docsCss(dark: boolean) {
     .sbdocs-wrapper{background:${dark ? PAGE_BG.dark : PAGE_BG.light};}
     .sb-argstableBlock tbody{box-shadow:${ring};}
     .sb-argstableBlock-body tr:not(:first-child){border-top-color:${line};}
+    .docblock-argstable{border-collapse:separate;border-spacing:0;}
   `;
 }
 
