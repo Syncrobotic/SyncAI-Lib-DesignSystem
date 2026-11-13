@@ -43,6 +43,14 @@ import { OrbitalSpinner } from "@/registry/syncai/ui/loading-overlay";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "@/registry/syncai/ui/pagination";
 import { menuItemClass, menuSeparatorClass, menuSurfaceClass } from "@/registry/syncai/ui/menu";
 import { Progress } from "@/registry/syncai/ui/progress";
+import { Spinner } from "@/registry/syncai/ui/spinner";
+import {
+  NotificationCard,
+  NotificationCardDescription,
+  NotificationCardHeader,
+  NotificationCardTitle,
+  NotificationNew,
+} from "@/registry/syncai/ui/notification-center";
 import { RadioGroup, RadioGroupItem } from "@/registry/syncai/ui/radio-group";
 import { Select, SelectTrigger, SelectValue } from "@/registry/syncai/ui/select";
 import { Skeleton } from "@/registry/syncai/ui/skeleton";
@@ -117,6 +125,7 @@ const PREVIEWS: Record<string, Preview> = {
       <Avatar initials="CW" />
     </AvatarGroup>
   ),
+  Spinner: <Spinner size="xl" />,
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
@@ -492,6 +501,18 @@ const PREVIEWS: Record<string, Preview> = {
     </Shrink>
   ),
   "Loading Overlay": <OrbitalSpinner />,
+  // 面板整個放進 224 的卡太高，所以放的是它的主角：一張未讀的卡。
+  "Notification Center": (
+    <Shrink className="w-[260px] scale-[0.8]">
+      <NotificationCard status="unread">
+        <NotificationCardHeader>
+          <NotificationCardTitle>Export Successful</NotificationCardTitle>
+          <NotificationNew />
+        </NotificationCardHeader>
+        <NotificationCardDescription>文件已經可以下載了。</NotificationCardDescription>
+      </NotificationCard>
+    </Shrink>
+  ),
 };
 
 /**

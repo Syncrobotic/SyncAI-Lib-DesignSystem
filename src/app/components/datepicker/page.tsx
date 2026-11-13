@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { DatePicker, DateRangePicker } from "@/registry/syncai/ui/date-picker";
-import { TimePicker } from "@/registry/syncai/ui/time-picker";
+import { DigitalDial, TimePicker, type TimeValue } from "@/registry/syncai/ui/time-picker";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { PropsTable } from "@/components/components/props-table";
@@ -134,6 +134,19 @@ function TimePickerDemo({ dark, container }: { dark?: boolean; container?: HTMLD
   );
 }
 
+/* ------------------------------------------ 04. Dial ------------------------------------------- */
+
+/* 滾輪本體也單獨匯出。版面上已經有自己的欄位、只需要那三根輪子時用這個 ——
+   排程設定頁常見的做法是把時間直接攤在畫面上，不必多點一次才看得到。 */
+function DialDemo() {
+  const [time, setTime] = useState<TimeValue>(demoTime);
+  return (
+    <div className="flex w-full justify-center">
+      <DigitalDial value={time} onChange={setTime} />
+    </div>
+  );
+}
+
 /* --------------------------------------------- Page --------------------------------------------- */
 
 export default function DatePickerPage() {
@@ -198,11 +211,26 @@ export default function DatePickerPage() {
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>
+
+          <Reveal>
+            <ShowcaseSection
+              title="04. Dial"
+              code={`{/* 滾輪本體，不包欄位也不彈出 */}\n<DigitalDial value={time} onChange={setTime} />`}
+              codeFooter="捲動時選中的那一格停在中間，上下各留半格，所以落點永遠對得準。"
+            >
+              <PreviewPanel className="min-h-0 py-10">
+                <DialDemo />
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-0 py-10">
+                <DialDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
         </div>
       </BrandScope>
 
       <Reveal>
-        <PropsTable of={["DatePicker", "DateRangePicker"]} />
+        <PropsTable of={["DatePicker", "DateRangePicker", "TimePicker"]} />
       </Reveal>
     </div>
   );

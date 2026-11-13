@@ -45,12 +45,15 @@ const groupsInSourceOrder: ComponentGroup[] = [
     label: "基礎元素",
     icon: Blocks,
     items: [
-      item("Button", true),
+      /* Segmented 的說明在這一頁的 07 段 —— Figma 也把它歸在
+         Button › Layout (segmented)，所以它不自己開一頁。 */
+      item("Button", true, "segmented control 分段 切換 區間"),
       item("Badge", true),
       item("Chip", true),
       item("Divider", true),
       item("Skeleton", true),
       item("Avatar", true),
+      item("Spinner", true, "loading 載入 轉圈 讀取中"),
     ],
   },
   {
@@ -65,7 +68,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Radio", true, "radio group radiogroup 單選", "radio-group"),
       item("Switch", true),
       item("Slider", true),
-      item("DatePicker", true, "date picker 日期", "date-picker"),
+      /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
+         「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */
+      item("DatePicker", true, "date picker 日期 time picker timepicker 時間 時分秒", "date-picker"),
       item("File Upload", true),
     ],
   },
@@ -116,6 +121,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Drawer", true),
       item("Inline Alert", true, "alert 警示 提示 橫幅 banner", "alert"),
       item("Command Palette", true),
+      item("Notification Center", true, "notification 通知 未讀 通知中心", "notification-center"),
       item("Loading Overlay", true),
     ],
   },

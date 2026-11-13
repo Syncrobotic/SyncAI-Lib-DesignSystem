@@ -184,9 +184,13 @@ story 自己管狀態、真的跑一次，而不是把兩個端點各畫一張�
 測試跑，每天結果都不一樣的畫面沒辦法跟昨天比對，而一個時好時壞的網路請求只會讓
 測試為了不相干的理由失敗。
 
-### 沙箱有 48 個元件，文件站有 44 個
+### 沙箱一個元件一頁，文件站不是
 
-`segmented`、`spinner`、`time-picker`、`notification-center` 會隨 registry 發
-布，工程師裝得到，但 `component-pages.ts` 裡沒有它們——文件站上沒有頁。沙箱是現
-在唯一看得到它們的地方，所以那四支檔案的開頭都註明了這件事。要補文件頁的話，從
-那裡開始找。
+沙箱裡 48 個元件各有自己的一欄，但 `component-pages.ts` 只有 46 個項目——有兩
+個元件的說明住在別人的頁上，跟 Figma 的歸檔一致：
+
+- **Segmented** 在 Button 頁的 07 段（Figma：`Button › Layout (segmented)`）
+- **Time Picker** 在 DatePicker 頁的 03／04 段（Figma：`DateTime Pickers`）
+
+那兩頁的目錄項補了搜尋字，所以搜「segmented」或「時間」找得到。**不要**再替它們
+各開一頁——同一份說明寫兩份一定會走鐘。
