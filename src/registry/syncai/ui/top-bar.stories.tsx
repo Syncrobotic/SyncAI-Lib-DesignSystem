@@ -72,7 +72,9 @@ export const Surfaces: Story = {
   render: () => (
     <div className="flex w-[48rem] flex-col gap-4 rounded-xl bg-[linear-gradient(135deg,#8d80ef,#2d2463)] p-6">
       {(["solid", "glass", "transparent"] as const).map((surface) => (
-        <TopBar key={surface} surface={surface}>
+        /* 同一頁出現多個 <header> 時，每一個都要有自己的名字，否則輔助技
+           術的 landmark 清單上會是三個無法分辨的「banner」。 */
+        <TopBar key={surface} surface={surface} aria-label={`${surface} 頁首`}>
           <TopBarTitle>{surface}</TopBarTitle>
         </TopBar>
       ))}

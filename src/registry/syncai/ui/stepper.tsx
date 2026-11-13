@@ -225,6 +225,12 @@ export interface StepperItemProps extends Omit<React.ComponentProps<"li">, "onCl
   step: React.ReactNode;
   /** Presence makes the indicator a real, focusable `<button>` (jump back to a completed step). */
   onClick?: () => void;
+  /** 節點按鈕的可及名稱。
+   *
+   *  completed 與 error 這兩個狀態畫的是圖示而不是 `step`，所以可點的節點會變成
+   *  一顆沒有名字的按鈕 —— 讀螢幕的人只聽得到「按鈕」。標題在隔壁的
+   *  StepperTitle 裡，元件讀不到，只能由呼叫端給。不可點的節點不需要。 */
+  indicatorLabel?: string;
   disabled?: boolean;
   /** The step being looked at. Progress is `status`; this is which one has
    *  focus of attention, and the two move independently. */
@@ -243,6 +249,7 @@ function StepperItem({
   status = "upcoming",
   step,
   onClick,
+  indicatorLabel,
   disabled,
   selected,
   orientation = "horizontal",
@@ -274,7 +281,13 @@ function StepperItem({
         below ? (
           <>
             <StepperConnector orientation={orientation} />
-            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
+            <StepperIndicator
+              status={status}
+              onClick={onClick}
+              disabled={disabled}
+              selected={selected}
+              aria-label={indicatorLabel}
+            >
               {step}
             </StepperIndicator>
             <div data-slot="stepper-item-body" className="flex flex-col items-center pt-2 text-center">
@@ -283,7 +296,13 @@ function StepperItem({
           </>
         ) : (
           <>
-            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
+            <StepperIndicator
+              status={status}
+              onClick={onClick}
+              disabled={disabled}
+              selected={selected}
+              aria-label={indicatorLabel}
+            >
               {step}
             </StepperIndicator>
             {/* The label sits between the node and the line, so the connector
@@ -297,7 +316,13 @@ function StepperItem({
       ) : (
         <>
           <div data-slot="stepper-rail" className="flex shrink-0 flex-col items-center self-stretch">
-            <StepperIndicator status={status} onClick={onClick} disabled={disabled} selected={selected}>
+            <StepperIndicator
+              status={status}
+              onClick={onClick}
+              disabled={disabled}
+              selected={selected}
+              aria-label={indicatorLabel}
+            >
               {step}
             </StepperIndicator>
             <StepperConnector orientation={orientation} />

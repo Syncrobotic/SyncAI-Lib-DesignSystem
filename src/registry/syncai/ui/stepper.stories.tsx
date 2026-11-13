@@ -165,6 +165,8 @@ export const Navigable: Story = {
               key={step.title}
               step={index + 1}
               status={statusOf(index, progress)}
+              // completed 的節點畫的是打勾不是數字，所以名字要自己給。
+              indicatorLabel={`第 ${index + 1} 步：${step.title}`}
               selected={looking === index}
               disabled={index > progress}
               onClick={() => setLooking(index)}

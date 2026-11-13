@@ -104,11 +104,11 @@ export const PointerStates: Story = {
           <span className="w-16 shrink-0 font-sans text-xs text-(--text-secondary)">
             {checked ? "已選" : "未選"}
           </span>
-          <RadioGroupItem value={checked ? "b" : "a1"} />
-          <RadioGroupItem value={checked ? "b" : "a2"} className="s-hover" />
-          <RadioGroupItem value={checked ? "b" : "a3"} className="s-active" />
-          <RadioGroupItem value={checked ? "b" : "a4"} className="s-focus" />
-          <RadioGroupItem value={checked ? "b" : "a5"} disabled />
+          <RadioGroupItem value={checked ? "b" : "a1"} aria-label="default" />
+          <RadioGroupItem value={checked ? "b" : "a2"} className="s-hover" aria-label="hover" />
+          <RadioGroupItem value={checked ? "b" : "a3"} className="s-active" aria-label="active" />
+          <RadioGroupItem value={checked ? "b" : "a4"} className="s-focus" aria-label="focus" />
+          <RadioGroupItem value={checked ? "b" : "a5"} disabled aria-label="disabled" />
         </RadioGroup>
       ))}
     </div>

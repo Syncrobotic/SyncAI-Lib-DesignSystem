@@ -32,7 +32,9 @@ type Story = StoryObj<typeof meta>;
 
 /** 預設型態。右邊的 Controls 可以把每一個 prop 轉一遍。 */
 export const Playground: Story = {
-  args: { defaultChecked: false },
+  /* 裸的勾選框沒有可及名稱 —— 實際頁面上它永遠配著一個 label，
+     示範時也要給，不然等於示範了一個沒人唸得出來的控制項。 */
+  args: { defaultChecked: false, "aria-label": "接收通知" },
 };
 
 /* ----------------------------- 三個狀態 ----------------------------- */
@@ -43,7 +45,7 @@ export const States: Story = {
     <div className="flex items-center gap-6">
       {([false, true, "indeterminate"] as const).map((checked) => (
         <label key={String(checked)} className="flex items-center gap-2 font-sans text-sm">
-          <Checkbox checked={checked} />
+          <Checkbox checked={checked} aria-label={String(checked)} />
           {String(checked)}
         </label>
       ))}
@@ -57,11 +59,11 @@ export const Disabled: Story = {
   render: () => (
     <div className="flex items-center gap-6">
       <label className="flex items-center gap-2 font-sans text-sm">
-        <Checkbox disabled checked={false} />
+        <Checkbox disabled checked={false} aria-label="鎖住" />
         鎖住
       </label>
       <label className="flex items-center gap-2 font-sans text-sm">
-        <Checkbox disabled checked />
+        <Checkbox disabled checked aria-label="鎖住但已勾選" />
         鎖住但已勾選
       </label>
     </div>
@@ -69,7 +71,7 @@ export const Disabled: Story = {
 };
 
 export const Invalid: Story = {
-  args: { "aria-invalid": true, checked: false },
+  args: { "aria-invalid": true, checked: false, "aria-label": "必填" },
 };
 
 /* ---------------------------- 指標狀態 ---------------------------- */
@@ -97,13 +99,13 @@ export const PointerStates: Story = {
           <span className="w-24 shrink-0 font-sans text-xs text-(--text-secondary)">
             {String(checked)}
           </span>
-          <Checkbox checked={checked} />
+          <Checkbox checked={checked} aria-label={`${String(checked)} default`} />
           {/* Figma 的 Hover 格跟 Unchecked 一模一樣，所以這裡的 hover 是這套系統
               自己補的：框線移到待定狀態的紫色，是跟該組一致的最輕提示。 */}
-          <Checkbox checked={checked} className="s-hover" />
-          <Checkbox checked={checked} className="s-active" />
-          <Checkbox checked={checked} className="s-focus" />
-          <Checkbox checked={checked} disabled />
+          <Checkbox checked={checked} className="s-hover" aria-label={`${String(checked)} hover`} />
+          <Checkbox checked={checked} className="s-active" aria-label={`${String(checked)} active`} />
+          <Checkbox checked={checked} className="s-focus" aria-label={`${String(checked)} focus`} />
+          <Checkbox checked={checked} disabled aria-label={`${String(checked)} disabled`} />
         </div>
       ))}
     </div>
@@ -164,7 +166,7 @@ export const WithField: Story = {
     <Field id="terms" label="條款" error="要先同意才能繼續">
       <div role="group" aria-labelledby="terms-label" aria-describedby="terms-help">
         <label className="flex items-center gap-2 font-sans text-sm">
-          <Checkbox aria-invalid checked={false} />
+          <Checkbox aria-invalid checked={false} aria-label="我已閱讀並同意服務條款" />
           我已閱讀並同意服務條款
         </label>
       </div>

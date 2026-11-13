@@ -5892,6 +5892,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       },
       {
         "origin": "own",
+        "name": "indicatorLabel",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "節點按鈕的可及名稱。 completed 與 error 這兩個狀態畫的是圖示而不是 `step`，所以可點的節點會變成 一顆沒有名字的按鈕 —— 讀螢幕的人只聽得到「按鈕」。標題在隔壁的 StepperTitle 裡，元件讀不到，只能由呼叫端給。不可點的節點不需要。"
+      },
+      {
+        "origin": "own",
         "name": "disabled",
         "type": "boolean",
         "required": false,

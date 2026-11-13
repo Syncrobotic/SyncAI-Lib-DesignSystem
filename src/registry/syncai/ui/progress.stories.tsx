@@ -17,7 +17,9 @@ const meta = {
   component: Progress,
   tags: ["autodocs"],
   parameters: { layout: "padded" },
-  args: { value: 60 },
+  /* 每一個進度條都要有名字 —— 元件把命名交給呼叫端（跟 Slider 一樣），
+     所以沒給的話 axe 會判 aria-progressbar-name。 */
+  args: { value: 60, "aria-label": "上傳進度" },
   argTypes: {
     value: { control: { type: "range", min: 0, max: 100 }, description: "給 null 就是不定長度。" },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
@@ -49,7 +51,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-4">
       {(["sm", "md", "lg"] as const).map((size) => (
-        <Progress key={size} size={size} value={60} />
+        <Progress key={size} size={size} value={60} aria-label={`上傳進度（${size}）`} />
       ))}
     </div>
   ),
@@ -63,7 +65,7 @@ export const Statuses: Story = {
       {STATUSES.map((status) => (
         <div key={status} className="flex flex-col gap-1">
           <span className="font-sans text-xs text-(--text-secondary)">{status}</span>
-          <Progress status={status} value={60} />
+          <Progress status={status} value={60} aria-label={`上傳進度（${status}）`} />
         </div>
       ))}
     </div>
@@ -75,7 +77,7 @@ export const Glow: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="w-80">
-      <Progress value={45} glow />
+      <Progress value={45} glow aria-label="正在部署" />
     </div>
   ),
 };
@@ -88,7 +90,7 @@ export const Indeterminate: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="w-80">
-      <Progress value={null} />
+      <Progress value={null} aria-label="正在處理" />
     </div>
   ),
 };
@@ -100,7 +102,7 @@ export const Circular: Story = {
   render: () => (
     <div className="flex items-end gap-8">
       {(["sm", "md", "lg"] as const).map((size) => (
-        <CircularProgress key={size} size={size} value={72} />
+        <CircularProgress key={size} size={size} value={72} aria-label={`使用率（${size}）`} />
       ))}
     </div>
   ),
@@ -111,8 +113,8 @@ export const CircularWithLabel: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex items-end gap-8">
-      <CircularProgress size="lg" value={72} showLabel />
-      <CircularProgress size="lg" value={92} status="warning" showLabel caption="使用率" />
+      <CircularProgress size="lg" value={72} showLabel aria-label="使用率" />
+      <CircularProgress size="lg" value={92} status="warning" showLabel caption="使用率" aria-label="使用率" />
     </div>
   ),
 };

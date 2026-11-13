@@ -31,7 +31,8 @@ type Story = StoryObj<typeof meta>;
 
 /** 預設型態。按下去看一次動畫，那是這個元件最該被看的部分。 */
 export const Playground: Story = {
-  args: { defaultChecked: false },
+  /* 開關本身沒有文字，所以一定要有名字。 */
+  args: { defaultChecked: false, "aria-label": "部署通知" },
 };
 
 /* ----------------------------- 狀態 ----------------------------- */
@@ -51,7 +52,7 @@ export const States: Story = {
       ).map(([label, props]) => (
         <div key={label} className="flex items-center gap-4">
           <span className="w-24 shrink-0 font-sans text-xs text-(--text-secondary)">{label}</span>
-          <Switch {...props} />
+          <Switch {...props} aria-label={label} />
         </div>
       ))}
     </div>
@@ -83,12 +84,12 @@ export const PointerStates: Story = {
           <span className="w-10 shrink-0 font-sans text-xs text-(--text-secondary)">
             {checked ? "開" : "關"}
           </span>
-          <Switch checked={checked} />
+          <Switch checked={checked} aria-label="default" />
           {/* hover 是唯一不動填色的狀態 —— 它只把軌道的陰影放寬。 */}
-          <Switch checked={checked} className="s-hover" />
-          <Switch checked={checked} className="s-active" />
-          <Switch checked={checked} className="s-focus" />
-          <Switch checked={checked} disabled />
+          <Switch checked={checked} className="s-hover" aria-label="hover" />
+          <Switch checked={checked} className="s-active" aria-label="active" />
+          <Switch checked={checked} className="s-focus" aria-label="focus" />
+          <Switch checked={checked} disabled aria-label="disabled" />
         </div>
       ))}
     </div>

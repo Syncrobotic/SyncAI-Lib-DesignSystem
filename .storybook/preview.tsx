@@ -225,24 +225,29 @@ const preview: Preview = {
     },
     /* 先留在 "todo"：報告照出，但 CI 不會因此失敗。
      *
-     * 2026-11-13 試過開成 "error"，302 則 story 裡有 68 則紅掉，分布在 25 個元
-     * 件上。它們不是同一種東西，所以不能一次關掉或一次修完：
+     * 2026-11-13 開成 "error" 量過兩次。第一次 68 則紅；把「我的 story 自己沒
+     * 給名字」那一類清掉之後剩 42 則、17 個元件。剩下的是兩種要有人決定的事：
      *
-     *  1. 我的 story 沒給名字（progress 的 aria-progressbar-name、checkbox /
-     *     switch / radio / stepper 的 button-name、file-upload 的 label）。
-     *     元件把命名交給呼叫端是對的，要補的是 story。最便宜。
+     *  1. 元件結構（約 12 則）
+     *     - List 與 Notification Center 在 <ul> 裡放 role="button" 的 <li>，
+     *       axe 判它破壞了清單語意（list / aria-allowed-role）。
+     *     - Popover、DatePicker、TimePicker、Combobox 的 role="dialog" 沒名字
+     *       （aria-dialog-name）。
+     *     - Select 有可聚焦的元素被包在 aria-hidden 裡（aria-hidden-focus）。
+     *     - Command Palette 的 role="listbox" 中間隔了一層 group
+     *       （aria-required-children）。
+     *     這些要改元件，會影響已經 shadcn add 裝出去的人。
      *
-     *  2. 元件本身的結構問題。List 與 Notification Center 在 <ul> 裡放
-     *     role="button" 的 <li>，axe 認為那破壞了清單語意（aria-allowed-role /
-     *     list）；Select 有可聚焦的元素被包在 aria-hidden 裡；Popover、
-     *     DatePicker、TimePicker、Combobox 的 role="dialog" 沒有名字。這幾個要
-     *     改元件，而且會影響已經裝出去的人。
+     *  2. color-contrast（約 30 則）
+     *     散在 badge、menu、sidebar、tabs、tree-view、anchor-nav 等等。這是設計
+     *     決定不是 bug —— 這套系統有些對比是刻意壓低的（次要文字、停用狀態、
+     *     時間戳），要一條一條看過才知道哪些該改、哪些本來就是那樣。
      *
-     *  3. color-contrast，82 處，散在 badge、menu、sidebar、tabs、tree-view 等
-     *     等。這是設計決定，不是 bug —— 這個系統有些對比是刻意壓低的（次要文
-     *     字、停用狀態），要一條一條看過才知道哪些該改。
+     * 另外有幾則純粹是展示用的排法：Top Bar 的 Surfaces 一次放三條 <header>、
+     * Anchor Nav 一次放三個 <nav>。真實頁面不會這樣，所以那是要個別關掉規則，
+     * 不是改元件。
      *
-     * 開關本身隨時可以翻；擋住的是第 2、3 類要先有人決定。 */
+     * 開關隨時翻得回來，擋住的是上面那些決定。 */
     a11y: { test: "todo" },
   },
 };

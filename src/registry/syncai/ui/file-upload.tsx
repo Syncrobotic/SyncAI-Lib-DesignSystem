@@ -204,12 +204,16 @@ function FileUpload({
 
   return (
     <div data-slot="file-upload" className={cn("flex w-full flex-col gap-4", className)} {...props}>
+      {/* 這個 input 是看不見的（真正被點的是上面那塊拖放區），但它仍然是表單
+          控制項 —— 沒有名字的話讀螢幕的人聽到的只有「選擇檔案，按鈕」。名字取
+          自呼叫端給的 label，那本來就是在說這一塊要上傳什麼。 */}
       <input
         ref={inputRef}
         type="file"
         accept={accept}
         multiple={multiple}
         disabled={disabled}
+        aria-label={typeof label === "string" ? label : "選擇檔案"}
         className="sr-only"
         onChange={(event) => {
           addFiles(event.target.files);
@@ -408,12 +412,14 @@ function FileUploadButton({
 
   return (
     <div data-slot="file-upload-button" className="inline-flex">
+      {/* 同上：隱藏的 input 仍然需要名字，這裡取按鈕自己的文字。 */}
       <input
         ref={inputRef}
         type="file"
         accept={accept}
         multiple={multiple}
         disabled={disabled}
+        aria-label={typeof children === "string" ? children : "選擇檔案"}
         className="sr-only"
         onChange={(event) => {
           if (event.target.files?.length) onFilesSelected?.(Array.from(event.target.files));

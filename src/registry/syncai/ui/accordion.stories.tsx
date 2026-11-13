@@ -83,10 +83,12 @@ export const Variants: Story = {
       {(["boxed", "divided"] as const).map((variant) => (
         <div key={variant} className="flex w-96 flex-col gap-2">
           <span className="font-sans text-xs text-(--text-secondary)">{variant}</span>
-          <Accordion type="single" collapsible defaultValue="billing" variant={variant}>
+          <Accordion type="single" collapsible defaultValue={`${variant}-billing`} variant={variant}>
+            {/* 兩組並排時，value 要帶上 variant —— 展開的面板是 role="region"，
+                兩個同名的 region 在 landmark 清單上分不出來。 */}
             {QA.slice(0, 2).map((item) => (
-              <AccordionItem key={item.value} value={item.value}>
-                <AccordionTrigger>{item.question}</AccordionTrigger>
+              <AccordionItem key={item.value} value={`${variant}-${item.value}`}>
+                <AccordionTrigger>{`${item.question}（${variant}）`}</AccordionTrigger>
                 <AccordionContent>{item.answer}</AccordionContent>
               </AccordionItem>
             ))}

@@ -183,7 +183,10 @@ export const Selectable: Story = {
       <Table bordered>
         <TableHeader>
           <TableRow>
-            <TableHead className="w-12" />
+            {/* 表頭不能是空的 —— 勾選框那一欄也要有名字，只是不必看得見。 */}
+            <TableHead className="w-12">
+              <span className="sr-only">選取</span>
+            </TableHead>
             <TableHead>服務</TableHead>
             <TableHead align="right">本月費用</TableHead>
           </TableRow>

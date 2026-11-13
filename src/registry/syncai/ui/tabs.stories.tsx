@@ -69,6 +69,14 @@ export const Variants: Story = {
                 </TabsTrigger>
               ))}
             </TabsList>
+            {/* 面板不能省。每個觸發器都帶著 aria-controls 指向自己的面板，只畫
+                一排分頁的話那個 id 指向不存在的東西 —— 畫面看起來正常，輔助技
+                術拿到的是一條斷掉的關聯。 */}
+            {PANELS.map((panel) => (
+              <TabsContent key={panel.value} value={panel.value} className="sr-only">
+                {panel.body}
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       ))}
@@ -89,6 +97,11 @@ export const Sizes: Story = {
               </TabsTrigger>
             ))}
           </TabsList>
+          {PANELS.map((panel) => (
+            <TabsContent key={panel.value} value={panel.value} className="sr-only">
+              {panel.body}
+            </TabsContent>
+          ))}
         </Tabs>
       ))}
     </div>
@@ -116,6 +129,11 @@ export const WithIcons: Story = {
           設定
         </TabsTrigger>
       </TabsList>
+      {PANELS.map((panel) => (
+        <TabsContent key={panel.value} value={panel.value} className="sr-only">
+          {panel.body}
+        </TabsContent>
+      ))}
     </Tabs>
   ),
 };
@@ -134,6 +152,12 @@ export const WithBadge: Story = {
         </TabsTrigger>
         <TabsTrigger value="archive">封存</TabsTrigger>
       </TabsList>
+      <TabsContent value="inbox" className="sr-only">
+        三封未讀。
+      </TabsContent>
+      <TabsContent value="archive" className="sr-only">
+        封存的郵件。
+      </TabsContent>
     </Tabs>
   ),
 };
@@ -150,6 +174,11 @@ export const DisabledTab: Story = {
         </TabsTrigger>
         <TabsTrigger value="settings">設定</TabsTrigger>
       </TabsList>
+      {["overview", "billing", "settings"].map((value) => (
+        <TabsContent key={value} value={value} className="sr-only">
+          {value}
+        </TabsContent>
+      ))}
     </Tabs>
   ),
 };
