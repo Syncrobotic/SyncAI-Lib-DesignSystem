@@ -12,7 +12,11 @@ const config: StorybookConfig = {
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
     "@storybook/addon-docs",
-    "@storybook/addon-mcp"
+    "@storybook/addon-mcp",
+    // 把 :hover / :active / :focus-visible 釘住，讓它們排得出一張靜態的狀態
+    // 矩陣 —— 不然那些狀態只有把游標移上去才存在，截圖、CI 與視覺比對全都看
+    // 不到，而這套系統有很大一部分的程式碼就是在寫那幾格。
+    "storybook-addon-pseudo-states"
   ],
   "framework": "@storybook/nextjs-vite",
   "staticDirs": [

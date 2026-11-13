@@ -105,6 +105,41 @@ export const Hoverable: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。平常這幾個狀態只有把游標移上去才存在 ——
+ * 截圖看不到、CI 測不到、視覺比對也比不到。`pseudo` 參數強制套上虛擬類別，整排
+ * 就能靜止地排出來。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {(["flat", "outlined", "elevated"] as const).map((variant) => (
+        <div key={variant} className="flex items-start gap-4">
+          <span className="w-20 shrink-0 pt-4 font-sans text-xs text-(--text-secondary)">{variant}</span>
+          <Card variant={variant} hoverable className="w-48">
+            <CardHeader>
+              <CardTitle>Default</CardTitle>
+            </CardHeader>
+          </Card>
+          {/* 三種外殼各有自己的滑過反應：elevated 浮起來、outlined 換框線色、
+              flat 換底。 */}
+          <Card variant={variant} hoverable className="s-hover w-48">
+            <CardHeader>
+              <CardTitle>Hover</CardTitle>
+            </CardHeader>
+          </Card>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* ----------------------------- 組合 ----------------------------- */
 
 /** `CardAction` 會被推到標題那一列的右邊，不必自己排。 */

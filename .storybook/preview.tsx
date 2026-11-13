@@ -223,6 +223,26 @@ const preview: Preview = {
     controls: {
       matchers: { color: /(background|color)$/i, date: /Date$/i },
     },
+    /* 先留在 "todo"：報告照出，但 CI 不會因此失敗。
+     *
+     * 2026-11-13 試過開成 "error"，302 則 story 裡有 68 則紅掉，分布在 25 個元
+     * 件上。它們不是同一種東西，所以不能一次關掉或一次修完：
+     *
+     *  1. 我的 story 沒給名字（progress 的 aria-progressbar-name、checkbox /
+     *     switch / radio / stepper 的 button-name、file-upload 的 label）。
+     *     元件把命名交給呼叫端是對的，要補的是 story。最便宜。
+     *
+     *  2. 元件本身的結構問題。List 與 Notification Center 在 <ul> 裡放
+     *     role="button" 的 <li>，axe 認為那破壞了清單語意（aria-allowed-role /
+     *     list）；Select 有可聚焦的元素被包在 aria-hidden 裡；Popover、
+     *     DatePicker、TimePicker、Combobox 的 role="dialog" 沒有名字。這幾個要
+     *     改元件，而且會影響已經裝出去的人。
+     *
+     *  3. color-contrast，82 處，散在 badge、menu、sidebar、tabs、tree-view 等
+     *     等。這是設計決定，不是 bug —— 這個系統有些對比是刻意壓低的（次要文
+     *     字、停用狀態），要一條一條看過才知道哪些該改。
+     *
+     * 開關本身隨時可以翻；擋住的是第 2、3 類要先有人決定。 */
     a11y: { test: "todo" },
   },
 };

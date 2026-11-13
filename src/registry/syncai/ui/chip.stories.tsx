@@ -149,6 +149,52 @@ export const Disabled: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。
+ *
+ * 這幾個狀態平常只有把游標移上去才存在 —— 截圖看不到、CI 測不到、視覺比對也比
+ * 不到。`pseudo` 參數強制套上對應的虛擬類別，整排就能靜止地排出來，跟 Figma 的
+ * 狀態矩陣對得起來。
+ *
+ * 選擇器用 class 而不是 `hover: true`：後者會套到故事裡每一個元件上，整排一起
+ * 變 hover 就比不出差別了。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(["primary", "secondary"] as const).map((variant) => (
+        <div key={variant} className="flex items-center gap-3">
+          <span className="w-20 shrink-0 font-sans text-xs text-(--text-secondary)">{variant}</span>
+          {/* selected={false} 就足以讓它變成可互動 —— 沒有這個，hover 的規則
+              根本不會被套上去。 */}
+          <Chip variant={variant} selected={false}>
+            Default
+          </Chip>
+          <Chip variant={variant} selected={false} className="s-hover">
+            Hover
+          </Chip>
+          <Chip variant={variant} selected={false} className="s-active">
+            Active
+          </Chip>
+          <Chip variant={variant} selected={false} className="s-focus">
+            Focus
+          </Chip>
+          <Chip variant={variant} selected={false} disabled>
+            Disabled
+          </Chip>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* --------------------------- 一次看完 --------------------------- */
 
 /** 語意 × 尺寸。切換工具列的主題與品牌時，整面都該跟著翻。 */

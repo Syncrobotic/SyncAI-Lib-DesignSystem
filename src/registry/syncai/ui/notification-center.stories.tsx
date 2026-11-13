@@ -171,6 +171,52 @@ export const Interactive: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。平常這幾個狀態只有把游標移上去才存在 ——
+ * 截圖看不到、CI 測不到、視覺比對也比不到。`pseudo` 參數強制套上虛擬類別，整排
+ * 就能靜止地排出來。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <NotificationCenter>
+      <NotificationList className="py-5">
+        {(
+          [
+            ["unread", "Default", ""],
+            // hover 與 active 疊的是同一層色的兩種濃度，疊在卡自己的底上，
+            // 所以未讀與已讀共用同一條規則。
+            ["unread", "Hover", "s-hover"],
+            ["unread", "Active", "s-active"],
+            ["unread", "Focus", "s-focus"],
+            ["read", "已讀 Default", ""],
+            ["read", "已讀 Hover", "s-hover"],
+          ] as const
+        ).map(([status, label, cls]) => (
+          <NotificationCard
+            key={label}
+            status={status}
+            interactive
+            onClick={() => {}}
+            className={cls}
+          >
+            <NotificationCardHeader>
+              <NotificationCardTitle>{label}</NotificationCardTitle>
+              {status === "unread" ? <NotificationNew /> : null}
+            </NotificationCardHeader>
+            <NotificationCardTime>2 minutes ago</NotificationCardTime>
+          </NotificationCard>
+        ))}
+      </NotificationList>
+    </NotificationCenter>
+  ),
+};
+
 /* ----------------------------- 版型 ----------------------------- */
 
 /** Grouped 那一版：頁首底下多一排篩選膠囊。 */

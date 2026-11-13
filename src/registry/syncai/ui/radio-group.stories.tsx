@@ -75,6 +75,46 @@ export const States: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。
+ *
+ * 這幾個狀態平常只有把游標移上去才存在 —— 截圖看不到、CI 測不到、視覺比對也比
+ * 不到。`pseudo` 參數強制套上對應的虛擬類別，整排就能靜止地排出來，跟 Figma 的
+ * 狀態矩陣對得起來。
+ *
+ * 選擇器用 class 而不是 `hover: true`：後者會套到故事裡每一個元件上，整排一起
+ * 變 hover 就比不出差別了。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {([false, true] as const).map((checked) => (
+        <RadioGroup
+          key={String(checked)}
+          value={checked ? "b" : "none"}
+          className="flex flex-row items-center gap-6"
+        >
+          <span className="w-16 shrink-0 font-sans text-xs text-(--text-secondary)">
+            {checked ? "已選" : "未選"}
+          </span>
+          <RadioGroupItem value={checked ? "b" : "a1"} />
+          <RadioGroupItem value={checked ? "b" : "a2"} className="s-hover" />
+          <RadioGroupItem value={checked ? "b" : "a3"} className="s-active" />
+          <RadioGroupItem value={checked ? "b" : "a4"} className="s-focus" />
+          <RadioGroupItem value={checked ? "b" : "a5"} disabled />
+        </RadioGroup>
+      ))}
+    </div>
+  ),
+};
+
 /* ----------------------------- 版型 ----------------------------- */
 
 /** 選項只有兩三個而且標籤很短時可以橫排。超過三個就該回到直排。 */

@@ -90,6 +90,36 @@ export const Invalid: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。
+ *
+ * 這幾個狀態平常只有把游標移上去才存在 —— 截圖看不到、CI 測不到、視覺比對也比
+ * 不到。`pseudo` 參數強制套上對應的虛擬類別，整排就能靜止地排出來，跟 Figma 的
+ * 狀態矩陣對得起來。
+ *
+ * 選擇器用 class 而不是 `hover: true`：後者會套到故事裡每一個元件上，整排一起
+ * 變 hover 就比不出差別了。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex w-80 flex-col gap-3">
+      <Input placeholder="Default" />
+      <Input placeholder="Hover" className="s-hover" />
+      <Input placeholder="Focus" className="s-focus" />
+      {/* 錯誤的焦點環是另一組顏色，不是把預設那圈染紅。 */}
+      <Input placeholder="Focus + 錯誤" aria-invalid className="s-focus" />
+      <Input placeholder="Disabled" disabled />
+    </div>
+  ),
+};
+
 /* ----------------------------- 跟 Field 一起 ----------------------------- */
 
 /**

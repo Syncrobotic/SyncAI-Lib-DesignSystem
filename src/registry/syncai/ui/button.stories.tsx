@@ -148,6 +148,48 @@ export const AsLink: Story = {
   ),
 };
 
+/* --------------------------- 指標狀態 --------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。
+ *
+ * 這幾個狀態平常只有把游標移上去才存在 —— 截圖看不到、CI 測不到、視覺比對也
+ * 比不到，而它們正是這套系統花最多力氣在寫的部分。`pseudo` 參數強制套用對應的
+ * 虛擬類別，所以整排可以靜止地排出來，跟 Figma 的狀態矩陣對得上。
+ *
+ * 用 class 當選擇器而不是 `pseudo: { hover: true }`：後者會套到故事裡**每一顆**
+ * 按鈕上，整排都變成 hover，比不出差別。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(["default", "secondary", "ghost", "destructive"] as const).map((variant) => (
+        <div key={variant} className="flex items-center gap-4">
+          <span className="w-24 shrink-0 font-sans text-xs text-(--text-secondary)">{variant}</span>
+          <Button variant={variant}>Default</Button>
+          <Button variant={variant} className="s-hover">
+            Hover
+          </Button>
+          <Button variant={variant} className="s-active">
+            Active
+          </Button>
+          <Button variant={variant} className="s-focus">
+            Focus
+          </Button>
+          <Button variant={variant} disabled>
+            Disabled
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* --------------------------- 一次看完 --------------------------- */
 
 /** 所有份量 × 所有尺寸。切換工具列的主題與品牌時，整面都該跟著翻。 */

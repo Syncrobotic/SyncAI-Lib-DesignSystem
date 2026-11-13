@@ -139,6 +139,51 @@ export const WithSlots: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。平常這幾個狀態只有把游標移上去才存在 ——
+ * 截圖看不到、CI 測不到、視覺比對也比不到。`pseudo` 參數強制套上虛擬類別，整排
+ * 就能靜止地排出來。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-8 lg:flex-row">
+      {(["divided", "card"] as const).map((variant) => (
+        <div key={variant} className="flex w-80 flex-col gap-2">
+          <span className="font-sans text-xs text-(--text-secondary)">{variant}</span>
+          <List variant={variant}>
+            {([
+              ["Default", ""],
+              ["Hover", "s-hover"],
+              // divided 的 active 用 inset shadow 而不是 border —— 真的加一條
+              // 邊框會把底下每一列往下推一個像素。
+              ["Active", "s-active"],
+            ] as const).map(([label, cls]) => (
+              <ListItem key={label} variant={variant} interactive onClick={() => {}} className={cls}>
+                <ListItemContent>
+                  <ListItemTitle>{label}</ListItemTitle>
+                  <ListItemDescription>同一列在三種狀態下的樣子。</ListItemDescription>
+                </ListItemContent>
+              </ListItem>
+            ))}
+            <ListItem variant={variant} interactive selected onClick={() => {}}>
+              <ListItemContent>
+                <ListItemTitle>Selected</ListItemTitle>
+                <ListItemDescription>按下去的樣子被留著當常態。</ListItemDescription>
+              </ListItemContent>
+            </ListItem>
+          </List>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* ----------------------------- 狀態 ----------------------------- */
 
 /** `selected` 是把按下去的樣子留著 —— 按下去會變成什麼樣，選中的那一列就長什麼樣。 */

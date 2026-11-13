@@ -56,6 +56,40 @@ export const Sizes: Story = {
   ),
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。平常這幾個狀態只有把游標移上去才存在 ——
+ * 截圖看不到、CI 測不到、視覺比對也比不到。`pseudo` 參數強制套上虛擬類別，整排
+ * 就能靜止地排出來。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex w-80 flex-col gap-8">
+      {(
+        [
+          ["Default", ""],
+          // 滑塊會隨互動長大（18 → 22 → 22.5），而填滿的那一段跟著被裁短，
+          // 所以兩者的接縫永遠貼著。
+          ["Hover", "s-hover"],
+          ["Active", "s-active"],
+          ["Focus", "s-focus"],
+        ] as const
+      ).map(([label, cls]) => (
+        <div key={label} className="flex flex-col gap-2">
+          <span className="font-sans text-xs text-(--text-secondary)">{label}</span>
+          <Slider defaultValue={[40]} aria-label={label} className={cls} />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* ----------------------------- 變化 ----------------------------- */
 
 /** 刻度：值只能落在幾個固定的位置時用，要跟 `step` 一起給。 */

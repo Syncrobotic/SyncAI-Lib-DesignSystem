@@ -72,6 +72,44 @@ export const Invalid: Story = {
   args: { "aria-invalid": true, checked: false },
 };
 
+/* ---------------------------- 指標狀態 ---------------------------- */
+
+/**
+ * hover / active / focus 釘在畫面上。
+ *
+ * 這幾個狀態平常只有把游標移上去才存在 —— 截圖看不到、CI 測不到、視覺比對也比
+ * 不到。`pseudo` 參數強制套上對應的虛擬類別，整排就能靜止地排出來，跟 Figma 的
+ * 狀態矩陣對得起來。
+ *
+ * 選擇器用 class 而不是 `hover: true`：後者會套到故事裡每一個元件上，整排一起
+ * 變 hover 就比不出差別了。
+ */
+export const PointerStates: Story = {
+  parameters: {
+    layout: "padded",
+    controls: { disable: true },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
+  },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {([false, true, "indeterminate"] as const).map((checked) => (
+        <div key={String(checked)} className="flex items-center gap-6">
+          <span className="w-24 shrink-0 font-sans text-xs text-(--text-secondary)">
+            {String(checked)}
+          </span>
+          <Checkbox checked={checked} />
+          {/* Figma 的 Hover 格跟 Unchecked 一模一樣，所以這裡的 hover 是這套系統
+              自己補的：框線移到待定狀態的紫色，是跟該組一致的最輕提示。 */}
+          <Checkbox checked={checked} className="s-hover" />
+          <Checkbox checked={checked} className="s-active" />
+          <Checkbox checked={checked} className="s-focus" />
+          <Checkbox checked={checked} disabled />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 /* ----------------------------- 實際用法 ----------------------------- */
 
 /**
