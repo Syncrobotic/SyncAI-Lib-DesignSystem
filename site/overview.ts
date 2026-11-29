@@ -509,6 +509,7 @@ export const overviews: Record<string, Overview> = {
       'From the keyboard, the trigger that hides moves focus to the one that shows. `show="always"` (default) is a single trigger.',
       "SidebarRail is a window splitter beside the sidebar (role separator, in the Tab order): drag from 200 to 320 px (under 140 it folds to the rail), click or Enter to collapse and expand, ← and → by 16 px. Shown on pointer hover; always on touch.",
       "The width is kept in `<cookieName>_width`, first set by `defaultWidth`, and read as `--sidebar-width`. An inner frame clips, not the Sidebar, so the handle can sit beside the edge.",
+      "Path to stable: it meets the automated criteria (`npm run stability`), and its API has not changed since 0.49. It stays beta until a manual pass (keyboard, a Windows screen reader, VoiceOver, a touch reader) is recorded in `site/a11y-manual.json` and an end-to-end test covers the column's scroll cues in a real browser.",
     ],
   },
   "navigation-menu": {
@@ -539,6 +540,8 @@ export const overviews: Record<string, Overview> = {
       "Give each column meta.label so the visibility menu names it.",
       "Keep getRowId stable so selection survives sorting.",
       "data and columns must keep their identity between renders; an inline array (`rows.slice(0, 6)`, `[]`) re-renders forever once state auto-resets.",
+      "From a server that pages (list-query): pass one page as `data`, `rowCount: page.total`, `manualPagination` and `manualSorting`, read the pagination and sorting state from the ListQuery and send changes back through `onQueryChange`, a sort back to page 1. Wrap it in DataState for loading, error and forbidden.",
+      "Path to stable: it meets the automated criteria (`npm run stability`). It stays beta until a manual pass (keyboard, a Windows screen reader, VoiceOver, a touch reader) is recorded in `site/a11y-manual.json`, and until a release has shipped the server pattern above with no change to its props.",
     ],
   },
   "log-viewer": {
@@ -994,6 +997,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Installing the example brings react-hook-form, zod and @hookform/resolvers into your project; nothing else in the kit needs them. Another form library works the same way: put its error in Field's `error`.",
       "Map `field` to each control: spread it on an Input or Textarea; `value` / `onValueChange` and `ref` on the trigger for a Select; `checked` / `onCheckedChange` for a checkbox or switch.",
+      "Path to stable: it meets the automated criteria (`npm run stability`), but it installs `zod@^3.25` while the kit's own tests run it on zod 4. It stays beta until the range it installs is the one its tests run, and a manual pass of its error flow (a Windows screen reader, VoiceOver) is recorded in `site/a11y-manual.json`.",
     ],
   },
   field: {
