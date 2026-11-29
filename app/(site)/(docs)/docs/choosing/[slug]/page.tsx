@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getItem } from "@/site/catalog"
-import { choosing } from "@/site/choosing"
+import { blockHref } from "@/site/block-types"
+import { choosing, type Choice } from "@/site/choosing"
 import { pageMeta } from "@/site/config"
 import { DocHeader, Pager, Section, TokenTable } from "@/site/doc"
 import { Dot, Inline, textLink } from "@/site/prose"
@@ -23,9 +24,9 @@ export default async function ChoosingPage({ params }: Props) {
   const i = choosing.findIndex((p) => p.slug === slug)
   const page = choosing[i]
   if (!page) notFound()
-  const name = (item: string, label?: string) => (
-    <Link href={`/docs/components/${item}`} className={`${textLink} font-medium whitespace-nowrap`}>
-      {label ?? getItem(item)?.title ?? item}
+  const name = (c: Choice) => (
+    <Link href={c.block ? blockHref(c.item) : `/docs/components/${c.item}`} className={`${textLink} font-medium whitespace-nowrap`}>
+      {c.label ?? getItem(c.item)?.title ?? c.item}
     </Link>
   )
   const link = (p?: (typeof choosing)[number]) => (p ? { href: `/docs/choosing/${p.slug}`, title: p.title } : undefined)
@@ -42,7 +43,7 @@ export default async function ChoosingPage({ params }: Props) {
       </Section>
 
       <Section id="compare" title="Side by side">
-        <TokenTable head={["Component", ...page.columns]} rows={page.choices.map((c) => [name(c.item, c.label), ...c.cells])} />
+        <TokenTable head={["Component", ...page.columns]} rows={page.choices.map((c) => [name(c), ...c.cells])} />
       </Section>
 
       <Section id="each" title="In one line each">
@@ -51,7 +52,7 @@ export default async function ChoosingPage({ params }: Props) {
             <li key={`${c.item}-${c.label ?? ""}`} className="flex gap-3">
               <Dot />
               <span>
-                {name(c.item, c.label)}: <Inline text={c.rule} />
+                {name(c)}: <Inline text={c.rule} />
               </span>
             </li>
           ))}
