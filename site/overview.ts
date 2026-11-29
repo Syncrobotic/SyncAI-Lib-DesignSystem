@@ -997,7 +997,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Installing the example brings react-hook-form, zod and @hookform/resolvers into your project; nothing else in the kit needs them. Another form library works the same way: put its error in Field's `error`.",
       "Map `field` to each control: spread it on an Input or Textarea; `value` / `onValueChange` and `ref` on the trigger for a Select; `checked` / `onCheckedChange` for a checkbox or switch.",
-      "Path to stable: it meets the automated criteria (`npm run stability`), but it installs `zod@^3.25` while the kit's own tests run it on zod 4. It stays beta until the range it installs is the one its tests run, and a manual pass of its error flow (a Windows screen reader, VoiceOver) is recorded in `site/a11y-manual.json`.",
+      "Path to stable: it meets the automated criteria (`npm run stability`) and its zod range (`^3.25 || ^4`) is tested on both majors. It stays beta until a manual pass of its error flow (a Windows screen reader, VoiceOver) is recorded in `site/a11y-manual.json`.",
     ],
   },
   field: {

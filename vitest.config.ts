@@ -41,6 +41,8 @@ export default defineConfig({
       "@/lib": path.resolve(import.meta.dirname, "lib"),
       "@/registry": path.resolve(import.meta.dirname, "registry"),
       "@/site": path.resolve(import.meta.dirname, "site"),
+      // Set by scripts/registry-e2e.sh to rerun the form test on zod 3, which the form item's range also covers.
+      ...(process.env.VITEST_ZOD_DIR ? { zod: process.env.VITEST_ZOD_DIR } : {}),
     },
   },
   // Vite 8 transforms with Oxc instead of esbuild (the esbuild option is deprecated), so the JSX runtime is set here.
