@@ -93,7 +93,7 @@ describe("Resizable", () => {
   it("shows the grip only with withHandle, hidden from screen readers", async () => {
     const { rerender } = render(<Two />)
     await flush()
-    expect(screen.getByRole("separator").querySelector("span")).toBeNull()
+    expect(screen.getByRole("separator").querySelector("span:not([data-slot])")).toBeNull()
     rerender(<Two withHandle />)
     await flush()
     expect(screen.getByRole("separator").querySelector("span")!.getAttribute("aria-hidden")).toBe("true")
@@ -119,6 +119,37 @@ describe("Resizable", () => {
     fireEvent.keyDown(handle, { key: "Home" })
     await flush()
     expect(now()).toBeCloseTo(25)
+  })
+
+  it("resizes with a single pointer: a click or tap on a step moves the handle 5%, within minSize (WCAG 2.5.7)", async () => {
+    render(<Two withHandle />)
+    await flush()
+    const [back, on] = [...screen.getByRole("separator").querySelectorAll<HTMLElement>("[data-slot=resizable-step]")]
+    // Pointer only: screen readers and the keyboard have the separator and its arrow keys.
+    expect(back.getAttribute("aria-hidden")).toBe("true")
+    expect(back.tabIndex).toBe(-1)
+    fireEvent.click(on)
+    fireEvent.click(on)
+    await flush()
+    expect(now()).toBeCloseTo(50)
+    for (let i = 0; i < 6; i++) fireEvent.click(back)
+    await flush()
+    expect(now()).toBeCloseTo(25)
+    // A press on a step leaves focus on the handle, where it keeps the steps shown.
+    expect(fireEvent.mouseDown(back)).toBe(false)
+  })
+
+  it("steps up and down in a vertical group", async () => {
+    render(<Two orientation="vertical" />)
+    await flush()
+    const [up, down] = [...screen.getByRole("separator").querySelectorAll<HTMLElement>("[data-slot=resizable-step]")]
+    fireEvent.click(down)
+    await flush()
+    expect(now()).toBeCloseTo(45)
+    fireEvent.click(up)
+    fireEvent.click(up)
+    await flush()
+    expect(now()).toBeCloseTo(35)
   })
 
   it("remembers the sizes in this browser under autoSaveId", async () => {

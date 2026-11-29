@@ -159,8 +159,8 @@ jobs:
 
   # The built site, looked at the way the design-language checklist asks: corners that are not concentric (outer radius =
   # inner + padding, scripts/check-radius.cjs), rows of actions that wrap badly on a 375 px phone (scripts/check-wrap.cjs),
-  # and axe on every docs page and block preview, dark and light (scripts/check-site-a11y.cjs; the examples' stories run
-  # axe themselves).
+  # a docs link followed from far down a page opening the next at its top (scripts/check-scroll.cjs), and axe on every
+  # docs page and block preview, dark and light (scripts/check-site-a11y.cjs; the examples' stories run axe themselves).
   site-checks:
     if: github.event_name == 'pull_request' && github.base_ref != 'main'
     runs-on: ubuntu-latest
@@ -186,6 +186,7 @@ jobs:
           timeout 60 bash -c 'until node -e "fetch(process.env.SITE).then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"; do sleep 1; done'
           npm run check:radius
           npm run check:wrap
+          node scripts/check-scroll.cjs
           npm run check:a11y
 
   # The Accessibility tab's measured roles and Tab stops (site/a11y.json) match the components as they render now.

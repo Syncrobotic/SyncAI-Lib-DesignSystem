@@ -167,7 +167,7 @@ it("fits every component's labels type", () => {
   fits<TextDiffLabels>()(zh.textDiffLabels)
   fits<LabelsOf<typeof Filters>>()(zh.filtersLabels)
   fits<FilterViewsLabels>()(zh.filterViewsLabels)
-  fits<SortableLabels>()(zh.sortableLabels)
+  fits<Required<SortableLabels>>()(zh.sortableLabels)
   fits<TreeLabels>()(zh.treeLabels)
   fits<ChipGroupLabels>()(zh.chipGroupLabels)
   fits<FacetsLabels>()(zh.facetsLabels)

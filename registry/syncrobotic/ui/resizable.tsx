@@ -1,4 +1,4 @@
-// @syncrobotic/resizable v0.58.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
+// @syncrobotic/resizable v0.58.1 · update: npx shadcn add @syncrobotic/resizable --overwrite
 "use client"
 
 import * as React from "react"
@@ -13,6 +13,7 @@ import {
   type PanelProps,
   type SeparatorProps,
 } from "react-resizable-panels"
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 type Orientation = "horizontal" | "vertical"
@@ -156,12 +157,34 @@ export function ResizablePanel({ defaultSize, minSize, maxSize, collapsedSize, c
   )
 }
 
+// A click or tap on a step sends the arrow key it points to, so the library's own 5% step, minSize and maxSize apply.
+function step(e: React.MouseEvent<HTMLElement>, toward: -1 | 1) {
+  const separator = e.currentTarget.closest("[data-separator]")
+  const stacked = separator?.getAttribute("aria-orientation") === "horizontal"
+  const key = toward < 0 ? (stacked ? "ArrowUp" : "ArrowLeft") : stacked ? "ArrowDown" : "ArrowRight"
+  separator?.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }))
+}
+
+// Just outside the hit area (16 px; --h-md on touch), so a press on a step is never the start of a drag.
+const stepClass =
+  "press absolute z-10 hidden size-6 cursor-pointer items-center justify-center rounded-sm bg-card text-muted-foreground shadow-float ring-1 ring-border group-focus/handle:flex hover:text-foreground any-pointer-coarse:size-(--h-md) [&_svg]:size-4"
+const before =
+  "top-1/2 right-full mr-2 -translate-y-1/2 any-pointer-coarse:mr-6 group-aria-[orientation=horizontal]/handle:top-auto group-aria-[orientation=horizontal]/handle:right-auto group-aria-[orientation=horizontal]/handle:bottom-full group-aria-[orientation=horizontal]/handle:left-1/2 group-aria-[orientation=horizontal]/handle:mr-0 group-aria-[orientation=horizontal]/handle:mb-2 group-aria-[orientation=horizontal]/handle:translate-y-0 group-aria-[orientation=horizontal]/handle:-translate-x-1/2 any-pointer-coarse:group-aria-[orientation=horizontal]/handle:mb-6"
+const after =
+  "top-1/2 left-full ml-2 -translate-y-1/2 any-pointer-coarse:ml-6 group-aria-[orientation=horizontal]/handle:top-full group-aria-[orientation=horizontal]/handle:left-1/2 group-aria-[orientation=horizontal]/handle:ml-0 group-aria-[orientation=horizontal]/handle:mt-2 group-aria-[orientation=horizontal]/handle:translate-y-0 group-aria-[orientation=horizontal]/handle:-translate-x-1/2 any-pointer-coarse:group-aria-[orientation=horizontal]/handle:mt-6"
+const horizontalOnly = "group-aria-[orientation=horizontal]/handle:hidden"
+const verticalOnly = "hidden group-aria-[orientation=horizontal]/handle:block"
+
 /**
  * The line between two panels; its hit area is wider (16 px, the control height on touch). `withHandle` adds a grip that
  * tells touch users it drags: --input (3:1, like a control edge), 6 px however thin the line. A vertical group's handle is
- * a horizontal separator.
+ * a horizontal separator. Focused, by a click, a tap or Tab, it shows a step on each side that moves it 5% a click, so
+ * resizing needs no drag (WCAG 2.5.7); they are hidden from screen readers, which have the arrow keys.
  */
 export function ResizableHandle({ withHandle, className, ...props }: SeparatorProps & { withHandle?: boolean }) {
+  // Spans, not buttons: a separator's children are presentational, and the steps only repeat its arrow keys for a pointer.
+  // A press on one keeps focus on the handle, so the steps stay shown.
+  const keep = (e: React.MouseEvent) => e.preventDefault()
   return (
     <Separator
       data-slot="resizable-handle"
@@ -180,6 +203,14 @@ export function ResizableHandle({ withHandle, className, ...props }: SeparatorPr
           className="z-10 h-8 w-1.5 shrink-0 rounded-full bg-input ring-2 ring-card group-hover/handle:bg-muted-foreground group-data-[separator=hover]/handle:bg-muted-foreground group-aria-[orientation=horizontal]/handle:h-1.5 group-aria-[orientation=horizontal]/handle:w-8 group-data-[separator=active]/handle:bg-ring"
         />
       )}
+      <span data-slot="resizable-step" aria-hidden="true" className={cn(stepClass, before)} onMouseDown={keep} onClick={(e) => step(e, -1)}>
+        <ChevronLeft className={horizontalOnly} />
+        <ChevronUp className={verticalOnly} />
+      </span>
+      <span data-slot="resizable-step" aria-hidden="true" className={cn(stepClass, after)} onMouseDown={keep} onClick={(e) => step(e, 1)}>
+        <ChevronRight className={horizontalOnly} />
+        <ChevronDown className={verticalOnly} />
+      </span>
     </Separator>
   )
 }

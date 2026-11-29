@@ -4,7 +4,7 @@
 import registry from "../registry.json"
 import { site } from "./config"
 
-export const reviewed = { date: "2026-11-28", version: "0.58.0" }
+export const reviewed = { date: "2026-11-29", version: "0.58.1" }
 
 /** 1.2.3 as one sortable number. */
 const rank = (v: string) => v.split(".").reduce((n, p) => n * 1000 + Number(p), 0)
@@ -82,7 +82,7 @@ export const criteria: Criterion[] = [
   { id: "2.5.2", name: "Pointer Cancellation", level: "A", conformance: "Not evaluated", evidence: [], remarks: "Which components act on the down event was not reviewed; the emergency stop may need to (essential).", todo: "Review pointer handlers in the registry." },
   { id: "2.5.3", name: "Label in Name", level: "A", conformance: "Not evaluated", evidence: [], remarks: "axe's rule for this is experimental and not run.", todo: "Check that a visible label starts each control's accessible name." },
   { id: "2.5.4", name: "Motion Actuation", level: "A", conformance: "Not applicable", evidence: ["source-scan"], remarks: "Nothing in the kit is operated by moving the device." },
-  { id: "2.5.7", name: "Dragging Movements", level: "AA", conformance: "Partially supports", evidence: ["source"], remarks: "Sortable is reordered by dragging and Resizable by dragging its handle; each has a keyboard alternative but no single-pointer one. A product can add Move up and Move down actions." },
+  { id: "2.5.7", name: "Dragging Movements", level: "AA", conformance: "Supports", evidence: ["source", "unit-tests"], remarks: "Each drag has a single-pointer way: a click or tap on a Sortable handle opens Move up and Move down, and a focused Resizable handle shows a step on each side that moves it 5% a click, within its limits. Tested with mouse and touch (`tests/unit/sortable.test.tsx`, `resizable.test.tsx`)." },
   { id: "2.5.8", name: "Target Size (Minimum)", level: "AA", conformance: "Supports", evidence: ["targets", "axe-stories", "axe-site"], remarks: "Controls are 44 px, or 36 px with a mouse only, above the 24 px minimum; axe's target-size rule passes on every story and docs page." },
   { id: "3.1.1", name: "Language of Page", level: "A", conformance: "Not applicable", evidence: [], remarks: "The product sets `lang` on its pages." },
   { id: "3.1.2", name: "Language of Parts", level: "AA", conformance: "Not applicable", evidence: [], remarks: "Components hold no text in another language; a product translates their labels." },

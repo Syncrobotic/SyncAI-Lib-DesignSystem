@@ -700,12 +700,12 @@ export const overviews: Record<string, Overview> = {
   sortable: {
     use: ["Waypoint and patrol order.", "Rule priorities.", "Column order, camera layout, playlist steps."],
     instead: ["Ordering by a value (date, name): sort a `table` or `data-grid`.", "Moving items between lists: compose dnd-kit directly."],
-    notes: ["Order lives in your state; onValueChange gets the new array.", "Touch drags start after a short press so the page still scrolls."],
+    notes: ["Order lives in your state; onValueChange gets the new array.", "Touch drags start after a short press so the page still scrolls.", "A click or tap on a handle opens Move up and Move down, so no move needs a drag."],
   },
   resizable: {
     use: ["A map beside a robot list.", "A camera above an event log.", "An editor beside its preview."],
     instead: ["A panel that slides in over content: `sheet`.", "Fixed app chrome: the app-shell block."],
-    notes: ["autoSaveId on the group remembers sizes in the browser; give each panel an id.", "collapsible panels collapse when dragged past their minSize.", "Double-click a handle to put its panel back to its default size."],
+    notes: ["autoSaveId on the group remembers sizes in the browser; give each panel an id.", "collapsible panels collapse when dragged past their minSize.", "Double-click a handle to put its panel back to its default size.", "A focused handle shows a step on each side: a click or tap moves it 5%, so resizing needs no drag."],
   },
   "file-upload": {
     use: ["Maps, logs and recordings uploaded to a site.", "A single photo or avatar.", "A compact attach row in a form."],

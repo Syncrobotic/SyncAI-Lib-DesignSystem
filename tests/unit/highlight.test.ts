@@ -6,7 +6,8 @@ import { compact, highlight } from "@/site/highlight"
 // brings a colour pair the list does not know, its tokens keep their style attribute: still right, only heavier. This
 // notices it, so the pair is added to both files.
 describe("highlight", () => {
-  it("writes every token colour of the site's languages as a class", async () => {
+  // The first call loads shiki's engine and five grammars, seconds on a busy machine: more than the 5 s default allows.
+  it("writes every token colour of the site's languages as a class", { timeout: 30_000 }, async () => {
     const samples = {
       tsx: `"use client"\nimport * as React from "react"\n// a comment\nexport function A({ n }: { n: number }) {\n  const [x, setX] = React.useState(0)\n  return <div className="a" onClick={() => setX(x + n)}>{x}</div>\n}`,
       ts: `export type T = { a?: string }\nexport const f = async (t: T): Promise<{ error?: string }> => ({ error: t.a ?? undefined })`,

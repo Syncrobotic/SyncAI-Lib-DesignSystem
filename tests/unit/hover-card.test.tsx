@@ -1,12 +1,19 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/syncrobotic/ui/hover-card"
 
-afterEach(cleanup)
+// The delays run on a fake clock: on a busy machine a real 200 ms wait can outlast the 500 ms open delay.
+beforeEach(() => {
+  vi.useFakeTimers()
+})
+afterEach(() => {
+  cleanup()
+  vi.useRealTimers()
+})
 
 const wait = (ms: number) =>
   act(async () => {
-    await new Promise((r) => setTimeout(r, ms))
+    await vi.advanceTimersByTimeAsync(ms)
   })
 
 function RobotLink() {

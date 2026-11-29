@@ -379,9 +379,10 @@ describe("RobotModel: loading edge cases", () => {
     const aborted = load("https://robots.example/a/gone.stl", ctrl.signal)
     ctrl.abort()
     const wanted = load("https://robots.example/b/gone.stl")
+    // The STL loader is imported on first use, which takes as long as the machine is busy; both meshes wait on that one
+    // import, the aborted one first, so once the wanted one has ended the aborted one has had its turn.
+    await vi.waitFor(() => expect(wanted).toEqual(["https://robots.example/b/gone.stl"]))
     await flush()
-    await flush()
-    expect(wanted).toEqual(["https://robots.example/b/gone.stl"])
     expect(aborted).toEqual([])
     vi.unstubAllGlobals()
   })
