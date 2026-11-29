@@ -892,7 +892,7 @@ export const overviews: Record<string, Overview> = {
   },
   meter: {
     use: ["Battery, storage, signal strength, CPU.", "Inline in a table cell, or above a value in a card."],
-    instead: ["Work that is under way and will finish: `progress`."],
+    instead: ["Work that is under way and will finish: `progress`.", "How a whole splits into parts: `share-bar`.", "One headline count with its change: `metric-card`."],
     notes: [
       "Do not pass a tone: colour comes from `low` and `critical`.",
       "For values where higher is worse, set higherIsWorse.",
@@ -1087,7 +1087,7 @@ export const overviews: Record<string, Overview> = {
   },
   "empty-state": {
     use: ["A list with no items yet, search with no results, a page without permission."],
-    instead: ["A temporary error inside a page: `alert`."],
+    instead: ["A temporary error inside a page: `alert`.", "A region filled from a server: `data-state`, which shows it when the total is 0."],
   },
   "scope-picker": {
     use: ["An API key's or a service account's scopes.", "Any grant of permission strings that must stay within what the person granting holds."],
@@ -1224,7 +1224,7 @@ export const overviews: Record<string, Overview> = {
   },
   skeleton: {
     use: ["A page or card whose data is loading."],
-    instead: ["An action in progress: `spinner` in its button."],
+    instead: ["An action in progress: `spinner` in its button.", "A region that fetches: `data-state`, which draws the bones while it loads and its other states after."],
   },
   alarm: {
     use: ["Anything a person must act on: collision risk, e-stop, low battery on a mission."],
@@ -1249,6 +1249,7 @@ export const overviews: Record<string, Overview> = {
       "A condition of one page, form or record, inside the content (a robot that is offline, a form that cannot be saved): `alert`. An Alert sits in the flow with rounded corners beside what it is about; a banner spans the app edge to edge and is about the app.",
       "The result of what someone just did, or a minor event that passes: `toast` (the control app: the island's notices). A toast goes away by itself; a banner stays until its condition ends.",
       "Something an operator must act on at a robot: `alarm`.",
+      "A page that cannot load at all without a connection: the status-pages block (OfflinePage).",
     ],
     notes: [
       "Keep `open` and the dismissal in your app (onDismiss stores it, keyed to that notice); the banner does not remember. Omit onDismiss for conditions that end by themselves.",
@@ -1343,7 +1344,7 @@ export const overviews: Record<string, Overview> = {
   },
   chart: {
     use: ["Trends over time, comparisons between a few series."],
-    instead: ["A single number: a stat in a `card`.", "Exact values to read or export: `table` (`ChartTable`).", "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks."],
+    instead: ["A single number: a stat in a `card`.", "A short ranked list of counts: `bar-list`.", "Exact values to read or export: `table` (`ChartTable`).", "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks."],
     notes: ["Spread `chartMotion` onto marks; do not set Recharts animation timing."],
   },
   "streaming-chart": {

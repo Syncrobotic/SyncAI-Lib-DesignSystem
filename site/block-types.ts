@@ -337,6 +337,7 @@ export const blockTypes: BlockType[] = [
       "The emergency stop is always one tap away and is the only solid red.",
       "Alarms sort by unacknowledged, then priority, then time.",
       "ConsoleOverviewContent and EventLogContent take the server's page and `total`, the query out through `onQueryChange` (a new search, range or level goes back to page 1), a data state, `can` and promise callbacks, and `labels`. The stop is never behind a permission.",
+      "MapWorkspaceContent, ListDetailContent and MissionScheduleContent take robots, zones, lanes and pages from props with the server's `total`, a data state, `can` and promise callbacks for Pause, Dock and Schedule, a FreshnessStamp once a report lags, and `labels`.",
     ],
   },
   {

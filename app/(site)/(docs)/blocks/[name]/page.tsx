@@ -4,7 +4,8 @@ import { pageMeta } from "@/site/config"
 import { blocks, blocksOfType, getBlock } from "@/site/blocks"
 import { blockHref, blockTypes, getBlockType, typeHref } from "@/site/block-types"
 import { BlockSection } from "@/site/block-section"
-import { Dot, H2, PageTitle, Rules } from "@/site/prose"
+import { choosingForBlocks } from "@/site/choosing"
+import { Dot, H2, PageTitle, Rules, textLink } from "@/site/prose"
 import { AppearItem, Reveal } from "@/site/appear"
 import { DocJsonLd } from "@/site/json-ld"
 import { GlobalErrorRecipe } from "@/site/global-error-recipe"
@@ -79,6 +80,15 @@ export default async function BlockTypePage({ params }: Props) {
           </div>
         )}
       </section>
+
+      {choosingForBlocks(list.map((b) => b.name)).map((c) => (
+        <p key={c.slug} className="pt-4 text-sm text-muted-foreground">
+          Which one:{" "}
+          <a href={`/docs/choosing/${c.slug}`} className={`font-medium ${textLink}`}>
+            {c.title}
+          </a>
+        </p>
+      ))}
 
       <MovedAnchor here={list.map((b) => b.name)} />
       <H2 id="blocks">Blocks</H2>

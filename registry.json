@@ -486,7 +486,7 @@
           {
             "version": "0.59.0",
             "date": "2026-11-29",
-            "note": "Labels for the Fleet operations blocks: consoleOverviewLabels, incidentQueueLabels, incidentDetailLabels, maintenanceDueLabels, maintenanceWorkOrderLabels, rolloutOverviewLabels, rolloutPlanLabels and eventLogLabels."
+            "note": "Labels for the Fleet operations blocks: consoleOverview, incidentQueue, incidentDetail, maintenanceDue, maintenanceWorkOrder, rolloutOverview, rolloutPlan, eventLog, mapWorkspace, listDetail and missionSchedule (each `…Labels`)."
           },
           {
             "version": "0.58.1",
@@ -10416,7 +10416,15 @@
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
         "@syncrobotic/feedback",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/use-list-query",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -10425,10 +10433,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: ListDetailContent takes one page and the server's `total`, the search out through `onQueryChange`, the picked robot and its activity (times through Intl), Pause and Dock as promises gated by robots:command, a data state per side, and `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10667,7 +10680,13 @@
         "@syncrobotic/feedback",
         "@syncrobotic/robot-map",
         "@syncrobotic/sheet",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/viewport-overlay"
       ],
       "files": [
         {
@@ -10676,10 +10695,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: MapWorkspaceContent draws robots, zones and the selected route from props, a data state with error codes, Pause and Dock as promises gated by robots:command with the reason, a FreshnessStamp once reports lag, and `labels`; MapWorkspaceRobots is the list sheet. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14465,7 +14489,17 @@
         "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/segmented-control",
-        "@syncrobotic/alert"
+        "@syncrobotic/alert",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/data-state",
+        "@syncrobotic/empty-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -14474,10 +14508,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: MissionScheduleContent takes a page of robot lanes and `total`, missions placed by their own times in `window` and written through Intl, a data state, Schedule as a promise gated by missions:write with the reason, and `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
