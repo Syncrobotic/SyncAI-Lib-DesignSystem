@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.58.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.58.1 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -1024,6 +1024,10 @@ export const sortableLabels = {
   dropped: (name: string) => `已放下 ${name}。`,
   cancelled: (name: string) => `已取消移動 ${name}。`,
   instructions: "若要重新排序，請按空白鍵拿起，用方向鍵移動，再按一次空白鍵放下，或按 Esc 取消。",
+  moveUp: "上移",
+  moveDown: "下移",
+  moveEarlier: "往前移",
+  moveLater: "往後移",
 }
 
 export const treeLabels = {

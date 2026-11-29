@@ -40,8 +40,8 @@
     "hash": "c73671ae05fd9bf5"
   },
   "labels-zh-tw": {
-    "version": "0.58.0",
-    "hash": "91225eb0a3377384"
+    "version": "0.58.1",
+    "hash": "c736ae64c4d11547"
   },
   "ros": {
     "version": "0.53.0",
@@ -592,12 +592,12 @@
     "hash": "ee85173205ead1cd"
   },
   "sortable": {
-    "version": "0.58.0",
-    "hash": "fd32e4b730d1e882"
+    "version": "0.58.1",
+    "hash": "089617bf160c73fd"
   },
   "resizable": {
-    "version": "0.58.0",
-    "hash": "c03d83afa211cd36"
+    "version": "0.58.1",
+    "hash": "de268dab2291016a"
   },
   "file-upload": {
     "version": "0.58.0",

@@ -448,9 +448,17 @@ describe("safety", () => {
   })
 })
 
+// Budgets are in this process's CPU time, not the wall clock: the suite runs files in parallel, so on a busy machine the
+// wall clock also counts the wait for a core. A test's own limit is raised for the same reason; the budgets hold it.
+const cpuMs = () => {
+  const { user, system } = process.cpuUsage()
+  return (user + system) / 1000
+}
+const slow = { timeout: 30_000 }
+
 // Each input is about 100 KB built to make a naive parser backtrack or recurse; a linear one reads each in a few ms.
 // The budget is wide for slow CI machines and still far under what quadratic work on these inputs takes (seconds).
-describe("hostile input (time budget)", () => {
+describe("hostile input (time budget)", slow, () => {
   const N = 20_000
   const budget = 1500
   const cases: [string, string][] = [
@@ -486,28 +494,28 @@ describe("hostile input (time budget)", () => {
   ]
 
   it.each(cases)("%s", (_, input) => {
-    const start = performance.now()
+    const start = cpuMs()
     parseMarkdown(input)
     parseMarkdown(input, { streaming: true })
     markdownToText(input, { cite: true })
-    const ms = performance.now() - start
+    const ms = cpuMs() - start
     expect(ms).toBeLessThan(budget)
   })
 
   it.each(cases)("%s: inline alone", (_, input) => {
-    const start = performance.now()
+    const start = cpuMs()
     parseInline(input, { cite: true })
     parseInline(input, { open: true, cite: true })
-    expect(performance.now() - start).toBeLessThan(budget)
+    expect(cpuMs() - start).toBeLessThan(budget)
   })
 
   it("grows linearly: four times the input takes about four times as long, not sixteen", () => {
     const unit = "*a **b [c](d `e <f &g; ~~h ".repeat(500) + "\n- i\n  - j\n> k\n| l | m |\n|---|---|\n| n | o |\n\n"
     const once = (text: string) => {
-      const t0 = performance.now()
+      const t0 = cpuMs()
       parseMarkdown(text)
       parseInline(text, { open: true, cite: true })
-      return performance.now() - t0
+      return cpuMs() - t0
     }
     once(unit) // warm up
     // The two sizes take turns and each keeps its best of seven, so a garbage collection or a busy machine (the whole
@@ -540,7 +548,7 @@ describe("hostile input (time budget)", () => {
   })
 })
 
-describe("streaming performance", () => {
+describe("streaming performance", slow, () => {
   // A 20 KB answer of headings, paragraphs, lists, a table and code, appended in 200 chunks as a model streams it.
   const section = (i: number) =>
     [
@@ -570,12 +578,12 @@ describe("streaming performance", () => {
 
   it("parses 200 growing chunks of 20 KB incrementally in far less than a full parse each", () => {
     const parser = createMarkdownParser()
-    const t0 = performance.now()
+    const t0 = cpuMs()
     for (const s of steps) parser.parse(s, true)
-    const incremental = performance.now() - t0
-    const t1 = performance.now()
+    const incremental = cpuMs() - t0
+    const t1 = cpuMs()
     for (const s of steps) parseMarkdown(s, { streaming: true })
-    const full = performance.now() - t1
+    const full = cpuMs() - t1
     console.info(`markdown parse, 20 KB in 200 chunks: incremental ${incremental.toFixed(1)} ms, full re-parse ${full.toFixed(1)} ms`)
     expect(incremental).toBeLessThan(full)
     expect(incremental).toBeLessThan(500)
@@ -585,9 +593,9 @@ describe("streaming performance", () => {
     const { rerender, container } = render(<Markdown text="" streaming />)
     const times: number[] = []
     for (const s of steps) {
-      const t = performance.now()
+      const t = cpuMs()
       rerender(<Markdown text={s} streaming />)
-      times.push(performance.now() - t)
+      times.push(cpuMs() - t)
     }
     rerender(<Markdown text={answer} />)
     const total = times.reduce((a, b) => a + b, 0)
