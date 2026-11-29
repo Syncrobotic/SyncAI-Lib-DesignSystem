@@ -34,6 +34,9 @@ export async function highlight(code: string, lang: "tsx" | "ts" | "css" | "bash
     defaultColor: false,
     // CodeBlock's scroll area is the one Tab stop; shiki's own tabindex on <pre> would add a second, useless one.
     tabindex: false,
+    // No time limit per line: with shiki's 500 ms, a busy machine (a build, the tests in parallel) stops a line early and
+    // leaves the rest uncoloured. The listings are short, so the limit protects nothing.
+    tokenizeTimeLimit: 0,
   })
   return compact(html)
 }
