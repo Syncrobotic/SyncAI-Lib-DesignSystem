@@ -24,6 +24,7 @@ npm run lint:versions    # an item changed without a version bump and changelog 
 npm run lint:dtcg        # the DTCG token files out of date with the theme
 npm run typecheck        # the site, the registry as a strict product compiles it, and the CI scripts through their JSDoc types
 npm test                 # behaviour tests (Vitest)
+npx vitest run --sequence.shuffle --sequence.seed=<n>  # the same in a shuffled order; a failing seed reproduces
 npm run build            # registry JSON in public/r, and the docs site
 npm run build-storybook
 ```
@@ -32,7 +33,7 @@ CI runs on pull requests only (a merge lands a tree its pull request already pas
 
 ```bash
 npm run test:stories     # every story, dark and light: screenshot against its baseline, then axe (WCAG 2.2 AA)
-npm run test:registry    # every item installed into a fresh Next.js app, type-checked and built
+npm run test:registry    # every item installed into a fresh Next.js app, type-checked and built; then form on zod 3
 npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, on the
                          # home page, the foundation pages, every component page and every block preview
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line
@@ -42,6 +43,7 @@ npm run check:wrap       # with the site running: on a 375 px phone, no row of b
 - Into `main`, stage's tree arrives unchanged: only the release checks run (the CHANGELOG section for the version, nothing ahead of it), under the same `check` name. Into `dev`, the accessibility data is measured for the components the change can move (`scripts/a11y-affected.mjs`); into `stage`, for all of them.
 - The registry install test runs on every pull request that touches `registry/`, `registry.json`, the package files or the TypeScript config, and is skipped otherwise.
 - `check:radius` and `check:wrap` are local only: run them before a release.
+- Tests must pass in any order: each cleans up what it renders, mocks, stores and caches. CI runs them in file order, since a random seed per run would let an unrelated change fail on a race; run a few shuffled seeds when a test touches shared state.
 
 Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, with the `gh` CLI signed in) lists the items a product has installed, from each file's version header, how far each is behind this registry and the CHANGELOG lines in between, and in a local directory the product's own look-alikes of kit items (`--json` for machines). Its logic is tested in `tests/unit/adoption.test.ts`.
 

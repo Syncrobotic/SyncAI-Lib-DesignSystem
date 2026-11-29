@@ -1,5 +1,5 @@
 import * as React from "react"
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Sortable, SortableHandle, SortableItem, type SortableLabels } from "@/registry/syncrobotic/ui/sortable"
 
@@ -56,7 +56,7 @@ describe("Sortable with a single pointer (WCAG 2.5.7)", () => {
     expect(document.body.textContent).toContain("Stop B moved to position 3 of 3.")
     expect(screen.queryByRole("menu")).toBeNull()
     // Focus is back on the handle, which moved with its item.
-    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Move b" }))
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Move b" })))
   })
 
   it("cannot move the first item up or the last down", async () => {
@@ -64,11 +64,9 @@ describe("Sortable with a single pointer (WCAG 2.5.7)", () => {
     await act(async () => tap(screen.getByRole("button", { name: "Move a" }), "mouse"))
     expect((await screen.findByRole("menuitem", { name: "Move up" })).hasAttribute("data-disabled")).toBe(true)
     expect(screen.getByRole("menuitem", { name: "Move down" }).hasAttribute("data-disabled")).toBe(false)
-    await act(async () => {
-      fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" })
-      // Focus goes back to the handle a task later, as above.
-      await new Promise((r) => setTimeout(r, 0))
-    })
+    act(() => fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" }))
+    // Focus goes back to the handle a task or more later; arriving once the next menu is open, it closed that menu.
+    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Move a" })))
     await act(async () => tap(screen.getByRole("button", { name: "Move c" }), "mouse"))
     expect((await screen.findByRole("menuitem", { name: "Move down" })).hasAttribute("data-disabled")).toBe(true)
   })

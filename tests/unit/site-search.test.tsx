@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }))
@@ -17,14 +17,16 @@ describe("site search ranking", () => {
 describe("site search shortcut", () => {
   // The index is fetched when the search opens; it never needs to arrive here.
   vi.stubGlobal("fetch", () => new Promise(() => {}))
-  afterEach(() => document.querySelector("[data-slot=search-field]")?.remove())
+  afterEach(() => {
+    cleanup()
+    document.querySelector("[data-slot=search-field]")?.remove()
+  })
   it("opens on / on an ordinary page", () => {
-    const { unmount } = render(<SiteSearch />)
+    render(<SiteSearch />)
     act(() => {
       fireEvent.keyDown(document.body, { key: "/" })
     })
     expect(screen.queryByRole("dialog")).not.toBeNull()
-    unmount()
   })
   // On the Search field's page, / is the example's own shortcut: the site's search took it first.
   it("leaves / to a search field example on the page, and still opens on Ctrl+K", () => {
