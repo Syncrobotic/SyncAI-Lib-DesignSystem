@@ -117,7 +117,7 @@ A shell or a page with nothing to load (a status page) is controlled when every 
 
 Commit subjects and pull request titles are English [Conventional Commits](https://www.conventionalcommits.org/), as in the [engineering handbook](https://github.com/Syncrobotic/SyncAI-Docs-Handbook): `feat(data-grid): keyboard row selection`, `fix(time-picker): no NaN on a malformed time`, `chore(release): 0.27.0`. The `PR title` check enforces it. The version goes in the body or the changelog, not at the start of the title. A squash merge uses the title as the commit, so the title is what lands on `dev`.
 
-At most one minor release a week, so a product reads one changelog per sprint week; a patch (fixes only, no API change) ships when needed. Breaking changes wait for the next minor and ship together, each with its migration line, and that release gets a page under `/docs/upgrading`. A stable item is deprecated in one release and changed in a later one, never in the same.
+At most one minor release a week, so a product reads one changelog per sprint week; a patch (fixes only, no API change) ships when needed. Breaking changes wait for the next minor and ship together, each with its migration line, and that release gets a page under `/docs/upgrading`. A stable item is deprecated in one release and changed in a later one, never in the same. The weekly limit starts when a product installs the kit; until then a minor ships when it is ready.
 
 Put the version bump (`package.json`, `package-lock.json`, the CHANGELOG heading) in the release's last pull request into `dev` rather than a pull request of its own: one CI run fewer. Run `visual-baseline` after merging into `dev`; it commits on top of `dev` as it is when it ends, so a merge during it is kept.
 
