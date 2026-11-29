@@ -336,6 +336,7 @@ export const blockTypes: BlockType[] = [
       "Normal is calm: colour only for what needs someone.",
       "The emergency stop is always one tap away and is the only solid red.",
       "Alarms sort by unacknowledged, then priority, then time.",
+      "ConsoleOverviewContent and EventLogContent take the server's page and `total`, the query out through `onQueryChange` (a new search, range or level goes back to page 1), a data state, `can` and promise callbacks, and `labels`. The stop is never behind a permission.",
     ],
   },
   {
@@ -452,6 +453,7 @@ export const blockTypes: BlockType[] = [
       "Unowned first, then by severity, then by age.",
       "Severity is a number and a shape; only the levels that stop or slow work are coloured.",
       "Every state change is an update in the record, with who and when.",
+      "IncidentQueueContent and IncidentDetailContent take the server's page, `total` and per-tab `counts`, a data state, `can` and promise callbacks for Take and Post, and `labels`.",
     ],
   },
   {
@@ -460,10 +462,12 @@ export const blockTypes: BlockType[] = [
     group: "Fleet operations",
     description: "Keeping robots serviced: what is coming due by hours run, and a work order at the bench.",
     use: ["Fleet technicians and the people who plan their week."],
+    instead: ["Something broke and needs an owner now: Incidents (incident-queue).", "A robot's own record and history: Device lifecycle › Devices (device-detail)."],
     rules: [
       "Due by hours run, not only by date.",
       "A robot in maintenance is out of service, and says so, until someone signs it off.",
       "Sign-off stays disabled with the reason until every step is done.",
+      "MaintenanceDueContent and MaintenanceWorkOrderContent take the server's page, `total` and counts, a FreshnessStamp's `reportedAt` for the hours, `can` and promise callbacks, and `labels`.",
     ],
   },
   {
@@ -472,10 +476,13 @@ export const blockTypes: BlockType[] = [
     group: "Fleet operations",
     description: "Updating the fleet in stages: planning a rollout, and watching one run with its gates.",
     use: ["Releasing firmware or maps to many robots."],
+    instead: ["One device's software and licence: Device lifecycle › Devices (device-detail).", "A rollout's result as one strip per robot, inside another page: Patterns › Small charts (status-tracker-rollout)."],
     rules: [
       "Stages grow; each is watched before the next.",
       "Gates pause the rollout on their own; pause and roll back are always one click away.",
       "A failed update says the robot still works on its old version, if it does.",
+      "A passing gate stays grey; only a failing one is coloured.",
+      "RolloutOverviewContent and RolloutPlanContent take the server's page, `total` and fleet size, a data state, `can` and promise callbacks for pause, resume, roll back, retry and start, and `labels`.",
     ],
   },
   {

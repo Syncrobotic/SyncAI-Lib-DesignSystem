@@ -40,8 +40,8 @@
     "hash": "c73671ae05fd9bf5"
   },
   "labels-zh-tw": {
-    "version": "0.58.0",
-    "hash": "91225eb0a3377384"
+    "version": "0.59.0",
+    "hash": "d4df770df156f6c4"
   },
   "ros": {
     "version": "0.53.0",
@@ -668,16 +668,16 @@
     "hash": "f8720885034b1897"
   },
   "console-overview": {
-    "version": "0.53.0",
-    "hash": "767b01d2fc7cebc0"
+    "version": "0.59.0",
+    "hash": "a45a32d446ed9334"
   },
   "list-detail": {
     "version": "0.53.0",
     "hash": "badbfe01fd82e7d3"
   },
   "event-log": {
-    "version": "0.53.0",
-    "hash": "4821cb948b2fa299"
+    "version": "0.59.0",
+    "hash": "2d9025994bc0276c"
   },
   "map-workspace": {
     "version": "0.53.0",
@@ -948,28 +948,28 @@
     "hash": "fae8ba6902158c19"
   },
   "incident-queue": {
-    "version": "0.53.0",
-    "hash": "f1245596b7e3c7de"
+    "version": "0.59.0",
+    "hash": "94e045e97c1f919e"
   },
   "incident-detail": {
-    "version": "0.53.0",
-    "hash": "93a07620c040696c"
+    "version": "0.59.0",
+    "hash": "738be2c3142e26da"
   },
   "maintenance-due": {
-    "version": "0.53.0",
-    "hash": "37a22ee7370d8d0d"
+    "version": "0.59.0",
+    "hash": "52f7551435c6afd8"
   },
   "maintenance-work-order": {
-    "version": "0.53.0",
-    "hash": "6349414cff095402"
+    "version": "0.59.0",
+    "hash": "8d2a8d570ae09aee"
   },
   "rollout-overview": {
-    "version": "0.53.0",
-    "hash": "7618b8e72d140b55"
+    "version": "0.59.0",
+    "hash": "a2d21dc64c4aa580"
   },
   "rollout-plan": {
-    "version": "0.53.0",
-    "hash": "3be3bd533f51a955"
+    "version": "0.59.0",
+    "hash": "26a819eec537c92d"
   },
   "agent-runs": {
     "version": "0.53.0",
