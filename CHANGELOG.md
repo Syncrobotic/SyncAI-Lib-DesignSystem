@@ -2,6 +2,17 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.58.1 · 2026-11-29
+
+Fixes: no reorder or resize needs a drag, and the tests hold on a busy machine.
+
+### Fixed
+- **`sortable`:** a click or tap on a handle opens Move up and Move down (Move earlier and Move later in a grid), so no reorder needs a drag (WCAG 2.5.7). Optional labels `moveUp`, `moveDown`, `moveEarlier`, `moveLater`; zh-TW in `sortableLabels`.
+- **`resizable`:** a focused handle shows a step on each side that moves it 5% per click or tap, within `minSize` and `maxSize`, so resizing needs no drag (WCAG 2.5.7).
+- **Conformance report:** 2.5.7 Dragging Movements now Supports.
+- **Docs site:** code listings no longer lose their colours when built on a busy machine (no per-line tokenizing time limit). A site check locks scroll-to-top across docs navigation, on desktop and in the phone drawer.
+- **Tests:** timing-dependent unit tests (markdown budgets, highlighting, hover card, console overview stop, robot model) no longer fail under load.
+
 ## 0.58.0 · 2026-11-28
 
 What is safe to depend on, which one to choose, a lighter site, platform health, and the accessibility evidence a buyer asks for.
