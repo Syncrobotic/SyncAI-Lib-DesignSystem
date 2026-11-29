@@ -2466,7 +2466,7 @@
       "dependencies": [
         "react-hook-form@^7",
         "@hookform/resolvers@^7",
-        "zod@^3.25",
+        "zod@^3.25 || ^4",
         "lucide-react@^1"
       ],
       "registryDependencies": [
@@ -2488,8 +2488,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.59.0",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Asks for zod ^3.25 || ^4, tested on both (was ^3.25, which downgraded a zod 4 project). shadcn add now installs zod 4: a project staying on zod 3 runs npm i zod@^3.25 afterwards. Only a comment changed."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
