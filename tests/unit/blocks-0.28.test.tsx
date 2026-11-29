@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { afterEach, describe, expect, it } from "vitest"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { ConsoleOverview } from "@/registry/syncrobotic/blocks/console-overview"
 import { EventLog } from "@/registry/syncrobotic/blocks/event-log"
 import { ListDetail } from "@/registry/syncrobotic/blocks/list-detail"
@@ -38,13 +38,20 @@ describe("event log", () => {
 
 describe("the emergency stop is one tap away", () => {
   it("console overview: the site's stop, under the critical alarm, stopping every robot", async () => {
-    render(<ConsoleOverview />)
-    expect(screen.getByText("Emergency stop · Warehouse")).toBeTruthy()
-    expect(screen.getByText("Battery 14 %, 12 min left")).toBeTruthy()
-    const stop = screen.getByRole("button", { name: /Emergency stop.*All robots/ })
-    fireEvent.pointerDown(stop)
-    await act(async () => void (await new Promise((r) => setTimeout(r, 0))))
-    expect(screen.getByRole("button", { name: /Sending…/ })).toBeTruthy()
+    // The robots confirm 800 ms after the touch. On a real clock a render slower than that (a busy machine) lets the
+    // confirmation in before the check, so the clock is fake.
+    vi.useFakeTimers()
+    try {
+      render(<ConsoleOverview />)
+      expect(screen.getByText("Emergency stop · Warehouse")).toBeTruthy()
+      expect(screen.getByText("Battery 14 %, 12 min left")).toBeTruthy()
+      const stop = screen.getByRole("button", { name: /Emergency stop.*All robots/ })
+      fireEvent.pointerDown(stop)
+      await act(async () => void (await vi.advanceTimersByTimeAsync(0)))
+      expect(screen.getByRole("button", { name: /Sending…/ })).toBeTruthy()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it("list detail: the picked robot's stop, and slide to release for a stopped one", () => {
