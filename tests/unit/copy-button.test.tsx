@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { CopyButton, copyText } from "@/registry/syncrobotic/ui/copy-button"
 
@@ -16,7 +16,10 @@ function setExec(result: boolean | "throw") {
   })
 }
 
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
+})
 
 describe("copyText", () => {
   it("uses the Clipboard API in a secure context", async () => {

@@ -2,6 +2,24 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.59.0 · 2026-11-29
+
+The fleet's main screens wired to an API, two more Choosing pages, and a form that installs on zod 3 or 4.
+
+### Added
+- **Controlled fleet blocks:** `ConsoleOverviewContent`, `IncidentQueueContent`, `IncidentDetailContent`, `MaintenanceDueContent`, `MaintenanceWorkOrderContent`, `RolloutOverviewContent`, `RolloutPlanContent`, `EventLogContent`, `MapWorkspaceContent`, `ListDetailContent` and `MissionScheduleContent`. Each renders only from props: the server's page and `total` (and per-segment counts), a data state with error codes, permission strings through `can` with disabled-with-reason actions, promise callbacks that stay silent on a cancelled step-up, Intl dates, a FreshnessStamp on reported values, and `labels`. The emergency stop is never behind a permission. The existing exports are demos built on them; 32 blocks are now controlled. `MapWorkspaceRobots` is the map's list sheet for your own top bar.
+- **labels-zh-tw:** labels for the eleven blocks above.
+- **Choosing pages:** Numbers and trends (MetricCard, Meter, ShareBar, BarList, Sparkline, Status tracker, Chart) and Empty, loading and error (Banner, status pages, DataState, EmptyState, Skeleton, Spinner), linked from each member's page.
+- **Docs:** DataGrid over a server's pages (`rowCount` from `total`, paging and sorting through the list query), and a Path to stable note on data-grid, sidebar and form.
+
+### Changed
+- **`form`:** asks for zod `^3.25 || ^4` and is tested on both (was `^3.25`, which downgraded a zod 4 project to 3.25). `shadcn add` now installs zod 4; a project staying on zod 3 runs `npm i zod@^3.25` afterwards. The registry e2e job also type-checks on zod 3.25 and reruns the form test on it.
+- **Rollout gates:** a failing gate takes the danger shape and word; passing gates stay grey. `LogEvent.age` is optional.
+- **Release cadence:** the weekly limit on minor releases starts when a product follows the releases; until then a minor ships when it is ready.
+
+### Fixed
+- **Tests pass in any order** (`npx vitest run --sequence.shuffle --sequence.seed=<n>`): leaked renders, a leaked `matchMedia` spy, leftover cookies, a shared temp directory, a module-level cache, a key press that missed the input-modality listener, and a focus-return race in Sortable's test.
+
 ## 0.58.1 · 2026-11-29
 
 Fixes: no reorder or resize needs a drag, and the tests hold on a busy machine.
