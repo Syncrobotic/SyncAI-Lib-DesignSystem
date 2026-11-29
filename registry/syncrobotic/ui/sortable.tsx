@@ -1,4 +1,4 @@
-// @syncrobotic/sortable v0.58.0 · update: npx shadcn add @syncrobotic/sortable --overwrite
+// @syncrobotic/sortable v0.58.1 · update: npx shadcn add @syncrobotic/sortable --overwrite
 "use client"
 
 import * as React from "react"
@@ -19,8 +19,10 @@ import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordi
 import { CSS } from "@dnd-kit/utilities"
 import { GripVertical } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
 
 type ItemCtx = {
+  id: UniqueIdentifier
   attributes: ReturnType<typeof useSortable>["attributes"]
   listeners: ReturnType<typeof useSortable>["listeners"]
   isDragging: boolean
@@ -28,6 +30,17 @@ type ItemCtx = {
   position: number
 }
 const SortableItemContext = React.createContext<ItemCtx | null>(null)
+type ListCtx = {
+  ids: UniqueIdentifier[]
+  layout: "list" | "grid"
+  labels: Required<SortableLabels>
+  move: (id: UniqueIdentifier, by: -1 | 1) => void
+  /** A new press or key: whatever comes next is not a drag's own click. */
+  freshInput: () => void
+  /** Whether a drag started since the last press or key; asking clears it, as the click that ends a drag is its last. */
+  takeDrag: () => boolean
+}
+const SortableListContext = React.createContext<ListCtx | null>(null)
 // Whether a drag overlay follows the pointer; without one the item itself does.
 const OverlayContext = React.createContext(false)
 const noop = () => () => {}
@@ -45,6 +58,14 @@ export type SortableLabels = {
   cancelled: (name: string) => string
   /** Read when a handle takes focus: how to move with the keyboard. */
   instructions: string
+  /** In the menu a click or tap on a handle opens, in a list: one place up. */
+  moveUp?: string
+  /** One place down, in a list. */
+  moveDown?: string
+  /** One place back, in a grid. */
+  moveEarlier?: string
+  /** One place on, in a grid. */
+  moveLater?: string
 }
 
 export const defaultSortableLabels: SortableLabels = {
@@ -54,12 +75,16 @@ export const defaultSortableLabels: SortableLabels = {
   dropped: (name) => `${name} dropped.`,
   cancelled: (name) => `Moving ${name} cancelled.`,
   instructions: "To reorder, press Space, move with the arrow keys, press Space again to drop, or Escape to cancel.",
+  moveUp: "Move up",
+  moveDown: "Move down",
+  moveEarlier: "Move earlier",
+  moveLater: "Move later",
 }
 
 /**
  * A list or grid people reorder by dragging a handle, by touch or by keyboard, with announcements (dnd-kit). Space
  * lifts, arrows move, Space drops, Escape cancels. Each move names the item via `getLabel`. Order is yours:
- * `onValueChange` gets the array.
+ * `onValueChange` gets the array. A click or tap on a handle opens Move up and Move down, so no move needs a drag.
  */
 export function Sortable<T>({
   value,
@@ -84,8 +109,10 @@ export function Sortable<T>({
   className?: string
   children: React.ReactNode
 }) {
-  const l = { ...defaultSortableLabels, ...labels }
+  const l = { ...defaultSortableLabels, ...labels } as Required<SortableLabels>
   const [active, setActive] = React.useState<UniqueIdentifier | null>(null)
+  const [said, setSaid] = React.useState("")
+  const dragged = React.useRef(false)
   // The place last announced. dnd-kit reports the lifted item over its own place as soon as it is picked up; that is no
   // move, so it is not announced as one (only a return to it after moving away is).
   const lastOver = React.useRef<UniqueIdentifier | null>(null)
@@ -98,6 +125,21 @@ export function Sortable<T>({
   const nameOf = (id: UniqueIdentifier) => {
     const item = value.find((v) => getId(v) === id)
     return item && getLabel ? getLabel(item) : String(id)
+  }
+  const freshInput = () => {
+    dragged.current = false
+  }
+  const takeDrag = () => {
+    const was = dragged.current
+    dragged.current = false
+    return was
+  }
+  const move = (id: UniqueIdentifier, by: -1 | 1) => {
+    const from = ids.indexOf(id)
+    const to = from + by
+    if (from < 0 || to < 0 || to >= ids.length) return
+    onValueChange(arrayMove(value, from, to))
+    setSaid(l.moved(nameOf(id), to + 1, ids.length))
   }
   const onDragEnd = (e: DragEndEvent) => {
     setActive(null)
@@ -117,7 +159,10 @@ export function Sortable<T>({
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
-      onDragStart={(e) => setActive(e.active.id)}
+      onDragStart={(e) => {
+        dragged.current = true
+        setActive(e.active.id)
+      }}
       onDragEnd={onDragEnd}
       onDragCancel={() => setActive(null)}
       accessibility={{
@@ -137,13 +182,19 @@ export function Sortable<T>({
         screenReaderInstructions: { draggable: l.instructions },
       }}
     >
-      <OverlayContext.Provider value={!!renderOverlay}>
-        <SortableContext items={ids} strategy={layout === "grid" ? rectSortingStrategy : verticalListSortingStrategy}>
-          <ul data-slot="sortable" className={cn(layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2", className)}>
-            {children}
-          </ul>
-        </SortableContext>
-      </OverlayContext.Provider>
+      <SortableListContext.Provider value={{ ids, layout, labels: l, move, freshInput, takeDrag }}>
+        <OverlayContext.Provider value={!!renderOverlay}>
+          <SortableContext items={ids} strategy={layout === "grid" ? rectSortingStrategy : verticalListSortingStrategy}>
+            <ul data-slot="sortable" className={cn(layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2", className)}>
+              {children}
+            </ul>
+          </SortableContext>
+        </OverlayContext.Provider>
+      </SortableListContext.Provider>
+      {/* A move from a handle's menu, read as a drag's moves are. */}
+      <div aria-live="polite" aria-atomic="true" className="sr-only">
+        {said}
+      </div>
       {renderOverlay && mounted ? createPortal(overlay, document.body) : null}
     </DndContext>
   )
@@ -167,7 +218,7 @@ export function SortableItem({ id, className, children }: { id: UniqueIdentifier
         className,
       )}
     >
-      <SortableItemContext.Provider value={{ attributes, listeners, isDragging, position: newIndex + 1 }}>{children}</SortableItemContext.Provider>
+      <SortableItemContext.Provider value={{ id, attributes, listeners, isDragging, position: newIndex + 1 }}>{children}</SortableItemContext.Provider>
     </li>
   )
 }
@@ -186,10 +237,15 @@ export function SortablePosition({
   return <>{format(position)}</>
 }
 
-/** The grip people drag or focus to move the item. 44 px on touch. */
+/**
+ * The grip people drag or focus to move the item. 44 px on touch. A click or tap with no drag opens a menu that moves it
+ * one place, so no move needs a drag (WCAG 2.5.7); the keyboard lifts it with Space.
+ */
 export function SortableHandle({ label, className }: { label: string; className?: string }) {
   const ctx = React.useContext(SortableItemContext)
-  return (
+  const list = React.useContext(SortableListContext)
+  const [open, setOpen] = React.useState(false)
+  const handle = (
     <button data-slot="sortable-handle"
       type="button"
       aria-label={label}
@@ -200,8 +256,40 @@ export function SortableHandle({ label, className }: { label: string; className?
         "press flex size-(--h-sm) shrink-0 scroll-my-2 cursor-grab touch-none items-center justify-center rounded-2xs text-muted-foreground hover:bg-accent hover:text-foreground active:cursor-grabbing",
         className,
       )}
+      onPointerDown={(e) => {
+        list?.freshInput()
+        ctx?.listeners?.onPointerDown?.(e)
+        // The menu's trigger keeps a press from focusing the button; a mouse press focuses it, as any button's does.
+        if (e.pointerType === "mouse") e.currentTarget.focus({ preventScroll: true })
+      }}
+      onKeyDown={(e) => {
+        if (!ctx?.isDragging) list?.freshInput()
+        ctx?.listeners?.onKeyDown?.(e)
+      }}
+      onClick={() => {
+        // A drag's own click (a keyboard drop's Space) is no request for the menu.
+        if (list && !list.takeDrag()) setOpen(true)
+      }}
     >
       <GripVertical aria-hidden="true" className="size-4" />
     </button>
+  )
+  if (!list || !ctx) return handle
+  const at = list.ids.indexOf(ctx.id)
+  const grid = list.layout === "grid"
+  return (
+    // Opened only by the click above: Radix's trigger opens on a press, which is also how a drag starts. Not modal: two
+    // actions on one row need not hide the page from screen readers.
+    <DropdownMenu modal={false} open={open} onOpenChange={(next) => !next && setOpen(false)}>
+      <DropdownMenuTrigger asChild>{handle}</DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="min-w-40">
+        <DropdownMenuItem disabled={at <= 0} onSelect={() => list.move(ctx.id, -1)}>
+          {grid ? list.labels.moveEarlier : list.labels.moveUp}
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={at >= list.ids.length - 1} onSelect={() => list.move(ctx.id, 1)}>
+          {grid ? list.labels.moveLater : list.labels.moveDown}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }

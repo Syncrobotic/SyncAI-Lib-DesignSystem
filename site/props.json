@@ -13661,6 +13661,30 @@
        "type": "string",
        "default": "\"To reorder, press Space, move with the arrow keys, press Space again to drop, or Escape to cancel.\"",
        "description": "Read when a handle takes focus: how to move with the keyboard."
+      },
+      {
+       "name": "moveUp",
+       "type": "string",
+       "default": "\"Move up\"",
+       "description": "In the menu a click or tap on a handle opens, in a list: one place up."
+      },
+      {
+       "name": "moveDown",
+       "type": "string",
+       "default": "\"Move down\"",
+       "description": "One place down, in a list."
+      },
+      {
+       "name": "moveEarlier",
+       "type": "string",
+       "default": "\"Move earlier\"",
+       "description": "One place back, in a grid."
+      },
+      {
+       "name": "moveLater",
+       "type": "string",
+       "default": "\"Move later\"",
+       "description": "One place on, in a grid."
       }
      ]
     },

@@ -481,8 +481,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.58.1",
         "changelog": [
+          {
+            "version": "0.58.1",
+            "date": "2026-11-29",
+            "note": "`sortableLabels` gains the handle menu's words: 上移, 下移, 往前移, 往後移."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8844,7 +8849,8 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn"
+        "@syncrobotic/cn",
+        "@syncrobotic/dropdown-menu"
       ],
       "files": [
         {
@@ -8853,8 +8859,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.58.1",
         "changelog": [
+          {
+            "version": "0.58.1",
+            "date": "2026-11-29",
+            "note": "Moves without dragging (WCAG 2.5.7): a click or tap on a handle opens Move up and Move down (Move earlier and Move later in a grid), each move announced as a drag's is. Optional label keys moveUp, moveDown, moveEarlier, moveLater."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8910,7 +8921,8 @@
       "title": "Resizable",
       "description": "Panels resized by dragging the line between them or with the arrow keys, horizontal, vertical or nested (react-resizable-panels).",
       "dependencies": [
-        "react-resizable-panels@^4"
+        "react-resizable-panels@^4",
+        "lucide-react@^1"
       ],
       "registryDependencies": [
         "@syncrobotic/cn"
@@ -8922,8 +8934,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.58.1",
         "changelog": [
+          {
+            "version": "0.58.1",
+            "date": "2026-11-29",
+            "note": "Resizes without dragging (WCAG 2.5.7): a focused handle shows a step on each side, outside its hit area; a click or tap moves it 5%, within minSize and maxSize, as an arrow key does. Pointer only, hidden from screen readers."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
