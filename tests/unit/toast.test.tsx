@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { toast, toastDuration, Toaster } from "@/registry/syncrobotic/ui/toast"
 
 afterEach(() => {
   act(() => toast.clear())
+  cleanup()
   vi.useRealTimers()
 })
 

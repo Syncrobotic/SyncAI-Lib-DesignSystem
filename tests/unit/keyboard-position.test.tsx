@@ -136,7 +136,9 @@ describe("CommandDialog focus", () => {
 
   it("rings the highlighted row only in keyboard use", async () => {
     render(<Palette />)
-    fireEvent.keyDown(window, { key: "k", ctrlKey: true })
+    // On the body, where a real key press lands with nothing focused. The input-modality listeners are on the document, so
+    // a press on window went uncounted and the test read whatever input an earlier test left.
+    fireEvent.keyDown(document.body, { key: "k", ctrlKey: true })
     await flush()
     const root = document.querySelector<HTMLElement>("[data-slot=command]")!
     expect(root.dataset.nav).toBe("key")

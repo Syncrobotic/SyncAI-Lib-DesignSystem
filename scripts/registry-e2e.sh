@@ -22,4 +22,8 @@ ITEMS=$(node -e "console.log(require('$ROOT/registry.json').items.map(i => '@syn
 "$ROOT/node_modules/.bin/shadcn" add $ITEMS --yes --overwrite
 npx tsc --noEmit -p .
 NEXT_TELEMETRY_DISABLED=1 npx next build
+# The form item asks for zod ^3.25 || ^4 and npm installs 4: typecheck again on zod 3, and run its behaviour test on it.
+npm install --no-audit --no-fund --loglevel=error zod@^3.25
+npx tsc --noEmit -p .
+(cd "$ROOT" && VITEST_ZOD_DIR="$WORK/node_modules/zod" node_modules/.bin/vitest run tests/unit/form.test.tsx)
 echo "Registry e2e passed: $(echo $ITEMS | wc -w) items installed, typechecked and built"

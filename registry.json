@@ -481,8 +481,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.1",
+        "version": "0.59.0",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Labels for the Fleet operations blocks: consoleOverview, incidentQueue, incidentDetail, maintenanceDue, maintenanceWorkOrder, rolloutOverview, rolloutPlan, eventLog, mapWorkspace, listDetail and missionSchedule (each `…Labels`)."
+          },
           {
             "version": "0.58.1",
             "date": "2026-11-29",
@@ -2461,7 +2466,7 @@
       "dependencies": [
         "react-hook-form@^7",
         "@hookform/resolvers@^7",
-        "zod@^3.25",
+        "zod@^3.25 || ^4",
         "lucide-react@^1"
       ],
       "registryDependencies": [
@@ -2483,8 +2488,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.59.0",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Asks for zod ^3.25 || ^4, tested on both (was ^3.25, which downgraded a zod 4 project). shadcn add now installs zod 4: a project staying on zod 3 runs npm i zod@^3.25 afterwards. Only a comment changed."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10319,7 +10329,9 @@
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
         "@syncrobotic/feedback",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query"
       ],
       "files": [
         {
@@ -10328,10 +10340,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "ConsoleOverviewContent: active alarms with acknowledge as a promise (step-up aware, gated by alarms:acknowledge with the reason), stats, the robots as FleetTableContent with the server's total, and the stop, never gated; `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10404,7 +10421,15 @@
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
         "@syncrobotic/feedback",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/use-list-query",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -10413,10 +10438,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: ListDetailContent takes one page and the server's `total`, the search out through `onQueryChange`, the picked robot and its activity (times through Intl), Pause and Dock as promises gated by robots:command, a data state per side, and `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10539,7 +10569,15 @@
         "@syncrobotic/select",
         "@syncrobotic/sheet",
         "@syncrobotic/table",
-        "@syncrobotic/input-group"
+        "@syncrobotic/input-group",
+        "@syncrobotic/use-list-query",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/format-number",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -10548,10 +10586,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "EventLogContent: one page with the server's `total`, range, level and search going out and back to page 1, a data state, Export gated by events:export, Intl times from `at`, `labels`. `LogEvent.age` is optional. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10642,7 +10685,13 @@
         "@syncrobotic/feedback",
         "@syncrobotic/robot-map",
         "@syncrobotic/sheet",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/viewport-overlay"
       ],
       "files": [
         {
@@ -10651,10 +10700,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: MapWorkspaceContent draws robots, zones and the selected route from props, a data state with error codes, Pause and Dock as promises gated by robots:command with the reason, a FreshnessStamp once reports lag, and `labels`; MapWorkspaceRobots is the list sheet. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14440,7 +14494,17 @@
         "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/segmented-control",
-        "@syncrobotic/alert"
+        "@syncrobotic/alert",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/data-state",
+        "@syncrobotic/empty-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -14449,10 +14513,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "Controlled: MissionScheduleContent takes a page of robot lanes and `total`, missions placed by their own times in `window` and written through Intl, a data state, Schedule as a promise gated by missions:write with the reason, and `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15069,7 +15138,15 @@
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/empty-state",
-        "@syncrobotic/responsive-table"
+        "@syncrobotic/responsive-table",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15078,10 +15155,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "IncidentQueueContent: one page of a tab with the server's `total` and per-tab `counts`, a new tab back to page 1, a data state, Take as a promise gated by incidents:write with the reason, `openedAt` written through Intl, `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15144,7 +15226,15 @@
         "@syncrobotic/select",
         "@syncrobotic/stepper",
         "@syncrobotic/textarea",
-        "@syncrobotic/timeline"
+        "@syncrobotic/timeline",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/data-state",
+        "@syncrobotic/load-more",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15153,10 +15243,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "IncidentDetailContent: the incident and its updates (`ListPage`, older ones on request), a data state, posting as a promise that keeps the text on a cancelled step-up, Post disabled with the reason without incidents:write, Intl dates, `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15206,7 +15301,14 @@
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/empty-state",
-        "@syncrobotic/responsive-table"
+        "@syncrobotic/responsive-table",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15215,10 +15317,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "MaintenanceDueContent: one page with the server's `total` and overdue and due-soon `counts`, a data state, Book as a promise gated by maintenance:write with the reason, a FreshnessStamp on the reported hours, `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15275,7 +15382,12 @@
         "@syncrobotic/textarea",
         "@syncrobotic/format-number",
         "@syncrobotic/choice-field",
-        "@syncrobotic/responsive-table"
+        "@syncrobotic/responsive-table",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15284,10 +15396,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "MaintenanceWorkOrderContent: the order from props, steps saved through a promise and put back when it fails, sign-off disabled with the reason, read-only without maintenance:write, a FreshnessStamp on the hours, `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15348,7 +15465,15 @@
         "@syncrobotic/stepper",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/responsive-table",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/format-number",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/data-state",
+        "@syncrobotic/freshness-stamp",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15357,10 +15482,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "RolloutOverviewContent: the rollout, its gates and one page of the stage's robots with the server's `total`; pause, resume, roll back and retry as promises gated by rollouts:write; a failing gate coloured, a passing one grey; FreshnessStamp; `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15417,7 +15547,11 @@
         "@syncrobotic/number-field",
         "@syncrobotic/select",
         "@syncrobotic/table",
-        "@syncrobotic/choice-field"
+        "@syncrobotic/choice-field",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/format-number",
+        "@syncrobotic/data-state",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -15426,10 +15560,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.59.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.59.0",
+            "date": "2026-11-29",
+            "note": "RolloutPlanContent: the plan as a controlled value, versions, windows and fleet size from the server, start and save as promises gated by rollouts:write with the reason, a data state, `labels`. The demo is built on it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",

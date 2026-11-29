@@ -26,8 +26,8 @@ import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/a
 
 const clearCookie = (name = "sidebar_state") => (document.cookie = `${name}=; path=/; max-age=0`)
 beforeEach(() => {
-  clearCookie()
-  clearCookie("console_sidebar")
+  // The width cookies too: a width a drag stored would start the next test wider than it expects.
+  for (const name of ["sidebar_state", "sidebar_state_width", "console_sidebar", "console_sidebar_width"]) clearCookie(name)
   // Ctrl, not ⌘: the shortcut reads the platform.
   vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64")
 })

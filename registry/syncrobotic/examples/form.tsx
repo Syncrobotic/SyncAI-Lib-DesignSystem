@@ -1,4 +1,4 @@
-// @syncrobotic/form v0.53.0 · update: npx shadcn add @syncrobotic/form --overwrite
+// @syncrobotic/form v0.59.0 · update: npx shadcn add @syncrobotic/form --overwrite
 "use client"
 
 // A form to copy and change, with no wrapper component: React Hook Form's Controller around Field, a zod schema, focus on
@@ -10,8 +10,8 @@
 // - Server refusals: form.setError("name", …) on a field, form.setError("root.server", …) as an Alert above the fields.
 // - The submit button spins while onSubmit is awaited: loading={formState.isSubmitting}.
 import { Controller, useForm } from "react-hook-form"
-// @hookform/resolvers 7 takes a zod 3 schema (zod 3.25 or later) and a zod 4 one through the same zodResolver, so this
-// file works unchanged on either: a project already on zod 4 keeps its zod and needs no other import.
+// @hookform/resolvers 7 takes a zod 3.25+ schema or a zod 4 one through the same zodResolver, so this file works unchanged
+// on either. `shadcn add` installs zod 4; a project staying on zod 3 runs npm i zod@^3.25 afterwards.
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { CircleAlert } from "lucide-react"

@@ -509,6 +509,7 @@ export const overviews: Record<string, Overview> = {
       'From the keyboard, the trigger that hides moves focus to the one that shows. `show="always"` (default) is a single trigger.',
       "SidebarRail is a window splitter beside the sidebar (role separator, in the Tab order): drag from 200 to 320 px (under 140 it folds to the rail), click or Enter to collapse and expand, ← and → by 16 px. Shown on pointer hover; always on touch.",
       "The width is kept in `<cookieName>_width`, first set by `defaultWidth`, and read as `--sidebar-width`. An inner frame clips, not the Sidebar, so the handle can sit beside the edge.",
+      "Path to stable: it meets the automated criteria (`npm run stability`), and its API has not changed since 0.49. It stays beta until a manual pass (keyboard, a Windows screen reader, VoiceOver, a touch reader) is recorded in `site/a11y-manual.json` and an end-to-end test covers the column's scroll cues in a real browser.",
     ],
   },
   "navigation-menu": {
@@ -539,6 +540,8 @@ export const overviews: Record<string, Overview> = {
       "Give each column meta.label so the visibility menu names it.",
       "Keep getRowId stable so selection survives sorting.",
       "data and columns must keep their identity between renders; an inline array (`rows.slice(0, 6)`, `[]`) re-renders forever once state auto-resets.",
+      "From a server that pages (list-query): pass one page as `data`, `rowCount: page.total`, `manualPagination` and `manualSorting`, read the pagination and sorting state from the ListQuery and send changes back through `onQueryChange`, a sort back to page 1. Wrap it in DataState for loading, error and forbidden.",
+      "Path to stable: it meets the automated criteria (`npm run stability`). It stays beta until a manual pass (keyboard, a Windows screen reader, VoiceOver, a touch reader) is recorded in `site/a11y-manual.json`, and until a release has shipped the server pattern above with no change to its props.",
     ],
   },
   "log-viewer": {
@@ -889,7 +892,7 @@ export const overviews: Record<string, Overview> = {
   },
   meter: {
     use: ["Battery, storage, signal strength, CPU.", "Inline in a table cell, or above a value in a card."],
-    instead: ["Work that is under way and will finish: `progress`."],
+    instead: ["Work that is under way and will finish: `progress`.", "How a whole splits into parts: `share-bar`.", "One headline count with its change: `metric-card`."],
     notes: [
       "Do not pass a tone: colour comes from `low` and `critical`.",
       "For values where higher is worse, set higherIsWorse.",
@@ -994,6 +997,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Installing the example brings react-hook-form, zod and @hookform/resolvers into your project; nothing else in the kit needs them. Another form library works the same way: put its error in Field's `error`.",
       "Map `field` to each control: spread it on an Input or Textarea; `value` / `onValueChange` and `ref` on the trigger for a Select; `checked` / `onCheckedChange` for a checkbox or switch.",
+      "Path to stable: it meets the automated criteria (`npm run stability`) and its zod range (`^3.25 || ^4`) is tested on both majors. It stays beta until a manual pass of its error flow (a Windows screen reader, VoiceOver) is recorded in `site/a11y-manual.json`.",
     ],
   },
   field: {
@@ -1083,7 +1087,7 @@ export const overviews: Record<string, Overview> = {
   },
   "empty-state": {
     use: ["A list with no items yet, search with no results, a page without permission."],
-    instead: ["A temporary error inside a page: `alert`."],
+    instead: ["A temporary error inside a page: `alert`.", "A region filled from a server: `data-state`, which shows it when the total is 0."],
   },
   "scope-picker": {
     use: ["An API key's or a service account's scopes.", "Any grant of permission strings that must stay within what the person granting holds."],
@@ -1220,7 +1224,7 @@ export const overviews: Record<string, Overview> = {
   },
   skeleton: {
     use: ["A page or card whose data is loading."],
-    instead: ["An action in progress: `spinner` in its button."],
+    instead: ["An action in progress: `spinner` in its button.", "A region that fetches: `data-state`, which draws the bones while it loads and its other states after."],
   },
   alarm: {
     use: ["Anything a person must act on: collision risk, e-stop, low battery on a mission."],
@@ -1245,6 +1249,7 @@ export const overviews: Record<string, Overview> = {
       "A condition of one page, form or record, inside the content (a robot that is offline, a form that cannot be saved): `alert`. An Alert sits in the flow with rounded corners beside what it is about; a banner spans the app edge to edge and is about the app.",
       "The result of what someone just did, or a minor event that passes: `toast` (the control app: the island's notices). A toast goes away by itself; a banner stays until its condition ends.",
       "Something an operator must act on at a robot: `alarm`.",
+      "A page that cannot load at all without a connection: the status-pages block (OfflinePage).",
     ],
     notes: [
       "Keep `open` and the dismissal in your app (onDismiss stores it, keyed to that notice); the banner does not remember. Omit onDismiss for conditions that end by themselves.",
@@ -1339,7 +1344,7 @@ export const overviews: Record<string, Overview> = {
   },
   chart: {
     use: ["Trends over time, comparisons between a few series."],
-    instead: ["A single number: a stat in a `card`.", "Exact values to read or export: `table` (`ChartTable`).", "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks."],
+    instead: ["A single number: a stat in a `card`.", "A short ranked list of counts: `bar-list`.", "Exact values to read or export: `table` (`ChartTable`).", "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks."],
     notes: ["Spread `chartMotion` onto marks; do not set Recharts animation timing."],
   },
   "streaming-chart": {

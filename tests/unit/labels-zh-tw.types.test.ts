@@ -98,6 +98,17 @@ import type { WebhookDeliveriesLabels } from "@/registry/syncrobotic/blocks/webh
 import type { OfflineLicenceLabels } from "@/registry/syncrobotic/blocks/offline-licence"
 import type { TenantAdminLabels } from "@/registry/syncrobotic/blocks/tenant-admin"
 import type { PlatformHealthLabels } from "@/registry/syncrobotic/blocks/platform-health"
+import type { ConsoleOverviewLabels } from "@/registry/syncrobotic/blocks/console-overview"
+import type { IncidentQueueLabels } from "@/registry/syncrobotic/blocks/incident-queue"
+import type { IncidentDetailLabels } from "@/registry/syncrobotic/blocks/incident-detail"
+import type { MaintenanceDueLabels } from "@/registry/syncrobotic/blocks/maintenance-due"
+import type { MaintenanceWorkOrderLabels } from "@/registry/syncrobotic/blocks/maintenance-work-order"
+import type { RolloutOverviewLabels } from "@/registry/syncrobotic/blocks/rollout-overview"
+import type { RolloutPlanLabels } from "@/registry/syncrobotic/blocks/rollout-plan"
+import type { EventLogLabels } from "@/registry/syncrobotic/blocks/event-log"
+import type { MapWorkspaceLabels } from "@/registry/syncrobotic/blocks/map-workspace"
+import type { ListDetailLabels } from "@/registry/syncrobotic/blocks/list-detail"
+import type { MissionScheduleLabels } from "@/registry/syncrobotic/blocks/mission-schedule"
 import { expect, it } from "vitest"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
 
@@ -231,5 +242,16 @@ it("fits every component's labels type", () => {
   fits<Required<OfflineLicenceLabels>>()(zh.offlineLicenceLabels)
   fits<Required<TenantAdminLabels>>()(zh.tenantAdminLabels)
   fits<Required<PlatformHealthLabels>>()(zh.platformHealthLabels)
+  fits<Required<ConsoleOverviewLabels>>()(zh.consoleOverviewLabels)
+  fits<Required<IncidentQueueLabels>>()(zh.incidentQueueLabels)
+  fits<Required<IncidentDetailLabels>>()(zh.incidentDetailLabels)
+  fits<Required<MaintenanceDueLabels>>()(zh.maintenanceDueLabels)
+  fits<Required<MaintenanceWorkOrderLabels>>()(zh.maintenanceWorkOrderLabels)
+  fits<Required<RolloutOverviewLabels>>()(zh.rolloutOverviewLabels)
+  fits<Required<RolloutPlanLabels>>()(zh.rolloutPlanLabels)
+  fits<Required<EventLogLabels>>()(zh.eventLogLabels)
+  fits<Required<MapWorkspaceLabels>>()(zh.mapWorkspaceLabels)
+  fits<Required<ListDetailLabels>>()(zh.listDetailLabels)
+  fits<Required<MissionScheduleLabels>>()(zh.missionScheduleLabels)
   expect(zh.locale).toBe("zh-TW")
 })
