@@ -67,7 +67,7 @@ export default function UpgradingPage() {
 
       <H2 id="cadence">Release cadence</H2>
       <p className="max-w-3xl text-base">
-        <Inline text="At most one minor release a week, so a product team reads one changelog per sprint week rather than one a day; a patch (fixes only, no API change) ships when it is needed. Breaking changes wait for the next minor and ship together in it, each with its migration line, and that release gets a migration guide. A stable item is deprecated in one release and changed in a later one, never in the same." />
+        <Inline text="At most one minor release a week, so a product team reads one changelog per sprint week rather than one a day; a patch (fixes only, no API change) ships when it is needed. Breaking changes wait for the next minor and ship together in it, each with its migration line, and that release gets a migration guide. A stable item is deprecated in one release and changed in a later one, never in the same. The weekly limit starts when a product follows the releases (installs that stay on an old version do not count); until then a minor ships when it is ready." />
       </p>
 
       <H2 id="status">Beta and stable</H2>

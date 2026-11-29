@@ -81,6 +81,17 @@ const controlled = [
   ["webhook-deliveries", "WebhookDeliveriesContent"],
   ["tenant-admin", "TenantAdminContent"],
   ["platform-health", "PlatformHealthContent"],
+  ["console-overview", "ConsoleOverviewContent"],
+  ["incident-queue", "IncidentQueueContent"],
+  ["incident-detail", "IncidentDetailContent"],
+  ["maintenance-due", "MaintenanceDueContent"],
+  ["maintenance-work-order", "MaintenanceWorkOrderContent"],
+  ["rollout-overview", "RolloutOverviewContent"],
+  ["rollout-plan", "RolloutPlanContent"],
+  ["event-log", "EventLogContent"],
+  ["map-workspace", "MapWorkspaceContent"],
+  ["list-detail", "ListDetailContent"],
+  ["mission-schedule", "MissionScheduleContent"],
   ["status-pages", "NotFoundPage, NoAccessPage, ErrorPage"],
 ] as const
 

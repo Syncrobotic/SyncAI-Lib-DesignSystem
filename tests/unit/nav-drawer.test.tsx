@@ -1,10 +1,8 @@
-import { act, fireEvent, render, screen } from "@testing-library/react"
-import { beforeAll, describe, expect, it, vi } from "vitest"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/docs/components/c40", useSearchParams: () => new URLSearchParams() }))
 
-import { NavDrawer } from "@/site/nav-drawer"
-import { rememberArea } from "@/site/nav-data"
 import type { AreaNav } from "@/site/scopes"
 
 const scopes = [
@@ -21,6 +19,17 @@ const components: AreaNav = {
 // The drawer's other areas come from /nav.json; the page's own is there from its sidebar.
 const fetchNav = vi.fn(async () => new Response(JSON.stringify([docs, components])))
 vi.stubGlobal("fetch", fetchNav)
+
+// nav-data keeps its areas and its one /nav.json request at module level: each test gets fresh modules and a fresh count.
+let NavDrawer: typeof import("@/site/nav-drawer").NavDrawer
+let rememberArea: typeof import("@/site/nav-data").rememberArea
+beforeEach(async () => {
+  vi.resetModules()
+  fetchNav.mockClear()
+  ;({ NavDrawer } = await import("@/site/nav-drawer"))
+  ;({ rememberArea } = await import("@/site/nav-data"))
+})
+afterEach(cleanup)
 
 describe("NavDrawer areas", () => {
   it("shows the area's front page until its pages arrive, then asks /nav.json once", async () => {
@@ -40,7 +49,7 @@ describe("NavDrawer areas", () => {
 // The phone drawer opened scrolled as a whole: the brand, Close and the area tabs scrolled away with the list, and focus
 // sat on a Close button off screen. The header now stays put and only the list scrolls.
 describe("NavDrawer", () => {
-  beforeAll(() => {
+  beforeEach(() => {
     rememberArea(docs)
     rememberArea(components)
   })

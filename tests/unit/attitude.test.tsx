@@ -25,6 +25,8 @@ afterEach(() => {
   cleanup()
   vi.useRealTimers()
   vi.unstubAllGlobals()
+  // The reduced-motion test spies on matchMedia: left in place, every later instrument would step instead of draw.
+  vi.restoreAllMocks()
 })
 
 const run = (ms: number) => act(() => void vi.advanceTimersByTime(ms))

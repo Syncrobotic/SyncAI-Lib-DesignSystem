@@ -41,7 +41,7 @@ export default function FoundationsPage() {
             { href: "/docs/foundations/color#healthy-is-grey", k: "Healthy is grey", d: "Colour, with a shape and a word, marks only what is wrong." },
             { href: "/docs/tokens#brand", k: "Brand layer", d: "A product may swap primary, ring and the first chart colour; status and surfaces stay fixed." },
             { href: "/docs/upgrading#status", k: "Stable by evidence", d: "Stable items break only after a Deprecated release; at most one minor release a week." },
-            { href: "/docs/choosing/messages", k: "Which one when", d: "The common choices (message, record, option, overlay) answered with the questions to ask in order." },
+            { href: "/docs/choosing/messages", k: "Which one when", d: "The common choices (message, record, option, overlay, number, empty or loading) answered with the questions to ask in order." },
           ].map((x) => (
             <li key={x.k}>
               <Link href={x.href} className="press flex h-full flex-col gap-2 rounded-md bg-card p-4 ring-1 ring-border hover:bg-accent">

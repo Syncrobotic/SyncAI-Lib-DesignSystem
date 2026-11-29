@@ -121,10 +121,19 @@ describe("adoption scanner", () => {
     }
   })
 
-  const dir = mkdtempSync(join(tmpdir(), "adoption-"))
-  afterAll(() => rmSync(dir, { recursive: true, force: true }))
+  // A fresh directory per test: none reads what another wrote, so they pass in any order.
+  const dirs: string[] = []
+  const tempDir = () => {
+    const d = mkdtempSync(join(tmpdir(), "adoption-"))
+    dirs.push(d)
+    return d
+  }
+  afterAll(() => {
+    for (const d of dirs) rmSync(d, { recursive: true, force: true })
+  })
 
   it("scans a directory for headers, skipping dependencies and build output", () => {
+    const dir = tempDir()
     mkdirSync(join(dir, "components/ui"), { recursive: true })
     mkdirSync(join(dir, "node_modules/pkg"), { recursive: true })
     mkdirSync(join(dir, ".next"), { recursive: true })
@@ -156,7 +165,9 @@ describe("adoption scanner", () => {
   })
 
   it("scans a directory for look-alikes and lists them under the repo, with the guide", () => {
+    const dir = tempDir()
     mkdirSync(join(dir, "src/common"), { recursive: true })
+    mkdirSync(join(dir, "node_modules/pkg"), { recursive: true })
     writeFileSync(join(dir, "src/common/metric-card.tsx"), "export function MetricCard() {}\n")
     writeFileSync(join(dir, "src/common/status.tsx"), "export const StatusDot = () => null\n")
     writeFileSync(join(dir, "node_modules/pkg/empty-state.tsx"), "export function EmptyState() {}\n")
