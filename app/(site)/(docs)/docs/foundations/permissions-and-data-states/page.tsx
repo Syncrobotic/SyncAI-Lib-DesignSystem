@@ -89,6 +89,9 @@ const controlled = [
   ["rollout-overview", "RolloutOverviewContent"],
   ["rollout-plan", "RolloutPlanContent"],
   ["event-log", "EventLogContent"],
+  ["map-workspace", "MapWorkspaceContent"],
+  ["list-detail", "ListDetailContent"],
+  ["mission-schedule", "MissionScheduleContent"],
   ["status-pages", "NotFoundPage, NoAccessPage, ErrorPage"],
 ] as const
 

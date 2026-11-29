@@ -106,6 +106,9 @@ import type { MaintenanceWorkOrderLabels } from "@/registry/syncrobotic/blocks/m
 import type { RolloutOverviewLabels } from "@/registry/syncrobotic/blocks/rollout-overview"
 import type { RolloutPlanLabels } from "@/registry/syncrobotic/blocks/rollout-plan"
 import type { EventLogLabels } from "@/registry/syncrobotic/blocks/event-log"
+import type { MapWorkspaceLabels } from "@/registry/syncrobotic/blocks/map-workspace"
+import type { ListDetailLabels } from "@/registry/syncrobotic/blocks/list-detail"
+import type { MissionScheduleLabels } from "@/registry/syncrobotic/blocks/mission-schedule"
 import { expect, it } from "vitest"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
 
@@ -247,5 +250,8 @@ it("fits every component's labels type", () => {
   fits<Required<RolloutOverviewLabels>>()(zh.rolloutOverviewLabels)
   fits<Required<RolloutPlanLabels>>()(zh.rolloutPlanLabels)
   fits<Required<EventLogLabels>>()(zh.eventLogLabels)
+  fits<Required<MapWorkspaceLabels>>()(zh.mapWorkspaceLabels)
+  fits<Required<ListDetailLabels>>()(zh.listDetailLabels)
+  fits<Required<MissionScheduleLabels>>()(zh.missionScheduleLabels)
   expect(zh.locale).toBe("zh-TW")
 })
