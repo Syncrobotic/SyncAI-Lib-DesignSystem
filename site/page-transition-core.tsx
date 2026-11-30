@@ -1,5 +1,6 @@
-"use client"
-
+// No "use client": two client entries share this, site/page-transition.tsx (docs) and site/home-transition.tsx (home). With
+// one entry used by the home page and a docs layout, webpack's manifest maps it to the home page's chunks, so every docs
+// page would load the home page's code (Next.js merges the manifests of a route group's layouts and pages into one).
 import * as React from "react"
 import { ViewTransition } from "react"
 import { usePathname } from "next/navigation"
