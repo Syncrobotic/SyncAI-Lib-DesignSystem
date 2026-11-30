@@ -31,6 +31,8 @@ export type BlockSectionData = {
   viewport: "desktop" | "mobile"
   /** The Code tab's listings, fetched when it opens (site/code-data.ts). */
   listings: { src: string; title: string; lang: "tsx" | "ts" | "css"; lines: number }[]
+  /** Its demo item, installed apart (site/block-demos.ts): a second install listing. */
+  demo?: string
 }
 
 const chip = "inline-flex min-h-(--h-sm) items-center rounded-xs bg-muted px-2 font-mono text-xs"
@@ -134,6 +136,7 @@ function Standin({ block: b }: { block: BlockSectionData }) {
   return (
     <div aria-hidden="true" className="flex flex-col gap-3">
       <div className="h-32 rounded-md border border-border bg-card sm:h-25" />
+      {b.demo && <div className="h-32 rounded-md border border-border bg-card sm:h-25" />}
       {b.uses.length > 0 && (
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="h-5 sm:hidden" />

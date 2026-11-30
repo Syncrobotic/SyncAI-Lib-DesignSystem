@@ -18,7 +18,7 @@ const pages = [
   ...foundations.map((s) => '/docs/foundations/' + s),
   ...docs.map((s) => '/docs/' + s),
   ...reg.items.filter((i) => i.type !== 'registry:block').map((i) => '/docs/components/' + i.name),
-  ...reg.items.filter((i) => i.type === 'registry:block').map((i) => '/preview/' + i.name),
+  ...reg.items.filter((i) => i.type === 'registry:block' && !i.name.endsWith('-demo')).map((i) => '/preview/' + i.name),
 ]
 
 ;(async () => {

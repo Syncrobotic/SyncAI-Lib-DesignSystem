@@ -524,7 +524,7 @@ export const wiringText: Record<BlockFlags["wiring"], { label: string; short: st
   demo: {
     label: "Demo data",
     short: "demo data",
-    line: "A product screen not yet controlled: it renders built-in sample data (a screen, its own app shell); install it as a starting point, then wire your data and handlers in.",
+    line: "A product screen not yet controlled: it renders built-in sample data; install it as a starting point, then wire your data and handlers in.",
   },
   controlled: {
     label: "Controlled",
