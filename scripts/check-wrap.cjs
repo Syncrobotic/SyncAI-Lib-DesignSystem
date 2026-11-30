@@ -100,7 +100,18 @@ const pages = [
         await new Promise((r) => setTimeout(r, 300))
         return /** @type {Window & { __cls?: number }} */ (window).__cls ?? 0
       })
-      if (cls >= 0.01) found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in: a fallback face in app/globals.css is off`)
+      if (cls >= 0.01) {
+        // Which face drew the text before the swap, and what moved: enough to fit the face without guessing.
+        await slow.goto(SITE + u, { waitUntil: 'domcontentloaded' })
+        await slow.waitForTimeout(500)
+        const cdp = await slow.context().newCDPSession(slow)
+        await cdp.send('DOM.enable')
+        await cdp.send('CSS.enable')
+        const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+        const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: 'main p' })
+        const faces = nodeId ? (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName).join(', ') : '?'
+        found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in (drawn first in: ${faces}): a fallback face in app/globals.css is off`)
+      }
     }
     await slow.close()
   }
