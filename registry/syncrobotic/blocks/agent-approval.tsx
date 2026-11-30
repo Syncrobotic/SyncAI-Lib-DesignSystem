@@ -195,7 +195,8 @@ export function AgentApprovalContent({
             <h2 className="text-base font-bold">{p.title}</h2>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Sparkles aria-hidden="true" className="size-4 shrink-0" />
-              <span>{l.proposedBy(p.agent, p.source)}</span>
+              {/* A reference (IN-2041) keeps its hyphen on one line: a non-breaking hyphen, read the same. */}
+              <span>{l.proposedBy(p.agent, p.source?.replace(/-/g, "\u2011"))}</span>
             </p>
           </div>
 
