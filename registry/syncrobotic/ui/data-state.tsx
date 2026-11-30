@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.63.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.63.1 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -179,7 +179,9 @@ export function DataState({
   else body = children
 
   return (
-    <div data-slot="data-state" data-state={state} aria-busy={state === "loading" || retrying || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
+    <div data-slot="data-state" data-state={state} aria-busy={state === "loading" || retrying || undefined} className={cn("relative flex min-w-0 flex-col gap-3", className)}>
+      {/* The region is `relative`, so this sr-only line stays inside it: positioned from the page, it stretched a scrolling
+          shell's document by the region's depth. */}
       <p role="status" className="sr-only">
         {said}
       </p>

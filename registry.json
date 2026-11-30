@@ -3890,8 +3890,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.63.0",
+        "version": "0.63.1",
         "changelog": [
+          {
+            "version": "0.63.1",
+            "date": "2026-11-30",
+            "note": "Its screen-reader status line stays inside the region; positioned from the page, it made a scrolling app shell's page taller by the region's depth, as blank space."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
