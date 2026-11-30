@@ -1,11 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import {
-  AgentRunOutcome,
-  AgentRunOutcomeContent,
-  sampleAgentRunOutcome,
-  type AgentRunRobotOutcome,
-} from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import { AgentRunOutcomeContent, sampleAgentRunOutcome, type AgentRunRobotOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import { AgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome-demo"
 
 afterEach(() => {
   cleanup()

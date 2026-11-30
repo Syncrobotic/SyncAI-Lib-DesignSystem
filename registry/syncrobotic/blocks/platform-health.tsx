@@ -1,24 +1,14 @@
-// @syncrobotic/platform-health v0.58.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
+// @syncrobotic/platform-health v0.61.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
 "use client"
 
 import * as React from "react"
-import { Activity, Building2, Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { formatDuration, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { StatusGlyph, glyphText, type GlyphStatus } from "@/registry/syncrobotic/shell/status-glyph"
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/registry/syncrobotic/ui/alert-dialog"
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
@@ -30,6 +20,9 @@ import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// The platform's own health: workers and heartbeats, job queues, scheduled jobs, email delivery and the database, with
+// retry and pause for a queue.
 
 /** A background worker process. `alive` is the server's verdict; the heartbeat's age is shown beside it. */
 export type PlatformWorker = {
@@ -833,39 +826,4 @@ export const samplePlatformDatabase: PlatformDatabase = {
     { table: "device_heartbeats", count: 9, sizeBytes: 121_000_000_000, newest: "device_heartbeats_20261123" },
     { table: "email_deliveries", count: 0, partitioned: false },
   ],
-}
-
-const adminNav: AppNavGroup[] = [
-  {
-    label: "Platform",
-    items: [
-      { label: "Projects", href: "#projects", icon: Building2 },
-      { label: "Users", href: "#users", icon: Users },
-      { label: "System health", href: "#health", icon: Activity },
-    ],
-  },
-]
-
-/**
- * The platform's own health: workers and heartbeats, job queues, scheduled jobs, email delivery and the
- * database, with retry and pause for a queue. This is PlatformHealthContent on sample data, in a sample shell.
- */
-export function PlatformHealth() {
-  const [queues, setQueues] = React.useState(samplePlatformQueues)
-  return (
-    <AppShell product="Platform admin" nav={adminNav} current="#health" title="System health" user={sampleUser}>
-      <PlatformHealthContent
-        workers={samplePlatformWorkers}
-        queues={queues}
-        jobs={samplePlatformJobs}
-        email={samplePlatformEmail}
-        database={samplePlatformDatabase}
-        thresholds={samplePlatformThresholds}
-        now={sampleNowAt}
-        timeZone="Asia/Taipei"
-        onRetryFailed={async (q) => setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, failed: 0, depth: x.depth + q.failed } : x)))}
-        onPauseQueue={async (q, paused) => setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, paused } : x)))}
-      />
-    </AppShell>
-  )
 }

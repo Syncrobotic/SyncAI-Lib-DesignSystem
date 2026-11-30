@@ -1,4 +1,4 @@
-// @syncrobotic/device-enrolment v0.56.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
+// @syncrobotic/device-enrolment v0.61.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,6 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute, formatDuration, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { CopyButton } from "@/registry/syncrobotic/ui/copy-button"
@@ -24,6 +23,9 @@ import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
+
+// The queue of machines that enrolled themselves and the review of one: its claims beside the record, a name you give
+// it, then approve or reject.
 
 /**
  * One machine in the queue. `pending`: it reached out on its own and waits for a decision. `awaiting-claim`: a place an
@@ -702,46 +704,3 @@ export const sampleEnrolmentRequests: EnrolmentRequest[] = [
   { id: "r3", state: "pending", claimedName: null, instanceId: "inst_e04c5a7b3d19", firstSeenAt: minutes(60 * 26), sourceIp: null },
   { id: "r4", state: "awaiting-claim", name: "Kaohsiung DC-03", firstSeenAt: minutes(60 * 30), claimExpiresAt: new Date(sampleNowAt + 5 * 86_400_000).toISOString() },
 ]
-
-/** A device console's navigation, for the sample shell. */
-export const deviceNav: AppNavGroup[] = [
-  {
-    items: [
-      { label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] },
-    ],
-  },
-]
-
-/**
- * The queue of machines that enrolled themselves and the review of one: its claims beside the record, a name you give it,
- * then approve or reject. This is DeviceEnrolmentContent on sample data, in a sample shell.
- */
-export function DeviceEnrolment() {
-  const [items, setItems] = React.useState(sampleEnrolmentRequests)
-  const [filter, setFilter] = React.useState<EnrolmentFilter>("all")
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 4 })
-  const shown = items.filter((r) => filter === "all" || r.state === filter)
-  const decide = async (r: EnrolmentRequest) => setItems((all) => all.filter((x) => x.id !== r.id))
-  return (
-    <AppShell product="Device console" nav={deviceNav} current="#enrolment" title="Devices" user={sampleUser}>
-      <DeviceEnrolmentContent
-        headingLevel={2}
-        requests={{ items: shown, total: shown.length }}
-        query={query}
-        onQueryChange={setQuery}
-        filter={filter}
-        onFilterChange={setFilter}
-        counts={{ all: items.length, pending: items.filter((r) => r.state === "pending").length, "awaiting-claim": items.filter((r) => r.state === "awaiting-claim").length }}
-        defaultSelectedId="r1"
-        slug="acme-factory-tpe"
-        onRegisterOffline={() => {}}
-        rejectCooldownMs={7 * 86_400_000}
-        seatsLeft={3}
-        now={sampleNowAt}
-        timeZone="Asia/Taipei"
-        onApprove={decide}
-        onReject={decide}
-      />
-    </AppShell>
-  )
-}

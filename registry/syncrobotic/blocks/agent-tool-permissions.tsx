@@ -1,21 +1,12 @@
-// @syncrobotic/agent-tool-permissions v0.53.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.61.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"
 import { Lock, SearchX } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { formatCount, plural } from "@/registry/syncrobotic/lib/format-number"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/registry/syncrobotic/ui/alert-dialog"
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Code } from "@/registry/syncrobotic/ui/code"
@@ -26,6 +17,9 @@ import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobo
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
+
+// Which tools each AI agent may call (Auto, Ask or Blocked; robot-moving tools never Auto), with a password check
+// before loosening a policy and the call audit below.
 
 /** What an agent may do with a tool: call it on its own, ask a person each time, or not call it at all. */
 export type ToolPolicy = "auto" | "ask" | "blocked"
@@ -422,17 +416,5 @@ export function AgentToolPermissionsContent({
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  )
-}
-
-/**
- * Which tools each AI agent may call (Auto, Ask or Blocked; robot-moving tools never Auto), with a password check
- * before loosening a policy and the call audit below.
- */
-export function AgentToolPermissions(props: Omit<AgentToolPermissionsContentProps, "className">) {
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#agents" title="Agent tool access" user={sampleUser}>
-      <AgentToolPermissionsContent {...props} />
-    </AppShell>
   )
 }

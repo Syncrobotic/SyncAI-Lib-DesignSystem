@@ -1,7 +1,8 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { AgentToolPermissions, AgentToolPermissionsContent, sampleToolCalls } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import { AgentToolPermissionsContent, sampleToolCalls } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import { AgentToolPermissions } from "@/registry/syncrobotic/blocks/agent-tool-permissions-demo"
 
 afterEach(cleanup)
 
