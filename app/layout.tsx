@@ -1,12 +1,32 @@
 import type { Metadata, Viewport } from "next"
-import { GeistMono } from "geist/font/mono"
-import { GeistSans } from "geist/font/sans"
+import localFont from "next/font/local"
 import { site, snippet } from "@/site/config"
 import { MotionProvider } from "@/site/motion-provider"
 import { revealScript } from "@/site/reveal-script"
 import { themeScript } from "@/site/theme-toggle"
 import { color } from "@/site/theme-tokens"
 import "./globals.css"
+
+// The geist package's files, loaded here rather than through geist/font/* to set two things. Sans: the only preload, and
+// fallback faces sized to Geist per weight (app/globals.css), so the text keeps its lines when Geist swaps in; next/font
+// sizes regular Arial only, so bold text and Android or Linux (no Arial) reflowed the first screen.
+const GeistSans = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  adjustFontFallback: false,
+  fallback: ["Geist Fallback Arial", "Geist Fallback Roboto"],
+})
+// Mono: not preloaded. Only code listings use it, never a first screen, and its preload took half a phone's bandwidth
+// for the first screen, so Geist Sans arrived after the first paint.
+const GeistMono = localFont({
+  src: "../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
