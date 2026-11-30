@@ -65,6 +65,7 @@ export const blockTypes: BlockType[] = [
       "A top bar over plain content starts on the content's edge and, on scroll, gathers into a floating panel as wide as the content column.",
       "The logo goes home (`home`), `<main>` has an id for a skip link (`mainId`, \"main\"), and following a link in the phone drawer closes it, on any router.",
       "Each shell sets `--shell-top`, its bar's bottom edge, and `--shell-surface`: a sticky tab row (`TabsList sticky`) or a filter bar pins there, under the bar.",
+      "The phone shells take their tabs, badges, active tab and user from props; the control app's emergency stop is never behind a permission, only the release is.",
       "The action rail holds only the next step: one large primary button and a few small actions, never filters or facts. On phones it is a bar fixed above the safe area, and the page is padded so it never covers content.",
       "← and Esc go back up a level wherever there is a back button, except while typing or when an overlay is open.",
       "A full-screen workspace is the action rail with `leading` and `panel`: a history left of the content from 1280 px, the fields for the next step right of it from 1024 px with the rail pinned at their foot. The page does not scroll there; each column does, under a head row of one height (`ActionRailColumnHeader` gives the content the same row), 8 px apart. On phones the fields follow the content and the rail is the bar at the bottom; to read picture, fields, then results on a phone, put the results in `panel` after the fields there and keep only the picture in `main` (`lg:hidden` / `max-lg:hidden`).",
@@ -501,6 +502,8 @@ export const blockTypes: BlockType[] = [
       "Show what it changes, why, and what it does not know.",
       "Every run can be opened step by step; a failure is never hidden behind a final answer.",
       "A denied step and the steps that depend on it are Skipped, not Failed; a command nobody confirmed is Not verified, never a success.",
+      "Each `…Content` renders from your data: a list is one page with the server's `total`; approve, deny, retry and save are promises gated by a permission string (agents:approve, agents:run, agents:manage), disabled with the reason, silent on a cancelled step-up.",
+      "A chat answer streams as you update its turn's `text` and `phase`; Stop calls `onStop`, and the box keeps a refused message.",
     ],
   },
 ]

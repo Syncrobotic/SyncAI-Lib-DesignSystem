@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
 import { TopBarShell } from "@/registry/syncrobotic/blocks/top-bar-shell"
 import { AppShell } from "@/registry/syncrobotic/blocks/app-shell"
-import { AppShellMobileTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
+import { AppShellMobileTabs, sampleTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
 
 afterEach(() => {
   cleanup()
@@ -118,7 +118,11 @@ describe("shells set --shell-top and --shell-surface", () => {
       },
     )
     vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(61)
-    const { container } = render(<AppShellMobileTabs>Page</AppShellMobileTabs>)
+    const { container } = render(
+      <AppShellMobileTabs product="Fleet console" tabs={sampleTabs}>
+        Page
+      </AppShellMobileTabs>,
+    )
     vi.unstubAllGlobals()
     const root = container.firstElementChild as HTMLElement
     expect(root.className).toContain("[--shell-top:var(--h-lg)]")
