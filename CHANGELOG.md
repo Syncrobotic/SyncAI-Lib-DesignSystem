@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.63.1 · 2026-11-30
+
+### Fixed
+- **`data-state`:** its screen-reader status line stays inside the region. Positioned from the page, it made a scrolling app shell's page taller by the region's depth, as blank space below the shell (seen on agent-tool-permissions).
+
 ## 0.63.0 · 2026-11-30
 
 The AI agent screens and the phone shells take their data from your product; every product screen but DataCore's is now controlled.
