@@ -84,6 +84,12 @@ import type { UsersAuditLogLabels } from "@/registry/syncrobotic/blocks/users-au
 import type { SettingsApiKeysLabels } from "@/registry/syncrobotic/blocks/settings-api-keys"
 import type { SettingsWebhooksLabels } from "@/registry/syncrobotic/blocks/settings-webhooks"
 import type { SettingsSessionsLabels } from "@/registry/syncrobotic/blocks/settings-sessions"
+import type { SignInLabels } from "@/registry/syncrobotic/blocks/sign-in"
+import type { AuthPasskeyLabels } from "@/registry/syncrobotic/blocks/auth-passkey"
+import type { AuthInviteLabels } from "@/registry/syncrobotic/blocks/auth-invite"
+import type { AuthTwoFactorLabels } from "@/registry/syncrobotic/blocks/auth-2fa"
+import type { SettingsNotificationsLabels } from "@/registry/syncrobotic/blocks/settings-notifications"
+import type { SettingsBillingLabels } from "@/registry/syncrobotic/blocks/settings-billing"
 import type { NotificationCenterLabels } from "@/registry/syncrobotic/blocks/notification-center"
 import type { SettingsPageLabels } from "@/registry/syncrobotic/blocks/settings-page"
 import type { DeviceEnrolmentLabels } from "@/registry/syncrobotic/blocks/device-enrolment"
@@ -228,6 +234,12 @@ it("fits every component's labels type", () => {
   fits<Required<SettingsApiKeysLabels>>()(zh.settingsApiKeysLabels)
   fits<Required<SettingsWebhooksLabels>>()(zh.settingsWebhooksLabels)
   fits<Required<SettingsSessionsLabels>>()(zh.settingsSessionsLabels)
+  fits<Required<SignInLabels>>()(zh.signInLabels)
+  fits<Required<AuthPasskeyLabels>>()(zh.authPasskeyLabels)
+  fits<Required<AuthInviteLabels>>()(zh.authInviteLabels)
+  fits<Required<AuthTwoFactorLabels>>()(zh.authTwoFactorLabels)
+  fits<Required<SettingsNotificationsLabels>>()(zh.settingsNotificationsLabels)
+  fits<Required<SettingsBillingLabels>>()(zh.settingsBillingLabels)
   fits<Required<NotificationCenterLabels>>()(zh.notificationCenterLabels)
   fits<Required<SettingsPageLabels>>()(zh.settingsPageLabels)
   fits<Required<DeviceEnrolmentLabels>>()(zh.deviceEnrolmentLabels)
