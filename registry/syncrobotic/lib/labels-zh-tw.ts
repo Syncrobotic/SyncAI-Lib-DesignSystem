@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.59.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.62.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -6,6 +6,7 @@
 // Terms: 警報 (alarm), 急停 (emergency stop), 機器人 (robot), 任務 (mission), and Taiwan usage (檔案, 設定, 影片, 連線,
 // 網路). Units stay SI symbols (mm, m/s, N·m).
 
+import { Fragment, createElement, type ReactNode } from "react"
 import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
 
 /** The BCP 47 tag to pass as `locale` beside these labels. */
@@ -1690,6 +1691,183 @@ export const settingsSessionsLabels = {
   failed: "沒有成功。沒有任何瀏覽器被登出，請再試一次。",
   errors: {} as Record<string, string>,
   data: { ...dataStateLabels, loading: "正在載入瀏覽器…", error: "無法載入這份清單", errorBody: "無法連線到伺服器。沒有任何瀏覽器被登出。" },
+}
+
+// ---------- Sign-in ----------
+
+const waitWords = (s: number) => (s >= 90 ? `${Math.ceil(s / 60)} 分鐘` : s >= 60 ? "1 分鐘" : `${s} 秒`)
+const perInterval = (interval: "month" | "year") => (interval === "month" ? "每月" : "每年")
+
+export const signInLabels = {
+  title: (product: string) => `登入 ${product}`,
+  description: "使用你的 SYNCROBOTIC 帳號。",
+  sso: "使用公司 SSO 繼續",
+  or: "或",
+  email: "公司電子郵件",
+  emailInvalid: "請輸入公司電子郵件，例如 name@example.com",
+  send: "寄送登入連結給我",
+  sentTitle: "請查看收件匣",
+  sentBody: (email: string) => `我們已將登入連結寄到 ${email}，15 分鐘內有效。`,
+  resend: "重新寄送",
+  resendIn: (clock: string) => `${clock} 後可重新寄送`,
+  resent: (email: string) => `已將新的連結寄到 ${email}。`,
+  another: "改用其他電子郵件",
+  footer: "還沒有帳號？請站點管理員邀請你。",
+  failed: "沒有成功。請檢查網路連線後再試一次。",
+  errors: {
+    RATE_LIMITED: "短時間內寄送太多登入信。請等一分鐘後再試一次。",
+    EMAIL_NOT_ALLOWED: "這個電子郵件無法在這裡登入。請使用公司電子郵件，或聯絡站點管理員。",
+  } as Record<string, string>,
+}
+
+export const authPasskeyLabels = {
+  title: (product: string) => `登入 ${product}`,
+  description: "不需要密碼：使用這台裝置上的通行密鑰。",
+  passkey: "使用通行密鑰登入",
+  waiting: "請在瀏覽器跳出的提示中確認。",
+  noPasskey: (product: string) => `這台裝置上沒有 ${product} 的通行密鑰。請改用驗證碼，或換一台裝置。`,
+  or: "或",
+  useCode: "使用驗證器 App 的驗證碼",
+  code: "驗證器 App 上的驗證碼",
+  codeShort: "請輸入完整的 6 位數。",
+  codeWrong: "驗證碼不正確。驗證碼每 30 秒更換一次，請輸入目前顯示的驗證碼。",
+  codeFailed: "無法檢查驗證碼。請檢查網路連線後再試一次。",
+  signInWithCode: "使用驗證碼登入",
+  usePasskey: "改用通行密鑰",
+  signedIn: (product: string) => `已登入，正在開啟 ${product}…`,
+  registerTitle: "要在這台裝置加入通行密鑰嗎？",
+  registerBody: "下次登入時，用指紋、臉部或裝置 PIN 碼就好，不需要驗證碼。",
+  register: "加入通行密鑰",
+  notNow: "以後再說",
+  registered: "已加入通行密鑰。下次在這台裝置登入時就能使用。",
+  footer: "裝置遺失了嗎？請站點管理員重設你的登入方式。",
+  failed: "沒有成功，請再試一次。",
+  errors: {
+    PASSKEY_ALREADY_REGISTERED: "這台裝置已經有你帳號的通行密鑰了。",
+    RATE_LIMITED: "嘗試次數太多。請等一分鐘後再試一次。",
+  } as Record<string, string>,
+}
+
+export const authInviteLabels = {
+  invited: "邀請了你",
+  title: (site: string, role: string) => `以${role}身分加入 ${site}`,
+  description: (product: string, email: string) => `在 ${product} 中，使用 ${email}。`,
+  canTitle: (role: string) => `${role}可以`,
+  name: "你的名字",
+  nameHint: "會在警報和紀錄中顯示給你的團隊。",
+  nameInvalid: "請輸入團隊認得的名字。",
+  accept: "接受並加入",
+  decline: "婉拒",
+  expires: (date: string) => `這份邀請將於 ${date} 到期。`,
+  expired: (date: string) => `這份邀請已於 ${date} 到期。請邀請你的人重新傳送。`,
+  joinedTitle: (site: string) => `你已加入 ${site}`,
+  joinedBody: (role: string, from: string) => `你的角色是${role}。${from} 可以變更你的角色。`,
+  open: (product: string) => `開啟 ${product}`,
+  declinedTitle: "已婉拒邀請",
+  declinedBody: (from: string) => `${from} 會看到你婉拒了。沒有分享任何資料。`,
+  failed: "沒有成功。沒有任何資料被變更，請再試一次。",
+  errors: {
+    INVITATION_EXPIRED: "這份邀請已到期。請邀請你的人重新傳送。",
+    INVITATION_EMAIL_MISMATCH: "這份邀請是給另一個電子郵件的。請用收到邀請的地址登入。",
+  } as Record<string, string>,
+  data: {
+    ...dataStateLabels,
+    loading: "正在載入邀請…",
+    error: "無法載入這份邀請",
+    errors: { ...dataStateLabels.errors, NOT_FOUND: "這份邀請不存在或已被撤銷。請邀請你的人傳送新的邀請。" },
+  },
+}
+
+export const authTwoFactorLabels = {
+  title: { app: "輸入 2FA 驗證碼", recovery: "使用復原碼" },
+  description: { app: (product: string) => `開啟驗證器 App，輸入 ${product} 的驗證碼。`, recovery: "每個復原碼只能使用一次。" },
+  signingInAs: (email: ReactNode): ReactNode => createElement(Fragment, null, "登入身分：", email, "。"),
+  code: "6 位數驗證碼",
+  codeShort: "請輸入完整的 6 位數。",
+  recovery: "復原碼",
+  recoveryHint: "設定 2FA 時你存下來的 10 組代碼之一。",
+  recoveryPlaceholder: "XXXX-XXXX",
+  recoveryInvalid: "復原碼是 8 個英文字母和數字，例如 7KQ2-MV9T。",
+  remember: (days: number) => `在這個瀏覽器記住我 ${days} 天`,
+  rememberHint: "請勿在共用或公用電腦上勾選。",
+  verify: "驗證並登入",
+  tryAgainIn: (clock: string) => `${clock} 後再試`,
+  switchTo: { app: "改用 App 上的驗證碼", recovery: "改用復原碼" },
+  wrong: {
+    app: "驗證碼不正確。驗證碼每 30 秒更換一次，請輸入目前顯示的驗證碼。",
+    recovery: "復原碼不正確，或已經使用過。",
+  },
+  triesLeft: (n: number) => `還可以再試 ${n} 次。`,
+  locked: (s: number) => `錯誤次數太多。為了保護你的帳號，登入已暫停，請在 ${waitWords(s)}後再試。`,
+  verified: (product: string) => `驗證完成，正在開啟 ${product}…`,
+  or: "或",
+  passkey: "改用通行密鑰",
+  passkeyWaiting: "請在瀏覽器跳出的提示中確認。",
+  noPasskey: (product: string) => `這個瀏覽器沒有 ${product} 的通行密鑰。請改用驗證碼。`,
+  lost: "手機和復原碼都遺失了嗎？請站點管理員重設你的 2FA。",
+  back: "以其他人身分登入",
+  failed: "無法檢查驗證碼。請檢查網路連線後再試一次。",
+  errors: { RATE_LIMITED: "嘗試次數太多。請等一分鐘後再試一次。" } as Record<string, string>,
+}
+
+// ---------- Account settings ----------
+
+export const settingsNotificationsLabels = {
+  title: "通知",
+  description: "變更會立即套用。",
+  event: "事件",
+  alwaysOn: "一律開啟",
+  notAvailable: "不提供",
+  box: (event: string, channel: string) => `${event}，${channel}`,
+  lockedNote: "鎖定的項目一律開啟：它們傳遞你不能錯過的事。",
+  quietTitle: (from: string, to: string) => `勿擾時段，${from} 至 ${to}`,
+  quietBody: "電子郵件和手機通知會延到早上再送。一律開啟的項目仍會送達。",
+  saved: (event: string, channel: string, enabled: boolean) => `${event}（${channel}）：已${enabled ? "開啟" : "關閉"}。`,
+  quietSaved: (enabled: boolean) => (enabled ? "已開啟勿擾時段。" : "已關閉勿擾時段。"),
+  readOnly: "你可以查看這些設定，但無法變更。",
+  failed: "這項變更沒有儲存，已恢復原狀，請再試一次。",
+  errors: {} as Record<string, string>,
+  data: { ...dataStateLabels, loading: "正在載入通知設定…", error: "無法載入通知設定" },
+}
+
+export const settingsBillingLabels = {
+  title: "方案與帳單",
+  description: "你的組織付費購買的項目、本期用量，以及發票。",
+  currentPlan: "目前方案",
+  price: (money: string, interval: "month" | "year") => `${perInterval(interval)} ${money}`,
+  renews: (date: string) => `${date} 續約`,
+  ends: (date: string) => `已取消，${date} 終止`,
+  changePlan: "變更方案",
+  manageBilling: "管理帳單",
+  cancelPlan: "取消方案",
+  keepPlan: (plan: string) => `保留 ${plan}`,
+  cancelTitle: (plan: string) => `要取消 ${plan} 嗎？`,
+  cancelBody: (endsOn: string) => `你的方案在 ${endsOn} 前仍有效。之後方案包含的項目會停止，你的團隊也會失去存取權。`,
+  cancelKeep: "保留方案",
+  cancelled: (date: string) => `已取消方案，將於 ${date} 終止。`,
+  kept: (plan: string) => `已保留 ${plan}，會照常續約。`,
+  included: "方案包含",
+  of: (included: number) => `/ ${formatCount(included, { locale: "zh-TW" })}`,
+  ofUnit: (included: number, unit: string) => `/ ${formatNumber(included, { locale: "zh-TW" })} ${unit}`,
+  overage: (included: number, money: string, interval: "month" | "year") => `超過 ${formatCount(included, { locale: "zh-TW" })} 後，每多一個${perInterval(interval)}加收 ${money}。`,
+  usage: "本期用量",
+  invoices: "發票",
+  invoiceColumns: { date: "日期", number: "發票", amount: "金額", status: "狀態" },
+  status: { paid: "已付款", due: "待付款", overdue: "逾期" },
+  due: (date: string) => `${date} 到期`,
+  overdueSince: (date: string) => `自 ${date} 起逾期`,
+  download: (number: string) => `下載發票 ${number}，`,
+  pdf: "PDF",
+  noInvoices: "還沒有發票",
+  noInvoicesBody: (date: string) => `第一張發票會在本期結束時，於 ${date} 開立。`,
+  overdueOne: (number: string) => `發票 ${number} 已逾期`,
+  overdueMany: (count: number) => `${formatCount(count, { locale: "zh-TW" })} 張發票已逾期`,
+  overdueBody: "請盡快付款以維持方案運作；付款資訊在 PDF 中。",
+  denied: "你需要 billing:write 權限，組織管理員可以授予。",
+  failed: "沒有成功。沒有任何資料被變更，請再試一次。",
+  errors: {} as Record<string, string>,
+  data: { ...dataStateLabels, loading: "正在載入方案與發票", error: "無法載入帳單", errorBody: "你的方案不受影響。請再試一次，或幾分鐘後再回來。" },
+  pagination: paginationLabels,
 }
 
 export const notificationCenterLabels = {
