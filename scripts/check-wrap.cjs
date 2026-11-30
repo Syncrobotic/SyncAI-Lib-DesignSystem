@@ -74,7 +74,17 @@ const pages = [
   }
   // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
   // the swap moves nothing (layout shift under 0.01) on the pages a phone opens first, at this width and a 412 px phone.
-  for (const width of [WIDTH, 412]) {
+  // The faces stand on Arial, Liberation Sans or Roboto; a machine with none of them falls to an unfitted face, which says
+  // nothing about the site. Say that instead of a shift (CI installs fonts-liberation).
+  const probe = await b.newPage()
+  const fitted = await probe.evaluate(() => {
+    const c = document.createElement("canvas").getContext("2d")
+    const w = (/** @type {string} */ f) => (c ? ((c.font = `40px ${f}`), c.measureText("Wrap the same").width) : 0)
+    return ["Arial", "Liberation Sans", "Roboto"].some((f) => w(`"${f}", monospace`) !== w("monospace"))
+  })
+  await probe.close()
+  if (!fitted) found.push("no Arial, Liberation Sans or Roboto on this machine: install one (apt-get install fonts-liberation) to check the font swap")
+  for (const width of fitted ? [WIDTH, 412] : []) {
     const slow = await b.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true })
     await slow.route(/\.woff2$/, (r) => setTimeout(() => r.continue().catch(() => {}), 1500))
     await slow.addInitScript(() => {
