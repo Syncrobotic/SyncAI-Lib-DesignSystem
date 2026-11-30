@@ -72,10 +72,32 @@ const pages = [
     })
     for (const h of hits) found.push(`${u}  ${h}`)
   }
+  // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
+  // the swap moves nothing (layout shift under 0.01) on the pages a phone opens first, at this width and a 412 px phone.
+  for (const width of [WIDTH, 412]) {
+    const slow = await b.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true })
+    await slow.route(/\.woff2$/, (r) => setTimeout(() => r.continue().catch(() => {}), 1500))
+    await slow.addInitScript(() => {
+      const w = /** @type {Window & { __cls?: number }} */ (window)
+      w.__cls = 0
+      // @ts-expect-error -- LayoutShift entries are not in lib.dom
+      new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__cls = (w.__cls ?? 0) + (e.hadRecentInput ? 0 : e.value)))).observe({ type: 'layout-shift', buffered: true })
+    })
+    for (const u of ['/', '/docs', '/docs/components/button', '/blocks']) {
+      await slow.goto(SITE + u, { waitUntil: 'load' })
+      const cls = await slow.evaluate(async () => {
+        await document.fonts.ready
+        await new Promise((r) => setTimeout(r, 300))
+        return /** @type {Window & { __cls?: number }} */ (window).__cls ?? 0
+      })
+      if (cls >= 0.01) found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in: a fallback face in app/globals.css is off`)
+    }
+    await slow.close()
+  }
   await b.close()
   if (found.length) {
     console.error(found.join('\n'))
-    console.error(`\n${found.length} row(s) wrap with one item alone, on ${n} pages at ${WIDTH} px`)
+    console.error(`\n${found.length} problem(s) on ${n} pages at ${WIDTH} px`)
     process.exit(1)
   }
   console.log(`Wrap check passed: ${n} pages at ${WIDTH} px`)
