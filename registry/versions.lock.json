@@ -668,48 +668,88 @@
     "hash": "f8720885034b1897"
   },
   "console-overview": {
-    "version": "0.59.0",
-    "hash": "a45a32d446ed9334"
+    "version": "0.61.0",
+    "hash": "19e8af3953b5ba5a"
+  },
+  "console-overview-demo": {
+    "version": "0.61.0",
+    "hash": "c2f3ad77f4ea93c3"
   },
   "list-detail": {
-    "version": "0.59.0",
-    "hash": "21eb12792552f890"
+    "version": "0.61.0",
+    "hash": "9b57c341d4b89d83"
+  },
+  "list-detail-demo": {
+    "version": "0.61.0",
+    "hash": "c4348b30105f8bcb"
   },
   "event-log": {
-    "version": "0.59.0",
-    "hash": "2d9025994bc0276c"
+    "version": "0.61.0",
+    "hash": "739561f89dd6a341"
+  },
+  "event-log-demo": {
+    "version": "0.61.0",
+    "hash": "b2a29cdcc3ac1f62"
   },
   "map-workspace": {
-    "version": "0.59.0",
-    "hash": "b364c5c6fcfc8860"
+    "version": "0.61.0",
+    "hash": "5671cc5ff8e7ed45"
+  },
+  "map-workspace-demo": {
+    "version": "0.61.0",
+    "hash": "9ccb82cf986859ef"
   },
   "data-catalog": {
-    "version": "0.53.0",
-    "hash": "22c1575a34786b91"
+    "version": "0.61.0",
+    "hash": "2303e95c138161ca"
+  },
+  "data-catalog-demo": {
+    "version": "0.61.0",
+    "hash": "32fc706d962467fe"
   },
   "dataset-detail": {
-    "version": "0.53.0",
-    "hash": "49365ee96451b5fd"
+    "version": "0.61.0",
+    "hash": "a9b52f5422c874e1"
+  },
+  "dataset-detail-demo": {
+    "version": "0.61.0",
+    "hash": "3f2b4a7d00158a6f"
   },
   "review-queue": {
     "version": "0.53.0",
     "hash": "079269a9348c2a09"
   },
   "governance-todo": {
-    "version": "0.53.0",
-    "hash": "60beeb02eefad633"
+    "version": "0.61.0",
+    "hash": "e3e150215d497d05"
+  },
+  "governance-todo-demo": {
+    "version": "0.61.0",
+    "hash": "9ffb8cc157ac5591"
   },
   "settings-page": {
-    "version": "0.55.0",
-    "hash": "417072da2c685c93"
+    "version": "0.61.0",
+    "hash": "ac27ec01b37d5c79"
+  },
+  "settings-page-demo": {
+    "version": "0.61.0",
+    "hash": "655e172b57ee30aa"
   },
   "record-form": {
-    "version": "0.53.0",
-    "hash": "304e2325449bf86c"
+    "version": "0.61.0",
+    "hash": "1beed188173a6fbd"
+  },
+  "record-form-demo": {
+    "version": "0.61.0",
+    "hash": "255bc3baae7ed2bc"
   },
   "users-roles": {
-    "version": "0.55.0",
-    "hash": "e65ebb6b607577da"
+    "version": "0.61.0",
+    "hash": "07dec9a1c77c0926"
+  },
+  "users-roles-demo": {
+    "version": "0.61.0",
+    "hash": "17780f4d73b5bbe3"
   },
   "sign-in": {
     "version": "0.53.0",
@@ -904,96 +944,188 @@
     "hash": "a058301583705573"
   },
   "mission-schedule": {
-    "version": "0.59.0",
-    "hash": "54983a6d92eab67c"
+    "version": "0.61.0",
+    "hash": "e1cfcb789012c603"
+  },
+  "mission-schedule-demo": {
+    "version": "0.61.0",
+    "hash": "9b4082b73f7c3f21"
   },
   "users-invitations": {
-    "version": "0.55.0",
-    "hash": "062e605394a4f248"
+    "version": "0.61.0",
+    "hash": "1804c6a1b991957a"
+  },
+  "users-invitations-demo": {
+    "version": "0.61.0",
+    "hash": "bb42dc8439ad6950"
   },
   "users-audit-log": {
-    "version": "0.55.0",
-    "hash": "3f4d53b5dc724d97"
+    "version": "0.61.0",
+    "hash": "db897d1789e8c15f"
+  },
+  "users-audit-log-demo": {
+    "version": "0.61.0",
+    "hash": "48f4d140d4f985b8"
   },
   "device-enrolment": {
-    "version": "0.56.0",
-    "hash": "78ed50e89be58357"
+    "version": "0.61.0",
+    "hash": "91af26ef49d3b007"
+  },
+  "device-enrolment-demo": {
+    "version": "0.61.0",
+    "hash": "ced723e41708a47b"
   },
   "device-detail": {
-    "version": "0.56.0",
-    "hash": "aeaf6bf2fd8d660b"
+    "version": "0.61.0",
+    "hash": "6043c2851d89fc87"
+  },
+  "device-detail-demo": {
+    "version": "0.61.0",
+    "hash": "5cd5f7501294266b"
   },
   "project-members": {
-    "version": "0.57.0",
-    "hash": "f221329821852270"
+    "version": "0.61.0",
+    "hash": "64c1091104fb5e0b"
+  },
+  "project-members-demo": {
+    "version": "0.61.0",
+    "hash": "1c9d2af9dbb2e7d0"
   },
   "permission-matrix": {
-    "version": "0.57.0",
-    "hash": "3b33a76a072fcaf0"
+    "version": "0.61.0",
+    "hash": "f560207574418415"
+  },
+  "permission-matrix-demo": {
+    "version": "0.61.0",
+    "hash": "4d63b53adf076bea"
   },
   "webhook-deliveries": {
-    "version": "0.57.0",
-    "hash": "b9a08f937aecc091"
+    "version": "0.61.0",
+    "hash": "566a3267f1f7df78"
+  },
+  "webhook-deliveries-demo": {
+    "version": "0.61.0",
+    "hash": "3efa9be8933b1d96"
   },
   "offline-licence": {
-    "version": "0.57.0",
-    "hash": "ea8007fd608e002a"
+    "version": "0.61.0",
+    "hash": "50511f451b89eb41"
+  },
+  "offline-licence-demo": {
+    "version": "0.61.0",
+    "hash": "4ab4a603825d22b6"
   },
   "tenant-admin": {
-    "version": "0.57.0",
-    "hash": "766c6d15c9d3d1d3"
+    "version": "0.61.0",
+    "hash": "3c7df176f92920c7"
+  },
+  "tenant-admin-demo": {
+    "version": "0.61.0",
+    "hash": "35f7fd075e5a609f"
   },
   "platform-health": {
-    "version": "0.58.0",
-    "hash": "fae8ba6902158c19"
+    "version": "0.61.0",
+    "hash": "c504b4ab2c7d6b1b"
+  },
+  "platform-health-demo": {
+    "version": "0.61.0",
+    "hash": "58e8ab0887089322"
   },
   "incident-queue": {
-    "version": "0.59.0",
-    "hash": "94e045e97c1f919e"
+    "version": "0.61.0",
+    "hash": "4d676204b6ff1231"
+  },
+  "incident-queue-demo": {
+    "version": "0.61.0",
+    "hash": "b864c4667f19dba9"
   },
   "incident-detail": {
-    "version": "0.59.0",
-    "hash": "738be2c3142e26da"
+    "version": "0.61.0",
+    "hash": "9a226882c5b77a44"
+  },
+  "incident-detail-demo": {
+    "version": "0.61.0",
+    "hash": "5b4d770c913c2999"
   },
   "maintenance-due": {
-    "version": "0.59.0",
-    "hash": "52f7551435c6afd8"
+    "version": "0.61.0",
+    "hash": "f0e0669d6c4c5768"
+  },
+  "maintenance-due-demo": {
+    "version": "0.61.0",
+    "hash": "7de942848fed81f8"
   },
   "maintenance-work-order": {
-    "version": "0.59.0",
-    "hash": "8d2a8d570ae09aee"
+    "version": "0.61.0",
+    "hash": "f604932503d4c3a2"
+  },
+  "maintenance-work-order-demo": {
+    "version": "0.61.0",
+    "hash": "a4a9bb823120521b"
   },
   "rollout-overview": {
-    "version": "0.59.0",
-    "hash": "a2d21dc64c4aa580"
+    "version": "0.61.0",
+    "hash": "99f0c0cfcd0fb9d0"
+  },
+  "rollout-overview-demo": {
+    "version": "0.61.0",
+    "hash": "540d8995c0496ea2"
   },
   "rollout-plan": {
-    "version": "0.59.0",
-    "hash": "26a819eec537c92d"
+    "version": "0.61.0",
+    "hash": "9ac9832baffc9e22"
+  },
+  "rollout-plan-demo": {
+    "version": "0.61.0",
+    "hash": "e85fda1534ee6214"
   },
   "agent-runs": {
-    "version": "0.53.0",
-    "hash": "9fc33bf70acdaed1"
+    "version": "0.61.0",
+    "hash": "c84e5a6c3b5b9bdc"
+  },
+  "agent-runs-demo": {
+    "version": "0.61.0",
+    "hash": "bb0f7ee3623144cb"
   },
   "agent-trace": {
-    "version": "0.53.0",
-    "hash": "322bb387fbfeaf2b"
+    "version": "0.61.0",
+    "hash": "176a69881600b3fe"
+  },
+  "agent-trace-demo": {
+    "version": "0.61.0",
+    "hash": "552dc320bafe396f"
   },
   "agent-approval": {
-    "version": "0.53.0",
-    "hash": "1651337bdd88bbbd"
+    "version": "0.61.0",
+    "hash": "ee2de63cbaa84dc7"
+  },
+  "agent-approval-demo": {
+    "version": "0.61.0",
+    "hash": "0c25af03c9561481"
   },
   "agent-chat": {
-    "version": "0.53.0",
-    "hash": "49dec1e5d0d83a40"
+    "version": "0.61.0",
+    "hash": "adef3db82e93358f"
+  },
+  "agent-chat-demo": {
+    "version": "0.61.0",
+    "hash": "f6b762b40e959309"
   },
   "agent-run-gate": {
-    "version": "0.53.0",
-    "hash": "a6187179195a7d54"
+    "version": "0.61.0",
+    "hash": "32f32e8e198ec4db"
+  },
+  "agent-run-gate-demo": {
+    "version": "0.61.0",
+    "hash": "86c2859b9b168d44"
   },
   "agent-run-outcome": {
-    "version": "0.53.0",
-    "hash": "278dd425f2b7eb7c"
+    "version": "0.61.0",
+    "hash": "af7e79298963c753"
+  },
+  "agent-run-outcome-demo": {
+    "version": "0.61.0",
+    "hash": "298175d73f9048a0"
   },
   "markdown": {
     "version": "0.53.0",
@@ -1004,7 +1136,11 @@
     "hash": "75747d7eb91acac0"
   },
   "agent-tool-permissions": {
-    "version": "0.53.0",
-    "hash": "3a8cc64ba4acf8b3"
+    "version": "0.61.0",
+    "hash": "ee03c0be202218e2"
+  },
+  "agent-tool-permissions-demo": {
+    "version": "0.61.0",
+    "hash": "b93a67e502be381d"
   }
 }

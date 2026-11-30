@@ -1,24 +1,15 @@
-// @syncrobotic/device-detail v0.56.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.61.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
-import { Plus, Server } from "lucide-react"
+import { Plus } from "lucide-react"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { formatAbsolute, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/registry/syncrobotic/ui/alert-dialog"
+import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Badge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card, CardHeader, CardTitle } from "@/registry/syncrobotic/ui/card"
@@ -36,6 +27,9 @@ import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// One device: what the server knows first, then what the device claims with how old it is, check-ins full width,
+// licences with ordered beside in effect, and lifecycle actions in a menu.
 
 /** What the server holds about a device: its own record, never the device's word. */
 export type DeviceRecord = {
@@ -739,66 +733,7 @@ export const sampleDeviceReport: DeviceReport = {
   ],
 }
 
-// A day in hours: steady, an hour with some missed, a two-hour gap around a restart, and the disk filling at the end.
-const sampleBuckets: HeartbeatBucket[] = Array.from({ length: 24 }, (_, i) => {
-  const at = new Date(sampleNowAt - (24 - i) * HOUR).toISOString()
-  if (i === 9 || i === 10) return { at, beats: 0, expected: 60 }
-  if (i === 11) return { at, beats: 41, expected: 60 }
-  if (i >= 21) return { at, beats: 60, expected: 60, level: "warning" as const, note: "Disk 94 % full" }
-  return { at, beats: 60, expected: 60 }
-})
-
 export const sampleDeviceLicences: DeviceLicence[] = [
   { id: "l2", modules: "Vision, Speech, Search, Agents", issuedAt: new Date(sampleNowAt - 12 * 24 * HOUR).toISOString(), expiresAt: "2027-11-20T00:00:00Z", state: "active" },
   { id: "l1", modules: "Vision, Search", issuedAt: new Date(sampleNowAt - 41 * 24 * HOUR).toISOString(), expiresAt: "2026-12-31T00:00:00Z", state: "revoked" },
 ]
-
-const sampleOrder: DeviceOrder = {
-  desired: "Revoked: every module off",
-  reported: `Running ${formatCount(4)} modules`,
-  orderedAt: new Date(sampleNowAt - 4 * 60_000).toISOString(),
-}
-
-const nav: AppNavGroup[] = [{ items: [{ label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] }] }]
-
-/**
- * One device: what the server knows first, then what the device claims with how old it is, check-ins full width,
- * licences with ordered beside in effect, and lifecycle actions in a menu. This is DeviceDetailContent on sample data.
- */
-export function DeviceDetail() {
-  const [device, setDevice] = React.useState(sampleDevice)
-  const [order, setOrder] = React.useState<DeviceOrder | null>(sampleOrder)
-  const [range, setRange] = React.useState("24h")
-  return (
-    <AppShell product="Device console" nav={nav} current="#devices" title="Devices" user={sampleUser}>
-      <DeviceDetailContent
-        headingLevel={2}
-        device={device}
-        report={sampleDeviceReport}
-        thresholds={{ laggingAfterMs: 2 * 60_000, staleAfterMs: 10 * 60_000 }}
-        heartbeat={{
-          buckets: sampleBuckets,
-          bucketMs: HOUR,
-          events: [{ at: new Date(sampleNowAt - 13.5 * HOUR).toISOString(), label: "Restarted, 2.4.0 → 2.4.1" }],
-          windows: [
-            { value: "24h", label: "24 h" },
-            { value: "7d", label: "7 d" },
-            { value: "30d", label: "30 d" },
-          ],
-          window: range,
-          onWindowChange: setRange,
-        }}
-        licences={sampleDeviceLicences}
-        order={order}
-        overdueAfterMs={15 * 60_000}
-        now={sampleNowAt}
-        timeZone="Asia/Taipei"
-        onIssueLicence={() => {}}
-        onRevoke={async () => setOrder({ ...sampleOrder, orderedAt: new Date(sampleNowAt).toISOString() })}
-        onRemove={async (d) => setDevice({ ...d, lifecycle: "removing" })}
-        onCancelRemoval={async (d) => setDevice({ ...d, lifecycle: "active" })}
-        onForceRemove={async (d) => setDevice({ ...d, lifecycle: "removed" })}
-      />
-    </AppShell>
-  )
-}

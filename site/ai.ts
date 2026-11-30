@@ -1,6 +1,7 @@
 import { choosing, choosingFor } from "./choosing"
 import registry from "../registry.json"
 import { propsOf } from "./props-data"
+import { demoOf, demoParent } from "./block-demos"
 import { blockFlags, blockGroups, blockHref, blockTypes, getBlockType, placement, wiringText } from "./block-types"
 import { groups, items, getItem, readSource, storyNames, storyTitle } from "./catalog"
 import { site } from "./config"
@@ -19,7 +20,8 @@ type RegistryItem = (typeof registry.items)[number] & { meta?: Meta; registryDep
 const url = (path: string) => `${site.url}${path}`
 const install = (name: string) => `npx shadcn add @syncrobotic/${name}`
 const all = registry.items as RegistryItem[]
-const blocks = all.filter((i) => i.type === "registry:block")
+// A block's -demo item is folded into the block's own entry (site/block-demos.ts).
+const blocks = all.filter((i) => i.type === "registry:block" && !demoParent(i.name))
 
 /** `name` in prose becomes a link to that item's markdown twin, `/blocks/type` to that block type's page. */
 const link = (text: string) =>
@@ -96,8 +98,10 @@ const blockNotes: Record<string, string[]> = {
 }
 
 export function blockMarkdown(name: string) {
-  const b = blocks.find((x) => x.name === name)
+  const b = blocks.find((x) => x.name === (demoParent(name) ?? name))
   if (!b) return null
+  name = b.name
+  const demo = demoOf(name)
   const uses = (b.registryDependencies ?? []).map((d) => d.replace("@syncrobotic/", "")).filter((d) => d !== "cn")
   return (
     [
@@ -114,6 +118,7 @@ export function blockMarkdown(name: string) {
       `- Status: ${blockFlags(b.meta).status === "beta" ? "beta (its props and structure may still change in a minor release)" : "stable"}`,
       `- Wiring: ${blockFlags(b.meta).wiring}. ${wiringText[blockFlags(b.meta).wiring].line}`,
       `- Install: \`${install(name)}\``,
+      ...(demo ? [`- Demo: \`${install(demo)}\`, the block on sample data in the app shell (installs app-shell too); import its demo from \`@/components/${demo}\``] : []),
       `- Preview: ${url(`/preview/${name}`)}`,
       `- Page: ${url(blockHref(name))}`,
       `- Source: ${site.repo}/blob/main/${b.files[0].path}`,

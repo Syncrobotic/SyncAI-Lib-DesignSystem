@@ -1,14 +1,13 @@
-// @syncrobotic/tenant-admin v0.57.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
+// @syncrobotic/tenant-admin v0.61.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
 "use client"
 
 import * as React from "react"
-import { Building2, CircleAlert, Search, ShieldCheck, Undo2, Users } from "lucide-react"
+import { Building2, CircleAlert, Search, Undo2 } from "lucide-react"
 import { useSearchText } from "@/registry/syncrobotic/hooks/use-list-query"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { AllOrSomeField, type AllOrSomeFieldLabels, type AllOrSomeOption } from "@/registry/syncrobotic/ui/all-or-some-field"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
@@ -24,6 +23,9 @@ import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { QuotaField, type QuotaFieldLabels } from "@/registry/syncrobotic/ui/quota-field"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// Every project on the platform with its quotas, device seats and licensed modules, and deleted projects restorable
+// until the server's deadline.
 
 /** A tenant's project with its quotas. `deviceSeats: null` is unlimited; `licensedModules: null` is all, including future ones. */
 export type TenantProject = {
@@ -391,14 +393,6 @@ export function TenantAdminContent({
 const sampleAt = Date.parse("2026-11-27T06:00:00Z")
 const DAY = 86_400_000
 
-const sampleModules: AllOrSomeOption[] = [
-  { value: "vision", label: "Vision" },
-  { value: "speech", label: "Speech" },
-  { value: "search", label: "Search" },
-  { value: "agents", label: "Agents" },
-  { value: "fine-tuning", label: "Fine-tuning" },
-]
-
 export const sampleTenantProjects: TenantProject[] = [
   { id: "p1", name: "Taipei DC", slug: "taipei-dc", owner: "mei.lin@example.com", devices: 8, deviceSeats: 10, licensedModules: null },
   { id: "p2", name: "Hsinchu lab", slug: "hsinchu-lab", owner: "kai@example.com", devices: 7, deviceSeats: 5, licensedModules: ["vision", "search"] },
@@ -409,48 +403,3 @@ export const sampleTenantProjects: TenantProject[] = [
 export const sampleDeletedProjects: DeletedTenantProject[] = [
   { id: "p9", name: "Old pilot", slug: "old-pilot", deletedAt: sampleAt - 4 * DAY, restorableUntil: "2026-12-23T06:00:00Z", deletedBy: "kai@example.com" },
 ]
-
-const adminNav: AppNavGroup[] = [
-  {
-    label: "Platform",
-    items: [
-      { label: "Projects", href: "#projects", icon: Building2 },
-      { label: "Users", href: "#users", icon: Users },
-      { label: "Permissions", href: "#permissions", icon: ShieldCheck },
-    ],
-  },
-]
-
-/**
- * Every project on the platform with its quotas, device seats and licensed modules, and deleted projects restorable
- * until the server's deadline. Unlimited is not 0, and all modules is not every box ticked. This is TenantAdminContent
- * on sample data, in a sample shell.
- */
-export function TenantAdmin() {
-  const [list, setList] = React.useState(sampleTenantProjects)
-  const [gone, setGone] = React.useState(sampleDeletedProjects)
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  // The sample's stand-in for the server's search.
-  const rows = list.filter((p) => !query.search || `${p.name} ${p.slug} ${p.owner}`.toLowerCase().includes(query.search.toLowerCase()))
-  return (
-    <AppShell product="Platform admin" nav={adminNav} current="#projects" title="Projects" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
-        <TenantAdminContent
-          projects={{ items: rows, total: rows.length }}
-          query={query}
-          onQueryChange={setQuery}
-          modules={sampleModules}
-          now={sampleAt}
-          timeZone="Asia/Taipei"
-          onSaveSeats={async (p, deviceSeats) => setList((all) => all.map((x) => (x.id === p.id ? { ...x, deviceSeats } : x)))}
-          onSaveModules={async (p, licensedModules) => setList((all) => all.map((x) => (x.id === p.id ? { ...x, licensedModules } : x)))}
-          deleted={gone}
-          onRestore={async (p) => {
-            setGone((all) => all.filter((x) => x.id !== p.id))
-            setList((all) => [...all, { id: p.id, name: p.name, slug: p.slug, devices: 0, deviceSeats: 5, licensedModules: [] }])
-          }}
-        />
-      </div>
-    </AppShell>
-  )
-}

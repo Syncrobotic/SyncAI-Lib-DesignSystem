@@ -1,13 +1,15 @@
-// @syncrobotic/permission-matrix v0.57.0 · update: npx shadcn add @syncrobotic/permission-matrix --overwrite
+// @syncrobotic/permission-matrix v0.61.0 · update: npx shadcn add @syncrobotic/permission-matrix --overwrite
 "use client"
 
-import { Building2, Check, Minus, ShieldCheck, Users } from "lucide-react"
+import { Check, Minus } from "lucide-react"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { Code } from "@/registry/syncrobotic/ui/code"
 import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// Which role holds which permission, as a read-only reference: platform roles and project roles in two tables, never
+// one grid.
 
 /** A permission string and words for it. `resource` groups it; default the part before ":". */
 export type MatrixPermission = { value: string; label?: string; description?: string; resource?: string }
@@ -203,28 +205,3 @@ export const samplePermissionAxes: PermissionAxis[] = [
     },
   },
 ]
-
-const adminNav: AppNavGroup[] = [
-  {
-    label: "Platform",
-    items: [
-      { label: "Projects", href: "#projects", icon: Building2 },
-      { label: "Users", href: "#users", icon: Users },
-      { label: "Permissions", href: "#permissions", icon: ShieldCheck },
-    ],
-  },
-]
-
-/**
- * Which role holds which permission, as a read-only reference: platform roles and project roles in two tables, never
- * one grid. This is PermissionMatrixContent on sample data, in a sample shell.
- */
-export function PermissionMatrix() {
-  return (
-    <AppShell product="Platform admin" nav={adminNav} current="#permissions" title="Permissions" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
-        <PermissionMatrixContent axes={samplePermissionAxes} />
-      </div>
-    </AppShell>
-  )
-}

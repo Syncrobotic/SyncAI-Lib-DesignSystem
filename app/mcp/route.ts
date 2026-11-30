@@ -1,6 +1,7 @@
 import pkg from "../../package.json"
 import registry from "../../registry.json"
 import { blockMarkdown, componentMarkdown, designLanguage, robotIconsMarkdown } from "@/site/ai"
+import { demoParent } from "@/site/block-demos"
 import { blockFlags, getBlockType, placement, wiringText } from "@/site/block-types"
 import { getItem, items, readSource } from "@/site/catalog"
 import { site } from "@/site/config"
@@ -11,7 +12,8 @@ import { overviews } from "@/site/overview"
 // Connect: claude mcp add --transport http syncrobotic <site>/mcp
 
 const PROTOCOL = "2025-06-18"
-const blocks = registry.items.filter((i) => i.type === "registry:block")
+// A -demo item is not listed on its own: get_item on it answers with its block (site/block-demos.ts).
+const blocks = registry.items.filter((i) => i.type === "registry:block" && !demoParent(i.name))
 // Installable names that are neither a component page nor a block.
 const extras = ["syncrobotic-theme", "agent-skill", "robot-icons"]
 /** A block, or a pattern: a ready-made use of one component, as blockMarkdown calls it. */
@@ -86,7 +88,7 @@ const tools: Tool[] = [
     inputSchema: { type: "object", properties: { names: { type: "array", items: { type: "string" } } }, required: ["names"] },
     run: ({ names }) => {
       const list = (Array.isArray(names) ? names : []).map(String)
-      const unknown = list.filter((n) => !getItem(n) && !blocks.some((b) => b.name === n) && !extras.includes(n))
+      const unknown = list.filter((n) => !getItem(n) && !blocks.some((b) => b.name === n) && !demoParent(n) && !extras.includes(n))
       if (unknown.length) return `Unknown: ${unknown.join(", ")}. Use search to find the right names.`
       return `${install(list)}\n\nFirst time in a project: ${install(["syncrobotic-theme"])}`
     },

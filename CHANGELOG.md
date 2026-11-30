@@ -2,6 +2,21 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.61.0 · 2026-11-30
+
+A block installs only what it renders: its demo, in the app shell, is an item of its own.
+
+### Breaking
+- **Block demos install apart.** 34 blocks whose demo wrapped the content in AppShell no longer depend on `app-shell`: installing one brings its `XxxContent`, types, labels and helpers only (on average 37 → 25 items and 248 → 117 kB of source, and no `cmdk`). Each demo export moved, with its sample data and nav, to a new item `<block>-demo` (beta, example) that depends on the block and on app-shell. Moved exports: AgentApproval, AgentChat, AgentChatSheet, AgentRunGate, AgentRunOutcome, AgentRuns, AgentToolPermissions, AgentTrace, ConsoleOverview, DataCatalog, dataNav, DatasetDetail, DeviceDetail, DeviceEnrolment, deviceNav, EventLog, GovernanceTodo, IncidentDetail, IncidentQueue, ListDetail, MaintenanceDue, MaintenanceWorkOrder, MapWorkspace, MissionSchedule, OfflineLicence, PermissionMatrix, PlatformHealth, ProjectMembers, projectNav, RecordForm, RolloutOverview, RolloutPlan, SettingsPage, TenantAdmin, UsersAuditLog, UsersInvitations, UsersRoles, WebhookDeliveries.
+  - Migration: screens built on `XxxContent` change nothing. A screen that renders a demo runs `npx shadcn add @syncrobotic/<block>-demo` and changes `import { ProjectMembers } from "@/components/project-members"` to `"@/components/project-members-demo"`. Full list: /docs/upgrading/0-61.
+
+### Added
+- `AgentRunsContent`, `AgentTraceContent`, `AgentApprovalContent` and `RecordFormContent`: those screens without the shell.
+
+### Changed
+- **`lint:registry`:** only a shell or a `<block>-demo` may import `app-shell`, and a demo must depend on its block (replaces the 0.60 check on controlled content). CONTRIBUTING has a Demos section.
+- **Docs:** a block's section shows its demo's install command and file; demo items have no page, preview or index line of their own.
+
 ## 0.60.0 · 2026-11-30
 
 Blocks say whether to wire them or copy them, and the docs load faster on a phone.

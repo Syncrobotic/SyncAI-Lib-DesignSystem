@@ -1,3 +1,5 @@
+import registry from "../registry.json"
+import { demoParent } from "./block-demos"
 import { blocks } from "./blocks"
 import { items, readSource, storyNames } from "./catalog"
 import { highlight } from "./highlight"
@@ -17,9 +19,10 @@ export const langOf = (path: string): Lang => (path.endsWith(".css") ? "css" : p
 /** Lines as the code block draws them: shiki trims the end, one 20 px line each. */
 export const lineCount = (code: string) => code.trimEnd().split("\n").length
 
-/** Every source file a page lists behind a tab or a sheet: the blocks' files and the components' own. */
+/** Every source file a page lists behind a tab or a sheet: the blocks' files (with their demos') and the components' own. */
 export function sourcePaths() {
-  return [...new Set([...blocks.flatMap((b) => b.files.map((f) => f.path)), ...items.flatMap((i) => i.files.map((f) => f.path))])]
+  const demos = registry.items.filter((i) => demoParent(i.name)).flatMap((i) => i.files.map((f) => f.path))
+  return [...new Set([...blocks.flatMap((b) => b.files.map((f) => f.path)), ...demos, ...items.flatMap((i) => i.files.map((f) => f.path))])]
 }
 
 /** Every example a component page shows, as [story file, story name]. Two components can share a story file. */

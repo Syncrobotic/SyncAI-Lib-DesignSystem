@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { AgentRunGate, AgentRunGateContent, sampleAgentRun, type AgentRun } from "@/registry/syncrobotic/blocks/agent-run-gate"
+import { AgentRunGateContent, sampleAgentRun, type AgentRun } from "@/registry/syncrobotic/blocks/agent-run-gate"
+import { AgentRunGate } from "@/registry/syncrobotic/blocks/agent-run-gate-demo"
 
 beforeEach(() => {
   vi.useFakeTimers()

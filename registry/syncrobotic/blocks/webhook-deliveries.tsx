@@ -1,14 +1,13 @@
-// @syncrobotic/webhook-deliveries v0.57.0 · update: npx shadcn add @syncrobotic/webhook-deliveries --overwrite
+// @syncrobotic/webhook-deliveries v0.61.0 · update: npx shadcn add @syncrobotic/webhook-deliveries --overwrite
 "use client"
 
 import * as React from "react"
-import { RotateCw, Send, Webhook } from "lucide-react"
+import { RotateCw, Send } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute, formatDuration } from "@/registry/syncrobotic/lib/relative-time"
-import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
@@ -22,7 +21,10 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/registry/syncrobotic/ui/sheet"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
-import { Toaster, toast } from "@/registry/syncrobotic/ui/toast"
+import { toast } from "@/registry/syncrobotic/ui/toast"
+
+// Every delivery of a project's webhooks, a page at a time: filtered by status, event and endpoint, each opened to its
+// request and response, and sent again.
 
 /** succeeded: a 2xx answer. failed: no more retries. pending: waiting for its next retry. */
 export type DeliveryStatus = "succeeded" | "failed" | "pending"
@@ -437,15 +439,12 @@ export function WebhookDeliveriesContent({
   )
 }
 
-const nav: AppNavGroup[] = [{ label: "Project", items: [{ label: "Webhooks", href: "#webhooks", icon: Webhook, items: [{ label: "Deliveries", href: "#deliveries" }] }] }]
-
 const T = Date.parse("2026-11-27T06:00:00Z")
 const iso = (minAgo: number) => new Date(T - minAgo * 60_000).toISOString()
 const sampleEndpoints = [
   { id: "e1", url: "https://ops.example.com/hooks/devices" },
   { id: "e2", url: "https://alerts.example.net/syncrobotic" },
 ]
-const sampleEvents = [{ value: "device.enrolled" }, { value: "device.offline" }, { value: "licence.issued" }, { value: "member.added" }]
 
 export const sampleDeliveries: WebhookDeliveryRecord[] = [
   { id: "w1", event: "device.offline", endpointId: "e2", endpointUrl: sampleEndpoints[1]!.url, at: iso(3), status: "pending", httpStatus: 503, durationMs: 1204, attempt: 2, nextRetryAt: iso(-5) },
@@ -454,49 +453,3 @@ export const sampleDeliveries: WebhookDeliveryRecord[] = [
   { id: "w4", event: "device.offline", endpointId: "e2", endpointUrl: sampleEndpoints[1]!.url, at: iso(95), status: "failed", httpStatus: null, durationMs: 10_000, attempt: 5 },
   { id: "w5", event: "member.added", endpointId: "e1", endpointUrl: sampleEndpoints[0]!.url, at: iso(180), status: "succeeded", httpStatus: 200, durationMs: 131, attempt: 1 },
 ]
-
-const detailOf = (d: WebhookDeliveryRecord): WebhookDeliveryDetail => ({
-  ...d,
-  request: {
-    headers: { "Content-Type": "application/json", "X-Signature": "t=1764223200,v1=5b1e8f3a…" },
-    body: JSON.stringify({ id: d.id, type: d.event, created: d.at, data: { deviceId: "dev_7f3a9c21" } }, null, 2),
-  },
-  response: d.httpStatus === null ? null : { headers: { "Content-Type": "text/plain" }, body: d.status === "succeeded" ? "ok" : "Service Unavailable" },
-})
-
-/**
- * Every delivery of a project's webhooks, a page at a time: filtered by status, event and endpoint, each opened to its
- * request and response, and sent again. This is WebhookDeliveriesContent on sample data, in a sample shell.
- */
-export function WebhookDeliveries() {
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  const [filters, setFilters] = React.useState<WebhookDeliveryFilters>({})
-  const [selected, setSelected] = React.useState<string | null>(null)
-  const others = (d: WebhookDeliveryRecord) => (!filters.event || d.event === filters.event) && (!filters.endpointId || d.endpointId === filters.endpointId)
-  // The sample's stand-in for the server: it filters and counts what a real API would.
-  const rows = sampleDeliveries.filter((d) => others(d) && (!filters.status || d.status === filters.status))
-  const count = (s?: DeliveryStatus) => sampleDeliveries.filter((d) => others(d) && (!s || d.status === s)).length
-  const found = sampleDeliveries.find((d) => d.id === selected)
-  return (
-    <AppShell product="Device console" nav={nav} current="#deliveries" title="Webhook deliveries" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
-        <WebhookDeliveriesContent
-          deliveries={{ items: rows, total: rows.length }}
-          counts={{ all: count(), failed: count("failed"), pending: count("pending"), succeeded: count("succeeded") }}
-          query={query}
-          onQueryChange={setQuery}
-          filters={filters}
-          onFiltersChange={setFilters}
-          events={sampleEvents}
-          endpoints={sampleEndpoints}
-          selectedId={selected}
-          onSelectedChange={setSelected}
-          detail={found ? detailOf(found) : null}
-          onRedeliver={async () => {}}
-          timeZone="Asia/Taipei"
-        />
-      </div>
-      <Toaster />
-    </AppShell>
-  )
-}

@@ -1,8 +1,7 @@
-// @syncrobotic/rollout-plan v0.59.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
+// @syncrobotic/rollout-plan v0.61.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
 "use client"
 
 import * as React from "react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Button } from "@/registry/syncrobotic/ui/button"
@@ -14,6 +13,9 @@ import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// Planning a rollout: version, stages with share and watch time, update window and safety, with what will happen said
+// in plain words before it starts.
 
 export type RolloutStage = { name: string; share: number; wait: number }
 
@@ -287,30 +289,4 @@ export const sampleRolloutPlan: RolloutPlanValue = {
   window: "night",
   autoPause: true,
   rollback: false,
-}
-
-/**
- * Planning a rollout: version, stages with share and watch time, update window and safety, with what will happen said
- * in plain words before it starts. This is RolloutPlanContent on sample data in a sample shell.
- */
-export function RolloutPlan() {
-  const [plan, setPlan] = React.useState(sampleRolloutPlan)
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#rollouts" title="New rollout" user={sampleUser}>
-      <div className="max-w-3xl">
-        <RolloutPlanContent
-          value={plan}
-          onValueChange={setPlan}
-          versions={[{ value: "2.4.1", label: "2.4.1 (latest)", notes: "Release notes: lidar drift fix, faster docking." }, { value: "2.4.0" }]}
-          windows={[
-            { value: "night", label: "Nights, 01:00–05:00" },
-            { value: "any", label: "Any time they are docked" },
-          ]}
-          fleetSize={56}
-          onStart={async () => {}}
-          onSaveDraft={async () => {}}
-        />
-      </div>
-    </AppShell>
-  )
 }
