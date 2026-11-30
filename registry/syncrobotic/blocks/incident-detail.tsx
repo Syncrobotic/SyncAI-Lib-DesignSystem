@@ -1,8 +1,7 @@
-// @syncrobotic/incident-detail v0.59.0 · update: npx shadcn add @syncrobotic/incident-detail --overwrite
+// @syncrobotic/incident-detail v0.61.0 · update: npx shadcn add @syncrobotic/incident-detail --overwrite
 "use client"
 
 import * as React from "react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import type { ListPage } from "@/registry/syncrobotic/lib/list-query"
@@ -19,6 +18,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Stepper, StepperItem } from "@/registry/syncrobotic/ui/stepper"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 import { Timeline, TimelineItem } from "@/registry/syncrobotic/ui/timeline"
+
+// One incident: its state as steps, the facts, and updates newest first; posting an update can move it on.
 
 export type IncidentPhase = "declared" | "investigating" | "monitoring" | "resolved"
 
@@ -291,38 +292,3 @@ export const sampleIncidentUpdates: IncidentUpdate[] = [
   { id: "u2", at: at(6), who: "Kai Chen", text: "Taking this. 9E37 is safe at checkpoint 2, waiting." },
   { id: "u1", at: at(1), who: "System", text: "Declared from alarm: Patrol dog 9E37 stopped at door C3.", state: "declared" },
 ]
-
-/**
- * One incident: its state as steps, the facts, and updates newest first; posting an update can move it on. This is
- * IncidentDetailContent on sample data in a sample shell.
- */
-export function IncidentDetail() {
-  const [incident, setIncident] = React.useState(sampleIncident)
-  const [updates, setUpdates] = React.useState(sampleIncidentUpdates)
-  return (
-    <AppShell
-      product="Fleet console"
-      nav={sampleNav}
-      current="#incidents"
-      title={incident.id}
-      user={sampleUser}
-      actions={
-        <Button size="sm" variant="secondary">
-          Open map
-        </Button>
-      }
-    >
-      <IncidentDetailContent
-        incident={incident}
-        updates={{ items: updates, total: updates.length }}
-        now={T + 38 * 60_000}
-        timeZone="Asia/Taipei"
-        onPost={async ({ text, state }) => {
-          const moved = state !== incident.state ? state : undefined
-          setUpdates((u) => [{ id: `u${u.length + 1}`, at: new Date(T + 38 * 60_000).toISOString(), who: sampleUser.name, text, state: moved }, ...u])
-          setIncident((i) => ({ ...i, state }))
-        }}
-      />
-    </AppShell>
-  )
-}

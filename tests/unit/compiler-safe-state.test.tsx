@@ -2,7 +2,7 @@ import { act, cleanup, render, renderHook, screen, within } from "@testing-libra
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { useDebouncedCallback } from "@/registry/syncrobotic/hooks/use-debounce"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
-import { ListDetail } from "@/registry/syncrobotic/blocks/list-detail"
+import { ListDetail } from "@/registry/syncrobotic/blocks/list-detail-demo"
 import { NotificationCenter, sampleNotifications, sampleNow } from "@/registry/syncrobotic/blocks/notification-center"
 import { Autocomplete } from "@/registry/syncrobotic/ui/autocomplete"
 import { CameraFeed } from "@/registry/syncrobotic/ui/camera-feed"

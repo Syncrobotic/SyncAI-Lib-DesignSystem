@@ -1,9 +1,8 @@
-// @syncrobotic/maintenance-due v0.59.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
+// @syncrobotic/maintenance-due v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
 "use client"
 
 import * as React from "react"
 import { CircleCheck } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
@@ -17,6 +16,8 @@ import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+
+// Service coming due by hours run: a meter per robot that turns amber near its interval and red past it, overdue first.
 
 export type Due = {
   /** A stable key; the robot and task when omitted. */
@@ -240,25 +241,3 @@ export const sampleDue: Due[] = [
   { robot: "Patrol dog 1715", task: "Battery health check", hours: 140, every: 250, due: "In about 9 days", booked: "Thu 26 Nov" },
   { robot: "Patrol dog DAA6", task: "Leg joints and bearings", hours: 64, every: 200, due: "In about 3 weeks" },
 ]
-
-/**
- * Service coming due by hours run: a meter per robot that turns amber near its interval and red past it, overdue first.
- * This is MaintenanceDueContent on sample data in a sample shell, the sample sorting and counting as a server would.
- */
-export function MaintenanceDue({ rows: initialRows = sampleDue }: { rows?: Due[] } = {}) {
-  const [rows, setRows] = React.useState(initialRows)
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  const sorted = [...rows].sort((a, b) => b.hours / b.every - a.hours / a.every)
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#maintenance" title="Maintenance" user={sampleUser}>
-      <MaintenanceDueContent
-        page={{ items: sorted, total: sorted.length }}
-        query={query}
-        onQueryChange={setQuery}
-        counts={{ overdue: rows.filter((r) => dueState(r) === "overdue").length, dueSoon: rows.filter((r) => dueState(r) === "dueSoon").length }}
-        note="intervals from the manufacturer's service plan"
-        onBook={async (r) => setRows((l) => l.map((x) => (x === r ? { ...x, booked: "tomorrow, 08:00" } : x)))}
-      />
-    </AppShell>
-  )
-}

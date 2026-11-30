@@ -10316,22 +10316,14 @@
       "type": "registry:block",
       "title": "Operations console",
       "description": "An operations console: what needs a person first, then the fleet's numbers and the robots, on one screen, with the site's emergency stop one tap away.",
-      "dependencies": [
-        "lucide-react@^1"
-      ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/stats-cards",
         "@syncrobotic/fleet-table",
         "@syncrobotic/alarm",
-        "@syncrobotic/button",
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
-        "@syncrobotic/feedback",
         "@syncrobotic/section-header",
-        "@syncrobotic/use-step-up",
-        "@syncrobotic/list-query"
+        "@syncrobotic/use-step-up"
       ],
       "files": [
         {
@@ -10340,10 +10332,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: ConsoleOverview moved to console-overview-demo, so this block installs without app-shell and cmdk. Import it from @/components/console-overview-demo; ConsoleOverviewContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -10398,6 +10395,42 @@
       }
     },
     {
+      "name": "console-overview-demo",
+      "type": "registry:block",
+      "title": "Operations console demo",
+      "description": "ConsoleOverviewContent on sample data in a sample app shell: the console-overview demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/console-overview",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/stats-cards",
+        "@syncrobotic/fleet-table",
+        "@syncrobotic/button",
+        "@syncrobotic/feedback",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/console-overview-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: ConsoleOverview, moved from console-overview with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "list-detail",
       "type": "registry:block",
       "title": "List and detail",
@@ -10407,7 +10440,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/fleet-table",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
@@ -10420,7 +10452,6 @@
         "@syncrobotic/robot-icons",
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
-        "@syncrobotic/feedback",
         "@syncrobotic/use-now",
         "@syncrobotic/use-step-up",
         "@syncrobotic/use-list-query",
@@ -10429,7 +10460,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/status-glyph"
       ],
       "files": [
         {
@@ -10438,10 +10470,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: ListDetail moved to list-detail-demo, so this block installs without app-shell and cmdk. Import it from @/components/list-detail-demo; ListDetailContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -10551,6 +10588,38 @@
       }
     },
     {
+      "name": "list-detail-demo",
+      "type": "registry:block",
+      "title": "List and detail demo",
+      "description": "ListDetailContent on sample data in a sample app shell: the list-detail demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/list-detail",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/fleet-table",
+        "@syncrobotic/feedback",
+        "@syncrobotic/use-now",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/list-detail-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: ListDetail, moved from list-detail with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "event-log",
       "type": "registry:block",
       "title": "Event log",
@@ -10559,8 +10628,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/alarm",
         "@syncrobotic/button",
         "@syncrobotic/empty-state",
@@ -10586,10 +10653,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: EventLog moved to event-log-demo, so this block installs without app-shell and cmdk. Import it from @/components/event-log-demo; EventLogContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -10664,6 +10736,39 @@
       }
     },
     {
+      "name": "event-log-demo",
+      "type": "registry:block",
+      "title": "Event log demo",
+      "description": "EventLogContent on sample data in a sample app shell: the event-log demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/event-log",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/event-log-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: EventLog, moved from event-log with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "map-workspace",
       "type": "registry:block",
       "title": "Map workspace",
@@ -10672,7 +10777,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/island",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/stop-button",
@@ -10682,7 +10786,6 @@
         "@syncrobotic/meter",
         "@syncrobotic/robot-icons",
         "@syncrobotic/slide-to-release",
-        "@syncrobotic/feedback",
         "@syncrobotic/robot-map",
         "@syncrobotic/sheet",
         "@syncrobotic/section-header",
@@ -10700,10 +10803,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: MapWorkspace moved to map-workspace-demo, so this block installs without app-shell and cmdk. Import it from @/components/map-workspace-demo; MapWorkspaceContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -10788,6 +10896,35 @@
       }
     },
     {
+      "name": "map-workspace-demo",
+      "type": "registry:block",
+      "title": "Map workspace demo",
+      "description": "MapWorkspaceContent on sample data in a sample app shell: the map-workspace demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/map-workspace",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/feedback"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/map-workspace-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: MapWorkspace, moved from map-workspace with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "data-catalog",
       "type": "registry:block",
       "title": "Data catalog",
@@ -10798,7 +10935,6 @@
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/use-presence",
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/empty-state",
         "@syncrobotic/facets",
@@ -10815,10 +10951,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: dataNav and DataCatalog moved to data-catalog-demo, so this block installs without app-shell and cmdk. Import them from @/components/data-catalog-demo; DataCatalogContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10883,6 +11024,38 @@
       }
     },
     {
+      "name": "data-catalog-demo",
+      "type": "registry:block",
+      "title": "Data catalog demo",
+      "description": "DataCatalogContent on sample data in a sample app shell: the data-catalog demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/data-catalog",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/data-catalog-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: dataNav and DataCatalog, moved from data-catalog with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "dataset-detail",
       "type": "registry:block",
       "title": "Dataset detail",
@@ -10891,9 +11064,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/data-catalog",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/alert",
         "@syncrobotic/separator",
@@ -10912,10 +11082,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: DatasetDetail moved to dataset-detail-demo, so this block installs without app-shell and cmdk. Import it from @/components/dataset-detail-demo; DatasetDetailContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10960,6 +11135,35 @@
             "version": "0.6.0",
             "date": "2026-11-17",
             "note": "First release."
+          }
+        ]
+      }
+    },
+    {
+      "name": "dataset-detail-demo",
+      "type": "registry:block",
+      "title": "Dataset detail demo",
+      "description": "DatasetDetailContent on sample data in a sample app shell: the dataset-detail demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/dataset-detail",
+        "@syncrobotic/data-catalog-demo",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/dataset-detail-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: DatasetDetail, moved from dataset-detail with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -11033,16 +11237,14 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/data-catalog",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
         "@syncrobotic/empty-state",
         "@syncrobotic/segmented-control",
         "@syncrobotic/separator",
         "@syncrobotic/use-presence",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/status-glyph"
       ],
       "files": [
         {
@@ -11051,10 +11253,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: GovernanceTodo moved to governance-todo-demo, so this block installs without app-shell and cmdk. Import it from @/components/governance-todo-demo; GovernanceTodoContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -11104,6 +11311,35 @@
       }
     },
     {
+      "name": "governance-todo-demo",
+      "type": "registry:block",
+      "title": "Governance to-do demo",
+      "description": "GovernanceTodoContent on sample data in a sample app shell: the governance-todo demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/governance-todo",
+        "@syncrobotic/data-catalog-demo",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/governance-todo-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: GovernanceTodo, moved from governance-todo with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "settings-page",
       "type": "registry:block",
       "title": "Settings page",
@@ -11111,7 +11347,6 @@
       "dependencies": [],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/alert-dialog",
         "@syncrobotic/button",
         "@syncrobotic/field",
@@ -11134,10 +11369,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: SettingsPage moved to settings-page-demo, so this block installs without app-shell and cmdk. Import it from @/components/settings-page-demo; SettingsPageContent is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -11182,14 +11422,41 @@
       }
     },
     {
+      "name": "settings-page-demo",
+      "type": "registry:block",
+      "title": "Settings page demo",
+      "description": "SettingsPageContent on sample data in a sample app shell: the settings-page demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/settings-page",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/settings-page-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: SettingsPage, moved from settings-page with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "record-form",
       "type": "registry:block",
       "title": "Create and edit form",
       "description": "A form to create or edit a record: one column, labels above fields, errors in the hint line on submit with focus on the first, and a primary action that names the result.",
       "dependencies": [],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/field",
         "@syncrobotic/input",
@@ -11207,10 +11474,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "New RecordFormContent, the screen without the shell; its demo moved to record-form-demo (Breaking): import RecordForm from @/components/record-form-demo, so the block installs without app-shell and cmdk."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -11260,6 +11532,34 @@
       }
     },
     {
+      "name": "record-form-demo",
+      "type": "registry:block",
+      "title": "Create and edit form demo",
+      "description": "RecordFormContent on sample data in a sample app shell: the record-form demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/record-form",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/record-form-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: RecordForm, moved from record-form with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "users-roles",
       "type": "registry:block",
       "title": "Users and roles",
@@ -11269,7 +11569,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/avatar",
         "@syncrobotic/button",
         "@syncrobotic/dialog",
@@ -11295,10 +11594,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: UsersRoles moved to users-roles-demo, so this block installs without app-shell and cmdk. Import it from @/components/users-roles-demo; UsersRolesContent is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -11343,6 +11647,35 @@
             "version": "0.6.0",
             "date": "2026-11-17",
             "note": "First release."
+          }
+        ]
+      }
+    },
+    {
+      "name": "users-roles-demo",
+      "type": "registry:block",
+      "title": "Users and roles demo",
+      "description": "UsersRolesContent on sample data in a sample app shell: the users-roles demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/users-roles",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/users-roles-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: UsersRoles, moved from users-roles with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14491,7 +14824,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/segmented-control",
         "@syncrobotic/alert",
@@ -14513,10 +14845,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: MissionSchedule moved to mission-schedule-demo, so this block installs without app-shell and cmdk. Import it from @/components/mission-schedule-demo; MissionScheduleContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -14571,6 +14908,39 @@
       }
     },
     {
+      "name": "mission-schedule-demo",
+      "type": "registry:block",
+      "title": "Mission schedule demo",
+      "description": "MissionScheduleContent on sample data in a sample app shell: the mission-schedule demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/mission-schedule",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/mission-schedule-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: MissionSchedule, moved from mission-schedule with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "users-invitations",
       "type": "registry:block",
       "title": "Invitations",
@@ -14579,8 +14949,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/field",
         "@syncrobotic/input",
@@ -14595,7 +14963,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/dropdown-menu"
       ],
       "files": [
         {
@@ -14604,10 +14973,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: UsersInvitations moved to users-invitations-demo, so this block installs without app-shell and cmdk. Import it from @/components/users-invitations-demo; UsersInvitationsContent is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -14657,6 +15031,35 @@
       }
     },
     {
+      "name": "users-invitations-demo",
+      "type": "registry:block",
+      "title": "Invitations demo",
+      "description": "UsersInvitationsContent on sample data in a sample app shell: the users-invitations demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/users-invitations",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/users-invitations-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: UsersInvitations, moved from users-invitations with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "users-audit-log",
       "type": "registry:block",
       "title": "Audit log",
@@ -14665,7 +15068,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/input",
         "@syncrobotic/select",
@@ -14677,7 +15079,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/input-group"
       ],
       "files": [
         {
@@ -14686,10 +15089,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: UsersAuditLog moved to users-audit-log-demo, so this block installs without app-shell and cmdk. Import it from @/components/users-audit-log-demo; UsersAuditLogContent is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -14739,6 +15147,35 @@
       }
     },
     {
+      "name": "users-audit-log-demo",
+      "type": "registry:block",
+      "title": "Audit log demo",
+      "description": "UsersAuditLogContent on sample data in a sample app shell: the users-audit-log demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/users-audit-log",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/users-audit-log-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: UsersAuditLog, moved from users-audit-log with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "device-enrolment",
       "type": "registry:block",
       "title": "Device enrolment",
@@ -14748,7 +15185,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/use-now",
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
@@ -14776,14 +15212,51 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: deviceNav and DeviceEnrolment moved to device-enrolment-demo, so this block installs without app-shell and cmdk. Import them from @/components/device-enrolment-demo; DeviceEnrolmentContent is unchanged."
+          },
+          {
             "version": "0.56.0",
             "date": "2026-11-27",
             "note": "First release: DeviceEnrolmentContent, a queue of pending and awaiting-claim machines with counts from the server, the connected and air-gapped routes, a review with EvidencePanel, naming, approve and reject (cooldown from props), and DeviceEnrolment, its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "device-enrolment-demo",
+      "type": "registry:block",
+      "title": "Device enrolment demo",
+      "description": "DeviceEnrolmentContent on sample data in a sample app shell: the device-enrolment demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/device-enrolment",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/device-enrolment-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: deviceNav and DeviceEnrolment, moved from device-enrolment with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14797,7 +15270,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/use-now",
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
@@ -14830,14 +15302,52 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: DeviceDetail moved to device-detail-demo, so this block installs without app-shell and cmdk. Import it from @/components/device-detail-demo; DeviceDetailContent is unchanged."
+          },
+          {
             "version": "0.56.0",
             "date": "2026-11-27",
             "note": "First release: DeviceDetailContent, the header, metric cards, reference beside running services, check-ins, licences with DesiredState and an overflow menu whose force removal asks a reason and runs through your step-up, and DeviceDetail, its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "device-detail-demo",
+      "type": "registry:block",
+      "title": "Device demo",
+      "description": "DeviceDetailContent on sample data in a sample app shell: the device-detail demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/device-detail",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/format-number",
+        "@syncrobotic/heartbeat-strip"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/device-detail-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: DeviceDetail, moved from device-detail with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14856,7 +15366,6 @@
         "@syncrobotic/format-number",
         "@syncrobotic/list-query",
         "@syncrobotic/relative-time",
-        "@syncrobotic/app-shell",
         "@syncrobotic/alert",
         "@syncrobotic/avatar",
         "@syncrobotic/button",
@@ -14877,14 +15386,50 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: projectNav and ProjectMembers moved to project-members-demo, so this block installs without app-shell and cmdk. Import them from @/components/project-members-demo; ProjectMembersContent is unchanged."
+          },
+          {
             "version": "0.57.0",
             "date": "2026-11-27",
             "note": "First release: ProjectMembersContent, the owner's role never offered in a picker, roles bounded by the viewer's permissions, a transfer to a joined member with the old owner's new role, step-up aware, a pending transfer to cancel; ProjectMembers, its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "project-members-demo",
+      "type": "registry:block",
+      "title": "Project members demo",
+      "description": "ProjectMembersContent on sample data in a sample app shell: the project-members demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/project-members",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/project-members-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: projectNav and ProjectMembers, moved from project-members with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14899,7 +15444,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/format-number",
-        "@syncrobotic/app-shell",
         "@syncrobotic/code",
         "@syncrobotic/data-state",
         "@syncrobotic/section-header",
@@ -14912,14 +15456,50 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: PermissionMatrix moved to permission-matrix-demo, so this block installs without app-shell and cmdk. Import it from @/components/permission-matrix-demo; PermissionMatrixContent is unchanged."
+          },
+          {
             "version": "0.57.0",
             "date": "2026-11-27",
             "note": "First release: PermissionMatrixContent, one table per axis, permission strings grouped by resource as rows, roles as columns, bundles from props, granted in ink (a reference, not a status); PermissionMatrix, its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "permission-matrix-demo",
+      "type": "registry:block",
+      "title": "Permission matrix demo",
+      "description": "PermissionMatrixContent on sample data in a sample app shell: the permission-matrix demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/permission-matrix",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/permission-matrix-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: PermissionMatrix, moved from permission-matrix with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14938,7 +15518,6 @@
         "@syncrobotic/format-number",
         "@syncrobotic/list-query",
         "@syncrobotic/relative-time",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/status-glyph",
         "@syncrobotic/button",
@@ -14961,14 +15540,52 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: WebhookDeliveries moved to webhook-deliveries-demo, so this block installs without app-shell and cmdk. Import it from @/components/webhook-deliveries-demo; WebhookDeliveriesContent is unchanged."
+          },
+          {
             "version": "0.57.0",
             "date": "2026-11-27",
             "note": "First release: WebhookDeliveriesContent, the server's page, `total` and per-status `counts`, filters back to page 1, a detail sheet with request and response, send again (step-up aware); only a failure coloured, retrying blue; its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "webhook-deliveries-demo",
+      "type": "registry:block",
+      "title": "Webhook deliveries demo",
+      "description": "WebhookDeliveriesContent on sample data in a sample app shell: the webhook-deliveries demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/webhook-deliveries",
+        "@syncrobotic/list-query",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/toast"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/webhook-deliveries-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: WebhookDeliveries, moved from webhook-deliveries with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -14984,7 +15601,6 @@
       "registryDependencies": [
         "@syncrobotic/use-step-up",
         "@syncrobotic/relative-time",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/alert",
         "@syncrobotic/all-or-some-field",
@@ -15010,14 +15626,50 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: OfflineLicence moved to offline-licence-demo, so this block installs without app-shell and cmdk. Import it from @/components/offline-licence-demo; OfflineLicenceContent is unchanged."
+          },
+          {
             "version": "0.57.0",
             "date": "2026-11-27",
             "note": "First release: OfflineLicenceContent, modules bounded by the project's entitlement (AllOrSomeField), the signed file held until Done, download or your QR (`renderQr`), \"downloading is not applying\", an order as DesiredState; its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "offline-licence-demo",
+      "type": "registry:block",
+      "title": "Offline licence demo",
+      "description": "OfflineLicenceContent on sample data in a sample app shell: the offline-licence demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/offline-licence",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/offline-licence-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: OfflineLicence, moved from offline-licence with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -15036,7 +15688,6 @@
         "@syncrobotic/format-number",
         "@syncrobotic/list-query",
         "@syncrobotic/relative-time",
-        "@syncrobotic/app-shell",
         "@syncrobotic/all-or-some-field",
         "@syncrobotic/button",
         "@syncrobotic/card",
@@ -15060,10 +15711,15 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: TenantAdmin moved to tenant-admin-demo, so this block installs without app-shell and cmdk. Import it from @/components/tenant-admin-demo; TenantAdminContent is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -15073,20 +15729,49 @@
       }
     },
     {
+      "name": "tenant-admin-demo",
+      "type": "registry:block",
+      "title": "Tenant admin demo",
+      "description": "TenantAdminContent on sample data in a sample app shell: the tenant-admin demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/tenant-admin",
+        "@syncrobotic/list-query",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/all-or-some-field"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/tenant-admin-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: TenantAdmin, moved from tenant-admin with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "platform-health",
       "type": "registry:block",
       "title": "Platform health",
       "description": "The platform's own health: workers and heartbeats, job queues, scheduled jobs, email delivery and the database, with retry and pause for a queue.",
-      "dependencies": [
-        "lucide-react@^1"
-      ],
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/use-now",
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
         "@syncrobotic/relative-time",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-glyph",
         "@syncrobotic/alert-dialog",
         "@syncrobotic/button",
@@ -15108,14 +15793,50 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: PlatformHealth moved to platform-health-demo, so this block installs without app-shell and cmdk. Import it from @/components/platform-health-demo; PlatformHealthContent is unchanged."
+          },
+          {
             "version": "0.58.0",
             "date": "2026-11-28",
             "note": "First release: PlatformHealthContent, workers with FreshnessStamp heartbeats, job queues, scheduled jobs, email delivery and the database, a data state per section, retry failed jobs and pause a queue behind a permission; its demo."
+          }
+        ]
+      }
+    },
+    {
+      "name": "platform-health-demo",
+      "type": "registry:block",
+      "title": "Platform health demo",
+      "description": "PlatformHealthContent on sample data in a sample app shell: the platform-health demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/platform-health",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/platform-health-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: PlatformHealth, moved from platform-health with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -15129,8 +15850,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-glyph",
         "@syncrobotic/avatar",
         "@syncrobotic/button",
@@ -15155,10 +15874,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: IncidentQueue moved to incident-queue-demo, so this block installs without app-shell and cmdk. Import it from @/components/incident-queue-demo; IncidentQueueContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15213,12 +15937,44 @@
       }
     },
     {
+      "name": "incident-queue-demo",
+      "type": "registry:block",
+      "title": "Incident queue demo",
+      "description": "IncidentQueueContent on sample data in a sample app shell: the incident-queue demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/incident-queue",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/incident-queue-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: IncidentQueue, moved from incident-queue with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "incident-detail",
       "type": "registry:block",
       "title": "Incident",
       "description": "One incident: its state as steps, the facts, and updates newest first; posting an update can move it on.",
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
         "@syncrobotic/description-list",
@@ -15243,10 +15999,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: IncidentDetail moved to incident-detail-demo, so this block installs without app-shell and cmdk. Import it from @/components/incident-detail-demo; IncidentDetailContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15286,6 +16047,35 @@
       }
     },
     {
+      "name": "incident-detail-demo",
+      "type": "registry:block",
+      "title": "Incident demo",
+      "description": "IncidentDetailContent on sample data in a sample app shell: the incident-detail demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/incident-detail",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/incident-detail-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: IncidentDetail, moved from incident-detail with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "maintenance-due",
       "type": "registry:block",
       "title": "Service due",
@@ -15294,8 +16084,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/meter",
         "@syncrobotic/format-number",
@@ -15317,10 +16105,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: MaintenanceDue moved to maintenance-due-demo, so this block installs without app-shell and cmdk. Import it from @/components/maintenance-due-demo; MaintenanceDueContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15365,6 +16158,35 @@
       }
     },
     {
+      "name": "maintenance-due-demo",
+      "type": "registry:block",
+      "title": "Service due demo",
+      "description": "MaintenanceDueContent on sample data in a sample app shell: the maintenance-due demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/maintenance-due",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/maintenance-due-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: MaintenanceDue, moved from maintenance-due with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "maintenance-work-order",
       "type": "registry:block",
       "title": "Work order",
@@ -15373,7 +16195,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
         "@syncrobotic/checkbox",
@@ -15396,10 +16217,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: MaintenanceWorkOrder moved to maintenance-work-order-demo, so this block installs without app-shell and cmdk. Import it from @/components/maintenance-work-order-demo; MaintenanceWorkOrderContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15449,6 +16275,34 @@
       }
     },
     {
+      "name": "maintenance-work-order-demo",
+      "type": "registry:block",
+      "title": "Work order demo",
+      "description": "MaintenanceWorkOrderContent on sample data in a sample app shell: the maintenance-work-order demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/maintenance-work-order",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/maintenance-work-order-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: MaintenanceWorkOrder, moved from maintenance-work-order with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "rollout-overview",
       "type": "registry:block",
       "title": "Rollout in progress",
@@ -15457,8 +16311,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-glyph",
         "@syncrobotic/button",
         "@syncrobotic/progress",
@@ -15482,10 +16334,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: RolloutOverview moved to rollout-overview-demo, so this block installs without app-shell and cmdk. Import it from @/components/rollout-overview-demo; RolloutOverviewContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15535,12 +16392,40 @@
       }
     },
     {
+      "name": "rollout-overview-demo",
+      "type": "registry:block",
+      "title": "Rollout in progress demo",
+      "description": "RolloutOverviewContent on sample data in a sample app shell: the rollout-overview demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/rollout-overview",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/rollout-overview-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: RolloutOverview, moved from rollout-overview with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "rollout-plan",
       "type": "registry:block",
       "title": "Plan a rollout",
       "description": "Planning a rollout: version, stages with share and watch time, update window and safety, with what will happen said in plain words before it starts.",
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/button",
         "@syncrobotic/checkbox",
         "@syncrobotic/field",
@@ -15560,10 +16445,15 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: RolloutPlan moved to rollout-plan-demo, so this block installs without app-shell and cmdk. Import it from @/components/rollout-plan-demo; RolloutPlanContent is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -15613,6 +16503,34 @@
       }
     },
     {
+      "name": "rollout-plan-demo",
+      "type": "registry:block",
+      "title": "Plan a rollout demo",
+      "description": "RolloutPlanContent on sample data in a sample app shell: the rollout-plan demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/rollout-plan",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/rollout-plan-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: RolloutPlan, moved from rollout-plan with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-runs",
       "type": "registry:block",
       "title": "Agent runs",
@@ -15621,15 +16539,14 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/trace",
         "@syncrobotic/button",
         "@syncrobotic/segmented-control",
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/empty-state",
-        "@syncrobotic/responsive-table"
+        "@syncrobotic/responsive-table",
+        "@syncrobotic/status-glyph"
       ],
       "files": [
         {
@@ -15638,10 +16555,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "New AgentRunsContent, the screen without the shell; its demo moved to agent-runs-demo (Breaking): import AgentRuns from @/components/agent-runs-demo, so the block installs without app-shell and cmdk."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15686,13 +16608,39 @@
       }
     },
     {
+      "name": "agent-runs-demo",
+      "type": "registry:block",
+      "title": "Agent runs demo",
+      "description": "AgentRunsContent on sample data in a sample app shell: the agent-runs demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-runs",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-runs-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentRuns, moved from agent-runs with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-trace",
       "type": "registry:block",
       "title": "Agent run trace",
       "description": "One agent run step by step as a waterfall: tools called, inputs and outputs, a warning and what the agent did about it.",
       "registryDependencies": [
-        "@syncrobotic/app-shell",
-        "@syncrobotic/button",
         "@syncrobotic/description-list",
         "@syncrobotic/trace",
         "@syncrobotic/code"
@@ -15704,10 +16652,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "New AgentTraceContent, the screen without the shell; its demo moved to agent-trace-demo (Breaking): import AgentTrace from @/components/agent-trace-demo, so the block installs without app-shell and cmdk."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15747,6 +16700,35 @@
       }
     },
     {
+      "name": "agent-trace-demo",
+      "type": "registry:block",
+      "title": "Agent run trace demo",
+      "description": "AgentTraceContent on sample data in a sample app shell: the agent-trace demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-trace",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/button"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-trace-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentTrace, moved from agent-trace with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-approval",
       "type": "registry:block",
       "title": "Approve an agent's proposal",
@@ -15755,7 +16737,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
         "@syncrobotic/field",
@@ -15769,10 +16750,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "New AgentApprovalContent, the screen without the shell; its demo moved to agent-approval-demo (Breaking): import AgentApproval from @/components/agent-approval-demo, so the block installs without app-shell and cmdk."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15822,6 +16808,34 @@
       }
     },
     {
+      "name": "agent-approval-demo",
+      "type": "registry:block",
+      "title": "Approve an agent's proposal demo",
+      "description": "AgentApprovalContent on sample data in a sample app shell: the agent-approval demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-approval",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-approval-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentApproval, moved from agent-approval with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-chat",
       "type": "registry:block",
       "title": "Chat with an agent",
@@ -15831,8 +16845,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
-        "@syncrobotic/fleet-table",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
@@ -15842,7 +16854,6 @@
         "@syncrobotic/message-actions",
         "@syncrobotic/message-scroller",
         "@syncrobotic/prompt-composer",
-        "@syncrobotic/sheet",
         "@syncrobotic/streaming-text",
         "@syncrobotic/trace"
       ],
@@ -15853,10 +16864,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentChat and AgentChatSheet moved to agent-chat-demo, so this block installs without app-shell and cmdk. Import them from @/components/agent-chat-demo; AgentChatContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15886,6 +16902,42 @@
       }
     },
     {
+      "name": "agent-chat-demo",
+      "type": "registry:block",
+      "title": "Chat with an agent demo",
+      "description": "AgentChatContent on sample data in a sample app shell: the agent-chat demo, to see it working or to start a prototype.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/agent-chat",
+        "@syncrobotic/cn",
+        "@syncrobotic/app-shell",
+        "@syncrobotic/fleet-table",
+        "@syncrobotic/use-reduced-motion",
+        "@syncrobotic/button",
+        "@syncrobotic/sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-chat-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentChat and AgentChatSheet, moved from agent-chat with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-run-gate",
       "type": "registry:block",
       "title": "Agent run with an approval gate",
@@ -15894,7 +16946,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
@@ -15915,10 +16966,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentRunGate moved to agent-run-gate-demo, so this block installs without app-shell and cmdk. Import it from @/components/agent-run-gate-demo; AgentRunGateContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -15953,6 +17009,34 @@
       }
     },
     {
+      "name": "agent-run-gate-demo",
+      "type": "registry:block",
+      "title": "Agent run with an approval gate demo",
+      "description": "AgentRunGateContent on sample data in a sample app shell: the agent-run-gate demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-run-gate",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-run-gate-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentRunGate, moved from agent-run-gate with its sample data and app shell, so the block itself installs without them."
+          }
+        ]
+      }
+    },
+    {
       "name": "agent-run-outcome",
       "type": "registry:block",
       "title": "Agent run outcome",
@@ -15961,7 +17045,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/app-shell",
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/status-glyph",
@@ -15980,10 +17063,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentRunOutcome moved to agent-run-outcome-demo, so this block installs without app-shell and cmdk. Import it from @/components/agent-run-outcome-demo; AgentRunOutcomeContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -16013,6 +17101,34 @@
             "version": "0.43.0",
             "date": "2026-11-26",
             "note": "New: the result of a fleet run robot by robot, with not verified kept apart from succeeded and Retry failed for the failed robots only."
+          }
+        ]
+      }
+    },
+    {
+      "name": "agent-run-outcome-demo",
+      "type": "registry:block",
+      "title": "Agent run outcome demo",
+      "description": "AgentRunOutcomeContent on sample data in a sample app shell: the agent-run-outcome demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-run-outcome",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-run-outcome-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentRunOutcome, moved from agent-run-outcome with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }
@@ -16116,7 +17232,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/app-shell",
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/alert-dialog",
@@ -16138,10 +17253,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.61.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentToolPermissions moved to agent-tool-permissions-demo, so this block installs without app-shell and cmdk. Import it from @/components/agent-tool-permissions-demo; AgentToolPermissionsContent is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -16166,6 +17286,34 @@
             "version": "0.43.0",
             "date": "2026-11-26",
             "note": "New: per-agent tool policies (Auto, Ask, Blocked) with robot-moving tools locked out of Auto, a counted save with a password step-up when a policy loosens, and the call audit filtered by agent."
+          }
+        ]
+      }
+    },
+    {
+      "name": "agent-tool-permissions-demo",
+      "type": "registry:block",
+      "title": "Agent tool access demo",
+      "description": "AgentToolPermissionsContent on sample data in a sample app shell: the agent-tool-permissions demo, to see it working or to start a prototype.",
+      "registryDependencies": [
+        "@syncrobotic/agent-tool-permissions",
+        "@syncrobotic/app-shell"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/agent-tool-permissions-demo.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.61.0",
+        "status": "beta",
+        "wiring": "example",
+        "changelog": [
+          {
+            "version": "0.61.0",
+            "date": "2026-11-30",
+            "note": "First release: AgentToolPermissions, moved from agent-tool-permissions with its sample data and app shell, so the block itself installs without them."
           }
         ]
       }

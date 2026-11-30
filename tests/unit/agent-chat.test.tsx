@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { AgentChat, AgentChatContent, AgentChatSheet, sampleAgentChatSuggestions, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
+import { AgentChatContent, sampleAgentChatSuggestions, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
+import { AgentChat, AgentChatSheet } from "@/registry/syncrobotic/blocks/agent-chat-demo"
 
 beforeEach(() => {
   vi.useFakeTimers()

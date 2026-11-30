@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import * as React from "react"
 import Link from "next/link"
 import registry from "../../../../../registry.json"
+import { demoParent } from "@/site/block-demos"
 import { blockHref } from "@/site/block-types"
 import { items, readSource } from "@/site/catalog"
 import { CodeBlock } from "@/site/code-block"
@@ -256,7 +257,7 @@ const components = items
   .map((i) => ({ name: i.name, client: (i as unknown as RegistryItem).files.some((f) => /\.tsx?$/.test(f.path) && startsClient(f.path)) }))
 const clientNames = components.filter((c) => c.client).map((c) => c.name)
 const serverNames = components.filter((c) => !c.client).map((c) => c.name)
-const blocks = (registry.items as RegistryItem[]).filter((i) => i.type === "registry:block")
+const blocks = (registry.items as RegistryItem[]).filter((i) => i.type === "registry:block" && !demoParent(i.name))
 const clientBlocks = blocks.filter((b) => b.files.some((f) => /\.tsx$/.test(f.path) && startsClient(f.path))).length
 
 // Every item with a linkAs prop, read from its source.

@@ -1,9 +1,8 @@
-// @syncrobotic/agent-runs v0.53.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
+// @syncrobotic/agent-runs v0.61.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
 "use client"
 
 import * as React from "react"
 import { Sparkles } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
@@ -12,6 +11,9 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
+
+// What the AI agents did: each run's goal, trigger and state; one waiting for approval comes first with the only
+// button.
 
 export type Run = {
   id: string
@@ -122,42 +124,42 @@ const columns: ResponsiveTableColumn<Run>[] = [
   { id: "time", header: "Time", cell: (r) => formatDuration(r.duration), align: "end", phone: "hidden", className: "hidden text-muted-foreground tabular-nums lg:table-cell" },
 ]
 
+export type AgentRunsContentProps = { onOpen?: (run: Run) => void }
+
 /**
  * What the AI agents did: each run's goal, trigger and state; one waiting for approval comes first with the only
  * button. A failure says it failed. A table where there is room, a list on a phone.
  */
-export function AgentRuns({ onOpen }: { onOpen?: (run: Run) => void } = {}) {
+export function AgentRunsContent({ onOpen }: AgentRunsContentProps = {}) {
   const [filter, setFilter] = React.useState<Filter>("all")
   const shown = runs.filter(matches[filter])
   const count = (f: Filter) => formatCount(runs.filter(matches[f]).length, { compact: true })
   return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#agents" title="Agent runs" user={sampleUser}>
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* A few slices of one list, one always on: a SegmentedControl, each count after its word. */}
-          <SegmentedControl aria-label="Show runs" value={filter} onValueChange={(v) => v && setFilter(v as Filter)} className="sm:w-auto">
-            <SegmentedControlItem value="all">All {count("all")}</SegmentedControlItem>
-            <SegmentedControlItem value="attention">Needs someone {count("attention")}</SegmentedControlItem>
-            <SegmentedControlItem value="running">Running {count("running")}</SegmentedControlItem>
-          </SegmentedControl>
-          <span className="text-sm text-muted-foreground">Agents only suggest changes to robots; a person approves them.</span>
-        </div>
-        <ResponsiveTable
-          label="Agent runs"
-          rows={shown}
-          columns={columns}
-          rowKey={(r) => r.id}
-          onRowClick={(r) => onOpen?.(r)}
-          rowActions={(r) =>
-            r.status === "approval" ? (
-              <Button size="sm" aria-label={`Review ${r.goal}`}>
-                Review
-              </Button>
-            ) : null
-          }
-          empty={<EmptyState size="inline" icon={Sparkles} title="No runs here" description="Runs show up here as soon as an agent starts one." />}
-        />
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {/* A few slices of one list, one always on: a SegmentedControl, each count after its word. */}
+        <SegmentedControl aria-label="Show runs" value={filter} onValueChange={(v) => v && setFilter(v as Filter)} className="sm:w-auto">
+          <SegmentedControlItem value="all">All {count("all")}</SegmentedControlItem>
+          <SegmentedControlItem value="attention">Needs someone {count("attention")}</SegmentedControlItem>
+          <SegmentedControlItem value="running">Running {count("running")}</SegmentedControlItem>
+        </SegmentedControl>
+        <span className="text-sm text-muted-foreground">Agents only suggest changes to robots; a person approves them.</span>
       </div>
-    </AppShell>
+      <ResponsiveTable
+        label="Agent runs"
+        rows={shown}
+        columns={columns}
+        rowKey={(r) => r.id}
+        onRowClick={(r) => onOpen?.(r)}
+        rowActions={(r) =>
+          r.status === "approval" ? (
+            <Button size="sm" aria-label={`Review ${r.goal}`}>
+              Review
+            </Button>
+          ) : null
+        }
+        empty={<EmptyState size="inline" icon={Sparkles} title="No runs here" description="Runs show up here as soon as an agent starts one." />}
+      />
+    </div>
   )
 }

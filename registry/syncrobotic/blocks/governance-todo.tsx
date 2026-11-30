@@ -1,11 +1,9 @@
-// @syncrobotic/governance-todo v0.53.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
+// @syncrobotic/governance-todo v0.61.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
 "use client"
 
 import * as React from "react"
 import { usePresenceList } from "@/registry/syncrobotic/hooks/use-presence"
 import { CircleCheck } from "lucide-react"
-import { dataNav } from "@/registry/syncrobotic/blocks/data-catalog"
-import { AppShell, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
@@ -13,6 +11,9 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
+
+// What needs a maintainer or the compliance reviewer, most blocking first, read-only for viewers; GovernanceTodoContent
+// drops the sample frame for your own shell.
 
 export type Todo = { id: string; who: "Maintainer" | "Compliance"; dataset: string; what: string; state: { tone: Status; label: string }; action: string }
 
@@ -113,17 +114,5 @@ export function GovernanceTodoContent({ todos = sampleTodos, readOnly, onDone }:
         </ul>
       )}
     </div>
-  )
-}
-
-/**
- * What needs a maintainer or the compliance reviewer, most blocking first, read-only for viewers; GovernanceTodoContent
- * drops the sample frame for your own shell. Done items leave the list.
- */
-export function GovernanceTodo(props: GovernanceTodoProps) {
-  return (
-    <AppShell product="DataCore" nav={dataNav} current="#governance" title="Governance" user={sampleUser}>
-      <GovernanceTodoContent {...props} />
-    </AppShell>
   )
 }

@@ -1,9 +1,8 @@
-// @syncrobotic/maintenance-work-order v0.59.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
+// @syncrobotic/maintenance-work-order v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
 "use client"
 
 import * as React from "react"
 import { Wrench } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { formatAbsolute, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
@@ -18,6 +17,8 @@ import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } f
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
+
+// A work order at the bench: steps as a checklist, parts used, notes, and sign-off that says why it is not ready yet.
 
 export type WorkOrderStep = { id: string; text: string; done: boolean }
 export type WorkOrderPart = { part: string; code: string; qty: number }
@@ -317,23 +318,4 @@ export const sampleWorkOrder: WorkOrder = {
   hours: 212,
   every: 200,
   bench: "Taoyuan plant, workshop 1",
-}
-
-/**
- * A work order at the bench: steps as a checklist, parts used, notes, and sign-off that says why it is not ready yet.
- * This is MaintenanceWorkOrderContent on sample data in a sample shell.
- */
-export function MaintenanceWorkOrder() {
-  const [order, setOrder] = React.useState(sampleWorkOrder)
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#maintenance" title={order.id} user={sampleUser}>
-      <MaintenanceWorkOrderContent
-        order={order}
-        timeZone="Asia/Taipei"
-        onStepChange={async (step, done) => setOrder((o) => ({ ...o, steps: o.steps.map((s) => (s.id === step.id ? { ...s, done } : s)) }))}
-        onNotesChange={() => {}}
-        onSignOff={async () => setOrder((o) => ({ ...o, signedOffBy: sampleUser.name }))}
-      />
-    </AppShell>
-  )
 }

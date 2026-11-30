@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { startNeighbours } from "@/site/foundations"
 import registry from "../../../../../registry.json"
+import { demoParent } from "@/site/block-demos"
 import { blockHref } from "@/site/block-types"
 import { getItem } from "@/site/catalog"
 import { CodeBlock } from "@/site/code-block"
@@ -37,7 +38,7 @@ const covered: Record<string, string> = {
 }
 function pageOf(name: string, type: string) {
   if (getItem(name)) return `/docs/components/${name}`
-  if (type === "registry:block") return blockHref(name)
+  if (type === "registry:block") return blockHref(demoParent(name) ?? name)
   return covered[name] ?? null
 }
 
@@ -93,7 +94,7 @@ export default function UpgradingPage() {
         <Inline text="`lint:registry` fails when a stable item loses its tests, its accessibility data, its docs or a stable dependency, or breaks without a Deprecated release first. Restore what it lost, or demote it to beta in a release that says so." />
       </p>
       <p id="wiring" className="max-w-3xl scroll-mt-20 pt-3 text-base">
-        <Inline text="A block also says how it is wired. Controlled: it renders only from its props and callbacks, with no sample data or app shell inside, so it takes your data as it is. Demo data: a product screen not yet controlled; it renders built-in sample data, and a screen its own app shell; install it as a starting point and wire your data in. Example: a reference composition (a chart, a card, a dialog, a landing hero) to copy and adapt; it is never wired to an API, so it has no `…Content` export and is judged without the Controlled criterion. An example can still be stable: its structure and exports then change only through Deprecated, then Breaking." />
+        <Inline text="A block also says how it is wired. Controlled: it renders only from its props and callbacks, with no sample data or app shell inside, so it takes your data as it is. Demo data: a product screen not yet controlled; it renders built-in sample data; install it as a starting point and wire your data in. Example: a reference composition (a chart, a card, a dialog, a landing hero) to copy and adapt; it is never wired to an API, so it has no `…Content` export and is judged without the Controlled criterion. An example can still be stable: its structure and exports then change only through Deprecated, then Breaking. No block brings the app shell: a screen's demo, the block on sample data in the shell, installs apart as `<block>-demo` (0.61)." />
       </p>
 
       <H2 id="upgrade">Upgrade</H2>
@@ -112,6 +113,12 @@ export default function UpgradingPage() {
             From local components
           </a>
           <span className="text-muted-foreground"> · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod</span>
+        </li>
+        <li id="0-61">
+          <a href="/docs/upgrading/0-61" className={textLink}>
+            0.61: block demos install apart
+          </a>
+          <span className="text-muted-foreground">{" · 34 screens' demos move to <block>-demo, so installing a block no longer brings app-shell"}</span>
         </li>
         <li id="0-42">
           <a href="/docs/upgrading/0-42" className={textLink}>

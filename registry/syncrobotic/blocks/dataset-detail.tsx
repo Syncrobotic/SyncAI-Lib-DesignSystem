@@ -1,20 +1,21 @@
-// @syncrobotic/dataset-detail v0.53.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
+// @syncrobotic/dataset-detail v0.61.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
 "use client"
 
 import * as React from "react"
 import { ArrowRight, TriangleAlert } from "lucide-react"
-import { dataNav } from "@/registry/syncrobotic/blocks/data-catalog"
 import { TierBadge, type Tier } from "@/registry/syncrobotic/ui/tier-badge"
 import { Breadcrumb, BreadcrumbLink, BreadcrumbPage } from "@/registry/syncrobotic/ui/breadcrumb"
 import { CopyButton } from "@/registry/syncrobotic/ui/copy-button"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
-import { AppShell, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
 import { Toggle } from "@/registry/syncrobotic/ui/toggle"
+
+// One dataset: release verdict, open issues, counts and splits, an annotated browse grid with layer toggles, lineage
+// and compliance; DatasetDetailContent drops the sample frame.
 
 type Box = { x: number; y: number; w: number; h: number; label: string }
 type Sample = { id: string; split: "train" | "val" | "test"; boxes: Box[] }
@@ -219,18 +220,5 @@ export function DatasetDetailContent({ name = "Night parking lot people", refere
         </TabsContent>
       </Tabs>
     </div>
-  )
-}
-
-/**
- * One dataset: release verdict, open issues, counts and splits, an annotated browse grid with layer toggles, lineage
- * and compliance; DatasetDetailContent drops the sample frame. It says what the dataset is, whether it may enter a
- * release and why, and where it came from and where it goes.
- */
-export function DatasetDetail(props: DatasetDetailProps) {
-  return (
-    <AppShell product="DataCore" nav={dataNav} current="#catalog" title="Catalog" user={sampleUser}>
-      <DatasetDetailContent {...props} />
-    </AppShell>
   )
 }
