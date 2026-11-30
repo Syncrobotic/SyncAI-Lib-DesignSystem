@@ -73,7 +73,8 @@ const pages = [
     for (const h of hits) found.push(`${u}  ${h}`)
   }
   // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
-  // the swap moves nothing (layout shift under 0.01) on the pages a phone opens first, at this width and a 412 px phone.
+  // the swap moves next to nothing on the pages a phone opens first, at this width and a 412 px phone. Under 0.025: one
+  // line that wraps on the edge in one renderer and not in another (0.016 on CI) passes; an unfitted face (0.033 to 0.2) fails.
   // The faces stand on Arial, Liberation Sans or Roboto; a machine with none of them falls to an unfitted face, which says
   // nothing about the site. Say that instead of a shift (CI installs fonts-liberation).
   const probe = await b.newPage()
@@ -113,7 +114,7 @@ const pages = [
         const w = /** @type {Window & { __cls?: number, __shifts?: string[] }} */ (window)
         return { cls: w.__cls ?? 0, shifts: w.__shifts ?? [] }
       })
-      if (cls >= 0.01) {
+      if (cls >= 0.025) {
         // Which face drew the text before the swap, and what moved: enough to fit the face without guessing.
         await slow.goto(SITE + u, { waitUntil: 'domcontentloaded' })
         await slow.waitForTimeout(500)
