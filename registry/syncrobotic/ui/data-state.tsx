@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.55.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.63.1 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -121,7 +121,8 @@ export function DataState({
   let body: React.ReactNode
   if (state === "loading")
     body = (
-      <div className={cn("flex flex-col", size === "panel" ? "gap-4 p-4" : "gap-3 p-3")}>
+      // The default bones sit inset in the region; a skeleton of your own lays itself out, edge to edge.
+      <div className={cn("flex flex-col", size === "panel" ? "gap-4" : "gap-3", !skeleton && (size === "panel" ? "p-4" : "p-3"))}>
         <LoadingLine>{l.loading}</LoadingLine>
         {skeleton ?? (
           <div aria-hidden="true" className="flex flex-col gap-3">
@@ -178,7 +179,9 @@ export function DataState({
   else body = children
 
   return (
-    <div data-slot="data-state" data-state={state} aria-busy={state === "loading" || retrying || undefined} className={cn("flex min-w-0 flex-col gap-3", className)}>
+    <div data-slot="data-state" data-state={state} aria-busy={state === "loading" || retrying || undefined} className={cn("relative flex min-w-0 flex-col gap-3", className)}>
+      {/* The region is `relative`, so this sr-only line stays inside it: positioned from the page, it stretched a scrolling
+          shell's document by the region's depth. */}
       <p role="status" className="sr-only">
         {said}
       </p>

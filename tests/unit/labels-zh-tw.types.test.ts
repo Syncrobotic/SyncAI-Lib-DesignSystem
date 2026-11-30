@@ -90,6 +90,15 @@ import type { AuthInviteLabels } from "@/registry/syncrobotic/blocks/auth-invite
 import type { AuthTwoFactorLabels } from "@/registry/syncrobotic/blocks/auth-2fa"
 import type { SettingsNotificationsLabels } from "@/registry/syncrobotic/blocks/settings-notifications"
 import type { SettingsBillingLabels } from "@/registry/syncrobotic/blocks/settings-billing"
+import type { AgentRunsLabels } from "@/registry/syncrobotic/blocks/agent-runs"
+import type { AgentTraceLabels } from "@/registry/syncrobotic/blocks/agent-trace"
+import type { AgentApprovalLabels } from "@/registry/syncrobotic/blocks/agent-approval"
+import type { AgentChatLabels } from "@/registry/syncrobotic/blocks/agent-chat"
+import type { AgentRunGateLabels } from "@/registry/syncrobotic/blocks/agent-run-gate"
+import type { AgentRunOutcomeLabels } from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import type { AgentToolPermissionsLabels } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import type { AppShellMobileTabsLabels } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
+import type { AppShellControlLabels } from "@/registry/syncrobotic/blocks/app-shell-control"
 import type { NotificationCenterLabels } from "@/registry/syncrobotic/blocks/notification-center"
 import type { SettingsPageLabels } from "@/registry/syncrobotic/blocks/settings-page"
 import type { DeviceEnrolmentLabels } from "@/registry/syncrobotic/blocks/device-enrolment"
@@ -240,6 +249,15 @@ it("fits every component's labels type", () => {
   fits<Required<AuthTwoFactorLabels>>()(zh.authTwoFactorLabels)
   fits<Required<SettingsNotificationsLabels>>()(zh.settingsNotificationsLabels)
   fits<Required<SettingsBillingLabels>>()(zh.settingsBillingLabels)
+  fits<Required<AgentRunsLabels>>()(zh.agentRunsLabels)
+  fits<Required<AgentTraceLabels>>()(zh.agentTraceLabels)
+  fits<Required<AgentApprovalLabels>>()(zh.agentApprovalLabels)
+  fits<Required<AgentChatLabels>>()(zh.agentChatLabels)
+  fits<Required<AgentRunGateLabels>>()(zh.agentRunGateLabels)
+  fits<Required<AgentRunOutcomeLabels>>()(zh.agentRunOutcomeLabels)
+  fits<Required<AgentToolPermissionsLabels>>()(zh.agentToolPermissionsLabels)
+  fits<Required<AppShellMobileTabsLabels>>()(zh.appShellMobileTabsLabels)
+  fits<Required<AppShellControlLabels>>()(zh.appShellControlLabels)
   fits<Required<NotificationCenterLabels>>()(zh.notificationCenterLabels)
   fits<Required<SettingsPageLabels>>()(zh.settingsPageLabels)
   fits<Required<DeviceEnrolmentLabels>>()(zh.deviceEnrolmentLabels)

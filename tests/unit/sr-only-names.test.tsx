@@ -1,7 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { TopBarShell } from "@/registry/syncrobotic/blocks/top-bar-shell"
-import { AppShellMobileTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
+import { AppShellMobileTabsDemo } from "@/site/app-shell-mobile-tabs-demo"
 import { MissionSchedule } from "@/registry/syncrobotic/blocks/mission-schedule-demo"
 import { HeatmapZones } from "@/registry/syncrobotic/blocks/heatmap-zones"
 import { SettingsWebhooks } from "@/registry/syncrobotic/blocks/settings-webhooks"
@@ -26,7 +26,7 @@ describe("names and text read without a stray space before a separator", () => {
   })
 
   it("AppShellMobileTabs reads a low battery as a word after a space", () => {
-    render(<AppShellMobileTabs />)
+    render(<AppShellMobileTabsDemo />)
     expect(screen.getAllByText("low").length).toBeGreaterThan(0)
     expect(strays()).toEqual([])
   })

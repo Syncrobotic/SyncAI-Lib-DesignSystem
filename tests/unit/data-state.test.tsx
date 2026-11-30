@@ -89,4 +89,9 @@ describe("dataStateOf", () => {
     expect(dataStateOf({ hasData: true, stale: true })).toBe("stale")
     expect(dataStateOf({ hasData: true })).toBe("ready")
   })
+
+  it("keeps its sr-only status inside the region, so a scrolling shell's page does not grow", () => {
+    render(<DataState state="ready">rows</DataState>)
+    expect(document.querySelector("[data-slot=data-state]")!.className).toMatch(/(^|\s)relative(\s|$)/)
+  })
 })
