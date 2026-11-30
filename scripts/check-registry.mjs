@@ -294,6 +294,54 @@ if (differs.length) {
   bad += differs.length
 }
 
+// A controlled block's content never needs the shell: what its file imports from app-shell is for the demo wrapper
+// only. Installing the block still brings app-shell (over 100 KB of source with its parts, and cmdk) through that demo;
+// keeping XxxContent clear of it is what lets the demo move to an item of its own without touching the content.
+for (const item of registry.items) {
+  if (item.meta?.wiring !== "controlled") continue
+  for (const f of item.files) {
+    if (!/\.tsx?$/.test(f.path)) continue
+    const sf = ts.createSourceFile(f.path, readFileSync(f.path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+    /** @type {Set<string>} */
+    const shell = new Set()
+    for (const st of sf.statements)
+      if (ts.isImportDeclaration(st) && ts.isStringLiteral(st.moduleSpecifier) && st.moduleSpecifier.text.endsWith("/blocks/app-shell")) {
+        const b = st.importClause?.namedBindings
+        if (b && ts.isNamedImports(b)) for (const e of b.elements) shell.add(e.name.text)
+      }
+    if (!shell.size) continue
+    /** @type {Map<string, Set<string>>} Each top-level declaration and the names it refers to. */
+    const refs = new Map()
+    for (const st of sf.statements) {
+      if (ts.isImportDeclaration(st)) continue
+      const names = ts.isVariableStatement(st) ? st.declarationList.declarations.map((d) => d.name.getText(sf)) : [/** @type {any} */ (st).name?.getText(sf)]
+      /** @type {Set<string>} */
+      const used = new Set()
+      /** @param {ts.Node} n */
+      const visit = (n) => {
+        if (ts.isIdentifier(n)) used.add(n.text)
+        ts.forEachChild(n, visit)
+      }
+      visit(st)
+      for (const name of names) if (name) refs.set(name, used)
+    }
+    /** @type {(name: string, seen?: Set<string>) => string | undefined} The app-shell name a declaration reaches. */
+    const reaches = (name, seen = new Set()) => {
+      if (seen.has(name)) return
+      seen.add(name)
+      for (const r of refs.get(name) ?? []) {
+        if (shell.has(r)) return r
+        const via = r !== name && refs.has(r) ? reaches(r, seen) : undefined
+        if (via) return via
+      }
+    }
+    for (const name of refs.keys()) {
+      const via = /Content(Props)?$/.test(name) ? reaches(name) : undefined
+      if (via) fail(item.name, `${name} uses ${via} from app-shell: a controlled block's content takes its shell data as props; only the demo wrapper may use the shell`)
+    }
+  }
+}
+
 // A stable item keeps the evidence it was promoted on (scripts/stability.mjs, /docs/upgrading#status).
 for (const r of evaluate(registry))
   for (const f of r.hardFailures) fail(r.name, `is stable but fails "${f}": restore it, or demote the item to beta in a release that says so`)
