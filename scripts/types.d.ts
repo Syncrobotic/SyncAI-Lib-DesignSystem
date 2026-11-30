@@ -17,7 +17,7 @@ export type RegistryItem = {
   meta?: {
     version?: string
     status?: string
-    /** Blocks only: "controlled" renders from props alone, "demo" from sample data. */
+    /** Blocks only: "controlled" renders from props alone, "demo" from sample data until it is, "example" is copied, never wired. */
     wiring?: string
     changelog?: ChangelogEntry[]
     examples?: boolean

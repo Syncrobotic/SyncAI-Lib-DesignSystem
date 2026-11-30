@@ -2,6 +2,19 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.60.0 · 2026-11-30
+
+Blocks say whether to wire them or copy them, and the docs load faster on a phone.
+
+### Changed
+- **Blocks say whether to wire them or copy them.** `meta.wiring` takes a third value, `"example"`: a reference composition to copy and adapt, never wired to an API (charts, small charts, cards, stat rows, dialogs, sheets, timelines, wizards, the record form, the landing hero). `"demo"` now means only a product screen not yet controlled. Of 89 blocks, 32 are controlled, 19 demo and 38 examples. Block pages show "Example: copy and adapt", /blocks cards count examples and controlled blocks, and llms.txt, the Markdown twins and the MCP server name the wiring. An example can still become stable: `npm run stability` judges it without the controlled criterion.
+- **Controlled content stays clear of the shell:** `lint:registry` fails when a controlled block's `XxxContent` (or its props type) uses anything from `app-shell`; only the demo wrapper may.
+- **Docs site, phone loading:** the components index fetches its first picture at once and the rest lazily (lab mobile LCP 3.5 s → 2.0 s); cards and sidebar links prefetch their page on hover, touch or focus instead of as they scroll into view (scrolling the whole index on a phone: about 600 requests and 2.1 MB → about 70 and 0.25 MB). Thumbnails' `sizes` give the column width on phones. A unit test keeps the index's loading behaviour.
+
+### Measured, not changed
+- **App shell on the site:** about 14.7 kB gzip of JS, loaded once and shared by every preview and docs frame; lazy-loading it would save nothing.
+- **App shell in installs:** a block whose demo uses the shell still installs `app-shell` with 8–15 more items (about 110–135 kB of source and `cmdk`). Moving those demos into items of their own would break the demos' import path, so it waits for a decision.
+
 ## 0.59.0 · 2026-11-29
 
 The fleet's main screens wired to an API, two more Choosing pages, and a form that installs on zod 3 or 4.
