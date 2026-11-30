@@ -1,15 +1,14 @@
-// @syncrobotic/app-shell-mobile-tabs v0.53.0 · update: npx shadcn add @syncrobotic/app-shell-mobile-tabs --overwrite
+// @syncrobotic/app-shell-mobile-tabs v0.63.0 · update: npx shadcn add @syncrobotic/app-shell-mobile-tabs --overwrite
 "use client"
 
 import * as React from "react"
 import { Bell, Bot, LayoutGrid, Map as MapIcon, Search } from "lucide-react"
 import { DockNav, type NavItem } from "@/registry/syncrobotic/shell/dock"
-import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
-import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Tray } from "@/registry/syncrobotic/shell/tray"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Button } from "@/registry/syncrobotic/ui/button"
 
+/** Sample tabs, for a demo or a story: pass your own, each with its own `badge` count. */
 export const sampleTabs: NavItem[] = [
   { key: "overview", label: "Overview", icon: LayoutGrid },
   { key: "robots", label: "Robots", icon: Bot },
@@ -17,73 +16,63 @@ export const sampleTabs: NavItem[] = [
   { key: "events", label: "Events", icon: Bell, badge: 3 },
 ]
 
-// Sample data for the page inside the shell.
-const robots: { id: string; tone: Status; state: string; where: string; battery: number }[] = [
-  { id: "7F3A", tone: "active", state: "Patrolling", where: "North gate", battery: 72 },
-  { id: "9E37", tone: "warning", state: "Needs attention", where: "Loading bay", battery: 14 },
-  { id: "DAA6", tone: "normal", state: "Docked", where: "Dock 2", battery: 100 },
-  { id: "1715", tone: "active", state: "Patrolling", where: "Car park", battery: 55 },
-  { id: "C2B0", tone: "offline", state: "Offline", where: "Last seen at Dock 1", battery: 38 },
-]
+export type AppShellMobileTabsLabels = {
+  /** The dock's navigation landmark. */
+  nav: string
+  search: (product: string) => string
+  account: (name: string) => string
+}
 
-// The battery in a row's line: the number, and below 15 % the warning shape before it and the word read out, never danger.
-// A DOM space before the word, which a positioned sr-only ", low" would read as " , low".
-const Battery = ({ value }: { value: number }) => (
-  <span className="inline-flex items-center gap-2">
-    {value < 15 && <StatusGlyph status="warning" />}
-    {value} %
-    {value < 15 && (
-      <>
-        {" "}
-        <span className="sr-only">low</span>
-      </>
-    )}
-  </span>
-)
+export const defaultAppShellMobileTabsLabels: AppShellMobileTabsLabels = {
+  nav: "Primary",
+  search: (product) => `Search ${product}`,
+  account: (name) => `Account, ${name}`,
+}
 
-const row = "flex min-h-(--h-row) items-center gap-3 border-b border-border py-2 last:border-b-0" // icon-gap-ok: the tile is the robot's id, not an icon
-
-function SampleRobots() {
-  return (
-    <ul className="flex flex-col">
-      {robots.map((r) => (
-        <li key={r.id} className={row}>
-          <Avatar shape="square" size="lg" aria-hidden="true">
-            <AvatarFallback className="font-mono text-xs">{r.id}</AvatarFallback>
-          </Avatar>
-          <span className="flex min-w-0 flex-1 flex-col">
-            <span className="truncate text-sm font-medium">Patrol dog {r.id}</span>
-            <span className="truncate text-xs text-muted-foreground tabular-nums">
-              {r.where} · <Battery value={r.battery} />
-            </span>
-          </span>
-          {/* The state is the row's trailing word with its shape, coloured only when it needs someone; so is the battery below 15 %. */}
-          <InlineStatus status={r.tone}>{r.state}</InlineStatus>
-        </li>
-      ))}
-    </ul>
-  )
+export type AppShellMobileTabsProps = {
+  /** The product's name above the title. */
+  product: string
+  /** Up to four sections; each tab's `badge` is your count. */
+  tabs: NavItem[]
+  /** The tab shown, controlled; leave it out and the shell keeps it (`defaultTab`, else the first). */
+  active?: string
+  defaultTab?: string
+  onTabChange?: (key: string) => void
+  /** The bar's title; the active tab's label when omitted. */
+  title?: string
+  /** Shows a search button in the bar. */
+  onSearch?: () => void
+  /** Shows the person's initials in the bar, a button with `onUserClick`. */
+  user?: { name: string; initials: string }
+  onUserClick?: () => void
+  /** More buttons in the bar, before search and the user. */
+  actions?: React.ReactNode
+  labels?: Partial<AppShellMobileTabsLabels>
+  /** The current tab's page. */
+  children: React.ReactNode
 }
 
 /**
  * A phone frame: the page title on top and up to four sections as tabs in a floating dock, in thumb reach. Anything
- * more goes in a page, not in the bar.
+ * more goes in a page, not in the bar. Every tab, badge, the active tab and the user come from props.
  */
 export function AppShellMobileTabs({
-  product = "Fleet console",
-  tabs = sampleTabs,
-  defaultTab = "robots",
+  product,
+  tabs,
+  active: activeProp,
+  defaultTab,
   onTabChange,
+  title,
+  onSearch,
+  user,
+  onUserClick,
+  actions,
+  labels,
   children,
-}: {
-  product?: string
-  tabs?: NavItem[]
-  defaultTab?: string
-  onTabChange?: (key: string) => void
-  /** The current tab's page. */
-  children?: React.ReactNode
-}) {
-  const [active, setActive] = React.useState(defaultTab)
+}: AppShellMobileTabsProps) {
+  const l = { ...defaultAppShellMobileTabsLabels, ...labels }
+  const [own, setOwn] = React.useState(defaultTab ?? tabs[0]?.key ?? "")
+  const active = activeProp ?? own
   const current = tabs.find((t) => t.key === active) ?? tabs[0]
   // The bar's height follows its two lines of text, so it is measured: --shell-top is its bottom edge, where a sticky
   // tab row (TabsList sticky) or a product's filter bar pins under it.
@@ -96,6 +85,11 @@ export function AppShellMobileTabs({
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+  const initials = user && (
+    <Avatar size="sm" aria-hidden="true">
+      <AvatarFallback className="text-xs">{user.initials}</AvatarFallback>
+    </Avatar>
+  )
   return (
     <div
       style={barHeight === null ? undefined : ({ "--shell-top": `${barHeight}px` } as React.CSSProperties)}
@@ -105,14 +99,31 @@ export function AppShellMobileTabs({
         <div className="flex min-w-0 flex-col">
           <span className="text-xs text-muted-foreground">{product}</span>
           {/* An empty tab list has no current tab, so the title is left blank rather than throwing. */}
-          <h1 className="truncate text-base font-bold">{current?.label}</h1>
+          <h1 className="truncate text-base font-bold">{title ?? current?.label}</h1>
         </div>
-        <Button variant="ghost" size="icon" aria-label={`Search ${product}`}>
-          <Search aria-hidden="true" />
-        </Button>
+        <div className="flex shrink-0 items-center gap-1">
+          {actions}
+          {onSearch && (
+            <Button variant="ghost" size="icon" aria-label={l.search(product)} onClick={onSearch}>
+              <Search aria-hidden="true" />
+            </Button>
+          )}
+          {user &&
+            (onUserClick ? (
+              // Named by the person, in words; the initials are hidden, so the name matches what is read.
+              <Button variant="ghost" size="icon" onClick={onUserClick}>
+                {initials}
+                <span className="sr-only">{l.account(user.name)}</span>
+              </Button>
+            ) : (
+              <span role="img" aria-label={l.account(user.name)} className="flex size-(--h-md) items-center justify-center">
+                {initials}
+              </span>
+            ))}
+        </div>
       </header>
       <main className="flex-1 px-4 pt-2 pb-8">
-        {children ?? <SampleRobots />}
+        {children}
         {/* Room for the dock (its height, its padding and its gap to the edge), so the last row is never under it. */}
         <div aria-hidden="true" className="mt-4 h-(--h-lg)" />
       </main>
@@ -120,9 +131,10 @@ export function AppShellMobileTabs({
       <Tray className="fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-20 mx-auto max-w-md">
         <DockNav
           items={tabs}
-          active={active}
+          active={current?.key ?? ""}
+          label={l.nav}
           onSelect={(k) => {
-            setActive(k)
+            if (activeProp === undefined) setOwn(k)
             onTabChange?.(k)
           }}
         />

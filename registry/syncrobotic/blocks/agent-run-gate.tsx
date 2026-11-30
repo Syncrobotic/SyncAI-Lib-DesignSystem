@@ -1,16 +1,21 @@
-// @syncrobotic/agent-run-gate v0.61.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
+// @syncrobotic/agent-run-gate v0.63.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
 "use client"
 
 import * as React from "react"
-import { Sparkles } from "lucide-react"
-import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
-import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
+import { CircleAlert, Sparkles } from "lucide-react"
+import { useNow } from "@/registry/syncrobotic/hooks/use-now"
+import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
+import { formatCount } from "@/registry/syncrobotic/lib/format-number"
+import { formatAbsolute, formatDuration, toTime } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
+import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Code } from "@/registry/syncrobotic/ui/code"
+import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
+import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
@@ -22,12 +27,14 @@ import { Trace, TraceItem, type TraceStatus } from "@/registry/syncrobotic/ui/tr
 /*
   An agent run that stops before a step that would move robots and waits for a person: what it will change, why, and
   when it expires. Approve continues; Revise sends it back with a reason; Deny skips that step and the steps that depend
-  on it. The run is a script so the block works without an agent: each step runs for STEP_MS and settles to its
-  `result`. Replace that with your run's events (set a step's status as they arrive).
+  on it. Every status comes from your run: `onDecide` resolves once the server took the decision, and the run you pass
+  back carries it (the gate's `decision`, the steps' new statuses).
 */
 
 /** One robot the held step would change: what it does now and what it will do after. */
 export type AgentRunRobotChange = { robot: string; now: string; after: string }
+
+export type AgentRunDecision = { stepId: string; decision: "approve" | "revise" | "deny"; reason?: string }
 
 /** A gate on a step: it waits for a person before it runs. */
 export type AgentRunApproval = {
@@ -39,10 +46,12 @@ export type AgentRunApproval = {
   why: string[]
   /** The facts it decided on, with their values. */
   facts: { label: string; value: React.ReactNode }[]
-  /** The clock time the gate expires, as written ("22:23"). Past it, nothing applies itself. */
+  /** ISO 8601: past it, nothing applies itself. A clock time as written ("22:23") works with `expiresInMin`. */
   expiresAt: string
-  /** Minutes left until then; 0 or less is expired. */
-  expiresInMin: number
+  /** Minutes left, when you count them yourself; wins over the clock. 0 or less is expired. */
+  expiresInMin?: number
+  /** The decision taken at this gate, as the server recorded it. */
+  decision?: Omit<AgentRunDecision, "stepId">
 }
 
 export type AgentRunStep = {
@@ -62,15 +71,525 @@ export type AgentRunStep = {
   approval?: AgentRunApproval
 }
 
-export type AgentRunDecision = { stepId: string; decision: "approve" | "revise" | "deny"; reason?: string }
-
 export type AgentRun = {
   id: string
   agent: string
   goal: string
   /** What started it: "Incident IN-2041, 21:58". */
   trigger: string
+  /** What the agent may do, in words, beside the steps. */
+  tools?: string
   steps: AgentRunStep[]
+}
+
+export type AgentRunGateLabels = {
+  state: { waiting: string; sentBack: string; expired: string; running: string; done: (skipped: number) => string }
+  startedBy: (agent: string, trigger: string) => string
+  steps: string
+  progress: (done: number, total: number, skipped: number) => string
+  facts: string
+  run: string
+  agent: string
+  trigger: string
+  tools: string
+  /** The line under a gate: when it expires ("22:23") and how long is left ("25 min"). */
+  gateWaiting: (at: string, left: string) => string
+  gateLater: string
+  gateExpired: (at: string) => string
+  gateSentBack: string
+  skippedDenied: (reason: string) => string
+  skippedDepends: (title: string) => string
+  changes: string
+  changesTable: (title: string) => string
+  columns: { robot: string; now: string; after: string }
+  why: string
+  factsUsed: string
+  sentBack: (reason: string) => string
+  /** Before the decision: what Deny holds back. */
+  nothingMoves: (held: number) => string
+  approve: string
+  revise: string
+  deny: string
+  reviseForm: string
+  denyForm: string
+  reviseLabel: string
+  denyLabel: string
+  denyHint: (held: number) => string
+  reviseRequired: string
+  denyRequired: string
+  sendBack: string
+  cancel: string
+  outcomeExpired: (at: string) => string
+  outcomeDenied: (reason: string) => string
+  /** After Approve: `result` once the step is done, undefined while it runs. */
+  outcomeApproved: (result?: string) => string
+  denied: string
+  failed: string
+  failedBody: string
+  errors: Record<string, string>
+  dismiss: string
+  data?: Partial<DataStateLabels>
+}
+
+const steps = (n: number) => `${formatCount(n)} ${n === 1 ? "step" : "steps"}`
+
+export const defaultAgentRunGateLabels: AgentRunGateLabels = {
+  state: {
+    waiting: "Waiting for your approval",
+    sentBack: "Sent back to the agent",
+    expired: "Approval expired",
+    running: "Running",
+    done: (skipped) => (skipped ? `Done, ${formatCount(skipped)} skipped` : "Done"),
+  },
+  startedBy: (agent, trigger) => `${agent}, started by ${trigger}`,
+  steps: "Steps",
+  progress: (done, total, skipped) => `${formatCount(done)} of ${formatCount(total)} steps done${skipped ? `, ${formatCount(skipped)} skipped` : ""}`,
+  facts: "Run facts",
+  run: "Run",
+  agent: "Agent",
+  trigger: "Started by",
+  tools: "Tools it may use",
+  gateWaiting: (at, left) => (left ? `Needs your approval · expires ${at}, in ${left}` : `Needs your approval · expires ${at}`),
+  gateLater: "Moves robots: waits for a person's approval",
+  gateExpired: (at) => `Expired at ${at}: nothing changed`,
+  gateSentBack: "Sent back for changes",
+  skippedDenied: (reason) => `Skipped: you denied it. ${reason}`,
+  skippedDepends: (title) => `Skipped: it depends on “${title}”, which you denied`,
+  changes: "What changes",
+  changesTable: (title) => `What changes, ${title}`,
+  columns: { robot: "Robot", now: "Now", after: "After" },
+  why: "Why",
+  factsUsed: "Facts it used",
+  sentBack: (reason) => `You sent it back: ${reason} The agent has not proposed again yet; you can still approve or deny this one.`,
+  nothingMoves: (held) => `Nothing moves until you approve. ${held > 0 ? `Deny skips this step and the ${steps(held)} that depend on it.` : "Deny skips this step."}`,
+  approve: "Approve and send to robots",
+  revise: "Revise",
+  deny: "Deny",
+  reviseForm: "Send back for changes",
+  denyForm: "Deny this step",
+  reviseLabel: "What should change?",
+  denyLabel: "Why deny it?",
+  denyHint: (held) => `Skips this step and ${held > 0 ? `the ${formatCount(held)} that depend on it` : "nothing else"}. No robot moves.`,
+  reviseRequired: "Say what to change, so the agent can propose again.",
+  denyRequired: "Say why, so the agent and the next person know.",
+  sendBack: "Send back",
+  cancel: "Cancel",
+  outcomeExpired: (at) => `Expired at ${at}. Nothing changed; the agent can propose again.`,
+  outcomeDenied: (reason) => `You denied it: ${reason} No robot moved.`,
+  outcomeApproved: (result) => `Approved by you. ${result ?? "Sending to the robots."}`,
+  denied: "You need the agents:approve permission. A project admin can grant it.",
+  failed: "That did not work",
+  failedBody: "Nothing was changed. Try again.",
+  errors: {},
+  dismiss: "Dismiss",
+}
+
+/** The step and every step that depends on it, however far down. */
+export function agentRunDependents(steps: AgentRunStep[], id: string): Set<string> {
+  const out = new Set([id])
+  let grew = true
+  while (grew) {
+    grew = false
+    for (const s of steps)
+      if (!out.has(s.id) && s.dependsOn?.some((d) => out.has(d))) {
+        out.add(s.id)
+        grew = true
+      }
+  }
+  return out
+}
+
+/** A gate's expiry: its clock time as the reader reads it, the time left in words, and whether it has passed. */
+function expiryOf(a: AgentRunApproval, now: number | null, locale?: string, timeZone?: string) {
+  const t = toTime(a.expiresAt)
+  const at = t === null ? a.expiresAt : formatAbsolute(t, { locale, timeZone, precision: "time" })
+  const leftMs = a.expiresInMin !== undefined ? a.expiresInMin * 60_000 : t !== null && now !== null ? t - now : null
+  return { at, left: leftMs === null || leftMs <= 0 ? "" : formatDuration(leftMs, { locale }), expired: leftMs !== null && leftMs <= 0 }
+}
+
+export type AgentRunGateContentProps = {
+  /** The run: its steps in order, each gate on the step it holds. Omit it while it loads. */
+  run?: AgentRun
+  /** A person decided at a gate. Run it through your step-up; resolve once the server took it. */
+  onDecide?: (decision: AgentRunDecision) => Promise<void> | void
+  state?: DataStateKind
+  error?: DataStateError | null
+  onRetry?: () => void
+  can?: (permission: string) => boolean
+  permissions?: { approve?: string }
+  /** ms since the epoch, for the expiry; the clock when omitted. */
+  now?: number
+  locale?: string
+  timeZone?: string
+  /** The level of the run's title: 2 under a page's title, 3 in a sheet or a section. The gate's sections are one below. */
+  headingLevel?: 2 | 3
+  labels?: Partial<AgentRunGateLabels>
+  className?: string
+}
+
+/**
+ * The run without a frame, from your run's events: its state and goal, the steps as a Trace with the gate under the step
+ * it holds, and the facts about the run beside them from 1024 px. Approve, Revise and Deny are one promise, gated by
+ * agents:approve with the reason.
+ */
+export function AgentRunGateContent({
+  run,
+  onDecide,
+  state = "ready",
+  error,
+  onRetry,
+  can,
+  permissions,
+  now: nowProp,
+  locale,
+  timeZone,
+  headingLevel = 2,
+  labels,
+  className,
+}: AgentRunGateContentProps) {
+  const l = { ...defaultAgentRunGateLabels, ...labels, state: { ...defaultAgentRunGateLabels.state, ...labels?.state } }
+  const mayApprove = can ? can(permissions?.approve ?? "agents:approve") : true
+  const clock = useNow(nowProp === undefined ? 30_000 : null)
+  const now = nowProp ?? clock
+  const all = run?.steps ?? []
+
+  const count = (s: TraceStatus) => all.filter((x) => x.status === s).length
+  const gate = all.find((s) => s.approval && s.status === "pending" && s.approval.decision?.decision !== "approve" && s.approval.decision?.decision !== "deny")
+  const gateExpiry = gate?.approval ? expiryOf(gate.approval, now, locale, timeZone) : undefined
+  const waiting = gate && !gateExpiry?.expired
+  const finished = !all.some((s) => s.status === "pending" || s.status === "running")
+  const skipped = count("skipped")
+  const [status, word]: [Status, string] = waiting
+    ? gate.approval?.decision?.decision === "revise"
+      ? ["offline", l.state.sentBack]
+      : ["warning", l.state.waiting]
+    : gate
+      ? ["offline", l.state.expired]
+      : finished
+        ? ["normal", l.state.done(skipped)]
+        : ["active", l.state.running]
+
+  // Why a step was skipped: the gate a person denied that it is, or depends on.
+  const denials = all.filter((s) => s.approval?.decision?.decision === "deny").map((s) => ({ step: s, held: agentRunDependents(all, s.id) }))
+  const describe = (s: AgentRunStep): React.ReactNode => {
+    if (s.status === "skipped") {
+      const by = denials.find((d) => d.held.has(s.id))
+      if (!by) return s.description
+      return by.step.id === s.id ? l.skippedDenied(by.step.approval?.decision?.reason ?? "") : l.skippedDepends(by.step.title)
+    }
+    if (s.status === "done") return s.result ?? s.description
+    if (s.status === "pending" && s.approval) {
+      const e = expiryOf(s.approval, now, locale, timeZone)
+      if (e.expired)
+        return (
+          <InlineStatus status="offline" className="text-xs">
+            {l.gateExpired(e.at)}
+          </InlineStatus>
+        )
+      if (s.approval.decision?.decision === "revise")
+        return (
+          <InlineStatus status="offline" className="text-xs">
+            {l.gateSentBack}
+          </InlineStatus>
+        )
+      // The gate the run waits at, and gates further down: a person approves each before it runs.
+      return s === gate ? (
+        <InlineStatus status="warning" className="text-xs">
+          {l.gateWaiting(e.at, e.left)}
+        </InlineStatus>
+      ) : (
+        l.gateLater
+      )
+    }
+    return s.description
+  }
+
+  const Title = `h${headingLevel}` as "h2" | "h3"
+  const sub = headingLevel === 2 ? "h3" : "h4"
+
+  return (
+    <div data-slot="agent-run-gate" className={className}>
+      <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
+        {run && (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div className="flex min-w-0 flex-col gap-4">
+              <div className="flex flex-col gap-1">
+                <StatusEyebrow status={status}>{word}</StatusEyebrow>
+                <Title className="text-base font-bold text-pretty">{run.goal}</Title>
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Sparkles aria-hidden="true" className="size-4 shrink-0" />
+                  <span>{l.startedBy(run.agent, run.trigger)}</span>
+                </p>
+              </div>
+              <section aria-label={l.steps} className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
+                <p className="text-xs text-muted-foreground tabular-nums">{l.progress(count("done"), all.length, skipped)}</p>
+                <Trace>
+                  {all.map((s) => {
+                    const isGate = s === gate
+                    return (
+                      <TraceItem
+                        key={s.id}
+                        data-gate={s.approval ? (isGate ? "open" : "closed") : undefined}
+                        status={s.status}
+                        title={s.title}
+                        meta={s.tool}
+                        duration={s.status === "done" ? s.durationMs : undefined}
+                        description={describe(s)}
+                        defaultOpen={isGate || undefined}
+                      >
+                        {s.approval ? (
+                          <GatePanel
+                            step={s}
+                            approval={s.approval}
+                            expiry={expiryOf(s.approval, now, locale, timeZone)}
+                            heading={sub}
+                            held={agentRunDependents(all, s.id).size - 1}
+                            allowed={mayApprove}
+                            labels={l}
+                            onDecide={onDecide ? (decision, reason) => onDecide({ stepId: s.id, decision, reason }) : undefined}
+                          />
+                        ) : undefined}
+                      </TraceItem>
+                    )
+                  })}
+                </Trace>
+              </section>
+            </div>
+            <aside aria-label={l.facts}>
+              <DescriptionList
+                columns={1}
+                items={[
+                  { label: l.run, value: <Code>{run.id}</Code> },
+                  { label: l.agent, value: run.agent },
+                  { label: l.trigger, value: run.trigger },
+                  ...(run.tools ? [{ label: l.tools, value: run.tools }] : []),
+                ]}
+              />
+            </aside>
+          </div>
+        )}
+      </DataState>
+    </div>
+  )
+}
+
+/**
+ * Robot, now and after: three columns from 640 px; on a phone now and after stack under the robot in full, so the
+ * approver reads both before deciding (a list row would cut them to one line).
+ */
+function ChangesTable({ label, changes, columns }: { label: string; changes: AgentRunRobotChange[]; columns: AgentRunGateLabels["columns"] }) {
+  return (
+    <Table bare aria-label={label}>
+      <TableHeader>
+        <TableRow>
+          <TableHead>{columns.robot}</TableHead>
+          <TableHead className="hidden sm:table-cell">{columns.now}</TableHead>
+          <TableHead className="hidden sm:table-cell">{columns.after}</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {changes.map((c) => (
+          <TableRow key={c.robot}>
+            <TableCell className="py-3 align-top whitespace-normal sm:align-middle">
+              <span className="font-medium sm:whitespace-nowrap">{c.robot}</span>
+              <dl className="mt-2 flex flex-col gap-1 sm:hidden">
+                <dt className="text-xs text-muted-foreground">{columns.now}</dt>
+                <dd className="text-muted-foreground">{c.now}</dd>
+                <dt className="mt-1 text-xs text-muted-foreground">{columns.after}</dt>
+                <dd>{c.after}</dd>
+              </dl>
+            </TableCell>
+            <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">{c.now}</TableCell>
+            <TableCell className="hidden whitespace-normal sm:table-cell">{c.after}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  )
+}
+
+type Decision = AgentRunDecision["decision"]
+
+/** The gate under the step it holds: the change robot by robot, why, the facts, and the decision. */
+function GatePanel({
+  step,
+  approval: a,
+  expiry,
+  heading,
+  held,
+  allowed,
+  labels: l,
+  onDecide,
+}: {
+  step: AgentRunStep
+  approval: AgentRunApproval
+  expiry: { at: string; expired: boolean }
+  heading: "h3" | "h4"
+  /** How many steps depend on this one, and so are skipped if it is denied. */
+  held: number
+  allowed: boolean
+  labels: AgentRunGateLabels
+  onDecide?: (decision: Decision, reason?: string) => Promise<void> | void
+}) {
+  const id = React.useId()
+  const [mode, setMode] = React.useState<"choose" | "revise" | "deny">("choose")
+  const [reason, setReason] = React.useState("")
+  const [error, setError] = React.useState<string>()
+  const [busy, setBusy] = React.useState<Decision | null>(null)
+  const [failure, setFailure] = React.useState<string | null>(null)
+  const outcome = React.useRef<HTMLParagraphElement>(null)
+  const opener = React.useRef<HTMLButtonElement | null>(null)
+  const decided = a.decision
+  // Revise sends it back and the run keeps waiting: the person can still approve or deny what is there.
+  const open = !expiry.expired && step.status === "pending" && (!decided || decided.decision === "revise")
+
+  // After a decision the buttons leave; focus goes to the line that says what happened, never to the page.
+  const [focusOutcome, setFocusOutcome] = React.useState(false)
+  React.useEffect(() => {
+    if (focusOutcome) outcome.current?.focus()
+  }, [focusOutcome, decided])
+
+  const decide = async (decision: Decision, why?: string) => {
+    if (!onDecide || busy) return
+    setFailure(null)
+    setBusy(decision)
+    try {
+      await onDecide(decision, why)
+      setFocusOutcome(true)
+      setMode("choose")
+    } catch (e) {
+      // A cancelled step-up changed nothing: say nothing.
+      if (!isStepUpCancelled(e)) setFailure(errorCodeOf(e) ?? "UNKNOWN")
+    } finally {
+      setBusy(null)
+    }
+  }
+
+  const ask = (m: "revise" | "deny", e: React.MouseEvent<HTMLButtonElement>) => {
+    opener.current = e.currentTarget
+    setMode(m)
+    setReason("")
+    setError(undefined)
+  }
+  const cancel = () => {
+    setMode("choose")
+    setError(undefined)
+    // The button that opened the form is gone and back; find it again by its name.
+    requestAnimationFrame(() => document.getElementById(`${id}-${opener.current?.dataset.mode}`)?.focus())
+  }
+
+  const failed = failure && (
+    <Alert tone="danger">
+      <CircleAlert aria-hidden="true" />
+      <AlertTitle>{l.failed}</AlertTitle>
+      <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+        <span>{l.errors[failure] ?? l.failedBody}</span>
+        <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+          {l.dismiss}
+        </Button>
+      </AlertDescription>
+    </Alert>
+  )
+
+  return (
+    <div
+      data-slot="agent-run-gate-panel"
+      // Inside the step's card: a hairline and space set it apart, not a box of its own, so edges never nest.
+      className="flex flex-col gap-4 border-t border-border pt-4"
+    >
+      <section aria-labelledby={`${id}-changes`} className="flex flex-col gap-2">
+        <SectionHeader id={`${id}-changes`} variant="surface" as={heading} title={l.changes} count={a.changes.length} />
+        <ChangesTable label={l.changesTable(a.title)} changes={a.changes} columns={l.columns} />
+      </section>
+      <div className="grid gap-4 md:grid-cols-2">
+        <section aria-labelledby={`${id}-why`} className="flex flex-col gap-2">
+          <SectionHeader id={`${id}-why`} variant="surface" as={heading} title={l.why} />
+          <ul className="flex list-disc flex-col gap-1 pl-4 text-sm text-muted-foreground">
+            {a.why.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby={`${id}-facts`} className="flex flex-col gap-2">
+          <SectionHeader id={`${id}-facts`} variant="surface" as={heading} title={l.factsUsed} />
+          <DescriptionList variant="bare" columns={2} items={a.facts} />
+        </section>
+      </div>
+
+      {open && mode === "choose" ? (
+        <div className="flex flex-col gap-3 border-t border-border pt-4">
+          {decided?.decision === "revise" && (
+            <p ref={outcome} tabIndex={-1} role="status" className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+              {l.sentBack(decided.reason ?? "")}
+            </p>
+          )}
+          <p className="text-sm text-muted-foreground">{l.nothingMoves(held)}</p>
+          {failed}
+          {onDecide && (
+            // Phones and tablets stack the three full width, the main one first; from 1024 px they share a row.
+            <div className="grid gap-2 lg:flex lg:flex-wrap">
+              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                <Button loading={busy === "approve"} onClick={() => void decide("approve")}>
+                  {l.approve}
+                </Button>
+              </PermissionGate>
+              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                <Button id={`${id}-revise`} data-mode="revise" variant="secondary" onClick={(e) => ask("revise", e)}>
+                  {l.revise}
+                </Button>
+              </PermissionGate>
+              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                <Button id={`${id}-deny`} data-mode="deny" variant="ghost" onClick={(e) => ask("deny", e)}>
+                  {l.deny}
+                </Button>
+              </PermissionGate>
+            </div>
+          )}
+        </div>
+      ) : open ? (
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc from the textarea bubbles here to cancel the form
+        <form
+          noValidate
+          aria-label={mode === "revise" ? l.reviseForm : l.denyForm}
+          className="flex flex-col gap-3 border-t border-border pt-4"
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (mode === "choose") return
+            if (!reason.trim()) return setError(mode === "revise" ? l.reviseRequired : l.denyRequired)
+            void decide(mode, reason.trim())
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              e.preventDefault()
+              cancel()
+            }
+          }}
+        >
+          <Field label={mode === "revise" ? l.reviseLabel : l.denyLabel} hint={mode === "deny" ? l.denyHint(held) : undefined} error={error}>
+            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Revise or Deny; the reason is the next thing to type */}
+            <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
+          </Field>
+          {failed}
+          <div className="grid gap-2 sm:flex">
+            <Button type="submit" variant="secondary" loading={busy === mode}>
+              {mode === "revise" ? l.sendBack : l.deny}
+            </Button>
+            <Button type="button" variant="ghost" onClick={cancel}>
+              {l.cancel}
+            </Button>
+          </div>
+        </form>
+      ) : (
+        <p ref={outcome} tabIndex={-1} role="status" className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          {expiry.expired
+            ? l.outcomeExpired(expiry.at)
+            : decided?.decision === "deny"
+              ? l.outcomeDenied(decided.reason ?? "")
+              : l.outcomeApproved(step.status === "done" ? (step.result ?? undefined) : undefined)}
+        </p>
+      )}
+    </div>
+  )
 }
 
 // ---------- Sample data: incident IN-2041 at warehouse B ----------
@@ -80,6 +599,7 @@ export const sampleAgentRun: AgentRun = {
   agent: "Route planner",
   goal: "Reroute around door C3",
   trigger: "Incident IN-2041, 21:58",
+  tools: "Read robots, the schedule and incidents; send routes after a person approves",
   steps: [
     { id: "states", title: "Read robot states", tool: "robots.list", status: "done", durationMs: 900, result: "14 robots, 12 available" },
     { id: "incidents", title: "Read open incidents", tool: "incidents.list", status: "done", durationMs: 700, result: "1 open: door C3 closed" },
@@ -120,8 +640,7 @@ export const sampleAgentRun: AgentRun = {
           { label: "1715 at 05:30", value: "27 %, reserve 25 %" },
           { label: "Robot data from", value: "21:58" },
         ],
-        expiresAt: "22:23",
-        expiresInMin: 25,
+        expiresAt: "2026-11-26T22:23:00Z",
       },
     },
     {
@@ -143,417 +662,4 @@ export const sampleAgentRun: AgentRun = {
       result: "Note added for the morning shift",
     },
   ],
-}
-
-// ---------- The script ----------
-
-/** How long each step runs after a decision, in the sample's script. */
-const STEP_MS = 1200
-/** The pause between one step settling and the next starting. */
-const GAP_MS = 200
-
-/** The step and every step that depends on it, however far down. */
-function dependents(steps: AgentRunStep[], id: string): Set<string> {
-  const out = new Set([id])
-  let grew = true
-  while (grew) {
-    grew = false
-    for (const s of steps)
-      if (!out.has(s.id) && s.dependsOn?.some((d) => out.has(d))) {
-        out.add(s.id)
-        grew = true
-      }
-  }
-  return out
-}
-
-type Decided = { decision: AgentRunDecision["decision"]; reason?: string }
-
-/** The next step that can run now: the first one waiting, unless it is a gate nobody has approved. */
-function nextRunnable(steps: AgentRunStep[], status: Record<string, TraceStatus>, decided: Record<string, Decided>) {
-  const next = steps.find((s) => status[s.id] === "pending")
-  if (!next || (next.approval && decided[next.id]?.decision !== "approve")) return undefined
-  return next
-}
-
-const minutes = (n: number) => `${formatNumber(n)} min`
-
-export type AgentRunGateContentProps = {
-  /** The run: its steps in order, each gate on the step it holds. */
-  run?: AgentRun
-  /** Called when a person decides at a gate, with their reason for Revise and Deny. */
-  onDecide?: (decision: AgentRunDecision) => void
-  /**
-   * The sample's script: after a decision the steps that can run do, one by one. Set false when your run's events set
-   * the steps instead (change `run` as they arrive).
-   */
-  script?: boolean
-  /** The level of the run's title: 2 under a page's title, 3 in a sheet or a section. The gate's sections are one below. */
-  headingLevel?: 2 | 3
-  className?: string
-}
-
-/**
- * The run without a frame: its state and goal, the steps as a Trace with the gate under the step it holds, and the facts
- * about the run beside them from 1024 px.
- */
-export function AgentRunGateContent({ run = sampleAgentRun, onDecide, script = true, headingLevel = 2, className }: AgentRunGateContentProps) {
-  const { steps } = run
-  // What the decisions and the script changed, over the statuses the run came with: with `script` off, your run's events
-  // still set every step a decision has not.
-  const [over, setStatus] = React.useState<Record<string, TraceStatus>>({})
-  const status: Record<string, TraceStatus> = { ...Object.fromEntries(steps.map((s) => [s.id, s.status])), ...over }
-  const [notes, setNotes] = React.useState<Record<string, string>>({})
-  const [decided, setDecided] = React.useState<Record<string, Decided>>({})
-  const [playing, setPlaying] = React.useState(false)
-
-  // The script: a running step settles after STEP_MS, then the next one that can run starts. Every change is on a timer,
-  // so the effect only schedules; the cleanup drops what is pending when the state moves on or the block leaves.
-  React.useEffect(() => {
-    if (!playing || !script) return
-    const status: Record<string, TraceStatus> = { ...Object.fromEntries(steps.map((s) => [s.id, s.status])), ...over }
-    const running = steps.find((s) => status[s.id] === "running")
-    if (running) {
-      const t = setTimeout(() => setStatus((st) => ({ ...st, [running.id]: "done" })), STEP_MS)
-      return () => clearTimeout(t)
-    }
-    const next = nextRunnable(steps, status, decided)
-    if (!next) return
-    const t = setTimeout(() => {
-      if (!prefersReducedMotion()) return setStatus((st) => ({ ...st, [next.id]: "running" }))
-      // Under reduced motion every step that can run settles at once, up to the next gate nobody has approved.
-      setStatus((st) => {
-        const out = { ...Object.fromEntries(steps.map((s) => [s.id, s.status])), ...st }
-        for (let s = nextRunnable(steps, out, decided); s; s = nextRunnable(steps, out, decided)) out[s.id] = "done"
-        return out
-      })
-    }, GAP_MS)
-    return () => clearTimeout(t)
-  }, [playing, script, steps, over, decided])
-
-  const decide = (step: AgentRunStep, decision: Decided["decision"], reason?: string) => {
-    setDecided((d) => ({ ...d, [step.id]: { decision, reason } }))
-    onDecide?.({ stepId: step.id, decision, reason })
-    if (decision === "approve") {
-      if (script) setStatus((st) => ({ ...st, [step.id]: prefersReducedMotion() ? "done" : "running" }))
-      setPlaying(true)
-    } else if (decision === "deny") {
-      // Skipped, not failed: nothing went wrong, a person said no. The reason goes on each step it holds back.
-      const held = dependents(steps, step.id)
-      setStatus((st) => ({ ...st, ...Object.fromEntries([...held].map((id) => [id, "skipped" as const])) }))
-      setNotes((n) => ({
-        ...n,
-        ...Object.fromEntries(
-          [...held].map((id) => [id, id === step.id ? `Skipped: you denied it. ${reason}` : `Skipped: it depends on “${step.title}”, which you denied`]),
-        ),
-      }))
-      setPlaying(true)
-    }
-  }
-
-  const count = (s: TraceStatus) => steps.filter((x) => status[x.id] === s).length
-  const gate = steps.find((s) => s.approval && status[s.id] === "pending" && decided[s.id]?.decision !== "approve")
-  const waiting = gate && !(gate.approval!.expiresInMin <= 0)
-  const finished = !steps.some((s) => status[s.id] === "pending" || status[s.id] === "running")
-  const skipped = count("skipped")
-  const [state, word]: [Status, string] = waiting
-    ? decided[gate.id]?.decision === "revise"
-      ? ["offline", "Sent back to the agent"]
-      : ["warning", "Waiting for your approval"]
-    : gate
-      ? ["offline", "Approval expired"]
-      : finished
-        ? ["normal", skipped ? `Done, ${formatCount(skipped)} skipped` : "Done"]
-        : ["active", "Running"]
-
-  const Title = `h${headingLevel}` as "h2" | "h3"
-  const sub = headingLevel === 2 ? "h3" : "h4"
-
-  return (
-    <div data-slot="agent-run-gate" className={className}>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <div className="flex min-w-0 flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <StatusEyebrow status={state}>{word}</StatusEyebrow>
-            <Title className="text-base font-bold text-pretty">{run.goal}</Title>
-            <p className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Sparkles aria-hidden="true" className="size-4 shrink-0" />
-              <span>
-                {run.agent}, started by {run.trigger}
-              </span>
-            </p>
-          </div>
-          <section aria-label="Steps" className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
-            <p className="text-xs text-muted-foreground tabular-nums">
-              {formatCount(count("done"))} of {formatCount(steps.length)} steps done
-              {skipped ? `, ${formatCount(skipped)} skipped` : ""}
-            </p>
-            <Trace>
-              {steps.map((s) => {
-                const st = status[s.id]!
-                const d = decided[s.id]
-                const isGate = s === gate
-                return (
-                  <TraceItem
-                    key={s.id}
-                    data-gate={s.approval ? (isGate ? "open" : "closed") : undefined}
-                    status={st}
-                    title={s.title}
-                    meta={s.tool}
-                    duration={st === "done" ? s.durationMs : undefined}
-                    description={describe(s, st, d, notes[s.id], isGate)}
-                    defaultOpen={isGate || undefined}
-                  >
-                    {s.approval ? (
-                      <GatePanel
-                        step={s}
-                        approval={s.approval}
-                        decided={d}
-                        status={st}
-                        heading={sub}
-                        held={dependents(steps, s.id).size - 1}
-                        onDecide={(decision, reason) => decide(s, decision, reason)}
-                      />
-                    ) : undefined}
-                  </TraceItem>
-                )
-              })}
-            </Trace>
-          </section>
-        </div>
-        <aside aria-label="Run facts">
-          <DescriptionList
-            columns={1}
-            items={[
-              { label: "Run", value: <Code>{run.id}</Code> },
-              { label: "Agent", value: run.agent },
-              { label: "Started by", value: run.trigger },
-              { label: "Tools it may use", value: "Read robots, the schedule and incidents; send routes after a person approves" },
-            ]}
-          />
-        </aside>
-      </div>
-    </div>
-  )
-}
-
-/** The line under a step's title: its result, why it waits or why it was skipped. Shape and word for what needs someone. */
-function describe(step: AgentRunStep, status: TraceStatus, decided: Decided | undefined, note: string | undefined, isGate: boolean): React.ReactNode {
-  if (status === "skipped") return note
-  if (status === "done") return step.result ?? step.description
-  if (status === "pending" && step.approval) {
-    const a = step.approval
-    if (a.expiresInMin <= 0)
-      return (
-        <InlineStatus status="offline" className="text-xs">
-          Expired at {a.expiresAt}: nothing changed
-        </InlineStatus>
-      )
-    if (decided?.decision === "revise")
-      return (
-        <InlineStatus status="offline" className="text-xs">
-          Sent back for changes
-        </InlineStatus>
-      )
-    // The gate the run waits at, and gates further down: a person approves each before it runs.
-    return isGate ? (
-      <InlineStatus status="warning" className="text-xs">
-        Needs your approval · expires {a.expiresAt}, in {minutes(a.expiresInMin)}
-      </InlineStatus>
-    ) : (
-      "Moves robots: waits for a person's approval"
-    )
-  }
-  return step.description
-}
-
-/**
- * Robot, now and after: three columns from 640 px; on a phone now and after stack under the robot in full, so the
- * approver reads both before deciding (a list row would cut them to one line).
- */
-function ChangesTable({ label, changes }: { label: string; changes: AgentRunRobotChange[] }) {
-  return (
-    <Table bare aria-label={label}>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Robot</TableHead>
-          <TableHead className="hidden sm:table-cell">Now</TableHead>
-          <TableHead className="hidden sm:table-cell">After</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {changes.map((c) => (
-          <TableRow key={c.robot}>
-            <TableCell className="py-3 align-top whitespace-normal sm:align-middle">
-              <span className="font-medium sm:whitespace-nowrap">{c.robot}</span>
-              <dl className="mt-2 flex flex-col gap-1 sm:hidden">
-                <dt className="text-xs text-muted-foreground">Now</dt>
-                <dd className="text-muted-foreground">{c.now}</dd>
-                <dt className="mt-1 text-xs text-muted-foreground">After</dt>
-                <dd>{c.after}</dd>
-              </dl>
-            </TableCell>
-            <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">{c.now}</TableCell>
-            <TableCell className="hidden whitespace-normal sm:table-cell">{c.after}</TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </Table>
-  )
-}
-
-/** The gate under the step it holds: the change robot by robot, why, the facts, and the decision. */
-function GatePanel({
-  step,
-  approval: a,
-  decided,
-  status,
-  heading,
-  held,
-  onDecide,
-}: {
-  step: AgentRunStep
-  approval: AgentRunApproval
-  decided?: Decided
-  status: TraceStatus
-  heading: "h3" | "h4"
-  /** How many steps depend on this one, and so are skipped if it is denied. */
-  held: number
-  onDecide: (decision: Decided["decision"], reason?: string) => void
-}) {
-  const id = React.useId()
-  const [mode, setMode] = React.useState<"choose" | "revise" | "deny">("choose")
-  const [reason, setReason] = React.useState("")
-  const [error, setError] = React.useState<string>()
-  const outcome = React.useRef<HTMLParagraphElement>(null)
-  const opener = React.useRef<HTMLButtonElement | null>(null)
-  const expired = a.expiresInMin <= 0
-  // Revise sends it back and the run keeps waiting: the person can still approve or deny what is there.
-  const open = !expired && status === "pending" && (!decided || decided.decision === "revise")
-
-  // After a decision the buttons leave; focus goes to the line that says what happened, never to the page.
-  const [focusOutcome, setFocusOutcome] = React.useState(false)
-  React.useEffect(() => {
-    if (focusOutcome) outcome.current?.focus()
-  }, [focusOutcome, decided])
-
-  const ask = (m: "revise" | "deny", e: React.MouseEvent<HTMLButtonElement>) => {
-    opener.current = e.currentTarget
-    setMode(m)
-    setReason("")
-    setError(undefined)
-  }
-  const cancel = () => {
-    setMode("choose")
-    setError(undefined)
-    // The button that opened the form is gone and back; find it again by its name.
-    requestAnimationFrame(() => document.getElementById(`${id}-${opener.current?.dataset.mode}`)?.focus())
-  }
-
-  return (
-    <div
-      data-slot="agent-run-gate-panel"
-      // Inside the step's card: a hairline and space set it apart, not a box of its own, so edges never nest.
-      className="flex flex-col gap-4 border-t border-border pt-4"
-    >
-      <section aria-labelledby={`${id}-changes`} className="flex flex-col gap-2">
-        <SectionHeader id={`${id}-changes`} variant="surface" as={heading} title="What changes" count={a.changes.length} />
-        <ChangesTable label={`What changes, ${a.title}`} changes={a.changes} />
-      </section>
-      <div className="grid gap-4 md:grid-cols-2">
-        <section aria-labelledby={`${id}-why`} className="flex flex-col gap-2">
-          <SectionHeader id={`${id}-why`} variant="surface" as={heading} title="Why" />
-          <ul className="flex list-disc flex-col gap-1 pl-4 text-sm text-muted-foreground">
-            {a.why.map((w) => (
-              <li key={w}>{w}</li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby={`${id}-facts`} className="flex flex-col gap-2">
-          <SectionHeader id={`${id}-facts`} variant="surface" as={heading} title="Facts it used" />
-          <DescriptionList variant="bare" columns={2} items={a.facts} />
-        </section>
-      </div>
-
-      {open && mode === "choose" ? (
-        <div className="flex flex-col gap-3 border-t border-border pt-4">
-          {decided?.decision === "revise" && (
-            <p ref={outcome} tabIndex={-1} role="status" className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-              You sent it back: {decided.reason} The agent has not proposed again yet; you can still approve or deny this one.
-            </p>
-          )}
-          <p className="text-sm text-muted-foreground">
-            Nothing moves until you approve.{" "}
-            {held > 0 ? `Deny skips this step and the ${formatCount(held)} ${held === 1 ? "step" : "steps"} that depend on it.` : "Deny skips this step."}
-          </p>
-          {/* Phones and tablets stack the three full width, the main one first; from 1024 px they share a row. */}
-          <div className="grid gap-2 lg:flex lg:flex-wrap">
-            <Button
-              onClick={() => {
-                setFocusOutcome(true)
-                onDecide("approve")
-              }}
-            >
-              Approve and send to robots
-            </Button>
-            <Button id={`${id}-revise`} data-mode="revise" variant="secondary" onClick={(e) => ask("revise", e)}>
-              Revise
-            </Button>
-            <Button id={`${id}-deny`} data-mode="deny" variant="ghost" onClick={(e) => ask("deny", e)}>
-              Deny
-            </Button>
-          </div>
-        </div>
-      ) : open ? (
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc from the textarea bubbles here to cancel the form
-        <form
-          noValidate
-          aria-label={mode === "revise" ? "Send back for changes" : "Deny this step"}
-          className="flex flex-col gap-3 border-t border-border pt-4"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (mode === "choose") return
-            if (!reason.trim()) return setError(mode === "revise" ? "Say what to change, so the agent can propose again." : "Say why, so the agent and the next person know.")
-            setFocusOutcome(true)
-            setMode("choose")
-            onDecide(mode, reason.trim())
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault()
-              cancel()
-            }
-          }}
-        >
-          <Field
-            label={mode === "revise" ? "What should change?" : "Why deny it?"}
-            hint={mode === "deny" ? `Skips this step and ${held > 0 ? `the ${formatCount(held)} that depend on it` : "nothing else"}. No robot moves.` : undefined}
-            error={error}
-          >
-            {/* The form opened on a press of Revise or Deny: the cursor goes where the next keystroke belongs. */}
-            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Revise or Deny; the reason is the next thing to type */}
-            <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
-          </Field>
-          <div className="grid gap-2 sm:flex">
-            <Button type="submit" variant="secondary">
-              {mode === "revise" ? "Send back" : "Deny"}
-            </Button>
-            <Button type="button" variant="ghost" onClick={cancel}>
-              Cancel
-            </Button>
-          </div>
-        </form>
-      ) : (
-        <p ref={outcome} tabIndex={-1} role="status" className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-          {expired
-            ? `Expired at ${a.expiresAt}. Nothing changed; the agent can propose again.`
-            : decided?.decision === "deny"
-              ? `You denied it: ${decided.reason} No robot moved.`
-              : status === "done"
-                ? `Approved by you. ${step.result ?? "Sent to the robots."}`
-                : "Approved by you. Sending to the robots."}
-        </p>
-      )}
-    </div>
-  )
 }

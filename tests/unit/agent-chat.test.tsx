@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { AgentChatContent, sampleAgentChatSuggestions, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
+import { sampleAgentChatSuggestions, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
 import { AgentChat, AgentChatSheet } from "@/registry/syncrobotic/blocks/agent-chat-demo"
 
 beforeEach(() => {
@@ -85,7 +85,7 @@ describe("AgentChat", () => {
   })
 
   it("leaves no timer running after unmount", async () => {
-    const { unmount } = render(<AgentChatContent defaultTurns={[]} />)
+    const { unmount } = render(<AgentChat defaultTurns={[]} />)
     ask("Summarise tonight's alarms")
     await run(500)
     unmount()

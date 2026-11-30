@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { AgentToolPermissionsContent, sampleToolCalls } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import { AgentToolPermissionsContent, sampleToolAgents, sampleToolCalls, sampleToolPolicies } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
 import { AgentToolPermissions } from "@/registry/syncrobotic/blocks/agent-tool-permissions-demo"
 
 afterEach(cleanup)
@@ -12,7 +12,7 @@ const pressed = (tool: string, agent: string) =>
   within(policy(tool, agent))
     .getAllByRole("radio")
     .find((r) => r.getAttribute("aria-checked") === "true")?.textContent
-const status = () => screen.getAllByRole("status")[0]!.textContent
+const status = () => document.querySelector("[data-slot=agent-tool-permissions] span[role=status]")!.textContent
 
 describe("AgentToolPermissions", () => {
   it("a tool that moves a robot cannot be set to Auto, and says why in words", async () => {
@@ -28,7 +28,7 @@ describe("AgentToolPermissions", () => {
   })
 
   it("a robot-moving tool saved as Auto is read as Ask", () => {
-    render(<AgentToolPermissionsContent defaultPolicies={{ "route-planner": { "send-robot": "auto" } }} />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={{ "route-planner": { "send-robot": "auto" } }} />)
     expect(pressed("Send robot to a place", "Route planner")).toBe("Ask")
   })
 
@@ -47,7 +47,7 @@ describe("AgentToolPermissions", () => {
 
   it("tightening saves at once, without asking", async () => {
     const onSave = vi.fn()
-    render(<AgentToolPermissionsContent onSave={onSave} />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={onSave} />)
     await act(async () => fireEvent.click(segment("Read schedule", "Route planner", "Ask")))
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save changes" })))
     expect(screen.queryByRole("alertdialog")).toBeNull()
@@ -56,9 +56,9 @@ describe("AgentToolPermissions", () => {
     expect(status()).toBe("Changes saved")
   })
 
-  it("loosening a policy asks for the password before it saves", async () => {
+  it("loosening a policy asks to confirm before it saves", async () => {
     const onSave = vi.fn()
-    render(<AgentToolPermissionsContent onSave={onSave} />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={onSave} />)
     await act(async () => fireEvent.click(segment("Send robot to a place", "Fleet assistant", "Ask")))
     await act(async () => fireEvent.click(segment("Read camera frame", "Fleet assistant", "Auto")))
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save changes" })))
@@ -68,11 +68,7 @@ describe("AgentToolPermissions", () => {
       "Fleet assistant, Read camera frame: Ask →to Auto",
       "Fleet assistant, Send robot to a place: Blocked →to Ask",
     ])
-    // No password, no save.
-    await act(async () => fireEvent.click(within(dialog).getByRole("button", { name: "Confirm and save" })))
     expect(onSave).not.toHaveBeenCalled()
-    expect(within(dialog).getByText("Enter your password to loosen these policies.")).toBeTruthy()
-    fireEvent.change(within(dialog).getByLabelText("Your password"), { target: { value: "correct horse" } })
     await act(async () => fireEvent.click(within(dialog).getByRole("button", { name: "Confirm and save" })))
     expect(onSave).toHaveBeenCalledOnce()
     expect(onSave.mock.calls[0]![1]).toHaveLength(2)
@@ -82,7 +78,7 @@ describe("AgentToolPermissions", () => {
 
   it("cancelling the confirmation keeps the changes unsaved", async () => {
     const onSave = vi.fn()
-    render(<AgentToolPermissionsContent onSave={onSave} />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={onSave} />)
     await act(async () => fireEvent.click(segment("Pause a robot", "Fleet assistant", "Ask")))
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save changes" })))
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Keep them as they are" })))
@@ -92,7 +88,7 @@ describe("AgentToolPermissions", () => {
 
   it("is operated from the keyboard: arrows move between policies and skip the unavailable Auto", async () => {
     const user = userEvent.setup()
-    render(<AgentToolPermissionsContent />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} />)
     // A free tool: from Auto, the arrow reaches Ask and Space chooses it.
     segment("Read schedule", "Route planner", "Auto").focus()
     await user.keyboard("{ArrowRight}")
@@ -115,7 +111,7 @@ describe("the call audit", () => {
   const rows = () => within(table()).getAllByRole("row").slice(1)
 
   it("lists each call with its arguments and result in words", () => {
-    render(<AgentToolPermissionsContent />)
+    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} calls={{ items: sampleToolCalls, total: sampleToolCalls.length }} />)
     expect(rows()).toHaveLength(sampleToolCalls.length)
     const first = rows()[0]!
     expect(first.textContent).toContain("Send robot to a place")
@@ -126,12 +122,12 @@ describe("the call audit", () => {
 
   it("narrows by agent, and says so when an agent has made no calls", async () => {
     const user = userEvent.setup()
-    render(<AgentToolPermissionsContent />)
+    render(<AgentToolPermissions />)
     await user.click(screen.getByRole("combobox", { name: "Agent" }))
     await user.click(screen.getByRole("option", { name: "Fleet assistant" }))
     expect(rows().every((r) => r.textContent!.includes("Fleet assistant"))).toBe(true)
     expect(rows()).toHaveLength(sampleToolCalls.filter((c) => c.agentId === "fleet-assistant").length)
-    expect(screen.getByText(`5 of ${sampleToolCalls.length} calls`)).toBeTruthy()
+    expect(screen.getByText("5 calls")).toBeTruthy()
 
     await user.click(screen.getByRole("combobox", { name: "Agent" }))
     await user.click(screen.getByRole("option", { name: "Incident writer" }))

@@ -114,6 +114,12 @@ export default function UpgradingPage() {
           </a>
           <span className="text-muted-foreground"> · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod</span>
         </li>
+        <li id="0-63">
+          <a href="/docs/upgrading/0-63" className={textLink}>
+            0.63: agent blocks and phone shells from your data
+          </a>
+          <span className="text-muted-foreground"> · seven agent blocks and two phone shells take no sample defaults</span>
+        </li>
         <li id="0-62">
           <a href="/docs/upgrading/0-62" className={textLink}>
             0.62: invitation expiry as a time

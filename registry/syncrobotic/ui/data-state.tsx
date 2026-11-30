@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.55.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.63.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -121,7 +121,8 @@ export function DataState({
   let body: React.ReactNode
   if (state === "loading")
     body = (
-      <div className={cn("flex flex-col", size === "panel" ? "gap-4 p-4" : "gap-3 p-3")}>
+      // The default bones sit inset in the region; a skeleton of your own lays itself out, edge to edge.
+      <div className={cn("flex flex-col", size === "panel" ? "gap-4" : "gap-3", !skeleton && (size === "panel" ? "p-4" : "p-3"))}>
         <LoadingLine>{l.loading}</LoadingLine>
         {skeleton ?? (
           <div aria-hidden="true" className="flex flex-col gap-3">
