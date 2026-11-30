@@ -90,15 +90,28 @@ const pages = [
     await slow.addInitScript(() => {
       const w = /** @type {Window & { __cls?: number }} */ (window)
       w.__cls = 0
-      // @ts-expect-error -- LayoutShift entries are not in lib.dom
-      new PerformanceObserver((l) => l.getEntries().forEach((e) => (w.__cls = (w.__cls ?? 0) + (e.hadRecentInput ? 0 : e.value)))).observe({ type: 'layout-shift', buffered: true })
+      // LayoutShift entries are not in lib.dom, hence `any` below.
+      const ww =/** @type {Window & { __shifts?: string[] }} */ (window)
+      ww.__shifts = []
+      new PerformanceObserver((l) =>
+        l.getEntries().forEach((/** @type {any} */ e) => {
+          if (e.hadRecentInput) return
+          w.__cls = (w.__cls ?? 0) + e.value
+          // What moved, for the report: the element's tag, its first classes and the start of its text.
+          for (const src of e.sources ?? []) {
+            const n = src.node
+            if (n instanceof Element) ww.__shifts?.push(`${e.value.toFixed(3)} ${n.tagName.toLowerCase()}.${[...n.classList].slice(0, 3).join('.')} "${(n.textContent ?? '').trim().slice(0, 40)}"`)
+          }
+        }),
+      ).observe({ type: 'layout-shift', buffered: true })
     })
     for (const u of ['/', '/docs', '/docs/components/button', '/blocks']) {
       await slow.goto(SITE + u, { waitUntil: 'load' })
-      const cls = await slow.evaluate(async () => {
+      const { cls, shifts } = await slow.evaluate(async () => {
         await document.fonts.ready
         await new Promise((r) => setTimeout(r, 300))
-        return /** @type {Window & { __cls?: number }} */ (window).__cls ?? 0
+        const w = /** @type {Window & { __cls?: number, __shifts?: string[] }} */ (window)
+        return { cls: w.__cls ?? 0, shifts: w.__shifts ?? [] }
       })
       if (cls >= 0.01) {
         // Which face drew the text before the swap, and what moved: enough to fit the face without guessing.
@@ -110,7 +123,7 @@ const pages = [
         const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
         const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: 'main p' })
         const faces = nodeId ? (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName).join(', ') : '?'
-        found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in (drawn first in: ${faces}): a fallback face in app/globals.css is off`)
+        found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in (drawn first in: ${faces}; moved: ${shifts.slice(0, 4).join(' | ')}): a fallback face in app/globals.css is off`)
       }
     }
     await slow.close()
