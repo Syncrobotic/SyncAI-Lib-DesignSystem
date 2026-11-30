@@ -24,6 +24,7 @@ const run = async (ms: number) => {
 const press = (name: string | RegExp) => act(async () => void fireEvent.click(screen.getByRole("button", { name })))
 const type = (text: string) => fireEvent.change(screen.getByRole("textbox"), { target: { value: text } })
 const submit = () => act(async () => void fireEvent.submit(screen.getByRole("textbox").closest("form")!))
+const outcome = () => document.querySelector<HTMLElement>("[data-slot=agent-run-gate-panel] [role=status]")!
 const eyebrow = () => document.querySelector("[data-slot=agent-run-gate] .inline-flex.h-\\(--h-tag\\)")!.textContent
 
 describe("agent-run-gate", () => {
@@ -63,7 +64,7 @@ describe("agent-run-gate", () => {
     expect(step("confirm").textContent).toContain("Skipped: it depends on “Send the new routes to 3 robots”, which you denied")
     // "schedule" depends on "confirm": skipped too, however far down.
     expect(step("schedule").textContent).toContain("which you denied")
-    expect(screen.getByRole("status").textContent).toContain("You denied it: Bay C has a delivery at 23:00. No robot moved.")
+    expect(outcome().textContent).toContain("You denied it: Bay C has a delivery at 23:00. No robot moved.")
     // The step that does not depend on the denied one still runs.
     await run(5000)
     expect(statusOf("note")).toBe("done")
@@ -126,7 +127,7 @@ describe("agent-run-gate", () => {
     await press("Deny")
     type("Not tonight.")
     await submit()
-    expect(document.activeElement).toBe(screen.getByRole("status"))
+    expect(document.activeElement).toBe(outcome())
     // Every step that opens is a button (the Trace's collapsible trigger).
     expect(step("dispatch").querySelector("button[aria-expanded]")).toBeTruthy()
   })

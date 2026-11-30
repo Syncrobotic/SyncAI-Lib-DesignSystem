@@ -1,13 +1,16 @@
-// @syncrobotic/agent-chat v0.61.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
+// @syncrobotic/agent-chat v0.63.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
 "use client"
 
 import * as React from "react"
-import { Sparkles } from "lucide-react"
+import { CircleAlert, Sparkles } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
+import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
+import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
+import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Citations, CitationSources, citationMarker, type CitationSource } from "@/registry/syncrobotic/ui/citations"
+import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Message, MessageMeta } from "@/registry/syncrobotic/ui/message"
 import { MessageActions, type MessageFeedback } from "@/registry/syncrobotic/ui/message-actions"
@@ -22,8 +25,8 @@ import { Trace, TraceItem, type TraceStatus } from "@/registry/syncrobotic/ui/tr
 /*
   A conversation with the fleet's assistant: Message turns in a MessageScroller, the PromptComposer at its foot, answers
   streaming as Markdown with sources, tool calls as a Trace. The assistant never moves a robot: it drafts a proposal a
-  person approves (agent-approval). The streaming is a script so the block runs without a model: replace `respond` and
-  the timer in `play` with your API's stream (append each chunk to the turn's text, set the phase as the request goes).
+  person approves (agent-approval). The turns are yours: `onSend` adds the question and an answer in `streaming`, and
+  each chunk of your model's stream appends to that turn's `text` until its `phase` is done or stopped.
 */
 
 /** One tool call the assistant made, as a Trace step. */
@@ -33,14 +36,14 @@ export type AgentChatStep = { title: string; tool: string; status?: TraceStatus;
 export type AgentChatProposal = { title: string; detail: string; href: string; action: string }
 
 export type AgentChatTurn =
-  | { id: string; role: "system"; time: string; dateTime?: string; text: string }
-  | { id: string; role: "user"; name?: string; time: string; dateTime?: string; text: string }
-  | { id: string; role: "tool"; name: string; time: string; dateTime?: string; steps: AgentChatStep[] }
+  | { id: string; role: "system"; time?: string; dateTime?: string; text: string }
+  | { id: string; role: "user"; name?: string; time?: string; dateTime?: string; text: string }
+  | { id: string; role: "tool"; name: string; time?: string; dateTime?: string; steps: AgentChatStep[] }
   | {
       id: string
       role: "assistant"
       name?: string
-      time: string
+      time?: string
       dateTime?: string
       /** Markdown, citing `sources` as [1], [2]. */
       text: string
@@ -164,11 +167,36 @@ export function sampleAgentChatRespond(prompt: string): AgentChatReply {
 
 // ---------- The conversation ----------
 
-const reasons = [
-  { value: "facts", label: "Wrong facts" },
-  { value: "request", label: "Did not follow the request" },
-  { value: "other", label: "Something else" },
-]
+export type AgentChatLabels = {
+  composer: string
+  placeholder: string
+  empty: string
+  emptyBody: string
+  suggestions: string
+  needsApproval: string
+  reasons: { facts: string; request: string; other: string }
+  denied: string
+  failed: string
+  failedBody: string
+  errors: Record<string, string>
+  dismiss: string
+  data?: Partial<DataStateLabels>
+}
+
+export const defaultAgentChatLabels: AgentChatLabels = {
+  composer: "Message the assistant",
+  placeholder: "Ask about your fleet",
+  empty: "Ask about your fleet",
+  emptyBody: "The assistant reads robot states, the schedule and open incidents. A person approves anything that moves a robot.",
+  suggestions: "Suggested questions",
+  needsApproval: "Needs approval",
+  reasons: { facts: "Wrong facts", request: "Did not follow the request", other: "Something else" },
+  denied: "You need the agents:chat permission. A project admin can grant it.",
+  failed: "That message was not sent",
+  failedBody: "It is back in the box. Try again.",
+  errors: {},
+  dismiss: "Dismiss",
+}
 
 // Stable, so the Markdown's finished blocks are not drawn again on every token.
 const markdownAt = {
@@ -176,136 +204,101 @@ const markdownAt = {
   3: { cite: citationMarker, headingLevel: 3 },
 } as const
 
-// The script's pace: the first words after this, then a few words (or, under reduced motion, a sentence) per tick.
-const FIRST_MS = 400
-const TICK_MS = 50
-const SENTENCE_MS = 500
-
-/** The time now, as the turns show it: 24-hour, as the sample and the zh-TW labels write it. */
-const clock = () => {
-  const d = new Date()
-  const pad = (n: number) => String(n).padStart(2, "0")
-  return { time: `${pad(d.getHours())}:${pad(d.getMinutes())}`, dateTime: d.toISOString() }
-}
-
 export type AgentChatContentProps = {
-  /** The turns at first, oldest first. An empty list shows the suggested prompts. */
-  defaultTurns?: AgentChatTurn[]
+  /** The conversation, oldest first. An empty list shows the suggested prompts. */
+  turns: AgentChatTurn[]
   /** The questions a new conversation offers as chips; one press sends it. */
   suggestions?: string[]
-  /** The answer to a prompt. The sample's script by default; replace it (and `play`) with your model's stream. */
-  respond?: (prompt: string) => AgentChatReply
-  /** The person's name on their turns. */
+  /**
+   * Sends a prompt: add the person's turn and an assistant turn in `streaming`, then append your stream's chunks to its
+   * `text`. Reject with an error `code` to refuse; the text goes back in the box.
+   */
+  onSend?: (text: string) => void | Promise<void>
+  /** Stop while an answer arrives: end your stream and set that turn's phase to `stopped`. */
+  onStop?: () => void | Promise<void>
+  /** Offered on the latest answer once it has settled. */
+  onRegenerate?: (turnId: string) => void | Promise<void>
+  /** Good or bad per answer, by turn id; kept inside when omitted. */
+  feedback?: Record<string, MessageFeedback | null>
+  onFeedbackChange?: (turnId: string, feedback: MessageFeedback | null) => void
+  /** The name on the person's turns that carry none. */
   userName?: string
-  /** The assistant's name on its turns. */
+  /** The name on the assistant's turns that carry none. */
   assistantName?: string
   /** The level of the Sources heading and of headings in the answers: 2 under a page's title, 3 in a sheet or a section. */
   headingLevel?: 2 | 3
+  /** Loading the conversation: a data state in place of the scroller. */
+  state?: DataStateKind
+  error?: DataStateError | null
+  onRetry?: () => void
+  can?: (permission: string) => boolean
+  permissions?: { send?: string }
+  locale?: string
+  /** IANA zone for a turn's `dateTime` when it has no `time`. */
+  timeZone?: string
+  labels?: Partial<AgentChatLabels>
   className?: string
 }
 
 /**
- * The conversation without a frame: the scroller that fills its container's height and the composer at its foot. Put it
- * in a column with a height (your shell's content area, a sheet, a panel) and give it `min-h-0 flex-1` or `h-full`.
+ * The conversation without a frame, from your turns: the scroller that fills its container's height and the composer at
+ * its foot. Put it in a column with a height (your shell's content area, a sheet, a panel) and give it `min-h-0 flex-1`
+ * or `h-full`.
  */
 export function AgentChatContent({
-  defaultTurns = sampleAgentChatTurns,
-  suggestions = sampleAgentChatSuggestions,
-  respond = sampleAgentChatRespond,
-  userName = sampleUserName,
-  assistantName = "Fleet assistant",
+  turns,
+  suggestions = [],
+  onSend,
+  onStop,
+  onRegenerate,
+  feedback: feedbackProp,
+  onFeedbackChange,
+  userName,
+  assistantName,
   headingLevel = 2,
+  state = "ready",
+  error,
+  onRetry,
+  can,
+  permissions,
+  locale,
+  timeZone,
+  labels,
   className,
 }: AgentChatContentProps) {
-  const [turns, setTurns] = React.useState(defaultTurns)
-  const [feedback, setFeedback] = React.useState<Record<string, MessageFeedback | null>>({})
+  const l = { ...defaultAgentChatLabels, ...labels }
+  const maySend = can ? can(permissions?.send ?? "agents:chat") : true
+  const [ownFeedback, setOwnFeedback] = React.useState<Record<string, MessageFeedback | null>>({})
+  const feedback = feedbackProp ?? ownFeedback
+  const [draft, setDraft] = React.useState("")
+  const [failure, setFailure] = React.useState<string | null>(null)
   const root = React.useRef<HTMLDivElement>(null)
-  const nextId = React.useRef(0)
-  // The answer arriving now: its turn, its timer and how long it has run, so Stop ends it where it is.
-  const live = React.useRef<{ id: string; timer: ReturnType<typeof setTimeout> | undefined; elapsed: number } | null>(null)
-  React.useEffect(
-    () => () => {
-      clearTimeout(live.current?.timer)
-      live.current = null
-    },
-    [],
-  )
 
   const streaming = turns.some((t) => t.role === "assistant" && (t.phase === "streaming" || t.phase === "queued"))
   const lastAnswer = [...turns].reverse().find((t) => t.role === "assistant")?.id
-
-  const update = (id: string, change: (t: Extract<AgentChatTurn, { role: "assistant" }>) => Partial<Extract<AgentChatTurn, { role: "assistant" }>>) =>
-    setTurns((ts) => ts.map((t) => (t.id === id && t.role === "assistant" ? { ...t, ...change(t) } : t)))
-
-  // The fake stream: the reply's words a few at a time (a sentence at a time under reduced motion), on one timer.
-  const play = (id: string, reply: AgentChatReply) => {
-    clearTimeout(live.current?.timer)
-    const reduced = prefersReducedMotion()
-    const parts = reduced ? reply.text.split(/(?<=[.!?:]\s+|\n+)/) : reply.text.split(/(?<=\s)/)
-    const step = reduced ? 1 : 3
-    const every = reduced ? SENTENCE_MS : TICK_MS
-    let shown = 0
-    const run = { id, timer: undefined as ReturnType<typeof setTimeout> | undefined, elapsed: 0 }
-    live.current = run
-    const tick = () => {
-      shown = Math.min(parts.length, shown + step)
-      run.elapsed = run.elapsed === 0 ? FIRST_MS : run.elapsed + every
-      const text = parts.slice(0, shown).join("")
-      const done = shown >= parts.length
-      update(id, () =>
-        done
-          ? { text, phase: "done", durationMs: run.elapsed, tokens: 380 + Math.round(text.length / 4) }
-          : { text, phase: "streaming" },
-      )
-      if (done) live.current = null
-      else run.timer = setTimeout(tick, every)
-    }
-    run.timer = setTimeout(tick, FIRST_MS)
-  }
-
-  const stop = () => {
-    const run = live.current
-    if (!run) return
-    clearTimeout(run.timer)
-    live.current = null
-    update(run.id, () => ({ phase: "stopped", durationMs: run.elapsed || undefined }))
-  }
+  const reasons = (["facts", "request", "other"] as const).map((value) => ({ value, label: l.reasons[value] }))
+  const timeOf = (t: AgentChatTurn) => t.time ?? (t.dateTime ? formatAbsolute(t.dateTime, { locale, timeZone, precision: "time" }) : undefined)
 
   const send = (text: string): boolean => {
-    if (streaming) return false
-    const reply = respond(text)
-    const { time, dateTime } = clock()
-    const n = nextId.current++
-    const answer: AgentChatTurn = {
-      id: `a-${n}`,
-      role: "assistant",
-      name: assistantName,
-      time,
-      dateTime,
-      text: "",
-      phase: "streaming",
-      sources: reply.sources,
-      proposal: reply.proposal,
-      model: "Large",
+    if (streaming || !onSend || !maySend) return false
+    setFailure(null)
+    // The box clears at once; a refusal puts the text back, so nothing typed is lost.
+    const refused = (e: unknown) => {
+      if (isStepUpCancelled(e)) return
+      setDraft(text)
+      setFailure(errorCodeOf(e) ?? "UNKNOWN")
     }
-    setTurns((ts) => [
-      ...ts,
-      { id: `q-${n}`, role: "user", name: userName, time, dateTime, text },
-      ...(reply.steps?.length ? [{ id: `t-${n}`, role: "tool" as const, name: "Fleet data", time, dateTime, steps: reply.steps }] : []),
-      answer,
-    ])
-    play(answer.id, reply)
+    try {
+      void Promise.resolve(onSend(text)).catch(refused)
+    } catch (e) {
+      refused(e)
+    }
     return true
   }
 
-  const regenerate = (id: string) => {
-    const i = turns.findIndex((t) => t.id === id)
-    const question = turns.slice(0, i).reverse().find((t) => t.role === "user")
-    if (streaming || !question || question.role !== "user") return
-    const reply = respond(question.text)
-    update(id, () => ({ text: "", phase: "streaming", durationMs: undefined, tokens: undefined, sources: reply.sources, proposal: reply.proposal }))
-    setFeedback((f) => ({ ...f, [id]: null }))
-    play(id, reply)
+  const setFeedback = (id: string, v: MessageFeedback | null) => {
+    if (feedbackProp === undefined) setOwnFeedback((f) => ({ ...f, [id]: v }))
+    onFeedbackChange?.(id, v)
   }
 
   // A chip leaves with the empty state it sat in: focus goes to the composer, never to the page.
@@ -316,47 +309,77 @@ export function AgentChatContent({
 
   return (
     <div ref={root} data-slot="agent-chat" className={cn("flex h-full min-h-0 flex-col", className)}>
-      <MessageScroller
-        className="min-h-0 flex-1"
-        contentClassName="mx-auto w-full max-w-3xl min-h-full px-4 py-6"
-        empty={
-          <EmptyState
-            icon={Sparkles}
-            title="Ask about your fleet"
-            description="The assistant reads robot states, the schedule and open incidents. A person approves anything that moves a robot."
-            className="my-auto"
-            action={
-              <ul aria-label="Suggested questions" className="flex flex-wrap justify-center gap-2">
-                {suggestions.map((q) => (
-                  <li key={q} className="flex">
-                    <Button variant="outline" size="sm" onClick={() => sendSuggestion(q)}>
-                      {q}
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            }
-          />
-        }
-      >
-        {turns.map((t) => (
-          <TurnView
-            key={t.id}
-            turn={t}
-            latest={t.id === lastAnswer}
-            headingLevel={headingLevel}
-            feedback={feedback[t.id] ?? null}
-            onFeedback={(v) => setFeedback((f) => ({ ...f, [t.id]: v }))}
-            onRegenerate={t.id === lastAnswer && !streaming ? () => regenerate(t.id) : undefined}
-          />
-        ))}
-      </MessageScroller>
-      <div className="mx-auto w-full max-w-3xl px-4 pb-4">
+      {state === "ready" || state === "empty" || state === "stale" ? (
+        <MessageScroller
+          className="min-h-0 flex-1"
+          contentClassName="mx-auto w-full max-w-3xl min-h-full px-4 py-6"
+          empty={
+            <EmptyState
+              icon={Sparkles}
+              title={l.empty}
+              description={l.emptyBody}
+              className="my-auto"
+              action={
+                suggestions.length && onSend && maySend ? (
+                  <ul aria-label={l.suggestions} className="flex flex-wrap justify-center gap-2">
+                    {suggestions.map((q) => (
+                      <li key={q} className="flex">
+                        <Button variant="outline" size="sm" onClick={() => sendSuggestion(q)}>
+                          {q}
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : undefined
+              }
+            />
+          }
+        >
+          {turns.map((t) => (
+            <TurnView
+              key={t.id}
+              turn={t}
+              time={timeOf(t)}
+              name={t.role === "user" ? (t.name ?? userName) : t.role === "assistant" ? (t.name ?? assistantName) : undefined}
+              latest={t.id === lastAnswer}
+              headingLevel={headingLevel}
+              feedback={feedback[t.id] ?? null}
+              onFeedback={(v) => setFeedback(t.id, v)}
+              onRegenerate={onRegenerate && t.id === lastAnswer && !streaming ? () => void onRegenerate(t.id) : undefined}
+              reasons={reasons}
+              needsApproval={l.needsApproval}
+            />
+          ))}
+        </MessageScroller>
+      ) : (
+        <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col px-4 py-6">
+          <DataState state={state} error={error} onRetry={onRetry} labels={l.data} />
+        </div>
+      )}
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 pb-4">
+        {failure && (
+          <Alert tone="danger">
+            <CircleAlert aria-hidden="true" />
+            <AlertTitle>{l.failed}</AlertTitle>
+            <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+              <span>{l.errors[failure] ?? l.failedBody}</span>
+              <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                {l.dismiss}
+              </Button>
+            </AlertDescription>
+          </Alert>
+        )}
+        {/* Without the permission the box stays in view, disabled, and says why. */}
         <PromptComposer
+          value={draft}
+          onValueChange={setDraft}
           onSubmit={(text) => send(text)}
-          onStop={stop}
+          onStop={onStop ? () => void onStop() : undefined}
           streaming={streaming}
-          labels={{ label: "Message the assistant", placeholder: "Ask about your fleet" }}
+          disabled={!onSend || !maySend}
+          disabledReason={maySend ? undefined : l.denied}
+          locale={locale}
+          labels={{ label: l.composer, placeholder: l.placeholder }}
         />
       </div>
     </div>
@@ -365,34 +388,42 @@ export function AgentChatContent({
 
 function TurnView({
   turn,
+  time,
+  name,
   latest,
   headingLevel,
   feedback,
   onFeedback,
   onRegenerate,
+  reasons,
+  needsApproval,
 }: {
   turn: AgentChatTurn
+  time?: string
+  name?: string
   latest: boolean
   headingLevel: 2 | 3
   feedback: MessageFeedback | null
   onFeedback: (v: MessageFeedback | null) => void
   onRegenerate?: () => void
+  reasons: { value: string; label: string }[]
+  needsApproval: string
 }) {
   if (turn.role === "system")
     return (
-      <Message role="system" time={turn.time} dateTime={turn.dateTime}>
+      <Message role="system" time={time} dateTime={turn.dateTime}>
         <p className="text-sm text-muted-foreground">{turn.text}</p>
       </Message>
     )
   if (turn.role === "user")
     return (
-      <Message role="user" name={turn.name} time={turn.time} dateTime={turn.dateTime} align="end">
+      <Message role="user" name={name} time={time} dateTime={turn.dateTime} align="end">
         <p className="whitespace-pre-wrap">{turn.text}</p>
       </Message>
     )
   if (turn.role === "tool")
     return (
-      <Message role="tool" name={turn.name} time={turn.time} dateTime={turn.dateTime}>
+      <Message role="tool" name={turn.name} time={time} dateTime={turn.dateTime}>
         <Trace size="sm">
           {turn.steps.map((s) => (
             <TraceItem key={s.tool + s.title} status={s.status ?? "done"} title={s.title} meta={s.tool} duration={s.durationMs} description={s.description} />
@@ -409,8 +440,8 @@ function TurnView({
   return (
     <Message
       role="assistant"
-      name={turn.name}
-      time={turn.time}
+      name={name}
+      time={time}
       dateTime={turn.dateTime}
       status={arriving ? "streaming" : undefined}
       actions={
@@ -435,17 +466,17 @@ function TurnView({
       ) : (
         answer
       )}
-      {turn.proposal && settled && <ProposalLink proposal={turn.proposal} />}
+      {turn.proposal && settled && <ProposalLink proposal={turn.proposal} needsApproval={needsApproval} />}
     </Message>
   )
 }
 
 /** The assistant's draft, pointed to rather than acted on: a person approves it where approvals live. */
-function ProposalLink({ proposal: p }: { proposal: AgentChatProposal }) {
+function ProposalLink({ proposal: p, needsApproval }: { proposal: AgentChatProposal; needsApproval: string }) {
   return (
     <div data-slot="agent-chat-proposal" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md p-4 ring-1 ring-border">
       <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
-        <InlineStatus status="warning">Needs approval</InlineStatus>
+        <InlineStatus status="warning">{needsApproval}</InlineStatus>
         <span className="text-sm font-medium">{p.title}</span>
         <span className="text-xs text-muted-foreground">{p.detail}</span>
       </div>

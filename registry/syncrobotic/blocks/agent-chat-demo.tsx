@@ -1,4 +1,4 @@
-// @syncrobotic/agent-chat-demo v0.61.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
+// @syncrobotic/agent-chat-demo v0.63.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,13 +6,115 @@ import { Sparkles, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { FleetTable } from "@/registry/syncrobotic/blocks/fleet-table"
-import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
+import { prefersReducedMotion, useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
-import { AgentChatContent, type AgentChatContentProps, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
+import {
+  AgentChatContent,
+  type AgentChatContentProps,
+  type AgentChatReply,
+  type AgentChatTurn,
+  sampleAgentChatRespond,
+  sampleAgentChatSuggestions,
+  sampleAgentChatTurns,
+} from "@/registry/syncrobotic/blocks/agent-chat"
 
 // AgentChatContent on sample data in a sample app shell: the agent-chat demo, to see it working or to start a
-// prototype.
+// prototype. The answers stream from a script on a timer, where your product appends its model's stream.
+
+type Answer = Extract<AgentChatTurn, { role: "assistant" }>
+
+// The script's pace: the first words after this, then a few words (or, under reduced motion, a sentence) per tick.
+const FIRST_MS = 400
+const TICK_MS = 50
+const SENTENCE_MS = 500
+
+export type SampleChatOptions = {
+  defaultTurns?: AgentChatTurn[]
+  /** The answer to a prompt: the sample's script by default. */
+  respond?: (prompt: string) => AgentChatReply
+  userName?: string
+  assistantName?: string
+}
+
+/** The sample's conversation: turns in state, and the script that streams each answer into them. */
+function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAgentChatRespond, userName = sampleUser.name, assistantName = "Fleet assistant" }: SampleChatOptions) {
+  const [turns, setTurns] = React.useState(defaultTurns)
+  const nextId = React.useRef(0)
+  // The answer arriving now: its turn, its timer and how long it has run, so Stop ends it where it is.
+  const live = React.useRef<{ id: string; timer: ReturnType<typeof setTimeout> | undefined; elapsed: number } | null>(null)
+  React.useEffect(
+    () => () => {
+      clearTimeout(live.current?.timer)
+      live.current = null
+    },
+    [],
+  )
+
+  const update = (id: string, change: Partial<Answer>) => setTurns((ts) => ts.map((t) => (t.id === id && t.role === "assistant" ? { ...t, ...change } : t)))
+
+  const play = (id: string, reply: AgentChatReply) => {
+    clearTimeout(live.current?.timer)
+    const reduced = prefersReducedMotion()
+    const parts = reduced ? reply.text.split(/(?<=[.!?:]\s+|\n+)/) : reply.text.split(/(?<=\s)/)
+    const step = reduced ? 1 : 3
+    const every = reduced ? SENTENCE_MS : TICK_MS
+    let shown = 0
+    const run = { id, timer: undefined as ReturnType<typeof setTimeout> | undefined, elapsed: 0 }
+    live.current = run
+    const tick = () => {
+      shown = Math.min(parts.length, shown + step)
+      run.elapsed = run.elapsed === 0 ? FIRST_MS : run.elapsed + every
+      const text = parts.slice(0, shown).join("")
+      const done = shown >= parts.length
+      update(id, done ? { text, phase: "done", durationMs: run.elapsed, tokens: 380 + Math.round(text.length / 4) } : { text, phase: "streaming" })
+      if (done) live.current = null
+      else run.timer = setTimeout(tick, every)
+    }
+    run.timer = setTimeout(tick, FIRST_MS)
+  }
+
+  const onStop = () => {
+    const run = live.current
+    if (!run) return
+    clearTimeout(run.timer)
+    live.current = null
+    update(run.id, { phase: "stopped", durationMs: run.elapsed || undefined })
+  }
+
+  const onSend = (text: string) => {
+    const reply = respond(text)
+    const dateTime = new Date().toISOString()
+    const n = nextId.current++
+    const answer: Answer = { id: `a-${n}`, role: "assistant", name: assistantName, dateTime, text: "", phase: "streaming", sources: reply.sources, proposal: reply.proposal, model: "Large" }
+    setTurns((ts) => [
+      ...ts,
+      { id: `q-${n}`, role: "user", name: userName, dateTime, text },
+      ...(reply.steps?.length ? [{ id: `t-${n}`, role: "tool" as const, name: "Fleet data", dateTime, steps: reply.steps }] : []),
+      answer,
+    ])
+    play(answer.id, reply)
+  }
+
+  const onRegenerate = (id: string) => {
+    const i = turns.findIndex((t) => t.id === id)
+    const question = turns.slice(0, i).reverse().find((t) => t.role === "user")
+    if (!question || question.role !== "user") return
+    const reply = respond(question.text)
+    update(id, { text: "", phase: "streaming", durationMs: undefined, tokens: undefined, sources: reply.sources, proposal: reply.proposal })
+    play(id, reply)
+  }
+
+  return { turns, onSend, onStop, onRegenerate }
+}
+
+type DemoProps = SampleChatOptions & Omit<AgentChatContentProps, "turns" | "className" | "headingLevel">
+
+/** The sample's conversation in AgentChatContent, its script running the stream. */
+function SampleChat({ defaultTurns, respond, userName, assistantName, headingLevel, className, ...props }: DemoProps & Pick<AgentChatContentProps, "headingLevel" | "className">) {
+  const chat = useSampleChat({ defaultTurns, respond, userName, assistantName })
+  return <AgentChatContent {...chat} suggestions={sampleAgentChatSuggestions} {...props} headingLevel={headingLevel} className={className} />
+}
 
 // ---------- The two frames ----------
 
@@ -21,7 +123,7 @@ import { AgentChatContent, type AgentChatContentProps, sampleAgentChatTurns } fr
  * page, a side sheet (AgentChatSheet) or content (AgentChatContent). As a page the conversation fills the content area
  * under the top bar, the composer pinned at its foot. New conversation clears it to the suggested prompts.
  */
-export function AgentChat({ defaultTurns = sampleAgentChatTurns, ...props }: Omit<AgentChatContentProps, "className" | "headingLevel">) {
+export function AgentChat({ defaultTurns = sampleAgentChatTurns, ...props }: DemoProps) {
   const [session, setSession] = React.useState(0)
   return (
     <AppShell
@@ -39,7 +141,7 @@ export function AgentChat({ defaultTurns = sampleAgentChatTurns, ...props }: Omi
     >
       {/* Size containment: the conversation takes the content area's height and scrolls inside it, instead of growing the
           area (a scrolling <main>) to the length of the conversation. */}
-      <AgentChatContent key={session} {...props} defaultTurns={session === 0 ? defaultTurns : []} headingLevel={2} className="contain-size" />
+      <SampleChat key={session} {...props} defaultTurns={session === 0 ? defaultTurns : []} headingLevel={2} className="contain-size" />
     </AppShell>
   )
 }
@@ -55,7 +157,7 @@ export function AgentChatSheet({
   defaultOpen,
   focusOnOpen = true,
   ...props
-}: Omit<AgentChatContentProps, "className" | "headingLevel"> & {
+}: DemoProps & {
   defaultOpen?: boolean
   /** false for previews that open on load, so the page around them keeps its focus. */
   focusOnOpen?: boolean
@@ -117,7 +219,7 @@ export function AgentChatSheet({
             <X aria-hidden="true" className="size-5" />
           </SheetClose>
         </SheetHeader>
-        <AgentChatContent {...props} headingLevel={3} className="flex-1" />
+        <SampleChat {...props} headingLevel={3} className="flex-1" />
       </SheetContent>
     </Sheet>
   )

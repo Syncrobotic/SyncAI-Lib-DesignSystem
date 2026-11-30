@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { CircleAlert, Square } from "lucide-react"
 import { Island, IslandNotice, IslandNotifications, IslandRobots, IslandStatus, type IslandRobot } from "@/registry/syncrobotic/shell/island"
-import { AppShellControl } from "@/registry/syncrobotic/blocks/app-shell-control"
+import { AppShellControlDemo } from "@/site/app-shell-control-demo"
 
 afterEach(() => {
   cleanup()
@@ -118,7 +118,7 @@ describe("the panels", () => {
 
 describe("app-shell-control", () => {
   it("switches robot from the island and keeps the stop in the dock", () => {
-    render(<AppShellControl />)
+    render(<AppShellControlDemo />)
     fireEvent.click(screen.getAllByRole("button", { name: /Patrol dog 7F3A/ })[0]!)
     fireEvent.click(within(screen.getByRole("region", { name: "Switch robot" })).getByRole("button", { name: /Patrol dog DAA6/ }))
     expect(screen.queryByRole("region", { name: "Switch robot" })).toBeNull()
@@ -127,7 +127,7 @@ describe("app-shell-control", () => {
 
   it("a stop turns the island's edge danger with a notice that stays, and its reply is cleared on unmount", () => {
     vi.useFakeTimers()
-    const { unmount } = render(<AppShellControl />)
+    const { unmount } = render(<AppShellControlDemo />)
     // The stop fires at the touch (pointer down), as on the robot.
     fireEvent.pointerDown(screen.getByRole("button", { name: /stop/i }))
     act(() => vi.advanceTimersByTime(800))

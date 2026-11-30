@@ -98,6 +98,15 @@ const controlled = [
   ["auth-2fa", "AuthTwoFactorContent"],
   ["settings-notifications", "SettingsNotificationsContent"],
   ["settings-billing", "SettingsBillingContent"],
+  ["agent-runs", "AgentRunsContent"],
+  ["agent-trace", "AgentTraceContent"],
+  ["agent-approval", "AgentApprovalContent"],
+  ["agent-chat", "AgentChatContent"],
+  ["agent-run-gate", "AgentRunGateContent"],
+  ["agent-run-outcome", "AgentRunOutcomeContent"],
+  ["agent-tool-permissions", "AgentToolPermissionsContent"],
+  ["app-shell-mobile-tabs", "AppShellMobileTabs"],
+  ["app-shell-control", "AppShellControl"],
   ["status-pages", "NotFoundPage, NoAccessPage, ErrorPage"],
 ] as const
 

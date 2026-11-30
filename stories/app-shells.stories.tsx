@@ -6,13 +6,13 @@ import { DataCatalogContent } from "@/registry/syncrobotic/blocks/data-catalog"
 import { DataCatalog } from "@/registry/syncrobotic/blocks/data-catalog-demo"
 import { DatasetDetail } from "@/registry/syncrobotic/blocks/dataset-detail-demo"
 import { GovernanceTodo } from "@/registry/syncrobotic/blocks/governance-todo-demo"
-import { AgentChatContent } from "@/registry/syncrobotic/blocks/agent-chat"
+import { AgentChatContent, sampleAgentChatTurns } from "@/registry/syncrobotic/blocks/agent-chat"
 import { AgentChat, AgentChatSheet } from "@/registry/syncrobotic/blocks/agent-chat-demo"
 import { sampleAgentRun } from "@/registry/syncrobotic/blocks/agent-run-gate"
 import { AgentRunGate } from "@/registry/syncrobotic/blocks/agent-run-gate-demo"
 import { sampleAgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
 import { AgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome-demo"
-import { AgentToolPermissionsContent } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import { AgentToolPermissionsContent, sampleToolAgents, sampleToolPolicies } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
 import { AgentToolPermissions } from "@/registry/syncrobotic/blocks/agent-tool-permissions-demo"
 import { SignIn } from "@/registry/syncrobotic/blocks/sign-in"
 import { ErrorPage, LoadingPage, NoAccessPage, NotFoundPage, OfflinePage } from "@/registry/syncrobotic/blocks/status-pages"
@@ -220,7 +220,7 @@ export const AgentChatInOwnFrame: S = {
   render: () => (
     <div className="p-4">
       <div className="flex h-128 flex-col overflow-hidden rounded-md bg-card ring-1 ring-border">
-        <AgentChatContent />
+        <AgentChatContent turns={sampleAgentChatTurns} onSend={() => {}} />
       </div>
     </div>
   ),
@@ -259,7 +259,7 @@ export const AgentToolPermissionsScreen: S = { render: () => <AgentToolPermissio
 export const AgentToolPermissionsInOwnFrame: S = {
   render: () => (
     <div className="p-4">
-      <AgentToolPermissionsContent calls={[]} />
+      <AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={async () => {}} calls={{ items: [], total: 0 }} />
     </div>
   ),
 }

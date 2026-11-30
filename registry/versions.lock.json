@@ -40,8 +40,8 @@
     "hash": "c73671ae05fd9bf5"
   },
   "labels-zh-tw": {
-    "version": "0.62.0",
-    "hash": "fd3a559703a3f597"
+    "version": "0.63.0",
+    "hash": "cefa04086158e63d"
   },
   "ros": {
     "version": "0.53.0",
@@ -848,12 +848,12 @@
     "hash": "96c445331bf91a34"
   },
   "app-shell-mobile-tabs": {
-    "version": "0.53.0",
-    "hash": "4f287c993362ec70"
+    "version": "0.63.0",
+    "hash": "6a6a86ee17c444b8"
   },
   "app-shell-control": {
-    "version": "0.53.0",
-    "hash": "1898ff3e82455e29"
+    "version": "0.63.0",
+    "hash": "bb72ee9020098321"
   },
   "stats-meters": {
     "version": "0.53.0",
@@ -1080,52 +1080,52 @@
     "hash": "e85fda1534ee6214"
   },
   "agent-runs": {
-    "version": "0.61.0",
-    "hash": "c84e5a6c3b5b9bdc"
+    "version": "0.63.0",
+    "hash": "8df95f7dad0f92cc"
   },
   "agent-runs-demo": {
-    "version": "0.61.0",
-    "hash": "bb0f7ee3623144cb"
+    "version": "0.63.0",
+    "hash": "387a24f463671a33"
   },
   "agent-trace": {
-    "version": "0.61.0",
-    "hash": "176a69881600b3fe"
+    "version": "0.63.0",
+    "hash": "281601e07612f6ce"
   },
   "agent-trace-demo": {
-    "version": "0.61.0",
-    "hash": "552dc320bafe396f"
+    "version": "0.63.0",
+    "hash": "ff1b3b53ebba3376"
   },
   "agent-approval": {
-    "version": "0.61.0",
-    "hash": "ee2de63cbaa84dc7"
+    "version": "0.63.0",
+    "hash": "bbc01527c758b55d"
   },
   "agent-approval-demo": {
-    "version": "0.61.0",
-    "hash": "0c25af03c9561481"
+    "version": "0.63.0",
+    "hash": "f2cce331c3629686"
   },
   "agent-chat": {
-    "version": "0.61.0",
-    "hash": "adef3db82e93358f"
+    "version": "0.63.0",
+    "hash": "9499ac220eee2940"
   },
   "agent-chat-demo": {
-    "version": "0.61.0",
-    "hash": "f6b762b40e959309"
+    "version": "0.63.0",
+    "hash": "6c0516f36cca7fbc"
   },
   "agent-run-gate": {
-    "version": "0.61.0",
-    "hash": "32f32e8e198ec4db"
+    "version": "0.63.0",
+    "hash": "5df6b240187d9b69"
   },
   "agent-run-gate-demo": {
-    "version": "0.61.0",
-    "hash": "86c2859b9b168d44"
+    "version": "0.63.0",
+    "hash": "9f063132b0437667"
   },
   "agent-run-outcome": {
-    "version": "0.61.0",
-    "hash": "af7e79298963c753"
+    "version": "0.63.0",
+    "hash": "6f1c05a0910a6cb3"
   },
   "agent-run-outcome-demo": {
-    "version": "0.61.0",
-    "hash": "298175d73f9048a0"
+    "version": "0.63.0",
+    "hash": "8fc0480849a6d966"
   },
   "markdown": {
     "version": "0.53.0",
@@ -1136,11 +1136,11 @@
     "hash": "75747d7eb91acac0"
   },
   "agent-tool-permissions": {
-    "version": "0.61.0",
-    "hash": "ee03c0be202218e2"
+    "version": "0.63.0",
+    "hash": "2853b08de7a3f2ed"
   },
   "agent-tool-permissions-demo": {
-    "version": "0.61.0",
-    "hash": "b93a67e502be381d"
+    "version": "0.63.0",
+    "hash": "338536f6b08519d5"
   }
 }

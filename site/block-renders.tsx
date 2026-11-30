@@ -44,8 +44,8 @@ const RadialChartGoal = dynamic(() => import("@/registry/syncrobotic/blocks/radi
 const RadialChartCapacity = dynamic(() => import("@/registry/syncrobotic/blocks/radial-chart-capacity").then((m) => m.RadialChartCapacity))
 const HeatmapWeekHours = dynamic(() => import("@/registry/syncrobotic/blocks/heatmap-week-hours").then((m) => m.HeatmapWeekHours))
 const HeatmapZones = dynamic(() => import("@/registry/syncrobotic/blocks/heatmap-zones").then((m) => m.HeatmapZones))
-const AppShellMobileTabs = dynamic(() => import("@/registry/syncrobotic/blocks/app-shell-mobile-tabs").then((m) => m.AppShellMobileTabs))
-const AppShellControl = dynamic(() => import("@/registry/syncrobotic/blocks/app-shell-control").then((m) => m.AppShellControl))
+const AppShellMobileTabsDemo = dynamic(() => import("./app-shell-mobile-tabs-demo").then((m) => m.AppShellMobileTabsDemo))
+const AppShellControlDemo = dynamic(() => import("./app-shell-control-demo").then((m) => m.AppShellControlDemo))
 const StatsMeters = dynamic(() => import("@/registry/syncrobotic/blocks/stats-meters").then((m) => m.StatsMeters))
 const StatsFiltered = dynamic(() => import("@/registry/syncrobotic/blocks/stats-filtered").then((m) => m.StatsFiltered))
 const CardSite = dynamic(() => import("@/registry/syncrobotic/blocks/card-site").then((m) => m.CardSite))
@@ -286,8 +286,8 @@ export const blockRenders: Record<string, () => React.ReactNode> = {
   "agent-run-gate": () => <AgentRunGate />,
   "agent-run-outcome": () => <AgentRunOutcome />,
   "agent-tool-permissions": () => <AgentToolPermissions />,
-  "app-shell-mobile-tabs": () => <AppShellMobileTabs />,
-  "app-shell-control": () => <AppShellControl />,
+  "app-shell-mobile-tabs": () => <AppShellMobileTabsDemo />,
+  "app-shell-control": () => <AppShellControlDemo />,
   "stats-meters": () => (
       <div className="p-6">
         <StatsMeters />

@@ -10,7 +10,11 @@ describe("empty lists", () => {
   afterEach(cleanup)
 
   it("AppShellMobileTabs renders with no tabs", () => {
-    render(<AppShellMobileTabs tabs={[]}>page</AppShellMobileTabs>)
+    render(
+      <AppShellMobileTabs product="Fleet console" tabs={[]}>
+        page
+      </AppShellMobileTabs>,
+    )
     expect(screen.getByText("page")).toBeTruthy()
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("")
   })
