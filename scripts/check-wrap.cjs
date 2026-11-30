@@ -72,10 +72,67 @@ const pages = [
     })
     for (const h of hits) found.push(`${u}  ${h}`)
   }
+  // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
+  // the swap moves next to nothing on the pages a phone opens first, at this width and a 412 px phone. Under 0.025: one
+  // line that wraps on the edge in one renderer and not in another (0.016 on CI) passes; an unfitted face (0.033 to 0.2) fails.
+  // The faces stand on Arial, Liberation Sans or Roboto; a machine with none of them falls to an unfitted face, which says
+  // nothing about the site. Say that instead of a shift (CI installs fonts-liberation).
+  const probe = await b.newPage()
+  const fitted = await probe.evaluate(() => {
+    const c = document.createElement("canvas").getContext("2d")
+    const w = (/** @type {string} */ f) => (c ? ((c.font = `40px ${f}`), c.measureText("Wrap the same").width) : 0)
+    return ["Arial", "Liberation Sans", "Roboto"].some((f) => w(`"${f}", monospace`) !== w("monospace"))
+  })
+  await probe.close()
+  if (!fitted) found.push("no Arial, Liberation Sans or Roboto on this machine: install one (apt-get install fonts-liberation) to check the font swap")
+  for (const width of fitted ? [WIDTH, 412] : []) {
+    const slow = await b.newPage({ viewport: { width, height: 800 }, isMobile: true, hasTouch: true })
+    await slow.route(/\.woff2$/, (r) => setTimeout(() => r.continue().catch(() => {}), 1500))
+    await slow.addInitScript(() => {
+      const w = /** @type {Window & { __cls?: number }} */ (window)
+      w.__cls = 0
+      // LayoutShift entries are not in lib.dom, hence `any` below.
+      const ww =/** @type {Window & { __shifts?: string[] }} */ (window)
+      ww.__shifts = []
+      new PerformanceObserver((l) =>
+        l.getEntries().forEach((/** @type {any} */ e) => {
+          if (e.hadRecentInput) return
+          w.__cls = (w.__cls ?? 0) + e.value
+          // What moved, for the report: the element's tag, its first classes and the start of its text.
+          for (const src of e.sources ?? []) {
+            const n = src.node
+            if (n instanceof Element) ww.__shifts?.push(`${e.value.toFixed(3)} ${n.tagName.toLowerCase()}.${[...n.classList].slice(0, 3).join('.')} "${(n.textContent ?? '').trim().slice(0, 40)}"`)
+          }
+        }),
+      ).observe({ type: 'layout-shift', buffered: true })
+    })
+    for (const u of ['/', '/docs', '/docs/components/button', '/blocks']) {
+      await slow.goto(SITE + u, { waitUntil: 'load' })
+      const { cls, shifts } = await slow.evaluate(async () => {
+        await document.fonts.ready
+        await new Promise((r) => setTimeout(r, 300))
+        const w = /** @type {Window & { __cls?: number, __shifts?: string[] }} */ (window)
+        return { cls: w.__cls ?? 0, shifts: w.__shifts ?? [] }
+      })
+      if (cls >= 0.025) {
+        // Which face drew the text before the swap, and what moved: enough to fit the face without guessing.
+        await slow.goto(SITE + u, { waitUntil: 'domcontentloaded' })
+        await slow.waitForTimeout(500)
+        const cdp = await slow.context().newCDPSession(slow)
+        await cdp.send('DOM.enable')
+        await cdp.send('CSS.enable')
+        const { root } = await cdp.send('DOM.getDocument', { depth: -1 })
+        const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: 'main p' })
+        const faces = nodeId ? (await cdp.send('CSS.getPlatformFontsForNode', { nodeId })).fonts.map((f) => f.familyName).join(', ') : '?'
+        found.push(`${u}  layout shift ${cls.toFixed(3)} at ${width} px when Geist swaps in (drawn first in: ${faces}; moved: ${shifts.slice(0, 4).join(' | ')}): a fallback face in app/globals.css is off`)
+      }
+    }
+    await slow.close()
+  }
   await b.close()
   if (found.length) {
     console.error(found.join('\n'))
-    console.error(`\n${found.length} row(s) wrap with one item alone, on ${n} pages at ${WIDTH} px`)
+    console.error(`\n${found.length} problem(s) on ${n} pages at ${WIDTH} px`)
     process.exit(1)
   }
   console.log(`Wrap check passed: ${n} pages at ${WIDTH} px`)

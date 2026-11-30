@@ -19,8 +19,10 @@ const LIMIT_KB = Number(process.env.HTML_LIMIT_KB ?? 400)
 const ceilings = {
 }
 
-/** @param {string} dir @returns {string[]} */
-const walk = (dir) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : f.endsWith(".html") ? [join(dir, f)] : []))
+/** @param {string} dir @param {string} ext @returns {string[]} */
+const walkFiles = (dir, ext) => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walkFiles(join(dir, f), ext) : f.endsWith(ext) ? [join(dir, f)] : []))
+/** @param {string} dir */
+const walk = (dir) => walkFiles(dir, ".html")
 
 let pages
 try {
@@ -64,6 +66,49 @@ const headings = pages
   .filter((p) => p.h1 !== 1)
 if (headings.length) {
   console.error(`\nPreviews without exactly one h1 (update ownHeading in site/blocks.tsx):\n${headings.map((p) => `  ${p.h1} h1  ${p.page}`).join("\n")}`)
+  process.exit(1)
+}
+// One font preloaded, Geist Sans: Geist Mono draws only code listings, below every first screen (app/layout.tsx).
+const css = walkFiles(".next/static", ".css").map((f) => readFileSync(f, "utf8")).join("\n")
+const sans = css.match(/@font-face\{font-family:"?GeistSans"?;src:url\(([^)]+)\)/)?.[1]?.split("/").pop()
+if (!sans) {
+  console.error("\nNo @font-face for GeistSans in .next/static: update this check with app/layout.tsx")
+  process.exit(1)
+}
+const preloads = pages
+  .map((p) => ({ page: p.slice(ROOT.length).replace(/\.html$/, ""), html: readFileSync(p, "utf8") }))
+  // A redirect (an old block address) and Next.js's own pages (/_not-found) render none of the site.
+  .filter((p) => !p.page.startsWith("/_") && !p.html.startsWith('<!DOCTYPE html><html id="__next_error__">'))
+  .map((p) => ({ page: p.page, fonts: [...p.html.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1].split("/").pop()) }))
+  .filter((p) => p.fonts.length !== 1 || p.fonts[0] !== sans)
+if (preloads.length) {
+  console.error(`\nPages preloading other fonts than Geist Sans (${sans}):\n${preloads.slice(0, 10).map((p) => `  ${p.page}  ${p.fonts.join(" ") || "none"}`).join("\n")}`)
+  process.exit(1)
+}
+// The home page's code stays on the home page: a client module the home page shares with a layout can bring the whole
+// home chunk to every page (site/page-transition-core.tsx). "Stopped by you" is the hero demo's (site/hero-demo.tsx).
+const HOME_ONLY = "Stopped by you"
+/** @type {Map<string, boolean>} */
+const hasHome = new Map()
+/** @param {string} html */
+const loadsHome = (html) =>
+  [...html.matchAll(/src="\/_next\/(static\/[^"]+\.js)"/g)].some(({ 1: src }) => {
+    if (!hasHome.has(src)) hasHome.set(src, readFileSync(join(".next", decodeURIComponent(src)), "utf8").includes(HOME_ONLY))
+    return hasHome.get(src)
+  })
+if (!loadsHome(readFileSync(join(ROOT, "index.html"), "utf8"))) {
+  console.error(`\nThe home page's scripts lack "${HOME_ONLY}": update HOME_ONLY in this check with site/hero-demo.tsx`)
+  process.exit(1)
+}
+// Not asked of the block previews and Next.js's own pages under webpack (next build --webpack): there next/link, which
+// only the home page among their segments imports, keeps the home page's chunks. Turbopack, the default, maps every page.
+const webpack = readdirSync(".next/static/chunks").some((f) => f.startsWith("webpack-"))
+const homeCode = pages
+  .filter((p) => !p.endsWith(`${ROOT}/index.html`) && !(webpack && /^\/(preview\/|_)/.test(p.slice(ROOT.length))))
+  .filter((p) => loadsHome(readFileSync(p, "utf8")))
+  .map((p) => p.slice(ROOT.length))
+if (homeCode.length) {
+  console.error(`\nPages loading the home page's code (${homeCode.length}):\n${homeCode.map((p) => `  ${p}`).join("\n")}`)
   process.exit(1)
 }
 console.log(`\nHTML size check passed (${sizes.length} pages, the largest ${sizes[0].kb.toFixed(0)} KB)`)

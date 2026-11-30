@@ -40,8 +40,8 @@
     "hash": "c73671ae05fd9bf5"
   },
   "labels-zh-tw": {
-    "version": "0.59.0",
-    "hash": "67c14891cf34fc15"
+    "version": "0.62.0",
+    "hash": "fd3a559703a3f597"
   },
   "ros": {
     "version": "0.53.0",
@@ -752,8 +752,8 @@
     "hash": "17780f4d73b5bbe3"
   },
   "sign-in": {
-    "version": "0.53.0",
-    "hash": "d42790ed53bb6207"
+    "version": "0.62.0",
+    "hash": "5637d139ae90ea82"
   },
   "status-pages": {
     "version": "0.55.0",
@@ -872,20 +872,20 @@
     "hash": "0557bf5344ad5918"
   },
   "auth-passkey": {
-    "version": "0.53.0",
-    "hash": "8c1838a6ba196884"
+    "version": "0.62.0",
+    "hash": "22bd8497b2a63bfe"
   },
   "auth-invite": {
-    "version": "0.53.0",
-    "hash": "995d8181fa0ed845"
+    "version": "0.62.0",
+    "hash": "247eafe5c4cbd321"
   },
   "auth-2fa": {
-    "version": "0.53.0",
-    "hash": "1584591fed21b7ce"
+    "version": "0.62.0",
+    "hash": "25288848d2283a06"
   },
   "settings-notifications": {
-    "version": "0.53.0",
-    "hash": "7276ad84990a5f63"
+    "version": "0.62.0",
+    "hash": "e3f579c0e80a4c27"
   },
   "settings-api-keys": {
     "version": "0.57.0",
@@ -900,8 +900,8 @@
     "hash": "b13b06014a331298"
   },
   "settings-billing": {
-    "version": "0.53.0",
-    "hash": "738c57e02cf295ef"
+    "version": "0.62.0",
+    "hash": "417d7c38bf75057d"
   },
   "notification-center": {
     "version": "0.55.0",

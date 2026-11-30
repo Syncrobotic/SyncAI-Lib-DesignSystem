@@ -26,6 +26,92 @@
   --font-sans: var(--font-geist-sans), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
 
+/* Until Geist arrives (app/layout.tsx), text is drawn in a local font scaled to Geist at its weight, so no line breaks
+   anew when Geist swaps in: Arial or Liberation Sans (its metric twin on Linux), else Roboto (Android). Each scale is
+   Geist's width over the local font's on English prose (the README, kerned, fontkit), for Roboto via capsize's widths:
+   next/font's a-z average ran 3% wide and broke the home page's buttons onto two lines. Only Latin that Geist draws:
+   once it loads these draw nothing, and the page looks as with Geist alone. */
+@font-face {
+  font-family: "Geist Fallback Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 100 400;
+  size-adjust: 102.92%;
+  ascent-override: 97.65%;
+  descent-override: 28.66%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Arial";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
+  font-weight: 500;
+  size-adjust: 105.40%;
+  ascent-override: 95.35%;
+  descent-override: 27.99%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 600;
+  size-adjust: 100.07%;
+  ascent-override: 100.43%;
+  descent-override: 29.48%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  font-weight: 700 900;
+  size-adjust: 102.34%;
+  ascent-override: 98.20%;
+  descent-override: 28.83%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Roboto";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 100 400;
+  size-adjust: 103.14%;
+  ascent-override: 97.44%;
+  descent-override: 28.60%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Roboto";
+  src: local("Roboto Medium"), local("Roboto-Medium");
+  font-weight: 500;
+  size-adjust: 104.59%;
+  ascent-override: 96.09%;
+  descent-override: 28.21%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600;
+  size-adjust: 106.76%;
+  ascent-override: 94.14%;
+  descent-override: 27.63%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+@font-face {
+  font-family: "Geist Fallback Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 700 900;
+  size-adjust: 109.17%;
+  ascent-override: 92.06%;
+  descent-override: 27.02%;
+  line-gap-override: 0%;
+  unicode-range: U+0020-007E, U+00A0-00AC, U+00AE-00FF, U+2013-2014, U+2018-201A, U+201C-201E, U+2026;
+}
+
 /* In-page links (#examples, #changelog, the skip link) travel to their target instead of jumping; targets keep clear of
    the sticky header with scroll-mt. Route changes still start at the top at once: <html data-scroll-behavior="smooth">
    tells Next.js to switch smoothing off while it navigates. Under reduced motion every scroll is instant. */

@@ -2,6 +2,26 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.62.0 · 2026-11-30
+
+Sign-in, account and billing screens a product can wire to its API, and a docs site that stops shifting as its font arrives.
+
+### Added
+- **Controlled sign-in and settings:** `SignInContent`, `AuthPasskeyContent`, `AuthInviteContent`, `AuthTwoFactorContent`, `SettingsNotificationsContent` and `SettingsBillingContent` render only from props. Callbacks are promises; a refusal throws an error with a `code`, worded from `labels.errors` and never from its message. A cancelled step-up changes nothing and says nothing. Focus moves to the first invalid field; success is announced. The existing exports stay as their demos on sample data. 38 blocks are now controlled.
+  - Sign-in: Send again waits `resendAfter` seconds. 2FA sends `{ code, method, rememberBrowser }` and accepts `lockedUntil`, `recoveryPattern` and `defaultRemember`. Passkey sign-in can offer a passkey for next time (`onRegister`).
+  - Notifications: grouped events, locked and unavailable channels, and one `onChange` per box that is put back when refused.
+  - Billing: plan, usage and a page of invoices counted from `total`, the overdue count from the server, actions gated by `billing:write`, and `onManageBilling` to hand over to your provider. It takes no payment details; a card summary is your own `paymentMethod` slot.
+- **labels-zh-tw:** `signInLabels`, `authPasskeyLabels`, `authInviteLabels`, `authTwoFactorLabels`, `settingsNotificationsLabels`, `settingsBillingLabels`.
+
+### Breaking
+- **`auth-invite` (beta):** `Invitation.expires` (written-out text) becomes the server's ISO `expiresAt`; `from.initials` is optional. Migration: /docs/upgrading/0-62.
+
+### Changed
+- **Docs site, fonts:** only Geist Sans is preloaded; Geist Mono (code listings only) loads when a listing renders, halving the first screen's font bytes on docs pages (139 → 68 KB).
+- **Docs site, no shift on font swap:** Geist's fallback faces match its width at each weight (Arial or Liberation Sans, and Roboto), so text no longer rewraps when Geist loads: CLS 0.053 → 0 on component pages and 0.028 → 0 on the home page (Slow 4G, mobile).
+- **Docs site, webpack builds:** docs pages no longer load the home page's chunk (about 9 KB gzip).
+- **CI:** `lint:html-size` fails when a page preloads another font or loads the home page's code; `check:wrap` fails on a layout shift when Geist swaps in.
+
 ## 0.61.0 · 2026-11-30
 
 A block installs only what it renders: its demo, in the app shell, is an item of its own.
