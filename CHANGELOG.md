@@ -2,6 +2,30 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.63.1 · 2026-11-30
+
+### Fixed
+- **`data-state`:** its screen-reader status line stays inside the region. Positioned from the page, it made a scrolling app shell's page taller by the region's depth, as blank space below the shell (seen on agent-tool-permissions).
+
+## 0.63.0 · 2026-11-30
+
+The AI agent screens and the phone shells take their data from your product; every product screen but DataCore's is now controlled.
+
+### Breaking
+- **The seven AI agent blocks are controlled (beta).** `AgentRunsContent`, `AgentTraceContent`, `AgentApprovalContent`, `AgentChatContent`, `AgentRunGateContent`, `AgentRunOutcomeContent` and `AgentToolPermissionsContent` render only from props: one page plus the server's `total` and `counts` for lists; approve, deny, revise, retry, save, send and stop as promise callbacks gated by `agents:approve`, `agents:run`, `agents:manage` and `agents:chat` (disabled with the reason), silent on a cancelled step-up; errors worded by `code`, data states, ISO times through Intl, and `labels` with zh-TW exports. None falls back to sample data any more.
+  - agent-chat streams as the product updates a turn's `text` and `phase` (`turns`, `onSend`, `onStop`; was `defaultTurns`, `respond`). agent-run-gate drops `script`. agent-run-outcome takes `page`, `counts`, `onRetryFailed` (was `run.robots` and a retry per robot). agent-tool-permissions takes `policies` and `calls` as `{ items, total }`, and confirms a loosening instead of asking a password: verification is the product's step-up.
+  - The scripted demos moved into each `-demo` item; screens that render a demo export change nothing.
+- **The phone shells are controlled (beta).** `AppShellMobileTabs` (`product`, `tabs`, `children` required) and `AppShellControl` (`robots`, `tabs`, `onStop`, `children` required) take tabs, badges, the active tab, the user, notifications and the stop state from props, with no sample defaults. The emergency stop is never behind a permission; release can be (`robots:release`). Search shows only with `onSearch`.
+- Migration: /docs/upgrading/0-63.
+
+### Changed
+- **Wiring:** 47 blocks are controlled; the 4 left as demo are DataCore's, and 38 are examples.
+- **labels-zh-tw:** labels for the nine blocks above.
+
+### Fixed
+- **`data-state`:** a `skeleton` of your own lays itself out edge to edge, so it lines up with the heading above it (the billing block's loading state was inset).
+- **`agent-approval`:** a reference such as IN-2041 stays on one line.
+
 ## 0.62.0 · 2026-11-30
 
 Sign-in, account and billing screens a product can wire to its API, and a docs site that stops shifting as its font arrives.

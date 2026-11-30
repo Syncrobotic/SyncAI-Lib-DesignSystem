@@ -481,8 +481,13 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.63.0",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Labels for the agent blocks and the phone shells: `agentRunsLabels`, `agentTraceLabels`, `agentApprovalLabels`, `agentChatLabels`, `agentRunGateLabels`, `agentRunOutcomeLabels`, `agentToolPermissionsLabels`, `appShellMobileTabsLabels`, `appShellControlLabels`."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -3885,8 +3890,18 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.63.1",
         "changelog": [
+          {
+            "version": "0.63.1",
+            "date": "2026-11-30",
+            "note": "Its screen-reader status line stays inside the region; positioned from the page, it made a scrolling app shell's page taller by the region's depth, as blank space."
+          },
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "A `skeleton` of your own lays itself out edge to edge; only the default bones sit inset, so a custom skeleton lines up with the heading above it."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -13260,11 +13275,9 @@
       ],
       "registryDependencies": [
         "@syncrobotic/dock",
-        "@syncrobotic/status-glyph",
         "@syncrobotic/tray",
         "@syncrobotic/button",
-        "@syncrobotic/avatar",
-        "@syncrobotic/status-eyebrow"
+        "@syncrobotic/avatar"
       ],
       "files": [
         {
@@ -13273,10 +13286,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: a controlled shell: `product`, `tabs` and `children` are required (no sample tabs or robots), `active` with `onTabChange`, Search only with `onSearch`, an optional `user`, `actions` and `labels`. `sampleTabs` is still exported for demos."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13356,9 +13374,7 @@
       "registryDependencies": [
         "@syncrobotic/island",
         "@syncrobotic/dock",
-        "@syncrobotic/list",
         "@syncrobotic/slide-to-release",
-        "@syncrobotic/status-eyebrow",
         "@syncrobotic/stop-button",
         "@syncrobotic/feedback"
       ],
@@ -13369,10 +13385,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: a controlled shell: `robots`, `tabs`, `onStop` and `children` are required; the stop (`stop`, `onRelease`), notifications, `unread`, robot and tab come from props, badges from each tab. The stop is never behind a permission; release is (`can`). `labels`."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -16596,7 +16617,14 @@
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/empty-state",
         "@syncrobotic/responsive-table",
-        "@syncrobotic/status-glyph"
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -16605,10 +16633,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentRunsContent is controlled: one page of runs (`page`, `query`, `onQueryChange`) with the server's `total` and per-slice `counts`, Review as a promise gated by agents:approve with the reason, a data state, `startedAt` through Intl and `labels`. Sample runs: `sampleAgentRuns`."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16664,7 +16697,8 @@
       "description": "AgentRunsContent on sample data in a sample app shell: the agent-runs demo, to see it working or to start a prototype.",
       "registryDependencies": [
         "@syncrobotic/agent-runs",
-        "@syncrobotic/app-shell"
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
       ],
       "files": [
         {
@@ -16673,10 +16707,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Built on the controlled AgentRunsContent: the sample filters, counts and pages on the client, as a server would."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16690,10 +16729,19 @@
       "type": "registry:block",
       "title": "Agent run trace",
       "description": "One agent run step by step as a waterfall: tools called, inputs and outputs, a warning and what the agent did about it.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
       "registryDependencies": [
         "@syncrobotic/description-list",
         "@syncrobotic/trace",
-        "@syncrobotic/code"
+        "@syncrobotic/code",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/button",
+        "@syncrobotic/data-state",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -16702,10 +16750,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentTraceContent takes the `run` (steps, statuses and durations from your run's events), Stop while it runs and Run again (agents:run) as promises, a data state, `startedAt` through Intl and `labels`. The sample run is `sampleAgentTraceRun`."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16756,8 +16809,7 @@
       "description": "AgentTraceContent on sample data in a sample app shell: the agent-trace demo, to see it working or to start a prototype.",
       "registryDependencies": [
         "@syncrobotic/agent-trace",
-        "@syncrobotic/app-shell",
-        "@syncrobotic/button"
+        "@syncrobotic/app-shell"
       ],
       "files": [
         {
@@ -16766,10 +16818,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Passes the sample run to the controlled AgentTraceContent."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16791,7 +16848,13 @@
         "@syncrobotic/button",
         "@syncrobotic/field",
         "@syncrobotic/table",
-        "@syncrobotic/textarea"
+        "@syncrobotic/textarea",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -16800,10 +16863,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentApprovalContent takes the `proposal` (changes, why, unknowns, ISO `expiresAt`, status) with Approve and Send back as promises gated by agents:approve with the reason, silent on a cancelled step-up; errors by `code`, a data state, `labels`. Sample: `sampleAgentProposal`."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16873,10 +16941,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Keeps the sample proposal in state and decides it on the controlled AgentApprovalContent, the clock fixed at the sample's evening."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16895,7 +16968,6 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/use-reduced-motion",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/button",
         "@syncrobotic/citations",
@@ -16905,7 +16977,11 @@
         "@syncrobotic/message-scroller",
         "@syncrobotic/prompt-composer",
         "@syncrobotic/streaming-text",
-        "@syncrobotic/trace"
+        "@syncrobotic/trace",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state"
       ],
       "files": [
         {
@@ -16914,10 +16990,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentChatContent renders `turns` from props (no `defaultTurns`, `respond` or sample name): `onSend`, `onStop`, `onRegenerate` and feedback are yours; an answer streams as you update its turn's `text` and `phase`. A refused send keeps the text; agents:chat gates the box."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16975,10 +17056,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "The scripted stream moved here from agent-chat: AgentChat and AgentChatSheet keep the turns and stream the sample's answers into the controlled AgentChatContent."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16996,7 +17082,6 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/use-reduced-motion",
         "@syncrobotic/format-number",
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/status-glyph",
@@ -17007,7 +17092,13 @@
         "@syncrobotic/table",
         "@syncrobotic/section-header",
         "@syncrobotic/textarea",
-        "@syncrobotic/trace"
+        "@syncrobotic/trace",
+        "@syncrobotic/use-now",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -17016,10 +17107,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentRunGateContent draws the `run` it is given (no `script`): `onDecide` is a promise gated by agents:approve, the gate's `decision` comes back in the run, `expiresAt` is an ISO time read with `now`; errors by `code`, a data state, `labels`."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -17065,7 +17161,9 @@
       "description": "AgentRunGateContent on sample data in a sample app shell: the agent-run-gate demo, to see it working or to start a prototype.",
       "registryDependencies": [
         "@syncrobotic/agent-run-gate",
-        "@syncrobotic/app-shell"
+        "@syncrobotic/app-shell",
+        "@syncrobotic/use-reduced-motion",
+        "@syncrobotic/trace"
       ],
       "files": [
         {
@@ -17074,10 +17172,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "The scripted run moved here from agent-run-gate: after a decision the steps run one by one on the controlled AgentRunGateContent."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -17104,7 +17207,14 @@
         "@syncrobotic/metric-card",
         "@syncrobotic/responsive-table",
         "@syncrobotic/section-header",
-        "@syncrobotic/alert-dialog"
+        "@syncrobotic/alert-dialog",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -17113,10 +17223,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentRunOutcomeContent takes one page of robots (`page`, `query`, `onQueryChange`) and the server's `counts`; `onRetryFailed` (agents:run) replaces `retry`; `endedAt` and each robot's `at` go through Intl; errors by `code`, a data state, `labels`."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -17162,7 +17277,8 @@
       "description": "AgentRunOutcomeContent on sample data in a sample app shell: the agent-run-outcome demo, to see it working or to start a prototype.",
       "registryDependencies": [
         "@syncrobotic/agent-run-outcome",
-        "@syncrobotic/app-shell"
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
       ],
       "files": [
         {
@@ -17171,10 +17287,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Counts, sorts and pages the sample robots and retries the failed ones on the controlled AgentRunOutcomeContent; `retry` still takes one robot."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -17276,7 +17397,7 @@
       "name": "agent-tool-permissions",
       "type": "registry:block",
       "title": "Agent tool access",
-      "description": "Which tools each AI agent may call (Auto, Ask or Blocked; robot-moving tools never Auto), with a password check before loosening a policy and the call audit below.",
+      "description": "Which tools each AI agent may call (Auto, Ask or Blocked; robot-moving tools never Auto), with a confirmation before a policy loosens and the call audit below.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -17289,12 +17410,17 @@
         "@syncrobotic/card",
         "@syncrobotic/code",
         "@syncrobotic/empty-state",
-        "@syncrobotic/field",
-        "@syncrobotic/input",
         "@syncrobotic/responsive-table",
         "@syncrobotic/section-header",
         "@syncrobotic/segmented-control",
-        "@syncrobotic/select"
+        "@syncrobotic/select",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/relative-time",
+        "@syncrobotic/alert",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -17303,10 +17429,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Breaking: AgentToolPermissionsContent takes `agents` and saved `policies` (was `defaultPolicies`); `onSave` is a promise run through your step-up instead of a password field, gated by agents:manage; the audit is one page (`calls`, `callsQuery`, `agentFilter`) with the server's total."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -17347,7 +17478,8 @@
       "description": "AgentToolPermissionsContent on sample data in a sample app shell: the agent-tool-permissions demo, to see it working or to start a prototype.",
       "registryDependencies": [
         "@syncrobotic/agent-tool-permissions",
-        "@syncrobotic/app-shell"
+        "@syncrobotic/app-shell",
+        "@syncrobotic/list-query"
       ],
       "files": [
         {
@@ -17356,10 +17488,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.63.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.63.0",
+            "date": "2026-11-30",
+            "note": "Keeps the sample policies in state and filters the calls on the controlled AgentToolPermissionsContent."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",

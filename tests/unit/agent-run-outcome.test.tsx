@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { AgentRunOutcomeContent, sampleAgentRunOutcome, type AgentRunRobotOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import { AgentRunOutcomeContent, sampleAgentRunOutcome, sampleAgentRunSummary, type AgentRunRobotOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
 import { AgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome-demo"
 
 afterEach(() => {
@@ -12,6 +12,7 @@ afterEach(() => {
 const rows = () => Array.from(document.querySelectorAll<HTMLTableRowElement>("tr[data-slot=responsive-table-row]"))
 const row = (robot: string) => rows().find((r) => r.cells[0]!.textContent === robot)!
 const result = (robot: string) => row(robot).cells[1]!.textContent
+const said = () => document.querySelector("[data-slot=agent-run-outcome-said]")!.textContent
 const card = (label: string) =>
   Array.from(document.querySelectorAll<HTMLElement>("[data-slot=metric-card]")).find((c) => c.textContent!.startsWith(label))!
 
@@ -38,7 +39,7 @@ describe("agent-run-outcome", () => {
   })
 
   it("links back to the run's steps", () => {
-    render(<AgentRunOutcomeContent traceHref="/agents/runs/run_8c3e" />)
+    render(<AgentRunOutcomeContent run={sampleAgentRunSummary} page={{ items: [], total: 0 }} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} counts={{}} traceHref="/agents/runs/run_8c3e" />)
     expect(screen.getByRole("link", { name: "Open the run's steps" }).getAttribute("href")).toBe("/agents/runs/run_8c3e")
     expect(screen.getByRole("heading", { name: sampleAgentRunOutcome.goal, level: 2 })).toBeTruthy()
   })
@@ -64,7 +65,7 @@ describe("agent-run-outcome", () => {
     expect(retry.mock.calls.map(([r]) => r.robot).sort()).toEqual(["AMR 07", "Patrol dog 9E37"])
     expect(result("AMR 07")).toBe("Retrying")
     expect(result("AMR 12")).toBe("Not verified")
-    expect(screen.getByRole("status").textContent).toBe("Retrying 2 failed robots.")
+    expect(said()).toBe("Retrying 2 failed robots.")
     // No second retry while one runs.
     expect((screen.getByRole("button", { name: /Retry/ }) as HTMLButtonElement).disabled).toBe(true)
     await act(async () => {
@@ -74,7 +75,7 @@ describe("agent-run-outcome", () => {
     expect(result("AMR 07")).toBe("Succeeded")
     expect(result("Patrol dog 9E37")).toBe("Failed")
     expect(result("AMR 12")).toBe("Not verified")
-    expect(screen.getByRole("status").textContent).toBe("Retry finished: 1 succeeded, 1 failed again.")
+    expect(said()).toBe("Retry finished: 1 succeeded, 1 failed again.")
     expect(screen.getByRole("button", { name: "Retry 1 failed" })).toBeTruthy()
     expect(card("Succeeded").textContent).toContain("7/ 11")
   })
@@ -91,7 +92,7 @@ describe("agent-run-outcome", () => {
 
   it("keyboard: Retry failed is a native button in the tab order, and disabled with nothing to retry", () => {
     const run = { ...sampleAgentRunOutcome, robots: sampleAgentRunOutcome.robots.filter((r) => r.result !== "failed") }
-    render(<AgentRunOutcomeContent run={run} />)
+    render(<AgentRunOutcome run={run} />)
     const button = screen.getByRole("button", { name: "Retry failed" }) as HTMLButtonElement
     expect(button.tagName).toBe("BUTTON")
     expect(button.disabled).toBe(true)
@@ -100,7 +101,7 @@ describe("agent-run-outcome", () => {
   })
 
   it("a run with no robots shows its empty state", () => {
-    render(<AgentRunOutcomeContent run={{ ...sampleAgentRunOutcome, robots: [] }} />)
+    render(<AgentRunOutcome run={{ ...sampleAgentRunOutcome, robots: [] }} />)
     expect(screen.getAllByText("No robots in this run").length).toBeGreaterThan(0)
   })
 })
