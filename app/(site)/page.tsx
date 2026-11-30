@@ -12,7 +12,7 @@ import { iconCount } from "@/site/icons"
 import { HeroDemo } from "@/site/hero-demo"
 import { LiveSpecimen } from "@/site/home-live"
 import { getBlockType, placement } from "@/site/block-types"
-import { PageTransition } from "@/site/page-transition"
+import { HomeTransition } from "@/site/home-transition"
 import { SiteFooter } from "@/site/site-footer"
 import { textLink } from "@/site/prose"
 
@@ -126,10 +126,10 @@ export default function HomePage() {
   ]
   return (
     <>
-    {/* Outside PageTransition, a client component: React does not run a <script> rendered on the client and says so in
+    {/* Outside HomeTransition, a client component: React does not run a <script> rendered on the client and says so in
         the console. Here it is server HTML only. "<" is escaped, as in DocJsonLd, so no string in it can close the script. */}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-    <PageTransition>
+    <HomeTransition>
     <main id="content" className="pb-section">
 
       {/* First screen: what it is and how to start on the left, the working stop it is about on the right. */}
@@ -261,7 +261,7 @@ export default function HomePage() {
       </section>
     </main>
     <SiteFooter />
-    </PageTransition>
+    </HomeTransition>
     </>
   )
 }
