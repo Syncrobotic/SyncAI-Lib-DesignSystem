@@ -20,8 +20,9 @@ export default function BlocksPage() {
       <header className="flex flex-col gap-3 border-b border-border pb-8">
         <h1 className="text-3xl font-bold tracking-tight">Sections and screens you can drop into a tool</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          Components composed the way we use them: real copy, real states, responsive. Pick a type, compare its blocks, install one as source. Most
-          render sample data: a block marked Controlled renders only from its props.
+          Components composed the way we use them: real copy, real states, responsive. Pick a type, compare its blocks, install one as source. A
+          Controlled block renders only from its props; Demo data marks a product screen not wired that way yet; an Example is a pattern to copy and
+          adapt, never wired to an API.
         </p>
       </header>
 
@@ -53,9 +54,10 @@ export default function BlocksPage() {
                       <div className="flex flex-1 flex-col gap-1">
                         <span className="flex items-baseline justify-between gap-2">
                           <span className="font-bold group-hover:underline">{t.title}</span>
-                          {/* Beta as the sidebar says it: small grey words after the count. */}
+                          {/* Wiring and beta as the sidebar says beta: small grey words after the count. */}
                           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-                            {t.count} {t.count === 1 ? "block" : "blocks"}
+                            {t.count} {t.examples ? (t.count === 1 ? "example" : "examples") : t.count === 1 ? "block" : "blocks"}
+                            {t.controlled > 0 && ` · ${t.controlled === t.count ? "controlled" : `${t.controlled} controlled`}`}
                             {t.beta && " · Beta"}
                           </span>
                         </span>

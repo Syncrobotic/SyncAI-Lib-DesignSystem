@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/docs/components/c40", useSearchParams: () => new URLSearchParams() }))
+vi.mock("next/navigation", () => ({ usePathname: () => "/docs/components/c40", useSearchParams: () => new URLSearchParams(), useRouter: () => ({ prefetch: () => {} }) }))
 
 import type { AreaNav } from "@/site/scopes"
 

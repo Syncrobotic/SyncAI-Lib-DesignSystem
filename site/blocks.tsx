@@ -347,6 +347,8 @@ export function blockCards() {
       const width = b.thumbWidth ?? (b.viewport === "mobile" ? 390 : 1280)
       const view: ThumbView | undefined = b.thumb ?? (b.fit === "screen" && width > 600 ? { width: 480 } : undefined)
       const beta = list.some((x) => x.status === "beta")
-      return { type: t.slug, group: t.group, title: t.title, description: t.description, count: list.length, beta, name: b.name, width, height: b.height, fit: b.fit, view }
+      const examples = list.every((x) => x.wiring === "example")
+      const controlled = list.filter((x) => x.wiring === "controlled").length
+      return { type: t.slug, group: t.group, title: t.title, description: t.description, count: list.length, beta, examples, controlled, name: b.name, width, height: b.height, fit: b.fit, view }
     })
 }

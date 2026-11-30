@@ -504,19 +504,33 @@ export const blockTypes: BlockType[] = [
 export const getBlockType = (slug: string) => blockTypes.find((t) => t.slug === slug)
 
 /** A block's flags, in its registry.json `meta` (lint:registry requires both). */
-export type BlockFlags = { status: "beta" | "stable"; wiring: "demo" | "controlled" }
+export type BlockFlags = { status: "beta" | "stable"; wiring: "example" | "demo" | "controlled" }
 export const blockFlags = (meta: unknown): BlockFlags => {
   const m = (meta ?? {}) as Partial<BlockFlags>
-  return { status: m.status === "stable" ? "stable" : "beta", wiring: m.wiring === "controlled" ? "controlled" : "demo" }
+  const wiring = m.wiring === "controlled" || m.wiring === "example" ? m.wiring : "demo"
+  return { status: m.status === "stable" ? "stable" : "beta", wiring }
 }
 
-/** What a wiring means, said the same on the block's page, its markdown twin and the MCP server. */
-export const wiringText: Record<BlockFlags["wiring"], { label: string; line: string }> = {
+/**
+ * What a wiring means, said the same on the block's page, its markdown twin, llms.txt and the MCP server. `short` is the
+ * index lines' form ("beta, example").
+ */
+export const wiringText: Record<BlockFlags["wiring"], { label: string; short: string; line: string }> = {
+  example: {
+    label: "Example: copy and adapt",
+    short: "example",
+    line: "A reference composition with sample data, never wired to an API: copy it and adapt it to your screen.",
+  },
   demo: {
     label: "Demo data",
-    line: "Renders built-in sample data, and a screen its own app shell: install it as a starting point, then wire your data and handlers in.",
+    short: "demo data",
+    line: "A product screen not yet controlled: it renders built-in sample data (a screen, its own app shell); install it as a starting point, then wire your data and handlers in.",
   },
-  controlled: { label: "Controlled", line: "Renders only from its props and callbacks, with no sample data or app shell inside: pass your data and handlers." },
+  controlled: {
+    label: "Controlled",
+    short: "controlled",
+    line: "Renders only from its props and callbacks, with no sample data or app shell inside: pass your data and handlers.",
+  },
 }
 
 // Where each block lives (site/block-types.ts) and how its frame sizes: whole screens keep a screen height, sections

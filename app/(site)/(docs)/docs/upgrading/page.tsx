@@ -81,11 +81,11 @@ export default function UpgradingPage() {
         head={["Criterion", "Evidence"]}
         rows={[
           ["Settled", "Shipped in each of the last ten releases, and no Breaking entry in them names it"],
-          ["Tested", "A unit test exercises it; a block's test renders its `Content` export from props"],
+          ["Tested", "A unit test exercises it; a block's test renders its `Content` export from props, an example's test the example"],
           ["Measured", "A component's roles and Tab stops are in the accessibility data"],
           ["Documented", "Its page says when to use it and what to use instead; a block's type does"],
           ["Dependencies", "Every item it installs is stable"],
-          ["Controlled", "Blocks only: it renders from props, with no sample data inside"],
+          ["Controlled", "Blocks only, not examples: it renders from props, with no sample data inside"],
           ["Proven", "Robot and AI parts only: a product has installed it. Other items need no product"],
         ]}
       />
@@ -93,7 +93,7 @@ export default function UpgradingPage() {
         <Inline text="`lint:registry` fails when a stable item loses its tests, its accessibility data, its docs or a stable dependency, or breaks without a Deprecated release first. Restore what it lost, or demote it to beta in a release that says so." />
       </p>
       <p id="wiring" className="max-w-3xl scroll-mt-20 pt-3 text-base">
-        <Inline text="A block also says how it is wired. Demo data: it renders built-in sample data, and a screen its own app shell; install it as a starting point and wire your data in. Controlled: it renders only from its props and callbacks, with no sample data or app shell inside, so it takes your data as it is." />
+        <Inline text="A block also says how it is wired. Controlled: it renders only from its props and callbacks, with no sample data or app shell inside, so it takes your data as it is. Demo data: a product screen not yet controlled; it renders built-in sample data, and a screen its own app shell; install it as a starting point and wire your data in. Example: a reference composition (a chart, a card, a dialog, a landing hero) to copy and adapt; it is never wired to an API, so it has no `…Content` export and is judged without the Controlled criterion. An example can still be stable: its structure and exports then change only through Deprecated, then Breaking." />
       </p>
 
       <H2 id="upgrade">Upgrade</H2>

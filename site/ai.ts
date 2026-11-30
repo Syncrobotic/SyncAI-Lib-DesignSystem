@@ -38,7 +38,7 @@ const list = (xs: string[]) => xs.map((x) => `- ${link(x)}`).join("\n")
 /** A block's status and wiring in a few words, for index lines: "beta, demo data". */
 const flagsOf = (meta: unknown) => {
   const f = blockFlags(meta)
-  return `${f.status}, ${f.wiring === "demo" ? "demo data" : "controlled"}`
+  return `${f.status}, ${wiringText[f.wiring].short}`
 }
 
 export function componentMarkdown(name: string) {
@@ -107,8 +107,8 @@ export function blockMarkdown(name: string) {
       "",
       (() => {
         const t = placement[name] ? getBlockType(placement[name].type) : undefined
-        if (t?.home) return `- Type: pattern of \`${t.home}\` › ${t.title} (a ready-made use of one component; install it, then replace the sample data)`
-        return `- Type: block${t ? ` in ${t.group} › ${t.title}` : ""} (a whole screen or section; install it, then replace the sample data)`
+        if (t?.home) return `- Type: pattern of \`${t.home}\` › ${t.title} (a ready-made use of one component)`
+        return `- Type: block${t ? ` in ${t.group} › ${t.title}` : ""} (a whole screen or section)`
       })(),
       `- Version: ${b.meta?.version ?? "unversioned"}`,
       `- Status: ${blockFlags(b.meta).status === "beta" ? "beta (its props and structure may still change in a minor release)" : "stable"}`,
@@ -124,9 +124,11 @@ export function blockMarkdown(name: string) {
       "",
       "## Agent notes",
       "",
-      blockFlags(b.meta).wiring === "controlled"
-        ? "- Keep the block's structure and classes; pass your data and handlers as props, wire your router through `linkAs` where offered."
-        : "- Keep the block's structure and classes; replace the sample data and the hrefs, wire your router through `linkAs` where offered.",
+      {
+        controlled: "- Keep the block's structure and classes; pass your data and handlers as props, wire your router through `linkAs` where offered.",
+        demo: "- Keep the block's structure and classes; replace the sample data and the hrefs, wire your router through `linkAs` where offered.",
+        example: "- Copy it into your screen and adapt it: keep its rules and classes, replace the sample data. It has no `…Content` contract to wire.",
+      }[blockFlags(b.meta).wiring],
       "- App-shell blocks take `layout`, `search`, `breadcrumb`, `footer`, `user` and `userMenu`; read the app-shell twin before adding your own chrome.",
       ...(blockNotes[name] ?? []).map((n) => `- ${n}`),
       "",
@@ -188,6 +190,12 @@ const intro = [
   "Every page below also answers as plain markdown at its URL plus `.md`: what the item is, when to use it, when not to (and what to use instead), rules, keyboard, agent notes, install command and version.",
   "",
   "Status: a stable item breaks only in a release that says Breaking, after an earlier release marked the old way Deprecated; a beta item may change in any minor. Prefer stable items. At most one minor release a week. Policy: " + url("/docs/upgrading#status") + ".",
+  "",
+  "Wiring, on every block: " +
+    (["controlled", "demo", "example"] as const).map((w) => `${wiringText[w].short}: ${wiringText[w].line.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ") +
+    ". Policy: " +
+    url("/docs/upgrading#wiring") +
+    ".",
   "",
   "Which one when: when two items could do the job, the Choosing pages decide (listed below under Choosing).",
   "",
