@@ -92,6 +92,12 @@ const controlled = [
   ["map-workspace", "MapWorkspaceContent"],
   ["list-detail", "ListDetailContent"],
   ["mission-schedule", "MissionScheduleContent"],
+  ["sign-in", "SignInContent"],
+  ["auth-passkey", "AuthPasskeyContent"],
+  ["auth-invite", "AuthInviteContent"],
+  ["auth-2fa", "AuthTwoFactorContent"],
+  ["settings-notifications", "SettingsNotificationsContent"],
+  ["settings-billing", "SettingsBillingContent"],
   ["status-pages", "NotFoundPage, NoAccessPage, ErrorPage"],
 ] as const
 

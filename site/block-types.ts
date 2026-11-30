@@ -131,10 +131,13 @@ export const blockTypes: BlockType[] = [
     group: "Identity and account",
     description: "Getting in: company SSO first, an email link as the fallback, the 2FA code step, and what happens next.",
     use: ["The sign-in page of an internal tool or console.", "The second step after a password: a code from an authenticator app or a recovery code."],
+    instead: ["Checking it is them again before a sensitive action, once signed in: the step-up dialog (use-step-up)."],
     rules: [
       "The way most people sign in is the first button.",
       "Errors sit under the field they are about and never clear what was typed.",
       "A wrong code says how many tries are left; a pause says how long, and the button counts it down.",
+      "A sign-in remembers a browser, never a device; a passkey lives on a device.",
+      "Each `…Content` takes promise callbacks; a refusal throws an error with a `code`, worded from `labels.errors`, never its message.",
     ],
   },
   {
@@ -149,6 +152,7 @@ export const blockTypes: BlockType[] = [
       "Say what a setting does next to it, not in a tooltip.",
       "Signed-in sessions are browsers, never devices: a session is a browser's cookie.",
       "SettingsPageContent and SettingsSessionsContent take the values and callbacks; a viewer without the write permission reads the values, never fields that look editable. Signing out is sensitive: run it through your step-up.",
+      "Billing never takes payment details: SettingsBillingContent hands over to your provider with `onManageBilling`, and a card summary is your own `paymentMethod`.",
     ],
   },
   {

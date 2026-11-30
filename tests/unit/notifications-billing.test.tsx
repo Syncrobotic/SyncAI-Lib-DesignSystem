@@ -176,6 +176,6 @@ describe("settings billing", () => {
     rerender(<SettingsBilling status="loading" />)
     expect(screen.getByText("Loading plan and invoices")).toBeTruthy()
     rerender(<SettingsBilling status="error" onRetry={() => {}} />)
-    expect(screen.getByText("Billing did not load")).toBeTruthy()
+    expect(screen.getAllByText("Billing did not load").length).toBeGreaterThan(0)
   })
 })

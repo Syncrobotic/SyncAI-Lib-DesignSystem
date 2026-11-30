@@ -481,8 +481,13 @@
         }
       ],
       "meta": {
-        "version": "0.59.0",
+        "version": "0.62.0",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Labels for the sign-in, auth-passkey, auth-invite, auth-2fa, settings-notifications and settings-billing blocks: `signInLabels`, `authPasskeyLabels`, `authInviteLabels`, `authTwoFactorLabels`, `settingsNotificationsLabels`, `settingsBillingLabels`."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -11692,7 +11697,8 @@
         "@syncrobotic/field",
         "@syncrobotic/input",
         "@syncrobotic/separator",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/use-step-up"
       ],
       "files": [
         {
@@ -11701,10 +11707,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `SignInContent` renders from props: `onSso`/`onEmail` promises, errors by `code` from `labels.errors`, Send again after `resendAfter` seconds, and `labels` (zh-TW `signInLabels`). `SignIn` is its demo, props unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13640,7 +13651,9 @@
         "@syncrobotic/input-otp",
         "@syncrobotic/separator",
         "@syncrobotic/field",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/cn",
+        "@syncrobotic/use-step-up"
       ],
       "files": [
         {
@@ -13649,10 +13662,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `AuthPasskeyContent` takes `onPasskey`, `onCode` and an optional `onRegister` (a passkey for next time, after a code sign-in) as promises; refusals worded by `code`, a dismissed prompt is no passkey; `labels` (zh-TW `authPasskeyLabels`). `AuthPasskey` is its demo."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13700,7 +13718,10 @@
         "@syncrobotic/field",
         "@syncrobotic/input",
         "@syncrobotic/icon-tile",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/cn",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/data-state"
       ],
       "files": [
         {
@@ -13709,10 +13730,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `AuthInviteContent` renders the invitation from props with a data state, `askName`, `onAccept`/`onDecline` promises, refusals by `code` and expiry through Intl; `labels` (zh-TW `authInviteLabels`). Breaking: `Invitation.expires` becomes ISO `expiresAt`."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13767,7 +13793,9 @@
         "@syncrobotic/input",
         "@syncrobotic/input-otp",
         "@syncrobotic/separator",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/cn",
+        "@syncrobotic/use-step-up"
       ],
       "files": [
         {
@@ -13776,10 +13804,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `AuthTwoFactorContent` takes `onVerify({ code, method, rememberBrowser })`, `lockedUntil`, `recoveryPattern`, `defaultRemember` and `onPasskey`; refusals by `code`; `labels` (zh-TW `authTwoFactorLabels`). `AuthTwoFactor` is its demo, props unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13831,7 +13864,9 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/switch",
         "@syncrobotic/table",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/data-state"
       ],
       "files": [
         {
@@ -13840,10 +13875,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `SettingsNotificationsContent` takes channels, events (groups, locked and unavailable channels), `preferences` and `onChange` per box (put back on a refusal, silent on a cancelled step-up), quiet hours, a data state, `readOnly` and `labels`. `SettingsNotifications` is its demo."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14130,7 +14170,12 @@
         "@syncrobotic/status-eyebrow",
         "@syncrobotic/responsive-table",
         "@syncrobotic/section-header",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/list-query",
+        "@syncrobotic/data-state",
+        "@syncrobotic/pagination",
+        "@syncrobotic/permission-gate"
       ],
       "files": [
         {
@@ -14139,10 +14184,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.62.0",
         "status": "beta",
-        "wiring": "demo",
+        "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.62.0",
+            "date": "2026-11-30",
+            "note": "Controlled: `SettingsBillingContent` takes the plan summary, a page of invoices with `total`, the server's overdue count, a data state, `can` (billing:write), `onManageBilling`, plan callbacks and `labels`. No card UI in it: `paymentMethod` is a slot; the demo keeps the card on file."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
