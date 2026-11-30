@@ -15,7 +15,7 @@ const pages = ['/', '/blocks', '/docs', '/docs/components', ...docs.map((d) => '
   ...fs.readdirSync('app/(site)/(docs)/docs/foundations').map((s) => '/docs/foundations/' + s),
   ...fs.readdirSync('app/(site)/(docs)/docs/accessibility').map((s) => '/docs/accessibility/' + s),
   ...reg.items.filter((i) => ['registry:ui', 'registry:component'].includes(i.type) && !i.name.includes('theme')).map((i) => '/docs/components/' + i.name),
-  ...reg.items.filter((i) => i.type === 'registry:block').map((i) => '/preview/' + i.name)];
+  ...reg.items.filter((i) => i.type === 'registry:block' && !i.name.endsWith('-demo')).map((i) => '/preview/' + i.name)];
 // WCAG 2.2 AA, as the foundations' accessibility page promises.
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 

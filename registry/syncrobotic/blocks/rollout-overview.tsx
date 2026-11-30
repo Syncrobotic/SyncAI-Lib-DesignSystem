@@ -1,9 +1,8 @@
-// @syncrobotic/rollout-overview v0.59.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
+// @syncrobotic/rollout-overview v0.61.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
 "use client"
 
 import * as React from "react"
 import { Pause, Play, Undo2 } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
@@ -19,6 +18,8 @@ import { Progress } from "@/registry/syncrobotic/ui/progress"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Stepper, StepperItem } from "@/registry/syncrobotic/ui/stepper"
+
+// A firmware rollout while it runs: its stage, the gates that pause it, and the robots in the stage, failures first.
 
 export type RolloutRobotState = "updated" | "updating" | "failed" | "waiting"
 export type RolloutRobot = { id?: string; robot: string; state: RolloutRobotState; progress?: number; note: string }
@@ -304,27 +305,3 @@ export const sampleRolloutRobots: RolloutRobot[] = [
   { robot: "Patrol dog DAA6", state: "updated", note: "2.4.1, health checks passed" },
   { robot: "Patrol dog B812", state: "waiting", note: "Waits until it docks after its mission (about 22:40)" },
 ]
-
-/**
- * A firmware rollout while it runs: its stage, the gates that pause it, and the robots in the stage, failures first.
- * This is RolloutOverviewContent on sample data in a sample shell.
- */
-export function RolloutOverview() {
-  const [paused, setPaused] = React.useState(false)
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#rollouts" title={`Firmware ${sampleRollout.version}`} user={sampleUser}>
-      <RolloutOverviewContent
-        rollout={{ ...sampleRollout, paused, pausedBy: paused ? sampleUser.name : null }}
-        gates={sampleRolloutGates}
-        robots={{ items: sampleRolloutRobots, total: sampleRolloutRobots.length }}
-        query={query}
-        onQueryChange={setQuery}
-        onPause={async () => setPaused(true)}
-        onResume={async () => setPaused(false)}
-        onRollBack={async () => {}}
-        onRetryRobot={async () => {}}
-      />
-    </AppShell>
-  )
-}

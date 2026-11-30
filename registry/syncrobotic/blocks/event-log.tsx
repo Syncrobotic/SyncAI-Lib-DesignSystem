@@ -1,9 +1,8 @@
-// @syncrobotic/event-log v0.59.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
+// @syncrobotic/event-log v0.61.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
 "use client"
 
 import * as React from "react"
 import { ChevronRight, Download, Search, SearchX } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { useSearchText } from "@/registry/syncrobotic/hooks/use-list-query"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
@@ -21,6 +20,8 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/registry/syncrobotic/ui/sheet"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+
+// An event log: filter by time, level and text, read the table, and open one event in a side sheet by its whole row.
 
 export type EventLevel = AlarmPriority | "info"
 export type EventRange = "1h" | "24h" | "7d"
@@ -337,46 +338,3 @@ export const sampleEvents: LogEvent[] = [
   { id: "e6", time: "09:02:50", age: "24h", priority: "info", source: "8F15", message: "Firmware 2.5.0 installed", detail: "Installed while docked. Self-check passed." },
   { id: "e7", time: "Mon 18:12", age: "7d", priority: "low", source: "3C62", message: "Map out of date · Loading bay", detail: "Obstacle layout changed. Re-map recommended." },
 ]
-
-/**
- * An event log: filter by time, level and text, read the table, and open one event in a side sheet by its whole row.
- * This is EventLogContent on sample data in a sample shell, the sample filtering as a server would.
- */
-export function EventLog({ events = sampleEvents }: { events?: LogEvent[] }) {
-  const [filters, setFilters] = React.useState<EventLogFilters>({ range: "24h" })
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  const [selected, setSelected] = React.useState<string | null>(null)
-  const rows = events.filter(
-    (e) =>
-      ranges.indexOf(e.age ?? "1h") <= ranges.indexOf(filters.range) &&
-      (!filters.level || e.priority === filters.level) &&
-      `${e.source} ${e.message}`.toLowerCase().includes((query.search ?? "").toLowerCase()),
-  )
-  return (
-    <AppShell
-      product="Fleet console"
-      nav={sampleNav}
-      current="#events"
-      title="Event log"
-      environment="production"
-      user={sampleUser}
-      actions={
-        <Button variant="secondary" size="sm" className="max-sm:w-(--h-sm) max-sm:px-0">
-          <Download aria-hidden="true" />
-          <span className="max-sm:sr-only">Export CSV</span>
-        </Button>
-      }
-    >
-      <EventLogContent
-        page={{ items: rows.slice((query.page - 1) * query.limit, query.page * query.limit), total: rows.length }}
-        query={query}
-        onQueryChange={setQuery}
-        filters={filters}
-        onFiltersChange={setFilters}
-        selectedId={selected}
-        onSelectedChange={setSelected}
-        searchDelay={0}
-      />
-    </AppShell>
-  )
-}

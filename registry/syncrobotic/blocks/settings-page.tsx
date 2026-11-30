@@ -1,22 +1,11 @@
-// @syncrobotic/settings-page v0.55.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
+// @syncrobotic/settings-page v0.61.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
 "use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/registry/syncrobotic/ui/alert-dialog"
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
@@ -27,7 +16,10 @@ import { Scrollspy } from "@/registry/syncrobotic/ui/scrollspy"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
-import { Toaster, toast } from "@/registry/syncrobotic/ui/toast"
+import { toast } from "@/registry/syncrobotic/ui/toast"
+
+// Settings in sections beside their explanation: switches apply at once, text fields collect into a save bar that
+// appears only when something changed, and a danger zone names the consequence.
 
 export type SettingsValues = { name: string; timeZone: string }
 
@@ -339,38 +331,5 @@ export function SettingsPageContent({
         </div>
       )}
     </>
-  )
-}
-
-const sampleTimeZones = [
-  { value: "Asia/Taipei", label: "Taipei (UTC+8)" },
-  { value: "Asia/Tokyo", label: "Tokyo (UTC+9)" },
-  { value: "Europe/Berlin", label: "Berlin (UTC+1)" },
-]
-
-/**
- * Settings in sections beside their explanation: switches apply at once, text fields collect into a save bar that
- * appears only when something changed, and a danger zone names the consequence. This is SettingsPageContent on sample
- * values, in a sample shell.
- */
-export function SettingsPage() {
-  const [values, setValues] = React.useState<SettingsValues>({ name: "North site", timeZone: "Asia/Taipei" })
-  const [switches, setSwitches] = React.useState<SettingsSwitch[]>([
-    { id: "n-critical", label: "Critical alarms by SMS", hint: "Every critical alarm, day and night.", checked: true },
-    { id: "n-daily", label: "Daily summary email", hint: "Patrols, events and battery health at 08:00.", checked: false },
-  ])
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#settings" title="Settings" user={sampleUser}>
-      <SettingsPageContent
-        values={values}
-        timeZones={sampleTimeZones}
-        onSave={async (v) => setValues(v)}
-        switches={switches}
-        onSwitchChange={async (id, on) => setSwitches((all) => all.map((s) => (s.id === id ? { ...s, checked: on } : s)))}
-        onDelete={async () => {}}
-        labels={{ deleteBody: "Removes its maps, routes and 14 days of recordings.", confirmBody: "Its 12 routes, 3 maps and 14 days of recordings are deleted. Robots stay in the fleet." }}
-      />
-      <Toaster />
-    </AppShell>
   )
 }

@@ -2,10 +2,10 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { TopBarShell } from "@/registry/syncrobotic/blocks/top-bar-shell"
 import { AppShellMobileTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
-import { MissionSchedule } from "@/registry/syncrobotic/blocks/mission-schedule"
+import { MissionSchedule } from "@/registry/syncrobotic/blocks/mission-schedule-demo"
 import { HeatmapZones } from "@/registry/syncrobotic/blocks/heatmap-zones"
 import { SettingsWebhooks } from "@/registry/syncrobotic/blocks/settings-webhooks"
-import { AgentRunGate } from "@/registry/syncrobotic/blocks/agent-run-gate"
+import { AgentRunGate } from "@/registry/syncrobotic/blocks/agent-run-gate-demo"
 import { IslandAlarm } from "@/registry/syncrobotic/shell/island"
 
 afterEach(cleanup)

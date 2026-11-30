@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { AgentChat, AgentChatSheet } from "@/registry/syncrobotic/blocks/agent-chat"
+import { AgentChat, AgentChatSheet } from "@/registry/syncrobotic/blocks/agent-chat-demo"
 
 const subscribe = () => () => {}
 const sheetAsked = () => new URLSearchParams(window.location.search).get("variant") === "sheet"

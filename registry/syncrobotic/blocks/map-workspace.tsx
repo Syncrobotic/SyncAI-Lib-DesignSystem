@@ -1,18 +1,16 @@
-// @syncrobotic/map-workspace v0.59.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
+// @syncrobotic/map-workspace v0.61.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
 "use client"
 
 import * as React from "react"
 import { Crosshair, LayoutList, Pause, X } from "lucide-react"
 import { ChargingDock } from "@/registry/syncrobotic/ui/robot-icons"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import type { DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { IslandAlarm } from "@/registry/syncrobotic/shell/island"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { SlideToRelease } from "@/registry/syncrobotic/shell/slide-to-release"
 import { StopButton, type StopButtonLabels, type StopButtonState } from "@/registry/syncrobotic/shell/stop-button"
-import { feedback } from "@/registry/syncrobotic/lib/feedback"
 import { Tray } from "@/registry/syncrobotic/shell/tray"
 import { type AlarmData } from "@/registry/syncrobotic/ui/alarm"
 import { Button } from "@/registry/syncrobotic/ui/button"
@@ -23,6 +21,8 @@ import { RobotMap, RobotMapList, type RobotMapLabels, type RobotMapPoint, type R
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
 import { ViewportOverlay } from "@/registry/syncrobotic/ui/viewport-overlay"
+
+// The site map edge to edge, with floating trays for the selected robot, the most urgent alarm and the emergency stop.
 
 /** A robot on the map: RobotMap's robot, with what the tray shows about it. */
 export type MapWorkspaceRobot = RobotMapRobot & {
@@ -399,64 +399,3 @@ export const sampleMapAlarms: AlarmData[] = [
   { id: "a1", priority: "critical", title: "Emergency stop", source: "4D21, Warehouse", time: "14:02", active: true, acknowledged: false },
   { id: "a2", priority: "high", title: "Battery 14 %", source: "9C44", time: "14:01", active: true, acknowledged: false },
 ]
-
-/**
- * The site map edge to edge, with floating trays for the selected robot, the most urgent alarm and the emergency stop.
- * The map is RobotMap (pass your floor plan); its robots are also listed, as text, in a Robots sheet from the top bar.
- * This is MapWorkspaceContent on sample data in a sample shell.
- */
-export function MapWorkspace() {
-  const [selected, setSelected] = React.useState("7F3A")
-  // The stop as in the dock: ready, sending until the robot confirms, then stopped with slide to release.
-  const [stop, setStop] = React.useState<"ready" | "sending" | "stopped">("ready")
-  // The sample's reply (the robot confirming, the server answering); cleared on unmount so it never lands on a page
-  // that is gone.
-  const reply = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-  React.useEffect(() => () => clearTimeout(reply.current), [])
-  const [alarms, setAlarms] = React.useState(sampleMapAlarms)
-  // The tray always shows a robot: a click on the empty map keeps the one selected.
-  const pick = (id: string | null) => {
-    if (id) setSelected(id)
-  }
-  const labels = { map: "Map of North site", robotsTitle: "Robots on North site" }
-
-  return (
-    <AppShell
-      product="Fleet console"
-      nav={sampleNav}
-      current="#map"
-      title="Map · North site"
-      environment="staging"
-      user={sampleUser}
-      bleed
-      actions={<MapWorkspaceRobots robots={sampleMapRobots} zones={sampleMapZones} selectedId={selected} onSelect={pick} labels={labels} />}
-    >
-      <MapWorkspaceContent
-        site={sampleMapSite}
-        robots={sampleMapRobots}
-        zones={sampleMapZones}
-        selectedId={selected}
-        onSelect={pick}
-        alarms={alarms}
-        onAcknowledge={(id) => setAlarms((l) => l.map((a) => (a.id === id ? { ...a, acknowledged: true } : a)))}
-        onPause={() => {}}
-        onDock={() => {}}
-        onCentre={() => {}}
-        robotList="none"
-        labels={labels}
-        stop={{
-          state: stop,
-          onStop: () => {
-            setStop("sending")
-            // The robot confirms: the app says so to the hand, then offers release.
-            reply.current = setTimeout(() => {
-              feedback("stopConfirmed")
-              setStop("stopped")
-            }, 800)
-          },
-          onRelease: () => (reply.current = setTimeout(() => setStop("ready"), 500)),
-        }}
-      />
-    </AppShell>
-  )
-}

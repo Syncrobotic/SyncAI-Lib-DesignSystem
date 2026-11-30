@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
-import { RecordForm } from "@/registry/syncrobotic/blocks/record-form"
+import { RecordForm } from "@/registry/syncrobotic/blocks/record-form-demo"
 import { DialogForm } from "@/registry/syncrobotic/blocks/dialog-form"
 
 afterEach(cleanup)

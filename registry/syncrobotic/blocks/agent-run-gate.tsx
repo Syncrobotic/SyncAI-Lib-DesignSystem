@@ -1,9 +1,8 @@
-// @syncrobotic/agent-run-gate v0.53.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
+// @syncrobotic/agent-run-gate v0.61.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
 "use client"
 
 import * as React from "react"
 import { Sparkles } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
@@ -16,6 +15,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 import { Trace, TraceItem, type TraceStatus } from "@/registry/syncrobotic/ui/trace"
+
+// An agent run that stops before a step that would move robots and shows the change, why and when it expires, for a
+// person to Approve, Revise or Deny; AgentRunGateContent drops the frame.
 
 /*
   An agent run that stops before a step that would move robots and waits for a person: what it will change, why, and
@@ -553,17 +555,5 @@ function GatePanel({
         </p>
       )}
     </div>
-  )
-}
-
-/**
- * An agent run that stops before a step that would move robots and shows the change, why and when it expires, for a
- * person to Approve, Revise or Deny; AgentRunGateContent drops the frame.
- */
-export function AgentRunGate(props: Omit<AgentRunGateContentProps, "className" | "headingLevel">) {
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#agents" title="Route planner run" user={sampleUser}>
-      <AgentRunGateContent {...props} headingLevel={2} />
-    </AppShell>
   )
 }

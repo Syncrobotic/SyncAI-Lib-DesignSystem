@@ -1,29 +1,21 @@
-// @syncrobotic/agent-run-outcome v0.53.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
+// @syncrobotic/agent-run-outcome v0.61.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
 "use client"
 
 import * as React from "react"
 import { RotateCw, Sparkles } from "lucide-react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/registry/syncrobotic/ui/alert-dialog"
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Code } from "@/registry/syncrobotic/ui/code"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
+
+// A fleet run's result robot by robot (succeeded, failed, skipped, not verified), with counts, the robots that need
+// someone first and Retry failed; AgentRunOutcomeContent drops the frame.
 
 /*
   What an ended run did to the fleet, robot by robot: succeeded, failed, skipped, or not verified (sent, never confirmed;
@@ -268,17 +260,5 @@ export function AgentRunOutcomeContent({
         </section>
       </div>
     </div>
-  )
-}
-
-/**
- * A fleet run's result robot by robot (succeeded, failed, skipped, not verified), with counts, the robots that need
- * someone first and Retry failed; AgentRunOutcomeContent drops the frame.
- */
-export function AgentRunOutcome(props: Omit<AgentRunOutcomeContentProps, "className" | "headingLevel">) {
-  return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#agents" title="Run result" user={sampleUser}>
-      <AgentRunOutcomeContent {...props} headingLevel={2} />
-    </AppShell>
   )
 }

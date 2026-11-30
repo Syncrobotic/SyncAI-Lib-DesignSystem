@@ -1,8 +1,7 @@
-// @syncrobotic/record-form v0.53.0 · update: npx shadcn add @syncrobotic/record-form --overwrite
+// @syncrobotic/record-form v0.61.0 · update: npx shadcn add @syncrobotic/record-form --overwrite
 "use client"
 
 import * as React from "react"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { Field } from "@/registry/syncrobotic/ui/field"
@@ -12,6 +11,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TimeInput } from "@/registry/syncrobotic/ui/time-picker"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 import { Toaster, toast } from "@/registry/syncrobotic/ui/toast"
+
+// A form to create or edit a record: one column, labels above fields, errors in the hint line on submit with focus on
+// the first, and a primary action that names the result.
 
 type Errors = Partial<Record<"name" | "robot" | "start", string>>
 
@@ -24,12 +26,15 @@ function validate(v: { name: string; robot: string; start: string }): Errors {
   return e
 }
 
+/** Pass initial values to make it an edit form. */
+export type RecordFormContentProps = { initial?: { name: string; robot: string; repeat: string; start: string; notes: string } }
+
 /**
  * A form to create or edit a record: one column, labels above fields, errors in the hint line on submit with focus on
  * the first, and a primary action that names the result. Here a patrol mission. Validates like the `form` example
  * without a form library; pass initial values to make it an edit form.
  */
-export function RecordForm({ initial }: { initial?: { name: string; robot: string; repeat: string; start: string; notes: string } }) {
+export function RecordFormContent({ initial }: RecordFormContentProps) {
   const [name, setName] = React.useState(initial?.name ?? "")
   // The sample's save; cleared on unmount so it never lands on a page that is gone.
   const reply = React.useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -60,13 +65,7 @@ export function RecordForm({ initial }: { initial?: { name: string; robot: strin
   }
 
   return (
-    <AppShell
-      product="Fleet console"
-      nav={sampleNav}
-      current="#schedule"
-      title={initial ? "Edit mission" : "New mission"}
-      user={sampleUser}
-    >
+    <>
       <form ref={form} noValidate onSubmit={submit} className="flex max-w-xl flex-col gap-6">
         <Field label="Mission name" error={errors.name} hint="Shown in the schedule and on the island.">
           <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
@@ -117,6 +116,6 @@ export function RecordForm({ initial }: { initial?: { name: string; robot: strin
         </div>
       </form>
       <Toaster />
-    </AppShell>
+    </>
   )
 }

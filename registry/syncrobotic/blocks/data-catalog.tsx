@@ -1,12 +1,11 @@
-// @syncrobotic/data-catalog v0.53.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
+// @syncrobotic/data-catalog v0.61.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
 "use client"
 
 import * as React from "react"
-import { ChevronRight, Database, Grid3x3, Plus, ScrollText, Search, SearchX, ShieldCheck } from "lucide-react"
+import { ChevronRight, Search, SearchX } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
-import { AppShell, type AppNavGroup, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { TierBadge, tiers, type Tier } from "@/registry/syncrobotic/ui/tier-badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
@@ -15,17 +14,8 @@ import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 
-/** Navigation shared by the data-tool blocks. */
-export const dataNav: AppNavGroup[] = [
-  {
-    items: [
-      { label: "Catalog", href: "#catalog", icon: Database },
-      { label: "Classes", href: "#classes", icon: Grid3x3 },
-      { label: "Releases", href: "#releases", icon: ScrollText },
-      { label: "Governance", href: "#governance", icon: ShieldCheck, count: 3 },
-    ],
-  },
-]
+// Datasets one row each, with tier, use and task filters, search, sort and source rows that unfold their label layers;
+// DataCatalogContent drops the sample frame for your own shell.
 
 // The tier badge is its own item (tier-badge). Re-exported so code that imported it from here keeps working.
 export { TierBadge, tiers, type Tier } from "@/registry/syncrobotic/ui/tier-badge"
@@ -297,28 +287,5 @@ export function DataCatalogContent({ datasets = sampleDatasets }: DataCatalogPro
         </Table>
       </div>
     </div>
-  )
-}
-
-/**
- * Datasets one row each, with tier, use and task filters, search, sort and source rows that unfold their label layers;
- * DataCatalogContent drops the sample frame for your own shell. On phones the filters open in a drawer.
- */
-export function DataCatalog(props: DataCatalogProps) {
-  return (
-    <AppShell
-      product="DataCore"
-      nav={dataNav}
-      current="#catalog"
-      title="Catalog"
-      user={sampleUser}
-      actions={
-        <Button size="sm">
-          <Plus aria-hidden="true" /> New dataset
-        </Button>
-      }
-    >
-      <DataCatalogContent {...props} />
-    </AppShell>
   )
 }

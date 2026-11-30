@@ -1,10 +1,9 @@
-// @syncrobotic/mission-schedule v0.59.0 · update: npx shadcn add @syncrobotic/mission-schedule --overwrite
+// @syncrobotic/mission-schedule v0.61.0 · update: npx shadcn add @syncrobotic/mission-schedule --overwrite
 "use client"
 
 import * as React from "react"
 import { CircleAlert, Plus, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
@@ -18,6 +17,8 @@ import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } f
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
+
+// A night's missions in lanes per robot: done muted, running blue, planned outlined, and a conflict explained in words.
 
 export type MissionState = "done" | "running" | "planned" | "conflict"
 
@@ -413,47 +414,4 @@ export const sampleMissionLanes: Record<"tonight" | "tomorrow", MissionLane[]> =
     { id: "1715", robot: "Patrol dog 1715", missions: [{ id: "n3", name: "Car park", start: t(18, 18), end: t(18, 20), state: "planned" }] },
     { id: "DAA6", robot: "Patrol dog DAA6", missions: [] },
   ],
-}
-
-/**
- * A night's missions in lanes per robot: done muted, running blue, planned outlined, and a conflict explained in words.
- * Every mission says its state in a word, and the conflict is the only thing in warning, its reason written out above
- * the schedule. This is MissionScheduleContent on sample data in a sample shell.
- */
-export function MissionSchedule() {
-  const [period, setPeriod] = React.useState<"tonight" | "tomorrow">("tonight")
-  const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
-  const lanes = sampleMissionLanes[period]
-  return (
-    <AppShell
-      product="Fleet console"
-      nav={sampleNav}
-      current="#schedule"
-      title="Schedule"
-      user={sampleUser}
-      actions={
-        <Button size="sm">
-          <Plus aria-hidden="true" />
-          Schedule mission
-        </Button>
-      }
-    >
-      <MissionScheduleContent
-        lanes={{ items: lanes, total: lanes.length }}
-        query={query}
-        onQueryChange={setQuery}
-        window={sampleScheduleWindows[period]}
-        periods={[
-          { value: "tonight", label: "Tonight" },
-          { value: "tomorrow", label: "Tomorrow night" },
-        ]}
-        period={period}
-        onPeriodChange={(p) => setPeriod(p as typeof period)}
-        place="Taipei HQ"
-        // The sample's now is 22:15 tonight; tomorrow night has not begun.
-        now={period === "tonight" ? Date.parse(t(17, 22, 15)) : null}
-        timeZone="Asia/Taipei"
-      />
-    </AppShell>
-  )
 }

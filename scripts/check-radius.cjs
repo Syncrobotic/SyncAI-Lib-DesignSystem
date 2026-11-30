@@ -11,7 +11,7 @@ const reg = JSON.parse(fs.readFileSync('registry.json', 'utf8'));
 
 const pages = ['/', '/blocks', '/docs', ...['principles','color','typography','spacing','elevation','motion','iconography','accessibility','alarms'].map(s=>'/docs/foundations/'+s),
   ...reg.items.filter(i => ['registry:ui','registry:component'].includes(i.type) && !i.name.includes('theme')).map(i => '/docs/components/' + i.name),
-  ...reg.items.filter(i => i.type === 'registry:block').map(i => '/preview/' + i.name)];
+  ...reg.items.filter(i => i.type === 'registry:block' && !i.name.endsWith('-demo')).map(i => '/preview/' + i.name)];
 (async () => {
   const b = await chromium.launch(exe ? { executablePath: exe } : {});
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
