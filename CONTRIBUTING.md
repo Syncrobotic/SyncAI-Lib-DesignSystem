@@ -98,13 +98,21 @@ Every block sets `meta.status` (`"beta"` until a product has shipped it) and `me
 
 `"controlled"` means a product can render it from its API without editing the file:
 
-- The content is its own export (`XxxContent`), apart from any demo wrapper; no `AppShell` inside it.
-- Data and handlers come in as props. Sample data lives in the demo wrapper or the stories; a prop's default is placeholder copy at most (a label, a `#` link), never sample records.
+- The content is its own export (`XxxContent`); no `AppShell` inside it (see Demos).
+- Data and handlers come in as props. Sample data lives in the demo or the stories; a prop's default is placeholder copy at most (a label, a `#` link), never sample records.
 - A list takes the page it shows plus `total` (and per-segment counts) from the server; it never counts or pages a client-side slice.
 - A block that loads takes a data state (`state`: loading, ready, error, forbidden) with `onRetry`, and an error as `{ code, message }`. A block that writes takes what the viewer may do (`can`, or `readOnly`) and shows a disabled action with its reason.
 - Its words are props (`labels`), so a product can translate it.
 
 A shell or a page with nothing to load (a status page) is controlled when every element comes from props.
+
+## Demos
+
+A block's installable file never imports `app-shell`: installing a block brings its content, not the shell (over 100 KB of source with its parts, and `cmdk`). A screen's demo, the content on sample data in a sample shell, is an item of its own:
+
+- `<block>-demo` (`registry/syncrobotic/blocks/<block>-demo.tsx`), `type: "registry:block"`, `meta.wiring: "example"`, `meta.status: "beta"`. It depends on `<block>` and `app-shell`, imports `XxxContent` from the block, and exports the demo under the name the screen has (`ProjectMembers`), with the sample data and nav only it uses.
+- The site folds it into its block: no page, preview, card or index line of its own; the block's section shows its install command and its file in the Code tab (`site/block-demos.ts`). Previews render the demo.
+- Only a shell (`app-shell`, `app-shell-*`, `*-shell`) or a `-demo` item may import `app-shell`; `lint:registry` fails otherwise, and on a `-demo` that does not depend on its block.
 
 ## Repository layout
 
