@@ -52,7 +52,7 @@ export default function ComponentsIndex() {
               {groupNotes[g] && <p className="max-w-2xl text-sm text-muted-foreground">{groupNotes[g]}</p>}
             </div>
             {pictured ? (
-              <ComponentCards cards={list.map((i) => [i.name, i.title, i.description ?? ""])} />
+              <ComponentCards cards={list.map((i) => [i.name, i.title, i.description ?? ""])} priority={g === components[0]} />
             ) : (
               <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
                 {list.map((i) => (

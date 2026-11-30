@@ -1,4 +1,4 @@
-import { blockListOfType } from "./block-list"
+import { blockList, blockListOfType } from "./block-list"
 import { blockGroups, blockTypes } from "./block-types"
 import { groups, items } from "./catalog"
 
@@ -11,7 +11,8 @@ export function readmeCounts() {
   const components = items.filter((i) => i.group !== "Hooks and libraries").length
   const blocks = blockTypes.filter((t) => !t.home).reduce((n, t) => n + blockListOfType(t.slug).length, 0)
   const patterns = blockTypes.filter((t) => t.home).reduce((n, t) => n + blockListOfType(t.slug).length, 0)
-  return { components, blocks, patterns }
+  const wiring = (w: string) => blockList.filter((b) => b.wiring === w).length
+  return { components, blocks, patterns, controlled: wiring("controlled"), demo: wiring("demo"), examples: wiring("example") }
 }
 
 /** Every component, by its catalog group, in the site's order; then the icons and the hooks and libraries. */
@@ -43,7 +44,7 @@ export function readmeBlocks() {
 
 /** README.md as it should read: the counts in its prose and the two tables between their markers. */
 export function readmeFrom(text: string) {
-  const { components, blocks, patterns } = readmeCounts()
+  const { components, blocks, patterns, controlled, demo, examples } = readmeCounts()
   const swap = (from: string, name: string, body: string) => {
     const re = new RegExp(`(<!-- ${name} -->\\n)[\\s\\S]*?(\\n<!-- /${name} -->)`)
     if (!re.test(from)) throw new Error(`README.md has no <!-- ${name} --> … <!-- /${name} --> markers`)
@@ -53,6 +54,7 @@ export function readmeFrom(text: string) {
     .replace(/\d+ React components, \d+ blocks and \d+ patterns/, `${components} React components, ${blocks} blocks and ${patterns} patterns`)
     .replace(/\| \*\*\d+ components\*\* \|/, `| **${components} components** |`)
     .replace(/\| \*\*\d+ blocks, \d+ patterns\*\* \|/, `| **${blocks} blocks, ${patterns} patterns** |`)
+    .replace(/\d+ controlled, \d+ demo data and \d+ examples/, `${controlled} controlled, ${demo} demo data and ${examples} examples`)
   out = swap(out, "catalog:components", readmeComponents())
   out = swap(out, "catalog:blocks", readmeBlocks())
   return out

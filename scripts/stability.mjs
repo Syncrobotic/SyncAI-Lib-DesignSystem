@@ -164,6 +164,9 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
     const first = changelog.at(-1)?.version ?? "0.0.0"
     const status = item.meta?.status ?? "stable"
     const block = item.type === "registry:block"
+    // An example is copied and adapted, never wired to an API: it has no Content contract to test or control. It can
+    // still be stable (its structure and exports settled, through Deprecated then Breaking), judged as a component is.
+    const example = block && item.meta?.wiring === "example"
     /** @type {Record<string, string | true>} */
     const checks = {}
 
@@ -176,7 +179,7 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
 
     const importers = item.files.flatMap((f) => imports.get(f.path.replace(/\.tsx?$/, "")) ?? [])
     if (OWN_PAGE.has(item.type)) checks.tested = true
-    else if (block) checks.tested = importers.some((t) => t.names.some((n) => n.endsWith("Content"))) ? true : "no unit test renders its Content export from props"
+    else if (block && !example) checks.tested = importers.some((t) => t.names.some((n) => n.endsWith("Content"))) ? true : "no unit test renders its Content export from props"
     else checks.tested = importers.length ? true : "no unit test imports it"
 
     checks.measured = !MEASURED.has(item.type) || a11y[item.name] ? true : "no data in site/a11y.json"
@@ -190,7 +193,7 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
     const deps = (item.registryDependencies ?? []).map((d) => d.replace("@syncrobotic/", "")).filter((d) => statusOf.get(d) === "beta")
     checks.dependencies = deps.length ? `depends on beta ${deps.join(", ")}` : true
 
-    if (block) checks.controlled = item.meta?.wiring === "controlled" ? true : "demo data: not wired from props"
+    if (block && !example) checks.controlled = item.meta?.wiring === "controlled" ? true : "demo data: not wired from props"
     if (DOMAIN_GROUPS.has(groupOf.get(item.name) ?? "") || DOMAIN_ITEMS.has(item.name))
       checks.proven = usedBy.has(item.name) ? true : "a robot or model part no product has installed"
 
@@ -230,7 +233,7 @@ function main() {
   const used = (n) => (usedBy.has(n) ? `  (installed in ${usedBy.get(n)?.join(", ")})` : "")
   const candidates = new Set(rows.filter((r) => r.candidate).map((r) => r.name))
   const beta = rows.filter((r) => r.status === "beta")
-  console.log(`Criteria: settled (${WINDOW} releases, none breaking), tested, measured, documented, dependencies stable, controlled (blocks), proven (robot and model parts)\n`)
+  console.log(`Criteria: settled (${WINDOW} releases, none breaking), tested, measured, documented, dependencies stable, controlled (blocks, not examples), proven (robot and model parts)\n`)
   console.log(`Candidates for stable (${candidates.size} of ${beta.length} beta):`)
   for (const r of beta.filter((r) => r.candidate)) console.log(`  ${r.name}${used(r.name)}`)
   console.log(`\nHeld back:`)

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname, useSearchParams, useSelectedLayoutSegment } from "next/navigation"
+import { usePathname, useRouter, useSearchParams, useSelectedLayoutSegment } from "next/navigation"
 import { componentBase } from "@/site/component-tabs"
 import { cn } from "@/lib/utils"
 import { inScope } from "./scope-match"
@@ -73,6 +73,7 @@ export function AreaTabs({ scopes, area, onArea, panel, edge }: { scopes: Pick<S
 export function Sidebar({ area: active, switcher = false, path: frozen, sections }: { area: AreaNav; switcher?: boolean; path?: string; sections?: React.ReactNode }) {
   // The drawer passes the page it was opened on, so its list holds still while it closes on the way to another page.
   const current = usePathname()
+  const router = useRouter()
   const path = frozen ?? current
   // A component page's tabs belong to its one link.
   const here = componentBase(path)
@@ -134,6 +135,10 @@ export function Sidebar({ area: active, switcher = false, path: frozen, sections
             <React.Fragment key={l.href}>
               <Link
                 href={l.href}
+                // Prefetched on intent, not as it scrolls into view: a column of 60 links fetched 60 pages per visit.
+                prefetch={false}
+                onPointerEnter={() => router.prefetch(l.href)}
+                onFocus={() => router.prefetch(l.href)}
                 aria-current={path === l.href ? "page" : here === l.href ? "true" : undefined}
                 data-current={here === l.href || undefined}
                 className={cn(
