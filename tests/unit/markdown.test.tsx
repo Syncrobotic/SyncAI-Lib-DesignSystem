@@ -3,6 +3,7 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { markdownLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { createMarkdownParser, Markdown, markdownToText, parseInline, parseMarkdown, safeHref, type MarkdownInline } from "@/registry/syncrobotic/ui/markdown"
+import { cpuMs, growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
@@ -447,39 +448,6 @@ describe("safety", () => {
     expect(source).not.toMatch(/dangerouslySetInnerHTML=|\.innerHTML|\.outerHTML|DOMParser|createContextualFragment|insertAdjacentHTML|document\.write/)
   })
 })
-
-// Times are this process's CPU time, not the wall clock: the suite runs files in parallel, so on a busy machine the
-// wall clock also counts the wait for a core. A test's own limit is raised for the same reason.
-const cpuMs = () => {
-  const { user, system } = process.cpuUsage()
-  return (user + system) / 1000
-}
-const slow = { timeout: 60_000 }
-
-// How much longer run(4) takes than run(1), with no absolute budget: a slow or busy machine slows both sizes alike.
-// The sizes take turns and each keeps its best of five; a ratio over the limit is measured again (three rounds at most),
-// so a garbage collection or a busy core does not decide it, while real quadratic work fails every round.
-// Four times the input: linear work is about 4 (up to 7 where allocation makes collections grow), quadratic about 16.
-const GROWTH_LIMIT = 10
-const growth = (run: (scale: number) => void) => {
-  run(1)
-  run(4)
-  let best = Infinity
-  for (let round = 0; round < 3 && best >= GROWTH_LIMIT; round++) {
-    let one = Infinity
-    let four = Infinity
-    for (let k = 0; k < 5; k++) {
-      let t = cpuMs()
-      run(1)
-      one = Math.min(one, cpuMs() - t)
-      t = cpuMs()
-      run(4)
-      four = Math.min(four, cpuMs() - t)
-    }
-    best = Math.min(best, four / Math.max(one, 0.01))
-  }
-  return best
-}
 
 // Each input at scale 4 is about 100 KB built to make a naive parser backtrack or recurse; at scale 1, a quarter of it.
 describe("hostile input (growth)", slow, () => {

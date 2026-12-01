@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { Graph, GraphList, layoutGraph, type GraphEdge, type GraphNode, type GraphOrientation } from "@/registry/syncrobotic/ui/graph"
+import { growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
@@ -94,11 +95,10 @@ describe("layoutGraph", () => {
     }
   })
 
-  it("lays out 60 nodes quickly", () => {
-    const g = randomDag(60, 5)
-    const t = performance.now()
-    layoutGraph(g.nodes, g.edges)
-    expect(performance.now() - t).toBeLessThan(250)
+  it("lays out in about linear time", slow, () => {
+    const small = randomDag(120, 5)
+    const large = randomDag(480, 5)
+    expect(growth((scale) => (scale === 1 ? layoutGraph(small.nodes, small.edges) : layoutGraph(large.nodes, large.edges)))).toBeLessThan(GROWTH_LIMIT)
   })
 
   it("puts every node one layer after its latest input (longest path), and a source just before its output", () => {

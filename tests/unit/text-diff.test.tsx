@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { TextDiff, diffStats, diffWords, tokenize } from "@/registry/syncrobotic/ui/text-diff"
+import { growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
@@ -102,13 +103,20 @@ describe("diffWords", () => {
   it("diffs Chinese by character", () => {
     expect(diffStats(diffWords("一台堆高機", "兩台堆高機"))).toEqual({ added: 1, removed: 1 })
   })
-  it("stays fast on long texts", () => {
+  it("diffs a long text word by word", () => {
     const words = Array.from({ length: 1500 }, (_, i) => `w${i % 97}`)
     const changed = words.map((w, i) => (i % 50 === 0 ? "CHANGED" : w))
-    const t = performance.now()
-    const parts = diffWords(words.join(" "), changed.join(" "))
-    expect(performance.now() - t).toBeLessThan(2000)
-    expect(diffStats(parts)).toEqual({ added: 30, removed: 30 })
+    expect(diffStats(diffWords(words.join(" "), changed.join(" ")))).toEqual({ added: 30, removed: 30 })
+  })
+  // The word table is quadratic, so past MAX_CELLS (4M) the change is shown whole: the work stays linear.
+  const unlike = (n: number) => [Array.from({ length: n }, (_, i) => `a${i}`).join(" "), Array.from({ length: n }, (_, i) => `b${i}`).join(" ")] as const
+  it("shows a change past the table's limit whole", () => {
+    const [before, after] = unlike(2100)
+    expect(diffWords(before, after).map((p) => p.type)).toEqual(["removed", "added"])
+  })
+  it("grows about linearly past the table's limit", slow, () => {
+    const sized = { 1: unlike(2100), 4: unlike(8400) }
+    expect(growth((scale) => diffWords(...sized[scale as 1 | 4]))).toBeLessThan(GROWTH_LIMIT)
   })
 })
 
