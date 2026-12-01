@@ -1,4 +1,4 @@
-// @syncrobotic/offline-licence-demo v0.64.0 · update: npx shadcn add @syncrobotic/offline-licence-demo --overwrite
+// @syncrobotic/offline-licence-demo v0.64.1 · update: npx shadcn add @syncrobotic/offline-licence-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,7 +41,7 @@ export function OfflineLicence() {
   }
   return (
     <AppShell product="Device console" nav={nav} current="#devices" title="Hsinchu lab 4" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <OfflineLicenceContent
           device={{ id: "d4", name: "Hsinchu lab 4", connectivity: "air-gapped" }}
           modules={sampleLicenceModules}

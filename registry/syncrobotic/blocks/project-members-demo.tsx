@@ -1,4 +1,4 @@
-// @syncrobotic/project-members-demo v0.64.0 · update: npx shadcn add @syncrobotic/project-members-demo --overwrite
+// @syncrobotic/project-members-demo v0.64.1 · update: npx shadcn add @syncrobotic/project-members-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -60,7 +60,7 @@ export function ProjectMembers() {
   const [pending, setPending] = React.useState<PendingOwnershipTransfer | null>(null)
   return (
     <AppShell product="Device console" nav={projectNav} current="#members" title="Members" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <ProjectMembersContent
           members={{ items: list, total: list.length }}
           roles={sampleRoles}

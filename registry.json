@@ -12523,10 +12523,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16618,10 +16623,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16698,10 +16708,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16789,10 +16804,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16883,10 +16903,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16980,10 +17005,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.64.1",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.1",
+            "date": "2026-12-01",
+            "note": "Fills the shell's content area, as a table page in a product does, instead of stopping at 1024 px."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
