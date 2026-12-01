@@ -748,8 +748,8 @@
     "hash": "0e8ff8fd63f8adc3"
   },
   "users-roles-demo": {
-    "version": "0.64.0",
-    "hash": "e2ab067b3f68daf3"
+    "version": "0.64.1",
+    "hash": "5c8ac2bd6ce06101"
   },
   "sign-in": {
     "version": "0.64.0",
@@ -988,40 +988,40 @@
     "hash": "90e0673b2a7e3e0e"
   },
   "project-members-demo": {
-    "version": "0.64.0",
-    "hash": "60da111d2c801c53"
+    "version": "0.64.1",
+    "hash": "29e03231a8306a57"
   },
   "permission-matrix": {
     "version": "0.64.0",
     "hash": "355632dcd8c5e81c"
   },
   "permission-matrix-demo": {
-    "version": "0.61.0",
-    "hash": "4d63b53adf076bea"
+    "version": "0.64.1",
+    "hash": "0d76ae019d74d7c2"
   },
   "webhook-deliveries": {
     "version": "0.64.0",
     "hash": "1e0908dbe592d652"
   },
   "webhook-deliveries-demo": {
-    "version": "0.64.0",
-    "hash": "ac8db6ce305f654d"
+    "version": "0.64.1",
+    "hash": "fec21405ad0f23b6"
   },
   "offline-licence": {
     "version": "0.64.0",
     "hash": "5592504695649abb"
   },
   "offline-licence-demo": {
-    "version": "0.64.0",
-    "hash": "4fec2a813d859f82"
+    "version": "0.64.1",
+    "hash": "ea01fb1360313fc4"
   },
   "tenant-admin": {
     "version": "0.64.0",
     "hash": "76c972ade28ba50e"
   },
   "tenant-admin-demo": {
-    "version": "0.64.0",
-    "hash": "18d3c086eec07a57"
+    "version": "0.64.1",
+    "hash": "b5d71735383eb32d"
   },
   "platform-health": {
     "version": "0.64.0",

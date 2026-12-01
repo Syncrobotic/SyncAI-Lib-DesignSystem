@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.64.1 · 2026-12-01
+
+### Fixed
+- **Admin table demos fill the shell:** project-members, users-roles, permission-matrix, tenant-admin, webhook-deliveries and offline-licence (`-demo`) no longer stop at 1024 px inside the app shell, as a table page in a product would not. Forms (rollout-plan, settings-page) and the approval keep their reading width.
+
 ## 0.64.0 · 2026-12-01
 
 Every item's source is formatted with Prettier; nothing it does changes.
