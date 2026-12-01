@@ -88,6 +88,8 @@ jobs:
       - run: npm run build
       # No prerendered page over 400 KB of HTML, a few named ones held to their own ceilings (scripts/check-html-size.mjs)
       - run: npm run lint:html-size
+      # First-load JS per route, gzipped, within scripts/js-budget.json (scripts/check-js-budget.mjs)
+      - run: npm run lint:js-budget
       - run: npm run build-storybook
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with: { name: registry, path: public/r }
