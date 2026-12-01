@@ -12,7 +12,7 @@ import { overviews } from "@/site/overview"
 // Connect: claude mcp add --transport http syncrobotic <site>/mcp
 
 const PROTOCOL = "2025-06-18"
-// Caps that keep one request cheap; the per-IP rate limit is a Vercel Firewall rule (see the AI docs page).
+// Caps that keep one request cheap; the per-IP rate limit is a Vercel Firewall rule (/docs/ai#mcp-limits).
 const MAX_BODY = 64 * 1024
 const MAX_BATCH = 20
 const MAX_QUERY = 200
