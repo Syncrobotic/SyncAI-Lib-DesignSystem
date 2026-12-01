@@ -75,7 +75,7 @@ Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, wit
 
 ## Visual baselines
 
-Baselines live in `tests/__screenshots__/` and are written only by CI (Actions → `visual-baseline`), never locally: fonts and anti-aliasing differ between machines. A change to how a component looks fails the story checks with a diff image. To accept it, run `visual-baseline` on `dev` (not on `stage`: a baseline commit that exists only on `stage` conflicts with the next promotion), review the committed screenshots, then run Actions → `ci` on `dev`, because a commit pushed by a workflow does not start CI by itself.
+Baselines live in `tests/__screenshots__/` and are written only by CI (Actions → `visual-baseline`), never locally: fonts and anti-aliasing differ between machines. A pull request into `dev` compares the stories it changes with the baselines and lists the pictures that differ in its run summary (diffs in the `visual-diff-N` artifacts); it does not fail on them, since an intended change moves pictures too. To accept a change, run `visual-baseline` on `dev` (not on `stage`: a baseline commit that exists only on `stage` conflicts with the next promotion). It opens a pull request with the new pictures and starts `ci` on it; review the changed pictures there and merge it.
 
 ## Adding a component
 
@@ -136,7 +136,7 @@ Commit subjects and pull request titles are English [Conventional Commits](https
 
 At most one minor release a week, so a product reads one changelog per sprint week; a patch (fixes only, no API change) ships when needed. Breaking changes wait for the next minor and ship together, each with its migration line, and that release gets a page under `/docs/upgrading`. A stable item is deprecated in one release and changed in a later one, never in the same. The weekly limit starts when a product follows the releases (installs that stay on an old version do not count); until then a minor ships when it is ready.
 
-Put the version bump (`package.json`, `package-lock.json`, the CHANGELOG heading) in the release's last pull request into `dev` rather than a pull request of its own: one CI run fewer. Run `visual-baseline` after merging into `dev`; it commits on top of `dev` as it is when it ends, so a merge during it is kept.
+Put the version bump (`package.json`, `package-lock.json`, the CHANGELOG heading) in the release's last pull request into `dev` rather than a pull request of its own: one CI run fewer. Run `visual-baseline` after merging into `dev` and merge the pull request it opens.
 
 When `main` gets a `package.json` version that has no tag, the `release` workflow tags it `vX.Y.Z` and publishes a GitHub Release with that version's section of `CHANGELOG.md`. CI checks that the section exists.
 

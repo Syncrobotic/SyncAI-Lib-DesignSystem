@@ -1,10 +1,9 @@
 name: visual-baseline
 # Writes the visual regression baselines on CI's own Linux browser (screenshots from a laptop never match its fonts)
-# and commits them to the chosen branch. Run it once to start, and again after an intended visual change:
-# Actions → visual-baseline → Run workflow → branch.
+# and opens a pull request with them into the chosen branch, where the changed pictures are reviewed before they become
+# the baselines. Run it after an intended visual change: Actions → visual-baseline → Run workflow → branch.
 # The stories are shot on four runners and the two sets of thumbnails on two more, all at once; one last job gathers
-# what each wrote and commits it on top of the branch as it is then, so a merge into the branch meanwhile is kept, not
-# a reason to fail (on one runner it takes 19 minutes).
+# what each wrote and commits it on top of the branch as it is then (on one runner it takes 19 minutes).
 on:
   workflow_dispatch:
 
@@ -80,10 +79,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      # A push made with this workflow's token starts no workflows, so the pull request would wait on a check that never
-      # runs. Dispatching ci is the one start that token is allowed: its checks land on the new commit.
+      pull-requests: write
+      # A push or pull request made with this workflow's token starts no workflows. Dispatching ci is the one start that
+      # token is allowed: its checks land on the new commit, so the pull request shows them.
       actions: write
     timeout-minutes: 10
+    env: { BASE: "${{ github.ref_name }}", HEAD: "ci/visual-baseline-${{ github.run_id }}", GH_TOKEN: "${{ github.token }}" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { fetch-depth: 0 }
@@ -94,23 +95,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # On the branch as it is now: a pull request merged while the pictures were taken stays in.
-          git fetch origin "$GITHUB_REF_NAME"
-          git checkout -B "$GITHUB_REF_NAME" "origin/$GITHUB_REF_NAME"
+          git fetch origin "$BASE"
+          git checkout -B "$HEAD" "origin/$BASE"
           for d in artifacts/shots-*; do if [ -d "$d" ]; then cp -R "$d"/. .; fi; done
           if [ -d artifacts/thumbs-components ]; then cp -R artifacts/thumbs-components/. public/thumbs/components/; fi
           if [ -d artifacts/thumbs-blocks ]; then cp -R artifacts/thumbs-blocks/. public/thumbs/blocks/; fi
           git add tests/__screenshots__ public/thumbs
           if git diff --cached --quiet; then echo "Baselines unchanged"; exit 0; fi
+          { echo "Baselines drawn by run ${{ github.run_id }} on CI's browser. Changed pictures:"; echo
+            git diff --cached --name-status | sed 's/^/- /'; } > body.md
           git commit -m "test(visual): update baselines from ci"
-          # A merge can still land between the fetch and the push: take it and try again.
-          for i in 1 2 3; do
-            git push origin "HEAD:$GITHUB_REF_NAME" && { echo "pushed=true" >> "$GITHUB_OUTPUT"; exit 0; }
-            git fetch origin "$GITHUB_REF_NAME" && git rebase "origin/$GITHUB_REF_NAME"
-          done
-          exit 1
+          git push origin "HEAD:refs/heads/$HEAD"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      # Needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
       - if: steps.commit.outputs.pushed == 'true'
-        env: { GH_TOKEN: "${{ github.token }}" }
         run: >-
-          node -e 'fetch(`https://api.github.com/repos/${process.env.GITHUB_REPOSITORY}/actions/workflows/ci.yml/dispatches`,
-          { method: "POST", headers: { authorization: `Bearer ${process.env.GH_TOKEN}`, accept: "application/vnd.github+json" },
-          body: JSON.stringify({ ref: process.env.GITHUB_REF_NAME }) }).then((r) => { console.log("dispatch ci:", r.status); if (r.status !== 204) process.exit(1) })'
+          gh api "repos/$GITHUB_REPOSITORY/pulls" -f base="$BASE" -f head="$HEAD"
+          -f title="test(visual): update baselines from ci" -F body=@body.md --jq .html_url
+      - if: steps.commit.outputs.pushed == 'true'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" -f ref="$HEAD"

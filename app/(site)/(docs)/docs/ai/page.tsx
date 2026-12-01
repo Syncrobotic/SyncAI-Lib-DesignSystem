@@ -41,6 +41,14 @@ export default function AiPage() {
         <CodeBlock code={JSON.stringify({ mcpServers: { syncrobotic: { url: `${site.url}/mcp` } } }, null, 2)} lang="json" title="Other clients (mcp.json)" />
       </div>
 
+      <H2 id="mcp-limits">MCP limits</H2>
+      <Rules
+        rules={[
+          "Each request is capped in the route: a body of at most 64 KB (larger gets HTTP 413), a batch of at most 20 requests, and a `search` query of at most 200 characters. Arguments of the wrong type get JSON-RPC error -32602, Invalid params.",
+          "The route keeps no per-client count. Where the site is deployed, add a Vercel Firewall rate-limit rule on `/mcp`, for example 60 requests a minute per IP, answering 429 beyond it.",
+        ]}
+      />
+
       <H2 id="prompt">Starting an agent</H2>
       <CodeBlock
         lang="text"

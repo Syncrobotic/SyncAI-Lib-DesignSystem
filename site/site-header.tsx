@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <HeaderFrame>
       {/* Left, where its drawer opens from: the button and the panel move the same way. */}
-      <NavDrawer scopes={headerLinks} />
+      <NavDrawer scopes={headerLinks} logo={<Logo />} />
       <Link href="/" className="inline-flex min-h-(--h-md) items-center rounded-sm lg:ml-(--start-inset)">
         <Logo />
       </Link>

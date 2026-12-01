@@ -21,6 +21,8 @@ function apply(choice: Choice) {
   const dark = choice === "dark" || (choice === "system" && window.matchMedia(media).matches)
   document.documentElement.classList.toggle("dark", dark)
 }
+/** themeScript's rule, for global-error: React drops the class from the <html> it renders, and the script does not run again. */
+export const applyStoredTheme = () => apply(read())
 
 /**
  * The registry's ThemeToggle as a menu (one button that fits beside search on a phone), with the docs site's own state:

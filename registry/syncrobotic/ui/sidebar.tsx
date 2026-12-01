@@ -1,4 +1,4 @@
-// @syncrobotic/sidebar v0.53.0 · update: npx shadcn add @syncrobotic/sidebar --overwrite
+// @syncrobotic/sidebar v0.63.2 · update: npx shadcn add @syncrobotic/sidebar --overwrite
 "use client"
 
 import * as React from "react"
@@ -115,13 +115,15 @@ const subscribeCookie = (onChange: () => void) => {
  * provider being uncontrolled) and width on the elements the server rendered with the defaults.
  */
 function bootScript(cookieName: string, mode: string | null, min: number, max: number) {
-  const name = JSON.stringify(cookieName)
+  // `<` and U+2028/2029 escaped, so a cookie name cannot close the script element.
+  const js = (v: string) => JSON.stringify(v).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
+  const name = js(cookieName)
   return (
     `(function(s){var a=s&&s.previousElementSibling,w=a&&a.closest("[data-slot=sidebar-wrapper]");if(!w)return;` +
     `var c=function(n){var r=null;document.cookie.split(";").forEach(function(p){var i=p.indexOf("=");if(p.slice(0,i).trim()===n)r=p.slice(i+1)});return r};` +
     `var x=Number(c(${name}+"_width"));if(x)w.style.setProperty("--sidebar-width",Math.round(Math.min(${max},Math.max(${min},x)))+"px");` +
     (mode
-      ? `var o=c(${name});if(o==="false"){a.setAttribute("data-state","collapsed");a.setAttribute("data-collapsible",${JSON.stringify(mode)})}` +
+      ? `var o=c(${name});if(o==="false"){a.setAttribute("data-state","collapsed");a.setAttribute("data-collapsible",${js(mode)})}` +
         `else if(o==="true"){a.setAttribute("data-state","expanded");a.setAttribute("data-collapsible","")}`
       : "") +
     `})(document.currentScript)`
