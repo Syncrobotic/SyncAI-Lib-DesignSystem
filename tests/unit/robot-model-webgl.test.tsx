@@ -82,7 +82,9 @@ describe("RobotModel's graphics context", () => {
 
   it("says the view could not be restored when a lost context does not come back, and Load again draws it anew", async () => {
     const onRetry = vi.fn()
-    const { container } = render(<RobotModel urdf={demoArmUrdf} joints={demoArmPose} staleAfterMs={null} onRetry={onRetry} />)
+    const { container } = render(
+      <RobotModel urdf={demoArmUrdf} joints={demoArmPose} staleAfterMs={null} onRetry={onRetry} />,
+    )
     await settle()
     const first = container.querySelector("canvas")
     await loseContext(container)
@@ -91,7 +93,9 @@ describe("RobotModel's graphics context", () => {
       await vi.advanceTimersByTimeAsync(5000)
     })
     expect(state(container)).toBe("error")
-    expect(container.querySelector("[data-slot=robot-model-frame]")!.textContent).toContain(defaultRobotModelLabels.contextFailed)
+    expect(container.querySelector("[data-slot=robot-model-frame]")!.textContent).toContain(
+      defaultRobotModelLabels.contextFailed,
+    )
     expect(screen.getByRole("status").textContent).toBe(defaultRobotModelLabels.contextFailed)
     fireEvent.click(screen.getByRole("button", { name: defaultRobotModelLabels.retry }))
     await settle()

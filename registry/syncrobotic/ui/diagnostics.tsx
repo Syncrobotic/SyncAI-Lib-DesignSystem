@@ -1,4 +1,4 @@
-// @syncrobotic/diagnostics v0.53.0 · update: npx shadcn add @syncrobotic/diagnostics --overwrite
+// @syncrobotic/diagnostics v0.64.0 · update: npx shadcn add @syncrobotic/diagnostics --overwrite
 "use client"
 
 import * as React from "react"
@@ -144,15 +144,26 @@ export const diagnosticRank: Record<DiagnosticLevel, number> = { ok: 0, warn: 1,
 export const diagnosticLevels: DiagnosticLevel[] = ["error", "stale", "warn", "ok"]
 
 /** The worse of two levels. */
-export const worseLevel = (a: DiagnosticLevel, b: DiagnosticLevel): DiagnosticLevel => (diagnosticRank[b] > diagnosticRank[a] ? b : a)
+export const worseLevel = (a: DiagnosticLevel, b: DiagnosticLevel): DiagnosticLevel =>
+  diagnosticRank[b] > diagnosticRank[a] ? b : a
 
 /**
  * A status's level now: its own, or Stale when it has a `receivedAt` and nothing newer arrived within `staleAfterMs` of
  * `now`. Without `now` (before the panel has read the clock) nothing is timed out.
  */
-export function diagnosticLevelOf(status: DiagnosticStatus, now: number | undefined, staleAfterMs: number): DiagnosticLevel {
+export function diagnosticLevelOf(
+  status: DiagnosticStatus,
+  now: number | undefined,
+  staleAfterMs: number,
+): DiagnosticLevel {
   if (status.level === "stale") return "stale"
-  if (now !== undefined && status.receivedAt !== undefined && Number.isFinite(staleAfterMs) && now - status.receivedAt > staleAfterMs) return "stale"
+  if (
+    now !== undefined &&
+    status.receivedAt !== undefined &&
+    Number.isFinite(staleAfterMs) &&
+    now - status.receivedAt > staleAfterMs
+  )
+    return "stale"
   return status.level
 }
 
@@ -180,7 +191,10 @@ export const diagnosticsId = (name: string) => "/" + (segmentsOf(name).join("/")
  * The statuses as a tree by their names' "/" paths, each node's level rolled up from everything under it. Siblings keep the
  * order their first status arrived in, so rows do not jump as levels change. A name sent twice keeps the last.
  */
-export function buildDiagnosticsTree(statuses: DiagnosticStatus[], options: { now?: number; staleAfterMs?: number } = {}): DiagnosticsNode[] {
+export function buildDiagnosticsTree(
+  statuses: DiagnosticStatus[],
+  options: { now?: number; staleAfterMs?: number } = {},
+): DiagnosticsNode[] {
   const { now, staleAfterMs = 5000 } = options
   const roots: DiagnosticsNode[] = []
   const byId = new Map<string, DiagnosticsNode>()
@@ -220,7 +234,10 @@ export function countedDiagnostics(nodes: DiagnosticsNode[]): DiagnosticsNode[] 
   const out: DiagnosticsNode[] = []
   const walk = (node: DiagnosticsNode) => {
     if (node.ownLevel !== undefined) {
-      const below = node.children.reduce<DiagnosticLevel | undefined>((worst, c) => (worst === undefined ? c.level : worseLevel(worst, c.level)), undefined)
+      const below = node.children.reduce<DiagnosticLevel | undefined>(
+        (worst, c) => (worst === undefined ? c.level : worseLevel(worst, c.level)),
+        undefined,
+      )
       if (below === undefined || diagnosticRank[node.ownLevel] > diagnosticRank[below]) out.push(node)
     }
     node.children.forEach(walk)
@@ -233,7 +250,10 @@ export function countedDiagnostics(nodes: DiagnosticsNode[]): DiagnosticsNode[] 
  * The tree narrowed: with `problems`, only what is not OK and the groups above it; with `query`, the nodes whose full name
  * or hardware ID contains it (any case), with the groups above them and everything under them.
  */
-export function filterDiagnosticsTree(nodes: DiagnosticsNode[], { problems = false, query = "" }: { problems?: boolean; query?: string }): DiagnosticsNode[] {
+export function filterDiagnosticsTree(
+  nodes: DiagnosticsNode[],
+  { problems = false, query = "" }: { problems?: boolean; query?: string },
+): DiagnosticsNode[] {
   const q = query.trim().toLocaleLowerCase()
   const keep = (node: DiagnosticsNode, matched: boolean): DiagnosticsNode | null => {
     if (problems && node.level === "ok") return null
@@ -254,7 +274,12 @@ export function filterDiagnosticsTree(nodes: DiagnosticsNode[], { problems = fal
 /** The kit's status glyph for each level: hollow circle OK, triangle warning, square error, slashed circle stale. */
 const glyph: Record<DiagnosticLevel, Status> = { ok: "normal", warn: "warning", error: "danger", stale: "offline" }
 /** A row's word: coloured only for warning and error. OK and Stale stay grey, as calm and offline states do. */
-const rowWord: Record<DiagnosticLevel, string> = { ok: "", warn: "font-medium text-warning", error: "font-medium text-danger", stale: "" }
+const rowWord: Record<DiagnosticLevel, string> = {
+  ok: "",
+  warn: "font-medium text-warning",
+  error: "font-medium text-danger",
+  stale: "",
+}
 
 // Errors that arrive within this long of the last announcement are held and read out together, so a cascade of faults is
 // one sentence, not a minute of speech.
@@ -374,7 +399,10 @@ export function Diagnostics({
   const total = counted.length
   const problemCount = total - counts.ok
   const worst = tree.reduce<DiagnosticLevel>((w, n) => worseLevel(w, n.level), "ok")
-  const latest = statuses.reduce<number | undefined>((t, s) => (s.receivedAt === undefined ? t : t === undefined ? s.receivedAt : Math.max(t, s.receivedAt)), undefined)
+  const latest = statuses.reduce<number | undefined>(
+    (t, s) => (s.receivedAt === undefined ? t : t === undefined ? s.receivedAt : Math.max(t, s.receivedAt)),
+    undefined,
+  )
 
   const filtering = filter === "problems" || query.trim() !== ""
   const shown = filtering ? filterDiagnosticsTree(tree, { problems: filter === "problems", query }) : tree
@@ -402,7 +430,9 @@ export function Diagnostics({
     }
   }
   walk(shown)
-  const expanded = expandable.filter((e) => mine.opened.includes(e.id) || (e.auto && !mine.closed.includes(e.id))).map((e) => e.id)
+  const expanded = expandable
+    .filter((e) => mine.opened.includes(e.id) || (e.auto && !mine.closed.includes(e.id)))
+    .map((e) => e.id)
   const onExpandedChange = (next: string[]) => {
     const opening = next.filter((id) => !expanded.includes(id))
     const closing = expanded.filter((id) => !next.includes(id))
@@ -410,7 +440,9 @@ export function Diagnostics({
       opened: [...e.opened.filter((id) => !closing.includes(id)), ...opening],
       closed: [...e.closed.filter((id) => !opening.includes(id)), ...closing],
     })
-    setExpansion((s) => (filtering ? { ...s, filtered: { ...s.filtered, ...update(s.filtered) } } : { ...s, base: update(s.base) }))
+    setExpansion((s) =>
+      filtering ? { ...s, filtered: { ...s.filtered, ...update(s.filtered) } } : { ...s, base: update(s.base) },
+    )
   }
 
   // A status that turns ERROR is read out politely, throttled: errors arriving within ANNOUNCE_GAP_MS of the last
@@ -466,7 +498,8 @@ export function Diagnostics({
     : ""
 
   const state: DiagnosticsState = loading ? "loading" : statuses.length === 0 ? "empty" : "live"
-  const ago = (at: number | undefined) => (now !== undefined && at !== undefined ? l.updatedAgo(Math.max(0, now - at), numberLocale) : null)
+  const ago = (at: number | undefined) =>
+    now !== undefined && at !== undefined ? l.updatedAgo(Math.max(0, now - at), numberLocale) : null
 
   const toTreeNode = (node: DiagnosticsNode): TreeNode => {
     const status = node.status
@@ -477,10 +510,19 @@ export function Diagnostics({
       id: node.id,
       textValue: text,
       label: (
-        <span data-slot="diagnostics-row" data-level={level} data-own-level={node.ownLevel} className="flex min-w-0 items-center gap-2">
+        <span
+          data-slot="diagnostics-row"
+          data-level={level}
+          data-own-level={node.ownLevel}
+          className="flex min-w-0 items-center gap-2"
+        >
           <StatusGlyph status={glyph[level]} />
           <span className="min-w-0 truncate">{text}</span>
-          {status?.message && <span className="hidden min-w-0 flex-1 basis-0 truncate text-muted-foreground @md:block">{status.message}</span>}
+          {status?.message && (
+            <span className="hidden min-w-0 flex-1 basis-0 truncate text-muted-foreground @md:block">
+              {status.message}
+            </span>
+          )}
         </span>
       ),
       meta: (
@@ -491,7 +533,9 @@ export function Diagnostics({
           </span>
         </span>
       ),
-      content: status ? <Details status={status} ago={ago(status.receivedAt)} locale={numberLocale} labels={l} /> : undefined,
+      content: status ? (
+        <Details status={status} ago={ago(status.receivedAt)} locale={numberLocale} labels={l} />
+      ) : undefined,
       children: node.children.length ? node.children.map(toTreeNode) : undefined,
     }
   }
@@ -546,8 +590,16 @@ export function Diagnostics({
                 .map((level) => (
                   <li key={level} data-level={level} className="flex items-center gap-2">
                     <StatusGlyph status={glyph[level]} />
-                    <span className="font-medium tabular-nums">{formatCount(counts[level], { locale: numberLocale })}</span>
-                    <span className={cn(level === "ok" || level === "stale" ? "text-muted-foreground" : statusText[glyph[level]])}>{l[level]}</span>
+                    <span className="font-medium tabular-nums">
+                      {formatCount(counts[level], { locale: numberLocale })}
+                    </span>
+                    <span
+                      className={cn(
+                        level === "ok" || level === "stale" ? "text-muted-foreground" : statusText[glyph[level]],
+                      )}
+                    >
+                      {l[level]}
+                    </span>
                   </li>
                 ))}
             </ul>
@@ -599,7 +651,17 @@ export function Diagnostics({
 }
 
 /** An opened status: its whole message, its hardware ID, when it arrived and its values. */
-function Details({ status, ago, locale, labels: l }: { status: DiagnosticStatus; ago: string | null; locale: string; labels: DiagnosticsLabels }) {
+function Details({
+  status,
+  ago,
+  locale,
+  labels: l,
+}: {
+  status: DiagnosticStatus
+  ago: string | null
+  locale: string
+  labels: DiagnosticsLabels
+}) {
   const values = status.values ?? []
   return (
     <div data-slot="diagnostics-details" className="flex flex-col gap-2">
@@ -618,7 +680,10 @@ function Details({ status, ago, locale, labels: l }: { status: DiagnosticStatus;
       {values.length ? (
         <DescriptionList
           columns={2}
-          items={values.map((v) => ({ label: v.key, value: <span className="wrap-anywhere tabular-nums">{formatDiagnosticValue(v.value, locale)}</span> }))}
+          items={values.map((v) => ({
+            label: v.key,
+            value: <span className="wrap-anywhere tabular-nums">{formatDiagnosticValue(v.value, locale)}</span>,
+          }))}
         />
       ) : (
         <p className="text-muted-foreground">{l.noValues}</p>

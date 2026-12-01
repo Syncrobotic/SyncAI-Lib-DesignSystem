@@ -1,13 +1,29 @@
-// @syncrobotic/project-switcher v0.57.0 · update: npx shadcn add @syncrobotic/project-switcher --overwrite
+// @syncrobotic/project-switcher v0.64.0 · update: npx shadcn add @syncrobotic/project-switcher --overwrite
 "use client"
 
 import * as React from "react"
 import { Building2, ChevronsUpDown, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
-import { Command, CommandCheck, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator } from "@/registry/syncrobotic/ui/command"
+import {
+  Command,
+  CommandCheck,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+} from "@/registry/syncrobotic/ui/command"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
 /** A project the viewer can open. `detail` is one fact under its name (its slug, its device count). */
@@ -69,7 +85,10 @@ export type ProjectSwitcherProps = {
 }
 
 const Mark = ({ project, mark }: { project: SwitcherProject; mark?: ProjectSwitcherProps["mark"] }) => (
-  <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-muted text-sm font-medium text-foreground">
+  <span
+    aria-hidden="true"
+    className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-muted text-sm font-medium text-foreground"
+  >
     {mark ? mark(project) : project.name.trim().slice(0, 1).toUpperCase()}
   </span>
 )
@@ -119,7 +138,13 @@ export function ProjectSwitcher({
   }
   const row = (p: SwitcherProject) => (
     // The id keeps two projects of one name apart; the name and detail are what a search matches.
-    <CommandItem key={p.id} value={`${p.id} ${p.name}`} keywords={[p.name, p.detail ?? ""]} onSelect={() => choose(p)} className="h-auto min-h-(--h-md) py-1">
+    <CommandItem
+      key={p.id}
+      value={`${p.id} ${p.name}`}
+      keywords={[p.name, p.detail ?? ""]}
+      onSelect={() => choose(p)}
+      className="h-auto min-h-(--h-md) py-1"
+    >
       <Mark project={p} mark={mark} />
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-foreground">{p.name}</span>
@@ -172,7 +197,7 @@ export function ProjectSwitcher({
       type="button"
       data-slot="project-switcher-trigger"
       className={cn(
-        "press flex h-(--h-row) w-full min-w-0 items-center gap-2 rounded-sm px-2 text-start text-sm transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent focus-visible:-outline-offset-2 data-[state=open]:bg-accent",
+        "flex h-(--h-row) w-full min-w-0 press items-center gap-2 rounded-sm px-2 text-start text-sm transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent focus-visible:-outline-offset-2 data-[state=open]:bg-accent",
         // On a collapsed sidebar rail only the mark shows.
         "[&>:not(:first-child)]:transition-opacity [&>:not(:first-child)]:duration-(--motion-base) [&>:not(:first-child)]:ease-(--ease-standard) group-data-[collapsible=icon]/sidebar:[&>:not(:first-child)]:opacity-0",
         className,
@@ -186,7 +211,9 @@ export function ProjectSwitcher({
         </span>
       )}
       <span className="flex min-w-0 flex-1 flex-col whitespace-nowrap">
-        <span className={cn("truncate font-medium", current ? "text-foreground" : "text-muted-foreground")}>{name}</span>
+        <span className={cn("truncate font-medium", current ? "text-foreground" : "text-muted-foreground")}>
+          {name}
+        </span>
         <span className="truncate text-xs text-muted-foreground">{l.title}</span>
       </span>
       <ChevronsUpDown aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
@@ -210,7 +237,11 @@ export function ProjectSwitcher({
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) min-w-72 overflow-hidden p-0" data-slot="project-switcher-content">
+      <PopoverContent
+        align="start"
+        className="w-(--radix-popover-trigger-width) min-w-72 overflow-hidden p-0"
+        data-slot="project-switcher-content"
+      >
         {list}
       </PopoverContent>
     </Popover>

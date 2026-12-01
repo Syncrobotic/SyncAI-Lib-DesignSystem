@@ -1,6 +1,19 @@
-// @syncrobotic/file-type v0.53.0 · update: npx shadcn add @syncrobotic/file-type --overwrite
+// @syncrobotic/file-type v0.64.0 · update: npx shadcn add @syncrobotic/file-type --overwrite
 import * as React from "react"
-import { File, FileArchive, FileAudio, FileCode, FileImage, FileJson, FileSpreadsheet, FileText, FileVideo, Map as MapIcon, Box, Database } from "lucide-react"
+import {
+  File,
+  FileArchive,
+  FileAudio,
+  FileCode,
+  FileImage,
+  FileJson,
+  FileSpreadsheet,
+  FileText,
+  FileVideo,
+  Map as MapIcon,
+  Box,
+  Database,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /*
@@ -16,7 +29,10 @@ const families: Record<Family, { icon: React.ElementType; exts: string[] }> = {
   audio: { icon: FileAudio, exts: ["mp3", "wav", "flac", "ogg", "m4a"] },
   doc: { icon: FileText, exts: ["pdf", "doc", "docx", "txt", "md", "rtf", "pages"] },
   sheet: { icon: FileSpreadsheet, exts: ["xls", "xlsx", "csv", "tsv", "numbers"] },
-  code: { icon: FileCode, exts: ["ts", "tsx", "js", "jsx", "py", "cpp", "c", "h", "rs", "go", "sh", "launch", "urdf", "xacro"] },
+  code: {
+    icon: FileCode,
+    exts: ["ts", "tsx", "js", "jsx", "py", "cpp", "c", "h", "rs", "go", "sh", "launch", "urdf", "xacro"],
+  },
   data: { icon: FileJson, exts: ["json", "yaml", "yml", "toml", "xml", "parquet", "bag", "mcap", "db3"] },
   archive: { icon: FileArchive, exts: ["zip", "tar", "gz", "tgz", "7z", "rar"] },
   map: { icon: MapIcon, exts: ["pgm", "pcd", "las", "laz", "geojson", "kml", "osm"] },
@@ -33,7 +49,8 @@ export const extensionOf = (name: string) => {
   const i = base.lastIndexOf(".")
   return i < 0 ? "" : base.slice(i + 1).toLowerCase()
 }
-export const familyOf = (nameOrExt: string): Family => byExt.get(nameOrExt.includes(".") ? extensionOf(nameOrExt) : nameOrExt.toLowerCase()) ?? "other"
+export const familyOf = (nameOrExt: string): Family =>
+  byExt.get(nameOrExt.includes(".") ? extensionOf(nameOrExt) : nameOrExt.toLowerCase()) ?? "other"
 
 /**
  * An icon for a file, from its name or extension, with the extension written on it: robot logs (bag, mcap), maps (pgm,
@@ -60,12 +77,22 @@ export function FileTypeIcon({
   const text = (label ?? ext ?? "").toUpperCase().slice(0, 5)
   if (variant === "icon")
     return (
-      <Icon aria-hidden="true" className={cn(size === "sm" ? "size-4" : size === "md" ? "size-5" : "size-6", "shrink-0 text-muted-foreground", className)} />
+      <Icon
+        aria-hidden="true"
+        className={cn(
+          size === "sm" ? "size-4" : size === "md" ? "size-5" : "size-6",
+          "shrink-0 text-muted-foreground",
+          className,
+        )}
+      />
     )
   if (variant === "label")
     return (
       <span
-        className={cn("inline-flex h-(--h-tag) shrink-0 items-center rounded-xs bg-muted px-2 font-mono text-xs font-medium text-muted-foreground", className)}
+        className={cn(
+          "inline-flex h-(--h-tag) shrink-0 items-center rounded-xs bg-muted px-2 font-mono text-xs font-medium text-muted-foreground",
+          className,
+        )}
       >
         {text || "FILE"}
       </span>

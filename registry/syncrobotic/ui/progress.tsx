@@ -1,4 +1,4 @@
-// @syncrobotic/progress v0.53.0 · update: npx shadcn add @syncrobotic/progress --overwrite
+// @syncrobotic/progress v0.64.0 · update: npx shadcn add @syncrobotic/progress --overwrite
 "use client"
 
 import * as React from "react"
@@ -25,7 +25,16 @@ export function Progress({
   ...props
 }: React.ComponentProps<typeof ProgressPrimitive.Root> & { tone?: keyof typeof fill }) {
   return (
-    <ProgressPrimitive.Root data-slot="progress" value={value} className={cn("relative h-2 w-full overflow-hidden rounded-full bg-track", !value && "ring-1 ring-input ring-inset", className)} {...props}>
+    <ProgressPrimitive.Root
+      data-slot="progress"
+      value={value}
+      className={cn(
+        "relative h-2 w-full overflow-hidden rounded-full bg-track",
+        !value && "ring-1 ring-input ring-inset",
+        className,
+      )}
+      {...props}
+    >
       <ProgressPrimitive.Indicator
         className={cn("h-full w-full transition-transform duration-(--motion-base) ease-(--ease-standard)", fill[tone])}
         style={{ transform: `translateX(-${100 - (value ?? 0)}%)` }}

@@ -14,14 +14,32 @@ const day = new Date(2026, 10, 17)
 export const CalendarSingle: S = {
   render: function Single() {
     const [d, setD] = React.useState<Date | undefined>(day)
-    return <Calendar mode="single" selected={d} onSelect={setD} defaultMonth={day} today={day} className="rounded-md bg-card p-3 ring-1 ring-border" />
+    return (
+      <Calendar
+        mode="single"
+        selected={d}
+        onSelect={setD}
+        defaultMonth={day}
+        today={day}
+        className="rounded-md bg-card p-3 ring-1 ring-border"
+      />
+    )
   },
 }
 
 export const CalendarRange: S = {
   render: function Range() {
     const [r, setR] = React.useState<DateRange | undefined>({ from: day, to: addDays(day, 4) })
-    return <Calendar mode="range" selected={r} onSelect={setR} defaultMonth={day} today={day} className="rounded-md bg-card p-3 ring-1 ring-border" />
+    return (
+      <Calendar
+        mode="range"
+        selected={r}
+        onSelect={setR}
+        defaultMonth={day}
+        today={day}
+        className="rounded-md bg-card p-3 ring-1 ring-border"
+      />
+    )
   },
 }
 
@@ -43,7 +61,14 @@ export const CalendarMultiple: S = {
     const [ds, setDs] = React.useState<Date[] | undefined>([day, addDays(day, 2), addDays(day, 7)])
     return (
       <div className="flex flex-col gap-2">
-        <Calendar mode="multiple" selected={ds} onSelect={setDs} defaultMonth={day} today={day} className="rounded-md bg-card p-3 ring-1 ring-border" />
+        <Calendar
+          mode="multiple"
+          selected={ds}
+          onSelect={setDs}
+          defaultMonth={day}
+          today={day}
+          className="rounded-md bg-card p-3 ring-1 ring-border"
+        />
         <p className="text-sm text-muted-foreground">{ds?.length ?? 0} patrol days picked</p>
       </div>
     )
@@ -51,7 +76,15 @@ export const CalendarMultiple: S = {
 }
 
 export const CalendarWeekNumbers: S = {
-  render: () => <Calendar mode="single" defaultMonth={day} today={day} showWeekNumber className="rounded-md bg-card p-2 ring-1 ring-border" />,
+  render: () => (
+    <Calendar
+      mode="single"
+      defaultMonth={day}
+      today={day}
+      showWeekNumber
+      className="rounded-md bg-card p-2 ring-1 ring-border"
+    />
+  ),
 }
 
 export const CalendarMonthYearDropdowns: S = {
@@ -103,11 +136,16 @@ export const CalendarWithEvents: S = {
           today={day}
           modifiers={{ booked: Object.keys(events).map((k) => new Date(k)) }}
           modifiersClassNames={{
-            booked: "after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current",
+            booked:
+              "after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current",
           }}
         />
         <ul className="flex flex-col gap-1 border-t border-border pt-3 text-sm">
-          {list.length ? list.map((e) => <li key={e}>{e}</li>) : <li className="text-muted-foreground">No maintenance this day</li>}
+          {list.length ? (
+            list.map((e) => <li key={e}>{e}</li>)
+          ) : (
+            <li className="text-muted-foreground">No maintenance this day</li>
+          )}
         </ul>
       </div>
     )
@@ -134,7 +172,16 @@ export const CalendarFutureOnly: S = {
 
 /** Weeks starting on Sunday, for sites that count them that way. */
 export const CalendarSundayFirst: S = {
-  render: () => <Calendar mode="single" selected={day} defaultMonth={day} today={day} weekStartsOn={0} className="rounded-md bg-card p-3 ring-1 ring-border" />,
+  render: () => (
+    <Calendar
+      mode="single"
+      selected={day}
+      defaultMonth={day}
+      today={day}
+      weekStartsOn={0}
+      className="rounded-md bg-card p-3 ring-1 ring-border"
+    />
+  ),
 }
 
 /** A range of at most 7 days: maintenance windows can't be longer. */
@@ -143,7 +190,15 @@ export const CalendarRangeMaxWeek: S = {
     const [r, setR] = React.useState<DateRange | undefined>({ from: day, to: addDays(day, 2) })
     return (
       <div className="flex flex-col gap-2">
-        <Calendar mode="range" max={7} selected={r} onSelect={setR} defaultMonth={day} today={day} className="rounded-md bg-card p-3 ring-1 ring-border" />
+        <Calendar
+          mode="range"
+          max={7}
+          selected={r}
+          onSelect={setR}
+          defaultMonth={day}
+          today={day}
+          className="rounded-md bg-card p-3 ring-1 ring-border"
+        />
         <p className="text-sm text-muted-foreground">Up to 7 days</p>
       </div>
     )
@@ -163,7 +218,9 @@ export const CalendarFooter: S = {
         today={day}
         footer={
           <p className="pt-3 text-sm text-muted-foreground">
-            {d ? `Patrol on ${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}` : "Pick a day"}
+            {d
+              ? `Patrol on ${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}`
+              : "Pick a day"}
           </p>
         }
         className="rounded-md bg-card p-3 ring-1 ring-border"

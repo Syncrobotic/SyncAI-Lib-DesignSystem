@@ -1,4 +1,4 @@
-// @syncrobotic/chip-group v0.53.0 · update: npx shadcn add @syncrobotic/chip-group --overwrite
+// @syncrobotic/chip-group v0.64.0 · update: npx shadcn add @syncrobotic/chip-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -26,7 +26,7 @@ export type Chip = {
 }
 
 const chip = cn(
-  "press inline-flex h-(--h-sm) shrink-0 items-center gap-2 whitespace-nowrap rounded-xs px-3 text-sm ring-1 ring-border ring-inset",
+  "inline-flex h-(--h-sm) shrink-0 press items-center gap-2 rounded-xs px-3 text-sm whitespace-nowrap ring-1 ring-border ring-inset",
   "hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
   // Selected is inverted, like every selected control in the system. Chosen links carry the same data-state as the toggles.
   "data-[state=on]:bg-primary data-[state=on]:font-medium data-[state=on]:text-primary-foreground data-[state=on]:ring-primary",
@@ -152,7 +152,8 @@ export function ChipGroup({
   const expanded = open && !closing
   const more =
     max !== undefined && items.length > max ? (
-      <button data-slot="chip-group-more"
+      <button
+        data-slot="chip-group-more"
         type="button"
         onClick={() => (expanded ? setClosing(true) : (setOpen(true), setClosing(false)))}
         aria-expanded={expanded}
@@ -180,7 +181,8 @@ export function ChipGroup({
         <ul className="flex flex-wrap items-center gap-2">
           {shown.map(({ c, i }) => (
             <li key={c.value} {...motion(c, i)}>
-              <Link data-slot="chip-group-link"
+              <Link
+                data-slot="chip-group-link"
                 {...c.props}
                 href={c.href}
                 // One chosen link is the current one. Several chosen are links that look pressed and say "selected":
@@ -200,7 +202,13 @@ export function ChipGroup({
   }
 
   const chips = shown.map(({ c, i }) => (
-    <ToggleGroup.Item {...c.props} key={c.value} value={c.value} {...motion(c, i)} className={cn(chip, c.props?.className, motion(c, i)?.className)}>
+    <ToggleGroup.Item
+      {...c.props}
+      key={c.value}
+      value={c.value}
+      {...motion(c, i)}
+      className={cn(chip, c.props?.className, motion(c, i)?.className)}
+    >
       {inner(c)}
     </ToggleGroup.Item>
   ))

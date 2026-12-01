@@ -1,7 +1,11 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/docs/components/c40", useSearchParams: () => new URLSearchParams(), useRouter: () => ({ prefetch: () => {} }) }))
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/docs/components/c40",
+  useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({ prefetch: () => {} }),
+}))
 
 import type { AreaNav } from "@/site/scopes"
 
@@ -9,11 +13,17 @@ const scopes = [
   { key: "docs", label: "Docs", href: "/docs", match: ["/docs"] },
   { key: "components", label: "Components", href: "/docs/components", match: ["/docs/components"] },
 ]
-const docs: AreaNav = { key: "docs", label: "Docs", groups: [{ title: "Start", links: [{ href: "/docs", label: "Introduction" }] }] }
+const docs: AreaNav = {
+  key: "docs",
+  label: "Docs",
+  groups: [{ title: "Start", links: [{ href: "/docs", label: "Introduction" }] }],
+}
 const components: AreaNav = {
   key: "components",
   label: "Components",
-  groups: [{ title: "All", links: Array.from({ length: 60 }, (_, i) => ({ href: `/docs/components/c${i}`, label: `C${i}` })) }],
+  groups: [
+    { title: "All", links: Array.from({ length: 60 }, (_, i) => ({ href: `/docs/components/c${i}`, label: `C${i}` })) },
+  ],
 }
 
 // The drawer's other areas come from /nav.json; the page's own is there from its sidebar.

@@ -7,7 +7,21 @@ import { foundations } from "@/site/foundations"
 const css = readFileSync("registry/syncrobotic/styles/syncrobotic-theme.css", "utf8")
 const theme = css.slice(css.indexOf("@theme {"))
 const count = (re: RegExp) => new Set([...theme.matchAll(re)].map((m) => m[1])).size
-const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+const words = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+]
 const lead = (slug: string) => foundations.find((f) => f.slug === slug)!.lead.toLowerCase()
 
 describe("foundation cards match the theme", () => {

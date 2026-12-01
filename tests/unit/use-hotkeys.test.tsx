@@ -13,7 +13,8 @@ const press = (key: string, init: KeyboardEventInit = {}, target: EventTarget = 
   act(() => void target.dispatchEvent(event))
   return event
 }
-const release = (key: string) => act(() => void window.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true })))
+const release = (key: string) =>
+  act(() => void window.dispatchEvent(new KeyboardEvent("keyup", { key, bubbles: true })))
 const ev = (key: string, init: KeyboardEventInit = {}) => new KeyboardEvent("keydown", { key, ...init })
 
 describe("parseCombo and matchesCombo", () => {
@@ -92,7 +93,9 @@ describe("useHotkeys", () => {
   })
   it("does nothing while disabled, and again once enabled", () => {
     const yes = vi.fn()
-    const { rerender } = renderHook(({ enabled }) => useHotkeys({ "1": yes }, { enabled }), { initialProps: { enabled: false } })
+    const { rerender } = renderHook(({ enabled }) => useHotkeys({ "1": yes }, { enabled }), {
+      initialProps: { enabled: false },
+    })
     press("1")
     expect(yes).not.toHaveBeenCalled()
     rerender({ enabled: true })

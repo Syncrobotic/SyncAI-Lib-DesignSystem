@@ -5,9 +5,18 @@ import { UsersRolesContent, type MemberRole } from "@/registry/syncrobotic/block
 import { UsersInvitationsContent, type Invitation } from "@/registry/syncrobotic/blocks/users-invitations"
 import { UsersAuditLogContent } from "@/registry/syncrobotic/blocks/users-audit-log"
 import { SettingsApiKeysContent, type ApiKey } from "@/registry/syncrobotic/blocks/settings-api-keys"
-import { SettingsWebhooksContent, sampleEndpoints, webhookEvents } from "@/registry/syncrobotic/blocks/settings-webhooks"
+import {
+  SettingsWebhooksContent,
+  sampleEndpoints,
+  webhookEvents,
+} from "@/registry/syncrobotic/blocks/settings-webhooks"
 import { SettingsSessionsContent, sampleSessions } from "@/registry/syncrobotic/blocks/settings-sessions"
-import { NotificationCenterContent, NotificationPanelContent, sampleNotifications, sampleNow } from "@/registry/syncrobotic/blocks/notification-center"
+import {
+  NotificationCenterContent,
+  NotificationPanelContent,
+  sampleNotifications,
+  sampleNow,
+} from "@/registry/syncrobotic/blocks/notification-center"
 import { SettingsPageContent } from "@/registry/syncrobotic/blocks/settings-page"
 import { StepUpCancelledError } from "@/registry/syncrobotic/hooks/use-step-up"
 import { permissionsFrom } from "@/registry/syncrobotic/ui/permission-gate"
@@ -24,7 +33,14 @@ describe("FleetTableContent", () => {
   const query = { page: 1, limit: 2 }
 
   it("counts and pages from the server's total and counts, never the rows in hand", () => {
-    render(<FleetTableContent page={page(sampleRobots.slice(0, 2), 135)} query={query} onQueryChange={() => {}} counts={{ all: 135, offline: 3 }} />)
+    render(
+      <FleetTableContent
+        page={page(sampleRobots.slice(0, 2), 135)}
+        query={query}
+        onQueryChange={() => {}}
+        counts={{ all: 135, offline: 3 }}
+      />,
+    )
     expect(screen.getByText("1–2 of 135")).toBeTruthy()
     expect(screen.getByRole("radio", { name: "All 135" })).toBeTruthy()
     expect(screen.getByRole("radio", { name: "Offline 3" })).toBeTruthy()
@@ -35,7 +51,13 @@ describe("FleetTableContent", () => {
   it("sends a search back to page 1, and a sort with its order", () => {
     const onQueryChange = vi.fn()
     render(
-      <FleetTableContent page={page(sampleRobots.slice(0, 2), 40)} query={{ ...query, page: 3 }} onQueryChange={onQueryChange} sortable={["name"]} searchDelay={0} />,
+      <FleetTableContent
+        page={page(sampleRobots.slice(0, 2), 40)}
+        query={{ ...query, page: 3 }}
+        onQueryChange={onQueryChange}
+        sortable={["name"]}
+        searchDelay={0}
+      />,
     )
     fireEvent.change(screen.getByRole("searchbox", { name: "Search robots" }), { target: { value: "dock" } })
     expect(onQueryChange).toHaveBeenLastCalledWith({ page: 1, limit: 2, search: "dock" })
@@ -45,7 +67,16 @@ describe("FleetTableContent", () => {
 
   it("words an error by its code, never its message, and retries", () => {
     const onRetry = vi.fn()
-    render(<FleetTableContent page={page([], 0)} query={query} onQueryChange={() => {}} state="error" error={{ code: "RATE_LIMITED", message: "raw" }} onRetry={onRetry} />)
+    render(
+      <FleetTableContent
+        page={page([], 0)}
+        query={query}
+        onQueryChange={() => {}}
+        state="error"
+        error={{ code: "RATE_LIMITED", message: "raw" }}
+        onRetry={onRetry}
+      />,
+    )
     expect(screen.getByText(/Too many requests in a short time/)).toBeTruthy()
     expect(screen.getByText("Code: RATE_LIMITED")).toBeTruthy()
     expect(screen.queryByText("raw")).toBeNull()
@@ -62,7 +93,13 @@ describe("FleetTableContent", () => {
   it("disables Remove with the reason for a viewer without devices:write", async () => {
     const onRemove = vi.fn(() => Promise.resolve())
     render(
-      <FleetTableContent page={page(sampleRobots.slice(0, 1), 1)} query={query} onQueryChange={() => {}} can={permissionsFrom(["devices:read"])} onRemove={onRemove} />,
+      <FleetTableContent
+        page={page(sampleRobots.slice(0, 1), 1)}
+        query={query}
+        onQueryChange={() => {}}
+        can={permissionsFrom(["devices:read"])}
+        onRemove={onRemove}
+      />,
     )
     openMenu("More actions for Patrol dog 7F3A")
     const remove = await screen.findByRole("menuitem", { name: /Remove from fleet/ })
@@ -74,7 +111,14 @@ describe("FleetTableContent", () => {
 
   it("hides Remove instead when asked", () => {
     render(
-      <FleetTableContent page={page(sampleRobots.slice(0, 1), 1)} query={query} onQueryChange={() => {}} can={() => false} denied="hidden" onRemove={() => Promise.resolve()} />,
+      <FleetTableContent
+        page={page(sampleRobots.slice(0, 1), 1)}
+        query={query}
+        onQueryChange={() => {}}
+        can={() => false}
+        denied="hidden"
+        onRemove={() => Promise.resolve()}
+      />,
     )
     expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull()
   })
@@ -101,7 +145,14 @@ describe("UsersRolesContent", () => {
   })
 
   it("never lets anyone give or take a role above their own", () => {
-    render(<UsersRolesContent members={members} roles={roles} can={permissionsFrom(["members:write"])} onRoleChange={() => Promise.resolve()} />)
+    render(
+      <UsersRolesContent
+        members={members}
+        roles={roles}
+        can={permissionsFrom(["members:write"])}
+        onRoleChange={() => Promise.resolve()}
+      />,
+    )
     // The owner's role holds project:delete, which this admin lacks: it is text with the reason, not a select.
     expect(screen.queryByRole("combobox", { name: "Role of Mei Lin" })).toBeNull()
     expect(screen.getByText(/Their role holds permissions you do not have/)).toBeTruthy()
@@ -112,14 +163,32 @@ describe("UsersRolesContent", () => {
   })
 
   it("reads roles without members:write, with the reason", () => {
-    render(<UsersRolesContent members={members} roles={roles} can={() => false} onRoleChange={() => Promise.resolve()} onInvite={() => Promise.resolve()} />)
+    render(
+      <UsersRolesContent
+        members={members}
+        roles={roles}
+        can={() => false}
+        onRoleChange={() => Promise.resolve()}
+        onInvite={() => Promise.resolve()}
+      />,
+    )
     expect(screen.queryAllByRole("combobox")).toHaveLength(0)
     expect(screen.getByRole("button", { name: "Invite" }).getAttribute("aria-disabled")).toBe("true")
   })
 
   it("words a failed change by its code; a cancelled step-up says nothing", async () => {
-    const onRoleChange = vi.fn().mockRejectedValueOnce(apiError("LAST_OWNER")).mockRejectedValueOnce(new StepUpCancelledError())
-    render(<UsersRolesContent members={members} roles={roles} onRoleChange={onRoleChange} labels={{ errors: { LAST_OWNER: "A project keeps one owner." } }} />)
+    const onRoleChange = vi
+      .fn()
+      .mockRejectedValueOnce(apiError("LAST_OWNER"))
+      .mockRejectedValueOnce(new StepUpCancelledError())
+    render(
+      <UsersRolesContent
+        members={members}
+        roles={roles}
+        onRoleChange={onRoleChange}
+        labels={{ errors: { LAST_OWNER: "A project keeps one owner." } }}
+      />,
+    )
     const pick = async () => {
       fireEvent.keyDown(screen.getByRole("combobox", { name: "Role of Kai Chen" }), { key: "Enter" })
       fireEvent.click(screen.getByRole("option", { name: "Admin" }))
@@ -136,29 +205,76 @@ describe("UsersRolesContent", () => {
 describe("UsersInvitationsContent", () => {
   const now = new Date("2026-11-20T10:00:00Z")
   const items: Invitation[] = [
-    { id: "1", email: "a@example.com", roleId: "viewer", invitedBy: "Mei", sentAt: "2026-11-19T10:00:00Z", expiresAt: "2026-11-27T10:00:00Z" },
-    { id: "2", email: "b@example.com", roleId: "viewer", invitedBy: "Mei", sentAt: "2026-11-01T10:00:00Z", expiresAt: "2026-11-08T10:00:00Z" },
+    {
+      id: "1",
+      email: "a@example.com",
+      roleId: "viewer",
+      invitedBy: "Mei",
+      sentAt: "2026-11-19T10:00:00Z",
+      expiresAt: "2026-11-27T10:00:00Z",
+    },
+    {
+      id: "2",
+      email: "b@example.com",
+      roleId: "viewer",
+      invitedBy: "Mei",
+      sentAt: "2026-11-01T10:00:00Z",
+      expiresAt: "2026-11-08T10:00:00Z",
+    },
   ]
 
   it("counts from total and writes dates through Intl, in the reader's language", () => {
-    render(<UsersInvitationsContent invitations={page(items, 12)} roles={roles} now={now} timeZone="UTC" onInvite={() => Promise.resolve()} />)
+    render(
+      <UsersInvitationsContent
+        invitations={page(items, 12)}
+        roles={roles}
+        now={now}
+        timeZone="UTC"
+        onInvite={() => Promise.resolve()}
+      />,
+    )
     expect(screen.getByText("12")).toBeTruthy()
     expect(screen.getByText("in 7 days")).toBeTruthy()
     expect(screen.getByText("Expired 8 Nov")).toBeTruthy()
     cleanup()
-    render(<UsersInvitationsContent invitations={page(items, 12)} roles={roles} now={now} timeZone="UTC" locale="zh-TW" labels={zh.usersInvitationsLabels} onInvite={() => Promise.resolve()} />)
+    render(
+      <UsersInvitationsContent
+        invitations={page(items, 12)}
+        roles={roles}
+        now={now}
+        timeZone="UTC"
+        locale="zh-TW"
+        labels={zh.usersInvitationsLabels}
+        onInvite={() => Promise.resolve()}
+      />,
+    )
     expect(screen.getByText("7 天後")).toBeTruthy()
   })
 
   it("offers only the roles the viewer may give", () => {
-    render(<UsersInvitationsContent invitations={page([], 0)} roles={roles} can={permissionsFrom(["members:write"])} onInvite={() => Promise.resolve()} />)
+    render(
+      <UsersInvitationsContent
+        invitations={page([], 0)}
+        roles={roles}
+        can={permissionsFrom(["members:write"])}
+        onInvite={() => Promise.resolve()}
+      />,
+    )
     fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" })
     expect(screen.queryByRole("option", { name: "Owner" })).toBeNull()
     expect(screen.getByRole("option", { name: "Admin" })).toBeTruthy()
   })
 
   it("is read-only without members:write", () => {
-    render(<UsersInvitationsContent invitations={page(items, 2)} roles={roles} can={() => false} onInvite={() => Promise.resolve()} onRevoke={() => Promise.resolve()} />)
+    render(
+      <UsersInvitationsContent
+        invitations={page(items, 2)}
+        roles={roles}
+        can={() => false}
+        onInvite={() => Promise.resolve()}
+        onRevoke={() => Promise.resolve()}
+      />,
+    )
     expect(screen.getByText(/View only/)).toBeTruthy()
     expect(screen.getByRole("button", { name: "Send invitation" }).closest("fieldset")?.disabled).toBe(true)
     expect(screen.queryByRole("button", { name: /More actions/ })).toBeNull()
@@ -166,13 +282,34 @@ describe("UsersInvitationsContent", () => {
 })
 
 describe("UsersAuditLogContent", () => {
-  const entries = page([{ id: "1", at: "2026-11-17T06:02:00Z", actor: "Mei Lin", kind: "access", action: "Changed role", target: "Kai Chen" }], 240)
+  const entries = page(
+    [
+      {
+        id: "1",
+        at: "2026-11-17T06:02:00Z",
+        actor: "Mei Lin",
+        kind: "access",
+        action: "Changed role",
+        target: "Kai Chen",
+      },
+    ],
+    240,
+  )
 
   it("counts entries from total, and is forbidden without audit-logs:read", () => {
-    const { rerender } = render(<UsersAuditLogContent entries={entries} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} timeZone="UTC" />)
+    const { rerender } = render(
+      <UsersAuditLogContent entries={entries} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} timeZone="UTC" />,
+    )
     expect(screen.getByText("240 entries")).toBeTruthy()
     expect(screen.getAllByText("17 Nov, 06:02").length).toBeGreaterThan(0)
-    rerender(<UsersAuditLogContent entries={entries} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} can={() => false} />)
+    rerender(
+      <UsersAuditLogContent
+        entries={entries}
+        query={{ page: 1, limit: 20 }}
+        onQueryChange={() => {}}
+        can={() => false}
+      />,
+    )
     expect(screen.queryByText("Changed role")).toBeNull()
     expect(screen.queryByRole("searchbox")).toBeNull()
   })
@@ -197,13 +334,24 @@ describe("UsersAuditLogContent", () => {
 })
 
 describe("SettingsApiKeysContent", () => {
-  const keys: ApiKey[] = [{ id: "k", name: "Warehouse", prefix: "sk_7f3a", createdAt: "2026-03-03T00:00:00Z", scopes: ["robots:read"] }]
+  const keys: ApiKey[] = [
+    { id: "k", name: "Warehouse", prefix: "sk_7f3a", createdAt: "2026-03-03T00:00:00Z", scopes: ["robots:read"] },
+  ]
   const scopes = [{ value: "robots:read" }, { value: "members:write" }]
   const now = new Date("2026-11-20T00:00:00Z")
 
   it("bounds scopes by allowedScopes, sends the expiry as ISO, and shows the secret once from the result", async () => {
     const onCreate = vi.fn(() => Promise.resolve({ secret: "sk_live_new_secret" }))
-    render(<SettingsApiKeysContent keys={page(keys, 1)} scopes={scopes} allowedScopes={["robots:read"]} now={now} onCreate={onCreate} onRevoke={() => Promise.resolve()} />)
+    render(
+      <SettingsApiKeysContent
+        keys={page(keys, 1)}
+        scopes={scopes}
+        allowedScopes={["robots:read"]}
+        now={now}
+        onCreate={onCreate}
+        onRevoke={() => Promise.resolve()}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Create key" }))
     expect(screen.getByText(/Not in your own permissions/)).toBeTruthy()
     expect((screen.getByRole("checkbox", { name: /^members:write/ }) as HTMLButtonElement).disabled).toBe(true)
@@ -211,7 +359,11 @@ describe("SettingsApiKeysContent", () => {
     fireEvent.change(screen.getByLabelText("Key name"), { target: { value: "Nightly export" } })
     fireEvent.submit(screen.getByLabelText("Key name").closest("form")!)
     await flush()
-    expect(onCreate).toHaveBeenCalledWith({ name: "Nightly export", scopes: ["robots:read"], expiresAt: "2027-02-18T00:00:00.000Z" })
+    expect(onCreate).toHaveBeenCalledWith({
+      name: "Nightly export",
+      scopes: ["robots:read"],
+      expiresAt: "2027-02-18T00:00:00.000Z",
+    })
     fireEvent.click(screen.getByRole("button", { name: "Show value" }))
     expect(document.body.textContent).toContain("sk_live_new_secret")
     fireEvent.click(screen.getByRole("button", { name: "Done, I have copied it" }))
@@ -219,8 +371,19 @@ describe("SettingsApiKeysContent", () => {
   })
 
   it("keeps the form when the step-up is cancelled, and words a refusal by code", async () => {
-    const onCreate = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("FORBIDDEN_SCOPE"))
-    render(<SettingsApiKeysContent keys={page(keys, 1)} scopes={scopes} now={now} onCreate={onCreate} onRevoke={() => Promise.resolve()} />)
+    const onCreate = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("FORBIDDEN_SCOPE"))
+    render(
+      <SettingsApiKeysContent
+        keys={page(keys, 1)}
+        scopes={scopes}
+        now={now}
+        onCreate={onCreate}
+        onRevoke={() => Promise.resolve()}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Create key" }))
     fireEvent.change(screen.getByLabelText("Key name"), { target: { value: "X" } })
     const form = screen.getByLabelText("Key name").closest("form")!
@@ -234,7 +397,15 @@ describe("SettingsApiKeysContent", () => {
   })
 
   it("disables Create key with the reason without apikeys:write", () => {
-    render(<SettingsApiKeysContent keys={page(keys, 1)} scopes={scopes} can={() => false} onCreate={vi.fn()} onRevoke={vi.fn()} />)
+    render(
+      <SettingsApiKeysContent
+        keys={page(keys, 1)}
+        scopes={scopes}
+        can={() => false}
+        onCreate={vi.fn()}
+        onRevoke={vi.fn()}
+      />,
+    )
     expect(screen.getByRole("button", { name: /Create key/ }).getAttribute("aria-disabled")).toBe("true")
     expect(screen.getAllByText(/apikeys:write/).length).toBeGreaterThan(0)
   })
@@ -263,7 +434,13 @@ describe("SettingsWebhooksContent", () => {
 
   it("has a deliveries state of its own", () => {
     render(
-      <SettingsWebhooksContent endpoints={page(sampleEndpoints, 3)} events={webhookEvents} deliveriesState="error" deliveriesError={{ code: "NETWORK_ERROR" }} onCreate={vi.fn()} />,
+      <SettingsWebhooksContent
+        endpoints={page(sampleEndpoints, 3)}
+        events={webhookEvents}
+        deliveriesState="error"
+        deliveriesError={{ code: "NETWORK_ERROR" }}
+        onCreate={vi.fn()}
+      />,
     )
     expect(screen.getByText(/We could not reach the server/)).toBeTruthy()
     expect(screen.getAllByRole("list", { name: "Endpoints" })).toHaveLength(1)
@@ -294,7 +471,14 @@ describe("SettingsSessionsContent", () => {
 
 describe("NotificationCenterContent", () => {
   it("the bell says the server's unread count, not the page's", () => {
-    render(<NotificationCenterContent page={page(sampleNotifications.slice(0, 1), 40)} unread={17} onMarkRead={vi.fn()} now={sampleNow} />)
+    render(
+      <NotificationCenterContent
+        page={page(sampleNotifications.slice(0, 1), 40)}
+        unread={17}
+        onMarkRead={vi.fn()}
+        now={sampleNow}
+      />,
+    )
     expect(screen.getByRole("button", { name: "Notifications, 17 unread" })).toBeTruthy()
   })
 
@@ -326,7 +510,9 @@ describe("SettingsPageContent", () => {
   const zones = [{ value: "Asia/Taipei", label: "Taipei" }]
 
   it("is read-only without project:write, and Delete says what it needs", () => {
-    render(<SettingsPageContent values={values} timeZones={zones} onSave={vi.fn()} onDelete={vi.fn()} can={() => false} />)
+    render(
+      <SettingsPageContent values={values} timeZones={zones} onSave={vi.fn()} onDelete={vi.fn()} can={() => false} />,
+    )
     expect(screen.getByText(/View only/)).toBeTruthy()
     expect((screen.getByLabelText("Site name") as HTMLInputElement).closest("fieldset")?.disabled).toBe(true)
     expect(screen.getByRole("button", { name: "Delete site" }).getAttribute("aria-disabled")).toBe("true")
@@ -334,7 +520,14 @@ describe("SettingsPageContent", () => {
 
   it("saves through onSave and words a refusal by code", async () => {
     const onSave = vi.fn().mockRejectedValue(apiError("NAME_TAKEN"))
-    render(<SettingsPageContent values={values} timeZones={zones} onSave={onSave} labels={{ errors: { NAME_TAKEN: "Another site has that name." } }} />)
+    render(
+      <SettingsPageContent
+        values={values}
+        timeZones={zones}
+        onSave={onSave}
+        labels={{ errors: { NAME_TAKEN: "Another site has that name." } }}
+      />,
+    )
     fireEvent.change(screen.getByLabelText("Site name"), { target: { value: "South site" } })
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }))
     await flush()

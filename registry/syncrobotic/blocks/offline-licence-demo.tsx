@@ -1,10 +1,16 @@
-// @syncrobotic/offline-licence-demo v0.61.0 · update: npx shadcn add @syncrobotic/offline-licence-demo --overwrite
+// @syncrobotic/offline-licence-demo v0.64.0 · update: npx shadcn add @syncrobotic/offline-licence-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { Server } from "lucide-react"
 import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
-import { type LicenceFile, type LicenceOrder, OfflineLicenceContent, sampleLicenceModules, sampleOfflineLicences } from "@/registry/syncrobotic/blocks/offline-licence"
+import {
+  type LicenceFile,
+  type LicenceOrder,
+  OfflineLicenceContent,
+  sampleLicenceModules,
+  sampleOfflineLicences,
+} from "@/registry/syncrobotic/blocks/offline-licence"
 
 // OfflineLicenceContent on sample data in a sample app shell: the offline-licence demo, to see it working or to start a
 // prototype.
@@ -17,7 +23,8 @@ const DAY = 86_400_000
 const nav: AppNavGroup[] = [{ items: [{ label: "Devices", href: "#devices", icon: Server }] }]
 
 // The sample's stand-in for a signed file: a real one comes from your API, once, in the issue response.
-const fakeBlob = (seed: string) => `LMLIC1.${btoa(seed).replace(/=+$/, "")}.eyJhbGciOiJFZERTQSJ9.${"Q2x2ZW5kb3Jfa2V5XzIwMjZh".repeat(3)}`
+const fakeBlob = (seed: string) =>
+  `LMLIC1.${btoa(seed).replace(/=+$/, "")}.eyJhbGciOiJFZERTQSJ9.${"Q2x2ZW5kb3Jfa2V5XzIwMjZh".repeat(3)}`
 
 /**
  * A device's module licences, signed here and carried to it: issue, renew and revoke, the signed file as a download

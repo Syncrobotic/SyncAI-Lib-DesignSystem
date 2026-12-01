@@ -22,7 +22,8 @@ function warehouse(): number[] {
   const cells = new Array<number>(W * H).fill(0)
   const fill = (x0: number, y0: number, x1: number, y1: number, v: number) => {
     for (let y = Math.round(y0 / RES); y < Math.round(y1 / RES); y++)
-      for (let x = Math.round(x0 / RES); x < Math.round(x1 / RES); x++) if (x >= 0 && x < W && y >= 0 && y < H) cells[y * W + x] = v
+      for (let x = Math.round(x0 / RES); x < Math.round(x1 / RES); x++)
+        if (x >= 0 && x < W && y >= 0 && y < H) cells[y * W + x] = v
   }
   fill(18, 9, 24, 14, -1)
   fill(0, 0, 24, 0.2, 100)
@@ -38,7 +39,14 @@ function warehouse(): number[] {
   return cells
 }
 
-const JOINTS = ["shoulder_pan_joint", "shoulder_lift_joint", "elbow_joint", "wrist_1_joint", "wrist_2_joint", "wrist_3_joint"]
+const JOINTS = [
+  "shoulder_pan_joint",
+  "shoulder_lift_joint",
+  "elbow_joint",
+  "wrist_1_joint",
+  "wrist_2_joint",
+  "wrist_3_joint",
+]
 const REST = [0.4, -1.2, 1.6, -1.9, -1.57, 0.2]
 
 type Pose = { x: number; y: number; yaw: number }
@@ -74,13 +82,21 @@ export function createMockRosbridge(options: { still?: boolean; connectDelayMs?:
   const messages = {
     "/map": () => ({
       header: { stamp: stamp(), frame_id: "map" },
-      info: { resolution: RES, width: W, height: H, origin: { position: { x: ORIGIN.x, y: ORIGIN.y, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } },
+      info: {
+        resolution: RES,
+        width: W,
+        height: H,
+        origin: { position: { x: ORIGIN.x, y: ORIGIN.y, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } },
+      },
       data: grid,
     }),
     "/amcl_pose": () => ({
       header: { stamp: stamp(), frame_id: "map" },
       pose: {
-        pose: { position: { x: pose.x, y: pose.y, z: 0 }, orientation: { x: 0, y: 0, z: Math.sin(pose.yaw / 2), w: Math.cos(pose.yaw / 2) } },
+        pose: {
+          position: { x: pose.x, y: pose.y, z: 0 },
+          orientation: { x: 0, y: 0, z: Math.sin(pose.yaw / 2), w: Math.cos(pose.yaw / 2) },
+        },
         covariance: new Array<number>(36).fill(0),
       },
     }),
@@ -94,7 +110,15 @@ export function createMockRosbridge(options: { still?: boolean; connectDelayMs?:
         // No return within range: rosbridge sends Infinity, which JSON carries as null.
         ranges.push(r >= 8 ? null : Math.round(r * 1000) / 1000)
       }
-      return { header: { stamp: stamp(), frame_id: "base_link" }, angle_min: -Math.PI, angle_max: Math.PI, angle_increment: (2 * Math.PI) / n, range_min: 0.12, range_max: 8, ranges }
+      return {
+        header: { stamp: stamp(), frame_id: "base_link" },
+        angle_min: -Math.PI,
+        angle_max: Math.PI,
+        angle_increment: (2 * Math.PI) / n,
+        range_min: 0.12,
+        range_max: 8,
+        ranges,
+      }
     },
     "/joint_states": () => {
       const t = still ? 0 : Date.now() / 1000
@@ -158,13 +182,16 @@ export function createMockRosbridge(options: { still?: boolean; connectDelayMs?:
     constructor(readonly url: string) {
       sockets.add(this)
       const refused = Date.now() < downUntil
-      setTimeout(() => {
-        if (this.readyState !== 0) return
-        if (refused) return this.end(1006)
-        this.readyState = 1
-        this.onopen?.({})
-        running()
-      }, refused ? 600 : connectDelayMs)
+      setTimeout(
+        () => {
+          if (this.readyState !== 0) return
+          if (refused) return this.end(1006)
+          this.readyState = 1
+          this.onopen?.({})
+          running()
+        },
+        refused ? 600 : connectDelayMs,
+      )
     }
 
     deliver(frame: string) {
@@ -197,15 +224,33 @@ export function createMockRosbridge(options: { still?: boolean; connectDelayMs?:
       } else if (m.op === "publish" && m.topic === "/cmd_vel") {
         const t = m.msg as RosTwist
         const clamp = (v: number, max: number) => Math.max(-max, Math.min(max, Number.isFinite(v) ? v : 0))
-        command = { linear: clamp(t.linear?.x ?? 0, MAX_LINEAR), angular: clamp(t.angular?.z ?? 0, MAX_ANGULAR), at: Date.now() }
+        command = {
+          linear: clamp(t.linear?.x ?? 0, MAX_LINEAR),
+          angular: clamp(t.angular?.z ?? 0, MAX_ANGULAR),
+          at: Date.now(),
+        }
       } else if (m.op === "call_service") {
         const reply = (values: unknown, after: number) =>
-          setTimeout(() => this.deliver(JSON.stringify({ op: "service_response", id: m.id, service: m.service, result: true, values })), after)
+          setTimeout(
+            () =>
+              this.deliver(
+                JSON.stringify({ op: "service_response", id: m.id, service: m.service, result: true, values }),
+              ),
+            after,
+          )
         if (m.service === "/rosapi/get_time") reply({ time: stamp() }, 15)
         else if (m.service === "/dock") reply({ success: true, message: "Docked at charger 2" }, 400)
         else
           setTimeout(() =>
-            this.deliver(JSON.stringify({ op: "service_response", id: m.id, service: m.service, result: false, values: `Service ${m.service} does not exist` })),
+            this.deliver(
+              JSON.stringify({
+                op: "service_response",
+                id: m.id,
+                service: m.service,
+                result: false,
+                values: `Service ${m.service} does not exist`,
+              }),
+            ),
           )
       }
     }

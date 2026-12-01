@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest"
-import { formatAbsolute, formatDuration, formatRelative, refreshInterval, relativeParts, toTime } from "@/registry/syncrobotic/lib/relative-time"
+import {
+  formatAbsolute,
+  formatDuration,
+  formatRelative,
+  refreshInterval,
+  relativeParts,
+  toTime,
+} from "@/registry/syncrobotic/lib/relative-time"
 
 const NOW = Date.UTC(2026, 10, 27, 6, 2, 0)
 const s = 1000

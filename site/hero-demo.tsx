@@ -37,7 +37,9 @@ export function HeroDemo() {
       <div className="flex flex-col gap-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <StatusEyebrow status={moving ? "active" : "danger"}>{moving ? "Patrolling" : "Stopped by you"}</StatusEyebrow>
+            <StatusEyebrow status={moving ? "active" : "danger"}>
+              {moving ? "Patrolling" : "Stopped by you"}
+            </StatusEyebrow>
             <span className="text-lg font-bold">Patrol dog 7F3A</span>
           </div>
           <span className="text-sm text-muted-foreground">North gate</span>
@@ -56,7 +58,10 @@ export function HeroDemo() {
           className="static"
           state={
             phase === "stopped" ? (
-              <SlideToRelease tag="7F3A" onRelease={() => (timer.current = window.setTimeout(() => setPhase("moving"), 500))} />
+              <SlideToRelease
+                tag="7F3A"
+                onRelease={() => (timer.current = window.setTimeout(() => setPhase("moving"), 500))}
+              />
             ) : (
               <StopButton tag="7F3A" state={phase === "sending" ? "sending" : "ready"} onStop={stop} />
             )

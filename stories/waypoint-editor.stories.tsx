@@ -61,16 +61,40 @@ const zones: RobotMapZone[] = [
   },
 ]
 
-const robots: RobotMapRobot[] = [{ id: "amr-07", name: "AMR-07", x: 4, y: 9, heading: 90, status: "normal", statusLabel: "Charging" }]
+const robots: RobotMapRobot[] = [
+  { id: "amr-07", name: "AMR-07", x: 4, y: 9, heading: 90, status: "normal", statusLabel: "Charging" },
+]
 
-const northSite: WaypointEditorMap = { label: "North site: AMR-07's night patrol", width: 60, height: 36, floorplan: <NorthSiteFloor />, zones, robots, snap: 0.5 }
+const northSite: WaypointEditorMap = {
+  label: "North site: AMR-07's night patrol",
+  width: 60,
+  height: 36,
+  floorplan: <NorthSiteFloor />,
+  zones,
+  robots,
+  snap: 0.5,
+}
 
 /** AMR-07's night patrol: out of the dock, along the racks, a photo at the bay door, back to charge. */
 const patrol: Waypoint[] = [
   { id: "leave-dock", name: "Leave dock", at: { kind: "plan", x: 8, y: 9 }, heading: 90, action: { type: "none" } },
   { id: "aisle-west", name: "Aisle 1 north", at: { kind: "plan", x: 11, y: 4 }, action: { type: "wait", seconds: 10 } },
-  { id: "aisle-east", name: "Aisle 5 north", at: { kind: "plan", x: 41, y: 4 }, heading: 90, action: { type: "photo" }, dwell: 5 },
-  { id: "bay-door", name: "Bay door 2", at: { kind: "plan", x: 41, y: 25 }, heading: 180, action: { type: "custom", name: "Check door sensor" }, dwell: 20 },
+  {
+    id: "aisle-east",
+    name: "Aisle 5 north",
+    at: { kind: "plan", x: 41, y: 4 },
+    heading: 90,
+    action: { type: "photo" },
+    dwell: 5,
+  },
+  {
+    id: "bay-door",
+    name: "Bay door 2",
+    at: { kind: "plan", x: 41, y: 25 },
+    heading: 180,
+    action: { type: "custom", name: "Check door sensor" },
+    dwell: 20,
+  },
   { id: "aisle-return", name: "Aisle 1 south", at: { kind: "plan", x: 11, y: 25 }, action: { type: "none" } },
   { id: "dock", name: "Dock 2", at: { kind: "plan", x: 3, y: 9 }, heading: 270, action: { type: "dock" } },
 ]
@@ -119,7 +143,13 @@ export const WaypointEditorProblems: S = {
 /** Unsaved changes that can be saved: the draft added a stop, and Save is ready. */
 export const WaypointEditorUnsaved: S = {
   render: () => (
-    <Patrol defaultDraft={[...patrol.slice(0, 4), { id: "bay-west", name: "Bay door 1", at: { kind: "plan", x: 24, y: 25 }, action: { type: "photo" } }, ...patrol.slice(4)]} />
+    <Patrol
+      defaultDraft={[
+        ...patrol.slice(0, 4),
+        { id: "bay-west", name: "Bay door 1", at: { kind: "plan", x: 24, y: 25 }, action: { type: "photo" } },
+        ...patrol.slice(4),
+      ]}
+    />
   ),
 }
 
@@ -143,9 +173,26 @@ export const WaypointEditorGeo: S = {
       map={undefined}
       speed={1.5}
       value={[
-        { id: "gate", name: "North gate", at: { kind: "geo", lat: 25.03312, lon: 121.56542 }, heading: 180, action: { type: "none" } },
-        { id: "lot", name: "Parking lot B", at: { kind: "geo", lat: 25.03241, lon: 121.56601 }, action: { type: "photo" }, dwell: 10 },
-        { id: "fence", name: "East fence", at: { kind: "geo", lat: 25.03198, lon: 121.56713 }, action: { type: "wait", seconds: 30 } },
+        {
+          id: "gate",
+          name: "North gate",
+          at: { kind: "geo", lat: 25.03312, lon: 121.56542 },
+          heading: 180,
+          action: { type: "none" },
+        },
+        {
+          id: "lot",
+          name: "Parking lot B",
+          at: { kind: "geo", lat: 25.03241, lon: 121.56601 },
+          action: { type: "photo" },
+          dwell: 10,
+        },
+        {
+          id: "fence",
+          name: "East fence",
+          at: { kind: "geo", lat: 25.03198, lon: 121.56713 },
+          action: { type: "wait", seconds: 30 },
+        },
       ]}
     />
   ),
@@ -153,5 +200,12 @@ export const WaypointEditorGeo: S = {
 
 /** The Traditional Chinese (Taiwan) pack, with numbers formatted for zh-TW. */
 export const WaypointEditorZhTw: S = {
-  render: () => <Patrol labels={waypointEditorLabels} locale={zhTW} map={{ ...northSite, label: "北區：AMR-07 夜間巡邏", labels: robotMapLabels }} defaultSelected="bay-door" />,
+  render: () => (
+    <Patrol
+      labels={waypointEditorLabels}
+      locale={zhTW}
+      map={{ ...northSite, label: "北區：AMR-07 夜間巡邏", labels: robotMapLabels }}
+      defaultSelected="bay-door"
+    />
+  ),
 }

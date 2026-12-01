@@ -1,4 +1,4 @@
-// @syncrobotic/alarm v0.53.0 · update: npx shadcn add @syncrobotic/alarm --overwrite
+// @syncrobotic/alarm v0.64.0 · update: npx shadcn add @syncrobotic/alarm --overwrite
 "use client"
 
 import * as React from "react"
@@ -190,10 +190,7 @@ export function Alarm({
         <span
           aria-hidden="true"
           data-slot="alarm-bar"
-          className={cn(
-            "absolute inset-y-3 left-2.5 w-1 rounded-full",
-            p.bar,
-          )}
+          className={cn("absolute inset-y-3 left-2.5 w-1 rounded-full", p.bar)}
           style={cleared ? dashedPill : undefined}
         />
       )}
@@ -202,7 +199,10 @@ export function Alarm({
         <Icon aria-hidden="true" className={cn("col-start-1 row-start-1 size-5 shrink-0", p.text)} />
         <p
           id={`${id}-title`}
-          className={cn("col-start-2 row-start-1 line-clamp-2 text-sm text-pretty @xl:col-start-3", loud ? "font-bold" : "text-muted-foreground")}
+          className={cn(
+            "col-start-2 row-start-1 line-clamp-2 text-sm text-pretty @xl:col-start-3",
+            loud ? "font-bold" : "text-muted-foreground",
+          )}
         >
           {/* Said as one string: a positioned sr-only ": " alone would be read as "High : title". */}
           <span aria-hidden="true" className={cn("mr-2 font-medium", p.text)}>
@@ -214,7 +214,10 @@ export function Alarm({
         {/* Narrow: one line under the title, time first. Wide: the time is its own column and the source sits under the title. */}
         <div className="col-start-2 row-start-2 mt-1 flex min-w-0 flex-wrap gap-x-2 text-xs text-muted-foreground @xl:contents">
           {time && (
-            <span id={`${id}-time`} className="font-mono whitespace-nowrap tabular-nums @xl:col-start-2 @xl:row-start-1 @xl:mr-2 @xl:min-w-[8ch] @xl:text-sm">
+            <span
+              id={`${id}-time`}
+              className="font-mono whitespace-nowrap tabular-nums @xl:col-start-2 @xl:row-start-1 @xl:mr-2 @xl:min-w-[8ch] @xl:text-sm"
+            >
               {time}
             </span>
           )}
@@ -233,22 +236,42 @@ export function Alarm({
         <div className="col-start-2 row-start-3 mt-2 flex flex-wrap items-center justify-between gap-2 @xl:col-start-4 @xl:row-span-2 @xl:row-start-1 @xl:mt-0 @xl:justify-end @xl:self-center">
           {/* Next to Acknowledge, "Unacknowledged" says the button twice: the bar, the bold title and the button carry it,
               and screen readers still hear it. Cleared, acknowledged, shelved or read-only, the words show. */}
-          <span id={`${id}-state`} className={cn("text-xs text-muted-foreground", loud && !cleared && onAcknowledge && "sr-only")}>
+          <span
+            id={`${id}-state`}
+            className={cn("text-xs text-muted-foreground", loud && !cleared && onAcknowledge && "sr-only")}
+          >
             {state}
           </span>
           <span className="ml-auto flex flex-wrap justify-end gap-2 empty:hidden">
             {action && (
-              <button data-slot="alarm-action" type="button" onClick={action.onClick} className={cn(rowButton, "ring-transparent")}>
+              <button
+                data-slot="alarm-action"
+                type="button"
+                onClick={action.onClick}
+                className={cn(rowButton, "ring-transparent")}
+              >
                 {action.label}
               </button>
             )}
             {!shelved && onShelve && priority !== "critical" && (
-              <button data-slot="alarm-shelve" type="button" aria-label={`${l.shelve}: ${title}`} onClick={onShelve} className={cn(rowButton, "ring-transparent")}>
+              <button
+                data-slot="alarm-shelve"
+                type="button"
+                aria-label={`${l.shelve}: ${title}`}
+                onClick={onShelve}
+                className={cn(rowButton, "ring-transparent")}
+              >
                 {l.shelve}
               </button>
             )}
             {shelved && onUnshelve && (
-              <button data-slot="alarm-unshelve" type="button" aria-label={`${l.unshelve}: ${title}`} onClick={onUnshelve} className={cn(rowButton, "ring-border")}>
+              <button
+                data-slot="alarm-unshelve"
+                type="button"
+                aria-label={`${l.unshelve}: ${title}`}
+                onClick={onUnshelve}
+                className={cn(rowButton, "ring-border")}
+              >
                 {l.unshelve}
               </button>
             )}
@@ -282,15 +305,22 @@ export function sortAlarms<T extends AlarmData>(alarms: T[]): T[] {
   return alarms
     .map((a, i) => ({ a, i }))
     .filter(({ a }) => (a.active || !a.acknowledged) && !isShelved(a) && !a.suppressed && !a.outOfService)
-    .sort((x, y) => Number(x.a.acknowledged) - Number(y.a.acknowledged) || alarmPriority[x.a.priority].rank - alarmPriority[y.a.priority].rank || y.i - x.i)
+    .sort(
+      (x, y) =>
+        Number(x.a.acknowledged) - Number(y.a.acknowledged) ||
+        alarmPriority[x.a.priority].rank - alarmPriority[y.a.priority].rank ||
+        y.i - x.i,
+    )
     .map(({ a }) => a)
 }
 
 /** The alarm a compact surface (the control app's island) should show: the first unacknowledged one in list order. */
-export const topAlarm = <T extends AlarmData>(alarms: T[]): T | undefined => sortAlarms(alarms).find((a) => !a.acknowledged)
+export const topAlarm = <T extends AlarmData>(alarms: T[]): T | undefined =>
+  sortAlarms(alarms).find((a) => !a.acknowledged)
 
 /** Tray edge colour while an alarm is unacknowledged: critical → danger, high → warning, low → none. */
-export const alarmEdge = (alarm?: AlarmData) => (alarm?.priority === "critical" ? "danger" : alarm?.priority === "high" ? "warning" : undefined)
+export const alarmEdge = (alarm?: AlarmData) =>
+  alarm?.priority === "critical" ? "danger" : alarm?.priority === "high" ? "warning" : undefined
 
 /** How often an unacknowledged critical alarm sounds again (ms). It repeats until someone acknowledges it. */
 export const CRITICAL_REPEAT_MS = 10_000
@@ -330,8 +360,14 @@ export function useAlarmSignals(
       const text = (list: AlarmData[]) => list.map((a) => `${l[a.priority]}: ${a.title}`).join(". ")
       // In a flood, or when many arrive at once: one count, not a minute of titles read aloud; assertive only for critical.
       if (fresh.length && (flooding || fresh.length > 5))
-        setAnnounce(critical ? { assertive: l.many(fresh.length), polite: "" } : { assertive: "", polite: l.many(fresh.length) })
-      else if (fresh.length) setAnnounce({ assertive: text(fresh.filter((a) => a.priority === "critical")), polite: text(fresh.filter((a) => a.priority !== "critical")) })
+        setAnnounce(
+          critical ? { assertive: l.many(fresh.length), polite: "" } : { assertive: "", polite: l.many(fresh.length) },
+        )
+      else if (fresh.length)
+        setAnnounce({
+          assertive: text(fresh.filter((a) => a.priority === "critical")),
+          polite: text(fresh.filter((a) => a.priority !== "critical")),
+        })
     }
     seen.current = ids
     // Labels are stable strings; signals depend only on which alarms are newly live.
@@ -429,7 +465,8 @@ type AlarmListProps = {
 
 const groupSummary =
   "press flex min-h-(--h-md) cursor-pointer items-center gap-2 px-4 text-sm font-medium hover:bg-accent [&::-webkit-details-marker]:hidden"
-const groupChevron = "size-4 shrink-0 transition-transform duration-(--motion-fast) ease-(--ease-standard) group-open:rotate-90"
+const groupChevron =
+  "size-4 shrink-0 transition-transform duration-(--motion-fast) ease-(--ease-standard) group-open:rotate-90"
 
 /**
  * The alarm list: a header with counts and "Acknowledge all", the live alarms, then shelved, suppressed and out-of-service
@@ -460,8 +497,10 @@ export function AlarmList({
     acknowledgedCount: (n: number) => `${n} alarm${n === 1 ? "" : "s"} acknowledged`,
     acknowledgedOne: (title: string, n: number) => `Acknowledged: ${title}. ${n} unacknowledged.`,
     shelvedGroup: (n: number) => `Shelved · ${n}`,
-    hidden: (sup: number, oos: number) => [sup && `${sup} suppressed by design`, oos && `${oos} out of service`].filter(Boolean).join(" · "),
-    flood: (n: number, m: number) => `Alarm flood: ${n} alarms in ${m} min. Critical and high first; low alarms are grouped.`,
+    hidden: (sup: number, oos: number) =>
+      [sup && `${sup} suppressed by design`, oos && `${oos} out of service`].filter(Boolean).join(" · "),
+    flood: (n: number, m: number) =>
+      `Alarm flood: ${n} alarms in ${m} min. Critical and high first; low alarms are grouped.`,
     lowGroup: (n: number) => `${n} low alarm${n === 1 ? "" : "s"}`,
     many: (n: number) => `${n} new alarms`,
     loading: "Loading alarms",
@@ -488,7 +527,8 @@ export function AlarmList({
   const clock = useNow(now === undefined ? 30_000 : null)
   const at = now ?? clock
   // Only live alarms count: acknowledged-and-cleared, shelved, suppressed and out-of-service ones are not annunciating.
-  const recent = at === null ? 0 : shown.filter((a) => a.raisedAt !== undefined && at - a.raisedAt <= flood.minutes * 60_000).length
+  const recent =
+    at === null ? 0 : shown.filter((a) => a.raisedAt !== undefined && at - a.raisedAt <= flood.minutes * 60_000).length
   const flooding = recent > flood.count
   // In a flood, unacknowledged low alarms fold into one row so critical and high stay in view.
   const folded = flooding ? rendered.filter(({ item: a }) => a.priority === "low" && !a.acknowledged) : []
@@ -544,7 +584,12 @@ export function AlarmList({
   const announce = useAlarmSignals(alarms, { feedback, flooding, labels, ready: !loading })
 
   return (
-    <section data-slot="alarm-list" aria-labelledby={headingId} aria-busy={loading || undefined} className={cn("@container w-full overflow-hidden rounded-md bg-card ring-1 ring-border", className)}>
+    <section
+      data-slot="alarm-list"
+      aria-labelledby={headingId}
+      aria-busy={loading || undefined}
+      className={cn("@container w-full overflow-hidden rounded-md bg-card ring-1 ring-border", className)}
+    >
       {/* The button keeps the title's line; on a narrow panel the counts go under the title rather than the button under everything. */}
       <div className="flex min-h-(--h-row) items-center justify-between gap-3 border-b border-border px-4 py-2">
         <div className="flex min-w-0 flex-col @md:flex-row @md:flex-wrap @md:items-baseline @md:gap-x-2">
@@ -553,7 +598,12 @@ export function AlarmList({
             {l.title}
           </h2>
           {/* Each part keeps its words together, so a narrow header breaks between "3 active ·" and "2 unacknowledged". */}
-          <span className={cn("text-xs text-muted-foreground tabular-nums", (loading || (failed && alarms.length === 0)) && "hidden")}>
+          <span
+            className={cn(
+              "text-xs text-muted-foreground tabular-nums",
+              (loading || (failed && alarms.length === 0)) && "hidden",
+            )}
+          >
             {summary.split(" · ").map((part, i, all) => (
               <React.Fragment key={i}>
                 <span className="whitespace-nowrap">
@@ -566,7 +616,8 @@ export function AlarmList({
           </span>
         </div>
         {onAcknowledgeAll && inView.length >= 2 && (
-          <button data-slot="alarm-acknowledge-all"
+          <button
+            data-slot="alarm-acknowledge-all"
             type="button"
             onClick={() => {
               onAcknowledgeAll(inView)
@@ -577,7 +628,11 @@ export function AlarmList({
             className={cn(rowButton, "ring-input")}
           >
             {/* Honest about its reach: with critical alarms left to their rows, or alarms folded out of view, it says how many it will take. */}
-            {criticalLeft ? l.acknowledgeNonCritical(inView.length) : inView.length < unack ? l.acknowledgeShown(inView.length) : l.acknowledgeAll}
+            {criticalLeft
+              ? l.acknowledgeNonCritical(inView.length)
+              : inView.length < unack
+                ? l.acknowledgeShown(inView.length)
+                : l.acknowledgeAll}
           </button>
         )}
       </div>
@@ -589,7 +644,10 @@ export function AlarmList({
       )}
       {failed && (
         // A tint, not solid red (solid red is the emergency stop's). Said once, as an alert: the operator must know the list cannot be trusted.
-        <div role="alert" className="flex flex-wrap items-center gap-2 border-b border-border bg-danger-subtle px-4 py-3 text-sm">
+        <div
+          role="alert"
+          className="flex flex-wrap items-center gap-2 border-b border-border bg-danger-subtle px-4 py-3 text-sm"
+        >
           <CloudOff aria-hidden="true" className="size-4 shrink-0 text-danger" />
           <span className="min-w-0 flex-1">
             <span className="font-medium">{alarms.length ? l.errorStale : l.errorEmpty}</span>
@@ -643,7 +701,12 @@ export function AlarmList({
               <ul className="divide-y divide-border border-y border-border bg-card">
                 {shelved.map((a) => (
                   <li key={a.id}>
-                    <Alarm {...a} labels={labels} className="rounded-none bg-transparent ring-0" onUnshelve={onUnshelve ? () => onUnshelve(a.id) : undefined} />
+                    <Alarm
+                      {...a}
+                      labels={labels}
+                      className="rounded-none bg-transparent ring-0"
+                      onUnshelve={onUnshelve ? () => onUnshelve(a.id) : undefined}
+                    />
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { citationsLabels, markdownLabels, streamingTextLabels, locale as zhTW } from "@/registry/syncrobotic/lib/labels-zh-tw"
+import {
+  citationsLabels,
+  markdownLabels,
+  streamingTextLabels,
+  locale as zhTW,
+} from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { Citations, CitationSources, citationMarker, type CitationSource } from "@/registry/syncrobotic/ui/citations"
 import { Markdown } from "@/registry/syncrobotic/ui/markdown"
 import { StreamingText } from "@/registry/syncrobotic/ui/streaming-text"
@@ -88,7 +93,11 @@ export const CitationsStreaming: S = {
 }
 
 const zhSources: CitationSource[] = [
-  { title: "充電座手冊 4.2 節", url: "https://docs.example.com/zh-tw/manuals/dock/clearance", snippet: "平台兩側各保留 30 公分淨空；對接路徑外的物品不影響對接。" },
+  {
+    title: "充電座手冊 4.2 節",
+    url: "https://docs.example.com/zh-tw/manuals/dock/clearance",
+    snippet: "平台兩側各保留 30 公分淨空；對接路徑外的物品不影響對接。",
+  },
   { title: "倉庫 B 平面圖", location: "site-maps/warehouse-b.pdf，第 12 頁" },
 ]
 

@@ -25,7 +25,11 @@ function Arrival({ children }: { children: React.ReactNode }) {
   const page = componentBase(usePathname())
   // Read once when this page mounts; recorded after, so a second render (StrictMode) reads the same.
   const [sameView] = React.useState(() => shown === page)
-  const hydrated = React.useSyncExternalStore(subscribeNothing, () => true, () => false)
+  const hydrated = React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  )
   React.useEffect(() => {
     shown = page
   }, [page])

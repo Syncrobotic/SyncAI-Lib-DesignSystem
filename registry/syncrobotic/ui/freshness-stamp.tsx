@@ -1,4 +1,4 @@
-// @syncrobotic/freshness-stamp v0.56.0 · update: npx shadcn add @syncrobotic/freshness-stamp --overwrite
+// @syncrobotic/freshness-stamp v0.64.0 · update: npx shadcn add @syncrobotic/freshness-stamp --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -29,7 +29,11 @@ export type FreshnessOptions = {
  * The freshness of a report sent at `lastAt`. Air-gapped first, then never (no report), then the server's verdict, then
  * the thresholds. A report from the future (a device clock running fast) is live: the device is plainly reporting.
  */
-export function freshnessOf(lastAt: DateInput | null | undefined, thresholds: FreshnessThresholds, { now = Date.now(), airGapped = false, offline }: FreshnessOptions = {}): Freshness {
+export function freshnessOf(
+  lastAt: DateInput | null | undefined,
+  thresholds: FreshnessThresholds,
+  { now = Date.now(), airGapped = false, offline }: FreshnessOptions = {},
+): Freshness {
   if (airGapped) return "not-applicable"
   const t = toTime(lastAt)
   if (t === null) return "never"
@@ -63,8 +67,20 @@ export const defaultFreshnessStampLabels: FreshnessStampLabels = {
 }
 
 // Colour only where the numbers beside it should not be trusted as current; the quiet states stay grey.
-const glyph: Record<Freshness, GlyphStatus> = { live: "normal", lagging: "warning", stale: "danger", never: "none", "not-applicable": "none" }
-const ink: Record<Freshness, string> = { live: "text-muted-foreground", lagging: glyphText.warning, stale: glyphText.danger, never: "text-muted-foreground", "not-applicable": "text-muted-foreground" }
+const glyph: Record<Freshness, GlyphStatus> = {
+  live: "normal",
+  lagging: "warning",
+  stale: "danger",
+  never: "none",
+  "not-applicable": "none",
+}
+const ink: Record<Freshness, string> = {
+  live: "text-muted-foreground",
+  lagging: glyphText.warning,
+  stale: glyphText.danger,
+  never: "text-muted-foreground",
+  "not-applicable": "text-muted-foreground",
+}
 
 /**
  * How old a device's last report is, beside the values it qualifies: live, lagging, stale, never reported, or not
@@ -113,7 +129,9 @@ export function FreshnessStamp({
   if (now === null && !timeless) return <span data-slot="freshness-stamp" className={className} />
   const level = freshnessOf(lastAt, thresholds, { now: now ?? 0, airGapped, offline })
   if (hideWhenLive && level === "live") return null
-  const ago = timeless ? "" : formatRelative(lastAt as DateInput, { now: now ?? 0, locale, minUnit: "minute", future: "clamp" })
+  const ago = timeless
+    ? ""
+    : formatRelative(lastAt as DateInput, { now: now ?? 0, locale, minUnit: "minute", future: "clamp" })
   const text = level === "never" ? l.never : level === "not-applicable" ? l.notApplicable : l[level](ago)
   const exact = timeless ? "" : l.at(formatAbsolute(lastAt as DateInput, { locale, timeZone }))
   const said = [text, exact].filter(Boolean).join(l.separator)
@@ -123,7 +141,7 @@ export function FreshnessStamp({
       data-freshness={level}
       aria-label={variant === "icon" ? said : undefined}
       role={variant === "icon" ? "img" : undefined}
-      className={cn("inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs", ink[level], className)}
+      className={cn("inline-flex shrink-0 items-center gap-2 text-xs whitespace-nowrap", ink[level], className)}
     >
       <StatusGlyph status={glyph[level]} />
       {variant === "text" && (

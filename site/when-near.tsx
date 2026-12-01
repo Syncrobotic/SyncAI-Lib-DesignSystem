@@ -48,5 +48,9 @@ export function useNear(ref: React.RefObject<HTMLElement | null>, enabled = true
 export function WhenNear({ children, placeholder }: { children: React.ReactNode; placeholder?: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const near = useNear(ref)
-  return <div ref={ref}>{near ? children : (placeholder ?? <div aria-hidden="true" className="min-h-24 sm:min-h-32" />)}</div>
+  return (
+    <div ref={ref}>
+      {near ? children : (placeholder ?? <div aria-hidden="true" className="min-h-24 sm:min-h-32" />)}
+    </div>
+  )
 }

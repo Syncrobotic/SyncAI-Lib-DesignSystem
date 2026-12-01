@@ -50,7 +50,8 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
     }
   }, [])
 
-  if (failed) return <p className="text-sm text-muted-foreground">The matrix did not load. Reload the page to try again.</p>
+  if (failed)
+    return <p className="text-sm text-muted-foreground">The matrix did not load. Reload the page to try again.</p>
   if (!rows)
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -61,7 +62,9 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
   const q = query.trim().toLowerCase()
   const shownColumns = columns.filter((c) => at === ALL || c.id === at)
   const shown = rows
-    .filter((r) => (!q || r.name.includes(q) || r.title.toLowerCase().includes(q)) && (group === ALL || r.group === group))
+    .filter(
+      (r) => (!q || r.name.includes(q) || r.title.toLowerCase().includes(q)) && (group === ALL || r.group === group),
+    )
     .map((r) => ({ row: r, cells: shownColumns.filter((c) => status === ALL || r.cells[c.id].status === status) }))
     .filter((r) => r.cells.length > 0)
   const all = rows.flatMap((r) => columns.map((c) => r.cells[c.id].status))
@@ -70,8 +73,8 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
   return (
     <div className="flex flex-col gap-6">
       <p className="text-sm">
-        {tested} of {all.length} cells tested ({rows.length} components × {columns.length} combinations): {all.filter((s) => s === "pass").length} pass,{" "}
-        {all.filter((s) => s === "fail").length} fail.
+        {tested} of {all.length} cells tested ({rows.length} components × {columns.length} combinations):{" "}
+        {all.filter((s) => s === "pass").length} pass, {all.filter((s) => s === "fail").length} fail.
       </p>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex flex-col gap-2">
@@ -84,8 +87,20 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
         {(
           [
             ["m-group", "Group", group, setGroup, [[ALL, "All groups"], ...groups.map((g) => [g, g])]],
-            ["m-at", "Assistive technology", at, setAt, [[ALL, "All combinations"], ...columns.map((c) => [c.id, c.label])]],
-            ["m-status", "Status", status, setStatus, [[ALL, "Any status"], ...statuses.map((s) => [s, s[0].toUpperCase() + s.slice(1)])]],
+            [
+              "m-at",
+              "Assistive technology",
+              at,
+              setAt,
+              [[ALL, "All combinations"], ...columns.map((c) => [c.id, c.label])],
+            ],
+            [
+              "m-status",
+              "Status",
+              status,
+              setStatus,
+              [[ALL, "Any status"], ...statuses.map((s) => [s, s[0].toUpperCase() + s.slice(1)])],
+            ],
           ] as [string, string, string, (v: string) => void, string[][]][]
         ).map(([id, label, value, set, options]) => (
           <div key={id} className="flex flex-col gap-2">
@@ -106,10 +121,16 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
         ))}
       </div>
       <p aria-live="polite" className="text-sm text-muted-foreground">
-        {shown.length === rows.length ? `All ${rows.length} components` : `${shown.length} of ${rows.length} components`}
+        {shown.length === rows.length
+          ? `All ${rows.length} components`
+          : `${shown.length} of ${rows.length} components`}
       </p>
       {shown.map(({ row: r, cells }) => (
-        <section key={r.name} aria-labelledby={`m-${r.name}`} className="flex flex-col gap-4 rounded-md border border-border bg-card p-4">
+        <section
+          key={r.name}
+          aria-labelledby={`m-${r.name}`}
+          className="flex flex-col gap-4 rounded-md border border-border bg-card p-4"
+        >
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 id={`m-${r.name}`} className="text-base font-medium">
               <Link href={`/docs/components/${r.name}/accessibility`} className={textLink}>
@@ -134,7 +155,10 @@ export function ManualMatrix({ columns, groups }: { columns: AtColumn[]; groups:
             </span>
           </div>
           {/* Task and expectation in two columns from 640 px; stacked on a phone. */}
-          <ol aria-label={`Tasks for ${r.title}`} className="flex flex-col gap-2 text-sm [&>li]:grid [&>li]:gap-1 sm:[&>li]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:[&>li]:gap-4">
+          <ol
+            aria-label={`Tasks for ${r.title}`}
+            className="flex flex-col gap-2 text-sm [&>li]:grid [&>li]:gap-1 sm:[&>li]:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] sm:[&>li]:gap-4"
+          >
             {r.steps.map((s, i) => (
               <li key={i}>
                 <span>

@@ -36,7 +36,8 @@ const flush = () =>
     await new Promise((r) => setTimeout(r, 0))
   })
 
-const meshUrdf = (filename: string) => `<robot name="Mesh bot"><link name="base"><visual><geometry><mesh filename="${filename}"/></geometry></visual></link></robot>`
+const meshUrdf = (filename: string) =>
+  `<robot name="Mesh bot"><link name="base"><visual><geometry><mesh filename="${filename}"/></geometry></visual></link></robot>`
 
 describe("parseUrdf", () => {
   it("builds the demo arm's links, joints and primitive visuals", () => {
@@ -67,20 +68,29 @@ describe("parseUrdf", () => {
 
   it("names a package:// mesh whose package has no path, without fetching it", () => {
     const ends: [string, string | undefined][] = []
-    parseUrdf(meshUrdf("package://arm_description/meshes/base.stl"), { onMeshEnd: (path, error) => ends.push([path, error]) })
+    parseUrdf(meshUrdf("package://arm_description/meshes/base.stl"), {
+      onMeshEnd: (path, error) => ends.push([path, error]),
+    })
     expect(ends).toEqual([["package://arm_description/meshes/base.stl", "no path given for package “arm_description”"]])
   })
 
   it("says a mesh format it cannot read is not supported", () => {
     const ends: [string, string | undefined][] = []
-    parseUrdf(meshUrdf("meshes/base.obj"), { meshBaseUrl: "/robots/bot", onMeshEnd: (path, error) => ends.push([path, error]) })
+    parseUrdf(meshUrdf("meshes/base.obj"), {
+      meshBaseUrl: "/robots/bot",
+      onMeshEnd: (path, error) => ends.push([path, error]),
+    })
     expect(ends).toEqual([["/robots/bot/meshes/base.obj", defaultRobotModelLabels.unsupportedMesh]])
   })
 
   it("resolves package:// paths through `packages`, then under `meshBaseUrl`", () => {
     const starts: string[] = []
     const urdf = `<robot name="r"><link name="a"><visual><geometry><mesh filename="package://arm/a.obj"/></geometry></visual></link><link name="b"><visual><geometry><mesh filename="package://gripper/b.obj"/></geometry></visual></link></robot>`
-    parseUrdf(urdf, { packages: { arm: "https://cdn.example/arm/" }, meshBaseUrl: "/pkgs", onMeshStart: (p) => starts.push(p) })
+    parseUrdf(urdf, {
+      packages: { arm: "https://cdn.example/arm/" },
+      meshBaseUrl: "/pkgs",
+      onMeshStart: (p) => starts.push(p),
+    })
     expect(starts).toEqual(["https://cdn.example/arm/a.obj", "/pkgs/gripper/b.obj"])
   })
 })
@@ -89,8 +99,21 @@ describe("joints", () => {
   it("describes the joints that move, with their limits and the link each moves", () => {
     const info = describeRobot(parseUrdf(demoArmUrdf))
     expect(info.name).toBe("Demo arm")
-    expect(info.joints.map((j) => j.name)).toEqual(["shoulder_pan", "shoulder_lift", "elbow", "wrist_1", "wrist_2", "wrist_3"])
-    expect(info.joints.find((j) => j.name === "wrist_2")).toEqual({ name: "wrist_2", type: "revolute", lower: -2.8, upper: 2.8, child: "wrist_2_link" })
+    expect(info.joints.map((j) => j.name)).toEqual([
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow",
+      "wrist_1",
+      "wrist_2",
+      "wrist_3",
+    ])
+    expect(info.joints.find((j) => j.name === "wrist_2")).toEqual({
+      name: "wrist_2",
+      type: "revolute",
+      lower: -2.8,
+      upper: 2.8,
+      child: "wrist_2_link",
+    })
     expect(info.links).toContain("gripper_link")
   })
 
@@ -104,12 +127,18 @@ describe("joints", () => {
   })
 
   it("turns a JointState message into the record, skipping missing and non-finite positions", () => {
-    expect(jointStateToRecord({ name: ["a", "b", "c", "d"], position: [0.5, Number.NaN, -1] })).toEqual({ a: 0.5, c: -1 })
+    expect(jointStateToRecord({ name: ["a", "b", "c", "d"], position: [0.5, Number.NaN, -1] })).toEqual({
+      a: 0.5,
+      c: -1,
+    })
   })
 
   it("highlights the link a joint moves, and a link by its own name", () => {
     const info = describeRobot(parseUrdf(demoArmUrdf))
-    expect([...highlightedLinks(info, ["wrist_2", "gripper_link", "nope"])].sort()).toEqual(["gripper_link", "wrist_2_link"])
+    expect([...highlightedLinks(info, ["wrist_2", "gripper_link", "nope"])].sort()).toEqual([
+      "gripper_link",
+      "wrist_2_link",
+    ])
   })
 })
 
@@ -118,9 +147,14 @@ describe("words", () => {
 
   it("reads the robot, that it is 3D, its joint count and what is highlighted", () => {
     expect(robotModelSummary(info, demoArmPose, undefined, defaultRobotModelLabels)).toBe("Demo arm, 3D view, 6 joints")
-    expect(robotModelSummary(info, { ...demoArmPose, wrist_2: 2.71 }, ["wrist_2", "gripper_link", "ghost"], defaultRobotModelLabels)).toBe(
-      "Demo arm, 3D view, 6 joints. Highlighted: wrist_2 at 155°, limits −160° to 160°; gripper_link (link)",
-    )
+    expect(
+      robotModelSummary(
+        info,
+        { ...demoArmPose, wrist_2: 2.71 },
+        ["wrist_2", "gripper_link", "ghost"],
+        defaultRobotModelLabels,
+      ),
+    ).toBe("Demo arm, 3D view, 6 joints. Highlighted: wrist_2 at 155°, limits −160° to 160°; gripper_link (link)")
   })
 
   it("prefers the label to the URDF's name", () => {
@@ -130,13 +164,21 @@ describe("words", () => {
   it("writes prismatic joints in millimetres and a joint without a value without one", () => {
     const slide = { name: "slider", type: "prismatic" as const, lower: -0.25, upper: 0.25, child: "carriage" }
     const withSlide = { ...info, joints: [...info.joints, slide] }
-    expect(describeHighlight("slider", withSlide, { slider: 0.2 }, defaultRobotModelLabels)).toBe("slider at 200 mm, limits −250 mm to 250 mm")
+    expect(describeHighlight("slider", withSlide, { slider: 0.2 }, defaultRobotModelLabels)).toBe(
+      "slider at 200 mm, limits −250 mm to 250 mm",
+    )
     expect(describeHighlight("slider", withSlide, {}, defaultRobotModelLabels)).toBe("slider limits −250 mm to 250 mm")
   })
 
   it("takes translated words", () => {
-    const zh = { ...defaultRobotModelLabels, summary: (r: string, n: number) => `${r}，3D 檢視，${n} 個關節`, highlighted: (items: string[]) => `標示：${items.join("；")}` }
-    expect(robotModelSummary(info, demoArmPose, ["wrist_2"], zh)).toBe("Demo arm，3D 檢視，6 個關節. 標示：wrist_2 at 23°, limits −160° to 160°")
+    const zh = {
+      ...defaultRobotModelLabels,
+      summary: (r: string, n: number) => `${r}，3D 檢視，${n} 個關節`,
+      highlighted: (items: string[]) => `標示：${items.join("；")}`,
+    }
+    expect(robotModelSummary(info, demoArmPose, ["wrist_2"], zh)).toBe(
+      "Demo arm，3D 檢視，6 個關節. 標示：wrist_2 at 23°, limits −160° to 160°",
+    )
   })
 })
 
@@ -193,7 +235,9 @@ describe("camera", () => {
 
 describe("RobotModel without WebGL", () => {
   it("lists the joints in words, the highlighted one marked with an icon and its detail", async () => {
-    const { container } = render(<RobotModel urdf={demoArmUrdf} joints={{ ...demoArmPose, wrist_2: 2.71 }} highlight={["wrist_2"]} />)
+    const { container } = render(
+      <RobotModel urdf={demoArmUrdf} joints={{ ...demoArmPose, wrist_2: 2.71 }} highlight={["wrist_2"]} />,
+    )
     await flush()
     const root = container.querySelector("[data-slot=robot-model]")!
     expect(root.getAttribute("data-state")).toBe("no-webgl")
@@ -273,19 +317,39 @@ describe("RobotModel states", () => {
     })
     expect(container.querySelector("[data-slot=robot-model-state]")!.textContent).toBe("Stale · last update 14:02:31")
     expect(screen.getByRole("status").textContent).toBe("Stale, last update 14:02:31")
-    rerender(<RobotModel urdf={demoArmUrdf} joints={{ ...demoArmPose, elbow: demoArmPose.elbow + 0.01 }} staleAfterMs={1000} />)
+    rerender(
+      <RobotModel
+        urdf={demoArmUrdf}
+        joints={{ ...demoArmPose, elbow: demoArmPose.elbow + 0.01 }}
+        staleAfterMs={1000}
+      />,
+    )
     expect(container.querySelector("[data-slot=robot-model-state]")).toBeNull()
   })
 
   it("goes stale from a message stamp that is already old, and from one ahead of this clock after staleAfterMs", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] })
     vi.setSystemTime(new Date(2026, 10, 21, 14, 5, 0))
-    const { container, rerender } = render(<RobotModel urdf={demoArmUrdf} joints={demoArmPose} updatedAt={new Date(2026, 10, 21, 14, 2, 31)} staleAfterMs={1000} />)
+    const { container, rerender } = render(
+      <RobotModel
+        urdf={demoArmUrdf}
+        joints={demoArmPose}
+        updatedAt={new Date(2026, 10, 21, 14, 2, 31)}
+        staleAfterMs={1000}
+      />,
+    )
     await act(async () => {
       await vi.advanceTimersByTimeAsync(10)
     })
     expect(container.querySelector("[data-slot=robot-model-state]")!.textContent).toContain("14:02:31")
-    rerender(<RobotModel urdf={demoArmUrdf} joints={demoArmPose} updatedAt={new Date(2026, 10, 21, 15, 0, 0)} staleAfterMs={1000} />)
+    rerender(
+      <RobotModel
+        urdf={demoArmUrdf}
+        joints={demoArmPose}
+        updatedAt={new Date(2026, 10, 21, 15, 0, 0)}
+        staleAfterMs={1000}
+      />,
+    )
     expect(container.querySelector("[data-slot=robot-model-state]")).toBeNull()
     await act(async () => {
       await vi.advanceTimersByTimeAsync(1000)
@@ -294,7 +358,13 @@ describe("RobotModel states", () => {
   })
 
   it("takes translated labels", async () => {
-    render(<RobotModel urdf={demoArmUrdf} joints={demoArmPose} labels={{ jointCount: (n) => `${n} 個關節`, jointsHeading: "關節位置", noWebgl: "無法顯示 3D。" }} />)
+    render(
+      <RobotModel
+        urdf={demoArmUrdf}
+        joints={demoArmPose}
+        labels={{ jointCount: (n) => `${n} 個關節`, jointsHeading: "關節位置", noWebgl: "無法顯示 3D。" }}
+      />,
+    )
     await flush()
     expect(screen.getByText("· 6 個關節", { exact: false })).toBeTruthy()
     expect(screen.getByRole("region", { name: "關節位置" })).toBeTruthy()
@@ -306,7 +376,9 @@ describe("RobotModel: what counts as an update", () => {
   it("does not take a new object with the same joint values for an update, so an inline joints prop still goes stale", async () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] })
     vi.setSystemTime(new Date(2026, 10, 21, 14, 2, 31))
-    const { container, rerender } = render(<RobotModel urdf={demoArmUrdf} joints={{ ...demoArmPose }} staleAfterMs={1000} />)
+    const { container, rerender } = render(
+      <RobotModel urdf={demoArmUrdf} joints={{ ...demoArmPose }} staleAfterMs={1000} />,
+    )
     const stale = () => container.querySelector("[data-slot=robot-model-state]")?.textContent ?? null
     // A parent that renders every 100 ms with the same values, built anew each time.
     for (let i = 0; i < 15; i++) {
@@ -349,7 +421,10 @@ describe("RobotModel: what counts as an update", () => {
 
 describe("RobotModel: loading edge cases", () => {
   it("says an empty URDF file is not one, instead of loading forever", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 200 })))
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 200 })),
+    )
     const { container } = render(<RobotModel urdfUrl="/robots/empty.urdf" />)
     await flush()
     expect(container.querySelector("[data-slot=robot-model]")!.getAttribute("data-state")).toBe("error")
@@ -358,10 +433,17 @@ describe("RobotModel: loading edge cases", () => {
   })
 
   it("loads a mesh whose path has a query string, reading the format without it", () => {
-    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>(() => {})))
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => new Promise<Response>(() => {})),
+    )
     const starts: string[] = []
     const ends: [string, string | undefined][] = []
-    parseUrdf(meshUrdf("meshes/base.stl?v=2"), { meshBaseUrl: "https://robots.example/bot", onMeshStart: (p) => starts.push(p), onMeshEnd: (p, e) => ends.push([p, e]) })
+    parseUrdf(meshUrdf("meshes/base.stl?v=2"), {
+      meshBaseUrl: "https://robots.example/bot",
+      onMeshStart: (p) => starts.push(p),
+      onMeshEnd: (p, e) => ends.push([p, e]),
+    })
     expect(starts).toEqual(["https://robots.example/bot/meshes/base.stl?v=2"])
     // Not refused as an unsupported format: it is being fetched.
     expect(ends).toEqual([])
@@ -369,7 +451,10 @@ describe("RobotModel: loading edge cases", () => {
   })
 
   it("reports nothing for a mesh that arrives after the view stopped wanting it", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 404, statusText: "Not Found" })))
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("", { status: 404, statusText: "Not Found" })),
+    )
     const load = (url: string, signal?: AbortSignal) => {
       const ends: string[] = []
       parseUrdf(meshUrdf(url), { signal, onMeshEnd: (p) => ends.push(p) })

@@ -159,7 +159,13 @@ describe("PromptComposer", () => {
   })
 
   it("sends focus back to the text when a file is removed", () => {
-    render(<PromptComposer onSubmit={() => {}} allowFiles defaultFiles={[new File(["x"], "frame.jpg", { type: "image/jpeg" })]} />)
+    render(
+      <PromptComposer
+        onSubmit={() => {}}
+        allowFiles
+        defaultFiles={[new File(["x"], "frame.jpg", { type: "image/jpeg" })]}
+      />,
+    )
     const remove = screen.getByRole("button", { name: "Remove frame.jpg" })
     remove.focus()
     fireEvent.click(remove)
@@ -168,7 +174,16 @@ describe("PromptComposer", () => {
   })
 
   it("translates every word, the chips' too", () => {
-    render(<PromptComposer onSubmit={() => {}} allowFiles maxLength={4000} labels={promptComposerLabels} locale="zh-TW" defaultFiles={[new File(["x"], "a.jpg")]} />)
+    render(
+      <PromptComposer
+        onSubmit={() => {}}
+        allowFiles
+        maxLength={4000}
+        labels={promptComposerLabels}
+        locale="zh-TW"
+        defaultFiles={[new File(["x"], "a.jpg")]}
+      />,
+    )
     expect(screen.getByRole("textbox", { name: "訊息" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "送出" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "附加檔案" })).toBeTruthy()

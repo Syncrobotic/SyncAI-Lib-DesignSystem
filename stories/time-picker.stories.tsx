@@ -33,8 +33,18 @@ export const TimePickerOpeningHours: S = {
   render: function T() {
     const [t, setT] = React.useState<string | undefined>()
     return (
-      <Field label="Lift maintenance" hint="The building allows lift work 08:00 to 17:00. Taken slots are struck through.">
-        <TimePicker value={t} onValueChange={setT} min="08:00" max="17:00" step={60} unavailable={["10:00", "13:00", "14:00"]} />
+      <Field
+        label="Lift maintenance"
+        hint="The building allows lift work 08:00 to 17:00. Taken slots are struck through."
+      >
+        <TimePicker
+          value={t}
+          onValueChange={setT}
+          min="08:00"
+          max="17:00"
+          step={60}
+          unavailable={["10:00", "13:00", "14:00"]}
+        />
       </Field>
     )
   },

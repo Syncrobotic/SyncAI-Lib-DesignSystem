@@ -1,4 +1,4 @@
-// @syncrobotic/incident-queue v0.61.0 · update: npx shadcn add @syncrobotic/incident-queue --overwrite
+// @syncrobotic/incident-queue v0.64.0 · update: npx shadcn add @syncrobotic/incident-queue --overwrite
 "use client"
 
 import * as React from "react"
@@ -13,7 +13,12 @@ import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -63,7 +68,14 @@ export const defaultIncidentQueueLabels: IncidentQueueLabels = {
   tabs: "Show incidents",
   tab: { open: "Open", resolved: "Resolved" },
   table: { open: "Open incidents", resolved: "Resolved incidents" },
-  columns: { severity: "Severity", incident: "Incident", state: "State", owner: "Owner", robots: "Robots", open: "Open for" },
+  columns: {
+    severity: "Severity",
+    incident: "Incident",
+    state: "State",
+    owner: "Owner",
+    robots: "Robots",
+    open: "Open for",
+  },
   severity: (level) => `Sev ${level}`,
   states: { Unassigned: "Unassigned", Investigating: "Investigating", Monitoring: "Monitoring", Resolved: "Resolved" },
   nobody: "Nobody",
@@ -161,7 +173,13 @@ export function IncidentQueueContent({
   // One list of columns for the table and the phone rows: the incident is the row's title, its severity the trailing
   // shape and word, its state and age the line under it.
   const columns: ResponsiveTableColumn<Incident>[] = [
-    { id: "severity", header: l.columns.severity, cell: (i) => <InlineStatus status={sevTone[i.severity]}>{l.severity(i.severity)}</InlineStatus>, phone: "trailing", className: "w-28" },
+    {
+      id: "severity",
+      header: l.columns.severity,
+      cell: (i) => <InlineStatus status={sevTone[i.severity]}>{l.severity(i.severity)}</InlineStatus>,
+      phone: "trailing",
+      className: "w-28",
+    },
     {
       id: "incident",
       header: l.columns.incident,
@@ -192,11 +210,25 @@ export function IncidentQueueContent({
           <span className="text-muted-foreground">{l.nobody}</span>
         ),
     },
-    { id: "robots", header: l.columns.robots, cell: (i) => formatCount(i.robots, { locale }), align: "end", phone: "hidden", className: "hidden tabular-nums lg:table-cell" },
-    { id: "open", header: l.columns.open, cell: openFor, align: "end", className: "text-muted-foreground tabular-nums" },
+    {
+      id: "robots",
+      header: l.columns.robots,
+      cell: (i) => formatCount(i.robots, { locale }),
+      align: "end",
+      phone: "hidden",
+      className: "hidden tabular-nums lg:table-cell",
+    },
+    {
+      id: "open",
+      header: l.columns.open,
+      cell: openFor,
+      align: "end",
+      className: "text-muted-foreground tabular-nums",
+    },
   ]
 
-  const count = (t: IncidentQueueTab) => (counts?.[t] === undefined ? "" : ` ${formatCount(counts[t], { compact: true, locale })}`)
+  const count = (t: IncidentQueueTab) =>
+    counts?.[t] === undefined ? "" : ` ${formatCount(counts[t], { compact: true, locale })}`
   const showTake = !!onTake && (mayWrite || denied === "disabled")
 
   return (
@@ -245,7 +277,13 @@ export function IncidentQueueContent({
               ? (i) =>
                   i.owner || i.state === "Resolved" ? null : (
                     <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                      <Button size="sm" variant="secondary" aria-label={l.takeName(i.id)} loading={busy === i.id} onClick={() => void take(i)}>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        aria-label={l.takeName(i.id)}
+                        loading={busy === i.id}
+                        onClick={() => void take(i)}
+                      >
                         {l.take}
                       </Button>
                     </PermissionGate>
@@ -257,7 +295,13 @@ export function IncidentQueueContent({
       </DataState>
 
       {state !== "loading" && state !== "error" && state !== "forbidden" && page.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={page.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </div>
   )
@@ -265,8 +309,39 @@ export function IncidentQueueContent({
 
 // Sample data. Severity 1 stops work at a site; 2 slows it; 3 is a nuisance.
 export const sampleIncidents: Incident[] = [
-  { id: "IN-2043", title: "Two robots lost signal in the car park", severity: 1, state: "Unassigned", robots: 2, open: "4 min" },
-  { id: "IN-2041", title: "Door C3 blocks the loading bay route", severity: 2, state: "Investigating", owner: { name: "Kai Chen", initials: "KC" }, robots: 1, open: "38 min" },
-  { id: "IN-2039", title: "Dock 2 charges slowly", severity: 3, state: "Monitoring", owner: { name: "Ana Ruiz", initials: "AR" }, robots: 3, open: "2 h 10 min" },
-  { id: "IN-2035", title: "Map drift on floor 2 after the refit", severity: 2, state: "Resolved", owner: { name: "Mei Lin", initials: "ML" }, robots: 4, open: "1 day" },
+  {
+    id: "IN-2043",
+    title: "Two robots lost signal in the car park",
+    severity: 1,
+    state: "Unassigned",
+    robots: 2,
+    open: "4 min",
+  },
+  {
+    id: "IN-2041",
+    title: "Door C3 blocks the loading bay route",
+    severity: 2,
+    state: "Investigating",
+    owner: { name: "Kai Chen", initials: "KC" },
+    robots: 1,
+    open: "38 min",
+  },
+  {
+    id: "IN-2039",
+    title: "Dock 2 charges slowly",
+    severity: 3,
+    state: "Monitoring",
+    owner: { name: "Ana Ruiz", initials: "AR" },
+    robots: 3,
+    open: "2 h 10 min",
+  },
+  {
+    id: "IN-2035",
+    title: "Map drift on floor 2 after the refit",
+    severity: 2,
+    state: "Resolved",
+    owner: { name: "Mei Lin", initials: "ML" },
+    robots: 4,
+    open: "1 day",
+  },
 ]

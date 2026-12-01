@@ -1,4 +1,4 @@
-// @syncrobotic/status-glyph v0.56.0 · update: npx shadcn add @syncrobotic/status-glyph --overwrite
+// @syncrobotic/status-glyph v0.64.0 · update: npx shadcn add @syncrobotic/status-glyph --overwrite
 import { cn } from "@/lib/utils"
 
 export type Tone = "info" | "success" | "warning" | "danger" | "neutral"
@@ -14,7 +14,10 @@ export type GlyphStatus = Status | "none"
 
 /** The word for an item's status: its own `statusLabel`, else `words[status]`; none for an item without a status. */
 export function statusWord(item: { status: Status; statusLabel?: string }, words: Record<Status, string>): string
-export function statusWord(item: { status?: Status; statusLabel?: string }, words: Record<Status, string>): string | undefined
+export function statusWord(
+  item: { status?: Status; statusLabel?: string },
+  words: Record<Status, string>,
+): string | undefined
 export function statusWord(item: { status?: Status; statusLabel?: string }, words: Record<Status, string>) {
   return item.status ? (item.statusLabel ?? words[item.status]) : undefined
 }
@@ -49,10 +52,20 @@ export function StatusGlyph({
       {status === "active" && <circle cx="6" cy="6" r="5" fill="currentColor" />}
       {status === "normal" && <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="2" />}
       {/* Inset, then stroked with round joins: the triangle keeps its size and gets rounded corners, like the square. */}
-      {status === "warning" && <path d="M6 2.2 10.2 9.6H1.8Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />}
+      {status === "warning" && (
+        <path
+          d="M6 2.2 10.2 9.6H1.8Z"
+          fill="currentColor"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+      )}
       {status === "danger" && <rect x="1.5" y="1.5" width="9" height="9" rx="2" fill="currentColor" />}
       {/* Six dashes: an outline with nothing inside, so it never reads as hollow (normal) or slashed (offline). */}
-      {status === "none" && <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2.19 2" />}
+      {status === "none" && (
+        <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="2.19 2" />
+      )}
       {status === "offline" && (
         <>
           <circle cx="6" cy="6" r="4" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -79,7 +92,13 @@ export const statusSubtle: Record<Status, string> = {
 }
 
 /** Keyed by tone, for IslandNotice, whose tones describe a notice rather than a robot's status. */
-export const toneText: Record<Tone, string> = { info: color.active, success: color.normal, warning: color.warning, danger: color.danger, neutral: color.offline }
+export const toneText: Record<Tone, string> = {
+  info: color.active,
+  success: color.normal,
+  warning: color.warning,
+  danger: color.danger,
+  neutral: color.offline,
+}
 export const toneSubtle: Record<Tone, string> = {
   info: statusSubtle.active,
   success: statusSubtle.normal,

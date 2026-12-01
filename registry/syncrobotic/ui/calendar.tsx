@@ -1,4 +1,4 @@
-// @syncrobotic/calendar v0.53.0 · update: npx shadcn add @syncrobotic/calendar --overwrite
+// @syncrobotic/calendar v0.64.0 · update: npx shadcn add @syncrobotic/calendar --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,12 @@ import { cn } from "@/lib/utils"
 
 // The day button's spoken name starts with the number shown ("26 October 2026, Monday"), so speech input users can say
 // what they see (WCAG 2.5.3); the library's default ("Monday, October 26th") does not contain it.
-const labelDayButton = (date: Date, modifiers: Modifiers, options?: ConstructorParameters<typeof DateLib>[0], dateLib?: DateLib) => {
+const labelDayButton = (
+  date: Date,
+  modifiers: Modifiers,
+  options?: ConstructorParameters<typeof DateLib>[0],
+  dateLib?: DateLib,
+) => {
   let label = (dateLib ?? new DateLib(options)).format(date, "d MMMM yyyy, EEEE")
   if (modifiers.today) label = `${label}, today`
   if (modifiers.selected) label = `${label}, selected`
@@ -19,7 +24,14 @@ const labelDayButton = (date: Date, modifiers: Modifiers, options?: ConstructorP
  * A month grid for one day, several days or a range; 36 px days with a mouse, 44 px on touch. Built on react-day-picker;
  * weeks start on Monday unless `weekStartsOn` says otherwise.
  */
-export function Calendar({ className, classNames, showOutsideDays, weekStartsOn = 1, labels, ...props }: React.ComponentProps<typeof DayPicker>) {
+export function Calendar({
+  className,
+  classNames,
+  showOutsideDays,
+  weekStartsOn = 1,
+  labels,
+  ...props
+}: React.ComponentProps<typeof DayPicker>) {
   // Days of the next and previous month fill a single month's grid. With several months side by side they would show a
   // day twice (5 December at the end of November and again in December), and a range's ends twice with it.
   const outside = showOutsideDays ?? (props.numberOfMonths ?? 1) < 2
@@ -45,7 +57,8 @@ export function Calendar({ className, classNames, showOutsideDays, weekStartsOn 
         dropdowns: "flex items-center gap-2",
         // The month and year pickers are the label with a transparent select over it: the label row is the hit area, so
         // it takes the control height (36, 44 on touch, 48 in gloves) instead of the 20 px of its text.
-        dropdown_root: "relative flex h-(--h-sm) items-center rounded-xs px-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2",
+        dropdown_root:
+          "relative flex h-(--h-sm) items-center rounded-xs px-1 has-focus-visible:outline-2 has-focus-visible:outline-offset-2",
         dropdown: "absolute inset-0 opacity-0",
         nav: "absolute inset-x-0 top-0 flex h-(--h-sm) items-center justify-between",
         button_previous: navButton,
@@ -94,13 +107,15 @@ function CalendarDayButton({ className, day, modifiers, ...props }: DayButtonPro
   }, [modifiers.focused])
   const selectedSingle = modifiers.selected && !modifiers.range_start && !modifiers.range_end && !modifiers.range_middle
   return (
-    <button data-slot="calendar-day"
+    <button
+      data-slot="calendar-day"
       ref={ref}
       data-day={day.date.toISOString().slice(0, 10)}
       className={cn(
-        "press inline-flex size-full items-center justify-center rounded-xs tabular-nums transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
+        "inline-flex size-full press items-center justify-center rounded-xs tabular-nums transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
         modifiers.today && "font-bold ring-1 ring-border ring-inset",
-        (selectedSingle || modifiers.range_start || modifiers.range_end) && "bg-primary text-primary-foreground ring-0 hover:bg-primary",
+        (selectedSingle || modifiers.range_start || modifiers.range_end) &&
+          "bg-primary text-primary-foreground ring-0 hover:bg-primary",
         modifiers.range_middle && "rounded-none hover:bg-accent",
         modifiers.disabled && "line-through",
         className,

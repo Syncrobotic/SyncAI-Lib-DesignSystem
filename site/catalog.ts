@@ -160,9 +160,9 @@ const entries: Record<string, Entry> = {
       "Offer GraphList beside it (a Graph / List switch), as a chart offers its table: the same nodes as text, inputs before what they feed. On a phone the list reads without scrolling sideways, so start there on the list.",
       "Up to about 60 nodes. A bigger graph needs a dedicated layout library and panning; show a part of it (one node's lineage) instead.",
       "Edges are neutral; the selected node's path is drawn in the ink colour and the rest steps back. No colours per edge or per kind of node.",
-      "Status is a shape and a word; only warning and danger are coloured. Steps that did not run are grey and say so (\"Not run\").",
+      'Status is a shape and a word; only warning and danger are coloured. Steps that did not run are grey and say so ("Not run").',
       "Names fit a box: about 28 characters show in full, longer ones end in an ellipsis. Put the detail in meta, one short line.",
-      "A category that is not a state (an access tier, \"Deprecated\", a version channel) is a `badge`: a neutral outline tag after the name, a word or two, read after the name. Never a colour per tag.",
+      'A category that is not a state (an access tier, "Deprecated", a version channel) is a `badge`: a neutral outline tag after the name, a word or two, read after the name. Never a colour per tag.',
       "Columns come from the layout (each node one column after its latest input), not from kinds, so they have no headings. Say what the graph holds in its title, and what each node is in its name or badge.",
     ],
   },
@@ -248,7 +248,7 @@ const entries: Record<string, Entry> = {
       "A resizable column is resized by dragging its edge, by the arrow keys on the edge, or from its menu (Wider, Narrower, Reset width), so touch and keyboard need no drag.",
       "Pin one column, the one that names the row. Pinning holds from 448 px wide; on a phone every column scrolls.",
       "A row that cannot be selected says why: selectColumn's `reason`, and a line beside the grid.",
-      "An expanded row is already a surface: a DescriptionList inside it is `variant=\"bare\"`, never a card in the row.",
+      'An expanded row is already a surface: a DescriptionList inside it is `variant="bare"`, never a card in the row.',
     ],
   },
   "log-viewer": {
@@ -261,8 +261,8 @@ const entries: Record<string, Entry> = {
       "Set `maxLines` to what the reader needs to scroll back through (10,000 by default); the oldest lines are dropped. Up to about 200,000 stay smooth; keep the full log on disk or in the backend.",
       "Levels are a shape and a word, never a tinted row: warn is warning, error and fatal danger; debug and info stay grey.",
       "Give `timeZone` when the people reading are not where the robot is, and say which in the page; copied lines are always ISO 8601 in UTC.",
-      "Name the sources for what they are: `labels.sources` \"Nodes\" for ROS, \"Units\" for journald.",
-      "Leave `announce` on \"errors\" (at most every 5 s); \"all\" only for a slow log, and false where an alarm already speaks for the same failure.",
+      'Name the sources for what they are: `labels.sources` "Nodes" for ROS, "Units" for journald.',
+      'Leave `announce` on "errors" (at most every 5 s); "all" only for a slow log, and false where an alarm already speaks for the same failure.',
       "An opened line is a band of its row, not a card: a hairline under the message, the fields with names under the time and values under the level, and one quiet Copy line. Nothing floats over the lines: Jump to latest and Copy for several lines sit in the footer.",
     ],
   },
@@ -272,13 +272,13 @@ const entries: Record<string, Entry> = {
     examples: { file: "streaming-text", prefix: "StreamingText" },
     rules: [
       "For one answer that a model streams token by token: a VLM's caption, count or answer to a query, an LLM's reply. Numbers over time are `streaming-chart`; lines a program writes are `log-viewer`.",
-      "Append each chunk to one string and pass it as `text` with the `phase`. Plain text by default (blank lines start paragraphs); `format=\"markdown\"` when the model writes Markdown, so it renders as headings, lists, tables and code while it streams and is read aloud without its syntax.",
-      "Set `phase` from the request: \"queued\" with `queuePosition` (1 is next), \"streaming\", then \"done\", \"stopped\" or \"error\" with `error` in words. Stopped and failed keep the partial text and say it is incomplete.",
-      "Give `onStop` and abort the request in it, then set \"stopped\". Give `onRetry` for an error. Try again shows only after an error, never after Stop, so a second tap on Stop cannot start a new answer.",
-      "Pass `startedAt`, `firstTokenAt` and `finishedAt` (or the server's `durationMs` and `firstTokenMs`): done says \"Done in 2.4 s · first token 0.3 s\". Without them it says Done.",
+      'Append each chunk to one string and pass it as `text` with the `phase`. Plain text by default (blank lines start paragraphs); `format="markdown"` when the model writes Markdown, so it renders as headings, lists, tables and code while it streams and is read aloud without its syntax.',
+      'Set `phase` from the request: "queued" with `queuePosition` (1 is next), "streaming", then "done", "stopped" or "error" with `error` in words. Stopped and failed keep the partial text and say it is incomplete.',
+      'Give `onStop` and abort the request in it, then set "stopped". Give `onRetry` for an error. Try again shows only after an error, never after Stop, so a second tap on Stop cannot start a new answer.',
+      'Pass `startedAt`, `firstTokenAt` and `finishedAt` (or the server\'s `durationMs` and `firstTokenMs`): done says "Done in 2.4 s · first token 0.3 s". Without them it says Done.',
       "A reasoning part goes in `reasoning`, never into `text`: it streams first, sits apart behind a Reasoning button, closed, and the status says Thinking until the answer starts.",
       "Calm while it waits: grey Spinner and a word, no blinking caret, no blue. Colour only on an error's glyph and word.",
-      "Leave `announce` on \"text\": screen readers hear each phase once and the answer in whole sentences, at most every 5 s. \"status\" where the answer is read elsewhere.",
+      'Leave `announce` on "text": screen readers hear each phase once and the answer in whole sentences, at most every 5 s. "status" where the answer is read elsewhere.',
     ],
   },
   message: {
@@ -287,9 +287,9 @@ const entries: Record<string, Entry> = {
     examples: { file: "message", prefix: "Message" },
     rules: [
       "Map your API's `role` straight to `role`: user, assistant, tool or system.",
-      "Who spoke is the role word in the header (You, Assistant, Tool, System), with `name` after it (the person, the assistant, the tool called). Never tell roles apart by a bubble colour or by alignment alone: `align=\"end\"` may move a person's turns to the end of a wide container, and they keep the word.",
+      'Who spoke is the role word in the header (You, Assistant, Tool, System), with `name` after it (the person, the assistant, the tool called). Never tell roles apart by a bubble colour or by alignment alone: `align="end"` may move a person\'s turns to the end of a wide container, and they keep the word.',
       "Every turn is on neutral ground. A person's turn has a quiet `surface` (muted) by default; nothing takes a colour for its role.",
-      "Pass `time` already formatted (\"14:02\") and `dateTime` for machines. Format it once in the browser, or with a time zone, so the server and the page agree.",
+      'Pass `time` already formatted ("14:02") and `dateTime` for machines. Format it once in the browser, or with a time zone, so the server and the page agree.',
       "The body is `children`: StreamingText for a streamed answer, Trace for tool calls, Attachment for files, your markdown renderer. Message parses nothing.",
       "While the answer arrives set `status=\"streaming\"` (aria-busy). When the body is StreamingText, leave the final state to it (its status row says Done, Stopped or Failed) and clear `status`; use Message's `error` and `stopped` for a turn whose body cannot say it, such as a person's turn that was not sent.",
       "Facts about the answer go in `footer` with `MessageMeta` (model, duration, tokens, numbers through format-number); its actions go in `actions` (`message-actions`).",
@@ -302,7 +302,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "It goes in Message's `actions`. Each part shows only when you give what it needs: `copyText` for Copy, `onRegenerate` for Regenerate, `onFeedbackChange` for Good and Bad, `versions` above 1 for the switcher.",
       "Good and Bad are toggles (aria-pressed), inverted when pressed like every selected control, never green or red. Pressing the pressed one again clears it.",
-      "Give `reasons` to ask what was wrong after Bad: a few short ones (\"Wrong facts\", \"Did not follow the request\"). Send the feedback and the reason from `onFeedbackChange` and `onReasonChange`.",
+      'Give `reasons` to ask what was wrong after Bad: a few short ones ("Wrong facts", "Did not follow the request"). Send the feedback and the reason from `onFeedbackChange` and `onReasonChange`.',
       "Regenerating adds a version: pass `version` and `versions` and switch the shown answer in `onVersionChange`. The switcher's ends stay focusable and say they are the end.",
       "`quiet` (on by default) keeps the buttons out of sight until the turn is hovered or focused, with a mouse only: touch screens and keyboards always see them. Set it false on the latest answer. Feedback that was given and the switcher never hide.",
       "Every button is an icon with its name in `aria-label`; 36 px with a mouse, 44 on touch.",
@@ -318,7 +318,7 @@ const entries: Record<string, Entry> = {
       "While the answer streams pass `streaming` and `onStop`: Send becomes Stop in the same place and size, with focus kept, and Enter does not send. Abort the request in `onStop`.",
       "Never a greyed Send without a reason: an empty box, an answer still streaming and a passed `maxLength` are said in words under the box and in Send's description. `disabled` takes `disabledReason` (offline, no access).",
       "`allowFiles` adds the attach button, paste and drop; `accept`, `maxSize` and `maxFiles` are checked as in file-upload and refused files are named with the reason. The files show as Attachment chips above the text.",
-      "`maxLength` shows the count (\"120 / 4,000\"); past it the box and the count take the danger edge and words, and Send waits. Nothing is cut off.",
+      '`maxLength` shows the count ("120 / 4,000"); past it the box and the count take the danger edge and words, and Send waits. Nothing is cut off.',
       "Put a model select or a context chip in `toolbar`, beside the attach button. The composer has no fixed positioning: pin it with the page's layout (see the overview).",
     ],
   },
@@ -329,8 +329,8 @@ const entries: Record<string, Entry> = {
     rules: [
       "The scrolling box of a conversation: Message turns as its direct children, oldest first. Give it a height (`className`: h-96, or min-h-0 flex-1 in a column).",
       "It follows the newest turn while the reader is at the bottom, also while an answer streams, and lets go the moment they scroll up. Do not scroll it yourself as tokens arrive.",
-      "Jump to latest shows whenever the reader is away from the bottom, with how many turns came since (\"3 new\"); it glides back, or jumps under reduced motion, and leaves focus on the conversation.",
-      "Sending a turn of one's own (a Message with `role=\"user\"` appended) always goes back to the bottom.",
+      'Jump to latest shows whenever the reader is away from the bottom, with how many turns came since ("3 new"); it glides back, or jumps under reduced motion, and leaves focus on the conversation.',
+      'Sending a turn of one\'s own (a Message with `role="user"` appended) always goes back to the bottom.',
       "Older turns: `hasEarlier` and `onLoadEarlier` show Load earlier at the top; put the older turns in front of `children` and the view stays where it was.",
       "Leave the reading to it: the log's own live region is off, StreamingText reads answers in sentences, and the scroller reads a turn once only when it arrives complete. Never add aria-live to the turns.",
       "Pass `empty` for a new conversation: an EmptyState, with suggested prompts as chips.",
@@ -341,7 +341,7 @@ const entries: Record<string, Entry> = {
     group: "Code and text",
     examples: { file: "markdown", prefix: "Markdown" },
     rules: [
-      "For text a model wrote in Markdown: an assistant's answer, a summary, a generated report. A streamed answer is StreamingText with `format=\"markdown\"`, which renders through this and reads it aloud; use Markdown alone for an answer that is already whole, or inside your own message layout.",
+      'For text a model wrote in Markdown: an assistant\'s answer, a summary, a generated report. A streamed answer is StreamingText with `format="markdown"`, which renders through this and reads it aloud; use Markdown alone for an answer that is already whole, or inside your own message layout.',
       "A safe subset, never HTML: tags show as the text they are, links go only to http(s) and mailto (anything else, a relative path included, is its words), and pictures are a link with their alt text. Name the origins pictures may load from in `imageOrigins`, and only ones you serve or trust.",
       "Pass the growing text with `streaming` while it arrives, and turn it off at the end: an unclosed ** styles its words, a link shows its words until its URL is whole, and a table waits for its delimiter line, so nothing half-written flashes. Keep `cite` and `labels` stable (a module constant), so finished blocks are not drawn again.",
       "Headings start at `headingLevel` (h3, under a page's h1 and a section's h2) and never skip a level, whatever the model wrote. Set it from where the answer sits in the page.",
@@ -358,7 +358,7 @@ const entries: Record<string, Entry> = {
       "Pass the sources in the order the model numbers them: [1] is the first. Put the answer and `CitationSources` inside one `Citations`; in Markdown, `cite={citationMarker}` turns [1], [^1] and [1, 2] into markers. A number with no source stays the text [N].",
       "Give each source a `title` and an http(s) `url`, or a `location` (a file and page, a manual's section) when it is not a web page; a `snippet` is the passage the answer used, a sentence or two.",
       "Neutral: the markers and their highlight are the kit's quiet fill and inverted number, never a colour per source. A title with a URL opens in a new tab with the external-link icon, and says so to screen readers.",
-      "Activating a marker moves focus to its source, which shows \"Back to citation N\"; that button or Esc returns to the marker. Keep the list on the same page as the answer, under it.",
+      'Activating a marker moves focus to its source, which shows "Back to citation N"; that button or Esc returns to the marker. Keep the list on the same page as the answer, under it.',
       "Inside StreamingText, wrap the StreamingText and the list in `Citations` and pass `markdownProps={{ cite: citationMarker }}`: the markers appear as the answer streams, and the reading leaves them out.",
     ],
   },
@@ -384,12 +384,19 @@ const entries: Record<string, Entry> = {
   "file-upload": {
     group: "Media and files",
     examples: { file: "file-upload", prefix: "FileUpload" },
-    rules: ["Say what is accepted and how big, in the hint.", "Report refused files by name and reason.", "Show what was taken as Attachment rows."],
+    rules: [
+      "Say what is accepted and how big, in the hint.",
+      "Report refused files by name and reason.",
+      "Show what was taken as Attachment rows.",
+    ],
   },
   attachment: {
     group: "Media and files",
     examples: { file: "attachment", prefix: "Attachment" },
-    rules: ["An error says why in words and offers Retry.", "Remove is always the last action, and names the file for screen readers."],
+    rules: [
+      "An error says why in words and offers Retry.",
+      "Remove is always the last action, and names the file for screen readers.",
+    ],
   },
   "file-type": {
     group: "Media and files",
@@ -425,7 +432,11 @@ const entries: Record<string, Entry> = {
   calendar: {
     group: "Date and time",
     examples: { file: "calendar", prefix: "Calendar" },
-    rules: ["The picked day is inverted; today is bold with a ring.", "Weeks start on Monday by default.", "Disabled days stay visible and struck through."],
+    rules: [
+      "The picked day is inverted; today is bold with a ring.",
+      "Weeks start on Monday by default.",
+      "Disabled days stay visible and struck through.",
+    ],
   },
   "date-selector": {
     group: "Date and time",
@@ -439,7 +450,10 @@ const entries: Record<string, Entry> = {
   "time-picker": {
     group: "Date and time",
     examples: { file: "time-picker", prefix: "Time" },
-    rules: ['Values are "HH:mm" on a 24-hour clock; hour12 only changes how they read.', "Taken slots stay in the list, struck through."],
+    rules: [
+      'Values are "HH:mm" on a 24-hour clock; hour12 only changes how they read.',
+      "Taken slots stay in the list, struck through.",
+    ],
   },
   item: {
     group: "Lists and tables",
@@ -498,7 +512,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "code-block", prefix: "CodeBlock" },
     rules: [
       "Copy copies `code` exactly, whatever the block shows: highlighted children, wrapped lines or a hidden secret.",
-      "`wrap=\"words\"` for shell commands, so a phone never cuts a package name in two; `wrap=\"none\"` for source, which scrolls sideways with a fade on the side that hides text.",
+      '`wrap="words"` for shell commands, so a phone never cuts a package name in two; `wrap="none"` for source, which scrolls sideways with a fade on the side that hides text.',
       "A one-time secret (an API key) is `secret`: dots until Show is pressed. Never put the value in the title or a label; say beside it that it is shown once.",
       "No highlighter inside: pass shiki's output (or any `<pre>`) as children. Line numbers only for source people discuss by line.",
     ],
@@ -515,7 +529,10 @@ const entries: Record<string, Entry> = {
   "scroll-area": {
     group: "Layout",
     examples: { file: "scroll-area", prefix: "ScrollArea" },
-    rules: ["Give it a fixed height (or width) and an aria-label.", "The viewport takes focus so the keyboard can scroll it."],
+    rules: [
+      "Give it a fixed height (or width) and an aria-label.",
+      "The viewport takes focus so the keyboard can scroll it.",
+    ],
   },
   "page-header": {
     group: "Layout",
@@ -524,7 +541,7 @@ const entries: Record<string, Entry> = {
       "One per page, first in the content: the breadcrumb says where, the h1 says what. No label above the title.",
       "A state (the robot's, the job's, the dataset's) goes in `status`: one `InlineStatus` beside the title, at most one, never a pill or a badge. Fixed attributes (Production as an outline, Beta, a version) go in `badges`, after it.",
       "Meta pills are facts (counts, owner, last update), never a state: a state in a boxed pill reads as one more fact, so it goes in `status`. MetaPill has no tone.",
-      "A fact that leads somewhere (\"2 compliance items open\" to that tab) takes `href` (and `linkAs` for your router): the pill becomes an underlined link with the focus ring and a 36 px target (44 on touch), the same height on screen. Never wrap a pill in your own link.",
+      'A fact that leads somewhere ("2 compliance items open" to that tab) takes `href` (and `linkAs` for your router): the pill becomes an underlined link with the focus ring and a 36 px target (44 on touch), the same height on screen. Never wrap a pill in your own link.',
       "Actions sit at the right; the page's one primary action may be among them.",
     ],
   },
@@ -535,7 +552,7 @@ const entries: Record<string, Entry> = {
       "Two levels, from typography: `page` (16 px bold, under the page's title at 18) for a section of the page, outside the cards; `surface` (14 px medium, never bold) for a section inside a card, a sheet or a panel. Never another size or weight for a section title.",
       "The heading is an h2 at `page` and an h3 at `surface`. Set `as` so the page's outline skips no level; the look stays the same.",
       "`count` is how many items the section holds, written in full with grouping (1,284, never 1.2K), muted after the title. A count that needs someone (unread, failing) is a CountBadge in the title instead.",
-      "Actions are the section's own (View all, Add): at the right, under the title when the title needs the width. `size=\"sm\"` buttons in a `surface` header.",
+      'Actions are the section\'s own (View all, Add): at the right, under the title when the title needs the width. `size="sm"` buttons in a `surface` header.',
       "A card that shows data (a chart, a figure) opens with CardDataHeader; a page opens with PageHeader. Give the section `aria-labelledby` with the heading's `id`.",
     ],
   },
@@ -543,10 +560,10 @@ const entries: Record<string, Entry> = {
     group: "Search and filters",
     examples: { file: "chip-group", prefix: "ChipGroup" },
     rules: [
-      "One choice among several, with the count each gives. `type=\"multiple\"` for any of several values in one facet (\"detection or segmentation\"); `value` is then a list. For a long list of options use checkboxes in a FieldSet.",
+      'One choice among several, with the count each gives. `type="multiple"` for any of several values in one facet ("detection or segmentation"); `value` is then a list. For a long list of options use checkboxes in a FieldSet.',
       "Selected is inverted, like a selected segment.",
       "Fold long rows with max; chosen chips always stay visible.",
-      "Chips with href are links: the filter lives in the URL and works without JavaScript. The chosen link is aria-current=\"page\"; give `current=\"true\"` to a row of filter links on a page whose navigation already marks the page. With `type=\"multiple\"` each link's href adds or removes its value, and chosen links say \"selected\" instead.",
+      'Chips with href are links: the filter lives in the URL and works without JavaScript. The chosen link is aria-current="page"; give `current="true"` to a row of filter links on a page whose navigation already marks the page. With `type="multiple"` each link\'s href adds or removes its value, and chosen links say "selected" instead.',
       "`props` on a chip puts `data-*` hooks, a `title` or `aria-describedby` on its button or link.",
     ],
   },
@@ -559,8 +576,8 @@ const entries: Record<string, Entry> = {
       "Give every option its `count`, how many rows have it, computed by the page or the query. Pass `locale` so counts are grouped as on the server.",
       "`Facets` is the column from 1024 px; put `FacetsDrawer` in the toolbar for smaller screens and give both the same `value` and `onValueChange`. Never a second, hand-made sheet of checkboxes.",
       "The column pins under the shell's bar (`--shell-top`) and scrolls on its own when it is taller than the space under it, so the list beside it scrolls without taking the filters away.",
-      "`max` folds a long facet after that many options with \"Show all N\"; picked options always stay in view. A facet's own `max` wins.",
-      "Picks apply at once, in the column and in the drawer; the drawer's Done only closes it. Say what they leave (\"12 of 40 recordings\") beside the list, in a polite live region.",
+      '`max` folds a long facet after that many options with "Show all N"; picked options always stay in view. A facet\'s own `max` wins.',
+      'Picks apply at once, in the column and in the drawer; the drawer\'s Done only closes it. Say what they leave ("12 of 40 recordings") beside the list, in a polite live region.',
       "A drawer opened from its button moves focus into the sheet. One that opens on load (`defaultOpen`, a preview) passes `onOpenAutoFocus={(e) => e.preventDefault()}` so the page keeps its focus.",
       "A query people build from any field and operator is `filters`; one facet as a row of chips above a list is `chip-group`.",
     ],
@@ -580,7 +597,7 @@ const entries: Record<string, Entry> = {
       "For a query people build themselves: any field, any number of rules. For a few fixed facets use Chip group or Filter form.",
       "Rules combine with AND, and the bar says so between the chips. There are no groups and no OR.",
       "Keep the rules in the URL with toSearchParams and fromSearchParams, so a filtered view can be shared and undone with Back.",
-      "Show what the rules leave (\"12 of 40 robots\") next to the bar, in a polite live region.",
+      'Show what the rules leave ("12 of 40 robots") next to the bar, in a polite live region.',
       "Every label is a prop; translate the operators too.",
       "Saved views are `FilterViews` above the bar, given the same rules. The view whose rules equal them is chosen (order does not matter); change a rule and it says Modified, with Reset. `onSave` adds Save view, which asks for a name; storing the views is the app's job.",
     ],
@@ -721,7 +738,7 @@ const entries: Record<string, Entry> = {
       "No wrapper: each control goes in React Hook Form's Controller and the kit's Field (FieldSet for a group). Field wires the label, hint, error, aria-invalid and aria-describedby.",
       "Errors wait for the first submit, then follow each change (React Hook Form's default mode). Never tell someone off while they type a first answer.",
       "Give field.ref to something focusable, so a failed submit focuses the first field in error: {...field} on an Input, ref on a Select's trigger, ref on a group's first choice.",
-      "A refusal about one field (a name already taken) goes on that field with setError; one about the whole save goes in an Alert above the fields (setError(\"root.server\", …)). Never in a toast.",
+      'A refusal about one field (a name already taken) goes on that field with setError; one about the whole save goes in an Alert above the fields (setError("root.server", …)). Never in a toast.',
       "Await the save in onSubmit and pass formState.isSubmitting to the button's loading. Name the result (“Create mission”), not “Submit”. Write the messages in the schema, in the page's language.",
     ],
     keyboard: [
@@ -732,7 +749,10 @@ const entries: Record<string, Entry> = {
   checkbox: {
     group: "Inputs",
     examples: { file: "inputs", prefix: "Checkbox" },
-    rules: ["Keep the whole 44 px row tappable by pairing it with its Label.", "Changes apply on save. For settings that apply immediately, use Switch."],
+    rules: [
+      "Keep the whole 44 px row tappable by pairing it with its Label.",
+      "Changes apply on save. For settings that apply immediately, use Switch.",
+    ],
   },
   "radio-group": {
     group: "Inputs",
@@ -742,7 +762,10 @@ const entries: Record<string, Entry> = {
   switch: {
     group: "Inputs",
     examples: { file: "inputs", prefix: "Switch" },
-    rules: ["Takes effect immediately; no save button.", "On is the primary colour, like every selected control; never green (green is a confirmation that just happened, not a setting)."],
+    rules: [
+      "Takes effect immediately; no save button.",
+      "On is the primary colour, like every selected control; never green (green is a confirmation that just happened, not a setting).",
+    ],
   },
   "choice-field": {
     group: "Inputs",
@@ -762,7 +785,11 @@ const entries: Record<string, Entry> = {
       "For a long list people search, use Autocomplete.",
     ],
   },
-  slider: { group: "Inputs", examples: { file: "inputs", prefix: "Slider" }, rules: ["Always show the current value in the label next to it."] },
+  slider: {
+    group: "Inputs",
+    examples: { file: "inputs", prefix: "Slider" },
+    rules: ["Always show the current value in the label next to it."],
+  },
   // Display
   badge: {
     group: "Status and values",
@@ -770,8 +797,8 @@ const entries: Record<string, Entry> = {
     rules: [
       "A fixed attribute or category: a tier, a data use, an environment, a version, Beta. A state that changes (a robot's status, a job's state) is `status-eyebrow`'s `InlineStatus`, in a row or a header; a count is a `CountBadge`.",
       "In a table column whose header already names the attribute, the values are plain text, not a badge on every row. A page header shows at most one status, then its badges after the title.",
-      "Test and audit results are a `ResultBadge`: `result=\"passed\"` (grey with a check), `\"failed\"` (danger outline) or `\"insufficient\"` (grey, dashed circle). Never a green pass.",
-      "Neutral (the default) or `outline` (the environment: Production, Staging). There are no status tones (removed in 0.40: `tone=\"warning\"` is a type error). A state in a tinted box is the mistake the Do / Don't example shows; it is an `InlineStatus`.",
+      'Test and audit results are a `ResultBadge`: `result="passed"` (grey with a check), `"failed"` (danger outline) or `"insufficient"` (grey, dashed circle). Never a green pass.',
+      'Neutral (the default) or `outline` (the environment: Production, Staging). There are no status tones (removed in 0.40: `tone="warning"` is a type error). A state in a tinted box is the mistake the Do / Don\'t example shows; it is an `InlineStatus`.',
     ],
   },
   "tier-badge": {
@@ -799,7 +826,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "display", prefix: "Avatar" },
     rules: [
       "A person or a robot, by picture or initials. Initials when there is no picture, never an empty circle.",
-      "People are round; robots, sites and teams are square (shape=\"square\"), so a mixed list tells who from what before the name is read.",
+      'People are round; robots, sites and teams are square (shape="square"), so a mixed list tells who from what before the name is read.',
       'A robot without a picture shows its short ID (the last four characters, `className="font-mono"` on the fallback) or its initials, never a hand-made tile. Square corners follow IconTile at the same size (8 px at 32, 12 px at 40 and 48), so a robot beside an icon lines up.',
       "Pair it with the name: an avatar alone is not an identity. A status mark (AvatarBadge `status`) is said in words too, nearby or in the label.",
       "A group shows a few and folds the rest into +N (max); its label names everyone.",
@@ -818,7 +845,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "display", prefix: "Progress" },
     rules: [
       "Blue: a process someone is waiting on, with an end. A level that stays (battery, storage, signal) is a Meter, not a Progress.",
-      "A finished bar is `tone=\"neutral\"`, grey; there is no success tone (removed in 0.40). Green is a confirmation that comes and goes (a toast), not a state.",
+      'A finished bar is `tone="neutral"`, grey; there is no success tone (removed in 0.40). Green is a confirmation that comes and goes (a toast), not a state.',
     ],
   },
   spinner: {
@@ -840,7 +867,7 @@ const entries: Record<string, Entry> = {
       "`inline` in table cells; the label is still read by screen readers.",
       "With `higherIsWorse` (temperature, storage) the warning is read as high, not low. `showMax` writes the total for an amount whose total matters: 412 of 512 GB.",
       "`showThresholds` draws a grey tick at `low` and `critical` where how close the limit is matters, as on a quota. The tick stays grey: colour still means crossed.",
-      "Pass `locale` for big counts (412,345 of 1,000,000 items), and `format` to shorten them (`{ notation: \"compact\" }`: 412K of 1M).",
+      'Pass `locale` for big counts (412,345 of 1,000,000 items), and `format` to shorten them (`{ notation: "compact" }`: 412K of 1M).',
     ],
   },
   "metric-card": {
@@ -849,8 +876,8 @@ const entries: Record<string, Entry> = {
     wide: true,
     examples: { file: "metric-card", prefix: "MetricCard" },
     rules: [
-      "Only a change for the worse is coloured (`trend=\"bad\"`, danger text). Good news stays foreground and no change stays grey, so the bad number is the one people see. The trend says whether the change is good, not which way it went.",
-      "A number that is itself a warning (items waiting for review, a quota near its limit) takes `tone=\"warning\"` (or `\"danger\"`): the caption gets the status shape and colour and says why. The value stays foreground; never a tinted card.",
+      'Only a change for the worse is coloured (`trend="bad"`, danger text). Good news stays foreground and no change stays grey, so the bad number is the one people see. The trend says whether the change is good, not which way it went.',
+      'A number that is itself a warning (items waiting for review, a quota near its limit) takes `tone="warning"` (or `"danger"`): the caption gets the status shape and colour and says why. The value stays foreground; never a tinted card.',
       "The sparkline is neutral and silent; the delta and the caption say in words what it shows. From 640 px it sits beside the value; on a phone it takes its own full-width line under it, and the change sits under the label so the values line up.",
       "A value that cannot be read is `unavailable` with the reason; never a 0 or an empty card.",
       "`loading` keeps the label and the card's height; only the value, change and caption are bones.",
@@ -866,7 +893,7 @@ const entries: Record<string, Entry> = {
       "Label above value, value in medium weight with tabular numbers.",
       "`tiles` only for the few numbers that matter most; everything else plain.",
       "`bare` inside something that is already a surface (a card, an expanded table row), so cards never nest.",
-      "A value that is not set is `null`: a dash, read as \"Not set\". Never \"N/A\", \"0\" or an empty cell the reader has to interpret.",
+      'A value that is not set is `null`: a dash, read as "Not set". Never "N/A", "0" or an empty cell the reader has to interpret.',
       "`hint` is a caveat about the value (where it came from, how far to trust it), never a second value. `mono` for ids, fingerprints and versions, compared character by character; `copy` on the one value people paste elsewhere.",
     ],
   },
@@ -885,8 +912,8 @@ const entries: Record<string, Entry> = {
     examples: { file: "scope-picker", prefix: "ScopePicker" },
     rules: [
       "Pass `allowedScopes` from the viewer's own permissions: nobody grants what they do not hold. The rest stay listed, disabled, with the reason, so people see what exists.",
-      "Scopes are permission strings, grouped by the part before \":\" (`resource` to override); `resourceLabels` names the groups.",
-      "`allowAll` only where the server stores \"all, including ones added later\" (null); never send every string as a stand-in for it.",
+      'Scopes are permission strings, grouped by the part before ":" (`resource` to override); `resourceLabels` names the groups.',
+      '`allowAll` only where the server stores "all, including ones added later" (null); never send every string as a stand-in for it.',
       "Before you send, `boundScopes` drops anything out of bounds that came in with the value.",
     ],
   },
@@ -905,7 +932,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "All is `null`, including what ships later; a list is exactly these. Ticking every box never becomes all.",
       "An empty list is legal and says what it means; it is not an unfinished form.",
-      "When a limit above the viewer bounds the choice (the project's entitlement), disable \"all\" with `allDisabledReason` and each option outside it with its `reason`.",
+      'When a limit above the viewer bounds the choice (the project\'s entitlement), disable "all" with `allDisabledReason` and each option outside it with its `reason`.',
     ],
   },
   "project-switcher": {
@@ -975,7 +1002,7 @@ const entries: Record<string, Entry> = {
       "Each column says where it goes on a phone: the first is the row's title, `trailing` the state at the row's end (InlineStatus, one column), the rest the line under the title (`meta`, one or two facts) or `hidden`. `phoneCell` gives a shorter form (\"82 %\" for a meter).",
       "The phone row's title wraps to two lines rather than being cut, and the trailing state moves under it before squeezing the title below 160 px.",
       "`onRowClick` makes the title cell a button in the table and the whole phone row a 56 px button with a chevron. `rowActions` is the ⋯ menu: TableActionsCell in the table, after the row's button on a phone.",
-      "Numbers `align: \"end\"`, written in full (formatCount). No rows: `empty` with an inline EmptyState.",
+      'Numbers `align: "end"`, written in full (formatCount). No rows: `empty` with an inline EmptyState.',
       "Many columns to scan, sort and select on a desk: DataGrid. A list that is only ever on phones: ListGroup and ListRow.",
     ],
   },
@@ -1005,7 +1032,7 @@ const entries: Record<string, Entry> = {
       "Put it beside every value a device reported, not on the page once: a panel of numbers from a device that stopped yesterday looks exactly like one from a second ago.",
       "The thresholds are the server's liveness (`laggingAfterMs`, `staleAfterMs`), and its `offline` verdict wins when it sends one. Never a number of the interface's own.",
       "Colour only for lagging (warning) and stale (danger). Never reported and air-gapped are grey: one has not started, the other reports by design.",
-      "`hideWhenLive` where a mark on every healthy panel would teach people to stop reading marks; `variant=\"icon\"` where the age is said once nearby.",
+      '`hideWhenLive` where a mark on every healthy panel would teach people to stop reading marks; `variant="icon"` where the age is said once nearby.',
       "Pass one `now` from `useNow` on the page, so a list of stamps changes together.",
     ],
   },
@@ -1014,8 +1041,8 @@ const entries: Record<string, Entry> = {
     wide: true,
     examples: { file: "desired-state", prefix: "DesiredState" },
     rules: [
-      "Use it for any order that travels on a check-in: revoke, remove, a licence change. Until the device reports it, say it is ordered, never done: \"revoking\", not \"revoked\".",
-      "The reported side is believed, not known: write what the device last said (\"Running 4 modules\"), and the component labels it as believed.",
+      'Use it for any order that travels on a check-in: revoke, remove, a licence change. Until the device reports it, say it is ordered, never done: "revoking", not "revoked".',
+      'The reported side is believed, not known: write what the device last said ("Running 4 modules"), and the component labels it as believed.',
       "Quiet while it waits. Colour only when it is overdue (`overdueAfterMs`) or cannot arrive: the device stopped reporting, or the product refuses its check-ins (`blocked` with `blockedReason`).",
       "Air-gapped devices wait for a file applied by hand: pass `airGapped` and leave `overdueAfterMs` out unless your process has a deadline.",
       "Ways to end the wait some other way (cancel, close out by force) go in its children, each saying what it does not do.",
@@ -1034,9 +1061,7 @@ const entries: Record<string, Entry> = {
   skeleton: {
     group: "Feedback",
     examples: { file: "list", only: ["LoadingSkeleton", "SkeletonCard", "SkeletonTableRows"] },
-    rules: [
-      "The whole group breathes over 1.2 s with no diagonal shimmer, and stops under reduced motion.",
-    ],
+    rules: ["The whole group breathes over 1.2 s with no diagonal shimmer, and stops under reduced motion."],
   },
   // Feedback, most urgent first. The Alarms foundation explains which one to use.
   alarm: {
@@ -1063,7 +1088,7 @@ const entries: Record<string, Entry> = {
       "How a whole splits into a few parts (up to three, then “Other”): the first in the accent, then two greys, then the light grey for Other. For values over time or many categories, use a chart.",
       "Colours follow the order you give, never the size, and are never status colours.",
       "Outside a table cell, show the legend: identity never rests on colour alone. In a table, the column header names the parts.",
-      "Give a segment `href` when its part is a view to follow (the list filtered to it): its legend entry becomes the link, named with its share (\"Fleet cameras 5,060, 51 %\"). The bar stays one picture, so each part has one target. Pass `linkAs` for your router.",
+      'Give a segment `href` when its part is a view to follow (the list filtered to it): its legend entry becomes the link, named with its share ("Fleet cameras 5,060, 51 %"). The bar stays one picture, so each part has one target. Pass `linkAs` for your router.',
       "A list of bars (one per task, per class) has one ShareLegend above it, not a legend per row. Give it the same segments in the same order as the bars, so the colours match; each bar keeps its own name.",
     ],
   },
@@ -1094,7 +1119,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "One small picture at the start of a table row, a list row or a card's row. Many pictures to browse or open: ImageGrid.",
       "Sizes come from the control scale: `sm` (--h-sm, 36 px, 44 on touch) in a table, `md` (--h-md, 44), `lg` (--h-lg, 48) in a list or a card. Never a size of your own.",
-      "Give `alt` what the picture shows, or `alt=\"\"` when the row's own words already say it.",
+      'Give `alt` what the picture shows, or `alt=""` when the row\'s own words already say it.',
       "A row the viewer may not see (faces, number plates, a restricted tier) is `restricted` with a `reason`: the neutral placeholder, named by the reason, with nothing fetched. Never a warning colour: restricted is a property of the data.",
       "The reason is a hover tooltip and the placeholder's accessible name; touch screens show no tooltip, so where the reason matters, say it in the row too (a TierBadge).",
       "It is not a control and never takes focus: make the row, or a link in it, the target.",
@@ -1122,7 +1147,7 @@ const entries: Record<string, Entry> = {
       "Coordinates are the picture's own pixels; give its natural `width` and `height`. The box keeps that aspect ratio, so the marks line up at any size.",
       "Line style says where a mark came from (predicted solid, ground truth dashed, previous dotted); the class is the word on it. Never a colour per class, never status colours.",
       "Keep the legend (or an AnnotationLegend nearby) whenever more than one kind is on screen.",
-      "Crowded picture, or a picture shown phone-wide: `showLabels=\"selected\"`. The words are still read out in the summary or on each annotation's button.",
+      'Crowded picture, or a picture shown phone-wide: `showLabels="selected"`. The words are still read out in the summary or on each annotation\'s button.',
       "Selectable only when something happens on select (a details panel, a review); otherwise the picture is one image with a summary.",
       "To point at marks from outside the picture (a hovered word, a table row), pass their ids as `highlighted`: they draw in the selected ink and the rest fade. `onActiveChange` says which mark the pointer or keyboard is on.",
       "The picture from `src` loads lazily. When it fails, the kit's failed state shows and `onLoadError` tells the app, to count failures or offer a retry; keep `src` rather than passing your own `image` for that.",
@@ -1150,13 +1175,13 @@ const entries: Record<string, Entry> = {
     examples: { file: "media-player", prefix: "MediaPlayer" },
     rules: [
       "For a recorded clip with an end. A live camera is `camera-feed`: no timeline, no speed, a latency and a connection state instead.",
-      "Give `label` the clip's who, where and when (\"Patrol dog 7F3A, front camera, 14:02\"); it names the player for screen readers.",
-      "Pass `duration` from the clip's record, so the time and the markers show before the file loads; `preload=\"none\"` in a long list of clips.",
+      'Give `label` the clip\'s who, where and when ("Patrol dog 7F3A, front camera, 14:02"); it names the player for screen readers.',
+      'Pass `duration` from the clip\'s record, so the time and the markers show before the file loads; `preload="none"` in a long list of clips.',
       "Markers are events in the clip (Obstacle, Stop pressed), a word each, at most a handful. They are listed under the player too, for the keyboard and screen readers. A marker is a 24 px target with a mouse and 44 px on touch (48 in gloves); it looks the same.",
       "A marker with `end` is a window (Person in path, 12:04–12:31): a bracket from start to end above the track, never a fill on it, so it is not read as the played part. It is named by its range, and a press goes to its start.",
-      "Several clips side by side: `markerList=\"collapsed\"`, so each is the picture and one \"3 events\" row and the grid lines up. `markerList=\"none\"` only when the page lists the events itself; the marks on the timeline then take the keyboard and are named.",
+      'Several clips side by side: `markerList="collapsed"`, so each is the picture and one "3 events" row and the grid lines up. `markerList="none"` only when the page lists the events itself; the marks on the timeline then take the keyboard and are named.',
       "Never autoplay with sound. `autoPlay` starts muted and does nothing for someone who asked for reduced motion.",
-      "When the clip cannot play, say why after \"Clip unavailable:\" (not uploaded yet, expired, the robot was offline) and offer a retry only when retrying can help.",
+      'When the clip cannot play, say why after "Clip unavailable:" (not uploaded yet, expired, the robot was offline) and offer a retry only when retrying can help.',
     ],
   },
   "camera-feed": {
@@ -1166,7 +1191,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "For a live camera. A recording with an end is `media-player`.",
       "The app owns the connection (WebRTC, a gateway, a live URL); pass the `stream` or `src` and say what the connection is doing in `status`. The feed tells Live from Stalled by itself, from the frames.",
-      "Give `label` the camera and `source` the robot (\"Front camera\", \"Patrol dog 7F3A\"): the header writes both, and they name the feed for screen readers.",
+      'Give `label` the camera and `source` the robot ("Front camera", "Patrol dog 7F3A"): the header writes both, and they name the feed for screen readers.',
       "Pass `latencyMs` whenever you measure it: an operator driving from the picture needs to know how old it is.",
       "Never hide a frozen picture: keep `staleAfterMs` at its 2 s default, shorter for teleoperation, longer only for a camera that sends a frame every few seconds. `null` never stalls: only for a picture that is not live.",
       "Overlays (`children`) are drawn in the video box's own coordinates; they hide while there is no picture, so a box never floats over a skeleton.",
@@ -1180,7 +1205,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "For watching several robots' cameras at once (4 to 16 on a screen). One camera on a robot's page is `camera-feed`.",
       "`getSource(camera, { quality })` is the product's: return the same stream (or URL) for the same camera and quality, from a cache, and open connections lazily. Close what `onLiveChange` no longer lists. For ROS image topics, `webVideoServerSrc` from `ros` builds the URL.",
-      "Only the focused camera asks for \"high\"; tiles ask for \"low\". Serve a smaller stream for low (640×360 or less): sixteen full-size streams decode slower than any screen can show them.",
+      'Only the focused camera asks for "high"; tiles ask for "low". Serve a smaller stream for low (640×360 or less): sixteen full-size streams decode slower than any screen can show them.',
       "Set `maxLive` to what the operator's machine and the site's uplink can carry (9 by default); the rest show their last still with \"Paused to save bandwidth\", and focusing one plays it. Give each camera a `poster` (a snapshot URL) so a paused tile is never blank.",
       "Pass the robot's most urgent active alarm as `alarm` (priority and title): it sorts the tile first and marks it by shape and word. The alarm list announces alarms; the wall announces only cameras that stall, go offline or come back.",
       "Keep the default sort, attention first, on a wall people watch for problems; by name suits a wall people search.",
@@ -1206,7 +1231,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "diagnostics", prefix: "Diagnostics" },
     rules: [
       "For finding what is wrong with a robot's hardware and software, not for raising it: a fault that needs someone now is an alarm too. This panel says where and why; the alarm asks for the action.",
-      "Feed it /diagnostics_agg when the robot runs the aggregator: its \"/\" names give the tree. Raw /diagnostics works too, as a flat list.",
+      'Feed it /diagnostics_agg when the robot runs the aggregator: its "/" names give the tree. Raw /diagnostics works too, as a flat list.',
       "Keep every name's latest status (`mergeDiagnostics`) and stamp each with `receivedAt` when it arrives, never the header stamp. Keep `staleAfterMs` at the aggregator's timeout (the default 5 s) unless a node publishes slower; `null` only for a record that is not live.",
       "Colour only on the glyph and the word, and only for Warning and Error. Rows are never tinted, so a tree with several problems still reads as a list.",
       "Do not sort the tree by level: rows that move as levels change are hard to read and to tap. The summary puts the worst first; Problems narrows the tree to it.",
@@ -1231,8 +1256,8 @@ const entries: Record<string, Entry> = {
       "About the app, not one record. A condition of one page or form is an Alert in the content; the result of what someone just did is a Toast.",
       "Full width, first in the page (or above the whole app), before the header in the DOM so it is read first. At most one at a time: show the most severe and let the next one wait.",
       "Tone by consequence: neutral for calm conditions, info only while a process runs (syncing back, a maintenance window under way), warning before something is lost, danger when the app cannot work. Danger is a tint, never solid red. Give it an icon that names the subject (Wrench, Lock, CloudOff).",
-      "role=\"status\" for neutral, info and warning (read politely); role=\"alert\" only for danger. It is not role=\"banner\", which is the page header landmark.",
-      "One action at most, named by its result (\"Choose a plan\", \"Try again\"): a Button, size md, outline.",
+      'role="status" for neutral, info and warning (read politely); role="alert" only for danger. It is not role="banner", which is the page header landmark.',
+      'One action at most, named by its result ("Choose a plan", "Try again"): a Button, size md, outline.',
       "Dismiss only when the condition does not need the person (news, a trial reminder). Remembering it is yours: onDismiss stores it, then pass open={false}. A condition that ends by itself (offline, read-only) has no close button and leaves when it ends.",
       "Above the AppShell: the shell is as tall as the screen unless --app-shell-height says otherwise. Put the banner and the shell in a column as tall as the screen (flex h-dvh flex-col) and wrap the shell in min-h-0 flex-1 [--app-shell-height:100%], so a banner that wraps on a phone never pushes the shell's bottom off screen.",
     ],
@@ -1297,7 +1322,7 @@ const entries: Record<string, Entry> = {
     group: "Navigation",
     examples: { file: "collapsible", prefix: "Collapsible" },
     rules: [
-      "One trigger that opens one region: \"More filters\", \"How to use this\", the rest of a long note. For a set of sections with headings use Accordion.",
+      'One trigger that opens one region: "More filters", "How to use this", the rest of a long note. For a set of sections with headings use Accordion.',
       "The trigger says what it opens, in a word or two; the chevron says it opens. It needs no heading: it is not a section.",
       "Closed by default. Content most people need stays out of it.",
       "Content open from the start (`defaultOpen`) shows at once; it animates only when someone opens or closes it.",
@@ -1308,7 +1333,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "tree", prefix: "Tree" },
     rules: [
       "list (default) for a hierarchy people read and follow links in: lineage, an outline. select only when choosing a node is the job (a file explorer, a site picker): it is one Tab stop with arrow keys, and its nodes are not links.",
-      "A node used twice (a source under two label sets) is named again with a marker in meta, \"(listed above)\", not drawn twice in full. When many nodes have several parents, it is a Graph.",
+      'A node used twice (a source under two label sets) is named again with a marker in meta, "(listed above)", not drawn twice in full. When many nodes have several parents, it is a Graph.',
       "meta is a count, a size or a calm state word, in muted text; never a coloured status. A disabled node says why in its meta.",
       "Open what people came for (defaultExpanded or expandAll for short trees); a deep tree starts collapsed.",
       "Give textValue when label is not a string, so type-ahead and screen readers have its name.",
@@ -1323,20 +1348,27 @@ const entries: Record<string, Entry> = {
     rules: [
       "For an app's sections: the main navigation of a console. Pages of one section go under it (SidebarMenuSub), shown while the section is current; never more than two levels.",
       "Current page: isActive, the kit's muted fill and weight. Hover is the lighter accent. Never a colour, never a bar beside the item.",
-      "Counts are SidebarMenuBadge: danger only for what needs someone (unacknowledged alarms), neutral for the rest. Tags (\"Beta\", \"New\") are SidebarMenuTag, small grey words.",
+      'Counts are SidebarMenuBadge: danger only for what needs someone (unacknowledged alarms), neutral for the rest. Tags ("Beta", "New") are SidebarMenuTag, small grey words.',
       "Every item leads with an icon and has a tooltip: collapsed, the rail shows only the icons. Group names give way to a short line.",
-      "A switcher for sites, workspaces or robots goes in SidebarHeader as a size=\"lg\" button that opens a menu; the account goes in SidebarFooter the same way.",
+      'A switcher for sites, workspaces or robots goes in SidebarHeader as a size="lg" button that opens a menu; the account goes in SidebarFooter the same way.',
       "Open by default on wide screens, a rail below about 1280 px. People choose with the trigger or ⌘B / Ctrl+B, and the cookie keeps it.",
       "Collapse and width belong to the sidebar's edge: SidebarRail, a window splitter shown while the pointer is over the sidebar. Drag to resize (200 to 320 px; under 140 it folds to the rail), click or Enter to collapse and expand, ← and → from the keyboard.",
       'Beside a floating sidebar it sits in the gap; never a top-bar control on wide screens. On phones the sidebar is a sheet opened by SidebarTrigger show="mobile" in the top bar.',
     ],
   },
   // Overlays: the docs show the closed trigger; the *Open stories are for visual tests.
-  dialog: { group: "Overlays", examples: { file: "overlays", prefix: "Dialog" }, rules: ["A short decision. On phones prefer Sheet for anything longer."] },
+  dialog: {
+    group: "Overlays",
+    examples: { file: "overlays", prefix: "Dialog" },
+    rules: ["A short decision. On phones prefer Sheet for anything longer."],
+  },
   "alert-dialog": {
     group: "Overlays",
     examples: { file: "overlays", prefix: "AlertDialog" },
-    rules: ["Only for actions that cannot be undone.", "The confirm names the consequence (“Delete 38 GB”); the cancel names what is kept."],
+    rules: [
+      "Only for actions that cannot be undone.",
+      "The confirm names the consequence (“Delete 38 GB”); the cancel names what is kept.",
+    ],
   },
   "step-up-dialog": {
     group: "Overlays",
@@ -1353,7 +1385,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "overlays", prefix: "Sheet" },
     rules: [
       "Detail or a short form beside the list it came from, keeping the list in view. A decision that blocks the task is a Dialog.",
-      "Bottom on phones, right on wide screens, left for navigation: `side=\"end\"` does the first two in one (bottom under 640 px, right from 640 px), for a detail or a form beside the page. Esc and the scrim close it.",
+      'Bottom on phones, right on wide screens, left for navigation: `side="end"` does the first two in one (bottom under 640 px, right from 640 px), for a detail or a form beside the page. Esc and the scrim close it.',
       "It floats 8 px from the screen's edges, the app shell's gutter, with every corner rounded. Set a width with w-* or sm:max-w-*; auto margins keep it on its side.",
     ],
   },
@@ -1363,7 +1395,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "A small control or a few facts tied to one trigger: a filter, a colour, a definition.",
       "More than a few fields, or a decision, is a Sheet or Dialog. A hint that needs no interaction is a Tooltip.",
-      'The panel is a dialog, so it needs a name: aria-label on PopoverContent (usually the trigger\'s words, aria-label="Battery filter"), or aria-labelledby pointing at a heading inside it or at the trigger\'s id.',
+      "The panel is a dialog, so it needs a name: aria-label on PopoverContent (usually the trigger's words, aria-label=\"Battery filter\"), or aria-labelledby pointing at a heading inside it or at the trigger's id.",
     ],
   },
   "hover-card": {
@@ -1389,7 +1421,7 @@ const entries: Record<string, Entry> = {
       "Draw the buckets the server aggregated (beats, expected, a problem); never bucket raw check-ins in the browser.",
       "Grey for stretches that reported, half height for ones that missed some, a dashed outline for silence. Colour only where the device reported a problem: warning, or danger for a failure.",
       "One window at a time from a SegmentedControl (1 h, 24 h, 7 d), at a bucket size that keeps it under about 60 cells.",
-      "Events (a restart, an update) are numbered marks on the same time axis, listed under it, so \"it went quiet after the update\" can be read off.",
+      'Events (a restart, an update) are numbered marks on the same time axis, listed under it, so "it went quiet after the update" can be read off.',
       "Counts of a device's own (cameras, users) are series in a Chart under it, never a hue on this strip.",
     ],
   },
@@ -1402,7 +1434,7 @@ const entries: Record<string, Entry> = {
       "Three series and Other at most: fold the rest into Other, highlight one and grey the rest, or split into small multiples.",
       "Line style follows the series order, set by the chart: solid, dashed (6 4), dotted (1.5 3.5). Pass strokeDasharray yourself only to override it.",
       "Filled marks (stacked bars, stacked areas) take the accent, then the mid grey (3) and Other (4): a large area in the strong grey (2) outweighs the accent, near-black in light and near-white in dark. The strong grey is for thin lines.",
-      "No data is not zero. A missing value (null) takes the theme's `no-data` utility (a hatch and outline in the field-edge colour, 3:1), \"No data\" in the legend and tooltip, and a dash in the table; zero is drawn as zero.",
+      'No data is not zero. A missing value (null) takes the theme\'s `no-data` utility (a hatch and outline in the field-edge colour, 3:1), "No data" in the legend and tooltip, and a dash in the table; zero is drawn as zero.',
       "Two series or more: a legend above the plot, with each series' line style. One series: no legend; the title names it.",
       "Every chart with axes (line, area, bar, heatmap) has a table view (ChartTable), for exact values and for anyone who cannot tell two series apart. Sparklines, rings (radial) and status strips write their numbers in words instead.",
       "The switch is `ChartViewSwitch` (from segmented-control) in CardDataHeader's `actions`, at `--h-sm`; another control beside it in the header (a range) is `--h-sm` too.",
@@ -1422,7 +1454,7 @@ const entries: Record<string, Entry> = {
       "One unit per chart, as every chart has one y axis: three motor currents together, but speed, temperature and voltage as three charts (small multiples), driven by one set of controls through `window` and `paused` with `controls={false}` on the others.",
       "The palette and line styles are `chart`'s: the series to watch is slot 1, solid; the next two graphite, dashed then dotted; three series and Other at most. Never a status colour for a series.",
       "Fix `domain` for a value with known bounds (a current's range, a pack's voltage), so the lines do not jump as the range follows the data. Without it the range rounds to steps around what is in view and the limits.",
-      "A limit is a dashed line with its label at the end; only the legend says a series is past it, in words beside a warning triangle, and screen readers hear it once as it crosses. `over: \"below\"` for a floor (a battery voltage).",
+      'A limit is a dashed line with its label at the end; only the legend says a series is past it, in words beside a warning triangle, and screen readers hear it once as it crosses. `over: "below"` for a floor (a battery voltage).',
       "Keep `staleAfterMs` near three missed readings at the stream's rate (the default 2 s suits 2 Hz and faster); `null` only for a chart of data that is not live. Silence breaks the line and says No new data with the last reading's time, instead of drawing a flat line across it.",
       "Pause freezes the view only: readings keep arriving into the buffer, which holds `capacity` readings per series (10 minutes at 60 Hz by default). Raise it for a longer window at a high rate.",
       "Under reduced motion the view steps once a second instead of gliding. Off screen and in a hidden tab nothing is drawn.",
@@ -1433,13 +1465,13 @@ const entries: Record<string, Entry> = {
     examples: { file: "attitude", prefix: "Attitude" },
     rules: [
       "AttitudeIndicator for a robot that can tip or slide: a legged robot on rough ground, an AMR on a ramp, a tracked robot on a slope. Gauge for one value now with a known range that someone glances at (speed, a motor's temperature, a wheel's current); a level that stays (battery, storage) is a `meter`, a history is `streaming-chart`.",
-      "Angles in degrees with REP 103's signs: positive roll is the right side down, positive pitch the nose down. `imuToAttitude(msg)` from `ros` gives them from a sensor_msgs/Imu; never flip pitch to nose-up-positive in the app, the words (\"nose up\", \"nose down\") already say it.",
+      'Angles in degrees with REP 103\'s signs: positive roll is the right side down, positive pitch the nose down. `imuToAttitude(msg)` from `ros` gives them from a sensor_msgs/Imu; never flip pitch to nose-up-positive in the app, the words ("nose up", "nose down") already say it.',
       "Set `limits` from the robot's datasheet: a tip-over warning (`roll.warning`, 25° on the patrol dog) and the angle it must not pass (`critical`). They are marked with the kit's status shapes (triangle, square) and stay grey until crossed; past one the value, the mark and the robot's symbol turn warning or danger and a word says so. Colour never alone.",
       "Gauge takes Meter's thresholds as they are: `low` warns, `critical` is danger, `higherIsWorse` for a value that heats up or fills up. The arc stays graphite while normal, like Meter's bar; the indigo accent is only the horizon line, the mark to read.",
       "Push a stream, never pass it as props: `ref.current.push({ roll, pitch, heading }, stamp)` or a `subscribe` that gets `push` once. The drawing follows every frame; the numbers are written four times a second, so they can be read, and at once when a limit is crossed.",
       "Stale is on by default (1 s for the attitude, 3 s for a gauge): a frozen instrument dims and says Stale with the last update's time. Pass the stamp as `updatedAt`, set `staleAfterMs` to about three missed messages for a slow topic (a battery at 0.2 Hz: 15 s), and `null` only for a value that is not live.",
       "Heading only from an IMU fused with a magnetometer (or a localisation in a map frame): an IMU alone drifts in yaw. Pass `{ heading: false }` to `imuToAttitude` and the ring shows no compass.",
-      "Not a control: nothing in either instrument takes focus. Screen readers hear the attitude as one sentence (\"Roll 12° left, pitch 3° nose down, heading 271° W\") and each Gauge as a meter; a crossed limit is said politely, at most every 5 s, at once when it turns critical.",
+      'Not a control: nothing in either instrument takes focus. Screen readers hear the attitude as one sentence ("Roll 12° left, pitch 3° nose down, heading 271° W") and each Gauge as a meter; a crossed limit is said politely, at most every 5 s, at once when it turns critical.',
       "No sweep: values move straight to where they are, and under reduced motion the drawing steps with the numbers instead of following every frame.",
     ],
   },
@@ -1503,7 +1535,7 @@ const entries: Record<string, Entry> = {
       "Pass the points in the ROS frame they came in (REP 103: x forward, y left, z up, metres), as a `Float32Array` of x, y, z. Decode the PointCloud2 in the app; NaN points are skipped.",
       "Colour by height unless intensity answers the question (reflective tape, glass, a retro-reflector). Colour is the accent's single-hue ramp with its scale in the footer, never a rainbow; `colorBy=\"none\"` draws the grey of a map's scans.",
       "For a live cloud, fix `colorRange` so a colour means the same height from one scan to the next, and pass `receivedAt` from the message's stamp: a cloud not replaced within `staleAfterMs` (3 s by default) says Stale instead of passing for live. A cloud that is not live (a saved map, a scan from a file) takes `staleAfterMs={null}`.",
-      "Give `label` the sensor and the robot (\"Front lidar, Patrol dog 7F3A\"); screen readers hear it as the view's name, with the point count and the extent in metres as its description.",
+      'Give `label` the sensor and the robot ("Front lidar, Patrol dog 7F3A"); screen readers hear it as the view\'s name, with the point count and the extent in metres as its description.',
       "Keep `pointSize` at 2 px for dense clouds; 3–4 px for sparse ones. Up to about 500,000 points stay smooth to turn: thin larger clouds before passing them (a voxel grid in the app).",
       "Bottom left holds Reset view and Fit, so the emergency stop keeps the bottom right.",
     ],
@@ -1515,7 +1547,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "For watching a robot's pose: an arm at work, a joint near its limit, the pose a fault stopped it in. It shows the robot and never moves it; jogging and teleoperation are other controls.",
       "Pass `joints` as ROS sends them (radians, metres for prismatic joints); `jointStateToRecord` turns a `sensor_msgs/JointState` into the record. A value past a limit is drawn where it is, not clamped: the view shows what the robot reports.",
-      "Highlight only what needs someone (a joint near its limit, a link in fault), a handful at most. The link is drawn in the warning colour (`highlightStatus=\"danger\"` for a fault) and a callout names the joint with its value and limits, so it never rests on colour alone.",
+      'Highlight only what needs someone (a joint near its limit, a link in fault), a handful at most. The link is drawn in the warning colour (`highlightStatus="danger"` for a fault) and a callout names the joint with its value and limits, so it never rests on colour alone.',
       "Joints from a live topic go stale after `staleAfterMs` (1 s by default, for /joint_states at 10 Hz or more; `null` only for a pose that is not live): the last pose stays, dimmed, with its time. Pass `updatedAt` from the stamp; without it only a change of value counts, so a still robot goes stale.",
       "Serve meshes from your own origin: `packages` maps each `package://` name to a URL, `meshBaseUrl` is the folder for the rest. STL and COLLADA load; a file that fails is named in the error.",
       "One view per screen. Each view holds a WebGL context and browsers allow only a few; for a fleet, list the robots and open one view for the robot chosen.",
@@ -1528,10 +1560,10 @@ const entries: Record<string, Entry> = {
     examples: { file: "viewport-overlay", prefix: "ViewportOverlay" },
     rules: [
       "Everything drawn over a map, a point cloud, a 3D view or a camera goes in a `ViewportOverlay`: 16 px from the frame's edges, pieces 8 px apart. Never a corner of your own (`top-3 left-3`).",
-      "Each piece is a `ViewportPanel`: Float (`bg-float shadow-float ring-1 ring-edge backdrop-blur-xl`, opaque in high contrast) over a map or a canvas, `variant=\"scrim\"` for words straight over a picture. Never `bg-background`, which is the page, and never a card's ring with a shadow.",
+      'Each piece is a `ViewportPanel`: Float (`bg-float shadow-float ring-1 ring-edge backdrop-blur-xl`, opaque in high contrast) over a map or a canvas, `variant="scrim"` for words straight over a picture. Never `bg-background`, which is the page, and never a card\'s ring with a shadow.',
       "One radius, the buttons' (`rounded-sm`): a zoom group over the view takes `rounded-sm shadow-float`, so its shadow follows its corners.",
       "Bottom left for the view's controls (zoom, fit, reset); keep the bottom right clear for the emergency stop. Top for what the view says about itself (a mode, a legend, Stale); top right for a compass or axes.",
-      "The overlay lets the pointer through to the canvas; give what is pressed inside it `pointer-events-auto`. A message over the whole view is `position=\"center\"` on `bg-scrim` when the view behind it is not to be trusted.",
+      'The overlay lets the pointer through to the canvas; give what is pressed inside it `pointer-events-auto`. A message over the whole view is `position="center"` on `bg-scrim` when the view behind it is not to be trusted.',
       "Status in a panel is the glyph and the word in the status colour; the panel and the other words stay neutral.",
     ],
   },
@@ -1573,7 +1605,7 @@ const entries: Record<string, Entry> = {
       "UI only: it takes `state` and calls onStop, onStopAll or onWake. Sending the command, waiting for the dog and falling back to Bluetooth after 1.5 s belong to the app, which passes the result back as `state`.",
       "Solid red is reserved for the emergency stop. Other destructive actions use the danger outline and text.",
       "Its height is --h-stop: 56 px, 64 px in glove density, and it never shrinks (compact leaves it alone). Only the stop, wake and slide to release use it.",
-      "It buzzes at the touch and for the answer it is shown (unconfirmed, delivered over Bluetooth). When the app swaps it for SlideToRelease on confirmation, the app calls feedback(\"stopConfirmed\") at that moment.",
+      'It buzzes at the touch and for the answer it is shown (unconfirmed, delivered over Bluetooth). When the app swaps it for SlideToRelease on confirmation, the app calls feedback("stopConfirmed") at that moment.',
       "Works the same for every input: touch or click stops; Enter or Space stops; holding any of them for 2 s stops all; a screen-reader or switch-control activation stops.",
       "Every string can be replaced through `labels` (WakeButton: `label` and `reason`) to localise.",
     ],
@@ -1603,9 +1635,7 @@ const entries: Record<string, Entry> = {
   dock: {
     group: "Robotics",
     examples: { file: "dock", only: ["Moving", "DockRobotStates", "DockActionStates"] },
-    rules: [
-      "Actions in the lower tiers are never solid white, so they do not compete with the stop.",
-    ],
+    rules: ["Actions in the lower tiers are never solid white, so they do not compete with the stop."],
   },
   island: {
     group: "Robotics",
@@ -1621,7 +1651,9 @@ const entries: Record<string, Entry> = {
   tray: {
     group: "Robotics",
     examples: { file: "hooks", prefix: "Tray" },
-    rules: ["Rows inside are radius 16 (md), so their corners stay concentric with the tray's 24. Dock and Dynamic island are built on it."],
+    rules: [
+      "Rows inside are radius 16 (md), so their corners stay concentric with the tray's 24. Dock and Dynamic island are built on it.",
+    ],
   },
   // Hooks: each has a small live demo; the source is in the Source sheet.
   "use-long-press": {
@@ -1668,7 +1700,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "Pure TypeScript, no React and no npm dependency: the rosbridge v2 client (createRosConnection) and the converters. use-ros is the React layer on top.",
       "The converters follow the components' documented conventions (robot-map's plan coordinates, REP 103, SI units); do not convert again before passing the result on.",
-      "Only JSON (compression \"none\"): CBOR and PNG compression are not read. Large clouds and maps arrive as base64 or number arrays and are decoded here.",
+      'Only JSON (compression "none"): CBOR and PNG compression are not read. Large clouds and maps arrive as base64 or number arrays and are decoded here.',
     ],
   },
   "use-debounce": {
@@ -1685,7 +1717,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "Every number the screen writes goes through it: `formatCount(n, { locale })` for a count (whole things: rows, robots, matches), `formatNumber(n, { locale, ...options })` for any other number (a reading, a share, a price).",
       "A count is in full with grouping (135,287) in tables, headers, detail pages and figures; `compact` (135K; 14萬 in zh-TW) only on a tab's count, a chart's ticks or a compact chip, with the full number one step away.",
-      "English without a locale, and for a tag Intl cannot read (\"en_US\"), so the server and the browser write the same digits. Never `toLocaleString()`: it follows the runtime's language (`lint:numbers` bans it in the kit).",
+      'English without a locale, and for a tag Intl cannot read ("en_US"), so the server and the browser write the same digits. Never `toLocaleString()`: it follows the runtime\'s language (`lint:numbers` bans it in the kit).',
       "Write the result in `tabular-nums`.",
     ],
   },
@@ -1735,16 +1767,16 @@ const entries: Record<string, Entry> = {
   "relative-time": {
     group: "Hooks and libraries",
     rules: [
-      "Every \"3 minutes ago\" and every timestamp a server sends goes through it, so zh-TW and English read the same moment the same way.",
-      "Pass `now` from `useNow`, never `Date.now()` in render; `minUnit: \"minute\"` where the text should not change every second.",
-      "`future: \"clamp\"` for a device's own timestamps: a clock running fast should not say \"in 2 minutes\".",
+      'Every "3 minutes ago" and every timestamp a server sends goes through it, so zh-TW and English read the same moment the same way.',
+      'Pass `now` from `useNow`, never `Date.now()` in render; `minUnit: "minute"` where the text should not change every second.',
+      '`future: "clamp"` for a device\'s own timestamps: a clock running fast should not say "in 2 minutes".',
       "With next-intl or ICU messages, take `relativeParts` and pass the unit and count to your own keys.",
     ],
   },
   "use-now": {
     group: "Hooks and libraries",
     rules: [
-      "The clock for \"12 s ago\", for what has timed out, for a flood window: `useNow(intervalMs)`, null on the server and until the page hydrates, so the two renders agree.",
+      'The clock for "12 s ago", for what has timed out, for a flood window: `useNow(intervalMs)`, null on the server and until the page hydrates, so the two renders agree.',
       "Render nothing time-based (or a placeholder) while it is null, never `Date.now()` in render.",
     ],
   },
@@ -1861,12 +1893,18 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   "chip-group": [
     ["`←` / `→`", "Move between the chips (one Tab stop for the group; N more is a stop of its own)"],
-    ["`Enter` / `Space`", "Choose the focused chip; on the chosen one, clear the choice. With several at once, turn the focused chip on or off"],
+    [
+      "`Enter` / `Space`",
+      "Choose the focused chip; on the chosen one, clear the choice. With several at once, turn the focused chip on or off",
+    ],
   ],
   facets: [
     ["`Tab`", "Move through the options of every facet, then its Show all; in the drawer, on to Clear all and Done"],
     ["`Space`", "Turn the focused option on or off"],
-    ["`Enter` / `Space`", "On Show all N: unfold the facet and move to the first option it shows; on Show fewer: fold it again"],
+    [
+      "`Enter` / `Space`",
+      "On Show all N: unfold the facet and move to the first option it shows; on Show fewer: fold it again",
+    ],
     ["`Esc`", "Close the drawer and return to its button"],
   ],
   "search-field": [
@@ -1911,17 +1949,29 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   graph: [
     ["`Tab`", "Move into the graph (one stop, on the selected node or the first) and out"],
-    ["`→` / `←`", "Horizontal: to an output / to an input of the focused node (the nearest one, or back where you came from)"],
-    ["`↓` / `↑`", "Horizontal: next or previous node in the same column. Vertical: ↓ / ↑ follow the edges and ← / → move in the row"],
+    [
+      "`→` / `←`",
+      "Horizontal: to an output / to an input of the focused node (the nearest one, or back where you came from)",
+    ],
+    [
+      "`↓` / `↑`",
+      "Horizontal: next or previous node in the same column. Vertical: ↓ / ↑ follow the edges and ← / → move in the row",
+    ],
     ["`Home` / `End`", "First or last node"],
     ["`Enter`", "Select the node and highlight its path, or follow it when it is a link"],
     ["`Space`", "Select the node, links included"],
     ["`Esc`", "Clear the selection"],
   ],
   "streaming-chart": [
-    ["`Tab`", "Move to the window, the Chart / Table switch, Pause, then the plot. Under 36 rem wide: the View options menu (⋯, both switches), Pause, then the plot"],
+    [
+      "`Tab`",
+      "Move to the window, the Chart / Table switch, Pause, then the plot. Under 36 rem wide: the View options menu (⋯, both switches), Pause, then the plot",
+    ],
     ["`Space`", "On the plot, pause or resume"],
-    ["`←` / `→`", "On the plot, move the view back or forward in time by a tenth of the window, pausing it (Shift: half the window)"],
+    [
+      "`←` / `→`",
+      "On the plot, move the view back or forward in time by a tenth of the window, pausing it (Shift: half the window)",
+    ],
     ["`End`", "On the plot, jump back to live"],
   ],
   "geo-map": [
@@ -1944,21 +1994,36 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   "robot-map": [
     ["`Tab`", "Move into the map (one stop), then to its zoom buttons"],
-    ["`←` `→` `↑` `↓`", "Move the map; in an edit mode, move the crosshair (Shift: bigger steps), or carry what was picked up"],
+    [
+      "`←` `→` `↑` `↓`",
+      "Move the map; in an edit mode, move the crosshair (Shift: bigger steps), or carry what was picked up",
+    ],
     ["`+` / `-`", "Zoom in or out"],
     ["`0`", "Show the whole site"],
-    ["`Enter` / `Space`", "Edit modes: place a goal, a waypoint or a corner; pick up or drop a waypoint or corner. Enter also closes a zone"],
+    [
+      "`Enter` / `Space`",
+      "Edit modes: place a goal, a waypoint or a corner; pick up or drop a waypoint or corner. Enter also closes a zone",
+    ],
     ["`←` / `→` after placing a goal", "Turn the goal 15° (Shift: 45°); Enter sets it"],
     ["`Delete` / `Backspace`", "Remove the selected waypoint, or the zone's last corner"],
     ["`Esc`", "Cancel what is being drawn or carried; otherwise clear the selection"],
   ],
   "waypoint-editor": [
-    ["`Tab`", "Move through Add waypoint, then each row's handle and row; the open row's fields, Duplicate and Delete; then the map and Save"],
-    ["`Space` on a handle", "Lift the waypoint; `↑` / `↓` move it, `Space` drops it, `Esc` cancels (each move is announced)"],
+    [
+      "`Tab`",
+      "Move through Add waypoint, then each row's handle and row; the open row's fields, Duplicate and Delete; then the map and Save",
+    ],
+    [
+      "`Space` on a handle",
+      "Lift the waypoint; `↑` / `↓` move it, `Space` drops it, `Esc` cancels (each move is announced)",
+    ],
     ["`Enter` / `Space` on a row", "Open or close its fields; its point is selected on the map"],
     ["`Delete` / `Backspace` on a row", "Delete the waypoint (Undo in the toast); focus moves to the next row"],
     ["`↑` / `↓` in a number field", "Step the value (Shift: a larger step)"],
-    ["`←` `→` `↑` `↓`, `Enter`, `Delete` on the map", "The map's own keys: arrows move the crosshair, Enter adds a waypoint or picks one up, Delete removes the selected one (with Undo)"],
+    [
+      "`←` `→` `↑` `↓`, `Enter`, `Delete` on the map",
+      "The map's own keys: arrows move the crosshair, Enter adds a waypoint or picks one up, Delete removes the selected one (with Undo)",
+    ],
   ],
   "robot-model": [
     ["`Tab`", "Move into the view: one stop. Its buttons are for the pointer; 0 and F do the same"],
@@ -1972,7 +2037,10 @@ const keyboard: Record<string, [string, string][]> = {
   diagnostics: [
     ["`Tab`", "Move to the search box, the filter chips, then each group's and status's disclosure button"],
     ["`←` / `→`", "On the filter chips: move between All and Problems"],
-    ["`Enter` / `Space`", "On a chip, choose it; on a disclosure button, open or close the group or the status's values"],
+    [
+      "`Enter` / `Space`",
+      "On a chip, choose it; on a disclosure button, open or close the group or the status's values",
+    ],
   ],
   tree: [
     ["`Tab`", "list: move between links and disclosure buttons. select: move into the tree (one stop) and out"],
@@ -1985,9 +2053,15 @@ const keyboard: Record<string, [string, string][]> = {
     ["`*`", "select: open every branch beside the focused node"],
   ],
   sidebar: [
-    ["`⌘`+`B` / `Ctrl`+`B`", "Collapse the sidebar to its rail, or open it; on a phone, open or close the sheet. Not while typing"],
+    [
+      "`⌘`+`B` / `Ctrl`+`B`",
+      "Collapse the sidebar to its rail, or open it; on a phone, open or close the sheet. Not while typing",
+    ],
     ["`Tab`", "Move through the switcher, the links, the account and the edge button, top to bottom"],
-    ["`Enter`", "Follow the link; on the switcher or the account, open its menu; on the edge button, collapse or expand the sidebar"],
+    [
+      "`Enter`",
+      "Follow the link; on the switcher or the account, open its menu; on the edge button, collapse or expand the sidebar",
+    ],
     ["`Esc`", "On a phone, close the sheet and return focus to the trigger"],
   ],
   "image-grid": [
@@ -2028,14 +2102,23 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Esc`", "Clear the selection"],
   ],
   "grounded-text": [
-    ["`Tab`", "Reach the picture's marks once, then each linked span in reading order; focus shows what it links to. GroundedTextBody has only the spans; its picture in the other panel keeps annotated-image's keys"],
+    [
+      "`Tab`",
+      "Reach the picture's marks once, then each linked span in reading order; focus shows what it links to. GroundedTextBody has only the spans; its picture in the other panel keeps annotated-image's keys",
+    ],
     ["`←` `→` / `↑` `↓`", "On the picture: previous or next mark (as annotated-image)"],
-    ["`Enter` / `Space`", "Pin the span or mark, so its links stay highlighted; again to let go. Pinning a span scrolls its marks into the picture's view"],
+    [
+      "`Enter` / `Space`",
+      "Pin the span or mark, so its links stay highlighted; again to let go. Pinning a span scrolls its marks into the picture's view",
+    ],
     ["`Esc`", "Let go of what is pinned"],
   ],
   dialog: overlayKeys,
   "heartbeat-strip": [
-    ["`Tab`", "Focus the strip at its latest stretch; the stretch's time, count and state show in its tooltip and name"],
+    [
+      "`Tab`",
+      "Focus the strip at its latest stretch; the stretch's time, count and state show in its tooltip and name",
+    ],
     ["`←` `→`", "Move to the earlier or later stretch"],
     ["`Home` / `End`", "First or last stretch"],
   ],
@@ -2089,7 +2172,10 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Enter` / `Space`", "On Show, show or hide the secret; on Copy, copy the code"],
   ],
   "log-viewer": [
-    ["`Tab`", "Move into the lines (one stop: the newest line, or the first in view), then to an open line's Copy line, then the footer's Jump to latest and Copy lines"],
+    [
+      "`Tab`",
+      "Move into the lines (one stop: the newest line, or the first in view), then to an open line's Copy line, then the footer's Jump to latest and Copy lines",
+    ],
     ["`↑` / `↓`", "Previous or next line"],
     ["`PageUp` / `PageDown`", "A screen up or down"],
     ["`Home` / `End`", "First line, or the newest (End follows new lines again)"],
@@ -2109,7 +2195,10 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Enter` / `Space`", "Try again"],
   ],
   "message-actions": [
-    ["`Tab`", "Move through the switcher's ‹ and ›, Copy, Regenerate, Good and Bad, then the reasons; focus shows the quiet buttons"],
+    [
+      "`Tab`",
+      "Move through the switcher's ‹ and ›, Copy, Regenerate, Good and Bad, then the reasons; focus shows the quiet buttons",
+    ],
     ["`Enter` / `Space`", "Run the button; on Good or Bad, press or release it"],
     ["`←` / `→`", "In the reasons, move between them (one Tab stop); `Enter` or `Space` picks one"],
   ],
@@ -2117,7 +2206,10 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Enter`", "Send (not while an input method is composing; not while the answer streams)"],
     ["`Shift`+`Enter`", "New line"],
     ["`Tab`", "From the text to the attach button, the toolbar, then Send (Stop while the answer streams)"],
-    ["`Enter` / `Space`", "On Send or Stop: send, or stop the answer; on a file's ×: remove it, focus back in the text"],
+    [
+      "`Enter` / `Space`",
+      "On Send or Stop: send, or stop the answer; on a file's ×: remove it, focus back in the text",
+    ],
   ],
   "message-scroller": [
     ["`Tab`", "Focus the conversation (one stop), then the turns' own controls, then Jump to latest"],
@@ -2141,7 +2233,10 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Enter`", "Choose and go to the next step; in a value box, apply"],
     ["`Esc`", "Back one step; at the first step, close and return focus"],
     ["`←` / `→`", "In the saved views, move between views; `Enter` or `Space` chooses one"],
-    ["`Enter`", "On Reset, put the view's rules back and move to its chip; on Save view, open the name box, where `Enter` saves and `Esc` closes"],
+    [
+      "`Enter`",
+      "On Reset, put the view's rules back and move to its chip; on Save view, open the name box, where `Enter` saves and `Esc` closes",
+    ],
   ],
   "dropdown-menu": [
     ["`Enter` / `Space` / `↓`", "Open the menu"],
@@ -2172,7 +2267,10 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   "slide-to-release": [
     ["Hold `Enter` / `Space` 2 s", "Release; the thumb travels while the key is held"],
-    ["Let go, or `Tab` away", "Cancel the hold: the thumb springs back. The page going to the background cancels it too"],
+    [
+      "Let go, or `Tab` away",
+      "Cancel the hold: the thumb springs back. The page going to the background cancels it too",
+    ],
     ["`←` `→` `↑` `↓`", "Nothing: a release is never a step"],
   ],
   "teleop-pad": [
@@ -2191,16 +2289,87 @@ const keyboard: Record<string, [string, string][]> = {
 // trace sits beside the timeline; keys and code come before prose; an answer's sources close AI. Other groups keep the
 // registry's order, except Charts, which open with the general chart.
 const ordered = [
-  ...["stop-button", "slide-to-release", "dock", "island", "tray", "teleop-pad", "robot-map", "geo-map", "waypoint-editor", "camera-feed", "camera-wall", "point-cloud", "robot-model", "attitude", "joint-state", "diagnostics", "viewport-overlay"],
-  ...["table", "responsive-table", "data-grid", "list", "item", "description-list", "tree", "sortable", "log-viewer", "marker"],
-  ...["status-glyph", "status-eyebrow", "freshness-stamp", "desired-state", "badge", "tier-badge", "meter", "metric-card"],
+  ...[
+    "stop-button",
+    "slide-to-release",
+    "dock",
+    "island",
+    "tray",
+    "teleop-pad",
+    "robot-map",
+    "geo-map",
+    "waypoint-editor",
+    "camera-feed",
+    "camera-wall",
+    "point-cloud",
+    "robot-model",
+    "attitude",
+    "joint-state",
+    "diagnostics",
+    "viewport-overlay",
+  ],
+  ...[
+    "table",
+    "responsive-table",
+    "data-grid",
+    "list",
+    "item",
+    "description-list",
+    "tree",
+    "sortable",
+    "log-viewer",
+    "marker",
+  ],
+  ...[
+    "status-glyph",
+    "status-eyebrow",
+    "freshness-stamp",
+    "desired-state",
+    "badge",
+    "tier-badge",
+    "meter",
+    "metric-card",
+  ],
   ...["search-field", "filters", "filter-form", "chip-group", "facets"],
-  ...["input", "input-group", "number-field", "textarea", "label", "field", "form", "checkbox", "radio-group", "switch", "choice-field", "select", "quota-field", "all-or-some-field", "scope-picker"],
-  ...["segmented-control", "toggle-group", "toggle", "slider", "autocomplete", "input-otp", "phone-input", "questionnaire"],
+  ...[
+    "input",
+    "input-group",
+    "number-field",
+    "textarea",
+    "label",
+    "field",
+    "form",
+    "checkbox",
+    "radio-group",
+    "switch",
+    "choice-field",
+    "select",
+    "quota-field",
+    "all-or-some-field",
+    "scope-picker",
+  ],
+  ...[
+    "segmented-control",
+    "toggle-group",
+    "toggle",
+    "slider",
+    "autocomplete",
+    "input-otp",
+    "phone-input",
+    "questionnaire",
+  ],
   ...["graph", "icon-tile", "avatar", "timeline", "trace", "evidence-panel"],
   ...["chart", "streaming-chart", "share-bar", "bar-list", "heartbeat-strip"],
   ...["kbd", "code", "code-block", "markdown", "text-diff"],
-  ...["streaming-text", "message", "message-actions", "prompt-composer", "message-scroller", "citations", "grounded-text"],
+  ...[
+    "streaming-text",
+    "message",
+    "message-actions",
+    "prompt-composer",
+    "message-scroller",
+    "citations",
+    "grounded-text",
+  ],
   ...["format-number", "clock-time", "relative-time", "feedback", "use-now", "use-reduced-motion"],
 ]
 const within = (name: string) => (ordered.includes(name) ? ordered.indexOf(name) : -1)
@@ -2213,7 +2382,8 @@ export const items: Item[] = registry.items
 export const getItem = (name: string) => items.find((i) => i.name === name)
 
 /** What an item is, from its registry type: a hook and a library share a group but not a name. */
-export const itemKind = (i: Pick<Item, "type">) => (i.type === "registry:hook" ? "React hook" : i.type === "registry:lib" ? "Library" : "React component")
+export const itemKind = (i: Pick<Item, "type">) =>
+  i.type === "registry:hook" ? "React hook" : i.type === "registry:lib" ? "Library" : "React component"
 
 const root = process.cwd()
 
@@ -2225,17 +2395,29 @@ export function readSource(path: string) {
 export function storyNames(ex: Examples) {
   const src = readSource(`stories/${ex.file}.stories.tsx`)
   const names = [...src.matchAll(/^export const ([^\s:=]+)\s*[:=]/gm)].map((m) => m[1])
-  const picked = ex.only ? names.filter((n) => ex.only!.includes(n)) : ex.prefix ? names.filter((n) => n.startsWith(ex.prefix!) && !n.endsWith("Open")) : names
+  const picked = ex.only
+    ? names.filter((n) => ex.only!.includes(n))
+    : ex.prefix
+      ? names.filter((n) => n.startsWith(ex.prefix!) && !n.endsWith("Open"))
+      : names
   // Fail the build rather than publish a component page with its examples silently missing.
-  if (picked.length === 0) throw new Error(`No stories in stories/${ex.file}.stories.tsx match ${ex.prefix ?? ex.only?.join(", ")}`)
+  if (picked.length === 0)
+    throw new Error(`No stories in stories/${ex.file}.stories.tsx match ${ex.prefix ?? ex.only?.join(", ")}`)
   return picked
 }
 
 /** An example's caption where the story's name cannot say it: component → story → caption. */
 const captions: Record<string, Record<string, string>> = {
   badge: { BadgeDoAndDont: "Do and don't" },
-  "status-eyebrow": { StatusInlineInRows: "InlineStatus in rows", StatusEyebrowOverTitle: "StatusEyebrow over a title" },
-  "log-viewer": { LogViewerRosout: "/rosout", LogViewerZhTw: "Traditional Chinese (zh-TW)", LogViewerHundredThousand: "100,000 lines" },
+  "status-eyebrow": {
+    StatusInlineInRows: "InlineStatus in rows",
+    StatusEyebrowOverTitle: "StatusEyebrow over a title",
+  },
+  "log-viewer": {
+    LogViewerRosout: "/rosout",
+    LogViewerZhTw: "Traditional Chinese (zh-TW)",
+    LogViewerHundredThousand: "100,000 lines",
+  },
   "streaming-text": { StreamingTextZhTw: "Traditional Chinese (zh-TW)" },
   "message-scroller": { MessageScrollerZhTw: "Traditional Chinese (zh-TW)" },
   "prompt-composer": { PromptComposerZhTw: "Traditional Chinese (zh-TW)" },
@@ -2252,7 +2434,33 @@ const captions: Record<string, Record<string, string>> = {
 }
 
 // Words that keep their own spelling in a caption: proper names and acronyms.
-const spelled = new Map(["Bluetooth", "Wi", "Fi", "AI", "URL", "SMS", "ROS", "CI", "WebGL", "PGM", "OTP", "PIN", "OK", "ID", "API", "CSV", "JSON", "PDF", "URDF", "TF", "LiDAR", "GPS", "IMU"].map((w) => [w.toLowerCase(), w]))
+const spelled = new Map(
+  [
+    "Bluetooth",
+    "Wi",
+    "Fi",
+    "AI",
+    "URL",
+    "SMS",
+    "ROS",
+    "CI",
+    "WebGL",
+    "PGM",
+    "OTP",
+    "PIN",
+    "OK",
+    "ID",
+    "API",
+    "CSV",
+    "JSON",
+    "PDF",
+    "URDF",
+    "TF",
+    "LiDAR",
+    "GPS",
+    "IMU",
+  ].map((w) => [w.toLowerCase(), w]),
+)
 
 /** "ChartLine" → "chart-line": the item names in PascalCase, longest first, to tell a component's own stories apart. */
 const pascalNames = () => items.map((i) => i.name.replace(/-/g, "")).sort((a, b) => b.length - a.length)
@@ -2268,10 +2476,15 @@ export const storyTitle = (name: string, component?: string) => {
   if (own) return own
   let rest = name
   if (component) {
-    const owner = pascalNames().find((p) => name.toLowerCase().startsWith(p.toLowerCase()) && name.length > p.length && /[A-Z0-9]/.test(name[p.length]))
+    const owner = pascalNames().find(
+      (p) =>
+        name.toLowerCase().startsWith(p.toLowerCase()) && name.length > p.length && /[A-Z0-9]/.test(name[p.length]),
+    )
     if (owner && owner === component.replace(/-/g, "")) rest = name.slice(owner.length)
   }
   // An acronym is a run of capitals (WebGL and LiDAR included) before a capitalised word, a digit or the end.
   const words = rest.match(/WebGL|LiDAR|[A-Z]{2,}(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|[A-Z]|\d+/g) ?? [rest]
-  return words.map((w, i) => spelled.get(w.toLowerCase()) ?? (i === 0 ? w[0].toUpperCase() + w.slice(1) : w.toLowerCase())).join(" ")
+  return words
+    .map((w, i) => spelled.get(w.toLowerCase()) ?? (i === 0 ? w[0].toUpperCase() + w.slice(1) : w.toLowerCase()))
+    .join(" ")
 }

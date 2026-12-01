@@ -1,4 +1,4 @@
-// @syncrobotic/scrollspy v0.58.0 · update: npx shadcn add @syncrobotic/scrollspy --overwrite
+// @syncrobotic/scrollspy v0.64.0 · update: npx shadcn add @syncrobotic/scrollspy --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,10 @@ import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-m
  * Which section is being read: the last whose top passed `offset` px below the container's (or window's) top. Near the
  * end of the page the last section wins, so a short final one can be reached.
  */
-export function useScrollspy(ids: string[], { offset = 96, root }: { offset?: number; root?: React.RefObject<HTMLElement | null> } = {}) {
+export function useScrollspy(
+  ids: string[],
+  { offset = 96, root }: { offset?: number; root?: React.RefObject<HTMLElement | null> } = {},
+) {
   const [active, setActive] = React.useState<string | undefined>(ids[0])
   const key = ids.join("|")
   React.useEffect(() => {
@@ -88,14 +91,20 @@ export function Scrollspy({
   }
   const pills = variant === "pills"
   return (
-    <nav aria-label={typeof title === "string" ? title : "On this page"} data-slot="scrollspy" className={cn("flex flex-col gap-2", className)} {...props}>
+    <nav
+      aria-label={typeof title === "string" ? title : "On this page"}
+      data-slot="scrollspy"
+      className={cn("flex flex-col gap-2", className)}
+      {...props}
+    >
       {title && !pills && <span className="text-xs font-medium text-muted-foreground">{title}</span>}
       <ul className={cn(pills ? "flex gap-2 overflow-x-auto" : "flex flex-col border-l border-border")}>
         {items.map((item) => {
           const current = item.id === active
           return (
             <li key={item.id} className={cn(pills && "shrink-0")}>
-              <a data-slot="scrollspy-link"
+              <a
+                data-slot="scrollspy-link"
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
                 aria-current={current ? "location" : undefined}

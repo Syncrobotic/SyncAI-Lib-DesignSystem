@@ -1,4 +1,4 @@
-// @syncrobotic/users-roles-demo v0.61.0 · update: npx shadcn add @syncrobotic/users-roles-demo --overwrite
+// @syncrobotic/users-roles-demo v0.64.0 · update: npx shadcn add @syncrobotic/users-roles-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,8 +10,18 @@ import { type Member, type MemberRole, UsersRolesContent } from "@/registry/sync
 // prototype.
 
 const sampleRoles: MemberRole[] = [
-  { id: "admin", name: "Admin", description: "Everything, including users and billing", permissions: ["members:write", "devices:write", "billing:write"] },
-  { id: "operator", name: "Operator", description: "Run missions and stop or release robots", permissions: ["devices:write"] },
+  {
+    id: "admin",
+    name: "Admin",
+    description: "Everything, including users and billing",
+    permissions: ["members:write", "devices:write", "billing:write"],
+  },
+  {
+    id: "operator",
+    name: "Operator",
+    description: "Run missions and stop or release robots",
+    permissions: ["devices:write"],
+  },
   { id: "viewer", name: "Viewer", description: "See everything, change nothing", permissions: ["devices:read"] },
 ]
 
@@ -34,8 +44,12 @@ export function UsersRoles() {
         <UsersRolesContent
           members={{ items: users, total: users.length }}
           roles={sampleRoles}
-          onRoleChange={async (u, roleId) => setUsers((list) => list.map((x) => (x.id === u.id ? { ...x, roleId } : x)))}
-          onInvite={async ({ email, roleId }) => setUsers((u) => [...u, { id: crypto.randomUUID(), name: "", email, roleId, invited: true }])}
+          onRoleChange={async (u, roleId) =>
+            setUsers((list) => list.map((x) => (x.id === u.id ? { ...x, roleId } : x)))
+          }
+          onInvite={async ({ email, roleId }) =>
+            setUsers((u) => [...u, { id: crypto.randomUUID(), name: "", email, roleId, invited: true }])
+          }
           onRemove={async (u) => setUsers((list) => list.filter((x) => x.id !== u.id))}
           onRestore={async (u) => setUsers((list) => [...list, u])}
           onResend={async () => {}}

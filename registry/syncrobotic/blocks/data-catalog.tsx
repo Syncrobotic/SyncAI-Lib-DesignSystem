@@ -1,4 +1,4 @@
-// @syncrobotic/data-catalog v0.61.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
+// @syncrobotic/data-catalog v0.64.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
 "use client"
 
 import * as React from "react"
@@ -120,9 +120,15 @@ type SortKey = "name" | "items"
 const facetKeys = ["tier", "use", "task"] as const
 type FacetKey = (typeof facetKeys)[number]
 const facetOptions: Record<FacetKey, { label: string; values: { value: string; label: string }[] }> = {
-  tier: { label: "Tier", values: (["T0", "T1", "T2", "T3"] as Tier[]).map((t) => ({ value: t, label: `${t} · ${tiers[t].label}` })) },
+  tier: {
+    label: "Tier",
+    values: (["T0", "T1", "T2", "T3"] as Tier[]).map((t) => ({ value: t, label: `${t} · ${tiers[t].label}` })),
+  },
   use: { label: "Use", values: ["Product", "Research", "Evaluation"].map((v) => ({ value: v, label: v })) },
-  task: { label: "Task", values: ["Detection", "Segmentation", "Keypoints", "Depth", "Classification"].map((v) => ({ value: v, label: v })) },
+  task: {
+    label: "Task",
+    values: ["Detection", "Segmentation", "Keypoints", "Depth", "Classification"].map((v) => ({ value: v, label: v })),
+  },
 }
 
 /** The facets with how many datasets have each value. */
@@ -148,7 +154,11 @@ function DatasetRows({ dataset: d }: { dataset: Dataset }) {
       <TableRow>
         <TableCell className="py-2 max-sm:whitespace-normal">
           {/* At least the control height (44, 48 in gloves): two short lines alone are a 36 px target. */}
-          <a data-slot="data-catalog-link" href={`#${d.ref}`} className="flex min-h-(--h-md) flex-col justify-center hover:underline">
+          <a
+            data-slot="data-catalog-link"
+            href={`#${d.ref}`}
+            className="flex min-h-(--h-md) flex-col justify-center hover:underline"
+          >
             <span className="font-medium">{d.name}</span>
             <span className="font-mono text-xs break-all text-muted-foreground">
               {d.ref}@{d.version}
@@ -171,7 +181,13 @@ function DatasetRows({ dataset: d }: { dataset: Dataset }) {
                 onClick={() => setOpen((o) => !o)}
                 className="text-muted-foreground hover:text-foreground sm:-ml-2"
               >
-                <ChevronRight aria-hidden="true" className={cn("transition-transform duration-(--motion-fast) ease-(--ease-standard)", open && "rotate-90")} />
+                <ChevronRight
+                  aria-hidden="true"
+                  className={cn(
+                    "transition-transform duration-(--motion-fast) ease-(--ease-standard)",
+                    open && "rotate-90",
+                  )}
+                />
                 {layers.length} label {layers.length === 1 ? "layer" : "layers"}
                 <span className="sr-only"> of {d.name}</span>
               </Button>
@@ -197,7 +213,11 @@ function DatasetRows({ dataset: d }: { dataset: Dataset }) {
           >
             {/* Indented under the source by 16 px more than its cell, behind a guide line. */}
             <TableCell className="py-2 pl-8 max-sm:whitespace-normal">
-              <a data-slot="data-catalog-layer-link" href={`#${l.ref}@${l.version}`} className="flex min-h-(--h-md) flex-col justify-center border-l border-border pl-3 hover:underline">
+              <a
+                data-slot="data-catalog-layer-link"
+                href={`#${l.ref}@${l.version}`}
+                className="flex min-h-(--h-md) flex-col justify-center border-l border-border pl-3 hover:underline"
+              >
                 <span>{l.name}</span>
                 <span className="font-mono text-xs break-all text-muted-foreground">
                   {l.ref}@{l.version}
@@ -228,7 +248,12 @@ export function DataCatalogContent({ datasets = sampleDatasets }: DataCatalogPro
   const facets = facetsOf(datasets)
   const rows = datasets
     .filter((d) => facetKeys.every((k) => !picks[k]?.length || picks[k].includes(d[k])))
-    .filter((d) => [d.name, d.ref, d.owner, ...(d.layers ?? []).flatMap((l) => [l.name, l.ref])].join(" ").toLowerCase().includes(query.toLowerCase()))
+    .filter((d) =>
+      [d.name, d.ref, d.owner, ...(d.layers ?? []).flatMap((l) => [l.name, l.ref])]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+    )
     .sort((a, b) => (sort.key === "items" ? a.items - b.items : a.name.localeCompare(b.name)) * sort.dir)
 
   const sortProps = (k: SortKey) => ({
@@ -276,7 +301,12 @@ export function DataCatalogContent({ datasets = sampleDatasets }: DataCatalogPro
             {rows.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="h-auto py-4 whitespace-normal">
-                  <EmptyState size="inline" icon={SearchX} title="No datasets match" description="Clear a filter or search for something broader." />
+                  <EmptyState
+                    size="inline"
+                    icon={SearchX}
+                    title="No datasets match"
+                    description="Clear a filter or search for something broader."
+                  />
                 </TableCell>
               </TableRow>
             )}

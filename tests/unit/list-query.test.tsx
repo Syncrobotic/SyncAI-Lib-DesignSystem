@@ -1,14 +1,26 @@
 import { act, cleanup, renderHook } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { historyAdapter, memoryAdapter, useListQuery } from "@/registry/syncrobotic/hooks/use-list-query"
-import { clampPage, pageCount, pageRange, parseListQuery, serializeListQuery } from "@/registry/syncrobotic/lib/list-query"
+import {
+  clampPage,
+  pageCount,
+  pageRange,
+  parseListQuery,
+  serializeListQuery,
+} from "@/registry/syncrobotic/lib/list-query"
 
 afterEach(cleanup)
 
 describe("parseListQuery", () => {
   it("reads the five fields, with page 1 and limit 20 when absent", () => {
     expect(parseListQuery("")).toEqual({ page: 1, limit: 20 })
-    expect(parseListQuery("?page=3&limit=50&sortBy=name&order=desc&search=%20gate%20")).toEqual({ page: 3, limit: 50, sortBy: "name", order: "desc", search: "gate" })
+    expect(parseListQuery("?page=3&limit=50&sortBy=name&order=desc&search=%20gate%20")).toEqual({
+      page: 3,
+      limit: 50,
+      sortBy: "name",
+      order: "desc",
+      search: "gate",
+    })
   })
 
   it("falls back to the defaults on anything malformed, so a bad link still opens a page", () => {
@@ -20,23 +32,36 @@ describe("parseListQuery", () => {
 
   it("keeps only sortable columns and takes defaults from the options", () => {
     expect(parseListQuery("sortBy=secret", { sortable: ["name"] }).sortBy).toBeUndefined()
-    expect(parseListQuery("", { defaults: { limit: 10, sortBy: "name", order: "asc" } })).toEqual({ page: 1, limit: 10, sortBy: "name", order: "asc" })
+    expect(parseListQuery("", { defaults: { limit: 10, sortBy: "name", order: "asc" } })).toEqual({
+      page: 1,
+      limit: 10,
+      sortBy: "name",
+      order: "asc",
+    })
   })
 
   it("reads a framework's searchParams object and renamed keys", () => {
-    expect(parseListQuery({ q: "dock", page: ["2", "9"], other: undefined }, { keys: { search: "q" } })).toEqual({ page: 2, limit: 20, search: "dock" })
+    expect(parseListQuery({ q: "dock", page: ["2", "9"], other: undefined }, { keys: { search: "q" } })).toEqual({
+      page: 2,
+      limit: 20,
+      search: "dock",
+    })
   })
 })
 
 describe("serializeListQuery", () => {
   it("leaves defaults out and keeps the other keys of the base", () => {
     expect(serializeListQuery({ page: 1, limit: 20 }).toString()).toBe("")
-    expect(serializeListQuery({ page: 2, limit: 20, search: "gate" }, { base: "status=online&page=7" }).toString()).toBe("status=online&page=2&search=gate")
+    expect(
+      serializeListQuery({ page: 2, limit: 20, search: "gate" }, { base: "status=online&page=7" }).toString(),
+    ).toBe("status=online&page=2&search=gate")
   })
 
   it("writes order only with a sortBy, and every field when complete", () => {
     expect(serializeListQuery({ page: 1, limit: 20, order: "desc" }).toString()).toBe("")
-    expect(serializeListQuery({ page: 1, limit: 20, sortBy: "name", order: "desc" }).toString()).toBe("sortBy=name&order=desc")
+    expect(serializeListQuery({ page: 1, limit: 20, sortBy: "name", order: "desc" }).toString()).toBe(
+      "sortBy=name&order=desc",
+    )
     expect(serializeListQuery({ page: 1, limit: 20 }, { complete: true }).toString()).toBe("page=1&limit=20")
   })
 
@@ -142,7 +167,9 @@ describe("useListQuery", () => {
     window.history.replaceState(null, "", "/devices?status=online#list")
     const { result } = renderHook(() => useListQuery())
     act(() => result.current.setPage(2))
-    expect(window.location.pathname + window.location.search + window.location.hash).toBe("/devices?status=online&page=2#list")
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(
+      "/devices?status=online&page=2#list",
+    )
     expect(result.current.query.page).toBe(2)
     expect(historyAdapter.readOnServer?.()).toBe("")
     window.history.replaceState(null, "", "/")

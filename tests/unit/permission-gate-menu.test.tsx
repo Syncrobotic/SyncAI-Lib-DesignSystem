@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { TooltipProvider } from "@/registry/syncrobotic/ui/tooltip"
 

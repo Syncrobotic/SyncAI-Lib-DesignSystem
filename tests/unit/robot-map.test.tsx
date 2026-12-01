@@ -63,7 +63,15 @@ function Both({ onSelect }: { onSelect?: (id: string | null) => void }) {
   }
   return (
     <>
-      <RobotMap label="Map of North site" width={60} height={36} zones={zones} robots={robots} selectedId={selected} onSelect={pick} />
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        zones={zones}
+        robots={robots}
+        selectedId={selected}
+        onSelect={pick}
+      />
       <RobotMapList label="Robots on North site" robots={robots} zones={zones} selectedId={selected} onSelect={pick} />
     </>
   )
@@ -81,7 +89,11 @@ describe("RobotMap", () => {
     expect(hint.textContent).toContain("North is 30° clockwise from the top")
     // The robots on the map are drawn, not Tab stops: the list is where each is reached.
     expect(map.querySelectorAll("[data-robot-id]")).toHaveLength(3)
-    expect(within(map).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Zoom in", "Zoom out", "Show the whole site"])
+    expect(
+      within(map)
+        .getAllByRole("button")
+        .map((b) => b.getAttribute("aria-label")),
+    ).toEqual(["Zoom in", "Zoom out", "Show the whole site"])
   })
 
   it("names abnormal robots' state on the map; calm ones are only their shape and name", () => {
@@ -165,7 +177,16 @@ describe("RobotMap", () => {
 
   it("Esc clears the selection only when there is one", () => {
     const onSelect = vi.fn()
-    render(<RobotMap label="Map of North site" width={60} height={36} robots={robots} selectedId="amr-07" onSelect={onSelect} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        robots={robots}
+        selectedId="amr-07"
+        onSelect={onSelect}
+      />,
+    )
     fireEvent.keyDown(region(), { key: "Escape" })
     expect(onSelect).toHaveBeenCalledWith(null, undefined)
   })
@@ -179,8 +200,22 @@ describe("RobotMap", () => {
         zones={zones}
         robots={robots}
         paths={[
-          { id: "a", kind: "planned", points: [[1, 1], [10, 10]] },
-          { id: "b", kind: "travelled", points: [[1, 1], [5, 1]] },
+          {
+            id: "a",
+            kind: "planned",
+            points: [
+              [1, 1],
+              [10, 10],
+            ],
+          },
+          {
+            id: "b",
+            kind: "travelled",
+            points: [
+              [1, 1],
+              [5, 1],
+            ],
+          },
         ]}
       />,
     )
@@ -246,8 +281,16 @@ describe("pointInPolygon", () => {
 
 describe("occupancy grid", () => {
   // Two rows of two cells, row 0 at the bottom as ROS sends it: [unknown, free] below, [occupied, half] above.
-  const grid: RobotMapGrid = { width: 2, height: 2, resolution: 0.5, origin: { x: -1, y: -2 }, data: new Int8Array([-1, 0, 100, 50]) }
-  const pixel = (px: Uint8ClampedArray, col: number, row: number) => [...px.slice((row * 2 + col) * 4, (row * 2 + col) * 4 + 4)]
+  const grid: RobotMapGrid = {
+    width: 2,
+    height: 2,
+    resolution: 0.5,
+    origin: { x: -1, y: -2 },
+    data: new Int8Array([-1, 0, 100, 50]),
+  }
+  const pixel = (px: Uint8ClampedArray, col: number, row: number) => [
+    ...px.slice((row * 2 + col) * 4, (row * 2 + col) * 4 + 4),
+  ]
 
   it("rasterises each value for the two masks, top row first", () => {
     const px = rasteriseGrid(grid)
@@ -341,7 +384,9 @@ describe("occupancy grid", () => {
   it("shows a costmap that updates faster than it encodes: the encode in flight finishes, only the ones between are skipped", async () => {
     const canvas = fakeCanvas()
     try {
-      const at = (data: Int8Array) => <RobotMap label="Map of North site" width={60} height={36} costmap={{ ...grid, data }} />
+      const at = (data: Int8Array) => (
+        <RobotMap label="Map of North site" width={60} height={36} costmap={{ ...grid, data }} />
+      )
       const { rerender } = render(at(cells(10)))
       rerender(at(cells(20)))
       rerender(at(cells(30)))
@@ -362,14 +407,18 @@ describe("occupancy grid", () => {
   it("draws the costmap over the floorplan, and between the grid's hatch and obstacles without one", async () => {
     const canvas = fakeCanvas()
     try {
-      const { rerender } = render(<RobotMap label="Map of North site" grid={grid} costmap={grid} floorplan="/plan.png" />)
+      const { rerender } = render(
+        <RobotMap label="Map of North site" grid={grid} costmap={grid} floorplan="/plan.png" />,
+      )
       await canvas.finish(0)
       await canvas.finish(1)
       const floor = document.querySelector('image[href="/plan.png"]')!
       const cost = document.querySelector("[data-layer=costmap]")!
       expect(floor.compareDocumentPosition(cost) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       rerender(<RobotMap label="Map of North site" grid={grid} costmap={grid} />)
-      const layers = [...document.querySelectorAll("[data-layer=grid] > *")].map((el) => el.getAttribute("data-layer") ?? el.getAttribute("mask") ?? el.tagName)
+      const layers = [...document.querySelectorAll("[data-layer=grid] > *")].map(
+        (el) => el.getAttribute("data-layer") ?? el.getAttribute("mask") ?? el.tagName,
+      )
       const costAt = layers.indexOf("costmap")
       expect(costAt).toBeGreaterThan(layers.findIndex((m) => m.includes("unknown")))
       expect(costAt).toBeLessThan(layers.findIndex((m) => m.includes("occupied")))
@@ -394,7 +443,13 @@ describe("occupancy grid", () => {
 
   it("fits a plan whose size arrives after the first render, unless the view was moved", () => {
     // 120 × 72 cells of 0.5 m: a 60 × 36 m plan, as the other tests draw.
-    const big: RobotMapGrid = { width: 120, height: 72, resolution: 0.5, origin: { x: 0, y: 0 }, data: new Int8Array(120 * 72) }
+    const big: RobotMapGrid = {
+      width: 120,
+      height: 72,
+      resolution: 0.5,
+      origin: { x: 0, y: 0 },
+      data: new Int8Array(120 * 72),
+    }
     render(<RobotMap label="Map of North site" width={60} height={36} robots={robots} />)
     const fitted = left("amr-07")
     cleanup()
@@ -441,7 +496,12 @@ describe("laser scans", () => {
     expect(left[0]).toBeCloseTo(10)
     expect(left[1]).toBeCloseTo(7)
     // Beams 3 to 6 are all invalid, so a Float32Array of the whole scan gives the same three points.
-    expect(scanToPoints({ ...scan, angleIncrement: Math.PI / 2, ranges: Float32Array.from(scan.ranges) }, { x: 10, y: 10, heading: 90 })).toHaveLength(3)
+    expect(
+      scanToPoints(
+        { ...scan, angleIncrement: Math.PI / 2, ranges: Float32Array.from(scan.ranges) },
+        { x: 10, y: 10, heading: 90 },
+      ),
+    ).toHaveLength(3)
     // Facing up (0°), the beam ahead goes up the plan.
     const [, up] = scanToPoints(scan, { x: 0, y: 5, heading: 0 }) as [[number, number], [number, number]]
     expect(up[0]).toBeCloseTo(0)
@@ -451,7 +511,15 @@ describe("laser scans", () => {
   })
 
   it("draws one path per scan, of dots, in a neutral ink", () => {
-    render(<RobotMap label="Map of North site" width={60} height={36} robots={robots} scans={[scan, { ...scan, robotId: "amr-14" }, { ...scan, robotId: "gone" }]} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        robots={robots}
+        scans={[scan, { ...scan, robotId: "amr-14" }, { ...scan, robotId: "gone" }]}
+      />,
+    )
     const drawn = document.querySelectorAll("[data-scan]")
     // amr-14 and amr-07 have headings; a scan from a robot not on the map is not drawn.
     expect(drawn).toHaveLength(2)
@@ -469,7 +537,8 @@ describe("editing", () => {
   const px = (x: number, y: number) => ({ clientX: 320 + (x - 30) * k, clientY: 166 + (y - 18) * k })
   const press = (el: Element, at: { clientX: number; clientY: number }, more: object = {}) =>
     fireEvent.pointerDown(el, { pointerId: 1, button: 0, pointerType: "mouse", ...at, ...more })
-  const release = (el: Element, at: { clientX: number; clientY: number }) => fireEvent.pointerUp(el, { pointerId: 1, button: 0, pointerType: "mouse", ...at })
+  const release = (el: Element, at: { clientX: number; clientY: number }) =>
+    fireEvent.pointerUp(el, { pointerId: 1, button: 0, pointerType: "mouse", ...at })
   const tap = (el: Element, at: { clientX: number; clientY: number }) => {
     press(el, at)
     release(el, at)
@@ -483,7 +552,12 @@ describe("editing", () => {
   }
 
   /** The app's side: it owns the waypoints and zones, the map asks for changes. */
-  function Editor(props: Partial<React.ComponentProps<typeof RobotMap>> & { onDraw?: (p: RobotMapPoint[]) => void; start?: RobotMapPoint[] }) {
+  function Editor(
+    props: Partial<React.ComponentProps<typeof RobotMap>> & {
+      onDraw?: (p: RobotMapPoint[]) => void
+      start?: RobotMapPoint[]
+    },
+  ) {
     const [waypoints, setWaypoints] = React.useState<RobotMapPoint[]>(props.start ?? [])
     const [zs, setZones] = React.useState(zones)
     return (
@@ -623,7 +697,15 @@ describe("editing", () => {
   })
 
   it("draws the waypoints' line in the in-progress blue only when it is the planned route", () => {
-    render(<Editor start={[[1, 1], [5, 5]]} waypointsPlanned />)
+    render(
+      <Editor
+        start={[
+          [1, 1],
+          [5, 5],
+        ]}
+        waypointsPlanned
+      />,
+    )
     expect(document.querySelector('[data-path="waypoints"]')!.getAttribute("class")).toContain("stroke-info")
   })
 
@@ -675,7 +757,17 @@ describe("editing", () => {
 
   it("editable zones: a corner drags with the pointer and moves with the keys", () => {
     const onZonesChange = vi.fn()
-    render(<RobotMap label="Map of North site" width={60} height={36} zones={zones} mode="zone" editableZones onZonesChange={onZonesChange} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        zones={zones}
+        mode="zone"
+        editableZones
+        onZonesChange={onZonesChange}
+      />,
+    )
     expect(banner()).toContain("drag a corner to move it")
     const corner = document.querySelector('[data-zone-vertex="cold|0"]')!
     press(corner, px(44, 0))
@@ -689,7 +781,16 @@ describe("editing", () => {
 
   it("snaps placements to the grid given, and keeps them on the plan", () => {
     const changed = vi.fn()
-    render(<RobotMap label="Map of North site" width={60} height={36} mode="waypoints" snap={0.5} onWaypointsChange={changed} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        mode="waypoints"
+        snap={0.5}
+        onWaypointsChange={changed}
+      />,
+    )
     tap(region(), px(10.37, 4.8))
     expect(changed).toHaveBeenLastCalledWith([[10.5, 5]])
     tap(region(), { clientX: 2, clientY: 2 })
@@ -698,12 +799,27 @@ describe("editing", () => {
 
   it("the right button pans while editing and adds nothing", () => {
     const changed = vi.fn()
-    render(<RobotMap label="Map of North site" width={60} height={36} robots={robots} mode="waypoints" onWaypointsChange={changed} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60}
+        height={36}
+        robots={robots}
+        mode="waypoints"
+        onWaypointsChange={changed}
+      />,
+    )
     key("+")
     const before = left("amr-07")
     press(region(), px(30, 18), { button: 2 })
     fireEvent.pointerMove(region(), { pointerId: 1, clientX: px(30, 18).clientX - 40, clientY: px(30, 18).clientY })
-    fireEvent.pointerUp(region(), { pointerId: 1, button: 2, pointerType: "mouse", clientX: px(30, 18).clientX - 40, clientY: px(30, 18).clientY })
+    fireEvent.pointerUp(region(), {
+      pointerId: 1,
+      button: 2,
+      pointerType: "mouse",
+      clientX: px(30, 18).clientX - 40,
+      clientY: px(30, 18).clientY,
+    })
     expect(left("amr-07")).toBeCloseTo(before - 40, 0)
     expect(changed).not.toHaveBeenCalled()
   })
@@ -715,7 +831,15 @@ describe("editing", () => {
   }
 
   it("a waypoint drag cancelled by pointercancel, a second finger or Esc puts it back and says so", () => {
-    render(<Editor mode="waypoints" start={[[10, 10], [20, 10]]} />)
+    render(
+      <Editor
+        mode="waypoints"
+        start={[
+          [10, 10],
+          [20, 10],
+        ]}
+      />,
+    )
     // pointercancel (the browser took the gesture).
     press(handleAt(0), px(10, 10))
     fireEvent.pointerMove(handleAt(0), { pointerId: 1, ...px(12, 14) })
@@ -768,7 +892,14 @@ describe("editing", () => {
         <button type="button" onClick={() => setWaypoints((w) => w.slice(1))}>
           Reached
         </button>
-        <RobotMap label="Map of North site" width={60} height={36} mode="waypoints" waypoints={waypoints} onWaypointsChange={setWaypoints} />
+        <RobotMap
+          label="Map of North site"
+          width={60}
+          height={36}
+          mode="waypoints"
+          waypoints={waypoints}
+          onWaypointsChange={setWaypoints}
+        />
       </>
     )
   }
@@ -780,7 +911,15 @@ describe("editing", () => {
     ])
 
   it("keeps the selection on the same waypoint when the app drops an earlier one, so Delete removes the one selected", () => {
-    render(<Following start={[[10, 10], [20, 10], [30, 10]]} />)
+    render(
+      <Following
+        start={[
+          [10, 10],
+          [20, 10],
+          [30, 10],
+        ]}
+      />,
+    )
     tap(handleAt(1), px(20, 10))
     expect(handleAt(1).dataset.state).toBe("selected")
     reached()
@@ -793,7 +932,14 @@ describe("editing", () => {
   })
 
   it("lets go of a waypoint the app removed, rather than act on another", () => {
-    render(<Following start={[[10, 10], [20, 10]]} />)
+    render(
+      <Following
+        start={[
+          [10, 10],
+          [20, 10],
+        ]}
+      />,
+    )
     tap(handleAt(0), px(10, 10))
     reached()
     expect(handleAt(0).dataset.state).toBeUndefined()
@@ -802,7 +948,14 @@ describe("editing", () => {
   })
 
   it("drops a carry whose waypoint the app removed, so it never moves the next waypoint picked", () => {
-    render(<Following start={[[30, 18], [40, 10]]} />)
+    render(
+      <Following
+        start={[
+          [30, 18],
+          [40, 10],
+        ]}
+      />,
+    )
     fireEvent.focus(region())
     key("Enter")
     key("ArrowDown")
@@ -815,19 +968,37 @@ describe("editing", () => {
   })
 
   it("Esc during a keyboard carry puts the carried waypoint back in its own slot when the list changed under it", () => {
-    render(<Following start={[[10, 10], [30, 18], [40, 10]]} />)
+    render(
+      <Following
+        start={[
+          [10, 10],
+          [30, 18],
+          [40, 10],
+        ]}
+      />,
+    )
     fireEvent.focus(region())
     // The crosshair starts at the centre, (30, 18): Enter picks up waypoint 2.
     key("Enter")
     expect(said()).toBe("Waypoint 2 picked up. Arrow keys move it, Enter drops it, Esc puts it back.")
     key("ArrowDown")
-    expect(handlePoints()).toEqual([[10, 10], [30, 19], [40, 10]])
+    expect(handlePoints()).toEqual([
+      [10, 10],
+      [30, 19],
+      [40, 10],
+    ])
     reached()
     key("ArrowDown")
-    expect(handlePoints()).toEqual([[30, 20], [40, 10]])
+    expect(handlePoints()).toEqual([
+      [30, 20],
+      [40, 10],
+    ])
     key("Escape")
     expect(said()).toBe("Move cancelled")
-    expect(handlePoints()).toEqual([[30, 18], [40, 10]])
+    expect(handlePoints()).toEqual([
+      [30, 18],
+      [40, 10],
+    ])
   })
 
   it("says where the crosshair is once the arrow keys rest, and where a goal points while it turns", () => {
@@ -867,14 +1038,32 @@ describe("editing", () => {
 
   it("snaps to the last snap line inside an edge that is off the snap grid", () => {
     const changed = vi.fn()
-    render(<RobotMap label="Map of North site" width={60.3} height={36} mode="waypoints" snap={0.5} onWaypointsChange={changed} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={60.3}
+        height={36}
+        mode="waypoints"
+        snap={0.5}
+        onWaypointsChange={changed}
+      />,
+    )
     tap(region(), { clientX: 639, clientY: 166 })
     expect(changed.mock.lastCall![0]).toEqual([[60, 18]])
   })
 
   it("draws the crosshair where Enter would place it, on the snap grid", () => {
     const changed = vi.fn()
-    render(<RobotMap label="Map of North site" width={61} height={36} mode="waypoints" snap={2} onWaypointsChange={changed} />)
+    render(
+      <RobotMap
+        label="Map of North site"
+        width={61}
+        height={36}
+        mode="waypoints"
+        snap={2}
+        onWaypointsChange={changed}
+      />,
+    )
     fireEvent.focus(region())
     expect(document.querySelector("[data-slot=robot-map-cursor]")!.textContent).toBe("30.0, 18.0 m")
     key("Enter")

@@ -113,7 +113,12 @@ export const ButtonGroupPagination: S = {
         <ChevronLeft aria-hidden="true" />
       </Button>
       {[1, 2, 3].map((n) => (
-        <Button key={n} variant={n === 2 ? "secondary" : "outline"} size="icon" aria-current={n === 2 ? "page" : undefined}>
+        <Button
+          key={n}
+          variant={n === 2 ? "secondary" : "outline"}
+          size="icon"
+          aria-current={n === 2 ? "page" : undefined}
+        >
           {n}
         </Button>
       ))}
@@ -166,7 +171,12 @@ export const ButtonGroupPlayback: S = {
         <Button variant="outline" size="icon" aria-label="Back 10 seconds">
           <SkipBack aria-hidden="true" />
         </Button>
-        <Button variant="outline" size="icon" aria-label={playing ? "Pause" : "Play"} onClick={() => setPlaying((p) => !p)}>
+        <Button
+          variant="outline"
+          size="icon"
+          aria-label={playing ? "Pause" : "Play"}
+          onClick={() => setPlaying((p) => !p)}
+        >
           {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         </Button>
         <Button variant="outline" size="icon" aria-label="Forward 10 seconds">

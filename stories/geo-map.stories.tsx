@@ -1,6 +1,13 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { GeoMap, GeoMapList, type GeoMapFence, type GeoMapGoal, type GeoMapRobot, type GeoPoint } from "@/registry/syncrobotic/ui/geo-map"
+import {
+  GeoMap,
+  GeoMapList,
+  type GeoMapFence,
+  type GeoMapGoal,
+  type GeoMapRobot,
+  type GeoPoint,
+} from "@/registry/syncrobotic/ui/geo-map"
 import { geoGoalToGeoPoseStamped, navSatFixToGeo, type RosNavSatFix } from "@/registry/syncrobotic/lib/ros"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
@@ -18,7 +25,12 @@ const near =
     lat: centre.lat + north / 111320,
     lon: centre.lon + east / (111320 * Math.cos((centre.lat * Math.PI) / 180)),
   })
-const box = (at: (e: number, n: number) => GeoPoint, e0: number, n0: number, e1: number, n1: number) => [at(e0, n0), at(e1, n0), at(e1, n1), at(e0, n1)]
+const box = (at: (e: number, n: number) => GeoPoint, e0: number, n0: number, e1: number, n1: number) => [
+  at(e0, n0),
+  at(e1, n0),
+  at(e1, n1),
+  at(e0, n1),
+]
 
 // ---------------------------------------------------------------------------------------------------------------------
 // A solar farm patrolled at night: the perimeter is the work area, the substation is out of bounds. No tiles: robots in
@@ -27,7 +39,12 @@ const box = (at: (e: number, n: number) => GeoPoint, e0: number, n0: number, e1:
 
 const solar = near({ lat: 24.8812, lon: 121.1468 })
 const patrolFences: GeoMapFence[] = [
-  { id: "perimeter", kind: "allowed", label: "Solar farm", points: [solar(-260, -150), solar(240, -150), solar(260, 140), solar(-240, 160)] },
+  {
+    id: "perimeter",
+    kind: "allowed",
+    label: "Solar farm",
+    points: [solar(-260, -150), solar(240, -150), solar(260, 140), solar(-240, 160)],
+  },
   { id: "substation", kind: "keep-out", label: "Substation", points: box(solar, 110, -85, 180, -35) },
 ]
 const patrolRoute = [solar(-220, -120), solar(200, -120), solar(220, 0), solar(60, 120), solar(-200, 130)]
@@ -43,8 +60,26 @@ const patrolRobots: GeoMapRobot[] = [
     accuracy: 0.02,
     trail: [solar(-220, -120), solar(-100, -121), solar(20, -119)],
   },
-  { id: "p2", name: "Patrol-2", ...solar(-150, 60), heading: 200, status: "warning", statusLabel: "Battery 14 %", fix: "gps", accuracy: 3.2 },
-  { id: "p3", name: "Patrol-3", ...solar(-230, -60), heading: 0, status: "normal", statusLabel: "Charging", fix: "rtk-float", accuracy: 0.4 },
+  {
+    id: "p2",
+    name: "Patrol-2",
+    ...solar(-150, 60),
+    heading: 200,
+    status: "warning",
+    statusLabel: "Battery 14 %",
+    fix: "gps",
+    accuracy: 3.2,
+  },
+  {
+    id: "p3",
+    name: "Patrol-3",
+    ...solar(-230, -60),
+    heading: 0,
+    status: "normal",
+    statusLabel: "Charging",
+    fix: "rtk-float",
+    accuracy: 0.4,
+  },
   { id: "p4", name: "Patrol-4", ...solar(40, 90), status: "normal", statusLabel: "Waiting", fix: "none" },
 ]
 
@@ -52,7 +87,14 @@ const patrolRobots: GeoMapRobot[] = [
 function WithList({ title, ...props }: { title: string } & Partial<React.ComponentProps<typeof GeoMap>>) {
   const [view, setView] = React.useState("map")
   const [selected, setSelected] = React.useState<string | null>(null)
-  const shared = { label: `Map of ${title}`, robots: patrolRobots, fences: patrolFences, selectedId: selected, onSelect: (id: string | null) => setSelected(id), ...props }
+  const shared = {
+    label: `Map of ${title}`,
+    robots: patrolRobots,
+    fences: patrolFences,
+    selectedId: selected,
+    onSelect: (id: string | null) => setSelected(id),
+    ...props,
+  }
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
@@ -86,8 +128,22 @@ function SideBySide() {
   const [selected, setSelected] = React.useState<string | null>("p2")
   return (
     <div className="grid w-full gap-4 lg:grid-cols-[2fr_1fr]">
-      <GeoMap label="Map of Solar farm" robots={patrolRobots} fences={patrolFences} route={patrolRoute} routeActive selectedId={selected} onSelect={setSelected} />
-      <GeoMapList label="Robots on Solar farm" robots={patrolRobots} fences={patrolFences} selectedId={selected} onSelect={setSelected} />
+      <GeoMap
+        label="Map of Solar farm"
+        robots={patrolRobots}
+        fences={patrolFences}
+        route={patrolRoute}
+        routeActive
+        selectedId={selected}
+        onSelect={setSelected}
+      />
+      <GeoMapList
+        label="Robots on Solar farm"
+        robots={patrolRobots}
+        fences={patrolFences}
+        selectedId={selected}
+        onSelect={setSelected}
+      />
     </div>
   )
 }
@@ -103,7 +159,12 @@ export const GeoMapSelected: S = {
 
 const farm = near({ lat: 24.9, lon: 121.2 })
 const farmFences: GeoMapFence[] = [
-  { id: "farm", kind: "allowed", label: "Hillside farm", points: [farm(-280, -190), farm(280, -190), farm(280, 250), farm(-280, 250)] },
+  {
+    id: "farm",
+    kind: "allowed",
+    label: "Hillside farm",
+    points: [farm(-280, -190), farm(280, -190), farm(280, 250), farm(-280, 250)],
+  },
   { id: "pond", kind: "keep-out", label: "Pond", points: box(farm, 100, 95, 200, 190) },
 ]
 const sprayRoute = [farm(40, -160), farm(240, -160), farm(240, -100), farm(40, -100), farm(40, -40)]
@@ -119,8 +180,26 @@ const farmRobots: GeoMapRobot[] = [
     accuracy: 0.02,
     trail: [farm(-156, -160), farm(-156, 140), farm(-152, 145), farm(-148, 140), farm(-148, -165 + 10)],
   },
-  { id: "sprayer-2", name: "Sprayer-2", ...farm(140, -160), heading: 90, status: "active", statusLabel: "Spraying", fix: "rtk-float", accuracy: 0.3 },
-  { id: "scout-3", name: "Scout-3", ...farm(-40, 200), heading: 180, status: "normal", statusLabel: "Parked", fix: "dgps", accuracy: 0.9 },
+  {
+    id: "sprayer-2",
+    name: "Sprayer-2",
+    ...farm(140, -160),
+    heading: 90,
+    status: "active",
+    statusLabel: "Spraying",
+    fix: "rtk-float",
+    accuracy: 0.3,
+  },
+  {
+    id: "scout-3",
+    name: "Scout-3",
+    ...farm(-40, 200),
+    heading: 180,
+    status: "normal",
+    statusLabel: "Parked",
+    fix: "dgps",
+    accuracy: 0.9,
+  },
 ]
 
 /** Watches the page's theme, so the tiles' own style (light or dark) follows it, as a product's tile server would. */
@@ -154,7 +233,13 @@ function Orchard() {
         selectedId={selected}
         onSelect={setSelected}
       />
-      <GeoMapList label="Robots on Hillside farm" robots={farmRobots} fences={farmFences} selectedId={selected} onSelect={setSelected} />
+      <GeoMapList
+        label="Robots on Hillside farm"
+        robots={farmRobots}
+        fences={farmFences}
+        selectedId={selected}
+        onSelect={setSelected}
+      />
     </div>
   )
 }
@@ -178,15 +263,50 @@ const fixMessage = (at: GeoPoint, status: number, sigma: number | null): RosNavS
   latitude: at.lat,
   longitude: at.lon,
   altitude: 112,
-  position_covariance: sigma === null ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [sigma ** 2, 0, 0, 0, sigma ** 2, 0, 0, 0, (2 * sigma) ** 2],
+  position_covariance:
+    sigma === null ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [sigma ** 2, 0, 0, 0, sigma ** 2, 0, 0, 0, (2 * sigma) ** 2],
   position_covariance_type: sigma === null ? 0 : 2,
 })
 const fixRobots: GeoMapRobot[] = [
-  { id: "d1", name: "Courier-1", status: "active", statusLabel: "Delivering", heading: 45, ...navSatFixToGeo(fixMessage(yard(-12, 6), 2, 0.012)) },
-  { id: "d2", name: "Courier-2", status: "active", statusLabel: "Delivering", heading: 120, ...navSatFixToGeo(fixMessage(yard(-2, -6), 2, 0.3)) },
-  { id: "d3", name: "Courier-3", status: "normal", statusLabel: "Waiting", heading: 270, ...navSatFixToGeo(fixMessage(yard(9, 8), 1, 0.7)) },
-  { id: "d4", name: "Courier-4", status: "normal", statusLabel: "Waiting", heading: 180, ...navSatFixToGeo(fixMessage(yard(12, -5), 0, 2.4)) },
-  { id: "d5", name: "Courier-5", status: "warning", statusLabel: "Waiting for a fix", ...navSatFixToGeo(fixMessage(yard(-10, -9), -1, null)) },
+  {
+    id: "d1",
+    name: "Courier-1",
+    status: "active",
+    statusLabel: "Delivering",
+    heading: 45,
+    ...navSatFixToGeo(fixMessage(yard(-12, 6), 2, 0.012)),
+  },
+  {
+    id: "d2",
+    name: "Courier-2",
+    status: "active",
+    statusLabel: "Delivering",
+    heading: 120,
+    ...navSatFixToGeo(fixMessage(yard(-2, -6), 2, 0.3)),
+  },
+  {
+    id: "d3",
+    name: "Courier-3",
+    status: "normal",
+    statusLabel: "Waiting",
+    heading: 270,
+    ...navSatFixToGeo(fixMessage(yard(9, 8), 1, 0.7)),
+  },
+  {
+    id: "d4",
+    name: "Courier-4",
+    status: "normal",
+    statusLabel: "Waiting",
+    heading: 180,
+    ...navSatFixToGeo(fixMessage(yard(12, -5), 0, 2.4)),
+  },
+  {
+    id: "d5",
+    name: "Courier-5",
+    status: "warning",
+    statusLabel: "Waiting for a fix",
+    ...navSatFixToGeo(fixMessage(yard(-10, -9), -1, null)),
+  },
 ]
 
 /**
@@ -212,7 +332,15 @@ function GoalMode({ confirmGoal = true }: { confirmGoal?: boolean }) {
   const sent = goal ? geoGoalToGeoPoseStamped(goal) : null
   return (
     <div className="flex w-full flex-col gap-3">
-      <GeoMap label="Map of Solar farm: send Patrol-3 somewhere" robots={patrolRobots} fences={patrolFences} mode="goal" goal={goal} onGoal={setGoal} confirmGoal={confirmGoal} />
+      <GeoMap
+        label="Map of Solar farm: send Patrol-3 somewhere"
+        robots={patrolRobots}
+        fences={patrolFences}
+        mode="goal"
+        goal={goal}
+        onGoal={setGoal}
+        confirmGoal={confirmGoal}
+      />
       <p className="text-sm text-muted-foreground tabular-nums">
         {sent
           ? `Sent to Patrol-3: ${sent.pose.position.latitude.toFixed(6)}, ${sent.pose.position.longitude.toFixed(6)}${goal?.heading === undefined ? ", any heading" : `, heading ${goal.heading}°`}`
@@ -257,7 +385,11 @@ export const GeoMapLoading: S = {
 export const GeoMapError: S = {
   render: () => (
     <div className="flex w-full flex-col gap-4">
-      <GeoMap label="Map of Solar farm" error="Robot positions could not be loaded. The fleet server did not answer." onRetry={() => {}} />
+      <GeoMap
+        label="Map of Solar farm"
+        error="Robot positions could not be loaded. The fleet server did not answer."
+        onRetry={() => {}}
+      />
       <GeoMapList label="Robots on Solar farm" error="Robot positions could not be loaded." onRetry={() => {}} />
     </div>
   ),

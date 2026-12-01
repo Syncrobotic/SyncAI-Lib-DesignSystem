@@ -1,10 +1,17 @@
-// @syncrobotic/map-workspace-demo v0.61.0 · update: npx shadcn add @syncrobotic/map-workspace-demo --overwrite
+// @syncrobotic/map-workspace-demo v0.64.0 · update: npx shadcn add @syncrobotic/map-workspace-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { feedback } from "@/registry/syncrobotic/lib/feedback"
-import { MapWorkspaceContent, MapWorkspaceRobots, sampleMapAlarms, sampleMapRobots, sampleMapSite, sampleMapZones } from "@/registry/syncrobotic/blocks/map-workspace"
+import {
+  MapWorkspaceContent,
+  MapWorkspaceRobots,
+  sampleMapAlarms,
+  sampleMapRobots,
+  sampleMapSite,
+  sampleMapZones,
+} from "@/registry/syncrobotic/blocks/map-workspace"
 
 // MapWorkspaceContent on sample data in a sample app shell: the map-workspace demo, to see it working or to start a
 // prototype.
@@ -38,7 +45,15 @@ export function MapWorkspace() {
       environment="staging"
       user={sampleUser}
       bleed
-      actions={<MapWorkspaceRobots robots={sampleMapRobots} zones={sampleMapZones} selectedId={selected} onSelect={pick} labels={labels} />}
+      actions={
+        <MapWorkspaceRobots
+          robots={sampleMapRobots}
+          zones={sampleMapZones}
+          selectedId={selected}
+          onSelect={pick}
+          labels={labels}
+        />
+      }
     >
       <MapWorkspaceContent
         site={sampleMapSite}

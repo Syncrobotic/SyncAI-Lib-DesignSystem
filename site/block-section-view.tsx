@@ -43,7 +43,17 @@ const chip = "inline-flex min-h-(--h-sm) items-center rounded-xs bg-muted px-2 f
  * (site/when-near.tsx); until then a box of about its height stands in. A chart's twenty Patterns blocks drawn in the
  * page would add 450 KB of HTML.
  */
-export function BlockSectionView({ block: b, heading: H = "h3", install, near: lazy = false }: { block: BlockSectionData; heading?: "h3" | "h4"; install: React.ReactNode; near?: boolean }) {
+export function BlockSectionView({
+  block: b,
+  heading: H = "h3",
+  install,
+  near: lazy = false,
+}: {
+  block: BlockSectionData
+  heading?: "h3" | "h4"
+  install: React.ReactNode
+  near?: boolean
+}) {
   const ref = React.useRef<HTMLElement>(null)
   const isNear = useNear(ref, lazy)
   const shown = !lazy || isNear
@@ -62,7 +72,11 @@ export function BlockSectionView({ block: b, heading: H = "h3", install, near: l
               <CopyButton value={b.markdown} variant="outline" label={`Copy ${b.title} as Markdown`}>
                 Markdown
               </CopyButton>
-              <CopyButton value={promptFor(b.origin, b.title, b.href, b.name)} variant="outline" label={`Copy a prompt for ${b.title}`}>
+              <CopyButton
+                value={promptFor(b.origin, b.title, b.href, b.name)}
+                variant="outline"
+                label={`Copy a prompt for ${b.title}`}
+              >
                 Prompt
               </CopyButton>
             </div>
@@ -132,7 +146,12 @@ export function BlockSectionView({ block: b, heading: H = "h3", install, near: l
  */
 function Standin({ block: b }: { block: BlockSectionData }) {
   const w = b.viewport === "desktop" ? 1280 : 390
-  const box = { "--frame-w": `${w}px`, "--frame-phone": "390px", "--frame-ar": `${w} / ${b.height}`, "--frame-h": `${b.height}px` } as React.CSSProperties
+  const box = {
+    "--frame-w": `${w}px`,
+    "--frame-phone": "390px",
+    "--frame-ar": `${w} / ${b.height}`,
+    "--frame-h": `${b.height}px`,
+  } as React.CSSProperties
   return (
     <div aria-hidden="true" className="flex flex-col gap-3">
       <div className="h-32 rounded-md border border-border bg-card sm:h-25" />
@@ -148,7 +167,7 @@ function Standin({ block: b }: { block: BlockSectionData }) {
         <div className="min-h-(--h-row) border-b border-border py-2">
           <div className="h-(--h-sm) sm:box-content sm:p-1" />
         </div>
-        <div className="@container specimen p-0 sm:p-4">
+        <div className="specimen @container p-0 sm:p-4">
           <div
             style={box}
             className={cn(

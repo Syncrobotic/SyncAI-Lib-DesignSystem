@@ -1,4 +1,4 @@
-// @syncrobotic/message-actions v0.53.0 · update: npx shadcn add @syncrobotic/message-actions --overwrite
+// @syncrobotic/message-actions v0.64.0 · update: npx shadcn add @syncrobotic/message-actions --overwrite
 "use client"
 
 import * as React from "react"
@@ -147,7 +147,10 @@ export function MessageActions({
   const hush = quiet && feedback === null
 
   return (
-    <div data-slot="message-actions" className={cn("flex min-w-0 flex-col gap-2", showReasons && "basis-full", className)}>
+    <div
+      data-slot="message-actions"
+      className={cn("flex min-w-0 flex-col gap-2", showReasons && "basis-full", className)}
+    >
       <div role="group" aria-label={l.group} className="flex flex-wrap items-center gap-1">
         {count > 1 && (
           <div role="group" aria-label={l.versions} data-slot="message-actions-versions" className="flex items-center">
@@ -183,10 +186,21 @@ export function MessageActions({
         )}
         <div data-slot="message-actions-buttons" className={cn("flex items-center gap-1", hush && quietClass)}>
           {copyText !== undefined && (
-            <CopyButton value={copyText} labels={{ copy: l.copy, copied: l.copied, failed: l.copyFailed }} className="text-muted-foreground hover:text-foreground" />
+            <CopyButton
+              value={copyText}
+              labels={{ copy: l.copy, copied: l.copied, failed: l.copyFailed }}
+              className="text-muted-foreground hover:text-foreground"
+            />
           )}
           {onRegenerate && (
-            <Button data-slot="message-actions-regenerate" variant="ghost" size="icon-sm" aria-label={l.regenerate} onClick={onRegenerate} className="text-muted-foreground hover:text-foreground">
+            <Button
+              data-slot="message-actions-regenerate"
+              variant="ghost"
+              size="icon-sm"
+              aria-label={l.regenerate}
+              onClick={onRegenerate}
+              className="text-muted-foreground hover:text-foreground"
+            >
               <RotateCw aria-hidden="true" />
             </Button>
           )}

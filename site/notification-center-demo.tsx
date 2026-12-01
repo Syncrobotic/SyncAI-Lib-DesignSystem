@@ -15,9 +15,19 @@ export function NotificationCenterDemo() {
       current="#overview"
       title="Overview"
       user={sampleUser}
-      actions={<NotificationCenter defaultOpen focusOnOpen={false} now={sampleNow} timeZone="Asia/Taipei" settingsHref="#settings/notifications" />}
+      actions={
+        <NotificationCenter
+          defaultOpen
+          focusOnOpen={false}
+          now={sampleNow}
+          timeZone="Asia/Taipei"
+          settingsHref="#settings/notifications"
+        />
+      }
     >
-      <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border ring-dashed">Your page</div>
+      <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border">
+        Your page
+      </div>
     </AppShell>
   )
 }

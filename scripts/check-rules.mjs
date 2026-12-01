@@ -30,7 +30,8 @@ const fail = (file, line, msg) => {
 
 // A focus style that shows: an outline, ring, border, underline or shadow under a focus or highlight state, or a wrapper
 // that draws one. A fill alone (focus:bg-accent, data-[highlighted]:bg-accent) does not count.
-const STATE = /(?:^|:)(?:focus-visible|focus|focus-within|data-\[highlighted\]|data-highlighted|aria-selected|data-\[selected=true\])(?::|$)/
+const STATE =
+  /(?:^|:)(?:focus-visible|focus|focus-within|data-\[highlighted\]|data-highlighted|aria-selected|data-\[selected=true\])(?::|$)/
 const WRAPPER = /(?:^|:)(?:has-focus-visible|has-\[[^\]]*focus-visible[^\]]*\])(?::|$)/
 const DRAWS = /^-?(?:outline-(?!none$|hidden$|offset)|outline$|ring(?:-|$)|border(?:-|$)|underline|decoration-|shadow)/
 // Splits a class at its last colon outside brackets: variants, then the utility.
@@ -70,9 +71,17 @@ for (const file of ROOTS.flatMap(walk)) {
     // 1 and 2: focus
     for (const m of line.matchAll(/(["'`])((?:(?!\1).)*\boutline-none\b(?:(?!\1).)*)\1/g)) {
       const cls = m[2]
-      if (/\bfocus-visible:outline-none\b/.test(cls) && !/\boutline-none\b(?<!focus-visible:outline-none)/.test(cls.replace(/focus-visible:outline-none/g, ""))) continue
+      if (
+        /\bfocus-visible:outline-none\b/.test(cls) &&
+        !/\boutline-none\b(?<!focus-visible:outline-none)/.test(cls.replace(/focus-visible:outline-none/g, ""))
+      )
+        continue
       if (OUTLINE_VARIANT.test(cls) && !/focus-visible:outline-solid/.test(cls)) {
-        fail(file, n, "`outline-none` cancels `focus-visible:outline-*` in Tailwind 4, so no ring draws. Drop `outline-none`.")
+        fail(
+          file,
+          n,
+          "`outline-none` cancels `focus-visible:outline-*` in Tailwind 4, so no ring draws. Drop `outline-none`.",
+        )
         continue
       }
       // A class list split over several strings in cn(…): look at its neighbours too.
@@ -91,22 +100,36 @@ for (const file of ROOTS.flatMap(walk)) {
         return out
       }
       const near = [line, ...strings(i - 1, -1), ...strings(i + 1, 1)].join("\n")
-      const above = lines.slice(Math.max(0, i - 3), i + 1).join("\n")
+      // From three lines above the element's opening tag, which may start lines before its className.
+      let tag = i
+      while (tag > 0 && i - tag < 12 && !/<[A-Za-z]/.test(lines[tag] ?? "")) tag--
+      const above = lines.slice(Math.max(0, tag - 3), i + 1).join("\n")
       if (!showsFocus(near) && !/focus-ring:/.test(above))
-        fail(file, n, "`outline-none` with no visible focus in its place. Add one, or a `// focus-ring:` comment saying where focus shows.")
+        fail(
+          file,
+          n,
+          "`outline-none` with no visible focus in its place. Add one, or a `// focus-ring:` comment saying where focus shows.",
+        )
     }
 
     // 7: timers kept
     if (file.includes("registry/syncrobotic/") && /(?<![\w.])(?:window\.)?setTimeout\(/.test(line)) {
-      const kept = /(?:=|return|\()\s*(?:window\.)?setTimeout\(/.test(line) && !/(?:=>|\(\))\s*(?:window\.)?setTimeout\(/.test(line)
+      const kept =
+        /(?:=|return|\()\s*(?:window\.)?setTimeout\(/.test(line) &&
+        !/(?:=>|\(\))\s*(?:window\.)?setTimeout\(/.test(line)
       if (!kept && !/new Promise/.test(line) && !/timer-ok:/.test(lines.slice(Math.max(0, i - 3), i + 1).join("\n")))
-        fail(file, n, "a timer whose handle is thrown away cannot be cleared on unmount: store it (`ref.current = setTimeout(…)`) and clear it in the effect's cleanup")
+        fail(
+          file,
+          n,
+          "a timer whose handle is thrown away cannot be cleared on unmount: store it (`ref.current = setTimeout(…)`) and clear it in the effect's cleanup",
+        )
     }
 
     // 3: battery thresholds
     const batteryLine = /battery/i.test(line)
     if (batteryLine) {
-      for (const m of line.matchAll(/\bbattery\w*\s*(?:<|<=)\s*(\d+)/gi)) if (m[1] !== "15") fail(file, n, `battery warns below 15 %, not ${m[1]}`)
+      for (const m of line.matchAll(/\bbattery\w*\s*(?:<|<=)\s*(\d+)/gi))
+        if (m[1] !== "15") fail(file, n, `battery warns below 15 %, not ${m[1]}`)
       if (/<Meter\b/.test(line) || /label:\s*["'][^"']*battery/i.test(line)) {
         const low = line.match(/\blow[=:]\s*\{?\s*(\d+)/)
         if (low && low[1] !== "15") fail(file, n, `a battery Meter takes low 15, not ${low[1]}`)
@@ -116,7 +139,11 @@ for (const file of ROOTS.flatMap(walk)) {
   })
 
   // 4: chart blocks
-  if (file.includes("registry/syncrobotic/blocks/") && /<ChartContainer\b/.test(src) && !/<ChartTable\b|<Table\b/.test(src))
+  if (
+    file.includes("registry/syncrobotic/blocks/") &&
+    /<ChartContainer\b/.test(src) &&
+    !/<ChartTable\b|<Table\b/.test(src)
+  )
     fail(file, 1, "a chart block needs a table view: a Chart / Table switch with ChartTable (see bar-chart-missions)")
 
   // 5: graph blocks
@@ -125,9 +152,17 @@ for (const file of ROOTS.flatMap(walk)) {
 
   // 6: map blocks. `<RobotMap\b` would also match RobotMapList, so the tag must end there.
   if (file.includes("registry/syncrobotic/blocks/") && /<RobotMap[\s/>]/.test(src) && !/<RobotMapList\b/.test(src))
-    fail(file, 1, "a map block needs a text view: RobotMapList beside the map, or in a Robots sheet (see map-workspace)")
+    fail(
+      file,
+      1,
+      "a map block needs a text view: RobotMapList beside the map, or in a Robots sheet (see map-workspace)",
+    )
   if (file.includes("registry/syncrobotic/blocks/") && /<GeoMap[\s/>]/.test(src) && !/<GeoMapList\b/.test(src))
-    fail(file, 1, "a map block needs a text view: GeoMapList beside the map, or in a Robots sheet (see the geo-map stories)")
+    fail(
+      file,
+      1,
+      "a map block needs a text view: GeoMapList beside the map, or in a Robots sheet (see the geo-map stories)",
+    )
 }
 
 if (bad) {

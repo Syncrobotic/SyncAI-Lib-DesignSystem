@@ -24,7 +24,12 @@ export const TraceFailedStep: S = {
     <Trace>
       <TraceItem status="done" title="Load site map" duration={420} />
       <TraceItem status="done" title="Plan route" duration={1260} />
-      <TraceItem status="error" title="Drive to door 3" description="Path blocked by a pallet at corridor B-4 for 30 s." duration={34_100} />
+      <TraceItem
+        status="error"
+        title="Drive to door 3"
+        description="Path blocked by a pallet at corridor B-4 for 30 s."
+        duration={34_100}
+      />
       <TraceItem status="skipped" title="Take photo" />
       <TraceItem status="done" title="Return to dock" duration={52_000} />
     </Trace>
@@ -40,7 +45,14 @@ export const TraceExpandable: S = {
           <TraceCode>{`{ "waypoints": 14, "length_m": 212.4, "eta_s": 168 }`}</TraceCode>
         </TraceDetail>
       </TraceItem>
-      <TraceItem status="error" title="Open door 3" meta="door-api" duration={5000} description="Timed out after 5 s." defaultOpen>
+      <TraceItem
+        status="error"
+        title="Open door 3"
+        meta="door-api"
+        duration={5000}
+        description="Timed out after 5 s."
+        defaultOpen
+      >
         <TraceDetail label="Request">
           <TraceCode>POST /doors/3/open {`{ "badge": "robot-7F3A" }`}</TraceCode>
         </TraceDetail>
@@ -58,7 +70,12 @@ export const TraceNested: S = {
       <TraceItem status="done" title="Night patrol · North" duration={1_412_000} defaultOpen>
         <Trace size="sm">
           <TraceItem status="done" title="Gate A" duration={312_000} />
-          <TraceItem status="warning" title="Gate B" description="Door left open; photo sent to security." duration={498_000} />
+          <TraceItem
+            status="warning"
+            title="Gate B"
+            description="Door left open; photo sent to security."
+            duration={498_000}
+          />
           <TraceItem status="done" title="Parking lot" duration={602_000} />
         </Trace>
       </TraceItem>
@@ -70,14 +87,32 @@ export const TraceNested: S = {
 export const TraceAgentToolCalls: S = {
   render: () => (
     <Trace>
-      <TraceItem status="done" icon={<Search />} title="search_events" meta={`{ site: "hall-b", since: "22:00" }`} duration={180} />
-      <TraceItem status="done" icon={<Camera />} title="get_snapshot" meta={`{ robot: "7F3A", camera: "front" }`} duration={940} />
+      <TraceItem
+        status="done"
+        icon={<Search />}
+        title="search_events"
+        meta={`{ site: "hall-b", since: "22:00" }`}
+        duration={180}
+      />
+      <TraceItem
+        status="done"
+        icon={<Camera />}
+        title="get_snapshot"
+        meta={`{ robot: "7F3A", camera: "front" }`}
+        duration={940}
+      />
       <TraceItem status="done" icon={<Bot />} title="Reasoning" duration={2300} defaultOpen>
         <p className="text-sm text-muted-foreground">
-          Three door events at gate B after 22:00 and the snapshot shows the door ajar. Likely the latch, not an intrusion.
+          Three door events at gate B after 22:00 and the snapshot shows the door ajar. Likely the latch, not an
+          intrusion.
         </p>
       </TraceItem>
-      <TraceItem status="running" icon={<Wrench />} title="create_work_order" meta={`{ door: "B", priority: "normal" }`} />
+      <TraceItem
+        status="running"
+        icon={<Wrench />}
+        title="create_work_order"
+        meta={`{ door: "B", priority: "normal" }`}
+      />
     </Trace>
   ),
 }
@@ -97,14 +132,26 @@ export const TraceWaterfall: S = {
 export const TraceWithHeader: S = {
   render: () => (
     <div className="flex flex-col gap-2">
-      <TraceHeader title="Firmware 2.4.1 rollout" status="warning" duration={1_920_000} counts={{ done: 5, warning: 1 }}>
+      <TraceHeader
+        title="Firmware 2.4.1 rollout"
+        status="warning"
+        duration={1_920_000}
+        counts={{ done: 5, warning: 1 }}
+      >
         <Button size="sm" variant="outline">
           <RotateCw aria-hidden="true" /> Retry
         </Button>
       </TraceHeader>
       <Trace>
         {["7F3A", "DAA6", "9E37", "1715", "B54C"].map((id) => (
-          <TraceItem key={id} status="done" icon={<Cpu />} title={`Robot ${id}`} meta="2.4.0 → 2.4.1" duration={300_000 + id.charCodeAt(0) * 400} />
+          <TraceItem
+            key={id}
+            status="done"
+            icon={<Cpu />}
+            title={`Robot ${id}`}
+            meta="2.4.0 → 2.4.1"
+            duration={300_000 + id.charCodeAt(0) * 400}
+          />
         ))}
         <TraceItem
           status="warning"
@@ -132,7 +179,14 @@ export const TraceDense: S = {
 export const TraceAuditLog: S = {
   render: () => (
     <Trace>
-      <TraceItem status="done" icon={<MapPin />} title="Map edited" meta="lin@site" time="09:41" description="Zone C marked no-go." />
+      <TraceItem
+        status="done"
+        icon={<MapPin />}
+        title="Map edited"
+        meta="lin@site"
+        time="09:41"
+        description="Zone C marked no-go."
+      />
       <TraceItem status="done" icon={<Route />} title="Route published" meta="lin@site" time="09:44" />
       <TraceItem
         status="warning"

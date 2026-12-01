@@ -1,4 +1,4 @@
-// @syncrobotic/wizard-commission v0.53.0 · update: npx shadcn add @syncrobotic/wizard-commission --overwrite
+// @syncrobotic/wizard-commission v0.64.0 · update: npx shadcn add @syncrobotic/wizard-commission --overwrite
 "use client"
 
 import * as React from "react"
@@ -21,7 +21,11 @@ const checks = ["Robot answers on the network", "Battery above 50 %", "Cameras a
  * finished steps can be revisited from the stepper. The self-check shows each check as it passes, in-progress blue for
  * the one running.
  */
-export function WizardCommission({ onDone }: { onDone?: (robot: { serial: string; site: string; dock: string; name: string }) => void }) {
+export function WizardCommission({
+  onDone,
+}: {
+  onDone?: (robot: { serial: string; site: string; dock: string; name: string }) => void
+}) {
   const [step, setStep] = React.useState(1)
   const [serial, setSerial] = React.useState("")
   const [site, setSite] = React.useState("")
@@ -40,7 +44,8 @@ export function WizardCommission({ onDone }: { onDone?: (robot: { serial: string
 
   const next = () => {
     const e: Record<string, string | undefined> = {}
-    if (step === 1 && !/^SR-[0-9A-F]{4}$/i.test(serial.trim())) e.serial = "Enter the serial on the robot's label, e.g. SR-9E37."
+    if (step === 1 && !/^SR-[0-9A-F]{4}$/i.test(serial.trim()))
+      e.serial = "Enter the serial on the robot's label, e.g. SR-9E37."
     if (step === 2 && !site) e.site = "Choose the site the robot works at."
     if (step === 2 && !dock) e.dock = "Choose its home dock."
     if (step === 4 && !name.trim()) e.name = "Give it a name your team will say on the radio."
@@ -58,7 +63,11 @@ export function WizardCommission({ onDone }: { onDone?: (robot: { serial: string
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6">
-      <PageHeader title="Add a robot" description="Have the robot switched on and within 10 m of its dock." className="pb-0" />
+      <PageHeader
+        title="Add a robot"
+        description="Have the robot switched on and within 10 m of its dock."
+        className="pb-0"
+      />
       <Stepper value={done ? 5 : step} onValueChange={setStep} navigable="done">
         <StepperItem title="Identify" />
         <StepperItem title="Place" />
@@ -89,7 +98,13 @@ export function WizardCommission({ onDone }: { onDone?: (robot: { serial: string
           <>
             {step === 1 && (
               <Field label="Serial number" hint="On the label under the robot's handle." error={errors.serial}>
-                <Input value={serial} onChange={(e) => setSerial(e.target.value)} autoComplete="off" spellCheck={false} placeholder="SR-0000" />
+                <Input
+                  value={serial}
+                  onChange={(e) => setSerial(e.target.value)}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="SR-0000"
+                />
               </Field>
             )}
             {step === 2 && (
@@ -133,8 +148,7 @@ export function WizardCommission({ onDone }: { onDone?: (robot: { serial: string
                           <span className="size-2 rounded-full bg-border" />
                         )}
                       </span>
-                      <span className={state === "waiting" ? "text-muted-foreground" : ""}>{c}</span>
-                      {" "}
+                      <span className={state === "waiting" ? "text-muted-foreground" : ""}>{c}</span>{" "}
                       <span className="sr-only">{state}</span>
                     </li>
                   )

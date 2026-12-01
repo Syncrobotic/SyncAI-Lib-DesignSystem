@@ -91,7 +91,9 @@ describe("useDebouncedCallback", () => {
   it("a new delay gives a new function and drops the call the old one was holding", () => {
     vi.useFakeTimers()
     const fn = vi.fn()
-    const { result, rerender } = renderHook(({ delay }) => useDebouncedCallback(fn, delay), { initialProps: { delay: 300 } })
+    const { result, rerender } = renderHook(({ delay }) => useDebouncedCallback(fn, delay), {
+      initialProps: { delay: 300 },
+    })
     const first = result.current
     act(() => result.current("x"))
     rerender({ delay: 500 })
@@ -153,7 +155,9 @@ describe("props that reset local state", () => {
   it("NotificationCenter replaces its list when the product passes a new one", () => {
     const { rerender } = render(<NotificationCenter now={sampleNow} notifications={sampleNotifications} />)
     expect(screen.getByRole("button", { name: /Notifications, 3 unread/ })).toBeTruthy()
-    rerender(<NotificationCenter now={sampleNow} notifications={sampleNotifications.map((n) => ({ ...n, read: true }))} />)
+    rerender(
+      <NotificationCenter now={sampleNow} notifications={sampleNotifications.map((n) => ({ ...n, read: true }))} />,
+    )
     expect(screen.getByRole("button", { name: "Notifications" })).toBeTruthy()
   })
 })
@@ -161,7 +165,13 @@ describe("props that reset local state", () => {
 describe("ListDetail", () => {
   const screenWidth = (wide: boolean) =>
     vi.spyOn(window, "matchMedia").mockImplementation(
-      (q: string) => ({ matches: wide && q.includes("min-width"), media: q, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList,
+      (q: string) =>
+        ({
+          matches: wide && q.includes("min-width"),
+          media: q,
+          addEventListener() {},
+          removeEventListener() {},
+        }) as unknown as MediaQueryList,
     )
 
   it("opens on the first robot on a wide screen", () => {

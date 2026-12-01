@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-work-order-demo v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-work-order-demo --overwrite
+// @syncrobotic/maintenance-work-order-demo v0.64.0 · update: npx shadcn add @syncrobotic/maintenance-work-order-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -19,7 +19,9 @@ export function MaintenanceWorkOrder() {
       <MaintenanceWorkOrderContent
         order={order}
         timeZone="Asia/Taipei"
-        onStepChange={async (step, done) => setOrder((o) => ({ ...o, steps: o.steps.map((s) => (s.id === step.id ? { ...s, done } : s)) }))}
+        onStepChange={async (step, done) =>
+          setOrder((o) => ({ ...o, steps: o.steps.map((s) => (s.id === step.id ? { ...s, done } : s)) }))
+        }
         onNotesChange={() => {}}
         onSignOff={async () => setOrder((o) => ({ ...o, signedOffBy: sampleUser.name }))}
       />

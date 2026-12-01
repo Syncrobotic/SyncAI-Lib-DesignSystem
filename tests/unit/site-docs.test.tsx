@@ -37,7 +37,10 @@ describe("keyboard tables", () => {
     expect(k.includes("`") || words.has(k)).toBe(true)
   })
   it.each(cells)("%s: %s uses the one notation", (_, k) => {
-    for (const p of parseKeys(k)) if ("keys" in p) for (const key of p.keys) expect(key).not.toMatch(/^(Escape|Page Up|Page Down|Arrow.*|Up|Down|Left|Right|Return|Del)$/)
+    for (const p of parseKeys(k))
+      if ("keys" in p)
+        for (const key of p.keys)
+          expect(key).not.toMatch(/^(Escape|Page Up|Page Down|Arrow.*|Up|Down|Left|Right|Return|Del)$/)
   })
   it("draws keys as kbd, words and the slash between alternatives as text, a chord as one group", () => {
     const { container } = render(<KeyCell keys="Hold `Enter` / `Space` 2 s, or `Shift`+`Tab` away" />)
@@ -67,7 +70,8 @@ describe("example titles", () => {
     expect(storyTitle(story, component)).toBe(title)
   })
   it("every example title says something", () => {
-    for (const i of items) if (i.examples) for (const n of i.examples.only ?? []) expect(storyTitle(n, i.name).length).toBeGreaterThan(0)
+    for (const i of items)
+      if (i.examples) for (const n of i.examples.only ?? []) expect(storyTitle(n, i.name).length).toBeGreaterThan(0)
   })
 })
 

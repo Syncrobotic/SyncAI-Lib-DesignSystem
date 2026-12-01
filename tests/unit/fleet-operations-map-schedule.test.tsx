@@ -1,8 +1,18 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { ListDetailContent, sampleActivity } from "@/registry/syncrobotic/blocks/list-detail"
-import { MapWorkspaceContent, sampleMapAlarms, sampleMapRobots, sampleMapSite, sampleMapZones } from "@/registry/syncrobotic/blocks/map-workspace"
-import { MissionScheduleContent, sampleMissionLanes, sampleScheduleWindows } from "@/registry/syncrobotic/blocks/mission-schedule"
+import {
+  MapWorkspaceContent,
+  sampleMapAlarms,
+  sampleMapRobots,
+  sampleMapSite,
+  sampleMapZones,
+} from "@/registry/syncrobotic/blocks/map-workspace"
+import {
+  MissionScheduleContent,
+  sampleMissionLanes,
+  sampleScheduleWindows,
+} from "@/registry/syncrobotic/blocks/mission-schedule"
 import { sampleRobots } from "@/registry/syncrobotic/blocks/fleet-table"
 import { StepUpCancelledError } from "@/registry/syncrobotic/hooks/use-step-up"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
@@ -32,7 +42,16 @@ describe("MapWorkspaceContent", () => {
   const stop = { state: "ready" as const, onStop: () => {}, onRelease: () => {} }
 
   it("draws the selected robot from props, and keeps the stop for a viewer who may do nothing else", () => {
-    render(<MapWorkspaceContent {...base} alarms={sampleMapAlarms} stop={stop} can={() => false} onPause={() => {}} onAcknowledge={() => {}} />)
+    render(
+      <MapWorkspaceContent
+        {...base}
+        alarms={sampleMapAlarms}
+        stop={stop}
+        can={() => false}
+        onPause={() => {}}
+        onAcknowledge={() => {}}
+      />,
+    )
     expect(screen.getByRole("heading", { name: "Patrol dog 9C44" })).toBeTruthy()
     expect(screen.getAllByText("Needs attention").length).toBeGreaterThan(0)
     expectDisabledWithReason(screen.getByRole("button", { name: "Pause" }), /You need the robots:command permission/)
@@ -43,8 +62,13 @@ describe("MapWorkspaceContent", () => {
   })
 
   it("runs Pause as a promise: a cancelled step-up says nothing, a failure is worded by its code", async () => {
-    const onPause = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("ROBOT_BUSY"))
-    render(<MapWorkspaceContent {...base} onPause={onPause} labels={{ errors: { ROBOT_BUSY: "It is mid-manoeuvre." } }} />)
+    const onPause = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("ROBOT_BUSY"))
+    render(
+      <MapWorkspaceContent {...base} onPause={onPause} labels={{ errors: { ROBOT_BUSY: "It is mid-manoeuvre." } }} />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Pause" }))
     await flush()
     expect(onPause).toHaveBeenCalledWith(expect.objectContaining({ id: "9C44" }))
@@ -57,8 +81,13 @@ describe("MapWorkspaceContent", () => {
   it("stamps a report once it lags, and says nothing while it is live", () => {
     const now = Date.parse("2026-11-29T06:00:00Z")
     const thresholds = { laggingAfterMs: 60_000, staleAfterMs: 300_000 }
-    const robots = sampleMapRobots.map((r) => ({ ...r, reportedAt: new Date(now - (r.id === "9C44" ? 600_000 : 5_000)).toISOString() }))
-    const { container, rerender } = render(<MapWorkspaceContent {...base} robots={robots} thresholds={thresholds} now={now} />)
+    const robots = sampleMapRobots.map((r) => ({
+      ...r,
+      reportedAt: new Date(now - (r.id === "9C44" ? 600_000 : 5_000)).toISOString(),
+    }))
+    const { container, rerender } = render(
+      <MapWorkspaceContent {...base} robots={robots} thresholds={thresholds} now={now} />,
+    )
     expect(container.querySelector("[data-freshness='stale']")).toBeTruthy()
     rerender(<MapWorkspaceContent {...base} robots={robots} selectedId="7F3A" thresholds={thresholds} now={now} />)
     expect(container.querySelector("[data-slot='freshness-stamp']")).toBeNull()
@@ -87,7 +116,14 @@ describe("ListDetailContent", () => {
 
   it("pages from the server's total, and sends a search back to page 1", () => {
     const onQueryChange = vi.fn()
-    render(<ListDetailContent page={page(sampleRobots.slice(0, 2), 30)} query={{ ...query, page: 3 }} onQueryChange={onQueryChange} searchDelay={0} />)
+    render(
+      <ListDetailContent
+        page={page(sampleRobots.slice(0, 2), 30)}
+        query={{ ...query, page: 3 }}
+        onQueryChange={onQueryChange}
+        searchDelay={0}
+      />,
+    )
     expect(screen.getByText("5–6 of 30")).toBeTruthy()
     fireEvent.change(screen.getByRole("searchbox", { name: "Filter robots" }), { target: { value: "dock" } })
     expect(onQueryChange).toHaveBeenLastCalledWith({ page: 1, limit: 2, search: "dock" })
@@ -102,11 +138,23 @@ describe("ListDetailContent", () => {
   it("disables Pause with the reason; a cancelled step-up says nothing; a failure is worded by its code", async () => {
     const robot = sampleRobots[0]!
     const props = { page: page([robot], 1), query, onQueryChange: () => {}, selectedId: robot.id }
-    const { rerender } = render(<ListDetailContent {...props} onPause={() => {}} can={permissionsFrom(["robots:read"])} stop={{ onStop: () => {}, onRelease: () => {} }} />)
+    const { rerender } = render(
+      <ListDetailContent
+        {...props}
+        onPause={() => {}}
+        can={permissionsFrom(["robots:read"])}
+        stop={{ onStop: () => {}, onRelease: () => {} }}
+      />,
+    )
     expectDisabledWithReason(screen.getByRole("button", { name: "Pause" }), /You need the robots:command permission/)
     expect(screen.getByRole("button", { name: /Emergency stop.*7F3A/ })).toBeTruthy()
-    const onPause = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("ROBOT_BUSY"))
-    rerender(<ListDetailContent {...props} onPause={onPause} labels={{ errors: { ROBOT_BUSY: "It is mid-manoeuvre." } }} />)
+    const onPause = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("ROBOT_BUSY"))
+    rerender(
+      <ListDetailContent {...props} onPause={onPause} labels={{ errors: { ROBOT_BUSY: "It is mid-manoeuvre." } }} />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Pause" }))
     await flush()
     expect(screen.queryByRole("alert")).toBeNull()
@@ -116,9 +164,13 @@ describe("ListDetailContent", () => {
   })
 
   it("words an error by its code, and forbidden hides the list", () => {
-    const { rerender } = render(<ListDetailContent page={page([], 0)} query={query} onQueryChange={() => {}} state="error" error={rateLimited} />)
+    const { rerender } = render(
+      <ListDetailContent page={page([], 0)} query={query} onQueryChange={() => {}} state="error" error={rateLimited} />,
+    )
     expectWordedByCode()
-    rerender(<ListDetailContent page={page(sampleRobots, 8)} query={query} onQueryChange={() => {}} state="forbidden" />)
+    rerender(
+      <ListDetailContent page={page(sampleRobots, 8)} query={query} onQueryChange={() => {}} state="forbidden" />,
+    )
     expect(screen.queryByText(sampleRobots[0]!.name)).toBeNull()
     expect(screen.getAllByText("You do not have access to this").length).toBeGreaterThan(0)
   })
@@ -151,12 +203,25 @@ describe("MissionScheduleContent", () => {
   const lanes = sampleMissionLanes.tonight
 
   it("places missions by their own times and writes them through Intl", () => {
-    render(<MissionScheduleContent lanes={page(lanes, 4)} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} window={window} now={null} timeZone="Asia/Taipei" />)
+    render(
+      <MissionScheduleContent
+        lanes={page(lanes, 4)}
+        query={{ page: 1, limit: 20 }}
+        onQueryChange={() => {}}
+        window={window}
+        now={null}
+        timeZone="Asia/Taipei"
+      />,
+    )
     const lane = screen.getAllByRole("list", { name: "Patrol dog 1715 missions" }).at(-1)!
     const said = within(lane)
       .getAllByRole("listitem")
       .map((li) => li.querySelector(".sr-only")?.textContent)
-    expect(said).toEqual(["Car park, Done, 18:30–20:30", "Car park, Running, 22:00–00:00", "Car park, Planned, 03:00–05:00"])
+    expect(said).toEqual([
+      "Car park, Done, 18:30–20:30",
+      "Car park, Running, 22:00–00:00",
+      "Car park, Planned, 03:00–05:00",
+    ])
     expect(screen.getByText("Patrol dog 9E37, Loading bay at 00:00 cannot run as planned")).toBeTruthy()
   })
 
@@ -188,9 +253,21 @@ describe("MissionScheduleContent", () => {
   it("disables Schedule with the reason; a cancelled step-up says nothing; a failure is worded by its code", async () => {
     const props = { lanes: page(lanes, 4), query, onQueryChange: () => {}, window, timeZone: "Asia/Taipei" }
     const { rerender } = render(<MissionScheduleContent {...props} can={() => false} onSchedule={() => {}} />)
-    expectDisabledWithReason(screen.getByRole("button", { name: "Schedule mission" }), /You need the missions:write permission/)
-    const onSchedule = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("SITE_LOCKED"))
-    rerender(<MissionScheduleContent {...props} onSchedule={onSchedule} labels={{ errors: { SITE_LOCKED: "The site is locked tonight." } }} />)
+    expectDisabledWithReason(
+      screen.getByRole("button", { name: "Schedule mission" }),
+      /You need the missions:write permission/,
+    )
+    const onSchedule = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("SITE_LOCKED"))
+    rerender(
+      <MissionScheduleContent
+        {...props}
+        onSchedule={onSchedule}
+        labels={{ errors: { SITE_LOCKED: "The site is locked tonight." } }}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Schedule mission" }))
     await flush()
     expect(screen.queryByText("The site is locked tonight.")).toBeNull()
@@ -201,14 +278,27 @@ describe("MissionScheduleContent", () => {
 
   it("words an error by its code, and forbidden hides the lanes", () => {
     const props = { query, onQueryChange: () => {}, window, timeZone: "Asia/Taipei" }
-    const { rerender } = render(<MissionScheduleContent {...props} lanes={page([], 0)} state="error" error={rateLimited} />)
+    const { rerender } = render(
+      <MissionScheduleContent {...props} lanes={page([], 0)} state="error" error={rateLimited} />,
+    )
     expectWordedByCode()
     rerender(<MissionScheduleContent {...props} lanes={page(lanes, 4)} state="forbidden" />)
     expect(screen.queryByText("Patrol dog 7F3A")).toBeNull()
   })
 
   it("writes its words and times in the reader's language", () => {
-    render(<MissionScheduleContent lanes={page(lanes, 4)} query={query} onQueryChange={() => {}} window={window} now={null} locale="zh-TW" timeZone="Asia/Taipei" labels={zh.missionScheduleLabels} />)
+    render(
+      <MissionScheduleContent
+        lanes={page(lanes, 4)}
+        query={query}
+        onQueryChange={() => {}}
+        window={window}
+        now={null}
+        locale="zh-TW"
+        timeZone="Asia/Taipei"
+        labels={zh.missionScheduleLabels}
+      />,
+    )
     expect(screen.getByText("18:00 至 06:00")).toBeTruthy()
     expect(screen.getAllByText("無法照計畫執行").length).toBeGreaterThan(0)
   })

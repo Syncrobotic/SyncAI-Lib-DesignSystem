@@ -1,10 +1,17 @@
-// @syncrobotic/area-chart-battery v0.53.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
+// @syncrobotic/area-chart-battery v0.64.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
 "use client"
 
 import * as React from "react"
 import { Area, AreaChart, CartesianGrid, ReferenceLine, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader, CardFigure } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = { battery: { label: "Battery", color: 1, unit: "%" } } satisfies ChartConfig
@@ -29,15 +36,17 @@ export function AreaChartBattery() {
             Battery · Patrol dog 7F3A <span className="font-normal text-muted-foreground">· %</span>
           </>
         }
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       >
         <CardFigure value="61 %" />
         <p className="text-xs text-muted-foreground">Charged 14:00–14:40 at Dock 2</p>
       </CardDataHeader>
       {view === "chart" ? (
-        <ChartContainer config={config} label={`Battery of 7F3A by hour over the shift, with the ${dock} % return level`} className="h-48">
+        <ChartContainer
+          config={config}
+          label={`Battery of 7F3A by hour over the shift, with the ${dock} % return level`}
+          className="h-48"
+        >
           <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="t" {...chartAxis} interval="equidistantPreserveStart" />
@@ -47,9 +56,22 @@ export function AreaChartBattery() {
               y={dock}
               stroke="var(--muted-foreground)"
               strokeDasharray="4 4"
-              label={{ value: "Returns to dock", position: "insideBottomLeft", fill: "var(--muted-foreground)", fontSize: 12 }}
+              label={{
+                value: "Returns to dock",
+                position: "insideBottomLeft",
+                fill: "var(--muted-foreground)",
+                fontSize: 12,
+              }}
             />
-            <Area dataKey="battery" type="linear" stroke="var(--color-battery)" strokeWidth={2} fill="var(--color-battery)" fillOpacity={0.12} {...chartMotion} />
+            <Area
+              dataKey="battery"
+              type="linear"
+              stroke="var(--color-battery)"
+              strokeWidth={2}
+              fill="var(--color-battery)"
+              fillOpacity={0.12}
+              {...chartMotion}
+            />
           </AreaChart>
         </ChartContainer>
       ) : (

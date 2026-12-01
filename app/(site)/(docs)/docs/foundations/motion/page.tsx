@@ -81,12 +81,17 @@ export default function MotionPage() {
       >
         <MotionPatterns />
         <p className="text-sm text-muted-foreground">
-          CSS uses the tokens directly (<Code>duration-(--motion-base) ease-(--ease-standard)</Code>). JavaScript animation (motion/react) imports the same
-          values from <Code>site/motion.ts</Code>; a unit test fails if they drift from the theme file.
+          CSS uses the tokens directly (<Code>duration-(--motion-base) ease-(--ease-standard)</Code>). JavaScript
+          animation (motion/react) imports the same values from <Code>site/motion.ts</Code>; a unit test fails if they
+          drift from the theme file.
         </p>
       </Section>
 
-      <Section id="components" title="In the components" lead="Every component uses one of the patterns, from the theme. CI fails a component that skips them.">
+      <Section
+        id="components"
+        title="In the components"
+        lead="Every component uses one of the patterns, from the theme. CI fails a component that skips them."
+      >
         <TokenTable
           head={["Pattern", "Utility", "Components"]}
           rows={[
@@ -95,24 +100,40 @@ export default function MotionPage() {
               <Code key="u">animate-appear · animate-disappear</Code>,
               "Dialog, Alert dialog, Popover, Dropdown menu, Select, Tooltip, Toast, Alert, Alarm, island notices, tab panels, field errors",
             ],
-            ["Sheet", <Code key="u">animate-sheet-in-* · animate-sheet-out-*</Code>, "Sheet (bottom, right, left); scrims fade in with animate-fade-in"],
+            [
+              "Sheet",
+              <Code key="u">animate-sheet-in-* · animate-sheet-out-*</Code>,
+              "Sheet (bottom, right, left); scrims fade in with animate-fade-in",
+            ],
             ["Expand / collapse", <Code key="u">animate-expand · animate-collapse</Code>, "Accordion"],
-            ["Press", <Code key="u">press</Code>, "Button, Toggle, Segmented control, Emergency stop, Dock, island zones, list rows, app-shell navigation"],
+            [
+              "Press",
+              <Code key="u">press</Code>,
+              "Button, Toggle, Segmented control, Emergency stop, Dock, island zones, list rows, app-shell navigation",
+            ],
             [
               "Swap",
               <Code key="u">transition-[opacity,scale] · duration-(--motion-fast) ease-(--ease-standard)</Code>,
               "Copy button, Command (the check on a picked row), Table and Data grid sort arrows, Image grid selection",
             ],
-            ["Move", <Code key="u">transition · duration-(--motion-base) ease-(--ease-standard)</Code>, "Switch thumb, Slide to release, Progress"],
+            [
+              "Move",
+              <Code key="u">transition · duration-(--motion-base) ease-(--ease-standard)</Code>,
+              "Switch thumb, Slide to release, Progress",
+            ],
           ]}
         />
         <p className="text-sm text-muted-foreground">
-          <Code>npm run lint:motion</Code> checks that overlays animate in and out, that every button presses, and that no component writes its own duration or
-          easing.
+          <Code>npm run lint:motion</Code> checks that overlays animate in and out, that every button presses, and that
+          no component writes its own duration or easing.
         </p>
       </Section>
 
-      <Section id="timing" title="Timing rules" lead="Shared across products, so every app behaves the same under pressure.">
+      <Section
+        id="timing"
+        title="Timing rules"
+        lead="Shared across products, so every app behaves the same under pressure."
+      >
         <ol className="relative ml-1 flex flex-col border-l border-border pl-6">
           {timings.map((x) => (
             <li key={x.t} className="relative pb-6 last:pb-0">
@@ -133,15 +154,25 @@ export default function MotionPage() {
           head={["Part", "How", "Tokens"]}
           rows={[
             ["Old content", "Fades out", <Code key="c">--motion-fast · --ease-exit</Code>],
-            ["New content", "Fades in and rises 8 px, after the old one has gone", <Code key="c">--motion-base · --ease-standard</Code>],
-            ["Header, navigation, stop, island", "Stay still and stay live", <Code key="c">not in the transition</Code>],
+            [
+              "New content",
+              "Fades in and rises 8 px, after the old one has gone",
+              <Code key="c">--motion-base · --ease-standard</Code>,
+            ],
+            [
+              "Header, navigation, stop, island",
+              "Stay still and stay live",
+              <Code key="c">not in the transition</Code>,
+            ],
           ]}
         />
         <p className="text-sm text-muted-foreground">
-          Built on React&apos;s <Code>{"<ViewTransition>"}</Code> around the content only, with <Code>{":root { view-transition-name: none }"}</Code> and{" "}
-          <Code>{"::view-transition { pointer-events: none }"}</Code>. While a view transition runs, whatever takes part in it cannot be clicked, and by
-          default the whole page takes part: measured in Chromium, a stop button did not respond for the length of the animation. So the root never takes
-          part, the stop and the island are never inside a transition, and on a robot app that only switches sections, use no page transition at all.
+          Built on React&apos;s <Code>{"<ViewTransition>"}</Code> around the content only, with{" "}
+          <Code>{":root { view-transition-name: none }"}</Code> and{" "}
+          <Code>{"::view-transition { pointer-events: none }"}</Code>. While a view transition runs, whatever takes part
+          in it cannot be clicked, and by default the whole page takes part: measured in Chromium, a stop button did not
+          respond for the length of the animation. So the root never takes part, the stop and the island are never
+          inside a transition, and on a robot app that only switches sections, use no page transition at all.
         </p>
       </Section>
 
@@ -153,9 +184,17 @@ export default function MotionPage() {
         <TokenTable
           head={["Part", "How", "Tokens"]}
           rows={[
-            ["Each section", "Rises 24 px and fades in, once, when it first comes into view; never runs back", <Code key="c">--motion-sheet · --ease-standard</Code>],
+            [
+              "Each section",
+              "Rises 24 px and fades in, once, when it first comes into view; never runs back",
+              <Code key="c">--motion-sheet · --ease-standard</Code>,
+            ],
             ["Items in a section", "60 ms apart, in order", <Code key="c">--stagger: 0.06s</Code>],
-            ["Live specimens", "Move only because their data changed, every 2 to 4 s; still off screen, in a hidden tab and under reduced motion", "—"],
+            [
+              "Live specimens",
+              "Move only because their data changed, every 2 to 4 s; still off screen, in a hidden tab and under reduced motion",
+              "—",
+            ],
             ["Reduced motion, print, no JavaScript", "Everything is simply there", "—"],
           ]}
         />
@@ -172,8 +211,12 @@ export default function MotionPage() {
             text: "Animate the change from stopped to released.",
           }}
           bad={{
-            // motion-ok: the "don't" example shows the loop it forbids
-            visual: <span className="animate-pulse rounded-sm motion-reduce:animate-none bg-info-subtle px-3 py-2 text-sm text-info">New</span>,
+            visual: (
+              // motion-ok: the "don't" example shows the loop it forbids
+              <span className="animate-pulse rounded-sm bg-info-subtle px-3 py-2 text-sm text-info motion-reduce:animate-none">
+                New
+              </span>
+            ),
             text: "Loop animations to draw the eye. A pulsing badge competes with the emergency stop.",
           }}
         />

@@ -1,6 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { AgentRunOutcomeContent, sampleAgentRunOutcome, sampleAgentRunSummary, type AgentRunRobotOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import {
+  AgentRunOutcomeContent,
+  sampleAgentRunOutcome,
+  sampleAgentRunSummary,
+  type AgentRunRobotOutcome,
+} from "@/registry/syncrobotic/blocks/agent-run-outcome"
 import { AgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome-demo"
 
 afterEach(() => {
@@ -14,7 +19,9 @@ const row = (robot: string) => rows().find((r) => r.cells[0]!.textContent === ro
 const result = (robot: string) => row(robot).cells[1]!.textContent
 const said = () => document.querySelector("[data-slot=agent-run-outcome-said]")!.textContent
 const card = (label: string) =>
-  Array.from(document.querySelectorAll<HTMLElement>("[data-slot=metric-card]")).find((c) => c.textContent!.startsWith(label))!
+  Array.from(document.querySelectorAll<HTMLElement>("[data-slot=metric-card]")).find((c) =>
+    c.textContent!.startsWith(label),
+  )!
 
 describe("agent-run-outcome", () => {
   it("counts each result and lists the robots that need someone first; not verified is never a success", () => {
@@ -39,8 +46,19 @@ describe("agent-run-outcome", () => {
   })
 
   it("links back to the run's steps", () => {
-    render(<AgentRunOutcomeContent run={sampleAgentRunSummary} page={{ items: [], total: 0 }} query={{ page: 1, limit: 20 }} onQueryChange={() => {}} counts={{}} traceHref="/agents/runs/run_8c3e" />)
-    expect(screen.getByRole("link", { name: "Open the run's steps" }).getAttribute("href")).toBe("/agents/runs/run_8c3e")
+    render(
+      <AgentRunOutcomeContent
+        run={sampleAgentRunSummary}
+        page={{ items: [], total: 0 }}
+        query={{ page: 1, limit: 20 }}
+        onQueryChange={() => {}}
+        counts={{}}
+        traceHref="/agents/runs/run_8c3e"
+      />,
+    )
+    expect(screen.getByRole("link", { name: "Open the run's steps" }).getAttribute("href")).toBe(
+      "/agents/runs/run_8c3e",
+    )
     expect(screen.getByRole("heading", { name: sampleAgentRunOutcome.goal, level: 2 })).toBeTruthy()
   })
 
@@ -49,7 +67,9 @@ describe("agent-run-outcome", () => {
     const gate = new Promise<void>((r) => (finish = r))
     const retry = vi.fn(async (r: AgentRunRobotOutcome): Promise<AgentRunRobotOutcome> => {
       await gate
-      return r.robot === "AMR 07" ? { ...r, result: "succeeded", detail: "Docked at Dock 4 on retry" } : { ...r, detail: "Refused again" }
+      return r.robot === "AMR 07"
+        ? { ...r, result: "succeeded", detail: "Docked at Dock 4 on retry" }
+        : { ...r, detail: "Refused again" }
     })
     render(<AgentRunOutcome retry={retry} />)
     const button = screen.getByRole("button", { name: "Retry 2 failed" })

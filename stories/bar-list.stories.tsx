@@ -44,7 +44,12 @@ const formats: BarListItem[] = [
 export const BarListCompact: S = {
   render: () => (
     <div className="w-full max-w-xs">
-      <BarList label="Files by format" items={formats} locale="en-US" format={{ notation: "compact", maximumFractionDigits: 1 }} />
+      <BarList
+        label="Files by format"
+        items={formats}
+        locale="en-US"
+        format={{ notation: "compact", maximumFractionDigits: 1 }}
+      />
     </div>
   ),
 }
@@ -63,13 +68,21 @@ export const BarListInTable: S = {
         <TableRow>
           <TableCell className="align-top font-medium">Forklift aisles v3</TableCell>
           <TableCell className="w-1/2 min-w-40">
-            <BarList label="Top classes in Forklift aisles v3" items={classes.slice(0, 3).map((c) => ({ ...c, href: undefined }))} locale="en-US" />
+            <BarList
+              label="Top classes in Forklift aisles v3"
+              items={classes.slice(0, 3).map((c) => ({ ...c, href: undefined }))}
+              locale="en-US"
+            />
           </TableCell>
         </TableRow>
         <TableRow>
           <TableCell className="align-top font-medium">Dock cameras v2</TableCell>
           <TableCell className="w-1/2 min-w-40">
-            <BarList label="Top classes in Dock cameras v2" items={classes.slice(3, 6).map((c) => ({ ...c, href: undefined }))} locale="en-US" />
+            <BarList
+              label="Top classes in Dock cameras v2"
+              items={classes.slice(3, 6).map((c) => ({ ...c, href: undefined }))}
+              locale="en-US"
+            />
           </TableCell>
         </TableRow>
       </TableBody>

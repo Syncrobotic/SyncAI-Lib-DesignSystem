@@ -9,7 +9,15 @@ import { cn } from "@/lib/utils"
 const stagger = (s: number) => ({ "--stagger": `${s}s` }) as React.CSSProperties
 
 /** Arrival of a page or section: the one state change every navigation has. Children with `AppearItem` stagger in order. */
-export function Appear({ children, className, stagger: s = 0 }: { children: React.ReactNode; className?: string; stagger?: number }) {
+export function Appear({
+  children,
+  className,
+  stagger: s = 0,
+}: {
+  children: React.ReactNode
+  className?: string
+  stagger?: number
+}) {
   return (
     <div data-reveal="playing" className={className} style={stagger(s)}>
       {children}

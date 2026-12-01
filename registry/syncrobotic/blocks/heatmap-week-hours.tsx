@@ -1,4 +1,4 @@
-// @syncrobotic/heatmap-week-hours v0.53.0 · update: npx shadcn add @syncrobotic/heatmap-week-hours --overwrite
+// @syncrobotic/heatmap-week-hours v0.64.0 · update: npx shadcn add @syncrobotic/heatmap-week-hours --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,7 +11,12 @@ const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const hours = Array.from({ length: 12 }, (_, i) => i * 2)
 // Sample data: incidents per day and 2-hour slot over the last four weeks.
 const count = (d: number, h: number) =>
-  Math.max(0, Math.round(3 * Math.sin((h - 14) / 5) + (h >= 20 ? 3 : 0) + (d === 4 ? 2 : 0) - (d >= 5 ? 1 : 0) + ((d * 3 + h) % 4) / 2 - 1))
+  Math.max(
+    0,
+    Math.round(
+      3 * Math.sin((h - 14) / 5) + (h >= 20 ? 3 : 0) + (d === 4 ? 2 : 0) - (d >= 5 ? 1 : 0) + ((d * 3 + h) % 4) / 2 - 1,
+    ),
+  )
 // null is no data (here: the fleet server was down early on Sunday), never drawn as none.
 // Each row carries its day and each cell its hour, so drawing a cell never has to look its labels up by position.
 type Cell = { h: number; v: number | null }
@@ -42,12 +47,11 @@ export function HeatmapWeekHours() {
       <Card>
         <CardDataHeader
           title="Incidents by time of week · last 4 weeks"
-          actions={
-            <ChartViewSwitch value={view} onValueChange={setView} />
-          }
+          actions={<ChartViewSwitch value={view} onValueChange={setView} />}
         >
           <p className="text-xs text-muted-foreground tabular-nums">
-            Busiest: {peak.day} {String(peak.h).padStart(2, "0")}:00–{String(peak.h + 2).padStart(2, "0")}:00, {peak.v} incidents
+            Busiest: {peak.day} {String(peak.h).padStart(2, "0")}:00–{String(peak.h + 2).padStart(2, "0")}:00, {peak.v}{" "}
+            incidents
           </p>
         </CardDataHeader>
         {view === "chart" ? (
@@ -66,7 +70,10 @@ export function HeatmapWeekHours() {
                     {cells.map(({ h, v }) => (
                       <Tooltip key={h}>
                         <TooltipTrigger asChild>
-                          <span className={v === null ? "no-data h-6 rounded-xs" : "h-6 rounded-xs"} style={v === null ? undefined : { background: shade(v) }} />
+                          <span
+                            className={v === null ? "h-6 rounded-xs no-data" : "h-6 rounded-xs"}
+                            style={v === null ? undefined : { background: shade(v) }}
+                          />
                         </TooltipTrigger>
                         <TooltipContent>
                           {day} {String(h).padStart(2, "0")}:00 · {fmt(v)}
@@ -80,10 +87,15 @@ export function HeatmapWeekHours() {
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               Fewer
               {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-                <span key={f} aria-hidden="true" className="h-3 w-5 rounded-xs" style={{ background: shade(f * max) }} />
+                <span
+                  key={f}
+                  aria-hidden="true"
+                  className="h-3 w-5 rounded-xs"
+                  style={{ background: shade(f * max) }}
+                />
               ))}
               More
-              <span aria-hidden="true" className="no-data ml-2 h-3 w-5 rounded-xs" />
+              <span aria-hidden="true" className="ml-2 h-3 w-5 rounded-xs no-data" />
               No data
             </span>
           </>
@@ -121,7 +133,10 @@ export function HeatmapWeekHours() {
             </TableBody>
           </Table>
         )}
-        <p className="sr-only">Incidents are most frequent in the evening, especially on Fridays. The busiest slot is listed above. Sunday 02:00 to 06:00 has no data.</p>
+        <p className="sr-only">
+          Incidents are most frequent in the evening, especially on Fridays. The busiest slot is listed above. Sunday
+          02:00 to 06:00 has no data.
+        </p>
       </Card>
     </TooltipProvider>
   )

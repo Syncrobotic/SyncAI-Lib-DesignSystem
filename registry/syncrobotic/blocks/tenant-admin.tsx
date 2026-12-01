@@ -1,4 +1,4 @@
-// @syncrobotic/tenant-admin v0.61.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
+// @syncrobotic/tenant-admin v0.64.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,12 +8,33 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { AllOrSomeField, type AllOrSomeFieldLabels, type AllOrSomeOption } from "@/registry/syncrobotic/ui/all-or-some-field"
+import {
+  AllOrSomeField,
+  type AllOrSomeFieldLabels,
+  type AllOrSomeOption,
+} from "@/registry/syncrobotic/ui/all-or-some-field"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/registry/syncrobotic/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
@@ -22,7 +43,15 @@ import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { QuotaField, type QuotaFieldLabels } from "@/registry/syncrobotic/ui/quota-field"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 
 // Every project on the platform with its quotas, device seats and licensed modules, and deleted projects restorable
 // until the server's deadline.
@@ -40,7 +69,14 @@ export type TenantProject = {
 }
 
 /** A soft-deleted project. `restorableUntil` is the server's deadline, shown as given and never worked out here. */
-export type DeletedTenantProject = { id: string; name: string; slug?: string; deletedAt: DateInput; restorableUntil: DateInput; deletedBy?: string }
+export type DeletedTenantProject = {
+  id: string
+  name: string
+  slug?: string
+  deletedAt: DateInput
+  restorableUntil: DateInput
+  deletedBy?: string
+}
 
 export type TenantAdminLabels = {
   count: (total: number, formatted: string) => string
@@ -105,7 +141,8 @@ export const defaultTenantAdminLabels: TenantAdminLabels = {
   editSeats: "Change device seats…",
   editModules: "Change licensed modules…",
   seatsTitle: (p) => `Device seats for ${p}`,
-  seatsBody: "How many devices the project may hold at once. A lower limit removes nothing; it stops the next enrolment.",
+  seatsBody:
+    "How many devices the project may hold at once. A lower limit removes nothing; it stops the next enrolment.",
   seatsLegend: "Device seats",
   seatsUnit: "devices",
   modulesTitle: (p) => `Licensed modules for ${p}`,
@@ -183,7 +220,11 @@ export function TenantAdminContent({
 }: TenantAdminContentProps) {
   const l = { ...defaultTenantAdminLabels, ...labels }
   const mayWrite = can ? can(permissions?.write ?? "projects:write") : true
-  const [search, setSearch] = useSearchText(query.search, (s) => onQueryChange({ ...query, search: s, page: 1 }), searchDelay)
+  const [search, setSearch] = useSearchText(
+    query.search,
+    (s) => onQueryChange({ ...query, search: s, page: 1 }),
+    searchDelay,
+  )
   const [editing, setEditing] = React.useState<Editing | null>(null)
   const [seats, setSeats] = React.useState<number | null>(null)
   const [picked, setPicked] = React.useState<string[] | null>(null)
@@ -227,11 +268,14 @@ export function TenantAdminContent({
       setBusy(null)
     }
   }
-  const modulesText = (m: readonly string[] | null) => (m === null ? l.allModules : m.length === 0 ? l.noModules : l.moduleCount(m.length, n(m.length)))
+  const modulesText = (m: readonly string[] | null) =>
+    m === null ? l.allModules : m.length === 0 ? l.noModules : l.moduleCount(m.length, n(m.length))
   const unchanged =
     editing?.kind === "seats"
       ? seats === editing.project.deviceSeats
-      : !!editing && JSON.stringify(picked === null ? null : [...picked].sort()) === JSON.stringify(editing.project.licensedModules === null ? null : [...editing.project.licensedModules].sort())
+      : !!editing &&
+        JSON.stringify(picked === null ? null : [...picked].sort()) ===
+          JSON.stringify(editing.project.licensedModules === null ? null : [...editing.project.licensedModules].sort())
   const ready = state === "ready" || state === "stale"
 
   return (
@@ -244,7 +288,13 @@ export function TenantAdminContent({
               <InputGroupAddon>
                 <Search aria-hidden="true" />
               </InputGroupAddon>
-              <Input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={l.searchPlaceholder} aria-label={l.search} />
+              <Input
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={l.searchPlaceholder}
+                aria-label={l.search}
+              />
             </InputGroup>
           )}
         </div>
@@ -272,7 +322,12 @@ export function TenantAdminContent({
               {projects.items.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={4} className="h-auto py-4 whitespace-normal">
-                    <EmptyState size="inline" icon={Building2} title={query.search ? l.noMatch(query.search) : l.empty} description={query.search ? undefined : l.emptyBody} />
+                    <EmptyState
+                      size="inline"
+                      icon={Building2}
+                      title={query.search ? l.noMatch(query.search) : l.empty}
+                      description={query.search ? undefined : l.emptyBody}
+                    />
                   </TableCell>
                 </TableRow>
               )}
@@ -282,13 +337,25 @@ export function TenantAdminContent({
                   <TableRow key={p.id}>
                     <TableCell className="w-full max-w-0 py-2 whitespace-normal">
                       <span className="block truncate font-medium">{p.name}</span>
-                      <span className="block truncate text-xs text-muted-foreground">{[p.slug, p.owner].filter(Boolean).join(" · ")}</span>
-                      <span className="block text-xs text-muted-foreground md:hidden">{modulesText(p.licensedModules)}</span>
+                      <span className="block truncate text-xs text-muted-foreground">
+                        {[p.slug, p.owner].filter(Boolean).join(" · ")}
+                      </span>
+                      <span className="block text-xs text-muted-foreground md:hidden">
+                        {modulesText(p.licensedModules)}
+                      </span>
                     </TableCell>
                     <TableCell className="py-2 whitespace-normal tabular-nums">
-                      <span className="block sm:whitespace-nowrap">{p.deviceSeats === null ? l.seatsUnlimited(n(p.devices)) : l.seatsOf(n(p.devices), n(p.deviceSeats))}</span>
+                      <span className="block sm:whitespace-nowrap">
+                        {p.deviceSeats === null
+                          ? l.seatsUnlimited(n(p.devices))
+                          : l.seatsOf(n(p.devices), n(p.deviceSeats))}
+                      </span>
                       {/* Above its seats is the one state that needs someone; within them is grey. */}
-                      {over && <span className="flex items-start gap-1 text-xs text-warning">{l.over(n(p.devices - p.deviceSeats!))}</span>}
+                      {over && (
+                        <span className="flex items-start gap-1 text-xs text-warning">
+                          {l.over(n(p.devices - p.deviceSeats!))}
+                        </span>
+                      )}
                     </TableCell>
                     <TableCell className="hidden md:table-cell">{modulesText(p.licensedModules)}</TableCell>
                     <TableActionsCell>
@@ -297,12 +364,22 @@ export function TenantAdminContent({
                           <DropdownMenuMoreTrigger name={p.name} size="icon-sm" />
                           <DropdownMenuContent align="end">
                             {onSaveSeats && (
-                              <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied} className={mayWrite ? undefined : "text-disabled"}>
+                              <PermissionGate
+                                allowed={mayWrite}
+                                mode="disabled"
+                                reason={l.denied}
+                                className={mayWrite ? undefined : "text-disabled"}
+                              >
                                 <DropdownMenuItem onSelect={() => edit("seats", p)}>{l.editSeats}</DropdownMenuItem>
                               </PermissionGate>
                             )}
                             {onSaveModules && (
-                              <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied} className={mayWrite ? undefined : "text-disabled"}>
+                              <PermissionGate
+                                allowed={mayWrite}
+                                mode="disabled"
+                                reason={l.denied}
+                                className={mayWrite ? undefined : "text-disabled"}
+                              >
                                 <DropdownMenuItem onSelect={() => edit("modules", p)}>{l.editModules}</DropdownMenuItem>
                               </PermissionGate>
                             )}
@@ -317,29 +394,56 @@ export function TenantAdminContent({
           </Table>
         </DataState>
         {projects.total > query.limit && (
-          <Pagination page={query.page - 1} pageSize={query.limit} total={projects.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+          <Pagination
+            page={query.page - 1}
+            pageSize={query.limit}
+            total={projects.total}
+            onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+            locale={locale}
+          />
         )}
       </section>
 
       {ready && deleted.length > 0 && (
         <section aria-labelledby="tenant-admin-deleted" className="flex flex-col gap-3">
-          <SectionHeader id="tenant-admin-deleted" title={l.deleted} description={l.deletedBody} count={deleted.length} locale={locale} />
+          <SectionHeader
+            id="tenant-admin-deleted"
+            title={l.deleted}
+            description={l.deletedBody}
+            count={deleted.length}
+            locale={locale}
+          />
           <Card className="gap-0 p-0">
             <ItemGroup className="gap-0">
               {deleted.map((p) => {
                 const closed = (toTime(p.restorableUntil) ?? 0) <= at
                 return (
-                  <Item key={p.id} role="listitem" className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0">
+                  <Item
+                    key={p.id}
+                    role="listitem"
+                    className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0"
+                  >
                     <ItemContent>
                       <ItemTitle>{p.name}</ItemTitle>
                       <ItemDescription className="line-clamp-none text-xs">
-                        {l.deletedBy(date(p.deletedAt), p.deletedBy)} · <span data-slot="tenant-admin-restorable">{l.restorableUntil(date(p.restorableUntil))}</span>
+                        {l.deletedBy(date(p.deletedAt), p.deletedBy)} ·{" "}
+                        <span data-slot="tenant-admin-restorable">{l.restorableUntil(date(p.restorableUntil))}</span>
                       </ItemDescription>
                     </ItemContent>
                     {onRestore && (mayWrite || denied === "disabled") && (
                       <ItemActions>
-                        <PermissionGate allowed={mayWrite && !closed} mode="disabled" reason={!mayWrite ? l.denied : l.closed}>
-                          <Button variant="outline" size="sm" loading={busy === p.id} aria-label={l.restoreName(p.name)} onClick={() => void restore(p)}>
+                        <PermissionGate
+                          allowed={mayWrite && !closed}
+                          mode="disabled"
+                          reason={!mayWrite ? l.denied : l.closed}
+                        >
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            loading={busy === p.id}
+                            aria-label={l.restoreName(p.name)}
+                            onClick={() => void restore(p)}
+                          >
                             <Undo2 aria-hidden="true" />
                             {l.restore}
                           </Button>
@@ -359,13 +463,29 @@ export function TenantAdminContent({
           {editing && (
             <>
               <DialogHeader>
-                <DialogTitle>{editing.kind === "seats" ? l.seatsTitle(editing.project.name) : l.modulesTitle(editing.project.name)}</DialogTitle>
+                <DialogTitle>
+                  {editing.kind === "seats" ? l.seatsTitle(editing.project.name) : l.modulesTitle(editing.project.name)}
+                </DialogTitle>
                 <DialogDescription>{editing.kind === "seats" ? l.seatsBody : l.modulesBody}</DialogDescription>
               </DialogHeader>
               {editing.kind === "seats" ? (
-                <QuotaField legend={l.seatsLegend} value={seats} onValueChange={setSeats} used={editing.project.devices} unit={l.seatsUnit} locale={locale} labels={l.quota} />
+                <QuotaField
+                  legend={l.seatsLegend}
+                  value={seats}
+                  onValueChange={setSeats}
+                  used={editing.project.devices}
+                  unit={l.seatsUnit}
+                  locale={locale}
+                  labels={l.quota}
+                />
               ) : (
-                <AllOrSomeField legend={l.modulesLegend} options={modules} value={picked} onValueChange={setPicked} labels={l.field} />
+                <AllOrSomeField
+                  legend={l.modulesLegend}
+                  options={modules}
+                  value={picked}
+                  onValueChange={setPicked}
+                  labels={l.field}
+                />
               )}
               {failure && (
                 <p role="alert" className="text-sm text-danger">
@@ -394,12 +514,51 @@ const sampleAt = Date.parse("2026-11-27T06:00:00Z")
 const DAY = 86_400_000
 
 export const sampleTenantProjects: TenantProject[] = [
-  { id: "p1", name: "Taipei DC", slug: "taipei-dc", owner: "mei.lin@example.com", devices: 8, deviceSeats: 10, licensedModules: null },
-  { id: "p2", name: "Hsinchu lab", slug: "hsinchu-lab", owner: "kai@example.com", devices: 7, deviceSeats: 5, licensedModules: ["vision", "search"] },
-  { id: "p3", name: "Kaohsiung port", slug: "kaohsiung-port", owner: "ana@example.com", devices: 3, deviceSeats: null, licensedModules: ["vision", "speech", "search", "agents"] },
-  { id: "p4", name: "Trial: Tainan", slug: "trial-tainan", owner: "tom@example.com", devices: 0, deviceSeats: 0, licensedModules: [] },
+  {
+    id: "p1",
+    name: "Taipei DC",
+    slug: "taipei-dc",
+    owner: "mei.lin@example.com",
+    devices: 8,
+    deviceSeats: 10,
+    licensedModules: null,
+  },
+  {
+    id: "p2",
+    name: "Hsinchu lab",
+    slug: "hsinchu-lab",
+    owner: "kai@example.com",
+    devices: 7,
+    deviceSeats: 5,
+    licensedModules: ["vision", "search"],
+  },
+  {
+    id: "p3",
+    name: "Kaohsiung port",
+    slug: "kaohsiung-port",
+    owner: "ana@example.com",
+    devices: 3,
+    deviceSeats: null,
+    licensedModules: ["vision", "speech", "search", "agents"],
+  },
+  {
+    id: "p4",
+    name: "Trial: Tainan",
+    slug: "trial-tainan",
+    owner: "tom@example.com",
+    devices: 0,
+    deviceSeats: 0,
+    licensedModules: [],
+  },
 ]
 
 export const sampleDeletedProjects: DeletedTenantProject[] = [
-  { id: "p9", name: "Old pilot", slug: "old-pilot", deletedAt: sampleAt - 4 * DAY, restorableUntil: "2026-12-23T06:00:00Z", deletedBy: "kai@example.com" },
+  {
+    id: "p9",
+    name: "Old pilot",
+    slug: "old-pilot",
+    deletedAt: sampleAt - 4 * DAY,
+    restorableUntil: "2026-12-23T06:00:00Z",
+    deletedBy: "kai@example.com",
+  },
 ]

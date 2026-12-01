@@ -1,5 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Bell, Bot, Check, ChevronsUpDown, LayoutDashboard, Map, Route, Settings, Sparkles, Warehouse } from "lucide-react"
+import {
+  Bell,
+  Bot,
+  Check,
+  ChevronsUpDown,
+  LayoutDashboard,
+  Map,
+  Route,
+  Settings,
+  Sparkles,
+  Warehouse,
+} from "lucide-react"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import {
   DropdownMenu,
@@ -58,7 +69,11 @@ function SiteSwitcher() {
           <ChevronsUpDown aria-hidden="true" className="text-muted-foreground" />
         </SidebarMenuButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent side={rail ? "right" : "bottom"} align="start" className="w-(--radix-dropdown-menu-trigger-width) min-w-56">
+      <DropdownMenuContent
+        side={rail ? "right" : "bottom"}
+        align="start"
+        className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
+      >
         <DropdownMenuLabel>Sites</DropdownMenuLabel>
         {sites.map((s) => (
           <DropdownMenuItem key={s.id}>
@@ -98,7 +113,13 @@ function NavMain() {
           </SidebarMenuItem>
           <SidebarMenuItem>
             {/* The section of the current page: in ink while open, the current look on the rail where its pages are hidden. */}
-            <SidebarMenuButton asChild isActive={rail} aria-current="true" tooltip="Missions" className="text-foreground">
+            <SidebarMenuButton
+              asChild
+              isActive={rail}
+              aria-current="true"
+              tooltip="Missions"
+              className="text-foreground"
+            >
               <a href="#missions">
                 <Route aria-hidden="true" />
                 <span>Missions</span>
@@ -186,7 +207,11 @@ function Account() {
           <ChevronsUpDown aria-hidden="true" className="text-muted-foreground" />
         </SidebarMenuButton>
       </DropdownMenuTrigger>
-      <DropdownMenuContent side={rail ? "right" : "top"} align={rail ? "end" : "start"} className="w-(--radix-dropdown-menu-trigger-width) min-w-56">
+      <DropdownMenuContent
+        side={rail ? "right" : "top"}
+        align={rail ? "end" : "start"}
+        className="w-(--radix-dropdown-menu-trigger-width) min-w-56"
+      >
         <DropdownMenuItem>Account</DropdownMenuItem>
         <DropdownMenuItem>Preferences</DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -247,7 +272,9 @@ function Console({
           <h2 className="truncate text-lg font-bold">Running missions</h2>
         </header>
         <div className="flex-1 p-4">
-          <div className="flex h-full items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border ring-dashed">Your page</div>
+          <div className="flex h-full items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border">
+            Your page
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>

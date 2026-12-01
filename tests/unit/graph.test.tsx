@@ -1,6 +1,14 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { Graph, GraphList, layoutGraph, type GraphEdge, type GraphNode, type GraphOrientation } from "@/registry/syncrobotic/ui/graph"
+import {
+  Graph,
+  GraphList,
+  layoutGraph,
+  type GraphEdge,
+  type GraphNode,
+  type GraphOrientation,
+} from "@/registry/syncrobotic/ui/graph"
+import { growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
@@ -31,7 +39,7 @@ const edges: GraphEdge[] = [
 /** A random DAG of n nodes: edges only from a lower index to a higher one, so it has no cycle. Seeded, so it is the same every run. */
 function randomDag(n: number, seed: number) {
   let s = seed
-  const rand = () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31)
+  const rand = () => (s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31
   const ns = Array.from({ length: n }, (_, i) => ({ id: `n${i}` }))
   const es: GraphEdge[] = []
   for (let b = 1; b < n; b++) {
@@ -51,7 +59,8 @@ function checkInvariants(ns: { id: string }[], es: GraphEdge[], orientation: Gra
   const layout = layoutGraph(ns, es, { orientation })
   expect(layout.nodes).toHaveLength(ns.length)
   // No two boxes overlap.
-  for (let i = 0; i < layout.nodes.length; i++) for (let j = i + 1; j < layout.nodes.length; j++) expect(overlaps(layout.nodes[i], layout.nodes[j])).toBe(false)
+  for (let i = 0; i < layout.nodes.length; i++)
+    for (let j = i + 1; j < layout.nodes.length; j++) expect(overlaps(layout.nodes[i], layout.nodes[j])).toBe(false)
   // Every box is inside the canvas.
   for (const n of layout.nodes) {
     expect(n.x).toBeGreaterThanOrEqual(0)
@@ -94,11 +103,12 @@ describe("layoutGraph", () => {
     }
   })
 
-  it("lays out 60 nodes quickly", () => {
-    const g = randomDag(60, 5)
-    const t = performance.now()
-    layoutGraph(g.nodes, g.edges)
-    expect(performance.now() - t).toBeLessThan(250)
+  it("lays out in about linear time", slow, () => {
+    const small = randomDag(120, 5)
+    const large = randomDag(480, 5)
+    expect(
+      growth((scale) => (scale === 1 ? layoutGraph(small.nodes, small.edges) : layoutGraph(large.nodes, large.edges))),
+    ).toBeLessThan(GROWTH_LIMIT)
   })
 
   it("puts every node one layer after its latest input (longest path), and a source just before its output", () => {
@@ -111,23 +121,29 @@ describe("layoutGraph", () => {
 
   it("orders a layer to undo crossings in the input order", () => {
     // Given crossed: a feeds the second of c/d and b the first. The sweeps straighten it.
-    const layout = layoutGraph([{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }], [
-      { from: "a", to: "d" },
-      { from: "b", to: "c" },
-    ])
+    const layout = layoutGraph(
+      [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }],
+      [
+        { from: "a", to: "d" },
+        { from: "b", to: "c" },
+      ],
+    )
     const order = Object.fromEntries(layout.nodes.map((n) => [n.id, n.order]))
     expect(Math.sign(order.a - order.b)).toBe(Math.sign(order.d - order.c))
   })
 
   it("leaves out an edge that closes a cycle, a self-loop and edges to missing nodes", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {})
-    const layout = layoutGraph([{ id: "a" }, { id: "b" }, { id: "c" }], [
-      { from: "a", to: "b" },
-      { from: "b", to: "c" },
-      { from: "c", to: "a" },
-      { from: "b", to: "b" },
-      { from: "a", to: "ghost" },
-    ])
+    const layout = layoutGraph(
+      [{ id: "a" }, { id: "b" }, { id: "c" }],
+      [
+        { from: "a", to: "b" },
+        { from: "b", to: "c" },
+        { from: "c", to: "a" },
+        { from: "b", to: "b" },
+        { from: "a", to: "ghost" },
+      ],
+    )
     expect(layout.edges.map((e) => `${e.from}>${e.to}`)).toEqual(["a>b", "b>c"])
     expect(layout.dropped).toHaveLength(3)
     expect(warn).toHaveBeenCalled()
@@ -135,12 +151,15 @@ describe("layoutGraph", () => {
   })
 
   it("routes a long edge through a bend point in each column it crosses", () => {
-    const layout = layoutGraph([{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }], [
-      { from: "a", to: "b" },
-      { from: "b", to: "c" },
-      { from: "c", to: "d" },
-      { from: "a", to: "d" },
-    ])
+    const layout = layoutGraph(
+      [{ id: "a" }, { id: "b" }, { id: "c" }, { id: "d" }],
+      [
+        { from: "a", to: "b" },
+        { from: "b", to: "c" },
+        { from: "c", to: "d" },
+        { from: "a", to: "d" },
+      ],
+    )
     const long = layout.edges.find((e) => e.from === "a" && e.to === "d")!
     // Start, then in and out of two middle columns, then the end.
     expect(long.points).toHaveLength(6)
@@ -157,27 +176,51 @@ describe("Graph", () => {
     const group = screen.getByRole("group", { name: "Lineage of Dataset v3" })
     expect(group.getAttribute("aria-describedby")).toBeTruthy()
     // Inputs and outputs are named in the order they are drawn, top to bottom.
-    expect(screen.getByRole("button", { name: "Box labels v7, 48,210 boxes, from Synthetic pallets and Hall B captures, to Dataset v3" })).toBeTruthy()
-    expect(screen.getByRole("button", { name: "Hall B captures, 12,400 frames, to Box labels v7 and Edge masks v2" })).toBeTruthy()
-    expect(screen.getByRole("button", { name: "Edge masks v2, Failed, from Hall B captures and Night captures, to Dataset v3" })).toBeTruthy()
-    expect(screen.getByRole("link", { name: "Dataset v3, from Box labels v7 and Edge masks v2, to Picking detector" }).getAttribute("href")).toBe("/datasets/v3")
+    expect(
+      screen.getByRole("button", {
+        name: "Box labels v7, 48,210 boxes, from Synthetic pallets and Hall B captures, to Dataset v3",
+      }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole("button", { name: "Hall B captures, 12,400 frames, to Box labels v7 and Edge masks v2" }),
+    ).toBeTruthy()
+    expect(
+      screen.getByRole("button", {
+        name: "Edge masks v2, Failed, from Hall B captures and Night captures, to Dataset v3",
+      }),
+    ).toBeTruthy()
+    expect(
+      screen
+        .getByRole("link", { name: "Dataset v3, from Box labels v7 and Edge masks v2, to Picking detector" })
+        .getAttribute("href"),
+    ).toBe("/datasets/v3")
     // The edges are drawn, and hidden from screen readers: the names carry them.
     expect(group.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true")
     expect(group.querySelectorAll("path[data-edge]")).toHaveLength(edges.length)
   })
 
   it("draws a badge as a neutral outline tag after the name, and reads it after the name", () => {
-    const tagged = nodes.map((n) => (n.id === "boxes" ? { ...n, badge: "T1" } : n.id === "dataset" ? { ...n, badge: "Deprecated" } : n))
+    const tagged = nodes.map((n) =>
+      n.id === "boxes" ? { ...n, badge: "T1" } : n.id === "dataset" ? { ...n, badge: "Deprecated" } : n,
+    )
     render(<Graph label="Lineage" nodes={tagged} edges={edges} />)
-    const boxes = screen.getByRole("button", { name: "Box labels v7, T1, 48,210 boxes, from Synthetic pallets and Hall B captures, to Dataset v3" })
+    const boxes = screen.getByRole("button", {
+      name: "Box labels v7, T1, 48,210 boxes, from Synthetic pallets and Hall B captures, to Dataset v3",
+    })
     const tag = within(boxes).getByText("T1").parentElement!
     expect(tag.className).toContain("ring-border")
     expect(tag.className).not.toMatch(/bg-|text-(warning|danger|info)/)
     // After the name, on the name's line, with a space between them for anything that reads the text.
     expect(boxes.firstElementChild!.textContent).toBe("Box labels v7 T1")
-    expect(screen.getByRole("link", { name: "Dataset v3, Deprecated, from Box labels v7 and Edge masks v2, to Picking detector" })).toBeTruthy()
+    expect(
+      screen.getByRole("link", {
+        name: "Dataset v3, Deprecated, from Box labels v7 and Edge masks v2, to Picking detector",
+      }),
+    ).toBeTruthy()
     // A node without one is drawn as before.
-    expect(screen.getByRole("button", { name: /^Hall B captures, 12,400 frames/ }).firstElementChild!.textContent).toBe("Hall B captures")
+    expect(screen.getByRole("button", { name: /^Hall B captures, 12,400 frames/ }).firstElementChild!.textContent).toBe(
+      "Hall B captures",
+    )
   })
 
   it("is one Tab stop, on the first node in reading order", () => {
@@ -227,7 +270,9 @@ describe("Graph", () => {
 
   it("selects a node, highlights its path upstream and downstream and quiets the rest; Esc clears", () => {
     const onSelectedChange = vi.fn()
-    const { container } = render(<Graph label="Lineage" nodes={nodes} edges={edges} onSelectedChange={onSelectedChange} />)
+    const { container } = render(
+      <Graph label="Lineage" nodes={nodes} edges={edges} onSelectedChange={onSelectedChange} />,
+    )
     const masks = node("Edge masks v2")
     fireEvent.click(masks)
     expect(masks.getAttribute("aria-pressed")).toBe("true")
@@ -266,7 +311,9 @@ describe("Graph", () => {
   })
 
   it("renders links through linkAs", () => {
-    const Link = ({ href, ...props }: { href: string } & React.ComponentProps<"a">) => <a data-router="" href={href} {...props} />
+    const Link = ({ href, ...props }: { href: string } & React.ComponentProps<"a">) => (
+      <a data-router="" href={href} {...props} />
+    )
     render(<Graph label="Lineage" nodes={nodes} edges={edges} linkAs={Link} />)
     expect(screen.getByRole("link", { name: (n) => n.startsWith("Dataset v3") }).hasAttribute("data-router")).toBe(true)
   })
@@ -284,14 +331,22 @@ describe("Graph", () => {
     render(
       <Graph
         label="Lineage"
-        nodes={[{ id: "a", label: "Hall B, Oct" }, { id: "b", label: "Night, Hall A" }, { id: "c", label: "Masks" }]}
+        nodes={[
+          { id: "a", label: "Hall B, Oct" },
+          { id: "b", label: "Night, Hall A" },
+          { id: "c", label: "Masks" },
+        ]}
         edges={[
           { from: "a", to: "c" },
           { from: "b", to: "c" },
         ]}
       />,
     )
-    expect(screen.getByRole("button", { name: /^Masks, from (Hall B, Oct and Night, Hall A|Night, Hall A and Hall B, Oct)$/ })).toBeTruthy()
+    expect(
+      screen.getByRole("button", {
+        name: /^Masks, from (Hall B, Oct and Night, Hall A|Night, Hall A and Hall B, Oct)$/,
+      }),
+    ).toBeTruthy()
   })
 
   it("translates the names", () => {
@@ -303,7 +358,11 @@ describe("Graph", () => {
         labels={{ from: (n) => `來自 ${n.join("、")}`, to: (n) => `輸出至 ${n.join("、")}` }}
       />,
     )
-    expect(screen.getByRole("button", { name: /^Box labels v7, 48,210 boxes, 來自 (Hall B captures、Synthetic pallets|Synthetic pallets、Hall B captures)$/ })).toBeTruthy()
+    expect(
+      screen.getByRole("button", {
+        name: /^Box labels v7, 48,210 boxes, 來自 (Hall B captures、Synthetic pallets|Synthetic pallets、Hall B captures)$/,
+      }),
+    ).toBeTruthy()
   })
 })
 
@@ -327,7 +386,13 @@ describe("GraphList", () => {
   })
 
   it("shows a node's badge after its name", () => {
-    render(<GraphList label="Lineage" nodes={nodes.map((n) => (n.id === "boxes" ? { ...n, badge: "T1" } : n))} edges={edges} />)
+    render(
+      <GraphList
+        label="Lineage"
+        nodes={nodes.map((n) => (n.id === "boxes" ? { ...n, badge: "T1" } : n))}
+        edges={edges}
+      />,
+    )
     const item = screen.getAllByRole("listitem").find((li) => li.textContent?.startsWith("Box labels v7"))!
     expect(within(item).getByText("T1").previousElementSibling?.textContent).toBe("Box labels v7")
   })

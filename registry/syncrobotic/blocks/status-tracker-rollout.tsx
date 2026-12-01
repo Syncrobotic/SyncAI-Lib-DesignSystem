@@ -1,4 +1,4 @@
-// @syncrobotic/status-tracker-rollout v0.53.0 · update: npx shadcn add @syncrobotic/status-tracker-rollout --overwrite
+// @syncrobotic/status-tracker-rollout v0.64.0 · update: npx shadcn add @syncrobotic/status-tracker-rollout --overwrite
 "use client"
 
 import { Check } from "lucide-react"
@@ -28,7 +28,9 @@ export function StatusTrackerRollout() {
         {stages.map((s) => (
           <li key={s.name} className="flex flex-col gap-2">
             <span className="flex items-center justify-between gap-2 text-xs">
-              <span className={cn("flex items-center gap-2 font-medium", s.state === "waiting" && "text-muted-foreground")}>
+              <span
+                className={cn("flex items-center gap-2 font-medium", s.state === "waiting" && "text-muted-foreground")}
+              >
                 {s.state === "done" && <Check aria-hidden="true" className="size-4" />}
                 {s.name}
               </span>
@@ -37,8 +39,14 @@ export function StatusTrackerRollout() {
               </span>
             </span>
             {/* The running stage's bar is blue, a finished one grey; the stage's word under it stays grey. */}
-            <Progress value={(s.done / s.robots) * 100} tone={s.state === "running" ? "info" : "neutral"} aria-label={`${s.name} stage`} />
-            <span className="text-xs text-muted-foreground">{s.state === "done" ? "Done" : s.state === "running" ? "Updating now" : "Waiting"}</span>
+            <Progress
+              value={(s.done / s.robots) * 100}
+              tone={s.state === "running" ? "info" : "neutral"}
+              aria-label={`${s.name} stage`}
+            />
+            <span className="text-xs text-muted-foreground">
+              {s.state === "done" ? "Done" : s.state === "running" ? "Updating now" : "Waiting"}
+            </span>
           </li>
         ))}
       </ol>

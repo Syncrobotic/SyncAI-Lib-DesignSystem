@@ -1,4 +1,4 @@
-// @syncrobotic/dialog-confirm-destructive v0.53.0 · update: npx shadcn add @syncrobotic/dialog-confirm-destructive --overwrite
+// @syncrobotic/dialog-confirm-destructive v0.64.0 · update: npx shadcn add @syncrobotic/dialog-confirm-destructive --overwrite
 "use client"
 
 import * as React from "react"
@@ -53,8 +53,8 @@ export function DialogConfirmDestructive({
           <AlertDialogHeader>
             <AlertDialogTitle>Delete the map {name}?</AlertDialogTitle>
             <AlertDialogDescription>
-              {affected.length} robots patrol on this map. They finish their current checkpoint, stop, and wait until you give them another map. This cannot be
-              undone.
+              {affected.length} robots patrol on this map. They finish their current checkpoint, stop, and wait until
+              you give them another map. This cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <ul className="flex flex-col gap-1 rounded-sm bg-muted p-3 text-sm">

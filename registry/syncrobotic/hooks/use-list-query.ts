@@ -1,9 +1,15 @@
-// @syncrobotic/use-list-query v0.55.0 · update: npx shadcn add @syncrobotic/use-list-query --overwrite
+// @syncrobotic/use-list-query v0.64.0 · update: npx shadcn add @syncrobotic/use-list-query --overwrite
 "use client"
 
 import * as React from "react"
 import { useDebouncedCallback } from "@/registry/syncrobotic/hooks/use-debounce"
-import { type ListQuery, type ListQueryOptions, type SortOrder, parseListQuery, serializeListQuery } from "@/registry/syncrobotic/lib/list-query"
+import {
+  type ListQuery,
+  type ListQueryOptions,
+  type SortOrder,
+  parseListQuery,
+  serializeListQuery,
+} from "@/registry/syncrobotic/lib/list-query"
 
 /**
  * Where the query lives: the URL's search string, read and written. The default writes `window.history`; pass one built
@@ -79,7 +85,11 @@ export type UseListQueryOptions = ListQueryOptions & {
  */
 export function useListQuery(options: UseListQueryOptions = {}) {
   const { adapter = historyAdapter, debounce = 300, mode = "replace", ...grammar } = options
-  const raw = React.useSyncExternalStore(adapter.subscribe ?? noSubscribe, adapter.read, adapter.readOnServer ?? adapter.read)
+  const raw = React.useSyncExternalStore(
+    adapter.subscribe ?? noSubscribe,
+    adapter.read,
+    adapter.readOnServer ?? adapter.read,
+  )
   const params = new URLSearchParams(raw)
   const query = parseListQuery(params, grammar)
   const urlSearch = query.search ?? ""
@@ -126,7 +136,11 @@ export function useListQuery(options: UseListQueryOptions = {}) {
     setLimit: (limit: number) => write({ limit, page: 1 }),
     /** Sorts by a column; `order` left out flips it when the column is already sorted, else ascending. */
     setSort: (sortBy: string | undefined, order?: SortOrder) =>
-      write({ sortBy, order: sortBy ? (order ?? (query.sortBy === sortBy && query.order === "asc" ? "desc" : "asc")) : undefined, page: 1 }),
+      write({
+        sortBy,
+        order: sortBy ? (order ?? (query.sortBy === sortBy && query.order === "asc" ? "desc" : "asc")) : undefined,
+        page: 1,
+      }),
     /** Another key in the URL (a status filter, a tab), kept beside the query. A change goes back to page 1. */
     param: (key: string) => params.get(key),
     setParam: (key: string, value: string | null | undefined) => write({ page: 1 }, { [key]: value }),
@@ -144,7 +158,11 @@ export function useListQuery(options: UseListQueryOptions = {}) {
  * A search box over a query held elsewhere (props, a store): the text updates at once, `onSearch` gets it when typing
  * pauses (clearing at once), and a search changed from outside (Back, Clear filters) replaces the text.
  */
-export function useSearchText(search: string | undefined, onSearch: (search: string | undefined) => void, debounce = 300) {
+export function useSearchText(
+  search: string | undefined,
+  onSearch: (search: string | undefined) => void,
+  debounce = 300,
+) {
   const outside = search ?? ""
   const [text, setText] = React.useState(outside)
   const [seen, setSeen] = React.useState({ outside, wrote: outside })

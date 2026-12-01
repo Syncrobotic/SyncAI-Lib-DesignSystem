@@ -1,9 +1,23 @@
-// @syncrobotic/log-viewer v0.58.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
+// @syncrobotic/log-viewer v0.64.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
 "use client"
 
 import * as React from "react"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { ArrowDownToLine, Bug, ChevronDown, ChevronRight, ChevronUp, CircleAlert, Info, OctagonAlert, ScrollText, Search, SearchX, TriangleAlert, type LucideIcon } from "lucide-react"
+import {
+  ArrowDownToLine,
+  Bug,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  CircleAlert,
+  Info,
+  OctagonAlert,
+  ScrollText,
+  Search,
+  SearchX,
+  TriangleAlert,
+  type LucideIcon,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { formatCount, plural } from "@/registry/syncrobotic/lib/format-number"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
@@ -143,7 +157,11 @@ export const defaultLogViewerLabels: LogViewerLabels = {
   search: "Search the log",
   searchPlaceholder: "Search messages and sources",
   matches: (current, total, locale) =>
-    total === 0 ? "No matches" : current ? `${formatCount(current, { locale })} of ${formatCount(total, { locale })}` : plural(total, "match", "matches", { locale }),
+    total === 0
+      ? "No matches"
+      : current
+        ? `${formatCount(current, { locale })} of ${formatCount(total, { locale })}`
+        : plural(total, "match", "matches", { locale }),
   previousMatch: "Previous match",
   nextMatch: "Next match",
   levels: "Levels",
@@ -160,7 +178,10 @@ export const defaultLogViewerLabels: LogViewerLabels = {
   newLines: (n, locale) => `${formatCount(n, { locale })} new`,
   following: "Following new lines",
   paused: "Paused",
-  total: (shown, total, locale) => (shown === total ? plural(total, "line", "lines", { locale }) : `${formatCount(shown, { locale })} of ${plural(total, "line", "lines", { locale })}`),
+  total: (shown, total, locale) =>
+    shown === total
+      ? plural(total, "line", "lines", { locale })
+      : `${formatCount(shown, { locale })} of ${plural(total, "line", "lines", { locale })}`,
   capped: (max, locale) => `keeps the last ${formatCount(max, { locale })}`,
   empty: "No log lines yet",
   noMatch: "No lines match the filters",
@@ -182,7 +203,11 @@ export const defaultLogViewerLabels: LogViewerLabels = {
     return rtf.format(-Math.floor(s / 86400), "day")
   },
   announce: ({ lines, errors, warnings }, locale) =>
-    [plural(lines, "new line", "new lines", { locale }), errors && plural(errors, "error", "errors", { locale }), warnings && plural(warnings, "warning", "warnings", { locale })]
+    [
+      plural(lines, "new line", "new lines", { locale }),
+      errors && plural(errors, "error", "errors", { locale }),
+      warnings && plural(warnings, "warning", "warnings", { locale }),
+    ]
       .filter(Boolean)
       .join(", "),
   keys: "Up and down arrows move between lines, Shift with them selects lines, Enter opens a line, C copies, End goes to the latest line, slash searches.",
@@ -227,7 +252,9 @@ const zeroCounts = (): Record<LogLevel, number> => ({ debug: 0, info: 0, warn: 0
  * A ring buffer of log lines outside React: keeps the newest `maxLines` (10,000) and numbers every line, so a line keeps
  * its identity as older ones drop. Appends commit at most every `flushMs` (100; 0 is at once), then subscribers hear once.
  */
-export function createLogBuffer(options: { maxLines?: number; flushMs?: number; lines?: readonly LogLine[] } = {}): LogBuffer {
+export function createLogBuffer(
+  options: { maxLines?: number; flushMs?: number; lines?: readonly LogLine[] } = {},
+): LogBuffer {
   let cap = Math.max(1, Math.floor(options.maxLines ?? 10_000))
   let ring: (LogLine | undefined)[] = new Array(cap)
   let head = 0
@@ -240,7 +267,15 @@ export function createLogBuffer(options: { maxLines?: number; flushMs?: number; 
   const counts = zeroCounts()
   const totals = zeroCounts()
   const listeners = new Set<() => void>()
-  const snap = (version: number): LogBufferSnapshot => ({ version, size, first, next: first + size, maxLines: cap, dropped, counts: { ...counts } })
+  const snap = (version: number): LogBufferSnapshot => ({
+    version,
+    size,
+    first,
+    next: first + size,
+    maxLines: cap,
+    dropped,
+    counts: { ...counts },
+  })
 
   const push = (raw: LogLine) => {
     // A level the viewer does not know (a typo, a new one upstream) reads as info rather than breaking the row.
@@ -333,7 +368,11 @@ export function createLogBuffer(options: { maxLines?: number; flushMs?: number; 
 // ---------- Filtering, search, copy ----------
 
 /** The sequence numbers of the held lines that pass the filters, oldest first. No sources means every source. */
-export function filterLog(buffer: Pick<LogBuffer, "get">, snapshot: LogBufferSnapshot, filter: { levels: readonly LogLevel[]; sources?: readonly string[] }): number[] {
+export function filterLog(
+  buffer: Pick<LogBuffer, "get">,
+  snapshot: LogBufferSnapshot,
+  filter: { levels: readonly LogLevel[]; sources?: readonly string[] },
+): number[] {
   const levels = new Set(filter.levels)
   const sources = filter.sources?.length ? new Set(filter.sources) : null
   const out: number[] = []
@@ -392,7 +431,9 @@ export function stepMatch(matches: readonly number[], from: number, dir: 1 | -1)
  */
 export function formatLogLine(line: LogLine): string {
   const time = Number.isFinite(line.time) ? new Date(line.time).toISOString() : "-"
-  const where = line.file ? ` (${line.file}${line.line !== undefined ? `:${line.line}` : ""}${line.function ? ` in ${line.function}` : ""})` : ""
+  const where = line.file
+    ? ` (${line.file}${line.line !== undefined ? `:${line.line}` : ""}${line.function ? ` in ${line.function}` : ""})`
+    : ""
   return `[${time}] [${line.level.toUpperCase()}]${line.source ? ` [${line.source}]` : ""} ${line.message}${where}`
 }
 
@@ -420,7 +461,10 @@ function Marked({ text, query, current }: { text: string; query: RegExp | null; 
     if (m[0] === "") break
     if (m.index > at) out.push(text.slice(at, m.index))
     out.push(
-      <mark key={m.index} className={cn("rounded-2xs text-foreground", current ? "bg-foreground text-background" : "bg-track")}>
+      <mark
+        key={m.index}
+        className={cn("rounded-2xs text-foreground", current ? "bg-foreground text-background" : "bg-track")}
+      >
         {m[0]}
       </mark>,
     )
@@ -432,7 +476,13 @@ function Marked({ text, query, current }: { text: string; query: RegExp | null; 
 
 function useFormatters(locale: string | undefined, timeZone: string | undefined) {
   return React.useMemo(() => {
-    const clock = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone })
+    const clock = new Intl.DateTimeFormat(locale, {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZone,
+    })
     const day = new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", day: "numeric", timeZone })
     const zone = new Intl.DateTimeFormat(locale, { timeZone, timeZoneName: "short" })
     const zoneName = (t: number) => zone.formatToParts(t).find((p) => p.type === "timeZoneName")?.value ?? ""
@@ -440,7 +490,8 @@ function useFormatters(locale: string | undefined, timeZone: string | undefined)
     const ms = (t: number) => pad(((t % 1000) + 1000) % 1000, 3)
     return {
       time: (t: number) => (Number.isFinite(t) ? `${clock.format(t)}.${ms(t)}` : "–"),
-      full: (t: number) => (Number.isFinite(t) ? `${day.format(t)} ${clock.format(t)}.${ms(t)} ${zoneName(t)}`.trim() : "–"),
+      full: (t: number) =>
+        Number.isFinite(t) ? `${day.format(t)} ${clock.format(t)}.${ms(t)} ${zoneName(t)}`.trim() : "–",
     }
   }, [locale, timeZone])
 }
@@ -532,7 +583,12 @@ export function LogViewer({
     const prev = seen.current
     seen.current = lines
     if (prev === lines) return
-    const grew = prev && prev.length > 0 && lines.length >= prev.length && lines[0] === prev[0] && lines[prev.length - 1] === prev[prev.length - 1]
+    const grew =
+      prev &&
+      prev.length > 0 &&
+      lines.length >= prev.length &&
+      lines[0] === prev[0] &&
+      lines[prev.length - 1] === prev[prev.length - 1]
     if (!grew) own.clear()
     own.append(grew ? lines.slice(prev.length) : lines)
     own.flush()
@@ -567,7 +623,10 @@ export function LogViewer({
   const [said, setSaid] = React.useState("")
   const [firstOpen] = React.useState(() => (expanded.size ? Math.min(...expanded) : null))
 
-  const seqs = React.useMemo(() => filterLog(buffer, snapshot, { levels, sources }), [buffer, snapshot, levels, sources])
+  const seqs = React.useMemo(
+    () => filterLog(buffer, snapshot, { levels, sources }),
+    [buffer, snapshot, levels, sources],
+  )
   const pattern = React.useMemo(() => logQuery(query), [query])
   const matches = React.useMemo(() => matchLog(buffer, seqs, pattern), [buffer, seqs, pattern])
   // Read every second for "time ago" while that mode is on and no `now` is given. Null until hydrated: the server's
@@ -590,7 +649,11 @@ export function LogViewer({
   const activeShown = activeIndex >= 0 && seqs[activeIndex] === active
   const anchorIndex = anchor === null ? -1 : lowerBound(seqs, anchor)
   const anchorShown = anchorIndex >= 0 && seqs[anchorIndex] === anchor
-  const range: [number, number] | null = activeShown ? (anchorShown ? [Math.min(activeIndex, anchorIndex), Math.max(activeIndex, anchorIndex)] : [activeIndex, activeIndex]) : null
+  const range: [number, number] | null = activeShown
+    ? anchorShown
+      ? [Math.min(activeIndex, anchorIndex), Math.max(activeIndex, anchorIndex)]
+      : [activeIndex, activeIndex]
+    : null
   const selectedText = () => {
     if (!range) return ""
     const out: string[] = []
@@ -634,14 +697,20 @@ export function LogViewer({
   )
 
   // Announcements: what arrived since the last one, at most every 5 s, never while nothing did.
-  const words = React.useEffectEvent((counts: { lines: number; errors: number; warnings: number }) => l.announce(counts, locale))
+  const words = React.useEffectEvent((counts: { lines: number; errors: number; warnings: number }) =>
+    l.announce(counts, locale),
+  )
   React.useEffect(() => {
     if (!announce) return
     let last = buffer.totals()
     const tick = setInterval(() => {
       const t = buffer.totals()
       const diff = (k: LogLevel) => t[k] - last[k]
-      const counts = { lines: logLevels.reduce((n, k) => n + diff(k), 0), errors: diff("error") + diff("fatal"), warnings: diff("warn") }
+      const counts = {
+        lines: logLevels.reduce((n, k) => n + diff(k), 0),
+        errors: diff("error") + diff("fatal"),
+        warnings: diff("warn"),
+      }
       if (counts.lines === 0 || (announce === "errors" && counts.errors === 0)) return
       last = t
       setSaid(words(counts))
@@ -649,15 +718,20 @@ export function LogViewer({
     return () => clearInterval(tick)
   }, [buffer, announce])
 
-  const toggleLevel = (level: LogLevel) => setLevels((ls) => (ls.includes(level) ? ls.filter((x) => x !== level) : logLevels.filter((x) => x === level || ls.includes(x))))
-  const toggleSource = (source: string) => setSources((ss) => (ss.includes(source) ? ss.filter((x) => x !== source) : [...ss, source]))
+  const toggleLevel = (level: LogLevel) =>
+    setLevels((ls) =>
+      ls.includes(level) ? ls.filter((x) => x !== level) : logLevels.filter((x) => x === level || ls.includes(x)),
+    )
+  const toggleSource = (source: string) =>
+    setSources((ss) => (ss.includes(source) ? ss.filter((x) => x !== source) : [...ss, source]))
   const allLevels = levels.length === logLevels.length
   const levelButton = allLevels
     ? l.allLevels
     : levels.length <= 2 && levels.length > 0
       ? levels.map((x) => l[x]).join(", ")
       : l.levelCount(levels.length)
-  const sourceButton = sources.length === 0 ? l.allSources : sources.length === 1 ? sources[0]! : l.sourceCount(sources.length)
+  const sourceButton =
+    sources.length === 0 ? l.allSources : sources.length === 1 ? sources[0]! : l.sourceCount(sources.length)
   const showAll = () => {
     setLevels(logLevels)
     setSources([])
@@ -673,7 +747,10 @@ export function LogViewer({
       data-slot="log-viewer"
       aria-label={l.name}
       style={{ height }}
-      className={cn("@container flex w-full min-w-0 flex-col overflow-hidden rounded-md bg-card ring-1 ring-border", className)}
+      className={cn(
+        "@container flex w-full min-w-0 flex-col overflow-hidden rounded-md bg-card ring-1 ring-border",
+        className,
+      )}
     >
       {/* One control height across the toolbar, the field's (--h-md: 44 px, 48 with gloves), so the search and the menus
           beside it line up, as in every toolbar of the kit that holds a field. */}
@@ -702,13 +779,27 @@ export function LogViewer({
           />
           {pattern && (
             <>
-              <span id={`${id}-matches`} aria-live="polite" className="shrink-0 px-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              <span
+                id={`${id}-matches`}
+                aria-live="polite"
+                className="shrink-0 px-2 text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+              >
                 {l.matches(currentNumber, matches.length, locale)}
               </span>
-              <InputGroupButton aria-label={l.previousMatch} disabled={matches.length === 0} onClick={() => goToMatch(-1)} className="mx-0">
+              <InputGroupButton
+                aria-label={l.previousMatch}
+                disabled={matches.length === 0}
+                onClick={() => goToMatch(-1)}
+                className="mx-0"
+              >
                 <ChevronUp aria-hidden="true" />
               </InputGroupButton>
-              <InputGroupButton aria-label={l.nextMatch} disabled={matches.length === 0} onClick={() => goToMatch(1)} className="mr-1 ml-0">
+              <InputGroupButton
+                aria-label={l.nextMatch}
+                disabled={matches.length === 0}
+                onClick={() => goToMatch(1)}
+                className="mr-1 ml-0"
+              >
                 <ChevronDown aria-hidden="true" />
               </InputGroupButton>
             </>
@@ -725,13 +816,25 @@ export function LogViewer({
             <DropdownMenuContent align="start">
               <DropdownMenuLabel>{l.levels}</DropdownMenuLabel>
               {logLevels.map((level) => (
-                <DropdownMenuCheckboxItem key={level} checked={levels.includes(level)} onSelect={(e) => e.preventDefault()} onCheckedChange={() => toggleLevel(level)}>
+                <DropdownMenuCheckboxItem
+                  key={level}
+                  checked={levels.includes(level)}
+                  onSelect={(e) => e.preventDefault()}
+                  onCheckedChange={() => toggleLevel(level)}
+                >
                   <LogLevelLabel level={level} word={l[level]} />
-                  <span className="ml-auto pl-4 text-xs text-muted-foreground tabular-nums">{l.count(counts[level], locale)}</span>
+                  <span className="ml-auto pl-4 text-xs text-muted-foreground tabular-nums">
+                    {l.count(counts[level], locale)}
+                  </span>
                 </DropdownMenuCheckboxItem>
               ))}
               <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem checked={allLevels} disabled={allLevels} onSelect={(e) => e.preventDefault()} onCheckedChange={() => setLevels(logLevels)}>
+              <DropdownMenuCheckboxItem
+                checked={allLevels}
+                disabled={allLevels}
+                onSelect={(e) => e.preventDefault()}
+                onCheckedChange={() => setLevels(logLevels)}
+              >
                 {l.allLevels}
               </DropdownMenuCheckboxItem>
             </DropdownMenuContent>
@@ -744,7 +847,15 @@ export function LogViewer({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="max-h-96 overflow-y-auto">
-              <SourceItems buffer={buffer} snapshot={snapshot} chosen={sources} onToggle={toggleSource} onAll={() => setSources([])} labels={l} locale={locale} />
+              <SourceItems
+                buffer={buffer}
+                snapshot={snapshot}
+                chosen={sources}
+                onToggle={toggleSource}
+                onAll={() => setSources([])}
+                labels={l}
+                locale={locale}
+              />
             </DropdownMenuContent>
           </DropdownMenu>
           <DropdownMenu>
@@ -753,7 +864,10 @@ export function LogViewer({
               <DropdownMenuCheckboxItem checked={wrap} onCheckedChange={(on) => setWrap(on === true)}>
                 {l.wrap}
               </DropdownMenuCheckboxItem>
-              <DropdownMenuCheckboxItem checked={timeMode === "relative"} onCheckedChange={(on) => setTimeMode(on === true ? "relative" : "absolute")}>
+              <DropdownMenuCheckboxItem
+                checked={timeMode === "relative"}
+                onCheckedChange={(on) => setTimeMode(on === true ? "relative" : "absolute")}
+              >
                 {l.relativeTime}
               </DropdownMenuCheckboxItem>
             </DropdownMenuContent>
@@ -840,7 +954,11 @@ export function LogViewer({
           </Button>
         )}
         {selectedCount > 1 && (
-          <CopyButton value={selectedText()} labels={{ copied: l.copied, failed: l.copyFailed }} className="-mr-2 ml-auto">
+          <CopyButton
+            value={selectedText()}
+            labels={{ copied: l.copied, failed: l.copyFailed }}
+            className="-mr-2 ml-auto"
+          >
             {l.copyLines(selectedCount)}
           </CopyButton>
         )}
@@ -886,13 +1004,23 @@ function SourceItems({
     <>
       <DropdownMenuLabel>{l.sources}</DropdownMenuLabel>
       {sources.map(([source, n]) => (
-        <DropdownMenuCheckboxItem key={source} checked={chosen.includes(source)} onSelect={(e) => e.preventDefault()} onCheckedChange={() => onToggle(source)}>
+        <DropdownMenuCheckboxItem
+          key={source}
+          checked={chosen.includes(source)}
+          onSelect={(e) => e.preventDefault()}
+          onCheckedChange={() => onToggle(source)}
+        >
           <span className="min-w-0 truncate font-mono">{source || "–"}</span>
           <span className="ml-auto pl-4 text-xs text-muted-foreground tabular-nums">{l.count(n, locale)}</span>
         </DropdownMenuCheckboxItem>
       ))}
       <DropdownMenuSeparator />
-      <DropdownMenuCheckboxItem checked={chosen.length === 0} disabled={chosen.length === 0} onSelect={(e) => e.preventDefault()} onCheckedChange={onAll}>
+      <DropdownMenuCheckboxItem
+        checked={chosen.length === 0}
+        disabled={chosen.length === 0}
+        onSelect={(e) => e.preventDefault()}
+        onCheckedChange={onAll}
+      >
         {l.allSources}
       </DropdownMenuCheckboxItem>
     </>
@@ -1230,9 +1358,17 @@ const LogRow = React.memo(function LogRow({
     { label: l.level, value: <LogLevelLabel level={line.level} word={l[line.level]} /> },
   ]
   if (line.source) fields.push({ label: l.source, value: <span className="font-mono">{line.source}</span> })
-  if (line.file) fields.push({ label: l.location, value: <span className="font-mono break-all">{`${line.file}${line.line !== undefined ? `:${line.line}` : ""}`}</span> })
-  if (line.function) fields.push({ label: l.function, value: <span className="font-mono break-all">{line.function}</span> })
-  for (const [k, v] of Object.entries(line.fields ?? {})) fields.push({ label: k, value: <span className="font-mono break-all">{String(v)}</span> })
+  if (line.file)
+    fields.push({
+      label: l.location,
+      value: (
+        <span className="font-mono break-all">{`${line.file}${line.line !== undefined ? `:${line.line}` : ""}`}</span>
+      ),
+    })
+  if (line.function)
+    fields.push({ label: l.function, value: <span className="font-mono break-all">{line.function}</span> })
+  for (const [k, v] of Object.entries(line.fields ?? {}))
+    fields.push({ label: k, value: <span className="font-mono break-all">{String(v)}</span> })
 
   return (
     <div
@@ -1252,22 +1388,32 @@ const LogRow = React.memo(function LogRow({
         "@xl:grid-cols-[1rem_6.5rem_5rem_9rem_minmax(0,1fr)] @xl:gap-x-3",
         "min-h-(--h-sm) transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
         selected && "bg-accent shadow-selected",
-        active && "group-focus-visible/grid:outline-2 group-focus-visible/grid:-outline-offset-2 group-focus-visible/grid:outline-ring",
+        active &&
+          "group-focus-visible/grid:outline-2 group-focus-visible/grid:-outline-offset-2 group-focus-visible/grid:outline-ring",
       )}
     >
       <ChevronRight
         aria-hidden="true"
-        className={cn("mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform @xl:col-start-1 @xl:row-start-1 duration-(--motion-fast) ease-(--ease-standard)", expanded && "rotate-90")}
+        className={cn(
+          "mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-(--motion-fast) ease-(--ease-standard) @xl:col-start-1 @xl:row-start-1",
+          expanded && "rotate-90",
+        )}
       />
       {/* Narrow: level, time and source on the first line, the message under them. Wide: one column each. */}
       <div className="flex min-w-0 items-center gap-2 @xl:contents">
-        <span role="gridcell" className="order-2 shrink-0 font-mono text-xs leading-5 text-muted-foreground tabular-nums @xl:order-none @xl:col-start-2 @xl:row-start-1 @xl:text-sm">
+        <span
+          role="gridcell"
+          className="order-2 shrink-0 font-mono text-xs leading-5 text-muted-foreground tabular-nums @xl:order-none @xl:col-start-2 @xl:row-start-1 @xl:text-sm"
+        >
           {time}
         </span>
         <span role="gridcell" className="order-1 flex shrink-0 @xl:order-none @xl:col-start-3 @xl:row-start-1">
           <LogLevelLabel level={line.level} word={l[line.level]} />
         </span>
-        <span role="gridcell" className="order-3 min-w-0 truncate font-mono text-xs leading-5 text-muted-foreground @xl:order-none @xl:col-start-4 @xl:row-start-1 @xl:text-sm">
+        <span
+          role="gridcell"
+          className="order-3 min-w-0 truncate font-mono text-xs leading-5 text-muted-foreground @xl:order-none @xl:col-start-4 @xl:row-start-1 @xl:text-sm"
+        >
           {line.source ? <Marked text={line.source} query={pattern} current={current} /> : null}
         </span>
       </div>
@@ -1286,7 +1432,9 @@ const LogRow = React.memo(function LogRow({
           )}
         >
           <Marked text={shown} query={pattern} current={current} />
-          {!wrap && !expanded && rest.length > 0 && <span className="text-muted-foreground"> {l.moreLines(rest.length)}</span>}
+          {!wrap && !expanded && rest.length > 0 && (
+            <span className="text-muted-foreground"> {l.moreLines(rest.length)}</span>
+          )}
         </p>
         {expanded && (
           // A band of the row, not a card in it: a hairline under the message, the fields and one quiet Copy line.
@@ -1304,7 +1452,11 @@ const LogRow = React.memo(function LogRow({
                 </React.Fragment>
               ))}
             </dl>
-            <CopyButton value={formatLogLine(line)} labels={{ copied: l.copied, failed: l.copyFailed }} className="-ml-3 shrink-0 @xl:-my-2 @xl:ml-0">
+            <CopyButton
+              value={formatLogLine(line)}
+              labels={{ copied: l.copied, failed: l.copyFailed }}
+              className="-ml-3 shrink-0 @xl:-my-2 @xl:ml-0"
+            >
               {l.copyLine}
             </CopyButton>
           </div>

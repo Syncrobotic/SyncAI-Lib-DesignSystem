@@ -51,7 +51,18 @@ export default defineConfig({
     environment: "happy-dom",
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     // Date and intervals too: a component that reads Date.now() beside a setTimeout sees one clock, not two that drift.
-    fakeTimers: { toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "requestAnimationFrame", "cancelAnimationFrame", "performance"] },
+    fakeTimers: {
+      toFake: [
+        "setTimeout",
+        "clearTimeout",
+        "setInterval",
+        "clearInterval",
+        "Date",
+        "requestAnimationFrame",
+        "cancelAnimationFrame",
+        "performance",
+      ],
+    },
     // Report only (npm run test:coverage): no thresholds. The registry items are what products install, so they are measured.
     coverage: {
       provider: "v8",

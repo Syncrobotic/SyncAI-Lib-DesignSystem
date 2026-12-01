@@ -1,4 +1,4 @@
-// @syncrobotic/stepper v0.58.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
+// @syncrobotic/stepper v0.64.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
 "use client"
 
 import * as React from "react"
@@ -50,7 +50,12 @@ const useStepper = () => {
   if (!c) throw new Error("Stepper parts must be inside <Stepper>")
   return c
 }
-const StepCtx = React.createContext<{ step: number; state: StepState; last: boolean; count: number }>({ step: 1, state: "upcoming", last: false, count: 1 })
+const StepCtx = React.createContext<{ step: number; state: StepState; last: boolean; count: number }>({
+  step: 1,
+  state: "upcoming",
+  last: false,
+  count: 1,
+})
 
 // Horizontal steps share the row equally. Under about 6rem a step, the labels would collide (and the current one would
 // be squeezed into its share of the row), so every label goes to screen readers only and the current step's title and
@@ -94,7 +99,8 @@ export function Stepper({
   const l = { ...defaultStepperLabels, ...labels }
   const items = React.Children.toArray(children).filter(React.isValidElement)
   const room = orientation === "horizontal" ? roomFor(items.length) : null
-  const current = items[value - 1] as React.ReactElement<{ title?: React.ReactNode; description?: React.ReactNode }> | undefined
+  const current = items[value - 1] as
+    React.ReactElement<{ title?: React.ReactNode; description?: React.ReactNode }> | undefined
   return (
     <StepperCtx.Provider value={{ value, onValueChange, orientation, navigable, errors, size, labels: l }}>
       <ol
@@ -103,32 +109,59 @@ export function Stepper({
         // Horizontal: one equal column per step (a grid, so the current step's words can take a full row under them).
         className={cn(orientation === "horizontal" ? "@container grid w-full items-start" : "flex flex-col", className)}
         {...props}
-        style={orientation === "horizontal" ? { gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`, ...props.style } : props.style}
+        style={
+          orientation === "horizontal"
+            ? { gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`, ...props.style }
+            : props.style
+        }
       >
         {items.map((child, i) => {
           const step = i + 1
-          const state: StepState = errors.includes(step) ? "error" : step < value ? "done" : step === value ? "current" : "upcoming"
+          const state: StepState = errors.includes(step)
+            ? "error"
+            : step < value
+              ? "done"
+              : step === value
+                ? "current"
+                : "upcoming"
           return (
-            <StepCtx.Provider key={child.key ?? i} value={{ step, state, last: i === items.length - 1, count: items.length }}>
+            <StepCtx.Provider
+              key={child.key ?? i}
+              value={{ step, state, last: i === items.length - 1, count: items.length }}
+            >
               {child}
             </StepCtx.Provider>
           )
         })}
         {/* Narrow: the current step's words, once, under the row (the step itself keeps them for screen readers). */}
         {room && current && (
-          <li aria-hidden="true" data-slot="stepper-current" className={cn("col-span-full mt-2 flex flex-col items-center gap-1 text-center", room[1])}>
+          <li
+            aria-hidden="true"
+            data-slot="stepper-current"
+            className={cn("col-span-full mt-2 flex flex-col items-center gap-1 text-center", room[1])}
+          >
             <span className="text-sm font-medium text-foreground">{current.props.title}</span>
-            {current.props.description && <span className="text-xs text-muted-foreground">{current.props.description}</span>}
+            {current.props.description && (
+              <span className="text-xs text-muted-foreground">{current.props.description}</span>
+            )}
             {/* A failed step's cross says only that something is wrong: here it says which step and why. */}
             {errors
               .filter((step) => step !== value && items[step - 1])
               .map((step) => {
-                const failed = items[step - 1] as React.ReactElement<{ title?: React.ReactNode; description?: React.ReactNode }>
+                const failed = items[step - 1] as React.ReactElement<{
+                  title?: React.ReactNode
+                  description?: React.ReactNode
+                }>
                 return (
-                  <span key={step} data-slot="stepper-error" className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <span
+                    key={step}
+                    data-slot="stepper-error"
+                    className="flex items-center gap-2 text-xs text-muted-foreground"
+                  >
                     <X aria-hidden="true" className="size-4 shrink-0 text-danger" />
                     <span>
-                      <span className="font-medium text-foreground">{failed.props.title}</span> · {failed.props.description ?? l.error}
+                      <span className="font-medium text-foreground">{failed.props.title}</span> ·{" "}
+                      {failed.props.description ?? l.error}
                     </span>
                   </span>
                 )
@@ -158,7 +191,8 @@ export function StepperItem({
 }) {
   const { orientation, onValueChange, navigable, size, value, labels: l } = useStepper()
   const { step, state, last, count } = React.useContext(StepCtx)
-  const canJump = !disabled && !!onValueChange && step !== value && (navigable === "all" || (navigable === "done" && step < value))
+  const canJump =
+    !disabled && !!onValueChange && step !== value && (navigable === "all" || (navigable === "done" && step < value))
   const vertical = orientation === "vertical"
   const label = (
     <>
@@ -167,14 +201,27 @@ export function StepperItem({
         className={cn(
           "flex min-w-0 flex-col",
           // Horizontal: centred under the dot, as wide as the step's share of the row at most, wrapping instead of colliding.
-          vertical ? "pt-1" : cn("max-w-full items-center px-1 text-center break-words hyphens-auto", roomFor(count) && cn("sr-only", roomFor(count)?.[0])),
+          vertical
+            ? "pt-1"
+            : cn(
+                "max-w-full items-center px-1 text-center break-words hyphens-auto",
+                roomFor(count) && cn("sr-only", roomFor(count)?.[0]),
+              ),
         )}
       >
-        <span className={cn("text-sm", state === "upcoming" ? "text-muted-foreground" : "font-medium text-foreground", state === "error" && "text-danger")}>
+        <span
+          className={cn(
+            "text-sm",
+            state === "upcoming" ? "text-muted-foreground" : "font-medium text-foreground",
+            state === "error" && "text-danger",
+          )}
+        >
           {title}
         </span>{" "}
         {(description || optional) && (
-          <span className="text-xs text-muted-foreground">{description ?? (typeof optional === "string" ? optional : l.optional)}</span>
+          <span className="text-xs text-muted-foreground">
+            {description ?? (typeof optional === "string" ? optional : l.optional)}
+          </span>
         )}
       </span>
     </>
@@ -211,7 +258,8 @@ export function StepperItem({
       )}
       <div className={cn("flex", !vertical && "w-full justify-center")}>
         {canJump ? (
-          <button data-slot="stepper-step"
+          <button
+            data-slot="stepper-step"
             type="button"
             onClick={() => onValueChange?.(step)}
             className={cn(
@@ -225,7 +273,9 @@ export function StepperItem({
             <span className="sr-only"> {status}</span>
           </button>
         ) : (
-          <div className={cn("flex min-w-0", vertical ? "items-start gap-3" : "max-w-full flex-col items-center gap-2")}>
+          <div
+            className={cn("flex min-w-0", vertical ? "items-start gap-3" : "max-w-full flex-col items-center gap-2")}
+          >
             {label}
             <span className="sr-only"> {status}</span>
           </div>
@@ -244,7 +294,17 @@ export function StepperItem({
   )
 }
 
-function StepIndicator({ state, step, size, disabled }: { state: StepState; step: number; size: "md" | "sm"; disabled?: boolean }) {
+function StepIndicator({
+  state,
+  step,
+  size,
+  disabled,
+}: {
+  state: StepState
+  step: number
+  size: "md" | "sm"
+  disabled?: boolean
+}) {
   return (
     <span
       aria-hidden="true"
@@ -296,7 +356,10 @@ export function StepperCompact({
         aria-valuenow={Math.min(value, total)}
         className="h-1 overflow-hidden rounded-full bg-track"
       >
-        <div className="h-full rounded-full bg-foreground transition-[width] duration-(--motion-base) ease-(--ease-standard)" style={{ width: `${pct}%` }} />
+        <div
+          className="h-full rounded-full bg-foreground transition-[width] duration-(--motion-base) ease-(--ease-standard)"
+          style={{ width: `${pct}%` }}
+        />
       </div>
     </div>
   )

@@ -22,8 +22,18 @@ const lineage: TreeNode[] = [
         href: "#labels/box-v7",
         meta: "48,210 boxes",
         children: [
-          { id: "boxes-hall-b", label: "Hall B camera captures, Oct 2026", href: "#sources/hall-b-2026-10", meta: "12,400 frames" },
-          { id: "boxes-synthetic", label: "Synthetic pallets v4", href: "#sources/synthetic-pallets-v4", meta: "30,000 frames" },
+          {
+            id: "boxes-hall-b",
+            label: "Hall B camera captures, Oct 2026",
+            href: "#sources/hall-b-2026-10",
+            meta: "12,400 frames",
+          },
+          {
+            id: "boxes-synthetic",
+            label: "Synthetic pallets v4",
+            href: "#sources/synthetic-pallets-v4",
+            meta: "30,000 frames",
+          },
         ],
       },
       {
@@ -32,8 +42,18 @@ const lineage: TreeNode[] = [
         href: "#labels/pallet-edge-v2",
         meta: "9,812 masks",
         children: [
-          { id: "masks-hall-b", label: "Hall B camera captures, Oct 2026", href: "#sources/hall-b-2026-10", meta: "(listed above)" },
-          { id: "masks-night", label: "Night-shift captures, Hall A", href: "#sources/night-hall-a", meta: "3,150 frames" },
+          {
+            id: "masks-hall-b",
+            label: "Hall B camera captures, Oct 2026",
+            href: "#sources/hall-b-2026-10",
+            meta: "(listed above)",
+          },
+          {
+            id: "masks-night",
+            label: "Night-shift captures, Hall A",
+            href: "#sources/night-hall-a",
+            meta: "3,150 frames",
+          },
         ],
       },
     ],
@@ -94,7 +114,13 @@ const files: TreeNode[] = [
       { id: "labels/pallet-edges.json", label: "pallet-edges.json", icon: FileJson, meta: "6 MB" },
     ],
   },
-  { id: "video", label: "video", icon: FolderOpen, meta: "1", children: [{ id: "video/hall-b-night.mp4", label: "hall-b-night.mp4", icon: FileVideo, meta: "1.2 GB" }] },
+  {
+    id: "video",
+    label: "video",
+    icon: FolderOpen,
+    meta: "1",
+    children: [{ id: "video/hall-b-night.mp4", label: "hall-b-night.mp4", icon: FileVideo, meta: "1.2 GB" }],
+  },
   { id: "raw.tar.gz", label: "raw.tar.gz", icon: FileArchive, meta: "38 GB" },
   { id: "README.md", label: "README.md", icon: FileText, meta: "4 KB" },
 ]
@@ -103,7 +129,15 @@ function Explorer() {
   const [selected, setSelected] = React.useState("labels/boxes.json")
   return (
     <div className="flex flex-col gap-2">
-      <Tree className="w-full max-w-sm" mode="select" label="Dataset files" items={files} defaultExpanded={["images", "labels"]} selectedId={selected} onSelectedChange={setSelected} />
+      <Tree
+        className="w-full max-w-sm"
+        mode="select"
+        label="Dataset files"
+        items={files}
+        defaultExpanded={["images", "labels"]}
+        selectedId={selected}
+        onSelectedChange={setSelected}
+      />
       <p className="text-xs text-muted-foreground">
         Open: <span className="font-medium text-foreground">{selected}</span>
       </p>
@@ -130,7 +164,14 @@ const restricted: TreeNode[] = [
         ],
       },
       { id: "captures/faces", label: "faces", icon: FolderOpen, meta: "T2 · no access", disabled: true, children: [] },
-      { id: "captures/plates", label: "number-plates", icon: FolderOpen, meta: "T2 · no access", disabled: true, children: [] },
+      {
+        id: "captures/plates",
+        label: "number-plates",
+        icon: FolderOpen,
+        meta: "T2 · no access",
+        disabled: true,
+        children: [],
+      },
       // Open it: an empty folder says so instead of opening to nothing.
       { id: "captures/shelves", label: "shelves", icon: FolderOpen, meta: "0 files", children: [] },
     ],
@@ -139,7 +180,16 @@ const restricted: TreeNode[] = [
 ]
 
 export const TreeDisabled: S = {
-  render: () => <Tree className="w-full max-w-sm" mode="select" label="Capture folders" items={restricted} defaultExpanded={["captures"]} defaultSelectedId="captures/forklift-lane" />,
+  render: () => (
+    <Tree
+      className="w-full max-w-sm"
+      mode="select"
+      label="Capture folders"
+      items={restricted}
+      defaultExpanded={["captures"]}
+      defaultSelectedId="captures/forklift-lane"
+    />
+  ),
 }
 
 export const TreeEmpty: S = {

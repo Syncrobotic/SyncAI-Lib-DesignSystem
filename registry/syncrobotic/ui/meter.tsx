@@ -1,4 +1,4 @@
-// @syncrobotic/meter v0.53.0 · update: npx shadcn add @syncrobotic/meter --overwrite
+// @syncrobotic/meter v0.64.0 · update: npx shadcn add @syncrobotic/meter --overwrite
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { StatusGlyph, statusText } from "@/registry/syncrobotic/shell/status-glyph"
@@ -10,9 +10,16 @@ export type MeterTone = "normal" | "warning" | "danger"
  * The tone of a level by Meter's thresholds: danger from `critical`, warning from `low`, below them (or at and above them
  * when `higherIsWorse`). Shared with `attitude`'s Gauge, so a level means the same on a bar and on a dial.
  */
-export function meterTone(value: number, { low, critical, higherIsWorse = false }: { low?: number; critical?: number; higherIsWorse?: boolean }): MeterTone {
+export function meterTone(
+  value: number,
+  { low, critical, higherIsWorse = false }: { low?: number; critical?: number; higherIsWorse?: boolean },
+): MeterTone {
   const worse = (a: number, b: number) => (higherIsWorse ? a >= b : a < b)
-  return critical !== undefined && worse(value, critical) ? "danger" : low !== undefined && worse(value, low) ? "warning" : "normal"
+  return critical !== undefined && worse(value, critical)
+    ? "danger"
+    : low !== undefined && worse(value, low)
+      ? "warning"
+      : "normal"
 }
 
 /**
@@ -106,7 +113,13 @@ export function Meter({
   const at = (n: number) => Math.min(100, Math.max(0, ((n - min) / (max - min)) * 100))
   const ticks = showThresholds ? [low, critical].filter((n): n is number => n !== undefined) : []
   const track = (
-    <span aria-hidden={ticks.length ? undefined : "true"} className={cn("relative block h-2 overflow-hidden rounded-full bg-track", inline && !ticks.length ? "w-20" : "w-full")}>
+    <span
+      aria-hidden={ticks.length ? undefined : "true"}
+      className={cn(
+        "relative block h-2 overflow-hidden rounded-full bg-track",
+        inline && !ticks.length ? "w-20" : "w-full",
+      )}
+    >
       <span
         className={cn(
           "absolute inset-y-0 left-0 rounded-full transition-[width] duration-(--motion-base) ease-(--ease-standard)",
@@ -122,7 +135,12 @@ export function Meter({
     <span aria-hidden="true" className={cn("relative block py-1", inline ? "w-20" : "w-full")}>
       {track}
       {ticks.map((n, i) => (
-        <span key={i} data-threshold="" className="absolute top-1/2 h-4 -translate-x-1/2 -translate-y-1/2 border-l border-muted-foreground" style={{ left: `${at(n)}%` }} />
+        <span
+          key={i}
+          data-threshold=""
+          className="absolute top-1/2 h-4 -translate-x-1/2 -translate-y-1/2 border-l border-muted-foreground"
+          style={{ left: `${at(n)}%` }}
+        />
       ))}
     </span>
   ) : (
@@ -133,7 +151,9 @@ export function Meter({
   // status colour, the number stays text. The inline variant (table cells) keeps the glyph only; the word is in aria-valuetext.
   const glyph = tone === "normal" ? null : <StatusGlyph status={tone} />
   const word = said.slice(2)
-  const valueText = <span className={cn("tabular-nums", inline && tone === "normal" && "text-muted-foreground")}>{text}</span>
+  const valueText = (
+    <span className={cn("tabular-nums", inline && tone === "normal" && "text-muted-foreground")}>{text}</span>
+  )
   return (
     <div
       role="meter"
@@ -160,7 +180,11 @@ export function Meter({
             <span className="text-muted-foreground">{label}</span>
             <span data-slot="meter-value" className="flex items-center gap-2 font-medium">
               {glyph}
-              {word && <span className={cn("first-letter:uppercase", statusText[tone === "danger" ? "danger" : "warning"])}>{word}</span>}
+              {word && (
+                <span className={cn("first-letter:uppercase", statusText[tone === "danger" ? "danger" : "warning"])}>
+                  {word}
+                </span>
+              )}
               {valueText}
             </span>
           </span>

@@ -1,7 +1,12 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { RobotMap, RobotMapList, type RobotMapPoint, type RobotMapRobot } from "@/registry/syncrobotic/ui/robot-map?react-compiler"
+import {
+  RobotMap,
+  RobotMapList,
+  type RobotMapPoint,
+  type RobotMapRobot,
+} from "@/registry/syncrobotic/ui/robot-map?react-compiler"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's fleet page: robots moving in
 // state ten times a second, one selection shared by the map and the list, waypoints owned by the app) and robot-map
@@ -22,7 +27,13 @@ const start: RobotMapRobot[] = [
 let advance: () => void = () => {}
 
 /** The app: poses arrive every 100 ms; selection and waypoints live here. Each render passes new inline callbacks. */
-function Fleet({ onGoal, mode }: { onGoal?: (goal: { x: number; y: number; heading?: number }) => void; mode?: "view" | "goal" | "waypoints" }) {
+function Fleet({
+  onGoal,
+  mode,
+}: {
+  onGoal?: (goal: { x: number; y: number; heading?: number }) => void
+  mode?: "view" | "goal" | "waypoints"
+}) {
   const [robots, setRobots] = React.useState(start)
   const [selected, setSelected] = React.useState<string | null>(null)
   const [waypoints, setWaypoints] = React.useState<RobotMapPoint[]>([])
@@ -43,8 +54,15 @@ function Fleet({ onGoal, mode }: { onGoal?: (goal: { x: number; y: number; headi
         waypoints={waypoints}
         onWaypointsChange={(next) => setWaypoints(next)}
       />
-      <RobotMapList label="Robots on North site" robots={robots} selectedId={selected} onSelect={(id) => setSelected(id)} />
-      <output data-testid="waypoints">{JSON.stringify(waypoints.map(([x, y]) => [Math.round(x), Math.round(y)]))}</output>
+      <RobotMapList
+        label="Robots on North site"
+        robots={robots}
+        selectedId={selected}
+        onSelect={(id) => setSelected(id)}
+      />
+      <output data-testid="waypoints">
+        {JSON.stringify(waypoints.map(([x, y]) => [Math.round(x), Math.round(y)]))}
+      </output>
     </>
   )
 }
@@ -87,7 +105,13 @@ describe("compiled", () => {
     act(() => advance())
     fireEvent.pointerMove(region(), { pointerId: 1, clientX: at.clientX + 40, clientY: at.clientY })
     act(() => advance())
-    fireEvent.pointerUp(region(), { pointerId: 1, button: 0, pointerType: "mouse", clientX: at.clientX + 40, clientY: at.clientY })
+    fireEvent.pointerUp(region(), {
+      pointerId: 1,
+      button: 0,
+      pointerType: "mouse",
+      clientX: at.clientX + 40,
+      clientY: at.clientY,
+    })
     expect(onGoal).toHaveBeenCalledTimes(1)
     expect(onGoal.mock.calls[0]![0].x).toBeCloseTo(20, 5)
     expect(onGoal.mock.calls[0]![0].y).toBeCloseTo(20, 5)

@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-gate v0.63.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
+// @syncrobotic/agent-run-gate v0.64.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,12 @@ import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-gl
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Code } from "@/registry/syncrobotic/ui/code"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -143,13 +148,15 @@ export const defaultAgentRunGateLabels: AgentRunGateLabels = {
   },
   startedBy: (agent, trigger) => `${agent}, started by ${trigger}`,
   steps: "Steps",
-  progress: (done, total, skipped) => `${formatCount(done)} of ${formatCount(total)} steps done${skipped ? `, ${formatCount(skipped)} skipped` : ""}`,
+  progress: (done, total, skipped) =>
+    `${formatCount(done)} of ${formatCount(total)} steps done${skipped ? `, ${formatCount(skipped)} skipped` : ""}`,
   facts: "Run facts",
   run: "Run",
   agent: "Agent",
   trigger: "Started by",
   tools: "Tools it may use",
-  gateWaiting: (at, left) => (left ? `Needs your approval · expires ${at}, in ${left}` : `Needs your approval · expires ${at}`),
+  gateWaiting: (at, left) =>
+    left ? `Needs your approval · expires ${at}, in ${left}` : `Needs your approval · expires ${at}`,
   gateLater: "Moves robots: waits for a person's approval",
   gateExpired: (at) => `Expired at ${at}: nothing changed`,
   gateSentBack: "Sent back for changes",
@@ -160,8 +167,10 @@ export const defaultAgentRunGateLabels: AgentRunGateLabels = {
   columns: { robot: "Robot", now: "Now", after: "After" },
   why: "Why",
   factsUsed: "Facts it used",
-  sentBack: (reason) => `You sent it back: ${reason} The agent has not proposed again yet; you can still approve or deny this one.`,
-  nothingMoves: (held) => `Nothing moves until you approve. ${held > 0 ? `Deny skips this step and the ${steps(held)} that depend on it.` : "Deny skips this step."}`,
+  sentBack: (reason) =>
+    `You sent it back: ${reason} The agent has not proposed again yet; you can still approve or deny this one.`,
+  nothingMoves: (held) =>
+    `Nothing moves until you approve. ${held > 0 ? `Deny skips this step and the ${steps(held)} that depend on it.` : "Deny skips this step."}`,
   approve: "Approve and send to robots",
   revise: "Revise",
   deny: "Deny",
@@ -169,7 +178,8 @@ export const defaultAgentRunGateLabels: AgentRunGateLabels = {
   denyForm: "Deny this step",
   reviseLabel: "What should change?",
   denyLabel: "Why deny it?",
-  denyHint: (held) => `Skips this step and ${held > 0 ? `the ${formatCount(held)} that depend on it` : "nothing else"}. No robot moves.`,
+  denyHint: (held) =>
+    `Skips this step and ${held > 0 ? `the ${formatCount(held)} that depend on it` : "nothing else"}. No robot moves.`,
   reviseRequired: "Say what to change, so the agent can propose again.",
   denyRequired: "Say why, so the agent and the next person know.",
   sendBack: "Send back",
@@ -204,7 +214,11 @@ function expiryOf(a: AgentRunApproval, now: number | null, locale?: string, time
   const t = toTime(a.expiresAt)
   const at = t === null ? a.expiresAt : formatAbsolute(t, { locale, timeZone, precision: "time" })
   const leftMs = a.expiresInMin !== undefined ? a.expiresInMin * 60_000 : t !== null && now !== null ? t - now : null
-  return { at, left: leftMs === null || leftMs <= 0 ? "" : formatDuration(leftMs, { locale }), expired: leftMs !== null && leftMs <= 0 }
+  return {
+    at,
+    left: leftMs === null || leftMs <= 0 ? "" : formatDuration(leftMs, { locale }),
+    expired: leftMs !== null && leftMs <= 0,
+  }
 }
 
 export type AgentRunGateContentProps = {
@@ -254,7 +268,13 @@ export function AgentRunGateContent({
   const all = run?.steps ?? []
 
   const count = (s: TraceStatus) => all.filter((x) => x.status === s).length
-  const gate = all.find((s) => s.approval && s.status === "pending" && s.approval.decision?.decision !== "approve" && s.approval.decision?.decision !== "deny")
+  const gate = all.find(
+    (s) =>
+      s.approval &&
+      s.status === "pending" &&
+      s.approval.decision?.decision !== "approve" &&
+      s.approval.decision?.decision !== "deny",
+  )
   const gateExpiry = gate?.approval ? expiryOf(gate.approval, now, locale, timeZone) : undefined
   const waiting = gate && !gateExpiry?.expired
   const finished = !all.some((s) => s.status === "pending" || s.status === "running")
@@ -270,12 +290,16 @@ export function AgentRunGateContent({
         : ["active", l.state.running]
 
   // Why a step was skipped: the gate a person denied that it is, or depends on.
-  const denials = all.filter((s) => s.approval?.decision?.decision === "deny").map((s) => ({ step: s, held: agentRunDependents(all, s.id) }))
+  const denials = all
+    .filter((s) => s.approval?.decision?.decision === "deny")
+    .map((s) => ({ step: s, held: agentRunDependents(all, s.id) }))
   const describe = (s: AgentRunStep): React.ReactNode => {
     if (s.status === "skipped") {
       const by = denials.find((d) => d.held.has(s.id))
       if (!by) return s.description
-      return by.step.id === s.id ? l.skippedDenied(by.step.approval?.decision?.reason ?? "") : l.skippedDepends(by.step.title)
+      return by.step.id === s.id
+        ? l.skippedDenied(by.step.approval?.decision?.reason ?? "")
+        : l.skippedDepends(by.step.title)
     }
     if (s.status === "done") return s.result ?? s.description
     if (s.status === "pending" && s.approval) {
@@ -321,8 +345,13 @@ export function AgentRunGateContent({
                   <span>{l.startedBy(run.agent, run.trigger)}</span>
                 </p>
               </div>
-              <section aria-label={l.steps} className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
-                <p className="text-xs text-muted-foreground tabular-nums">{l.progress(count("done"), all.length, skipped)}</p>
+              <section
+                aria-label={l.steps}
+                className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border"
+              >
+                <p className="text-xs text-muted-foreground tabular-nums">
+                  {l.progress(count("done"), all.length, skipped)}
+                </p>
                 <Trace>
                   {all.map((s) => {
                     const isGate = s === gate
@@ -346,7 +375,9 @@ export function AgentRunGateContent({
                             held={agentRunDependents(all, s.id).size - 1}
                             allowed={mayApprove}
                             labels={l}
-                            onDecide={onDecide ? (decision, reason) => onDecide({ stepId: s.id, decision, reason }) : undefined}
+                            onDecide={
+                              onDecide ? (decision, reason) => onDecide({ stepId: s.id, decision, reason }) : undefined
+                            }
                           />
                         ) : undefined}
                       </TraceItem>
@@ -377,7 +408,15 @@ export function AgentRunGateContent({
  * Robot, now and after: three columns from 640 px; on a phone now and after stack under the robot in full, so the
  * approver reads both before deciding (a list row would cut them to one line).
  */
-function ChangesTable({ label, changes, columns }: { label: string; changes: AgentRunRobotChange[]; columns: AgentRunGateLabels["columns"] }) {
+function ChangesTable({
+  label,
+  changes,
+  columns,
+}: {
+  label: string
+  changes: AgentRunRobotChange[]
+  columns: AgentRunGateLabels["columns"]
+}) {
   return (
     <Table bare aria-label={label}>
       <TableHeader>
@@ -519,7 +558,12 @@ function GatePanel({
       {open && mode === "choose" ? (
         <div className="flex flex-col gap-3 border-t border-border pt-4">
           {decided?.decision === "revise" && (
-            <p ref={outcome} tabIndex={-1} role="status" className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+            <p
+              ref={outcome}
+              tabIndex={-1}
+              role="status"
+              className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
               {l.sentBack(decided.reason ?? "")}
             </p>
           )}
@@ -565,7 +609,11 @@ function GatePanel({
             }
           }}
         >
-          <Field label={mode === "revise" ? l.reviseLabel : l.denyLabel} hint={mode === "deny" ? l.denyHint(held) : undefined} error={error}>
+          <Field
+            label={mode === "revise" ? l.reviseLabel : l.denyLabel}
+            hint={mode === "deny" ? l.denyHint(held) : undefined}
+            error={error}
+          >
             {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Revise or Deny; the reason is the next thing to type */}
             <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
           </Field>
@@ -580,7 +628,12 @@ function GatePanel({
           </div>
         </form>
       ) : (
-        <p ref={outcome} tabIndex={-1} role="status" className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        <p
+          ref={outcome}
+          tabIndex={-1}
+          role="status"
+          className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
           {expiry.expired
             ? l.outcomeExpired(expiry.at)
             : decided?.decision === "deny"
@@ -601,10 +654,38 @@ export const sampleAgentRun: AgentRun = {
   trigger: "Incident IN-2041, 21:58",
   tools: "Read robots, the schedule and incidents; send routes after a person approves",
   steps: [
-    { id: "states", title: "Read robot states", tool: "robots.list", status: "done", durationMs: 900, result: "14 robots, 12 available" },
-    { id: "incidents", title: "Read open incidents", tool: "incidents.list", status: "done", durationMs: 700, result: "1 open: door C3 closed" },
-    { id: "forecast", title: "Forecast battery for each route", tool: "robots.forecast", status: "done", durationMs: 4100, result: "1715 ends the night at 27 %" },
-    { id: "plan", title: "Plan the reroute", tool: "model", status: "done", durationMs: 6200, result: "3 robots change routes; bay C waits for 9E37" },
+    {
+      id: "states",
+      title: "Read robot states",
+      tool: "robots.list",
+      status: "done",
+      durationMs: 900,
+      result: "14 robots, 12 available",
+    },
+    {
+      id: "incidents",
+      title: "Read open incidents",
+      tool: "incidents.list",
+      status: "done",
+      durationMs: 700,
+      result: "1 open: door C3 closed",
+    },
+    {
+      id: "forecast",
+      title: "Forecast battery for each route",
+      tool: "robots.forecast",
+      status: "done",
+      durationMs: 4100,
+      result: "1715 ends the night at 27 %",
+    },
+    {
+      id: "plan",
+      title: "Plan the reroute",
+      tool: "model",
+      status: "done",
+      durationMs: 6200,
+      result: "3 robots change routes; bay C waits for 9E37",
+    },
     {
       id: "dispatch",
       title: "Send the new routes to 3 robots",
@@ -617,8 +698,16 @@ export const sampleAgentRun: AgentRun = {
         title: "Reroute around door C3",
         changes: [
           { robot: "Patrol dog 9E37", now: "Waiting at door C3", after: "Return to Dock 1 and charge" },
-          { robot: "Patrol dog 1715", now: "Car park until 23:40, then dock", after: "Car park, then loading bay A and B until 05:30" },
-          { robot: "AMR 12", now: "Pallet runs through door C3", after: "Pallet runs through door C2, about 40 m longer" },
+          {
+            robot: "Patrol dog 1715",
+            now: "Car park until 23:40, then dock",
+            after: "Car park, then loading bay A and B until 05:30",
+          },
+          {
+            robot: "AMR 12",
+            now: "Pallet runs through door C3",
+            after: "Pallet runs through door C2, about 40 m longer",
+          },
         ],
         why: [
           "Door C3 is expected closed for at least 30 more minutes (incident update, 21:58).",
@@ -652,7 +741,15 @@ export const sampleAgentRun: AgentRun = {
       result: "All 3 reported their new route",
       dependsOn: ["dispatch"],
     },
-    { id: "schedule", title: "Update tonight's schedule", tool: "schedule.update", status: "pending", durationMs: 800, result: "Schedule saved", dependsOn: ["confirm"] },
+    {
+      id: "schedule",
+      title: "Update tonight's schedule",
+      tool: "schedule.update",
+      status: "pending",
+      durationMs: 800,
+      result: "Schedule saved",
+      dependsOn: ["confirm"],
+    },
     {
       id: "note",
       title: "Write a note on incident IN-2041",

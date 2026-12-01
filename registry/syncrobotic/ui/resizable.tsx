@@ -1,4 +1,4 @@
-// @syncrobotic/resizable v0.58.1 · update: npx shadcn add @syncrobotic/resizable --overwrite
+// @syncrobotic/resizable v0.64.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
 "use client"
 
 import * as React from "react"
@@ -87,13 +87,28 @@ export function ResizablePanelGroup({
   const fallbackId = React.useId()
   const groupId = String(id ?? fallbackId)
   // Measured once the group is in the page (the snapshot is checked again after mount), and again when a pointer comes or goes.
-  const hit = React.useSyncExternalStore(onPointerChange, () => hitArea(groupId), () => MOUSE_HIT)
+  const hit = React.useSyncExternalStore(
+    onPointerChange,
+    () => hitArea(groupId),
+    () => MOUSE_HIT,
+  )
   // A saved layout is never read while hydrating: the panels' first sizes are drawn from it, and the server had none.
-  const inBrowser = React.useSyncExternalStore(noSubscribe, () => true, () => false)
-  const saved = useDefaultLayout({ id: autoSaveId ?? "", storage: autoSaveId && inBrowser ? browserStorage : noStorage })
+  const inBrowser = React.useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  )
+  const saved = useDefaultLayout({
+    id: autoSaveId ?? "",
+    storage: autoSaveId && inBrowser ? browserStorage : noStorage,
+  })
   const savedLayout = autoSaveId ? saved.defaultLayout : undefined
   const group = React.useRef<GroupImperativeHandle | null>(null)
-  React.useImperativeHandle(groupRef, () => ({ getLayout: () => group.current!.getLayout(), setLayout: (l) => group.current!.setLayout(l) }), [])
+  React.useImperativeHandle(
+    groupRef,
+    () => ({ getLayout: () => group.current!.getLayout(), setLayout: (l) => group.current!.setLayout(l) }),
+    [],
+  )
   // After hydration the group is already laid out, so the saved sizes are applied once, as version 3 did.
   const hydrated = React.useRef({ fromServer: false, applied: false })
   React.useEffect(() => {
@@ -129,7 +144,10 @@ type Size = number | string | undefined
 // Strings pass through: "240px", "20rem", "30%".
 const pct = (s: Size) => (typeof s === "number" ? `${s}%` : s)
 
-export type ResizablePanelProps = Omit<PanelProps, "defaultSize" | "minSize" | "maxSize" | "collapsedSize" | "collapsedThreshold"> & {
+export type ResizablePanelProps = Omit<
+  PanelProps,
+  "defaultSize" | "minSize" | "maxSize" | "collapsedSize" | "collapsedThreshold"
+> & {
   /** The first size: a number is a percentage of the group (40 is 40%); a string takes a unit ("240px", "20rem"). */
   defaultSize?: Size
   /** The smallest it can be dragged to, as `defaultSize`. */
@@ -143,7 +161,14 @@ export type ResizablePanelProps = Omit<PanelProps, "defaultSize" | "minSize" | "
 }
 
 /** One panel. Its sizes are percentages of the group when they are numbers, as in react-resizable-panels 3. */
-export function ResizablePanel({ defaultSize, minSize, maxSize, collapsedSize, collapsedThreshold, ...props }: ResizablePanelProps) {
+export function ResizablePanel({
+  defaultSize,
+  minSize,
+  maxSize,
+  collapsedSize,
+  collapsedThreshold,
+  ...props
+}: ResizablePanelProps) {
   return (
     <Panel
       data-slot="resizable-panel"
@@ -190,7 +215,7 @@ export function ResizableHandle({ withHandle, className, ...props }: SeparatorPr
       data-slot="resizable-handle"
       className={cn(
         "group/handle relative flex w-px shrink-0 items-center justify-center bg-border transition-colors duration-(--motion-fast) ease-(--ease-standard)",
-        "hover:bg-muted-foreground data-[separator=hover]:bg-muted-foreground data-[separator=active]:bg-ring",
+        "hover:bg-muted-foreground data-[separator=active]:bg-ring data-[separator=hover]:bg-muted-foreground",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full",
         className,
@@ -200,14 +225,26 @@ export function ResizableHandle({ withHandle, className, ...props }: SeparatorPr
       {withHandle && (
         <span
           aria-hidden="true"
-          className="z-10 h-8 w-1.5 shrink-0 rounded-full bg-input ring-2 ring-card group-hover/handle:bg-muted-foreground group-data-[separator=hover]/handle:bg-muted-foreground group-aria-[orientation=horizontal]/handle:h-1.5 group-aria-[orientation=horizontal]/handle:w-8 group-data-[separator=active]/handle:bg-ring"
+          className="z-10 h-8 w-1.5 shrink-0 rounded-full bg-input ring-2 ring-card group-hover/handle:bg-muted-foreground group-aria-[orientation=horizontal]/handle:h-1.5 group-aria-[orientation=horizontal]/handle:w-8 group-data-[separator=active]/handle:bg-ring group-data-[separator=hover]/handle:bg-muted-foreground"
         />
       )}
-      <span data-slot="resizable-step" aria-hidden="true" className={cn(stepClass, before)} onMouseDown={keep} onClick={(e) => step(e, -1)}>
+      <span
+        data-slot="resizable-step"
+        aria-hidden="true"
+        className={cn(stepClass, before)}
+        onMouseDown={keep}
+        onClick={(e) => step(e, -1)}
+      >
         <ChevronLeft className={horizontalOnly} />
         <ChevronUp className={verticalOnly} />
       </span>
-      <span data-slot="resizable-step" aria-hidden="true" className={cn(stepClass, after)} onMouseDown={keep} onClick={(e) => step(e, 1)}>
+      <span
+        data-slot="resizable-step"
+        aria-hidden="true"
+        className={cn(stepClass, after)}
+        onMouseDown={keep}
+        onClick={(e) => step(e, 1)}
+      >
         <ChevronRight className={horizontalOnly} />
         <ChevronDown className={verticalOnly} />
       </span>

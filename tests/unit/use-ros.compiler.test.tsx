@@ -1,7 +1,17 @@
 import { act, cleanup, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { createRosConnection, jointStateToJoints, type RosConnection, type RosJointState } from "@/registry/syncrobotic/lib/ros"
-import { RosProvider, useRosPublisher, useRosStatus, useRosTopic } from "@/registry/syncrobotic/hooks/use-ros?react-compiler"
+import {
+  createRosConnection,
+  jointStateToJoints,
+  type RosConnection,
+  type RosJointState,
+} from "@/registry/syncrobotic/lib/ros"
+import {
+  RosProvider,
+  useRosPublisher,
+  useRosStatus,
+  useRosTopic,
+} from "@/registry/syncrobotic/hooks/use-ros?react-compiler"
 import { fakeRosbridge } from "./fake-rosbridge"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's own components) and use-ros

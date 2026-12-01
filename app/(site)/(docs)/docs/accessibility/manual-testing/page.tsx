@@ -8,9 +8,14 @@ import { TokenTable } from "@/site/doc"
 import { ManualMatrix } from "@/site/manual-matrix"
 import { H2, Inline, PageTitle, textLink } from "@/site/prose"
 
-const description = "The manual screen-reader and keyboard test matrix for every stable component: which assistive technology to test with, the tasks to run and the results recorded."
+const description =
+  "The manual screen-reader and keyboard test matrix for every stable component: which assistive technology to test with, the tasks to run and the results recorded."
 
-export const metadata: Metadata = pageMeta({ title: "Manual accessibility testing", description, path: "/docs/accessibility/manual-testing" })
+export const metadata: Metadata = pageMeta({
+  title: "Manual accessibility testing",
+  description,
+  path: "/docs/accessibility/manual-testing",
+})
 
 const example = `{
   "component": "checkbox",
@@ -33,7 +38,10 @@ const steps = [
 ]
 
 export default function ManualTestingPage() {
-  const columns = assistiveTech.map((t) => ({ id: t.id, label: t.touch || t.id === "keyboard" ? `${t.reader} · ${t.os}` : `${t.reader} · ${t.browser}` }))
+  const columns = assistiveTech.map((t) => ({
+    id: t.id,
+    label: t.touch || t.id === "keyboard" ? `${t.reader} · ${t.os}` : `${t.reader} · ${t.browser}`,
+  }))
   const groups = [...new Set(matrixNames().map((n) => getItem(n)!.group))]
   return (
     <article>
@@ -54,7 +62,10 @@ export default function ManualTestingPage() {
       <p className="max-w-3xl pb-3 text-sm text-muted-foreground">
         <Inline text="A full pass covers every column. A release-sized pass covers at least the keyboard, one Windows reader, VoiceOver on macOS and one touch reader." />
       </p>
-      <TokenTable head={["Assistive technology", "Browser", "OS", "How to run the tasks"]} rows={assistiveTech.map((t) => [t.reader, t.browser, t.os, t.how])} />
+      <TokenTable
+        head={["Assistive technology", "Browser", "OS", "How to run the tasks"]}
+        rows={assistiveTech.map((t) => [t.reader, t.browser, t.os, t.how])}
+      />
 
       <H2 id="how">How to run a manual pass</H2>
       <ol className="flex max-w-3xl list-decimal flex-col gap-2 pl-6 text-base">
@@ -68,7 +79,9 @@ export default function ManualTestingPage() {
         <CodeBlock code={example} lang="json" title="site/a11y-manual.json · one entry in results" />
       </div>
       <p className="max-w-3xl pt-3 text-sm text-muted-foreground">
-        <Inline text={`\`at\` is a column id: ${assistiveTech.map((t) => `\`${t.id}\``).join(", ")}. Tasks come from each component's measured roles, Tab stops, live regions and keyboard table, so they change with the component.`} />
+        <Inline
+          text={`\`at\` is a column id: ${assistiveTech.map((t) => `\`${t.id}\``).join(", ")}. Tasks come from each component's measured roles, Tab stops, live regions and keyboard table, so they change with the component.`}
+        />
       </p>
 
       <H2 id="matrix">Matrix</H2>

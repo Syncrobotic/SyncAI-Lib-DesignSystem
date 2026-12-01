@@ -1,4 +1,4 @@
-// @syncrobotic/stop-button v0.53.0 · update: npx shadcn add @syncrobotic/stop-button --overwrite
+// @syncrobotic/stop-button v0.64.0 · update: npx shadcn add @syncrobotic/stop-button --overwrite
 "use client"
 
 import * as React from "react"
@@ -68,7 +68,11 @@ export function StopButton({ state = "ready", tag, onStop, onStopAll, holdAllMs 
     const was = last.current
     last.current = state
     if (was !== "sending" || state === "sending") return
-    const next: Partial<Record<StopButtonState, FeedbackName>> = { idle: "stopConfirmed", unconfirmed: "stopUnconfirmed", "bluetooth-sent": "stopSent" }
+    const next: Partial<Record<StopButtonState, FeedbackName>> = {
+      idle: "stopConfirmed",
+      unconfirmed: "stopUnconfirmed",
+      "bluetooth-sent": "stopSent",
+    }
     const name = next[state]
     if (name) feedback(name)
   }, [state])
@@ -87,7 +91,9 @@ export function StopButton({ state = "ready", tag, onStop, onStopAll, holdAllMs 
   const pale = state === "idle"
   const disabled = state === "dead"
   // Named in one string, the visible words in order with the space between them in the DOM (WCAG 2.5.3).
-  const name = tag ? [holdingAll ? l.holdAll : l[state], (holdingAll || !disabled) && tag].filter(Boolean).join(" ") : undefined
+  const name = tag
+    ? [holdingAll ? l.holdAll : l[state], (holdingAll || !disabled) && tag].filter(Boolean).join(" ")
+    : undefined
 
   return (
     <button
@@ -97,7 +103,7 @@ export function StopButton({ state = "ready", tag, onStop, onStopAll, holdAllMs 
       disabled={disabled}
       {...(disabled ? {} : handlers)}
       className={cn(
-        "relative flex h-(--h-stop) w-full touch-none select-none items-center justify-center gap-2 overflow-hidden rounded-md",
+        "relative flex h-(--h-stop) w-full touch-none items-center justify-center gap-2 overflow-hidden rounded-md select-none",
         "press",
         pale ? "bg-danger-subtle text-danger" : "bg-stop text-white",
         state === "bluetooth-sent" && "bg-stop-deep",
@@ -106,13 +112,30 @@ export function StopButton({ state = "ready", tag, onStop, onStopAll, holdAllMs 
       )}
     >
       {/* Opaque, so the label keeps its contrast over the fill (white on --stop-deep), high contrast included. */}
-      {holdingAll && <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-stop-deep" style={{ width: `${progress * 100}%` }} />}
+      {holdingAll && (
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 bg-stop-deep"
+          style={{ width: `${progress * 100}%` }}
+        />
+      )}
       {/* The row stays where it is while "Keep holding" shows over it, centred on the button, so nothing jumps. */}
       <span className={cn("relative flex items-center gap-2", holdingAll && "invisible")}>
         <Icon aria-hidden="true" className="size-5" strokeWidth={2} />
         <span className="text-lg font-bold">{l[state]}</span>
         {tag && !disabled && " "}
-        {tag && !disabled && <Tag tag={tag} className={pale ? "ring-1 ring-danger ring-inset" : state === "bluetooth-sent" ? "ring-1 ring-white ring-inset" : "bg-stop-deep"} />}
+        {tag && !disabled && (
+          <Tag
+            tag={tag}
+            className={
+              pale
+                ? "ring-1 ring-danger ring-inset"
+                : state === "bluetooth-sent"
+                  ? "ring-1 ring-white ring-inset"
+                  : "bg-stop-deep"
+            }
+          />
+        )}
       </span>
       {holdingAll && (
         <span className="absolute inset-0 flex items-center justify-center gap-2">
@@ -152,7 +175,11 @@ function useFocusHandoff(ref: React.RefObject<HTMLElement | null>, self: string,
 
 // On the deep red (delivered over Bluetooth) a deep-red tag would vanish: there it takes a white outline instead.
 function Tag({ tag, className }: { tag: string; className: string }) {
-  return <span className={cn("inline-flex h-(--h-tag) items-center rounded-xs px-2 text-xs font-medium", className)}>{tag}</span>
+  return (
+    <span className={cn("inline-flex h-(--h-tag) items-center rounded-xs px-2 text-xs font-medium", className)}>
+      {tag}
+    </span>
+  )
 }
 
 /** Shown when the dog is lying down (charging or resting): the motors hold no force, so there is no stop. */
@@ -174,7 +201,7 @@ export function WakeButton({
       onClick={onWake}
       disabled={disabled}
       className={cn(
-        "press flex h-(--h-stop) w-full flex-col items-center justify-center rounded-md",
+        "flex h-(--h-stop) w-full press flex-col items-center justify-center rounded-md",
         disabled ? "bg-muted text-muted-foreground" : "bg-primary text-primary-foreground",
       )}
     >

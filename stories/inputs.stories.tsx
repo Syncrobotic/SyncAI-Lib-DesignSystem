@@ -5,12 +5,26 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
-import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupUnit as Unit } from "@/registry/syncrobotic/ui/input-group"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupUnit as Unit,
+} from "@/registry/syncrobotic/ui/input-group"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { States } from "./states"
 import { Label } from "@/registry/syncrobotic/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/syncrobotic/ui/select"
 import { Slider } from "@/registry/syncrobotic/ui/slider"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
@@ -134,7 +148,13 @@ function SearchWithClear() {
       <InputGroupAddon>
         <Search aria-hidden="true" />
       </InputGroupAddon>
-      <Input type="search" aria-label="Search robots" placeholder="Search robots, sites or events" value={q} onChange={(e) => setQ(e.target.value)} />
+      <Input
+        type="search"
+        aria-label="Search robots"
+        placeholder="Search robots, sites or events"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+      />
       {q && (
         <InputGroupButton aria-label="Clear search" onClick={() => setQ("")}>
           <X aria-hidden="true" />
@@ -152,7 +172,11 @@ function PasswordReveal() {
     <Field label="Robot Wi-Fi password">
       <InputGroup>
         <Input type={shown ? "text" : "password"} autoComplete="new-password" defaultValue="patrol-7F3A" />
-        <InputGroupButton aria-label={shown ? "Hide password" : "Show password"} aria-pressed={shown} onClick={() => setShown((v) => !v)}>
+        <InputGroupButton
+          aria-label={shown ? "Hide password" : "Show password"}
+          aria-pressed={shown}
+          onClick={() => setShown((v) => !v)}
+        >
           {shown ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
         </InputGroupButton>
       </InputGroup>
@@ -266,7 +290,13 @@ export const CheckboxWithDescription: S = {
         { id: "cd3", t: "Allow remote override", d: "Admins only.", disabled: true },
       ].map((o) => (
         <div key={o.id} className="flex gap-3">
-          <Checkbox id={o.id} defaultChecked={o.c} disabled={o.disabled} className="mt-0.5" aria-describedby={`${o.id}-d`} />
+          <Checkbox
+            id={o.id}
+            defaultChecked={o.c}
+            disabled={o.disabled}
+            className="mt-0.5"
+            aria-describedby={`${o.id}-d`}
+          />
           <div className="flex flex-col gap-1">
             <Label htmlFor={o.id}>{o.t}</Label>
             <p id={`${o.id}-d`} className="text-xs text-muted-foreground">
@@ -311,7 +341,10 @@ export const SwitchSettingsList: S = {
         { id: "ss2", t: "Patrol during rain", d: "IP67, but slower on wet ground" },
         { id: "ss3", t: "Night lights", d: "Turns on below 10 lux", on: true },
       ].map((x) => (
-        <div key={x.id} className="flex min-h-(--h-row) items-center justify-between gap-4 border-b border-border py-2 last:border-b-0">
+        <div
+          key={x.id}
+          className="flex min-h-(--h-row) items-center justify-between gap-4 border-b border-border py-2 last:border-b-0"
+        >
           <span className="flex flex-col">
             <Label htmlFor={x.id}>{x.t}</Label>
             <span className="text-xs text-muted-foreground">{x.d}</span>
@@ -431,8 +464,18 @@ export const ChoiceFieldCheckboxes: S = {
 export const ChoiceFieldSwitches: S = {
   render: () => (
     <FieldSet legend="Notifications">
-      <ChoiceField label="Critical alarms by SMS" description="Every critical alarm, day and night." controlAt="end" control={<Switch defaultChecked />} />
-      <ChoiceField label="Daily summary email" description="Patrols, events and battery health at 08:00." controlAt="end" control={<Switch />} />
+      <ChoiceField
+        label="Critical alarms by SMS"
+        description="Every critical alarm, day and night."
+        controlAt="end"
+        control={<Switch defaultChecked />}
+      />
+      <ChoiceField
+        label="Daily summary email"
+        description="Patrols, events and battery health at 08:00."
+        controlAt="end"
+        control={<Switch />}
+      />
     </FieldSet>
   ),
 }
@@ -468,7 +511,10 @@ export const CheckboxIndeterminate: S = {
         </label>
         {all.map((id) => (
           <label key={id} className="flex min-h-(--h-md) items-center gap-3 pl-8">
-            <Checkbox checked={picked.includes(id)} onCheckedChange={(c) => setPicked((p) => (c === true ? [...p, id] : p.filter((x) => x !== id)))} />
+            <Checkbox
+              checked={picked.includes(id)}
+              onCheckedChange={(c) => setPicked((p) => (c === true ? [...p, id] : p.filter((x) => x !== id)))}
+            />
             {id.toUpperCase()}
           </label>
         ))}
@@ -510,7 +556,10 @@ export const RadioGroupDisabledOption: S = {
         ["lte", "LTE", false],
         ["sat", "Satellite (not installed)", true],
       ].map(([v, l, d]) => (
-        <label key={v as string} className={`flex min-h-(--h-md) items-center gap-3 ${d ? "text-muted-foreground" : ""}`}>
+        <label
+          key={v as string}
+          className={`flex min-h-(--h-md) items-center gap-3 ${d ? "text-muted-foreground" : ""}`}
+        >
           <RadioGroupItem value={v as string} disabled={d as boolean} /> {l as string}
         </label>
       ))}
@@ -629,7 +678,11 @@ export const NumberFieldPercent: S = {
 
 export const FieldWithTextarea: S = {
   render: () => (
-    <Field label="Why are you stopping all robots?" hint="Saved to the event log with your name." error="Write at least a few words.">
+    <Field
+      label="Why are you stopping all robots?"
+      hint="Saved to the event log with your name."
+      error="Write at least a few words."
+    >
       <Textarea rows={2} />
     </Field>
   ),
@@ -639,8 +692,16 @@ export const ChoiceFieldRadios: S = {
   render: () => (
     <RadioGroup defaultValue="dock">
       <FieldSet legend="When the battery is low">
-        <ChoiceField label="Return to dock" description="Stop the task and charge." control={<RadioGroupItem value="dock" />} />
-        <ChoiceField label="Finish the task first" description="Only if it ends within 10 minutes." control={<RadioGroupItem value="finish" />} />
+        <ChoiceField
+          label="Return to dock"
+          description="Stop the task and charge."
+          control={<RadioGroupItem value="dock" />}
+        />
+        <ChoiceField
+          label="Finish the task first"
+          description="Only if it ends within 10 minutes."
+          control={<RadioGroupItem value="finish" />}
+        />
         <ChoiceField label="Ask an operator" control={<RadioGroupItem value="ask" />} />
       </FieldSet>
     </RadioGroup>
@@ -669,7 +730,7 @@ export const LabelWithInfo: S = {
             <button
               type="button"
               aria-label="About top speed"
-              className="press grid size-(--h-sm) place-items-center rounded-sm text-muted-foreground hover:text-foreground"
+              className="grid size-(--h-sm) press place-items-center rounded-sm text-muted-foreground hover:text-foreground"
             >
               <Info aria-hidden="true" className="size-4" />
             </button>

@@ -14,7 +14,10 @@ const modules: AllOrSomeOption[] = [
   { value: "agents", label: "Agents" },
 ]
 
-function Modules({ initial, ...props }: { initial: string[] | null } & Partial<React.ComponentProps<typeof AllOrSomeField>>) {
+function Modules({
+  initial,
+  ...props
+}: { initial: string[] | null } & Partial<React.ComponentProps<typeof AllOrSomeField>>) {
   const [value, setValue] = React.useState(initial)
   return (
     <div className="w-full max-w-sm">
@@ -38,10 +41,14 @@ export const AllOrSomeFieldBounded: S = {
     <Modules
       initial={["vision"]}
       allDisabledReason="This project is licensed for some modules only, so a licence cannot cover future ones."
-      options={modules.map((m) => (m.value === "agents" ? { ...m, disabled: true, reason: "This project is not licensed for it." } : m))}
+      options={modules.map((m) =>
+        m.value === "agents" ? { ...m, disabled: true, reason: "This project is not licensed for it." } : m,
+      )}
     />
   ),
 }
 
 /** Traditional Chinese labels. */
-export const AllOrSomeFieldZhTw: S = { render: () => <Modules initial={["vision"]} legend="授權模組" labels={allOrSomeFieldLabels} /> }
+export const AllOrSomeFieldZhTw: S = {
+  render: () => <Modules initial={["vision"]} legend="授權模組" labels={allOrSomeFieldLabels} />,
+}

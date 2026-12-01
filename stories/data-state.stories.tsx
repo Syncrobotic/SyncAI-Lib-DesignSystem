@@ -23,7 +23,12 @@ function Devices() {
   return (
     <ListGroup>
       {devices.map((d) => (
-        <ListRow key={d.name} title={d.name} meta={d.meta} trailing={<InlineStatus status={d.status}>{d.word}</InlineStatus>} />
+        <ListRow
+          key={d.name}
+          title={d.name}
+          meta={d.meta}
+          trailing={<InlineStatus status={d.status}>{d.word}</InlineStatus>}
+        />
       ))}
     </ListGroup>
   )
@@ -42,7 +47,11 @@ function Panel({ title = "Devices", count, children }: { title?: string; count?:
 export const DataStateError: S = {
   render: () => (
     <Panel>
-      <DataState state="error" error={{ code: "RATE_LIMITED", message: "ThrottlerException: Too Many Requests" }} onRetry={() => {}} />
+      <DataState
+        state="error"
+        error={{ code: "RATE_LIMITED", message: "ThrottlerException: Too Many Requests" }}
+        onRetry={() => {}}
+      />
     </Panel>
   ),
 }
@@ -92,7 +101,12 @@ export const DataStateLoading: S = {
 export const DataStateForbidden: S = {
   render: () => (
     <Panel title="API keys">
-      <DataState state="forbidden" forbidden={{ description: "Reading API keys needs the apiKeys:read permission. A project admin or owner can grant it." }} />
+      <DataState
+        state="forbidden"
+        forbidden={{
+          description: "Reading API keys needs the apiKeys:read permission. A project admin or owner can grant it.",
+        }}
+      />
     </Panel>
   ),
 }
@@ -104,7 +118,15 @@ export const DataStateInline: S = {
       <DataState
         size="inline"
         state="empty"
-        empty={{ icon: SearchX, title: "No devices match “gate 7”", action: <Button variant="ghost" size="sm">Clear search</Button> }}
+        empty={{
+          icon: SearchX,
+          title: "No devices match “gate 7”",
+          action: (
+            <Button variant="ghost" size="sm">
+              Clear search
+            </Button>
+          ),
+        }}
       />
     </Panel>
   ),

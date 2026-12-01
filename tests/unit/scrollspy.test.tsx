@@ -46,7 +46,12 @@ const current = () =>
 
 beforeEach(() => {
   vi.useFakeTimers()
-  Object.assign(layout, { scrollY: 0, viewport: 800, page: 3000, tops: { overview: 0, battery: 900, cells: 1400, logs: 2000 } })
+  Object.assign(layout, {
+    scrollY: 0,
+    viewport: 800,
+    page: 3000,
+    tops: { overview: 0, battery: 900, cells: 1400, logs: 2000 },
+  })
   vi.spyOn(window, "scrollY", "get").mockImplementation(() => layout.scrollY)
   vi.spyOn(window, "innerHeight", "get").mockImplementation(() => layout.viewport)
   vi.spyOn(document.documentElement, "scrollHeight", "get").mockImplementation(() => layout.page)
@@ -67,7 +72,12 @@ describe("Scrollspy", () => {
     render(<Page />)
     const nav = screen.getByRole("navigation", { name: "On this page" })
     expect(nav.textContent).toContain("On this page")
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["#overview", "#battery", "#cells", "#logs"])
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
+      "#overview",
+      "#battery",
+      "#cells",
+      "#logs",
+    ])
   })
 
   it("uses a string title as the landmark name, and falls back for a node title", () => {

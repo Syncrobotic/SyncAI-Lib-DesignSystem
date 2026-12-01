@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell-control v0.63.0 · update: npx shadcn add @syncrobotic/app-shell-control --overwrite
+// @syncrobotic/app-shell-control v0.64.0 · update: npx shadcn add @syncrobotic/app-shell-control --overwrite
 "use client"
 
 import * as React from "react"
@@ -33,7 +33,14 @@ export const sampleControlTabs: NavItem[] = [
 /** Sample robots, for a demo or a story. */
 export const sampleControlRobots: IslandRobot[] = [
   { id: "7F3A", name: "Patrol dog 7F3A", status: "active", state: "Patrolling · North gate", battery: 72 },
-  { id: "9E37", name: "Patrol dog 9E37", status: "warning", state: "Stuck at the loading bay", battery: 12, attention: true },
+  {
+    id: "9E37",
+    name: "Patrol dog 9E37",
+    status: "warning",
+    state: "Stuck at the loading bay",
+    battery: 12,
+    attention: true,
+  },
   { id: "DAA6", name: "Patrol dog DAA6", status: "normal", state: "Docked · Dock 2", battery: 100 },
   { id: "C2B0", name: "Patrol dog C2B0", status: "offline", state: "Offline · last seen 21:40" },
 ]
@@ -136,7 +143,11 @@ export function AppShellControl({
   labels,
   children,
 }: AppShellControlProps) {
-  const l = { ...defaultAppShellControlLabels, ...labels, release: { ...defaultAppShellControlLabels.release, ...labels?.release } }
+  const l = {
+    ...defaultAppShellControlLabels,
+    ...labels,
+    release: { ...defaultAppShellControlLabels.release, ...labels?.release },
+  }
   const mayRelease = can ? can(permissions?.release ?? "robots:release") : true
   const [ownRobot, setOwnRobot] = React.useState(defaultRobot ?? robots[0]?.id)
   const [ownTab, setOwnTab] = React.useState(defaultTab ?? tabs[0]?.key ?? "")
@@ -148,7 +159,8 @@ export function AppShellControl({
   // The robot confirmed the stop: the phone says so to the hand, once, on the change.
   const lastStop = React.useRef(stop)
   React.useEffect(() => {
-    if (stop === "stopped" && lastStop.current !== "stopped" && lastStop.current !== "releasing") feedback("stopConfirmed")
+    if (stop === "stopped" && lastStop.current !== "stopped" && lastStop.current !== "releasing")
+      feedback("stopConfirmed")
     lastStop.current = stop
   }, [stop])
 
@@ -160,7 +172,8 @@ export function AppShellControl({
     const el = root.current?.querySelector<HTMLElement>("[data-slot=island]")
     if (!el) return
     const update = () => {
-      if (!el.hasAttribute("data-panel")) setIslandBottom(el.getBoundingClientRect().bottom - (root.current?.getBoundingClientRect().top ?? 0))
+      if (!el.hasAttribute("data-panel"))
+        setIslandBottom(el.getBoundingClientRect().bottom - (root.current?.getBoundingClientRect().top ?? 0))
     }
     update()
     const ro = new ResizeObserver(update)
@@ -187,7 +200,10 @@ export function AppShellControl({
   }
 
   return (
-    <div ref={root} className="flex min-h-[var(--app-shell-height,100dvh)] flex-col bg-background [--shell-surface:var(--color-background)]">
+    <div
+      ref={root}
+      className="flex min-h-[var(--app-shell-height,100dvh)] flex-col bg-background [--shell-surface:var(--color-background)]"
+    >
       {/* A phone's island and dock: on a wider screen they stay phone-wide and centred. */}
       <Island
         className="mx-auto max-w-md"
@@ -214,15 +230,35 @@ export function AppShellControl({
               }}
             />
           ),
-          status: <IslandStatus link={link ?? (robot.status === "offline" ? "offline" : "wifi")} battery={robot.battery} updated={updated} labels={l.status} />,
-          bell: <IslandNotifications items={notifications} onOpen={onNotificationOpen} onMarkAllRead={onMarkAllRead} labels={l.notifications} />,
+          status: (
+            <IslandStatus
+              link={link ?? (robot.status === "offline" ? "offline" : "wifi")}
+              battery={robot.battery}
+              updated={updated}
+              labels={l.status}
+            />
+          ),
+          bell: (
+            <IslandNotifications
+              items={notifications}
+              onOpen={onNotificationOpen}
+              onMarkAllRead={onMarkAllRead}
+              labels={l.notifications}
+            />
+          ),
         }}
       >
-        {stopped ? <IslandNotice tone="danger" icon={Square} title={l.stopped(robot.name)} meta={l.stoppedMeta} persistent /> : undefined}
+        {stopped ? (
+          <IslandNotice tone="danger" icon={Square} title={l.stopped(robot.name)} meta={l.stoppedMeta} persistent />
+        ) : undefined}
       </Island>
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-4 pt-4 pb-8">
         {/* Room for the island above and the dock below (their rows, from the same tokens), so nothing is ever under either. */}
-        <div aria-hidden="true" className="h-(--h-row) shrink-0" style={islandBottom === null ? undefined : { height: islandBottom }} />
+        <div
+          aria-hidden="true"
+          className="h-(--h-row) shrink-0"
+          style={islandBottom === null ? undefined : { height: islandBottom }}
+        />
         {children}
         <div aria-hidden="true" className="flex shrink-0 flex-col gap-4">
           <div className="h-(--h-stop)" />
@@ -247,7 +283,13 @@ export function AppShellControl({
               stoppedLabel={l.release.stopped}
             />
           ) : (
-            <StopButton state={robot.status === "offline" && stop === "ready" ? "dead" : stop} tag={robot.id} onStop={onStop} onStopAll={onStopAll} labels={l.stopButton} />
+            <StopButton
+              state={robot.status === "offline" && stop === "ready" ? "dead" : stop}
+              tag={robot.id}
+              onStop={onStop}
+              onStopAll={onStopAll}
+              labels={l.stopButton}
+            />
           )
         }
         nav={

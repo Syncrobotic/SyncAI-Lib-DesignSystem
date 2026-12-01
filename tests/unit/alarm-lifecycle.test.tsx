@@ -6,11 +6,23 @@ import { AlarmList, sortAlarms, topAlarm, type AlarmData } from "@/registry/sync
 configureFeedback({ sound: false })
 afterEach(cleanup)
 
-const a = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({ id, priority, title: `Alarm ${id}`, active: true, acknowledged: false, ...more })
+const a = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({
+  id,
+  priority,
+  title: `Alarm ${id}`,
+  active: true,
+  acknowledged: false,
+  ...more,
+})
 
 describe("alarm lifecycle", () => {
   it("keeps shelved, suppressed and out-of-service alarms out of the live list and the island", () => {
-    const list = [a("1", "high", { shelvedUntil: "15:30" }), a("2", "high", { suppressed: true }), a("3", "low", { outOfService: true }), a("4", "low")]
+    const list = [
+      a("1", "high", { shelvedUntil: "15:30" }),
+      a("2", "high", { suppressed: true }),
+      a("3", "low", { outOfService: true }),
+      a("4", "low"),
+    ]
     expect(sortAlarms(list).map((x) => x.id)).toEqual(["4"])
     expect(topAlarm(list)?.id).toBe("4")
   })
@@ -19,7 +31,11 @@ describe("alarm lifecycle", () => {
     const unshelve = vi.fn()
     render(
       <AlarmList
-        alarms={[a("1", "high", { shelvedUntil: "15:30" }), a("2", "high", { suppressed: true }), a("3", "low", { outOfService: true })]}
+        alarms={[
+          a("1", "high", { shelvedUntil: "15:30" }),
+          a("2", "high", { suppressed: true }),
+          a("3", "low", { outOfService: true }),
+        ]}
         onUnshelve={unshelve}
       />,
     )

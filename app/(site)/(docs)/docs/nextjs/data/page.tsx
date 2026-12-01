@@ -10,7 +10,11 @@ import { H2, Inline, PageTitle } from "@/site/prose"
 const description =
   "Forms and lists in a Next.js App Router project: save through a Server Function that returns a refusal, and keep a list's page, sort and search in the URL with useListQuery."
 
-export const metadata: Metadata = pageMeta({ title: "Forms and lists in Next.js", description, path: "/docs/nextjs/data" })
+export const metadata: Metadata = pageMeta({
+  title: "Forms and lists in Next.js",
+  description,
+  path: "/docs/nextjs/data",
+})
 
 // Every snippet below was built and run in a Next.js 16 app with the kit installed (tsc, next build, and a browser).
 
@@ -98,7 +102,10 @@ export default function NextjsDataPage() {
       </Stack>
       <P className="pt-3" text="The page (`page.tsx`) stays a Server Component that renders `<NewMission />`." />
       <p className="max-w-3xl text-base">
-        <Link href="/docs/components/form" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/docs/components/form"
+          className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           The form example
         </Link>{" "}
         <Inline text="covers the rest: errors after the first submit, focus on the first field in error, and a button that waits." />

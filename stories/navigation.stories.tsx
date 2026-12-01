@@ -1,7 +1,12 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Bell, ChevronDown, Ellipsis, House, LayoutGrid, ScrollText } from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncrobotic/ui/accordion"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
@@ -42,11 +47,15 @@ export const AccordionDefault: S = {
     <Accordion type="single" collapsible defaultValue="stop">
       <AccordionItem value="stop">
         <AccordionTrigger>What does the emergency stop do?</AccordionTrigger>
-        <AccordionContent>It cuts motor torque within 200 ms. The robot sits down and holds still until released.</AccordionContent>
+        <AccordionContent>
+          It cuts motor torque within 200 ms. The robot sits down and holds still until released.
+        </AccordionContent>
       </AccordionItem>
       <AccordionItem value="bt">
         <AccordionTrigger>What if Wi-Fi drops?</AccordionTrigger>
-        <AccordionContent>The app falls back to Bluetooth. Stop and device status still work within about 10 m.</AccordionContent>
+        <AccordionContent>
+          The app falls back to Bluetooth. Stop and device status still work within about 10 m.
+        </AccordionContent>
       </AccordionItem>
       <AccordionItem value="release">
         <AccordionTrigger>Who can release a stop?</AccordionTrigger>
@@ -99,7 +108,10 @@ export const TabsSticky: S = {
           <div className="flex flex-col text-sm">
             {/* Newest first: lap 16 is the latest, half an hour after lap 15. */}
             {Array.from({ length: 16 }, (_, i) => (
-              <p key={i} className="flex min-h-(--h-row) items-center justify-between gap-3 border-b border-border last:border-b-0">
+              <p
+                key={i}
+                className="flex min-h-(--h-row) items-center justify-between gap-3 border-b border-border last:border-b-0"
+              >
                 <span>Patrol lap {16 - i} finished</span>
                 <span className="font-mono text-xs text-muted-foreground tabular-nums">{`${String(21 - Math.floor(i / 2)).padStart(2, "0")}:${i % 2 ? "00" : "30"}`}</span>
               </p>
@@ -123,11 +135,15 @@ export const AccordionHeadingLevel: S = {
     <Accordion type="single" collapsible>
       <AccordionItem value="licence">
         <AccordionTrigger as="h2">Licence</AccordionTrigger>
-        <AccordionContent>Internal use only. Ask the data team before sharing a recording outside the company.</AccordionContent>
+        <AccordionContent>
+          Internal use only. Ask the data team before sharing a recording outside the company.
+        </AccordionContent>
       </AccordionItem>
       <AccordionItem value="retention">
         <AccordionTrigger as="h2">Retention</AccordionTrigger>
-        <AccordionContent>Recordings are kept for 90 days, then deleted unless a mission report links to them.</AccordionContent>
+        <AccordionContent>
+          Recordings are kept for 90 days, then deleted unless a mission report links to them.
+        </AccordionContent>
       </AccordionItem>
     </Accordion>
   ),
@@ -198,7 +214,15 @@ export const PaginationZhTw: S = {
     const [page, setPage] = React.useState(0)
     return (
       <div className={wide}>
-        <Pagination page={page} pageSize={10} total={240} onPageChange={setPage} pages labels={paginationLabels} locale={zhTW} />
+        <Pagination
+          page={page}
+          pageSize={10}
+          total={240}
+          onPageChange={setPage}
+          pages
+          labels={paginationLabels}
+          locale={zhTW}
+        />
       </div>
     )
   },
@@ -224,7 +248,7 @@ export const BreadcrumbCollapsed: S = {
       <BreadcrumbLink href="#sites">Sites</BreadcrumbLink>
       <DropdownMenu>
         <DropdownMenuTrigger
-          className="press flex size-(--h-sm) items-center justify-center rounded-sm hover:bg-muted hover:text-foreground"
+          className="flex size-(--h-sm) press items-center justify-center rounded-sm hover:bg-muted hover:text-foreground"
           aria-label="Show 2 more levels"
         >
           <Ellipsis aria-hidden="true" className="size-4" />
@@ -251,7 +275,7 @@ export const BreadcrumbWithSwitcher: S = {
       <BreadcrumbLink href="#robots">Robots</BreadcrumbLink>
       <DropdownMenu>
         <DropdownMenuTrigger
-          className="press flex h-(--h-sm) items-center gap-2 rounded-sm px-2 text-foreground hover:bg-muted"
+          className="flex h-(--h-sm) press items-center gap-2 rounded-sm px-2 text-foreground hover:bg-muted"
           aria-label="Patrol dog 7F3A, switch robot"
         >
           <span aria-current="page">Patrol dog 7F3A</span>
@@ -297,7 +321,10 @@ export const BreadcrumbTruncated: S = {
   ),
 }
 
-function PaginationAt({ start = 0, ...props }: { start?: number } & Omit<React.ComponentProps<typeof Pagination>, "page" | "onPageChange">) {
+function PaginationAt({
+  start = 0,
+  ...props
+}: { start?: number } & Omit<React.ComponentProps<typeof Pagination>, "page" | "onPageChange">) {
   const [page, setPage] = React.useState(start)
   return <Pagination page={page} onPageChange={setPage} {...props} />
 }
@@ -306,7 +333,9 @@ function PaginationAt({ start = 0, ...props }: { start?: number } & Omit<React.C
 export const PaginationSinglePage: S = { render: () => <PaginationAt pageSize={10} total={7} /> }
 
 /** Nothing to page through. */
-export const PaginationEmpty: S = { render: () => <PaginationAt pageSize={10} total={0} labels={{ empty: "No events" }} /> }
+export const PaginationEmpty: S = {
+  render: () => <PaginationAt pageSize={10} total={0} labels={{ empty: "No events" }} />,
+}
 
 /** Deep in a long list: the first and last pages stay reachable, gaps fold the rest. */
 export const PaginationMiddle: S = {

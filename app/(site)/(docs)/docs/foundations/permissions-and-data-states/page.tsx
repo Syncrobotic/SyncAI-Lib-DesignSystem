@@ -55,11 +55,31 @@ const access = [
 ]
 
 const states = [
-  { state: "loading", when: "Nothing to show yet: the first fetch.", how: "One line says what is coming; bones take the content's shape. The heading and anything known already stay." },
-  { state: "empty", when: "The server's total is 0.", how: "What is missing, why, and the one action that adds it. A search with no match offers to clear it." },
-  { state: "error", when: "The fetch failed and there is nothing to show.", how: "Copy from the error's code, the code itself for support, Try again. The message is never shown or parsed." },
-  { state: "forbidden", when: "The viewer lacks the read permission for this region.", how: "Which permission, who grants it. No retry: trying again changes nothing." },
-  { state: "stale", when: "The data in hand is older than it should be: a refresh failed, or an update has not arrived.", how: "Keep the content; a notice above says how old it is, with Try again." },
+  {
+    state: "loading",
+    when: "Nothing to show yet: the first fetch.",
+    how: "One line says what is coming; bones take the content's shape. The heading and anything known already stay.",
+  },
+  {
+    state: "empty",
+    when: "The server's total is 0.",
+    how: "What is missing, why, and the one action that adds it. A search with no match offers to clear it.",
+  },
+  {
+    state: "error",
+    when: "The fetch failed and there is nothing to show.",
+    how: "Copy from the error's code, the code itself for support, Try again. The message is never shown or parsed.",
+  },
+  {
+    state: "forbidden",
+    when: "The viewer lacks the read permission for this region.",
+    how: "Which permission, who grants it. No retry: trying again changes nothing.",
+  },
+  {
+    state: "stale",
+    when: "The data in hand is older than it should be: a refresh failed, or an update has not arrived.",
+    how: "Keep the content; a notice above says how old it is, with Try again.",
+  },
   { state: "ready", when: "Fresh data.", how: "The content alone. Calm states stay grey." },
 ]
 
@@ -118,7 +138,11 @@ export default function PermissionsAndDataStatesPage() {
         lead="What a screen shows when the viewer may not act, and while its data loads, fails, is empty or grows old. One decision each, so every list, card and button answers the same way."
       />
 
-      <Section id="permissions" title="When the viewer may not" lead="Ask in order: may they ever have it here, could they be given it, may they read it, may they open the page, does it exist for them at all.">
+      <Section
+        id="permissions"
+        title="When the viewer may not"
+        lead="Ask in order: may they ever have it here, could they be given it, may they read it, may they open the page, does it exist for them at all."
+      >
         <TokenTable
           head={["Show", "When", "How", "Use"]}
           rows={access.map((a) => [
@@ -147,7 +171,11 @@ export default function PermissionsAndDataStatesPage() {
         />
       </Section>
 
-      <Section id="data-states" title="Data states" lead="Every region that fetches is in exactly one of six states. A page never invents its own order of checks: `dataStateOf` picks the state from what the fetch knows.">
+      <Section
+        id="data-states"
+        title="Data states"
+        lead="Every region that fetches is in exactly one of six states. A page never invents its own order of checks: `dataStateOf` picks the state from what the fetch knows."
+      >
         <TokenTable
           head={["State", "When", "Show"]}
           rows={states.map((s) => [
@@ -174,7 +202,11 @@ export default function PermissionsAndDataStatesPage() {
         />
       </Section>
 
-      <Section id="step-up" title="Sensitive actions" lead="When the server asks for a fresh check (ELEVATED_SESSION_REQUIRED), the action waits, the person proves it is them, and the action runs. They never press it twice.">
+      <Section
+        id="step-up"
+        title="Sensitive actions"
+        lead="When the server asks for a fresh check (ELEVATED_SESSION_REQUIRED), the action waits, the person proves it is them, and the action runs. They never press it twice."
+      >
         <Stage file="step-up-dialog" name="UseStepUpReplay" />
       </Section>
 

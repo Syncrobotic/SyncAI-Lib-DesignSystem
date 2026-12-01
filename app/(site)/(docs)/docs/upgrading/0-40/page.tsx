@@ -4,27 +4,63 @@ import { pageMeta } from "@/site/config"
 import { TokenTable, Pager } from "@/site/doc"
 import { H2, Inline, PageTitle } from "@/site/prose"
 
-const description = "Upgrading to SYNCROBOTIC 0.40: every rename and removal, old to new, and the codemods that do the mechanical part."
+const description =
+  "Upgrading to SYNCROBOTIC 0.40: every rename and removal, old to new, and the codemods that do the mechanical part."
 
 export const metadata: Metadata = pageMeta({ title: "0.40 migration", description, path: "/docs/upgrading/0-40" })
 
 /** Old → new for 0.40, one row per change. The codemods below do the mechanical ones. */
 const migration: string[][] = [
-  ["Timeline, Trace, DataGrid", "`density=\"dense\"`", "`size=\"sm\"`", "Codemod; `density=\"default\"` is just left out."],
-  ["StatusGlyph, StatusEyebrow, InlineStatus, Island, TimelineItem, MarkerRow", "`tone`", "`status`", "info → active, success → normal, neutral → offline; warning and danger stay. Codemod for one-line tags."],
-  ["Marker", "`tone=\"warning\"`", "`status=\"warning\"`", "Codemod."],
-  ["MetaPill", "`tone`", "PageHeader `status`", "A state is not a fact: `status={<InlineStatus status=\"warning\">…</InlineStatus>}` on PageHeader; the pill keeps the fact."],
+  ["Timeline, Trace, DataGrid", '`density="dense"`', '`size="sm"`', 'Codemod; `density="default"` is just left out.'],
+  [
+    "StatusGlyph, StatusEyebrow, InlineStatus, Island, TimelineItem, MarkerRow",
+    "`tone`",
+    "`status`",
+    "info → active, success → normal, neutral → offline; warning and danger stay. Codemod for one-line tags.",
+  ],
+  ["Marker", '`tone="warning"`', '`status="warning"`', "Codemod."],
+  [
+    "MetaPill",
+    "`tone`",
+    "PageHeader `status`",
+    'A state is not a fact: `status={<InlineStatus status="warning">…</InlineStatus>}` on PageHeader; the pill keeps the fact.',
+  ],
   ["status-glyph", "`toStatus`, `warnTone`", "removed", "Map an old tone yourself, or pass `status`."],
-  ["Badge", "`tone=\"info\" | \"success\" | \"warning\" | \"danger\"`", "`neutral` or `outline`", "A state is an `InlineStatus` with the status; a category keeps a neutral Badge; a count is a CountBadge."],
-  ["IconTile", "`tone=\"info\" | \"success\"`", "`tone=\"neutral\"`", "They drew neutral already; `neutral`, `warning` and `danger` remain."],
-  ["Progress", "`tone=\"success\"`", "`tone=\"neutral\"`", "It drew neutral already: a finished bar is grey."],
+  [
+    "Badge",
+    '`tone="info" | "success" | "warning" | "danger"`',
+    "`neutral` or `outline`",
+    "A state is an `InlineStatus` with the status; a category keeps a neutral Badge; a count is a CountBadge.",
+  ],
+  [
+    "IconTile",
+    '`tone="info" | "success"`',
+    '`tone="neutral"`',
+    "They drew neutral already; `neutral`, `warning` and `danger` remain.",
+  ],
+  ["Progress", '`tone="success"`', '`tone="neutral"`', "It drew neutral already: a finished bar is grey."],
   ["chart", "`useChartMotion()`", "`chartMotion`", "Codemod: `<Line {...chartMotion} />`."],
   ["table", "`ScrollFades`", "`scrollFadeMask`", "`style={scrollFadeMask(edges)}` on the scrolling box."],
   ["skeleton", "`<Bone onCard />`", "`<Bone />`", "Codemod (it changed nothing)."],
-  ["alarm", "`alarmPriority.critical.tint`", "removed", "Rows are not tinted; use `bg-danger-subtle` directly if you must."],
-  ["share-bar", "segment `tone: 5`", "`1` to `4` or `\"other\"`", "Or leave `tone` out to follow the order."],
-  ["format-count", "`@syncrobotic/format-count`", "`@syncrobotic/format-number`", "Install it and codemod the imports; the functions keep their names. The old name does not install: `npx shadcn add @syncrobotic/format-count` fails with a 404."],
-  ["sparkline-metric-tiles", "`<SparklineMetricTiles />`", "`<StatsCards stats={…} columns={3} />`", "Install `stats-cards`; pass your own stats. The old name fails with a 404."],
+  [
+    "alarm",
+    "`alarmPriority.critical.tint`",
+    "removed",
+    "Rows are not tinted; use `bg-danger-subtle` directly if you must.",
+  ],
+  ["share-bar", "segment `tone: 5`", '`1` to `4` or `"other"`', "Or leave `tone` out to follow the order."],
+  [
+    "format-count",
+    "`@syncrobotic/format-count`",
+    "`@syncrobotic/format-number`",
+    "Install it and codemod the imports; the functions keep their names. The old name does not install: `npx shadcn add @syncrobotic/format-count` fails with a 404.",
+  ],
+  [
+    "sparkline-metric-tiles",
+    "`<SparklineMetricTiles />`",
+    "`<StatsCards stats={…} columns={3} />`",
+    "Install `stats-cards`; pass your own stats. The old name fails with a 404.",
+  ],
 ]
 
 const codemods = `# Run from your project's root on a clean tree, then read the diff. Each line is safe where noted; the rest need a look.
@@ -59,7 +95,10 @@ grep -rnE '<Badge[^>]*tone="(info|success|warning|danger)"|<MetaPill[^>]*tone=|S
 export default function Migration040Page() {
   return (
     <article>
-      <PageTitle title="0.40 migration" lead="0.40 removes every compatibility shim the kit still carried and renames what was misnamed. Each change below is a type error where it is used, not a silent fallback." />
+      <PageTitle
+        title="0.40 migration"
+        lead="0.40 removes every compatibility shim the kit still carried and renames what was misnamed. Each change below is a type error where it is used, not a silent fallback."
+      />
 
       <H2 id="changes">What changed</H2>
       <p className="max-w-3xl text-base">

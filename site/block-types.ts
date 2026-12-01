@@ -20,13 +20,18 @@ export type BlockGroup = (typeof blockGroups)[number]
 
 /** One line per group, under its heading on /blocks. */
 export const blockGroupIntro: Record<BlockGroup, string> = {
-  "Shell and navigation": "The frame around every page and the ways in: app shells, the top bar, the action rail, phone tabs, the notification bell and a landing hero.",
-  "Identity and account": "Signing in and the signed-in person's settings: SSO, passkeys, 2FA, invitations, browser sessions and billing.",
-  "Tenancy and access": "Who can do what in a project, and what reaches it from outside: members and ownership, invitations, roles and the permission matrix, the audit log, API keys and webhook deliveries.",
+  "Shell and navigation":
+    "The frame around every page and the ways in: app shells, the top bar, the action rail, phone tabs, the notification bell and a landing hero.",
+  "Identity and account":
+    "Signing in and the signed-in person's settings: SSO, passkeys, 2FA, invitations, browser sessions and billing.",
+  "Tenancy and access":
+    "Who can do what in a project, and what reaches it from outside: members and ownership, invitations, roles and the permission matrix, the audit log, API keys and webhook deliveries.",
   "Device lifecycle": "Enrolling, approving, licensing and retiring a managed device.",
-  "Fleet operations": "Running a robot fleet day to day: the console overview, the map, the event log, incidents, maintenance and firmware rollouts.",
+  "Fleet operations":
+    "Running a robot fleet day to day: the console overview, the map, the event log, incidents, maintenance and firmware rollouts.",
   "Platform admin": "Running the platform itself: tenants and quotas, every user, system health.",
-  "Data and AI": "Datasets as a product and the agents that work on fleet data: the catalog, a dataset's release, the review queue, agent runs and approvals.",
+  "Data and AI":
+    "Datasets as a product and the agents that work on fleet data: the catalog, a dataset's release, the review queue, agent runs and approvals.",
   "Robot control": "Driving one robot: the control app, teleoperation and camera views.",
   Patterns:
     "What every area reuses: stats, tables, small charts, cards, forms, wizards and page states. Ready-made uses of one component (charts, dialogs, sheets, timelines) are on that component's page.",
@@ -57,13 +62,15 @@ export const blockTypes: BlockType[] = [
       "A page that leads to one next step, such as a batch to review or a model to train: the action rail.",
       "A full-screen workspace with a history on one side and the controls for the next run on the other, such as a model playground: the action rail with `leading` and `panel`.",
     ],
-    instead: ["A single screen with no navigation: start from a screen in its product area (Fleet operations, Data and AI)."],
+    instead: [
+      "A single screen with no navigation: start from a screen in its product area (Fleet operations, Data and AI).",
+    ],
     rules: [
       "One shell per product. Pages change inside it; the shell does not.",
       "The current page is marked in the navigation and named in the top bar.",
       "On phones the sidebar becomes a drawer; nothing is hidden for good. The drawer floats 8 px from the edges, the shell's gutter.",
       "A top bar over plain content starts on the content's edge and, on scroll, gathers into a floating panel as wide as the content column.",
-      "The logo goes home (`home`), `<main>` has an id for a skip link (`mainId`, \"main\"), and following a link in the phone drawer closes it, on any router.",
+      'The logo goes home (`home`), `<main>` has an id for a skip link (`mainId`, "main"), and following a link in the phone drawer closes it, on any router.',
       "Each shell sets `--shell-top`, its bar's bottom edge, and `--shell-surface`: a sticky tab row (`TabsList sticky`) or a filter bar pins there, under the bar.",
       "The phone shells take their tabs, badges, active tab and user from props; the control app's emergency stop is never behind a permission, only the release is.",
       "The action rail holds only the next step: one large primary button and a few small actions, never filters or facts. On phones it is a bar fixed above the safe area, and the page is padded so it never covers content.",
@@ -80,15 +87,25 @@ export const blockTypes: BlockType[] = [
     group: "Patterns",
     description: "Headline numbers with their change, under any active alarms.",
     use: ["Under the alarms at the top of an overview page.", "A row of KPIs above a table or a chart."],
-    instead: ["A trend beside every row of a list: Small charts (sparkline).", "A whole overview screen: Fleet operations."],
-    rules: ["Four numbers at most in a row.", "Only a change for the worse gets colour (decided by whether it is bad, not by its direction); good news stays neutral.", "Every number has a unit and a time range."],
+    instead: [
+      "A trend beside every row of a list: Small charts (sparkline).",
+      "A whole overview screen: Fleet operations.",
+    ],
+    rules: [
+      "Four numbers at most in a row.",
+      "Only a change for the worse gets colour (decided by whether it is bad, not by its direction); good news stays neutral.",
+      "Every number has a unit and a time range.",
+    ],
   },
   {
     slug: "data-table",
     title: "Data table",
     group: "Patterns",
     description: "Rows to search, filter, page through and act on, written once as a table that phones read as a list.",
-    use: ["A fleet, a list of jobs or datasets: many things compared by the same few fields.", "A section of a page, under its header and the numbers."],
+    use: [
+      "A fleet, a list of jobs or datasets: many things compared by the same few fields.",
+      "A section of a page, under its header and the numbers.",
+    ],
     instead: ["A whole screen built around one list: Fleet operations.", "A few things people pick from: Card."],
     rules: [
       "One list of columns (ResponsiveTable): a table where there is room, a list on a phone with the name, its state and one or two facts.",
@@ -109,7 +126,10 @@ export const blockTypes: BlockType[] = [
       "One share of a whole that reads at a glance: battery, progress to a goal, capacity (radial).",
       "Two categories crossed, shaded by how much: incidents by time of week, presence by zone (heatmap).",
     ],
-    instead: ["Exact values over time, or counts per category: the Chart component's line, area and bar patterns.", "Headline numbers with their week: Stats."],
+    instead: [
+      "Exact values over time, or counts per category: the Chart component's line, area and bar patterns.",
+      "Headline numbers with their week: Stats.",
+    ],
     rules: [
       "Neutral until a value is abnormal: normal is grey, only degraded, failed, down or low is coloured, and the word says so beside the shape.",
       "Blue only for a stage that is running now.",
@@ -130,8 +150,12 @@ export const blockTypes: BlockType[] = [
     slug: "auth",
     title: "Sign-in",
     group: "Identity and account",
-    description: "Getting in: company SSO first, an email link as the fallback, the 2FA code step, and what happens next.",
-    use: ["The sign-in page of an internal tool or console.", "The second step after a password: a code from an authenticator app or a recovery code."],
+    description:
+      "Getting in: company SSO first, an email link as the fallback, the 2FA code step, and what happens next.",
+    use: [
+      "The sign-in page of an internal tool or console.",
+      "The second step after a password: a code from an authenticator app or a recovery code.",
+    ],
     instead: ["Checking it is them again before a sensitive action, once signed in: the step-up dialog (use-step-up)."],
     rules: [
       "The way most people sign in is the first button.",
@@ -146,8 +170,15 @@ export const blockTypes: BlockType[] = [
     title: "Settings",
     group: "Identity and account",
     description: "Sections beside their explanation; switches apply at once, fields collect into a save bar.",
-    use: ["Account, site and fleet settings.", "Any page of preferences.", "Plan, usage and invoices, without taking payment details."],
-    instead: ["Creating or editing one record: Form.", "API keys and webhooks: Tenancy and access › API keys and webhooks."],
+    use: [
+      "Account, site and fleet settings.",
+      "Any page of preferences.",
+      "Plan, usage and invoices, without taking payment details.",
+    ],
+    instead: [
+      "Creating or editing one record: Form.",
+      "API keys and webhooks: Tenancy and access › API keys and webhooks.",
+    ],
     rules: [
       "A switch applies at once; text fields wait for Save.",
       "Say what a setting does next to it, not in a tooltip.",
@@ -161,7 +192,10 @@ export const blockTypes: BlockType[] = [
     title: "Notifications",
     group: "Shell and navigation",
     description: "The bell in the top bar: what happened while you were away, grouped by day, read or unread.",
-    use: ["Finished missions, ready reports, installed firmware, changes someone else made.", "Anything worth knowing later that needs no action now."],
+    use: [
+      "Finished missions, ready reports, installed firmware, changes someone else made.",
+      "Anything worth knowing later that needs no action now.",
+    ],
     instead: [
       "An abnormal condition that needs someone to act (a robot stuck, a battery about to run out, an emergency stop): an alarm, with the Alarm component and the island.",
       "Settings for which events notify whom: Settings (notification matrix).",
@@ -180,7 +214,11 @@ export const blockTypes: BlockType[] = [
     description: "Create or edit one record: one column, labels above fields, errors in the hint line.",
     use: ["New robot, new site, new mission.", "Editing one record's details."],
     instead: ["Many preferences on one page: Settings.", "A long process in steps: the Stepper component."],
-    rules: ["One column.", "On submit, errors appear under their fields and focus moves to the first.", "The primary action names what it does."],
+    rules: [
+      "One column.",
+      "On submit, errors appear under their fields and focus moves to the first.",
+      "The primary action names what it does.",
+    ],
   },
   {
     slug: "wizard",
@@ -201,7 +239,10 @@ export const blockTypes: BlockType[] = [
     group: "Patterns",
     description: "Not found, no access, error, offline and loading: what happened, why, and the next step.",
     use: ["Whole-page states of any tool.", "Content panels that can be empty or fail."],
-    rules: ["Never a dead end: every state offers the next step.", "Say what still works (robots keep their schedule)."],
+    rules: [
+      "Never a dead end: every state offers the next step.",
+      "Say what still works (robots keep their schedule).",
+    ],
   },
   {
     slug: "landing",
@@ -219,7 +260,10 @@ export const blockTypes: BlockType[] = [
     description: "An action that cannot be undone, confirmed by typing the thing's name.",
     use: ["Deleting a robot, a site, a dataset or a key."],
     instead: ["A reversible action: do it and offer Undo in a toast."],
-    rules: ["The confirm button repeats the verb and stays disabled until the name matches.", "The destructive button is an outline in danger, never solid red."],
+    rules: [
+      "The confirm button repeats the verb and stays disabled until the name matches.",
+      "The destructive button is an outline in danger, never solid red.",
+    ],
   },
   {
     slug: "dialog",
@@ -228,7 +272,11 @@ export const blockTypes: BlockType[] = [
     home: "dialog",
     description: "A short decision over the page: fill three fields, share with people.",
     use: ["A form of three fields or fewer.", "Sharing one thing."],
-    instead: ["Confirming something that cannot be undone: Confirm a destructive action.", "A form longer than three fields: Form.", "Details you read while using the page: Sheet."],
+    instead: [
+      "Confirming something that cannot be undone: Confirm a destructive action.",
+      "A form longer than three fields: Form.",
+      "Details you read while using the page: Sheet.",
+    ],
     rules: [
       "The title is the question or the action; the buttons repeat its verb.",
       "The safe choice is focused first. The destructive one is an outline, never solid red.",
@@ -242,7 +290,10 @@ export const blockTypes: BlockType[] = [
     home: "sheet",
     description: "A panel over the page, from the side or the bottom: one thing's details without leaving the list.",
     use: ["Details of a row or a map pin without leaving the list."],
-    instead: ["A decision that must be answered: Dialog.", "Filters on a phone: FacetsDrawer (Facets › Filters on a phone)."],
+    instead: [
+      "A decision that must be answered: Dialog.",
+      "Filters on a phone: FacetsDrawer (Facets › Filters on a phone).",
+    ],
     rules: ["On phones from the bottom, on wide screens from the side.", "Actions sit at the bottom, in thumb reach."],
   },
   {
@@ -250,9 +301,13 @@ export const blockTypes: BlockType[] = [
     title: "Filters on a phone",
     group: "Patterns",
     home: "facets",
-    description: "The facets of a list in a bottom sheet from the toolbar's Filters button, the list and its count behind it.",
+    description:
+      "The facets of a list in a bottom sheet from the toolbar's Filters button, the list and its count behind it.",
     use: ["Narrowing a list on a phone by a few questions (state, site)."],
-    instead: ["A wide screen: the Facets column beside the list, with the same value.", "One attribute with a few values: a SegmentedControl or ChipGroup above the list."],
+    instead: [
+      "A wide screen: the Facets column beside the list, with the same value.",
+      "One attribute with a few values: a SegmentedControl or ChipGroup above the list.",
+    ],
     rules: [
       "FacetsDrawer, never a hand-made sheet of checkboxes. Picks apply at once; Done closes the sheet and Clear all empties it.",
       "Each option says how many rows it leaves; beside the list, how many are left of how many, in a polite live region.",
@@ -284,7 +339,11 @@ export const blockTypes: BlockType[] = [
     home: "chart",
     description: "Values over time: telemetry, a measurement against its limit, this period against the last.",
     use: ["Speed, temperature, latency, any reading over time.", "Comparing two periods or two sites."],
-    instead: ["A count per category: Bar chart.", "A running total or a share of the fleet: Area chart.", "A trend beside every row of a list, with no chart library: Small charts (sparkline)."],
+    instead: [
+      "A count per category: Bar chart.",
+      "A running total or a share of the fleet: Area chart.",
+      "A trend beside every row of a list, with no chart library: Small charts (sparkline).",
+    ],
     rules: [
       "One axis. Two measures of different scale are two charts.",
       "A legend for two series or more, and a table view beside the chart.",
@@ -298,8 +357,14 @@ export const blockTypes: BlockType[] = [
     home: "chart",
     description: "A quantity over time with weight under it: battery, a running total, how the fleet splits.",
     use: ["One series where the amount matters, not just the shape.", "Parts of a whole over time, stacked."],
-    instead: ["Several unrelated series: Line chart.", "One share of a whole at a glance (battery, a goal): Small charts (radial)."],
-    rules: ["Stacked areas only when the parts add up to something real.", "Soft fill (12 %) for one series; stronger for stacks so the layers read."],
+    instead: [
+      "Several unrelated series: Line chart.",
+      "One share of a whole at a glance (battery, a goal): Small charts (radial).",
+    ],
+    rules: [
+      "Stacked areas only when the parts add up to something real.",
+      "Soft fill (12 %) for one series; stronger for stacks so the layers read.",
+    ],
   },
   {
     slug: "bar-chart",
@@ -308,17 +373,33 @@ export const blockTypes: BlockType[] = [
     home: "chart",
     description: "Counts per category: grouped, ranked, stacked, and above or below a plan.",
     use: ["Missions per day, stops per cause, hours per site."],
-    instead: ["A trend over many points: Line chart.", "The top few counts inside a card or a table cell, no chart library: bar-list.", "Two categories crossed, shaded by how much: Small charts (heatmap)."],
-    rules: ["Bars start at zero.", "Rounded on the data end only, 2 px apart.", "Long category names: horizontal bars, sorted."],
+    instead: [
+      "A trend over many points: Line chart.",
+      "The top few counts inside a card or a table cell, no chart library: bar-list.",
+      "Two categories crossed, shaded by how much: Small charts (heatmap).",
+    ],
+    rules: [
+      "Bars start at zero.",
+      "Rounded on the data end only, 2 px apart.",
+      "Long category names: horizontal bars, sorted.",
+    ],
   },
   {
     slug: "histogram",
     title: "Histogram",
     group: "Patterns",
     home: "chart",
-    description: "How one value is spread: battery at docking, mission length, label confidence, counted in equal bins.",
-    use: ["Whether most robots dock early or late, and how many cut it close.", "How long missions take, or how sure a model is, across many runs."],
-    instead: ["A count per category: Bar chart.", "One value over time: Line chart.", "A single summary number: the median in a metric card."],
+    description:
+      "How one value is spread: battery at docking, mission length, label confidence, counted in equal bins.",
+    use: [
+      "Whether most robots dock early or late, and how many cut it close.",
+      "How long missions take, or how sure a model is, across many runs.",
+    ],
+    instead: [
+      "A count per category: Bar chart.",
+      "One value over time: Line chart.",
+      "A single summary number: the median in a metric card.",
+    ],
     rules: [
       "Equal-width bins that touch, on a number axis with ticks on the bin edges; counts start at zero.",
       "Say where an edge value goes: each bin holds its lower edge, not its upper, and the last holds the maximum (binEqualWidth).",
@@ -349,8 +430,12 @@ export const blockTypes: BlockType[] = [
     slug: "data-operations",
     title: "Data operations",
     group: "Data and AI",
-    description: "Robot datasets as a product: the catalog, one dataset's release readiness, the governance to-do, and labels reviewed by keyboard.",
-    use: ["Teams that collect, label and release robot data.", "Checking a model's captions or answers one image at a time."],
+    description:
+      "Robot datasets as a product: the catalog, one dataset's release readiness, the governance to-do, and labels reviewed by keyboard.",
+    use: [
+      "Teams that collect, label and release robot data.",
+      "Checking a model's captions or answers one image at a time.",
+    ],
     rules: [
       "Only restricted tiers are coloured. The tier is the `tier-badge` component, on its own or in these blocks.",
       "Each block's `…Content` (DataCatalogContent, DatasetDetailContent, GovernanceTodoContent) is the page without the sample shell: put it in your own frame.",
@@ -363,8 +448,13 @@ export const blockTypes: BlockType[] = [
     slug: "users-access",
     title: "Users and access",
     group: "Tenancy and access",
-    description: "Who can do what: roles changed in place, invitations, removals with undo, a project's owner and the handover, and which role holds which permission.",
-    use: ["The members page of any console.", "A project's members, with its one owner and the transfer of ownership: project-members.", "A read-only reference of every role's permissions, for admins and support: permission-matrix."],
+    description:
+      "Who can do what: roles changed in place, invitations, removals with undo, a project's owner and the handover, and which role holds which permission.",
+    use: [
+      "The members page of any console.",
+      "A project's members, with its one owner and the transfer of ownership: project-members.",
+      "A read-only reference of every role's permissions, for admins and support: permission-matrix.",
+    ],
     instead: [
       "Who changed what on one record, inside its page: Patterns › Activity and audit timelines › Audit history (timeline-audit).",
       "Robot and fleet events to filter by time and level: Fleet operations › Event log (event-log).",
@@ -382,8 +472,13 @@ export const blockTypes: BlockType[] = [
     slug: "integrations",
     title: "API keys and webhooks",
     group: "Tenancy and access",
-    description: "What other systems may do in a workspace and what it tells them: API keys with scopes and an expiry, webhook endpoints and their deliveries.",
-    use: ["A project's API keys page.", "A project's webhooks page, with each endpoint's recent deliveries.", "Every delivery across endpoints, filtered and opened to its request and response: webhook-deliveries."],
+    description:
+      "What other systems may do in a workspace and what it tells them: API keys with scopes and an expiry, webhook endpoints and their deliveries.",
+    use: [
+      "A project's API keys page.",
+      "A project's webhooks page, with each endpoint's recent deliveries.",
+      "Every delivery across endpoints, filtered and opened to its request and response: webhook-deliveries.",
+    ],
     instead: ["A person's own settings: Identity and account › Settings."],
     rules: [
       "A secret (an API key, a signing secret) is shown once, with a copy button, and says it will not be shown again. It comes from the create or rotate callback and is dropped on Done: never put it in a query cache, a store or the URL.",
@@ -398,7 +493,8 @@ export const blockTypes: BlockType[] = [
     slug: "devices",
     title: "Devices",
     group: "Device lifecycle",
-    description: "On-prem machines a project manages: the queue of those that enrolled themselves, and one device from what the server knows to what it claims.",
+    description:
+      "On-prem machines a project manages: the queue of those that enrolled themselves, and one device from what the server knows to what it claims.",
     use: [
       "A project's enrolment queue: machines that reached out on their own, each waiting for a person to decide.",
       "A device's page: its record, its last report, its check-ins, its licences and the rare actions that end its life.",
@@ -423,7 +519,8 @@ export const blockTypes: BlockType[] = [
     slug: "tenants",
     title: "Tenants and quotas",
     group: "Platform admin",
-    description: "Every project on the platform with what it may use: device seats, licensed modules, and the deleted ones still restorable.",
+    description:
+      "Every project on the platform with what it may use: device seats, licensed modules, and the deleted ones still restorable.",
     use: ["The platform admin's projects page: quotas set by staff, not by the project's own members."],
     instead: ["A project's own settings and members: Tenancy and access."],
     rules: [
@@ -437,9 +534,13 @@ export const blockTypes: BlockType[] = [
     slug: "system-health",
     title: "System health",
     group: "Platform admin",
-    description: "The platform's own machinery, for the people who run it: workers, job queues, scheduled jobs, email delivery and the database.",
+    description:
+      "The platform's own machinery, for the people who run it: workers, job queues, scheduled jobs, email delivery and the database.",
     use: ["The platform admin's system page: is anything stuck, failing or about to fill up, and what to do about it."],
-    instead: ["A managed device's health: Device lifecycle (device-detail).", "A status page for customers: Patterns › Status pages."],
+    instead: [
+      "A managed device's health: Device lifecycle (device-detail).",
+      "A status page for customers: Patterns › Status pages.",
+    ],
     rules: [
       "Healthy is grey. Colour, always with a shape and words, marks only what needs someone: a worker down, failed jobs, a stuck queue, a failed or overdue run, storage nearly full, a replica behind.",
       "Every limit is the server's: the heartbeat window, when a queue counts as stuck, the replication lag and the storage share. Without one, the value shows with no verdict.",
@@ -452,7 +553,8 @@ export const blockTypes: BlockType[] = [
     slug: "incidents",
     title: "Incidents",
     group: "Fleet operations",
-    description: "When something goes wrong at a site: the queue of incidents, and one incident from declared to resolved.",
+    description:
+      "When something goes wrong at a site: the queue of incidents, and one incident from declared to resolved.",
     use: ["Operations teams that own what happens after an alarm."],
     instead: ["A single alarm to acknowledge: the Alarm component."],
     rules: [
@@ -468,7 +570,10 @@ export const blockTypes: BlockType[] = [
     group: "Fleet operations",
     description: "Keeping robots serviced: what is coming due by hours run, and a work order at the bench.",
     use: ["Fleet technicians and the people who plan their week."],
-    instead: ["Something broke and needs an owner now: Incidents (incident-queue).", "A robot's own record and history: Device lifecycle › Devices (device-detail)."],
+    instead: [
+      "Something broke and needs an owner now: Incidents (incident-queue).",
+      "A robot's own record and history: Device lifecycle › Devices (device-detail).",
+    ],
     rules: [
       "Due by hours run, not only by date.",
       "A robot in maintenance is out of service, and says so, until someone signs it off.",
@@ -482,7 +587,10 @@ export const blockTypes: BlockType[] = [
     group: "Fleet operations",
     description: "Updating the fleet in stages: planning a rollout, and watching one run with its gates.",
     use: ["Releasing firmware or maps to many robots."],
-    instead: ["One device's software and licence: Device lifecycle › Devices (device-detail).", "A rollout's result as one strip per robot, inside another page: Patterns › Small charts (status-tracker-rollout)."],
+    instead: [
+      "One device's software and licence: Device lifecycle › Devices (device-detail).",
+      "A rollout's result as one strip per robot, inside another page: Patterns › Small charts (status-tracker-rollout).",
+    ],
     rules: [
       "Stages grow; each is watched before the next.",
       "Gates pause the rollout on their own; pause and roll back are always one click away.",
@@ -495,7 +603,8 @@ export const blockTypes: BlockType[] = [
     slug: "ai-agents",
     title: "AI agents",
     group: "Data and AI",
-    description: "Agents that plan and summarise for the fleet: their runs, one run step by step, a run waiting at an approval gate, a proposal waiting for a person, a run's result robot by robot, a conversation with the assistant, and which tools each agent may call.",
+    description:
+      "Agents that plan and summarise for the fleet: their runs, one run step by step, a run waiting at an approval gate, a proposal waiting for a person, a run's result robot by robot, a conversation with the assistant, and which tools each agent may call.",
     use: ["Any agent that reads fleet data or proposes changes to robots."],
     rules: [
       "An agent proposes; a person approves anything that moves a robot.",

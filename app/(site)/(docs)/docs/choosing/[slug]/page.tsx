@@ -16,7 +16,9 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const page = choosing.find((p) => p.slug === slug)
-  return page ? pageMeta({ title: `${page.title}: which one`, description: page.lead, path: `/docs/choosing/${page.slug}` }) : {}
+  return page
+    ? pageMeta({ title: `${page.title}: which one`, description: page.lead, path: `/docs/choosing/${page.slug}` })
+    : {}
 }
 
 export default async function ChoosingPage({ params }: Props) {
@@ -25,7 +27,10 @@ export default async function ChoosingPage({ params }: Props) {
   const page = choosing[i]
   if (!page) notFound()
   const name = (c: Choice) => (
-    <Link href={c.block ? blockHref(c.item) : `/docs/components/${c.item}`} className={`${textLink} font-medium whitespace-nowrap`}>
+    <Link
+      href={c.block ? blockHref(c.item) : `/docs/components/${c.item}`}
+      className={`${textLink} font-medium whitespace-nowrap`}
+    >
       {c.label ?? getItem(c.item)?.title ?? c.item}
     </Link>
   )
@@ -60,7 +65,12 @@ export default async function ChoosingPage({ params }: Props) {
       </Section>
 
       <Pager
-        prev={link(choosing[i - 1]) ?? { href: "/docs/foundations/permissions-and-data-states", title: "Permissions and data states" }}
+        prev={
+          link(choosing[i - 1]) ?? {
+            href: "/docs/foundations/permissions-and-data-states",
+            title: "Permissions and data states",
+          }
+        }
         next={link(choosing[i + 1]) ?? { href: "/docs/components", title: "Components" }}
         trail={[
           { name: "Docs", path: "/docs" },

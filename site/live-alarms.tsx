@@ -13,8 +13,25 @@ const CYCLE = 6
 const STILL_AT = 1
 
 const standing: AlarmData[] = [
-  { id: "battery-9c44", priority: "high", title: "Battery 14 % · Parking lot", source: "Patrol dog 9C44", time: "14:01:12", active: true, acknowledged: true, acknowledgedAt: "14:01" },
-  { id: "lens-7f3a", priority: "low", title: "Camera lens dirty · North gate", source: "Patrol dog 7F3A", time: "13:58:40", active: true, acknowledged: false },
+  {
+    id: "battery-9c44",
+    priority: "high",
+    title: "Battery 14 % · Parking lot",
+    source: "Patrol dog 9C44",
+    time: "14:01:12",
+    active: true,
+    acknowledged: true,
+    acknowledgedAt: "14:01",
+  },
+  {
+    id: "lens-7f3a",
+    priority: "low",
+    title: "Camera lens dirty · North gate",
+    source: "Patrol dog 7F3A",
+    time: "13:58:40",
+    active: true,
+    acknowledged: false,
+  },
 ]
 
 function alarmsAt(step: number): AlarmData[] {

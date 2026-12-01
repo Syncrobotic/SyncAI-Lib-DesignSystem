@@ -1,4 +1,4 @@
-// @syncrobotic/command v0.54.0 · update: npx shadcn add @syncrobotic/command --overwrite
+// @syncrobotic/command v0.64.0 · update: npx shadcn add @syncrobotic/command --overwrite
 "use client"
 
 import * as React from "react"
@@ -95,7 +95,12 @@ export function Command({
     }
     scope()
     const mo = new MutationObserver(scope)
-    mo.observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-selected", "aria-activedescendant"] })
+    mo.observe(el, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-selected", "aria-activedescendant"],
+    })
     return () => mo.disconnect()
   }, [])
   return (
@@ -120,7 +125,10 @@ export function Command({
         onFocus?.(e)
       }}
       label={label}
-      className={cn("group/command flex size-full flex-col overflow-hidden bg-popover text-popover-foreground", className)}
+      className={cn(
+        "group/command flex size-full flex-col overflow-hidden bg-popover text-popover-foreground",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -192,7 +200,7 @@ export function CommandDialog({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=open]:animate-fade-in data-[state=closed]:animate-disappear" />
+        <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=closed]:animate-disappear data-[state=open]:animate-fade-in" />
         <DialogPrimitive.Content
           data-slot="command-dialog"
           onCloseAutoFocus={(e) => {
@@ -204,13 +212,18 @@ export function CommandDialog({
           }}
           className={cn(
             "fixed inset-x-4 top-[12vh] z-50 mx-auto flex max-h-[70vh] max-w-xl flex-col overflow-hidden rounded-lg bg-popover shadow-overlay ring-1 ring-border",
-            "data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+            "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           )}
         >
           <DialogPrimitive.Title className="sr-only">{title ?? l.title}</DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">{description ?? l.description}</DialogPrimitive.Description>
           {/* The text box is named after the palette unless a label of its own is given. */}
-          <Command label={title ?? l.title} labels={{ results: l.results, empty: l.empty }} className={className} {...props}>
+          <Command
+            label={title ?? l.title}
+            labels={{ results: l.results, empty: l.empty }}
+            className={className}
+            {...props}
+          >
             {children}
           </Command>
           {hints && <CommandHints labels={l} />}
@@ -251,7 +264,11 @@ function CommandHints({ labels: l }: { labels: CommandDialogLabels }) {
 }
 
 /** The text box, with a search icon and an optional element at the end (a scope, a shortcut hint). */
-export function CommandInput({ className, end, ...props }: React.ComponentProps<typeof CommandPrimitive.Input> & { end?: React.ReactNode }) {
+export function CommandInput({
+  className,
+  end,
+  ...props
+}: React.ComponentProps<typeof CommandPrimitive.Input> & { end?: React.ReactNode }) {
   return (
     <div
       data-slot="command-input"
@@ -263,7 +280,10 @@ export function CommandInput({ className, end, ...props }: React.ComponentProps<
       <Search aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
       <CommandPrimitive.Input
         // focus-ring: its row draws the ring (has-focus-visible on command-input), or the caret in a palette.
-        className={cn("h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground", className)}
+        className={cn(
+          "h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground",
+          className,
+        )}
         {...props}
       />
       {end}
@@ -272,7 +292,13 @@ export function CommandInput({ className, end, ...props }: React.ComponentProps<
 }
 
 export function CommandList({ className, ...props }: React.ComponentProps<typeof CommandPrimitive.List>) {
-  return <CommandPrimitive.List data-slot="command-list" className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-2", className)} {...props} />
+  return (
+    <CommandPrimitive.List
+      data-slot="command-list"
+      className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain p-2", className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -283,12 +309,19 @@ export function CommandEmpty({
   className,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof CommandPrimitive.Empty>, "children"> & { children?: React.ReactNode | ((query: string) => React.ReactNode) }) {
+}: Omit<React.ComponentProps<typeof CommandPrimitive.Empty>, "children"> & {
+  children?: React.ReactNode | ((query: string) => React.ReactNode)
+}) {
   const query = useCommandState((state) => state.search)
   // cmdk forces role="presentation" on Empty itself, so the option is the element inside it.
   return (
     <CommandPrimitive.Empty data-slot="command-empty" {...props}>
-      <div role="option" aria-disabled="true" aria-selected="false" className={cn("px-3 py-8 text-center text-sm text-muted-foreground", className)}>
+      <div
+        role="option"
+        aria-disabled="true"
+        aria-selected="false"
+        className={cn("px-3 py-8 text-center text-sm text-muted-foreground", className)}
+      >
         {typeof children === "function" ? children(query.trim()) : children}
       </div>
     </CommandPrimitive.Empty>
@@ -315,7 +348,14 @@ export function CommandGroup({ className, ...props }: React.ComponentProps<typeo
 export function CommandSeparator({ className, ...props }: React.ComponentProps<"div">) {
   const filtering = useCommandState((state) => state.search !== "")
   if (filtering) return null
-  return <div aria-hidden="true" data-slot="command-separator" className={cn("-mx-2 my-2 h-px bg-border", className)} {...props} />
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="command-separator"
+      className={cn("-mx-2 my-2 h-px bg-border", className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -329,7 +369,7 @@ export function CommandItem({ className, ...props }: React.ComponentProps<typeof
       className={cn(
         "flex h-(--h-md) cursor-pointer items-center gap-2 rounded-xs px-3 text-sm select-none",
         "group-data-[nav=key]/command:data-[selected=true]:outline-2 group-data-[nav=key]/command:data-[selected=true]:-outline-offset-2 group-data-[nav=key]/command:data-[selected=true]:outline-ring",
-        "transition-colors duration-(--motion-fast) ease-(--ease-standard) data-[selected=true]:bg-accent data-[disabled=true]:pointer-events-none data-[disabled=true]:text-disabled",
+        "transition-colors duration-(--motion-fast) ease-(--ease-standard) data-[disabled=true]:pointer-events-none data-[disabled=true]:text-disabled data-[selected=true]:bg-accent",
         "[&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
         className,
       )}
@@ -361,7 +401,10 @@ export function CommandShortcut({ className, ...props }: React.ComponentProps<"k
   return (
     <kbd
       data-slot="command-shortcut"
-      className={cn("ml-auto shrink-0 rounded-xs bg-muted px-1 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground", className)}
+      className={cn(
+        "ml-auto shrink-0 rounded-xs bg-muted px-1 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground",
+        className,
+      )}
       {...props}
     />
   )

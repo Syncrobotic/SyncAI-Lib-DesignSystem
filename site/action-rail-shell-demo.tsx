@@ -8,7 +8,12 @@ import { placeholderPhoto } from "@/stories/placeholder-photos"
 
 const frames: ImageGridItem[] = Array.from({ length: 12 }, (_, i) => {
   const name = `batch-12-${String(i + 1).padStart(3, "0")}.jpg`
-  return { id: name, name, src: placeholderPhoto(i + 3, name.replace(".jpg", "")), alt: `Warehouse aisle, new frame ${i + 1}` }
+  return {
+    id: name,
+    name,
+    src: placeholderPhoto(i + 3, name.replace(".jpg", "")),
+    alt: `Warehouse aisle, new frame ${i + 1}`,
+  }
 })
 
 /** The action-rail shell for the blocks page: a batch of new frames, and the one next step, reviewing their labels. */
@@ -18,7 +23,10 @@ export function ActionRailShellDemo() {
     <ActionRailShell
       title="Batch 12"
       onBack={() => setBacks((n) => n + 1)}
-      step={{ title: "Review 12 new labels", description: "Check the boxes the model drew on the new frames, then send the batch to training." }}
+      step={{
+        title: "Review 12 new labels",
+        description: "Check the boxes the model drew on the new frames, then send the batch to training.",
+      }}
       primary={{ label: "Start review" }}
       secondary={[
         { label: "Edit the label set", icon: Pencil },
@@ -30,7 +38,8 @@ export function ActionRailShellDemo() {
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-bold">12 new frames</h2>
           <p className="text-sm text-muted-foreground">
-            Uploaded from camera 2 in Hall B. Press ← or Esc to go back up a level{backs > 0 ? ` (pressed ${backs}×)` : ""}.
+            Uploaded from camera 2 in Hall B. Press ← or Esc to go back up a level
+            {backs > 0 ? ` (pressed ${backs}×)` : ""}.
           </p>
         </div>
         <ImageGrid label="New frames in batch 12" items={frames} />

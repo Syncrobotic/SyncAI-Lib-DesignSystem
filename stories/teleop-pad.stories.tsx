@@ -58,7 +58,7 @@ function SimulatedRobot({ className, showCommand = true }: { className?: string;
     <div className={className}>
       <TeleopPad onCommand={onCommand} onStop={() => setSpeed(0)} speed={speed} labels={{ name: "Drive 7F3A" }} />
       {showCommand && (
-        <p className="mt-2 text-center font-mono text-xs tabular-nums text-muted-foreground">
+        <p className="mt-2 text-center font-mono text-xs text-muted-foreground tabular-nums">
           linear {sign(command.linear)} · angular {sign(command.angular)}
         </p>
       )}

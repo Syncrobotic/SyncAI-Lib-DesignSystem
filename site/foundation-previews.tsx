@@ -14,11 +14,13 @@ const typeScale = ["5xl", "4xl", "3xl", "2xl", "xl", "lg", "base", "sm", "xs"].m
 const previews: Record<FoundationSlug, React.ReactNode> = {
   principles: (
     <ul className="flex w-full max-w-48 flex-col text-sm">
-      {["Safety is a colour", "One meaning per colour", "Readable anywhere", "One geometry", "Calm by default"].map((p) => (
-        <li key={p} className="border-b border-border py-2 last:border-b-0">
-          {p}
-        </li>
-      ))}
+      {["Safety is a colour", "One meaning per colour", "Readable anywhere", "One geometry", "Calm by default"].map(
+        (p) => (
+          <li key={p} className="border-b border-border py-2 last:border-b-0">
+            {p}
+          </li>
+        ),
+      )}
     </ul>
   ),
   color: (
@@ -47,7 +49,9 @@ const previews: Record<FoundationSlug, React.ReactNode> = {
   radius: (
     <div className="rounded-xl bg-float p-2 ring-1 ring-edge">
       <div className="rounded-md bg-muted p-1">
-        <div className="flex h-10 w-28 items-center justify-center rounded-sm bg-card font-mono text-xs text-muted-foreground">24 · 16 · 12</div>
+        <div className="flex h-10 w-28 items-center justify-center rounded-sm bg-card font-mono text-xs text-muted-foreground">
+          24 · 16 · 12
+        </div>
       </div>
     </div>
   ),
@@ -89,8 +93,19 @@ const previews: Record<FoundationSlug, React.ReactNode> = {
     <svg viewBox="0 0 120 64" className="h-16 w-32">
       <line x1="0" y1="62" x2="120" y2="62" stroke="var(--border)" />
       <line x1="0" y1="32" x2="120" y2="32" stroke="var(--border)" />
-      <polyline points="0,50 20,44 40,47 60,30 80,34 100,18 120,22" fill="none" stroke="var(--chart-1)" strokeWidth="2.5" />
-      <polyline points="0,58 20,54 40,56 60,48 80,50 100,42 120,44" fill="none" stroke="var(--chart-2)" strokeWidth="2.5" strokeDasharray="6 4" />
+      <polyline
+        points="0,50 20,44 40,47 60,30 80,34 100,18 120,22"
+        fill="none"
+        stroke="var(--chart-1)"
+        strokeWidth="2.5"
+      />
+      <polyline
+        points="0,58 20,54 40,56 60,48 80,50 100,42 120,44"
+        fill="none"
+        stroke="var(--chart-2)"
+        strokeWidth="2.5"
+        strokeDasharray="6 4"
+      />
     </svg>
   ),
   "permissions-and-data-states": (

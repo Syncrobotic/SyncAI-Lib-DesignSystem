@@ -1,13 +1,24 @@
-// @syncrobotic/line-chart-telemetry v0.53.0 · update: npx shadcn add @syncrobotic/line-chart-telemetry --overwrite
+// @syncrobotic/line-chart-telemetry v0.64.0 · update: npx shadcn add @syncrobotic/line-chart-telemetry --overwrite
 "use client"
 
 import * as React from "react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch, SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 
-const config = { north: { label: "North site", color: 1, unit: "m/s" }, south: { label: "South site", color: 2, unit: "m/s" } } satisfies ChartConfig
+const config = {
+  north: { label: "North site", color: 1, unit: "m/s" },
+  south: { label: "South site", color: 2, unit: "m/s" },
+} satisfies ChartConfig
 
 // Sample data: average patrol speed per hour (24 h) and per 10 minutes (last hour). Replace with your telemetry.
 const day = Array.from({ length: 12 }, (_, i) => ({
@@ -36,7 +47,12 @@ export function LineChartTelemetry({ title = "Average patrol speed" }: { title?:
         }
         actions={
           <>
-            <SegmentedControl value={range} onValueChange={(v) => v && setRange(v)} aria-label="Range" className="h-(--h-sm) w-auto">
+            <SegmentedControl
+              value={range}
+              onValueChange={(v) => v && setRange(v)}
+              aria-label="Range"
+              className="h-(--h-sm) w-auto"
+            >
               <SegmentedControlItem value="1h">1 h</SegmentedControlItem>
               <SegmentedControlItem value="24h">24 h</SegmentedControlItem>
             </SegmentedControl>
@@ -44,7 +60,9 @@ export function LineChartTelemetry({ title = "Average patrol speed" }: { title?:
           </>
         }
       >
-        <p className="text-xs text-muted-foreground">{range === "24h" ? "Last 24 hours, per 2 hours" : "Last hour, per 10 minutes"}</p>
+        <p className="text-xs text-muted-foreground">
+          {range === "24h" ? "Last 24 hours, per 2 hours" : "Last hour, per 10 minutes"}
+        </p>
       </CardDataHeader>
       {view === "chart" ? (
         <ChartContainer config={config} label={`${title}, north and south site`}>

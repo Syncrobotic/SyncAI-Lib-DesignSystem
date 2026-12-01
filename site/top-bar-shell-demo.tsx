@@ -27,7 +27,10 @@ export function TopBarShellDemo() {
     >
       <div className="flex flex-col gap-6">
         {["Your page", "Another section", "And another"].map((t) => (
-          <div key={t} className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border ring-dashed">
+          <div
+            key={t}
+            className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border"
+          >
             {t}
           </div>
         ))}

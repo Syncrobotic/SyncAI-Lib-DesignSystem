@@ -1,4 +1,4 @@
-// @syncrobotic/permission-gate v0.55.0 · update: npx shadcn add @syncrobotic/permission-gate --overwrite
+// @syncrobotic/permission-gate v0.64.0 · update: npx shadcn add @syncrobotic/permission-gate --overwrite
 "use client"
 
 import * as React from "react"
@@ -133,7 +133,8 @@ export function PermissionGate({
   // disabled: the control stays focusable (aria-disabled), so a keyboard and a screen reader reach it and hear why.
   const child = React.Children.only(children as React.ReactElement<ChildProps>)
   // While the tooltip is open it describes the control itself; closed, the hidden copy does, so the reason is read once.
-  const describedBy = [child.props["aria-describedby"], reason && !open ? reasonId : undefined].filter(Boolean).join(" ") || undefined
+  const describedBy =
+    [child.props["aria-describedby"], reason && !open ? reasonId : undefined].filter(Boolean).join(" ") || undefined
   const control = React.cloneElement(child, {
     "aria-disabled": true,
     "aria-describedby": describedBy,

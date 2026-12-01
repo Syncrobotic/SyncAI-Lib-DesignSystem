@@ -1,4 +1,4 @@
-// @syncrobotic/console-overview-demo v0.61.0 · update: npx shadcn add @syncrobotic/console-overview-demo --overwrite
+// @syncrobotic/console-overview-demo v0.64.0 · update: npx shadcn add @syncrobotic/console-overview-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -38,8 +38,12 @@ export function ConsoleOverview() {
   const reply = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   React.useEffect(() => () => clearTimeout(reply.current), [])
   // The sample's stand-in for the server: it filters, counts and pages the robots.
-  const rows = sampleRobots.filter((r) => matches[filter](r) && `${r.name} ${r.site}`.toLowerCase().includes((query.search ?? "").toLowerCase()))
-  const counts = Object.fromEntries((Object.keys(matches) as FleetTableFilter[]).map((f) => [f, sampleRobots.filter(matches[f]).length]))
+  const rows = sampleRobots.filter(
+    (r) => matches[filter](r) && `${r.name} ${r.site}`.toLowerCase().includes((query.search ?? "").toLowerCase()),
+  )
+  const counts = Object.fromEntries(
+    (Object.keys(matches) as FleetTableFilter[]).map((f) => [f, sampleRobots.filter(matches[f]).length]),
+  )
   return (
     <AppShell
       product="Fleet console"

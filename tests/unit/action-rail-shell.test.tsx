@@ -37,7 +37,12 @@ describe("ActionRailShell", () => {
   })
 
   it("leaves the keys alone while typing, with a modifier, or in a widget that uses arrows", () => {
-    const back = shell(vi.fn(), <div role="tablist" aria-label="Views"><button role="tab">A</button></div>)
+    const back = shell(
+      vi.fn(),
+      <div role="tablist" aria-label="Views">
+        <button role="tab">A</button>
+      </div>,
+    )
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Note" }), { key: "ArrowLeft" })
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Note" }), { key: "Escape" })
     fireEvent.keyDown(document.body, { key: "ArrowLeft", altKey: true })
@@ -121,10 +126,14 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
 
   it("folds header items that do not fit into the ⋯ menu, last first", () => {
     // A 400 px bar, 100 px items and a 44 px ⋯ button: three fit beside the menu, the last two fold.
-    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
       return this.dataset.item ? 100 : this.dataset.slot === "action-rail-header-more" ? 44 : 0
     })
-    const client = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (this: HTMLElement) {
+    const client = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
       return this.tagName === "HEADER" ? 400 : 0
     })
     const RO = globalThis.ResizeObserver
@@ -141,9 +150,16 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     } as unknown as typeof ResizeObserver
     try {
       const onSelect = vi.fn()
-      workspace({ headerItems: ["Research", "Engine", "Status", "Theme", "Share"].map((label) => ({ id: label, label, onSelect })) })
+      workspace({
+        headerItems: ["Research", "Engine", "Status", "Theme", "Share"].map((label) => ({
+          id: label,
+          label,
+          onSelect,
+        })),
+      })
       // Folded items stay mounted (display: none, no stylesheet here), so they keep their state and come back as they were.
-      const hidden = (name: string) => screen.getByRole("button", { name }).closest("[data-item]")!.classList.contains("hidden")
+      const hidden = (name: string) =>
+        screen.getByRole("button", { name }).closest("[data-item]")!.classList.contains("hidden")
       expect(["Research", "Engine", "Status", "Theme", "Share"].map(hidden)).toEqual([false, false, false, true, true])
       expect(screen.getByRole("button", { name: "More" }).getAttribute("data-slot")).toBe("action-rail-header-more")
     } finally {
@@ -161,7 +177,14 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
 
   it("takes its words from labels; the old one-word props still win", () => {
     render(
-      <ActionRailShell title="Run" onBack={() => {}} backLabel="Up" labels={{ back: "返回", stepLabel: "下一步" }} step={{ title: "Run" }} primary={{ label: "Go" }}>
+      <ActionRailShell
+        title="Run"
+        onBack={() => {}}
+        backLabel="Up"
+        labels={{ back: "返回", stepLabel: "下一步" }}
+        step={{ title: "Run" }}
+        primary={{ label: "Go" }}
+      >
         <p>x</p>
       </ActionRailShell>,
     )

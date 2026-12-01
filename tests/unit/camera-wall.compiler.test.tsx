@@ -21,19 +21,33 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const fleet = (n: number): CameraWallCamera[] => Array.from({ length: n }, (_, i) => ({ id: `AMR ${i + 1}`, label: "Front camera", source: `AMR ${i + 1}` }))
+const fleet = (n: number): CameraWallCamera[] =>
+  Array.from({ length: n }, (_, i) => ({ id: `AMR ${i + 1}`, label: "Front camera", source: `AMR ${i + 1}` }))
 const tiles = () => [...document.querySelectorAll<HTMLElement>("[data-slot=camera-wall-tile]")]
 const order = () => tiles().map((t) => t.dataset.cameraId)
-const frame = (id: string) => act(() => void document.querySelector(`[data-camera-id="${id}"] video`)!.dispatchEvent(new Event("timeupdate")))
+const frame = (id: string) =>
+  act(() => void document.querySelector(`[data-camera-id="${id}"] video`)!.dispatchEvent(new Event("timeupdate")))
 
 function Console({ maxLive }: { maxLive?: number }) {
   const [cameras, setCameras] = React.useState(() => fleet(3))
   return (
     <>
-      <button type="button" onClick={() => setCameras((c) => c.map((x) => (x.id === "AMR 3" ? { ...x, alarm: { priority: "critical", title: "Obstacle" } } : x)))}>
+      <button
+        type="button"
+        onClick={() =>
+          setCameras((c) =>
+            c.map((x) => (x.id === "AMR 3" ? { ...x, alarm: { priority: "critical", title: "Obstacle" } } : x)),
+          )
+        }
+      >
         Alarm
       </button>
-      <CameraWall cameras={cameras} getSource={(c, { quality }) => ({ src: `/cam/${c.id}.webm?q=${quality}` })} maxLive={maxLive} staleAfterMs={1000} />
+      <CameraWall
+        cameras={cameras}
+        getSource={(c, { quality }) => ({ src: `/cam/${c.id}.webm?q=${quality}` })}
+        maxLive={maxLive}
+        staleAfterMs={1000}
+      />
     </>
   )
 }

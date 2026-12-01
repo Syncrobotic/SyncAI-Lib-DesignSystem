@@ -2,7 +2,14 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { tableFeatures, useTable, type TableOptions } from "@tanstack/react-table"
 import { Wrench } from "lucide-react"
 import { afterEach, describe, expect, it } from "vitest"
-import { DataGrid, DataGridColumnHeader, DataGridTable, dataGridFeatures, selectColumn, type DataGridColumnDef } from "@/registry/syncrobotic/ui/data-grid"
+import {
+  DataGrid,
+  DataGridColumnHeader,
+  DataGridTable,
+  dataGridFeatures,
+  selectColumn,
+  type DataGridColumnDef,
+} from "@/registry/syncrobotic/ui/data-grid"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Trace, TraceItem } from "@/registry/syncrobotic/ui/trace"
 import { MarkerRow } from "@/registry/syncrobotic/ui/marker"
@@ -20,7 +27,9 @@ const flush = () =>
 
 describe("Meter says what its colour means", () => {
   it("reads a warning on a higher-is-worse level as high, not low", () => {
-    const { rerender } = render(<Meter label="Motor temperature" value={68} max={90} low={60} critical={75} higherIsWorse unit="°C" />)
+    const { rerender } = render(
+      <Meter label="Motor temperature" value={68} max={90} low={60} critical={75} higherIsWorse unit="°C" />,
+    )
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("68 °C, high")
     rerender(<Meter label="Motor temperature" value={81} max={90} low={60} critical={75} higherIsWorse unit="°C" />)
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("81 °C, critical")
@@ -36,7 +45,18 @@ describe("Meter says what its colour means", () => {
   })
 
   it("writes the total beside the value with showMax", () => {
-    render(<Meter label="Recording storage" value={412} max={512} low={461} critical={486} higherIsWorse unit="GB" showMax />)
+    render(
+      <Meter
+        label="Recording storage"
+        value={412}
+        max={512}
+        low={461}
+        critical={486}
+        higherIsWorse
+        unit="GB"
+        showMax
+      />,
+    )
     const m = screen.getByRole("meter")
     expect(m.getAttribute("data-tone")).toBe("normal")
     expect(m.getAttribute("aria-valuetext")).toBe("412 of 512 GB")
@@ -48,16 +68,40 @@ describe("Meter says what its colour means", () => {
     rerender(<Meter label="Items" value={412345} max={1000000} unit="items" showMax locale="en-US" />)
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("412,345 of 1,000,000 items")
     expect(screen.getByText("412,345 of 1,000,000 items")).toBeTruthy()
-    rerender(<Meter label="Items" value={412345} max={1000000} unit="items" showMax locale="en-US" format={{ notation: "compact" }} />)
+    rerender(
+      <Meter
+        label="Items"
+        value={412345}
+        max={1000000}
+        unit="items"
+        showMax
+        locale="en-US"
+        format={{ notation: "compact" }}
+      />,
+    )
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("412K of 1M items")
-    rerender(<Meter label="Items" value={412345} max={1000000} unit="items" showMax locale="de" labels={{ range: (v, m) => `${v} / ${m}` }} />)
+    rerender(
+      <Meter
+        label="Items"
+        value={412345}
+        max={1000000}
+        unit="items"
+        showMax
+        locale="de"
+        labels={{ range: (v, m) => `${v} / ${m}` }}
+      />,
+    )
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("412.345 / 1.000.000 items")
-    rerender(<Meter label="Storage" value={97} low={80} critical={95} higherIsWorse labels={{ critical: "kritisch" }} />)
+    rerender(
+      <Meter label="Storage" value={97} low={80} critical={95} higherIsWorse labels={{ critical: "kritisch" }} />,
+    )
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("97 %, kritisch")
   })
 
   it("marks the thresholds with ticks only when asked, without changing what it says", () => {
-    const { container, rerender } = render(<Meter label="Storage used" value={78} low={80} critical={95} higherIsWorse />)
+    const { container, rerender } = render(
+      <Meter label="Storage used" value={78} low={80} critical={95} higherIsWorse />,
+    )
     expect(container.querySelectorAll("[data-threshold]")).toHaveLength(0)
     rerender(<Meter label="Storage used" value={78} low={80} critical={95} higherIsWorse showThresholds />)
     const ticks = [...container.querySelectorAll<HTMLElement>("[data-threshold]")]
@@ -96,13 +140,43 @@ const robots: Robot[] = [
 const features = tableFeatures({ ...dataGridFeatures })
 type Col = DataGridColumnDef<Robot, typeof features>
 const columns: Col[] = [
-  { accessorKey: "name", header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />, size: 200, minSize: 80, meta: { label: "Robot" } },
-  { accessorKey: "km", header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />, size: 120, meta: { label: "Odometer" } },
+  {
+    accessorKey: "name",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />,
+    size: 200,
+    minSize: 80,
+    meta: { label: "Robot" },
+  },
+  {
+    accessorKey: "km",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />,
+    size: 120,
+    meta: { label: "Odometer" },
+  },
 ]
-const selectable: Col[] = [selectColumn<Robot, typeof features>({ reason: (r) => (r.offline ? "offline robots cannot be selected" : undefined) }), ...columns]
+const selectable: Col[] = [
+  selectColumn<Robot, typeof features>({
+    reason: (r) => (r.offline ? "offline robots cannot be selected" : undefined),
+  }),
+  ...columns,
+]
 
-function Grid({ cols = columns, options = {} }: { cols?: Col[]; options?: Partial<TableOptions<typeof features, Robot>> }) {
-  const table = useTable({ features, data: robots, columns: cols, getRowId: (r) => r.id, enableColumnResizing: true, columnResizeMode: "onChange", ...options })
+function Grid({
+  cols = columns,
+  options = {},
+}: {
+  cols?: Col[]
+  options?: Partial<TableOptions<typeof features, Robot>>
+}) {
+  const table = useTable({
+    features,
+    data: robots,
+    columns: cols,
+    getRowId: (r) => r.id,
+    enableColumnResizing: true,
+    columnResizeMode: "onChange",
+    ...options,
+  })
   return (
     <DataGrid table={table}>
       <DataGridTable aria-label="Robots" />

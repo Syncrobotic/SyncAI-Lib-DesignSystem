@@ -1,10 +1,18 @@
-// @syncrobotic/bar-chart-missions v0.53.0 · update: npx shadcn add @syncrobotic/bar-chart-missions --overwrite
+// @syncrobotic/bar-chart-missions v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-missions --overwrite
 "use client"
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = { done: { label: "Completed", color: 1 }, aborted: { label: "Aborted", color: 3 } } satisfies ChartConfig
@@ -26,12 +34,7 @@ export function BarChartMissions() {
   const [view, setView] = React.useState("chart")
   return (
     <Card>
-      <CardDataHeader
-        title="Missions this week"
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
-      >
+      <CardDataHeader title="Missions this week" actions={<ChartViewSwitch value={view} onValueChange={setView} />}>
         <p className="text-xs text-muted-foreground tabular-nums">
           {data.reduce((s, x) => s + x.done, 0)} completed · {data.reduce((s, x) => s + x.aborted, 0)} aborted
         </p>

@@ -47,7 +47,9 @@ describe("EvidencePanel", () => {
 
   it("marks each row and says what differs first", () => {
     render(<EvidencePanel rows={rows} />)
-    const verdict = (id: string) => document.querySelector<HTMLElement>(`[data-verdict]:nth-child(${rows.findIndex((r) => r.id === id) + 1})`)!.dataset.verdict
+    const verdict = (id: string) =>
+      document.querySelector<HTMLElement>(`[data-verdict]:nth-child(${rows.findIndex((r) => r.id === id) + 1})`)!
+        .dataset.verdict
     expect(verdict("gpus")).toBe("mismatch")
     expect(verdict("product")).toBe("match")
     expect(verdict("version")).toBe("missing")
@@ -60,7 +62,11 @@ describe("EvidencePanel", () => {
   it("is a table to screen readers, with a column for the device and one for the record", () => {
     render(<EvidencePanel rows={rows} />)
     const table = screen.getByRole("table")
-    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Field", "Device says", "On record", "Check"])
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((h) => h.textContent),
+    ).toEqual(["Field", "Device says", "On record", "Check"])
     expect(within(table).getAllByRole("row")).toHaveLength(rows.length + 1)
   })
 

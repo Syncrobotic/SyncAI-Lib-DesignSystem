@@ -34,7 +34,14 @@ const row = "flex min-h-(--h-row) items-center gap-3 border-b border-border py-2
 /** The phone shell for the blocks page: the sample tabs, and a list of robots as the Robots tab's page. */
 export function AppShellMobileTabsDemo() {
   return (
-    <AppShellMobileTabs product="Fleet console" tabs={sampleTabs} defaultTab="robots" onSearch={() => {}} user={{ name: "Mei Lin", initials: "ML" }} onUserClick={() => {}}>
+    <AppShellMobileTabs
+      product="Fleet console"
+      tabs={sampleTabs}
+      defaultTab="robots"
+      onSearch={() => {}}
+      user={{ name: "Mei Lin", initials: "ML" }}
+      onUserClick={() => {}}
+    >
       <ul className="flex flex-col">
         {robots.map((r) => (
           <li key={r.id} className={row}>

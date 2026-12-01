@@ -15,9 +15,14 @@ type S = StoryObj
 // 100 ms, so every tile stays Live and every screenshot is the same. A camera that hangs stops once its tile has shown
 // a frame (the "shown" signal camera-feed itself watches), so Stalled does not depend on how fast the machine is.
 const STILL_AT = 14 * 3600 + 2 * 60 + 31
-const still = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+const still = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const clock = (seconds: number) =>
-  [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60].map((n) => String(n).padStart(2, "0")).join(":")
+  [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":")
 // tokens-ok: a camera picture, not UI
 const grey = (v: number) => `rgb(${v} ${v} ${v})`
 
@@ -133,10 +138,28 @@ function useWall(ids: string[], hang: string[] = []) {
 
 const fleet: CameraWallCamera[] = [
   { id: "dog-7f3a", label: "Front camera", source: "Patrol dog 7F3A", latencyMs: 180 },
-  { id: "fork-2", label: "Mast camera", source: "Forklift 2", latencyMs: 240, alarm: { priority: "critical", title: "Obstacle in path" } },
-  { id: "bot-3", label: "Front camera", source: "Delivery bot 3", status: "offline", offlineReason: "The robot is out of network range." },
+  {
+    id: "fork-2",
+    label: "Mast camera",
+    source: "Forklift 2",
+    latencyMs: 240,
+    alarm: { priority: "critical", title: "Obstacle in path" },
+  },
+  {
+    id: "bot-3",
+    label: "Front camera",
+    source: "Delivery bot 3",
+    status: "offline",
+    offlineReason: "The robot is out of network range.",
+  },
   { id: "amr-12", label: "Front camera", source: "AMR 12", latencyMs: 150 },
-  { id: "amr-14", label: "Rear camera", source: "AMR 14", latencyMs: 160, alarm: { priority: "low", title: "Wheel slip" } },
+  {
+    id: "amr-14",
+    label: "Rear camera",
+    source: "AMR 14",
+    latencyMs: 160,
+    alarm: { priority: "low", title: "Wheel slip" },
+  },
   { id: "arm-1", label: "Wrist camera", source: "Picking arm 1", latencyMs: 90 },
   { id: "dog-2b10", label: "Front camera", source: "Patrol dog 2B10", latencyMs: 210 },
   { id: "tug-5", label: "Front camera", source: "Tugger 5", latencyMs: 170 },
@@ -151,14 +174,18 @@ const fleet: CameraWallCamera[] = [
 ]
 
 /** In the still, every feed's clock is the drawn cameras', so a stalled tile's last frame matches its picture. */
-const stillFeed = (): Partial<CameraFeedLabels> | undefined => (still() ? { formatTime: () => clock(STILL_AT) } : undefined)
+const stillFeed = (): Partial<CameraFeedLabels> | undefined =>
+  still() ? { formatTime: () => clock(STILL_AT) } : undefined
 
 function Demo({
   count,
   hang,
   posters = false,
   ...props
-}: { count: number; hang?: string[]; posters?: boolean } & Omit<React.ComponentProps<typeof CameraWall>, "cameras" | "getSource">) {
+}: { count: number; hang?: string[]; posters?: boolean } & Omit<
+  React.ComponentProps<typeof CameraWall>,
+  "cameras" | "getSource"
+>) {
   const cameras = fleet.slice(0, count)
   const wall = useWall(
     cameras.map((c) => c.id),

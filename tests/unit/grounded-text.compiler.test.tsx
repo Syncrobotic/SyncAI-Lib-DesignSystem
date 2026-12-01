@@ -2,7 +2,13 @@ import * as React from "react"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { AnnotatedImage } from "@/registry/syncrobotic/ui/annotated-image?react-compiler"
-import { fromGrounding, GroundedText, GroundedTextBody, groundedImageProps, type GroundedPin } from "@/registry/syncrobotic/ui/grounded-text?react-compiler"
+import {
+  fromGrounding,
+  GroundedText,
+  GroundedTextBody,
+  groundedImageProps,
+  type GroundedPin,
+} from "@/registry/syncrobotic/ui/grounded-text?react-compiler"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's page that keeps the pin and
 // swaps the answer as a model streams a new one) and grounded-text imported with ?react-compiler, so these check that the
@@ -14,20 +20,60 @@ const src = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
 const first = "2 zebras by a tree."
 const second = "1 zebra, no tree."
 const marksOf = (text: string, n: number) =>
-  fromGrounding(text, [{ start: 0, end: text.indexOf(","), points: Array.from({ length: n }, (_, i) => [100 + i * 50, 300] as [number, number]) }], { width: 640, height: 480 })
-const lit = () => [...document.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-highlighted], svg[aria-hidden] g[data-selected]")].map((g) => g.dataset.id)
+  fromGrounding(
+    text,
+    [
+      {
+        start: 0,
+        end: text.indexOf(","),
+        points: Array.from({ length: n }, (_, i) => [100 + i * 50, 300] as [number, number]),
+      },
+    ],
+    { width: 640, height: 480 },
+  )
+const lit = () =>
+  [
+    ...document.querySelectorAll<SVGGElement>(
+      "svg[aria-hidden] g[data-highlighted], svg[aria-hidden] g[data-selected]",
+    ),
+  ].map((g) => g.dataset.id)
 
 function Page() {
   const [text, setText] = React.useState(first)
   const [pin, setPin] = React.useState<GroundedPin | null>(null)
-  const data = text === first ? fromGrounding(text, [{ start: 0, end: 8, points: [[100, 300], [150, 300]] }], { width: 640, height: 480 }) : marksOf(text, 1)
+  const data =
+    text === first
+      ? fromGrounding(
+          text,
+          [
+            {
+              start: 0,
+              end: 8,
+              points: [
+                [100, 300],
+                [150, 300],
+              ],
+            },
+          ],
+          { width: 640, height: 480 },
+        )
+      : marksOf(text, 1)
   return (
     <>
       <button type="button" onClick={() => setText(second)}>
         Next answer
       </button>
       <p data-testid="pin">{pin ? JSON.stringify(pin) : "none"}</p>
-      <GroundedText text={text} {...data} src={src} width={640} height={480} label="Savanna" pinned={pin} onPinnedChange={setPin} />
+      <GroundedText
+        text={text}
+        {...data}
+        src={src}
+        width={640}
+        height={480}
+        label="Savanna"
+        pinned={pin}
+        onPinnedChange={setPin}
+      />
     </>
   )
 }
@@ -66,12 +112,40 @@ function Panels() {
   const [pin, setPin] = React.useState<GroundedPin | null>(null)
   const [span, setSpan] = React.useState<number | null>(null)
   const [mark, setMark] = React.useState<string | null>(null)
-  const data = fromGrounding(first, [{ start: 0, end: 8, points: [[100, 300], [150, 300]] }, { start: 14, end: 18, boxes: [[400, 100, 500, 300]] }], { width: 640, height: 480 })
-  const image = groundedImageProps({ text: first, ...data, pinned: pin, onPinnedChange: setPin, activeSpan: span, activeMark: mark })
+  const data = fromGrounding(
+    first,
+    [
+      {
+        start: 0,
+        end: 8,
+        points: [
+          [100, 300],
+          [150, 300],
+        ],
+      },
+      { start: 14, end: 18, boxes: [[400, 100, 500, 300]] },
+    ],
+    { width: 640, height: 480 },
+  )
+  const image = groundedImageProps({
+    text: first,
+    ...data,
+    pinned: pin,
+    onPinnedChange: setPin,
+    activeSpan: span,
+    activeMark: mark,
+  })
   return (
     <>
       <AnnotatedImage src={src} width={640} height={480} label="Savanna" {...image} onActiveChange={setMark} />
-      <GroundedTextBody text={first} {...data} pinned={pin} onPinnedChange={setPin} activeMark={mark} onActiveChange={setSpan} />
+      <GroundedTextBody
+        text={first}
+        {...data}
+        pinned={pin}
+        onPinnedChange={setPin}
+        activeMark={mark}
+        onActiveChange={setSpan}
+      />
     </>
   )
 }

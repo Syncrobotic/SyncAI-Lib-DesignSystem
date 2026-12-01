@@ -26,7 +26,15 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/registry/syncrobotic/ui/item"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/registry/syncrobotic/ui/item"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
 
@@ -47,11 +55,26 @@ const glyph: Record<Robot["state"], Status> = { Patrolling: "active", Paused: "n
  * same things, so the context menu is only ever a shortcut.
  */
 type MenuParts = {
-  Item: React.ComponentType<{ destructive?: boolean; disabled?: boolean; onSelect?: () => void; children: React.ReactNode }>
+  Item: React.ComponentType<{
+    destructive?: boolean
+    disabled?: boolean
+    onSelect?: () => void
+    children: React.ReactNode
+  }>
   Label: React.ComponentType<{ children: React.ReactNode }>
   Separator: React.ComponentType
 }
-function RobotActions({ robot, parts: P, onToggle, onRemove }: { robot: Robot; parts: MenuParts; onToggle: () => void; onRemove: () => void }) {
+function RobotActions({
+  robot,
+  parts: P,
+  onToggle,
+  onRemove,
+}: {
+  robot: Robot
+  parts: MenuParts
+  onToggle: () => void
+  onRemove: () => void
+}) {
   const paused = robot.state === "Paused"
   return (
     <>
@@ -79,12 +102,17 @@ const contextParts: MenuParts = { Item: ContextMenuItem, Label: ContextMenuLabel
 
 function RobotList() {
   const [robots, setRobots] = React.useState(fleet)
-  const toggle = (id: string) => setRobots((rs) => rs.map((r) => (r.id === id ? { ...r, state: r.state === "Paused" ? "Patrolling" : "Paused" } : r)))
+  const toggle = (id: string) =>
+    setRobots((rs) =>
+      rs.map((r) => (r.id === id ? { ...r, state: r.state === "Paused" ? "Patrolling" : "Paused" } : r)),
+    )
   const remove = (id: string) => setRobots((rs) => rs.filter((r) => r.id !== id))
   if (robots.length === 0)
     return (
       <div className="flex flex-col items-start gap-3 rounded-md bg-card p-4 text-sm ring-1 ring-border">
-        <p className="text-muted-foreground">No robots on these sites. Removed robots can be added again from Commissioning.</p>
+        <p className="text-muted-foreground">
+          No robots on these sites. Removed robots can be added again from Commissioning.
+        </p>
         <Button variant="outline" onClick={() => setRobots(fleet)}>
           Add the 3 robots back
         </Button>
@@ -115,7 +143,12 @@ function RobotList() {
                 <DropdownMenu modal={false}>
                   <DropdownMenuMoreTrigger name={r.name} />
                   <DropdownMenuContent align="end">
-                    <RobotActions robot={r} parts={dropdownParts} onToggle={() => toggle(r.id)} onRemove={() => remove(r.id)} />
+                    <RobotActions
+                      robot={r}
+                      parts={dropdownParts}
+                      onToggle={() => toggle(r.id)}
+                      onRemove={() => remove(r.id)}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </ItemActions>
@@ -150,7 +183,12 @@ function EventView() {
           <DropdownMenuContent align="start">
             <DropdownMenuLabel>Show columns</DropdownMenuLabel>
             {columns.map((c) => (
-              <DropdownMenuCheckboxItem key={c} checked={shown.includes(c)} onCheckedChange={() => toggle(c)} onSelect={(e) => e.preventDefault()}>
+              <DropdownMenuCheckboxItem
+                key={c}
+                checked={shown.includes(c)}
+                onCheckedChange={() => toggle(c)}
+                onSelect={(e) => e.preventDefault()}
+              >
                 {c}
               </DropdownMenuCheckboxItem>
             ))}
@@ -185,8 +223,8 @@ function EventView() {
           <div tabIndex={0} className="flex flex-col gap-1 rounded-md bg-card p-4 text-sm ring-1 ring-border">
             <p className="font-medium">24 events this week</p>
             <p className="text-muted-foreground">
-              Grouped {group === "none" ? "by nothing" : `by ${group}`}; showing {shown.length ? shown.join(", ") : "no columns"}. Right-click here for the
-              same options.
+              Grouped {group === "none" ? "by nothing" : `by ${group}`}; showing{" "}
+              {shown.length ? shown.join(", ") : "no columns"}. Right-click here for the same options.
             </p>
           </div>
         </ContextMenuTrigger>

@@ -1,4 +1,4 @@
-// @syncrobotic/avatar v0.53.0 · update: npx shadcn add @syncrobotic/avatar --overwrite
+// @syncrobotic/avatar v0.64.0 · update: npx shadcn add @syncrobotic/avatar --overwrite
 "use client"
 
 import * as React from "react"
@@ -35,7 +35,9 @@ export function Avatar({
         "group/avatar relative flex shrink-0 select-none",
         sizes[size],
         // Square corners follow the icon tile of the same size, so a robot beside an icon lines up: 4, 8, 12, 12.
-        shape === "circle" ? "rounded-full" : { sm: "rounded-2xs", md: "rounded-xs", lg: "rounded-sm", xl: "rounded-sm" }[size],
+        shape === "circle"
+          ? "rounded-full"
+          : { sm: "rounded-2xs", md: "rounded-xs", lg: "rounded-sm", xl: "rounded-sm" }[size],
         className,
       )}
       {...props}
@@ -44,10 +46,17 @@ export function Avatar({
 }
 
 // The image and the initials fill the avatar and take its corner; the badge sits outside that clip.
-const inner = "size-full overflow-hidden group-data-[shape=circle]/avatar:rounded-full group-data-[shape=square]/avatar:rounded-[inherit]"
+const inner =
+  "size-full overflow-hidden group-data-[shape=circle]/avatar:rounded-full group-data-[shape=square]/avatar:rounded-[inherit]"
 
 export function AvatarImage({ className, ...props }: React.ComponentProps<typeof AvatarPrimitive.Image>) {
-  return <AvatarPrimitive.Image data-slot="avatar-image" className={cn(inner, "aspect-square object-cover", className)} {...props} />
+  return (
+    <AvatarPrimitive.Image
+      data-slot="avatar-image"
+      className={cn(inner, "aspect-square object-cover", className)}
+      {...props}
+    />
+  )
 }
 
 /** Initials (or an icon) while the image loads or when there is none: ink on --track, so the circle reads on any surface. */
@@ -55,7 +64,11 @@ export function AvatarFallback({ className, ...props }: React.ComponentProps<typ
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
-      className={cn(inner, "flex items-center justify-center bg-track font-medium text-foreground [&_svg]:size-1/2", className)}
+      className={cn(
+        inner,
+        "flex items-center justify-center bg-track font-medium text-foreground [&_svg]:size-1/2",
+        className,
+      )}
       {...props}
     />
   )
@@ -65,7 +78,12 @@ export function AvatarFallback({ className, ...props }: React.ComponentProps<typ
  * A mark on the avatar's lower right: a `status` (kit status shapes; only warning and danger coloured) or a small count or
  * icon. Say the status in words too; the mark alone is not enough.
  */
-export function AvatarBadge({ status, className, children, ...props }: React.ComponentProps<"span"> & { status?: Status }) {
+export function AvatarBadge({
+  status,
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span"> & { status?: Status }) {
   return (
     <span
       data-slot="avatar-badge"
@@ -104,7 +122,11 @@ export function AvatarGroup({
       data-slot="avatar-group"
       role={label ? "group" : undefined}
       aria-label={label}
-      className={cn("flex items-center", square ? "gap-1" : "-space-x-1 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background", className)}
+      className={cn(
+        "flex items-center",
+        square ? "gap-1" : "-space-x-1 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+        className,
+      )}
       {...props}
     >
       {shown}
@@ -133,7 +155,9 @@ export function AvatarGroupCount({
       className={cn(
         "relative flex shrink-0 items-center justify-center bg-track font-medium text-foreground tabular-nums",
         // Square corners follow the icon tile of the same size, so a robot beside an icon lines up: 4, 8, 12, 12.
-        shape === "circle" ? "rounded-full" : { sm: "rounded-2xs", md: "rounded-xs", lg: "rounded-sm", xl: "rounded-sm" }[size],
+        shape === "circle"
+          ? "rounded-full"
+          : { sm: "rounded-2xs", md: "rounded-xs", lg: "rounded-sm", xl: "rounded-sm" }[size],
         sizes[size],
         className,
       )}

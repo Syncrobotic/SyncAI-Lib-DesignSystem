@@ -1,4 +1,4 @@
-// @syncrobotic/time-picker v0.58.0 · update: npx shadcn add @syncrobotic/time-picker --overwrite
+// @syncrobotic/time-picker v0.64.0 · update: npx shadcn add @syncrobotic/time-picker --overwrite
 "use client"
 
 import * as React from "react"
@@ -23,7 +23,8 @@ const toMin = (t: Time | undefined) => {
   const hm = hourMinute(t)
   return hm ? hm[0] * 60 + hm[1] : null
 }
-const fromMin = (m: number): Time => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
+const fromMin = (m: number): Time =>
+  `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
 /** The canonical "HH:mm" form of a Time ("9:30" reads as "09:30"), or undefined when it is not a time. */
 export const normalizeTime = (t: Time | undefined): Time | undefined => {
   const m = toMin(t)
@@ -38,7 +39,12 @@ export const formatTime = (t: Time, hour12 = false, locale?: string) => {
   if (!hm) return ""
   const [h, m] = hm
   if (locale) {
-    return new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit", hourCycle: hour12 ? "h12" : "h23", timeZone: "UTC" }).format(Date.UTC(2000, 0, 1, h, m))
+    return new Intl.DateTimeFormat(locale, {
+      hour: "numeric",
+      minute: "2-digit",
+      hourCycle: hour12 ? "h12" : "h23",
+      timeZone: "UTC",
+    }).format(Date.UTC(2000, 0, 1, h, m))
   }
   if (!hour12) return fromMin(h * 60 + m)
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`
@@ -119,7 +125,8 @@ export function TimeInput({
   return (
     <div data-slot="time-picker" className={cn(field, invalid && "ring-2 ring-danger", className)}>
       <Clock aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-      <input data-slot="time-picker-input"
+      <input
+        data-slot="time-picker-input"
         id={id ?? f?.id}
         aria-label={ariaLabel}
         aria-describedby={f?.describedBy}
@@ -258,7 +265,9 @@ export function TimePicker({
     >
       <PopoverTrigger asChild>
         <button
-          type="button" data-slot="time-picker-trigger" id={triggerId}
+          type="button"
+          data-slot="time-picker-trigger"
+          id={triggerId}
           // Label then shown value, so the name contains what is on screen (WCAG 2.5.3).
           aria-labelledby={ariaLabel ? `${uid}-l ${uid}-v` : undefined}
           aria-describedby={f?.describedBy}
@@ -266,7 +275,11 @@ export function TimePicker({
           data-invalid={f?.invalid || undefined}
           disabled={disabled}
           data-empty={!picked}
-          className={cn(field, "data-invalid:ring-2 data-invalid:ring-danger press text-left data-[empty=true]:text-muted-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border", className)}
+          className={cn(
+            field,
+            "press text-left disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border data-invalid:ring-2 data-invalid:ring-danger data-[empty=true]:text-muted-foreground",
+            className,
+          )}
           onPointerDown={() => setNav("pointer")}
           onKeyDown={() => setNav("key")}
         >
@@ -297,7 +310,8 @@ export function TimePicker({
             const taken = unavailable.includes(t)
             const selected = t === picked
             return (
-              <button data-slot="time-picker-option"
+              <button
+                data-slot="time-picker-option"
                 key={t}
                 type="button"
                 tabIndex={i === active ? 0 : -1}
@@ -305,8 +319,8 @@ export function TimePicker({
                 // clipped), not only the hover fill, which is too faint to find on its own. Opened with the pointer, the
                 // option that takes focus keeps the calm fill until a key is pressed.
                 className={cn(
-                  "press flex h-(--h-sm) shrink-0 items-center justify-between rounded-sm px-3 text-sm tabular-nums outline-none hover:bg-accent focus-visible:bg-accent",
-                  "group-data-[nav=key]/times:focus-visible:outline-solid group-data-[nav=key]/times:focus-visible:outline-2 group-data-[nav=key]/times:focus-visible:-outline-offset-2 group-data-[nav=key]/times:focus-visible:outline-ring",
+                  "flex h-(--h-sm) shrink-0 press items-center justify-between rounded-sm px-3 text-sm tabular-nums outline-none hover:bg-accent focus-visible:bg-accent",
+                  "group-data-[nav=key]/times:focus-visible:outline-2 group-data-[nav=key]/times:focus-visible:-outline-offset-2 group-data-[nav=key]/times:focus-visible:outline-ring group-data-[nav=key]/times:focus-visible:outline-solid",
                   selected && "font-medium",
                   taken && "text-muted-foreground line-through hover:bg-transparent",
                 )}

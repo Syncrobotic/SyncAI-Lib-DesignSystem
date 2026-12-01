@@ -1,4 +1,4 @@
-// @syncrobotic/button-group v0.53.0 · update: npx shadcn add @syncrobotic/button-group --overwrite
+// @syncrobotic/button-group v0.64.0 · update: npx shadcn add @syncrobotic/button-group --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
@@ -7,7 +7,11 @@ import { cn } from "@/lib/utils"
  * Buttons, a field or a menu joined into one strip: split buttons, steppers, prev / next, search with scope. It holds
  * no selection: for one choice among several use SegmentedControl or ToggleGroup.
  */
-export function ButtonGroup({ className, orientation = "horizontal", ...props }: React.ComponentProps<"div"> & { orientation?: "horizontal" | "vertical" }) {
+export function ButtonGroup({
+  className,
+  orientation = "horizontal",
+  ...props
+}: React.ComponentProps<"div"> & { orientation?: "horizontal" | "vertical" }) {
   return (
     <div
       role="group"
@@ -19,7 +23,7 @@ export function ButtonGroup({ className, orientation = "horizontal", ...props }:
           ? "[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none"
           : "flex-col [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none",
         // A field inside the strip draws its own edge; let it share the neighbours' like a button does.
-        "[&>[data-slot=input]]:relative [&>[data-slot=input-group]]:relative [&>[data-slot=input]]:flex-1",
+        "[&>[data-slot=input-group]]:relative [&>[data-slot=input]]:relative [&>[data-slot=input]]:flex-1",
         className,
       )}
       {...props}
@@ -28,7 +32,11 @@ export function ButtonGroup({ className, orientation = "horizontal", ...props }:
 }
 
 /** A non-interactive cell in the strip: a count, a unit, a label. */
-export function ButtonGroupText({ className, asChild, ...props }: React.ComponentProps<"span"> & { asChild?: boolean }) {
+export function ButtonGroupText({
+  className,
+  asChild,
+  ...props
+}: React.ComponentProps<"span"> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span"
   return (
     <Comp
@@ -43,13 +51,23 @@ export function ButtonGroupText({ className, asChild, ...props }: React.Componen
 }
 
 /** A hairline between filled buttons, which have no edge of their own to share. */
-export function ButtonGroupSeparator({ className, orientation = "vertical" }: { className?: string; orientation?: "horizontal" | "vertical" }) {
+export function ButtonGroupSeparator({
+  className,
+  orientation = "vertical",
+}: {
+  className?: string
+  orientation?: "horizontal" | "vertical"
+}) {
   return (
     <span
       role="separator"
       aria-orientation={orientation}
       data-slot="button-group-separator"
-      className={cn("relative z-10 shrink-0 self-stretch bg-primary-foreground/20", orientation === "vertical" ? "w-px" : "h-px", className)}
+      className={cn(
+        "relative z-10 shrink-0 self-stretch bg-primary-foreground/20",
+        orientation === "vertical" ? "w-px" : "h-px",
+        className,
+      )}
     />
   )
 }

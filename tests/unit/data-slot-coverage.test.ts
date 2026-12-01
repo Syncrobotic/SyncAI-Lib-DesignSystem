@@ -16,8 +16,7 @@ const TAGS = new Set(["button", "a", "input", "textarea", "select"])
  * Justified exceptions, as "file › tag › first words of its attributes". Each needs a reason; a fixed one must leave
  * the list (the test fails on a stale entry), so the list only shrinks.
  */
-const ALLOW: Record<string, string> = {
-}
+const ALLOW: Record<string, string> = {}
 
 type Miss = { key: string; line: number }
 
@@ -35,10 +34,23 @@ function scan(file: string): Miss[] {
   // Objects in this file that set a data-slot, for `{...props}` spreads.
   const slotted = new Set<string>()
   const visitDecl = (n: ts.Node) => {
-    if (ts.isBindingElement(n) && n.propertyName && ts.isIdentifier(n.propertyName) && n.propertyName.text === "linkAs" && ts.isIdentifier(n.name))
+    if (
+      ts.isBindingElement(n) &&
+      n.propertyName &&
+      ts.isIdentifier(n.propertyName) &&
+      n.propertyName.text === "linkAs" &&
+      ts.isIdentifier(n.name)
+    )
       links.add(n.name.text)
-    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer && ts.isObjectLiteralExpression(n.initializer)) {
-      const has = n.initializer.properties.some((p) => p.name && ts.isStringLiteral(p.name) && p.name.text === "data-slot")
+    if (
+      ts.isVariableDeclaration(n) &&
+      ts.isIdentifier(n.name) &&
+      n.initializer &&
+      ts.isObjectLiteralExpression(n.initializer)
+    ) {
+      const has = n.initializer.properties.some(
+        (p) => p.name && ts.isStringLiteral(p.name) && p.name.text === "data-slot",
+      )
       if (has) slotted.add(n.name.text)
     }
     ts.forEachChild(n, visitDecl)
@@ -58,8 +70,18 @@ function scan(file: string): Miss[] {
     if (ok) return
     // The child of an asChild part takes that part's slot (Radix Slot merges it in), also through `{cond ? <a/> : …}`.
     let up: ts.Node = ts.isJsxOpeningElement(el) ? el.parent.parent : el.parent
-    while (ts.isJsxExpression(up) || ts.isParenthesizedExpression(up) || ts.isConditionalExpression(up) || ts.isBinaryExpression(up)) up = up.parent
-    if (ts.isJsxElement(up) && up.openingElement.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "asChild")) return
+    while (
+      ts.isJsxExpression(up) ||
+      ts.isParenthesizedExpression(up) ||
+      ts.isConditionalExpression(up) ||
+      ts.isBinaryExpression(up)
+    )
+      up = up.parent
+    if (
+      ts.isJsxElement(up) &&
+      up.openingElement.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText(sf) === "asChild")
+    )
+      return
     const words = attrs
       .slice(0, 2)
       .map((a) => a.getText(sf).replace(/\s+/g, " ").slice(0, 40))
@@ -86,7 +108,9 @@ describe("data-slot on every control a kit component draws", () => {
   it("wraps every Radix trigger or close it exports, rather than exporting the bare primitive (#329)", () => {
     // `export const DialogTrigger = DialogPrimitive.Trigger` draws a button with no slot whenever it is used without asChild.
     const bare = ROOTS.flatMap(files).flatMap((f) =>
-      [...readFileSync(f, "utf8").matchAll(/^export const (\w+) = \w+\.(Trigger|Close|Action|Cancel)$/gm)].map((m) => `${f}: ${m[1]}`),
+      [...readFileSync(f, "utf8").matchAll(/^export const (\w+) = \w+\.(Trigger|Close|Action|Cancel)$/gm)].map(
+        (m) => `${f}: ${m[1]}`,
+      ),
     )
     expect(bare).toEqual([])
   })

@@ -1,19 +1,22 @@
-// @syncrobotic/alert v0.53.0 · update: npx shadcn add @syncrobotic/alert --overwrite
+// @syncrobotic/alert v0.64.0 · update: npx shadcn add @syncrobotic/alert --overwrite
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
-const alertVariants = cva("animate-appear grid grid-cols-[auto_1fr] items-start gap-x-2 gap-y-1 rounded-md p-4 text-sm [&>svg]:size-5", {
-  variants: {
-    tone: {
-      neutral: "bg-neutral-subtle [&>svg]:text-neutral",
-      info: "bg-info-subtle [&>svg]:text-info",
-      warning: "bg-warning-subtle [&>svg]:text-warning",
-      danger: "bg-danger-subtle [&>svg]:text-danger",
+const alertVariants = cva(
+  "grid animate-appear grid-cols-[auto_1fr] items-start gap-x-2 gap-y-1 rounded-md p-4 text-sm [&>svg]:size-5",
+  {
+    variants: {
+      tone: {
+        neutral: "bg-neutral-subtle [&>svg]:text-neutral",
+        info: "bg-info-subtle [&>svg]:text-info",
+        warning: "bg-warning-subtle [&>svg]:text-warning",
+        danger: "bg-danger-subtle [&>svg]:text-danger",
+      },
     },
+    defaultVariants: { tone: "neutral" },
   },
-  defaultVariants: { tone: "neutral" },
-})
+)
 
 /**
  * A message inside the page in a status tone, with icon, title and description, that stays while its condition holds.
@@ -21,7 +24,14 @@ const alertVariants = cva("animate-appear grid grid-cols-[auto_1fr] items-start 
  * a state.
  */
 export function Alert({ className, tone, ...props }: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
-  return <div data-slot="alert" role={tone === "danger" ? "alert" : "status"} className={cn(alertVariants({ tone }), className)} {...props} />
+  return (
+    <div
+      data-slot="alert"
+      role={tone === "danger" ? "alert" : "status"}
+      className={cn(alertVariants({ tone }), className)}
+      {...props}
+    />
+  )
 }
 
 export function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
@@ -29,5 +39,11 @@ export function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
 }
 
 export function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-description" className={cn("col-start-2 text-pretty text-muted-foreground", className)} {...props} />
+  return (
+    <div
+      data-slot="alert-description"
+      className={cn("col-start-2 text-pretty text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }

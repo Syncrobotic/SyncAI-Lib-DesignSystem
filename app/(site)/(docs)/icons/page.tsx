@@ -31,13 +31,22 @@ export default function IconsPage() {
       />
       <p className="max-w-2xl text-sm text-muted-foreground">
         Sizes and naming are in{" "}
-        <Link href="/docs/foundations/iconography" className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/docs/foundations/iconography"
+          className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           Iconography
         </Link>
         . Lint rejects a Lucide import that is not in this set. Icons marked Kit are not in Lucide: install{" "}
-        <code className="font-mono text-xs">npx shadcn add @syncrobotic/robot-icons</code>; they take Lucide&apos;s props.
+        <code className="font-mono text-xs">npx shadcn add @syncrobotic/robot-icons</code>; they take Lucide&apos;s
+        props.
       </p>
-      <IconGallery groups={groups} total={iconCount} placeholder="Search by name or meaning" aliases={iconCategoryAliases} />
+      <IconGallery
+        groups={groups}
+        total={iconCount}
+        placeholder="Search by name or meaning"
+        aliases={iconCategoryAliases}
+      />
     </article>
   )
 }

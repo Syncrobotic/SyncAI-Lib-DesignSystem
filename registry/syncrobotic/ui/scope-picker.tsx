@@ -1,4 +1,4 @@
-// @syncrobotic/scope-picker v0.57.0 · update: npx shadcn add @syncrobotic/scope-picker --overwrite
+// @syncrobotic/scope-picker v0.64.0 · update: npx shadcn add @syncrobotic/scope-picker --overwrite
 "use client"
 
 import * as React from "react"
@@ -54,7 +54,11 @@ export function groupScopes(scopes: readonly ScopeOption[]) {
 }
 
 /** `value` without the scopes the viewer may not grant: what a create request may send. Null (all) stays null only if every scope is allowed. */
-export function boundScopes(value: readonly string[] | null, scopes: readonly ScopeOption[], allowedScopes?: readonly string[]): string[] | null {
+export function boundScopes(
+  value: readonly string[] | null,
+  scopes: readonly ScopeOption[],
+  allowedScopes?: readonly string[],
+): string[] | null {
   const allowed = (v: string) => !allowedScopes || allowedScopes.includes(v)
   if (value === null) return scopes.every((s) => allowed(s.value)) ? null : scopes.map((s) => s.value).filter(allowed)
   return value.filter(allowed)
@@ -112,7 +116,8 @@ export function ScopePicker({
     setKept(next)
     onValueChange(next)
   }
-  const toggle = (v: string, on: boolean) => set(on ? [...picked.filter((x) => x !== v), v] : picked.filter((x) => x !== v))
+  const toggle = (v: string, on: boolean) =>
+    set(on ? [...picked.filter((x) => x !== v), v] : picked.filter((x) => x !== v))
 
   const list = (
     <div data-slot="scope-picker-list" className="flex flex-col gap-3">
@@ -134,7 +139,11 @@ export function ScopePicker({
                   checked={on === 0 ? false : on === open.length ? true : "indeterminate"}
                   onCheckedChange={() => {
                     const values = open.map((s) => s.value)
-                    set(on === open.length ? picked.filter((x) => !values.includes(x)) : [...picked.filter((x) => !values.includes(x)), ...values])
+                    set(
+                      on === open.length
+                        ? picked.filter((x) => !values.includes(x))
+                        : [...picked.filter((x) => !values.includes(x)), ...values],
+                    )
                   }}
                 />
               }

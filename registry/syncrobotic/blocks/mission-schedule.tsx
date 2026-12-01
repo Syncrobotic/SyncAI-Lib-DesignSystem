@@ -1,4 +1,4 @@
-// @syncrobotic/mission-schedule v0.61.0 · update: npx shadcn add @syncrobotic/mission-schedule --overwrite
+// @syncrobotic/mission-schedule v0.64.0 · update: npx shadcn add @syncrobotic/mission-schedule --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,9 +11,18 @@ import { formatAbsolute, toTime, type DateInput } from "@/registry/syncrobotic/l
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
@@ -165,7 +174,9 @@ export function MissionScheduleContent({
   const time = (t: DateInput) => formatAbsolute(t, { precision: "time", locale, timeZone })
   const now = nowAt === null ? undefined : (nowAt - from) / HOUR
   const nowShown = now !== undefined && now >= 0 && now <= hours
-  const conflicts = lanes.items.flatMap((lane) => lane.missions.filter((m) => m.state === "conflict").map((m) => ({ ...m, robot: lane.robot })))
+  const conflicts = lanes.items.flatMap((lane) =>
+    lane.missions.filter((m) => m.state === "conflict").map((m) => ({ ...m, robot: lane.robot })),
+  )
   const ready = state === "ready" || state === "stale" || state === "empty"
 
   const schedule = async () => {
@@ -205,8 +216,20 @@ export function MissionScheduleContent({
             </SegmentedControl>
           )}
           <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            {thresholds && <FreshnessStamp lastAt={reportedAt} thresholds={thresholds} now={nowAt ?? undefined} hideWhenLive locale={locale} timeZone={timeZone} labels={l.freshness} />}
-            <span className="text-sm text-muted-foreground">{[l.window(time(span.start), time(span.end)), place].filter(Boolean).join(" · ")}</span>
+            {thresholds && (
+              <FreshnessStamp
+                lastAt={reportedAt}
+                thresholds={thresholds}
+                now={nowAt ?? undefined}
+                hideWhenLive
+                locale={locale}
+                timeZone={timeZone}
+                labels={l.freshness}
+              />
+            )}
+            <span className="text-sm text-muted-foreground">
+              {[l.window(time(span.start), time(span.end)), place].filter(Boolean).join(" · ")}
+            </span>
             {onSchedule && (
               <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
                 <Button size="sm" loading={busy} onClick={() => void schedule()}>
@@ -255,7 +278,13 @@ export function MissionScheduleContent({
                 ) : (
                   <ul aria-label={l.lane(lane.robot)} className="flex flex-col gap-2">
                     {lane.missions.map((m) => (
-                      <li key={m.id} className={cn("flex min-h-(--h-md) items-center justify-between gap-3 rounded-xs px-3 py-2 text-sm", slotStyle[m.state])}>
+                      <li
+                        key={m.id}
+                        className={cn(
+                          "flex min-h-(--h-md) items-center justify-between gap-3 rounded-xs px-3 py-2 text-sm",
+                          slotStyle[m.state],
+                        )}
+                      >
                         <div className="flex min-w-0 flex-col">
                           <span className="font-medium">{m.name}</span>
                           <span className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -277,11 +306,18 @@ export function MissionScheduleContent({
           <div className="hidden overflow-x-auto rounded-md bg-card ring-1 ring-border lg:block">
             <div className="min-w-3xl">
               {/* The track stops 16 px short of the card's edge, so the last hour and a mission that runs to it are whole. */}
-              <div aria-hidden="true" className="grid grid-cols-[10rem_1fr] border-b border-border pr-4 text-xs text-muted-foreground">
+              <div
+                aria-hidden="true"
+                className="grid grid-cols-[10rem_1fr] border-b border-border pr-4 text-xs text-muted-foreground"
+              >
                 <span />
                 <div className="relative h-8">
                   {Array.from({ length: Math.floor(hours / 2) + 1 }, (_, i) => i * 2).map((h) => (
-                    <span key={h} className="absolute top-2 -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full" style={{ left: pct(h) }}>
+                    <span
+                      key={h}
+                      className="absolute top-2 -translate-x-1/2 tabular-nums first:translate-x-0 last:-translate-x-full"
+                      style={{ left: pct(h) }}
+                    >
                       {time(from + h * HOUR)}
                     </span>
                   ))}
@@ -289,11 +325,24 @@ export function MissionScheduleContent({
               </div>
               <ul>
                 {lanes.items.map((lane) => (
-                  <li key={lane.id} className="grid grid-cols-[10rem_1fr] items-center border-b border-border pr-4 last:border-b-0">
+                  <li
+                    key={lane.id}
+                    className="grid grid-cols-[10rem_1fr] items-center border-b border-border pr-4 last:border-b-0"
+                  >
                     <span className="px-4 text-sm font-medium">{lane.robot}</span>
                     <div className="relative h-20">
-                      {nowShown && <span aria-hidden="true" className="absolute inset-y-0 w-px bg-foreground" style={{ left: pct(now) }} />}
-                      {lane.missions.length === 0 && <span className="absolute inset-y-0 left-2 flex items-center text-xs text-muted-foreground">{l.noMissions}</span>}
+                      {nowShown && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-y-0 w-px bg-foreground"
+                          style={{ left: pct(now) }}
+                        />
+                      )}
+                      {lane.missions.length === 0 && (
+                        <span className="absolute inset-y-0 left-2 flex items-center text-xs text-muted-foreground">
+                          {l.noMissions}
+                        </span>
+                      )}
                       <ul aria-label={l.lane(lane.robot)}>
                         {lane.missions.map((m) => {
                           // Name, state word and time, three lines inside the bar they name, so a state never rests on its
@@ -306,7 +355,11 @@ export function MissionScheduleContent({
                             <li
                               key={m.id}
                               title={`${m.name}, ${l.states[m.state].toLowerCase()}, ${range}`}
-                              className={cn("absolute inset-y-2 flex flex-col justify-center rounded-xs text-xs leading-4", end - start < 1.5 ? "px-1" : "px-2", slotStyle[m.state])}
+                              className={cn(
+                                "absolute inset-y-2 flex flex-col justify-center rounded-xs text-xs leading-4",
+                                end - start < 1.5 ? "px-1" : "px-2",
+                                slotStyle[m.state],
+                              )}
                               style={{ left: pct(start), width: pct(Math.max(0, end - start)) }}
                             >
                               {/* Read as one string, as the tooltip says it: a positioned sr-only ", " is read as " , ". */}
@@ -331,7 +384,10 @@ export function MissionScheduleContent({
             </div>
           </div>
           {/* The key names states, never colours: each swatch is drawn as its bars are, and the word is the one in them. */}
-          <ul aria-label={l.key} className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground lg:flex">
+          <ul
+            aria-label={l.key}
+            className="hidden flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground lg:flex"
+          >
             {(["done", "running", "planned", "conflict"] as const).map((k) => (
               <li key={k} className="flex items-center gap-2">
                 <span aria-hidden="true" className={cn("h-3 w-6 rounded-2xs", slotStyle[k])} />
@@ -406,12 +462,28 @@ export const sampleMissionLanes: Record<"tonight" | "tomorrow", MissionLane[]> =
         { id: "m8", name: "Car park", start: t(17, 3), end: t(17, 5), state: "planned" },
       ],
     },
-    { id: "DAA6", robot: "Patrol dog DAA6", missions: [{ id: "m9", name: "Server room", start: t(17, 19, 30), end: t(17, 21, 30), state: "done" }] },
+    {
+      id: "DAA6",
+      robot: "Patrol dog DAA6",
+      missions: [{ id: "m9", name: "Server room", start: t(17, 19, 30), end: t(17, 21, 30), state: "done" }],
+    },
   ],
   tomorrow: [
-    { id: "7F3A", robot: "Patrol dog 7F3A", missions: [{ id: "n1", name: "Perimeter", start: t(18, 19), end: t(18, 21), state: "planned" }] },
-    { id: "9E37", robot: "Patrol dog 9E37", missions: [{ id: "n2", name: "Loading bay", start: t(18, 20), end: t(18, 22), state: "planned" }] },
-    { id: "1715", robot: "Patrol dog 1715", missions: [{ id: "n3", name: "Car park", start: t(18, 18), end: t(18, 20), state: "planned" }] },
+    {
+      id: "7F3A",
+      robot: "Patrol dog 7F3A",
+      missions: [{ id: "n1", name: "Perimeter", start: t(18, 19), end: t(18, 21), state: "planned" }],
+    },
+    {
+      id: "9E37",
+      robot: "Patrol dog 9E37",
+      missions: [{ id: "n2", name: "Loading bay", start: t(18, 20), end: t(18, 22), state: "planned" }],
+    },
+    {
+      id: "1715",
+      robot: "Patrol dog 1715",
+      missions: [{ id: "n3", name: "Car park", start: t(18, 18), end: t(18, 20), state: "planned" }],
+    },
     { id: "DAA6", robot: "Patrol dog DAA6", missions: [] },
   ],
 }

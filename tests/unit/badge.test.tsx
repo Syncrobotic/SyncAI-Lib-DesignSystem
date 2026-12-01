@@ -25,7 +25,8 @@ describe("Badge", () => {
         <Badge tone="success">Docked</Badge>
       </>,
     )
-    for (const t of ["Low battery", "Docked"]) expect(screen.getByText(t).className).not.toMatch(/(warning|success|danger|info)/)
+    for (const t of ["Low battery", "Docked"])
+      expect(screen.getByText(t).className).not.toMatch(/(warning|success|danger|info)/)
   })
 })
 

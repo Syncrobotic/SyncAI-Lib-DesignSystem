@@ -1,4 +1,4 @@
-// @syncrobotic/code-block v0.58.0 · update: npx shadcn add @syncrobotic/code-block --overwrite
+// @syncrobotic/code-block v0.64.0 · update: npx shadcn add @syncrobotic/code-block --overwrite
 "use client"
 
 import * as React from "react"
@@ -149,19 +149,37 @@ export function CodeBlock({
         )}
         <div className="ml-auto flex shrink-0 items-center gap-1">
           {secret && (
-            <Button variant="ghost" size="icon-sm" aria-label={labels.show} aria-pressed={shown} onClick={() => setShown((s) => !s)}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={labels.show}
+              aria-pressed={shown}
+              onClick={() => setShown((s) => !s)}
+            >
               <span className="relative flex size-4 items-center justify-center">
                 <Eye aria-hidden="true" className={cn(icon, shown ? "scale-60 opacity-0" : "scale-100 opacity-100")} />
-                <EyeOff aria-hidden="true" className={cn(icon, shown ? "scale-100 opacity-100" : "scale-60 opacity-0")} />
+                <EyeOff
+                  aria-hidden="true"
+                  className={cn(icon, shown ? "scale-100 opacity-100" : "scale-60 opacity-0")}
+                />
               </span>
             </Button>
           )}
-          <CopyButton value={code} label={copyLabel ?? labels.copy(title)} copiedLabel={labels.copied} failedLabel={labels.failed} />
+          <CopyButton
+            value={code}
+            label={copyLabel ?? labels.copy(title)}
+            copiedLabel={labels.copied}
+            failedLabel={labels.failed}
+          />
         </div>
       </div>
       <div data-slot="code-block-body" className="flex">
         {gutter && (
-          <div aria-hidden="true" data-slot="code-block-gutter" className="shrink-0 py-4 pl-4 text-right font-mono text-sm leading-5 text-muted-foreground tabular-nums select-none">
+          <div
+            aria-hidden="true"
+            data-slot="code-block-gutter"
+            className="shrink-0 py-4 pl-4 text-right font-mono text-sm leading-5 text-muted-foreground tabular-nums select-none"
+          >
             {lines.map((_, i) => (
               <div key={i}>{i + 1}</div>
             ))}

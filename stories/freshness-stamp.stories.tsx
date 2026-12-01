@@ -96,7 +96,15 @@ export const FreshnessStampZhTw: S = {
     <ul className="flex flex-col gap-2">
       {devices.map((d) => (
         <li key={d.name}>
-          <FreshnessStamp lastAt={d.lastAt} airGapped={d.airGapped} thresholds={thresholds} now={NOW} locale="zh-TW" timeZone={tz} labels={freshnessStampLabels} />
+          <FreshnessStamp
+            lastAt={d.lastAt}
+            airGapped={d.airGapped}
+            thresholds={thresholds}
+            now={NOW}
+            locale="zh-TW"
+            timeZone={tz}
+            labels={freshnessStampLabels}
+          />
         </li>
       ))}
     </ul>

@@ -1,4 +1,4 @@
-// @syncrobotic/list-detail v0.61.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
+// @syncrobotic/list-detail v0.64.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -18,9 +18,18 @@ import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { StopButton, type StopButtonLabels, type StopButtonState } from "@/registry/syncrobotic/shell/stop-button"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
@@ -30,7 +39,13 @@ import { Separator } from "@/registry/syncrobotic/ui/separator"
 // Pick a robot from a filterable list and read and act on it in the detail beside it; on phones the detail replaces the
 // list.
 
-const tones: Record<Robot["status"], Status> = { patrolling: "active", docked: "normal", attention: "warning", stopped: "danger", offline: "offline" }
+const tones: Record<Robot["status"], Status> = {
+  patrolling: "active",
+  docked: "normal",
+  attention: "warning",
+  stopped: "danger",
+  offline: "offline",
+}
 
 /** One line of a robot's recent activity. */
 export type ListDetailActivity = { id: string; at: DateInput; text: string }
@@ -85,7 +100,13 @@ export const defaultListDetailLabels: ListDetailLabels = {
   filterPlaceholder: "Filter by name or site",
   detail: "Robot detail",
   back: "Back to robots",
-  status: { patrolling: "Patrolling", docked: "Docked", attention: "Needs attention", stopped: "Stopped", offline: "Offline" },
+  status: {
+    patrolling: "Patrolling",
+    docked: "Docked",
+    attention: "Needs attention",
+    stopped: "Stopped",
+    offline: "Offline",
+  },
   pause: "Pause",
   dock: "Return to dock",
   battery: "Battery",
@@ -179,7 +200,11 @@ export function ListDetailContent({
   const l = { ...defaultListDetailLabels, ...labels }
   const mayCommand = can ? can(permissions?.command ?? "robots:command") : true
   const mayRelease = can ? can(permissions?.release ?? "robots:release") : true
-  const [search, setSearch] = useSearchText(query.search, (s) => onQueryChange({ ...query, search: s, page: 1 }), searchDelay)
+  const [search, setSearch] = useSearchText(
+    query.search,
+    (s) => onQueryChange({ ...query, search: s, page: 1 }),
+    searchDelay,
+  )
   const clock = useNow(nowProp === undefined ? 30_000 : null)
   const now = nowProp ?? clock
   const [failure, setFailure] = React.useState<string | null>(null)
@@ -199,7 +224,12 @@ export function ListDetailContent({
       setBusy(null)
     }
   }
-  const command = (what: "pause" | "dock", Icon: React.ElementType, fn: ((r: Robot) => void | Promise<void>) | undefined, r: Robot) =>
+  const command = (
+    what: "pause" | "dock",
+    Icon: React.ElementType,
+    fn: ((r: Robot) => void | Promise<void>) | undefined,
+    r: Robot,
+  ) =>
     fn && (
       <PermissionGate allowed={mayCommand} mode="disabled" reason={l.denied}>
         <Button variant="secondary" size="sm" loading={busy === what} onClick={() => void run(what, () => fn(r))}>
@@ -208,9 +238,14 @@ export function ListDetailContent({
       </PermissionGate>
     )
   // Until the page hydrates there is no clock: the server and the browser both write the plain `lastSeen`.
-  const seen = (r: Robot) => (r.lastSeenAt && now !== null && toTime(r.lastSeenAt) !== null ? formatRelative(r.lastSeenAt, { now, locale, minUnit: "minute", future: "clamp" }) : r.lastSeen)
+  const seen = (r: Robot) =>
+    r.lastSeenAt && now !== null && toTime(r.lastSeenAt) !== null
+      ? formatRelative(r.lastSeenAt, { now, locale, minUnit: "minute", future: "clamp" })
+      : r.lastSeen
   // Offline, the stop cannot reach the robot and says so; docked, it stands still: the pale stop.
-  const stopState = (r: Robot) => stop?.state ?? (r.status === "stopped" ? "stopped" : r.status === "offline" ? "dead" : r.status === "docked" ? "idle" : "ready")
+  const stopState = (r: Robot) =>
+    stop?.state ??
+    (r.status === "stopped" ? "stopped" : r.status === "offline" ? "dead" : r.status === "docked" ? "idle" : "ready")
 
   if (state === "forbidden") return <DataState state="forbidden" labels={l.data} className="p-6" />
 
@@ -223,14 +258,22 @@ export function ListDetailContent({
             <InputGroupAddon>
               <Search aria-hidden="true" />
             </InputGroupAddon>
-            <Input type="search" aria-label={l.filter} placeholder={l.filterPlaceholder} value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input
+              type="search"
+              aria-label={l.filter}
+              placeholder={l.filterPlaceholder}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </InputGroup>
         </div>
         {state === "loading" || state === "error" ? (
           <DataState state={state} error={error} onRetry={onRetry} size="inline" labels={l.data} />
         ) : (
           <>
-            {state === "stale" && <DataState state="stale" onRetry={onRetry} size="inline" labels={l.data} className="p-2" />}
+            {state === "stale" && (
+              <DataState state="stale" onRetry={onRetry} size="inline" labels={l.data} className="p-2" />
+            )}
             <ul className="flex-1 overflow-y-auto p-2" aria-label={l.list}>
               {page.items.map((r) => (
                 <li key={r.id}>
@@ -240,16 +283,18 @@ export function ListDetailContent({
                     aria-current={r.id === selectedId ? "true" : undefined}
                     onClick={() => onSelect?.(r.id)}
                     className={cn(
-                      "press relative flex min-h-(--h-row) w-full flex-col items-start justify-center rounded-xs px-3 text-left hover:bg-accent",
+                      "relative flex min-h-(--h-row) w-full press flex-col items-start justify-center rounded-xs px-3 text-left hover:bg-accent",
                       // Selected is a row's state: the accent fill with its 2 px ink bar; muted is the current page. On a rounded row the
                       // bar is an inset pill, as an alarm's priority bar, not an edge that would bend round the corners.
-                      r.id === selectedId && "bg-accent before:absolute before:inset-y-3 before:left-1 before:w-0.5 before:rounded-full before:bg-foreground",
+                      r.id === selectedId &&
+                        "bg-accent before:absolute before:inset-y-3 before:left-1 before:w-0.5 before:rounded-full before:bg-foreground",
                     )}
                   >
                     <span className="text-sm font-medium">{r.name}</span>
                     {/* The state at its own size, then the site in the same 14 px, grey. */}
                     <span className="flex items-center gap-2 text-sm font-normal text-muted-foreground">
-                      <InlineStatus status={tones[r.status]}>{l.status[r.status]}</InlineStatus> · <span className="truncate">{r.site}</span>
+                      <InlineStatus status={tones[r.status]}>{l.status[r.status]}</InlineStatus> ·{" "}
+                      <span className="truncate">{r.site}</span>
                     </span>
                   </button>
                 </li>
@@ -257,7 +302,12 @@ export function ListDetailContent({
               {page.total === 0 && (
                 <li>
                   {query.search ? (
-                    <EmptyState size="inline" icon={SearchX} title={l.noMatch} description={l.noMatchBody(query.search)} />
+                    <EmptyState
+                      size="inline"
+                      icon={SearchX}
+                      title={l.noMatch}
+                      description={l.noMatchBody(query.search)}
+                    />
                   ) : (
                     <EmptyState size="inline" title={l.empty} description={l.emptyBody} />
                   )}
@@ -282,7 +332,13 @@ export function ListDetailContent({
       <section aria-label={l.detail} className={cn("min-w-0 flex-1 overflow-y-auto p-6", !open && "hidden md:block")}>
         {open && detailState !== "ready" && detailState !== "stale" ? (
           <div className="flex flex-col gap-3">
-            <Button variant="ghost" size="icon-sm" aria-label={l.back} className="md:hidden" onClick={() => onSelect?.(null)}>
+            <Button
+              variant="ghost"
+              size="icon-sm"
+              aria-label={l.back}
+              className="md:hidden"
+              onClick={() => onSelect?.(null)}
+            >
               <ArrowLeft aria-hidden="true" />
             </Button>
             <DataState state={detailState} error={detailError} onRetry={onDetailRetry} labels={l.data} />
@@ -291,7 +347,13 @@ export function ListDetailContent({
           <div className="flex min-h-full flex-col gap-6">
             {detailState === "stale" && <DataState state="stale" onRetry={onDetailRetry} labels={l.data} />}
             <div className="flex flex-wrap items-start gap-3">
-              <Button variant="ghost" size="icon-sm" aria-label={l.back} className="md:hidden" onClick={() => onSelect?.(null)}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label={l.back}
+                className="md:hidden"
+                onClick={() => onSelect?.(null)}
+              >
                 <ArrowLeft aria-hidden="true" />
               </Button>
               <div className="flex min-w-0 flex-1 basis-48 flex-col gap-1">
@@ -299,7 +361,15 @@ export function ListDetailContent({
                 <InlineStatus status={tones[robot.status]}>{l.status[robot.status]}</InlineStatus>
                 {/* A live report stays unmarked: a stamp on every healthy robot teaches people to stop reading stamps. */}
                 {thresholds && (
-                  <FreshnessStamp lastAt={robot.lastSeenAt} thresholds={thresholds} now={now ?? undefined} hideWhenLive locale={locale} timeZone={timeZone} labels={l.freshness} />
+                  <FreshnessStamp
+                    lastAt={robot.lastSeenAt}
+                    thresholds={thresholds}
+                    now={now ?? undefined}
+                    hideWhenLive
+                    locale={locale}
+                    timeZone={timeZone}
+                    labels={l.freshness}
+                  />
                 )}
               </div>
               {(onPause || onDock) && (
@@ -328,7 +398,14 @@ export function ListDetailContent({
                     </span>
                   ),
                 },
-                { label: l.lastSeen, value: robot.lastSeenAt ? <time dateTime={String(robot.lastSeenAt)}>{seen(robot)}</time> : robot.lastSeen },
+                {
+                  label: l.lastSeen,
+                  value: robot.lastSeenAt ? (
+                    <time dateTime={String(robot.lastSeenAt)}>{seen(robot)}</time>
+                  ) : (
+                    robot.lastSeen
+                  ),
+                },
               ]}
             />
             {activity && (
@@ -342,7 +419,10 @@ export function ListDetailContent({
                       <li key={e.id}>
                         {i > 0 && <Separator />}
                         <p className="px-4 py-3 text-sm">
-                          <time dateTime={String(e.at)}>{formatAbsolute(e.at, { precision: "time", locale, timeZone })}</time> · {e.text}
+                          <time dateTime={String(e.at)}>
+                            {formatAbsolute(e.at, { precision: "time", locale, timeZone })}
+                          </time>{" "}
+                          · {e.text}
                         </p>
                       </li>
                     ))}
@@ -364,7 +444,12 @@ export function ListDetailContent({
                     onRelease={stop.onRelease}
                   />
                 ) : (
-                  <StopButton state={stopState(robot) as StopButtonState} tag={robot.id} onStop={stop.onStop} labels={l.stop} />
+                  <StopButton
+                    state={stopState(robot) as StopButtonState}
+                    tag={robot.id}
+                    onStop={stop.onStop}
+                    labels={l.stop}
+                  />
                 )}
               </div>
             )}

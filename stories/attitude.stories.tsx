@@ -1,8 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import * as React from "react"
-import { imuToAttitude, odometryToSpeed, stampToMs, type RosHeader, type RosImu, type RosOdometry } from "@/registry/syncrobotic/lib/ros"
+import {
+  imuToAttitude,
+  odometryToSpeed,
+  stampToMs,
+  type RosHeader,
+  type RosImu,
+  type RosOdometry,
+} from "@/registry/syncrobotic/lib/ros"
 import { attitudeIndicatorLabels, gaugeLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { AttitudeIndicator, Gauge, type AttitudeHandle, type AttitudeLimits, type GaugeHandle } from "@/registry/syncrobotic/ui/attitude"
+import {
+  AttitudeIndicator,
+  Gauge,
+  type AttitudeHandle,
+  type AttitudeLimits,
+  type GaugeHandle,
+} from "@/registry/syncrobotic/ui/attitude"
 import { useLiveStamp } from "./live-stamp"
 
 const meta: Meta = { title: "Display/Attitude" }
@@ -17,7 +30,9 @@ type S = StoryObj
 */
 const EPOCH = new Date(2026, 10, 21, 14, 2, 0).getTime()
 const animate = () =>
-  typeof window !== "undefined" && navigator.webdriver !== true && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches !== true
+  typeof window !== "undefined" &&
+  navigator.webdriver !== true &&
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches !== true
 
 // A patrol dog's limits: it warns at 25° of roll (tip-over margin) and is critical from 35°; pitch at 20° and 30°.
 const dogLimits: AttitudeLimits = { roll: { warning: 25, critical: 35 }, pitch: { warning: 20, critical: 30 } }
@@ -46,7 +61,16 @@ export const AttitudeDefault: StoryObj<{ roll: number; pitch: number; heading: n
 export const AttitudeOverLimit: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <AttitudeIndicator updatedAt={stamp} label="Attitude, Patrol dog 7F3A" roll={27} pitch={-4} heading={88} limits={dogLimits} />
+    return (
+      <AttitudeIndicator
+        updatedAt={stamp}
+        label="Attitude, Patrol dog 7F3A"
+        roll={27}
+        pitch={-4}
+        heading={88}
+        limits={dogLimits}
+      />
+    )
   },
 }
 
@@ -54,7 +78,16 @@ export const AttitudeOverLimit: S = {
 export const AttitudeCritical: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <AttitudeIndicator updatedAt={stamp} label="Attitude, Patrol dog 7F3A" roll={-38} pitch={12} heading={164} limits={dogLimits} />
+    return (
+      <AttitudeIndicator
+        updatedAt={stamp}
+        label="Attitude, Patrol dog 7F3A"
+        roll={-38}
+        pitch={12}
+        heading={164}
+        limits={dogLimits}
+      />
+    )
   },
 }
 
@@ -62,7 +95,16 @@ export const AttitudeCritical: S = {
 export const AttitudePitchWarning: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <AttitudeIndicator updatedAt={stamp} label="Attitude, Patrol dog 7F3A" roll={2} pitch={-22} heading={12} limits={dogLimits} />
+    return (
+      <AttitudeIndicator
+        updatedAt={stamp}
+        label="Attitude, Patrol dog 7F3A"
+        roll={2}
+        pitch={-22}
+        heading={12}
+        limits={dogLimits}
+      />
+    )
   },
 }
 
@@ -70,7 +112,15 @@ export const AttitudePitchWarning: S = {
 export const AttitudeNoCompass: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <AttitudeIndicator updatedAt={stamp} label="Attitude, AMR-07" roll={4} pitch={-2} limits={{ roll: { warning: 10, critical: 15 } }} />
+    return (
+      <AttitudeIndicator
+        updatedAt={stamp}
+        label="Attitude, AMR-07"
+        roll={4}
+        pitch={-2}
+        limits={{ roll: { warning: 10, critical: 15 } }}
+      />
+    )
   },
 }
 
@@ -78,7 +128,17 @@ export const AttitudeNoCompass: S = {
 export const AttitudeLarge: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <AttitudeIndicator updatedAt={stamp} label="Attitude, Patrol dog 7F3A" roll={-12} pitch={3} heading={271} limits={dogLimits} size="lg" />
+    return (
+      <AttitudeIndicator
+        updatedAt={stamp}
+        label="Attitude, Patrol dog 7F3A"
+        roll={-12}
+        pitch={3}
+        heading={271}
+        limits={dogLimits}
+        size="lg"
+      />
+    )
   },
 }
 
@@ -90,7 +150,14 @@ const subscribeSilent = (push: AttitudeHandle["push"]) => {
 /** No reading for `staleAfterMs`: the drawing dims, the values grey, and it says Stale with the last update's time. */
 export const AttitudeStale: S = {
   // 500 ms so the story reaches Stale within the screenshot's second; keep about three missed readings in an app.
-  render: () => <AttitudeIndicator label="Attitude, Patrol dog 7F3A" subscribe={subscribeSilent} staleAfterMs={500} limits={dogLimits} />,
+  render: () => (
+    <AttitudeIndicator
+      label="Attitude, Patrol dog 7F3A"
+      subscribe={subscribeSilent}
+      staleAfterMs={500}
+      limits={dogLimits}
+    />
+  ),
 }
 
 /** Connected, nothing has arrived yet. */
@@ -134,7 +201,16 @@ export const AttitudeZhTw: S = {
   render: function Render() {
     const stamp = useLiveStamp()
     return (
-      <AttitudeIndicator label="姿態，巡檢犬 7F3A" roll={27} pitch={3} heading={271} updatedAt={stamp} limits={dogLimits} labels={attitudeIndicatorLabels} locale="zh-TW" />
+      <AttitudeIndicator
+        label="姿態，巡檢犬 7F3A"
+        roll={27}
+        pitch={3}
+        heading={271}
+        updatedAt={stamp}
+        limits={dogLimits}
+        labels={attitudeIndicatorLabels}
+        locale="zh-TW"
+      />
     )
   },
 }
@@ -160,7 +236,14 @@ export const AttitudeLive: S = {
       const id = setInterval(() => ref.current?.push(at((performance.now() - start) / 1000)), 20)
       return () => clearInterval(id)
     }, [live])
-    return <AttitudeIndicator ref={ref} label="Attitude, Patrol dog 7F3A" limits={dogLimits} staleAfterMs={live ? 1000 : null} />
+    return (
+      <AttitudeIndicator
+        ref={ref}
+        label="Attitude, Patrol dog 7F3A"
+        limits={dogLimits}
+        staleAfterMs={live ? 1000 : null}
+      />
+    )
   },
 }
 
@@ -172,9 +255,41 @@ export const AttitudeGaugeSizes: S = {
     const stamp = useLiveStamp()
     return (
       <div className="flex flex-wrap items-end gap-6">
-        <Gauge updatedAt={stamp} size="sm" label="Speed" value={1.2} max={2} unit="m/s" digits={2} low={1.5} critical={1.8} higherIsWorse />
-        <Gauge updatedAt={stamp} size="md" label="Left motor" value={54.3} min={20} max={90} unit="°C" low={70} critical={80} higherIsWorse />
-        <Gauge updatedAt={stamp} size="lg" label="Right wheel current" value={8.4} max={20} unit="A" low={14} critical={16} higherIsWorse />
+        <Gauge
+          updatedAt={stamp}
+          size="sm"
+          label="Speed"
+          value={1.2}
+          max={2}
+          unit="m/s"
+          digits={2}
+          low={1.5}
+          critical={1.8}
+          higherIsWorse
+        />
+        <Gauge
+          updatedAt={stamp}
+          size="md"
+          label="Left motor"
+          value={54.3}
+          min={20}
+          max={90}
+          unit="°C"
+          low={70}
+          critical={80}
+          higherIsWorse
+        />
+        <Gauge
+          updatedAt={stamp}
+          size="lg"
+          label="Right wheel current"
+          value={8.4}
+          max={20}
+          unit="A"
+          low={14}
+          critical={16}
+          higherIsWorse
+        />
       </div>
     )
   },
@@ -189,9 +304,39 @@ export const AttitudeGaugeThresholds: S = {
     const stamp = useLiveStamp()
     return (
       <div className="flex flex-wrap items-end gap-6">
-        <Gauge updatedAt={stamp} label="Left motor" value={54.3} min={20} max={90} unit="°C" low={70} critical={80} higherIsWorse />
-        <Gauge updatedAt={stamp} label="Right motor" value={73.8} min={20} max={90} unit="°C" low={70} critical={80} higherIsWorse />
-        <Gauge updatedAt={stamp} label="Lift motor" value={84.1} min={20} max={90} unit="°C" low={70} critical={80} higherIsWorse />
+        <Gauge
+          updatedAt={stamp}
+          label="Left motor"
+          value={54.3}
+          min={20}
+          max={90}
+          unit="°C"
+          low={70}
+          critical={80}
+          higherIsWorse
+        />
+        <Gauge
+          updatedAt={stamp}
+          label="Right motor"
+          value={73.8}
+          min={20}
+          max={90}
+          unit="°C"
+          low={70}
+          critical={80}
+          higherIsWorse
+        />
+        <Gauge
+          updatedAt={stamp}
+          label="Lift motor"
+          value={84.1}
+          min={20}
+          max={90}
+          unit="°C"
+          low={70}
+          critical={80}
+          higherIsWorse
+        />
       </div>
     )
   },
@@ -201,7 +346,9 @@ export const AttitudeGaugeThresholds: S = {
 export const AttitudeGaugeLow: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <Gauge updatedAt={stamp} label="Pack voltage" value={45.2} min={42} max={54} unit="V" low={46} critical={44} />
+    return (
+      <Gauge updatedAt={stamp} label="Pack voltage" value={45.2} min={42} max={54} unit="V" low={46} critical={44} />
+    )
   },
 }
 
@@ -217,7 +364,19 @@ const odom: RosOdometry = {
 export const AttitudeGaugeFromOdometry: S = {
   render: function Render() {
     const msg = useRepublished(odom)
-    return <Gauge label="Speed" value={odometryToSpeed(msg)} updatedAt={stampToMs(msg.header?.stamp)} max={2} unit="m/s" digits={2} low={1.5} critical={1.8} higherIsWorse />
+    return (
+      <Gauge
+        label="Speed"
+        value={odometryToSpeed(msg)}
+        updatedAt={stampToMs(msg.header?.stamp)}
+        max={2}
+        unit="m/s"
+        digits={2}
+        low={1.5}
+        critical={1.8}
+        higherIsWorse
+      />
+    )
   },
 }
 
@@ -227,14 +386,40 @@ const subscribeSilentSpeed = (push: GaugeHandle["push"]) => {
 
 /** Stale: the arc dims, the number greys, and the time of the last update is written under it. */
 export const AttitudeGaugeStale: S = {
-  render: () => <Gauge label="Speed" subscribe={subscribeSilentSpeed} staleAfterMs={500} max={2} unit="m/s" digits={2} low={1.5} critical={1.8} higherIsWorse />,
+  render: () => (
+    <Gauge
+      label="Speed"
+      subscribe={subscribeSilentSpeed}
+      staleAfterMs={500}
+      max={2}
+      unit="m/s"
+      digits={2}
+      low={1.5}
+      critical={1.8}
+      higherIsWorse
+    />
+  ),
 }
 
 /** Traditional Chinese: `gaugeLabels` from labels-zh-tw. */
 export const AttitudeGaugeZhTw: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <Gauge updatedAt={stamp} label="左馬達溫度" value={73.8} min={20} max={90} unit="°C" low={70} critical={80} higherIsWorse labels={gaugeLabels} locale="zh-TW" />
+    return (
+      <Gauge
+        updatedAt={stamp}
+        label="左馬達溫度"
+        value={73.8}
+        min={20}
+        max={90}
+        unit="°C"
+        low={70}
+        critical={80}
+        higherIsWorse
+        labels={gaugeLabels}
+        locale="zh-TW"
+      />
+    )
   },
 }
 
@@ -251,6 +436,18 @@ export const AttitudeGaugeLive: S = {
       const id = setInterval(() => ref.current?.push(at((performance.now() - start) / 1000)), 50)
       return () => clearInterval(id)
     }, [live])
-    return <Gauge ref={ref} label="Speed" max={2} unit="m/s" digits={2} low={1.5} critical={1.8} higherIsWorse staleAfterMs={live ? 1000 : null} />
+    return (
+      <Gauge
+        ref={ref}
+        label="Speed"
+        max={2}
+        unit="m/s"
+        digits={2}
+        low={1.5}
+        critical={1.8}
+        higherIsWorse
+        staleAfterMs={live ? 1000 : null}
+      />
+    )
   },
 }

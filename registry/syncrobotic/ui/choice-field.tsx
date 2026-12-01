@@ -1,4 +1,4 @@
-// @syncrobotic/choice-field v0.53.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
+// @syncrobotic/choice-field v0.64.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,7 +41,12 @@ export function FieldSet({
       <legend className="pb-1 text-sm font-medium">{legend}</legend>
       <div className="flex flex-col">{children}</div>
       {/* Same note line as Field: it grows open, and a fixed error fades out while the line closes. */}
-      <div className={cn("grid transition-[grid-template-rows] duration-(--motion-base) ease-(--ease-standard)", note ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
+      <div
+        className={cn(
+          "grid transition-[grid-template-rows] duration-(--motion-base) ease-(--ease-standard)",
+          note ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+        )}
+      >
         <div className="overflow-hidden" aria-hidden={note ? undefined : true}>
           {shown.note && (
             <p
@@ -88,7 +93,10 @@ export function ChoiceField({
   return (
     <label
       data-slot="choice-field"
-      className={cn("flex min-h-(--h-md) cursor-pointer items-center gap-3 py-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:text-muted-foreground", className)}
+      className={cn(
+        "flex min-h-(--h-md) cursor-pointer items-center gap-3 py-2 has-[:disabled]:cursor-not-allowed has-[:disabled]:text-muted-foreground",
+        className,
+      )}
     >
       {controlAt === "start" && control}
       <span className="flex min-w-0 flex-1 flex-col">

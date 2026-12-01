@@ -29,7 +29,15 @@ describe("unit conversion", () => {
 
   it("writes each row in its own unit, with velocity and effort", () => {
     const joints: JointStateJoint[] = [
-      { name: "elbow", position: deg(42), lower: deg(-180), upper: deg(180), velocity: deg(-12.5), effort: 33, effortLimit: 150 },
+      {
+        name: "elbow",
+        position: deg(42),
+        lower: deg(-180),
+        upper: deg(180),
+        velocity: deg(-12.5),
+        effort: 33,
+        effortLimit: 150,
+      },
       { name: "lift", unit: "m", position: 0.1205, lower: 0, upper: 0.9, velocity: 0.02, effort: 310 },
     ]
     const { container } = render(<JointState joints={joints} />)
@@ -90,7 +98,9 @@ describe("unit conversion", () => {
   })
 
   it("formats numbers in the given locale", () => {
-    const { container } = render(<JointState locale="de" joints={[{ name: "a1", position: deg(1234.5), velocity: deg(0.5) }]} />)
+    const { container } = render(
+      <JointState locale="de" joints={[{ name: "a1", position: deg(1234.5), velocity: deg(0.5) }]} />,
+    )
     expect(rows(container)[0]!.textContent).toContain("1.234,5°")
   })
 })
@@ -125,7 +135,9 @@ describe("limit and margin classification", () => {
   it("reads an infinite limit as no limit, so the row has no track and no NaN marker", () => {
     expect(classifyJointLimit(0, -Infinity, 1)).toEqual({ level: "none" })
     expect(classifyJointLimit(0, -1, Infinity)).toEqual({ level: "none" })
-    const { container } = render(<JointState joints={[{ name: "spin", position: 0, lower: -Infinity, upper: Infinity }]} />)
+    const { container } = render(
+      <JointState joints={[{ name: "spin", position: 0, lower: -Infinity, upper: Infinity }]} />,
+    )
     const row = rows(container)[0]!
     expect(row.dataset.limit).toBe("none")
     expect(row.querySelector("[data-slot=joint-state-marker]")).toBeNull()
@@ -163,7 +175,9 @@ describe("limit and margin classification", () => {
   })
 
   it("applies the margin prop to the rows", () => {
-    const { container } = render(<JointState margin={0.2} joints={[{ name: "a", position: 0.75, lower: lo, upper: hi }]} />)
+    const { container } = render(
+      <JointState margin={0.2} joints={[{ name: "a", position: 0.75, lower: lo, upper: hi }]} />,
+    )
     expect(rows(container)[0]!.dataset.limit).toBe("near")
   })
 })

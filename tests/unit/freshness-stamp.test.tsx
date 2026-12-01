@@ -100,11 +100,22 @@ describe("FreshnessStamp", () => {
 
   it("icon: the words are its name", () => {
     render(<FreshnessStamp lastAt={NOW - 3 * min} thresholds={t} now={NOW} variant="icon" timeZone="UTC" />)
-    expect(screen.getByRole("img", { name: "Last report 3 minutes ago. Last report at Nov 27, 2026, 05:59" })).toBeTruthy()
+    expect(
+      screen.getByRole("img", { name: "Last report 3 minutes ago. Last report at Nov 27, 2026, 05:59" }),
+    ).toBeTruthy()
   })
 
   it("zh-TW through the labels and locale", () => {
-    render(<FreshnessStamp lastAt={NOW - 3 * min} thresholds={t} now={NOW} locale="zh-TW" timeZone="Asia/Taipei" labels={freshnessStampLabels} />)
+    render(
+      <FreshnessStamp
+        lastAt={NOW - 3 * min}
+        thresholds={t}
+        now={NOW}
+        locale="zh-TW"
+        timeZone="Asia/Taipei"
+        labels={freshnessStampLabels}
+      />,
+    )
     expect(stamp().textContent).toBe("最後回報：3 分鐘前。最後回報時間：2026年11月27日 13:59")
   })
 })

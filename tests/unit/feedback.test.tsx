@@ -37,7 +37,13 @@ describe("stop button feedback", () => {
 })
 
 describe("alarm list feedback", () => {
-  const a = (id: string, priority: AlarmData["priority"]): AlarmData => ({ id, priority, title: id, active: true, acknowledged: false })
+  const a = (id: string, priority: AlarmData["priority"]): AlarmData => ({
+    id,
+    priority,
+    title: id,
+    active: true,
+    acknowledged: false,
+  })
   it("buzzes for a new critical alarm, not for the ones already there", () => {
     const { rerender } = render(<AlarmList alarms={[a("1", "critical")]} />)
     expect(vibrate).not.toHaveBeenCalled()

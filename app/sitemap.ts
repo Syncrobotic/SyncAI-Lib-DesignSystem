@@ -34,10 +34,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/brand", priority: 0.6 },
     { path: "/icons/lucide", priority: 0.5 },
     ...items.map((i) => ({ path: `/docs/components/${i.name}`, priority: 0.6 })),
-    ...items.filter((i) => hasProps(i.name)).map((i) => ({ path: `/docs/components/${i.name}/properties`, priority: 0.5 })),
-    ...items.filter((i) => hasA11y(i.name)).map((i) => ({ path: `/docs/components/${i.name}/accessibility`, priority: 0.5 })),
+    ...items
+      .filter((i) => hasProps(i.name))
+      .map((i) => ({ path: `/docs/components/${i.name}/properties`, priority: 0.5 })),
+    ...items
+      .filter((i) => hasA11y(i.name))
+      .map((i) => ({ path: `/docs/components/${i.name}/accessibility`, priority: 0.5 })),
     { path: "/blocks", priority: 0.8 },
-    ...blockTypes.filter((t) => !t.home && blocksOfType(t.slug).length > 0).map((t) => ({ path: `/blocks/${t.slug}`, priority: 0.6 })),
+    ...blockTypes
+      .filter((t) => !t.home && blocksOfType(t.slug).length > 0)
+      .map((t) => ({ path: `/blocks/${t.slug}`, priority: 0.6 })),
   ]
   return pages.map((p) => ({ url: `${site.url}${p.path}`, changeFrequency: "weekly", priority: p.priority }))
 }

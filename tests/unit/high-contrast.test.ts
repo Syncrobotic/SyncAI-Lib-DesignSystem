@@ -92,7 +92,8 @@ describe("tracks and quiet shapes", () => {
   for (const mode of modes) {
     // The empty part of a slider, progress, meter or ring, a skeleton bone, an avatar placeholder: a shape, not text.
     it(`${mode}: --track reads as a shape (1.5:1) on the card, the page and a popover`, () => {
-      for (const bg of ["card", "background", "popover"]) expect(contrast("track", bg, mode), `track on ${bg}`).toBeGreaterThanOrEqual(1.5)
+      for (const bg of ["card", "background", "popover"])
+        expect(contrast("track", bg, mode), `track on ${bg}`).toBeGreaterThanOrEqual(1.5)
     })
     // Initials on an avatar without a picture are ink on the track.
     it(`${mode}: initials on --track reach 4.5:1`, () => {

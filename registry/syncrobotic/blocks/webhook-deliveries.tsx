@@ -1,4 +1,4 @@
-// @syncrobotic/webhook-deliveries v0.61.0 · update: npx shadcn add @syncrobotic/webhook-deliveries --overwrite
+// @syncrobotic/webhook-deliveries v0.64.0 · update: npx shadcn add @syncrobotic/webhook-deliveries --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,14 +12,26 @@ import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { CodeBlock } from "@/registry/syncrobotic/ui/code-block"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
-import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/registry/syncrobotic/ui/sheet"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { toast } from "@/registry/syncrobotic/ui/toast"
 
@@ -138,7 +150,12 @@ const host = (url: string) => {
   }
 }
 
-const headersText = (h?: Record<string, string>) => (h ? Object.entries(h).map(([k, v]) => `${k}: ${v}`).join("\n") : "")
+const headersText = (h?: Record<string, string>) =>
+  h
+    ? Object.entries(h)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join("\n")
+    : ""
 
 export type WebhookDeliveriesContentProps = {
   /** One page of deliveries, filtered by the server, and its count of all that match. */
@@ -214,7 +231,8 @@ export function WebhookDeliveriesContent({
     onFiltersChange(next)
     if (query.page !== 1) onQueryChange({ ...query, page: 1 })
   }
-  const open = deliveries.items.find((d) => d.id === selectedId) ?? (detail && detail.id === selectedId ? detail : undefined)
+  const open =
+    deliveries.items.find((d) => d.id === selectedId) ?? (detail && detail.id === selectedId ? detail : undefined)
 
   const redeliver = async (d: WebhookDeliveryRecord) => {
     if (!onRedeliver) return
@@ -240,9 +258,17 @@ export function WebhookDeliveriesContent({
 
   return (
     <div data-slot="webhook-deliveries" className="flex flex-col gap-4">
-      <div className={cn("flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center", state === "forbidden" && "hidden")}>
+      <div
+        className={cn(
+          "flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center",
+          state === "forbidden" && "hidden",
+        )}
+      >
         {/* Four statuses with counts do not fit a phone's row: there the same choice is a Select. */}
-        <Select value={filters.status ?? "all"} onValueChange={(v) => setFilters({ ...filters, status: v === "all" ? undefined : (v as DeliveryStatus) })}>
+        <Select
+          value={filters.status ?? "all"}
+          onValueChange={(v) => setFilters({ ...filters, status: v === "all" ? undefined : (v as DeliveryStatus) })}
+        >
           <SelectTrigger aria-label={l.status} className="sm:hidden">
             <SelectValue />
           </SelectTrigger>
@@ -257,19 +283,28 @@ export function WebhookDeliveriesContent({
         </Select>
         <SegmentedControl
           value={filters.status ?? "all"}
-          onValueChange={(v) => v && setFilters({ ...filters, status: v === "all" ? undefined : (v as DeliveryStatus) })}
+          onValueChange={(v) =>
+            v && setFilters({ ...filters, status: v === "all" ? undefined : (v as DeliveryStatus) })
+          }
           aria-label={l.status}
           className="max-sm:hidden lg:w-auto"
         >
           {statuses.map((s) => (
             <SegmentedControlItem key={s} value={s}>
               {l.statuses[s]}
-              {counts?.[s] !== undefined && <span className="text-muted-foreground tabular-nums">{formatCount(counts[s]!, { locale, compact: true })}</span>}
+              {counts?.[s] !== undefined && (
+                <span className="text-muted-foreground tabular-nums">
+                  {formatCount(counts[s]!, { locale, compact: true })}
+                </span>
+              )}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-1 lg:items-center">
-          <Select value={filters.event ?? "all"} onValueChange={(v) => setFilters({ ...filters, event: v === "all" ? undefined : v })}>
+          <Select
+            value={filters.event ?? "all"}
+            onValueChange={(v) => setFilters({ ...filters, event: v === "all" ? undefined : v })}
+          >
             <SelectTrigger aria-label={l.event} className="lg:w-56">
               <SelectValue />
             </SelectTrigger>
@@ -282,7 +317,10 @@ export function WebhookDeliveriesContent({
               ))}
             </SelectContent>
           </Select>
-          <Select value={filters.endpointId ?? "all"} onValueChange={(v) => setFilters({ ...filters, endpointId: v === "all" ? undefined : v })}>
+          <Select
+            value={filters.endpointId ?? "all"}
+            onValueChange={(v) => setFilters({ ...filters, endpointId: v === "all" ? undefined : v })}
+          >
             <SelectTrigger aria-label={l.endpoint} className="lg:w-56">
               <SelectValue />
             </SelectTrigger>
@@ -311,7 +349,9 @@ export function WebhookDeliveriesContent({
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-muted-foreground tabular-nums">{l.count(deliveries.total, formatCount(deliveries.total, { locale }))}</p>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {l.count(deliveries.total, formatCount(deliveries.total, { locale }))}
+          </p>
           <Table aria-label={l.table}>
             <TableHeader>
               <TableRow>
@@ -349,7 +389,7 @@ export function WebhookDeliveriesContent({
                       type="button"
                       data-slot="webhook-deliveries-open"
                       onClick={() => onSelectedChange?.(d.id)}
-                      className="press flex max-w-full flex-col items-start rounded-xs text-left hover:underline"
+                      className="flex max-w-full press flex-col items-start rounded-xs text-left hover:underline"
                     >
                       <span className="max-w-full font-mono text-sm wrap-anywhere">{d.event}</span>
                       {/* The time names the row for screen readers at every width; from 640 px it is also its own column. */}
@@ -360,11 +400,17 @@ export function WebhookDeliveriesContent({
                   </TableCell>
                   <TableCell className="hidden py-2 whitespace-normal sm:table-cell">
                     {statusCell(d)}
-                    {d.status === "pending" && d.nextRetryAt && <span className="block text-xs text-muted-foreground">{l.nextRetry(when(d.nextRetryAt))}</span>}
+                    {d.status === "pending" && d.nextRetryAt && (
+                      <span className="block text-xs text-muted-foreground">{l.nextRetry(when(d.nextRetryAt))}</span>
+                    )}
                   </TableCell>
-                  <TableCell className="hidden max-w-0 truncate font-mono text-xs md:table-cell">{host(d.endpointUrl)}</TableCell>
+                  <TableCell className="hidden max-w-0 truncate font-mono text-xs md:table-cell">
+                    {host(d.endpointUrl)}
+                  </TableCell>
                   <TableCell className="hidden tabular-nums sm:table-cell">{when(d.at)}</TableCell>
-                  <TableCell className="hidden tabular-nums lg:table-cell">{d.durationMs != null ? formatDuration(d.durationMs, { locale }) : "—"}</TableCell>
+                  <TableCell className="hidden tabular-nums lg:table-cell">
+                    {d.durationMs != null ? formatDuration(d.durationMs, { locale }) : "—"}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -372,7 +418,13 @@ export function WebhookDeliveriesContent({
         </div>
       </DataState>
       {deliveries.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={deliveries.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={deliveries.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
 
       <Sheet open={!!selectedId} onOpenChange={(o) => !o && onSelectedChange?.(null)}>
@@ -389,7 +441,10 @@ export function WebhookDeliveriesContent({
                 { label: l.status, value: statusCell(open) },
                 { label: l.when, value: when(open.at), hint: open.attempt ? l.attempt(open.attempt) : undefined },
                 { label: l.endpoint, value: open.endpointUrl, mono: true, copy: true },
-                { label: l.duration, value: open.durationMs != null ? formatDuration(open.durationMs, { locale }) : null },
+                {
+                  label: l.duration,
+                  value: open.durationMs != null ? formatDuration(open.durationMs, { locale }) : null,
+                },
               ]}
             />
           )}
@@ -405,7 +460,9 @@ export function WebhookDeliveriesContent({
                 {detail.response && (detail.response.body || detail.response.headers) ? (
                   <CodeBlock
                     title={l.response}
-                    code={[headersText(detail.response.headers), detail.response.body ?? ""].filter(Boolean).join("\n\n")}
+                    code={[headersText(detail.response.headers), detail.response.body ?? ""]
+                      .filter(Boolean)
+                      .join("\n\n")}
                     wrap="words"
                     copyLabel={l.copyResponse}
                   />
@@ -447,9 +504,60 @@ const sampleEndpoints = [
 ]
 
 export const sampleDeliveries: WebhookDeliveryRecord[] = [
-  { id: "w1", event: "device.offline", endpointId: "e2", endpointUrl: sampleEndpoints[1]!.url, at: iso(3), status: "pending", httpStatus: 503, durationMs: 1204, attempt: 2, nextRetryAt: iso(-5) },
-  { id: "w2", event: "device.enrolled", endpointId: "e1", endpointUrl: sampleEndpoints[0]!.url, at: iso(12), status: "succeeded", httpStatus: 200, durationMs: 142, attempt: 1 },
-  { id: "w3", event: "licence.issued", endpointId: "e1", endpointUrl: sampleEndpoints[0]!.url, at: iso(48), status: "succeeded", httpStatus: 204, durationMs: 88, attempt: 1 },
-  { id: "w4", event: "device.offline", endpointId: "e2", endpointUrl: sampleEndpoints[1]!.url, at: iso(95), status: "failed", httpStatus: null, durationMs: 10_000, attempt: 5 },
-  { id: "w5", event: "member.added", endpointId: "e1", endpointUrl: sampleEndpoints[0]!.url, at: iso(180), status: "succeeded", httpStatus: 200, durationMs: 131, attempt: 1 },
+  {
+    id: "w1",
+    event: "device.offline",
+    endpointId: "e2",
+    endpointUrl: sampleEndpoints[1]!.url,
+    at: iso(3),
+    status: "pending",
+    httpStatus: 503,
+    durationMs: 1204,
+    attempt: 2,
+    nextRetryAt: iso(-5),
+  },
+  {
+    id: "w2",
+    event: "device.enrolled",
+    endpointId: "e1",
+    endpointUrl: sampleEndpoints[0]!.url,
+    at: iso(12),
+    status: "succeeded",
+    httpStatus: 200,
+    durationMs: 142,
+    attempt: 1,
+  },
+  {
+    id: "w3",
+    event: "licence.issued",
+    endpointId: "e1",
+    endpointUrl: sampleEndpoints[0]!.url,
+    at: iso(48),
+    status: "succeeded",
+    httpStatus: 204,
+    durationMs: 88,
+    attempt: 1,
+  },
+  {
+    id: "w4",
+    event: "device.offline",
+    endpointId: "e2",
+    endpointUrl: sampleEndpoints[1]!.url,
+    at: iso(95),
+    status: "failed",
+    httpStatus: null,
+    durationMs: 10_000,
+    attempt: 5,
+  },
+  {
+    id: "w5",
+    event: "member.added",
+    endpointId: "e1",
+    endpointUrl: sampleEndpoints[0]!.url,
+    at: iso(180),
+    status: "succeeded",
+    httpStatus: 200,
+    durationMs: 131,
+    attempt: 1,
+  },
 ]

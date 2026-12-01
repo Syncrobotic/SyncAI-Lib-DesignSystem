@@ -3,7 +3,7 @@
 // Rules: no arbitrary lengths, no raw colours, spacing only on the 4/8/12/16/24/32 scale (plus the section tokens),
 // three font weights, and rounded-full only for shapes that are round by nature.
 //
-// Escape hatch: a comment containing `tokens-ok: <reason>` on the line or the line above skips that line.
+// Escape hatch: a comment containing `tokens-ok: <reason>` on the line or within three lines above skips that line.
 // Use it for values that cannot be tokens (brand file colours, OS metadata), never to save effort.
 import { readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
@@ -15,7 +15,8 @@ const SPACING_OK = new Set(["0", "px", "0.5", "1", "2", "3", "4", "6", "8"])
 // Files allowed to use rounded-full, and for what. The Radius page lists the same uses.
 const ROUND = {
   "registry/syncrobotic/ui/alarm.tsx": "the priority bar is a pill with round ends in its own gutter",
-  "registry/syncrobotic/blocks/list-detail.tsx": "a selected row's ink bar is an inset pill with round ends, as the alarm's priority bar",
+  "registry/syncrobotic/blocks/list-detail.tsx":
+    "a selected row's ink bar is an inset pill with round ends, as the alarm's priority bar",
   "site/site-footer.tsx": "the dot beside the version",
   "registry/syncrobotic/ui/share-bar.tsx": "the bar is a track, and its legend keys are dots",
   "site/icon-gallery.tsx": "the dot that marks the icons the kit has given a meaning",
@@ -48,7 +49,8 @@ const ROUND = {
   "registry/syncrobotic/ui/joint-state.tsx": "each joint's limit track, and its skeleton",
   "site/prose.tsx": "list bullet dot",
   "app/(site)/(docs)/docs/foundations/motion/page.tsx": "timeline dot",
-  "app/(site)/(docs)/docs/foundations/radius/page.tsx": "documents this rule: bullet dots and the pill-button counter-example",
+  "app/(site)/(docs)/docs/foundations/radius/page.tsx":
+    "documents this rule: bullet dots and the pill-button counter-example",
 }
 /** @type {{ name: string; re: RegExp; test?: (m: RegExpMatchArray) => boolean; file?: (f: string) => boolean }[]} */
 const rules = [
@@ -65,13 +67,19 @@ const rules = [
     re: /(?<![\w-])(?:-?(?:p|px|py|pt|pb|pl|pr|m|mx|my|mt|mb|ml|mr|gap|gap-x|gap-y|space-x|space-y))-(\d+(?:\.\d+)?)\b/g,
     test: (m) => !SPACING_OK.has(m[1]),
   },
-  { name: "Font size off the scale (use xs, sm, base, lg, xl, 2xl, 3xl, 4xl or 5xl)", re: /(?<![\w-])text-([6-9]xl)\b/g },
+  {
+    name: "Font size off the scale (use xs, sm, base, lg, xl, 2xl, 3xl, 4xl or 5xl)",
+    re: /(?<![\w-])text-([6-9]xl)\b/g,
+  },
   {
     // A native number input draws the browser's own spinner and has no unit or range. NumberField has both.
     name: "Native number input (use NumberField: 44 px steppers, a unit and a range)",
     re: /<Input\b[^>]*type="number"/g,
   },
-  { name: "Font weight off the scale (use only 400, 500, 700)", re: /\bfont-(thin|extralight|light|semibold|extrabold|black)\b/g },
+  {
+    name: "Font weight off the scale (use only 400, 500, 700)",
+    re: /\bfont-(thin|extralight|light|semibold|extrabold|black)\b/g,
+  },
   {
     // The radius scale is 2xs–xl. Full is only for things that are round by nature (ROUND below).
     name: "rounded-full outside its uses (round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers; see the Radius foundation): use rounded-2xs…xl, or add the file to ROUND with its use",
@@ -96,7 +104,12 @@ const iconImport = (src) =>
   [...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*"lucide-react"/g)].flatMap((m) =>
     m[1]
       .split(",")
-      .map((n) => n.replace(/^\s*type\s+/, "").split(/\s+as\s+/)[0].trim())
+      .map((n) =>
+        n
+          .replace(/^\s*type\s+/, "")
+          .split(/\s+as\s+/)[0]
+          .trim(),
+      )
       .filter(Boolean)
       .map((name) => ({ name, at: m.index })),
   )
@@ -121,15 +134,16 @@ for (const file of ROOTS.flatMap(walk)) {
   for (const { name, at } of iconImport(src)) {
     if (ICONS.has(name) || ICON_TYPES.has(name)) continue
     const n = src.slice(0, at).split("\n").length
-    if (/tokens-ok:/.test((lines[n - 2] ?? "") + lines[n - 1])) continue
-    console.error(`${file}:${n}  Icon outside the icon set (use the icon site/icons.ts gives that meaning, or add it there)\n    ${name}`)
+    if (/tokens-ok:/.test(lines.slice(Math.max(0, n - 4), n).join("\n"))) continue
+    console.error(
+      `${file}:${n}  Icon outside the icon set (use the icon site/icons.ts gives that meaning, or add it there)\n    ${name}`,
+    )
     bad++
   }
   lines.forEach((line, i) => {
-    const prev = lines[i - 1] ?? ""
     const t = line.trim()
     if (t.startsWith("//") || t.startsWith("*") || t.startsWith("/*")) return
-    if (/tokens-ok:/.test(prev + line)) return
+    if (/tokens-ok:/.test(lines.slice(Math.max(0, i - 3), i + 1).join("\n"))) return
     for (const r of rules) {
       if (r.file && !r.file(file)) continue
       for (const m of line.matchAll(r.re)) {

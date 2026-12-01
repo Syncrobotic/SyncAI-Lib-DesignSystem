@@ -40,7 +40,10 @@ describe("copyText", () => {
   })
 
   it("falls back when the Clipboard API refuses", async () => {
-    setSecure(true, vi.fn(async () => Promise.reject(new Error("denied"))))
+    setSecure(
+      true,
+      vi.fn(async () => Promise.reject(new Error("denied"))),
+    )
     setExec(true)
     expect(await copyText("x")).toBe(true)
   })

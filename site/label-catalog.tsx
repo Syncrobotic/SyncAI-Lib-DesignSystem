@@ -8,7 +8,8 @@ import { Inline } from "./prose"
 import { TokenTable } from "./token-table"
 
 const mono = "font-mono text-sm"
-const linkCls = "whitespace-nowrap font-mono text-sm underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+const linkCls =
+  "whitespace-nowrap font-mono text-sm underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
 
 let request: Promise<LabelGroup[]> | null = null
 const load = () => {
@@ -40,10 +41,12 @@ export function LabelCatalog() {
   }, [])
   // A link to one component's table (#labels-data-grid-DataGrid) lands on it once the tables are there.
   React.useEffect(() => {
-    if (groups && location.hash.startsWith("#labels-")) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+    if (groups && location.hash.startsWith("#labels-"))
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
   }, [groups])
 
-  if (failed) return <p className="text-sm text-muted-foreground">The labels did not load. Reload the page to try again.</p>
+  if (failed)
+    return <p className="text-sm text-muted-foreground">The labels did not load. Reload the page to try again.</p>
   if (!groups)
     return (
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -59,7 +62,10 @@ export function LabelCatalog() {
           <section key={`${g.item}-${g.names.join()}`} aria-labelledby={id} className="flex flex-col gap-3">
             <h3 id={id} className="text-base font-medium">
               {g.page ? (
-                <Link href={`/docs/components/${g.item}`} className={`${linkCls} inline-flex min-h-(--h-sm) items-center`}>
+                <Link
+                  href={`/docs/components/${g.item}`}
+                  className={`${linkCls} inline-flex min-h-(--h-sm) items-center`}
+                >
                   {text}
                 </Link>
               ) : (

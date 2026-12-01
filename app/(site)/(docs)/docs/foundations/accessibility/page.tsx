@@ -48,7 +48,11 @@ function Ratio({ fg, bg, mode, ui = false }: { fg: string; bg: string; mode: Mod
       <span
         className={cn(
           "rounded-xs px-2 text-xs font-medium",
-          l === "Fail" ? "bg-danger-subtle text-danger" : l === "AA large" ? "bg-warning-subtle text-warning" : "bg-muted text-foreground",
+          l === "Fail"
+            ? "bg-danger-subtle text-danger"
+            : l === "AA large"
+              ? "bg-warning-subtle text-warning"
+              : "bg-muted text-foreground",
         )}
       >
         {l}
@@ -65,7 +69,11 @@ export default function AccessibilityPage() {
         lead="Accessibility is part of the tokens, not a review step. Contrast below is computed from the theme file on every build."
       />
 
-      <Section id="contrast" title="Contrast" lead="WCAG 2.2: AA needs 4.5:1 for text, 3:1 for large text (24 px, or 18.66 px (14 pt) bold) and UI parts.">
+      <Section
+        id="contrast"
+        title="Contrast"
+        lead="WCAG 2.2: AA needs 4.5:1 for text, 3:1 for large text (24 px, or 18.66 px (14 pt) bold) and UI parts."
+      >
         <TokenTable
           head={["Foreground", "Background", "Use", "Dark", "Light"]}
           rows={pairs.map((p) => [
@@ -78,7 +86,10 @@ export default function AccessibilityPage() {
             <Ratio key="l" {...p} mode="light" />,
           ])}
         />
-        <p className="text-sm text-muted-foreground">The emergency stop label is 18 px bold, just under large text, so it is held to 4.5:1 and passes in every theme.</p>
+        <p className="text-sm text-muted-foreground">
+          The emergency stop label is 18 px bold, just under large text, so it is held to 4.5:1 and passes in every
+          theme.
+        </p>
       </Section>
 
       <Section
@@ -110,7 +121,9 @@ export default function AccessibilityPage() {
           <span className="flex h-(--h-md) items-center rounded-sm bg-secondary px-4 text-sm font-medium outline-2 outline-offset-2 outline-ring">
             Focused button
           </span>
-          <span className="flex h-(--h-md) items-center rounded-sm bg-secondary px-4 text-sm font-medium">Resting button</span>
+          <span className="flex h-(--h-md) items-center rounded-sm bg-secondary px-4 text-sm font-medium">
+            Resting button
+          </span>
         </Specimen>
       </Section>
 
@@ -127,7 +140,9 @@ export default function AccessibilityPage() {
       <Section
         id="high-contrast"
         title="High contrast"
-        lead={"For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on (the emergency stop's label is held to 4.5:1, as in every theme: its ratio is in the table below), field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."}
+        lead={
+          "For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on (the emergency stop's label is held to 4.5:1, as in every theme: its ratio is in the table below), field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."
+        }
       >
         <Specimen>
           <ContrastDemo />
@@ -146,7 +161,8 @@ export default function AccessibilityPage() {
         />
         <p className="text-sm text-muted-foreground">
           Edges are UI parts, held to 3:1. To follow the system setting, set the attribute from{" "}
-          <Code>{'matchMedia("(prefers-contrast: more)")'}</Code>; on a robot&apos;s own screen, offer it as a setting beside the appearance.
+          <Code>{'matchMedia("(prefers-contrast: more)")'}</Code>; on a robot&apos;s own screen, offer it as a setting
+          beside the appearance.
         </p>
       </Section>
 

@@ -1,7 +1,14 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { CircleAlert, Square } from "lucide-react"
-import { Island, IslandNotice, IslandNotifications, IslandRobots, IslandStatus, type IslandRobot } from "@/registry/syncrobotic/shell/island"
+import {
+  Island,
+  IslandNotice,
+  IslandNotifications,
+  IslandRobots,
+  IslandStatus,
+  type IslandRobot,
+} from "@/registry/syncrobotic/shell/island"
 import { AppShellControlDemo } from "@/site/app-shell-control-demo"
 
 afterEach(() => {
@@ -23,7 +30,11 @@ function island(extra: Partial<React.ComponentProps<typeof Island>> = {}) {
       panels={{
         name: <IslandRobots robots={robots} current="7F3A" />,
         status: <IslandStatus link="wifi" battery={72} updated="14:06" />,
-        bell: <IslandNotifications items={[{ id: "n1", title: "9E37 is stuck", unread: true, tone: "warning", icon: CircleAlert }]} />,
+        bell: (
+          <IslandNotifications
+            items={[{ id: "n1", title: "9E37 is stuck", unread: true, tone: "warning", icon: CircleAlert }]}
+          />
+        ),
       }}
       {...extra}
     />,
@@ -39,7 +50,11 @@ describe("Island's zones open their panels", () => {
     expect(name.getAttribute("aria-expanded")).toBe("true")
     const robotsPanel = screen.getByRole("region", { name: "Switch robot" })
     expect(name.getAttribute("aria-controls")).toBe(robotsPanel.id)
-    expect(within(robotsPanel).getByRole("button", { name: /Patrol dog 7F3A/ }).getAttribute("aria-current")).toBe("true")
+    expect(
+      within(robotsPanel)
+        .getByRole("button", { name: /Patrol dog 7F3A/ })
+        .getAttribute("aria-current"),
+    ).toBe("true")
 
     fireEvent.click(screen.getByRole("button", { name: /^Device status/ }))
     expect(name.getAttribute("aria-expanded")).toBe("false")
@@ -56,7 +71,9 @@ describe("Island's zones open their panels", () => {
     const bell = screen.getByRole("button", { name: "Notifications, 1 unread" })
     fireEvent.click(bell)
     const panel = screen.getByRole("region", { name: "Notifications" })
-    within(panel).getByRole("button", { name: /9E37 is stuck/ }).focus()
+    within(panel)
+      .getByRole("button", { name: /9E37 is stuck/ })
+      .focus()
     fireEvent.keyDown(panel, { key: "Escape" })
     expect(bell.getAttribute("aria-expanded")).toBe("false")
     expect(document.activeElement).toBe(bell)
@@ -68,7 +85,10 @@ describe("Island's zones open their panels", () => {
   })
 
   it("keeps a failure notice in view above the open panel", () => {
-    island({ defaultOpen: "status", children: <IslandNotice tone="danger" icon={Square} title="Stopped from this phone" persistent /> })
+    island({
+      defaultOpen: "status",
+      children: <IslandNotice tone="danger" icon={Square} title="Stopped from this phone" persistent />,
+    })
     const notice = screen.getByText("Stopped from this phone")
     const panel = screen.getByRole("region", { name: "Device status" })
     expect(notice.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -105,11 +125,18 @@ describe("the panels", () => {
 
   it("IslandNotifications: unread ones are said, Mark all read shows only while one is unread, and an empty list says so", () => {
     const onMarkAllRead = vi.fn()
-    const { rerender } = render(<IslandNotifications items={[{ id: "a", title: "Night patrol finished", unread: true }]} onMarkAllRead={onMarkAllRead} />)
+    const { rerender } = render(
+      <IslandNotifications
+        items={[{ id: "a", title: "Night patrol finished", unread: true }]}
+        onMarkAllRead={onMarkAllRead}
+      />,
+    )
     expect(screen.getByRole("button", { name: "unread: Night patrol finished" })).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Mark all read" }))
     expect(onMarkAllRead).toHaveBeenCalled()
-    rerender(<IslandNotifications items={[{ id: "a", title: "Night patrol finished" }]} onMarkAllRead={onMarkAllRead} />)
+    rerender(
+      <IslandNotifications items={[{ id: "a", title: "Night patrol finished" }]} onMarkAllRead={onMarkAllRead} />,
+    )
     expect(screen.queryByRole("button", { name: "Mark all read" })).toBeNull()
     rerender(<IslandNotifications items={[]} />)
     expect(screen.getByText("No notifications")).toBeTruthy()
@@ -120,7 +147,9 @@ describe("app-shell-control", () => {
   it("switches robot from the island and keeps the stop in the dock", () => {
     render(<AppShellControlDemo />)
     fireEvent.click(screen.getAllByRole("button", { name: /Patrol dog 7F3A/ })[0]!)
-    fireEvent.click(within(screen.getByRole("region", { name: "Switch robot" })).getByRole("button", { name: /Patrol dog DAA6/ }))
+    fireEvent.click(
+      within(screen.getByRole("region", { name: "Switch robot" })).getByRole("button", { name: /Patrol dog DAA6/ }),
+    )
     expect(screen.queryByRole("region", { name: "Switch robot" })).toBeNull()
     expect(screen.getAllByRole("button", { name: /Patrol dog DAA6/ }).length).toBeGreaterThan(0)
   })

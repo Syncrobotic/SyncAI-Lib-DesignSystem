@@ -60,9 +60,15 @@ function components() {
       if (/examples:/.test(chunk)) throw new Error(`site/catalog.ts: cannot read the examples of ${k[1]}`)
       return
     }
-    out.push({ name: k[1], file: ex[1], prefix: ex[2], only: ex[3] ? [...ex[3].matchAll(/"(\w+)"/g)].map((m) => m[1]) : undefined })
+    out.push({
+      name: k[1],
+      file: ex[1],
+      prefix: ex[2],
+      only: ex[3] ? [...ex[3].matchAll(/"(\w+)"/g)].map((m) => m[1]) : undefined,
+    })
   })
-  if (out.length < 50) throw new Error(`site/catalog.ts: read only ${out.length} components with examples; has its layout changed?`)
+  if (out.length < 50)
+    throw new Error(`site/catalog.ts: read only ${out.length} components with examples; has its layout changed?`)
   return out
 }
 
@@ -73,7 +79,11 @@ function story(c) {
   const names = [...src.matchAll(/^export const ([^\s:=]+)\s*[:=]/gm)].map((m) => m[1])
   if (pick[c.name]) return pick[c.name]
   if (c.prefix && names.includes(`${c.prefix}Open`)) return `${c.prefix}Open`
-  const picked = c.only ? names.filter((n) => c.only?.includes(n)) : c.prefix ? names.filter((n) => n.startsWith(c.prefix ?? "") && !n.endsWith("Open")) : names
+  const picked = c.only
+    ? names.filter((n) => c.only?.includes(n))
+    : c.prefix
+      ? names.filter((n) => n.startsWith(c.prefix ?? "") && !n.endsWith("Open"))
+      : names
   if (!picked.length) throw new Error(`No stories in stories/${c.file}.stories.tsx for ${c.name}`)
   return picked[0]
 }
@@ -110,11 +120,26 @@ const only = process.argv.slice(2).filter((a) => !a.startsWith("-"))
 const list = components().filter((c) => !only.length || only.includes(c.name))
 
 const server = spawn("npx", ["http-server", "storybook-static", "-p", String(PORT), "-s"], { stdio: "ignore" })
-for (let i = 0; i < 150 && !(await fetch(BASE).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200))
+for (
+  let i = 0;
+  i < 150 &&
+  !(await fetch(BASE).then(
+    (r) => r.ok,
+    () => false,
+  ));
+  i++
+)
+  await new Promise((r) => setTimeout(r, 200))
 
-const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {})
+const browser = await chromium.launch(
+  process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+)
 // Three device pixels per CSS pixel, so the narrowest crop still has more pixels than the 800 wide file.
-const shots = await browser.newContext({ viewport: { width: VW, height: 900 }, deviceScaleFactor: 3, reducedMotion: "reduce" })
+const shots = await browser.newContext({
+  viewport: { width: VW, height: 900 },
+  deviceScaleFactor: 3,
+  reducedMotion: "reduce",
+})
 const encoder = await (await browser.newContext()).newPage()
 if (!only.length) rmSync(OUT, { recursive: true, force: true })
 mkdirSync(OUT, { recursive: true })
@@ -134,18 +159,30 @@ for (const c of list) {
     await page.goto(`${BASE}/iframe.html?id=${id}&viewMode=story&globals=theme:${theme}`)
     await page.waitForSelector("#storybook-root > *")
     await page.waitForFunction((dark) => document.documentElement.classList.contains("dark") === dark, theme === "dark")
-    await page.evaluate(() => Promise.all(["400 16px Geist", "500 16px Geist", "700 16px Geist", "400 16px 'Geist Mono'"].map((f) => document.fonts.load(f))))
+    await page.evaluate(() =>
+      Promise.all(
+        ["400 16px Geist", "500 16px Geist", "700 16px Geist", "400 16px 'Geist Mono'"].map((f) =>
+          document.fonts.load(f),
+        ),
+      ),
+    )
     // Room above and below the story, so a short one is centred in its frame instead of sitting on the page's top edge.
-    await page.addStyleTag({ content: "#storybook-root > div { padding-top: 200px !important; padding-bottom: 400px !important }" })
+    await page.addStyleTag({
+      content: "#storybook-root > div { padding-top: 200px !important; padding-bottom: 400px !important }",
+    })
     await page.clock.runFor(1000)
     // Canvas and media stories draw on frames and loads the paused clock does not drive.
-    if (/robot-model|point-cloud|robot-map|geo-map|camera-feed|camera-wall|media-player|annotated-image|image-grid/.test(c.file)) {
+    if (
+      /robot-model|point-cloud|robot-map|geo-map|camera-feed|camera-wall|media-player|annotated-image|image-grid/.test(
+        c.file,
+      )
+    ) {
       await page.waitForTimeout(1500)
       await page.clock.runFor(500)
     }
     // A picture, not a session: no focus ring or selected text left by an overlay's autofocus.
     await page.evaluate(() => {
-      /** @type {HTMLElement | null} */ (document.activeElement)?.blur?.()
+      ;/** @type {HTMLElement | null} */ (document.activeElement)?.blur?.()
       getSelection()?.removeAllRanges()
     })
     // Floating content (a popover, a menu) is placed after it mounts, on frames and observers: measure until it stops moving.
@@ -161,8 +198,16 @@ for (const c of list) {
     const clip = frame(box, await page.evaluate(() => document.documentElement.scrollHeight), vw)
     // A tall story is cut at the frame's bottom. Where that line runs through a field or a line of text, the picture
     // fades out above it into the page colour, so nothing reads as half a control.
-    const through = box.rows.filter(([y1, y2]) => y1 < clip.y + clip.height && y2 > clip.y + clip.height).map(([y1]) => y1)
-    if (through.length) await page.evaluate(fade, { top: Math.max(clip.y, Math.min(...through) - 24), bottom: clip.y + clip.height, x: clip.x, width: clip.width })
+    const through = box.rows
+      .filter(([y1, y2]) => y1 < clip.y + clip.height && y2 > clip.y + clip.height)
+      .map(([y1]) => y1)
+    if (through.length)
+      await page.evaluate(fade, {
+        top: Math.max(clip.y, Math.min(...through) - 24),
+        bottom: clip.y + clip.height,
+        x: clip.x,
+        width: clip.width,
+      })
     const png = await page.screenshot({ clip, fullPage: true })
     await page.close()
     const webp = await encoder.evaluate(encode, { png: png.toString("base64"), widths: WIDTHS })
@@ -176,7 +221,9 @@ for (const c of list) {
 }
 await browser.close()
 server.kill()
-console.log(`${list.length} components, ${list.length * THEMES.length * WIDTHS.length} files, ${Math.round(total / 1024)} KB`)
+console.log(
+  `${list.length} components, ${list.length * THEMES.length * WIDTHS.length} files, ${Math.round(total / 1024)} KB`,
+)
 
 /**
  * The pictures on /blocks (site/blocks.tsx, blockCards), from each block's preview page on the built site: a desktop
@@ -191,17 +238,34 @@ async function blockThumbs() {
   const FROZEN_AT = new Date("2026-11-21T14:00:00Z")
   const port = Number(process.env.THUMBS_PORT ?? 6009)
   const site = process.env.THUMBS_SITE ?? `http://127.0.0.1:${port}`
-  const server = process.env.THUMBS_SITE ? null : spawn("npx", ["next", "start", "-p", String(port)], { stdio: "ignore" })
-  for (let i = 0; i < 300 && !(await fetch(`${site}/block-cards.json`).then((r) => r.ok, () => false)); i++) await new Promise((r) => setTimeout(r, 200))
+  const server = process.env.THUMBS_SITE
+    ? null
+    : spawn("npx", ["next", "start", "-p", String(port)], { stdio: "ignore" })
+  for (
+    let i = 0;
+    i < 300 &&
+    !(await fetch(`${site}/block-cards.json`).then(
+      (r) => r.ok,
+      () => false,
+    ));
+    i++
+  )
+    await new Promise((r) => setTimeout(r, 200))
   /** @type {{ name: string, width: number, height: number, fit: "screen" | "content", view: { x?: number, y?: number, width: number } | null }[]} */
   const cards = await (await fetch(`${site}/block-cards.json`)).json()
   const only = process.argv.slice(2).filter((a) => !a.startsWith("-"))
   const list = cards.filter((c) => !only.length || only.includes(c.name))
 
   const { chromium } = await import("playwright")
-  const browser = await chromium.launch(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {})
+  const browser = await chromium.launch(
+    process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
+  )
   // Two device pixels per CSS pixel: the narrowest region (400 px) still has the 800 wide file's pixels.
-  const shots = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" })
+  const shots = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    deviceScaleFactor: 2,
+    reducedMotion: "reduce",
+  })
   const encoder = await (await browser.newContext()).newPage()
   if (!only.length) rmSync(OUT_BLOCKS, { recursive: true, force: true })
   mkdirSync(OUT_BLOCKS, { recursive: true })
@@ -216,17 +280,28 @@ async function blockThumbs() {
       await page.clock.install({ time: FROZEN_AT })
       // A same-origin page with nothing on it, then the preview framed in it at the block's width and height.
       await page.goto(`${site}/robots.txt`)
-      await page.setContent(`<html style="margin:0"><body style="margin:0"><iframe id="f" src="/preview/${c.name}" style="display:block;border:0;width:${c.width}px;height:${c.height}px"></iframe></body></html>`)
+      await page.setContent(
+        `<html style="margin:0"><body style="margin:0"><iframe id="f" src="/preview/${c.name}" style="display:block;border:0;width:${c.width}px;height:${c.height}px"></iframe></body></html>`,
+      )
       const frame = /** @type {import("playwright").Frame} */ (await (await page.waitForSelector("#f")).contentFrame())
       await frame.waitForSelector("#block-root > *")
-      await frame.waitForFunction((dark) => document.documentElement.classList.contains("dark") === dark, theme === "dark")
-      await frame.evaluate(() => Promise.all(["400 16px Geist", "500 16px Geist", "700 16px Geist", "400 16px 'Geist Mono'"].map((f) => document.fonts.load(f))))
+      await frame.waitForFunction(
+        (dark) => document.documentElement.classList.contains("dark") === dark,
+        theme === "dark",
+      )
+      await frame.evaluate(() =>
+        Promise.all(
+          ["400 16px Geist", "500 16px Geist", "700 16px Geist", "400 16px 'Geist Mono'"].map((f) =>
+            document.fonts.load(f),
+          ),
+        ),
+      )
       await page.clock.runFor(1000)
       // Maps, canvases and pictures draw on loads the paused clock does not drive.
       await page.waitForTimeout(1500)
       await page.clock.runFor(500)
       await frame.evaluate(() => {
-        /** @type {HTMLElement | null} */ (document.activeElement)?.blur?.()
+        ;/** @type {HTMLElement | null} */ (document.activeElement)?.blur?.()
         getSelection()?.removeAllRanges()
       })
       const { rootH, bg } = await frame.evaluate(() => {
@@ -235,7 +310,12 @@ async function blockThumbs() {
         document.body.append(probe)
         const color = getComputedStyle(probe).backgroundColor
         probe.remove()
-        return { rootH: Math.ceil(/** @type {HTMLElement} */ (document.getElementById("block-root")).getBoundingClientRect().height), bg: color }
+        return {
+          rootH: Math.ceil(
+            /** @type {HTMLElement} */ (document.getElementById("block-root")).getBoundingClientRect().height,
+          ),
+          bg: color,
+        }
       })
       // The card's box in the block's pixels: a region at its own width, or the whole block at 0.9 of the box, centred.
       const h = c.fit === "content" && !c.view ? Math.min(c.height, rootH) : c.height
@@ -247,7 +327,13 @@ async function blockThumbs() {
           })()
       const png = await page.screenshot({ clip: { x: 0, y: 0, width: c.width, height: h } })
       await page.close()
-      const webp = await encoder.evaluate(place, { png: png.toString("base64"), widths: WIDTHS, box, size: { width: c.width, height: h }, bg })
+      const webp = await encoder.evaluate(place, {
+        png: png.toString("base64"),
+        widths: WIDTHS,
+        box,
+        size: { width: c.width, height: h },
+        bg,
+      })
       WIDTHS.forEach((w, i) => {
         const buf = Buffer.from(webp[i], "base64")
         total += buf.length
@@ -258,7 +344,9 @@ async function blockThumbs() {
   }
   await browser.close()
   server?.kill()
-  console.log(`${list.length} blocks, ${list.length * THEMES.length * WIDTHS.length} files, ${Math.round(total / 1024)} KB`)
+  console.log(
+    `${list.length} blocks, ${list.length * THEMES.length * WIDTHS.length} files, ${Math.round(total / 1024)} KB`,
+  )
 }
 
 /**
@@ -293,12 +381,25 @@ async function place({ png, widths, box, size, bg }) {
  */
 function ink() {
   const root = /** @type {Element} */ (document.querySelector("#storybook-root"))
-  const portals = [...document.body.children].filter((e) => e !== root && !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(e.tagName) && !e.id?.startsWith("storybook") && !/\bsb-/.test(e.className))
+  const portals = [...document.body.children].filter(
+    (e) =>
+      e !== root &&
+      !/^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test(e.tagName) &&
+      !e.id?.startsWith("storybook") &&
+      !/\bsb-/.test(e.className),
+  )
   const vw = document.documentElement.clientWidth
   const vh = innerHeight
   const painted = (/** @type {CSSStyleDeclaration} */ s) => {
     const bg = s.backgroundColor.match(/[\d.]+/g)
-    return (bg && (bg.length === 3 || +bg[3] > 0)) || s.backgroundImage !== "none" || ["Top", "Right", "Bottom", "Left"].some((k) => parseFloat(/** @type {string} */ (s.getPropertyValue(`border-${k.toLowerCase()}-width`))) > 0) || s.boxShadow !== "none"
+    return (
+      (bg && (bg.length === 3 || +bg[3] > 0)) ||
+      s.backgroundImage !== "none" ||
+      ["Top", "Right", "Bottom", "Left"].some(
+        (k) => parseFloat(/** @type {string} */ (s.getPropertyValue(`border-${k.toLowerCase()}-width`))) > 0,
+      ) ||
+      s.boxShadow !== "none"
+    )
   }
   // The story wrapper itself (padded, the page colour) is the background, not the component.
   const backdrop = new Set([root, root.firstElementChild, root.firstElementChild?.firstElementChild])
@@ -317,7 +418,13 @@ function ink() {
     if (s.overflowX !== "visible" || s.overflowY !== "visible") {
       const b = el.getBoundingClientRect()
       c = outer ? new DOMRect(Math.max(b.left, outer.left), Math.max(b.top, outer.top), 0, 0) : b
-      if (outer) c = new DOMRect(c.x, c.y, Math.max(0, Math.min(b.right, outer.right) - c.x), Math.max(0, Math.min(b.bottom, outer.bottom) - c.y))
+      if (outer)
+        c = new DOMRect(
+          c.x,
+          c.y,
+          Math.max(0, Math.min(b.right, outer.right) - c.x),
+          Math.max(0, Math.min(b.bottom, outer.bottom) - c.y),
+        )
     }
     clips.set(el, c)
     return c
@@ -346,7 +453,9 @@ function ink() {
       const y1 = b.top + scrollY
       const y2 = b.bottom + scrollY
       rows.push([y1, y2])
-      r = r ? { x1: Math.min(r.x1, x1), y1: Math.min(r.y1, y1), x2: Math.max(r.x2, x2), y2: Math.max(r.y2, y2) } : { x1, y1, x2, y2 }
+      r = r
+        ? { x1: Math.min(r.x1, x1), y1: Math.min(r.y1, y1), x2: Math.max(r.x2, x2), y2: Math.max(r.y2, y2) }
+        : { x1, y1, x2, y2 }
     }
     for (const el of [scope, ...scope.querySelectorAll("*")]) {
       if (backdrop.has(el) || (el.closest("svg") && el.closest("svg") !== el)) continue

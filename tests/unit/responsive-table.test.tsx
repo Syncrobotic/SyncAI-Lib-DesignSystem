@@ -13,7 +13,12 @@ const columns: ResponsiveTableColumn<Robot>[] = [
   { id: "name", header: "Robot", cell: (r) => r.name },
   { id: "state", header: "Status", cell: (r) => r.state, phone: "trailing" },
   { id: "site", header: "Site", cell: (r) => r.site },
-  { id: "battery", header: "Battery", cell: (r) => <meter value={r.battery} max={100} />, phoneCell: (r) => `${r.battery} %` },
+  {
+    id: "battery",
+    header: "Battery",
+    cell: (r) => <meter value={r.battery} max={100} />,
+    phoneCell: (r) => `${r.battery} %`,
+  },
   { id: "missions", header: "Missions", cell: (r) => r.missions.toLocaleString("en"), align: "end", phone: "hidden" },
 ]
 
@@ -22,7 +27,17 @@ let observers: (() => void)[] = []
 beforeEach(() => {
   width = 0
   observers = []
-  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => ({ width, height: 0, x: 0, y: 0, top: 0, left: 0, right: width, bottom: 0, toJSON: () => ({}) }))
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => ({
+    width,
+    height: 0,
+    x: 0,
+    y: 0,
+    top: 0,
+    left: 0,
+    right: width,
+    bottom: 0,
+    toJSON: () => ({}),
+  }))
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -47,7 +62,11 @@ describe("ResponsiveTable", () => {
     width = 800
     render(<ResponsiveTable label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />)
     const table = screen.getByRole("table", { name: "Robots" })
-    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["Robot", "Status", "Site", "Battery", "Missions"])
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((h) => h.textContent),
+    ).toEqual(["Robot", "Status", "Site", "Battery", "Missions"])
     expect(within(table).getByText("135,287").className).toContain("text-right")
     expect(screen.queryByRole("list")).toBeNull()
     expect(frame().dataset.layout).toBe("table")
@@ -58,7 +77,9 @@ describe("ResponsiveTable", () => {
     const long = "Two robots lost signal in Zone B while crossing the loading bay"
     const rows = [{ ...robots[0], name: long }]
     const onRowClick = vi.fn()
-    render(<ResponsiveTable label="Robots" rows={rows} columns={columns} rowKey={(r) => r.id} onRowClick={onRowClick} />)
+    render(
+      <ResponsiveTable label="Robots" rows={rows} columns={columns} rowKey={(r) => r.id} onRowClick={onRowClick} />,
+    )
     const title = screen.getByText(long)
     expect(title.textContent).toBe(long)
     expect(title.className).toContain("line-clamp-2")
@@ -107,7 +128,9 @@ describe("ResponsiveTable", () => {
 
   it("takes a fixed layout without measuring", () => {
     width = 800
-    const { rerender } = render(<ResponsiveTable layout="list" label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />)
+    const { rerender } = render(
+      <ResponsiveTable layout="list" label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />,
+    )
     expect(screen.getByRole("list")).toBeTruthy()
     width = 300
     rerender(<ResponsiveTable layout="table" label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />)
@@ -131,10 +154,22 @@ describe("ResponsiveTable", () => {
   it("puts row actions in the table's last cell, under a hidden header, and beside the phone row's button", () => {
     width = 800
     const actions = (r: Robot) => <button type="button">More actions for {r.name}</button>
-    render(<ResponsiveTable label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} rowActions={actions} onRowClick={() => {}} labels={{ actions: "動作" }} />)
+    render(
+      <ResponsiveTable
+        label="Robots"
+        rows={robots}
+        columns={columns}
+        rowKey={(r) => r.id}
+        rowActions={actions}
+        onRowClick={() => {}}
+        labels={{ actions: "動作" }}
+      />,
+    )
     const headers = screen.getAllByRole("columnheader")
     expect(headers.at(-1)!.textContent).toBe("動作")
-    expect(screen.getByRole("button", { name: "More actions for Courier 2B19" }).closest("td")!.dataset.slot).toBe("table-actions-cell")
+    expect(screen.getByRole("button", { name: "More actions for Courier 2B19" }).closest("td")!.dataset.slot).toBe(
+      "table-actions-cell",
+    )
     width = 360
     act(() => observers.forEach((o) => o()))
     const item = screen.getAllByRole("listitem")[1]!
@@ -145,8 +180,19 @@ describe("ResponsiveTable", () => {
 
   it("wraps a column marked wrap: at least 12rem in the table, a line of its own in full on a phone", () => {
     const note = "Stopped at the lift: the door did not open after three tries, so the mission was handed back."
-    const withNote: ResponsiveTableColumn<Robot>[] = [...columns, { id: "note", header: "Note", cell: () => note, wrap: true }]
-    const { unmount } = render(<ResponsiveTable rows={robots.slice(0, 1)} columns={withNote} rowKey={(r) => r.id} label="Robots" layout="table" />)
+    const withNote: ResponsiveTableColumn<Robot>[] = [
+      ...columns,
+      { id: "note", header: "Note", cell: () => note, wrap: true },
+    ]
+    const { unmount } = render(
+      <ResponsiveTable
+        rows={robots.slice(0, 1)}
+        columns={withNote}
+        rowKey={(r) => r.id}
+        label="Robots"
+        layout="table"
+      />,
+    )
     const cell = screen.getByRole("cell", { name: note })
     expect(cell.className).toContain("whitespace-normal")
     expect(cell.className).toContain("min-w-48")
@@ -155,8 +201,18 @@ describe("ResponsiveTable", () => {
     expect(screen.getByRole("cell", { name: "North gate" }).className).not.toContain("whitespace-normal")
     unmount()
 
-    render(<ResponsiveTable rows={robots.slice(0, 1)} columns={withNote} rowKey={(r) => r.id} label="Robots" layout="list" />)
-    const facts = screen.getByText((_, el) => el?.textContent === "North gate · 82 %" && el.classList.contains("truncate"))
+    render(
+      <ResponsiveTable
+        rows={robots.slice(0, 1)}
+        columns={withNote}
+        rowKey={(r) => r.id}
+        label="Robots"
+        layout="list"
+      />,
+    )
+    const facts = screen.getByText(
+      (_, el) => el?.textContent === "North gate · 82 %" && el.classList.contains("truncate"),
+    )
     const prose = screen.getByText(note)
     expect(prose.className).toContain("whitespace-normal")
     expect(prose.className).not.toContain("truncate")
@@ -166,7 +222,16 @@ describe("ResponsiveTable", () => {
   it("shows the empty state in one spanning cell, or alone on a phone", () => {
     width = 800
     const empty = <p>No robots match</p>
-    render(<ResponsiveTable label="Robots" rows={[]} columns={columns} rowKey={(r: Robot) => r.id} rowActions={() => null} empty={empty} />)
+    render(
+      <ResponsiveTable
+        label="Robots"
+        rows={[]}
+        columns={columns}
+        rowKey={(r: Robot) => r.id}
+        rowActions={() => null}
+        empty={empty}
+      />,
+    )
     expect(screen.getByText("No robots match").closest("td")!.colSpan).toBe(6)
     width = 360
     act(() => observers.forEach((o) => o()))

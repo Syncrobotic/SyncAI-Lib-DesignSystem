@@ -1,4 +1,4 @@
-// @syncrobotic/route-progress v0.53.0 · update: npx shadcn add @syncrobotic/route-progress --overwrite
+// @syncrobotic/route-progress v0.64.0 · update: npx shadcn add @syncrobotic/route-progress --overwrite
 "use client"
 
 import * as React from "react"
@@ -78,7 +78,11 @@ export function RouteProgress({
         if (done && e.target === e.currentTarget) setPhase("hidden")
       }}
       // Below the status bar and a notch when the page runs full screen (safe area).
-      className={cn("pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-60 h-1", done && "animate-disappear [animation-delay:var(--motion-fast)]", className)}
+      className={cn(
+        "pointer-events-none fixed inset-x-0 top-[env(safe-area-inset-top)] z-60 h-1",
+        done && "animate-disappear [animation-delay:var(--motion-fast)]",
+        className,
+      )}
     >
       {/* Creeps towards 90 % over 8 s and never claims to be done. Under reduced motion there is no creep to watch, so the
           bar is the whole width at once: it says "loading" without pretending to know how far. */}

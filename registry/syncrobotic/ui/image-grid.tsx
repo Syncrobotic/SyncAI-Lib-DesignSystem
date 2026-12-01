@@ -1,4 +1,4 @@
-// @syncrobotic/image-grid v0.53.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
+// @syncrobotic/image-grid v0.64.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
 "use client"
 
 import * as React from "react"
@@ -269,12 +269,20 @@ export function ImageGrid({
           const hidden = !!item.restricted && !revealed.has(item.id)
           const interactive = picking || opens
           const face = (
-            <span className={cn("block w-full overflow-hidden rounded-sm bg-muted", aspects[aspect], item.restricted && "animate-fade-in")}>
+            <span
+              className={cn(
+                "block w-full overflow-hidden rounded-sm bg-muted",
+                aspects[aspect],
+                item.restricted && "animate-fade-in",
+              )}
+            >
               {isBroken ? (
                 <Broken name={item.name} label={labels.broken} />
               ) : renderTile ? (
                 // The face fills the aspect box; the grid keeps the shape and the failed state.
-                <span className="block size-full [&>*]:size-full">{renderTile(item, { onError: () => markBroken(item.id) })}</span>
+                <span className="block size-full [&>*]:size-full">
+                  {renderTile(item, { onError: () => markBroken(item.id) })}
+                </span>
               ) : (
                 <img
                   src={item.src}
@@ -311,7 +319,8 @@ export function ImageGrid({
                 className={cn("w-full", aspects[aspect])}
               >
                 {interactive ? (
-                  <button data-slot="image-grid-item"
+                  <button
+                    data-slot="image-grid-item"
                     type="button"
                     role={single ? "radio" : undefined}
                     aria-checked={single ? isSelected : undefined}
@@ -320,7 +329,7 @@ export function ImageGrid({
                     tabIndex={single ? (item.id === tabStop ? 0 : -1) : undefined}
                     onKeyDown={single ? (e) => onRadioKey(e, item.id) : undefined}
                     onClick={() => (picking ? toggle(item.id) : show(i))}
-                    className="press relative block w-full rounded-sm"
+                    className="relative block w-full press rounded-sm"
                     // A face of your own may hold more words than the picture's; the tile is named by its alt either way.
                     aria-label={renderTile && !isBroken ? item.alt : undefined}
                   >
@@ -338,13 +347,18 @@ export function ImageGrid({
                     aria-haspopup="dialog"
                     onClick={() => show(i, true)}
                     className={cn(
-                      "press absolute top-0 right-0 flex size-(--h-md) items-center justify-center rounded-sm text-foreground",
+                      "absolute top-0 right-0 flex size-(--h-md) press items-center justify-center rounded-sm text-foreground",
                       // On a small tile the plate sits in the corner of its 44 px target, so it covers less of the picture.
                       size === "sm" && "items-start justify-end p-2",
                     )}
                   >
                     {/* A small plate under the icon, so it reads on any picture without covering the corner. */}
-                    <span className={cn("flex items-center justify-center bg-card ring-1 ring-border", size === "sm" ? "size-6 rounded-2xs" : "size-8 rounded-xs")}>
+                    <span
+                      className={cn(
+                        "flex items-center justify-center bg-card ring-1 ring-border",
+                        size === "sm" ? "size-6 rounded-2xs" : "size-8 rounded-xs",
+                      )}
+                    >
                       <ZoomIn aria-hidden="true" className="size-4" />
                     </span>
                   </button>
@@ -381,7 +395,12 @@ export function ImageGrid({
 /** A picture that could not load: the image-off icon and the file name, in the tile's shape. */
 function Broken({ name, label, large }: { name: string; label: string; large?: boolean }) {
   return (
-    <span className={cn("flex size-full flex-col items-center justify-center gap-2 p-2 text-center text-muted-foreground", large ? "text-sm" : "text-xs")}>
+    <span
+      className={cn(
+        "flex size-full flex-col items-center justify-center gap-2 p-2 text-center text-muted-foreground",
+        large ? "text-sm" : "text-xs",
+      )}
+    >
       <ImageOff aria-hidden="true" className={large ? "size-6" : "size-5"} />
       <span className="line-clamp-2 break-all">
         <span className="sr-only">{label}: </span>
@@ -399,15 +418,29 @@ function Picked({ on, round }: { on: boolean; round?: boolean }) {
   const swap = "transition-opacity duration-(--motion-fast) ease-(--ease-standard)"
   return (
     <>
-      <span aria-hidden="true" className={cn("pointer-events-none absolute inset-0 rounded-sm ring-4 ring-ring ring-inset", swap, on ? "opacity-100" : "opacity-0")} />
-      <span aria-hidden="true" className={cn("pointer-events-none absolute inset-1 rounded-xs ring-2 ring-card ring-inset", swap, on ? "opacity-100" : "opacity-0")} />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-0 rounded-sm ring-4 ring-ring ring-inset",
+          swap,
+          on ? "opacity-100" : "opacity-0",
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute inset-1 rounded-xs ring-2 ring-card ring-inset",
+          swap,
+          on ? "opacity-100" : "opacity-0",
+        )}
+      />
       {round ? (
         <span
           aria-hidden="true"
           className={cn(
             "absolute top-2 left-2 flex size-6 items-center justify-center rounded-full",
             "transition-colors duration-(--motion-fast) ease-(--ease-standard)",
-            on ? "bg-primary ring-1 ring-card" : "ring-2 ring-card ring-inset outline-1 outline-foreground",
+            on ? "bg-primary ring-1 ring-card" : "ring-2 ring-card outline-1 outline-foreground ring-inset",
           )}
         >
           <span className={cn("size-2 rounded-full bg-primary-foreground", swap, on ? "opacity-100" : "opacity-0")} />
@@ -420,7 +453,9 @@ function Picked({ on, round }: { on: boolean; round?: boolean }) {
             "transition-colors duration-(--motion-fast) ease-(--ease-standard)",
             // Not picked: an empty box, a card-coloured line with a foreground edge, so it reads on light and dark pictures
             // without becoming a solid square.
-            on ? "bg-primary text-primary-foreground ring-card" : "text-transparent ring-2 ring-card ring-inset outline-1 outline-foreground",
+            on
+              ? "bg-primary text-primary-foreground ring-card"
+              : "text-transparent ring-2 ring-card outline-1 outline-foreground ring-inset",
           )}
         >
           <Check className="size-4" />
@@ -491,7 +526,12 @@ function Lightbox({
   const hidden = !!item.restricted && !revealed.has(item.id)
   return (
     <Dialog open={index !== null} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent ref={content} closeLabel={labels.close} onCloseAutoFocus={onCloseAutoFocus} className="max-w-4xl gap-3 max-sm:p-4">
+      <DialogContent
+        ref={content}
+        closeLabel={labels.close}
+        onCloseAutoFocus={onCloseAutoFocus}
+        className="max-w-4xl gap-3 max-sm:p-4"
+      >
         <div className="flex min-w-0 flex-col gap-1 pr-8">
           <DialogTitle className="truncate">{item.name}</DialogTitle>
           <DialogDescription className="tabular-nums">{labels.position(i + 1, total)}</DialogDescription>
@@ -502,7 +542,14 @@ function Lightbox({
         </p>
         <div className="flex aspect-4/3 max-h-[65dvh] w-full items-center justify-center overflow-hidden rounded-sm bg-muted">
           {hidden ? (
-            <RestrictedPreview key={item.id} restricted reason={item.reason} label={labels.reveal} onReveal={() => onReveal(item)} className="size-full">
+            <RestrictedPreview
+              key={item.id}
+              restricted
+              reason={item.reason}
+              label={labels.reveal}
+              onReveal={() => onReveal(item)}
+              className="size-full"
+            >
               {null}
             </RestrictedPreview>
           ) : broken.has(item.id) ? (

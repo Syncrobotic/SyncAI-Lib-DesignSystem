@@ -13,7 +13,11 @@ export const overviews: Record<string, Overview> = {
       "A fact that opens what it counts: a MetaPill with `href`.",
       "A robot, job or dataset whose state matters: `status` with an InlineStatus.",
     ],
-    instead: ["A title inside a card: the card's own heading.", "The app's own frame: `app-shell`.", "A section further down the page: `section-header`."],
+    instead: [
+      "A title inside a card: the card's own heading.",
+      "The app's own frame: `app-shell`.",
+      "A section further down the page: `section-header`.",
+    ],
   },
   "section-header": {
     use: [
@@ -31,8 +35,16 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "chip-group": {
-    use: ["A quick filter above a list: task, site, tier.", "A facet where people pick two or three values at once.", "Saved views as links, so the choice lives in the URL."],
-    instead: ["A long list of options to tick: checkboxes in a `field`.", "A query of several fields and rules: `filters`.", "Two to four views of the same data: `segmented-control`."],
+    use: [
+      "A quick filter above a list: task, site, tier.",
+      "A facet where people pick two or three values at once.",
+      "Saved views as links, so the choice lives in the URL.",
+    ],
+    instead: [
+      "A long list of options to tick: checkboxes in a `field`.",
+      "A query of several fields and rules: `filters`.",
+      "Two to four views of the same data: `segmented-control`.",
+    ],
   },
   facets: {
     use: [
@@ -52,7 +64,10 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "filter-form": {
-    use: ["A catalog or log whose filtered view should be shareable and survive Back.", "Any page where changing a filter resets the page number."],
+    use: [
+      "A catalog or log whose filtered view should be shareable and survive Back.",
+      "Any page where changing a filter resets the page number.",
+    ],
     instead: ["Filters on data already in the browser: filter in state, as `data-grid` does."],
   },
   filters: {
@@ -69,13 +84,16 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "The value is a plain array of { id, field, operator, value }; filter rows with filterRows or matchRule, never by reading the chips.",
       "Boolean rules carry null; the operator (is_true, is_false) is the whole rule.",
-      "Dates are \"yyyy-MM-dd\" strings, not Date objects, so the rules stay serialisable.",
+      'Dates are "yyyy-MM-dd" strings, not Date objects, so the rules stay serialisable.',
       "FilterViews compares rules with rulesEqual (ids ignored, any order); it keeps no views itself: add the one onSave hands you to `views`.",
     ],
   },
   "search-field": {
     use: ["The search in an app's top bar.", "The query box on a results page (`live`)."],
-    instead: ["Filtering a list on the page: an `input-group` with a search icon.", "Picking from a known list as you type: `autocomplete`."],
+    instead: [
+      "Filtering a list on the page: an `input-group` with a search icon.",
+      "Picking from a known list as you type: `autocomplete`.",
+    ],
   },
   "theme-toggle": {
     use: ["Settings, or the corner of an app's top bar."],
@@ -86,12 +104,21 @@ export const overviews: Record<string, Overview> = {
     instead: ["Work inside the page: `progress` or a `skeleton`."],
   },
   "share-bar": {
-    use: ["Images by use, label sources, a dataset's tiers.", "Inside a table cell without a legend, or on its own with `legend`.", "Parts people follow to a filtered list: `href` on a segment makes its legend entry a link.", "A list with one bar per row under one ShareLegend."],
-    instead: ["Values over time or many categories: `chart`.", "A single level within a range: `meter`.", "Counts per category, ranked: `bar-list`."],
+    use: [
+      "Images by use, label sources, a dataset's tiers.",
+      "Inside a table cell without a legend, or on its own with `legend`.",
+      "Parts people follow to a filtered list: `href` on a segment makes its legend entry a link.",
+      "A list with one bar per row under one ShareLegend.",
+    ],
+    instead: [
+      "Values over time or many categories: `chart`.",
+      "A single level within a range: `meter`.",
+      "Counts per category, ranked: `bar-list`.",
+    ],
   },
   "bar-list": {
     use: [
-      "\"Items by class\" or \"files by format\" on a dataset's card, the top 5 to 10.",
+      '"Items by class" or "files by format" on a dataset\'s card, the top 5 to 10.',
       "Several small rankings on one data page, each inside its own card.",
       "The top classes of a row, inside a table cell.",
       "Rows that lead to the list filtered to them, with `href`.",
@@ -114,7 +141,10 @@ export const overviews: Record<string, Overview> = {
       "Comparing two versions of a model or of a dataset's labels on the same picture.",
       "Showing what a camera saw when an event fired, with the object that fired it.",
     ],
-    instead: ["Many pictures at once, without marks: `image-grid`.", "Drawing or editing boxes: a labelling tool; this one shows and selects, it does not edit."],
+    instead: [
+      "Many pictures at once, without marks: `image-grid`.",
+      "Drawing or editing boxes: a labelling tool; this one shows and selects, it does not edit.",
+    ],
     notes: [
       "Annotation coordinates are image pixels, not percentages or CSS pixels; `width` and `height` are the picture's natural size.",
       "Without `onSelectedChange` the picture is one role=img with a generated summary; with it, a group of buttons with aria-pressed. Do not wrap it in another button.",
@@ -126,10 +156,13 @@ export const overviews: Record<string, Overview> = {
   "grounded-text": {
     use: [
       "A vision-language model's caption, where each object's name matches a box.",
-      "A model's reasoning with grounding, where \"8 zebras\" is linked to 8 points.",
+      'A model\'s reasoning with grounding, where "8 zebras" is linked to 8 points.',
       "A review or evaluation note beside an annotated frame.",
     ],
-    instead: ["A picture with marks and no text: `annotated-image`.", "Marks listed with their details: `annotated-image` with a details panel on select."],
+    instead: [
+      "A picture with marks and no text: `annotated-image`.",
+      "Marks listed with their details: `annotated-image` with a details panel on select.",
+    ],
     notes: [
       "Offsets are character offsets into `text` (JavaScript string indices, as Python's `start_idx` / `end_idx` for text without emoji). Spans must not overlap.",
       "`fromGrounding(text, groundings, { width, height, scale })` builds `annotations` and `spans`; `scale` is the range of the model's coordinates (1, 100, 1000), left out for pixels.",
@@ -266,7 +299,10 @@ export const overviews: Record<string, Overview> = {
       "What was just uploaded, as a strip under the upload field.",
       "A gallery whose tiles open the app's own detail Sheet (with `onOpen`).",
     ],
-    instead: ["Files that are not pictures, or a queue with progress: `attachment`.", "One preview someone must ask to see: `restricted-preview`."],
+    instead: [
+      "Files that are not pictures, or a queue with progress: `attachment`.",
+      "One preview someone must ask to see: `restricted-preview`.",
+    ],
     notes: [
       "Placeholders and tests must not load external URLs; draw the picture in code (an SVG data URI).",
       "Selection is `aria-pressed` on each tile; do not add a separate checkbox.",
@@ -293,7 +329,7 @@ export const overviews: Record<string, Overview> = {
       "Offer `RobotMapList` beside `RobotMap` and share `selectedId` / `onSelect` between them; `lint:rules` asks for it in a block.",
       "Coordinates are metres from the plan's top-left, y down; `heading` is degrees clockwise from the plan's top (0 up, 90 right).",
       "From a ROS map frame (y up, yaw in radians counter-clockwise from +x) with the plan's bottom-left at (originX, originY): `x = xRos − originX`, `y = height − (yRos − originY)`, `heading = 90 − yaw × 180 / π`.",
-      "`floorplan` is an image URL stretched over `width` × `height`, or SVG drawn in metres (add `vectorEffect=\"non-scaling-stroke\"` to keep hairlines thin when zoomed).",
+      '`floorplan` is an image URL stretched over `width` × `height`, or SVG drawn in metres (add `vectorEffect="non-scaling-stroke"` to keep hairlines thin when zoomed).',
       "By default the frame keeps the site's proportions (at most 75 % of the screen's height); `fill` makes it fill its parent, for a full-screen map.",
       "`grid` takes a ROS `nav_msgs/OccupancyGrid` as it arrives (`width`, `height`, `resolution`, `origin` from `info`; `data` as an `Int8Array` or `number[]`, row 0 at the bottom).",
       "Free cells are the map's surface, occupied ones a muted grey at their probability, unknown ones the no-data hatch; never a status colour.",
@@ -302,7 +338,7 @@ export const overviews: Record<string, Overview> = {
       "`costmap` takes the same message and lays the accent's ramp (clear at 0, 60 % at lethal) under the grid's walls, or over the `floorplan`, with a legend in words. Unknown costs stay clear. One image encodes at a time; updates that arrive faster are skipped.",
       "`scans` takes ROS `sensor_msgs/LaserScan`s, each with its `robotId`, drawn as dots from that robot's current pose: beam i at `heading` turned `angleMin + i × angleIncrement` counter-clockwise. `scanToPoints(scan, robot)` gives the same points.",
       "NaN, ±Infinity and readings outside rangeMin–rangeMax are skipped; a robot with no heading draws no scan. The laser is taken to be at the robot's centre: transform the scan to the base frame first if it is not.",
-      "Scan dots are the ink colour by default, darker than the grid's grey walls, so a hit reads against its wall; `scanColor=\"chart-1\"` sets them apart further. One path per scan, so 10 robots × 1080 beams stay smooth.",
+      'Scan dots are the ink colour by default, darker than the grid\'s grey walls, so a hit reads against its wall; `scanColor="chart-1"` sets them apart further. One path per scan, so 10 robots × 1080 beams stay smooth.',
       "Editing is controlled: `mode` is `view` (default), `goal`, `waypoints` or `zone`. The map draws the app's `goal`, `waypoints` and `zones` and reports `onGoal`, `onWaypointsChange`, `onZoneDraw` and `onZonesChange` (`editableZones`).",
       "It keeps only half-done input (a goal being pointed, an open zone) and drops it on a mode change. A cancelled move (Esc, a second finger, a cancelled pointer) re-sends the list unchanged.",
       "The selected or carried waypoint is tracked by value, so Delete and Esc still act on it after the app changes the list, or on none if it is gone.",
@@ -326,7 +362,7 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: [
       "Watching a route being driven: `robot-map` with `paths` (and `route-progress` for how far along).",
-      "One goal, sent now: `robot-map` with `mode=\"goal\"`.",
+      'One goal, sent now: `robot-map` with `mode="goal"`.',
       "Reordering a plain list with no places: `sortable`.",
     ],
     notes: [
@@ -395,7 +431,7 @@ export const overviews: Record<string, Overview> = {
       "A mode banner, a legend or a Stale notice over a map or a canvas.",
       "The zoom and fit group in the bottom left of a view.",
       "A message over a whole view (Reconnecting), on the scrim.",
-      "Paused, or a camera's alarm, over a video picture (`variant=\"scrim\"` or Float).",
+      'Paused, or a camera\'s alarm, over a video picture (`variant="scrim"` or Float).',
     ],
     instead: [
       "A message that a view has nothing to show: `empty-state`.",
@@ -417,12 +453,12 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "The kit's only three.js item: `three` and `urdf-loader` install with it and nowhere else. Load the component lazily (`next/dynamic` with `ssr: false`, or `React.lazy`) so other screens do not download three.js.",
       "The URDF comes as text (`urdf`) or a URL (`urdfUrl`); while the app is still fetching it, pass `loading`. `package://` paths resolve through `packages` (a map of package name to URL) or under `meshBaseUrl`.",
-      "`up` is `\"z\"` for ROS (REP 103: x forward, y left, z up), and the axes gizmo says Forward, Left and Up. Pass `\"y\"` for a model exported y-up.",
+      '`up` is `"z"` for ROS (REP 103: x forward, y left, z up), and the axes gizmo says Forward, Left and Up. Pass `"y"` for a model exported y-up.',
       "It draws only when something changes (joint values, camera, size, theme) and frees its geometry, materials and WebGL context on unmount. A lost context says so and comes back by itself; one not back within 5 s says the view could not be restored, and Load again draws it on a new canvas.",
       "An update is a change of joint values or of `updatedAt`, not a new `joints` object, so an inline record rebuilt on each render neither keeps the view fresh nor flips it in and out of Stale. Without `updatedAt`, a robot holding still goes stale; pass the message's stamp.",
       "Mesh paths may carry a query string (`base.stl?v=2`). An absolute http(s) mesh URL in a URDF is fetched as written: a plain GET, with no credentials sent to another origin (a same-origin URL carries the page's cookies, as any fetch does). Check a URDF from an untrusted source before showing it.",
       "Without WebGL (or with `webgl={false}`, for a device that should not draw 3D) it lists each joint's position in words, highlighted ones marked: the same facts, nothing hidden.",
-      "The view is one Tab stop with `role=\"img\"` and a summary (robot, joint count, highlighted joints with their values). Its reset and fit buttons are out of the Tab order; 0 and F do the same.",
+      'The view is one Tab stop with `role="img"` and a summary (robot, joint count, highlighted joints with their values). Its reset and fit buttons are out of the Tab order; 0 and F do the same.',
       "Every string is in `labels`, including `jointValue` (degrees and millimetres by default), `poseValue` for planar and floating joints and `formatTime` for the last update.",
       "Colours come from the theme (`--chart-1` into `--track`, from 20 %) and follow theme and contrast changes; under forced colours (Windows High Contrast) the points are CanvasText on Canvas.",
       "The footer shows the scale with its ends in words, the point count and, once the camera has moved, how long the last frame took to draw on the GPU.",
@@ -444,7 +480,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Offer `GraphList` beside `Graph` (a Graph / List switch with SegmentedControl), as charts offer `ChartTable`; `lint:rules` asks for it in a block.",
       "Edges are `{ from, to }`, where `from` is an input of `to`. An edge that closes a cycle, points at a missing node or at itself is left out, with a warning in development.",
-      "Node ids must be unique. Labels are plain text: they start each node's accessible name, which then lists its inputs and outputs (\"Box labels v7, 48,210 boxes, from Hall B captures, to Dataset v3\").",
+      'Node ids must be unique. Labels are plain text: they start each node\'s accessible name, which then lists its inputs and outputs ("Box labels v7, 48,210 boxes, from Hall B captures, to Dataset v3").',
       "`badge` is a string, not an element: it is drawn as the kit's outline tag and read in the node's name. Do not put a status in it; that is `status`.",
       "Pass `labels` (from, to, status words, instructions, inputs, outputs, loading) and `empty` to translate.",
     ],
@@ -461,10 +497,18 @@ export const overviews: Record<string, Overview> = {
       "A sequence a person goes through: `stepper`.",
       "Thousands of log lines: `data-grid` with virtual rows.",
     ],
-    notes: ["formatDuration(ms) gives 840 ms, 1.2 s, 2 m 05 s.", "Nest a Trace inside a TraceItem for sub-steps; size and total are inherited."],
+    notes: [
+      "formatDuration(ms) gives 840 ms, 1.2 s, 2 m 05 s.",
+      "Nest a Trace inside a TraceItem for sub-steps; size and total are inherited.",
+    ],
   },
   marker: {
-    use: ["Day breaks in an event feed.", "Where an operator took over or autonomy resumed.", "An unread line in a log.", "Dense tool-call or command logs."],
+    use: [
+      "Day breaks in an event feed.",
+      "Where an operator took over or autonomy resumed.",
+      "An unread line in a log.",
+      "Dense tool-call or command logs.",
+    ],
     instead: ["A plain divider with no label: `separator`.", "Steps with durations and details: `trace`."],
     notes: [
       "Marker reads as text, not a separator role, so the label is announced.",
@@ -473,18 +517,32 @@ export const overviews: Record<string, Overview> = {
   },
   stepper: {
     use: ["Commissioning a robot.", "An import or upload wizard.", "A pre-shift checklist done in order."],
-    instead: ["Sections of one page: `tabs`.", "Progress of a machine task: `progress`.", "Asking the questions themselves: `questionnaire`."],
-    notes: ["value starts at 1; a value past the last step marks all done.", 'navigable="done" lets people click back to finished steps only.'],
+    instead: [
+      "Sections of one page: `tabs`.",
+      "Progress of a machine task: `progress`.",
+      "Asking the questions themselves: `questionnaire`.",
+    ],
+    notes: [
+      "value starts at 1; a value past the last step marks all done.",
+      'navigable="done" lets people click back to finished steps only.',
+    ],
   },
   timeline: {
     use: ["What a robot did on a shift.", "How an incident unfolded.", "Maintenance and release history."],
     instead: ["A sortable, filterable log: `data-grid`.", "Steps someone has to go through: `stepper`."],
-    notes: ["`status` draws the status glyph (or colours the icon); colour only for warning and danger, never on the title.", "TimelineHeading groups events by day."],
+    notes: [
+      "`status` draws the status glyph (or colours the icon); colour only for warning and danger, never on the title.",
+      "TimelineHeading groups events by day.",
+    ],
   },
   scrollspy: {
     use: ["Long settings or detail pages.", "Docs pages.", "A robot's detail panel with many sections."],
     instead: ["Separate views people switch between: `tabs`."],
-    notes: ["useScrollspy(ids) alone gives the current id for a custom display.", "The rail sits beside the content only from sm up (`hidden sm:flex`): on a phone it would leave the content a column a few words wide. Use `variant=\"pills\"` above the content there.", "Links move focus to the section, so keyboard users land there."],
+    notes: [
+      "useScrollspy(ids) alone gives the current id for a custom display.",
+      'The rail sits beside the content only from sm up (`hidden sm:flex`): on a phone it would leave the content a column a few words wide. Use `variant="pills"` above the content there.',
+      "Links move focus to the section, so keyboard users land there.",
+    ],
   },
   sidebar: {
     use: [
@@ -502,7 +560,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "One SidebarProvider around the Sidebar and the page beside it (SidebarInset); SidebarTrigger and useSidebar only work inside it. Give the provider the frame's height (`h-dvh`), or let the page scroll beside the sticky sidebar.",
       "Each SidebarMenuButton leads with its icon and passes `tooltip` with its name: on the rail the icon is all that shows. With a link, use asChild and put the icon, a <span> with the name, then SidebarMenuBadge or SidebarMenuTag inside the link, so the count is part of its name.",
-      "Mark the current page with isActive (aria-current=\"page\"). For a page under a section, mark its SidebarMenuSubButton, give the section aria-current=\"true\", and isActive only on the rail, where its pages are hidden.",
+      'Mark the current page with isActive (aria-current="page"). For a page under a section, mark its SidebarMenuSubButton, give the section aria-current="true", and isActive only on the rail, where its pages are hidden.',
       "The cookie is read on the client after hydration. With server rendering, read `sidebar_state` (SIDEBAR_COOKIE_NAME) on the server and pass it as defaultOpen, so a collapsed sidebar does not open for a moment first.",
       "Below 768 px it is a sheet, decided in JavaScript; pass isMobile to fix the form in a preview or a test.",
       'Two triggers can share the toggle: `show="expanded"` in SidebarHeader shows only while the column is open (never on phones), `show="collapsed"` in the top bar only while it is a rail or hidden (always on phones, hidden by CSS from 768 px before hydration).',
@@ -514,7 +572,11 @@ export const overviews: Record<string, Overview> = {
   },
   "navigation-menu": {
     use: ["A marketing or docs site header.", "A portal with a few product areas."],
-    instead: ["An app's own sections: `sidebar`.", "Actions on a thing: `dropdown-menu`.", "A path to the current page: `breadcrumb`."],
+    instead: [
+      "An app's own sections: `sidebar`.",
+      "Actions on a thing: `dropdown-menu`.",
+      "A path to the current page: `breadcrumb`.",
+    ],
     notes: [
       "Use NavigationMenuLink (or navigationMenuTriggerStyle on it) for plain top-level links.",
       "viewport={false} puts each panel under its own trigger.",
@@ -523,7 +585,10 @@ export const overviews: Record<string, Overview> = {
   questionnaire: {
     use: ["Pre-shift checklists.", "Incident follow-up questions.", "Feedback and site surveys."],
     instead: ["A form of named fields (name, address): `field`.", "Only showing progress through steps: `stepper`."],
-    notes: ["Answers are keyed by question id; onSubmit gets them all.", "QuestionField draws one question on its own inside your form."],
+    notes: [
+      "Answers are keyed by question id; onSubmit gets them all.",
+      "QuestionField draws one question on its own inside your form.",
+    ],
   },
   "data-grid": {
     use: [
@@ -536,7 +601,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Column header: DataGridColumnHeader gives sort, pin and hide in one menu.",
       "selectColumn() and expandColumn() are ready-made columns; renderSubRow goes in the table's meta.",
-      "Build the table with useTable({ features: tableFeatures({ ...dataGridFeatures, …row models }) }); keep the file's \"use no memo\".",
+      'Build the table with useTable({ features: tableFeatures({ ...dataGridFeatures, …row models }) }); keep the file\'s "use no memo".',
       "Give each column meta.label so the visibility menu names it.",
       "Keep getRowId stable so selection survives sorting.",
       "data and columns must keep their identity between renders; an inline array (`rows.slice(0, 6)`, `[]`) re-renders forever once state auto-resets.",
@@ -563,7 +628,7 @@ export const overviews: Record<string, Overview> = {
       'Following stops when the reader scrolls up, opens a line, uses the keyboard or goes to a match; it resumes at the end, with End, or with "Jump to latest" docked in the footer. While paused the top line stays put as old lines drop or filters change.',
       "Rows are measured, so wrapped and opened lines take their real height; a row is `--h-sm` (36 px with a mouse, 44 on touch). The toolbar is one height, the search field's `--h-md`.",
       "An opened line's detail is a band of its row: wide, the message cell spans the columns on a CSS subgrid, with names under the time and values under the level, and one Copy line. The footer's Copy appears only for two or more selected lines (C copies one).",
-      "The rows component opts out of the React Compiler (\"use no memo\") because TanStack Virtual answers through methods on one object; the rest of the viewer compiles.",
+      'The rows component opts out of the React Compiler ("use no memo") because TanStack Virtual answers through methods on one object; the rest of the viewer compiles.',
       "Every word is in `labels`, including `ago` for time ago and `announce`; `locale` formats times and counts.",
     ],
   },
@@ -580,7 +645,7 @@ export const overviews: Record<string, Overview> = {
     ],
     notes: [
       "`Citations` is a provider with no element of its own: it holds the sources, which number is highlighted (`onActiveChange` reports it) and where a jump came from.",
-      "A marker is an `<a href=\"#…\">` to its entry, so it works before the script; with it, focus moves to the entry (scrolled into view, instantly under reduced motion) and the way back appears there.",
+      'A marker is an `<a href="#…">` to its entry, so it works before the script; with it, focus moves to the entry (scrolled into view, instantly under reduced motion) and the way back appears there.',
       "The highlight follows the pointer (not touch) and keyboard focus; a click is a jump, not a hover.",
       "`citationLocation` writes a source's line: its `location`, or its URL's host without www. and its path.",
     ],
@@ -592,7 +657,7 @@ export const overviews: Record<string, Overview> = {
       "Release notes or help text an LLM writes for operators.",
     ],
     instead: [
-      "A streamed answer with a status, Stop and reading aloud: `streaming-text` with `format=\"markdown\"`.",
+      'A streamed answer with a status, Stop and reading aloud: `streaming-text` with `format="markdown"`.',
       "Text written by people with formatting tools: a rich-text editor's own renderer.",
       "Code alone: `code-block`; a path or a key in a sentence: `code`.",
     ],
@@ -620,7 +685,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Controlled: the product appends each chunk to `text` and sets `phase`. React batches the renders, and each paragraph is its own element, so only the last one changes while it grows. There is no imperative append: token rates do not need one.",
       "The status row keeps its height (`--h-md`) in every phase and sits above the text, so Stop never moves while the answer grows; the Spinner appears after 300 ms in a fixed box and stands still under reduced motion.",
-      "The status words are a polite live region (role=status): each phase is said once. With `announce=\"text\"` (default) a second polite region reads the answer in whole sentences, at most every `announceEveryMs` (5 s), and the rest when it ends; an answer that mounts finished is not read.",
+      'The status words are a polite live region (role=status): each phase is said once. With `announce="text"` (default) a second polite region reads the answer in whole sentences, at most every `announceEveryMs` (5 s), and the rest when it ends; an answer that mounts finished is not read.',
       "When Stop leaves with the phase it ended and had focus, focus moves to the status words (tabIndex -1), not the top of the page.",
       "Timing: durations given (`durationMs`, `firstTokenMs`) win over the timestamps (`startedAt`, `firstTokenAt`, `finishedAt`); `streamingTextTiming` and `formatDuration` are exported.",
       "Every word is in `labels` (`streamingTextLabels` in `labels-zh-tw`), including `queued`, `done` and `stopped` as functions; `locale` formats the numbers.",
@@ -695,35 +760,60 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "No dependencies: following, letting go and scroll anchoring are a scroll listener, a ResizeObserver and a MutationObserver. The browser's own `overflow-anchor` is off on the viewport (Safari has none), so every browser behaves alike.",
       "At the bottom means within 32 px. Only a move up lets go, so content growing under a following view never stops it.",
-      "Announcements: a turn appended complete is read once (\"Assistant, 14:02: …\", at most 600 characters); one that streamed is read when it ends only if it holds no StreamingText. Turns present at mount, put in front, or with `role=\"user\"` are never read.",
+      'Announcements: a turn appended complete is read once ("Assistant, 14:02: …", at most 600 characters); one that streamed is read when it ends only if it holds no StreamingText. Turns present at mount, put in front, or with `role="user"` are never read.',
       "On phones: put it and the prompt composer in a flex column 100dvh tall, the scroller `min-h-0 flex-1`; the on-screen keyboard then shrinks the scroller, not the composer.",
       "Every word is in `labels` (`messageScrollerLabels` in labels-zh-tw); `locale` formats the count.",
     ],
   },
   sortable: {
     use: ["Waypoint and patrol order.", "Rule priorities.", "Column order, camera layout, playlist steps."],
-    instead: ["Ordering by a value (date, name): sort a `table` or `data-grid`.", "Moving items between lists: compose dnd-kit directly."],
-    notes: ["Order lives in your state; onValueChange gets the new array.", "Touch drags start after a short press so the page still scrolls.", "A click or tap on a handle opens Move up and Move down, so no move needs a drag."],
+    instead: [
+      "Ordering by a value (date, name): sort a `table` or `data-grid`.",
+      "Moving items between lists: compose dnd-kit directly.",
+    ],
+    notes: [
+      "Order lives in your state; onValueChange gets the new array.",
+      "Touch drags start after a short press so the page still scrolls.",
+      "A click or tap on a handle opens Move up and Move down, so no move needs a drag.",
+    ],
   },
   resizable: {
     use: ["A map beside a robot list.", "A camera above an event log.", "An editor beside its preview."],
     instead: ["A panel that slides in over content: `sheet`.", "Fixed app chrome: the app-shell block."],
-    notes: ["autoSaveId on the group remembers sizes in the browser; give each panel an id.", "collapsible panels collapse when dragged past their minSize.", "Double-click a handle to put its panel back to its default size.", "A focused handle shows a step on each side: a click or tap moves it 5%, so resizing needs no drag."],
+    notes: [
+      "autoSaveId on the group remembers sizes in the browser; give each panel an id.",
+      "collapsible panels collapse when dragged past their minSize.",
+      "Double-click a handle to put its panel back to its default size.",
+      "A focused handle shows a step on each side: a click or tap moves it 5%, so resizing needs no drag.",
+    ],
   },
   "file-upload": {
-    use: ["Maps, logs and recordings uploaded to a site.", "A single photo or avatar.", "A compact attach row in a form."],
+    use: [
+      "Maps, logs and recordings uploaded to a site.",
+      "A single photo or avatar.",
+      "A compact attach row in a form.",
+    ],
     instead: ["Showing files already attached: `attachment`."],
-    notes: ['accept uses the input\'s syntax: "image/*,.pgm".', "The upload itself and its progress are yours; FileUpload only selects."],
+    notes: [
+      'accept uses the input\'s syntax: "image/*,.pgm".',
+      "The upload itself and its progress are yours; FileUpload only selects.",
+    ],
   },
   attachment: {
     use: ["Upload queues with progress.", "Files attached to an incident or message.", "Image strips with previews."],
     instead: ["Picking files: `file-upload`.", "A file browser with many columns: `data-grid`."],
-    notes: ["variant row, chip or image; status idle, uploading, done or error.", "Pass previewUrl (an object URL) for images."],
+    notes: [
+      "variant row, chip or image; status idle, uploading, done or error.",
+      "Pass previewUrl (an object URL) for images.",
+    ],
   },
   "file-type": {
     use: ["File rows, upload queues and file browsers.", "Showing the format of a log, map or model."],
     instead: ["A generic icon surface: `icon-tile`."],
-    notes: ["familyOf(name) tells you the family (map, model, data…) for your own logic.", "label overrides the written extension (db3 → ROS2)."],
+    notes: [
+      "familyOf(name) tells you the family (map, model, data…) for your own logic.",
+      "label overrides the written extension (db3 → ROS2).",
+    ],
   },
   autocomplete: {
     use: [
@@ -731,7 +821,11 @@ export const overviews: Record<string, Overview> = {
       "Searching a server as you type, with a loading state.",
       "Grouped suggestions, such as robots by kind.",
     ],
-    instead: ["Fewer than about 10 options: `select`.", "A command that does something: `command`.", "Free text with no list: `input`."],
+    instead: [
+      "Fewer than about 10 options: `select`.",
+      "A command that does something: `command`.",
+      "Free text with no list: `input`.",
+    ],
     notes: [
       "The value is the option's value; the field shows its label.",
       "Pass filter={false} and onQueryChange when the server filters, and loading while it works.",
@@ -739,7 +833,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "input-otp": {
-    use: ["Two-step sign-in and verification codes.", "Pairing a robot with a code from its screen.", "A short PIN to release a stop."],
+    use: [
+      "Two-step sign-in and verification codes.",
+      "Pairing a robot with a code from its screen.",
+      "A short PIN to release a stop.",
+    ],
     instead: ["A password: `input` with type password.", "A number with a range: `number-field`."],
     notes: [
       "Set pattern (REGEXP_ONLY_DIGITS) and maxLength to the code's length.",
@@ -757,7 +855,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   calendar: {
-    use: ["Inline on a scheduling page.", "Inside a popover: use `date-selector`, which wraps it.", "Showing which days have events."],
+    use: [
+      "Inline on a scheduling page.",
+      "Inside a popover: use `date-selector`, which wraps it.",
+      "Showing which days have events.",
+    ],
     instead: ["A date field in a form: `date-selector`.", "A time of day: `time-picker`."],
     notes: [
       "Pass today in tests and stories so screenshots stay stable.",
@@ -775,7 +877,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "time-picker": {
-    use: ["Schedules, quiet hours and charging windows.", "Opening-hour slots with some taken.", "Fast entry for people who know the time."],
+    use: [
+      "Schedules, quiet hours and charging windows.",
+      "Opening-hour slots with some taken.",
+      "Fast entry for people who know the time.",
+    ],
     instead: ["A date: `date-selector`.", "A duration: `number-field` with a unit."],
     notes: [
       "step sets minutes between slots; min and max bound them.",
@@ -801,7 +907,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "icon-tile": {
-    use: ["The media of a row or card.", "A status at a glance: a failed run, a warning.", "A feature or category heading."],
+    use: [
+      "The media of a row or card.",
+      "A status at a glance: a failed run, a warning.",
+      "A feature or category heading.",
+    ],
     instead: ["A person: `avatar`.", "A status next to text in a row: `status-glyph` or `status-eyebrow`."],
     notes: [
       "Use the soft or solid tones only for status, never to decorate a category.",
@@ -815,7 +925,10 @@ export const overviews: Record<string, Overview> = {
       "A label, prompt or description before and after an edit.",
       "Reviewing a proposed change to a text before accepting it.",
     ],
-    instead: ["A change of one value (a number, a setting): before → after in a timeline or audit row.", "Code: a code diff viewer with lines and syntax."],
+    instead: [
+      "A change of one value (a number, a setting): before → after in a timeline or audit row.",
+      "Code: a code diff viewer with lines and syntax.",
+    ],
     notes: [
       "Never colour the changes green and red: a removal is not an error. The shape (block and underline, strike) carries the meaning.",
       "Screen readers hear added and removed around each change; pass `labels` to translate them and the summary.",
@@ -823,7 +936,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   kbd: {
-    use: ["Shortcut hints in menus, tooltips and search fields.", "A keyboard reference list.", "Instructions like Hold Space to stop all."],
+    use: [
+      "Shortcut hints in menus, tooltips and search fields.",
+      "A keyboard reference list.",
+      "Instructions like Hold Space to stop all.",
+    ],
     instead: ["A code value or ID in a sentence: `code`."],
     notes: [
       "Icon-only keys (arrows) need sr-only text inside; a <kbd> cannot take an aria-label.",
@@ -849,7 +966,11 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "scroll-area": {
-    use: ["A long log or list inside a card.", "A row of thumbnails that pans sideways.", "A wide table inside a panel."],
+    use: [
+      "A long log or list inside a card.",
+      "A row of thumbnails that pans sideways.",
+      "A wide table inside a panel.",
+    ],
     instead: ["The whole page: let the page scroll.", "A data table with sorting: `table`, which scrolls by itself."],
     notes: [
       "Without a height it never scrolls; set h-* or max-h-*.",
@@ -857,7 +978,10 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "toggle-group": {
-    use: ["A tool or a mode with a single choice: what the next tap on a map does.", "Map layers, notification channels or filter chips where any mix is on."],
+    use: [
+      "A tool or a mode with a single choice: what the next tap on a map does.",
+      "Map layers, notification channels or filter chips where any mix is on.",
+    ],
     instead: [
       "Switching views of the same data, a sort order or a time window: `segmented-control`.",
       "One on/off: `toggle`.",
@@ -884,7 +1008,7 @@ export const overviews: Record<string, Overview> = {
       "Several values about one thing (a robot's facts): `description-list`.",
     ],
     notes: [
-      "Set `trend` from whether the change is good for the reader, not from its sign; only \"bad\" is coloured.",
+      'Set `trend` from whether the change is good for the reader, not from its sign; only "bad" is coloured.',
       "`tone` colours the caption (glyph and words) and needs one that says why; never colour the value or the card yourself.",
       "Pass `unavailable` with the reason instead of value 0 when the source is down or the count is unknown.",
       "`labels` translates the words only screen readers hear (better, worse, loading, unavailable).",
@@ -892,7 +1016,11 @@ export const overviews: Record<string, Overview> = {
   },
   meter: {
     use: ["Battery, storage, signal strength, CPU.", "Inline in a table cell, or above a value in a card."],
-    instead: ["Work that is under way and will finish: `progress`.", "How a whole splits into parts: `share-bar`.", "One headline count with its change: `metric-card`."],
+    instead: [
+      "Work that is under way and will finish: `progress`.",
+      "How a whole splits into parts: `share-bar`.",
+      "One headline count with its change: `metric-card`.",
+    ],
     notes: [
       "Do not pass a tone: colour comes from `low` and `critical`.",
       "For values where higher is worse, set higherIsWorse.",
@@ -900,8 +1028,17 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "description-list": {
-    use: ["A robot's site, firmware and last contact.", "A dataset's owner, size and date.", "A device's instance ID (mono, copy), version and the caveat on where it came from (hint)."],
-    instead: ["Many records to compare: `table`.", "One headline number: a stat in a `card`.", "What a device claims about itself beside the record: `evidence-panel`.", "Several things to open, each with its own fields: `item`."],
+    use: [
+      "A robot's site, firmware and last contact.",
+      "A dataset's owner, size and date.",
+      "A device's instance ID (mono, copy), version and the caveat on where it came from (hint).",
+    ],
+    instead: [
+      "Many records to compare: `table`.",
+      "One headline number: a stat in a `card`.",
+      "What a device claims about itself beside the record: `evidence-panel`.",
+      "Several things to open, each with its own fields: `item`.",
+    ],
   },
   breadcrumb: {
     use: ["Pages two or more levels deep: a dataset inside a catalog, a robot inside a site."],
@@ -910,7 +1047,10 @@ export const overviews: Record<string, Overview> = {
   pagination: {
     use: ["Tables and lists with more rows than fit."],
     instead: ["A short list: show it all.", "Finding one record: `command` or a search field."],
-    notes: ["Pages are zero-based in code, one-based on screen.", "Pass `labels` to translate every word, the landmark's name (`nav`) included; `paginationLabels` in labels-zh-tw has them all."],
+    notes: [
+      "Pages are zero-based in code, one-based on screen.",
+      "Pass `labels` to translate every word, the landmark's name (`nav`) included; `paginationLabels` in labels-zh-tw has them all.",
+    ],
   },
   "copy-button": {
     use: ["IDs, references, install commands, coordinates."],
@@ -918,12 +1058,19 @@ export const overviews: Record<string, Overview> = {
   },
   code: {
     use: [
-      "\"Set max_items in the config\": a key or a file in help text and descriptions.",
+      '"Set max_items in the config": a key or a file in help text and descriptions.',
       "A reference such as group/name@v3 in a table cell or a caption.",
       "A short command inside a sentence.",
     ],
-    instead: ["Code or a command on its own lines, with copy: `code-block`.", "A key to press: `kbd`.", "A value to copy: `copy-button` beside the Code."],
-    notes: ["Never set a font size or em value on it; it inherits the text's size.", "It has no copy prop: put a CopyButton beside it, never inside."],
+    instead: [
+      "Code or a command on its own lines, with copy: `code-block`.",
+      "A key to press: `kbd`.",
+      "A value to copy: `copy-button` beside the Code.",
+    ],
+    notes: [
+      "Never set a font size or em value on it; it inherits the text's size.",
+      "It has no copy prop: put a CopyButton beside it, never inside.",
+    ],
   },
   "code-block": {
     use: [
@@ -931,7 +1078,10 @@ export const overviews: Record<string, Overview> = {
       "A one-time API key or webhook secret, hidden until shown.",
       "Source and API responses in docs and settings pages.",
     ],
-    instead: ["A short value inline (an ID, a reference): `code`, with `copy-button` beside it.", "A value someone edits: `input` or `textarea`."],
+    instead: [
+      "A short value inline (an ID, a reference): `code`, with `copy-button` beside it.",
+      "A value someone edits: `input` or `textarea`.",
+    ],
     notes: [
       "It has no highlighter: pass shiki's `<pre>` as children (the docs site does, in site/code-block.tsx); `code` stays the plain text that Copy copies.",
       "Call shiki with `tabindex: false`, or its `<pre>` adds a second Tab stop.",
@@ -957,18 +1107,33 @@ export const overviews: Record<string, Overview> = {
   },
   "segmented-control": {
     use: ["Map / list, chart / table, day / week.", "A filter with a few exclusive options in a toolbar."],
-    instead: ["Sections of a page with different content: `tabs`.", "More than four options: `select`.", "A choice inside a form: `radio-group`."],
+    instead: [
+      "Sections of a page with different content: `tabs`.",
+      "More than four options: `select`.",
+      "A choice inside a form: `radio-group`.",
+    ],
   },
   toggle: {
     use: ["Showing or hiding a layer, a column or a panel.", "Toolbar options like bold or follow robot."],
-    instead: ["A setting that applies immediately and persists: `switch`.", "One choice among several: `segmented-control`."],
+    instead: [
+      "A setting that applies immediately and persists: `switch`.",
+      "One choice among several: `segmented-control`.",
+    ],
   },
   input: {
     use: ["Names, IDs, addresses, short free text.", "Inside a `field` for its label, hint and error."],
-    instead: ["A number with a range or unit: `number-field`.", "An icon, unit or button inside the edge: `input-group`.", "Several lines: `textarea`."],
+    instead: [
+      "A number with a range or unit: `number-field`.",
+      "An icon, unit or button inside the edge: `input-group`.",
+      "Several lines: `textarea`.",
+    ],
   },
   "input-group": {
-    use: ["Search fields with an icon and a clear button.", "Values with a unit (m/s, %).", "Passwords with show / hide."],
+    use: [
+      "Search fields with an icon and a clear button.",
+      "Values with a unit (m/s, %).",
+      "Passwords with show / hide.",
+    ],
     instead: ["A number you step through: `number-field`, which is built on it."],
     notes: [
       "Put addons inside the group as InputGroupAddon / InputGroupButton; the group draws the edge, focus and error, the Input inside draws nothing.",
@@ -977,7 +1142,10 @@ export const overviews: Record<string, Overview> = {
   },
   "number-field": {
     use: ["Speed limits, battery thresholds, intervals, counts.", "Any value with limits the user should not exceed."],
-    instead: ["A rough value where precision does not matter: `slider`.", "A number with no range, like an ID: `input` with inputMode numeric."],
+    instead: [
+      "A rough value where precision does not matter: `slider`.",
+      "A number with no range, like an ID: `input` with inputMode numeric.",
+    ],
     notes: [
       "`onValueChange` receives null when the field is cleared; type a controlled value as number | null.",
       "The value is kept in range on blur, never while typing. The − and + buttons are out of the Tab order; arrow keys do the same.",
@@ -988,12 +1156,21 @@ export const overviews: Record<string, Overview> = {
     instead: ["One line of text: `input`."],
   },
   label: {
-    use: ["Beside a checkbox, radio or switch to make the whole row tappable.", "Any control not wrapped in a `field`."],
+    use: [
+      "Beside a checkbox, radio or switch to make the whole row tappable.",
+      "Any control not wrapped in a `field`.",
+    ],
     instead: ["A label with a hint and an error: `field`, which includes it."],
   },
   form: {
-    use: ["Create and edit forms: a mission, a robot, a site, an account.", "Any form validated by a schema (zod, valibot) through a resolver."],
-    instead: ["Filters above a list, which apply as you choose: `filter-form`.", "One field on its own with no submit (a search box): `search-field`."],
+    use: [
+      "Create and edit forms: a mission, a robot, a site, an account.",
+      "Any form validated by a schema (zod, valibot) through a resolver.",
+    ],
+    instead: [
+      "Filters above a list, which apply as you choose: `filter-form`.",
+      "One field on its own with no submit (a search box): `search-field`.",
+    ],
     notes: [
       "Installing the example brings react-hook-form, zod and @hookform/resolvers into your project; nothing else in the kit needs them. Another form library works the same way: put its error in Field's `error`.",
       "Map `field` to each control: spread it on an Input or Textarea; `value` / `onValueChange` and `ref` on the trigger for a Select; `checked` / `onCheckedChange` for a checkbox or switch.",
@@ -1001,7 +1178,10 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   field: {
-    use: ["Every form control that needs a label, help or validation.", "Errors that grow in below the control without moving the layout."],
+    use: [
+      "Every form control that needs a label, help or validation.",
+      "Errors that grow in below the control without moving the layout.",
+    ],
     instead: ["A group of checkboxes or radios under one question: a fieldset with a legend."],
     notes: [
       "Exactly one child control. A Select works too: its trigger reads the Field through useField.",
@@ -1015,7 +1195,11 @@ export const overviews: Record<string, Overview> = {
   },
   "radio-group": {
     use: ["Two to five options the user should compare, like a patrol mode."],
-    instead: ["A long list: `select`.", "Switching views in a toolbar: `segmented-control`.", "Yes / no: `switch` or `checkbox`."],
+    instead: [
+      "A long list: `select`.",
+      "Switching views in a toolbar: `segmented-control`.",
+      "Yes / no: `switch` or `checkbox`.",
+    ],
   },
   switch: {
     use: ["Notifications on, auto-dock on low battery, dark mode."],
@@ -1027,8 +1211,14 @@ export const overviews: Record<string, Overview> = {
   },
   select: {
     use: ["Six or more options, or options with long names.", "A compact choice in a table row or a toolbar."],
-    instead: ["Two to five options worth seeing at once: `radio-group`.", "A long list the user needs to search: `autocomplete`.", "Two to four options that switch a view: `segmented-control`."],
-    notes: ["Inside a Field the trigger is labelled and described automatically; outside one, give the trigger an aria-label."],
+    instead: [
+      "Two to five options worth seeing at once: `radio-group`.",
+      "A long list the user needs to search: `autocomplete`.",
+      "Two to four options that switch a view: `segmented-control`.",
+    ],
+    notes: [
+      "Inside a Field the trigger is labelled and described automatically; outside one, give the trigger an aria-label.",
+    ],
   },
   slider: {
     use: ["Volume, brightness, a rough range like a time window.", "Always with the current value shown beside it."],
@@ -1055,31 +1245,56 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "tier-badge": {
-    use: ["The Tier column of a data catalog, compact.", "Beside a dataset's name on its page, with the words.", "A release check that lists what each dataset may be used for."],
-    instead: ["A dataset's state (blocks release, held back): `status-eyebrow` (InlineStatus).", "Any other category: `badge` with tone neutral or outline."],
+    use: [
+      "The Tier column of a data catalog, compact.",
+      "Beside a dataset's name on its page, with the words.",
+      "A release check that lists what each dataset may be used for.",
+    ],
+    instead: [
+      "A dataset's state (blocks release, held back): `status-eyebrow` (InlineStatus).",
+      "Any other category: `badge` with tone neutral or outline.",
+    ],
     notes: ["The tiers and their words are fixed (`Tier`, `tiers`); `labels` changes only the words."],
   },
   card: {
-    use: ["A robot's summary, a KPI, a settings section.", "A catalog tile with a cover picture (CardMedia).", "A gallery of collections as media cards: a cover or a mosaic, the title as its one link, facts and a badge (see the examples)."],
+    use: [
+      "A robot's summary, a KPI, a settings section.",
+      "A catalog tile with a cover picture (CardMedia).",
+      "A gallery of collections as media cards: a cover or a mosaic, the title as its one link, facts and a badge (see the examples).",
+    ],
     instead: [
       "Rows of similar items: `list` or `table` inside one card. Cards are never nested.",
       "Label and value pairs: `description-list`.",
-      "A section title inside the card: `section-header` with `variant=\"surface\"`.",
-      "A small picture at the start of a row: `thumbnail`, or `item` with ItemMedia `variant=\"image\"`.",
+      'A section title inside the card: `section-header` with `variant="surface"`.',
+      'A small picture at the start of a row: `thumbnail`, or `item` with ItemMedia `variant="image"`.',
       "Many pictures, picked or opened: `image-grid`.",
     ],
   },
   avatar: {
-    use: ["The signed-in user, an assignee, an author in a log.", "A robot or site next to its name in a list.", "Who is on shift, or which robots share a route, as a group."],
-    instead: ["A robot's live state in a table: `status-glyph` and `inline-status`, not a badge on an avatar.", "A large icon in a coloured tile: `icon-tile`."],
+    use: [
+      "The signed-in user, an assignee, an author in a log.",
+      "A robot or site next to its name in a list.",
+      "Who is on shift, or which robots share a route, as a group.",
+    ],
+    instead: [
+      "A robot's live state in a table: `status-glyph` and `inline-status`, not a badge on an avatar.",
+      "A large icon in a coloured tile: `icon-tile`.",
+    ],
   },
   separator: {
     use: ["Between sections of a menu, a card or a toolbar."],
-    instead: ["Rows of a list: `list`, which draws inset dividers itself.", "Space alone, when the groups are already clear."],
+    instead: [
+      "Rows of a list: `list`, which draws inset dividers itself.",
+      "Space alone, when the groups are already clear.",
+    ],
   },
   progress: {
     use: ["Uploads, map processing, a mission's completion."],
-    instead: ["Waiting with no measurable progress: `spinner`.", "Content still loading: `skeleton`.", "A level that is not work, like battery: `meter`."],
+    instead: [
+      "Waiting with no measurable progress: `spinner`.",
+      "Content still loading: `skeleton`.",
+      "A level that is not work, like battery: `meter`.",
+    ],
   },
   spinner: {
     use: ["Inside a button while its action runs.", "A short wait for a response."],
@@ -1087,24 +1302,42 @@ export const overviews: Record<string, Overview> = {
   },
   "empty-state": {
     use: ["A list with no items yet, search with no results, a page without permission."],
-    instead: ["A temporary error inside a page: `alert`.", "A region filled from a server: `data-state`, which shows it when the total is 0."],
+    instead: [
+      "A temporary error inside a page: `alert`.",
+      "A region filled from a server: `data-state`, which shows it when the total is 0.",
+    ],
   },
   "scope-picker": {
-    use: ["An API key's or a service account's scopes.", "Any grant of permission strings that must stay within what the person granting holds."],
-    instead: ["A role with its bundle: a Select of roles, as users-roles does.", "A few unrelated options: `choice-field` in a FieldSet."],
+    use: [
+      "An API key's or a service account's scopes.",
+      "Any grant of permission strings that must stay within what the person granting holds.",
+    ],
+    instead: [
+      "A role with its bundle: a Select of roles, as users-roles does.",
+      "A few unrelated options: `choice-field` in a FieldSet.",
+    ],
     notes: ["`groupScopes` gives the same grouping for a read-only list of a key's scopes."],
   },
   "quota-field": {
     use: ["A project's device seats, a plan's seat count, any limit that may be unlimited."],
-    instead: ["A number that is never unlimited: `number-field`.", "A choice of a set, not a count: `all-or-some-field`."],
+    instead: [
+      "A number that is never unlimited: `number-field`.",
+      "A choice of a set, not a count: `all-or-some-field`.",
+    ],
   },
   "all-or-some-field": {
     use: ["A project's licensed modules, a key's projects, any entitlement that may follow the catalog as it grows."],
-    instead: ["Permission strings bounded by the viewer: `scope-picker`.", "A fixed set with no \"all\": checkboxes in a FieldSet."],
+    instead: [
+      "Permission strings bounded by the viewer: `scope-picker`.",
+      'A fixed set with no "all": checkboxes in a FieldSet.',
+    ],
   },
   "project-switcher": {
     use: ["The sidebar's header in a multi-project console: which project the pages show."],
-    instead: ["Switching sites or robots inside one project: the sidebar's own switcher menu.", "Searching everything in the product: the command palette (`command`)."],
+    instead: [
+      "Switching sites or robots inside one project: the sidebar's own switcher menu.",
+      "Searching everything in the product: the command palette (`command`).",
+    ],
     notes: ["Below 640 px it opens as a bottom sheet; the same keys work in both."],
   },
   "freshness-stamp": {
@@ -1118,12 +1351,15 @@ export const overviews: Record<string, Overview> = {
       "A failed refresh of data the server holds: `data-state` stale.",
     ],
     notes: [
-      "`freshnessOf` decides without rendering, for a sort or a filter (\"stale devices\"); the component calls the same function.",
+      '`freshnessOf` decides without rendering, for a sort or a filter ("stale devices"); the component calls the same function.',
       "Without `now` it reads the clock every 30 s and renders nothing time-based until the page hydrates.",
     ],
   },
   "evidence-panel": {
-    use: ["Reviewing a device that asked to join: its key fingerprint, hardware anchors, version and source IP.", "A device's detail page, beside the record, for the hardware it claims."],
+    use: [
+      "Reviewing a device that asked to join: its key fingerprint, hardware anchors, version and source IP.",
+      "A device's detail page, beside the record, for the hardware it claims.",
+    ],
     instead: ["Values the server recorded or verified: `description-list`.", "Two versions of one text: `text-diff`."],
     notes: [
       "A list value (GPU UUIDs) is compared as a set, in any order. Pass `matches` for another rule, such as case-insensitive.",
@@ -1131,8 +1367,14 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "desired-state": {
-    use: ["A revocation, a removal or a licence change waiting for the device's next check-in.", "Any order a device confirms later: a config push, a module switched off."],
-    instead: ["A change that applies at once: a toast saying it is done.", "A bounded process with progress: `progress`."],
+    use: [
+      "A revocation, a removal or a licence change waiting for the device's next check-in.",
+      "Any order a device confirms later: a config push, a module switched off.",
+    ],
+    instead: [
+      "A change that applies at once: a toast saying it is done.",
+      "A bounded process with progress: `progress`.",
+    ],
     notes: [
       "`desiredPhaseOf` gives the phase alone, for a list's state column.",
       "With `thresholds` and `lastCheckInAt` it shows the last check-in's freshness, and a device past the stale threshold blocks the order.",
@@ -1150,7 +1392,7 @@ export const overviews: Record<string, Overview> = {
       "An empty place with no fetch behind it: `empty-state` on its own.",
     ],
     notes: [
-      "Map a data layer in one line: `state={dataStateOf({ loading: isPending, error, hasData: !!data, empty: data?.total === 0, forbidden: !can(\"devices:read\") })}`.",
+      'Map a data layer in one line: `state={dataStateOf({ loading: isPending, error, hasData: !!data, empty: data?.total === 0, forbidden: !can("devices:read") })}`.',
       "Pass the API envelope's `error` object as it is; only `code` is read. Codes without copy fall back to `errorBody` and show the code.",
       "Its live region is present from the first render and reads each new state once; loading is read by the spinner line.",
     ],
@@ -1189,16 +1431,28 @@ export const overviews: Record<string, Overview> = {
   },
   table: {
     use: ["Fleet lists, event logs, user lists on wide screens."],
-    instead: ["The same rows on desks and on phones: `responsive-table`, a table that becomes a grouped list.", "Phones, or records with one main line: `list`.", "A trend over time: `chart`.", "Rows people sort, filter, select or hide columns of: `data-grid`."],
+    instead: [
+      "The same rows on desks and on phones: `responsive-table`, a table that becomes a grouped list.",
+      "Phones, or records with one main line: `list`.",
+      "A trend over time: `chart`.",
+      "Rows people sort, filter, select or hide columns of: `data-grid`.",
+    ],
     notes: ["Sortable column: pass `sort` and `onSort` to TableHead; do not build your own header button."],
   },
   "responsive-table": {
-    use: ["A robot, incident or user list a page shows on desks and phones.", "A table in a dashboard column that can be narrow."],
-    instead: ["Many columns to sort, filter and select: `data-grid`.", "Rows only ever on a phone or in a side panel: `list`.", "Rows that only show on wide screens: `table`."],
+    use: [
+      "A robot, incident or user list a page shows on desks and phones.",
+      "A table in a dashboard column that can be narrow.",
+    ],
+    instead: [
+      "Many columns to sort, filter and select: `data-grid`.",
+      "Rows only ever on a phone or in a side panel: `list`.",
+      "Rows that only show on wide screens: `table`.",
+    ],
     notes: [
       "Write each column once, with `phone` saying where it goes; never a second hand-written phone list beside a Table hidden with `sm:hidden`.",
       "Keep the phone row to its title, one trailing state and one or two facts; mark the rest `hidden`.",
-      "Pass `layout=\"list\"` or `\"table\"` only where the width never changes (a side panel); `auto` measures.",
+      'Pass `layout="list"` or `"table"` only where the width never changes (a side panel); `auto` measures.',
     ],
   },
   list: {
@@ -1210,7 +1464,7 @@ export const overviews: Record<string, Overview> = {
     instead: ["A state with its word: `status-eyebrow`.", "An alarm: `alarm`, which has its own shapes."],
     notes: [
       "Active and normal render in the foreground colour, not blue or green.",
-      "`status=\"none\"` takes `GlyphStatus`; `Status` keeps its five values, so a `Record<Status, string>` of words needs no new key.",
+      '`status="none"` takes `GlyphStatus`; `Status` keeps its five values, so a `Record<Status, string>` of words needs no new key.',
     ],
   },
   "status-eyebrow": {
@@ -1219,12 +1473,22 @@ export const overviews: Record<string, Overview> = {
       "InlineStatus: the one state beside a page title, in PageHeader's `status`.",
       "StatusEyebrow: a robot's page title, Patrolling above Patrol dog 7F3A.",
     ],
-    instead: ["A fixed attribute or category (Beta, a version, Production): `badge`.", "A count: CountBadge in `badge`.", "The shape alone, with the word elsewhere: `status-glyph`."],
-    notes: ["Both come with `npx shadcn add @syncrobotic/status-eyebrow`: there is no separate inline-status item.", "In a 12 px meta line, give InlineStatus `className=\"text-xs\"` so the line keeps one size."],
+    instead: [
+      "A fixed attribute or category (Beta, a version, Production): `badge`.",
+      "A count: CountBadge in `badge`.",
+      "The shape alone, with the word elsewhere: `status-glyph`.",
+    ],
+    notes: [
+      "Both come with `npx shadcn add @syncrobotic/status-eyebrow`: there is no separate inline-status item.",
+      'In a 12 px meta line, give InlineStatus `className="text-xs"` so the line keeps one size.',
+    ],
   },
   skeleton: {
     use: ["A page or card whose data is loading."],
-    instead: ["An action in progress: `spinner` in its button.", "A region that fetches: `data-state`, which draws the bones while it loads and its other states after."],
+    instead: [
+      "An action in progress: `spinner` in its button.",
+      "A region that fetches: `data-state`, which draws the bones while it loads and its other states after.",
+    ],
   },
   alarm: {
     use: ["Anything a person must act on: collision risk, e-stop, low battery on a mission."],
@@ -1237,7 +1501,12 @@ export const overviews: Record<string, Overview> = {
   },
   alert: {
     use: ["A form that cannot be saved, a robot that is offline, a setting that has a consequence."],
-    instead: ["Something a person must act on now: `alarm`.", "Feedback that goes away by itself: `toast`.", "A condition of the whole app: `banner`.", "A decision the task waits on: `dialog`."],
+    instead: [
+      "Something a person must act on now: `alarm`.",
+      "Feedback that goes away by itself: `toast`.",
+      "A condition of the whole app: `banner`.",
+      "A decision the task waits on: `dialog`.",
+    ],
     notes: ["An alert stays while its condition holds; it has no close button."],
   },
   banner: {
@@ -1259,15 +1528,25 @@ export const overviews: Record<string, Overview> = {
   },
   toast: {
     use: ["Saved, copied, mission started, with Undo where possible."],
-    instead: ["Anything that needs a person to act: `alarm`, never a toast.", "A state of the page: `alert`.", "A condition of the whole app: `banner`."],
+    instead: [
+      "Anything that needs a person to act: `alarm`, never a toast.",
+      "A state of the page: `alert`.",
+      "A condition of the whole app: `banner`.",
+    ],
     notes: [
       "Only feedback on the user's own action. Anything needing action is an Alarm.",
       "A second Toaster (a block that brings its own) draws nothing while the first is mounted.",
     ],
   },
   tabs: {
-    use: ["A robot's Overview, Sensors and Logs.", "A long detail page (a dataset's Overview, Browse and Versions) with `sticky`, so the row stays under the top bar."],
-    instead: ["Two to four views of the same data: `segmented-control`.", "Sections the user may want open together: `accordion`."],
+    use: [
+      "A robot's Overview, Sensors and Logs.",
+      "A long detail page (a dataset's Overview, Browse and Versions) with `sticky`, so the row stays under the top bar.",
+    ],
+    instead: [
+      "Two to four views of the same data: `segmented-control`.",
+      "Sections the user may want open together: `accordion`.",
+    ],
     notes: [
       "`<TabsList sticky>` pins at `top: var(--shell-top, 0)` on `var(--shell-surface)`, under the bar. The shells set both; outside a shell set them yourself on an ancestor.",
     ],
@@ -1286,18 +1565,25 @@ export const overviews: Record<string, Overview> = {
       "Nodes with several parents (one source under two label sets, steps that run in parallel and meet): `graph`.",
     ],
     notes: [
-      "Do not use select mode for a tree of links: role=\"tree\" takes the arrow keys and makes the whole tree one Tab stop, so links inside it are not followed by Enter. Use list mode, which keeps links as links.",
+      'Do not use select mode for a tree of links: role="tree" takes the arrow keys and makes the whole tree one Tab stop, so links inside it are not followed by Enter. Use list mode, which keeps links as links.',
       "Each node's id must be unique across the tree, even when the same thing appears twice (a source under two label sets): give the repeat its own id and a marker in meta.",
       "Pass `labels.toggle` and `empty` to translate the disclosure buttons' names and the empty text.",
     ],
   },
   accordion: {
     use: ["Long settings, FAQs, details the user rarely needs."],
-    instead: ["Sections that are each a full view: `tabs`.", "One region behind one trigger, with no heading: `collapsible`."],
+    instead: [
+      "Sections that are each a full view: `tabs`.",
+      "One region behind one trigger, with no heading: `collapsible`.",
+    ],
   },
   collapsible: {
-    use: ["\"More filters\" under a filter bar.", "\"How to use this\" on a card.", "The rest of a long note."],
-    instead: ["A set of sections with headings: `accordion`.", "A hierarchy that opens level by level: `tree`.", "Details over the page: `popover` or `sheet`."],
+    use: ['"More filters" under a filter bar.', '"How to use this" on a card.', "The rest of a long note."],
+    instead: [
+      "A set of sections with headings: `accordion`.",
+      "A hierarchy that opens level by level: `tree`.",
+      "Details over the page: `popover` or `sheet`.",
+    ],
     notes: [
       "Never a native <details> or your own chevron: this keeps the kit's chevron, focus ring and motion.",
       "Do not wrap the trigger in a heading; if the region needs one, it is an accordion section.",
@@ -1305,8 +1591,14 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "heartbeat-strip": {
-    use: ["On a device's detail page, the last hour, day or week of check-ins.", "Reading a gap against a restart or an update on the same axis."],
-    instead: ["Uptime per day for several machines: the status-tracker-uptime pattern.", "A measured value over time (cameras, load): `chart`."],
+    use: [
+      "On a device's detail page, the last hour, day or week of check-ins.",
+      "Reading a gap against a restart or an update on the same axis.",
+    ],
+    instead: [
+      "Uptime per day for several machines: the status-tracker-uptime pattern.",
+      "A measured value over time (cameras, load): `chart`.",
+    ],
     notes: [
       "`heartbeatCell` and `heartbeatGaps` give the same verdicts without rendering, for a summary elsewhere.",
       "The strip is one Tab stop; its numbers are in words above it, and the table view lists every stretch.",
@@ -1314,8 +1606,15 @@ export const overviews: Record<string, Overview> = {
   },
   dialog: {
     use: ["Rename, a short form, a choice with two or three outcomes."],
-    instead: ["Confirming something that cannot be undone: `alert-dialog`.", "Longer content, or on phones: `sheet`.", "A few facts or one small control tied to a button: `popover`."],
-    notes: ["Short decisions only; on phones or for long content use Sheet.", "Always a DialogTitle; DialogDescription when there is anything to explain."],
+    instead: [
+      "Confirming something that cannot be undone: `alert-dialog`.",
+      "Longer content, or on phones: `sheet`.",
+      "A few facts or one small control tied to a button: `popover`.",
+    ],
+    notes: [
+      "Short decisions only; on phones or for long content use Sheet.",
+      "Always a DialogTitle; DialogDescription when there is anything to explain.",
+    ],
   },
   "alert-dialog": {
     use: ["Delete a route, stop all robots, revoke access."],
@@ -1324,7 +1623,10 @@ export const overviews: Record<string, Overview> = {
   },
   sheet: {
     use: ["Filters, a record's details next to a list, longer forms on phones."],
-    instead: ["A short decision on desktop: `dialog`.", "A few facts or one small control tied to a trigger: `popover`."],
+    instead: [
+      "A short decision on desktop: `dialog`.",
+      "A few facts or one small control tied to a trigger: `popover`.",
+    ],
   },
   popover: {
     use: ["A date picker, a short form, an explanation with a link."],
@@ -1336,7 +1638,9 @@ export const overviews: Record<string, Overview> = {
       "Anything someone needs, or anything to click: it is not on touch screens and screen readers are not told about it. Put it on the page, or in a `popover` opened by a click.",
       "The name of an icon button: `tooltip`.",
     ],
-    notes: ["The trigger is always a real link (asChild on an `a` or your router's Link) to a page that has everything the card shows."],
+    notes: [
+      "The trigger is always a real link (asChild on an `a` or your router's Link) to a page that has everything the card shows.",
+    ],
   },
   tooltip: {
     use: ["Every icon button without a visible label."],
@@ -1344,7 +1648,12 @@ export const overviews: Record<string, Overview> = {
   },
   chart: {
     use: ["Trends over time, comparisons between a few series."],
-    instead: ["A single number: a stat in a `card`.", "A short ranked list of counts: `bar-list`.", "Exact values to read or export: `table` (`ChartTable`).", "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks."],
+    instead: [
+      "A single number: a stat in a `card`.",
+      "A short ranked list of counts: `bar-list`.",
+      "Exact values to read or export: `table` (`ChartTable`).",
+      "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks.",
+    ],
     notes: ["Spread `chartMotion` onto marks; do not set Recharts animation timing."],
   },
   "streaming-chart": {
@@ -1379,7 +1688,7 @@ export const overviews: Record<string, Overview> = {
       "A pose on a map: `robot-map`; the arm's joints: `joint-state`.",
     ],
     notes: [
-      "Plain props for a fixed reading; for a stream, `push` on the ref or `subscribe={(push) => ros.subscribe(\"/imu/data\", \"sensor_msgs/Imu\", (m) => push(imuToAttitude(m), stampToMs(m.header?.stamp)))}`. A reading moves the drawing on the next frame without a React render; the numbers render at most four times a second, and at once when a limit is crossed.",
+      'Plain props for a fixed reading; for a stream, `push` on the ref or `subscribe={(push) => ros.subscribe("/imu/data", "sensor_msgs/Imu", (m) => push(imuToAttitude(m), stampToMs(m.header?.stamp)))}`. A reading moves the drawing on the next frame without a React render; the numbers render at most four times a second, and at once when a limit is crossed.',
       "Degrees, REP 103 signs: positive roll is the right side down, positive pitch the nose down; `heading` is clockwise from north (`imuToAttitude` gives 90 − yaw, the IMU's orientation being east-north-up). Direction is always said in words, so the sign never has to be read.",
       "`limits.roll` and `limits.pitch` take `warning` and `critical`, the same either side of level. Gauge takes Meter's `low`, `critical` and `higherIsWorse` and reads them with Meter's own functions (`meterTone`, `meterSaid`), so a 74 °C motor is \"High\" on both.",
       "Stale is timed by when this browser received the reading, never by the stamp; the stamp is the time Stale shows. On by default (1 s for the attitude, 3 s for a gauge); `staleAfterMs={null}` never goes stale.",
@@ -1389,7 +1698,10 @@ export const overviews: Record<string, Overview> = {
   },
   command: {
     use: ["The app's search for robots, pages and actions (AppShell `search`).", "Picking from a long list by typing."],
-    instead: ["Filtering a list on the page as you type: `input-group` with a search icon.", "A few options: `select`."],
+    instead: [
+      "Filtering a list on the page as you type: `input-group` with a search icon.",
+      "A few options: `select`.",
+    ],
     notes: [
       "In an app, pass AppShell `search` (groups with scope); it wires the field, the scope and ⌘K / Ctrl+K.",
       "Group results by kind; give robots a `tone` so their state shows its shape.",
@@ -1400,7 +1712,9 @@ export const overviews: Record<string, Overview> = {
     instead: ["Picking a value: `select`.", "One obvious action: a `button`."],
   },
   "context-menu": {
-    use: ["Rows of a robot or mission list, cards, nodes on a map or a tree: the same actions as the row's ⋯ menu, where people expect a right-click."],
+    use: [
+      "Rows of a robot or mission list, cards, nodes on a map or a tree: the same actions as the row's ⋯ menu, where people expect a right-click.",
+    ],
     instead: [
       "The only way to an action: never. Add a ⋯ button with a `dropdown-menu` (same items), a toolbar button, or put it on the detail page.",
       "One obvious action on the item: a `button` on it.",
@@ -1412,7 +1726,9 @@ export const overviews: Record<string, Overview> = {
   },
   "stop-button": {
     use: ["Every screen that controls a robot, always in the same place."],
-    instead: ["Any other destructive action: `button` with the destructive variant. Solid red belongs to the stop alone."],
+    instead: [
+      "Any other destructive action: `button` with the destructive variant. Solid red belongs to the stop alone.",
+    ],
     notes: [
       "UI only. Send the stop command, wait for the dog, fall back to Bluetooth after 1.5 s in the app, and pass the result back as `state`.",
       "Its height is --h-stop: 56 px, 64 px in glove density. It never shrinks, compact density included.",
@@ -1436,9 +1752,9 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Run a watchdog on the robot: stop when no command has arrived for 3 periods (300 ms at 10 Hz). The pad stops on every event it can see, but a frozen tab or a dropped link sends nothing at all.",
       "Map `{ linear, angular }` onto the robot's own limits (a Twist scaled by its top speeds); clamp there too, never trust the client alone.",
-      "`timeoutMs` (2 s) also stops a mouse held perfectly still, which sends no events (\"input lost\": press again). Turn it off with `timeoutMs={false}` only when the robot runs the watchdog above.",
+      '`timeoutMs` (2 s) also stops a mouse held perfectly still, which sends no events ("input lost": press again). Turn it off with `timeoutMs={false}` only when the robot runs the watchdog above.',
       "Pass the measured speed as `speed`, not the commanded one: the status line says what the robot does.",
-      "Name the robot in `labels.name` (\"Drive 7F3A\") when the operator can drive more than one.",
+      'Name the robot in `labels.name` ("Drive 7F3A") when the operator can drive more than one.',
     ],
   },
   dock: {
@@ -1446,20 +1762,27 @@ export const overviews: Record<string, Overview> = {
     instead: ["Internal tools on desktop: the app shell's sidebar."],
   },
   island: {
-    use: ["Every page of the phone control app. The whole app, island, page and dock with the stop, is the `app-shell-control` block."],
+    use: [
+      "Every page of the phone control app. The whole app, island, page and dock with the stop, is the `app-shell-control` block.",
+    ],
     instead: [
       "Internal tools and the fleet console: the app shell's top bar (on a phone, `app-shell-mobile-tabs`). The island is for the person controlling one robot; a fleet has no single name, status or battery to put in it.",
     ],
     notes: [
       "Each zone opens its panel: pass `panels={{ name: <IslandRobots />, status: <IslandStatus />, bell: <IslandNotifications /> }}`. Leave `open` out and the island keeps it itself; pass `open` and `onOpenChange` to close it from outside (after a robot is chosen, say).",
-      "Pair with `edge={alarmEdge(topAlarm(alarms)) ?? stateEdge}`, where stateEdge is the persistent fault (stopped: danger; offline stays neutral), so a low alarm does not erase it. Put IslandAlarm inside, from the same alarm data as AlarmList."],
+      "Pair with `edge={alarmEdge(topAlarm(alarms)) ?? stateEdge}`, where stateEdge is the persistent fault (stopped: danger; offline stays neutral), so a low alarm does not erase it. Put IslandAlarm inside, from the same alarm data as AlarmList.",
+    ],
   },
   tray: {
     use: [
       "A floating panel of your own over a map or a full-screen view, so it looks like the island and the dock: same corners, padding, surface and shadow.",
       "You rarely use it directly: `island` and `dock` already wrap it.",
     ],
-    instead: ["A panel in the page's flow: `card`.", "The robot's status bar at the top: `island`.", "A row of tools at the bottom: `dock`."],
+    instead: [
+      "A panel in the page's flow: `card`.",
+      "The robot's status bar at the top: `island`.",
+      "A row of tools at the bottom: `dock`.",
+    ],
   },
   "use-long-press": {
     use: ["Hold-to-confirm actions, like stop all."],
@@ -1470,19 +1793,33 @@ export const overviews: Record<string, Overview> = {
     instead: ["A class that depends on a variant: `cva` (class-variance-authority), with `cn` around its result."],
   },
   math: {
-    use: ["Holding a dragged or typed value in its range: `clamp`.", "A clock's digits: `pad`.", "A glide drawn frame by frame in JavaScript: `easeStandard`."],
-    instead: ["A number shown to people: `format-number`.", "A movement CSS can draw: the motion tokens (`--ease-standard`)."],
+    use: [
+      "Holding a dragged or typed value in its range: `clamp`.",
+      "A clock's digits: `pad`.",
+      "A glide drawn frame by frame in JavaScript: `easeStandard`.",
+    ],
+    instead: [
+      "A number shown to people: `format-number`.",
+      "A movement CSS can draw: the motion tokens (`--ease-standard`).",
+    ],
   },
   "use-presence": {
     use: ["An alarm that fades out of a list when cleared.", "A save bar that leaves after Save."],
-    instead: ["Something that should simply hide at once: render it conditionally.", "An overlay: `dialog`, `sheet` and `popover` animate their own exit."],
+    instead: [
+      "Something that should simply hide at once: render it conditionally.",
+      "An overlay: `dialog`, `sheet` and `popover` animate their own exit.",
+    ],
   },
   "input-modality": {
-    use: ["A custom list, menu or tree that rings the active row only when someone moves through it with keys: `getLastInput()`."],
+    use: [
+      "A custom list, menu or tree that rings the active row only when someone moves through it with keys: `getLastInput()`.",
+    ],
     instead: ["A ring on a focused control: CSS `:focus-visible` already tells keys from pointers."],
   },
   "theme-change": {
-    use: ["A canvas or WebGL view (a point cloud, a streaming chart) that reads token colours once and must read them again when the theme changes."],
+    use: [
+      "A canvas or WebGL view (a point cloud, a streaming chart) that reads token colours once and must read them again when the theme changes.",
+    ],
     instead: ["Anything drawn with CSS or SVG classes: the tokens follow the theme by themselves."],
   },
   "labels-zh-tw": {
@@ -1490,7 +1827,10 @@ export const overviews: Record<string, Overview> = {
     instead: ["Another language: write your own labels object of the same type, with the zh-TW one as the checklist."],
   },
   "use-debounce": {
-    use: ["A search sent to a server when the typing stops (autocomplete's `debounce` uses it).", "Autosave after edits pause."],
+    use: [
+      "A search sent to a server when the typing stops (autocomplete's `debounce` uses it).",
+      "Autosave after edits pause.",
+    ],
     instead: ["Something the person must see at once: update it directly, never debounced."],
   },
   "format-number": {
@@ -1501,18 +1841,26 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: ["A time of day: `clock-time`.", "A number typed in: `number-field`."],
     notes: [
-      "Never `toLocaleString()` or a hand-made \"k\": the first follows the runtime's language, so the server and the browser write different digits.",
+      'Never `toLocaleString()` or a hand-made "k": the first follows the runtime\'s language, so the server and the browser write different digits.',
       "`resolveLocale(locale)` is the tag both use: English without one and for a tag Intl cannot read; `numberFormat(locale, options)` is the cached formatter for a hot loop.",
     ],
   },
   "clock-time": {
     use: ["A last-update time beside live data: Stale since 14:02:31.", "A log or an event's time of day."],
-    instead: ["\"12 s ago\": count from `use-now`'s clock.", "A date: the date components (`calendar`, `date-selector`)."],
+    instead: [
+      '"12 s ago": count from `use-now`\'s clock.',
+      "A date: the date components (`calendar`, `date-selector`).",
+    ],
   },
   feedback: {
-    use: ["A safety moment your app sees and the kit does not: the robot confirmed the stop.", "Turning sound or vibration off in a setting: `configureFeedback`."],
+    use: [
+      "A safety moment your app sees and the kit does not: the robot confirmed the stop.",
+      "Turning sound or vibration off in a setting: `configureFeedback`.",
+    ],
     instead: ["A confirmation on screen: `toast`.", "Something someone must act on: `alarm`."],
-    notes: ["Never `navigator.vibrate` directly. iOS has no vibration and sound needs a first tap, so it never replaces the screen."],
+    notes: [
+      "Never `navigator.vibrate` directly. iOS has no vibration and sound needs a first tap, so it never replaces the screen.",
+    ],
   },
   "list-query": {
     use: [
@@ -1522,13 +1870,19 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: ["A short list the page holds whole (under a few hundred rows): filter it in the browser with `filters`."],
     notes: [
-      "Rename URL keys with `keys` (`{ search: \"q\" }`) when a product's links already use other names; the fields keep theirs.",
+      'Rename URL keys with `keys` (`{ search: "q" }`) when a product\'s links already use other names; the fields keep theirs.',
       "`clampPage` moves a query past the last page back onto it, after rows are deleted or from an old link.",
     ],
   },
   "use-list-query": {
-    use: ["A list page whose filtered view should be a link people can share.", "Back and forward that restore the search, sort and page."],
-    instead: ["The grammar alone, with no React (a server component, a request): `list-query`.", "A list inside a dialog: pass `memoryAdapter()`, so the page's URL is left alone."],
+    use: [
+      "A list page whose filtered view should be a link people can share.",
+      "Back and forward that restore the search, sort and page.",
+    ],
+    instead: [
+      "The grammar alone, with no React (a server component, a request): `list-query`.",
+      "A list inside a dialog: pass `memoryAdapter()`, so the page's URL is left alone.",
+    ],
     notes: [
       "`param` and `setParam` keep other keys (a status filter, a tab) beside the query.",
       "An adapter is `read`, `write`, and `subscribe` when the router does not re-render by itself; `readOnServer` is what the server rendered.",
@@ -1543,16 +1897,27 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   "relative-time": {
-    use: ["\"Reported 3 minutes ago\", \"ordered 2 days ago\", a log's time column, an axis's ticks.", "The exact time behind a relative one, in a tooltip."],
-    instead: ["A time of day on a live panel, to the second: `clock-time`.", "Numbers that are not times: `format-number`."],
-    notes: ["English without a locale, so server and browser agree; give `timeZone` when the server formats, as its zone is rarely the reader's."],
+    use: [
+      '"Reported 3 minutes ago", "ordered 2 days ago", a log\'s time column, an axis\'s ticks.',
+      "The exact time behind a relative one, in a tooltip.",
+    ],
+    instead: [
+      "A time of day on a live panel, to the second: `clock-time`.",
+      "Numbers that are not times: `format-number`.",
+    ],
+    notes: [
+      "English without a locale, so server and browser agree; give `timeZone` when the server formats, as its zone is rarely the reader's.",
+    ],
   },
   "use-now": {
-    use: ["\"Updated 12 s ago\", a timeout, an alarm flood's window.", "Stale data: how long since the last message."],
+    use: ['"Updated 12 s ago", a timeout, an alarm flood\'s window.', "Stale data: how long since the last message."],
     instead: ["A time of day to show: format the value with `clock-time`."],
   },
   "use-reduced-motion": {
-    use: ["Motion driven from JavaScript: a scroll into view, a canvas camera, a spring.", "Turning off a loop that only decorates."],
+    use: [
+      "Motion driven from JavaScript: a scroll into view, a canvas camera, a spring.",
+      "Turning off a loop that only decorates.",
+    ],
     instead: ["CSS animations: the kit's motion tokens already follow `prefers-reduced-motion`."],
   },
   "use-ros": {
@@ -1594,7 +1959,9 @@ export const overviews: Record<string, Overview> = {
   },
   "use-hotkeys": {
     use: ["A review or labelling queue answered by keyboard.", "A tool's global shortcuts, like mod+k for search."],
-    instead: ["Keys inside one widget (arrows in a list): the widget's own onKeyDown, or the Radix component that has them."],
+    instead: [
+      "Keys inside one widget (arrows in a list): the widget's own onKeyDown, or the Radix component that has them.",
+    ],
     notes: [
       "mod is ⌘ on Mac and Ctrl elsewhere. Symbols like ? match whatever Shift it took; letters need the exact modifiers, so mod+z never fires on mod+shift+z.",
       "Held keys do not repeat unless a binding sets repeat: holding 1 answers once.",

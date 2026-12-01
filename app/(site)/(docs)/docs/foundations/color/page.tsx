@@ -18,7 +18,10 @@ const fmt = (r: number | null) => (r ? `${r.toFixed(1)}:1` : "—")
 
 const neutrals = ["background", "card", "secondary", "border", "muted-foreground", "foreground"]
 const tones = [
-  { t: "info", means: "A process someone is waiting on: progress, a running stage, a command being sent. Never a state." },
+  {
+    t: "info",
+    means: "A process someone is waiting on: progress, a running stage, a command being sent. Never a state.",
+  },
   { t: "success", means: "Just done: a confirmation that comes and goes (toast, alert). A calm state stays grey." },
   { t: "warning", means: "Needs attention soon: low battery, a degraded sensor." },
   { t: "danger", means: "Needs someone now: stopped, failed." },
@@ -27,23 +30,43 @@ const tones = [
 const groups: { title: string; tokens: string[]; use: Record<string, string> }[] = [
   {
     title: "Surface and text",
-    tokens: ["background", "card", "popover", "secondary", "muted", "accent", "track", "thumb", "border", "input", "foreground", "muted-foreground", "disabled"],
+    tokens: [
+      "background",
+      "card",
+      "popover",
+      "secondary",
+      "muted",
+      "accent",
+      "track",
+      "thumb",
+      "border",
+      "input",
+      "foreground",
+      "muted-foreground",
+      "disabled",
+    ],
     use: {
-      background: "Page only. Never fill a control with it: a field on a panel takes the panel's surface (card) and an input edge, or it reads as a hole",
+      background:
+        "Page only. Never fill a control with it: a field on a panel takes the panel's surface (card) and an input edge, or it reads as a hole",
       card: "Cards, list groups, app-shell panels, and the fields on them",
-      popover: "Menus, dialogs. In dark one step above the card, so an overlay is told apart by its fill, not only a shadow",
+      popover:
+        "Menus, dialogs. In dark one step above the card, so an overlay is told apart by its fill, not only a shadow",
       secondary: "Secondary buttons",
       muted:
         "The quiet fill: table headers, a segmented control's track, icon and code tiles, disabled fields and filled buttons, and the current page in navigation (with weight). Words on it stay foreground or secondary text",
       accent:
         "Hover: menu items, ghost buttons, table rows, navigation; also a selected row's fill (with the ink bar). One step darker than muted, so hovering another page never looks like the current one",
-      track: "The empty part of a slider, progress, meter or ring; skeleton bones, avatars without a picture, grips: 1.5:1 on the card and the page, so the shape reads",
-      thumb: "The knob you drag: a slider's thumb, a switch's knob while it is off. White in every mode, with an edge, so it reads on the track and on the filled part",
+      track:
+        "The empty part of a slider, progress, meter or ring; skeleton bones, avatars without a picture, grips: 1.5:1 on the card and the page, so the shape reads",
+      thumb:
+        "The knob you drag: a slider's thumb, a switch's knob while it is off. White in every mode, with an edge, so it reads on the track and on the filled part",
       border: "Dividers, outlines",
-      input: "The edge of anything you fill in or tick: fields, checkboxes, radios, a switch that is off. 3:1, since on a card the edge is all that shows the control",
+      input:
+        "The edge of anything you fill in or tick: fields, checkboxes, radios, a switch that is off. 3:1, since on a card the edge is all that shows the control",
       foreground: "Body text",
       "muted-foreground": "Secondary text",
-      disabled: "Disabled text on text-only and outlined controls (outline and destructive buttons keep their outline): 3:1 on the page, a card and a muted track, lighter than secondary text",
+      disabled:
+        "Disabled text on text-only and outlined controls (outline and destructive buttons keep their outline): 3:1 on the page, a card and a muted track, lighter than secondary text",
     },
   },
   {
@@ -68,7 +91,11 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
   {
     title: "Emergency stop",
     tokens: ["stop", "stop-deep"],
-    use: { stop: "Emergency stop only", "stop-deep": "A stop that holds: Slide to release behind a stopped robot, and a stop sent over Bluetooth with its tag" },
+    use: {
+      stop: "Emergency stop only",
+      "stop-deep":
+        "A stop that holds: Slide to release behind a stopped robot, and a stop sent over Bluetooth with its tag",
+    },
   },
   {
     title: "Map, media and overlays",
@@ -79,7 +106,8 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
       float: "Trays over the map",
       edge: "Tray outline",
       scrim: "Behind dialogs and sheets, and under words and controls over a picture",
-      letterbox: "The bars around a picture that does not fill its frame (video, camera, image viewers): the dark page colour in both themes, black in high contrast",
+      letterbox:
+        "The bars around a picture that does not fill its frame (video, camera, image viewers): the dark page colour in both themes, black in high contrast",
     },
   },
   {
@@ -100,10 +128,10 @@ const utility = (t: string) =>
     : t === "disabled"
       ? "text-disabled"
       : t === "border" || t === "input"
-      ? `border-${t}`
-      : t === "ring" || t === "edge"
-        ? `ring-${t}`
-        : `bg-${t}`
+        ? `border-${t}`
+        : t === "ring" || t === "edge"
+          ? `ring-${t}`
+          : `bg-${t}`
 
 export default function ColorPage() {
   return (
@@ -140,7 +168,10 @@ export default function ColorPage() {
           {neutrals.map((t) => (
             <div key={t} className="flex flex-col">
               <div className="h-24 ring-1 ring-border ring-inset dark:hidden" style={{ background: color(t).light }} />
-              <div className="hidden h-24 ring-1 ring-border ring-inset dark:block" style={{ background: color(t).dark }} />
+              <div
+                className="hidden h-24 ring-1 ring-border ring-inset dark:block"
+                style={{ background: color(t).dark }}
+              />
               <div className="flex flex-1 flex-col gap-0.5 bg-card p-3">
                 <span className="font-mono text-xs">
                   {/* Breaks after a hyphen if it must: --muted-|foreground, never --muted-foregrou|nd. */}
@@ -219,7 +250,10 @@ export default function ColorPage() {
             text={`Evidence: a six-tone scheme with lime for healthy and amber for degraded (the LocalMind Portal's \`status-tone.ts\`) puts the two at ΔE ${limeAmber.dot.normal.toFixed(1)} to normal eyes but ΔE ${limeAmber.dot.cvd.toFixed(1)} to red-green colour-blind eyes as dots, and ${limeAmber.text.cvd.toFixed(1)} as text: about one man in twelve cannot tell a healthy device from a degraded one. The Portal measured the same ΔE 1.5 and draws healthy as grey in its check-in plot. The kit's warning and danger stay ΔE ${separation(color("warning").light, color("danger").light).cvd.toFixed(1)} apart under the same test.`}
           />
         </p>
-        <TokenTable head={["Was", "Used for", "In the kit"]} rows={toneToStatus.map((r) => [r.tone, r.usedFor, r.kit].map((c) => <Inline key={c} text={c} />))} />
+        <TokenTable
+          head={["Was", "Used for", "In the kit"]}
+          rows={toneToStatus.map((r) => [r.tone, r.usedFor, r.kit].map((c) => <Inline key={c} text={c} />))}
+        />
         <p className="text-sm text-muted-foreground">
           Decided for 0.57 with the Portal team: the Portal keeps its purple through the{" "}
           <Link href="/docs/tokens#brand" className={textLink}>
@@ -270,7 +304,10 @@ export default function ColorPage() {
             visual: (
               <div className="flex gap-3">
                 <Button variant="secondary">Cancel</Button>
-                <button type="button" className="press h-(--h-md) rounded-sm bg-stop px-4 text-sm font-medium text-white">
+                <button
+                  type="button"
+                  className="h-(--h-md) press rounded-sm bg-stop px-4 text-sm font-medium text-white"
+                >
                   Delete route
                 </button>
               </div>
@@ -334,7 +371,10 @@ export default function ColorPage() {
             visual: (
               <ul className="flex w-64 flex-col gap-2 text-sm">
                 <li className="flex items-center justify-between gap-2">
-                  Caption accuracy <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">Passed</span>
+                  Caption accuracy{" "}
+                  <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">
+                    Passed
+                  </span>
                 </li>
                 <li className="flex items-center justify-between gap-2">
                   Counting objects
@@ -343,10 +383,16 @@ export default function ColorPage() {
                   </Badge>
                 </li>
                 <li className="flex items-center justify-between gap-2">
-                  Night images <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">Passed</span>
+                  Night images{" "}
+                  <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">
+                    Passed
+                  </span>
                 </li>
                 <li className="flex items-center justify-between gap-2">
-                  Safety refusals <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">Passed</span>
+                  Safety refusals{" "}
+                  <span className="inline-flex h-(--h-tag) items-center gap-1 rounded-xs bg-success-subtle px-2 text-xs font-medium text-success">
+                    Passed
+                  </span>
                 </li>
               </ul>
             ),
@@ -390,8 +436,12 @@ export default function ColorPage() {
         </div>
         <p className="text-sm text-muted-foreground">
           Text on <Code>--background</Code>: foreground {fmt(contrast("foreground", "background", "dark"))} dark,{" "}
-          {fmt(contrast("foreground", "background", "light"))} light. Every pair, in light, dark and high contrast, is on the{" "}
-          <Link href="/docs/foundations/accessibility#contrast" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+          {fmt(contrast("foreground", "background", "light"))} light. Every pair, in light, dark and high contrast, is
+          on the{" "}
+          <Link
+            href="/docs/foundations/accessibility#contrast"
+            className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+          >
             Accessibility page
           </Link>
           .

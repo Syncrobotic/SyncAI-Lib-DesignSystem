@@ -1,4 +1,4 @@
-// @syncrobotic/prompt-composer v0.53.0 · update: npx shadcn add @syncrobotic/prompt-composer --overwrite
+// @syncrobotic/prompt-composer v0.64.0 · update: npx shadcn add @syncrobotic/prompt-composer --overwrite
 "use client"
 
 import * as React from "react"
@@ -54,9 +54,14 @@ export const defaultPromptComposerLabels: PromptComposerLabels = {
   empty: "Write a message or attach a file to send",
   streaming: "Wait for the answer to finish, or stop it",
   count: (length, max, locale) => `${formatCount(length, { locale })} / ${formatCount(max, { locale })}`,
-  overLimit: (over, max, locale) => `${formatCount(over, { locale })} ${over === 1 ? "character" : "characters"} over the ${formatCount(max, { locale })} limit`,
+  overLimit: (over, max, locale) =>
+    `${formatCount(over, { locale })} ${over === 1 ? "character" : "characters"} over the ${formatCount(max, { locale })} limit`,
   rejected: ({ file, reason }) =>
-    reason === "type" ? `${file.name}: not a type this accepts` : reason === "size" ? `${file.name}: too large` : `${file.name}: too many files`,
+    reason === "type"
+      ? `${file.name}: not a type this accepts`
+      : reason === "size"
+        ? `${file.name}: too large`
+        : `${file.name}: too many files`,
 }
 
 /** True for the key press that only ends an input method's composition: it commits characters and must not send. */
@@ -150,7 +155,9 @@ export function PromptComposer({
     if (valueProp === undefined) setOwnValue(v)
     onValueChange?.(v)
   }
-  const [entries, setEntries] = React.useState<Entry[]>(() => (defaultFiles ?? []).map((file, key) => ({ key: -1 - key, file })))
+  const [entries, setEntries] = React.useState<Entry[]>(() =>
+    (defaultFiles ?? []).map((file, key) => ({ key: -1 - key, file })),
+  )
   const [rejections, setRejections] = React.useState<FileRejection[]>([])
   // Why the last press of Send (or Enter) did nothing; cleared by the next edit.
   const [refused, setRefused] = React.useState<"empty" | "streaming" | null>(null)
@@ -209,7 +216,10 @@ export function PromptComposer({
     if (disabled || tooLong) return
     if (streaming) return setRefused("streaming")
     if (empty) return setRefused("empty")
-    const kept = onSubmit(value.trim(), entries.map((e) => e.file))
+    const kept = onSubmit(
+      value.trim(),
+      entries.map((e) => e.file),
+    )
     if (kept === false) return
     setValue("")
     setFiles([])
@@ -229,8 +239,22 @@ export function PromptComposer({
   const reasonId = `${id}-reason`
   const countId = `${id}-count`
   const keysId = `${id}-keys`
-  const reason = disabled ? disabledReason : refused === "streaming" && streaming ? l.streaming : refused === "empty" && empty ? l.empty : undefined
-  const sendReason = disabled ? disabledReason : streaming ? l.streaming : empty ? l.empty : tooLong ? l.overLimit(length - maxLength!, maxLength!, locale) : undefined
+  const reason = disabled
+    ? disabledReason
+    : refused === "streaming" && streaming
+      ? l.streaming
+      : refused === "empty" && empty
+        ? l.empty
+        : undefined
+  const sendReason = disabled
+    ? disabledReason
+    : streaming
+      ? l.streaming
+      : empty
+        ? l.empty
+        : tooLong
+          ? l.overLimit(length - maxLength!, maxLength!, locale)
+          : undefined
 
   return (
     <form
@@ -259,7 +283,7 @@ export function PromptComposer({
         }}
         className={cn(
           // Concentric: 20 = the 12 px buttons and chips + 8 px in.
-          "flex min-w-0 flex-col gap-2 rounded-lg bg-card p-2 ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
+          "flex min-w-0 flex-col gap-2 rounded-lg bg-card p-2 ring-1 ring-input transition-shadow duration-(--motion-fast) ease-(--ease-standard) ring-inset",
           "has-[textarea:focus-visible]:ring-2 has-[textarea:focus-visible]:ring-ring",
           over && "ring-2 ring-ring",
           tooLong && "ring-2 ring-danger",
@@ -270,7 +294,13 @@ export function PromptComposer({
           <ul aria-label={l.files} data-slot="prompt-composer-files" className="flex flex-wrap gap-2">
             {entries.map((e) => (
               <li key={e.key} className="flex min-w-0">
-                <Attachment variant="chip" name={e.file.name} size={e.file.size} labels={l.attachment} onRemove={() => remove(e.key)} />
+                <Attachment
+                  variant="chip"
+                  name={e.file.name}
+                  size={e.file.size}
+                  labels={l.attachment}
+                  onRemove={() => remove(e.key)}
+                />
               </li>
             ))}
           </ul>
@@ -373,7 +403,10 @@ export function PromptComposer({
       {/* Always present, so a reason that appears is said once (role=status); it takes room only when it has words. */}
       <div
         data-slot="prompt-composer-hint"
-        className={cn("flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1 px-2 text-xs", (reason || rejections.length > 0 || maxLength !== undefined) && "pt-2")}
+        className={cn(
+          "flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1 px-2 text-xs",
+          (reason || rejections.length > 0 || maxLength !== undefined) && "pt-2",
+        )}
       >
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <p id={reasonId} role="status" className="text-muted-foreground">
@@ -387,7 +420,13 @@ export function PromptComposer({
           ))}
         </div>
         {maxLength !== undefined && (
-          <p id={countId} className={cn("ml-auto flex items-center gap-2 tabular-nums", tooLong ? "font-medium text-danger" : "text-muted-foreground")}>
+          <p
+            id={countId}
+            className={cn(
+              "ml-auto flex items-center gap-2 tabular-nums",
+              tooLong ? "font-medium text-danger" : "text-muted-foreground",
+            )}
+          >
             {tooLong && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
             {tooLong ? l.overLimit(length - maxLength, maxLength, locale) : l.count(length, maxLength, locale)}
           </p>

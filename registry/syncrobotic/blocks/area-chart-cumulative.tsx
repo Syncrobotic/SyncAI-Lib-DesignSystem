@@ -1,13 +1,24 @@
-// @syncrobotic/area-chart-cumulative v0.53.0 · update: npx shadcn add @syncrobotic/area-chart-cumulative --overwrite
+// @syncrobotic/area-chart-cumulative v0.64.0 · update: npx shadcn add @syncrobotic/area-chart-cumulative --overwrite
 "use client"
 
 import * as React from "react"
 import { Area, AreaChart, CartesianGrid, Line, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader, CardFigure } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
-const config = { done: { label: "Patrolled", color: 1, unit: "km" }, plan: { label: "Plan", color: 5, unit: "km" } } satisfies ChartConfig
+const config = {
+  done: { label: "Patrolled", color: 1, unit: "km" },
+  plan: { label: "Plan", color: 5, unit: "km" },
+} satisfies ChartConfig
 // Sample data: kilometres patrolled so far this month against the plan's straight line.
 const data = [0, 11, 24, 33, 47, 58, 66, 79, 91, 97, 110, 124, 131, 144, 158, 166, 177].map((done, i) => ({
   d: `${i + 1}`,
@@ -26,24 +37,34 @@ export function AreaChartCumulative() {
   const ahead = last.done - last.plan
   return (
     <Card>
-      <CardDataHeader
-        title="Patrolled this month"
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
-      >
-        <CardFigure value={`${last.done} km`} note={ahead >= 0 ? `${ahead} km ahead of plan` : `${-ahead} km behind plan`} />
+      <CardDataHeader title="Patrolled this month" actions={<ChartViewSwitch value={view} onValueChange={setView} />}>
+        <CardFigure
+          value={`${last.done} km`}
+          note={ahead >= 0 ? `${ahead} km ahead of plan` : `${-ahead} km behind plan`}
+        />
         <p className="text-xs text-muted-foreground">Target 300 km by the 30th</p>
       </CardDataHeader>
       {view === "chart" ? (
-        <ChartContainer config={config} label="Kilometres patrolled so far this month against the plan" className="h-48">
+        <ChartContainer
+          config={config}
+          label="Kilometres patrolled so far this month against the plan"
+          className="h-48"
+        >
           <AreaChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="d" {...chartAxis} interval={3} />
             <YAxis {...chartAxis} width={40} />
             <ChartTooltip labelFormatter={date} />
             <ChartLegend />
-            <Area dataKey="done" type="linear" stroke="var(--color-done)" strokeWidth={2} fill="var(--color-done)" fillOpacity={0.12} {...chartMotion} />
+            <Area
+              dataKey="done"
+              type="linear"
+              stroke="var(--color-done)"
+              strokeWidth={2}
+              fill="var(--color-done)"
+              fillOpacity={0.12}
+              {...chartMotion}
+            />
             <Line dataKey="plan" stroke="var(--color-plan)" strokeWidth={2} dot={false} {...chartMotion} />
           </AreaChart>
         </ChartContainer>

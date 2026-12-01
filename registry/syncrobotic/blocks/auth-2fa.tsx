@@ -1,4 +1,4 @@
-// @syncrobotic/auth-2fa v0.62.0 · update: npx shadcn add @syncrobotic/auth-2fa --overwrite
+// @syncrobotic/auth-2fa v0.64.0 · update: npx shadcn add @syncrobotic/auth-2fa --overwrite
 "use client"
 
 import * as React from "react"
@@ -17,7 +17,10 @@ import { Separator } from "@/registry/syncrobotic/ui/separator"
 export type TwoFactorMethod = "app" | "recovery"
 
 /** What your server said about a code. `retryAfter` is in seconds. */
-export type TwoFactorResult = { ok: true } | { ok: false; reason: "wrong"; attemptsLeft?: number } | { ok: false; reason: "locked"; retryAfter: number }
+export type TwoFactorResult =
+  | { ok: true }
+  | { ok: false; reason: "wrong"; attemptsLeft?: number }
+  | { ok: false; reason: "locked"; retryAfter: number }
 
 /** What is sent to your server. `rememberBrowser` asks it to trust this browser (a request field may be named otherwise). */
 export type TwoFactorInput = { code: string; method: TwoFactorMethod; rememberBrowser: boolean }
@@ -57,11 +60,15 @@ export type AuthTwoFactorLabels = {
   errors: Record<string, string>
 }
 
-const inWords = (s: number) => (s >= 90 ? `${Math.ceil(s / 60)} minutes` : s > 60 ? "a minute and a half" : s === 60 ? "a minute" : `${s} seconds`)
+const inWords = (s: number) =>
+  s >= 90 ? `${Math.ceil(s / 60)} minutes` : s > 60 ? "a minute and a half" : s === 60 ? "a minute" : `${s} seconds`
 
 export const defaultAuthTwoFactorLabels: AuthTwoFactorLabels = {
   title: { app: "Enter your 2FA code", recovery: "Use a recovery code" },
-  description: { app: (product) => `Open your authenticator app and enter the code for ${product}.`, recovery: "Each recovery code works once." },
+  description: {
+    app: (product) => `Open your authenticator app and enter the code for ${product}.`,
+    recovery: "Each recovery code works once.",
+  },
   signingInAs: (email) => <>Signing in as {email}.</>,
   code: "6-digit code",
   codeShort: "Enter all 6 digits.",
@@ -150,7 +157,11 @@ export function AuthTwoFactorContent({
   labels,
   className,
 }: AuthTwoFactorContentProps) {
-  const l = { ...defaultAuthTwoFactorLabels, ...labels, errors: { ...defaultAuthTwoFactorLabels.errors, ...labels?.errors } }
+  const l = {
+    ...defaultAuthTwoFactorLabels,
+    ...labels,
+    errors: { ...defaultAuthTwoFactorLabels.errors, ...labels?.errors },
+  }
   const [method, setMethod] = React.useState<TwoFactorMethod>(defaultMethod)
   const [code, setCode] = React.useState("")
   const [recovery, setRecovery] = React.useState("")
@@ -237,7 +248,9 @@ export function AuthTwoFactorContent({
       setLockedUntil(at + result.retryAfter * 1000)
       return setError(l.locked(result.retryAfter))
     }
-    invalid(result.attemptsLeft === undefined ? l.wrong[method] : `${l.wrong[method]} ${l.triesLeft(result.attemptsLeft)}`)
+    invalid(
+      result.attemptsLeft === undefined ? l.wrong[method] : `${l.wrong[method]} ${l.triesLeft(result.attemptsLeft)}`,
+    )
   }
 
   const tryPasskey = async () => {
@@ -257,14 +270,21 @@ export function AuthTwoFactorContent({
   }
 
   return (
-    <main className={cn("flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4", className)}>
+    <main
+      className={cn(
+        "flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4",
+        className,
+      )}
+    >
       <div className="flex w-full max-w-sm flex-col gap-6">
         <PageHeader
           title={l.title[method]}
           description={
             <>
               {method === "app" ? l.description.app(product) : l.description.recovery}
-              {email && <> {l.signingInAs(<span className="font-medium text-foreground wrap-anywhere">{email}</span>)}</>}
+              {email && (
+                <> {l.signingInAs(<span className="font-medium wrap-anywhere text-foreground">{email}</span>)}</>
+              )}
             </>
           }
           className="pb-0"
@@ -296,7 +316,12 @@ export function AuthTwoFactorContent({
                   >
                     <InputOTPGroup className="w-full gap-2">
                       {[0, 1, 2, 3, 4, 5].map((i) => (
-                        <InputOTPSlot key={i} index={i} aria-invalid={error ? true : undefined} className="w-auto flex-1" />
+                        <InputOTPSlot
+                          key={i}
+                          index={i}
+                          aria-invalid={error ? true : undefined}
+                          className="w-auto flex-1"
+                        />
                       ))}
                     </InputOTPGroup>
                   </InputOTP>
@@ -348,7 +373,9 @@ export function AuthTwoFactorContent({
                 </Button>
                 <div role="status" className="min-h-5 text-sm">
                   {passkey === "waiting" && <span className="text-muted-foreground">{l.passkeyWaiting}</span>}
-                  {passkey === "failed" && <Problem id="two-factor-passkey-error">{passkeyProblem ?? l.noPasskey(product)}</Problem>}
+                  {passkey === "failed" && (
+                    <Problem id="two-factor-passkey-error">{passkeyProblem ?? l.noPasskey(product)}</Problem>
+                  )}
                 </div>
               </div>
             )}
@@ -418,7 +445,9 @@ export function AuthTwoFactor({
     reply<TwoFactorResult>(600, () => {
       if (method === "app" ? code === "123456" : code.replace("-", "") === "7KQ2MV9T") return { ok: true }
       wrong.current += 1
-      return wrong.current >= 5 ? { ok: false, reason: "locked", retryAfter: 300 } : { ok: false, reason: "wrong", attemptsLeft: 5 - wrong.current }
+      return wrong.current >= 5
+        ? { ok: false, reason: "locked", retryAfter: 300 }
+        : { ok: false, reason: "wrong", attemptsLeft: 5 - wrong.current }
     })
   return (
     <AuthTwoFactorContent

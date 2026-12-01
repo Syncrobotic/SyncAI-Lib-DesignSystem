@@ -1,4 +1,4 @@
-// @syncrobotic/attitude v0.53.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
+// @syncrobotic/attitude v0.64.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
 "use client"
 
 import * as React from "react"
@@ -147,10 +147,13 @@ class LiveReading<R extends Reading> {
       this.publish?.(this.values)
     } else if (this.timer === undefined) {
       // The last reading of a burst is always written, even when no reading follows it.
-      this.timer = setTimeout(() => {
-        this.timer = undefined
-        this.frame()
-      }, TEXT_EVERY_MS - (t - this.lastText))
+      this.timer = setTimeout(
+        () => {
+          this.timer = undefined
+          this.frame()
+        },
+        TEXT_EVERY_MS - (t - this.lastText),
+      )
     }
   }
 
@@ -171,7 +174,10 @@ function useReducedMotion(engine: { setReduced: (reduced: boolean) => void }) {
 }
 
 /** Stale after `staleAfterMs` without an update, checked four times a second, set only when it changes. */
-function useStale(engine: { hasData: () => boolean; receivedAt: number; sampleTime: number }, staleAfterMs: number | null) {
+function useStale(
+  engine: { hasData: () => boolean; receivedAt: number; sampleTime: number },
+  staleAfterMs: number | null,
+) {
   const [stale, setStale] = React.useState<{ at: number } | null>(null)
   React.useEffect(() => {
     if (staleAfterMs === null || !Number.isFinite(staleAfterMs)) return
@@ -221,7 +227,19 @@ const toneRank: Record<MeterTone, number> = { normal: 0, warning: 1, danger: 2 }
 const worstOf = (...tones: MeterTone[]) => tones.reduce((a, b) => (toneRank[b] > toneRank[a] ? b : a), "normal")
 
 /** The kit's status shapes for a tone: triangle warning, square danger (StatusGlyph), as limit marks on the drawings. */
-function LimitMark({ x, y, kind, on, size = 8 }: { x: number; y: number; kind: "warning" | "danger"; on: boolean; size?: number }) {
+function LimitMark({
+  x,
+  y,
+  kind,
+  on,
+  size = 8,
+}: {
+  x: number
+  y: number
+  kind: "warning" | "danger"
+  on: boolean
+  size?: number
+}) {
   const h = size / 2
   return kind === "warning" ? (
     <path
@@ -249,7 +267,13 @@ function ToneWord({ tone, children, className }: { tone: MeterTone; children: Re
   if (tone === "normal") return null
   const Icon = tone === "danger" ? OctagonAlert : TriangleAlert
   return (
-    <span className={cn("inline-flex items-center gap-2 text-xs font-medium", tone === "danger" ? "text-danger" : "text-warning", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-2 text-xs font-medium",
+        tone === "danger" ? "text-danger" : "text-warning",
+        className,
+      )}
+    >
       <Icon aria-hidden="true" className="size-4 shrink-0" />
       {children}
     </span>
@@ -339,7 +363,9 @@ export const defaultAttitudeIndicatorLabels: AttitudeIndicatorLabels = {
   stale: "Stale",
   lastUpdate: (time) => `last update ${time}`,
   summary: ({ roll, pitch, heading }) => {
-    const s = [roll && `roll ${roll}`, pitch && `pitch ${pitch}`, heading && `heading ${heading}`].filter(Boolean).join(", ")
+    const s = [roll && `roll ${roll}`, pitch && `pitch ${pitch}`, heading && `heading ${heading}`]
+      .filter(Boolean)
+      .join(", ")
     return s.charAt(0).toUpperCase() + s.slice(1)
   },
   formatTime: (d, locale) => formatClockTime(d, locale),
@@ -410,11 +436,16 @@ function instrumentGeometry(size: keyof typeof INSTRUMENT_PX) {
 }
 
 const axisTone = (v: number | undefined, limit: AttitudeLimit | undefined): MeterTone =>
-  v === undefined || !limit ? "normal" : meterTone(Math.abs(v), { low: limit.warning, critical: limit.critical, higherIsWorse: true })
+  v === undefined || !limit
+    ? "normal"
+    : meterTone(Math.abs(v), { low: limit.warning, critical: limit.critical, higherIsWorse: true })
 
 const clampPitch = (p: number) => Math.min(90, Math.max(-90, p))
 /** The point at `angle` degrees clockwise from the top, `r` from the centre. */
-const polar = (angle: number, r: number) => ({ x: r * Math.sin((angle * Math.PI) / 180), y: -r * Math.cos((angle * Math.PI) / 180) })
+const polar = (angle: number, r: number) => ({
+  x: r * Math.sin((angle * Math.PI) / 180),
+  y: -r * Math.cos((angle * Math.PI) / 180),
+})
 
 /**
  * A robot's attitude: roll and pitch on an artificial horizon, heading on a compass ring, each also written with its
@@ -461,16 +492,30 @@ export function AttitudeIndicator({
   const rollParts = (v: number | undefined) =>
     v === undefined ? undefined : { number: deg(v), direction: Math.round(v) === 0 ? "" : v > 0 ? l.right : l.left }
   const pitchParts = (v: number | undefined) =>
-    v === undefined ? undefined : { number: deg(v), direction: Math.round(v) === 0 ? "" : v > 0 ? l.noseDown : l.noseUp }
+    v === undefined
+      ? undefined
+      : { number: deg(v), direction: Math.round(v) === 0 ? "" : v > 0 ? l.noseDown : l.noseUp }
   const headingParts = (v: number | undefined) =>
-    v === undefined ? undefined : { number: l.degrees(formatReading(normalizeHeading(v), 0, locale)), direction: l.compassPoints[compassPoint(v)] ?? "" }
+    v === undefined
+      ? undefined
+      : {
+          number: l.degrees(formatReading(normalizeHeading(v), 0, locale)),
+          direction: l.compassPoints[compassPoint(v)] ?? "",
+        }
   const joined = (p: { number: string; direction: string } | undefined, heading = false) =>
-    p === undefined ? undefined : !p.direction ? p.number : heading ? l.headingText(p.number, p.direction) : l.directed(p.number, p.direction)
+    p === undefined
+      ? undefined
+      : !p.direction
+        ? p.number
+        : heading
+          ? l.headingText(p.number, p.direction)
+          : l.directed(p.number, p.direction)
   const rollText = (v: number | undefined) => joined(rollParts(v))
   const pitchText = (v: number | undefined) => joined(pitchParts(v))
   const headingText = (v: number | undefined) => joined(headingParts(v), true)
   const toneWord = (t: MeterTone) => (t === "danger" ? l.critical : t === "warning" ? l.overLimit : "")
-  const withTone = (text: string | undefined, t: MeterTone) => (text === undefined || t === "normal" ? text : l.withState(text, toneWord(t)))
+  const withTone = (text: string | undefined, t: MeterTone) =>
+    text === undefined || t === "normal" ? text : l.withState(text, toneWord(t))
 
   const summaryOf = (r: AttitudeReading) =>
     l.summary({
@@ -576,7 +621,17 @@ export function AttitudeIndicator({
         className={cn("shrink-0", size === "lg" ? "size-64" : "size-48", stale && "opacity-50")}
       >
         <svg ref={svgRef} aria-hidden="true" viewBox={`${-c} ${-c} ${px} ${px}`} className="size-full">
-          <Horizon R={R} ladder={ladder} k={k} roll={roll} pitch={pitch} rollTone={rollTone} pitchTone={pitchTone} pitchLimit={pitchLimit} locale={locale} />
+          <Horizon
+            R={R}
+            ladder={ladder}
+            k={k}
+            roll={roll}
+            pitch={pitch}
+            rollTone={rollTone}
+            pitchTone={pitchTone}
+            pitchLimit={pitchLimit}
+            locale={locale}
+          />
           {/* The bank scale, fixed to the frame: the pointer on the horizon turns against it. Its limits are the kit's status
               shapes at the glyph's size (a triangle for warning, a square for critical), grey until the roll is past them;
               the ticks nearest a limit give it room. */}
@@ -585,7 +640,17 @@ export function AttitudeIndicator({
               const major = a % 30 === 0
               const p1 = polar(a, R)
               const p2 = polar(a, R - (major ? 10 : 6))
-              return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} strokeWidth={2} className="stroke-muted-foreground" />
+              return (
+                <line
+                  key={a}
+                  x1={p1.x}
+                  y1={p1.y}
+                  x2={p2.x}
+                  y2={p2.y}
+                  strokeWidth={2}
+                  className="stroke-muted-foreground"
+                />
+              )
             })}
             {(
               [
@@ -606,7 +671,11 @@ export function AttitudeIndicator({
               number ever runs under them. In the ink, in the tone's colour past a limit. */}
           <g
             data-slot="attitude-robot"
-            className={cn("stroke-foreground", worst === "warning" && "stroke-warning", worst === "danger" && "stroke-danger")}
+            className={cn(
+              "stroke-foreground",
+              worst === "warning" && "stroke-warning",
+              worst === "danger" && "stroke-danger",
+            )}
             strokeWidth={4}
             strokeLinecap="round"
             fill="none"
@@ -628,7 +697,17 @@ export function AttitudeIndicator({
               if (a % 90 === 0) return null
               const p1 = polar(a, ring - 1)
               const p2 = polar(a, ring - (a % 30 === 0 ? 9 : 5))
-              return <line key={a} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} strokeWidth={a % 30 === 0 ? 2 : 1} className="stroke-muted-foreground" />
+              return (
+                <line
+                  key={a}
+                  x1={p1.x}
+                  y1={p1.y}
+                  x2={p2.x}
+                  y2={p2.y}
+                  strokeWidth={a % 30 === 0 ? 2 : 1}
+                  className="stroke-muted-foreground"
+                />
+              )
             })}
             {cardinal.map((name, i) => {
               const p = polar(i * 90, ring - 12)
@@ -659,10 +738,34 @@ export function AttitudeIndicator({
 
       <div className="flex min-w-0 flex-col gap-3">
         <dl data-slot="attitude-readouts" className="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-2">
-          <Readout name={l.roll} value={rollParts(shown.roll)} noValue={l.noValue} tone={rollTone} word={toneWord(rollTone)} stale={!!stale} slot="roll" />
-          <Readout name={l.pitch} value={pitchParts(shown.pitch)} noValue={l.noValue} tone={pitchTone} word={toneWord(pitchTone)} stale={!!stale} slot="pitch" />
+          <Readout
+            name={l.roll}
+            value={rollParts(shown.roll)}
+            noValue={l.noValue}
+            tone={rollTone}
+            word={toneWord(rollTone)}
+            stale={!!stale}
+            slot="roll"
+          />
+          <Readout
+            name={l.pitch}
+            value={pitchParts(shown.pitch)}
+            noValue={l.noValue}
+            tone={pitchTone}
+            word={toneWord(pitchTone)}
+            stale={!!stale}
+            slot="pitch"
+          />
           {(heading !== undefined || shown.heading !== undefined || !hasData) && (
-            <Readout name={l.heading} value={headingParts(shown.heading)} noValue={l.noValue} tone="normal" word="" stale={!!stale} slot="heading" />
+            <Readout
+              name={l.heading}
+              value={headingParts(shown.heading)}
+              noValue={l.noValue}
+              tone="normal"
+              word=""
+              stale={!!stale}
+              slot="heading"
+            />
           )}
         </dl>
         {(stale || !hasData) && (
@@ -671,7 +774,9 @@ export function AttitudeIndicator({
               <>
                 <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
                 <span className="font-medium text-warning">{l.stale}</span>
-                <span className="text-muted-foreground tabular-nums">· {l.lastUpdate(l.formatTime(new Date(stale.at), timeLocale))}</span>
+                <span className="text-muted-foreground tabular-nums">
+                  · {l.lastUpdate(l.formatTime(new Date(stale.at), timeLocale))}
+                </span>
               </>
             ) : (
               <>
@@ -737,13 +842,25 @@ function Horizon({
             {/* The sky is the card; the ground the quiet track grey. No gradients. */}
             <rect x={-far} y={0} width={far * 2} height={far} className="fill-track" />
             {/* The horizon: the one accent, the mark to read. */}
-            <line data-slot="attitude-horizon" x1={-far} x2={far} y1={0} y2={0} strokeWidth={2} style={{ stroke: "var(--chart-1)" }} />
+            <line
+              data-slot="attitude-horizon"
+              x1={-far}
+              x2={far}
+              y1={0}
+              y2={0}
+              strokeWidth={2}
+              style={{ stroke: "var(--chart-1)" }}
+            />
           </g>
           {/* The bank pointer turns with the horizon and points at the scale, inside the limit marks. */}
           <path
             data-slot="attitude-roll-pointer"
             d={`M0 ${-(R - 14)}L6 ${-(R - 22)}H-6Z`}
-            className={cn("fill-foreground", rollTone === "warning" && "fill-warning", rollTone === "danger" && "fill-danger")}
+            className={cn(
+              "fill-foreground",
+              rollTone === "warning" && "fill-warning",
+              rollTone === "danger" && "fill-danger",
+            )}
           />
         </g>
       </g>
@@ -755,9 +872,17 @@ function Horizon({
               return (
                 <g key={p} data-slot="attitude-rung">
                   {/* A limit draws its own dashed line here instead. */}
-                  {!limitsAt.includes(Math.abs(p)) && <line x1={-w} x2={w} y1={y} y2={y} strokeWidth={1} className="stroke-muted-foreground" />}
+                  {!limitsAt.includes(Math.abs(p)) && (
+                    <line x1={-w} x2={w} y1={y} y2={y} strokeWidth={1} className="stroke-muted-foreground" />
+                  )}
                   {LADDER_LABELLED.has(p) && (
-                    <text x={w + 4} y={y} textAnchor="start" dominantBaseline="central" className="fill-muted-foreground text-xs tabular-nums">
+                    <text
+                      x={w + 4}
+                      y={y}
+                      textAnchor="start"
+                      dominantBaseline="central"
+                      className="fill-muted-foreground text-xs tabular-nums"
+                    >
                       {formatReading(Math.abs(p), 0, locale)}
                     </text>
                   )}
@@ -786,7 +911,10 @@ function Horizon({
                           y2={y}
                           strokeWidth={2}
                           strokeDasharray="3 3"
-                          className={cn("stroke-muted-foreground", on && (kind === "danger" ? "stroke-danger" : "stroke-warning"))}
+                          className={cn(
+                            "stroke-muted-foreground",
+                            on && (kind === "danger" ? "stroke-danger" : "stroke-warning"),
+                          )}
                         />
                       </g>
                     )
@@ -822,12 +950,22 @@ function Readout({
     <>
       <dt className="text-muted-foreground">{name}</dt>
       {/* The number and its direction stay on one line; the limit's word goes under them when the column is narrow. */}
-      <dd data-slot={`attitude-${slot}`} data-tone={tone} className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+      <dd
+        data-slot={`attitude-${slot}`}
+        data-tone={tone}
+        className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1"
+      >
         <span className="flex items-baseline gap-2 whitespace-nowrap">
           <span
             className={cn(
               "text-2xl font-bold tabular-nums",
-              stale ? "text-muted-foreground" : tone === "danger" ? "text-danger" : tone === "warning" ? "text-warning" : "",
+              stale
+                ? "text-muted-foreground"
+                : tone === "danger"
+                  ? "text-danger"
+                  : tone === "warning"
+                    ? "text-warning"
+                    : "",
             )}
           >
             {number}
@@ -969,7 +1107,8 @@ export function Gauge({
     if (value !== undefined) setShown(value)
   }
 
-  const toneOf = (v: number | undefined): MeterTone => (v === undefined ? "normal" : meterTone(v, { low, critical, higherIsWorse }))
+  const toneOf = (v: number | undefined): MeterTone =>
+    v === undefined ? "normal" : meterTone(v, { low, critical, higherIsWorse })
   const tone = toneOf(shown)
   const word = tone === "danger" ? l.critical : tone === "warning" ? (higherIsWorse ? l.high : l.low) : ""
   const fmt = (v: number) => formatReading(v, digits, locale)
@@ -992,7 +1131,8 @@ export function Gauge({
   const arc = `M${s0.x} ${s0.y}A${r} ${r} 0 1 1 ${s1.x} ${s1.y}`
   const span = max - min || 1
   const frac = (v: number) => (v - min) / span
-  const dash = (v: number | undefined) => (v === undefined ? "0 200" : `${Math.min(100, Math.max(0, frac(v) * 100))} 200`)
+  const dash = (v: number | undefined) =>
+    v === undefined ? "0 200" : `${Math.min(100, Math.max(0, frac(v) * 100))} 200`
 
   const valueArc = React.useRef<SVGPathElement>(null)
   React.useEffect(() => {
@@ -1009,7 +1149,10 @@ export function Gauge({
       setShown(v.value)
       if (v.value === undefined || shown === undefined) return
       const next = toneOf(v.value)
-      const text = next === "normal" ? l.withState(`${label} ${l.withUnit(fmt(v.value), u)}`, l.backToNormal) : `${label} ${said(v.value)}`
+      const text =
+        next === "normal"
+          ? l.withState(`${label} ${l.withUnit(fmt(v.value), u)}`, l.backToNormal)
+          : `${label} ${said(v.value)}`
       const out = announcer.next(next, prev, text, announceEveryMs)
       if (out !== null) setAnnouncement(out)
     }
@@ -1043,7 +1186,12 @@ export function Gauge({
   const valueText = shown === undefined ? l.waiting : stale ? l.withState(said(shown), l.stale) : said(shown)
 
   return (
-    <div data-slot="gauge" data-tone={tone} data-state={stale ? "stale" : shown === undefined ? "waiting" : "live"} className={cn("inline-flex w-fit flex-col items-center gap-1", className)}>
+    <div
+      data-slot="gauge"
+      data-tone={tone}
+      data-state={stale ? "stale" : shown === undefined ? "waiting" : "live"}
+      className={cn("inline-flex w-fit flex-col items-center gap-1", className)}
+    >
       <span data-slot="gauge-announcer" aria-live="polite" className="sr-only">
         {announcement}
       </span>
@@ -1068,7 +1216,11 @@ export function Gauge({
             strokeLinecap="round"
             strokeDasharray={dash(shownValue)}
             visibility={shownValue === undefined || frac(shownValue) <= 0 ? "hidden" : undefined}
-            className={cn("stroke-muted-foreground", tone === "warning" && "stroke-warning", tone === "danger" && "stroke-danger")}
+            className={cn(
+              "stroke-muted-foreground",
+              tone === "warning" && "stroke-warning",
+              tone === "danger" && "stroke-danger",
+            )}
           />
           {/* Thresholds: a 2 px gap in the card's colour across the track, and the kit's status shape outside it. */}
           {marks.map(([kind, v]) => {
@@ -1099,7 +1251,13 @@ export function Gauge({
             className={cn(
               GAUGE_NUMBER[size],
               "leading-none font-bold tabular-nums",
-              stale ? "text-muted-foreground" : tone === "danger" ? "text-danger" : tone === "warning" ? "text-warning" : "",
+              stale
+                ? "text-muted-foreground"
+                : tone === "danger"
+                  ? "text-danger"
+                  : tone === "warning"
+                    ? "text-warning"
+                    : "",
             )}
           >
             {shown === undefined ? l.noValue : fmt(shown)}
@@ -1111,7 +1269,11 @@ export function Gauge({
         {label}
       </span>
       {/* One line kept for the word, so the page does not jump when a threshold is crossed. */}
-      <span data-slot="gauge-state" aria-hidden="true" className="flex min-h-5 flex-wrap items-center justify-center gap-x-2 text-center text-xs">
+      <span
+        data-slot="gauge-state"
+        aria-hidden="true"
+        className="flex min-h-5 flex-wrap items-center justify-center gap-x-2 text-center text-xs"
+      >
         {stale ? (
           <>
             <TriangleAlert aria-hidden="true" className="size-4 text-warning" />

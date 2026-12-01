@@ -1,8 +1,17 @@
-// @syncrobotic/chart v0.58.0 · update: npx shadcn add @syncrobotic/chart --overwrite
+// @syncrobotic/chart v0.64.0 · update: npx shadcn add @syncrobotic/chart --overwrite
 "use client"
 
 import * as React from "react"
-import { Area, Bar, Legend, Line, ResponsiveContainer, Tooltip, type LegendProps, type TooltipContentProps } from "recharts"
+import {
+  Area,
+  Bar,
+  Legend,
+  Line,
+  ResponsiveContainer,
+  Tooltip,
+  type LegendProps,
+  type TooltipContentProps,
+} from "recharts"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
@@ -27,7 +36,8 @@ export const chartDashes = [undefined, "6 4", "1.5 3.5"] as const
  * A series' line style from its place in the config: solid, then dashed, then dotted. ChartContainer, the legend and the
  * tooltip apply it, so series are told apart without colour.
  */
-export const chartDash = (config: ChartConfig, key: string): string | undefined => chartDashes[Object.keys(config).indexOf(key)]
+export const chartDash = (config: ChartConfig, key: string): string | undefined =>
+  chartDashes[Object.keys(config).indexOf(key)]
 
 type Marks = Record<string, "line" | "bar">
 const ChartContext = React.createContext<{ config: ChartConfig; marks: Marks } | null>(null)
@@ -59,10 +69,19 @@ function withSeriesStyles(chart: React.ReactElement, config: ChartConfig) {
     if (child.type !== Line && child.type !== Area) return child
     marks[key] = "line"
     const dash = chartDash(config, key)
-    return p.strokeDasharray === undefined && dash ? React.cloneElement(child as React.ReactElement<{ strokeDasharray?: string }>, { strokeDasharray: dash }) : child
+    return p.strokeDasharray === undefined && dash
+      ? React.cloneElement(child as React.ReactElement<{ strokeDasharray?: string }>, { strokeDasharray: dash })
+      : child
   })
   const hasBars = Object.values(marks).includes("bar")
-  return { marks, chart: React.cloneElement(chart as React.ReactElement<{ barGap?: number }>, hasBars && props.barGap === undefined ? { barGap: 2 } : {}, children) }
+  return {
+    marks,
+    chart: React.cloneElement(
+      chart as React.ReactElement<{ barGap?: number }>,
+      hasBars && props.barGap === undefined ? { barGap: 2 } : {},
+      children,
+    ),
+  }
 }
 
 /**
@@ -86,8 +105,14 @@ export function ChartContainer({
   children,
   label,
   ...props
-}: React.ComponentProps<"div"> & { config: ChartConfig; children: React.ReactElement; /** What the chart shows, for screen readers. */ label: string }) {
-  const vars = Object.fromEntries(Object.entries(config).map(([k, v]) => [`--color-${k}`, `var(--chart-${v.color})`])) as React.CSSProperties
+}: React.ComponentProps<"div"> & {
+  config: ChartConfig
+  children: React.ReactElement
+  /** What the chart shows, for screen readers. */ label: string
+}) {
+  const vars = Object.fromEntries(
+    Object.entries(config).map(([k, v]) => [`--color-${k}`, `var(--chart-${v.color})`]),
+  ) as React.CSSProperties
   const { chart, marks } = withSeriesStyles(children, config)
   return (
     <ChartContext.Provider value={{ config, marks }}>
@@ -101,7 +126,7 @@ export function ChartContainer({
           // Recessive frame: muted axis text, hairline grid, no axis lines; the data carries the contrast.
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border",
           "[&_.recharts-reference-line_line]:stroke-muted-foreground",
-          "[&_.recharts-tooltip-cursor]:stroke-muted-foreground [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent",
+          "[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent [&_.recharts-tooltip-cursor]:stroke-muted-foreground",
           className,
         )}
         {...props}
@@ -131,10 +156,20 @@ export function ChartSwatch({ dataKey }: { dataKey: string }) {
   if (marks[dataKey] === "line")
     return (
       <svg aria-hidden="true" viewBox="0 0 20 12" className="h-3 w-5 shrink-0">
-        <line x1="0" y1="6" x2="20" y2="6" stroke={`var(--color-${dataKey})`} strokeWidth="2" strokeDasharray={chartDash(config, dataKey)} />
+        <line
+          x1="0"
+          y1="6"
+          x2="20"
+          y2="6"
+          stroke={`var(--color-${dataKey})`}
+          strokeWidth="2"
+          strokeDasharray={chartDash(config, dataKey)}
+        />
       </svg>
     )
-  return <span aria-hidden="true" className="size-3 shrink-0 rounded-xs" style={{ background: `var(--color-${dataKey})` }} />
+  return (
+    <span aria-hidden="true" className="size-3 shrink-0 rounded-xs" style={{ background: `var(--color-${dataKey})` }} />
+  )
 }
 
 /**
@@ -165,7 +200,9 @@ export function ChartTooltipContent({
               <ChartSwatch dataKey={key} />
               <span className="flex-1 text-muted-foreground">{c?.label ?? key}</span>
               <span className="font-mono font-medium tabular-nums">
-                {formatter ? formatter(Number(p.value), key) : `${typeof p.value === "number" ? chartNumber(p.value) : p.value}${c?.unit ? ` ${c.unit}` : ""}`}
+                {formatter
+                  ? formatter(Number(p.value), key)
+                  : `${typeof p.value === "number" ? chartNumber(p.value) : p.value}${c?.unit ? ` ${c.unit}` : ""}`}
               </span>
             </li>
           )

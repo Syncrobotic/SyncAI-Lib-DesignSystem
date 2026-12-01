@@ -11,7 +11,8 @@ afterEach(cleanup)
 
 // A browser reads a positioned sr-only span as its own run, so one that opens with punctuation is heard with a stray
 // space ("Stop , 7F3A"). Names are built from content instead: real spaces between visible parts, and sr-only words.
-const strays = () => [...document.querySelectorAll(".sr-only")].map((n) => n.textContent ?? "").filter((t) => /^\s*[,:;.·]/.test(t))
+const strays = () =>
+  [...document.querySelectorAll(".sr-only")].map((n) => n.textContent ?? "").filter((t) => /^\s*[,:;.·]/.test(t))
 
 describe("ui names read without a stray space before a separator", () => {
   it("Stepper says the state after the title and description", () => {

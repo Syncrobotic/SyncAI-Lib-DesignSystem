@@ -33,7 +33,11 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   // A component page's tabs (/x, /x/properties, /x/accessibility) are one page here: the head stays and only the tab's
   // content arrives (site/component-tabs.tsx).
   const path = componentBase(usePathname())
-  const q = React.useSyncExternalStore(subscribe, () => quiet, () => false)
+  const q = React.useSyncExternalStore(
+    subscribe,
+    () => quiet,
+    () => false,
+  )
   React.useEffect(() => {
     if (quiet) {
       quiet = false

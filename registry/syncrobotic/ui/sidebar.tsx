@@ -1,4 +1,4 @@
-// @syncrobotic/sidebar v0.63.2 · update: npx shadcn add @syncrobotic/sidebar --overwrite
+// @syncrobotic/sidebar v0.64.0 · update: npx shadcn add @syncrobotic/sidebar --overwrite
 "use client"
 
 import * as React from "react"
@@ -116,7 +116,8 @@ const subscribeCookie = (onChange: () => void) => {
  */
 function bootScript(cookieName: string, mode: string | null, min: number, max: number) {
   // `<` and U+2028/2029 escaped, so a cookie name cannot close the script element.
-  const js = (v: string) => JSON.stringify(v).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
+  const js = (v: string) =>
+    JSON.stringify(v).replace(/[<\u2028\u2029]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`)
   const name = js(cookieName)
   return (
     `(function(s){var a=s&&s.previousElementSibling,w=a&&a.closest("[data-slot=sidebar-wrapper]");if(!w)return;` +
@@ -214,7 +215,11 @@ export function SidebarProvider({
   const labels = { ...defaultLabels, ...given }
   const screenMobile = React.useSyncExternalStore(subscribeMobile, mobileNow, () => false)
   const isMobile = mobileProp ?? screenMobile
-  const stored = React.useSyncExternalStore(subscribeCookie, () => (cookieName ? readCookie(cookieName) : null), () => null)
+  const stored = React.useSyncExternalStore(
+    subscribeCookie,
+    () => (cookieName ? readCookie(cookieName) : null),
+    () => null,
+  )
   // The person's choice on this page; until there is one, the cookie, then defaultOpen (which may follow the screen).
   const [choice, setChoice] = React.useState<boolean | null>(null)
   const open = openProp ?? choice ?? (stored === "true" ? true : stored === "false" ? false : defaultOpen)
@@ -228,7 +233,11 @@ export function SidebarProvider({
   const toggleSidebar = () => (isMobile ? setOpenMobile(!openMobile) : setOpen(!open))
 
   const widthCookie = cookieName ? `${cookieName}_width` : null
-  const storedWidth = React.useSyncExternalStore(subscribeCookie, () => (widthCookie ? readCookie(widthCookie) : null), () => null)
+  const storedWidth = React.useSyncExternalStore(
+    subscribeCookie,
+    () => (widthCookie ? readCookie(widthCookie) : null),
+    () => null,
+  )
   const [widthChoice, setWidthChoice] = React.useState<number | null>(null)
   const width = clampWidth(widthChoice ?? (Number(storedWidth) || defaultWidth))
   const setWidth = (value: number, keep = false) => {
@@ -252,7 +261,9 @@ export function SidebarProvider({
     // The trigger that belongs to the new state: collapse while open, expand while a rail.
     const wanted = open ? "expanded" : "collapsed"
     const shown = (el: Element) => (typeof el.checkVisibility === "function" ? el.checkVisibility() : true)
-    const next = [...wrapper.querySelectorAll<HTMLElement>(`[data-slot=sidebar-trigger][data-show=${wanted}]`)].find(shown)
+    const next = [...wrapper.querySelectorAll<HTMLElement>(`[data-slot=sidebar-trigger][data-show=${wanted}]`)].find(
+      shown,
+    )
     next?.focus({ preventScroll: true })
   }, [open, wrapperId])
 
@@ -312,7 +323,14 @@ type SidebarProps = React.ComponentProps<"aside"> & {
  * SidebarRail) and the rail 68 px. Children are SidebarHeader, SidebarContent and SidebarFooter, the same on every
  * screen.
  */
-export function Sidebar({ side = "left", variant = "sidebar", collapsible = "icon", className, children, ...props }: SidebarProps) {
+export function Sidebar({
+  side = "left",
+  variant = "sidebar",
+  collapsible = "icon",
+  className,
+  children,
+  ...props
+}: SidebarProps) {
   const { state, isMobile, openMobile, setOpenMobile, labels, forced, boot } = useSidebar()
 
   if (isMobile && collapsible !== "none") {
@@ -357,10 +375,14 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "ico
         // The frame's width is what moves (--motion-sheet); icons stay on the rail's centre line and words fade.
         // While the handle is dragged the width follows the pointer as it is, without easing (SidebarRail sets
         // data-resizing on this element); folding, opening and springing back keep the easing.
-        "transition-[width] duration-(--motion-sheet) ease-(--ease-standard) motion-reduce:transition-none data-resizing:transition-none",
+        "transition-[width] duration-(--motion-sheet) ease-(--ease-standard) data-resizing:transition-none motion-reduce:transition-none",
         // From the attributes, not React's state, so the boot script below can set the width before the first paint.
         "w-(--sidebar-width) data-[collapsible=icon]:w-17 data-[collapsible=offcanvas]:w-0",
-        variant === "floating" ? "rounded-md ring-1 ring-border" : side === "left" ? "border-e border-border" : "border-s border-border",
+        variant === "floating"
+          ? "rounded-md ring-1 ring-border"
+          : side === "left"
+            ? "border-e border-border"
+            : "border-s border-border",
         "data-[collapsible=offcanvas]:border-0 data-[collapsible=offcanvas]:ring-0",
         className,
       )}
@@ -370,7 +392,13 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "ico
           aside) is not clipped by it. Off canvas, the column keeps its width while the frame closes over it, and nothing
           in it can be reached. */}
       <div data-slot="sidebar-frame" className="flex h-full min-h-0 w-full overflow-hidden rounded-[inherit]">
-        <div inert={hidden} className={cn("flex h-full min-h-0 shrink-0 flex-col", collapsible === "offcanvas" ? "w-(--sidebar-width)" : "w-full")}>
+        <div
+          inert={hidden}
+          className={cn(
+            "flex h-full min-h-0 shrink-0 flex-col",
+            collapsible === "offcanvas" ? "w-(--sidebar-width)" : "w-full",
+          )}
+        >
           {children}
         </div>
       </div>
@@ -388,7 +416,9 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "ico
       {boot && collapsible !== "none" && (
         <script
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: bootScript(boot.cookieName, boot.state ? collapsible : null, WIDTH.min, WIDTH.max) }}
+          dangerouslySetInnerHTML={{
+            __html: bootScript(boot.cookieName, boot.state ? collapsible : null, WIDTH.min, WIDTH.max),
+          }}
         />
       )}
     </>
@@ -401,13 +431,25 @@ export function Sidebar({ side = "left", variant = "sidebar", collapsible = "ico
  */
 function SidebarIcon({ open }: { open: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="size-5">
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-5"
+    >
       <rect x="3" y="3" width="18" height="18" rx="2" />
       <path
         d="M4 4h5v16H4z"
         stroke="none"
         fill="currentColor"
-        className={cn("transition-opacity duration-(--motion-fast) ease-(--ease-standard)", open ? "opacity-100" : "opacity-0")}
+        className={cn(
+          "transition-opacity duration-(--motion-fast) ease-(--ease-standard)",
+          open ? "opacity-100" : "opacity-0",
+        )}
       />
       <path d="M9 3v18" />
     </svg>
@@ -449,7 +491,7 @@ export function SidebarTrigger({ show = "always", className, onClick, ...props }
           aria-label={label}
           aria-keyshortcuts={keyshortcuts}
           className={cn(
-            "press flex size-(--h-md) shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:-outline-offset-2",
+            "flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:-outline-offset-2",
             "transition-colors duration-(--motion-fast) ease-(--ease-standard)",
             hideWide && "md:hidden",
             className,
@@ -483,12 +525,25 @@ export function SidebarTrigger({ show = "always", className, onClick, ...props }
  * Sidebar; absent on phones.
  */
 export function SidebarRail({ className, ...props }: React.ComponentProps<"div">) {
-  const { isMobile, open, setOpen, toggleSidebar, labels, shortcut, keyshortcuts, width, setWidth, resizing, setResizing } = useSidebar()
+  const {
+    isMobile,
+    open,
+    setOpen,
+    toggleSidebar,
+    labels,
+    shortcut,
+    keyshortcuts,
+    width,
+    setWidth,
+    resizing,
+    setResizing,
+  } = useSidebar()
   const drag = React.useRef<{ x: number; from: number; sign: number; moved: boolean; easeUntil: number } | null>(null)
   if (isMobile) return null
   const label = open ? labels.collapse : labels.expand
   // Towards the page widens: right for a sidebar on the left, left for one on the right.
-  const sign = (el: Element) => ((el.closest("[data-slot=sidebar]") as HTMLElement | null)?.dataset.side === "right" ? -1 : 1)
+  const sign = (el: Element) =>
+    (el.closest("[data-slot=sidebar]") as HTMLElement | null)?.dataset.side === "right" ? -1 : 1
 
   const asideOf = (el: Element) => el.closest<HTMLElement>("[data-slot=sidebar]")
   // Easing off while the width follows the pointer; on for a fold, an open or a spring back. Set on the element itself,
@@ -567,14 +622,20 @@ export function SidebarRail({ className, ...props }: React.ComponentProps<"div">
             "group-data-[side=left]/sidebar:-right-2 group-data-[side=right]/sidebar:-left-2",
             "group-data-[variant=sidebar]/sidebar:group-data-[side=left]/sidebar:-right-1 group-data-[variant=sidebar]/sidebar:group-data-[side=right]/sidebar:-left-1",
             // On a touch screen the strip a finger can take grows to 24 px without changing what shows.
-            "pointer-coarse:after:absolute pointer-coarse:after:inset-y-0 pointer-coarse:after:-inset-x-2",
+            "pointer-coarse:after:absolute pointer-coarse:after:-inset-x-2 pointer-coarse:after:inset-y-0",
             "group-data-[collapsible=offcanvas]/sidebar:hidden",
             className,
           )}
           onPointerDown={(e) => {
             if (e.button !== 0) return
             e.currentTarget.setPointerCapture(e.pointerId)
-            drag.current = { x: e.clientX, from: open ? width : WIDTH.rail, sign: sign(e.currentTarget), moved: false, easeUntil: 0 }
+            drag.current = {
+              x: e.clientX,
+              from: open ? width : WIDTH.rail,
+              sign: sign(e.currentTarget),
+              moved: false,
+              easeUntil: 0,
+            }
           }}
           onPointerMove={(e) => {
             const d = drag.current
@@ -653,12 +714,16 @@ export function SidebarInset({ className, ...props }: React.ComponentProps<"div"
 
 /** The top of the sidebar: the product's mark and name, or a workspace or robot switcher (a size="lg" SidebarMenuButton). */
 export function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-header" className={cn("flex shrink-0 flex-col gap-2 px-3 py-2", className)} {...props} />
+  return (
+    <div data-slot="sidebar-header" className={cn("flex shrink-0 flex-col gap-2 px-3 py-2", className)} {...props} />
+  )
 }
 
 /** The foot of the sidebar: who is signed in, with the account menu. */
 export function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-footer" className={cn("flex shrink-0 flex-col gap-2 px-3 py-2", className)} {...props} />
+  return (
+    <div data-slot="sidebar-footer" className={cn("flex shrink-0 flex-col gap-2 px-3 py-2", className)} {...props} />
+  )
 }
 
 /** A hairline between parts of the sidebar, inset to the rail's edges. */
@@ -729,8 +794,10 @@ export function SidebarContent({ className, ...props }: React.ComponentProps<"na
           {
             "--sidebar-fade-top": top ? "1.5rem" : "0px",
             "--sidebar-fade-bottom": bottom ? "2.5rem" : "0px",
-            maskImage: "linear-gradient(to bottom, transparent, black var(--sidebar-fade-top), black calc(100% - var(--sidebar-fade-bottom)), transparent)",
-            WebkitMaskImage: "linear-gradient(to bottom, transparent, black var(--sidebar-fade-top), black calc(100% - var(--sidebar-fade-bottom)), transparent)",
+            maskImage:
+              "linear-gradient(to bottom, transparent, black var(--sidebar-fade-top), black calc(100% - var(--sidebar-fade-bottom)), transparent)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, transparent, black var(--sidebar-fade-top), black calc(100% - var(--sidebar-fade-bottom)), transparent)",
           } as React.CSSProperties
         }
         className={cn(
@@ -751,7 +818,7 @@ export function SidebarContent({ className, ...props }: React.ComponentProps<"na
         data-shown={bottom || undefined}
         onClick={() => scroller.current?.scrollBy({ top: scroller.current.clientHeight * 0.8, behavior: "smooth" })}
         className={cn(
-          "press absolute bottom-1 left-1/2 flex size-6 -translate-x-1/2 translate-y-1/2 items-center justify-center rounded-full bg-card text-muted-foreground ring-1 ring-border hover:bg-accent hover:text-foreground",
+          "absolute bottom-1 left-1/2 flex size-6 -translate-x-1/2 translate-y-1/2 press items-center justify-center rounded-full bg-card text-muted-foreground ring-1 ring-border hover:bg-accent hover:text-foreground",
           // It eases in from a little higher and fades, and leaves the same way.
           "pointer-events-none -mt-1 opacity-0 transition-[opacity,margin] duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none",
           "data-shown:pointer-events-auto data-shown:mt-0 data-shown:opacity-100",
@@ -770,7 +837,8 @@ export function SidebarGroup({ className, ...props }: React.ComponentProps<"div"
 
 // Words beside the rail's icons are always rendered, so opening the rail never moves the icons: the column of icons stays on
 // its centre line and the words fade (--motion-base) while the frame's width moves.
-const fade = "whitespace-nowrap transition-opacity duration-(--motion-base) ease-(--ease-standard) group-data-[collapsible=icon]/sidebar:opacity-0"
+const fade =
+  "whitespace-nowrap transition-opacity duration-(--motion-base) ease-(--ease-standard) group-data-[collapsible=icon]/sidebar:opacity-0"
 
 /**
  * A group's name. As a rail, it gives way to a short centred line, so groups stay apart without a clipped word; the two
@@ -778,7 +846,14 @@ const fade = "whitespace-nowrap transition-opacity duration-(--motion-base) ease
  */
 export function SidebarGroupLabel({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
-    <div data-slot="sidebar-group-label" className={cn("relative flex h-5 shrink-0 items-center px-3 text-xs font-medium text-muted-foreground", className)} {...props}>
+    <div
+      data-slot="sidebar-group-label"
+      className={cn(
+        "relative flex h-5 shrink-0 items-center px-3 text-xs font-medium text-muted-foreground",
+        className,
+      )}
+      {...props}
+    >
       <span className={cn("min-w-0 truncate", fade)}>{children}</span>
       <span
         aria-hidden="true"
@@ -833,7 +908,15 @@ type SidebarMenuButtonProps = React.ComponentProps<"button"> & {
  * A link or button in the sidebar. Its first child is the icon (20 px) or, at size="lg", a 32 px mark; the next is the
  * name, then an optional SidebarMenuBadge or SidebarMenuTag. As a rail, only the first child shows, with the tooltip.
  */
-export function SidebarMenuButton({ asChild = false, isActive = false, size = "md", tooltip, className, onClick, ...props }: SidebarMenuButtonProps) {
+export function SidebarMenuButton({
+  asChild = false,
+  isActive = false,
+  size = "md",
+  tooltip,
+  className,
+  onClick,
+  ...props
+}: SidebarMenuButtonProps) {
   const { state, isMobile } = useSidebar()
   const handleClick = useCloseOnNavigate(onClick)
   const Comp = asChild ? Slot.Root : "button"
@@ -846,7 +929,7 @@ export function SidebarMenuButton({ asChild = false, isActive = false, size = "m
       type={asChild ? undefined : "button"}
       onClick={handleClick}
       className={cn(
-        "press relative flex w-full min-w-0 items-center gap-2 overflow-hidden rounded-sm px-3 text-start text-sm text-muted-foreground",
+        "relative flex w-full min-w-0 press items-center gap-2 overflow-hidden rounded-sm px-3 text-start text-sm text-muted-foreground",
         "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground data-[state=open]:bg-accent",
         // Current page: muted fill and weight, and it stays put on hover. Hover elsewhere is the lighter accent.
         "data-[active=true]:bg-muted data-[active=true]:font-medium data-[active=true]:text-foreground data-[active=true]:hover:bg-muted",
@@ -866,7 +949,10 @@ export function SidebarMenuButton({ asChild = false, isActive = false, size = "m
     />
   )
   if (!tooltip) return button
-  const content = typeof tooltip === "object" && tooltip !== null && !Array.isArray(tooltip) && !React.isValidElement(tooltip) ? (tooltip as React.ComponentProps<typeof TooltipContent>) : { children: tooltip }
+  const content =
+    typeof tooltip === "object" && tooltip !== null && !Array.isArray(tooltip) && !React.isValidElement(tooltip)
+      ? (tooltip as React.ComponentProps<typeof TooltipContent>)
+      : { children: tooltip }
   return (
     <Tooltip>
       <TooltipTrigger asChild>{button}</TooltipTrigger>
@@ -880,7 +966,17 @@ export function SidebarMenuButton({ asChild = false, isActive = false, size = "m
  * A count on a link (unacknowledged alarms, unread events): a CountBadge at the row's end, a dot on the rail. Put it
  * inside SidebarMenuButton so the count is part of the link's name ("Alarms 2").
  */
-export function SidebarMenuBadge({ count, max, tone = "danger", className }: { count: number; max?: number; tone?: "danger" | "neutral"; className?: string }) {
+export function SidebarMenuBadge({
+  count,
+  max,
+  tone = "danger",
+  className,
+}: {
+  count: number
+  max?: number
+  tone?: "danger" | "neutral"
+  className?: string
+}) {
   if (count <= 0) return null
   return (
     <>
@@ -900,7 +996,13 @@ export function SidebarMenuBadge({ count, max, tone = "danger", className }: { c
 
 /** A quiet word at the end of a link ("Beta", "New"): small grey text, no outline, there to find rather than to catch the eye. */
 export function SidebarMenuTag({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="sidebar-menu-tag" className={cn("shrink-0 text-xs font-normal text-muted-foreground", className)} {...props} />
+  return (
+    <span
+      data-slot="sidebar-menu-tag"
+      className={cn("shrink-0 text-xs font-normal text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -911,7 +1013,10 @@ export function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul
   return (
     <ul
       data-slot="sidebar-menu-sub"
-      className={cn("ms-6 mt-1 flex min-w-0 flex-col gap-1 border-s border-border ps-2 group-data-[collapsible=icon]/sidebar:hidden", className)}
+      className={cn(
+        "ms-6 mt-1 flex min-w-0 flex-col gap-1 border-s border-border ps-2 group-data-[collapsible=icon]/sidebar:hidden",
+        className,
+      )}
       {...props}
     />
   )
@@ -938,7 +1043,7 @@ export function SidebarMenuSubButton({
       aria-current={isActive ? "page" : undefined}
       onClick={handleClick}
       className={cn(
-        "press flex h-(--h-sm) min-w-0 items-center gap-2 rounded-xs px-3 text-sm text-muted-foreground",
+        "flex h-(--h-sm) min-w-0 press items-center gap-2 rounded-xs px-3 text-sm text-muted-foreground",
         "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground focus-visible:-outline-offset-2",
         "data-[active=true]:bg-muted data-[active=true]:font-medium data-[active=true]:text-foreground data-[active=true]:hover:bg-muted",
         "[&>span:first-child]:min-w-0 [&>span:first-child]:flex-1 [&>span:first-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0",

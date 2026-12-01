@@ -1,4 +1,4 @@
-// @syncrobotic/navigation-menu v0.53.0 · update: npx shadcn add @syncrobotic/navigation-menu --overwrite
+// @syncrobotic/navigation-menu v0.64.0 · update: npx shadcn add @syncrobotic/navigation-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -45,7 +45,13 @@ export function NavigationMenu({
 }
 
 export function NavigationMenuList({ className, ...props }: React.ComponentProps<typeof NavPrimitive.List>) {
-  return <NavPrimitive.List data-slot="navigation-menu-list" className={cn("flex flex-1 list-none items-center justify-center gap-1", className)} {...props} />
+  return (
+    <NavPrimitive.List
+      data-slot="navigation-menu-list"
+      className={cn("flex flex-1 list-none items-center justify-center gap-1", className)}
+      {...props}
+    />
+  )
 }
 
 export function NavigationMenuItem({ className, ...props }: React.ComponentProps<typeof NavPrimitive.Item>) {
@@ -64,14 +70,22 @@ const itemStyle = cn(
   "inline-flex h-(--h-sm) w-max items-center justify-center gap-2 rounded-sm px-3 text-sm font-medium text-muted-foreground",
   "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-muted hover:text-foreground",
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:text-disabled",
-  "data-[state=open]:bg-muted data-[state=open]:text-foreground data-active:text-foreground [&_svg]:size-4",
+  "data-active:text-foreground data-[state=open]:bg-muted data-[state=open]:text-foreground [&_svg]:size-4",
 )
 /** The look of a top-level item, for plain links next to triggers. */
 export const navigationMenuTriggerStyle = () => itemStyle
 
-export function NavigationMenuTrigger({ className, children, ...props }: React.ComponentProps<typeof NavPrimitive.Trigger>) {
+export function NavigationMenuTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof NavPrimitive.Trigger>) {
   return (
-    <NavPrimitive.Trigger data-slot="navigation-menu-trigger" className={cn("press group", itemStyle, className)} {...props}>
+    <NavPrimitive.Trigger
+      data-slot="navigation-menu-trigger"
+      className={cn("group press", itemStyle, className)}
+      {...props}
+    >
       {children}
       <ChevronDown
         aria-hidden="true"
@@ -95,7 +109,7 @@ export function NavigationMenuContent({ className, ...props }: React.ComponentPr
         "group-data-[viewport=false]/navigation-menu:absolute group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:z-50 group-data-[viewport=false]/navigation-menu:w-auto",
         "group-data-[viewport=false]/navigation-menu:mt-2 group-data-[viewport=false]/navigation-menu:rounded-md",
         "group-data-[viewport=false]/navigation-menu:bg-popover group-data-[viewport=false]/navigation-menu:shadow-overlay group-data-[viewport=false]/navigation-menu:ring-1 group-data-[viewport=false]/navigation-menu:ring-border",
-        "group-data-[viewport=false]/navigation-menu:data-[state=open]:animate-appear group-data-[viewport=false]/navigation-menu:data-[state=closed]:animate-disappear",
+        "group-data-[viewport=false]/navigation-menu:data-[state=closed]:animate-disappear group-data-[viewport=false]/navigation-menu:data-[state=open]:animate-appear",
         className,
       )}
       {...props}
@@ -111,7 +125,7 @@ function NavigationMenuViewport({ className, ...props }: React.ComponentProps<ty
         className={cn(
           "relative mt-2 h-(--radix-navigation-menu-viewport-height) w-full origin-top overflow-hidden rounded-md bg-popover text-popover-foreground shadow-overlay ring-1 ring-border md:w-(--radix-navigation-menu-viewport-width)",
           "transition-[width,height] duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none",
-          "data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+          "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           className,
         )}
         {...props}
@@ -144,7 +158,11 @@ export function NavigationMenuCard({
   description,
   className,
   ...props
-}: Omit<React.ComponentProps<typeof NavPrimitive.Link>, "title"> & { icon?: React.ReactNode; title: React.ReactNode; description?: React.ReactNode }) {
+}: Omit<React.ComponentProps<typeof NavPrimitive.Link>, "title"> & {
+  icon?: React.ReactNode
+  title: React.ReactNode
+  description?: React.ReactNode
+}) {
   return (
     // justify-start: the link is a flex column centred on its height; as a row it would centre each card by its own
     // width, so the icons of a panel's rows would not line up.

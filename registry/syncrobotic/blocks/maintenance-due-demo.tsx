@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-due-demo v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-due-demo --overwrite
+// @syncrobotic/maintenance-due-demo v0.64.0 · update: npx shadcn add @syncrobotic/maintenance-due-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -29,7 +29,10 @@ export function MaintenanceDue({ rows: initialRows = sampleDue }: { rows?: Due[]
         page={{ items: sorted, total: sorted.length }}
         query={query}
         onQueryChange={setQuery}
-        counts={{ overdue: rows.filter((r) => dueState(r) === "overdue").length, dueSoon: rows.filter((r) => dueState(r) === "dueSoon").length }}
+        counts={{
+          overdue: rows.filter((r) => dueState(r) === "overdue").length,
+          dueSoon: rows.filter((r) => dueState(r) === "dueSoon").length,
+        }}
         note="intervals from the manufacturer's service plan"
         onBook={async (r) => setRows((l) => l.map((x) => (x === r ? { ...x, booked: "tomorrow, 08:00" } : x)))}
       />

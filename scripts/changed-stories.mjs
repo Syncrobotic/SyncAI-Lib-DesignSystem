@@ -7,7 +7,9 @@ import { execFileSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
 
 const base = process.argv[2] ?? "origin/dev"
-const changed = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" }).split("\n").filter(Boolean)
+const changed = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" })
+  .split("\n")
+  .filter(Boolean)
 
 /** @type {Set<string>} */
 const files = new Set(changed.filter((f) => /^stories\/.*\.stories\.tsx$/.test(f)))
@@ -15,7 +17,9 @@ const storyFiles = readdirSync("stories").filter((f) => f.endsWith(".stories.tsx
 
 // A change to what every story wears (the theme's tokens and styles, cn) can move any of them: one story from each
 // stories file, a smoke set, rather than the whole suite, which stage runs anyway.
-const global = changed.some((f) => /^registry\/syncrobotic\/styles\/|^lib\/utils\.ts$|^app\/globals\.css$|^\.storybook\//.test(f))
+const global = changed.some((f) =>
+  /^registry\/syncrobotic\/styles\/|^lib\/utils\.ts$|^app\/globals\.css$|^\.storybook\//.test(f),
+)
 
 // A changed registry file reaches the stories that import it, and those that import anything importing it: walk the
 // registry's imports backwards from what changed, so a button change reaches the dialog's stories too.
@@ -30,7 +34,7 @@ for (const f of registryFiles) {
     importers.set(m[1], [...(importers.get(m[1]) ?? []), toModule(f)])
 }
 const reached = new Set(changed.filter((f) => /^registry\/syncrobotic\/.*\.tsx?$/.test(f)).map(toModule))
-for (const queue = [...reached]; queue.length; ) {
+for (const queue = [...reached]; queue.length;) {
   for (const up of importers.get(/** @type {string} */ (queue.pop())) ?? []) {
     if (reached.has(up)) continue
     reached.add(up)

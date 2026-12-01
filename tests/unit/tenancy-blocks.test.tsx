@@ -1,11 +1,23 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { ProjectMembersContent, type ProjectMember, type ProjectRole } from "@/registry/syncrobotic/blocks/project-members"
+import {
+  ProjectMembersContent,
+  type ProjectMember,
+  type ProjectRole,
+} from "@/registry/syncrobotic/blocks/project-members"
 import { PermissionMatrixContent, samplePermissionAxes } from "@/registry/syncrobotic/blocks/permission-matrix"
 import { WebhookDeliveriesContent, sampleDeliveries } from "@/registry/syncrobotic/blocks/webhook-deliveries"
-import { OfflineLicenceContent, sampleLicenceModules, sampleOfflineLicences } from "@/registry/syncrobotic/blocks/offline-licence"
-import { TenantAdminContent, sampleDeletedProjects, sampleTenantProjects } from "@/registry/syncrobotic/blocks/tenant-admin"
+import {
+  OfflineLicenceContent,
+  sampleLicenceModules,
+  sampleOfflineLicences,
+} from "@/registry/syncrobotic/blocks/offline-licence"
+import {
+  TenantAdminContent,
+  sampleDeletedProjects,
+  sampleTenantProjects,
+} from "@/registry/syncrobotic/blocks/tenant-admin"
 import { StepUpCancelledError } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { permissionsFrom } from "@/registry/syncrobotic/ui/permission-gate"
@@ -76,7 +88,9 @@ describe("ProjectMembersContent", () => {
     expect(screen.queryByRole("option", { name: "Mei Lin" })).toBeNull()
     fireEvent.click(screen.getByRole("option", { name: "Tom Okafor" }))
     pick(within(dialog).getByRole("combobox", { name: "Your role afterwards" }), "Viewer")
-    expect(within(dialog).getByText("Tom Okafor becomes the owner when they accept, and you become Viewer.")).toBeTruthy()
+    expect(
+      within(dialog).getByText("Tom Okafor becomes the owner when they accept, and you become Viewer."),
+    ).toBeTruthy()
     fireEvent.click(within(dialog).getByRole("button", { name: "Transfer ownership" }))
     await flush()
     expect(onTransfer).toHaveBeenCalledWith({ to: members[2], formerOwnerRoleId: "viewer" })
@@ -182,7 +196,15 @@ describe("WebhookDeliveriesContent", () => {
 describe("OfflineLicenceContent", () => {
   const device = { id: "d4", name: "Hsinchu lab 4", connectivity: "air-gapped" as const }
   const base = (props: Partial<React.ComponentProps<typeof OfflineLicenceContent>> = {}) =>
-    render(<OfflineLicenceContent device={device} modules={sampleLicenceModules} licences={sampleOfflineLicences} now={Date.parse("2026-11-27T06:00:00Z")} {...props} />)
+    render(
+      <OfflineLicenceContent
+        device={device}
+        modules={sampleLicenceModules}
+        licences={sampleOfflineLicences}
+        now={Date.parse("2026-11-27T06:00:00Z")}
+        {...props}
+      />,
+    )
 
   it("bounds the modules by the project's entitlement, with the reason", () => {
     base({ entitled: ["vision", "search"], onIssue: () => Promise.resolve({ blob: "x", fileName: "x.lic" }) })
@@ -217,7 +239,13 @@ describe("OfflineLicenceContent", () => {
   })
 
   it("an order stays pending, never in effect, until the device has it", () => {
-    base({ order: { desired: "Licence lic_3", reported: "Running its previous licence", orderedAt: Date.parse("2026-11-27T05:00:00Z") } })
+    base({
+      order: {
+        desired: "Licence lic_3",
+        reported: "Running its previous licence",
+        orderedAt: Date.parse("2026-11-27T05:00:00Z"),
+      },
+    })
     expect(screen.getByText("Ordered, not yet in effect")).toBeTruthy()
   })
 })
@@ -246,9 +274,17 @@ describe("TenantAdminContent", () => {
   })
 
   it("shows restorableUntil as the server gave it, and disables Restore once it has passed", () => {
-    const gone = { ...sampleDeletedProjects[0]!, id: "p10", name: "Closed one", restorableUntil: "2026-11-20T00:00:00Z" }
+    const gone = {
+      ...sampleDeletedProjects[0]!,
+      id: "p10",
+      name: "Closed one",
+      restorableUntil: "2026-11-20T00:00:00Z",
+    }
     base({ deleted: [sampleDeletedProjects[0]!, gone], onRestore: () => Promise.resolve() })
-    const until = formatAbsolute(sampleDeletedProjects[0]!.restorableUntil, { timeZone: "Asia/Taipei", precision: "date" })
+    const until = formatAbsolute(sampleDeletedProjects[0]!.restorableUntil, {
+      timeZone: "Asia/Taipei",
+      precision: "date",
+    })
     expect(screen.getByText(`Restorable until ${until}`)).toBeTruthy()
     expect(screen.getByRole("button", { name: "Restore Old pilot" }).getAttribute("aria-disabled")).toBeNull()
     expect(screen.getByRole("button", { name: "Restore Closed one" }).getAttribute("aria-disabled")).toBe("true")

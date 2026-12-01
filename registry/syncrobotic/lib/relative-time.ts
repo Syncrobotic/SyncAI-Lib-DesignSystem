@@ -1,4 +1,4 @@
-// @syncrobotic/relative-time v0.56.0 · update: npx shadcn add @syncrobotic/relative-time --overwrite
+// @syncrobotic/relative-time v0.64.0 · update: npx shadcn add @syncrobotic/relative-time --overwrite
 /**
  * How long ago (or how far ahead) a moment is, and the moment itself, through Intl in any locale: for timestamps a
  * server sends. formatRelative ("3 minutes ago", "3 分鐘前"), formatAbsolute, formatDuration, and relativeParts for a
@@ -71,7 +71,10 @@ export type RelativeOptions = {
  * How long ago or how far ahead `date` is from `now`, in words: "now", "3 minutes ago", "in 2 days", "3 分鐘前". Under
  * ten seconds it is "now"; an invalid date is "".
  */
-export function formatRelative(date: DateInput, { now, locale, style = "long", minUnit = "second", future = "allow" }: RelativeOptions): string {
+export function formatRelative(
+  date: DateInput,
+  { now, locale, style = "long", minUnit = "second", future = "allow" }: RelativeOptions,
+): string {
   const t = toTime(date)
   if (t === null) return ""
   const at = future === "clamp" ? Math.min(t, now) : t
@@ -95,7 +98,10 @@ export type AbsoluteOptions = {
 }
 
 /** The moment itself, date and 24-hour time: "Nov 27, 2026, 14:02" in English, "2026年11月27日 14:02" in zh-TW. */
-export function formatAbsolute(date: DateInput, { locale, timeZone, precision = "minute", withZone = false }: AbsoluteOptions = {}): string {
+export function formatAbsolute(
+  date: DateInput,
+  { locale, timeZone, precision = "minute", withZone = false }: AbsoluteOptions = {},
+): string {
   const t = toTime(date)
   if (t === null) return ""
   const tag = resolveLocale(locale)

@@ -5,9 +5,23 @@ import { StopButton } from "@/registry/syncrobotic/shell/stop-button"
 import { SlideToRelease } from "@/registry/syncrobotic/shell/slide-to-release"
 import { Alarm, AlarmList, type AlarmData } from "@/registry/syncrobotic/ui/alarm"
 import { createSortedRowModel, tableFeatures, useTable } from "@tanstack/react-table"
-import { DataGrid, DataGridColumnHeader, DataGridTable, dataGridFeatures, type DataGridColumnDef } from "@/registry/syncrobotic/ui/data-grid"
+import {
+  DataGrid,
+  DataGridColumnHeader,
+  DataGridTable,
+  dataGridFeatures,
+  type DataGridColumnDef,
+} from "@/registry/syncrobotic/ui/data-grid"
 import { Table, TableBody, TableCaption, TableCell, TableRow } from "@/registry/syncrobotic/ui/table"
-import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/registry/syncrobotic/ui/command"
+import {
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/registry/syncrobotic/ui/command"
 import { SignIn } from "@/registry/syncrobotic/blocks/sign-in"
 import { AuthInvite } from "@/registry/syncrobotic/blocks/auth-invite"
 import { AuthTwoFactor } from "@/registry/syncrobotic/blocks/auth-2fa"
@@ -85,13 +99,27 @@ describe("StopButton and SlideToRelease hand focus to each other", () => {
 })
 
 describe("AlarmList acknowledge", () => {
-  const alarm = (id: string, title: string): AlarmData => ({ id, priority: "high", title, active: true, acknowledged: false })
+  const alarm = (id: string, title: string): AlarmData => ({
+    id,
+    priority: "high",
+    title,
+    active: true,
+    acknowledged: false,
+  })
 
   it("says what was acknowledged and how many are left, and moves focus to the next alarm", () => {
     function List() {
-      const [alarms, setAlarms] = React.useState([alarm("a", "Lidar fault"), alarm("b", "Battery low"), alarm("c", "Arm torque")])
+      const [alarms, setAlarms] = React.useState([
+        alarm("a", "Lidar fault"),
+        alarm("b", "Battery low"),
+        alarm("c", "Arm torque"),
+      ])
       return (
-        <AlarmList feedback={false} alarms={alarms} onAcknowledge={(id) => setAlarms((all) => all.map((a) => (a.id === id ? { ...a, acknowledged: true } : a)))} />
+        <AlarmList
+          feedback={false}
+          alarms={alarms}
+          onAcknowledge={(id) => setAlarms((all) => all.map((a) => (a.id === id ? { ...a, acknowledged: true } : a)))}
+        />
       )
     }
     render(<List />)
@@ -118,9 +146,22 @@ describe("names without stray punctuation", () => {
   })
 
   it("names an alarm and its buttons in one string each", () => {
-    render(<Alarm priority="high" title="Lidar fault" active acknowledged={false} onAcknowledge={() => {}} onShelve={() => {}} />)
-    expect(screen.getByRole("button", { name: "Acknowledge: Lidar fault" }).getAttribute("aria-label")).toBe("Acknowledge: Lidar fault")
-    expect(screen.getByRole("button", { name: "Shelve: Lidar fault" }).getAttribute("aria-label")).toBe("Shelve: Lidar fault")
+    render(
+      <Alarm
+        priority="high"
+        title="Lidar fault"
+        active
+        acknowledged={false}
+        onAcknowledge={() => {}}
+        onShelve={() => {}}
+      />,
+    )
+    expect(screen.getByRole("button", { name: "Acknowledge: Lidar fault" }).getAttribute("aria-label")).toBe(
+      "Acknowledge: Lidar fault",
+    )
+    expect(screen.getByRole("button", { name: "Shelve: Lidar fault" }).getAttribute("aria-label")).toBe(
+      "Shelve: Lidar fault",
+    )
     expect(screen.getByRole("article").textContent).not.toContain("High: High")
     expect([...document.querySelectorAll(".sr-only")].map((n) => n.textContent)).toContain("High: ")
   })
@@ -146,10 +187,24 @@ describe("DataGrid headers and sorting", () => {
   type Robot = { id: string; name: string }
   const features = tableFeatures({ ...dataGridFeatures, sortedRowModel: createSortedRowModel() })
   const columns: DataGridColumnDef<Robot, typeof features>[] = [
-    { accessorKey: "name", header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />, size: 200, meta: { label: "Robot" } },
+    {
+      accessorKey: "name",
+      header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />,
+      size: 200,
+      meta: { label: "Robot" },
+    },
   ]
   function Grid() {
-    const table = useTable({ features, data: [{ id: "b", name: "B" }, { id: "a", name: "A" }], columns, getRowId: (r) => r.id, enableColumnResizing: true })
+    const table = useTable({
+      features,
+      data: [
+        { id: "b", name: "B" },
+        { id: "a", name: "A" },
+      ],
+      columns,
+      getRowId: (r) => r.id,
+      enableColumnResizing: true,
+    })
     return (
       <DataGrid table={table}>
         <DataGridTable aria-label="Robots" />

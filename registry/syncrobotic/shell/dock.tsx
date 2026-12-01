@@ -1,4 +1,4 @@
-// @syncrobotic/dock v0.53.0 · update: npx shadcn add @syncrobotic/dock --overwrite
+// @syncrobotic/dock v0.64.0 · update: npx shadcn add @syncrobotic/dock --overwrite
 "use client"
 
 import * as React from "react"
@@ -13,7 +13,17 @@ import { Tray } from "@/registry/syncrobotic/shell/tray"
  *   2. this page's one primary action — optional, only while needed.
  *   3. navigation — only on tab roots. Pushed pages put their actions here instead.
  */
-export function Dock({ state, action, nav, className }: { state: React.ReactNode; action?: React.ReactNode; nav?: React.ReactNode; className?: string }) {
+export function Dock({
+  state,
+  action,
+  nav,
+  className,
+}: {
+  state: React.ReactNode
+  action?: React.ReactNode
+  nav?: React.ReactNode
+  className?: string
+}) {
   return (
     <Tray className={cn("fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))]", className)}>
       {state}
@@ -30,9 +40,18 @@ type Act = { label: string; onClick: () => void; icon?: React.ElementType }
  * red stop right above it; the secondary is a ghost. Both are medium (500), as every button: the block, not a heavier
  * weight, says which one is primary, and bold belongs to the stop.
  */
-export function DockActions({ secondary, primary, destructive }: { secondary: Act; primary: Act; destructive?: boolean }) {
+export function DockActions({
+  secondary,
+  primary,
+  destructive,
+}: {
+  secondary: Act
+  primary: Act
+  destructive?: boolean
+}) {
   // Labels wrap to a second line rather than run past the edge on a narrow phone: a consequence ("Delete 38 GB") must stay readable.
-  const base = "press flex min-h-(--h-lg) min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-2 py-1 text-center text-sm font-medium leading-tight"
+  const base =
+    "press flex min-h-(--h-lg) min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-2 py-1 text-center text-sm font-medium leading-tight"
   const S = secondary.icon
   return (
     <div className="flex gap-(--tray-gap)">
@@ -43,7 +62,10 @@ export function DockActions({ secondary, primary, destructive }: { secondary: Ac
       <button
         type="button"
         onClick={primary.onClick}
-        className={cn(base, destructive ? "text-danger ring-1 ring-danger" : "bg-muted text-foreground ring-1 ring-edge")}
+        className={cn(
+          base,
+          destructive ? "text-danger ring-1 ring-danger" : "bg-muted text-foreground ring-1 ring-edge",
+        )}
       >
         {primary.label}
       </button>
@@ -54,7 +76,17 @@ export function DockActions({ secondary, primary, destructive }: { secondary: Ac
 export type NavItem = { key: string; label: string; icon: React.ElementType; badge?: number }
 
 /** Tab bar inside the dock. The event badge is a danger tint, not solid red. */
-export function DockNav({ items, active, onSelect, label = "Primary" }: { items: NavItem[]; active: string; onSelect: (key: string) => void; label?: string }) {
+export function DockNav({
+  items,
+  active,
+  onSelect,
+  label = "Primary",
+}: {
+  items: NavItem[]
+  active: string
+  onSelect: (key: string) => void
+  label?: string
+}) {
   return (
     <nav aria-label={label} className="@container flex gap-1">
       {items.map(({ key, label, icon: Icon, badge }) => (
@@ -65,8 +97,8 @@ export function DockNav({ items, active, onSelect, label = "Primary" }: { items:
           onClick={() => onSelect(key)}
           className={cn(
             // Below 384 px of dock the label goes under the icon, the usual phone tab bar, so four tabs fit a 360 px phone.
-            "press flex h-(--h-lg) min-w-0 flex-1 items-center justify-center gap-2 rounded-md text-sm @max-sm:flex-col @max-sm:gap-1 @max-sm:text-xs",
-            key === active ? "bg-muted text-foreground font-medium" : "text-muted-foreground",
+            "flex h-(--h-lg) min-w-0 flex-1 press items-center justify-center gap-2 rounded-md text-sm @max-sm:flex-col @max-sm:gap-1 @max-sm:text-xs",
+            key === active ? "bg-muted font-medium text-foreground" : "text-muted-foreground",
           )}
         >
           <Icon aria-hidden="true" className="size-5 shrink-0" />

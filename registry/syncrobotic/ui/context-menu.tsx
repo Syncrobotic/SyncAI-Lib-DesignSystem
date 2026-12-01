@@ -1,4 +1,4 @@
-// @syncrobotic/context-menu v0.56.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
+// @syncrobotic/context-menu v0.64.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -33,7 +33,10 @@ const panel =
  * Remembers whether the keyboard or the mouse moved last (data-nav), like DropdownMenuContent. It lives inside the portal,
  * which Radix renders only while the menu is open, so each opening starts from how this one was opened.
  */
-function useNav(onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>, onPointerMove?: React.PointerEventHandler<HTMLDivElement>) {
+function useNav(
+  onKeyDown?: React.KeyboardEventHandler<HTMLDivElement>,
+  onPointerMove?: React.PointerEventHandler<HTMLDivElement>,
+) {
   const [nav, setNav] = React.useState<"key" | "pointer">(getLastInput)
   return {
     "data-nav": nav,
@@ -53,9 +56,21 @@ function Panel({ className, onKeyDown, onPointerMove, ...props }: React.Componen
   return <MenuPrimitive.Content data-slot="context-menu-content" {...nav} className={cn(panel, className)} {...props} />
 }
 
-function SubPanel({ className, onKeyDown, onPointerMove, ...props }: React.ComponentProps<typeof MenuPrimitive.SubContent>) {
+function SubPanel({
+  className,
+  onKeyDown,
+  onPointerMove,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.SubContent>) {
   const nav = useNav(onKeyDown, onPointerMove)
-  return <MenuPrimitive.SubContent data-slot="context-menu-sub-content" {...nav} className={cn(panel, className)} {...props} />
+  return (
+    <MenuPrimitive.SubContent
+      data-slot="context-menu-sub-content"
+      {...nav}
+      className={cn(panel, className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -86,13 +101,31 @@ const item =
   "relative flex h-(--h-md) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-sm outline-none transition-colors duration-(--motion-fast) ease-(--ease-standard) focus:bg-accent group-data-[nav=key]/menu:focus:outline-solid group-data-[nav=key]/menu:focus:outline-2 group-data-[nav=key]/menu:focus:-outline-offset-2 group-data-[nav=key]/menu:focus:outline-ring data-[disabled]:pointer-events-none data-[disabled]:text-disabled aria-disabled:text-disabled [&_svg]:size-4 [&_svg]:shrink-0"
 
 /** `destructive` items use danger text; keep them last, after a separator. */
-export function ContextMenuItem({ className, destructive, ...props }: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
-  return <MenuPrimitive.Item data-slot="context-menu-item" className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)} {...props} />
+export function ContextMenuItem({
+  className,
+  destructive,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
+  return (
+    <MenuPrimitive.Item
+      data-slot="context-menu-item"
+      className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)}
+      {...props}
+    />
+  )
 }
 
-export function ContextMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
+export function ContextMenuCheckboxItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
   return (
-    <MenuPrimitive.CheckboxItem data-slot="context-menu-checkbox-item" className={cn(item, "pr-8", className)} {...props}>
+    <MenuPrimitive.CheckboxItem
+      data-slot="context-menu-checkbox-item"
+      className={cn(item, "pr-8", className)}
+      {...props}
+    >
       {children}
       <span className="absolute right-3 flex items-center">
         <MenuPrimitive.ItemIndicator>
@@ -104,7 +137,11 @@ export function ContextMenuCheckboxItem({ className, children, ...props }: React
 }
 
 /** One of a ContextMenuRadioGroup. The chosen one is ticked, like a checkbox item: one mark for "selected" across the kit. */
-export function ContextMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
+export function ContextMenuRadioItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
   return (
     <MenuPrimitive.RadioItem data-slot="context-menu-radio-item" className={cn(item, "pr-8", className)} {...props}>
       {children}
@@ -118,9 +155,17 @@ export function ContextMenuRadioItem({ className, children, ...props }: React.Co
 }
 
 /** Opens a submenu: → or Enter opens it, ← closes it. It stays filled while its submenu is open. */
-export function ContextMenuSubTrigger({ className, children, ...props }: React.ComponentProps<typeof MenuPrimitive.SubTrigger>) {
+export function ContextMenuSubTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.SubTrigger>) {
   return (
-    <MenuPrimitive.SubTrigger data-slot="context-menu-sub-trigger" className={cn(item, "data-[state=open]:bg-accent", className)} {...props}>
+    <MenuPrimitive.SubTrigger
+      data-slot="context-menu-sub-trigger"
+      className={cn(item, "data-[state=open]:bg-accent", className)}
+      {...props}
+    >
       {children}
       <ChevronRight aria-hidden="true" className="ml-auto text-muted-foreground" />
     </MenuPrimitive.SubTrigger>

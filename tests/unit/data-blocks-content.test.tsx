@@ -99,7 +99,9 @@ describe("DataCatalog: a source row unfolds its label layers", () => {
 
   it("finds a source by a layer's ref", () => {
     render(<DataCatalogContent />)
-    fireEvent.change(screen.getByRole("searchbox", { name: "Search datasets" }), { target: { value: "labels/pose-auto" } })
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search datasets" }), {
+      target: { value: "labels/pose-auto" },
+    })
     expect(screen.getByText("1 of 6 datasets")).toBeTruthy()
     expect(toggle()).toBeTruthy()
   })

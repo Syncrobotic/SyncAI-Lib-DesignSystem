@@ -84,7 +84,13 @@ export const ToggleGroupGhost: S = {
 /** Spaced: filter chips that read as separate options; any mix on. */
 export const ToggleGroupSpaced: S = {
   render: () => (
-    <ToggleGroup type="multiple" joined={false} size="sm" defaultValue={["active", "paused"]} aria-label="Show missions">
+    <ToggleGroup
+      type="multiple"
+      joined={false}
+      size="sm"
+      defaultValue={["active", "paused"]}
+      aria-label="Show missions"
+    >
       {["Active", "Paused", "Archived"].map((s) => (
         <ToggleGroupItem key={s} value={s.toLowerCase()}>
           {s}

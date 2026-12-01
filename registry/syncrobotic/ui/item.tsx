@@ -1,4 +1,4 @@
-// @syncrobotic/item v0.53.0 · update: npx shadcn add @syncrobotic/item --overwrite
+// @syncrobotic/item v0.64.0 · update: npx shadcn add @syncrobotic/item --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -32,13 +32,30 @@ export function ItemGroup({ className, ...props }: React.ComponentProps<"div">) 
  * A row of content (media, title and description, trailing actions) whose links draw the hover fill. Only a link
  * (`asChild`) draws it, so a static row never looks clickable; for robot rows with a live status use the shell's List.
  */
-export function Item({ className, variant, size, asChild, ...props }: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) {
+export function Item({
+  className,
+  variant,
+  size,
+  asChild,
+  ...props
+}: React.ComponentProps<"div"> & VariantProps<typeof itemVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "div"
-  return <Comp data-slot="item" data-size={size ?? "md"} className={cn(itemVariants({ variant, size }), className)} {...props} />
+  return (
+    <Comp
+      data-slot="item"
+      data-size={size ?? "md"}
+      className={cn(itemVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
 }
 
 /** The leading visual: an icon (default, in a 32 px tile), an avatar or an image. */
-export function ItemMedia({ className, variant = "icon", ...props }: React.ComponentProps<"div"> & { variant?: "icon" | "avatar" | "image" | "plain" }) {
+export function ItemMedia({
+  className,
+  variant = "icon",
+  ...props
+}: React.ComponentProps<"div"> & { variant?: "icon" | "avatar" | "image" | "plain" }) {
   return (
     <div
       data-slot="item-media"
@@ -60,12 +77,24 @@ export function ItemContent({ className, ...props }: React.ComponentProps<"div">
 
 /** One line, cut with an ellipsis. Badges can sit inline after the text. */
 export function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-title" className={cn("flex min-w-0 items-center gap-2 font-medium [&>span:first-child]:truncate", className)} {...props} />
+  return (
+    <div
+      data-slot="item-title"
+      className={cn("flex min-w-0 items-center gap-2 font-medium [&>span:first-child]:truncate", className)}
+      {...props}
+    />
+  )
 }
 
 /** Up to two lines under the title. */
 export function ItemDescription({ className, ...props }: React.ComponentProps<"p">) {
-  return <p data-slot="item-description" className={cn("line-clamp-2 text-sm text-muted-foreground", className)} {...props} />
+  return (
+    <p
+      data-slot="item-description"
+      className={cn("line-clamp-2 text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }
 
 /** Trailing buttons, a badge, a key or a chevron. */
@@ -75,11 +104,23 @@ export function ItemActions({ className, ...props }: React.ComponentProps<"div">
 
 /** A full-width line above or below the row's content, for a card-like row. */
 export function ItemHeader({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-header" className={cn("flex basis-full items-center justify-between gap-2", className)} {...props} />
+  return (
+    <div
+      data-slot="item-header"
+      className={cn("flex basis-full items-center justify-between gap-2", className)}
+      {...props}
+    />
+  )
 }
 
 export function ItemFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="item-footer" className={cn("flex basis-full items-center justify-between gap-2", className)} {...props} />
+  return (
+    <div
+      data-slot="item-footer"
+      className={cn("flex basis-full items-center justify-between gap-2", className)}
+      {...props}
+    />
+  )
 }
 
 export function ItemSeparator({ className, ...props }: React.ComponentProps<"div">) {

@@ -1,4 +1,4 @@
-// @syncrobotic/dropdown-menu v0.56.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
+// @syncrobotic/dropdown-menu v0.64.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -49,7 +49,13 @@ export function DropdownMenuMoreTrigger({
   const l = { ...defaultDropdownMenuMoreLabels, ...labels }
   return (
     <MenuPrimitive.Trigger asChild>
-      <Button data-slot="dropdown-menu-more" variant="ghost" size={size} aria-label={name === undefined ? l.more : l.moreFor(name)} {...props}>
+      <Button
+        data-slot="dropdown-menu-more"
+        variant="ghost"
+        size={size}
+        aria-label={name === undefined ? l.more : l.moreFor(name)}
+        {...props}
+      >
         <Ellipsis aria-hidden="true" />
       </Button>
     </MenuPrimitive.Trigger>
@@ -67,7 +73,13 @@ trackInputModality()
  * The list remembers whether the keyboard or the mouse moved last (data-nav): the highlighted item shows a ring only in
  * keyboard use, and keeps the calm fill under the pointer.
  */
-export function DropdownMenuContent({ className, sideOffset = 4, onKeyDown, onPointerMove, ...props }: React.ComponentProps<typeof MenuPrimitive.Content>) {
+export function DropdownMenuContent({
+  className,
+  sideOffset = 4,
+  onKeyDown,
+  onPointerMove,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.Content>) {
   const [nav, setNav] = React.useState<"key" | "pointer">(getLastInput)
   return (
     <MenuPrimitive.Portal>
@@ -84,7 +96,7 @@ export function DropdownMenuContent({ className, sideOffset = 4, onKeyDown, onPo
           onPointerMove?.(e)
         }}
         className={cn(
-          "group/menu z-50 min-w-48 overflow-hidden rounded-md bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-border data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+          "group/menu z-50 min-w-48 overflow-hidden rounded-md bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-border data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           className,
         )}
         {...props}
@@ -100,11 +112,25 @@ const item =
   "relative flex h-(--h-md) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-sm outline-none transition-colors duration-(--motion-fast) ease-(--ease-standard) focus:bg-accent group-data-[nav=key]/menu:focus:outline-solid group-data-[nav=key]/menu:focus:outline-2 group-data-[nav=key]/menu:focus:-outline-offset-2 group-data-[nav=key]/menu:focus:outline-ring data-[disabled]:pointer-events-none data-[disabled]:text-disabled aria-disabled:text-disabled [&_svg]:size-4 [&_svg]:shrink-0"
 
 /** `destructive` items use danger text; keep them last, after a separator. */
-export function DropdownMenuItem({ className, destructive, ...props }: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
-  return <MenuPrimitive.Item data-slot="dropdown-menu-item" className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)} {...props} />
+export function DropdownMenuItem({
+  className,
+  destructive,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
+  return (
+    <MenuPrimitive.Item
+      data-slot="dropdown-menu-item"
+      className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)}
+      {...props}
+    />
+  )
 }
 
-export function DropdownMenuCheckboxItem({ className, children, ...props }: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
+export function DropdownMenuCheckboxItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
   return (
     <MenuPrimitive.CheckboxItem className={cn(item, "pr-8", className)} {...props}>
       {children}
@@ -117,7 +143,11 @@ export function DropdownMenuCheckboxItem({ className, children, ...props }: Reac
   )
 }
 
-export function DropdownMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
+export function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
   return (
     <MenuPrimitive.RadioItem className={cn(item, "pr-8", className)} {...props}>
       {children}

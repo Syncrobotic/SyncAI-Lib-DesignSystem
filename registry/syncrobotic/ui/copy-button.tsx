@@ -1,4 +1,4 @@
-// @syncrobotic/copy-button v0.53.0 · update: npx shadcn add @syncrobotic/copy-button --overwrite
+// @syncrobotic/copy-button v0.64.0 · update: npx shadcn add @syncrobotic/copy-button --overwrite
 "use client"
 
 import * as React from "react"
@@ -128,7 +128,11 @@ export function CopyButton({
                 ["failed", l.notCopied],
               ] as const
             ).map(([s, text]) => (
-              <span key={s} aria-hidden={state !== s || undefined} className={cn("col-start-1 row-start-1 text-start", state !== s && "invisible")}>
+              <span
+                key={s}
+                aria-hidden={state !== s || undefined}
+                className={cn("col-start-1 row-start-1 text-start", state !== s && "invisible")}
+              >
                 {text}
               </span>
             ))}

@@ -1,11 +1,18 @@
-// @syncrobotic/histogram-battery v0.53.0 · update: npx shadcn add @syncrobotic/histogram-battery --overwrite
+// @syncrobotic/histogram-battery v0.64.0 · update: npx shadcn add @syncrobotic/histogram-battery --overwrite
 "use client"
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, XAxis, YAxis } from "recharts"
 import { BatteryLow } from "lucide-react"
 import { Card, CardDataHeader, CardFigure } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 export type HistogramBin = { from: number; to: number; count: number }
@@ -15,11 +22,19 @@ export type HistogramBin = { from: number; to: number; count: number }
  * `max` itself (`from ≤ v ≤ to`), so every value in range lands in exactly one bin and 100 % is not dropped. Values below
  * `min`, above `max` or not finite are counted in `outside`, never folded into the end bins.
  */
-export function binEqualWidth(values: readonly number[], { min, max, bins }: { min: number; max: number; bins: number }) {
-  if (!(max > min) || !Number.isInteger(bins) || bins < 1) throw new Error("binEqualWidth needs max > min and a whole number of bins")
+export function binEqualWidth(
+  values: readonly number[],
+  { min, max, bins }: { min: number; max: number; bins: number },
+) {
+  if (!(max > min) || !Number.isInteger(bins) || bins < 1)
+    throw new Error("binEqualWidth needs max > min and a whole number of bins")
   const span = max - min
   // Edges from the index, not by adding the width up: 0.1 added ten times is not 1.
-  const out: HistogramBin[] = Array.from({ length: bins }, (_, i) => ({ from: min + (span * i) / bins, to: min + (span * (i + 1)) / bins, count: 0 }))
+  const out: HistogramBin[] = Array.from({ length: bins }, (_, i) => ({
+    from: min + (span * i) / bins,
+    to: min + (span * (i + 1)) / bins,
+    count: 0,
+  }))
   let outside = 0
   for (const v of values) {
     if (!Number.isFinite(v) || v < min || v > max) {
@@ -73,9 +88,7 @@ export function HistogramBattery() {
     <Card>
       <CardDataHeader
         title="Battery when robots dock"
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       >
         <CardFigure value={`${med} %`} note={`median of ${readings.length} dockings, last 30 days`} />
         {lowCount > 0 && (
@@ -86,7 +99,11 @@ export function HistogramBattery() {
         )}
       </CardDataHeader>
       {view === "chart" ? (
-        <ChartContainer config={config} label={`Dockings by battery level in 5 % steps, median ${med} %, ${lowCount} below ${LOW} %`} className="h-56">
+        <ChartContainer
+          config={config}
+          label={`Dockings by battery level in 5 % steps, median ${med} %, ${lowCount} below ${LOW} %`}
+          className="h-56"
+        >
           {/* Right margin: the 100 % label is centred on the plot's edge and has to stay inside the card. */}
           <BarChart data={data} barCategoryGap={1} margin={{ top: 20, right: 16, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} />
@@ -125,7 +142,8 @@ export function HistogramBattery() {
         <div className="flex flex-col gap-2">
           <ChartTable data={data} x="range" xLabel="Battery at docking" config={config} />
           <p className="text-xs text-muted-foreground tabular-nums">
-            Each bin includes its lower edge, not its upper; the last includes 100 %. Median {med} % · {lowCount} below {LOW} %
+            Each bin includes its lower edge, not its upper; the last includes 100 %. Median {med} % · {lowCount} below{" "}
+            {LOW} %
           </p>
         </div>
       )}

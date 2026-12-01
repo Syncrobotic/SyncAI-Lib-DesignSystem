@@ -29,4 +29,6 @@ export const QuotaFieldZero: S = { render: () => <Quota initial={0} /> }
 export const QuotaFieldOver: S = { render: () => <Quota initial={5} used={7} /> }
 
 /** Traditional Chinese labels. */
-export const QuotaFieldZhTw: S = { render: () => <Quota initial={10} used={8} legend="設備席位" unit="台" labels={quotaFieldLabels} locale="zh-TW" /> }
+export const QuotaFieldZhTw: S = {
+  render: () => <Quota initial={10} used={8} legend="設備席位" unit="台" labels={quotaFieldLabels} locale="zh-TW" />,
+}

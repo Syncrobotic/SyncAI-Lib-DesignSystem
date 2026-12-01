@@ -1,4 +1,4 @@
-// @syncrobotic/users-roles v0.61.0 · update: npx shadcn add @syncrobotic/users-roles --overwrite
+// @syncrobotic/users-roles v0.64.0 · update: npx shadcn add @syncrobotic/users-roles --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,16 +10,43 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/syncrobotic/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/syncrobotic/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 import { toast } from "@/registry/syncrobotic/ui/toast"
 
 // Who can do what: change a role in place, invite by email in a dialog, remove from the row menu with undo.
@@ -221,7 +248,10 @@ export function UsersRolesContent({
 
   const remove = async (u: Member) => {
     if (!onRemove || !(await run(() => onRemove(u)))) return
-    toast({ title: l.removed(u.name || u.email), action: onRestore ? { label: l.undo, onClick: () => void run(() => onRestore(u)) } : undefined })
+    toast({
+      title: l.removed(u.name || u.email),
+      action: onRestore ? { label: l.undo, onClick: () => void run(() => onRestore(u)) } : undefined,
+    })
   }
 
   const roleOptions = (current?: string) =>
@@ -268,7 +298,11 @@ export function UsersRolesContent({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">{state === "ready" || state === "stale" ? l.count(members.total, formatCount(members.total, { locale })) : null}</p>
+        <p className="text-sm text-muted-foreground">
+          {state === "ready" || state === "stale"
+            ? l.count(members.total, formatCount(members.total, { locale }))
+            : null}
+        </p>
         {state !== "forbidden" && inviteButton}
       </div>
       {failure && (
@@ -309,7 +343,11 @@ export function UsersRolesContent({
               // A role above the viewer's is theirs to keep: changing it would let someone take away what they lack.
               const locked = self || (!!current && !assignable(current))
               const select = (
-                <Select value={u.roleId} disabled={!mayWrite || locked} onValueChange={(v) => void run(() => onRoleChange(u, v))}>
+                <Select
+                  value={u.roleId}
+                  disabled={!mayWrite || locked}
+                  onValueChange={(v) => void run(() => onRoleChange(u, v))}
+                >
                   <SelectTrigger aria-label={l.roleOf(name)} className="h-(--h-sm)">
                     <SelectValue />
                   </SelectTrigger>
@@ -327,8 +365,17 @@ export function UsersRolesContent({
                       <div className="flex min-w-0 flex-col items-start">
                         {/* Someone invited has no name yet: the word Invited takes the name's line, in plain grey (a state, not a
                             category, so no badge), and the email its own, whole, so it is never cut short beside it. */}
-                        {u.name ? <span className="max-w-full truncate font-medium">{u.name}</span> : <span className="text-muted-foreground">{l.invited}</span>}
-                        <span className={cn("max-w-full text-xs wrap-break-word", u.name ? "text-muted-foreground" : "mt-1 font-medium text-foreground")}>
+                        {u.name ? (
+                          <span className="max-w-full truncate font-medium">{u.name}</span>
+                        ) : (
+                          <span className="text-muted-foreground">{l.invited}</span>
+                        )}
+                        <span
+                          className={cn(
+                            "max-w-full text-xs wrap-break-word",
+                            u.name ? "text-muted-foreground" : "mt-1 font-medium text-foreground",
+                          )}
+                        >
                           {breakAtSign(u.email)}
                         </span>
                       </div>
@@ -341,7 +388,11 @@ export function UsersRolesContent({
                       // Read-only for this viewer: the role as text, and the reason on the line under it.
                       <span className="flex flex-col">
                         <span>{current?.name}</span>
-                        {(mayWrite || denied === "disabled") && <span className="text-xs text-muted-foreground">{self ? l.self : mayWrite ? l.locked : l.denied}</span>}
+                        {(mayWrite || denied === "disabled") && (
+                          <span className="text-xs text-muted-foreground">
+                            {self ? l.self : mayWrite ? l.locked : l.denied}
+                          </span>
+                        )}
                       </span>
                     )}
                   </TableCell>
@@ -361,11 +412,17 @@ export function UsersRolesContent({
                               {l.resend}
                             </DropdownMenuItem>
                           )}
-                          {onViewActivity && <DropdownMenuItem onSelect={() => onViewActivity(u)}>{l.activity}</DropdownMenuItem>}
+                          {onViewActivity && (
+                            <DropdownMenuItem onSelect={() => onViewActivity(u)}>{l.activity}</DropdownMenuItem>
+                          )}
                           {onRemove && !self && (mayWrite || denied === "disabled") && (
                             <>
                               <DropdownMenuSeparator />
-                              <PermissionGate allowed={mayWrite && !locked} mode="disabled" reason={mayWrite ? l.locked : l.denied}>
+                              <PermissionGate
+                                allowed={mayWrite && !locked}
+                                mode="disabled"
+                                reason={mayWrite ? l.locked : l.denied}
+                              >
                                 <DropdownMenuItem destructive onSelect={() => void remove(u)}>
                                   {l.remove}
                                 </DropdownMenuItem>
@@ -383,7 +440,13 @@ export function UsersRolesContent({
         </Table>
       </DataState>
       {query && onQueryChange && members.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={members.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={members.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </div>
   )

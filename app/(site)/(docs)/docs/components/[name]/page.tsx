@@ -58,7 +58,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const item = getItem((await params).name)
   if (!item) return {}
   const title = `${item.title} — ${itemKind(item)}`
-  return pageMeta({ title, description: item.description ?? `${item.title} for the SYNCROBOTIC design system.`, path: `/docs/components/${item.name}`, image: `/og/components/${item.name}` })
+  return pageMeta({
+    title,
+    description: item.description ?? `${item.title} for the SYNCROBOTIC design system.`,
+    path: `/docs/components/${item.name}`,
+    image: `/og/components/${item.name}`,
+  })
 }
 
 export default async function ComponentPage({ params }: Props) {
@@ -68,8 +73,19 @@ export default async function ComponentPage({ params }: Props) {
   const names = item.examples ? storyNames(item.examples) : []
   // Ready-made variants of this component (a line chart, an audit timeline), documented here rather than under Blocks.
   const patterns = patternsOf(item.name).filter((t) => blocksOfType(t.slug).length > 0)
-  const meta = (item as { meta?: { version: string; status?: "beta" | "stable"; changelog: { version: string; date: string; note: string }[] } }).meta
-  const deps = [...(("dependencies" in item && item.dependencies) || []), ...(("registryDependencies" in item && item.registryDependencies) || [])]
+  const meta = (
+    item as {
+      meta?: {
+        version: string
+        status?: "beta" | "stable"
+        changelog: { version: string; date: string; note: string }[]
+      }
+    }
+  ).meta
+  const deps = [
+    ...(("dependencies" in item && item.dependencies) || []),
+    ...(("registryDependencies" in item && item.registryDependencies) || []),
+  ]
 
   // What it is: the description, the page's lead (layout.tsx). The overview adds when to use it and what instead.
   const overview = overviews[item.name]
@@ -98,7 +114,11 @@ export default async function ComponentPage({ params }: Props) {
       }
       install={installBlock}
       // Fetched when the sheet opens (site/code-data.ts); only its address and height are in the page.
-      code={<LazyCode {...storyListing(item.examples!.file, n, `${n.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}.tsx`)} />}
+      code={
+        <LazyCode
+          {...storyListing(item.examples!.file, n, `${n.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()}.tsx`)}
+        />
+      }
       prefetch={storyUrl(item.examples!.file, n)}
     />
   )
@@ -176,7 +196,9 @@ export default async function ComponentPage({ params }: Props) {
       {rest.length > 0 && (
         <>
           <H2 id="examples">More examples</H2>
-          <p className="pb-4 text-sm text-muted-foreground">States and real uses. Each example is also a Storybook story and a visual regression test.</p>
+          <p className="pb-4 text-sm text-muted-foreground">
+            States and real uses. Each example is also a Storybook story and a visual regression test.
+          </p>
           <div className="flex flex-col gap-6">
             {/* Each example arrives as it scrolls in (site/appear.tsx); those already on screen render as they are. */}
             {rest.map((n) => (
@@ -192,11 +214,17 @@ export default async function ComponentPage({ params }: Props) {
         <>
           <H2 id="patterns">Patterns</H2>
           <p className="pb-4 text-sm text-muted-foreground">
-            Ready-made uses of {item.title.toLowerCase()} with real data and copy. Each installs as source under its own name.
+            Ready-made uses of {item.title.toLowerCase()} with real data and copy. Each installs as source under its own
+            name.
           </p>
           <div className="flex flex-col gap-section-sm">
             {patterns.map((t) => (
-              <section key={t.slug} id={t.slug} aria-labelledby={`${t.slug}-title`} className="flex scroll-mt-20 flex-col gap-6">
+              <section
+                key={t.slug}
+                id={t.slug}
+                aria-labelledby={`${t.slug}-title`}
+                className="flex scroll-mt-20 flex-col gap-6"
+              >
                 <div className="flex flex-col gap-2">
                   <h3 id={`${t.slug}-title`} className="text-xl font-bold">
                     {t.title}

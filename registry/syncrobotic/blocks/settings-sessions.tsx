@@ -1,4 +1,4 @@
-// @syncrobotic/settings-sessions v0.55.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
+// @syncrobotic/settings-sessions v0.64.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
 "use client"
 
 import * as React from "react"
@@ -19,7 +19,12 @@ import {
 import { Badge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/registry/syncrobotic/ui/item"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
@@ -78,7 +83,8 @@ export type SettingsSessionsLabels = {
 
 export const defaultSettingsSessionsLabels: SettingsSessionsLabels = {
   sessionsTitle: "Where you are signed in",
-  sessionsBody: "Each browser stays signed in for 14 days after it was last used. Places are approximate, from the internet address.",
+  sessionsBody:
+    "Each browser stays signed in for 14 days after it was last used. Places are approximate, from the internet address.",
   sessions: "Signed-in browsers",
   thisBrowser: "This browser",
   near: (place) => `Near ${place}`,
@@ -89,13 +95,15 @@ export const defaultSettingsSessionsLabels: SettingsSessionsLabels = {
   signOutOthers: "Sign out all other browsers",
   browsers: (n) => (n === 1 ? "1 browser" : `${n} browsers`),
   othersTitle: (b) => `Sign out of ${b}?`,
-  othersBody: "Whoever uses them is signed out at once and has to sign in again, with a 2FA code. Work they started keeps running. This browser stays signed in.",
+  othersBody:
+    "Whoever uses them is signed out at once and has to sign in again, with a 2FA code. Work they started keeps running. This browser stays signed in.",
   keepOthers: "Keep them signed in",
   signOutCount: (b) => `Sign out ${b}`,
   signedOutOthers: (b) => `Signed out ${b}. This browser is still signed in.`,
   noOthers: "No other browsers are signed in",
   trustedTitle: "Browsers that skip the 2FA code",
-  trustedBody: "When you tick “Remember this browser” at sign-in, that browser is not asked for a code for 30 days. Forget one you no longer use.",
+  trustedBody:
+    "When you tick “Remember this browser” at sign-in, that browser is not asked for a code for 30 days. Forget one you no longer use.",
   trusted: "Remembered browsers",
   remembered: (date) => `Remembered on ${date}`,
   until: (date) => `until ${date}`,
@@ -106,7 +114,11 @@ export const defaultSettingsSessionsLabels: SettingsSessionsLabels = {
   noTrustedBody: "Every sign-in asks for a code from your authenticator app.",
   failed: "That did not work. Nothing was signed out; try again.",
   errors: {},
-  data: { loading: "Loading browsers…", error: "This list did not load", errorBody: "We could not reach the server. Nothing was signed out." },
+  data: {
+    loading: "Loading browsers…",
+    error: "This list did not load",
+    errorBody: "We could not reach the server. Nothing was signed out.",
+  },
 }
 
 const icons = { desktop: Monitor, phone: Smartphone, tablet: Tablet }
@@ -178,7 +190,12 @@ export function SettingsSessionsContent({
   const [clock] = React.useState(() => Date.now())
   const at = now?.getTime() ?? clock
   const date = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, day: "numeric", month: "short" })
-  const dateYear = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, day: "numeric", month: "short", year: "numeric" })
+  const dateYear = new Intl.DateTimeFormat(locale ?? "en-GB", {
+    timeZone,
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  })
   // The others are every session but this one, counted from the server's total.
   const others = Math.max(0, sessions.total - (sessions.items.some((s) => s.current) ? 1 : 0))
   const ready = state === "ready" || state === "stale"
@@ -237,7 +254,10 @@ export function SettingsSessionsContent({
                   </ul>
                   <AlertDialogFooter>
                     <AlertDialogCancel>{l.keepOthers}</AlertDialogCancel>
-                    <AlertDialogAction destructive onClick={() => void run(onSignOutOthers, l.signedOutOthers(l.browsers(others)))}>
+                    <AlertDialogAction
+                      destructive
+                      onClick={() => void run(onSignOutOthers, l.signedOutOthers(l.browsers(others)))}
+                    >
                       {l.signOutCount(l.browsers(others))}
                     </AlertDialogAction>
                   </AlertDialogFooter>
@@ -265,7 +285,12 @@ export function SettingsSessionsContent({
                     </ItemContent>
                     {!s.current && (
                       <ItemActions>
-                        <Button variant="outline" size="sm" aria-label={l.signOutName(s.browser, s.location)} onClick={() => void run(() => onSignOut(s), l.signedOut(s.browser))}>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          aria-label={l.signOutName(s.browser, s.location)}
+                          onClick={() => void run(() => onSignOut(s), l.signedOut(s.browser))}
+                        >
                           {l.signOut}
                         </Button>
                       </ItemActions>
@@ -297,11 +322,21 @@ export function SettingsSessionsContent({
                           <span>{t.browser}</span>
                           {t.current && <Badge>{l.thisBrowser}</Badge>}
                         </ItemTitle>
-                        <Parts items={[l.remembered(date.format(new Date(t.since))), l.until(dateYear.format(new Date(t.until)))]} />
+                        <Parts
+                          items={[
+                            l.remembered(date.format(new Date(t.since))),
+                            l.until(dateYear.format(new Date(t.until))),
+                          ]}
+                        />
                       </ItemContent>
                       {onForget && (
                         <ItemActions>
-                          <Button variant="outline" size="sm" aria-label={l.forgetName(t.browser)} onClick={() => void run(() => onForget(t), l.forgotten(t.browser))}>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            aria-label={l.forgetName(t.browser)}
+                            onClick={() => void run(() => onForget(t), l.forgotten(t.browser))}
+                          >
                             {l.forget}
                           </Button>
                         </ItemActions>
@@ -322,14 +357,45 @@ export function SettingsSessionsContent({
 const sampleNow = new Date("2026-11-20T15:30:00+08:00")
 
 export const sampleSessions: BrowserSession[] = [
-  { id: "s1", browser: "Chrome on macOS", form: "desktop", location: "Taipei, Taiwan", lastActiveAt: "2026-11-20T15:30:00+08:00", current: true },
-  { id: "s2", browser: "Safari on iPhone", form: "phone", location: "Taoyuan, Taiwan", lastActiveAt: "2026-11-20T13:30:00+08:00" },
-  { id: "s3", browser: "Edge on Windows", form: "desktop", location: "Taoyuan, Taiwan", lastActiveAt: "2026-11-19T11:00:00+08:00" },
-  { id: "s4", browser: "Chrome on Android tablet", form: "tablet", location: "Hsinchu, Taiwan", lastActiveAt: "2026-11-11T10:00:00+08:00" },
+  {
+    id: "s1",
+    browser: "Chrome on macOS",
+    form: "desktop",
+    location: "Taipei, Taiwan",
+    lastActiveAt: "2026-11-20T15:30:00+08:00",
+    current: true,
+  },
+  {
+    id: "s2",
+    browser: "Safari on iPhone",
+    form: "phone",
+    location: "Taoyuan, Taiwan",
+    lastActiveAt: "2026-11-20T13:30:00+08:00",
+  },
+  {
+    id: "s3",
+    browser: "Edge on Windows",
+    form: "desktop",
+    location: "Taoyuan, Taiwan",
+    lastActiveAt: "2026-11-19T11:00:00+08:00",
+  },
+  {
+    id: "s4",
+    browser: "Chrome on Android tablet",
+    form: "tablet",
+    location: "Hsinchu, Taiwan",
+    lastActiveAt: "2026-11-11T10:00:00+08:00",
+  },
 ]
 
 export const sampleTrusted: TrustedBrowser[] = [
-  { id: "t1", browser: "Chrome on macOS", since: "2026-11-03T09:00:00+08:00", until: "2026-12-03T09:00:00+08:00", current: true },
+  {
+    id: "t1",
+    browser: "Chrome on macOS",
+    since: "2026-11-03T09:00:00+08:00",
+    until: "2026-12-03T09:00:00+08:00",
+    current: true,
+  },
   { id: "t2", browser: "Safari on iPhone", since: "2026-11-12T09:00:00+08:00", until: "2026-12-12T09:00:00+08:00" },
 ]
 

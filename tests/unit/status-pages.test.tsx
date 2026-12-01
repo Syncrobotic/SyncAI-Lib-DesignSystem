@@ -1,7 +1,13 @@
 import * as React from "react"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { ErrorPage, LoadingPage, NoAccessPage, NotFoundPage, OfflinePage } from "@/registry/syncrobotic/blocks/status-pages"
+import {
+  ErrorPage,
+  LoadingPage,
+  NoAccessPage,
+  NotFoundPage,
+  OfflinePage,
+} from "@/registry/syncrobotic/blocks/status-pages"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
 
 afterEach(cleanup)
@@ -33,7 +39,15 @@ describe("status pages", () => {
       return <a ref={ref} data-router="" {...p} />
     })
     const search = vi.fn()
-    render(<NotFoundPage fill="parent" as="h1" primary={{ label: "Home", href: "/" }} secondary={{ label: "Find", onClick: search }} linkAs={RouterLink} />)
+    render(
+      <NotFoundPage
+        fill="parent"
+        as="h1"
+        primary={{ label: "Home", href: "/" }}
+        secondary={{ label: "Find", onClick: search }}
+        linkAs={RouterLink}
+      />,
+    )
     const home = screen.getByRole("link", { name: "Home" })
     expect(home.getAttribute("href")).toBe("/")
     expect(home.hasAttribute("data-router")).toBe(true)
@@ -73,12 +87,20 @@ describe("status pages", () => {
 
   it("names the permission a page needs, never a role", () => {
     render(<NoAccessPage fill="parent" permission="audit-logs:read" />)
-    expect(screen.getByText("This page needs the audit-logs:read permission. Your site admin can grant it.")).toBeTruthy()
+    expect(
+      screen.getByText("This page needs the audit-logs:read permission. Your site admin can grant it."),
+    ).toBeTruthy()
     expect(document.body.textContent).not.toMatch(/role/i)
   })
 
   it("an error page words a known code, and offers Copy reference only with a reference", () => {
-    const { rerender } = render(<ErrorPage fill="parent" error={{ code: "RATE_LIMITED", message: "ignored" }} labels={{ errors: { RATE_LIMITED: "Too many requests." } }} />)
+    const { rerender } = render(
+      <ErrorPage
+        fill="parent"
+        error={{ code: "RATE_LIMITED", message: "ignored" }}
+        labels={{ errors: { RATE_LIMITED: "Too many requests." } }}
+      />,
+    )
     expect(screen.getByText("Too many requests.")).toBeTruthy()
     expect(screen.queryByText("ignored")).toBeNull()
     expect(screen.queryByRole("button", { name: "Copy reference" })).toBeNull()

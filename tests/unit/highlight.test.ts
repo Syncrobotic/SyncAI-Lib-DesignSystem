@@ -19,15 +19,22 @@ describe("highlight", () => {
       const html = await highlight(code, lang as keyof typeof samples)
       expect(html, lang).not.toMatch(/<span style="--shiki-light:/)
       // The text is all there.
-      expect(html.replace(/<[^>]+>/g, "").replace(/&#x3C;/g, "<").replace(/&quot;/g, '"').replace(/&#x26;/g, "&").replace(/&#39;/g, "'")).toBe(code)
+      expect(
+        html
+          .replace(/<[^>]+>/g, "")
+          .replace(/&#x3C;/g, "<")
+          .replace(/&quot;/g, '"')
+          .replace(/&#x26;/g, "&")
+          .replace(/&#39;/g, "'"),
+      ).toBe(code)
     }
   })
 
   it("keeps a pair it does not know, and drops the span of a token in the code's own colour", () => {
     const pre = '<pre><code><span class="line"><span style="--shiki-light:#0E1116;--shiki-dark:#F0F3F6"> x </span>'
     const odd = '<span style="--shiki-light:#123456;--shiki-dark:#654321">y</span>'
-    expect(compact(`${pre}${odd}<span style="--shiki-light:#A0111F;--shiki-dark:#FF9492">z</span></span></code></pre>`)).toBe(
-      `<pre><code><span class="line"> x ${odd}<span class="hk">z</span></span></code></pre>`,
-    )
+    expect(
+      compact(`${pre}${odd}<span style="--shiki-light:#A0111F;--shiki-dark:#FF9492">z</span></span></code></pre>`),
+    ).toBe(`<pre><code><span class="line"> x ${odd}<span class="hk">z</span></span></code></pre>`)
   })
 })

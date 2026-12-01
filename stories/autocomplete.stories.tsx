@@ -16,7 +16,9 @@ const robots: AutocompleteOption[] = [
   { value: "4d21", label: "Courier 4D21", description: "Floor 3", group: "Couriers" },
   { value: "8f15", label: "Courier 8F15", description: "Offline", group: "Couriers", disabled: true },
 ]
-const sites = ["North gate", "Hall B", "Warehouse 3", "Parking lot", "Perimeter", "Tower A lobby", "Loading dock"].map((s) => ({ value: s, label: s }))
+const sites = ["North gate", "Hall B", "Warehouse 3", "Parking lot", "Perimeter", "Tower A lobby", "Loading dock"].map(
+  (s) => ({ value: s, label: s }),
+)
 
 export const AutocompleteDefault: S = {
   render: function A() {
@@ -105,7 +107,16 @@ const fakeSearch = (q: string) =>
 export const AutocompleteSmall: S = {
   render: function A() {
     const [v, setV] = React.useState<string | undefined>()
-    return <Autocomplete options={sites} value={v} onValueChange={setV} size="sm" placeholder="Filter by site" aria-label="Filter by site" />
+    return (
+      <Autocomplete
+        options={sites}
+        value={v}
+        onValueChange={setV}
+        size="sm"
+        placeholder="Filter by site"
+        aria-label="Filter by site"
+      />
+    )
   },
 }
 
@@ -152,7 +163,11 @@ export const AutocompleteError: S = {
 
 const many: AutocompleteOption[] = Array.from({ length: 120 }, (_, i) => {
   const id = ((i * 2654435761) >>> 0).toString(16).padStart(8, "0").slice(0, 4).toUpperCase()
-  return { value: id, label: `${i % 3 ? "Courier" : "Patrol dog"} ${id}`, description: ["North gate", "Hall B", "Dock 2", "Perimeter"][i % 4] }
+  return {
+    value: id,
+    label: `${i % 3 ? "Courier" : "Patrol dog"} ${id}`,
+    description: ["North gate", "Hall B", "Dock 2", "Perimeter"][i % 4],
+  }
 })
 
 /** A hundred and twenty robots: the list scrolls and filters as you type. */
@@ -201,7 +216,12 @@ export const AutocompleteDescriptions: S = {
     const [v, setV] = React.useState<string | undefined>("9c44")
     return (
       <Field label="Robot">
-        <Autocomplete options={robots.map(({ group: _g, ...r }) => r)} value={v} onValueChange={setV} placeholder="Search robots" />
+        <Autocomplete
+          options={robots.map(({ group: _g, ...r }) => r)}
+          value={v}
+          onValueChange={setV}
+          placeholder="Search robots"
+        />
       </Field>
     )
   },

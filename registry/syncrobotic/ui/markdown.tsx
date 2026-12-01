@@ -1,4 +1,4 @@
-// @syncrobotic/markdown v0.53.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
+// @syncrobotic/markdown v0.64.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,7 +42,12 @@ export type MarkdownListItem = { src: string; blocks: MarkdownBlock[] }
 
 export type MarkdownBlock = { start: number; src: string } & (
   | { type: "paragraph"; text: string }
-  | { type: "heading"; depth: number; text: string; /** The h level it renders at, set by the outline (see Markdown's headingLevel). */ level?: number }
+  | {
+      type: "heading"
+      depth: number
+      text: string
+      /** The h level it renders at, set by the outline (see Markdown's headingLevel). */ level?: number
+    }
   | { type: "code"; lang: string; code: string; closed: boolean }
   | { type: "list"; ordered: boolean; from: number; tight: boolean; items: MarkdownListItem[] }
   | { type: "quote"; children: MarkdownBlock[] }
@@ -269,7 +274,11 @@ type BlockOptions = { streaming: boolean }
 function parseBlocks(lines: Line[], depth: number, options: BlockOptions, tail: boolean): MarkdownBlock[] {
   const out: MarkdownBlock[] = []
   const n = lines.length
-  const srcOf = (from: number, to: number) => lines.slice(from, to).map((l) => l.text).join("\n")
+  const srcOf = (from: number, to: number) =>
+    lines
+      .slice(from, to)
+      .map((l) => l.text)
+      .join("\n")
   // Past the last line with words, everything is the end of the text.
   let end = n
   while (end > 0 && isBlank(lines[end - 1]!.text)) end--
@@ -297,7 +306,14 @@ function parseBlocks(lines: Line[], depth: number, options: BlockOptions, tail: 
         code.push(dedent(lines[i]!.text, fence.indent))
         i++
       }
-      out.push({ type: "code", start, src: srcOf(begin, i), lang: fence.info.split(/\s/)[0] ?? "", code: code.join("\n"), closed })
+      out.push({
+        type: "code",
+        start,
+        src: srcOf(begin, i),
+        lang: fence.info.split(/\s/)[0] ?? "",
+        code: code.join("\n"),
+        closed,
+      })
       continue
     }
 
@@ -328,7 +344,12 @@ function parseBlocks(lines: Line[], depth: number, options: BlockOptions, tail: 
         } else break
         i++
       }
-      out.push({ type: "quote", start, src: srcOf(begin, i), children: parseBlocks(inner, depth + 1, options, tail && i === n) })
+      out.push({
+        type: "quote",
+        start,
+        src: srcOf(begin, i),
+        children: parseBlocks(inner, depth + 1, options, tail && i === n),
+      })
       continue
     }
 
@@ -390,7 +411,15 @@ function parseBlocks(lines: Line[], depth: number, options: BlockOptions, tail: 
         i -= blanks
         break
       }
-      out.push({ type: "list", start, src: srcOf(begin, i), ordered: first.ordered, from: first.from, tight: !loose, items })
+      out.push({
+        type: "list",
+        start,
+        src: srcOf(begin, i),
+        ordered: first.ordered,
+        from: first.from,
+        tight: !loose,
+        items,
+      })
       continue
     }
 
@@ -398,7 +427,13 @@ function parseBlocks(lines: Line[], depth: number, options: BlockOptions, tail: 
     if (table) {
       i += 2
       const rows: string[][] = []
-      while (i < n && !isBlank(lines[i]!.text) && lines[i]!.text.includes("|") && !fenceOf(lines[i]!.text) && !isQuote(lines[i]!.text)) {
+      while (
+        i < n &&
+        !isBlank(lines[i]!.text) &&
+        lines[i]!.text.includes("|") &&
+        !fenceOf(lines[i]!.text) &&
+        !isQuote(lines[i]!.text)
+      ) {
         const cells = cellsOf(lines[i]!.text)
         rows.push(table.head.map((_, k) => cells[k] ?? ""))
         i++
@@ -582,7 +617,15 @@ type Node = {
   first?: Node | null
   last?: Node | null
 }
-type Delim = { node: Node; char: string; count: number; canOpen: boolean; canClose: boolean; index: number; onlyOpen: boolean }
+type Delim = {
+  node: Node
+  char: string
+  count: number
+  canOpen: boolean
+  canClose: boolean
+  index: number
+  onlyOpen: boolean
+}
 type Bracket = { node: Node; image: boolean; delims: number; active: boolean }
 
 type InlineOptions = { open: boolean; cite: boolean; breaks: boolean }
@@ -721,7 +764,7 @@ export function parseInline(text: string, options: Partial<InlineOptions> = {}):
   // Backtick runs by length, found once, so a code span finds its closer without scanning again.
   const runs = new Map<number, number[]>()
   const cursor = new Map<number, number>()
-  for (let i = 0; i < text.length; ) {
+  for (let i = 0; i < text.length;) {
     if (text[i] !== "`") {
       i++
       continue
@@ -834,7 +877,8 @@ export function parseInline(text: string, options: Partial<InlineOptions> = {}):
       const close = closerOf(length, j)
       if (close >= 0) {
         let code = text.slice(j, close).replace(/\n/g, " ")
-        if (code.length > 1 && code[0] === " " && code[code.length - 1] === " " && code.trim() !== "") code = code.slice(1, -1)
+        if (code.length > 1 && code[0] === " " && code[code.length - 1] === " " && code.trim() !== "")
+          code = code.slice(1, -1)
         piece({ type: "code", value: code })
         i = close + length
       } else if (open) {
@@ -871,7 +915,8 @@ export function parseInline(text: string, options: Partial<InlineOptions> = {}):
       const canOpen = c === "_" ? left && (!right || isPunct(before)) : left
       const canClose = c === "_" ? right && (!left || isPunct(after)) : right
       const node = textNode(text.slice(i, j))
-      if (canOpen || canClose) delims.push({ node, char: c, count, canOpen, canClose, index: delims.length, onlyOpen: canOpen && !right })
+      if (canOpen || canClose)
+        delims.push({ node, char: c, count, canOpen, canClose, index: delims.length, onlyOpen: canOpen && !right })
       i = j
       continue
     }
@@ -888,7 +933,8 @@ export function parseInline(text: string, options: Partial<InlineOptions> = {}):
           flush(i)
           // The space before a marker does not break: a marker never starts a line alone.
           const prev = last as Node | null
-          if (prev && !prev.piece && !prev.wrap && prev.value.endsWith(" ")) prev.value = prev.value.trimEnd() + "\u00A0"
+          if (prev && !prev.piece && !prev.wrap && prev.value.endsWith(" "))
+            prev.value = prev.value.trimEnd() + "\u00A0"
           piece({ type: "cite", numbers: token.numbers })
           i = token.end
           from = i
@@ -912,7 +958,14 @@ export function parseInline(text: string, options: Partial<InlineOptions> = {}):
         from = i
         continue
       }
-      const dest = !b.active || text[i + 1] !== "(" ? null : lastParen < i + 2 ? (open ? "partial" : null) : destinationAt(text, i + 2, next)
+      const dest =
+        !b.active || text[i + 1] !== "("
+          ? null
+          : lastParen < i + 2
+            ? open
+              ? "partial"
+              : null
+            : destinationAt(text, i + 2, next)
       if (dest && dest !== "partial") {
         emphasis(b.delims)
         if (b.image) {
@@ -1059,7 +1112,11 @@ function wordsOf(node: Node | null): string {
 }
 
 /** The words of inline pieces, without their marks. */
-function plainOf(nodes: MarkdownInline[], labels: Pick<MarkdownLabels, "image"> = defaultMarkdownLabels, keepCites = true): string {
+function plainOf(
+  nodes: MarkdownInline[],
+  labels: Pick<MarkdownLabels, "image"> = defaultMarkdownLabels,
+  keepCites = true,
+): string {
   let s = ""
   for (const n of nodes) {
     if (n.type === "text" || n.type === "code") s += n.value
@@ -1076,7 +1133,10 @@ function plainOf(nodes: MarkdownInline[], labels: Pick<MarkdownLabels, "image"> 
  * The words of a Markdown text without its syntax, one block per line, for reading aloud (StreamingText's
  * `format="markdown"` reads this) or a preview. A code block is `labels.spokenCode`; citations are left out with `cite`.
  */
-export function markdownToText(text: string, options: { streaming?: boolean; cite?: boolean; labels?: Partial<MarkdownLabels> } = {}): string {
+export function markdownToText(
+  text: string,
+  options: { streaming?: boolean; cite?: boolean; labels?: Partial<MarkdownLabels> } = {},
+): string {
   const labels = { ...defaultMarkdownLabels, ...options.labels }
   const inline = (s: string, open: boolean) =>
     plainOf(parseInline(s, { open, cite: options.cite ?? false }), labels, !options.cite)
@@ -1091,7 +1151,8 @@ export function markdownToText(text: string, options: { streaming?: boolean; cit
       else if (b.type === "code") lines.push(labels.spokenCode(b.lang || undefined))
       else if (b.type === "quote") walk(b.children, tail)
       else if (b.type === "list") b.items.forEach((item, j) => walk(item.blocks, tail && j === b.items.length - 1))
-      else if (b.type === "table") for (const row of [b.head, ...b.rows]) lines.push(row.map((cell) => inline(cell, false)).join(", "))
+      else if (b.type === "table")
+        for (const row of [b.head, ...b.rows]) lines.push(row.map((cell) => inline(cell, false)).join(", "))
     })
   }
   walk(parseMarkdown(text, { streaming: options.streaming }), !!options.streaming)
@@ -1127,9 +1188,7 @@ function Inlines({ nodes, ctx }: { nodes: MarkdownInline[]; ctx: Context }): Rea
       case "break":
         return <br key={k} />
       case "code":
-        return (
-<Code key={k}>{n.value}</Code>
-        )
+        return <Code key={k}>{n.value}</Code>
       case "em":
         return (
           <em key={k}>
@@ -1177,7 +1236,16 @@ function Inlines({ nodes, ctx }: { nodes: MarkdownInline[]; ctx: Context }): Rea
         if (allowed)
           return (
             // A picture from an origin the product trusts; nothing is sent about the page it is on.
-            <img key={k} data-slot="markdown-image" src={allowed} alt={n.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="inline-block max-w-full rounded-sm align-top" />
+            <img
+              key={k}
+              data-slot="markdown-image"
+              src={allowed}
+              alt={n.alt}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="inline-block max-w-full rounded-sm align-top"
+            />
           )
         const href = safeHref(n.src)
         const words = (
@@ -1187,7 +1255,14 @@ function Inlines({ nodes, ctx }: { nodes: MarkdownInline[]; ctx: Context }): Rea
           </>
         )
         return href && !href.startsWith("mailto:") ? (
-          <a key={k} data-slot="markdown-image-link" href={href} target={ctx.newTab ? "_blank" : undefined} rel="noopener noreferrer nofollow" className={linkClass}>
+          <a
+            key={k}
+            data-slot="markdown-image-link"
+            href={href}
+            target={ctx.newTab ? "_blank" : undefined}
+            rel="noopener noreferrer nofollow"
+            className={linkClass}
+          >
             {words}
             {ctx.newTab && <span className="sr-only"> {ctx.labels.newTab}</span>}
           </a>
@@ -1203,7 +1278,10 @@ function Inlines({ nodes, ctx }: { nodes: MarkdownInline[]; ctx: Context }): Rea
 
 /** Inline text, parsed once per change of its source. */
 const InlineText = React.memo(function InlineText({ text, open, ctx }: { text: string; open: boolean; ctx: Context }) {
-  const nodes = React.useMemo(() => parseInline(text, { open, cite: !!ctx.cite, breaks: ctx.breaks }), [text, open, ctx.cite, ctx.breaks])
+  const nodes = React.useMemo(
+    () => parseInline(text, { open, cite: !!ctx.cite, breaks: ctx.breaks }),
+    [text, open, ctx.cite, ctx.breaks],
+  )
   return <Inlines nodes={nodes} ctx={ctx} />
 })
 
@@ -1228,7 +1306,10 @@ const BlockView = React.memo(
         const level = block.level ?? ctx.headingLevel
         const Tag = `h${level}` as "h3"
         return (
-          <Tag data-slot="markdown-heading" className={cn("text-pretty not-first:mt-3", headingClass[Math.min(level - ctx.headingLevel, 2)])}>
+          <Tag
+            data-slot="markdown-heading"
+            className={cn("text-pretty not-first:mt-3", headingClass[Math.min(level - ctx.headingLevel, 2)])}
+          >
             <InlineText text={block.text} open={open} ctx={ctx} />
           </Tag>
         )
@@ -1236,10 +1317,20 @@ const BlockView = React.memo(
       case "rule":
         return <hr data-slot="markdown-rule" className="border-border" />
       case "code":
-        return <CodeBlock code={block.code} language={block.lang || undefined} labels={ctx.labels.codeBlock} className="min-w-0" />
+        return (
+          <CodeBlock
+            code={block.code}
+            language={block.lang || undefined}
+            labels={ctx.labels.codeBlock}
+            className="min-w-0"
+          />
+        )
       case "quote":
         return (
-          <blockquote data-slot="markdown-quote" className="flex min-w-0 flex-col gap-3 border-l-2 border-border pl-3 text-muted-foreground">
+          <blockquote
+            data-slot="markdown-quote"
+            className="flex min-w-0 flex-col gap-3 border-l-2 border-border pl-3 text-muted-foreground"
+          >
             <Blocks blocks={block.children} open={open} ctx={ctx} />
           </blockquote>
         )
@@ -1250,10 +1341,21 @@ const BlockView = React.memo(
           <List
             data-slot="markdown-list"
             start={block.ordered && block.from !== 1 ? block.from : undefined}
-            className={cn("flex min-w-0 flex-col ps-6 marker:text-muted-foreground", block.tight ? "gap-1" : "gap-3", marker)}
+            className={cn(
+              "flex min-w-0 flex-col ps-6 marker:text-muted-foreground",
+              block.tight ? "gap-1" : "gap-3",
+              marker,
+            )}
           >
             {block.items.map((item, k) => (
-              <ListItem key={k} item={item} open={open && k === block.items.length - 1} ctx={ctx} tight={block.tight} listDepth={listDepth} />
+              <ListItem
+                key={k}
+                item={item}
+                open={open && k === block.items.length - 1}
+                ctx={ctx}
+                tight={block.tight}
+                listDepth={listDepth}
+              />
             ))}
           </List>
         )
@@ -1272,23 +1374,43 @@ const BlockView = React.memo(
             </TableHeader>
             <TableBody>
               {block.rows.map((row, r) => (
-                <TableRowView key={r} row={row} align={block.align} open={open && r === block.rows.length - 1} ctx={ctx} />
+                <TableRowView
+                  key={r}
+                  row={row}
+                  align={block.align}
+                  open={open && r === block.rows.length - 1}
+                  ctx={ctx}
+                />
               ))}
             </TableBody>
           </Table>
         )
     }
   },
-  (a, b) => a.block === b.block && a.open === b.open && a.ctx === b.ctx && a.tight === b.tight && a.listDepth === b.listDepth,
+  (a, b) =>
+    a.block === b.block && a.open === b.open && a.ctx === b.ctx && a.tight === b.tight && a.listDepth === b.listDepth,
 )
 
 const TableRowView = React.memo(
-  function TableRowView({ row, align, open, ctx }: { row: string[]; align: MarkdownAlign[]; open: boolean; ctx: Context }) {
+  function TableRowView({
+    row,
+    align,
+    open,
+    ctx,
+  }: {
+    row: string[]
+    align: MarkdownAlign[]
+    open: boolean
+    ctx: Context
+  }) {
     return (
       <TableRow>
         {row.map((cell, k) => (
           // A sentence in a cell wraps; a table wider than its column scrolls (the kit's Table fades the hidden side).
-          <TableCell key={k} className={cn("h-auto min-w-32 py-3 align-top whitespace-normal", align[k] && alignClass[align[k]!])}>
+          <TableCell
+            key={k}
+            className={cn("h-auto min-w-32 py-3 align-top whitespace-normal", align[k] && alignClass[align[k]!])}
+          >
             <InlineText text={cell} open={open && k === row.length - 1} ctx={ctx} />
           </TableCell>
         ))}
@@ -1299,21 +1421,47 @@ const TableRowView = React.memo(
 )
 
 const ListItem = React.memo(
-  function ListItem({ item, open, ctx, tight, listDepth }: { item: MarkdownListItem; open: boolean; ctx: Context; tight: boolean; listDepth: number }) {
+  function ListItem({
+    item,
+    open,
+    ctx,
+    tight,
+    listDepth,
+  }: {
+    item: MarkdownListItem
+    open: boolean
+    ctx: Context
+    tight: boolean
+    listDepth: number
+  }) {
     // The item stays a list-item (its marker); its blocks are spaced by margins, not by flex.
     return (
       <li data-slot="markdown-list-item" className={cn("min-w-0 ps-1", tight ? "space-y-1" : "space-y-3")}>
         {item.blocks.map((b, k) => (
-          <BlockView key={k} block={b} open={open && k === item.blocks.length - 1} ctx={ctx} tight={tight && b.type === "paragraph"} listDepth={listDepth + 1} />
+          <BlockView
+            key={k}
+            block={b}
+            open={open && k === item.blocks.length - 1}
+            ctx={ctx}
+            tight={tight && b.type === "paragraph"}
+            listDepth={listDepth + 1}
+          />
         ))}
       </li>
     )
   },
-  (a, b) => a.item.src === b.item.src && a.open === b.open && a.ctx === b.ctx && a.tight === b.tight && a.listDepth === b.listDepth,
+  (a, b) =>
+    a.item.src === b.item.src &&
+    a.open === b.open &&
+    a.ctx === b.ctx &&
+    a.tight === b.tight &&
+    a.listDepth === b.listDepth,
 )
 
 function Blocks({ blocks, open, ctx }: { blocks: MarkdownBlock[]; open: boolean; ctx: Context }) {
-  return blocks.map((b, k) => <BlockView key={b.start + ":" + k} block={b} open={open && k === blocks.length - 1} ctx={ctx} />)
+  return blocks.map((b, k) => (
+    <BlockView key={b.start + ":" + k} block={b} open={open && k === blocks.length - 1} ctx={ctx} />
+  ))
 }
 
 /**
@@ -1375,15 +1523,28 @@ export function Markdown({
 }: MarkdownProps) {
   const [parser] = React.useState(createMarkdownParser)
   // Finished blocks come back as the same objects, so they are not drawn again (BlockView compares them).
-  const blocks = React.useMemo(() => setHeadingLevels(parser.parse(text, streaming), headingLevel), [parser, text, streaming, headingLevel])
+  const blocks = React.useMemo(
+    () => setHeadingLevels(parser.parse(text, streaming), headingLevel),
+    [parser, text, streaming, headingLevel],
+  )
   const origins = (imageOrigins ?? []).join(" ")
   // One context object while the settings stay the same; pass a stable `cite` and `labels` to keep it so.
   const ctx = React.useMemo<Context>(
-    () => ({ cite, imageOrigins: origins ? origins.split(" ") : [], breaks, newTab, labels: { ...defaultMarkdownLabels, ...labelsProp }, headingLevel }),
+    () => ({
+      cite,
+      imageOrigins: origins ? origins.split(" ") : [],
+      breaks,
+      newTab,
+      labels: { ...defaultMarkdownLabels, ...labelsProp },
+      headingLevel,
+    }),
     [cite, origins, breaks, newTab, labelsProp, headingLevel],
   )
   return (
-    <div data-slot="markdown" className={cn("flex min-w-0 flex-col gap-3 text-base break-words text-foreground", className)}>
+    <div
+      data-slot="markdown"
+      className={cn("flex min-w-0 flex-col gap-3 text-base break-words text-foreground", className)}
+    >
       <Blocks blocks={blocks} open={streaming} ctx={ctx} />
     </div>
   )

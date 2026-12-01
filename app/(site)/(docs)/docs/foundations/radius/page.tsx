@@ -43,7 +43,9 @@ export default function RadiusPage() {
                 <div className={`${r.cls} aspect-square border-2 border-foreground/80 bg-card`} />
                 <div className="flex flex-col">
                   <span className="font-mono text-sm">rounded-{r.key}</span>
-                  <span className="font-mono text-sm text-muted-foreground tabular-nums">{px(themeValue(`radius-${r.key}`))}</span>
+                  <span className="font-mono text-sm text-muted-foreground tabular-nums">
+                    {px(themeValue(`radius-${r.key}`))}
+                  </span>
                   <span className="text-xs text-muted-foreground">{r.use}</span>
                 </div>
               </div>
@@ -52,12 +54,18 @@ export default function RadiusPage() {
         </Specimen>
       </Section>
 
-      <Section id="concentric" title="Outer radius = inner radius + padding" lead="A tray (24) with 8 padding holds parts at 16. A panel (16) with 8 padding holds items at 8, never at 12: a menu, the command list, a row of attachments. When the parts must stay at 12, give the container 20. The curves stay parallel.">
+      <Section
+        id="concentric"
+        title="Outer radius = inner radius + padding"
+        lead="A tray (24) with 8 padding holds parts at 16. A panel (16) with 8 padding holds items at 8, never at 12: a menu, the command list, a row of attachments. When the parts must stay at 12, give the container 20. The curves stay parallel."
+      >
         <DoDont
           good={{
             visual: (
               <div className="rounded-xl bg-float p-2 ring-1 ring-edge">
-                <div className="flex h-24 w-56 items-center justify-center rounded-md bg-track text-xs text-foreground">24 = 16 + 8</div>
+                <div className="flex h-24 w-56 items-center justify-center rounded-md bg-track text-xs text-foreground">
+                  24 = 16 + 8
+                </div>
               </div>
             ),
             text: "Step the radius down by the padding you add.",
@@ -65,18 +73,27 @@ export default function RadiusPage() {
           bad={{
             visual: (
               <div className="rounded-xl bg-float p-2 ring-1 ring-edge">
-                <div className="flex h-24 w-56 items-center justify-center rounded-xl bg-track text-xs text-foreground">24 inside 24</div>
+                <div className="flex h-24 w-56 items-center justify-center rounded-xl bg-track text-xs text-foreground">
+                  24 inside 24
+                </div>
               </div>
             ),
             text: "Repeat the outer radius inside. The gap pinches at the corners and the shapes look misaligned.",
           }}
         />
         <p className="text-sm text-muted-foreground">
-          A child that fills its parent edge to edge, with no padding between them, takes the parent&apos;s corner with <Code>rounded-[inherit]</Code>: a scroll viewport, an avatar&apos;s picture, a link&apos;s hit area stretched over a card. It is the parent&apos;s step, not a new one, so <Code>lint:tokens</Code> allows it, and a product lint that enforces the scale should allow it by rule.
+          A child that fills its parent edge to edge, with no padding between them, takes the parent&apos;s corner with{" "}
+          <Code>rounded-[inherit]</Code>: a scroll viewport, an avatar&apos;s picture, a link&apos;s hit area stretched
+          over a card. It is the parent&apos;s step, not a new one, so <Code>lint:tokens</Code> allows it, and a product
+          lint that enforces the scale should allow it by rule.
         </p>
       </Section>
 
-      <Section id="full" title="Full: only for things that are round" lead="`rounded-full` is not a seventh step. Round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row. Never a container, card or button.">
+      <Section
+        id="full"
+        title="Full: only for things that are round"
+        lead="`rounded-full` is not a seventh step. Round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row. Never a container, card or button."
+      >
         <div className="grid gap-4 sm:grid-cols-2">
           <ul className="flex flex-col gap-2 rounded-md border border-border bg-card p-4 text-sm">
             {round.map((r) => (
@@ -87,16 +104,35 @@ export default function RadiusPage() {
             ))}
           </ul>
           <DoDont
-            good={{ visual: <span className="flex h-(--h-md) items-center rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground">Start patrol</span>, text: "Buttons use rounded-sm." }}
-            bad={{ visual: <span className="flex h-(--h-md) items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">Start patrol</span>, text: "A pill button is a second shape language." }}
+            good={{
+              visual: (
+                <span className="flex h-(--h-md) items-center rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground">
+                  Start patrol
+                </span>
+              ),
+              text: "Buttons use rounded-sm.",
+            }}
+            bad={{
+              visual: (
+                <span className="flex h-(--h-md) items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">
+                  Start patrol
+                </span>
+              ),
+              text: "A pill button is a second shape language.",
+            }}
           />
         </div>
         <p className="text-sm text-muted-foreground">
-          CI enforces it: <Code>npm run lint:tokens</Code> fails on <Code>rounded-full</Code> in any file not listed with its use (<Code>ROUND</Code> in <Code>scripts/check-tokens.mjs</Code>).
+          CI enforces it: <Code>npm run lint:tokens</Code> fails on <Code>rounded-full</Code> in any file not listed
+          with its use (<Code>ROUND</Code> in <Code>scripts/check-tokens.mjs</Code>).
         </p>
       </Section>
 
-      <Section id="brand" title="Brand mark and icon tiles" lead="The SYNCROBOTIC mark is a disc by design. It is artwork, not UI, so the radius scale does not reshape it. What holds the mark follows the scale.">
+      <Section
+        id="brand"
+        title="Brand mark and icon tiles"
+        lead="The SYNCROBOTIC mark is a disc by design. It is artwork, not UI, so the radius scale does not reshape it. What holds the mark follows the scale."
+      >
         <Specimen className="flex flex-wrap items-end gap-8">
           <figure className="flex flex-col items-center gap-2">
             <LogoMark className="size-16" />
@@ -105,17 +141,27 @@ export default function RadiusPage() {
           <figure className="flex flex-col items-center gap-2">
             {/* Icon tiles scale with the icon, so their corner is a proportion: rounded-xl (24) at the 108 px app-icon size = 22 %. */}
             <span className="flex size-16 items-center justify-center bg-foreground" style={{ borderRadius: "22%" }}>
-              <LogoMark title="" className="size-12 [&_path:first-child]:fill-background [&_path:not(:first-child)]:fill-foreground" />
+              <LogoMark
+                title=""
+                className="size-12 [&_path:first-child]:fill-background [&_path:not(:first-child)]:fill-foreground"
+              />
             </span>
-            <figcaption className="text-xs text-muted-foreground">Favicon: the disc on a tile, corner 22 % of the side</figcaption>
+            <figcaption className="text-xs text-muted-foreground">
+              Favicon: the disc on a tile, corner 22 % of the side
+            </figcaption>
           </figure>
         </Specimen>
         <p className="text-sm text-muted-foreground">
-          App icons that the OS masks (iOS, Android adaptive) are drawn full bleed: the OS supplies the tile, and a second radius inside it would not be concentric.
+          App icons that the OS masks (iOS, Android adaptive) are drawn full bleed: the OS supplies the tile, and a
+          second radius inside it would not be concentric.
         </p>
       </Section>
 
-      <Section id="tokens" title="Tokens" lead="shadcn defaults differ: its button and input use `rounded-md`, its card `rounded-xl`. Move them to the steps above when adding them to the registry.">
+      <Section
+        id="tokens"
+        title="Tokens"
+        lead="shadcn defaults differ: its button and input use `rounded-md`, its card `rounded-xl`. Move them to the steps above when adding them to the registry."
+      >
         <TokenTable
           head={["Token", "Utility", "px", "Use"]}
           rows={radii.map((r) => [

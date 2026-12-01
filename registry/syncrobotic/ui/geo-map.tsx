@@ -1,4 +1,4 @@
-// @syncrobotic/geo-map v0.53.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
+// @syncrobotic/geo-map v0.64.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -87,11 +87,14 @@ export function unprojectGeo(x: number, y: number): GeoPoint {
 }
 
 /** Ground metres per screen pixel at a latitude and zoom: 156 543 m at zoom 0 on the equator, halving each zoom level. */
-export const metresPerPixel = (lat: number, zoom: number) => (2 * Math.PI * EARTH_RADIUS * Math.cos((clamp(lat, -MAX_LATITUDE, MAX_LATITUDE) * Math.PI) / 180)) / (256 * 2 ** zoom)
+export const metresPerPixel = (lat: number, zoom: number) =>
+  (2 * Math.PI * EARTH_RADIUS * Math.cos((clamp(lat, -MAX_LATITUDE, MAX_LATITUDE) * Math.PI) / 180)) / (256 * 2 ** zoom)
 
 /** A tile's URL from a template with {z}, {x} and {y}, or from a function the product gives. */
 export const tileUrlFor = (template: string | ((tile: GeoMapTile) => string), tile: GeoMapTile) =>
-  typeof template === "function" ? template(tile) : template.replaceAll("{z}", String(tile.z)).replaceAll("{x}", String(tile.x)).replaceAll("{y}", String(tile.y))
+  typeof template === "function"
+    ? template(tile)
+    : template.replaceAll("{z}", String(tile.z)).replaceAll("{x}", String(tile.x)).replaceAll("{y}", String(tile.y))
 
 /** Whether a point is inside a polygon of degrees (even-odd rule, longitude as x): right for a site, not for one that crosses the antimeridian. */
 export function geoPointInPolygon({ lat, lon }: GeoPoint, poly: GeoPoint[]) {
@@ -99,14 +102,16 @@ export function geoPointInPolygon({ lat, lon }: GeoPoint, poly: GeoPoint[]) {
   for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
     const a = poly[i]!
     const b = poly[j]!
-    if (a.lat > lat !== b.lat > lat && lon < ((b.lon - a.lon) * (lat - a.lat)) / (b.lat - a.lat) + a.lon) inside = !inside
+    if (a.lat > lat !== b.lat > lat && lon < ((b.lon - a.lon) * (lat - a.lat)) / (b.lat - a.lat) + a.lon)
+      inside = !inside
   }
   return inside
 }
 
 /** The first fence a point is in, keep-outs before allowed areas (being in a keep-out is what matters). */
 export const fenceOf = (p: GeoPoint, fences: GeoMapFence[]) =>
-  fences.find((f) => f.kind === "keep-out" && geoPointInPolygon(p, f.points)) ?? fences.find((f) => f.kind === "allowed" && geoPointInPolygon(p, f.points))
+  fences.find((f) => f.kind === "keep-out" && geoPointInPolygon(p, f.points)) ??
+  fences.find((f) => f.kind === "allowed" && geoPointInPolygon(p, f.points))
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Numbers and words
@@ -191,7 +196,8 @@ export type GeoMapLabels = {
 }
 
 const defaultLabels: GeoMapLabels = {
-  instructions: "Arrow keys move the map, plus and minus zoom, 0 shows all robots. The robot list beside the map has the same robots as text.",
+  instructions:
+    "Arrow keys move the map, plus and minus zoom, 0 shows all robots. The robot list beside the map has the same robots as text.",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
   fit: "Show all robots",
@@ -199,7 +205,9 @@ const defaultLabels: GeoMapLabels = {
   fix: { "rtk-fixed": "RTK fixed", "rtk-float": "RTK float", dgps: "DGPS fix", gps: "GPS fix", none: "No fix" },
   fixWithAccuracy: (fix, accuracy) => `${fix} · ${accuracy}`,
   accuracy: (m, locale) =>
-    m < 1 ? `±${formatGeoNumber(Math.max(1, Math.round(m * 100)), 0, locale)} cm` : `±${formatGeoNumber(m, m < 10 ? 1 : 0, locale, 0)} m`,
+    m < 1
+      ? `±${formatGeoNumber(Math.max(1, Math.round(m * 100)), 0, locale)} cm`
+      : `±${formatGeoNumber(m, m < 10 ? 1 : 0, locale, 0)} m`,
   fenceKind: { allowed: "Work area", "keep-out": "Keep out" },
   empty: "No robots on this map right now.",
   loading: "Loading the map",
@@ -215,8 +223,10 @@ const defaultLabels: GeoMapLabels = {
   inFence: (name, kind) => `In ${name} (${kind.toLowerCase()})`,
   inUnnamedFence: (kind) => `In a ${kind.toLowerCase()} area`,
   outsideAllowed: "Outside the work area",
-  distance: (m, locale) => (m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`),
-  editKeys: "Arrow keys move the crosshair, Shift for bigger steps; Enter or Space places the goal, Esc cancels. Right-drag or two fingers move the map.",
+  distance: (m, locale) =>
+    m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`,
+  editKeys:
+    "Arrow keys move the crosshair, Shift for bigger steps; Enter or Space places the goal, Esc cancels. Right-drag or two fingers move the map.",
   goalHint: "Click to place the goal, drag to point it. Esc cancels.",
   goalConfirm: "Send this goal?",
   goalConfirmKeys: "Left and right arrows turn it, Enter sends, Esc cancels.",
@@ -227,7 +237,8 @@ const defaultLabels: GeoMapLabels = {
   goalPlaced: (position) => `Goal at ${position}. Enter sends it, Esc cancels.`,
   goalBlocked: (position, reason) => `Goal at ${position}. ${reason}: it cannot be sent. Place it again, or press Esc.`,
   goalNotSent: (reason) => `${reason}: this goal cannot be sent.`,
-  goalSet: (position, heading) => `Goal sent: ${position}${heading === undefined ? "" : `, heading ${deg360(heading)}°`}`,
+  goalSet: (position, heading) =>
+    `Goal sent: ${position}${heading === undefined ? "" : `, heading ${deg360(heading)}°`}`,
   goalCancelled: "Goal cancelled",
   fixChanged: (name, fix) => `${name}: ${fix}`,
 }
@@ -246,11 +257,17 @@ const COORD_DIGITS = 6
 const where = (p: GeoPoint, labels: GeoMapLabels, locale?: string) =>
   labels.position(labels.latitude(p.lat, COORD_DIGITS, locale), labels.longitude(p.lon, COORD_DIGITS, locale))
 /** A robot's fix in words, with its accuracy when it has one: "GPS fix · ±3 m". */
-export function geoFixText(robot: Pick<GeoMapRobot, "fix" | "accuracy">, labels?: Partial<GeoMapLabels>, locale?: string): string | undefined {
+export function geoFixText(
+  robot: Pick<GeoMapRobot, "fix" | "accuracy">,
+  labels?: Partial<GeoMapLabels>,
+  locale?: string,
+): string | undefined {
   if (!robot.fix) return undefined
   const l = merge(labels)
   const word = l.fix[robot.fix]
-  return robot.fix !== "none" && robot.accuracy !== undefined && Number.isFinite(robot.accuracy) ? l.fixWithAccuracy(word, l.accuracy(robot.accuracy, locale)) : word
+  return robot.fix !== "none" && robot.accuracy !== undefined && Number.isFinite(robot.accuracy)
+    ? l.fixWithAccuracy(word, l.accuracy(robot.accuracy, locale))
+    : word
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -268,9 +285,15 @@ const anchor = ({ w, h }: Size) => ({ x: w / 2, y: (INSET + h - BOTTOM) / 2 })
 /** A fit never zooms past this, so one robot alone shows its surroundings. */
 const FIT_MAX_ZOOM = 18
 /** Scale bar lengths, in metres. */
-const NICE_M = [0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000, 2_000_000, 5_000_000]
+const NICE_M = [
+  0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10_000, 20_000, 50_000, 100_000, 200_000, 500_000,
+  1_000_000, 2_000_000, 5_000_000,
+]
 /** Graticule steps, in degrees. */
-const NICE_DEG = [0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 15, 30, 45]
+const NICE_DEG = [
+  0.00001, 0.00002, 0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10,
+  15, 30, 45,
+]
 
 type Box = { x: number; y: number; w: number; h: number }
 const overlap = (a: Box, b: Box) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
@@ -290,7 +313,10 @@ function fitPoints(points: GeoPoint[], size: Size, minZoom: number): View | null
   const h = Math.max(1, size.h - INSET - BOTTOM - 96)
   const dx = x1 - x0
   const dy = y1 - y0
-  const z = dx === 0 && dy === 0 ? FIT_MAX_ZOOM : Math.log2(Math.min(dx ? w / (dx * 256) : Infinity, dy ? h / (dy * 256) : Infinity))
+  const z =
+    dx === 0 && dy === 0
+      ? FIT_MAX_ZOOM
+      : Math.log2(Math.min(dx ? w / (dx * 256) : Infinity, dy ? h / (dy * 256) : Infinity))
   return { z: clamp(z, minZoom, FIT_MAX_ZOOM), x: (x0 + x1) / 2, y: (y0 + y1) / 2 }
 }
 
@@ -350,7 +376,8 @@ export type GeoMapProps = {
 
 const frame = "relative isolate w-full overflow-hidden rounded-md bg-map ring-1 ring-border"
 /** 16:10, at most 75 % of the screen's height and at least 288 px, so a phone still has room for it. */
-const proportions = (fill?: boolean): React.CSSProperties | undefined => (fill ? undefined : { aspectRatio: "16 / 10", maxHeight: "75svh", minHeight: "min(18rem, 75svh)" })
+const proportions = (fill?: boolean): React.CSSProperties | undefined =>
+  fill ? undefined : { aspectRatio: "16 / 10", maxHeight: "75svh", minHeight: "min(18rem, 75svh)" }
 
 /**
  * A goal placed and not yet sent; `placed` once the press that placed it is over (a drag still points it), `byKeys` when
@@ -466,15 +493,22 @@ export function GeoMap({
       start ??= now
       const t = Math.min(1, (now - start) / ms)
       const e = easeStandard(t)
-      viewRef.current = { z: from.z + (to.z - from.z) * e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }
+      viewRef.current = {
+        z: from.z + (to.z - from.z) * e,
+        x: from.x + (to.x - from.x) * e,
+        y: from.y + (to.y - from.y) * e,
+      }
       setViewState(viewRef.current)
       frameId.current = t < 1 ? requestAnimationFrame(step) : undefined
     }
     frameId.current = requestAnimationFrame(step)
   }
-  React.useEffect(() => () => {
-    if (frameId.current !== undefined) cancelAnimationFrame(frameId.current)
-  }, [])
+  React.useEffect(
+    () => () => {
+      if (frameId.current !== undefined) cancelAnimationFrame(frameId.current)
+    },
+    [],
+  )
 
   /** The view after zooming by `dz` levels around a point of the frame (px), which stays where it is. */
   const zoomed = (v: View, dz: number, px: number, py: number): View => {
@@ -522,7 +556,12 @@ export function GeoMap({
     clearTimeout(sayTimer.current)
     sayTimer.current = setTimeout(() => setSaid(text), 400)
   }
-  const fixes = React.useRef<{ seen: Map<string, string> | null; pending: Map<string, string>; last: number; timer?: ReturnType<typeof setTimeout> }>({ seen: null, pending: new Map(), last: -Infinity })
+  const fixes = React.useRef<{
+    seen: Map<string, string> | null
+    pending: Map<string, string>
+    last: number
+    timer?: ReturnType<typeof setTimeout>
+  }>({ seen: null, pending: new Map(), last: -Infinity })
   const fixWords = robots.map((r) => [r.id, r.name, r.fix ? labels.fix[r.fix] : ""] as const)
   const fixKey = fixWords.map((f) => f.join("\u0001")).join("\u0002")
   const onFixes = React.useEffectEvent(() => {
@@ -530,7 +569,8 @@ export function GeoMap({
     const now = new Map(fixWords.map(([id, , word]) => [id, word]))
     // The first fixes the map sees are its starting point, not news.
     if (f.seen) {
-      for (const [id, robotName, word] of fixWords) if (word && f.seen.has(id) && f.seen.get(id) !== word) f.pending.set(robotName, word)
+      for (const [id, robotName, word] of fixWords)
+        if (word && f.seen.has(id) && f.seen.get(id) !== word) f.pending.set(robotName, word)
     }
     f.seen = now
     if (!f.pending.size || f.timer !== undefined) return
@@ -578,7 +618,10 @@ export function GeoMap({
   const geoOf = ([x, y]: [number, number]) => unprojectGeo(x, y)
   /** On screen, north is up and Mercator keeps angles, so a drag's direction is its bearing. */
   const headingTo = (dx: number, dy: number) => Math.round(((Math.atan2(dx, -dy) * 180) / Math.PI + 360) % 360)
-  const draftGoal = (d: Draft): GeoMapGoal => ({ ...geoOf(d.at), ...(d.heading === undefined ? {} : { heading: d.heading }) })
+  const draftGoal = (d: Draft): GeoMapGoal => ({
+    ...geoOf(d.at),
+    ...(d.heading === undefined ? {} : { heading: d.heading }),
+  })
   const allowedFences = fences.filter((f) => f.kind === "allowed")
   /**
    * Why a goal here cannot be sent, or null: it is in a keep-out, or outside every allowed area. The robot must not be
@@ -611,7 +654,8 @@ export function GeoMap({
     const { w, h } = sizeRef.current
     const below = INSET + (w >= 480 ? 176 : 140)
     const y = a.y + (d.at[1] - v.y) * s
-    if ((confirmGoal || d.byKeys) && y < below + 24 && h - BOTTOM > below + 24) glideTo({ ...v, y: v.y - (below + (h - BOTTOM - below) / 2 - y) / s })
+    if ((confirmGoal || d.byKeys) && y < below + 24 && h - BOTTOM > below + 24)
+      glideTo({ ...v, y: v.y - (below + (h - BOTTOM - below) / 2 - y) / s })
     const reason = blockedAt(geoOf(d.at))
     const position = where(geoOf(d.at), labels, locale)
     say(reason ? labels.goalBlocked(position, reason) : labels.goalPlaced(position))
@@ -694,7 +738,10 @@ export function GeoMap({
         return
       }
       const p = local(e)
-      const d: Draft = { at: ed.at, ...(Math.hypot(p.x - ed.x, p.y - ed.y) > 8 ? { heading: headingTo(p.x - ed.x, p.y - ed.y) } : {}) }
+      const d: Draft = {
+        at: ed.at,
+        ...(Math.hypot(p.x - ed.x, p.y - ed.y) > 8 ? { heading: headingTo(p.x - ed.x, p.y - ed.y) } : {}),
+      }
       // Without the card a release sends at once, unless the goal cannot be sent: then it stays, with the reason.
       if (confirmGoal || blockedAt(geoOf(d.at))) placeDraft(d)
       else commitGoal(d)
@@ -714,13 +761,18 @@ export function GeoMap({
   const editKey = (e: React.KeyboardEvent): boolean => {
     const v = viewRef.current
     const cur = cursorState ?? [v.x, v.y]
-    const dirs: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+    const dirs: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    }
     const dir = dirs[e.key]
     if (dir) {
       // A placed goal turns with left and right: 15° a press, 45° with Shift. Up and down leave it as it is.
       if (draft) {
         if (dir[0]) {
-          const heading = (((draft.heading ?? 0) + dir[0] * (e.shiftKey ? 45 : 15)) % 360 + 360) % 360
+          const heading = ((((draft.heading ?? 0) + dir[0] * (e.shiftKey ? 45 : 15)) % 360) + 360) % 360
           setDraft({ ...draft, heading })
           sayWhenStill(labels.heading(heading))
         }
@@ -835,7 +887,15 @@ export function GeoMap({
   const hint = `${uid}-hint`
   if (loading) {
     return (
-      <div data-slot="geo-map" data-loading="" role="group" aria-label={name} aria-busy="true" style={proportions(fill)} className={cn(frame, className)}>
+      <div
+        data-slot="geo-map"
+        data-loading=""
+        role="group"
+        aria-label={name}
+        aria-busy="true"
+        style={proportions(fill)}
+        className={cn(frame, className)}
+      >
         <p role="status" className="sr-only">
           {labels.loading}
         </p>
@@ -845,7 +905,14 @@ export function GeoMap({
   }
   if (error) {
     return (
-      <div data-slot="geo-map" data-error="" role="group" aria-label={name} style={proportions(fill)} className={cn(frame, "flex flex-col items-center justify-center gap-3 p-4 text-center", className)}>
+      <div
+        data-slot="geo-map"
+        data-error=""
+        role="group"
+        aria-label={name}
+        style={proportions(fill)}
+        className={cn(frame, "flex flex-col items-center justify-center gap-3 p-4 text-center", className)}
+      >
         <CircleAlert aria-hidden="true" className="size-6 text-muted-foreground" />
         <p role="alert" className="text-sm text-pretty">
           {error === true ? labels.error : error}
@@ -871,7 +938,13 @@ export function GeoMap({
         // Whole pixels, and a half pixel over each neighbour, so no seam shows between tiles.
         const x = Math.floor(i * t - left)
         const y = Math.floor(j * t - top)
-        tiles.push({ key: `${tz}/${i}/${j}`, href: tileUrlFor(tileUrl, { z: tz, x: i, y: j }), x, y, size: Math.ceil(t) + 1 })
+        tiles.push({
+          key: `${tz}/${i}/${j}`,
+          href: tileUrlFor(tileUrl, { z: tz, x: i, y: j }),
+          x,
+          y,
+          size: Math.ceil(t) + 1,
+        })
       }
     }
   }
@@ -902,7 +975,14 @@ export function GeoMap({
   // The scale bar at the view's centre latitude: the longest round length up to 120 px.
   const mpp = metresPerPixel(unprojectGeo(view.x, view.y).lat, view.z)
   const scaleM = [...NICE_M].reverse().find((m) => m / mpp <= 120) ?? NICE_M[0]!
-  const pts = (list: GeoPoint[]) => list.map((p) => geoToScreen(p).map((n) => n.toFixed(1)).join(",")).join(" ")
+  const pts = (list: GeoPoint[]) =>
+    list
+      .map((p) =>
+        geoToScreen(p)
+          .map((n) => n.toFixed(1))
+          .join(","),
+      )
+      .join(" ")
 
   // Names: below the marker, else right, above, left; the first place that covers no other name, marker or card.
   const order = [...robots].sort((a, b) => Number(b.id === selected) - Number(a.id === selected))
@@ -912,7 +992,12 @@ export function GeoMap({
   })
   const showConfirm = editing && draft?.placed === true && (confirmGoal || draft.byKeys === true)
   const banner = editing && !draft ? labels.goalHint : null
-  const cardRows = (banner ? 2 : 0) + (showConfirm ? 4 : 0) + (draft?.placed && !showConfirm ? 1 : 0) + (tilesFailed ? 1 : 0) + (robots.length ? 0 : 1)
+  const cardRows =
+    (banner ? 2 : 0) +
+    (showConfirm ? 4 : 0) +
+    (draft?.placed && !showConfirm ? 1 : 0) +
+    (tilesFailed ? 1 : 0) +
+    (robots.length ? 0 : 1)
   const cards: Box[] = cardRows ? [{ x: 0, y: 0, w: Math.min(size.w, INSET + 360), h: INSET + 36 * cardRows }] : []
   // The route's numbered waypoints and the goal stay readable: no name or fence label is put over one.
   const box = ([wx, wy]: [number, number], r: number): Box => {
@@ -920,16 +1005,28 @@ export function GeoMap({
     return { x: x - r, y: y - r, w: 2 * r, h: 2 * r }
   }
   // A goal's box takes in its arrow, whichever way it points.
-  const stops: Box[] = [...route.map((p) => box(projectGeo(p), 11)), ...[goal ? projectGeo(goal) : null, draft?.at ?? null].flatMap((g) => (g ? [box(g, 32)] : []))]
+  const stops: Box[] = [
+    ...route.map((p) => box(projectGeo(p), 11)),
+    ...[goal ? projectGeo(goal) : null, draft?.at ?? null].flatMap((g) => (g ? [box(g, 32)] : [])),
+  ]
   const inFrame = (b: Box) => b.x >= 0 && b.y >= 0 && b.x + b.w <= size.w && b.y + b.h <= size.h
   /** A label that fits nowhere free still stays inside the frame, not cut at its edge (unless what it names is out of view). */
-  const intoFrame = (b: Box): Box => ({ ...b, x: clamp(b.x, 4, Math.max(4, size.w - 4 - b.w)), y: clamp(b.y, 4, Math.max(4, size.h - 4 - b.h)) })
+  const intoFrame = (b: Box): Box => ({
+    ...b,
+    x: clamp(b.x, 4, Math.max(4, size.w - 4 - b.w)),
+    y: clamp(b.y, 4, Math.max(4, size.h - 4 - b.h)),
+  })
   const fenceSpots = new Map<string, Box>()
   for (const f of fences) {
     if (!f.points.length) continue
     const text = f.label ?? labels.fenceKind[f.kind]
     const xy = f.points.map(geoToScreen)
-    const [x0, y0, x1, y1] = [Math.min(...xy.map((p) => p[0])), Math.min(...xy.map((p) => p[1])), Math.max(...xy.map((p) => p[0])), Math.max(...xy.map((p) => p[1]))]
+    const [x0, y0, x1, y1] = [
+      Math.min(...xy.map((p) => p[0])),
+      Math.min(...xy.map((p) => p[1])),
+      Math.max(...xy.map((p) => p[0])),
+      Math.max(...xy.map((p) => p[1])),
+    ]
     const w = text.length * charWidth + (f.kind === "keep-out" ? 32 : 8)
     const spots: [Box, Box, Box, Box] = [
       { x: x0 + 4, y: y0 + 4, w, h: LINE },
@@ -937,11 +1034,17 @@ export function GeoMap({
       { x: x0 + 4, y: y1 - 4 - LINE, w, h: LINE },
       { x: x1 - 4 - w, y: y1 - 4 - LINE, w, h: LINE },
     ]
-    fenceSpots.set(f.id, spots.find((c) => inFrame(c) && ![...discs.map((d) => d.box), ...stops, ...cards].some((b) => overlap(b, c))) ?? intoFrame(spots[0]))
+    fenceSpots.set(
+      f.id,
+      spots.find((c) => inFrame(c) && ![...discs.map((d) => d.box), ...stops, ...cards].some((b) => overlap(b, c))) ??
+        intoFrame(spots[0]),
+    )
   }
   const vertical = size.h >= 400
   const blocked: Box[] = [
-    vertical ? { x: 0, y: size.h - INSET - 3 * 44, w: INSET + 44 + 8 + 160, h: 3 * 44 + INSET } : { x: 0, y: size.h - BOTTOM, w: INSET + 3 * 44 + 8 + 160, h: BOTTOM },
+    vertical
+      ? { x: 0, y: size.h - INSET - 3 * 44, w: INSET + 44 + 8 + 160, h: 3 * 44 + INSET }
+      : { x: 0, y: size.h - BOTTOM, w: INSET + 3 * 44 + 8 + 160, h: BOTTOM },
     ...fenceSpots.values(),
     ...cards,
     ...stops,
@@ -949,7 +1052,9 @@ export function GeoMap({
   const names: Box[] = []
   const placed = new Map<string, { x: number; y: number }>()
   const labelText = (r: GeoMapRobot) =>
-    r.name + (abnormal(r.status) || r.id === selected ? ` · ${statusWord(r, labels.status)}` : "") + (r.fix === "none" ? ` · ${labels.fix.none}` : "")
+    r.name +
+    (abnormal(r.status) || r.id === selected ? ` · ${statusWord(r, labels.status)}` : "") +
+    (r.fix === "none" ? ` · ${labels.fix.none}` : "")
   for (const r of order) {
     const [x, y] = geoToScreen(r)
     const w = labelText(r).length * charWidth + 8
@@ -962,7 +1067,9 @@ export function GeoMap({
       { x: x - gap - w, y: y - LINE / 2, w, h: LINE },
     ]
     const others = [...names, ...blocked, ...discs.filter((d) => d.id !== r.id).map((d) => d.box)]
-    const pick = candidates.find((c) => inFrame(c) && !others.some((b) => overlap(b, c))) ?? (x >= 0 && x <= size.w && y >= 0 && y <= size.h ? intoFrame(candidates[0]) : candidates[0])
+    const pick =
+      candidates.find((c) => inFrame(c) && !others.some((b) => overlap(b, c))) ??
+      (x >= 0 && x <= size.w && y >= 0 && y <= size.h ? intoFrame(candidates[0]) : candidates[0])
     names.push(pick)
     placed.set(r.id, { x: pick.x, y: pick.y })
   }
@@ -1025,7 +1132,13 @@ export function GeoMap({
       <div aria-hidden="true" className={cn("absolute inset-0", !measured && "invisible")}>
         <svg width={size.w} height={size.h} className="absolute inset-0">
           <defs>
-            <pattern id={`${uid}-keep-out`} patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+            <pattern
+              id={`${uid}-keep-out`}
+              patternUnits="userSpaceOnUse"
+              width="8"
+              height="8"
+              patternTransform="rotate(45)"
+            >
               {/* Keep-out is hatched in the ink's grey, a pattern and not a colour: it reads on tiles and in grey scale. */}
               <line x1="1" y1="0" x2="1" y2="8" className="stroke-muted-foreground" strokeWidth="1.5" />
             </pattern>
@@ -1069,14 +1182,32 @@ export function GeoMap({
           {robots.map((r) =>
             r.trail && r.trail.length > 0 ? (
               <g key={r.id} data-trail={r.id}>
-                <polyline points={pts([...r.trail, r])} className={halo} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
-                <polyline points={pts([...r.trail, r])} className="fill-none stroke-muted-foreground" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+                <polyline
+                  points={pts([...r.trail, r])}
+                  className={halo}
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
+                <polyline
+                  points={pts([...r.trail, r])}
+                  className="fill-none stroke-muted-foreground"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                  strokeLinecap="round"
+                />
               </g>
             ) : null,
           )}
           {route.length > 1 && (
             <g data-route={routeActive ? "active" : "planned"}>
-              <polyline points={pts(route)} className={halo} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+              <polyline
+                points={pts(route)}
+                className={halo}
+                strokeWidth="4"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+              />
               {/* Blue only when it is the route being driven; a route not yet sent is grey. */}
               <polyline
                 points={pts(route)}
@@ -1093,7 +1224,11 @@ export function GeoMap({
             return (
               <g key={i} data-waypoint={i} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
                 <circle r="10" className="fill-card stroke-foreground" strokeWidth="1.5" />
-                <text textAnchor="middle" dominantBaseline="central" className="fill-foreground font-mono text-xs font-medium">
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="fill-foreground font-mono text-xs font-medium"
+                >
                   {i + 1}
                 </text>
               </g>
@@ -1105,28 +1240,77 @@ export function GeoMap({
             // Only once it shows past the marker; a circle hidden under it says nothing.
             if (!(radius > DISC + 2) || radius > 20_000) return null
             const [x, y] = geoToScreen(r)
-            return <circle key={r.id} data-accuracy={r.id} cx={x} cy={y} r={radius} className="fill-muted-foreground/15 stroke-muted-foreground" strokeWidth="1" />
+            return (
+              <circle
+                key={r.id}
+                data-accuracy={r.id}
+                cx={x}
+                cy={y}
+                r={radius}
+                className="fill-muted-foreground/15 stroke-muted-foreground"
+                strokeWidth="1"
+              />
+            )
           })}
-          {[goal ? { g: projectGeo(goal), heading: goal.heading, draft: false } : null, draft ? { g: draft.at, heading: draft.heading, draft: true } : null].map((item) => {
+          {[
+            goal ? { g: projectGeo(goal), heading: goal.heading, draft: false } : null,
+            draft ? { g: draft.at, heading: draft.heading, draft: true } : null,
+          ].map((item) => {
             if (!item) return null
             const [x, y] = toScreen(item.g[0], item.g[1])
             return (
-              <g key={item.draft ? "draft" : "goal"} data-goal={item.draft ? "draft" : "set"} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+              <g
+                key={item.draft ? "draft" : "goal"}
+                data-goal={item.draft ? "draft" : "set"}
+                transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
+              >
                 {item.heading !== undefined && (
                   <g transform={`rotate(${item.heading})`}>
-                    <path d="M0 -7V-30M-6 -23L0 -31L6 -23" className={halo} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M0 -7V-30M-6 -23L0 -31L6 -23" className="fill-none stroke-foreground" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M0 -7V-30M-6 -23L0 -31L6 -23"
+                      className={halo}
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M0 -7V-30M-6 -23L0 -31L6 -23"
+                      className="fill-none stroke-foreground"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </g>
                 )}
-                <circle r="7" className="fill-card stroke-foreground" strokeWidth="2" strokeDasharray={item.draft ? "3 2" : undefined} />
+                <circle
+                  r="7"
+                  className="fill-card stroke-foreground"
+                  strokeWidth="2"
+                  strokeDasharray={item.draft ? "3 2" : undefined}
+                />
                 <circle r="2.5" className="fill-foreground" />
               </g>
             )
           })}
           {showCursor && (
-            <g data-cursor="" transform={`translate(${toScreen(cursor[0], cursor[1]).map((n) => n.toFixed(1)).join(" ")})`}>
-              <path d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14" className="fill-none stroke-map" strokeWidth="4" strokeLinecap="round" />
-              <path d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14" className="fill-none stroke-foreground" strokeWidth="1.5" strokeLinecap="round" />
+            <g
+              data-cursor=""
+              transform={`translate(${toScreen(cursor[0], cursor[1])
+                .map((n) => n.toFixed(1))
+                .join(" ")})`}
+            >
+              <path
+                d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14"
+                className="fill-none stroke-map"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14"
+                className="fill-none stroke-foreground"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
               <circle r="2" className="fill-foreground" />
             </g>
           )}
@@ -1135,12 +1319,22 @@ export function GeoMap({
         {gridShown && (
           <>
             {lonTicks.map((t) => (
-              <span key={`lon-${t.v}`} data-graticule="lon" style={{ left: t.x + 4, top: 4 }} className="pointer-events-none absolute rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              <span
+                key={`lon-${t.v}`}
+                data-graticule="lon"
+                style={{ left: t.x + 4, top: 4 }}
+                className="pointer-events-none absolute rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+              >
                 {labels.longitude(t.v, degDigits, locale)}
               </span>
             ))}
             {latTicks.map((t) => (
-              <span key={`lat-${t.v}`} data-graticule="lat" style={{ right: 4, top: t.y + 2 }} className="pointer-events-none absolute rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums">
+              <span
+                key={`lat-${t.v}`}
+                data-graticule="lat"
+                style={{ right: 4, top: t.y + 2 }}
+                className="pointer-events-none absolute rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+              >
                 {labels.latitude(t.v, degDigits, locale)}
               </span>
             ))}
@@ -1173,13 +1367,37 @@ export function GeoMap({
               data-state={isSelected ? "selected" : undefined}
               data-fix={r.fix}
               style={{ left: x, top: y }}
-              className={cn("absolute flex size-(--h-md) -translate-x-1/2 -translate-y-1/2 items-center justify-center", editing ? "pointer-events-none" : "cursor-pointer")}
+              className={cn(
+                "absolute flex size-(--h-md) -translate-x-1/2 -translate-y-1/2 items-center justify-center",
+                editing ? "pointer-events-none" : "cursor-pointer",
+              )}
             >
-              <svg viewBox="-22 -22 44 44" className={cn("absolute inset-0 size-full", abnormal(r.status) ? statusText[r.status] : r.status === "offline" ? "text-muted-foreground" : "text-foreground")}>
+              <svg
+                viewBox="-22 -22 44 44"
+                className={cn(
+                  "absolute inset-0 size-full",
+                  abnormal(r.status)
+                    ? statusText[r.status]
+                    : r.status === "offline"
+                      ? "text-muted-foreground"
+                      : "text-foreground",
+                )}
+              >
                 {isSelected && <circle r={DISC + 5} className="fill-none stroke-ring" strokeWidth="2" />}
-                {r.heading !== undefined && <path d={`M0 ${-DISC - 6}L5 ${-DISC + 1}H-5Z`} transform={`rotate(${r.heading})`} fill="currentColor" />}
+                {r.heading !== undefined && (
+                  <path
+                    d={`M0 ${-DISC - 6}L5 ${-DISC + 1}H-5Z`}
+                    transform={`rotate(${r.heading})`}
+                    fill="currentColor"
+                  />
+                )}
                 {/* No fix: the last place it was known, with a dashed edge, as a goal not yet sent is dashed. */}
-                <circle r={DISC} className={cn("fill-card", lost ? "stroke-foreground" : "stroke-edge")} strokeWidth={lost ? 1.5 : 1} strokeDasharray={lost ? "3 2" : undefined} />
+                <circle
+                  r={DISC}
+                  className={cn("fill-card", lost ? "stroke-foreground" : "stroke-edge")}
+                  strokeWidth={lost ? 1.5 : 1}
+                  strokeDasharray={lost ? "3 2" : undefined}
+                />
               </svg>
               <StatusGlyph status={r.status} className="relative size-4" />
             </div>
@@ -1195,11 +1413,16 @@ export function GeoMap({
               key={r.id}
               data-robot-label={r.id}
               style={{ left: spot.x, top: spot.y }}
-              className={cn("pointer-events-none absolute flex h-5 items-center rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap", isSelected ? "font-bold" : "font-medium")}
+              className={cn(
+                "pointer-events-none absolute flex h-5 items-center rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap",
+                isSelected ? "font-bold" : "font-medium",
+              )}
             >
               {r.name}
               {(abnormal(r.status) || isSelected) && (
-                <span className={cn("font-sans", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}>&nbsp;· {statusWord(r, labels.status)}</span>
+                <span className={cn("font-sans", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}>
+                  &nbsp;· {statusWord(r, labels.status)}
+                </span>
               )}
               {lost && <span className="font-sans text-warning">&nbsp;· {labels.fix.none}</span>}
             </span>
@@ -1209,7 +1432,14 @@ export function GeoMap({
           <span
             data-slot="geo-map-cursor"
             // Right of the crosshair, or left of it where the readout would run past the frame's edge.
-            style={toScreen(cursor[0], cursor[1])[0] + 12 + 26 * charWidth > size.w ? { right: size.w - toScreen(cursor[0], cursor[1])[0] + 12, top: toScreen(cursor[0], cursor[1])[1] + 12 } : { left: toScreen(cursor[0], cursor[1])[0] + 12, top: toScreen(cursor[0], cursor[1])[1] + 12 }}
+            style={
+              toScreen(cursor[0], cursor[1])[0] + 12 + 26 * charWidth > size.w
+                ? {
+                    right: size.w - toScreen(cursor[0], cursor[1])[0] + 12,
+                    top: toScreen(cursor[0], cursor[1])[1] + 12,
+                  }
+                : { left: toScreen(cursor[0], cursor[1])[0] + 12, top: toScreen(cursor[0], cursor[1])[1] + 12 }
+            }
             className="pointer-events-none absolute rounded-2xs bg-map px-1 font-mono text-xs whitespace-nowrap tabular-nums"
           >
             {where(geoOf(cursor), labels, locale)}
@@ -1220,7 +1450,11 @@ export function GeoMap({
       {(banner || showConfirm || blockedNotice || tilesFailed || robots.length === 0) && (
         <ViewportOverlay position="top">
           {banner && (
-            <ViewportPanel as="p" data-slot="geo-map-mode" className={cn("flex max-w-full flex-col gap-1", size.w < 480 && "px-2 py-1 text-xs")}>
+            <ViewportPanel
+              as="p"
+              data-slot="geo-map-mode"
+              className={cn("flex max-w-full flex-col gap-1", size.w < 480 && "px-2 py-1 text-xs")}
+            >
               <span>{banner}</span>
             </ViewportPanel>
           )}
@@ -1240,7 +1474,11 @@ export function GeoMap({
               {!warning && size.w >= 480 && <p className="text-xs text-muted-foreground">{labels.goalConfirmKeys}</p>}
               {/* Disabled with its reason beside it, and as its description: a goal here must not be sent. */}
               {warning && (
-                <p id={`${uid}-blocked`} data-slot="geo-map-confirm-warning" className="flex items-center gap-2 text-xs text-warning">
+                <p
+                  id={`${uid}-blocked`}
+                  data-slot="geo-map-confirm-warning"
+                  className="flex items-center gap-2 text-xs text-warning"
+                >
                   <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
                   {warning}
                 </p>
@@ -1249,7 +1487,12 @@ export function GeoMap({
                 <Button variant="secondary" size="sm" onClick={cancelDraft}>
                   {labels.cancel}
                 </Button>
-                <Button size="sm" disabled={!!warning} aria-describedby={warning ? `${uid}-blocked` : undefined} onClick={() => draft && commitGoal(draft)}>
+                <Button
+                  size="sm"
+                  disabled={!!warning}
+                  aria-describedby={warning ? `${uid}-blocked` : undefined}
+                  onClick={() => draft && commitGoal(draft)}
+                >
                   {labels.send}
                 </Button>
               </div>
@@ -1276,24 +1519,55 @@ export function GeoMap({
 
       {/* Bottom left, clear of the emergency stop, which products keep bottom right: zoom, the scale bar, the attribution. */}
       <ViewportOverlay position="bottom">
-        <ButtonGroup orientation={vertical ? "vertical" : "horizontal"} className="pointer-events-auto rounded-sm shadow-float">
-          <Button variant="secondary" size="icon" aria-label={labels.zoomIn} title={labels.zoomIn} disabled={view.z >= maxZoom} onClick={() => zoomBy(1)}>
+        <ButtonGroup
+          orientation={vertical ? "vertical" : "horizontal"}
+          className="pointer-events-auto rounded-sm shadow-float"
+        >
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.zoomIn}
+            title={labels.zoomIn}
+            disabled={view.z >= maxZoom}
+            onClick={() => zoomBy(1)}
+          >
             <ZoomIn aria-hidden="true" />
           </Button>
-          <Button variant="secondary" size="icon" aria-label={labels.zoomOut} title={labels.zoomOut} disabled={view.z <= minZoom} onClick={() => zoomBy(-1)}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.zoomOut}
+            title={labels.zoomOut}
+            disabled={view.z <= minZoom}
+            onClick={() => zoomBy(-1)}
+          >
             <ZoomOut aria-hidden="true" />
           </Button>
-          <Button variant="secondary" size="icon" aria-label={labels.fit} title={labels.fit} onClick={() => glideTo(fitView(sizeRef.current))}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.fit}
+            title={labels.fit}
+            onClick={() => glideTo(fitView(sizeRef.current))}
+          >
             <Crosshair aria-hidden="true" />
           </Button>
         </ButtonGroup>
         <div className="flex min-w-0 flex-col items-start gap-1">
-          <div aria-hidden="true" data-slot="geo-map-scale" className="flex flex-col items-start gap-1 rounded-2xs bg-map px-1 pb-1 text-xs">
+          <div
+            aria-hidden="true"
+            data-slot="geo-map-scale"
+            className="flex flex-col items-start gap-1 rounded-2xs bg-map px-1 pb-1 text-xs"
+          >
             <span>{labels.distance(scaleM, locale)}</span>
             <span style={{ width: scaleM / mpp }} className="h-2 border-x-2 border-b-2 border-foreground" />
           </div>
           {attribution && tiles.length > 0 && (
-            <p data-slot="geo-map-attribution" data-map-ui="" className="pointer-events-auto rounded-2xs bg-map px-1 text-xs text-pretty text-muted-foreground">
+            <p
+              data-slot="geo-map-attribution"
+              data-map-ui=""
+              className="pointer-events-auto rounded-2xs bg-map px-1 text-xs text-pretty text-muted-foreground"
+            >
               {attribution}
             </p>
           )}
@@ -1303,13 +1577,38 @@ export function GeoMap({
   )
 }
 
-export type GeoMapListProps = Pick<GeoMapProps, "label" | "robots" | "fences" | "selectedId" | "onSelect" | "loading" | "error" | "onRetry" | "locale" | "labels" | "className">
+export type GeoMapListProps = Pick<
+  GeoMapProps,
+  | "label"
+  | "robots"
+  | "fences"
+  | "selectedId"
+  | "onSelect"
+  | "loading"
+  | "error"
+  | "onRetry"
+  | "locale"
+  | "labels"
+  | "className"
+>
 
 /**
  * The map's robots as text, one row each. Offer it beside every GeoMap (a Map / List switch), as charts offer a table:
  * for screen readers, exact coordinates and phones. A row selects its robot.
  */
-export function GeoMapList({ label: name, robots = [], fences = [], selectedId, onSelect, loading, error, onRetry, locale, labels: given, className }: GeoMapListProps) {
+export function GeoMapList({
+  label: name,
+  robots = [],
+  fences = [],
+  selectedId,
+  onSelect,
+  loading,
+  error,
+  onRetry,
+  locale,
+  labels: given,
+  className,
+}: GeoMapListProps) {
   const labels = merge(given)
   const list = "flex flex-col divide-y divide-border overflow-hidden rounded-md bg-card ring-1 ring-border"
   if (loading) {
@@ -1329,7 +1628,11 @@ export function GeoMapList({ label: name, robots = [], fences = [], selectedId, 
   }
   if (error) {
     return (
-      <div data-slot="geo-map-list" data-error="" className={cn("flex flex-col items-start gap-3 rounded-md bg-card p-4 ring-1 ring-border", className)}>
+      <div
+        data-slot="geo-map-list"
+        data-error=""
+        className={cn("flex flex-col items-start gap-3 rounded-md bg-card p-4 ring-1 ring-border", className)}
+      >
         <p role="alert" className="flex items-center gap-2 text-sm">
           <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           {error === true ? labels.error : error}
@@ -1355,30 +1658,48 @@ export function GeoMapList({ label: name, robots = [], fences = [], selectedId, 
       {robots.map((r) => {
         const isSelected = r.id === selectedId
         const fence = fenceOf(r, fences)
-        const inside = fence ? (fence.label ? labels.inFence(fence.label, labels.fenceKind[fence.kind]) : labels.inUnnamedFence(labels.fenceKind[fence.kind])) : hasAllowed ? labels.outsideAllowed : ""
+        const inside = fence
+          ? fence.label
+            ? labels.inFence(fence.label, labels.fenceKind[fence.kind])
+            : labels.inUnnamedFence(labels.fenceKind[fence.kind])
+          : hasAllowed
+            ? labels.outsideAllowed
+            : ""
         const fix = geoFixText(r, labels, locale)
         const lost = r.fix === "none"
         return (
           <li key={r.id} className="min-w-0">
-            <button data-slot="geo-map-list-item"
+            <button
+              data-slot="geo-map-list-item"
               type="button"
               aria-pressed={isSelected}
               data-robot-id={r.id}
               onClick={() => onSelect?.(r.id, r)}
               className={cn(
-                "press flex min-h-(--h-row) w-full min-w-0 flex-col items-start justify-center gap-1 border-l-2 px-4 py-3 text-left",
+                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 border-l-2 px-4 py-3 text-left",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                 isSelected ? "border-foreground bg-muted" : "border-transparent hover:bg-accent",
               )}
             >
               <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
                 <span className={cn("font-mono text-sm", isSelected ? "font-bold" : "font-medium")}>{r.name}</span>
-                <span className={cn("flex items-center gap-2 text-xs", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}>
+                <span
+                  className={cn(
+                    "flex items-center gap-2 text-xs",
+                    abnormal(r.status) ? statusText[r.status] : "text-muted-foreground",
+                  )}
+                >
                   <StatusGlyph status={r.status} />
                   {statusWord(r, labels.status)}
                 </span>
                 {fix && (
-                  <span data-slot="geo-map-fix" className={cn("flex items-center gap-2 text-xs tabular-nums", lost ? "text-warning" : "text-muted-foreground")}>
+                  <span
+                    data-slot="geo-map-fix"
+                    className={cn(
+                      "flex items-center gap-2 text-xs tabular-nums",
+                      lost ? "text-warning" : "text-muted-foreground",
+                    )}
+                  >
                     {lost && <LocateOff aria-hidden="true" className="size-4 shrink-0" />}
                     {fix}
                   </span>

@@ -25,7 +25,17 @@ const GeistMono = localFont({
   weight: "100 900",
   preload: false,
   adjustFontFallback: false,
-  fallback: ["ui-monospace", "SFMono-Regular", "Roboto Mono", "Menlo", "Monaco", "Liberation Mono", "DejaVu Sans Mono", "Courier New", "monospace"],
+  fallback: [
+    "ui-monospace",
+    "SFMono-Regular",
+    "Roboto Mono",
+    "Menlo",
+    "Monaco",
+    "Liberation Mono",
+    "DejaVu Sans Mono",
+    "Courier New",
+    "monospace",
+  ],
 })
 
 export const metadata: Metadata = {
@@ -47,7 +57,11 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: site.name, description: snippet(site.description) },
   robots: site.public
-    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+    ? {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      }
     : { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   category: "technology",
 }
@@ -61,7 +75,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${GeistSans.variable} ${GeistMono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen">
         {/* Before anything paints. Not in a hand-written <head>: that made hydration fail intermittently (React error 418). */}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

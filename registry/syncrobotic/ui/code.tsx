@@ -1,4 +1,4 @@
-// @syncrobotic/code v0.58.0 · update: npx shadcn add @syncrobotic/code --overwrite
+// @syncrobotic/code v0.64.0 · update: npx shadcn add @syncrobotic/code --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -12,7 +12,10 @@ export function Code({ className, ...props }: React.ComponentProps<"code">) {
     <code
       data-slot="code"
       // box-decoration-clone: a token broken over two lines keeps its padding and corners on each.
-      className={cn("rounded-2xs bg-muted box-decoration-clone px-1 font-mono text-foreground wrap-anywhere", className)}
+      className={cn(
+        "rounded-2xs bg-muted box-decoration-clone px-1 font-mono wrap-anywhere text-foreground",
+        className,
+      )}
       {...props}
     />
   )

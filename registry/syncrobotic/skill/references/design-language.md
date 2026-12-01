@@ -3,6 +3,7 @@
 Everything here is a token in `syncrobotic-theme.css`; use the token, never the value.
 
 ## Colour: colour is for what needs someone
+
 - Light is the default (`:root`): it reads in daylight and glare. Dark (`class="dark"` on `<html>`) is for control rooms and night shifts. Offer Light, Match system and Dark (ThemeToggle). Both are complete; never design for one only.
 - Brand: a product swaps only `--primary`, `--primary-foreground`, `--ring` and `--chart-1` (with its ink), by setting `--brand-<token>` and `--brand-<token>-dark` on `:root` (/docs/tokens#brand): primary 3:1 on every surface, words on it 4.5:1. Every other token is semantic and fixed. A brand colour is never text on a surface and never a status: healthy stays grey whatever the brand.
 - Surfaces: `--background` is the page only; `--card` for panels, cards and their fields; `--popover` for overlays; `--track` for tracks and quiet shapes (slider, progress, meter, ring, skeleton: 1.5:1 on their surface); `--muted` is the quiet fill (table headers, a segmented control's track, icon and code tiles, disabled fills) and the current page in navigation; `--accent` is hover (and a selected row, with its ink bar), one step darker than `--muted` so hover never looks like the current page; `--thumb` for the knob you drag (slider, a switch that is off), never `bg-white`; inside a tooltip, faint `primary-foreground` (it flips with the tooltip), never white at an alpha; `bg-scrim` behind a modal overlay and under words over a picture; `bg-letterbox` around a picture that does not fill its frame (never `bg-black`).
@@ -24,6 +25,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - High contrast: `data-contrast="more"` on `<html>` or a container, in light or dark, for bright sun and low vision: 7:1 text and status, 3:1 edges, nothing translucent. Set it from `matchMedia("(prefers-contrast: more)")` or a setting; meanings do not change.
 
 ## Type
+
 - Sizes: xs 12 (hints, metadata, tags), sm 14 (buttons, rows, labels; a title inside a surface, medium), base 16 (body, inputs; bold for the page title in an app shell's top bar (its h1), the product's name beside it, a `SectionHeader` and a `CardTitle`), lg 18 (dialog titles; the stop's label), xl 20 (sheet titles), 2xl 24 (the number that leads a card), 3xl 28 (`PageHeader` title outside an app shell), 4xl 36 and 5xl 48 (marketing heroes only). Nothing else. In an app shell the levels are 16 bold (page title, product name, sections, cards) and 14 (inside a card): the page's title leads by place, in its own bar, never smaller than what is under it.
 - Numbers are tabular (`tabular-nums`). A count is in full with grouping (135,287) wherever it is read or compared: tables, headers, detail pages, figures. Abbreviate (135K, 1.2M; 14萬 in zh-TW) only where space is the constraint (a tab's count, axis ticks, a compact chip), with the full number one step away (table view, tooltip). Counts through `formatCount(n, { compact, locale })` (`@syncrobotic/format-number`), never a hand-made "k"; any other number through `formatNumber(n, { locale, ...options })`. Never `toLocaleString()`: it follows the runtime's language, so server and browser write different digits; the helpers write English when no locale is given.
 - Weights: 400, 500, 700 only. Buttons medium (500); bold (700) for titles, figures and the stop.
@@ -31,6 +33,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - WCAG large text is 24 px, or 18.66 px (14 pt) bold.
 
 ## Spacing, size and density
+
 - 4 px base, steps 4, 8, 12, 16, 24, 32. Icon to label 8 (`gap-2`) everywhere; the one exception is inside a 24 px Badge, 4.
 - An indicator inside a rounded surface (an alarm's priority bar) is a round-ended pill in its own gutter, inset from the edge, never a straight strip against it. A selected card takes a 2 px ink ring all round, never a one-sided border; a flat row (table, list) keeps its 2 px start edge.
 - Heights are tokens: `--h-sm` 36 (mouse only; 44 on a coarse pointer), `--h-md` 44 (minimum interactive), `--h-lg` 48, `--h-row` 56 (rows, bars), `--h-stop` 56 (stop, wake and slide to release only). Never hard-code a height, so density works. A skeleton bone for a control takes its token (`h-(--h-md)`), never `h-10`.
@@ -44,16 +47,19 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - Pinning under the bar: every shell sets `--shell-top` (the bar's bottom edge in the scrolling area: top-bar-shell `--h-row` + 8, app-shell 0 as its page scrolls inside `<main>`, the phone shell its bar's measured height) and `--shell-surface` (the colour behind the page: background, or card in the inset app shell). `<TabsList sticky>` uses them; pin anything else the same way: `sticky top-[var(--shell-top,0)] z-10 bg-[var(--shell-surface,var(--color-background))]` with a bottom hairline. Under the bar (z-20), one pinned row per page. top-bar-shell sets `scroll-padding-top` to the bar plus 8 px (plus a stuck TabsList), so focus never stops under the bar (WCAG 2.4.11).
 
 ## Radius
+
 - 2xs 4 (controls 24 px and smaller), xs 8, sm 12, md 16, lg 20, xl 24. Nested corners are concentric: outer = inner + padding when the inner part is within 8 px of the corner.
 - `rounded-full` only for what is round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row (an alarm's priority bar, a selected row's ink bar).
 - `rounded-[inherit]` only on a child that fills its parent edge to edge (a scroll viewport, an avatar's picture, a link's hit area over a card). It is the parent's step, so a product lint enforcing the scale should allow it.
 
 ## Elevation
+
 - One edge per surface, never an edge inside an edge. Inside a card, sheet, bar or panel a field is filled, not outlined, a `Table` and a `DescriptionList` are `bare` (or `tiles`), and a part is set apart by a hairline (`border-t`) and space, not a box. The inset app shell's content panel is the page: cards and outlined fields sit on it as on any page.
 - Surface: `bg-card ring-1 ring-border`, no shadow. Float (trays, save bars, toasts): `bg-float shadow-float ring-1 ring-edge backdrop-blur-xl`. Overlay (menus, dialogs, tooltips): `bg-popover shadow-overlay ring-1 ring-border`, with a scrim when modal.
 - Over a viewport (a map, a point cloud, a 3D view, a camera): `ViewportOverlay` places the chrome 16 px from the frame's edges (controls bottom left, clear of the stop; what the view says about itself at the top), each piece a `ViewportPanel` (Float over a canvas, the scrim with light words over a picture, `rounded-sm`). Never `bg-background` over a view, never a card's ring with a shadow.
 
 ## Motion: movement only marks a change of state
+
 - Tokens: `--motion-fast` 120 ms (press, hover, icon swap, exits), `--motion-base` 200 ms (state changes, appear), `--motion-sheet` 320 ms (panels and frames that change size). Every duration class has `ease-(--ease-standard)` beside it. Leaving uses the exit animations (`animate-disappear`, sheet-out, collapse), which carry `--ease-exit`.
 - Six patterns (the Motion foundation lists where each is used): appear / disappear (`animate-appear`, `animate-disappear`), sheet in / out (`animate-sheet-in-*`, `animate-sheet-out-*`; scrims `animate-fade-in`), expand / collapse (`animate-expand`, `animate-collapse`), press (`press`, scale .97), swap (icon to icon, `--motion-fast`), move (a value or selection travelling, `--motion-base`).
 - Between pages only the content moves (old fades out at --motion-fast; new fades in with an 8 px rise at --motion-base). A view transition blocks clicks while it runs, so the root is never snapshotted (`:root { view-transition-name: none }`, `::view-transition { pointer-events: none }`) and the stop and the island are never inside one.
@@ -61,22 +67,28 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - Only the docs site's home page may enter sections on scroll (a 24 px rise and fade over `--motion-sheet`, 60 ms apart, once, nothing under reduced motion). A product screen never animates on scroll; live data moves because the data changed.
 
 ## Touch and sound
+
 - `@syncrobotic/feedback` holds one vibration pattern per safety moment (stop sent, confirmed, unconfirmed, release, new critical or high alarm) and the alarm tones. Use `feedback(name)`, never `navigator.vibrate`. Critical repeats until acknowledged; low is silent. Neither replaces the screen (no vibration on iOS; sound needs a first tap).
 
 ## Icons
+
 - Lucide at 16, 20, 24 px, 2 px stroke, plus `@syncrobotic/robot-icons`. One icon per meaning: look the meaning up in the icon set (/icons); a new icon is a new entry there.
 
 ## Live data
+
 - Live telemetry never freezes silently. Every component showing a robot's live data goes stale by default when nothing new arrives: camera feed 2 s, streaming chart 2 s, joint state and robot model 1 s, attitude 1 s, gauge 3 s, point cloud 3 s, diagnostics 5 s. Stale dims the data and says Stale (or Stalled, or No new data) with the last update's time. Pass the message's stamp (`updatedAt`, `receivedAt`) so an old message re-sent still reads stale and a still robot that keeps publishing reads live. `staleAfterMs={null}` turns it off, only for data that is not live (a saved map, a recording, a URDF on show).
 - A device's report is a snapshot from its last check-in, not a live reading. A `FreshnessStamp` sits beside the values it qualifies, on the server's liveness thresholds: colour only when lagging or stale; never reported and air-gapped are grey (`StatusGlyph` `none`), not faults. An order waiting for a check-in is a `DesiredState` ("revoking", never "revoked"; the device's side is believed). What a device says about itself is an `EvidencePanel` beside the record, never a fact. Check-ins over time are a `HeartbeatStrip`.
 
 ## Alarms
+
 - Three priorities, each a shape, colour and word. An alarm stays until it clears and is acknowledged. Shelving is for a set time and never for critical; suppressed and out-of-service alarms are counted, not hidden. Over 10 in 10 minutes is a flood: name it, keep critical and high in view.
 
 ## Permissions and data states
+
 - Permission strings decide, never a role's name (`PermissionGate` with `can` and `permission`). Hidden for what the viewer can never have here; disabled with a reason (who can grant it) for what they could be given; read-only for values they may read; forbidden for a region; a no-access page for a page; not found (404) for a record in another tenant, so its existence is never confirmed.
 - Every fetched region is one `DataState`: loading, empty, error, forbidden, stale or ready, picked by `dataStateOf`. Empty only when the server's `total` is 0; counts come from `total`, never `items.length`. An error's copy comes from its code, never its message. A failed refresh with data in hand is stale: keep the content under a notice.
 - A server-paged list keeps `page`, `limit`, `sortBy`, `order`, `search` in the URL (`useListQuery`); a new search or sort goes back to page 1. A sensitive action refused with a step-up code waits for `StepUpDialog` and runs after it (`useStepUp`).
 
 ## Accessibility
+
 - 44 × 44 targets on touch (48 in gloves); visible focus; never colour alone; icon-only buttons have aria-label; overlays trap focus and return it; new alarms are announced.
