@@ -1,4 +1,4 @@
-// @syncrobotic/citations v0.53.0 · update: npx shadcn add @syncrobotic/citations --overwrite
+// @syncrobotic/citations v0.64.0 · update: npx shadcn add @syncrobotic/citations --overwrite
 "use client"
 
 import * as React from "react"
@@ -163,7 +163,13 @@ export function Citations({
  * A citation in the text: the source's number, a link to its entry in CitationSources, named "Source N: <title>".
  * Outside Citations, or for a number with no source, it is the text "[N]".
  */
-export function CitationMarker({ n, className }: { /** The source's number, 1-based. */ n: number; className?: string }) {
+export function CitationMarker({
+  n,
+  className,
+}: {
+  /** The source's number, 1-based. */ n: number
+  className?: string
+}) {
   const ctx = React.useContext(CitationsContext)
   const source = ctx?.sources[n - 1]
   if (!ctx || !source) return <>[{n}]</>
@@ -185,7 +191,7 @@ export function CitationMarker({ n, className }: { /** The source's number, 1-ba
       // Inline in a sentence it keeps the line's leading (WCAG 2.5.8 exempts it); on touch its padding reaches into the
       // gap between lines, without moving them, so a tap still lands.
       className={cn(
-        "mx-0.5 rounded-2xs bg-muted px-1 align-baseline text-xs font-medium text-muted-foreground tabular-nums no-underline box-decoration-clone",
+        "mx-0.5 rounded-2xs bg-muted box-decoration-clone px-1 align-baseline text-xs font-medium text-muted-foreground tabular-nums no-underline",
         "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring any-pointer-coarse:py-1",
         lit && "bg-foreground text-background hover:bg-foreground hover:text-background",
@@ -220,7 +226,12 @@ export function CitationSources({
   if (!ctx || !ctx.sources.length) return null
   const heading = title === undefined ? ctx.labels.sources : title
   return (
-    <section data-slot="citation-sources" aria-labelledby={heading ? headingId : undefined} aria-label={heading ? undefined : ctx.labels.sources} className={cn("flex min-w-0 flex-col gap-2", className)}>
+    <section
+      data-slot="citation-sources"
+      aria-labelledby={heading ? headingId : undefined}
+      aria-label={heading ? undefined : ctx.labels.sources}
+      className={cn("flex min-w-0 flex-col gap-2", className)}
+    >
       {heading && <SectionHeader variant="surface" as={as} id={headingId} title={heading} />}
       <ol className="flex flex-col gap-1">
         {ctx.sources.map((source, i) => (

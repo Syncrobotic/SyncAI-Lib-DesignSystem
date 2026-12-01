@@ -4,7 +4,13 @@ import { Alarm, AlarmList, sortAlarms, type AlarmData } from "@/registry/syncrob
 
 afterEach(cleanup)
 
-const a = (id: string, priority: AlarmData["priority"], acknowledged = false, active = true): AlarmData => ({ id, priority, title: `Alarm ${id}`, active, acknowledged })
+const a = (id: string, priority: AlarmData["priority"], acknowledged = false, active = true): AlarmData => ({
+  id,
+  priority,
+  title: `Alarm ${id}`,
+  active,
+  acknowledged,
+})
 
 describe("sortAlarms", () => {
   it("puts unacknowledged first, then priority, then newest", () => {
@@ -25,7 +31,9 @@ describe("Alarm", () => {
 
   it("offers acknowledge only while unacknowledged", () => {
     const onAck = vi.fn()
-    const { rerender } = render(<Alarm priority="high" title="Battery low" active acknowledged={false} onAcknowledge={onAck} />)
+    const { rerender } = render(
+      <Alarm priority="high" title="Battery low" active acknowledged={false} onAcknowledge={onAck} />,
+    )
     fireEvent.click(screen.getByRole("button", { name: /Acknowledge/ }))
     expect(onAck).toHaveBeenCalledOnce()
     rerender(<Alarm priority="high" title="Battery low" active acknowledged onAcknowledge={onAck} />)
@@ -73,7 +81,9 @@ describe("IslandAlarm", () => {
 
 describe("Alarm states (0.22.0)", () => {
   it("says when it was acknowledged, and drops the bold and the bar", () => {
-    render(<Alarm priority="low" title="Lidar cleaning due" time="13:40:12" active acknowledged acknowledgedAt="13:42" />)
+    render(
+      <Alarm priority="low" title="Lidar cleaning due" time="13:40:12" active acknowledged acknowledgedAt="13:42" />,
+    )
     const row = screen.getByRole("article")
     expect(row.getAttribute("data-state")).toBe("acknowledged")
     expect(screen.getByText("Acknowledged 13:42")).toBeTruthy()
@@ -81,7 +91,16 @@ describe("Alarm states (0.22.0)", () => {
   })
 
   it("keeps a cleared, unacknowledged alarm distinct: its own state, words and a dashed bar", () => {
-    render(<Alarm priority="high" title="Localisation degraded" active={false} acknowledged={false} clearedAt="14:07" onAcknowledge={() => {}} />)
+    render(
+      <Alarm
+        priority="high"
+        title="Localisation degraded"
+        active={false}
+        acknowledged={false}
+        clearedAt="14:07"
+        onAcknowledge={() => {}}
+      />,
+    )
     const row = screen.getByRole("article")
     expect(row.getAttribute("data-state")).toBe("cleared")
     expect(screen.getByText("Cleared 14:07, not acknowledged")).toBeTruthy()
@@ -93,7 +112,9 @@ describe("Alarm states (0.22.0)", () => {
   // button (read-only) and once cleared, the words show.
   it("says Unacknowledged in words only where no button says it", () => {
     const state = () => screen.getByText("Unacknowledged")
-    const { rerender } = render(<Alarm priority="high" title="Battery low" active acknowledged={false} onAcknowledge={() => {}} />)
+    const { rerender } = render(
+      <Alarm priority="high" title="Battery low" active acknowledged={false} onAcknowledge={() => {}} />,
+    )
     expect(state().className).toContain("sr-only")
     expect(screen.getByRole("article").getAttribute("aria-describedby")).toContain(state().id)
     rerender(<Alarm priority="high" title="Battery low" active acknowledged={false} />)
@@ -114,10 +135,19 @@ describe("Alarm states (0.22.0)", () => {
 })
 
 describe("Acknowledge all", () => {
-  const b = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({ ...a(id, priority), ...more })
+  const b = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({
+    ...a(id, priority),
+    ...more,
+  })
 
   it("shows only with two or more unacknowledged alarms in view", () => {
-    const { rerender } = render(<AlarmList feedback={false} alarms={[b("1", "high"), b("2", "low", { acknowledged: true })]} onAcknowledgeAll={() => {}} />)
+    const { rerender } = render(
+      <AlarmList
+        feedback={false}
+        alarms={[b("1", "high"), b("2", "low", { acknowledged: true })]}
+        onAcknowledgeAll={() => {}}
+      />,
+    )
     expect(screen.queryByRole("button", { name: "Acknowledge all" })).toBeNull()
     rerender(<AlarmList feedback={false} alarms={[b("1", "high"), b("2", "low")]} onAcknowledgeAll={() => {}} />)
     expect(screen.getByRole("button", { name: "Acknowledge all" })).toBeTruthy()
@@ -128,7 +158,13 @@ describe("Acknowledge all", () => {
     render(
       <AlarmList
         feedback={false}
-        alarms={[b("1", "high"), b("2", "low"), b("3", "low", { shelvedUntil: "15:30" }), b("4", "high", { suppressed: true }), b("5", "low", { outOfService: true })]}
+        alarms={[
+          b("1", "high"),
+          b("2", "low"),
+          b("3", "low", { shelvedUntil: "15:30" }),
+          b("4", "high", { suppressed: true }),
+          b("5", "low", { outOfService: true }),
+        ]}
         onAcknowledgeAll={all}
       />,
     )
@@ -142,7 +178,14 @@ describe("Acknowledge all", () => {
     const all = vi.fn()
     const now = 1_000_000_000
     const lows = Array.from({ length: 11 }, (_, i) => b(`l${i}`, "low", { raisedAt: now }))
-    render(<AlarmList feedback={false} now={now} alarms={[b("h", "high", { raisedAt: now }), b("h2", "high", { raisedAt: now }), ...lows]} onAcknowledgeAll={all} />)
+    render(
+      <AlarmList
+        feedback={false}
+        now={now}
+        alarms={[b("h", "high", { raisedAt: now }), b("h2", "high", { raisedAt: now }), ...lows]}
+        onAcknowledgeAll={all}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge 2 shown" }))
     expect(all.mock.calls[0][0].sort()).toEqual(["h", "h2"])
   })
@@ -154,21 +197,45 @@ describe("Acknowledge all", () => {
 
   it("never takes a critical alarm: each is acknowledged on its own row, and the button says so", () => {
     const all = vi.fn()
-    const { rerender } = render(<AlarmList feedback={false} alarms={[b("c", "critical"), b("1", "high")]} onAcknowledge={() => {}} onAcknowledgeAll={all} />)
+    const { rerender } = render(
+      <AlarmList
+        feedback={false}
+        alarms={[b("c", "critical"), b("1", "high")]}
+        onAcknowledge={() => {}}
+        onAcknowledgeAll={all}
+      />,
+    )
     // One critical and one other: nothing for the button to take in bulk.
     expect(screen.queryByRole("button", { name: /Acknowledge (all|\d)/ })).toBeNull()
-    rerender(<AlarmList feedback={false} alarms={[b("c", "critical"), b("1", "high"), b("2", "low")]} onAcknowledge={() => {}} onAcknowledgeAll={all} />)
+    rerender(
+      <AlarmList
+        feedback={false}
+        alarms={[b("c", "critical"), b("1", "high"), b("2", "low")]}
+        onAcknowledge={() => {}}
+        onAcknowledgeAll={all}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Acknowledge 2 non-critical" }))
     expect(all).toHaveBeenCalledWith(["1", "2"])
     expect(screen.getByRole("button", { name: /^Acknowledge\W+Alarm c$/ })).toBeTruthy()
   })
 
   it("moves focus to the next Acknowledge after one is used, not to the top of the page", () => {
-    const { rerender } = render(<AlarmList feedback={false} alarms={[b("1", "high"), b("2", "low")]} onAcknowledge={() => {}} />)
+    const { rerender } = render(
+      <AlarmList feedback={false} alarms={[b("1", "high"), b("2", "low")]} onAcknowledge={() => {}} />,
+    )
     const first = screen.getByRole("button", { name: /^Acknowledge\W+Alarm 1$/ })
     first.focus()
     fireEvent.click(first)
-    act(() => rerender(<AlarmList feedback={false} alarms={[b("1", "high", { acknowledged: true }), b("2", "low")]} onAcknowledge={() => {}} />))
+    act(() =>
+      rerender(
+        <AlarmList
+          feedback={false}
+          alarms={[b("1", "high", { acknowledged: true }), b("2", "low")]}
+          onAcknowledge={() => {}}
+        />,
+      ),
+    )
     expect(document.activeElement).toBe(screen.getByRole("button", { name: /^Acknowledge\W+Alarm 2$/ }))
   })
 })

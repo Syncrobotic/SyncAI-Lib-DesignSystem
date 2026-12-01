@@ -1,4 +1,4 @@
-// @syncrobotic/input-otp v0.53.0 · update: npx shadcn add @syncrobotic/input-otp --overwrite
+// @syncrobotic/input-otp v0.64.0 · update: npx shadcn add @syncrobotic/input-otp --overwrite
 "use client"
 
 import * as React from "react"
@@ -27,14 +27,23 @@ export function InputOTP({
     <OTPInput
       data-slot="input-otp"
       autoComplete="one-time-code"
-      containerClassName={cn("flex min-w-0 items-center gap-1 sm:gap-2 has-disabled:text-muted-foreground", containerClassName)}
+      containerClassName={cn(
+        "flex min-w-0 items-center gap-1 has-disabled:text-muted-foreground sm:gap-2",
+        containerClassName,
+      )}
       className={cn("disabled:cursor-not-allowed", className)}
       maxLength={maxLength}
       value={value}
       onChange={(next: string) => {
         // A full code is done: input-otp keeps its last character selected, so every further key would swap that
         // character and the last box would keep changing. Ignore it; Backspace, select-all or a paste still edit.
-        if (value.length === maxLength && next.length === maxLength && next !== value && next.slice(0, -1) === value.slice(0, -1)) return
+        if (
+          value.length === maxLength &&
+          next.length === maxLength &&
+          next !== value &&
+          next.slice(0, -1) === value.slice(0, -1)
+        )
+          return
         if (controlled === undefined) setInner(next)
         onChange?.(next)
       }}
@@ -45,7 +54,9 @@ export function InputOTP({
 
 export function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   // On a phone a long code (8 boxes and a separator) is wider than the screen: the boxes give a few px each, never overflow.
-  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center gap-1 sm:gap-2", className)} {...props} />
+  return (
+    <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center gap-1 sm:gap-2", className)} {...props} />
+  )
 }
 
 /** One box. The caret blinks only while focused and stops under reduced motion. */

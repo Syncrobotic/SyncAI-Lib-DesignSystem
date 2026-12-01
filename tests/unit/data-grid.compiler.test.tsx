@@ -1,6 +1,13 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { createExpandedRowModel, createSortedRowModel, Subscribe, tableFeatures, useTable, type Row } from "@tanstack/react-table"
+import {
+  createExpandedRowModel,
+  createSortedRowModel,
+  Subscribe,
+  tableFeatures,
+  useTable,
+  type Row,
+} from "@tanstack/react-table"
 import { afterEach, describe, expect, it } from "vitest"
 import * as compiled from "@/registry/syncrobotic/ui/data-grid?react-compiler"
 import * as undirected from "@/registry/syncrobotic/ui/data-grid?react-compiler&without-directive"
@@ -14,10 +21,18 @@ import * as undirected from "@/registry/syncrobotic/ui/data-grid?react-compiler&
 
 type Kit = typeof compiled
 type Robot = { id: string; name: string; km: number }
-const robots: Robot[] = Array.from({ length: 6 }, (_, i) => ({ id: `r${i}`, name: `Robot ${String.fromCharCode(76 - i)}`, km: 100 + i * 10 }))
+const robots: Robot[] = Array.from({ length: 6 }, (_, i) => ({
+  id: `r${i}`,
+  name: `Robot ${String.fromCharCode(76 - i)}`,
+  km: 100 + i * 10,
+}))
 
 // The table a product builds, at module scope so it keeps its identity. Every row shows: there is no paginated row model.
-const features = tableFeatures({ ...compiled.dataGridFeatures, sortedRowModel: createSortedRowModel(), expandedRowModel: createExpandedRowModel() })
+const features = tableFeatures({
+  ...compiled.dataGridFeatures,
+  sortedRowModel: createSortedRowModel(),
+  expandedRowModel: createExpandedRowModel(),
+})
 type Features = typeof features
 type Col = compiled.DataGridColumnDef<Robot, Features>
 
@@ -46,12 +61,31 @@ function SelectedBySubscribe({ row }: { row: Row<Features, Robot> }) {
 const columnsFor = (kit: Kit): Col[] => [
   kit.selectColumn<Robot, Features>(),
   kit.expandColumn<Robot, Features>(),
-  { accessorKey: "name", header: ({ column }) => <kit.DataGridColumnHeader column={column} title="Robot" />, size: 200, meta: { label: "Robot" } },
-  { accessorKey: "km", header: ({ column }) => <kit.DataGridColumnHeader column={column} title="Odometer" />, size: 120, meta: { align: "right", label: "Odometer" } },
+  {
+    accessorKey: "name",
+    header: ({ column }) => <kit.DataGridColumnHeader column={column} title="Robot" />,
+    size: 200,
+    meta: { label: "Robot" },
+  },
+  {
+    accessorKey: "km",
+    header: ({ column }) => <kit.DataGridColumnHeader column={column} title="Odometer" />,
+    size: 120,
+    meta: { align: "right", label: "Odometer" },
+  },
   { id: "byCall", header: "By call", cell: ({ row }) => <SelectedByCall row={row} />, enableSorting: false, size: 120 },
-  { id: "bySubscribe", header: "By subscribe", cell: ({ row }) => <SelectedBySubscribe row={row} />, enableSorting: false, size: 120 },
+  {
+    id: "bySubscribe",
+    header: "By subscribe",
+    cell: ({ row }) => <SelectedBySubscribe row={row} />,
+    enableSorting: false,
+    size: 120,
+  },
 ]
-const kits = { compiled: { kit: compiled, columns: columnsFor(compiled) }, undirected: { kit: undirected, columns: columnsFor(undirected) } }
+const kits = {
+  compiled: { kit: compiled, columns: columnsFor(compiled) },
+  undirected: { kit: undirected, columns: columnsFor(undirected) },
+}
 const renderSubRow = (row: { original: Robot }) => <p>Detail of {row.original.name}</p>
 
 // The page a product writes: useTable with its default selector, so it hands back a new table on every state change.
@@ -79,7 +113,10 @@ const flush = () =>
   act(async () => {
     await new Promise((r) => setTimeout(r, 10))
   })
-const bodyRows = () => within(screen.getByRole("region", { name: "Robots" })).getAllByRole("row").slice(1)
+const bodyRows = () =>
+  within(screen.getByRole("region", { name: "Robots" }))
+    .getAllByRole("row")
+    .slice(1)
 const names = () => bodyRows().map((r) => r.querySelectorAll("td")[2]?.textContent)
 const robotHeader = () => document.querySelectorAll("thead th")[2] as HTMLElement
 const sortIcon = () => robotHeader().querySelector("[data-slot=sort-icon]")!.getAttribute("data-sort")
@@ -140,11 +177,15 @@ describe("DataGrid compiled with the React Compiler", () => {
     fireEvent.mouseDown(handle, { clientX: 200 })
     fireEvent.mouseMove(document, { clientX: 260 })
     await flush()
-    expect(screen.getByRole("separator", { name: "Resize Robot" }).firstElementChild?.classList.contains("bg-ring")).toBe(true)
+    expect(
+      screen.getByRole("separator", { name: "Resize Robot" }).firstElementChild?.classList.contains("bg-ring"),
+    ).toBe(true)
     expect(robotHeader().style.width).toBe("260px")
     fireEvent.mouseUp(document, { clientX: 260 })
     await flush()
-    expect(screen.getByRole("separator", { name: "Resize Robot" }).firstElementChild?.classList.contains("bg-ring")).toBe(false)
+    expect(
+      screen.getByRole("separator", { name: "Resize Robot" }).firstElementChild?.classList.contains("bg-ring"),
+    ).toBe(false)
     expect(robotHeader().style.width).toBe("260px")
   })
 
@@ -158,7 +199,7 @@ describe("DataGrid compiled with the React Compiler", () => {
   })
 })
 
-describe("the same grid compiled without its \"use no memo\"", () => {
+describe('the same grid compiled without its "use no memo"', () => {
   // These pin the failure the directive prevents, so the tests above are known to catch it: the table's state changes
   // (the row is marked, aria-sort moves, in DataGridTable, which the compiler skips for TanStack Virtual), but the
   // compiled parts that read it through the stable row and column keep their first render.

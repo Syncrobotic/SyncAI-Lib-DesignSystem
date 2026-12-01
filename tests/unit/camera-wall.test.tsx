@@ -1,6 +1,11 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { CameraWall, cameraWallColumns, defaultCameraWallLabels, type CameraWallCamera } from "@/registry/syncrobotic/ui/camera-wall"
+import {
+  CameraWall,
+  cameraWallColumns,
+  defaultCameraWallLabels,
+  type CameraWallCamera,
+} from "@/registry/syncrobotic/ui/camera-wall"
 
 // happy-dom plays nothing: a `timeupdate` on a tile's video is a frame arriving, as in camera-feed's tests. Each camera's
 // source is a URL that carries the quality the wall asked for, so the tests can read it back from the video.
@@ -15,9 +20,16 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const cam = (id: string, extra: Partial<CameraWallCamera> = {}): CameraWallCamera => ({ id, label: "Front camera", source: id, ...extra })
+const cam = (id: string, extra: Partial<CameraWallCamera> = {}): CameraWallCamera => ({
+  id,
+  label: "Front camera",
+  source: id,
+  ...extra,
+})
 const fleet = (n: number) => Array.from({ length: n }, (_, i) => cam(`AMR ${i + 1}`))
-const source = (camera: CameraWallCamera, { quality }: { quality: string }) => ({ src: `/cam/${encodeURIComponent(camera.id)}.webm?q=${quality}` })
+const source = (camera: CameraWallCamera, { quality }: { quality: string }) => ({
+  src: `/cam/${encodeURIComponent(camera.id)}.webm?q=${quality}`,
+})
 
 const tiles = () => [...document.querySelectorAll<HTMLElement>("[data-slot=camera-wall-tile]")]
 const tileButtons = () => tiles().map((t) => t.querySelector<HTMLElement>("[role=button]")!)
@@ -48,9 +60,17 @@ describe("cameraWallColumns", () => {
 
 describe("CameraWall tiles", () => {
   it("names each tile with its camera, robot and state, and its alarm in words", () => {
-    render(<CameraWall cameras={[cam("Forklift 2", { alarm: { priority: "critical", title: "Obstacle in path" } }), cam("AMR 1")]} getSource={source} />)
+    render(
+      <CameraWall
+        cameras={[cam("Forklift 2", { alarm: { priority: "critical", title: "Obstacle in path" } }), cam("AMR 1")]}
+        getSource={source}
+      />,
+    )
     expect(screen.getByRole("region", { name: "Cameras" })).toBeTruthy()
-    expect(names()).toEqual(["Front camera · Forklift 2 Connecting Critical · Obstacle in path", "Front camera · AMR 1 Connecting"])
+    expect(names()).toEqual([
+      "Front camera · Forklift 2 Connecting Critical · Obstacle in path",
+      "Front camera · AMR 1 Connecting",
+    ])
     frame(videoOf("AMR 1"))
     expect(names()[1]).toBe("Front camera · AMR 1 Live")
     // The alarm is a shape and a word on the picture, not a tinted tile.
@@ -58,7 +78,9 @@ describe("CameraWall tiles", () => {
     expect(marker.textContent).toBe("Critical · Obstacle in path")
     expect(marker.querySelector("svg")).toBeTruthy()
     // On a Float panel in the picture's top-right half, clear of the clock a camera burns into the top-left.
-    expect(marker.closest("[data-slot=viewport-panel]")!.parentElement!.className).toMatch(/\bright-2\b.*\bw-1\/2\b.*\bjustify-end\b/)
+    expect(marker.closest("[data-slot=viewport-panel]")!.parentElement!.className).toMatch(
+      /\bright-2\b.*\bw-1\/2\b.*\bjustify-end\b/,
+    )
     expect(marker.closest("[data-slot=viewport-panel]")!.parentElement!.className).not.toMatch(/\b(left|inset-x)-/)
     expect(tiles()[0]!.className).not.toMatch(/bg-danger|bg-warning/)
   })
@@ -107,7 +129,9 @@ describe("CameraWall bandwidth", () => {
     const onLiveChange = vi.fn()
     render(<CameraWall cameras={fleet(5)} getSource={getSource} maxLive={2} onLiveChange={onLiveChange} />)
     expect(document.querySelectorAll("video")).toHaveLength(2)
-    expect(new Set(getSource.mock.calls.map(([c, o]) => `${c.id}:${o.quality}`))).toEqual(new Set(["AMR 1:low", "AMR 2:low"]))
+    expect(new Set(getSource.mock.calls.map(([c, o]) => `${c.id}:${o.quality}`))).toEqual(
+      new Set(["AMR 1:low", "AMR 2:low"]),
+    )
     expect(onLiveChange).toHaveBeenLastCalledWith([
       { id: "AMR 1", quality: "low" },
       { id: "AMR 2", quality: "low" },
@@ -117,7 +141,13 @@ describe("CameraWall bandwidth", () => {
   })
 
   it("never spends a live slot on an offline camera", () => {
-    render(<CameraWall cameras={[cam("A", { status: "offline", offlineReason: "Out of range." }), cam("B"), cam("C")]} getSource={source} maxLive={2} />)
+    render(
+      <CameraWall
+        cameras={[cam("A", { status: "offline", offlineReason: "Out of range." }), cam("B"), cam("C")]}
+        getSource={source}
+        maxLive={2}
+      />,
+    )
     expect(screen.queryByText("Paused to save bandwidth")).toBeNull()
     expect(screen.getByText("Out of range.")).toBeTruthy()
     // An offline tile offers no Reconnect inside it: the tile itself is the button.
@@ -136,7 +166,9 @@ describe("CameraWall focus", () => {
     const feed = screen.getByRole("region", { name: "Front camera, AMR 3" })
     expect(feed.querySelector("video")!.getAttribute("src")).toBe("/cam/AMR%203.webm?q=high")
     expect(document.activeElement).toBe(feed)
-    expect(new Set(getSource.mock.calls.filter(([, o]) => o.quality === "high").map(([c]) => c.id))).toEqual(new Set(["AMR 3"]))
+    expect(new Set(getSource.mock.calls.filter(([, o]) => o.quality === "high").map(([c]) => c.id))).toEqual(
+      new Set(["AMR 3"]),
+    )
     // The rest are in a strip under it, without the focused one.
     expect(order()).toEqual(["AMR 1", "AMR 2", "AMR 4"])
     fireEvent.keyDown(feed, { key: "Escape" })
@@ -198,7 +230,10 @@ describe("CameraWall announcements", () => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] })
     vi.setSystemTime(new Date(2026, 10, 20, 14, 2, 31))
     render(<CameraWall cameras={fleet(3)} getSource={source} staleAfterMs={1000} announceEveryMs={5000} />)
-    const status = () => screen.getAllByRole("status").find((s) => s.closest("[data-slot=camera-wall]") && !s.closest("[data-slot=camera-feed]"))!
+    const status = () =>
+      screen
+        .getAllByRole("status")
+        .find((s) => s.closest("[data-slot=camera-wall]") && !s.closest("[data-slot=camera-feed]"))!
     for (const id of ["AMR 1", "AMR 2", "AMR 3"]) frame(videoOf(id))
     // Connecting to Live is not news.
     act(() => vi.advanceTimersByTime(500))
@@ -215,7 +250,9 @@ describe("CameraWall announcements", () => {
     expect(status().textContent!.trim()).toBe("Front camera, AMR 1: Stalled, last frame 14:02:31.")
     act(() => vi.advanceTimersByTime(4000))
     // Each camera once, in its latest state: AMR 1 came back and stalled again meanwhile.
-    expect(status().textContent!.trim()).toBe("Front camera, AMR 1: Stalled, last frame 14:02:32. Front camera, AMR 2: Stalled, last frame 14:02:31. Front camera, AMR 3: Stalled, last frame 14:02:31.")
+    expect(status().textContent!.trim()).toBe(
+      "Front camera, AMR 1: Stalled, last frame 14:02:32. Front camera, AMR 2: Stalled, last frame 14:02:31. Front camera, AMR 3: Stalled, last frame 14:02:31.",
+    )
   })
 
   it("exports its defaults, and takes any label it is given", () => {
@@ -236,18 +273,30 @@ describe("CameraWall announcements", () => {
 
 describe("CameraWall move between the grid and one camera", () => {
   type Doc = { startViewTransition?: unknown }
-  const named = () => [...document.body.querySelectorAll<HTMLElement>("*")].filter((e) => e.style.getPropertyValue("view-transition-name")).length
+  const named = () =>
+    [...document.body.querySelectorAll<HTMLElement>("*")].filter((e) =>
+      e.style.getPropertyValue("view-transition-name"),
+    ).length
   // A browser's transition, minus the pictures: the update runs at once and every promise settles.
   const fakeTransition = () => {
     const skipTransition = vi.fn()
     const during: (string | undefined)[][] = []
-    const nameOf = (el: HTMLElement | null | undefined) => el?.style.getPropertyValue("view-transition-name") || undefined
-    const look = () => [nameOf(document.querySelector<HTMLElement>("[data-camera-focused] [data-slot=camera-feed]")), ...tiles().map((t) => nameOf(t.querySelector("[data-camera-picture]")) ?? nameOf(t))]
+    const nameOf = (el: HTMLElement | null | undefined) =>
+      el?.style.getPropertyValue("view-transition-name") || undefined
+    const look = () => [
+      nameOf(document.querySelector<HTMLElement>("[data-camera-focused] [data-slot=camera-feed]")),
+      ...tiles().map((t) => nameOf(t.querySelector("[data-camera-picture]")) ?? nameOf(t)),
+    ]
     const start = vi.fn((update: () => void) => {
       during.push(look())
       update()
       during.push(look())
-      return { updateCallbackDone: Promise.resolve(), ready: Promise.resolve(), finished: Promise.resolve(), skipTransition }
+      return {
+        updateCallbackDone: Promise.resolve(),
+        ready: Promise.resolve(),
+        finished: Promise.resolve(),
+        skipTransition,
+      }
     })
     ;(document as unknown as Doc).startViewTransition = start
     return { start, skipTransition, during }
@@ -297,7 +346,9 @@ describe("CameraWall move between the grid and one camera", () => {
 
   it("does not move under reduced motion", () => {
     const { start } = fakeTransition()
-    vi.spyOn(window, "matchMedia").mockImplementation((q) => ({ matches: q.includes("reduce"), media: q }) as MediaQueryList)
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (q) => ({ matches: q.includes("reduce"), media: q }) as MediaQueryList,
+    )
     render(<CameraWall cameras={fleet(4)} getSource={source} />)
     fireEvent.click(tileButtons()[0]!)
     expect(start).not.toHaveBeenCalled()

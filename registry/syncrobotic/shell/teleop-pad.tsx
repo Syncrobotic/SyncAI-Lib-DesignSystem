@@ -1,4 +1,4 @@
-// @syncrobotic/teleop-pad v0.53.0 · update: npx shadcn add @syncrobotic/teleop-pad --overwrite
+// @syncrobotic/teleop-pad v0.64.0 · update: npx shadcn add @syncrobotic/teleop-pad --overwrite
 "use client"
 
 import * as React from "react"
@@ -78,7 +78,7 @@ export function shapeTeleopCommand(x: number, y: number, deadZone = 0.1, maxSpee
   }
   const dz = Math.min(Math.max(deadZone, 0), 0.9)
   if (m <= dz || m === 0) return ZERO
-  const k = (((m - dz) / (1 - dz)) / m) * Math.min(Math.max(maxSpeed, 0), 1)
+  const k = ((m - dz) / (1 - dz) / m) * Math.min(Math.max(maxSpeed, 0), 1)
   return { linear: round(-y * k), angular: round(-x * k) }
 }
 
@@ -327,8 +327,24 @@ export function TeleopPad({
   const limit = capped ? `${l.limit} ${pct(maxSpeed)}` : undefined
   const disabledText = disabledReason ? `${l.disabled}: ${disabledReason}` : l.disabled
 
-  const word = disabled ? disabledText : driving ? l.driving : status === "stopped" ? l.stopped : status === "lost" ? l.lost : l.hint
-  const Icon = disabled ? Lock : driving ? Move : status === "stopped" ? CirclePause : status === "lost" ? CircleAlert : Joystick
+  const word = disabled
+    ? disabledText
+    : driving
+      ? l.driving
+      : status === "stopped"
+        ? l.stopped
+        : status === "lost"
+          ? l.lost
+          : l.hint
+  const Icon = disabled
+    ? Lock
+    : driving
+      ? Move
+      : status === "stopped"
+        ? CirclePause
+        : status === "lost"
+          ? CircleAlert
+          : Joystick
   const speedText =
     driving && !disabled && speed !== undefined
       ? `${formatNumber(speed, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} ${l.speedUnit}`
@@ -363,7 +379,7 @@ export function TeleopPad({
         onBlur={onBlur}
         data-state={disabled ? "disabled" : status}
         className={cn(
-          "peer relative shrink-0 touch-none select-none rounded-full border border-input bg-muted",
+          "peer relative shrink-0 touch-none rounded-full border border-input bg-muted select-none",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
           disabled ? "cursor-not-allowed" : driving ? "cursor-grabbing" : "cursor-grab",
         )}
@@ -375,12 +391,16 @@ export function TeleopPad({
         <span aria-hidden="true" className="absolute rounded-full border border-border" style={ring(1)} />
         {capped && (
           <>
-            <span aria-hidden="true" className="absolute rounded-full border border-dashed border-border" style={ring(0.5)} />
+            <span
+              aria-hidden="true"
+              className="absolute rounded-full border border-dashed border-border"
+              style={ring(0.5)}
+            />
             {[1, 0.5].map((f) => (
               <span
                 key={f}
                 aria-hidden="true"
-                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xs bg-muted px-1 text-xs tabular-nums text-muted-foreground"
+                className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-xs bg-muted px-1 text-xs text-muted-foreground tabular-nums"
                 style={{ top: at(-f) }}
               >
                 {pct(maxSpeed * f)}
@@ -414,7 +434,9 @@ export function TeleopPad({
       </span>
 
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm">
-        <p className={cn("flex items-center gap-2", driving && !disabled ? "text-foreground" : "text-muted-foreground")}>
+        <p
+          className={cn("flex items-center gap-2", driving && !disabled ? "text-foreground" : "text-muted-foreground")}
+        >
           <Icon aria-hidden="true" className="size-4 shrink-0" strokeWidth={2} />
           <span>
             <span role="status">{word}</span>

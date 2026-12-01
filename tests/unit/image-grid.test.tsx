@@ -6,7 +6,12 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/registry/sy
 
 afterEach(cleanup)
 
-const items: ImageGridItem[] = ["a", "b", "c"].map((id, i) => ({ id, src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`, alt: `Frame ${i + 1}`, name: `${id}.jpg` }))
+const items: ImageGridItem[] = ["a", "b", "c"].map((id, i) => ({
+  id,
+  src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`,
+  alt: `Frame ${i + 1}`,
+  name: `${id}.jpg`,
+}))
 
 describe("ImageGrid", () => {
   it("loads lazily, and a skeleton stands in while loading", () => {
@@ -56,7 +61,13 @@ describe("ImageGrid", () => {
 
   it("keeps a hidden picture unloaded until someone asks", () => {
     const seen = vi.fn()
-    render(<ImageGrid label="Frames" items={items.map((x) => (x.id === "b" ? { ...x, restricted: true, reason: "T2 · faces" } : x))} onReveal={seen} />)
+    render(
+      <ImageGrid
+        label="Frames"
+        items={items.map((x) => (x.id === "b" ? { ...x, restricted: true, reason: "T2 · faces" } : x))}
+        onReveal={seen}
+      />,
+    )
     expect(screen.queryByRole("img", { name: "Frame 2" })).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: /Show picture/ }))
     expect(seen).toHaveBeenCalledWith(expect.objectContaining({ id: "b" }))
@@ -132,7 +143,9 @@ describe("ImageGrid", () => {
 
   it("restoreFocus() goes back to the corner button that opened it, or to the tile in a removed picture's place", () => {
     const grid = React.createRef<ImageGridHandle>()
-    const { rerender } = render(<ImageGrid ref={grid} label="Frames" items={items} selection="multiple" onOpen={() => {}} />)
+    const { rerender } = render(
+      <ImageGrid ref={grid} label="Frames" items={items} selection="multiple" onOpen={() => {}} />,
+    )
     expect(grid.current!.restoreFocus()).toBe(false)
     const zoom = screen.getByRole("button", { name: "View c.jpg larger" })
     fireEvent.click(zoom)

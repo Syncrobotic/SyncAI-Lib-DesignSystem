@@ -1,10 +1,18 @@
-// @syncrobotic/line-chart-compare v0.53.0 · update: npx shadcn add @syncrobotic/line-chart-compare --overwrite
+// @syncrobotic/line-chart-compare v0.64.0 · update: npx shadcn add @syncrobotic/line-chart-compare --overwrite
 "use client"
 
 import * as React from "react"
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader, CardFigure } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = { now: { label: "This week", color: 1 }, before: { label: "Last week", color: 5 } } satisfies ChartConfig
@@ -30,13 +38,11 @@ export function LineChartCompare() {
   const change = Math.round(((now - before) / before) * 100)
   return (
     <Card>
-      <CardDataHeader
-        title="Missions completed"
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
-      >
-        <CardFigure value={now} note={`${change >= 0 ? "+" : "\u2212"}${Math.abs(change)} % on last week (${before})`} />
+      <CardDataHeader title="Missions completed" actions={<ChartViewSwitch value={view} onValueChange={setView} />}>
+        <CardFigure
+          value={now}
+          note={`${change >= 0 ? "+" : "\u2212"}${Math.abs(change)} % on last week (${before})`}
+        />
       </CardDataHeader>
       {view === "chart" ? (
         <ChartContainer config={config} label="Missions completed per day, this week against last week">

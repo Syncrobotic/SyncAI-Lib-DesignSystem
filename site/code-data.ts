@@ -22,13 +22,21 @@ export const lineCount = (code: string) => code.trimEnd().split("\n").length
 /** Every source file a page lists behind a tab or a sheet: the blocks' files (with their demos') and the components' own. */
 export function sourcePaths() {
   const demos = registry.items.filter((i) => demoParent(i.name)).flatMap((i) => i.files.map((f) => f.path))
-  return [...new Set([...blocks.flatMap((b) => b.files.map((f) => f.path)), ...demos, ...items.flatMap((i) => i.files.map((f) => f.path))])]
+  return [
+    ...new Set([
+      ...blocks.flatMap((b) => b.files.map((f) => f.path)),
+      ...demos,
+      ...items.flatMap((i) => i.files.map((f) => f.path)),
+    ]),
+  ]
 }
 
 /** Every example a component page shows, as [story file, story name]. Two components can share a story file. */
 export function storyKeys() {
   const out = new Map<string, { file: string; name: string }>()
-  for (const i of items) if (i.examples) for (const name of storyNames(i.examples)) out.set(`${i.examples.file}/${name}`, { file: i.examples.file, name })
+  for (const i of items)
+    if (i.examples)
+      for (const name of storyNames(i.examples)) out.set(`${i.examples.file}/${name}`, { file: i.examples.file, name })
   return [...out.values()]
 }
 
@@ -40,7 +48,17 @@ export async function codeData(code: string, lang: Lang): Promise<CodeData> {
 }
 
 /** The props a lazy listing needs for a source file: where to fetch it and how tall it is. */
-export const sourceListing = (path: string) => ({ src: sourceUrl(path), title: path, lang: langOf(path), lines: lineCount(readSource(path)) })
+export const sourceListing = (path: string) => ({
+  src: sourceUrl(path),
+  title: path,
+  lang: langOf(path),
+  lines: lineCount(readSource(path)),
+})
 
 /** The same for an example: its JSX as a developer would write it (site/story-source.ts). */
-export const storyListing = (file: string, name: string, title: string) => ({ src: storyUrl(file, name), title, lang: "tsx" as const, lines: lineCount(storySource(file, name)) })
+export const storyListing = (file: string, name: string, title: string) => ({
+  src: storyUrl(file, name),
+  title,
+  lang: "tsx" as const,
+  lines: lineCount(storySource(file, name)),
+})

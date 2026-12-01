@@ -7,7 +7,8 @@ afterEach(() => {
   cleanup()
 })
 
-const state = (title: string) => screen.queryByText(title)?.closest("[data-slot=toast]")?.getAttribute("data-state") ?? "gone"
+const state = (title: string) =>
+  screen.queryByText(title)?.closest("[data-slot=toast]")?.getAttribute("data-state") ?? "gone"
 
 const page = () =>
   render(

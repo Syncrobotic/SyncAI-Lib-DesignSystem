@@ -39,7 +39,8 @@ export const CollapsibleOpenInCard: S = {
         <Collapsible defaultOpen>
           <CollapsibleTrigger>How to use this</CollapsibleTrigger>
           <CollapsibleContent className="text-sm text-muted-foreground">
-            Import it with DVC, then train on the train split only. Validation and test stay untouched until the release check.
+            Import it with DVC, then train on the train split only. Validation and test stay untouched until the release
+            check.
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
@@ -53,8 +54,8 @@ export const CollapsibleLongNote: S = {
     <Collapsible className="flex max-w-md flex-col text-sm">
       <p>Night captures from Hall A were relabelled after the October review.</p>
       <CollapsibleContent className="text-muted-foreground">
-        The first pass missed pallets stacked above 2 m and marked reflective tape as forks. 1,140 boxes were removed and 212
-        added; the label set went from v6 to v7. Masks were not affected.
+        The first pass missed pallets stacked above 2 m and marked reflective tape as forks. 1,140 boxes were removed
+        and 212 added; the label set went from v6 to v7. Masks were not affected.
       </CollapsibleContent>
       <CollapsibleTrigger className="self-start">Details</CollapsibleTrigger>
     </Collapsible>

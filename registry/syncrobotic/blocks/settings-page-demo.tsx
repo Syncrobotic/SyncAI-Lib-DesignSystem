@@ -1,10 +1,14 @@
-// @syncrobotic/settings-page-demo v0.61.0 · update: npx shadcn add @syncrobotic/settings-page-demo --overwrite
+// @syncrobotic/settings-page-demo v0.64.0 · update: npx shadcn add @syncrobotic/settings-page-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { Toaster } from "@/registry/syncrobotic/ui/toast"
-import { SettingsPageContent, type SettingsSwitch, type SettingsValues } from "@/registry/syncrobotic/blocks/settings-page"
+import {
+  SettingsPageContent,
+  type SettingsSwitch,
+  type SettingsValues,
+} from "@/registry/syncrobotic/blocks/settings-page"
 
 // SettingsPageContent on sample data in a sample app shell: the settings-page demo, to see it working or to start a
 // prototype.
@@ -24,7 +28,12 @@ export function SettingsPage() {
   const [values, setValues] = React.useState<SettingsValues>({ name: "North site", timeZone: "Asia/Taipei" })
   const [switches, setSwitches] = React.useState<SettingsSwitch[]>([
     { id: "n-critical", label: "Critical alarms by SMS", hint: "Every critical alarm, day and night.", checked: true },
-    { id: "n-daily", label: "Daily summary email", hint: "Patrols, events and battery health at 08:00.", checked: false },
+    {
+      id: "n-daily",
+      label: "Daily summary email",
+      hint: "Patrols, events and battery health at 08:00.",
+      checked: false,
+    },
   ])
   return (
     <AppShell product="Fleet console" nav={sampleNav} current="#settings" title="Settings" user={sampleUser}>
@@ -33,9 +42,14 @@ export function SettingsPage() {
         timeZones={sampleTimeZones}
         onSave={async (v) => setValues(v)}
         switches={switches}
-        onSwitchChange={async (id, on) => setSwitches((all) => all.map((s) => (s.id === id ? { ...s, checked: on } : s)))}
+        onSwitchChange={async (id, on) =>
+          setSwitches((all) => all.map((s) => (s.id === id ? { ...s, checked: on } : s)))
+        }
         onDelete={async () => {}}
-        labels={{ deleteBody: "Removes its maps, routes and 14 days of recordings.", confirmBody: "Its 12 routes, 3 maps and 14 days of recordings are deleted. Robots stay in the fleet." }}
+        labels={{
+          deleteBody: "Removes its maps, routes and 14 days of recordings.",
+          confirmBody: "Its 12 routes, 3 maps and 14 days of recordings are deleted. Robots stay in the fleet.",
+        }}
       />
       <Toaster />
     </AppShell>

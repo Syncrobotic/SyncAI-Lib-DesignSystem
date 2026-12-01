@@ -12,7 +12,14 @@ export function readmeCounts() {
   const blocks = blockTypes.filter((t) => !t.home).reduce((n, t) => n + blockListOfType(t.slug).length, 0)
   const patterns = blockTypes.filter((t) => t.home).reduce((n, t) => n + blockListOfType(t.slug).length, 0)
   const wiring = (w: string) => blockList.filter((b) => b.wiring === w).length
-  return { components, blocks, patterns, controlled: wiring("controlled"), demo: wiring("demo"), examples: wiring("example") }
+  return {
+    components,
+    blocks,
+    patterns,
+    controlled: wiring("controlled"),
+    demo: wiring("demo"),
+    examples: wiring("example"),
+  }
 }
 
 /** Every component, by its catalog group, in the site's order; then the icons and the hooks and libraries. */
@@ -51,10 +58,16 @@ export function readmeFrom(text: string) {
     return from.replace(re, `$1${body}$2`)
   }
   let out = text
-    .replace(/\d+ React components, \d+ blocks and \d+ patterns/, `${components} React components, ${blocks} blocks and ${patterns} patterns`)
+    .replace(
+      /\d+ React components, \d+ blocks and \d+ patterns/,
+      `${components} React components, ${blocks} blocks and ${patterns} patterns`,
+    )
     .replace(/\| \*\*\d+ components\*\* \|/, `| **${components} components** |`)
     .replace(/\| \*\*\d+ blocks, \d+ patterns\*\* \|/, `| **${blocks} blocks, ${patterns} patterns** |`)
-    .replace(/\d+ controlled, \d+ demo data and \d+ examples/, `${controlled} controlled, ${demo} demo data and ${examples} examples`)
+    .replace(
+      /\d+ controlled, \d+ demo data and \d+ examples/,
+      `${controlled} controlled, ${demo} demo data and ${examples} examples`,
+    )
   out = swap(out, "catalog:components", readmeComponents())
   out = swap(out, "catalog:blocks", readmeBlocks())
   return out

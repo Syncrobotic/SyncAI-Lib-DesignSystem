@@ -26,8 +26,17 @@ beforeEach(() => {
   vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play as never)
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause as never)
   vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(load as never)
-  Object.defineProperty(HTMLMediaElement.prototype, "paused", { configurable: true, get() { return paused.get(this) ?? true } })
-  Object.defineProperty(HTMLElement.prototype, "requestFullscreen", { configurable: true, writable: true, value: requestFullscreen })
+  Object.defineProperty(HTMLMediaElement.prototype, "paused", {
+    configurable: true,
+    get() {
+      return paused.get(this) ?? true
+    },
+  })
+  Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+    configurable: true,
+    writable: true,
+    value: requestFullscreen,
+  })
 })
 afterEach(() => {
   cleanup()
@@ -46,11 +55,13 @@ const setup = (props: Partial<React.ComponentProps<typeof MediaPlayer>> = {}) =>
   return { ...view, frame, video }
 }
 const key = (el: Element, k: string) => fireEvent.keyDown(el, { key: k })
-const time = (c: HTMLElement) => ["current", "total"].map((s) => c.querySelector(`[data-slot=media-player-${s}]`)!.textContent)
+const time = (c: HTMLElement) =>
+  ["current", "total"].map((s) => c.querySelector(`[data-slot=media-player-${s}]`)!.textContent)
 
 /** A marker's accessible name. In the list: its time, a space, its label, by content (no separator span, which a browser
  * reads "0:42 , Obstacle"). On the timeline: `labels.marker`, "0:42, Obstacle" by default. */
-const listed = (time: string, label: string) => new RegExp(`^${time},? ${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`)
+const listed = (time: string, label: string) =>
+  new RegExp(`^${time},? ${label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`)
 
 describe("formatMediaTime", () => {
   it("writes a clock, with hours only when there are some", () => {
@@ -162,7 +173,9 @@ describe("MediaPlayer markers", () => {
 
   it("draws a tick per marker on the timeline, hidden from screen readers and the Tab order", () => {
     const { container, video } = setup({ markers })
-    const ticks = container.querySelectorAll<HTMLButtonElement>('[data-slot=media-player-controls] button[aria-hidden="true"]')
+    const ticks = container.querySelectorAll<HTMLButtonElement>(
+      '[data-slot=media-player-controls] button[aria-hidden="true"]',
+    )
     expect(ticks).toHaveLength(2)
     expect(ticks[1].tabIndex).toBe(-1)
     fireEvent.click(ticks[1])
@@ -268,7 +281,14 @@ describe("MediaPlayer duration before metadata", () => {
     fireEvent(video, new Event("loadedmetadata"))
     expect(tickAt(container)).toBe("35%")
     expect(time(container)).toEqual(["0:00", "2:00"])
-    rerender(<MediaPlayer label="Patrol dog 7F3A, front camera" src="/clip.webm" duration={90} markers={[{ time: 42, label: "Obstacle" }]} />)
+    rerender(
+      <MediaPlayer
+        label="Patrol dog 7F3A, front camera"
+        src="/clip.webm"
+        duration={90}
+        markers={[{ time: 42, label: "Obstacle" }]}
+      />,
+    )
     expect(tickAt(container)).toBe("35%")
   })
 
@@ -359,7 +379,13 @@ describe("MediaPlayer states", () => {
 describe("MediaPlayer autoplay and controls", () => {
   const motion = (reduce: boolean) =>
     vi.spyOn(window, "matchMedia").mockImplementation(
-      (q: string) => ({ matches: reduce && q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} }) as unknown as MediaQueryList,
+      (q: string) =>
+        ({
+          matches: reduce && q.includes("reduce"),
+          media: q,
+          addEventListener() {},
+          removeEventListener() {},
+        }) as unknown as MediaQueryList,
     )
 
   it("autoplays muted", () => {

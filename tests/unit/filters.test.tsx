@@ -31,18 +31,52 @@ const fields: FilterField[] = [
       { value: "stopped", label: "Stopped" },
     ],
   },
-  { key: "site", label: "Site", type: "option", options: [{ value: "North gate", label: "North gate" }, { value: "Hall, B", label: "Hall, B" }] },
+  {
+    key: "site",
+    label: "Site",
+    type: "option",
+    options: [
+      { value: "North gate", label: "North gate" },
+      { value: "Hall, B", label: "Hall, B" },
+    ],
+  },
   { key: "battery", label: "Battery", type: "number", unit: "%" },
   { key: "serviced", label: "Last service", type: "date" },
   { key: "charging", label: "Charging", type: "boolean" },
 ]
 const f = (key: string) => fields.find((x) => x.key === key)!
-const rule = (field: string, operator: FilterRule["operator"], value: FilterRule["value"]): FilterRule => ({ id: field, field, operator, value })
+const rule = (field: string, operator: FilterRule["operator"], value: FilterRule["value"]): FilterRule => ({
+  id: field,
+  field,
+  operator,
+  value,
+})
 
 const rows = [
-  { name: "Patrol dog 7F3A", status: "patrolling", site: "North gate", battery: 72, serviced: "2026-11-03", charging: false },
-  { name: "Courier 2B10", status: "offline", site: "Hall, B", battery: 18, serviced: new Date(2026, 9, 12), charging: true },
-  { name: "Patrol dog 9C44", status: "stopped", site: "North gate", battery: 40, serviced: "2026-11-20T08:00:00", charging: false },
+  {
+    name: "Patrol dog 7F3A",
+    status: "patrolling",
+    site: "North gate",
+    battery: 72,
+    serviced: "2026-11-03",
+    charging: false,
+  },
+  {
+    name: "Courier 2B10",
+    status: "offline",
+    site: "Hall, B",
+    battery: 18,
+    serviced: new Date(2026, 9, 12),
+    charging: true,
+  },
+  {
+    name: "Patrol dog 9C44",
+    status: "stopped",
+    site: "North gate",
+    battery: 40,
+    serviced: "2026-11-20T08:00:00",
+    charging: false,
+  },
 ]
 
 describe("operators", () => {
@@ -80,7 +114,10 @@ describe("matchRule", () => {
     expect(names(rule("serviced", "is", "2026-10-12"))).toEqual(["Courier 2B10"])
     expect(names(rule("serviced", "before", "2026-11-03"))).toEqual(["Courier 2B10"])
     expect(names(rule("serviced", "after", "2026-11-03"))).toEqual(["Patrol dog 9C44"])
-    expect(names(rule("serviced", "between", ["2026-11-03", "2026-11-20"]))).toEqual(["Patrol dog 7F3A", "Patrol dog 9C44"])
+    expect(names(rule("serviced", "between", ["2026-11-03", "2026-11-20"]))).toEqual([
+      "Patrol dog 7F3A",
+      "Patrol dog 9C44",
+    ])
   })
   it("reads booleans from the operator alone", () => {
     expect(names(rule("charging", "is_true", null))).toEqual(["Courier 2B10"])
@@ -92,7 +129,12 @@ describe("matchRule", () => {
     expect(names(rule("status", "any_of", []))).toHaveLength(3)
   })
   it("uses an accessor when the value is not row[key]", () => {
-    const nested: FilterField = { key: "soc", label: "Battery", type: "number", accessor: (r) => (r as { power: { soc: number } }).power.soc }
+    const nested: FilterField = {
+      key: "soc",
+      label: "Battery",
+      type: "number",
+      accessor: (r) => (r as { power: { soc: number } }).power.soc,
+    }
     expect(matchRule(rule("soc", "gt", 50), { power: { soc: 60 } }, nested)).toBe(true)
   })
 })
@@ -120,14 +162,27 @@ describe("URL serialisation", () => {
       "status=any_of%3Aoffline%2Cstopped&site=is%3AHall%2C+B&battery=between%3A20%2C80&serviced=before%3A2026-11-03&charging=is_true&name=contains%3Adog%3A+7F",
     )
     expect(toSearchParams([rule("name", "contains", "")]).toString()).toBe("")
-    expect(toSearchParams([rule("charging", "is_false", null)], { prefix: "f." }).toString()).toBe("f.charging=is_false")
+    expect(toSearchParams([rule("charging", "is_false", null)], { prefix: "f." }).toString()).toBe(
+      "f.charging=is_false",
+    )
   })
 
   it("has a readable query string that parses back the same", () => {
     const q = toQueryString(rules)
-    expect(q).toBe("status=any_of:offline,stopped&site=is:Hall,+B&battery=between:20,80&serviced=before:2026-11-03&charging=is_true&name=contains:dog:+7F")
+    expect(q).toBe(
+      "status=any_of:offline,stopped&site=is:Hall,+B&battery=between:20,80&serviced=before:2026-11-03&charging=is_true&name=contains:dog:+7F",
+    )
     expect(fromSearchParams(q, fields)).toEqual(fromSearchParams(toSearchParams(rules), fields))
-    const multi: FilterField = { key: "sites", label: "Sites", type: "option", multiple: true, options: [{ value: "Hall, B", label: "Hall, B" }, { value: "Dock", label: "Dock" }] }
+    const multi: FilterField = {
+      key: "sites",
+      label: "Sites",
+      type: "option",
+      multiple: true,
+      options: [
+        { value: "Hall, B", label: "Hall, B" },
+        { value: "Dock", label: "Dock" },
+      ],
+    }
     const list = toQueryString([rule("sites", "any_of", ["Hall, B", "Dock"])])
     expect(list).toBe("sites=any_of:Hall%252C%2520B,Dock")
     expect(fromSearchParams(list, [multi])[0].value).toEqual(["Hall, B", "Dock"])
@@ -135,12 +190,23 @@ describe("URL serialisation", () => {
 
   it("round-trips, with stable ids per field", () => {
     const back = fromSearchParams(toSearchParams(rules), fields)
-    expect(back.map(({ field, operator, value }) => ({ field, operator, value }))).toEqual(rules.map(({ field, operator, value }) => ({ field, operator, value })))
+    expect(back.map(({ field, operator, value }) => ({ field, operator, value }))).toEqual(
+      rules.map(({ field, operator, value }) => ({ field, operator, value })),
+    )
     expect(back.map((r) => r.id)).toEqual(["status-0", "site-0", "battery-0", "serviced-0", "charging-0", "name-0"])
   })
 
   it("keeps commas inside a multi-select value", () => {
-    const multi: FilterField = { key: "sites", label: "Sites", type: "option", multiple: true, options: [{ value: "Hall, B", label: "Hall, B" }, { value: "Dock", label: "Dock" }] }
+    const multi: FilterField = {
+      key: "sites",
+      label: "Sites",
+      type: "option",
+      multiple: true,
+      options: [
+        { value: "Hall, B", label: "Hall, B" },
+        { value: "Dock", label: "Dock" },
+      ],
+    }
     const r = rule("sites", "any_of", ["Hall, B", "Dock"])
     expect(fromSearchParams(toSearchParams([r]), [multi])[0].value).toEqual(["Hall, B", "Dock"])
   })
@@ -150,13 +216,14 @@ describe("URL serialisation", () => {
     expect(fromString.map((r) => r.id)).toEqual(["battery-0", "status-0", "battery-1"])
     const fromRecord = fromSearchParams({ battery: ["lt:30", "gt:5"], q: "x", status: undefined }, fields)
     expect(fromRecord.map((r) => r.value)).toEqual([30, 5])
-    expect(fromSearchParams(new URLSearchParams("f.charging=is_true&charging=is_false"), fields, { prefix: "f." })).toEqual([
-      { id: "charging-0", field: "charging", operator: "is_true", value: null },
-    ])
+    expect(
+      fromSearchParams(new URLSearchParams("f.charging=is_true&charging=is_false"), fields, { prefix: "f." }),
+    ).toEqual([{ id: "charging-0", field: "charging", operator: "is_true", value: null }])
   })
 
   it("skips what a hand-edited or stale link gets wrong", () => {
-    const bad = "status=any_of:ghost&site=is:Mars&battery=lt:lots&battery=between:1&serviced=after:yesterday&name=sounds_like:x&name=contains:&charging=maybe&battery=gt:%E0%A4%A"
+    const bad =
+      "status=any_of:ghost&site=is:Mars&battery=lt:lots&battery=between:1&serviced=after:yesterday&name=sounds_like:x&name=contains:&charging=maybe&battery=gt:%E0%A4%A"
     expect(fromSearchParams(bad, fields)).toEqual([])
     // Unknown options are dropped from a list; the rest of the rule stays.
     expect(fromSearchParams("status=any_of:ghost,offline", fields)[0].value).toEqual(["offline"])
@@ -168,8 +235,12 @@ describe("describeValue", () => {
     expect(describeValue(rule("status", "any_of", ["offline", "stopped"]), f("status"))).toBe("Offline +1")
     expect(describeValue(rule("battery", "between", [20, 80]), f("battery"))).toBe("20 – 80 %")
     expect(describeValue(rule("serviced", "is", "2026-11-03"), f("serviced"))).toBe("3 Nov 2026")
-    expect(describeValue(rule("serviced", "between", ["2026-02-01", "2026-10-31"]), f("serviced"))).toBe("1 Feb – 31 Oct 2026")
-    expect(describeValue(rule("serviced", "between", ["2025-12-01", "2026-01-31"]), f("serviced"))).toBe("1 Dec 2025 – 31 Jan 2026")
+    expect(describeValue(rule("serviced", "between", ["2026-02-01", "2026-10-31"]), f("serviced"))).toBe(
+      "1 Feb – 31 Oct 2026",
+    )
+    expect(describeValue(rule("serviced", "between", ["2025-12-01", "2026-01-31"]), f("serviced"))).toBe(
+      "1 Dec 2025 – 31 Jan 2026",
+    )
     expect(describeValue(rule("charging", "is_true", null), f("charging"))).toBe("")
   })
 })
@@ -207,7 +278,9 @@ describe("Filters", () => {
     fireEvent.click(screen.getByRole("option", { name: "Charging" }))
     expect(await screen.findByRole("dialog", { name: "Charging: choose an operator" })).toBeTruthy()
     fireEvent.click(screen.getByRole("option", { name: "is false" }))
-    expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ field: "charging", operator: "is_false", value: null })])
+    expect(onChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ field: "charging", operator: "is_false", value: null }),
+    ])
   })
 
   it("enters a value, and Back walks one step back", async () => {
@@ -220,9 +293,13 @@ describe("Filters", () => {
     fireEvent.click(screen.getByRole("button", { name: "Back" }))
     expect(await screen.findByRole("dialog", { name: "Robot: choose an operator" })).toBeTruthy()
     fireEvent.click(screen.getByRole("option", { name: "contains" }))
-    fireEvent.change(await screen.findByRole("textbox", { name: "Robot contains: enter a value" }), { target: { value: "dog" } })
+    fireEvent.change(await screen.findByRole("textbox", { name: "Robot contains: enter a value" }), {
+      target: { value: "dog" },
+    })
     fireEvent.click(screen.getByRole("button", { name: "Apply" }))
-    expect(onChange).toHaveBeenLastCalledWith([expect.objectContaining({ field: "name", operator: "contains", value: "dog" })])
+    expect(onChange).toHaveBeenLastCalledWith([
+      expect.objectContaining({ field: "name", operator: "contains", value: "dog" }),
+    ])
   })
 
   it("amends the operator in place, keeping a value that still fits", async () => {
@@ -230,13 +307,20 @@ describe("Filters", () => {
     render(<Harness initial={[rule("status", "any_of", ["offline"])]} onChange={onChange} />)
     fireEvent.click(screen.getByRole("button", { name: "is any of, change operator" }))
     fireEvent.click(await screen.findByRole("option", { name: "is none of" }))
-    expect(onChange).toHaveBeenLastCalledWith([{ id: "status", field: "status", operator: "none_of", value: ["offline"] }])
+    expect(onChange).toHaveBeenLastCalledWith([
+      { id: "status", field: "status", operator: "none_of", value: ["offline"] },
+    ])
   })
 
   it("removes a rule and clears them all", () => {
     vi.useFakeTimers()
     const onChange = vi.fn()
-    render(<Harness initial={[rule("status", "any_of", ["offline"]), rule("charging", "is_true", null)]} onChange={onChange} />)
+    render(
+      <Harness
+        initial={[rule("status", "any_of", ["offline"]), rule("charging", "is_true", null)]}
+        onChange={onChange}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Remove filter: Status is any of Offline" }))
     expect(onChange).toHaveBeenLastCalledWith([rule("charging", "is_true", null)])
     fireEvent.click(screen.getByRole("button", { name: "Clear all" }))
@@ -250,7 +334,10 @@ describe("Filters", () => {
 describe("rulesEqual", () => {
   it("ignores ids, the order of rules and the order of values", () => {
     const a = [{ ...rule("status", "any_of", ["offline", "stopped"]), id: "x" }, rule("battery", "between", [20, 80])]
-    const b = [rule("battery", "between", [80, 20]), { ...rule("status", "any_of", ["stopped", "offline"]), id: "status-0" }]
+    const b = [
+      rule("battery", "between", [80, 20]),
+      { ...rule("status", "any_of", ["stopped", "offline"]), id: "status-0" },
+    ]
     expect(rulesEqual(a, b)).toBe(true)
     expect(rulesEqual([], [])).toBe(true)
   })
@@ -272,7 +359,13 @@ describe("FilterViews", () => {
     { id: "low", label: "Low battery", rules: [rule("battery", "lt", 30)] },
   ]
 
-  function Harness({ initial, onSave }: { initial: FilterRule[]; onSave?: (label: string, rules: FilterRule[]) => void }) {
+  function Harness({
+    initial,
+    onSave,
+  }: {
+    initial: FilterRule[]
+    onSave?: (label: string, rules: FilterRule[]) => void
+  }) {
     const [rules, setRules] = React.useState(initial)
     return (
       <>

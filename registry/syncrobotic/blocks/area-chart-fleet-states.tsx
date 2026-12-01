@@ -1,10 +1,18 @@
-// @syncrobotic/area-chart-fleet-states v0.53.0 · update: npx shadcn add @syncrobotic/area-chart-fleet-states --overwrite
+// @syncrobotic/area-chart-fleet-states v0.64.0 · update: npx shadcn add @syncrobotic/area-chart-fleet-states --overwrite
 "use client"
 
 import * as React from "react"
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = {
@@ -22,7 +30,16 @@ const data = ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20
 
 // Stacked bands, like the segments of a stacked bar: solid fills in the accent and the grey steps, each band set off from the
 // next by a 2 px stroke in the card colour (so no dashed outlines here; the legend shows a square swatch).
-const band = (key: keyof typeof config) => ({ dataKey: key, stackId: "s", type: "stepAfter", fill: `var(--color-${key})`, fillOpacity: 1, stroke: "var(--card)", strokeWidth: 2 }) as const
+const band = (key: keyof typeof config) =>
+  ({
+    dataKey: key,
+    stackId: "s",
+    type: "stepAfter",
+    fill: `var(--color-${key})`,
+    fillOpacity: 1,
+    stroke: "var(--card)",
+    strokeWidth: 2,
+  }) as const
 
 /**
  * How the fleet splits between patrolling, charging and idle over the day: stacked step areas that add up to the fleet.
@@ -37,9 +54,7 @@ export function AreaChartFleetStates() {
             Fleet by state <span className="font-normal text-muted-foreground">· 6 robots</span>
           </>
         }
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       >
         <p className="text-xs text-muted-foreground">Today, per 2 hours</p>
       </CardDataHeader>

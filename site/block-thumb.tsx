@@ -16,8 +16,26 @@ export function BlockThumb({ name, priority = false }: { name: string; priority?
   })
   return (
     <div className="specimen aspect-16/10 overflow-hidden">
-      <img {...src("light")} sizes={sizes} alt="" width={400} height={250} {...load} decoding="async" className="block h-auto w-full dark:hidden" />
-      <img {...src("dark")} sizes={sizes} alt="" width={400} height={250} {...load} decoding="async" className="hidden h-auto w-full dark:block" />
+      <img
+        {...src("light")}
+        sizes={sizes}
+        alt=""
+        width={400}
+        height={250}
+        {...load}
+        decoding="async"
+        className="block h-auto w-full dark:hidden"
+      />
+      <img
+        {...src("dark")}
+        sizes={sizes}
+        alt=""
+        width={400}
+        height={250}
+        {...load}
+        decoding="async"
+        className="hidden h-auto w-full dark:block"
+      />
     </div>
   )
 }

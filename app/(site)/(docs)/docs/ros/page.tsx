@@ -15,7 +15,17 @@ const description =
 
 export const metadata: Metadata = {
   ...pageMeta({ title: "Connect to ROS and ROS 2 with rosbridge", description, path: "/docs/ros" }),
-  keywords: ["ROS", "ROS 2", "rosbridge", "roslib alternative", "cmd_vel", "teleoperation", "OccupancyGrid", "PointCloud2", "React"],
+  keywords: [
+    "ROS",
+    "ROS 2",
+    "rosbridge",
+    "roslib alternative",
+    "cmd_vel",
+    "teleoperation",
+    "OccupancyGrid",
+    "PointCloud2",
+    "React",
+  ],
 }
 
 // The example is a real file: the docs show it as it is (with the paths the shadcn CLI installs to) and run it below, so
@@ -32,31 +42,65 @@ ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 # ROS 1
 roslaunch rosbridge_server rosbridge_websocket.launch`
 
-const install = "npx shadcn add @syncrobotic/use-ros @syncrobotic/robot-map @syncrobotic/teleop-pad @syncrobotic/joint-state"
+const install =
+  "npx shadcn add @syncrobotic/use-ros @syncrobotic/robot-map @syncrobotic/teleop-pad @syncrobotic/joint-state"
 
 // Message, the usual topic, the converter, and where its result goes.
 const conversions: [string, string, string, string][] = [
   ["nav_msgs/OccupancyGrid", "/map, /global_costmap/costmap", "occupancyGridToGrid(msg)", "RobotMap grid, costmap"],
   ["sensor_msgs/LaserScan", "/scan", "laserScanToScan(msg, robotId)", "RobotMap scans"],
-  ["geometry_msgs/PoseWithCovarianceStamped", "/amcl_pose", "poseToRobotMapPose(msg, gridToPlan(grid))", "RobotMap robots: x, y, heading"],
+  [
+    "geometry_msgs/PoseWithCovarianceStamped",
+    "/amcl_pose",
+    "poseToRobotMapPose(msg, gridToPlan(grid))",
+    "RobotMap robots: x, y, heading",
+  ],
   ["geometry_msgs/PoseStamped (out)", "/goal_pose", "goalToPoseStamped(goal, frame)", "from RobotMap onGoal"],
   ["sensor_msgs/PointCloud2", "/points", "pointCloud2ToPoints(msg)", "PointCloud points, intensity"],
   ["sensor_msgs/JointState", "/joint_states", "jointStateToJoints(msg, { limits })", "JointState joints"],
   ["sensor_msgs/JointState", "/joint_states", "jointStateToRecord(msg) (robot-model)", "RobotModel joints"],
   ["nav_msgs/Path (out)", "/plan, a route topic", "waypointsToPath(waypoints, frame)", "from WaypointEditor onSave"],
-  ["NavigateThroughPoses goal (out)", "/navigate_through_poses", "waypointsToNavigateThroughPoses(waypoints, frame)", "from WaypointEditor onSave"],
-  ["nav_msgs/Path, NavigateThroughPoses goal", "a saved route", "pathToWaypoints(msg, frame), navigateThroughPosesToWaypoints(goal, frame)", "WaypointEditor value"],
+  [
+    "NavigateThroughPoses goal (out)",
+    "/navigate_through_poses",
+    "waypointsToNavigateThroughPoses(waypoints, frame)",
+    "from WaypointEditor onSave",
+  ],
+  [
+    "nav_msgs/Path, NavigateThroughPoses goal",
+    "a saved route",
+    "pathToWaypoints(msg, frame), navigateThroughPosesToWaypoints(goal, frame)",
+    "WaypointEditor value",
+  ],
   ["rcl_interfaces/Log", "/rosout", "rosLogToLogLine(msg)", "LogViewer ref.append, or a createLogBuffer"],
-  ["sensor_msgs/Image (not over rosbridge)", "/camera/image_raw", "webVideoServerSrc(server, topic, { quality })", "CameraFeed src, CameraWall getSource"],
-  ["vision_msgs/Detection2DArray", "/detections", "detection2DArrayToAnnotations(msg, { classes })", "AnnotatedImage annotations, GroundedText annotations"],
-  ["geometry_msgs/Twist (out)", "/cmd_vel", "teleopToTwist(command, { maxLinear, maxAngular })", "from TeleopPad onCommand"],
+  [
+    "sensor_msgs/Image (not over rosbridge)",
+    "/camera/image_raw",
+    "webVideoServerSrc(server, topic, { quality })",
+    "CameraFeed src, CameraWall getSource",
+  ],
+  [
+    "vision_msgs/Detection2DArray",
+    "/detections",
+    "detection2DArrayToAnnotations(msg, { classes })",
+    "AnnotatedImage annotations, GroundedText annotations",
+  ],
+  [
+    "geometry_msgs/Twist (out)",
+    "/cmd_vel",
+    "teleopToTwist(command, { maxLinear, maxAngular })",
+    "from TeleopPad onCommand",
+  ],
   ["std_msgs/Header", "any", "stampToMs(msg.header.stamp)", "updatedAt (stale detection)"],
 ]
 
 const states: [string, string][] = [
   ["connecting", "The blue spinner and Connecting (Reconnecting after a drop): a process being waited on."],
   ["open", "Connected, with the latency when the heartbeat is on. Calm: no colour."],
-  ["error", "Connection lost, grey with the offline shape, and Reconnect. Views keep their last message: say they are not live."],
+  [
+    "error",
+    "Connection lost, grey with the offline shape, and Reconnect. Views keep their last message: say they are not live.",
+  ],
   ["closed", "Disconnected: the app closed it, or has not connected yet."],
 ]
 
@@ -85,7 +129,7 @@ const safety = [
 ]
 
 const limits = [
-  "JSON only (`compression: \"none\"`): CBOR, CBOR-RAW and PNG compression are not read. Clouds and maps arrive as base64 or number arrays and are decoded in the browser; throttle large topics.",
+  'JSON only (`compression: "none"`): CBOR, CBOR-RAW and PNG compression are not read. Clouds and maps arrive as base64 or number arrays and are decoded in the browser; throttle large topics.',
   "Topics and services. Actions (`send_action_goal`), services served by the browser (`advertise_service`) and QoS profiles are not covered; `connection.call` and a topic cover Nav2's `/goal_pose` and most robot APIs.",
   "One message type per topic per connection: the first subscriber's type is used.",
 ]
@@ -106,8 +150,8 @@ export default function RosPage() {
           <RosConsoleDemo />
         </div>
         <p className="text-sm text-muted-foreground">
-          The code below, running against a rosbridge simulated in this page (no robot, no network). Drive with the pad or the arrow keys,
-          set a goal on the map, or drop the link to watch it reconnect and stop.
+          The code below, running against a rosbridge simulated in this page (no robot, no network). Drive with the pad
+          or the arrow keys, set a goal on the map, or drop the link to watch it reconnect and stop.
         </p>
       </section>
 
@@ -116,8 +160,9 @@ export default function RosPage() {
         <Link href="https://github.com/RobotWebTools/rosbridge_suite" className="underline underline-offset-4">
           rosbridge_suite
         </Link>{" "}
-        serves ROS topics and services over a WebSocket as JSON, for ROS 1 and ROS 2 alike. From a page served over https, put it behind a
-        TLS proxy and use <Inline text="`wss://`" />: browsers block <Inline text="`ws://`" /> from secure pages.
+        serves ROS topics and services over a WebSocket as JSON, for ROS 1 and ROS 2 alike. From a page served over
+        https, put it behind a TLS proxy and use <Inline text="`wss://`" />: browsers block <Inline text="`ws://`" />{" "}
+        from secure pages.
       </p>
       <CodeBlock code={rosbridge} lang="bash" title="Terminal" />
 
@@ -129,22 +174,36 @@ export default function RosPage() {
 
       <H2 id="wire">3. Wire the components</H2>
       <p className="max-w-2xl pb-4 text-pretty">
-        One <Inline text="`RosProvider`" /> per robot; each hook subscribes while its component is on screen, and two components on one
-        topic share one subscription. Convert a message once per message, in a <Inline text="`useMemo`" /> keyed on it.
+        One <Inline text="`RosProvider`" /> per robot; each hook subscribes while its component is on screen, and two
+        components on one topic share one subscription. Convert a message once per message, in a{" "}
+        <Inline text="`useMemo`" /> keyed on it.
       </p>
       <CodeBlock code={example} lang="tsx" title="app/robot/robot-page.tsx" />
 
       <H2 id="messages">From message to component</H2>
       {/* A table that scrolls sideways is a Tab stop, so the keyboard can scroll it too. */}
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1) */}
-      <div tabIndex={0} role="region" aria-label="From message to component" className="overflow-x-auto rounded-md ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2">
+      <div
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
+        tabIndex={0}
+        role="region"
+        aria-label="From message to component"
+        className="overflow-x-auto rounded-md ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
         <table className="w-full text-sm">
           <thead className="bg-muted text-left">
             <tr>
-              <th scope="col" className="px-3 py-2 font-medium">Message</th>
-              <th scope="col" className="px-3 py-2 font-medium">Topic</th>
-              <th scope="col" className="px-3 py-2 font-medium">Converter</th>
-              <th scope="col" className="px-3 py-2 font-medium">Into</th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                Message
+              </th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                Topic
+              </th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                Converter
+              </th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                Into
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -170,13 +229,22 @@ export default function RosPage() {
       <p className="max-w-2xl pb-4 text-pretty">
         <Inline text="`useRosStatus()` gives the state, the last error, the attempt and, with the heartbeat, the latency. Show it in words and shape wherever a robot is driven or watched. After a drop the connection waits up to 0.5 s, then up to 1, 2, 4 and 8 s, never more than 10 s, each wait a random point in its upper half so many tabs do not return together; it subscribes and advertises again on every new socket." />
       </p>
-      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1) */}
-      <div tabIndex={0} role="region" aria-label="Connection states" className="overflow-x-auto rounded-md ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2">
+      <div
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
+        tabIndex={0}
+        role="region"
+        aria-label="Connection states"
+        className="overflow-x-auto rounded-md ring-1 ring-border focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
         <table className="w-full text-sm">
           <thead className="bg-muted text-left">
             <tr>
-              <th scope="col" className="px-3 py-2 font-medium">State</th>
-              <th scope="col" className="px-3 py-2 font-medium">Show</th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                State
+              </th>
+              <th scope="col" className="px-3 py-2 font-medium">
+                Show
+              </th>
             </tr>
           </thead>
           <tbody>

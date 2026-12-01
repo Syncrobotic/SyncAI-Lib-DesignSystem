@@ -1,8 +1,19 @@
-// @syncrobotic/island v0.53.0 · update: npx shadcn add @syncrobotic/island --overwrite
+// @syncrobotic/island v0.64.0 · update: npx shadcn add @syncrobotic/island --overwrite
 "use client"
 
 import * as React from "react"
-import { Battery, BatteryCharging, Bell, Bluetooth, Check, ChevronDown, TriangleAlert, Wifi, WifiOff, X } from "lucide-react"
+import {
+  Battery,
+  BatteryCharging,
+  Bell,
+  Bluetooth,
+  Check,
+  ChevronDown,
+  TriangleAlert,
+  Wifi,
+  WifiOff,
+  X,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
@@ -10,7 +21,16 @@ import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Tray } from "@/registry/syncrobotic/shell/tray"
 import { StatusGlyph, toneSubtle, toneText, type Status, type Tone } from "@/registry/syncrobotic/shell/status-glyph"
-import { AlarmAnnouncer, alarmPriority, defaultAlarmLabels, sortAlarms, topAlarm, useAlarmSignals, type AlarmData, type AlarmLabels } from "@/registry/syncrobotic/ui/alarm"
+import {
+  AlarmAnnouncer,
+  alarmPriority,
+  defaultAlarmLabels,
+  sortAlarms,
+  topAlarm,
+  useAlarmSignals,
+  type AlarmData,
+  type AlarmLabels,
+} from "@/registry/syncrobotic/ui/alarm"
 
 /** The three zones of the island, each with its own panel: the robot, its device status, the notifications. */
 export type IslandZone = "name" | "status" | "bell"
@@ -131,7 +151,7 @@ export function Island({
     document.addEventListener("pointerdown", onDown)
     return () => document.removeEventListener("pointerdown", onDown)
   }, [panelOpen])
-  const zone = (z: Zone) => cn("press flex h-(--h-md) items-center gap-2 rounded-md px-2", open === z && "bg-muted")
+  const zone = (z: Zone) => cn("flex h-(--h-md) press items-center gap-2 rounded-md px-2", open === z && "bg-muted")
   // Warning below 15 %, the fleet-wide battery threshold (never danger: a low battery is not a fault).
   const known = battery !== undefined && Number.isFinite(battery)
   const low = known && battery < 15
@@ -164,7 +184,9 @@ export function Island({
           data-zone="name"
           aria-expanded={open === "name"}
           aria-controls={panels?.name ? `${id}-name` : undefined}
-          onClick={() => toggle("name")} className={cn(zone("name"), "min-w-0 flex-1 text-left")}>
+          onClick={() => toggle("name")}
+          className={cn(zone("name"), "min-w-0 flex-1 text-left")}
+        >
           <span className="relative shrink-0">
             {/* A robot is a thing, so its avatar is square (people are round), with initials rather than an empty shape. */}
             {avatar ?? (
@@ -184,7 +206,18 @@ export function Island({
           aria-expanded={open === "status"}
           aria-controls={panels?.status ? `${id}-status` : undefined}
           // Every state the icons show is also said: offline and charging matter as much as a low battery.
-          aria-label={loading ? l.status : [l.status, !online && l.offline, charging && l.charging, !known ? l.batteryUnknown : (low || charging) && l.battery(battery)].filter(Boolean).join(", ")}
+          aria-label={
+            loading
+              ? l.status
+              : [
+                  l.status,
+                  !online && l.offline,
+                  charging && l.charging,
+                  !known ? l.batteryUnknown : (low || charging) && l.battery(battery),
+                ]
+                  .filter(Boolean)
+                  .join(", ")
+          }
           onClick={() => toggle("status")}
           className={zone("status")}
         >
@@ -195,8 +228,15 @@ export function Island({
             </>
           ) : (
             <>
-              {online ? <Wifi aria-hidden="true" className="size-4" /> : <WifiOff aria-hidden="true" className="size-4 text-muted-foreground" />}
-              <BatteryIcon aria-hidden="true" className={cn("size-5", low && "text-warning", !known && "text-muted-foreground")} />
+              {online ? (
+                <Wifi aria-hidden="true" className="size-4" />
+              ) : (
+                <WifiOff aria-hidden="true" className="size-4 text-muted-foreground" />
+              )}
+              <BatteryIcon
+                aria-hidden="true"
+                className={cn("size-5", low && "text-warning", !known && "text-muted-foreground")}
+              />
               {low && <span className="text-xs font-medium text-warning">{battery}%</span>}
               {!known && <span className="text-xs text-muted-foreground tabular-nums">–%</span>}
             </>
@@ -232,7 +272,10 @@ export function Island({
           role="region"
           aria-label={{ name: l.robotsPanel, status: l.statusPanel, bell: l.notificationsPanel }[lastPanel.zone]}
           aria-hidden={panelSlot.leaving || undefined}
-          className={cn("max-h-96 overflow-y-auto overscroll-contain", panelSlot.leaving ? "animate-disappear" : "animate-appear")}
+          className={cn(
+            "max-h-96 overflow-y-auto overscroll-contain",
+            panelSlot.leaving ? "animate-disappear" : "animate-appear",
+          )}
           onAnimationEnd={(e) => e.target === e.currentTarget && panelSlot.done()}
         >
           {panel ?? lastPanel.node}
@@ -264,10 +307,23 @@ type NoticeProps = {
 
 /** A notice inside the island. Normal: 4 s. Reversible (has an undo action): 8 s. Failures: until handled. */
 
-export function IslandNotice({ tone, icon: Icon, title, meta, action, persistent, emphasis, onDismiss, dismissLabel = "Dismiss" }: NoticeProps) {
+export function IslandNotice({
+  tone,
+  icon: Icon,
+  title,
+  meta,
+  action,
+  persistent,
+  emphasis,
+  onDismiss,
+  dismissLabel = "Dismiss",
+}: NoticeProps) {
   const tint = persistent || emphasis ? toneSubtle[tone] : "bg-muted"
   return (
-    <div role="status" className={cn("flex min-h-(--h-row) animate-appear flex-wrap items-center gap-2 rounded-md px-2 py-2", tint)}>
+    <div
+      role="status"
+      className={cn("flex min-h-(--h-row) animate-appear flex-wrap items-center gap-2 rounded-md px-2 py-2", tint)}
+    >
       <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-sm", toneText[tone])}>
         <Icon aria-hidden="true" className="size-5" />
       </span>
@@ -275,7 +331,7 @@ export function IslandNotice({ tone, icon: Icon, title, meta, action, persistent
           squeeze it under 160 px they move to a row of their own instead. */}
       <span className="flex min-w-0 flex-1 basis-40 flex-col">
         <span className="line-clamp-2 text-sm font-medium break-words">{title}</span>
-        {meta && <span className="line-clamp-2 text-xs text-muted-foreground break-words">{meta}</span>}
+        {meta && <span className="line-clamp-2 text-xs break-words text-muted-foreground">{meta}</span>}
       </span>
       {(action || (!persistent && onDismiss)) && (
         <span className="ml-auto flex shrink-0 items-center gap-2">
@@ -284,7 +340,7 @@ export function IslandNotice({ tone, icon: Icon, title, meta, action, persistent
               type="button"
               onClick={action.onClick}
               // Translucent over the alarm tint; in high contrast, where nothing is translucent, opaque with an edge.
-              className="press h-(--h-sm) shrink-0 rounded-xs bg-background/40 px-3 text-sm font-medium in-data-[contrast=more]:bg-background in-data-[contrast=more]:ring-1 in-data-[contrast=more]:ring-input"
+              className="h-(--h-sm) shrink-0 press rounded-xs bg-background/40 px-3 text-sm font-medium in-data-[contrast=more]:bg-background in-data-[contrast=more]:ring-1 in-data-[contrast=more]:ring-input"
             >
               {action.label}
             </button>
@@ -294,7 +350,7 @@ export function IslandNotice({ tone, icon: Icon, title, meta, action, persistent
               type="button"
               aria-label={dismissLabel}
               onClick={onDismiss}
-              className="press flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground"
+              className="flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
@@ -339,57 +395,61 @@ export function IslandAlarm({ alarms, onAcknowledge, onShowAll, labels, feedback
       <AlarmAnnouncer announce={announce} />
       <div
         role="group"
-      aria-label={`${l[top.priority]}: ${top.title}`}
-      key={top.id}
-      aria-hidden={presence.leaving || undefined}
-      onAnimationEnd={(e) => e.target === e.currentTarget && presence.done()}
-      className={cn(
-        "flex min-h-(--h-row) flex-wrap items-center gap-2 rounded-md px-2 py-2",
-        presence.leaving ? "animate-disappear" : "animate-appear",
-        // Never tinted, as in AlarmList: the tray's edge, the glyph and the word carry the priority's colour.
-        "bg-muted",
-      )}
-    >
-      <span className={cn("flex size-8 shrink-0 items-center justify-center", p.text)}>
-        <Icon aria-hidden="true" className="size-5" />
-      </span>
-      {/* The alarm is never cut: two lines, and the buttons move to their own row before they squeeze it under 160 px. */}
-      <span className="flex min-w-0 flex-1 basis-40 flex-col">
-        <span className="line-clamp-2 text-sm font-bold break-words">
-          {/* Said as one string, as in AlarmList: a positioned sr-only ": " alone would be read as "High : title". */}
-          <span aria-hidden="true" className={cn("mr-2 font-medium", p.text)}>
-            {l[top.priority]}
+        aria-label={`${l[top.priority]}: ${top.title}`}
+        key={top.id}
+        aria-hidden={presence.leaving || undefined}
+        onAnimationEnd={(e) => e.target === e.currentTarget && presence.done()}
+        className={cn(
+          "flex min-h-(--h-row) flex-wrap items-center gap-2 rounded-md px-2 py-2",
+          presence.leaving ? "animate-disappear" : "animate-appear",
+          // Never tinted, as in AlarmList: the tray's edge, the glyph and the word carry the priority's colour.
+          "bg-muted",
+        )}
+      >
+        <span className={cn("flex size-8 shrink-0 items-center justify-center", p.text)}>
+          <Icon aria-hidden="true" className="size-5" />
+        </span>
+        {/* The alarm is never cut: two lines, and the buttons move to their own row before they squeeze it under 160 px. */}
+        <span className="flex min-w-0 flex-1 basis-40 flex-col">
+          <span className="line-clamp-2 text-sm font-bold break-words">
+            {/* Said as one string, as in AlarmList: a positioned sr-only ": " alone would be read as "High : title". */}
+            <span aria-hidden="true" className={cn("mr-2 font-medium", p.text)}>
+              {l[top.priority]}
+            </span>
+            <span className="sr-only">{`${l[top.priority]}: `}</span>
+            {top.title}
           </span>
-          <span className="sr-only">{`${l[top.priority]}: `}</span>
-          {top.title}
+          <span className="truncate text-xs text-muted-foreground">
+            {/* Time first, in tabular figures, as in AlarmList's rows. */}
+            {top.time && <span className="font-mono tabular-nums">{top.time}</span>}
+            {top.time && (top.source || (others > 0 && !onShowAll)) && " · "}
+            {[top.source, others > 0 && !onShowAll ? l.more(others) : null].filter(Boolean).join(" · ")}
+          </span>
         </span>
-        <span className="truncate text-xs text-muted-foreground">
-          {/* Time first, in tabular figures, as in AlarmList's rows. */}
-          {top.time && <span className="font-mono tabular-nums">{top.time}</span>}
-          {top.time && (top.source || (others > 0 && !onShowAll)) && " · "}
-          {[top.source, others > 0 && !onShowAll ? l.more(others) : null].filter(Boolean).join(" · ")}
-        </span>
-      </span>
-      {((others > 0 && onShowAll) || onAcknowledge) && (
-        <span className="ml-auto flex shrink-0 items-center gap-2">
-          {others > 0 && onShowAll && (
-            <button type="button" onClick={onShowAll} className="press h-(--h-sm) shrink-0 rounded-xs px-3 text-sm font-medium ring-1 ring-border ring-inset">
-              {l.more(others)}
-              <span className="sr-only"> {l.moreAlarms}</span>
-            </button>
-          )}
-          {onAcknowledge && (
-            <button
-              type="button"
-              onClick={() => onAcknowledge(top.id)}
-              // Light, as in AlarmList: the bold title and the edge already say it is waiting.
-              className="press h-(--h-sm) shrink-0 rounded-xs bg-card px-3 text-sm font-medium ring-1 ring-input ring-inset hover:bg-accent"
-            >
-              {l.acknowledge}
-            </button>
-          )}
-        </span>
-      )}
+        {((others > 0 && onShowAll) || onAcknowledge) && (
+          <span className="ml-auto flex shrink-0 items-center gap-2">
+            {others > 0 && onShowAll && (
+              <button
+                type="button"
+                onClick={onShowAll}
+                className="h-(--h-sm) shrink-0 press rounded-xs px-3 text-sm font-medium ring-1 ring-border ring-inset"
+              >
+                {l.more(others)}
+                <span className="sr-only"> {l.moreAlarms}</span>
+              </button>
+            )}
+            {onAcknowledge && (
+              <button
+                type="button"
+                onClick={() => onAcknowledge(top.id)}
+                // Light, as in AlarmList: the bold title and the edge already say it is waiting.
+                className="h-(--h-sm) shrink-0 press rounded-xs bg-card px-3 text-sm font-medium ring-1 ring-input ring-inset hover:bg-accent"
+              >
+                {l.acknowledge}
+              </button>
+            )}
+          </span>
+        )}
       </div>
     </>
   )
@@ -412,7 +472,11 @@ export type IslandRobot = {
 }
 
 export type IslandRobotsLabels = { current: string; attention: string; battery: (percent: number) => string }
-const defaultIslandRobotsLabels: IslandRobotsLabels = { current: "current", attention: "needs attention", battery: (n) => `${n} %` }
+const defaultIslandRobotsLabels: IslandRobotsLabels = {
+  current: "current",
+  attention: "needs attention",
+  battery: (n) => `${n} %`,
+}
 
 /**
  * The name zone's panel: the robots this phone can control, to switch to another. The current one is ticked; one that
@@ -442,7 +506,10 @@ export function IslandRobots({
               type="button"
               aria-current={here || undefined}
               onClick={() => onSelect?.(r.id)}
-              className={cn("press flex min-h-(--h-row) w-full items-center gap-3 rounded-md px-2 text-left hover:bg-accent", here && "bg-muted")} // icon-gap-ok: the robot's avatar leads the row
+              className={cn(
+                "flex min-h-(--h-row) w-full press items-center gap-3 rounded-md px-2 text-left hover:bg-accent",
+                here && "bg-muted",
+              )} // icon-gap-ok: the robot's avatar leads the row
             >
               <span className="relative shrink-0">
                 <Avatar shape="square" aria-hidden="true">
@@ -529,7 +596,13 @@ export function IslandStatus({
     <div className="flex flex-col gap-1 py-1">
       <div className={row}>
         <span className="text-muted-foreground">{l.connection}</span>
-        <span className={cn("flex min-w-0 items-center gap-2 text-right", link === "bluetooth" && "text-warning", link === "offline" && "text-muted-foreground")}>
+        <span
+          className={cn(
+            "flex min-w-0 items-center gap-2 text-right",
+            link === "bluetooth" && "text-warning",
+            link === "offline" && "text-muted-foreground",
+          )}
+        >
           <LinkIcon aria-hidden="true" className="size-4 shrink-0" />
           <span className="min-w-0">{link === "wifi" ? l.wifi : link === "bluetooth" ? l.bluetooth : l.offline}</span>
         </span>
@@ -544,7 +617,11 @@ export function IslandStatus({
           </div>
         )}
         <span className="flex items-center gap-2 text-xs text-muted-foreground">
-          {charging ? <BatteryCharging aria-hidden="true" className="size-4" /> : <Battery aria-hidden="true" className="size-4" />}
+          {charging ? (
+            <BatteryCharging aria-hidden="true" className="size-4" />
+          ) : (
+            <Battery aria-hidden="true" className="size-4" />
+          )}
           {charging ? l.charging : l.notCharging}
         </span>
       </div>
@@ -571,7 +648,11 @@ export type IslandNotification = {
 }
 
 export type IslandNotificationsLabels = { markAllRead: string; empty: string; unread: string }
-const defaultIslandNotificationsLabels: IslandNotificationsLabels = { markAllRead: "Mark all read", empty: "No notifications", unread: "unread" }
+const defaultIslandNotificationsLabels: IslandNotificationsLabels = {
+  markAllRead: "Mark all read",
+  empty: "No notifications",
+  unread: "unread",
+}
 
 /**
  * The bell zone's panel: the latest notifications, newest first, unread ones marked with a dot and in bold. A row opens
@@ -590,11 +671,16 @@ export function IslandNotifications({
   labels?: Partial<IslandNotificationsLabels>
 }) {
   const l = { ...defaultIslandNotificationsLabels, ...labels }
-  if (items.length === 0) return <p className="flex min-h-(--h-row) items-center justify-center text-sm text-muted-foreground">{l.empty}</p>
+  if (items.length === 0)
+    return <p className="flex min-h-(--h-row) items-center justify-center text-sm text-muted-foreground">{l.empty}</p>
   return (
     <div className="flex flex-col">
       {onMarkAllRead && items.some((n) => n.unread) && (
-        <button type="button" onClick={onMarkAllRead} className="press ml-auto h-(--h-sm) rounded-xs px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground">
+        <button
+          type="button"
+          onClick={onMarkAllRead}
+          className="ml-auto h-(--h-sm) press rounded-xs px-3 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground"
+        >
           {l.markAllRead}
         </button>
       )}
@@ -603,8 +689,17 @@ export function IslandNotifications({
           const Icon = n.icon ?? Bell
           return (
             <li key={n.id}>
-              <button type="button" onClick={() => onOpen?.(n.id)} className="press flex min-h-(--h-row) w-full items-start gap-3 rounded-md px-2 py-2 text-left hover:bg-accent" /* icon-gap-ok: a 32 px tile leads a two-line row */>
-                <span className={cn("flex size-8 shrink-0 items-center justify-center", n.tone ? toneText[n.tone] : "text-muted-foreground")}>
+              <button
+                type="button"
+                onClick={() => onOpen?.(n.id)}
+                className="flex min-h-(--h-row) w-full press items-start gap-3 rounded-md px-2 py-2 text-left hover:bg-accent" /* icon-gap-ok: a 32 px tile leads a two-line row */
+              >
+                <span
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center",
+                    n.tone ? toneText[n.tone] : "text-muted-foreground",
+                  )}
+                >
                   <Icon aria-hidden="true" className="size-5" />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col">

@@ -13,7 +13,12 @@ export function DocJsonLd({ trail, description }: { trail: Crumb[]; description?
   const graph: object[] = [
     {
       "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${site.url}${c.path === "/" ? "" : c.path}` })),
+      itemListElement: crumbs.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        item: `${site.url}${c.path === "/" ? "" : c.path}`,
+      })),
     },
   ]
   if (description)
@@ -24,7 +29,12 @@ export function DocJsonLd({ trail, description }: { trail: Crumb[]; description?
       url: `${site.url}${here.path}`,
       inLanguage: "en",
       isPartOf: { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, url: site.url },
-      publisher: { "@type": "Organization", name: "SYNCROBOTIC", url: site.url, sameAs: [site.linkedin, "https://github.com/Syncrobotic"] },
+      publisher: {
+        "@type": "Organization",
+        name: "SYNCROBOTIC",
+        url: site.url,
+        sameAs: [site.linkedin, "https://github.com/Syncrobotic"],
+      },
     })
   const json = inlineJson({ "@context": "https://schema.org", "@graph": graph })
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />

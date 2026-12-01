@@ -1,7 +1,12 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Bot } from "lucide-react"
-import { locale as zhTW, messageLabels, messageMetaLabels, streamingTextLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
+import {
+  locale as zhTW,
+  messageLabels,
+  messageMetaLabels,
+  streamingTextLabels,
+} from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { Attachment } from "@/registry/syncrobotic/ui/attachment"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Message, MessageMeta } from "@/registry/syncrobotic/ui/message"
@@ -31,7 +36,13 @@ export const MessageTurns: S = {
       <Message role="user" name="Kai Chen" time="14:02" dateTime="2026-11-26T14:02:00+08:00">
         <p>{question}</p>
       </Message>
-      <Message role="assistant" name="Fleet assistant" time="14:02" dateTime="2026-11-26T14:02:09+08:00" footer={<MessageMeta model="Large" durationMs={2400} tokens={1204} />}>
+      <Message
+        role="assistant"
+        name="Fleet assistant"
+        time="14:02"
+        dateTime="2026-11-26T14:02:09+08:00"
+        footer={<MessageMeta model="Large" durationMs={2400} tokens={1204} />}
+      >
         <StreamingText text={answer} phase="done" durationMs={2400} firstTokenMs={310} announce="status" />
       </Message>
     </Panel>
@@ -56,7 +67,13 @@ export const MessageTool: S = {
       <Message role="tool" name="robots.forecast" time="14:02">
         <Trace size="sm">
           <TraceItem status="done" title="Read robot states" meta="robots.list" duration={900} />
-          <TraceItem status="done" title="Forecast battery for each route" meta="robots.forecast" duration={4100} description="1715 ends at 31 %, 9E37 at 44 %" />
+          <TraceItem
+            status="done"
+            title="Forecast battery for each route"
+            meta="robots.forecast"
+            duration={4100}
+            description="1715 ends at 31 %, 9E37 at 44 %"
+          />
         </Trace>
       </Message>
     </Panel>
@@ -67,7 +84,15 @@ export const MessageTool: S = {
 export const MessageError: S = {
   render: () => (
     <Panel>
-      <Message role="user" name="Kai Chen" time="14:03" status="error" error="No connection to the assistant" onRetry={noop} labels={{ failed: "Not sent" }}>
+      <Message
+        role="user"
+        name="Kai Chen"
+        time="14:03"
+        status="error"
+        error="No connection to the assistant"
+        onRetry={noop}
+        labels={{ failed: "Not sent" }}
+      >
         <p>And which one has the fresher battery?</p>
       </Message>
     </Panel>
@@ -129,7 +154,9 @@ export const MessageSystem: S = {
   render: () => (
     <Panel>
       <Message role="system" time="14:00">
-        <p className="text-sm text-muted-foreground">The assistant can read robot states, the schedule and open incidents. It cannot move robots.</p>
+        <p className="text-sm text-muted-foreground">
+          The assistant can read robot states, the schedule and open incidents. It cannot move robots.
+        </p>
       </Message>
     </Panel>
   ),
@@ -149,7 +176,14 @@ export const MessageZhTw: S = {
         labels={messageLabels}
         footer={<MessageMeta model="Large" durationMs={2400} tokens={1204} locale={zhTW} labels={messageMetaLabels} />}
       >
-        <StreamingText text="兩台可以。巡邏犬 1715 在 23:40 結束停車場巡邏後就有空，整晚結束時電量 31 %。" phase="done" durationMs={2400} labels={streamingTextLabels} locale={zhTW} announce="status" />
+        <StreamingText
+          text="兩台可以。巡邏犬 1715 在 23:40 結束停車場巡邏後就有空，整晚結束時電量 31 %。"
+          phase="done"
+          durationMs={2400}
+          labels={streamingTextLabels}
+          locale={zhTW}
+          announce="status"
+        />
       </Message>
     </Panel>
   ),

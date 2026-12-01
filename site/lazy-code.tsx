@@ -49,7 +49,17 @@ function Path({ text }: { text: string }) {
  * opens, so mounting is opening. Until it arrives the frame is drawn with its title and `lines` empty lines, at the
  * listing's own height, so nothing moves when the code fills it.
  */
-export function LazyCode({ src, title, lang, lines }: { src: string; title: string; lang: "tsx" | "ts" | "css"; lines: number }) {
+export function LazyCode({
+  src,
+  title,
+  lang,
+  lines,
+}: {
+  src: string
+  title: string
+  lang: "tsx" | "ts" | "css"
+  lines: number
+}) {
   const [data, setData] = React.useState<CodeData | null>(() => loaded.get(src) ?? null)
   const [failed, setFailed] = React.useState(false)
   const [attempt, setAttempt] = React.useState(0)

@@ -24,7 +24,10 @@ export default async function ComponentLayout({ params, children }: Props) {
   const installBlock = <CodeBlock code={`npx shadcn add @syncrobotic/${item.name}`} lang="bash" title="Terminal" />
   // Fetched when the sheet opens (site/code-data.ts): a component's source was most of every tab's payload (robot-map's
   // 1.4 MB), on its Properties and Accessibility tabs too.
-  const sourceFiles = item.files.map((f) => ({ name: f.path.split("/").pop()!, code: <LazyCode {...sourceListing(f.path)} /> }))
+  const sourceFiles = item.files.map((f) => ({
+    name: f.path.split("/").pop()!,
+    code: <LazyCode {...sourceListing(f.path)} />,
+  }))
   const tabs = tabsOf(item.name)
 
   return (
@@ -37,7 +40,11 @@ export default async function ComponentLayout({ params, children }: Props) {
         description={item.description}
       />
       {/* The same head on every component page: the title with its version and status beside it, one line, then the tools. */}
-      <PageTitle title={item.title} lead={item.description} aside={meta && <VersionTag name={item.name} version={meta.version} beta={meta.status === "beta"} />} />
+      <PageTitle
+        title={item.title}
+        lead={item.description}
+        aside={meta && <VersionTag name={item.name} version={meta.version} beta={meta.status === "beta"} />}
+      />
       {/* On a phone the tools share one line in equal columns, so none is left alone on a line of its own; from 640 px they
           sit in a row at their own widths. All three are the same height. */}
       <div className="-mt-4 pb-6">
@@ -46,7 +53,11 @@ export default async function ComponentLayout({ params, children }: Props) {
           <CopyButton value={componentMarkdown(item.name) ?? ""} variant="outline" label="Copy as Markdown">
             Markdown
           </CopyButton>
-          <CopyButton value={aiPrompt(item.title, `/docs/components/${item.name}`, item.name)} variant="outline" label="Copy prompt for AI">
+          <CopyButton
+            value={aiPrompt(item.title, `/docs/components/${item.name}`, item.name)}
+            variant="outline"
+            label="Copy prompt for AI"
+          >
             Prompt
           </CopyButton>
           {/* Every item's source is here, a library's too (ros is a thousand lines): the page shows its API instead. */}

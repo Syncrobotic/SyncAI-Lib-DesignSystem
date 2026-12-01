@@ -3,7 +3,14 @@
 import * as React from "react"
 import { Code, ExternalLink, X } from "lucide-react"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
 import { loadCode } from "./lazy-code"
 
@@ -20,7 +27,11 @@ export function SidePanelContent({
   actions,
   children,
   ...props
-}: Omit<React.ComponentProps<typeof SheetContent>, "title" | "side"> & { title: string; description: string; actions?: React.ReactNode }) {
+}: Omit<React.ComponentProps<typeof SheetContent>, "title" | "side"> & {
+  title: string
+  description: string
+  actions?: React.ReactNode
+}) {
   return (
     <SheetContent side="right" className="max-w-none gap-0 p-0 sm:max-w-3xl" {...props}>
       <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-border bg-popover py-2 pr-2 pl-6">
@@ -70,7 +81,12 @@ export function CodeSheet({
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button variant={variant} size="sm" onPointerEnter={() => prefetch.forEach(loadCode)} onFocus={() => prefetch.forEach(loadCode)}>
+        <Button
+          variant={variant}
+          size="sm"
+          onPointerEnter={() => prefetch.forEach(loadCode)}
+          onFocus={() => prefetch.forEach(loadCode)}
+        >
           <Code aria-hidden="true" className="size-4" /> {label}
         </Button>
       </SheetTrigger>

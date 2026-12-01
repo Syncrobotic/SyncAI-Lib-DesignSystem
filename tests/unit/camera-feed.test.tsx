@@ -16,7 +16,11 @@ beforeEach(() => {
   vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(play as never)
   vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(pause as never)
   vi.spyOn(HTMLMediaElement.prototype, "load").mockImplementation(() => {})
-  Object.defineProperty(HTMLElement.prototype, "requestFullscreen", { configurable: true, writable: true, value: requestFullscreen })
+  Object.defineProperty(HTMLElement.prototype, "requestFullscreen", {
+    configurable: true,
+    writable: true,
+    value: requestFullscreen,
+  })
 })
 afterEach(() => {
   cleanup()
@@ -63,7 +67,9 @@ describe("CameraFeed states", () => {
 
   it("says Camera offline with the reason, and Reconnect only with onRetry", () => {
     const onRetry = vi.fn()
-    const { rerender } = render(<CameraFeed label="Front camera" status="offline" offlineReason="The robot is out of network range." />)
+    const { rerender } = render(
+      <CameraFeed label="Front camera" status="offline" offlineReason="The robot is out of network range." />,
+    )
     expect(screen.getByText("The robot is out of network range.")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "Reconnect" })).toBeNull()
     rerender(<CameraFeed label="Front camera" status="offline" onRetry={onRetry} />)
@@ -219,7 +225,13 @@ describe("CameraFeed labels", () => {
     vi.setSystemTime(new Date(2026, 10, 20, 14, 2, 31))
     const { root, frame, container } = setup({
       latencyMs: 90,
-      labels: { live: "En direct", latency: (ms) => `${ms} ms de retard`, stalled: "Figé", lastFrame: (t) => `dernière image ${t}`, formatTime: () => "2:02:31 PM" },
+      labels: {
+        live: "En direct",
+        latency: (ms) => `${ms} ms de retard`,
+        stalled: "Figé",
+        lastFrame: (t) => `dernière image ${t}`,
+        formatTime: () => "2:02:31 PM",
+      },
     })
     frame()
     expect(stateLine(container)).toContain("En direct")
@@ -262,7 +274,14 @@ describe("CameraFeed bare and onStateChange (0.29.0)", () => {
     frame()
     frame()
     // A new function on each render does not report the same state again.
-    rerender(<CameraFeed label="Front camera" source="Patrol dog 7F3A" src="/live.webm" onStateChange={(...a) => onStateChange(...a)} />)
+    rerender(
+      <CameraFeed
+        label="Front camera"
+        source="Patrol dog 7F3A"
+        src="/live.webm"
+        onStateChange={(...a) => onStateChange(...a)}
+      />,
+    )
     act(() => vi.advanceTimersByTime(2000))
     expect(onStateChange.mock.calls).toEqual([
       ["connecting", null],

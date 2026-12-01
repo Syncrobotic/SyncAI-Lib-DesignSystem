@@ -4,7 +4,15 @@ import { AlarmList, type AlarmData } from "@/registry/syncrobotic/ui/alarm"
 
 afterEach(cleanup)
 
-const a = (id: string, title: string): AlarmData => ({ id, title, priority: "high", source: "7F3A", time: "14:02", active: true, acknowledged: false })
+const a = (id: string, title: string): AlarmData => ({
+  id,
+  title,
+  priority: "high",
+  source: "7F3A",
+  time: "14:02",
+  active: true,
+  acknowledged: false,
+})
 
 describe("exit animations", () => {
   it("keeps a cleared alarm, hidden from assistive tech, until its disappear animation ends", () => {

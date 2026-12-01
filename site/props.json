@@ -2577,7 +2577,7 @@
      "name": "label",
      "type": "string",
      "required": true,
-     "description": ""
+     "description": "What the chart shows, for screen readers."
     }
    ],
    "inherits": [
@@ -2903,7 +2903,7 @@
      "name": "n",
      "type": "number",
      "required": true,
-     "description": ""
+     "description": "The source's number, 1-based."
     }
    ],
    "inherits": []
@@ -3828,7 +3828,7 @@
       {
        "name": "stale",
        "type": "(updatedAt?: string) => string",
-       "default": "(updatedAt) => (updatedAt ? `Showing data from ${updatedAt}. It may be out of date.` : \"This may be out of date: the last update did not arrive.\")",
+       "default": "(updatedAt) => updatedAt ? `Showing data from ${updatedAt}. It may be out of date.` : \"This may be out of date: the last update did not arrive.\"",
        "description": "The notice above stale content; `updatedAt` is the time as you wrote it, when you pass one."
       },
       {
@@ -6077,7 +6077,7 @@
       {
        "name": "distance",
        "type": "(metres: number, locale?: string) => string",
-       "default": "(m, locale) => (m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`)",
+       "default": "(m, locale) => m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`",
        "description": "The scale bar's length: \"50 m\", \"2 km\"."
       },
       {
@@ -6339,7 +6339,7 @@
       {
        "name": "distance",
        "type": "(metres: number, locale?: string) => string",
-       "default": "(m, locale) => (m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`)",
+       "default": "(m, locale) => m >= 1000 ? `${formatGeoNumber(m / 1000, 1, locale, 0)} km` : `${formatGeoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`",
        "description": "The scale bar's length: \"50 m\", \"2 km\"."
       },
       {
@@ -8569,7 +8569,7 @@
       {
        "name": "total",
        "type": "(shown: number, total: number, locale: string | undefined) => string",
-       "default": "(shown, total, locale) => (shown === total ? plural(total, \"line\", \"lines\", { locale }) : `${formatCount(shown, { locale })} of ${plural(total, \"line\", \"lines\", { locale })}`)",
+       "default": "(shown, total, locale) => shown === total ? plural(total, \"line\", \"lines\", { locale }) : `${formatCount(shown, { locale })} of ${plural(total, \"line\", \"lines\", { locale })}`",
        "description": "Footer: all lines, or the lines the filters show of them."
       },
       {
@@ -8653,7 +8653,7 @@
       {
        "name": "announce",
        "type": "(counts: { lines: number; errors: number; warnings: number; }, locale: string | undefined) => string",
-       "default": "({ lines, errors, warnings }, locale) => [plural(lines, \"new line\", \"new lines\", { locale }), errors && plural(errors, \"error\", \"errors\", { locale }), warnings && plural(warnings, \"warning\", \"warnings\", { locale })] .filter(Boolean) .join(\", \")",
+       "default": "({ lines, errors, warnings }, locale) => [plural(lines, \"new line\", \"new lines\", { locale }), errors && plural(errors, \"error\", \"errors\", { locale }), warnings && plural(warnings, \"warning\", \"warnings\", { locale })].filter(Boolean).join(\", \")",
        "description": "Said at most every 5 s while lines stream in (see `announce`)."
       },
       {
@@ -9411,7 +9411,7 @@
       {
        "name": "jumpLabel",
        "type": "(n: number, locale: string | undefined) => string",
-       "default": "(n, locale) => (n > 0 ? `Jump to latest, ${formatCount(n, { locale })} new ${n === 1 ? \"message\" : \"messages\"}` : \"Jump to latest\")",
+       "default": "(n, locale) => n > 0 ? `Jump to latest, ${formatCount(n, { locale })} new ${n === 1 ? \"message\" : \"messages\"}` : \"Jump to latest\"",
        "description": "Its accessible name: \"Jump to latest, 3 new messages\"."
       },
       {
@@ -12337,13 +12337,13 @@
       {
        "name": "jointValue",
        "type": "(value: number, type: RobotModelJointType) => string",
-       "default": "(value, type) => (type === \"prismatic\" || type === \"planar\" || type === \"floating\" ? millimetres(value) : degrees(value))",
+       "default": "(value, type) => type === \"prismatic\" || type === \"planar\" || type === \"floating\" ? millimetres(value) : degrees(value)",
        "description": "A joint's value in words: degrees for revolute and continuous joints, millimetres for prismatic ones (ROS sends radians and metres). Planar and floating joints are written with `poseValue` instead."
       },
       {
        "name": "poseValue",
        "type": "(values: readonly number[], type: \"planar\" | \"floating\") => string",
-       "default": "(values, type) => POSE_AXES[type] .flatMap(([axis, angle], i) => { const v = values[i] return v === undefined || !Number.isFinite(v) ? [] : [`${axis} ${angle ? degrees(v) : millimetres(v)}`] }) .join(\", \")",
+       "default": "(values, type) => POSE_AXES[type].flatMap(([axis, angle], i) => { const v = values[i] return v === undefined || !Number.isFinite(v) ? [] : [`${axis} ${angle ? degrees(v) : millimetres(v)}`] }).join(\", \")",
        "description": "A planar ([x, y, θ]) or floating ([x, y, z, roll, pitch, yaw]) joint's value in words, each component with its own unit: \"x 120 mm, y −40 mm, θ 30°\". Components that are not finite numbers are left out."
       },
       {
@@ -14467,7 +14467,7 @@
       {
        "name": "windowOption",
        "type": "(ms: number) => string",
-       "default": "(ms) => (ms < 60_000 ? `${Math.round(ms / 1000)} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${Math.round(ms / 3_600_000)} h`)",
+       "default": "(ms) => ms < 60_000 ? `${Math.round(ms / 1000)} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${Math.round(ms / 3_600_000)} h`",
        "description": "A window, as written on its segment: 30 000 → \"30 s\", 120 000 → \"2 min\"."
       },
       {
@@ -14696,7 +14696,7 @@
       {
        "name": "queued",
        "type": "(position: number | undefined, locale: string | undefined) => string",
-       "default": "(position, locale) => (position === undefined ? \"Waiting in the queue\" : position <= 1 ? \"Next in the queue\" : `Number ${formatCount(position, { locale })} in the queue`)",
+       "default": "(position, locale) => position === undefined ? \"Waiting in the queue\" : position <= 1 ? \"Next in the queue\" : `Number ${formatCount(position, { locale })} in the queue`",
        "description": "In the queue: with the place in it (1 is next), or without one."
       },
       {
@@ -14714,7 +14714,7 @@
       {
        "name": "done",
        "type": "(timing: StreamingTextTiming, locale: string | undefined) => string",
-       "default": "({ durationMs, firstTokenMs }, locale) => [durationMs === undefined ? \"Done\" : `Done in ${formatDuration(durationMs, locale)}`, firstTokenMs !== undefined && `first token ${formatDuration(firstTokenMs, locale)}`] .filter(Boolean) .join(\" · \")",
+       "default": "({ durationMs, firstTokenMs }, locale) => [durationMs === undefined ? \"Done\" : `Done in ${formatDuration(durationMs, locale)}`, firstTokenMs !== undefined && `first token ${formatDuration(firstTokenMs, locale)}`].filter(Boolean).join(\" · \")",
        "description": "Finished: with how long it took and how long until the first token, when known."
       },
       {
@@ -16465,7 +16465,7 @@
       {
        "name": "problems",
        "type": "(n: number, locale: string | undefined) => string",
-       "default": "(n, locale) => (n === 0 ? \"No problems left\" : n === 1 ? \"1 problem\" : `${formatCount(n, { locale })} problems`)",
+       "default": "(n, locale) => n === 0 ? \"No problems left\" : n === 1 ? \"1 problem\" : `${formatCount(n, { locale })} problems`",
        "description": "Said (throttled) when the number of problems changes."
       },
       {

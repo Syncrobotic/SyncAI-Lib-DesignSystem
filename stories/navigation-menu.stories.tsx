@@ -2,7 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { BookOpen, Bot, Cpu, Joystick, Map, Menu, ShieldCheck, Warehouse } from "lucide-react"
 import { ChargingDock } from "@/registry/syncrobotic/ui/robot-icons"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import {
   NavigationMenu,
   NavigationMenuCard,
@@ -32,16 +40,36 @@ function Products({ defaultValue }: { defaultValue?: string }) {
           <NavigationMenuContent>
             <ul className="grid w-72 gap-1 @xl:w-120 @xl:grid-cols-2">
               <li>
-                <NavigationMenuCard href="#patrol" icon={<ShieldCheck />} title="Patrol dog" description="Four-legged security patrol, day and night." />
+                <NavigationMenuCard
+                  href="#patrol"
+                  icon={<ShieldCheck />}
+                  title="Patrol dog"
+                  description="Four-legged security patrol, day and night."
+                />
               </li>
               <li>
-                <NavigationMenuCard href="#courier" icon={<Bot />} title="Courier" description="Indoor delivery between floors and halls." />
+                <NavigationMenuCard
+                  href="#courier"
+                  icon={<Bot />}
+                  title="Courier"
+                  description="Indoor delivery between floors and halls."
+                />
               </li>
               <li>
-                <NavigationMenuCard href="#inspector" icon={<Cpu />} title="Inspector" description="Thermal and gauge reading on fixed routes." />
+                <NavigationMenuCard
+                  href="#inspector"
+                  icon={<Cpu />}
+                  title="Inspector"
+                  description="Thermal and gauge reading on fixed routes."
+                />
               </li>
               <li>
-                <NavigationMenuCard href="#dock" icon={<ChargingDock />} title="Dock" description="Charging and remote updates." />
+                <NavigationMenuCard
+                  href="#dock"
+                  icon={<ChargingDock />}
+                  title="Dock"
+                  description="Charging and remote updates."
+                />
               </li>
             </ul>
           </NavigationMenuContent>
@@ -93,7 +121,10 @@ function SiteMenu() {
               <span className="text-xs font-medium text-muted-foreground">{group}</span>
               {links.map((l) => (
                 <SheetClose asChild key={l}>
-                  <a href={`#${l.toLowerCase().replace(/\s+/g, "-")}`} className="press flex h-(--h-md) items-center rounded-sm px-3 text-sm hover:bg-accent">
+                  <a
+                    href={`#${l.toLowerCase().replace(/\s+/g, "-")}`}
+                    className="flex h-(--h-md) press items-center rounded-sm px-3 text-sm hover:bg-accent"
+                  >
                     {l}
                   </a>
                 </SheetClose>
@@ -101,7 +132,10 @@ function SiteMenu() {
             </div>
           ))}
           <SheetClose asChild>
-            <a href="#docs" className="press flex h-(--h-md) items-center rounded-sm px-3 text-sm font-medium hover:bg-accent">
+            <a
+              href="#docs"
+              className="flex h-(--h-md) press items-center rounded-sm px-3 text-sm font-medium hover:bg-accent"
+            >
               Docs
             </a>
           </SheetClose>
@@ -207,10 +241,18 @@ export const NavigationMenuFeatured: S = {
                 </NavigationMenuLink>
                 <ul className="flex flex-col gap-1">
                   <li>
-                    <NavigationMenuCard href="#maps" title="Mapping a site" description="Walk the robot once to build the map." />
+                    <NavigationMenuCard
+                      href="#maps"
+                      title="Mapping a site"
+                      description="Walk the robot once to build the map."
+                    />
                   </li>
                   <li>
-                    <NavigationMenuCard href="#routes" title="Routes and schedules" description="Patrols by time of day." />
+                    <NavigationMenuCard
+                      href="#routes"
+                      title="Routes and schedules"
+                      description="Patrols by time of day."
+                    />
                   </li>
                   <li>
                     <NavigationMenuCard href="#alarms" title="Alarms" description="Who is told, and how fast." />
@@ -244,7 +286,7 @@ export const NavigationMenuSiteHeader: S = {
         <div className="flex items-center gap-2">
           <a
             href="#contact"
-            className="press flex h-(--h-sm) shrink-0 items-center rounded-sm bg-primary px-3 text-sm font-medium whitespace-nowrap text-primary-foreground"
+            className="flex h-(--h-sm) shrink-0 press items-center rounded-sm bg-primary px-3 text-sm font-medium whitespace-nowrap text-primary-foreground"
           >
             Talk to us
           </a>
@@ -267,7 +309,11 @@ export const NavigationMenuActive: S = {
               <ul className="flex w-48 flex-col">
                 {["Robots", "Docks", "Maps"].map((t) => (
                   <li key={t}>
-                    <NavigationMenuLink href={`#${t.toLowerCase()}`} active={t === "Robots"} aria-current={t === "Robots" ? "page" : undefined}>
+                    <NavigationMenuLink
+                      href={`#${t.toLowerCase()}`}
+                      active={t === "Robots"}
+                      aria-current={t === "Robots" ? "page" : undefined}
+                    >
                       {t}
                     </NavigationMenuLink>
                   </li>
@@ -306,7 +352,10 @@ export const NavigationMenuColumns: S = {
                     <ul className="flex flex-col">
                       {(links as string[]).map((l) => (
                         <li key={l}>
-                          <NavigationMenuLink href={`#${l.toLowerCase().replace(/ /g, "-")}`} className="px-2 py-2 @xl:px-3">
+                          <NavigationMenuLink
+                            href={`#${l.toLowerCase().replace(/ /g, "-")}`}
+                            className="px-2 py-2 @xl:px-3"
+                          >
                             {l}
                           </NavigationMenuLink>
                         </li>
@@ -333,7 +382,12 @@ export const NavigationMenuSeeAll: S = {
             <NavigationMenuTrigger>Robots</NavigationMenuTrigger>
             <NavigationMenuContent>
               <div className="flex w-72 flex-col">
-                <NavigationMenuCard href="#patrol" icon={<ShieldCheck />} title="Patrol dog" description="Security patrol, day and night." />
+                <NavigationMenuCard
+                  href="#patrol"
+                  icon={<ShieldCheck />}
+                  title="Patrol dog"
+                  description="Security patrol, day and night."
+                />
                 <NavigationMenuCard href="#courier" icon={<Bot />} title="Courier" description="Indoor delivery." />
                 <NavigationMenuLink href="#all" className="mt-1 border-t border-border pt-3 text-sm font-medium">
                   All robots →
@@ -391,7 +445,11 @@ export const NavigationMenuWithTags: S = {
                       title={
                         <span className="flex items-center gap-2">
                           {f.t}
-                          {f.tag && <span className="rounded-xs px-1 text-xs font-normal text-muted-foreground ring-1 ring-border ring-inset">{f.tag}</span>}
+                          {f.tag && (
+                            <span className="rounded-xs px-1 text-xs font-normal text-muted-foreground ring-1 ring-border ring-inset">
+                              {f.tag}
+                            </span>
+                          )}
                         </span>
                       }
                       description={f.d}
@@ -420,10 +478,20 @@ export const NavigationMenuLearnOpen: S = {
             <NavigationMenuContent>
               <ul className="flex w-72 flex-col gap-1 @xl:w-80">
                 <li>
-                  <NavigationMenuCard href="#maps" icon={<Map />} title="Mapping a site" description="Walk the robot once to build the map." />
+                  <NavigationMenuCard
+                    href="#maps"
+                    icon={<Map />}
+                    title="Mapping a site"
+                    description="Walk the robot once to build the map."
+                  />
                 </li>
                 <li>
-                  <NavigationMenuCard href="#cpu" icon={<Cpu />} title="Updating firmware" description="Rollouts robot by robot, with a way back." />
+                  <NavigationMenuCard
+                    href="#cpu"
+                    icon={<Cpu />}
+                    title="Updating firmware"
+                    description="Rollouts robot by robot, with a way back."
+                  />
                 </li>
               </ul>
             </NavigationMenuContent>

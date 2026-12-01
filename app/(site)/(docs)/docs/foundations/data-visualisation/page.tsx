@@ -12,23 +12,58 @@ export const metadata: Metadata = metaFor("data-visualisation")
 
 // The job decides the form; the form decides the item. Sometimes the answer is not a chart.
 const forms: { job: string; form: string; items: string[] }[] = [
-  { job: "One number someone acts on", form: "The number itself, large, with its unit and change", items: ["radial-chart-goal"] },
-  { job: "A level within a known range", form: "A meter, neutral until it crosses a threshold", items: ["meter", "radial-chart-battery"] },
-  { job: "A value over time", form: "A line, one y axis", items: ["line-chart-telemetry", "line-chart-limit", "line-chart-compare"] },
-  { job: "How a whole splits, over time", form: "Stacked areas that add up to the whole", items: ["area-chart-fleet-states", "area-chart-cumulative"] },
-  { job: "Compare categories", form: "Bars from zero, sorted unless the order means something", items: ["bar-chart-missions", "bar-chart-ranked", "bar-chart-stacked"] },
-  { job: "The top few categories, in a card or a cell", form: "A ranked bar list: one hue, each value written in its row", items: ["bar-list"] },
+  {
+    job: "One number someone acts on",
+    form: "The number itself, large, with its unit and change",
+    items: ["radial-chart-goal"],
+  },
+  {
+    job: "A level within a known range",
+    form: "A meter, neutral until it crosses a threshold",
+    items: ["meter", "radial-chart-battery"],
+  },
+  {
+    job: "A value over time",
+    form: "A line, one y axis",
+    items: ["line-chart-telemetry", "line-chart-limit", "line-chart-compare"],
+  },
+  {
+    job: "How a whole splits, over time",
+    form: "Stacked areas that add up to the whole",
+    items: ["area-chart-fleet-states", "area-chart-cumulative"],
+  },
+  {
+    job: "Compare categories",
+    form: "Bars from zero, sorted unless the order means something",
+    items: ["bar-chart-missions", "bar-chart-ranked", "bar-chart-stacked"],
+  },
+  {
+    job: "The top few categories, in a card or a cell",
+    form: "A ranked bar list: one hue, each value written in its row",
+    items: ["bar-list"],
+  },
   { job: "Above and below a target", form: "Bars in one hue around a drawn zero", items: ["bar-chart-variance"] },
   { job: "When something happens (day × hour)", form: "A heatmap in one hue", items: ["heatmap-week-hours"] },
   { job: "Where something happens", form: "A heatmap by zone, with each cell's number", items: ["heatmap-zones"] },
-  { job: "How one value is spread", form: "A histogram: equal bins that touch, one hue, the median drawn", items: ["histogram-battery"] },
-  { job: "The steps of a run, or events in order", form: "Not a chart: a trace or a timeline", items: ["trace", "timeline"] },
+  {
+    job: "How one value is spread",
+    form: "A histogram: equal bins that touch, one hue, the median drawn",
+    items: ["histogram-battery"],
+  },
+  {
+    job: "The steps of a run, or events in order",
+    form: "Not a chart: a trace or a timeline",
+    items: ["trace", "timeline"],
+  },
   { job: "Exact values, or many columns", form: "Not a chart: a table", items: ["data-grid"] },
 ]
 
 const components = new Set(["meter", "bar-list", "trace", "timeline", "data-grid"])
 const ItemLink = ({ name }: { name: string }) => (
-  <Link href={components.has(name) ? `/docs/components/${name}` : blockHref(name)} className="inline-flex min-h-(--h-sm) items-center font-mono text-xs underline underline-offset-4">
+  <Link
+    href={components.has(name) ? `/docs/components/${name}` : blockHref(name)}
+    className="inline-flex min-h-(--h-sm) items-center font-mono text-xs underline underline-offset-4"
+  >
     {name}
   </Link>
 )
@@ -111,12 +146,23 @@ const LineSwatch = ({ n, dash }: { n: number; dash?: string }) => (
 
 // Two tiny charts for the rules below, drawn with the same tokens as the kit's charts.
 const Lines = ({ dual }: { dual?: boolean }) => (
-  <svg viewBox="0 0 200 90" className="h-24 w-56" role="img" aria-label={dual ? "One chart with two y axes" : "Two charts, one axis each"}>
+  <svg
+    viewBox="0 0 200 90"
+    className="h-24 w-56"
+    role="img"
+    aria-label={dual ? "One chart with two y axes" : "Two charts, one axis each"}
+  >
     {dual ? (
       <>
         <line x1="20" y1="80" x2="180" y2="80" stroke="var(--border)" />
         <polyline points="20,60 60,50 100,55 140,30 180,35" fill="none" stroke="var(--chart-1)" strokeWidth="2" />
-        <polyline points="20,20 60,40 100,30 140,55 180,45" fill="none" stroke="var(--chart-2)" strokeWidth="2" strokeDasharray="6 4" />
+        <polyline
+          points="20,20 60,40 100,30 140,55 180,45"
+          fill="none"
+          stroke="var(--chart-2)"
+          strokeWidth="2"
+          strokeDasharray="6 4"
+        />
         <text x="4" y="24" className="fill-muted-foreground" fontSize="9">
           °C
         </text>
@@ -129,18 +175,39 @@ const Lines = ({ dual }: { dual?: boolean }) => (
         <line x1="10" y1="38" x2="190" y2="38" stroke="var(--border)" />
         <polyline points="10,30 55,24 100,27 145,10 190,13" fill="none" stroke="var(--chart-1)" strokeWidth="2" />
         <line x1="10" y1="86" x2="190" y2="86" stroke="var(--border)" />
-        <polyline points="10,52 55,68 100,60 145,80 190,74" fill="none" stroke="var(--chart-2)" strokeWidth="2" strokeDasharray="6 4" />
+        <polyline
+          points="10,52 55,68 100,60 145,80 190,74"
+          fill="none"
+          stroke="var(--chart-2)"
+          strokeWidth="2"
+          strokeDasharray="6 4"
+        />
       </>
     )}
   </svg>
 )
 
 const Bars = ({ status }: { status?: boolean }) => (
-  <svg viewBox="0 0 200 90" className="h-24 w-56" role="img" aria-label={status ? "Bars coloured green, amber and red by rank" : "Bars in one hue with the one over the limit marked"}>
+  <svg
+    viewBox="0 0 200 90"
+    className="h-24 w-56"
+    role="img"
+    aria-label={
+      status ? "Bars coloured green, amber and red by rank" : "Bars in one hue with the one over the limit marked"
+    }
+  >
     <line x1="10" y1="84" x2="190" y2="84" stroke="var(--border)" />
     {[50, 34, 62, 28, 74].map((h, i) => {
       const over = h > 70
-      const fill = status ? (h > 60 ? "var(--danger)" : h > 40 ? "var(--warning)" : "var(--success)") : over ? "var(--warning)" : "var(--chart-1)"
+      const fill = status
+        ? h > 60
+          ? "var(--danger)"
+          : h > 40
+            ? "var(--warning)"
+            : "var(--success)"
+        : over
+          ? "var(--warning)"
+          : "var(--chart-1)"
       return <rect key={i} x={20 + i * 36} y={84 - h} width="22" height={h} rx="3" fill={fill} />
     })}
     {!status && <line x1="10" y1="14" x2="190" y2="14" stroke="var(--muted-foreground)" strokeDasharray="4 3" />}
@@ -149,19 +216,69 @@ const Bars = ({ status }: { status?: boolean }) => (
 
 // Annotations on images: line style first, colour second. Each mark is drawn twice, the halo (2 px wider) under the stroke.
 const annotationKinds = [
-  { key: "predicted", label: "Predicted", line: "Solid, 2 px", dash: undefined, width: 2, fade: false, means: "What the model found" },
-  { key: "truth", label: "Ground truth", line: "Dashed 6 4, 2 px", dash: "6 4", width: 2, fade: false, means: "What a person labelled" },
-  { key: "previous", label: "Previous version", line: "Dotted, faded", dash: "0 5", width: 2, fade: true, means: "The same label in the last version" },
-  { key: "selected", label: "Selected", line: "Solid, 3 px, handles", dash: undefined, width: 3, fade: false, means: "The one being edited" },
+  {
+    key: "predicted",
+    label: "Predicted",
+    line: "Solid, 2 px",
+    dash: undefined,
+    width: 2,
+    fade: false,
+    means: "What the model found",
+  },
+  {
+    key: "truth",
+    label: "Ground truth",
+    line: "Dashed 6 4, 2 px",
+    dash: "6 4",
+    width: 2,
+    fade: false,
+    means: "What a person labelled",
+  },
+  {
+    key: "previous",
+    label: "Previous version",
+    line: "Dotted, faded",
+    dash: "0 5",
+    width: 2,
+    fade: true,
+    means: "The same label in the last version",
+  },
+  {
+    key: "selected",
+    label: "Selected",
+    line: "Solid, 3 px, handles",
+    dash: undefined,
+    width: 3,
+    fade: false,
+    means: "The one being edited",
+  },
 ] as const
 type AnnotationKind = (typeof annotationKinds)[number]
 
-const strokeClass = { predicted: "stroke-annotate-predicted", truth: "stroke-annotate-truth", previous: "stroke-annotate-previous", selected: "stroke-annotate-selected" } as const
-const fillClass = { predicted: "fill-annotate-predicted", truth: "fill-annotate-truth", previous: "fill-annotate-previous", selected: "fill-annotate-selected" } as const
+const strokeClass = {
+  predicted: "stroke-annotate-predicted",
+  truth: "stroke-annotate-truth",
+  previous: "stroke-annotate-previous",
+  selected: "stroke-annotate-selected",
+} as const
+const fillClass = {
+  predicted: "fill-annotate-predicted",
+  truth: "fill-annotate-truth",
+  previous: "fill-annotate-previous",
+  selected: "fill-annotate-selected",
+} as const
 
 /** One box: the halo, then the stroke, in the kind's line style; the selected one gets square handles at its corners. */
 function AnnotationBox({ kind, x, y, w, h }: { kind: AnnotationKind; x: number; y: number; w: number; h: number }) {
-  const common = { x, y, width: w, height: h, fill: "none", strokeDasharray: kind.dash, strokeLinecap: kind.dash === "0 5" ? ("round" as const) : undefined }
+  const common = {
+    x,
+    y,
+    width: w,
+    height: h,
+    fill: "none",
+    strokeDasharray: kind.dash,
+    strokeLinecap: kind.dash === "0 5" ? ("round" as const) : undefined,
+  }
   return (
     <g style={kind.fade ? { opacity: "var(--annotate-fade)" } : undefined}>
       <rect {...common} className="stroke-annotate-halo" strokeWidth={kind.width + 2} />
@@ -172,7 +289,17 @@ function AnnotationBox({ kind, x, y, w, h }: { kind: AnnotationKind; x: number; 
           [x + w, y],
           [x, y + h],
           [x + w, y + h],
-        ].map(([cx, cy]) => <rect key={`${cx}-${cy}`} x={cx - 4} y={cy - 4} width="8" height="8" className="fill-annotate-halo stroke-annotate-selected" strokeWidth="2" />)}
+        ].map(([cx, cy]) => (
+          <rect
+            key={`${cx}-${cy}`}
+            x={cx - 4}
+            y={cy - 4}
+            width="8"
+            height="8"
+            className="fill-annotate-halo stroke-annotate-selected"
+            strokeWidth="2"
+          />
+        ))}
     </g>
   )
 }
@@ -187,7 +314,14 @@ function AnnotationPoint({ kind, x, y }: { kind: AnnotationKind; x: number; y: n
       {filled ? (
         <circle cx={x} cy={y} r={r} className={fillClass[kind.key]} />
       ) : (
-        <circle cx={x} cy={y} r={r - kind.width / 2} fill="none" className={strokeClass[kind.key]} strokeWidth={kind.width} />
+        <circle
+          cx={x}
+          cy={y}
+          r={r - kind.width / 2}
+          fill="none"
+          className={strokeClass[kind.key]}
+          strokeWidth={kind.width}
+        />
       )}
     </g>
   )
@@ -251,8 +385,26 @@ function AnnotationLegend() {
         <li key={k.key} className="flex items-center gap-3 text-sm">
           <svg viewBox="0 0 40 16" className="h-4 w-10 shrink-0" aria-hidden="true">
             <g style={k.fade ? { opacity: "var(--annotate-fade)" } : undefined}>
-              <line x1="4" y1="8" x2="36" y2="8" className="stroke-annotate-halo" strokeWidth={k.width + 2} strokeDasharray={k.dash} strokeLinecap={k.dash === "0 5" ? "round" : undefined} />
-              <line x1="4" y1="8" x2="36" y2="8" className={strokeClass[k.key]} strokeWidth={k.width} strokeDasharray={k.dash} strokeLinecap={k.dash === "0 5" ? "round" : undefined} />
+              <line
+                x1="4"
+                y1="8"
+                x2="36"
+                y2="8"
+                className="stroke-annotate-halo"
+                strokeWidth={k.width + 2}
+                strokeDasharray={k.dash}
+                strokeLinecap={k.dash === "0 5" ? "round" : undefined}
+              />
+              <line
+                x1="4"
+                y1="8"
+                x2="36"
+                y2="8"
+                className={strokeClass[k.key]}
+                strokeWidth={k.width}
+                strokeDasharray={k.dash}
+                strokeLinecap={k.dash === "0 5" ? "round" : undefined}
+              />
             </g>
           </svg>
           <span className="font-medium">{k.label}</span>
@@ -271,7 +423,11 @@ export default function DataVisualisationPage() {
         lead="A chart answers one question for someone who is also watching robots. Pick the form from the question, colour each mark by the job it does, and keep everything else quiet. The palette below is checked for colour blindness on every build."
       />
 
-      <Section id="form" title="Pick the form first" lead="Colour comes last. Most bad charts start by picking colours; start from what the reader has to do.">
+      <Section
+        id="form"
+        title="Pick the form first"
+        lead="Colour comes last. Most bad charts start by picking colours; start from what the reader has to do."
+      >
         <TokenTable
           head={["The job", "Form", "In the kit"]}
           rows={forms.map((f) => [
@@ -290,7 +446,11 @@ export default function DataVisualisationPage() {
         />
       </Section>
 
-      <Section id="colour" title="Colour by job" lead="Four jobs, one rule each. A mark gets colour for one of these reasons or it stays neutral.">
+      <Section
+        id="colour"
+        title="Colour by job"
+        lead="Four jobs, one rule each. A mark gets colour for one of these reasons or it stays neutral."
+      >
         <TokenTable
           head={["Job", "Means", "Tokens", "Rule"]}
           rows={jobs.map((j) => [
@@ -320,19 +480,23 @@ export default function DataVisualisationPage() {
                 <LineSwatch n={s.n} dash={s.dash} />
                 <span className="font-mono">--chart-{s.n}</span>
                 <span className="text-muted-foreground tabular-nums">
-                  {contrast(`chart-${s.n}`, "card", "light")!.toFixed(1)}:1 · {contrast(`chart-${s.n}`, "card", "dark")!.toFixed(1)}:1
+                  {contrast(`chart-${s.n}`, "card", "light")!.toFixed(1)}:1 ·{" "}
+                  {contrast(`chart-${s.n}`, "card", "dark")!.toFixed(1)}:1
                 </span>
               </div>
             </div>
           ))}
         </div>
         <p className="text-sm text-muted-foreground">
-          Contrast against a card, light · dark. The accent is the SYNCROBOTIC brand indigo ({hex(1, "light")} in light, the same hue in every mode), chroma{" "}
-          {chroma(hex(1, "light")).toFixed(2)}; the greys are {chroma(hex(2, "light")).toFixed(2)} or less, so only the series that matters has colour. The
-          accent and all three graphite steps are at least 3:1, the minimum for a mark. Other is the quietest of them (
-          {contrast("chart-4", "card", "light")!.toFixed(1)}:1 in light, {contrast("chart-4", "card", "dark")!.toFixed(1)}:1 in dark): it recedes, and is still a shape you can see on its own. The baseline is the graphite mid, always dashed. Words and
-          numbers drawn on a chart colour take its ink, <Code>text-chart-1-foreground</Code> to <Code>text-chart-5-foreground</Code>: white or
-          near-black, 4.5:1 or more on its colour in every mode.
+          Contrast against a card, light · dark. The accent is the SYNCROBOTIC brand indigo ({hex(1, "light")} in light,
+          the same hue in every mode), chroma {chroma(hex(1, "light")).toFixed(2)}; the greys are{" "}
+          {chroma(hex(2, "light")).toFixed(2)} or less, so only the series that matters has colour. The accent and all
+          three graphite steps are at least 3:1, the minimum for a mark. Other is the quietest of them (
+          {contrast("chart-4", "card", "light")!.toFixed(1)}:1 in light,{" "}
+          {contrast("chart-4", "card", "dark")!.toFixed(1)}:1 in dark): it recedes, and is still a shape you can see on
+          its own. The baseline is the graphite mid, always dashed. Words and numbers drawn on a chart colour take its
+          ink, <Code>text-chart-1-foreground</Code> to <Code>text-chart-5-foreground</Code>: white or near-black, 4.5:1
+          or more on its colour in every mode.
         </p>
       </Section>
 
@@ -343,28 +507,34 @@ export default function DataVisualisationPage() {
       >
         <TokenTable
           head={["Slots", ...modes.map((m) => m.label)]}
-          rows={seriesPairs.map(([a, b]) => [<PairName key="p" a={a} b={b} />, ...modes.map((m) => <Delta key={m.mode} a={a} b={b} mode={m.mode} />)])}
+          rows={seriesPairs.map(([a, b]) => [
+            <PairName key="p" a={a} b={b} />,
+            ...modes.map((m) => <Delta key={m.mode} a={a} b={b} mode={m.mode} />),
+          ])}
         />
         <div className="flex flex-col gap-2">
           <h3 className="font-medium">Line style carries the series too</h3>
           <p className="text-sm text-muted-foreground">
-            The chart gives each line and area outline its style by its place in the config, and the legend and tooltip draw it, so the series read in
-            grey print and to anyone who cannot tell the accent from a grey.
+            The chart gives each line and area outline its style by its place in the config, and the legend and tooltip
+            draw it, so the series read in grey print and to anyone who cannot tell the accent from a grey.
           </p>
           <ul className="flex flex-col gap-2 text-sm">
             {slots.slice(0, 3).map((s) => (
               <li key={s.n} className="flex items-center gap-3">
                 <LineSwatch n={s.n} dash={s.dash} />
                 <span className="font-medium">{s.name}</span>
-                <span className="text-muted-foreground">{s.dash ? (s.n === 2 ? "Dashed, 6 4" : "Dotted, 1.5 3.5") : "Solid"}</span>
+                <span className="text-muted-foreground">
+                  {s.dash ? (s.n === 2 ? "Dashed, 6 4" : "Dotted, 1.5 3.5") : "Solid"}
+                </span>
               </li>
             ))}
           </ul>
         </div>
         <p className="text-sm text-muted-foreground">
-          A fourth series is never a new colour: fold the rest into Other (slot 4), highlight the one that matters and grey the others, or split the chart into
-          small multiples, one series each, all in the accent. Scatter plots and maps, where any two marks touch, keep to the accent and one grey. Blue, green,
-          amber and red are status, never a series. Simulation: Machado, Oliveira and Fernandes (2009); ΔE in OKLab.
+          A fourth series is never a new colour: fold the rest into Other (slot 4), highlight the one that matters and
+          grey the others, or split the chart into small multiples, one series each, all in the accent. Scatter plots
+          and maps, where any two marks touch, keep to the accent and one grey. Blue, green, amber and red are status,
+          never a series. Simulation: Machado, Oliveira and Fernandes (2009); ΔE in OKLab.
         </p>
       </Section>
 
@@ -386,7 +556,10 @@ export default function DataVisualisationPage() {
 
       <Section id="rules" title="Rules">
         <DoDont
-          good={{ visual: <Lines />, text: "Two measures, two charts on the same time axis. Each reads against its own scale." }}
+          good={{
+            visual: <Lines />,
+            text: "Two measures, two charts on the same time axis. Each reads against its own scale.",
+          }}
           bad={{
             visual: <Lines dual />,
             text: "Put two scales on one chart. Where the lines cross means nothing, and the reader has to work out which axis is whose.",
@@ -409,12 +582,42 @@ export default function DataVisualisationPage() {
         <TokenTable
           head={["Layer", "Drawn with", "Why"]}
           rows={[
-            ["Floor and scans", <Code key="c">--map, --map-point</Code>, "Grey, the quietest layer: it is where things happen, not what happens."],
-            ["Grid, zones and walls", <Code key="c">--edge, --map-point outline</Code>, "Hairlines, no fills. A safety zone is named with its icon (SafetyZone) and a word, not painted red."],
-            ["Route being driven", <Code key="c">--info, dashed</Code>, "A process someone waits on: the one place blue appears on the map."],
-            ["Robots", <Code key="c">StatusGlyph + ID</Code>, "The status shape and the robot's ID, as in every list; colour only when a robot needs attention. The selected one gets the focus ring's ink."],
-            ["Density over the floor", <Code key="c">--chart-1 ramp</Code>, "The accent's ramp over the grey scans, with a scale: the one colour on the floor."],
-          ].map((r) => r.map((c, i) => (typeof c === "string" ? <span key={i} className={i === 0 ? "font-medium" : "text-muted-foreground"}>{c}</span> : c)))}
+            [
+              "Floor and scans",
+              <Code key="c">--map, --map-point</Code>,
+              "Grey, the quietest layer: it is where things happen, not what happens.",
+            ],
+            [
+              "Grid, zones and walls",
+              <Code key="c">--edge, --map-point outline</Code>,
+              "Hairlines, no fills. A safety zone is named with its icon (SafetyZone) and a word, not painted red.",
+            ],
+            [
+              "Route being driven",
+              <Code key="c">--info, dashed</Code>,
+              "A process someone waits on: the one place blue appears on the map.",
+            ],
+            [
+              "Robots",
+              <Code key="c">StatusGlyph + ID</Code>,
+              "The status shape and the robot's ID, as in every list; colour only when a robot needs attention. The selected one gets the focus ring's ink.",
+            ],
+            [
+              "Density over the floor",
+              <Code key="c">--chart-1 ramp</Code>,
+              "The accent's ramp over the grey scans, with a scale: the one colour on the floor.",
+            ],
+          ].map((r) =>
+            r.map((c, i) =>
+              typeof c === "string" ? (
+                <span key={i} className={i === 0 ? "font-medium" : "text-muted-foreground"}>
+                  {c}
+                </span>
+              ) : (
+                c
+              ),
+            ),
+          )}
         />
       </Section>
 
@@ -443,7 +646,8 @@ export default function DataVisualisationPage() {
             </span>,
             <Code key="t">--annotate-{k.key}</Code>,
             <span key="c" className="font-mono text-xs whitespace-nowrap tabular-nums">
-              {contrast(`annotate-${k.key}`, "annotate-halo", "light")!.toFixed(1)}:1 · {contrast(`annotate-${k.key}`, "annotate-halo", "dark")!.toFixed(1)}:1
+              {contrast(`annotate-${k.key}`, "annotate-halo", "light")!.toFixed(1)}:1 ·{" "}
+              {contrast(`annotate-${k.key}`, "annotate-halo", "dark")!.toFixed(1)}:1
             </span>,
           ])}
         />
@@ -460,7 +664,11 @@ export default function DataVisualisationPage() {
         />
       </Section>
 
-      <Section id="motion" title="Motion and hover" lead="Movement only marks a change of state, so charts do not perform.">
+      <Section
+        id="motion"
+        title="Motion and hover"
+        lead="Movement only marks a change of state, so charts do not perform."
+      >
         <Rules
           rules={[
             "The chart fades in when it mounts (--motion-base). Marks do not grow or slide in; nothing moves under reduced motion.",

@@ -1,4 +1,4 @@
-// @syncrobotic/record-form v0.61.0 · update: npx shadcn add @syncrobotic/record-form --overwrite
+// @syncrobotic/record-form v0.64.0 · update: npx shadcn add @syncrobotic/record-form --overwrite
 "use client"
 
 import * as React from "react"
@@ -27,7 +27,9 @@ function validate(v: { name: string; robot: string; start: string }): Errors {
 }
 
 /** Pass initial values to make it an edit form. */
-export type RecordFormContentProps = { initial?: { name: string; robot: string; repeat: string; start: string; notes: string } }
+export type RecordFormContentProps = {
+  initial?: { name: string; robot: string; repeat: string; start: string; notes: string }
+}
 
 /**
  * A form to create or edit a record: one column, labels above fields, errors in the hint line on submit with focus on
@@ -87,11 +89,13 @@ export function RecordFormContent({ initial }: RecordFormContentProps) {
 
         <FieldSet legend="Repeat">
           <RadioGroup value={repeat} onValueChange={setRepeat} className="gap-0">
-            {([
-              ["once", "Once"],
-              ["daily", "Every day"],
-              ["weekdays", "Weekdays"],
-            ] as const).map(([v, l]) => (
+            {(
+              [
+                ["once", "Once"],
+                ["daily", "Every day"],
+                ["weekdays", "Weekdays"],
+              ] as const
+            ).map(([v, l]) => (
               <ChoiceField key={v} label={l} control={<RadioGroupItem value={v} />} />
             ))}
           </RadioGroup>

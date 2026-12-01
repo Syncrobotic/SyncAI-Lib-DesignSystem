@@ -1,4 +1,4 @@
-// @syncrobotic/project-members v0.61.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
+// @syncrobotic/project-members v0.64.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,15 +11,40 @@ import { formatAbsolute, type DateInput } from "@/registry/syncrobotic/lib/relat
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/registry/syncrobotic/ui/dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 
 // A project's members: the owner's row, roles changed in place within the viewer's own permissions, and ownership
 // handed to an existing member, who must accept.
@@ -103,7 +128,8 @@ export const defaultProjectMembersLabels: ProjectMembersLabels = {
   noCandidates: "Nobody else has joined yet. Ownership goes only to a member: invite someone first.",
   deniedTransfer: "You need the project:transfer-ownership permission.",
   pendingTitle: (name) => `Waiting for ${name} to accept ownership`,
-  pendingBody: (until) => `Nothing changes until they accept. You stay the owner${until ? `; the offer lapses on ${until}` : ""}.`,
+  pendingBody: (until) =>
+    `Nothing changes until they accept. You stay the owner${until ? `; the offer lapses on ${until}` : ""}.`,
   cancelTransfer: "Cancel transfer",
   empty: "No members yet",
   emptyBody: "Invite the people who work in this project; they sign in with their own account.",
@@ -179,7 +205,8 @@ export function ProjectMembersContent({
   const l = { ...defaultProjectMembersLabels, ...labels }
   const mayWrite = can ? can(permissions?.write ?? "members:write") : true
   const mayTransfer = can ? can(permissions?.transfer ?? "project:transfer-ownership") : true
-  const assignable = (r: ProjectRole) => r.id !== ownerRoleId && (canAssign ? canAssign(r) : can ? r.permissions.every(can) : true)
+  const assignable = (r: ProjectRole) =>
+    r.id !== ownerRoleId && (canAssign ? canAssign(r) : can ? r.permissions.every(can) : true)
   const roleById = (id: string) => roles.find((r) => r.id === id)
   const lesser = roles.filter((r) => r.id !== ownerRoleId)
   const owner = members.items.find((m) => m.roleId === ownerRoleId)
@@ -225,7 +252,11 @@ export function ProjectMembersContent({
   }
 
   const transferButton = onTransfer && isOwner && !pendingTransfer && (mayTransfer || denied === "disabled") && (
-    <PermissionGate allowed={mayTransfer && candidates.length > 0} mode="disabled" reason={mayTransfer ? l.noCandidates : l.deniedTransfer}>
+    <PermissionGate
+      allowed={mayTransfer && candidates.length > 0}
+      mode="disabled"
+      reason={mayTransfer ? l.noCandidates : l.deniedTransfer}
+    >
       <Button
         variant="secondary"
         size="sm"
@@ -245,7 +276,9 @@ export function ProjectMembersContent({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">{ready ? l.count(members.total, formatCount(members.total, { locale })) : null}</p>
+        <p className="text-sm text-muted-foreground">
+          {ready ? l.count(members.total, formatCount(members.total, { locale })) : null}
+        </p>
         {ready && transferButton}
       </div>
 
@@ -253,7 +286,13 @@ export function ProjectMembersContent({
         <Alert data-slot="project-members-pending">
           <AlertTitle>{l.pendingTitle(name(pendingTo))}</AlertTitle>
           <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{l.pendingBody(pendingTransfer.expiresAt ? formatAbsolute(pendingTransfer.expiresAt, { locale, timeZone, precision: "date" }) : null)}</span>
+            <span>
+              {l.pendingBody(
+                pendingTransfer.expiresAt
+                  ? formatAbsolute(pendingTransfer.expiresAt, { locale, timeZone, precision: "date" })
+                  : null,
+              )}
+            </span>
             {onCancelTransfer && isOwner && (
               <Button variant="secondary" size="sm" onClick={() => void run(onCancelTransfer)}>
                 {l.cancelTransfer}
@@ -310,8 +349,19 @@ export function ProjectMembersContent({
                         <AvatarFallback>{initials(u)}</AvatarFallback>
                       </Avatar>
                       <div className="flex min-w-0 flex-col items-start">
-                        {u.name ? <span className="max-w-full truncate font-medium">{u.name}</span> : <span className="text-muted-foreground">{l.invited}</span>}
-                        <span className={cn("max-w-full text-xs wrap-anywhere", u.name ? "text-muted-foreground" : "mt-1 font-medium text-foreground")}>{u.email}</span>
+                        {u.name ? (
+                          <span className="max-w-full truncate font-medium">{u.name}</span>
+                        ) : (
+                          <span className="text-muted-foreground">{l.invited}</span>
+                        )}
+                        <span
+                          className={cn(
+                            "max-w-full text-xs wrap-anywhere",
+                            u.name ? "text-muted-foreground" : "mt-1 font-medium text-foreground",
+                          )}
+                        >
+                          {u.email}
+                        </span>
                       </div>
                     </div>
                   </TableCell>
@@ -332,7 +382,9 @@ export function ProjectMembersContent({
                     ) : (
                       <span className="flex flex-col">
                         <span className={cn(isOwnerRow && "font-medium")}>{current?.name}</span>
-                        {(isOwnerRow || mayWrite || denied === "disabled") && <span className="text-xs text-muted-foreground">{why}</span>}
+                        {(isOwnerRow || mayWrite || denied === "disabled") && (
+                          <span className="text-xs text-muted-foreground">{why}</span>
+                        )}
                       </span>
                     )}
                   </TableCell>
@@ -341,7 +393,11 @@ export function ProjectMembersContent({
                       <DropdownMenu>
                         <DropdownMenuMoreTrigger name={who} size="icon-sm" />
                         <DropdownMenuContent align="end">
-                          <PermissionGate allowed={mayWrite && !locked} mode="disabled" reason={mayWrite ? l.locked : l.denied}>
+                          <PermissionGate
+                            allowed={mayWrite && !locked}
+                            mode="disabled"
+                            reason={mayWrite ? l.locked : l.denied}
+                          >
                             <DropdownMenuItem destructive onSelect={() => void run(() => onRemove(u))}>
                               {l.remove}
                             </DropdownMenuItem>
@@ -357,7 +413,13 @@ export function ProjectMembersContent({
         </Table>
       </DataState>
       {query && onQueryChange && members.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={members.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={members.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
 
       <Dialog open={open} onOpenChange={(o) => !busy && setOpen(o)}>

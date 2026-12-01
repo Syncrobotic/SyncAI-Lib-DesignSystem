@@ -18,10 +18,25 @@ describe("Sortable", () => {
       const li = this.closest("[data-slot=sortable-item]")
       const i = li ? [...li.parentElement!.children].indexOf(li) : 0
       const top = i * 52
-      return { x: 0, y: top, top, left: 0, width: 200, height: 44, right: 200, bottom: top + 44, toJSON: () => ({}) } as DOMRect
+      return {
+        x: 0,
+        y: top,
+        top,
+        left: 0,
+        width: 200,
+        height: 44,
+        right: 200,
+        bottom: top + 44,
+        toJSON: () => ({}),
+      } as DOMRect
     })
     render(
-      <Sortable value={["a", "b", "c"]} onValueChange={() => {}} getId={(x) => x} getLabel={(x) => `Stop ${x.toUpperCase()}`}>
+      <Sortable
+        value={["a", "b", "c"]}
+        onValueChange={() => {}}
+        getId={(x) => x}
+        getLabel={(x) => `Stop ${x.toUpperCase()}`}
+      >
         {["a", "b", "c"].map((x) => (
           <SortableItem key={x} id={x}>
             <SortableHandle label={`Move ${x}`} />
@@ -110,4 +125,3 @@ describe("Date pickers", () => {
     Reflect.deleteProperty(window, "matchMedia")
   })
 })
-

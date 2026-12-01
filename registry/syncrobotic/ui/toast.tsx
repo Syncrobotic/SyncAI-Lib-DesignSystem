@@ -1,4 +1,4 @@
-// @syncrobotic/toast v0.58.0 · update: npx shadcn add @syncrobotic/toast --overwrite
+// @syncrobotic/toast v0.64.0 · update: npx shadcn add @syncrobotic/toast --overwrite
 "use client"
 
 import * as React from "react"
@@ -133,9 +133,9 @@ export function Toast({
       className={cn(
         "relative rounded-md bg-float p-4 pr-(--h-md) text-sm shadow-float ring-1 ring-edge backdrop-blur-xl",
         tone === "danger" && "ring-danger",
-        "data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+        "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
         // A swipe that goes far enough leaves from where the finger let go, instead of jumping back while it fades.
-        "data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-(--motion-base) ease-(--ease-standard) data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:animate-disappear",
+        "ease-(--ease-standard) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-(--motion-base) data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:animate-disappear data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)",
         className,
       )}
       {...props}
@@ -154,26 +154,39 @@ export function ToastTitle({ className, ...props }: React.ComponentProps<typeof 
 }
 
 export function ToastDescription({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Description>) {
-  return <ToastPrimitive.Description data-slot="toast-description" className={cn("text-muted-foreground", className)} {...props} />
+  return (
+    <ToastPrimitive.Description
+      data-slot="toast-description"
+      className={cn("text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }
 
 export function ToastAction({ className, ...props }: React.ComponentProps<typeof ToastPrimitive.Action>) {
   return (
     <ToastPrimitive.Action
       data-slot="toast-action"
-      className={cn("press mt-1 h-(--h-sm) self-start rounded-sm px-3 text-sm font-medium ring-1 ring-border ring-inset hover:bg-accent", className)}
+      className={cn(
+        "mt-1 h-(--h-sm) press self-start rounded-sm px-3 text-sm font-medium ring-1 ring-border ring-inset hover:bg-accent",
+        className,
+      )}
       {...props}
     />
   )
 }
 
-export function ToastClose({ className, label = "Dismiss", ...props }: React.ComponentProps<typeof ToastPrimitive.Close> & { label?: string }) {
+export function ToastClose({
+  className,
+  label = "Dismiss",
+  ...props
+}: React.ComponentProps<typeof ToastPrimitive.Close> & { label?: string }) {
   return (
     <ToastPrimitive.Close
       data-slot="toast-close"
       aria-label={label}
       className={cn(
-        "press -mt-1 -mr-1 flex size-(--h-sm) shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground",
+        "-mt-1 -mr-1 flex size-(--h-sm) shrink-0 press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground",
         className,
       )}
       {...props}
@@ -261,7 +274,10 @@ function StackedToast({
   const at = place ?? last ?? { index: 0, offset: 0 }
   const hidden = t.open && at.index >= VISIBLE_TOASTS
   const behind = Math.min(at.index, VISIBLE_TOASTS)
-  const resting = expanded && !hidden ? `translateY(${-at.offset}px)` : `translateY(${-behind * PEEK}px) scale(${1 - behind * SHRINK})`
+  const resting =
+    expanded && !hidden
+      ? `translateY(${-at.offset}px)`
+      : `translateY(${-behind * PEEK}px) scale(${1 - behind * SHRINK})`
   const transform = !mounted
     ? "translateY(100%)"
     : t.open || swiped
@@ -315,7 +331,13 @@ function StackedToast({
  * Mount once near the root; it renders every toast() call as a stack (three at most on screen). Timers pause while pointer
  * or focus is on it and while the window is in the background. A second Toaster draws nothing.
  */
-export function Toaster({ label = "Notifications ({hotkey})", dismissLabel = "Dismiss" }: { label?: string; dismissLabel?: string }) {
+export function Toaster({
+  label = "Notifications ({hotkey})",
+  dismissLabel = "Dismiss",
+}: {
+  label?: string
+  dismissLabel?: string
+}) {
   const list = useToasts()
   const first = useFirstToaster()
   const [me] = React.useState(() => Symbol("toaster"))

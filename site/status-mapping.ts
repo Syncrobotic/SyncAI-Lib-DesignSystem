@@ -5,18 +5,48 @@ import { separation } from "./palette-check"
 
 /** A six-tone status scheme (the LocalMind Portal's status-tone.ts) to the kit's StatusGlyph. */
 export const toneToStatus: { tone: string; usedFor: string; kit: string }[] = [
-  { tone: "`success` (lime)", usedFor: "Online, active, approved, healthy", kit: "`normal`: a hollow circle in the ink colour" },
-  { tone: "`success` (lime)", usedFor: "Just done: saved, sent, accepted", kit: "A Toast or Alert with `success`, which comes and goes" },
-  { tone: "`warning` (amber)", usedFor: "Degraded, expiring soon, waiting for a review", kit: "`warning`: a triangle in `--warning`" },
+  {
+    tone: "`success` (lime)",
+    usedFor: "Online, active, approved, healthy",
+    kit: "`normal`: a hollow circle in the ink colour",
+  },
+  {
+    tone: "`success` (lime)",
+    usedFor: "Just done: saved, sent, accepted",
+    kit: "A Toast or Alert with `success`, which comes and goes",
+  },
+  {
+    tone: "`warning` (amber)",
+    usedFor: "Degraded, expiring soon, waiting for a review",
+    kit: "`warning`: a triangle in `--warning`",
+  },
   { tone: "`danger` (red)", usedFor: "Failed, revoked, expired", kit: "`danger`: a square in `--danger`" },
-  { tone: "`info` (sky)", usedFor: "Running, syncing, in progress", kit: "`active`: a filled circle in the ink colour; `--info` only on the Progress or Spinner being waited on" },
+  {
+    tone: "`info` (sky)",
+    usedFor: "Running, syncing, in progress",
+    kit: "`active`: a filled circle in the ink colour; `--info` only on the Progress or Spinner being waited on",
+  },
   { tone: "`neutral` (grey)", usedFor: "Offline, inactive, disabled", kit: "`offline`: a slashed circle, grey" },
-  { tone: "`neutral` (grey)", usedFor: "Not applicable, never reported (an air-gapped device)", kit: "`none`: a dashed circle, grey, never a fault" },
-  { tone: "`brand` (primary)", usedFor: "A role, a plan, a fixed attribute", kit: "Not a state: a `Badge` with `tone=\"outline\"`" },
+  {
+    tone: "`neutral` (grey)",
+    usedFor: "Not applicable, never reported (an air-gapped device)",
+    kit: "`none`: a dashed circle, grey, never a fault",
+  },
+  {
+    tone: "`brand` (primary)",
+    usedFor: "A role, a plan, a fixed attribute",
+    kit: 'Not a state: a `Badge` with `tone="outline"`',
+  },
 ]
 
 /** The Portal's StatusDot statuses to StatusGlyph's. */
-export const dotToGlyph = { online: "normal", pending: "warning", error: "danger", info: "active", offline: "offline" } as const
+export const dotToGlyph = {
+  online: "normal",
+  pending: "warning",
+  error: "danger",
+  info: "active",
+  offline: "offline",
+} as const
 
 // Tailwind's lime and amber at the steps the Portal's dots and its text use.
 // tokens-ok: the product's palette being measured, not a colour the kit uses

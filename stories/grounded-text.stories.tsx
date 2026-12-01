@@ -44,14 +44,30 @@ const captionSpans = [
 
 /** A caption: each object's name is linked to its box. Hover or focus a name to see its box; hover a box to see its name. */
 export const GroundedTextCaption: S = {
-  render: () => <GroundedText text={caption} spans={captionSpans} annotations={captionBoxes} src={warehouseFrame} width={W} height={H} label="Camera 2, aisle 3, 14:08" />,
+  render: () => (
+    <GroundedText
+      text={caption}
+      spans={captionSpans}
+      annotations={captionBoxes}
+      src={warehouseFrame}
+      width={W}
+      height={H}
+      label="Camera 2, aisle 3, 14:08"
+    />
+  ),
 }
 
 // Reasoning with grounding as a model returns it: offsets into the text, points on a 0–1000 grid.
 const reasoning =
   "Counting the animals: there are 8 zebras in the grass. 5 stand together in a herd on the left, and 3 graze on the right, near the acacia tree. No other animals are in view."
-const norm = (i: number): [number, number] => [Math.round((zebras[i][0] / W) * 1000), Math.round((zebras[i][1] / H) * 1000)]
-const span = (phrase: string) => ({ start_idx: reasoning.indexOf(phrase), end_idx: reasoning.indexOf(phrase) + phrase.length })
+const norm = (i: number): [number, number] => [
+  Math.round((zebras[i][0] / W) * 1000),
+  Math.round((zebras[i][1] / H) * 1000),
+]
+const span = (phrase: string) => ({
+  start_idx: reasoning.indexOf(phrase),
+  end_idx: reasoning.indexOf(phrase) + phrase.length,
+})
 const grounding: Grounding[] = [
   { ...span("8 zebras"), points: zebras.map((_, i) => norm(i)), label: "zebra" },
   { ...span("5 stand together in a herd on the left"), points: [0, 1, 2, 3, 4].map(norm), label: "zebra" },
@@ -62,7 +78,9 @@ const zebraMarks = fromGrounding(reasoning, grounding, { width: W, height: H, sc
 
 /** Reasoning: "8 zebras" is linked to 8 points; each group to its own. `fromGrounding` reads the model's offsets and 0–1000 points. */
 export const GroundedTextReasoning: S = {
-  render: () => <GroundedText text={reasoning} {...zebraMarks} src={zebraFrame} width={W} height={H} label="Savanna, frame 12" />,
+  render: () => (
+    <GroundedText text={reasoning} {...zebraMarks} src={zebraFrame} width={W} height={H} label="Savanna, frame 12" />
+  ),
 }
 
 /** In a canvas about 720 px wide (45 rem), as in a playground beside a sidebar: the text sits beside the picture from 42 rem of the component's own width. */
@@ -79,12 +97,32 @@ function TwoPanels() {
   const [activeSpan, setActiveSpan] = React.useState<number | null>(null)
   const [activeMark, setActiveMark] = React.useState<string | null>(null)
   const picture = React.useRef<HTMLElement>(null)
-  const image = groundedImageProps({ text: reasoning, ...zebraMarks, pinned, onPinnedChange: setPinned, activeSpan, activeMark })
+  const image = groundedImageProps({
+    text: reasoning,
+    ...zebraMarks,
+    pinned,
+    onPinnedChange: setPinned,
+    activeSpan,
+    activeMark,
+  })
   return (
     <div className="@container w-full">
       <div className="grid gap-4 @2xl:grid-cols-2 @2xl:items-start">
-        <section ref={picture} aria-label="Picture" className="max-h-80 overflow-y-auto rounded-md border border-border bg-card p-4">
-          <AnnotatedImage src={zebraFrame} width={W} height={H} label="Savanna, frame 12" {...image} showLabels="none" legend={false} onActiveChange={setActiveMark} />
+        <section
+          ref={picture}
+          aria-label="Picture"
+          className="max-h-80 overflow-y-auto rounded-md border border-border bg-card p-4"
+        >
+          <AnnotatedImage
+            src={zebraFrame}
+            width={W}
+            height={H}
+            label="Savanna, frame 12"
+            {...image}
+            showLabels="none"
+            legend={false}
+            onActiveChange={setActiveMark}
+          />
         </section>
         <section aria-label="Answer" className="rounded-md border border-border bg-card p-4">
           <GroundedTextBody
@@ -110,7 +148,17 @@ export const GroundedTextTwoPanels: S = { render: () => <TwoPanels /> }
 
 /** Pinned: "8 zebras" was tapped, so its points stay highlighted and the rest fade. Tap again, or Esc, to let go. */
 export const GroundedTextPinned: S = {
-  render: () => <GroundedText text={reasoning} {...zebraMarks} src={zebraFrame} width={W} height={H} label="Savanna, frame 12" defaultPinned={{ span: 0 }} />,
+  render: () => (
+    <GroundedText
+      text={reasoning}
+      {...zebraMarks}
+      src={zebraFrame}
+      width={W}
+      height={H}
+      label="Savanna, frame 12"
+      defaultPinned={{ span: 0 }}
+    />
+  ),
 }
 
 // A dense caption: every part of the frame named.
@@ -123,7 +171,20 @@ const denseMarks: Annotation[] = [
   { id: "boot-r", kind: "predicted", label: "boot", shape: { type: "point", x: 167, y: 398 } },
   { id: "boxes", kind: "predicted", label: "boxes", shape: box(230, 360, 74, 44) },
   { id: "base", kind: "predicted", label: "pallet base", shape: box(226, 400, 82, 20) },
-  { id: "walkway", kind: "predicted", label: "walkway", shape: { type: "polygon", points: [[296, 292], [306, 292], [214, 478], [204, 478]] } },
+  {
+    id: "walkway",
+    kind: "predicted",
+    label: "walkway",
+    shape: {
+      type: "polygon",
+      points: [
+        [296, 292],
+        [306, 292],
+        [214, 478],
+        [204, 478],
+      ],
+    },
+  },
   { id: "body", kind: "predicted", label: "forklift body", shape: box(328, 294, 144, 98) },
   { id: "guard", kind: "predicted", label: "overhead guard", shape: box(338, 232, 128, 66) },
   { id: "mast", kind: "predicted", label: "mast", shape: box(468, 220, 22, 172) },
@@ -154,7 +215,17 @@ const denseSpans = [
 
 /** Many spans: fourteen names over seventeen marks. Tab steps through the names in reading order. */
 export const GroundedTextManySpans: S = {
-  render: () => <GroundedText text={dense} spans={denseSpans} annotations={denseMarks} src={warehouseFrame} width={W} height={H} label="Camera 2, aisle 3, 14:08" />,
+  render: () => (
+    <GroundedText
+      text={dense}
+      spans={denseSpans}
+      annotations={denseMarks}
+      src={warehouseFrame}
+      width={W}
+      height={H}
+      label="Camera 2, aisle 3, 14:08"
+    />
+  ),
 }
 
 // A model checked against ground truth: one name points at both the prediction and the label a person drew, and two
@@ -180,7 +251,17 @@ const reviewSpans = [
 /** Overlapping marks: a prediction and its ground truth on one object share a name, and two sentences share a person. With the legend. */
 export const GroundedTextOverlappingMarks: S = {
   render: () => (
-    <GroundedText text={review} spans={reviewSpans} annotations={reviewMarks} src={warehouseFrame} width={W} height={H} label="Camera 2, aisle 3, 14:08" legend showLabels="selected" />
+    <GroundedText
+      text={review}
+      spans={reviewSpans}
+      annotations={reviewMarks}
+      src={warehouseFrame}
+      width={W}
+      height={H}
+      label="Camera 2, aisle 3, 14:08"
+      legend
+      showLabels="selected"
+    />
   ),
 }
 

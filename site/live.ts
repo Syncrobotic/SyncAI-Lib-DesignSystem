@@ -8,7 +8,8 @@ import * as React from "react"
  * checks), so every screenshot shows the same picture.
  */
 export const wantsStill = () =>
-  typeof navigator !== "undefined" && (!!navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  typeof navigator !== "undefined" &&
+  (!!navigator.webdriver || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
 
 /**
  * Calls `onTick` every `everyMs` while the element is on screen and the tab is visible; nothing runs off screen or in a

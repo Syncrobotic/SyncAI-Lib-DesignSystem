@@ -30,7 +30,8 @@ const size = (el: Element): [number, number] | null => {
 // Laid out in order: each child of the group starts where the one before it ends.
 const offset = (el: Element) => {
   let at = 0
-  for (let prev = el.previousElementSibling; prev; prev = prev.previousElementSibling) at += size(prev)?.[vertical(el) ? 1 : 0] ?? 0
+  for (let prev = el.previousElementSibling; prev; prev = prev.previousElementSibling)
+    at += size(prev)?.[vertical(el) ? 1 : 0] ?? 0
   return at
 }
 beforeAll(() => {
@@ -39,10 +40,30 @@ beforeAll(() => {
     if (!s || this.hasAttribute("data-group")) return s ? new DOMRect(0, 0, ...s) : original.rect.call(this)
     return vertical(this) ? new DOMRect(0, offset(this), ...s) : new DOMRect(offset(this), 0, ...s)
   }
-  Object.defineProperty(proto, "offsetWidth", { configurable: true, get(this: HTMLElement) { return size(this)?.[0] ?? 0 } })
-  Object.defineProperty(proto, "offsetHeight", { configurable: true, get(this: HTMLElement) { return size(this)?.[1] ?? 0 } })
-  Object.defineProperty(proto, "offsetLeft", { configurable: true, get(this: HTMLElement) { return size(this) && !vertical(this) ? offset(this) : 0 } })
-  Object.defineProperty(proto, "offsetTop", { configurable: true, get(this: HTMLElement) { return size(this) && vertical(this) ? offset(this) : 0 } })
+  Object.defineProperty(proto, "offsetWidth", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return size(this)?.[0] ?? 0
+    },
+  })
+  Object.defineProperty(proto, "offsetHeight", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return size(this)?.[1] ?? 0
+    },
+  })
+  Object.defineProperty(proto, "offsetLeft", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return size(this) && !vertical(this) ? offset(this) : 0
+    },
+  })
+  Object.defineProperty(proto, "offsetTop", {
+    configurable: true,
+    get(this: HTMLElement) {
+      return size(this) && vertical(this) ? offset(this) : 0
+    },
+  })
 })
 afterAll(() => {
   proto.getBoundingClientRect = original.rect
@@ -54,7 +75,17 @@ afterAll(() => {
 afterEach(cleanup)
 
 type Orientation = "horizontal" | "vertical"
-function Two({ direction, orientation, withHandle, first = 40 }: { direction?: Orientation; orientation?: Orientation; withHandle?: boolean; first?: number | string }) {
+function Two({
+  direction,
+  orientation,
+  withHandle,
+  first = 40,
+}: {
+  direction?: Orientation
+  orientation?: Orientation
+  withHandle?: boolean
+  first?: number | string
+}) {
   return (
     <ResizablePanelGroup direction={direction} orientation={orientation}>
       <ResizablePanel defaultSize={first} minSize={25}>
@@ -81,7 +112,9 @@ describe("Resizable", () => {
     rerender(<Two direction="vertical" />)
     await flush()
     expect(screen.getByRole("separator").getAttribute("aria-orientation")).toBe("horizontal")
-    expect(document.querySelector("[data-slot=resizable-panel-group]")!.getAttribute("data-orientation")).toBe("vertical")
+    expect(document.querySelector("[data-slot=resizable-panel-group]")!.getAttribute("data-orientation")).toBe(
+      "vertical",
+    )
   })
 
   it("takes orientation, and direction as its version 3 name", async () => {

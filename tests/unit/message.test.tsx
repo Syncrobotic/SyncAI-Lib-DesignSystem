@@ -31,7 +31,11 @@ describe("Message", () => {
   })
 
   it("is aria-busy only while streaming", () => {
-    const { rerender } = render(<Message role="assistant" status="streaming">…</Message>)
+    const { rerender } = render(
+      <Message role="assistant" status="streaming">
+        …
+      </Message>,
+    )
     const article = screen.getByRole("article")
     expect(article.getAttribute("aria-busy")).toBe("true")
     rerender(<Message role="assistant">Done.</Message>)
@@ -59,7 +63,11 @@ describe("Message", () => {
   })
 
   it("says Stopped with its glyph, in grey", () => {
-    render(<Message role="tool" status="stopped">Re-indexing</Message>)
+    render(
+      <Message role="tool" status="stopped">
+        Re-indexing
+      </Message>,
+    )
     const words = status(screen.getByRole("article"))
     expect(words.textContent).toBe("Stopped")
     expect(words.querySelector("svg")!.getAttribute("aria-hidden")).toBe("true")
@@ -109,7 +117,9 @@ describe("MessageMeta", () => {
     expect(container.textContent).toBe("1 token")
     rerender(<MessageMeta />)
     expect(container.textContent).toBe("")
-    rerender(<MessageMeta model="Large" durationMs={72_000} tokens={12_040} locale="zh-TW" labels={messageMetaLabels} />)
+    rerender(
+      <MessageMeta model="Large" durationMs={72_000} tokens={12_040} locale="zh-TW" labels={messageMetaLabels} />,
+    )
     expect(container.textContent).toContain("1 分 12 秒")
     expect(container.textContent).toContain("12,040 個 token")
   })

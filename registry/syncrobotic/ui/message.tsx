@@ -1,4 +1,4 @@
-// @syncrobotic/message v0.53.0 · update: npx shadcn add @syncrobotic/message --overwrite
+// @syncrobotic/message v0.64.0 · update: npx shadcn add @syncrobotic/message --overwrite
 "use client"
 
 import * as React from "react"
@@ -121,7 +121,11 @@ export function Message({
     >
       <header
         data-slot="message-header"
-        className={cn("flex min-h-6 min-w-0 flex-wrap items-center gap-x-2 text-sm", end && "@2xl:justify-end", continued && "sr-only")}
+        className={cn(
+          "flex min-h-6 min-w-0 flex-wrap items-center gap-x-2 text-sm",
+          end && "@2xl:justify-end",
+          continued && "sr-only",
+        )}
       >
         {avatar && (
           <span aria-hidden="true" className="flex shrink-0">
@@ -142,14 +146,21 @@ export function Message({
       {children !== undefined && children !== null && children !== false && (
         <div
           data-slot="message-body"
-          className={cn("flex min-w-0 flex-col gap-3 text-base break-words text-foreground", surface && "rounded-md bg-muted px-4 py-3")}
+          className={cn(
+            "flex min-w-0 flex-col gap-3 text-base break-words text-foreground",
+            surface && "rounded-md bg-muted px-4 py-3",
+          )}
         >
           {children}
         </div>
       )}
 
       {/* Always present, so a turn that fails or is stopped while on screen is said once; history mounts quiet. */}
-      <div data-slot="message-status" role="status" className={cn(!(status === "error" || status === "stopped") && "sr-only")}>
+      <div
+        data-slot="message-status"
+        role="status"
+        className={cn(!(status === "error" || status === "stopped") && "sr-only")}
+      >
         {status === "error" ? (
           <div className={statusRow}>
             <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground">
@@ -174,7 +185,10 @@ export function Message({
       </div>
 
       {(actions || footer) && (
-        <div data-slot="message-footer" className={cn("flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1", end && "@2xl:justify-end")}>
+        <div
+          data-slot="message-footer"
+          className={cn("flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1", end && "@2xl:justify-end")}
+        >
           {actions}
           {footer}
         </div>

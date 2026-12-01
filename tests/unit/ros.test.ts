@@ -40,7 +40,15 @@ import {
   type RosPointCloud2,
   type RosTwist,
 } from "@/registry/syncrobotic/lib/ros"
-import { gridToPlan, rasteriseGrid, rosToPlan, scanToPoints, type RobotMapGrid, type RobotMapPose, type RobotMapScan } from "@/registry/syncrobotic/ui/robot-map"
+import {
+  gridToPlan,
+  rasteriseGrid,
+  rosToPlan,
+  scanToPoints,
+  type RobotMapGrid,
+  type RobotMapPose,
+  type RobotMapScan,
+} from "@/registry/syncrobotic/ui/robot-map"
 import type { JointStateJoint } from "@/registry/syncrobotic/ui/joint-state"
 import type { DiagnosticStatus } from "@/registry/syncrobotic/ui/diagnostics"
 import type { LogLine } from "@/registry/syncrobotic/ui/log-viewer"
@@ -358,7 +366,9 @@ describe("publishing and the send queue", () => {
     expect(bridge.ops("advertise")).toHaveLength(1)
     p.release()
     vi.advanceTimersByTime(500)
-    expect(bridge.ops("unadvertise")).toEqual([{ op: "unadvertise", id: bridge.ops("advertise")[0]!.id, topic: "/goal_pose" }])
+    expect(bridge.ops("unadvertise")).toEqual([
+      { op: "unadvertise", id: bridge.ops("advertise")[0]!.id, topic: "/goal_pose" },
+    ])
   })
 })
 
@@ -368,15 +378,33 @@ describe("services", () => {
     const done = ros.call("/rosapi/topics", {}, { type: "rosapi/Topics" })
     const req = bridge.ops("call_service")[0]!
     expect(req).toMatchObject({ service: "/rosapi/topics", type: "rosapi/Topics", args: {} })
-    bridge.last.emit({ op: "service_response", id: "someone-else", service: "/rosapi/topics", result: true, values: {} })
-    bridge.last.emit({ op: "service_response", id: req.id, service: "/rosapi/topics", result: true, values: { topics: ["/map"] } })
+    bridge.last.emit({
+      op: "service_response",
+      id: "someone-else",
+      service: "/rosapi/topics",
+      result: true,
+      values: {},
+    })
+    bridge.last.emit({
+      op: "service_response",
+      id: req.id,
+      service: "/rosapi/topics",
+      result: true,
+      values: { topics: ["/map"] },
+    })
     await expect(done).resolves.toEqual({ topics: ["/map"] })
   })
 
   it("rejects with RosServiceError when the service fails", async () => {
     const { bridge, ros } = opened()
     const done = ros.call("/reset", {})
-    bridge.last.emit({ op: "service_response", id: bridge.ops("call_service")[0]!.id, service: "/reset", result: false, values: "Service /reset does not exist" })
+    bridge.last.emit({
+      op: "service_response",
+      id: bridge.ops("call_service")[0]!.id,
+      service: "/reset",
+      result: false,
+      values: "Service /reset does not exist",
+    })
     await expect(done).rejects.toBeInstanceOf(RosServiceError)
     await expect(done).rejects.toThrow(/does not exist/)
   })
@@ -387,7 +415,13 @@ describe("services", () => {
     const caught = done.catch((e: unknown) => e)
     vi.advanceTimersByTime(2000)
     expect(await caught).toBeInstanceOf(RosTimeoutError)
-    bridge.last.emit({ op: "service_response", id: bridge.ops("call_service")[0]!.id, service: "/slow", result: true, values: {} })
+    bridge.last.emit({
+      op: "service_response",
+      id: bridge.ops("call_service")[0]!.id,
+      service: "/slow",
+      result: true,
+      values: {},
+    })
   })
 
   it("holds a call made while connecting and sends it on open; its clock runs meanwhile", async () => {
@@ -396,7 +430,13 @@ describe("services", () => {
     const done = ros.call("/get", { a: 1 }, { timeoutMs: 1000 })
     bridge.last.open()
     expect(bridge.ops("call_service")).toHaveLength(1)
-    bridge.last.emit({ op: "service_response", id: bridge.ops("call_service")[0]!.id, service: "/get", result: true, values: { ok: true } })
+    bridge.last.emit({
+      op: "service_response",
+      id: bridge.ops("call_service")[0]!.id,
+      service: "/get",
+      result: true,
+      values: { ok: true },
+    })
     await expect(done).resolves.toEqual({ ok: true })
 
     const late = ros.call("/never", {}, { timeoutMs: 1000 })
@@ -441,7 +481,8 @@ describe("heartbeat", () => {
 
 describe("cmd_vel safety", () => {
   const cmdVel = (ros: ReturnType<typeof setup>["ros"]) => ros.publisher<RosTwist>("/cmd_vel", "geometry_msgs/Twist")
-  const twists = (bridge: ReturnType<typeof setup>["bridge"]) => bridge.ops("publish").map((f) => (isZeroTwist(f.msg as RosTwist) ? "zero" : "drive"))
+  const twists = (bridge: ReturnType<typeof setup>["bridge"]) =>
+    bridge.ops("publish").map((f) => (isZeroTwist(f.msg as RosTwist) ? "zero" : "drive"))
 
   it("sends a zero Twist when the publisher is released mid-drive, then unadvertises", () => {
     const { bridge, ros } = opened()
@@ -538,7 +579,12 @@ describe("cmd_vel safety", () => {
 const b64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes))
 
 describe("occupancyGridToGrid", () => {
-  const info = { resolution: 0.05, width: 3, height: 2, origin: { position: { x: -1, y: -2, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } }
+  const info = {
+    resolution: 0.05,
+    width: 3,
+    height: 2,
+    origin: { position: { x: -1, y: -2, z: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } },
+  }
 
   it("reads data as numbers, keeps row 0 at the bottom, and robot-map draws row 0 last", () => {
     // Row 0 (bottom): free, occupied, unknown. Row 1 (top): all occupied.
@@ -576,13 +622,19 @@ describe("laserScanToScan", () => {
   })
 
   it("keeps a real Infinity, which robot-map also skips", () => {
-    const scan = laserScanToScan({ angle_min: 0, angle_increment: 0.1, range_min: 0, range_max: 5, ranges: [Infinity, 1] }, "r")
+    const scan = laserScanToScan(
+      { angle_min: 0, angle_increment: 0.1, range_min: 0, range_max: 5, ranges: [Infinity, 1] },
+      "r",
+    )
     expect(scanToPoints(scan, { x: 0, y: 0, heading: 90 })).toHaveLength(1)
   })
 })
 
 /** A PointCloud2 the way a driver packs one: x, y, z float32 at 0, 4, 8, intensity at 16, 32-byte points, padded rows. */
-function cloud(points: [number, number, number, number][], options: { big?: boolean; width?: number; pad?: number; intensityType?: number } = {}): RosPointCloud2 {
+function cloud(
+  points: [number, number, number, number][],
+  options: { big?: boolean; width?: number; pad?: number; intensityType?: number } = {},
+): RosPointCloud2 {
   const { big = false, width = points.length, pad = 0, intensityType = 7 } = options
   const height = Math.ceil(points.length / width)
   const step = 32
@@ -668,11 +720,18 @@ describe("poses", () => {
   })
 
   it("puts /amcl_pose (PoseWithCovarianceStamped) on the plan: facing +x is heading 90, facing +y heading 0", () => {
-    const amcl = { header: { frame_id: "map" }, pose: { pose: { position: { x: 0, y: 3, z: 0 }, orientation: yawToQuaternion(0) }, covariance: [] } }
+    const amcl = {
+      header: { frame_id: "map" },
+      pose: { pose: { position: { x: 0, y: 3, z: 0 }, orientation: yawToQuaternion(0) }, covariance: [] },
+    }
     const p: RobotMapPose = poseToRobotMapPose(amcl, frame)
     expect(p).toEqual({ x: 5, y: 5, heading: 90 })
-    expect(poseToRobotMapPose({ position: { x: 0, y: 3 }, orientation: yawToQuaternion(Math.PI / 2) }, frame).heading).toBeCloseTo(0)
-    expect(poseToRobotMapPose({ position: { x: 0, y: 3 }, orientation: yawToQuaternion(-Math.PI / 2) }, frame).heading).toBeCloseTo(180)
+    expect(
+      poseToRobotMapPose({ position: { x: 0, y: 3 }, orientation: yawToQuaternion(Math.PI / 2) }, frame).heading,
+    ).toBeCloseTo(0)
+    expect(
+      poseToRobotMapPose({ position: { x: 0, y: 3 }, orientation: yawToQuaternion(-Math.PI / 2) }, frame).heading,
+    ).toBeCloseTo(180)
   })
 
   it("matches robot-map's rosToPlan for any pose", () => {
@@ -685,7 +744,7 @@ describe("poses", () => {
       expect(ours.x).toBeCloseTo(theirs.x, 9)
       expect(ours.y).toBeCloseTo(theirs.y, 9)
       // Headings may land on either side of 0/360.
-      const d = Math.abs((ours.heading! - theirs.heading! + 540) % 360 - 180)
+      const d = Math.abs(((ours.heading! - theirs.heading! + 540) % 360) - 180)
       expect(d).toBeLessThan(1e-6)
     }
   })
@@ -699,7 +758,9 @@ describe("poses", () => {
     expect(back.x).toBeCloseTo(5)
     expect(back.y).toBeCloseTo(5)
     expect(back.heading).toBeCloseTo(0)
-    expect(goalToPoseStamped({ x: 1, y: 1 }, frame, { frameId: "site", stamp: { sec: 1, nanosec: 0 } }).header).toEqual({ frame_id: "site", stamp: { sec: 1, nanosec: 0 } })
+    expect(goalToPoseStamped({ x: 1, y: 1 }, frame, { frameId: "site", stamp: { sec: 1, nanosec: 0 } }).header).toEqual(
+      { frame_id: "site", stamp: { sec: 1, nanosec: 0 } },
+    )
     expect(goalToPoseStamped({ x: 1, y: 1 }, frame).pose.orientation).toEqual({ x: 0, y: 0, z: 0, w: 1 })
   })
 })
@@ -734,7 +795,10 @@ describe("jointStateToJoints", () => {
   })
 
   it("lists and orders by `order`", () => {
-    expect(jointStateToJoints(msg, { order: ["shoulder", "elbow", "wrist"] }).map((j) => j.name)).toEqual(["shoulder", "elbow"])
+    expect(jointStateToJoints(msg, { order: ["shoulder", "elbow", "wrist"] }).map((j) => j.name)).toEqual([
+      "shoulder",
+      "elbow",
+    ])
   })
 })
 
@@ -744,7 +808,13 @@ describe("diagnosticArrayToStatuses", () => {
       {
         header: { stamp: { sec: 1, nanosec: 0 } },
         status: [
-          { level: 0, name: "/Power/Battery", message: "OK", hardware_id: "bms", values: [{ key: "Voltage", value: "51.2" }] },
+          {
+            level: 0,
+            name: "/Power/Battery",
+            message: "OK",
+            hardware_id: "bms",
+            values: [{ key: "Voltage", value: "51.2" }],
+          },
           { level: 1, name: "/Motors/Lift", message: "Hot", hardware_id: "", values: [] },
           { level: 2, name: "/Motors/Left wheel", message: "Overcurrent" },
           { level: 3, name: "/Sensors/Lidar", message: "" },
@@ -753,7 +823,14 @@ describe("diagnosticArrayToStatuses", () => {
       { receivedAt: 42 },
     )
     expect(statuses).toEqual([
-      { name: "/Power/Battery", level: "ok", message: "OK", hardwareId: "bms", values: [{ key: "Voltage", value: "51.2" }], receivedAt: 42 },
+      {
+        name: "/Power/Battery",
+        level: "ok",
+        message: "OK",
+        hardwareId: "bms",
+        values: [{ key: "Voltage", value: "51.2" }],
+        receivedAt: 42,
+      },
       { name: "/Motors/Lift", level: "warn", message: "Hot", receivedAt: 42 },
       { name: "/Motors/Left wheel", level: "error", message: "Overcurrent", receivedAt: 42 },
       { name: "/Sensors/Lidar", level: "stale", receivedAt: 42 },
@@ -761,7 +838,8 @@ describe("diagnosticArrayToStatuses", () => {
   })
 
   it("reads the level byte however the bridge wrote it, and an unknown one as stale", () => {
-    const level = (l: number | string) => diagnosticArrayToStatuses({ status: [{ level: l, name: "x" }] }, { receivedAt: 0 })[0]!.level
+    const level = (l: number | string) =>
+      diagnosticArrayToStatuses({ status: [{ level: l, name: "x" }] }, { receivedAt: 0 })[0]!.level
     expect(level("Ag==")).toBe("error")
     expect(level("\u0001")).toBe("warn")
     expect(level("2")).toBe("error")
@@ -783,7 +861,12 @@ describe("diagnosticArrayToStatuses", () => {
       { name: "/B", level: "ok" as const },
     ]
     expect(mergeDiagnostics(a, [])).toBe(a)
-    expect(mergeDiagnostics(a, [{ name: "/C", level: "warn" }, { name: "/A", level: "error" }])).toEqual([
+    expect(
+      mergeDiagnostics(a, [
+        { name: "/C", level: "warn" },
+        { name: "/A", level: "error" },
+      ]),
+    ).toEqual([
       { name: "/A", level: "error" },
       { name: "/B", level: "ok" },
       { name: "/C", level: "warn" },
@@ -801,22 +884,69 @@ describe("stampToMs", () => {
 
 describe("rosLogToLogLine", () => {
   it("reads a ROS 2 rcl_interfaces/msg/Log as a log-viewer line", () => {
-    const msg = { stamp: { sec: 1700000000, nanosec: 250_000_000 }, level: 40, name: "planner_server", msg: "No valid path", file: "planner_server.cpp", function: "computePlan", line: 466 }
+    const msg = {
+      stamp: { sec: 1700000000, nanosec: 250_000_000 },
+      level: 40,
+      name: "planner_server",
+      msg: "No valid path",
+      file: "planner_server.cpp",
+      function: "computePlan",
+      line: 466,
+    }
     const line: LogLine = rosLogToLogLine(msg)
-    expect(line).toEqual({ time: 1700000000250, level: "error", source: "planner_server", message: "No valid path", file: "planner_server.cpp", function: "computePlan", line: 466 })
-    expect([10, 20, 30, 40, 50].map((level) => rosLogToLogLine({ ...msg, level }).level)).toEqual(["debug", "info", "warn", "error", "fatal"])
+    expect(line).toEqual({
+      time: 1700000000250,
+      level: "error",
+      source: "planner_server",
+      message: "No valid path",
+      file: "planner_server.cpp",
+      function: "computePlan",
+      line: 466,
+    })
+    expect([10, 20, 30, 40, 50].map((level) => rosLogToLogLine({ ...msg, level }).level)).toEqual([
+      "debug",
+      "info",
+      "warn",
+      "error",
+      "fatal",
+    ])
     // A level between the named ones takes the one below it.
     expect(rosLogToLogLine({ ...msg, level: 35 }).level).toBe("warn")
   })
 
   it("reads a ROS 1 rosgraph_msgs/Log, its header stamp and topics", () => {
-    const msg = { header: { stamp: { secs: 2, nsecs: 1_000_000 } }, level: 4, name: "/amcl", msg: "No laser scan received", file: "", function: "", line: 0, topics: ["/rosout", "/amcl_pose"] }
-    expect(rosLogToLogLine(msg)).toEqual({ time: 2001, level: "warn", source: "/amcl", message: "No laser scan received", fields: { topics: "/rosout, /amcl_pose" } })
-    expect([1, 2, 4, 8, 16].map((level) => rosLogToLogLine({ ...msg, level }).level)).toEqual(["debug", "info", "warn", "error", "fatal"])
+    const msg = {
+      header: { stamp: { secs: 2, nsecs: 1_000_000 } },
+      level: 4,
+      name: "/amcl",
+      msg: "No laser scan received",
+      file: "",
+      function: "",
+      line: 0,
+      topics: ["/rosout", "/amcl_pose"],
+    }
+    expect(rosLogToLogLine(msg)).toEqual({
+      time: 2001,
+      level: "warn",
+      source: "/amcl",
+      message: "No laser scan received",
+      fields: { topics: "/rosout, /amcl_pose" },
+    })
+    expect([1, 2, 4, 8, 16].map((level) => rosLogToLogLine({ ...msg, level }).level)).toEqual([
+      "debug",
+      "info",
+      "warn",
+      "error",
+      "fatal",
+    ])
   })
 
   it("falls back to when it was received for a message with no stamp", () => {
-    expect(rosLogToLogLine({ level: 20, msg: "ok" }, { receivedAt: 5 })).toEqual({ time: 5, level: "info", message: "ok" })
+    expect(rosLogToLogLine({ level: 20, msg: "ok" }, { receivedAt: 5 })).toEqual({
+      time: 5,
+      level: "info",
+      message: "ok",
+    })
   })
 })
 
@@ -840,19 +970,33 @@ describe("waypoint routes", () => {
     // faces on along the last leg.
     for (const p of path.poses) expect(quaternionToYaw(p.pose.orientation)).toBeCloseTo(0, 6)
     // Up the plan is +y in the map frame: yaw π/2.
-    const up = waypointsToPath([route[0]!, { ...route[1]!, at: { kind: "plan", x: 10, y: 20 } }, { ...route[2]!, at: { kind: "plan", x: 10, y: 10 } }], frame)
+    const up = waypointsToPath(
+      [
+        route[0]!,
+        { ...route[1]!, at: { kind: "plan", x: 10, y: 20 } },
+        { ...route[2]!, at: { kind: "plan", x: 10, y: 10 } },
+      ],
+      frame,
+    )
     expect(quaternionToYaw(up.poses[1]!.pose.orientation)).toBeCloseTo(Math.PI / 2, 6)
     expect(quaternionToYaw(up.poses[2]!.pose.orientation)).toBeCloseTo(Math.PI / 2, 6)
     // faceAlong: false leaves them facing +x.
-    const plain = waypointsToPath([route[1]!, { ...route[2]!, at: { kind: "plan", x: 20, y: 10 } }], frame, { faceAlong: false })
+    const plain = waypointsToPath([route[1]!, { ...route[2]!, at: { kind: "plan", x: 20, y: 10 } }], frame, {
+      faceAlong: false,
+    })
     expect(quaternionToYaw(plain.poses[0]!.pose.orientation)).toBeCloseTo(0, 6)
   })
 
   it("writes Nav2's NavigateThroughPoses goal, and reads it and a Path back as waypoints", () => {
     const goal = waypointsToNavigateThroughPoses(route, frame)
     expect(goal.behavior_tree).toBe("")
-    expect(goal.poses.map((p) => p.pose.position)).toEqual(waypointsToPath(route, frame).poses.map((p) => p.pose.position))
-    const back: Waypoint[] = navigateThroughPosesToWaypoints(goal, frame, { name: (i) => route[i]!.name, id: (i) => route[i]!.id })
+    expect(goal.poses.map((p) => p.pose.position)).toEqual(
+      waypointsToPath(route, frame).poses.map((p) => p.pose.position),
+    )
+    const back: Waypoint[] = navigateThroughPosesToWaypoints(goal, frame, {
+      name: (i) => route[i]!.name,
+      id: (i) => route[i]!.id,
+    })
     back.forEach((w, i) => {
       expect(w.id).toBe(route[i]!.id)
       expect(w.name).toBe(route[i]!.name)
@@ -864,7 +1008,9 @@ describe("waypoint routes", () => {
       expect(w.heading).toBeCloseTo(90, 6)
     })
     // Kilted wraps the poses in nav_msgs/Goals.
-    expect(navigateThroughPosesToWaypoints({ poses: { goals: goal.poses } }, frame)).toEqual(pathToWaypoints({ poses: goal.poses }, frame))
+    expect(navigateThroughPosesToWaypoints({ poses: { goals: goal.poses } }, frame)).toEqual(
+      pathToWaypoints({ poses: goal.poses }, frame),
+    )
     expect(pathToWaypoints({ poses: goal.poses }, frame)[1]!.name).toBe("Waypoint 2")
   })
 
@@ -878,7 +1024,13 @@ describe("webVideoServerSrc", () => {
     expect(webVideoServerSrc("http://robot-7f3a.local:8080/", "/front/image_raw")).toBe(
       "http://robot-7f3a.local:8080/stream?topic=%2Ffront%2Fimage_raw&type=vp8&width=640&height=360&bitrate=300000",
     )
-    const high = new URL(webVideoServerSrc("http://robot:8080", "/front/image_raw", { quality: "high", type: "h264", transport: "compressed" }))
+    const high = new URL(
+      webVideoServerSrc("http://robot:8080", "/front/image_raw", {
+        quality: "high",
+        type: "h264",
+        transport: "compressed",
+      }),
+    )
     expect(Object.fromEntries(high.searchParams)).toEqual({
       topic: "/front/image_raw",
       type: "h264",
@@ -887,7 +1039,9 @@ describe("webVideoServerSrc", () => {
       bitrate: "2000000",
       default_transport: "compressed",
     })
-    expect(new URL(webVideoServerSrc("http://robot:8080", "/cam", { width: 320, height: 240 })).searchParams.get("width")).toBe("320")
+    expect(
+      new URL(webVideoServerSrc("http://robot:8080", "/cam", { width: 320, height: 240 })).searchParams.get("width"),
+    ).toBe("320")
   })
 })
 
@@ -898,7 +1052,8 @@ describe("geo converters", () => {
     latitude: 24.9,
     longitude: 121.2,
     altitude: 112.5,
-    position_covariance: sigma === undefined ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [sigma ** 2, 0, 0, 0, sigma ** 2, 0, 0, 0, 4 * sigma ** 2],
+    position_covariance:
+      sigma === undefined ? [0, 0, 0, 0, 0, 0, 0, 0, 0] : [sigma ** 2, 0, 0, 0, sigma ** 2, 0, 0, 0, 4 * sigma ** 2],
     position_covariance_type: sigma === undefined ? 0 : 2,
   })
 
@@ -947,12 +1102,20 @@ describe("geo converters", () => {
     // Heading 90° (east) is yaw 0 in ENU: the identity quaternion.
     expect(quaternionToYaw(pose.pose.orientation)).toBeCloseTo(0)
     expect(quaternionToYaw(geoGoalToGeoPoseStamped({ ...goal, heading: 0 }).pose.orientation)).toBeCloseTo(Math.PI / 2)
-    expect(geoGoalToGeoPoseStamped({ lat: 1, lon: 2 }, { frameId: "earth", stamp: { sec: 1, nanosec: 0 }, altitude: 50 })).toMatchObject({
+    expect(
+      geoGoalToGeoPoseStamped({ lat: 1, lon: 2 }, { frameId: "earth", stamp: { sec: 1, nanosec: 0 }, altitude: 50 }),
+    ).toMatchObject({
       header: { frame_id: "earth", stamp: { sec: 1, nanosec: 0 } },
       pose: { position: { altitude: 50 } },
     })
     const nav = geoGoalToNavSatFix(goal)
-    expect(nav).toMatchObject({ status: { status: 0, service: 1 }, latitude: 24.9, longitude: 121.2, altitude: 0, position_covariance_type: 0 })
+    expect(nav).toMatchObject({
+      status: { status: 0, service: 1 },
+      latitude: 24.9,
+      longitude: 121.2,
+      altitude: 0,
+      position_covariance_type: 0,
+    })
     expect(nav.position_covariance).toHaveLength(9)
     // A NavSatFix read back is the same place.
     expect(navSatFixToGeo(nav)).toMatchObject({ lat: 24.9, lon: 121.2, fix: "gps" })
@@ -965,7 +1128,12 @@ const rpy = (roll: number, pitch: number, yaw: number) => {
   const p = (pitch * Math.PI) / 360
   const y = (yaw * Math.PI) / 360
   const [cr, sr, cp, sp, cy, sy] = [Math.cos(r), Math.sin(r), Math.cos(p), Math.sin(p), Math.cos(y), Math.sin(y)]
-  return { w: cr * cp * cy + sr * sp * sy, x: sr * cp * cy - cr * sp * sy, y: cr * sp * cy + sr * cp * sy, z: cr * cp * sy - sr * sp * cy }
+  return {
+    w: cr * cp * cy + sr * sp * sy,
+    x: sr * cp * cy - cr * sp * sy,
+    y: cr * sp * cy + sr * cp * sy,
+    z: cr * cp * sy - sr * sp * cy,
+  }
 }
 
 describe("imuToAttitude", () => {
@@ -1018,7 +1186,10 @@ describe("imuToAttitude", () => {
 describe("odometryToSpeed", () => {
   const twist = (x: number, y = 0): RosTwist => ({ linear: { x, y, z: 0 }, angular: { x: 0, y: 0, z: 0.4 } })
   it("is the length of the planar linear velocity, from Odometry, TwistStamped or Twist", () => {
-    const odom = { pose: { pose: { position: { x: 0, y: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } }, twist: { twist: twist(0.6, 0.8) } }
+    const odom = {
+      pose: { pose: { position: { x: 0, y: 0 }, orientation: { x: 0, y: 0, z: 0, w: 1 } } },
+      twist: { twist: twist(0.6, 0.8) },
+    }
     expect(odometryToSpeed(odom)).toBeCloseTo(1, 9)
     expect(odometryToSpeed({ twist: twist(-1.2) })).toBeCloseTo(1.2, 9)
     expect(odometryToSpeed(twist(0.5))).toBeCloseTo(0.5, 9)
@@ -1039,7 +1210,11 @@ describe("detection2DArrayToAnnotations", () => {
     const a = detection2DArrayToAnnotations(
       {
         detections: [
-          { id: "7", bbox: { center: { position: { x: 150, y: 100 }, theta: 0 }, size_x: 100, size_y: 60 }, results: [{ hypothesis: { class_id: "1", score: 0.4 } }, { hypothesis: { class_id: "2", score: 0.9 } }] },
+          {
+            id: "7",
+            bbox: { center: { position: { x: 150, y: 100 }, theta: 0 }, size_x: 100, size_y: 60 },
+            results: [{ hypothesis: { class_id: "1", score: 0.4 } }, { hypothesis: { class_id: "2", score: 0.9 } }],
+          },
           { bbox: { center: { x: 50, y: 50 }, size_x: 20, size_y: 10 }, results: [{ id: "forklift", score: 0.7 }] },
           { bbox: { center: { x: 0, y: 0 }, size_x: 4, size_y: 4 } },
         ],
@@ -1047,8 +1222,20 @@ describe("detection2DArrayToAnnotations", () => {
       { classes: { "2": "zebra" } },
     )
     expect(a).toEqual([
-      { id: "7", kind: "predicted", label: "zebra", score: 0.9, shape: { type: "box", x: 100, y: 70, width: 100, height: 60 } },
-      { id: "d1", kind: "predicted", label: "forklift", score: 0.7, shape: { type: "box", x: 40, y: 45, width: 20, height: 10 } },
+      {
+        id: "7",
+        kind: "predicted",
+        label: "zebra",
+        score: 0.9,
+        shape: { type: "box", x: 100, y: 70, width: 100, height: 60 },
+      },
+      {
+        id: "d1",
+        kind: "predicted",
+        label: "forklift",
+        score: 0.7,
+        shape: { type: "box", x: 40, y: 45, width: 20, height: 10 },
+      },
       { id: "d2", kind: "predicted", label: "", shape: { type: "box", x: -2, y: -2, width: 4, height: 4 } },
     ])
   })

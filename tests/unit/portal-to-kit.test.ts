@@ -41,14 +41,18 @@ describe("portal-to-kit codemod", () => {
   })
 
   it("maps a status it cannot see to a todo, and leaves the value alone", () => {
-    const { code, notes } = transform('import { StatusDot } from "@/components/ui/status-dot"\nexport const A = ({ s }: { s: "online" }) => <StatusDot status={s} />\n', "a.tsx")
+    const { code, notes } = transform(
+      'import { StatusDot } from "@/components/ui/status-dot"\nexport const A = ({ s }: { s: "online" }) => <StatusDot status={s} />\n',
+      "a.tsx",
+    )
     expect(code).toContain("<StatusGlyph status={s} />")
     expect(code).toContain('import { StatusGlyph } from "@/components/status-glyph"')
     expect(notes.some((n) => n.message.startsWith("StatusGlyph: map this status yourself"))).toBe(true)
   })
 
   it("merges a Section's class expression with cn, importing it", () => {
-    const src = 'import { Section } from "@/components/common/section-header"\nexport const A = ({ c }: { c: string }) => (\n  <Section title="T" className={c}>\n    <p />\n  </Section>\n)\n'
+    const src =
+      'import { Section } from "@/components/common/section-header"\nexport const A = ({ c }: { c: string }) => (\n  <Section title="T" className={c}>\n    <p />\n  </Section>\n)\n'
     const { code } = transform(src, "a.tsx")
     expect(code).toContain('<section className={cn("flex flex-col gap-3", c)}>\n    <SectionHeader title="T" />')
     expect(code).toContain('import { cn } from "@/lib/utils"')
@@ -56,10 +60,14 @@ describe("portal-to-kit codemod", () => {
   })
 
   it("follows the product's aliases", () => {
-    const { code } = transform('import { MetricCard } from "@/components/common/metric-card"\nexport const A = () => <MetricCard label="L" value={1} internalHref="/x" />\n', "a.tsx", {
-      ui: "~/ui",
-      linkFrom: "next/link",
-    })
+    const { code } = transform(
+      'import { MetricCard } from "@/components/common/metric-card"\nexport const A = () => <MetricCard label="L" value={1} internalHref="/x" />\n',
+      "a.tsx",
+      {
+        ui: "~/ui",
+        linkFrom: "next/link",
+      },
+    )
     expect(code).toContain('from "~/ui/metric-card"')
     expect(code).toContain('import { Link } from "next/link"')
   })

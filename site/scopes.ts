@@ -9,7 +9,11 @@ import { iconCategories, iconCount } from "./icons"
 export type NavLink = {
   href: string
   label: string
-  /** In-page anchors (`#…`, under the link's own page: every page carries this list, so not its path again) or filters (?category=…), listed under the link while its page is open; `count` shows beside one. */ sections?: { href: string; label: string; count?: number }[]
+  /** In-page anchors (`#…`, under the link's own page: every page carries this list, so not its path again) or filters (?category=…), listed under the link while its page is open; `count` shows beside one. */ sections?: {
+    href: string
+    label: string
+    count?: number
+  }[]
   /** A beta item: its API may still change in a minor release. */ beta?: boolean
 }
 export type NavGroup = { title: string; links: NavLink[] }
@@ -20,7 +24,21 @@ export const scopes: Scope[] = [
     key: "docs",
     label: "Docs",
     href: "/docs",
-    match: ["/docs", "/docs/foundations", "/docs/installation", "/docs/robotics", "/docs/ros", "/docs/nextjs", "/docs/localisation", "/docs/tokens", "/docs/upgrading", "/docs/migrating-from-local-components", "/docs/ai", "/docs/choosing", "/docs/accessibility"],
+    match: [
+      "/docs",
+      "/docs/foundations",
+      "/docs/installation",
+      "/docs/robotics",
+      "/docs/ros",
+      "/docs/nextjs",
+      "/docs/localisation",
+      "/docs/tokens",
+      "/docs/upgrading",
+      "/docs/migrating-from-local-components",
+      "/docs/ai",
+      "/docs/choosing",
+      "/docs/accessibility",
+    ],
     groups: [
       {
         title: "Getting started",
@@ -55,22 +73,24 @@ export const scopes: Scope[] = [
     groups: [
       { title: "Browse", links: [{ href: "/docs/components", label: "All components" }] },
       ...itemGroups.map((g) => ({
-      title: g,
-      links: items
-        .filter((i) => i.group === g)
-        .map((i) => ({
-          href: `/docs/components/${i.name}`,
-          label: i.title,
-          beta: (i as { meta?: { status?: string } }).meta?.status === "beta",
-          // The page's examples, so you can jump to one; as ReUI lists them, without a second table of contents.
-          // Then its pattern sets (Line chart, Heatmap…), so a chart is found under Chart, not under Blocks.
-          sections: [
-            ...(i.examples ? storyNames(i.examples).map((n) => ({ href: `#example-${n}`, label: storyTitle(n, i.name) })) : []),
-            ...patternsOf(i.name)
-              .filter((t) => blocksOfType(t.slug).length > 0)
-              .map((t) => ({ href: `#${t.slug}`, label: t.title })),
-          ],
-        })),
+        title: g,
+        links: items
+          .filter((i) => i.group === g)
+          .map((i) => ({
+            href: `/docs/components/${i.name}`,
+            label: i.title,
+            beta: (i as { meta?: { status?: string } }).meta?.status === "beta",
+            // The page's examples, so you can jump to one; as ReUI lists them, without a second table of contents.
+            // Then its pattern sets (Line chart, Heatmap…), so a chart is found under Chart, not under Blocks.
+            sections: [
+              ...(i.examples
+                ? storyNames(i.examples).map((n) => ({ href: `#example-${n}`, label: storyTitle(n, i.name) }))
+                : []),
+              ...patternsOf(i.name)
+                .filter((t) => blocksOfType(t.slug).length > 0)
+                .map((t) => ({ href: `#${t.slug}`, label: t.title })),
+            ],
+          })),
       })),
     ],
   },
@@ -111,7 +131,10 @@ export const scopes: Scope[] = [
             href: "/icons",
             label: "Kit icons",
             // The categories, as the page's sections: picking one filters the grid (the gallery reads ?category=).
-            sections: [{ href: "/icons", label: "All icons", count: iconCount }, ...iconCategories.map((c) => ({ href: `/icons?category=${c.slug}`, label: c.title, count: c.count }))],
+            sections: [
+              { href: "/icons", label: "All icons", count: iconCount },
+              ...iconCategories.map((c) => ({ href: `/icons?category=${c.slug}`, label: c.title, count: c.count })),
+            ],
           },
           { href: "/icons/lucide", label: "All Lucide" },
         ],
@@ -145,6 +168,8 @@ export const allAreaNav = () => scopes.map(strip)
 export function pageSections(href: string): PageSections | null {
   for (const s of scopes)
     for (const g of s.groups)
-      for (const l of g.links) if (l.href === href && l.sections && l.sections.length > 1) return { label: l.label, href: l.href, sections: l.sections }
+      for (const l of g.links)
+        if (l.href === href && l.sections && l.sections.length > 1)
+          return { label: l.label, href: l.href, sections: l.sections }
   return null
 }

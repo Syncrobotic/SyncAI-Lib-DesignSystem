@@ -1,4 +1,4 @@
-// @syncrobotic/graph v0.53.0 · update: npx shadcn add @syncrobotic/graph --overwrite
+// @syncrobotic/graph v0.64.0 · update: npx shadcn add @syncrobotic/graph --overwrite
 "use client"
 
 import * as React from "react"
@@ -60,7 +60,8 @@ const defaultLabels: GraphLabels = {
   from: (names) => `from ${and(names)}`,
   to: (names) => `to ${and(names)}`,
   status: { active: "Running", normal: "Done", warning: "Needs attention", danger: "Failed", offline: "Not run" },
-  instructions: "Arrow keys move along the connections: forward to outputs, back to inputs, across to the next node in the same column.",
+  instructions:
+    "Arrow keys move along the connections: forward to outputs, back to inputs, across to the next node in the same column.",
   inputs: "Inputs",
   outputs: "Outputs",
   loading: "Loading",
@@ -77,10 +78,24 @@ export type GraphOrientation = "horizontal" | "vertical"
 /** Box sizes and gaps in px. 208 × 64 fits a name and one line of meta or status; 64 between columns leaves room for curves. */
 const SIZE = { width: 208, height: 64, gap: 16, layerGap: { horizontal: 64, vertical: 48 } }
 
-export type GraphLayoutNode = { id: string; layer: number; order: number; x: number; y: number; width: number; height: number }
+export type GraphLayoutNode = {
+  id: string
+  layer: number
+  order: number
+  x: number
+  y: number
+  width: number
+  height: number
+}
 /** `points` alternate between gaps and columns: a curve from points[0] to [1], a straight run to [2], a curve to [3]… */
 export type GraphLayoutEdge = { from: string; to: string; points: [number, number][] }
-export type GraphLayout = { nodes: GraphLayoutNode[]; edges: GraphLayoutEdge[]; width: number; height: number; dropped: GraphEdge[] }
+export type GraphLayout = {
+  nodes: GraphLayoutNode[]
+  edges: GraphLayoutEdge[]
+  width: number
+  height: number
+  dropped: GraphEdge[]
+}
 
 // The layout works on dense arrays indexed by node or item number (0 … n - 1, 0 … total - 1), by layer, or by a loop
 // counter bounded by the array's own length, so every read below is in range. noUncheckedIndexedAccess cannot see those
@@ -146,7 +161,11 @@ export function layoutGraph(
     const b = index.get(e.to)
     if (a === undefined || b === undefined || a === b) {
       dropped.push(e)
-      warn(a === b && a !== undefined ? `"${e.from}" is connected to itself; that edge is left out.` : `an edge refers to a missing node (${e.from} → ${e.to}).`)
+      warn(
+        a === b && a !== undefined
+          ? `"${e.from}" is connected to itself; that edge is left out.`
+          : `an edge refers to a missing node (${e.from} → ${e.to}).`,
+      )
       continue
     }
     const k = `${a} ${b}`
@@ -324,7 +343,8 @@ export function layoutGraph(
   )
   const laidEdges: GraphLayoutEdge[] = chains.map(({ from, to, items }) => {
     const points: [number, number][] = [pt(start(nth(itemLayer, from)) + main, nth(c, from))]
-    for (const d of items.slice(1, -1)) points.push(pt(start(nth(itemLayer, d)), nth(c, d)), pt(start(nth(itemLayer, d)) + main, nth(c, d)))
+    for (const d of items.slice(1, -1))
+      points.push(pt(start(nth(itemLayer, d)), nth(c, d)), pt(start(nth(itemLayer, d)) + main, nth(c, d)))
     points.push(pt(start(nth(itemLayer, to)), nth(c, to)))
     return { from: nth(ids, from), to: nth(ids, to), points }
   })
@@ -384,7 +404,8 @@ function useNeighbours(nodes: GraphNode[], layout: GraphLayout) {
 }
 
 /** A node's badge: a neutral outline tag (Badge's outline tone), at most half the box, so the name keeps room. */
-const badgeTag = "inline-flex h-(--h-tag) max-w-1/2 shrink-0 items-center rounded-xs px-2 text-xs font-medium ring-1 ring-border ring-inset"
+const badgeTag =
+  "inline-flex h-(--h-tag) max-w-1/2 shrink-0 items-center rounded-xs px-2 text-xs font-medium ring-1 ring-border ring-inset"
 
 /** A node's accessible name: what the box shows, then where it comes from and where it goes. */
 function accessibleName(n: GraphNode, ins: GraphNode[], outs: GraphNode[], labels: GraphLabels) {
@@ -500,11 +521,19 @@ export function Graph({
     return { up: walk(active, inputs), down: walk(active, outputs) }
   }, [active, byId, inputs, outputs])
   const onPath = (id: string) => !path || id === active || path.up.has(id) || path.down.has(id)
-  const edgeOnPath = (e: GraphEdge) => !!path && (e.to === active || path.up.has(e.to) || e.from === active || path.down.has(e.from))
+  const edgeOnPath = (e: GraphEdge) =>
+    !!path && (e.to === active || path.up.has(e.to) || e.from === active || path.down.has(e.from))
 
   if (loading) {
     return (
-      <div data-slot="graph" data-loading="" role="group" aria-label={name} aria-busy="true" className={cn(frame, "overflow-hidden", className)}>
+      <div
+        data-slot="graph"
+        data-loading=""
+        role="group"
+        aria-label={name}
+        aria-busy="true"
+        className={cn(frame, "overflow-hidden", className)}
+      >
         <p role="status" className="sr-only">
           {labels.loading}
         </p>
@@ -560,7 +589,9 @@ export function Graph({
     const m = trail.current[trail.current.length - 1]
     if (m && m.to === from && m.forward !== forward && candidates.includes(m.from)) return m.from
     const here = crossCentre(from)
-    return candidates.reduce((best, id) => (Math.abs(crossCentre(id) - here) < Math.abs(crossCentre(best) - here) ? id : best))
+    return candidates.reduce((best, id) =>
+      Math.abs(crossCentre(id) - here) < Math.abs(crossCentre(best) - here) ? id : best,
+    )
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -570,7 +601,9 @@ export function Graph({
     const node = at.get(id)!
     const siblings = column(node.layer)
     const k = siblings.findIndex((s) => s.id === id)
-    const [forward, back, next, prev] = horizontal ? ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"] : ["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"]
+    const [forward, back, next, prev] = horizontal
+      ? ["ArrowRight", "ArrowLeft", "ArrowDown", "ArrowUp"]
+      : ["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"]
     switch (e.key) {
       case forward:
         moveTo(pick(id, outputs(id), true), id, true)
@@ -642,11 +675,29 @@ export function Graph({
               if (!(e.target as HTMLElement).closest("[data-graph-index]") && selected) setSelected(null)
             }}
           >
-            <svg aria-hidden="true" width={layout.width} height={layout.height} className="absolute inset-0 overflow-visible">
+            <svg
+              aria-hidden="true"
+              width={layout.width}
+              height={layout.height}
+              className="absolute inset-0 overflow-visible"
+            >
               <defs>
                 {(["rest", "on", "off"] as const).map((k) => (
-                  <marker key={k} id={marker(k)} viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
-                    <path d="M0 0 8 4 0 8Z" className={k === "on" ? "fill-foreground" : k === "off" ? "fill-border" : "fill-input"} />
+                  <marker
+                    key={k}
+                    id={marker(k)}
+                    viewBox="0 0 8 8"
+                    refX="8"
+                    refY="4"
+                    markerWidth="8"
+                    markerHeight="8"
+                    markerUnits="userSpaceOnUse"
+                    orient="auto"
+                  >
+                    <path
+                      d="M0 0 8 4 0 8Z"
+                      className={k === "on" ? "fill-foreground" : k === "off" ? "fill-border" : "fill-input"}
+                    />
                   </marker>
                 ))}
               </defs>
@@ -662,7 +713,11 @@ export function Graph({
                     markerEnd={`url(#${marker(state)})`}
                     className={cn(
                       "transition-[stroke] duration-(--motion-fast) ease-(--ease-standard) motion-reduce:transition-none",
-                      state === "on" ? "stroke-foreground stroke-2" : state === "off" ? "stroke-border stroke-1" : "stroke-input stroke-1",
+                      state === "on"
+                        ? "stroke-foreground stroke-2"
+                        : state === "off"
+                          ? "stroke-border stroke-1"
+                          : "stroke-input stroke-1",
                     )}
                   />
                 )
@@ -701,12 +756,15 @@ export function Graph({
               }
               const body = (
                 <>
-                                    {/* A long name ends in an ellipsis; the whole name is in the title and the accessible name. */}
+                  {/* A long name ends in an ellipsis; the whole name is in the title and the accessible name. */}
                   {n.badge ? (
                     // The badge keeps its words and the name gives way. A space between them, so read as text they are
                     // two words; the tag is the Badge's outline tone, in the box's text colour so it dims with it.
                     <span className="flex min-w-0 items-center gap-2">
-                      <span title={n.label} className={cn("min-w-0 truncate text-sm", isSelected ? "font-bold" : "font-medium")}>
+                      <span
+                        title={n.label}
+                        className={cn("min-w-0 truncate text-sm", isSelected ? "font-bold" : "font-medium")}
+                      >
                         {n.label}
                       </span>{" "}
                       <span title={n.badge} className={badgeTag}>
@@ -723,7 +781,12 @@ export function Graph({
                   {(word || n.meta) && (
                     <span className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
                       {n.status && word && (
-                        <span className={cn("flex shrink-0 items-center gap-2", (n.status === "warning" || n.status === "danger") && statusText[n.status])}>
+                        <span
+                          className={cn(
+                            "flex shrink-0 items-center gap-2",
+                            (n.status === "warning" || n.status === "danger") && statusText[n.status],
+                          )}
+                        >
                           <StatusGlyph status={n.status} />
                           {word}
                         </span>
@@ -763,19 +826,36 @@ function Viewport({ children }: { children: React.ReactNode }) {
   const ref = React.useRef<HTMLDivElement>(null)
   const edges = useScrollEdges(ref)
   return (
-    <div ref={ref} data-slot="graph-viewport" style={scrollFadeMask(edges)} className="w-full overflow-x-auto overflow-y-hidden rounded-md">
+    <div
+      ref={ref}
+      data-slot="graph-viewport"
+      style={scrollFadeMask(edges)}
+      className="w-full overflow-x-auto overflow-y-hidden rounded-md"
+    >
       {children}
     </div>
   )
 }
 
-export type GraphListProps = Pick<GraphProps, "nodes" | "edges" | "label" | "empty" | "loading" | "linkAs" | "labels" | "className">
+export type GraphListProps = Pick<
+  GraphProps,
+  "nodes" | "edges" | "label" | "empty" | "loading" | "linkAs" | "labels" | "className"
+>
 
 /**
  * The same graph as text, in reading order, with each node's state, inputs and outputs. Offer it beside every Graph (a
  * Graph / List switch), as charts offer a table.
  */
-export function GraphList({ nodes, edges, label: name, empty = "Nothing here yet.", loading, linkAs: Link = "a", labels: given, className }: GraphListProps) {
+export function GraphList({
+  nodes,
+  edges,
+  label: name,
+  empty = "Nothing here yet.",
+  loading,
+  linkAs: Link = "a",
+  labels: given,
+  className,
+}: GraphListProps) {
   const labels = { ...defaultLabels, ...given, status: { ...defaultLabels.status, ...given?.status } }
   const layout = React.useMemo(() => layoutGraph(nodes, edges), [nodes, edges])
   const { byId, inputs, outputs } = useNeighbours(nodes, layout)

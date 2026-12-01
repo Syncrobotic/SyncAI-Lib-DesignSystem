@@ -1,10 +1,18 @@
-// @syncrobotic/platform-health-demo v0.61.0 · update: npx shadcn add @syncrobotic/platform-health-demo --overwrite
+// @syncrobotic/platform-health-demo v0.64.0 · update: npx shadcn add @syncrobotic/platform-health-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { Activity, Building2, Users } from "lucide-react"
 import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
-import { PlatformHealthContent, samplePlatformDatabase, samplePlatformEmail, samplePlatformJobs, samplePlatformQueues, samplePlatformThresholds, samplePlatformWorkers } from "@/registry/syncrobotic/blocks/platform-health"
+import {
+  PlatformHealthContent,
+  samplePlatformDatabase,
+  samplePlatformEmail,
+  samplePlatformJobs,
+  samplePlatformQueues,
+  samplePlatformThresholds,
+  samplePlatformWorkers,
+} from "@/registry/syncrobotic/blocks/platform-health"
 
 // PlatformHealthContent on sample data in a sample app shell: the platform-health demo, to see it working or to start a
 // prototype.
@@ -41,8 +49,12 @@ export function PlatformHealth() {
         thresholds={samplePlatformThresholds}
         now={sampleNowAt}
         timeZone="Asia/Taipei"
-        onRetryFailed={async (q) => setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, failed: 0, depth: x.depth + q.failed } : x)))}
-        onPauseQueue={async (q, paused) => setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, paused } : x)))}
+        onRetryFailed={async (q) =>
+          setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, failed: 0, depth: x.depth + q.failed } : x)))
+        }
+        onPauseQueue={async (q, paused) =>
+          setQueues((all) => all.map((x) => (x.name === q.name ? { ...x, paused } : x)))
+        }
       />
     </AppShell>
   )

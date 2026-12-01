@@ -8,7 +8,8 @@ import { join } from "node:path"
 
 const ROOTS = ["registry", "scripts", "site", "app", "stories"]
 const MAX_LINES = 8
-const HISTORY = /\b((?<!\b(?:is|are|be|been|being|gets?) )used to|previously|was changed|no longer|before \d+\.\d+|since \d+\.\d+|the \d+\.\d+ audit)\b/i
+const HISTORY =
+  /\b((?<!\b(?:is|are|be|been|being|gets?) )used to|previously|was changed|no longer|before \d+\.\d+|since \d+\.\d+|the \d+\.\d+ audit)\b/i
 
 /** @type {(path: string) => string[]} */
 const walk = (path) =>
@@ -43,10 +44,20 @@ export function check(file) {
     }
   }
   for (const { start, text } of blocks) {
-    if (text.length > MAX_LINES) fail(file, start + 1, `comment block of ${text.length} lines (max ${MAX_LINES}): say why, not what, or move it to the docs`)
+    if (text.length > MAX_LINES)
+      fail(
+        file,
+        start + 1,
+        `comment block of ${text.length} lines (max ${MAX_LINES}): say why, not what, or move it to the docs`,
+      )
     text.forEach((l, j) => {
       const m = l.match(HISTORY)
-      if (m && !/history-ok:/.test(l)) fail(file, start + j + 1, `"${m[0]}" narrates history: put it in CHANGELOG.md and keep the rule (or mark an upstream fact \`history-ok:\`)`)
+      if (m && !/history-ok:/.test(l))
+        fail(
+          file,
+          start + j + 1,
+          `"${m[0]}" narrates history: put it in CHANGELOG.md and keep the rule (or mark an upstream fact \`history-ok:\`)`,
+        )
     })
   }
 }

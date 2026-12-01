@@ -50,9 +50,12 @@ describe("useDebouncedCallback", () => {
 
   it("is the same function across renders and uses the latest callback", () => {
     const calls: string[] = []
-    const { result, rerender } = renderHook(({ tag }) => useDebouncedCallback((q: string) => calls.push(`${tag}:${q}`), 300), {
-      initialProps: { tag: "old" },
-    })
+    const { result, rerender } = renderHook(
+      ({ tag }) => useDebouncedCallback((q: string) => calls.push(`${tag}:${q}`), 300),
+      {
+        initialProps: { tag: "old" },
+      },
+    )
     const first = result.current
     rerender({ tag: "new" })
     expect(result.current).toBe(first)

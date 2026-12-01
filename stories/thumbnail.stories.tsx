@@ -10,7 +10,13 @@ export default meta
 type S = StoryObj
 
 const rows = [
-  { id: "aisles", name: "Forklift aisles v3", items: "12,480", tier: "T1" as const, src: placeholderPhoto(1, "aisles") },
+  {
+    id: "aisles",
+    name: "Forklift aisles v3",
+    items: "12,480",
+    tier: "T1" as const,
+    src: placeholderPhoto(1, "aisles"),
+  },
   { id: "hall-b", name: "Hall B people", items: "3,912", tier: "T2" as const, restricted: "Restricted · faces" },
   { id: "docks", name: "Dock cameras v2", items: "8,200", tier: "T0" as const, src: placeholderPhoto(4, "docks") },
   { id: "night", name: "Night patrol v1", items: "1,104", tier: "T0" as const, src: brokenPhoto },

@@ -17,7 +17,9 @@ const facets: Facet[] = [
   {
     key: "task",
     label: "Task",
-    options: ["Detection", "Segmentation", "Keypoints", "Depth", "Classification", "Tracking", "Captioning"].map((t, i) => ({ value: t, label: t, count: i })),
+    options: ["Detection", "Segmentation", "Keypoints", "Depth", "Classification", "Tracking", "Captioning"].map(
+      (t, i) => ({ value: t, label: t, count: i }),
+    ),
   },
 ]
 
@@ -45,7 +47,11 @@ describe("Facets", () => {
     fireEvent.click(screen.getByRole("checkbox", { name: /T1/ }))
     fireEvent.click(screen.getByRole("checkbox", { name: /Detection/ }))
     fireEvent.click(screen.getByRole("checkbox", { name: /T1/ }))
-    expect(changes).toEqual([{ tier: ["T1"] }, { tier: ["T1"], task: ["Detection"] }, { tier: [], task: ["Detection"] }])
+    expect(changes).toEqual([
+      { tier: ["T1"] },
+      { tier: ["T1"], task: ["Detection"] },
+      { tier: [], task: ["Detection"] },
+    ])
     expect(screen.getByRole("checkbox", { name: /Detection/ }).getAttribute("aria-checked")).toBe("true")
 
     cleanup()
@@ -61,11 +67,24 @@ describe("Facets", () => {
     const task = screen.getByRole("group", { name: "Task" })
     // The tier facet has only 2: no button there.
     expect(within(screen.getByRole("group", { name: "Tier" })).queryByRole("button")).toBeNull()
-    expect(boxes(task).map((b) => b.closest("label")!.textContent)).toEqual(["Detection0", "Segmentation1", "Keypoints2", "Captioning6"])
+    expect(boxes(task).map((b) => b.closest("label")!.textContent)).toEqual([
+      "Detection0",
+      "Segmentation1",
+      "Keypoints2",
+      "Captioning6",
+    ])
     const more = within(task).getByRole("button", { name: "Show all 7" })
     expect(more.getAttribute("aria-expanded")).toBe("false")
     expect(more.getAttribute("data-slot")).toBe("facets-show-all")
-    rerender(<FacetList facets={facets} max={3} locale="zh-TW" labels={facetsLabels} defaultValue={{ task: ["Captioning"] }} />)
+    rerender(
+      <FacetList
+        facets={facets}
+        max={3}
+        locale="zh-TW"
+        labels={facetsLabels}
+        defaultValue={{ task: ["Captioning"] }}
+      />,
+    )
     expect(within(task).getByRole("button", { name: "顯示全部 7 個" })).toBeTruthy()
   })
 
@@ -83,7 +102,9 @@ describe("Facets", () => {
       expect(b.tabIndex).toBe(0)
     }
     const more = screen.getByRole("button", { name: "Show all 7" })
-    expect(document.getElementById(more.getAttribute("aria-controls")!)).toBe(boxes()[0]!.closest("[data-slot=facets-list] [id]"))
+    expect(document.getElementById(more.getAttribute("aria-controls")!)).toBe(
+      boxes()[0]!.closest("[data-slot=facets-list] [id]"),
+    )
     more.focus()
     fireEvent.click(more)
     expect(boxes()).toHaveLength(7)

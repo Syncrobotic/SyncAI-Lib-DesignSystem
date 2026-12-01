@@ -7,9 +7,14 @@ import { pageMeta, site } from "@/site/config"
 import { TokenTable } from "@/site/doc"
 import { H2, Inline, PageTitle, textLink } from "@/site/prose"
 
-const description = "Accessibility Conformance Report (VPAT 2.5 INT style) for the components: every WCAG 2.2 A and AA criterion, its level and the evidence behind it."
+const description =
+  "Accessibility Conformance Report (VPAT 2.5 INT style) for the components: every WCAG 2.2 A and AA criterion, its level and the evidence behind it."
 
-export const metadata: Metadata = pageMeta({ title: "Accessibility conformance report", description, path: "/docs/accessibility/conformance" })
+export const metadata: Metadata = pageMeta({
+  title: "Accessibility conformance report",
+  description,
+  path: "/docs/accessibility/conformance",
+})
 
 const understanding = (name: string) =>
   `https://www.w3.org/WAI/WCAG22/Understanding/${name.toLowerCase().replace(/[(),]/g, "").replace(/\s+/g, "-")}.html`
@@ -28,7 +33,10 @@ export default function ConformancePage() {
           { label: "Product", value: `${site.name}, components version ${kitVersion()}` },
           { label: "Rows reviewed", value: `${reviewed.date}, against ${reviewed.version}` },
           { label: "Standard", value: "WCAG 2.2, Level A and AA (VPAT 2.5 INT, WCAG table)" },
-          { label: "Evaluation", value: "Automated checks and source review. No manual assistive-technology testing has been recorded yet." },
+          {
+            label: "Evaluation",
+            value: "Automated checks and source review. No manual assistive-technology testing has been recorded yet.",
+          },
           { label: "Summary", value: levels.map((l) => `${l} ${c[l]}`).join(" · ") },
         ]}
       />
@@ -41,7 +49,10 @@ export default function ConformancePage() {
 
       <H2 id="criteria">Criteria</H2>
       <div className="overflow-hidden rounded-md border border-border bg-card text-sm">
-        <div aria-hidden="true" className="hidden grid-cols-[minmax(0,1.3fr)_3rem_9rem_minmax(0,2.4fr)] gap-4 border-b border-border px-4 py-2 font-medium md:grid">
+        <div
+          aria-hidden="true"
+          className="hidden grid-cols-[minmax(0,1.3fr)_3rem_9rem_minmax(0,2.4fr)] gap-4 border-b border-border px-4 py-2 font-medium md:grid"
+        >
           <span>Criterion</span>
           <span>Level</span>
           <span>Conformance</span>
@@ -49,7 +60,11 @@ export default function ConformancePage() {
         </div>
         <ul aria-label="WCAG 2.2 criteria">
           {criteria.map((r) => (
-            <li key={r.id} id={`sc-${r.id}`} className="grid scroll-mt-20 gap-2 border-b border-border px-4 py-3 last:border-0 md:grid-cols-[minmax(0,1.3fr)_3rem_9rem_minmax(0,2.4fr)] md:gap-4">
+            <li
+              key={r.id}
+              id={`sc-${r.id}`}
+              className="grid scroll-mt-20 gap-2 border-b border-border px-4 py-3 last:border-0 md:grid-cols-[minmax(0,1.3fr)_3rem_9rem_minmax(0,2.4fr)] md:gap-4"
+            >
               <a href={understanding(r.name)} className={`${textLink} font-medium`}>
                 {r.id} {r.name}
               </a>
@@ -74,7 +89,8 @@ export default function ConformancePage() {
                   </span>
                 )}
                 <span className="text-xs text-muted-foreground">
-                  Evidence: {r.evidence.length ? r.evidence.map((e) => evidence[e].label).join(", ") : "none in the repository"}
+                  Evidence:{" "}
+                  {r.evidence.length ? r.evidence.map((e) => evidence[e].label).join(", ") : "none in the repository"}
                 </span>
               </span>
             </li>
@@ -83,7 +99,10 @@ export default function ConformancePage() {
       </div>
 
       <H2 id="evidence">Evidence</H2>
-      <TokenTable head={["Source", "What it is"]} rows={Object.values(evidence).map((e) => [e.label, <Inline key="d" text={e.detail} />])} />
+      <TokenTable
+        head={["Source", "What it is"]}
+        rows={Object.values(evidence).map((e) => [e.label, <Inline key="d" text={e.detail} />])}
+      />
 
       <H2 id="update">Updating the report</H2>
       <p className="max-w-3xl text-base">

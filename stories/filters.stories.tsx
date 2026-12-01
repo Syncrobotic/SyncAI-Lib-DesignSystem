@@ -1,13 +1,31 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Battery, BatteryCharging, Bot, Forklift, MapPin, Package, Route, Wrench } from "lucide-react"
-import { FilterViews, Filters, filterRows, fromSearchParams, toQueryString, type FilterField, type FilterRule, type FilterView } from "@/registry/syncrobotic/ui/filters"
+import {
+  FilterViews,
+  Filters,
+  filterRows,
+  fromSearchParams,
+  toQueryString,
+  type FilterField,
+  type FilterRule,
+  type FilterView,
+} from "@/registry/syncrobotic/ui/filters"
 
 const meta: Meta = { title: "Inputs/Filters" }
 export default meta
 type S = StoryObj
 
-type Robot = { name: string; kind: string; status: string; site: string; battery: number; km: number; serviced: string; charging: boolean }
+type Robot = {
+  name: string
+  kind: string
+  status: string
+  site: string
+  battery: number
+  km: number
+  serviced: string
+  charging: boolean
+}
 
 const statuses = ["patrolling", "docked", "attention", "stopped", "offline"]
 const sites = ["North gate", "Hall B", "Warehouse 3", "Parking lot", "Perimeter"]
@@ -60,10 +78,37 @@ const kind: FilterField = {
   ],
 }
 const name: FilterField = { key: "name", label: "Robot", type: "text", placeholder: "Name or id" }
-const battery: FilterField = { key: "battery", label: "Battery", type: "number", unit: "%", min: 0, max: 100, step: 5, icon: <Battery aria-hidden="true" /> }
-const km: FilterField = { key: "km", label: "Odometer", type: "number", unit: "km", min: 0, step: 10, icon: <Route aria-hidden="true" /> }
-const serviced: FilterField = { key: "serviced", label: "Last service", type: "date", icon: <Wrench aria-hidden="true" /> }
-const charging: FilterField = { key: "charging", label: "Charging", type: "boolean", icon: <BatteryCharging aria-hidden="true" /> }
+const battery: FilterField = {
+  key: "battery",
+  label: "Battery",
+  type: "number",
+  unit: "%",
+  min: 0,
+  max: 100,
+  step: 5,
+  icon: <Battery aria-hidden="true" />,
+}
+const km: FilterField = {
+  key: "km",
+  label: "Odometer",
+  type: "number",
+  unit: "km",
+  min: 0,
+  step: 10,
+  icon: <Route aria-hidden="true" />,
+}
+const serviced: FilterField = {
+  key: "serviced",
+  label: "Last service",
+  type: "date",
+  icon: <Wrench aria-hidden="true" />,
+}
+const charging: FilterField = {
+  key: "charging",
+  label: "Charging",
+  type: "boolean",
+  icon: <BatteryCharging aria-hidden="true" />,
+}
 
 const basicFields = [status, site, battery]
 const allFields = [name, status, kind, site, battery, km, serviced, charging]
@@ -79,7 +124,9 @@ function Count({ rules, fields }: { rules: FilterRule[]; fields: FilterField[] }
 
 export const FiltersBasic: S = {
   render: function B() {
-    const [rules, setRules] = React.useState<FilterRule[]>([{ id: "a", field: "status", operator: "any_of", value: ["attention", "stopped"] }])
+    const [rules, setRules] = React.useState<FilterRule[]>([
+      { id: "a", field: "status", operator: "any_of", value: ["attention", "stopped"] },
+    ])
     return (
       <div className="flex w-full flex-col gap-3">
         <Filters fields={basicFields} value={rules} onValueChange={setRules} />

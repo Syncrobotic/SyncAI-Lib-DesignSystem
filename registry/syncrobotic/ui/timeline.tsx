@@ -1,4 +1,4 @@
-// @syncrobotic/timeline v0.53.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
+// @syncrobotic/timeline v0.64.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
 "use client"
 
 import * as React from "react"
@@ -102,7 +102,8 @@ export function TimelineItem({
         icon && (status === "warning" || status === "danger" ? statusText[status] : "text-muted-foreground"),
       )}
     >
-      {icon ?? (status ? <StatusGlyph status={status} /> : <span className="size-2 rounded-full bg-muted-foreground" />)}
+      {icon ??
+        (status ? <StatusGlyph status={status} /> : <span className="size-2 rounded-full bg-muted-foreground" />)}
     </span>
   )
   const timeEl = time ? (
@@ -116,7 +117,9 @@ export function TimelineItem({
       <span className="text-sm font-medium">
         {title}
         {/* The glyph is hidden from screen readers, so the status is said in words, as Marker does. */}
-        {(status === "danger" || status === "warning") && <span className="sr-only"> {status === "danger" ? "failed" : "warning"}</span>}
+        {(status === "danger" || status === "warning") && (
+          <span className="sr-only"> {status === "danger" ? "failed" : "warning"}</span>
+        )}
       </span>
       {children && <div className="text-sm text-muted-foreground">{children}</div>}
     </div>
@@ -127,8 +130,15 @@ export function TimelineItem({
 
   if (orientation === "horizontal") {
     return (
-      <li data-slot="timeline-item" className={cn("relative flex min-w-40 flex-1 flex-col gap-3 pr-4 last:pr-0", className)} {...props}>
-        <span aria-hidden="true" className={cn(line, "right-0 h-px", iconSize ? "top-4 left-8" : "top-2 left-4", "[li:last-child>&]:hidden")} />
+      <li
+        data-slot="timeline-item"
+        className={cn("relative flex min-w-40 flex-1 flex-col gap-3 pr-4 last:pr-0", className)}
+        {...props}
+      >
+        <span
+          aria-hidden="true"
+          className={cn(line, "right-0 h-px", iconSize ? "top-4 left-8" : "top-2 left-4", "[li:last-child>&]:hidden")}
+        />
         {marker}
         <div className="flex flex-col gap-1">
           {timeEl}
@@ -141,11 +151,18 @@ export function TimelineItem({
   const gap = density === "dense" ? "pb-4" : "pb-6"
   if (align === "alternate") {
     return (
-      <li data-slot="timeline-item" className={cn("relative grid grid-cols-[1fr_auto_1fr] gap-x-4", className)} {...props}>
+      <li
+        data-slot="timeline-item"
+        className={cn("relative grid grid-cols-[1fr_auto_1fr] gap-x-4", className)}
+        {...props}
+      >
         <div className={cn("text-right", gap)}>{timeEl}</div>
         <div className="relative flex justify-center">
           {marker}
-          <span aria-hidden="true" className={cn(line, "bottom-0 w-px", iconSize ? "top-8" : "top-4", "[li:last-child_&]:hidden")} />
+          <span
+            aria-hidden="true"
+            className={cn(line, "bottom-0 w-px", iconSize ? "top-8" : "top-4", "[li:last-child_&]:hidden")}
+          />
         </div>
         <div className={gap}>{body}</div>
       </li>
@@ -156,7 +173,16 @@ export function TimelineItem({
     <li data-slot="timeline-item" className={cn("relative flex gap-3", className)} {...props}>
       <div className="relative flex justify-center">
         {marker}
-        <span aria-hidden="true" className={cn(line, "bottom-0 w-px", iconSize ? "top-8" : "top-4", "[li:last-child_&]:hidden", !iconSize && "mt-1")} />
+        <span
+          aria-hidden="true"
+          className={cn(
+            line,
+            "bottom-0 w-px",
+            iconSize ? "top-8" : "top-4",
+            "[li:last-child_&]:hidden",
+            !iconSize && "mt-1",
+          )}
+        />
       </div>
       <div className={cn("flex min-w-0 flex-1 flex-col gap-1", gap, iconSize && "pt-1")}>
         {timeEl}
@@ -168,5 +194,11 @@ export function TimelineItem({
 
 /** A label between groups of events, e.g. a day. */
 export function TimelineHeading({ className, ...props }: React.ComponentProps<"li">) {
-  return <li data-slot="timeline-heading" className={cn("pb-3 text-xs font-medium text-muted-foreground", className)} {...props} />
+  return (
+    <li
+      data-slot="timeline-heading"
+      className={cn("pb-3 text-xs font-medium text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }

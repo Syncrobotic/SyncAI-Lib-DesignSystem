@@ -1,4 +1,4 @@
-// @syncrobotic/rollout-plan v0.61.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
+// @syncrobotic/rollout-plan v0.64.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,7 +7,12 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -74,7 +79,8 @@ export const defaultRolloutPlanLabels: RolloutPlanLabels = {
   growing: "Each stage must reach more of the fleet than the one before it.",
   safety: "Safety",
   autoPause: "Pause on its own when a gate fails",
-  autoPauseBody: "More than 2 failed updates in a stage, a robot stopping within 30 min, or mission success under 95 %.",
+  autoPauseBody:
+    "More than 2 failed updates in a stage, a robot stopping within 30 min, or mission success under 95 %.",
   rollback: "Roll failed robots back to their last version",
   rollbackBody: "Otherwise they stay on their current version and keep working.",
   summary: ({ version, robots: [first = "0", ...later], hours, window, autoPause }) =>
@@ -141,7 +147,8 @@ export function RolloutPlanContent({
     const before = stages[i - 1]
     return before !== undefined && s.share <= before.share
   })
-  const setStage = (i: number, patch: Partial<RolloutStage>) => onValueChange({ ...value, stages: stages.map((x, j) => (j === i ? { ...x, ...patch } : x)) })
+  const setStage = (i: number, patch: Partial<RolloutStage>) =>
+    onValueChange({ ...value, stages: stages.map((x, j) => (j === i ? { ...x, ...patch } : x)) })
   const run = async (key: "start" | "draft", fn?: (v: RolloutPlanValue) => Promise<void>) => {
     if (!fn) return
     setBusy(key)
@@ -158,7 +165,15 @@ export function RolloutPlanContent({
     i === stages.length - 1 ? (
       <span className="flex justify-center text-muted-foreground">—</span>
     ) : (
-      <NumberField aria-label={l.watchName(s.name)} value={s.wait} min={1} max={72} unit="h" className="w-full" onValueChange={(v) => setStage(i, { wait: v ?? s.wait })} />
+      <NumberField
+        aria-label={l.watchName(s.name)}
+        value={s.wait}
+        min={1}
+        max={72}
+        unit="h"
+        className="w-full"
+        onValueChange={(v) => setStage(i, { wait: v ?? s.wait })}
+      />
     )
   const windowLabel = windows.find((w) => w.value === value.window)?.label ?? value.window
 
@@ -219,14 +234,24 @@ export function RolloutPlanContent({
                   <TableCell>
                     <span className="font-medium">{s.name}</span>
                     {/* On a phone the robot count sits under the stage, and the watch time under the share. */}
-                    <span className="block text-xs text-muted-foreground tabular-nums sm:hidden">{l.robotsIn(n(robots(s)))}</span>
+                    <span className="block text-xs text-muted-foreground tabular-nums sm:hidden">
+                      {l.robotsIn(n(robots(s)))}
+                    </span>
                   </TableCell>
                   <TableCell className="py-2 sm:py-0">
                     <span className="flex flex-col gap-2">
                       {i === stages.length - 1 ? (
                         <span className="flex justify-center tabular-nums">100 %</span>
                       ) : (
-                        <NumberField aria-label={l.shareName(s.name)} value={s.share} min={1} max={99} unit="%" className="w-full" onValueChange={(v) => setStage(i, { share: v ?? s.share })} />
+                        <NumberField
+                          aria-label={l.shareName(s.name)}
+                          value={s.share}
+                          min={1}
+                          max={99}
+                          unit="%"
+                          className="w-full"
+                          onValueChange={(v) => setStage(i, { share: v ?? s.share })}
+                        />
                       )}
                       <span className="sm:hidden">{watch(s, i)}</span>
                     </span>
@@ -245,12 +270,38 @@ export function RolloutPlanContent({
         </section>
 
         <FieldSet legend={l.safety}>
-          <ChoiceField label={l.autoPause} description={l.autoPauseBody} control={<Checkbox checked={value.autoPause} onCheckedChange={(v) => onValueChange({ ...value, autoPause: v === true })} />} />
-          <ChoiceField label={l.rollback} description={l.rollbackBody} control={<Checkbox checked={value.rollback} onCheckedChange={(v) => onValueChange({ ...value, rollback: v === true })} />} />
+          <ChoiceField
+            label={l.autoPause}
+            description={l.autoPauseBody}
+            control={
+              <Checkbox
+                checked={value.autoPause}
+                onCheckedChange={(v) => onValueChange({ ...value, autoPause: v === true })}
+              />
+            }
+          />
+          <ChoiceField
+            label={l.rollback}
+            description={l.rollbackBody}
+            control={
+              <Checkbox
+                checked={value.rollback}
+                onCheckedChange={(v) => onValueChange({ ...value, rollback: v === true })}
+              />
+            }
+          />
         </FieldSet>
 
         <div className="flex flex-col gap-3 border-t border-border pt-4">
-          <p className="text-sm">{l.summary({ version: value.version, robots: stages.map((s) => n(robots(s))), hours: n(hours), window: windowLabel, autoPause: value.autoPause })}</p>
+          <p className="text-sm">
+            {l.summary({
+              version: value.version,
+              robots: stages.map((s) => n(robots(s))),
+              hours: n(hours),
+              window: windowLabel,
+              autoPause: value.autoPause,
+            })}
+          </p>
           {failure && (
             <p role="alert" className="text-sm text-danger">
               {failure}
@@ -259,7 +310,11 @@ export function RolloutPlanContent({
           <div className="flex gap-2">
             {onStart && (
               <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                <Button disabled={mayWrite && bad} loading={busy === "start"} onClick={() => void run("start", onStart)}>
+                <Button
+                  disabled={mayWrite && bad}
+                  loading={busy === "start"}
+                  onClick={() => void run("start", onStart)}
+                >
                   {l.start}
                 </Button>
               </PermissionGate>

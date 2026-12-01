@@ -106,7 +106,10 @@ function StillFrame({
   prefetch = [],
   stage,
   use,
-}: FrameProps & { stage: React.RefObject<HTMLDivElement | null>; use: (ask: Omit<Start, "avail">, control: string) => void }) {
+}: FrameProps & {
+  stage: React.RefObject<HTMLDivElement | null>
+  use: (ask: Omit<Start, "avail">, control: string) => void
+}) {
   const trigger = "-mb-px inline-flex h-(--h-md) items-center gap-2 border-b-2 text-sm whitespace-nowrap [&_svg]:size-4"
   const box = {
     "--frame-w": `${widths[initial]}px`,
@@ -119,7 +122,12 @@ function StillFrame({
       <div className="flex flex-col gap-0">
         <div className={barClass}>
           {/* TabsList and TabsTrigger as they render with Preview active, before the underline is measured. */}
-          <div role="tablist" aria-label="View" aria-orientation="horizontal" className="group/tabs relative flex shrink-0 gap-4 overflow-visible">
+          <div
+            role="tablist"
+            aria-label="View"
+            aria-orientation="horizontal"
+            className="group/tabs relative flex shrink-0 gap-4 overflow-visible"
+          >
             <button
               type="button"
               role="tab"
@@ -171,7 +179,17 @@ function StillFrame({
 }
 
 /** The device widths and the Open link, at the bar's end while the preview is shown. */
-function Tools({ name, vp, onPick, live = false }: { name: string; vp: Viewport; onPick: (v: Viewport) => void; live?: boolean }) {
+function Tools({
+  name,
+  vp,
+  onPick,
+  live = false,
+}: {
+  name: string
+  vp: Viewport
+  onPick: (v: Viewport) => void
+  live?: boolean
+}) {
   return (
     <div className="flex items-center gap-3 py-2">
       {/* On a phone only the phone view can be read (a desktop layout would be shown at a quarter), so the
@@ -192,13 +210,17 @@ function Tools({ name, vp, onPick, live = false }: { name: string; vp: Viewport;
             aria-pressed={vp === v}
             onClick={() => onPick(v)}
             className={cn(
-              "press relative flex size-(--h-sm) items-center justify-center rounded-xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+              "relative flex size-(--h-sm) press items-center justify-center rounded-xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
               vp === v ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {vp === v &&
               (live ? (
-                <m.span layoutId={`${name}-viewport-marker`} aria-hidden className="absolute inset-0 rounded-xs bg-primary" />
+                <m.span
+                  layoutId={`${name}-viewport-marker`}
+                  aria-hidden
+                  className="absolute inset-0 rounded-xs bg-primary"
+                />
               ) : (
                 <span aria-hidden className="absolute inset-0 rounded-xs bg-primary" />
               ))}
@@ -244,7 +266,9 @@ function LiveFrame({
     observer.current.observe(root)
   }
   // It starts at the width the still card measured, so the frame is drawn at its size at once, not animated down to it.
-  const [vp, setVp] = React.useState<Viewport>(start.vp ?? (start.avail > 0 && start.avail < narrow ? "mobile" : initial))
+  const [vp, setVp] = React.useState<Viewport>(
+    start.vp ?? (start.avail > 0 && start.avail < narrow ? "mobile" : initial),
+  )
   const [tab, setTab] = React.useState<string>(start.tab ?? "preview")
   // The preview the card went live with does not play the tab's arrival again; a tab the reader picks does.
   const [switched, setSwitched] = React.useState(false)
@@ -280,7 +304,11 @@ function LiveFrame({
 
   // Keep the frame's dark/light in step with the page.
   React.useEffect(() => {
-    const sync = () => frame.current?.contentDocument?.documentElement.classList.toggle("dark", document.documentElement.classList.contains("dark"))
+    const sync = () =>
+      frame.current?.contentDocument?.documentElement.classList.toggle(
+        "dark",
+        document.documentElement.classList.contains("dark"),
+      )
     const obs = new MutationObserver(sync)
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     return () => obs.disconnect()
@@ -319,7 +347,12 @@ function LiveFrame({
             <TabsTrigger value="preview" data-control="preview">
               <Eye aria-hidden="true" /> Preview
             </TabsTrigger>
-            <TabsTrigger value="code" data-control="code" onPointerEnter={() => prefetch.forEach(loadCode)} onFocus={() => prefetch.forEach(loadCode)}>
+            <TabsTrigger
+              value="code"
+              data-control="code"
+              onPointerEnter={() => prefetch.forEach(loadCode)}
+              onFocus={() => prefetch.forEach(loadCode)}
+            >
               <Code aria-hidden="true" /> Code
             </TabsTrigger>
           </TabsList>
@@ -329,7 +362,12 @@ function LiveFrame({
         <TabsContent value="preview" className={cn(stageClass, !switched && "data-[state=active]:animate-none")}>
           <div ref={box} className="w-full">
             {/* Changing the device width resizes the frame with the sheet duration; the iframe re-lays out at the new width. */}
-            <m.div className={frameClass} initial={false} animate={{ width: width * scale, height: frameH * scale }} transition={t.sheet}>
+            <m.div
+              className={frameClass}
+              initial={false}
+              animate={{ width: width * scale, height: frameH * scale }}
+              transition={t.sheet}
+            >
               <iframe
                 ref={frame}
                 src={`/preview/${name}`}
@@ -338,7 +376,10 @@ function LiveFrame({
                 // the screen load.
                 loading="lazy"
                 onLoad={(e) => {
-                  e.currentTarget.contentDocument?.documentElement.classList.toggle("dark", document.documentElement.classList.contains("dark"))
+                  e.currentTarget.contentDocument?.documentElement.classList.toggle(
+                    "dark",
+                    document.documentElement.classList.contains("dark"),
+                  )
                   measure(e.currentTarget)
                 }}
                 className="origin-top-left bg-background"

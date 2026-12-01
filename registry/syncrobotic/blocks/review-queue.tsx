@@ -1,4 +1,4 @@
-// @syncrobotic/review-queue v0.53.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
+// @syncrobotic/review-queue v0.64.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
 "use client"
 
 import * as React from "react"
@@ -28,11 +28,31 @@ const scenes: Omit<ReviewItem, "id" | "file">[] = [
     question: "Does the caption describe the image?",
     caption: "A yellow forklift carries three pallets past the loading dock.",
   },
-  { alt: "A delivery robot waiting at a closed door", question: "Does the caption describe the image?", caption: "A small robot waits in front of a closed glass door." },
-  { alt: "Two workers in high-visibility vests next to a conveyor", question: "Does the caption describe the image?", caption: "Two people stand next to a charging dock." },
-  { alt: "A parking lot at night with three cars", question: "Does the caption describe the image?", caption: "An empty parking lot at night with three parked cars." },
-  { alt: "A box lying in the middle of an aisle", question: "Does the caption describe the image?", caption: "The aisle is clear of obstacles." },
-  { alt: "A robot arm placing a part into a tray", question: "Does the caption describe the image?", caption: "A robot arm picks a part from a tray on the left." },
+  {
+    alt: "A delivery robot waiting at a closed door",
+    question: "Does the caption describe the image?",
+    caption: "A small robot waits in front of a closed glass door.",
+  },
+  {
+    alt: "Two workers in high-visibility vests next to a conveyor",
+    question: "Does the caption describe the image?",
+    caption: "Two people stand next to a charging dock.",
+  },
+  {
+    alt: "A parking lot at night with three cars",
+    question: "Does the caption describe the image?",
+    caption: "An empty parking lot at night with three parked cars.",
+  },
+  {
+    alt: "A box lying in the middle of an aisle",
+    question: "Does the caption describe the image?",
+    caption: "The aisle is clear of obstacles.",
+  },
+  {
+    alt: "A robot arm placing a part into a tray",
+    question: "Does the caption describe the image?",
+    caption: "A robot arm picks a part from a tray on the left.",
+  },
 ]
 
 /** 80 frames from a caption-check batch, the first 11 already answered. */
@@ -87,7 +107,10 @@ export function ReviewQueue({
   const helpButton = React.useRef<HTMLButtonElement>(null)
   const opener = React.useRef<HTMLElement | null>(null)
   const openHelp = () => {
-    opener.current = document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : null
+    opener.current =
+      document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+        ? document.activeElement
+        : null
     setHelp(true)
   }
   const [message, setMessage] = React.useState("")
@@ -144,7 +167,10 @@ export function ReviewQueue({
 
   const mod = mac ? "⌘" : "Ctrl"
   const shortcuts: [keys: React.ReactNode, action: string][] = [
-    ...choices.map((c): [React.ReactNode, string] => [<Kbd key={c.key}>{c.key}</Kbd>, `${c.label}, then the next item`]),
+    ...choices.map((c): [React.ReactNode, string] => [
+      <Kbd key={c.key}>{c.key}</Kbd>,
+      `${c.label}, then the next item`,
+    ]),
     [<Kbd key="esc">Esc</Kbd>, "Back to the previous item"],
     [
       <span key="undo" className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -160,7 +186,10 @@ export function ReviewQueue({
   ]
 
   return (
-    <section aria-labelledby="review-title" className={cn("mx-auto flex w-full max-w-2xl flex-col gap-4 p-4 sm:p-6", className)}>
+    <section
+      aria-labelledby="review-title"
+      className={cn("mx-auto flex w-full max-w-2xl flex-col gap-4 p-4 sm:p-6", className)}
+    >
       <header className="flex items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-1">
           <h2 id="review-title" className="text-base font-bold">
@@ -168,7 +197,14 @@ export function ReviewQueue({
           </h2>
           <span className="truncate font-mono text-xs text-muted-foreground">{batch}</span>
         </div>
-        <Button ref={helpButton} variant="ghost" size="icon" aria-label="Keyboard shortcuts" aria-keyshortcuts="?" onClick={openHelp}>
+        <Button
+          ref={helpButton}
+          variant="ghost"
+          size="icon"
+          aria-label="Keyboard shortcuts"
+          aria-keyshortcuts="?"
+          onClick={openHelp}
+        >
           <Keyboard aria-hidden="true" />
         </Button>
       </header>
@@ -176,24 +212,43 @@ export function ReviewQueue({
       {/* Blue is for a process someone is waiting on: this batch going through review. */}
       <div className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between gap-2 text-sm">
-          <span className="font-medium tabular-nums">{done ? `${total} of ${total}` : `${position + 1} of ${total}`}</span>
+          <span className="font-medium tabular-nums">
+            {done ? `${total} of ${total}` : `${position + 1} of ${total}`}
+          </span>
           <span className="text-muted-foreground tabular-nums">{answered} answered</span>
         </div>
-        <Progress tone="neutral" value={(answered / Math.max(total, 1)) * 100} aria-label={`${answered} of ${total} answered`} />
+        <Progress
+          tone="neutral"
+          value={(answered / Math.max(total, 1)) * 100}
+          aria-label={`${answered} of ${total} answered`}
+        />
       </div>
 
       {done ? (
-        <div key="done" className="flex animate-appear flex-col items-center gap-3 rounded-md bg-card p-8 text-center ring-1 ring-border">
+        <div
+          key="done"
+          className="flex animate-appear flex-col items-center gap-3 rounded-md bg-card p-8 text-center ring-1 ring-border"
+        >
           <CircleCheck aria-hidden="true" className="size-6 text-muted-foreground" />
           <h3 className="text-base font-bold">All {total} reviewed</h3>
           <p className="text-sm text-muted-foreground">
-            {choices.map((c) => `${items.filter((it) => answers[it.id] === c.value).length} ${c.label.toLowerCase()}`).join(" · ")}
+            {choices
+              .map((c) => `${items.filter((it) => answers[it.id] === c.value).length} ${c.label.toLowerCase()}`)
+              .join(" · ")}
           </p>
         </div>
       ) : (
         // A new item rises in (the appear motion), so the eye sees the answer was taken and something new is here.
-        <article key={item.id} aria-label={`Item ${position + 1} of ${total}`} className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
-          <div role="img" aria-label={item.alt} className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-sm bg-muted text-muted-foreground">
+        <article
+          key={item.id}
+          aria-label={`Item ${position + 1} of ${total}`}
+          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+        >
+          <div
+            role="img"
+            aria-label={item.alt}
+            className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-sm bg-muted text-muted-foreground"
+          >
             <FileImage aria-hidden="true" className="size-6" />
             <span className="font-mono text-xs">{item.file}</span>
           </div>
@@ -205,7 +260,11 @@ export function ReviewQueue({
                 <blockquote className="text-base">{item.caption}</blockquote>
               </figure>
             )}
-            {answers[item.id] && <p className="text-sm text-muted-foreground">Answered {label(answers[item.id])}. Press a key to change it.</p>}
+            {answers[item.id] && (
+              <p className="text-sm text-muted-foreground">
+                Answered {label(answers[item.id])}. Press a key to change it.
+              </p>
+            )}
           </div>
         </article>
       )}
@@ -229,7 +288,14 @@ export function ReviewQueue({
           ))}
         </div>
         <div className="flex items-center justify-between gap-2">
-          <Button variant="ghost" size="sm" disabled={position === 0} aria-keyshortcuts="Escape" onClick={back} data-pressed={pressed === "Escape" || undefined}>
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={position === 0}
+            aria-keyshortcuts="Escape"
+            onClick={back}
+            data-pressed={pressed === "Escape" || undefined}
+          >
             <ArrowLeft aria-hidden="true" />
             Back
             <Kbd pressed={pressed === "Escape"}>Esc</Kbd>
@@ -265,11 +331,16 @@ export function ReviewQueue({
         >
           <DialogHeader>
             <DialogTitle>Keyboard shortcuts</DialogTitle>
-            <DialogDescription>Answer without leaving the keyboard. Keys do nothing while you type in a field.</DialogDescription>
+            <DialogDescription>
+              Answer without leaving the keyboard. Keys do nothing while you type in a field.
+            </DialogDescription>
           </DialogHeader>
           <dl className="flex flex-col text-sm">
             {shortcuts.map(([keys, action]) => (
-              <div key={action} className="flex min-h-(--h-md) items-center justify-between gap-4 border-b border-border last:border-b-0">
+              <div
+                key={action}
+                className="flex min-h-(--h-md) items-center justify-between gap-4 border-b border-border last:border-b-0"
+              >
                 <dt>{action}</dt>
                 <dd className="shrink-0">{keys}</dd>
               </div>

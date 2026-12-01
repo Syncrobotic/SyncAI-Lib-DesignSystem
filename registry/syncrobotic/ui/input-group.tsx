@@ -1,4 +1,4 @@
-// @syncrobotic/input-group v0.53.0 · update: npx shadcn add @syncrobotic/input-group --overwrite
+// @syncrobotic/input-group v0.64.0 · update: npx shadcn add @syncrobotic/input-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -57,14 +57,18 @@ export function InputGroup({
         "[&_[data-slot=input-group-addon]+[data-slot=input]]:pl-2 [&_[data-slot=input]:has(+[data-slot=input-group-addon])]:pr-2",
         "[&_[data-slot=input]]:h-full [&_[data-slot=input]]:rounded-none [&_[data-slot=input]]:bg-transparent [&_[data-slot=input]]:ring-0 [&_[data-slot=input]]:focus-visible:outline-none",
         // A value with a unit is as wide as its text, so the unit sits right after it; the rest of the field still focuses it.
-        "[&_[data-slot=input]:has(+[data-slot=input-group-unit])]:w-auto [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:min-w-4 [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:flex-none [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:pr-0 [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:[field-sizing:content]",
+        "[&_[data-slot=input]:has(+[data-slot=input-group-unit])]:[field-sizing:content] [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:w-auto [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:min-w-4 [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:flex-none [&_[data-slot=input]:has(+[data-slot=input-group-unit])]:pr-0",
         "cursor-text",
         className,
       )}
       onMouseDown={(e) => {
         onMouseDown?.(e)
         // A press on the field's empty space (not on a button or the text) puts the caret in the text box.
-        if (e.defaultPrevented || (e.target !== e.currentTarget && !(e.target as HTMLElement).matches("[data-slot=input-group-unit]"))) return
+        if (
+          e.defaultPrevented ||
+          (e.target !== e.currentTarget && !(e.target as HTMLElement).matches("[data-slot=input-group-unit]"))
+        )
+          return
         const input = e.currentTarget.querySelector<HTMLInputElement>("input:not(:disabled)")
         if (!input) return
         e.preventDefault()
@@ -82,7 +86,10 @@ export function InputGroupAddon({ className, ...props }: React.ComponentProps<"s
   return (
     <span
       data-slot="input-group-addon"
-      className={cn("flex shrink-0 items-center px-3 text-sm text-muted-foreground first:pr-0 last:pl-0 [&_svg]:size-4", className)}
+      className={cn(
+        "flex shrink-0 items-center px-3 text-sm text-muted-foreground first:pr-0 last:pl-0 [&_svg]:size-4",
+        className,
+      )}
       {...props}
     />
   )
@@ -90,7 +97,13 @@ export function InputGroupAddon({ className, ...props }: React.ComponentProps<"s
 
 /** The unit of the value before it ("m", "%"), written right after the value and read with it. */
 export function InputGroupUnit({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="input-group-unit" className={cn("flex shrink-0 items-center pr-3 pl-1 text-sm text-muted-foreground", className)} {...props} />
+  return (
+    <span
+      data-slot="input-group-unit"
+      className={cn("flex shrink-0 items-center pr-3 pl-1 text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }
 
 /** A button inside the edge, e.g. clear or show password. 36 px inside the 44 px field; needs an aria-label. */
@@ -100,7 +113,7 @@ export function InputGroupButton({ className, type = "button", ...props }: React
       type={type}
       data-slot="input-group-button"
       className={cn(
-        "press mx-1 flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4",
+        "mx-1 flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4",
         className,
       )}
       {...props}

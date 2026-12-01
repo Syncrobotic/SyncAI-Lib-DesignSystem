@@ -1,4 +1,4 @@
-// @syncrobotic/timeline-audit v0.53.0 · update: npx shadcn add @syncrobotic/timeline-audit --overwrite
+// @syncrobotic/timeline-audit v0.64.0 · update: npx shadcn add @syncrobotic/timeline-audit --overwrite
 "use client"
 
 import * as React from "react"
@@ -45,7 +45,13 @@ const entries: Entry[] = [
     target: "Perimeter",
     change: { field: "Checkpoints", from: "11", to: "12" },
   },
-  { at: "2026-11-16T18:47", time: "Yesterday, 18:47", who: { name: "Mei Lin", initials: "ML" }, action: "revoked the API key", target: "Old test script" },
+  {
+    at: "2026-11-16T18:47",
+    time: "Yesterday, 18:47",
+    who: { name: "Mei Lin", initials: "ML" },
+    action: "revoked the API key",
+    target: "Old test script",
+  },
 ]
 
 /**
@@ -62,7 +68,12 @@ export function TimelineAudit({ className }: { className?: string }) {
     <Card className={cn("w-full max-w-2xl", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-sm font-medium">Changes at Taoyuan plant</h3>
-        <SegmentedControl aria-label="Show changes by" value={who} onValueChange={(v) => v && setWho(v)} className="w-auto">
+        <SegmentedControl
+          aria-label="Show changes by"
+          value={who}
+          onValueChange={(v) => v && setWho(v)}
+          className="w-auto"
+        >
           <SegmentedControlItem value="all">All {count("all")}</SegmentedControlItem>
           <SegmentedControlItem value="people">People {count("people")}</SegmentedControlItem>
           <SegmentedControlItem value="system">System {count("system")}</SegmentedControlItem>
@@ -81,7 +92,8 @@ export function TimelineAudit({ className }: { className?: string }) {
             }
             title={
               <span className="font-normal">
-                <span className="font-medium">{e.who?.name ?? "System"}</span> {e.action} <span className="font-medium">{e.target}</span>
+                <span className="font-medium">{e.who?.name ?? "System"}</span> {e.action}{" "}
+                <span className="font-medium">{e.target}</span>
               </span>
             }
           >

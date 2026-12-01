@@ -1,4 +1,4 @@
-// @syncrobotic/form v0.59.0 · update: npx shadcn add @syncrobotic/form --overwrite
+// @syncrobotic/form v0.64.0 · update: npx shadcn add @syncrobotic/form --overwrite
 "use client"
 
 // A form to copy and change, with no wrapper component: React Hook Form's Controller around Field, a zod schema, focus on
@@ -53,12 +53,18 @@ export function MissionForm({
     try {
       await onSave(values)
     } catch (e) {
-      form.setError("root.server", { message: e instanceof Error ? e.message : "Could not save. Your changes are kept; try again." })
+      form.setError("root.server", {
+        message: e instanceof Error ? e.message : "Could not save. Your changes are kept; try again.",
+      })
     }
   }
 
   return (
-    <form noValidate onSubmit={(e) => void form.handleSubmit(submit)(e)} className="flex w-md max-w-full flex-col gap-6">
+    <form
+      noValidate
+      onSubmit={(e) => void form.handleSubmit(submit)(e)}
+      className="flex w-md max-w-full flex-col gap-6"
+    >
       {serverError && (
         <Alert tone="danger">
           <CircleAlert aria-hidden="true" />
@@ -117,7 +123,11 @@ export function MissionForm({
         name="notes"
         control={form.control}
         render={({ field, fieldState }) => (
-          <Field label="Notes" hint="Optional. Operators see this before the mission starts." error={fieldState.error?.message}>
+          <Field
+            label="Notes"
+            hint="Optional. Operators see this before the mission starts."
+            error={fieldState.error?.message}
+          >
             <Textarea {...field} />
           </Field>
         )}

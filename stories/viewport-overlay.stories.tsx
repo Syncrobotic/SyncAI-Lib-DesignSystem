@@ -12,9 +12,7 @@ type S = StoryObj
 // A stand-in for a map or a canvas: the map surface. The overlays are the subject, not the picture.
 function View({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div
-      className={`relative aspect-video w-full overflow-hidden rounded-md bg-map ring-1 ring-border ${className}`}
-    >
+    <div className={`relative aspect-video w-full overflow-hidden rounded-md bg-map ring-1 ring-border ${className}`}>
       {children}
     </div>
   )
@@ -65,7 +63,11 @@ export const ViewportOverlayMessage: S = {
 export const ViewportOverlayOverPicture: S = {
   render: () => (
     <div className="relative aspect-video w-full overflow-hidden rounded-md bg-letterbox ring-1 ring-border">
-      <img src="/media/patrol-clip-poster.webp" alt="Front camera of Patrol dog 7F3A, aisle 4" className="size-full object-contain" />
+      <img
+        src="/media/patrol-clip-poster.webp"
+        alt="Front camera of Patrol dog 7F3A, aisle 4"
+        className="size-full object-contain"
+      />
       <ViewportOverlay position="top-left">
         <ViewportPanel as="p" variant="scrim" className="flex items-center gap-2 px-2 py-1">
           <Pause aria-hidden="true" className="size-4" />

@@ -1,7 +1,17 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { DeviceEnrolmentContent, sampleEnrolmentRequests, type EnrolmentRequest } from "@/registry/syncrobotic/blocks/device-enrolment"
-import { DeviceDetailContent, sampleDevice, sampleDeviceLicences, sampleDeviceReport, type DeviceRecord } from "@/registry/syncrobotic/blocks/device-detail"
+import {
+  DeviceEnrolmentContent,
+  sampleEnrolmentRequests,
+  type EnrolmentRequest,
+} from "@/registry/syncrobotic/blocks/device-enrolment"
+import {
+  DeviceDetailContent,
+  sampleDevice,
+  sampleDeviceLicences,
+  sampleDeviceReport,
+  type DeviceRecord,
+} from "@/registry/syncrobotic/blocks/device-detail"
 import { StepUpCancelledError } from "@/registry/syncrobotic/hooks/use-step-up"
 import { permissionsFrom } from "@/registry/syncrobotic/ui/permission-gate"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
@@ -58,7 +68,9 @@ describe("DeviceEnrolmentContent", () => {
   it("approves with the name a person gave it", async () => {
     const onApprove = vi.fn((_r: EnrolmentRequest, _d: { name?: string }) => Promise.resolve())
     enrolment({ onApprove })
-    fireEvent.change(screen.getByRole("textbox", { name: "Name it before approving" }), { target: { value: "  Taipei DC-01 " } })
+    fireEvent.change(screen.getByRole("textbox", { name: "Name it before approving" }), {
+      target: { value: "  Taipei DC-01 " },
+    })
     fireEvent.click(screen.getByRole("button", { name: "Approve" }))
     await flush()
     expect(onApprove).toHaveBeenCalledWith(pending, { name: "Taipei DC-01" })
@@ -95,7 +107,10 @@ describe("DeviceEnrolmentContent", () => {
   })
 
   it("says nothing when the step-up is cancelled, and words a failure by its code", async () => {
-    const onApprove = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("SEAT_LIMIT"))
+    const onApprove = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("SEAT_LIMIT"))
     enrolment({ onApprove, labels: { errors: { SEAT_LIMIT: "No seat left." } } })
     fireEvent.click(screen.getByRole("button", { name: "Approve" }))
     await flush()
@@ -132,7 +147,16 @@ const thresholds = { laggingAfterMs: 2 * 60_000, staleAfterMs: 10 * 60_000 }
 const airGapped: DeviceRecord = { ...sampleDevice, connectivity: "air-gapped", lastSeenAt: null }
 
 const detail = (props: Partial<React.ComponentProps<typeof DeviceDetailContent>> = {}) =>
-  render(<DeviceDetailContent device={sampleDevice} report={sampleDeviceReport} thresholds={thresholds} licences={sampleDeviceLicences} now={now} {...props} />)
+  render(
+    <DeviceDetailContent
+      device={sampleDevice}
+      report={sampleDeviceReport}
+      thresholds={thresholds}
+      licences={sampleDeviceLicences}
+      now={now}
+      {...props}
+    />,
+  )
 
 const openActions = () => fireEvent.keyDown(screen.getByRole("button", { name: "Device actions" }), { key: "Enter" })
 
@@ -162,7 +186,13 @@ describe("DeviceDetailContent", () => {
   })
 
   it("shows a revocation as ordered beside reported: revoking is not revoked", () => {
-    detail({ order: { desired: "Revoked: every module off", reported: "Running 4 modules", orderedAt: new Date(now - 4 * 60_000).toISOString() } })
+    detail({
+      order: {
+        desired: "Revoked: every module off",
+        reported: "Running 4 modules",
+        orderedAt: new Date(now - 4 * 60_000).toISOString(),
+      },
+    })
     const card = screen.getByText("Licence").closest("[data-slot=metric-card]")!
     expect(within(card as HTMLElement).getByText("Revoking")).toBeTruthy()
     const order = screen.getByRole("region", { name: "Ordered, not yet in effect" })
@@ -205,11 +235,16 @@ describe("DeviceDetailContent", () => {
     const dialog = await screen.findByRole("alertdialog")
     const confirm = within(dialog).getByRole("button", { name: "Force removal" }) as HTMLButtonElement
     expect(confirm.disabled).toBe(true)
-    fireEvent.change(within(dialog).getByRole("textbox", { name: "Reason" }), { target: { value: "Machine scrapped on site" } })
+    fireEvent.change(within(dialog).getByRole("textbox", { name: "Reason" }), {
+      target: { value: "Machine scrapped on site" },
+    })
     expect(confirm.disabled).toBe(false)
     fireEvent.click(confirm)
     await flush()
-    expect(onForceRemove).toHaveBeenCalledWith(expect.objectContaining({ id: sampleDevice.id }), "Machine scrapped on site")
+    expect(onForceRemove).toHaveBeenCalledWith(
+      expect.objectContaining({ id: sampleDevice.id }),
+      "Machine scrapped on site",
+    )
     expect(screen.getByRole("alertdialog")).toBeTruthy()
     expect(within(screen.getByRole("alertdialog")).queryByRole("alert")).toBeNull()
     fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Force removal" }))

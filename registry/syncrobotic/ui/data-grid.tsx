@@ -1,4 +1,4 @@
-// @syncrobotic/data-grid v0.53.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
+// @syncrobotic/data-grid v0.64.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
 "use client"
 "use no memo"
 
@@ -28,7 +28,19 @@ import {
   type Table as TanTable,
 } from "@tanstack/react-table"
 import { useVirtualizer } from "@tanstack/react-virtual"
-import { ArrowDown, ArrowUp, ArrowUpDown, ChevronRight, ChevronsLeftRight, ChevronsRightLeft, Columns3, EyeOff, Pin, PinOff, Undo2 } from "lucide-react"
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpDown,
+  ChevronRight,
+  ChevronsLeftRight,
+  ChevronsRightLeft,
+  Columns3,
+  EyeOff,
+  Pin,
+  PinOff,
+  Undo2,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
@@ -74,7 +86,10 @@ export const dataGridFeatures = tableFeatures({
  * A column of a DataGrid table. Table 9's ColumnDef takes the table's features first; this keeps the one-argument form
  * (`DataGridColumnDef<Robot>`) for a table built on dataGridFeatures, and takes your own features as the second.
  */
-export type DataGridColumnDef<TData extends RowData, TFeatures extends DataGridFeatures = typeof dataGridFeatures> = ColumnDef<TFeatures, TData>
+export type DataGridColumnDef<
+  TData extends RowData,
+  TFeatures extends DataGridFeatures = typeof dataGridFeatures,
+> = ColumnDef<TFeatures, TData>
 // The parts share the table through context, where its row type is erased; RowData is the widest row Table 9 allows.
 type GridTable = TanTable<DataGridFeatures, RowData>
 type GridColumn = Column<DataGridFeatures, RowData, unknown>
@@ -156,7 +171,14 @@ export const defaultDataGridLabels: DataGridLabels = {
   hideDetails: "Hide details",
 }
 
-type Ctx = { table: GridTable; density: Density; variant: Variant; loading: boolean; emptyText: React.ReactNode; labels: DataGridLabels }
+type Ctx = {
+  table: GridTable
+  density: Density
+  variant: Variant
+  loading: boolean
+  emptyText: React.ReactNode
+  labels: DataGridLabels
+}
 const GridContext = React.createContext<Ctx | null>(null)
 /** The grid's words; the defaults outside a DataGrid (a column helper used with another table). */
 const useGridLabels = () => React.useContext(GridContext)?.labels ?? defaultDataGridLabels
@@ -201,7 +223,14 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
     const l = { ...defaultDataGridLabels, ...labels }
     // Table 9's table type is invariant in its features and row type, so a table with more features than the grid needs
     // is narrowed to the ones the parts call through unknown; dataGridFeatures in TFeatures guarantees they are there.
-    return { table: table as unknown as GridTable, density, variant, loading, emptyText: emptyText ?? l.empty, labels: l }
+    return {
+      table: table as unknown as GridTable,
+      density,
+      variant,
+      loading,
+      emptyText: emptyText ?? l.empty,
+      labels: l,
+    }
   }, [table, density, variant, loading, emptyText, labels])
   return (
     <GridContext.Provider value={ctx}>
@@ -213,14 +242,23 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
 }
 
 const meta = (c: GridColumn) =>
-  (c.columnDef.meta ?? {}) as { align?: "left" | "right"; headerClassName?: string; cellClassName?: string; label?: string }
+  (c.columnDef.meta ?? {}) as {
+    align?: "left" | "right"
+    headerClassName?: string
+    cellClassName?: string
+    label?: string
+  }
 /** A column's name in words: meta.label, else a plain-text header, else its id. */
-const columnName = (c: GridColumn) => meta(c).label ?? (typeof c.columnDef.header === "string" ? c.columnDef.header : c.id)
+const columnName = (c: GridColumn) =>
+  meta(c).label ?? (typeof c.columnDef.header === "string" ? c.columnDef.header : c.id)
 
 /** How far one arrow key press moves a column's edge, in px; Shift and the column menu move it four times as far. */
 const RESIZE_STEP = 16
 /** A column's width limits: its minSize and maxSize, else TanStack's defaults (20, unbounded). */
-const sizeLimits = (c: GridColumn) => ({ min: c.columnDef.minSize ?? 20, max: c.columnDef.maxSize ?? Number.MAX_SAFE_INTEGER })
+const sizeLimits = (c: GridColumn) => ({
+  min: c.columnDef.minSize ?? 20,
+  max: c.columnDef.maxSize ?? Number.MAX_SAFE_INTEGER,
+})
 /** Moves a column's edge by `delta` px within its limits: the arrow keys on the edge, and the column menu. */
 function resizeBy(c: GridColumn, delta: number) {
   const { min, max } = sizeLimits(c)
@@ -232,7 +270,15 @@ function resizeBy(c: GridColumn, delta: number) {
  * A column's right edge as a focusable separator: ← → move it 16 px (Shift 64), Home and End to its limits, Enter or a
  * double-click resets it. The line is 4 px; the hit area 24 px, 44 px on touch.
  */
-function ResizeHandle({ column, handler, label: l }: { column: GridColumn; handler: (e: unknown) => void; label: DataGridLabels }) {
+function ResizeHandle({
+  column,
+  handler,
+  label: l,
+}: {
+  column: GridColumn
+  handler: (e: unknown) => void
+  label: DataGridLabels
+}) {
   const size = column.getSize()
   const { min, max } = sizeLimits(column)
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -240,7 +286,19 @@ function ResizeHandle({ column, handler, label: l }: { column: GridColumn; handl
     // Moving the edge right widens the column in a left-to-right page; in a right-to-left one the edge is on the left.
     const rtl = getComputedStyle(e.currentTarget).direction === "rtl"
     const by =
-      e.key === "ArrowRight" ? (rtl ? -step : step) : e.key === "ArrowLeft" ? (rtl ? step : -step) : e.key === "Home" ? min - size : e.key === "End" && max < Number.MAX_SAFE_INTEGER ? max - size : 0
+      e.key === "ArrowRight"
+        ? rtl
+          ? -step
+          : step
+        : e.key === "ArrowLeft"
+          ? rtl
+            ? step
+            : -step
+          : e.key === "Home"
+            ? min - size
+            : e.key === "End" && max < Number.MAX_SAFE_INTEGER
+              ? max - size
+              : 0
     if (by) {
       e.preventDefault()
       resizeBy(column, by)
@@ -269,7 +327,7 @@ function ResizeHandle({ column, handler, label: l }: { column: GridColumn; handl
       onKeyDown={onKeyDown}
       // The last column's edge stays inside the grid, so it never adds a sliver of sideways scroll.
       className={cn(
-        "group/resize absolute inset-y-0 end-0 z-2 flex w-6 translate-x-1/2 cursor-col-resize touch-none justify-center rounded-xs select-none pointer-coarse:w-(--h-md) rtl:-translate-x-1/2",
+        "group/resize absolute inset-y-0 end-0 z-2 flex w-6 translate-x-1/2 cursor-col-resize touch-none justify-center rounded-xs select-none rtl:-translate-x-1/2 pointer-coarse:w-(--h-md)",
         "group-last/th:translate-x-0 group-last/th:justify-end",
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
       )}
@@ -326,7 +384,8 @@ export function DataGridTable({
     count: virtual ? rows.length : 0,
     getScrollElement: () => scrollRef.current,
     // The row height is a token, so it follows the density (data-density) the grid sits in.
-    estimateSize: () => tokenPx(scrollRef.current, density === "dense" ? "--h-md" : "--h-row") ?? (density === "dense" ? 44 : 56),
+    estimateSize: () =>
+      tokenPx(scrollRef.current, density === "dense" ? "--h-md" : "--h-row") ?? (density === "dense" ? 44 : 56),
     overscan: 8,
   })
   const items = virtual ? virtualizer.getVirtualItems() : []
@@ -355,15 +414,22 @@ export function DataGridTable({
     const p = c.getIsPinned()
     if (!p) return undefined
     return p === "start"
-      ? cn("@md:sticky @md:start-(--pin) @md:z-1", table.getStartVisibleLeafColumns().at(-1)?.id === c.id && "@md:border-e @md:border-border")
-      : cn("@md:sticky @md:end-(--pin) @md:z-1", table.getEndVisibleLeafColumns()[0]?.id === c.id && "@md:border-s @md:border-border")
+      ? cn(
+          "@md:sticky @md:start-(--pin) @md:z-1",
+          table.getStartVisibleLeafColumns().at(-1)?.id === c.id && "@md:border-e @md:border-border",
+        )
+      : cn(
+          "@md:sticky @md:end-(--pin) @md:z-1",
+          table.getEndVisibleLeafColumns()[0]?.id === c.id && "@md:border-s @md:border-border",
+        )
   }
   // A change of order is said politely; the order the grid opens in is not news. State set during render, as
   // DataGridSelectionSummary does, so the React Compiler can see what it depends on.
   const by = table.getAllLeafColumns().find((c) => c.getIsSorted())
   const sortKey = by ? `${by.id}:${by.getIsSorted()}` : ""
   const [said, setSaid] = React.useState({ key: sortKey, text: "" })
-  if (said.key !== sortKey) setSaid({ key: sortKey, text: by ? l.sortedBy(columnName(by), by.getIsSorted() === "desc") : l.unsorted })
+  if (said.key !== sortKey)
+    setSaid({ key: sortKey, text: by ? l.sortedBy(columnName(by), by.getIsSorted() === "desc") : l.unsorted })
   const headerId = React.useId()
   const pinned = table.getIsSomeColumnsPinned()
   const pinnedWidths = {
@@ -390,9 +456,15 @@ export function DataGridTable({
         aria-busy={loading || undefined}
         style={{ ...(maxHeight ? { maxHeight } : {}), ...pinnedWidths, ...pinnedFadeMask(edges) }}
         // focus-ring: the frame around it draws the ring (has-[…:focus-visible]), so the fade does not hide it.
-        className={cn("relative w-full overflow-auto rounded-md outline-none @md:[--fade-end:var(--pinned-end)] @md:[--fade-start:var(--pinned-start)]", className)}
+        className={cn(
+          "relative w-full overflow-auto rounded-md outline-none @md:[--fade-end:var(--pinned-end)] @md:[--fade-start:var(--pinned-start)]",
+          className,
+        )}
       >
-        <table className="w-full caption-bottom border-separate border-spacing-0 text-sm" style={{ minWidth: table.getTotalSize() }}>
+        <table
+          className="w-full caption-bottom border-separate border-spacing-0 text-sm"
+          style={{ minWidth: table.getTotalSize() }}
+        >
           <thead className={cn(variant !== "borderless" && "bg-muted", maxHeight && "sticky top-0 z-10")}>
             {table.getHeaderGroups().map((g) => (
               <tr key={g.id}>
@@ -427,7 +499,9 @@ export function DataGridTable({
                     ) : (
                       flexRender(h.column.columnDef.header, h.getContext())
                     )}
-                    {h.column.getCanResize() && <ResizeHandle column={h.column} handler={h.getResizeHandler()} label={l} />}
+                    {h.column.getCanResize() && (
+                      <ResizeHandle column={h.column} handler={h.getResizeHandler()} label={l} />
+                    )}
                   </th>
                 ))}
               </tr>
@@ -440,7 +514,14 @@ export function DataGridTable({
               Array.from({ length: Math.min(table.store.state.pagination?.pageSize ?? 5, 8) }, (_, i) => (
                 <tr key={`sk-${i}`} aria-hidden="true">
                   {table.getVisibleLeafColumns().map((c) => (
-                    <td key={c.id} className={cn(cellPad, density === "dense" ? "h-(--h-md)" : "h-(--h-row)", "border-b border-border")}>
+                    <td
+                      key={c.id}
+                      className={cn(
+                        cellPad,
+                        density === "dense" ? "h-(--h-md)" : "h-(--h-row)",
+                        "border-b border-border",
+                      )}
+                    >
                       <span className="block h-3 w-3/4 animate-breath rounded-xs bg-track" />
                     </td>
                   ))}
@@ -492,7 +573,10 @@ export function DataGridTable({
                     <SubRow
                       row={row}
                       cols={cols}
-                      render={(table.options.meta as { renderSubRow?: (r: GridRow) => React.ReactNode } | undefined)?.renderSubRow}
+                      render={
+                        (table.options.meta as { renderSubRow?: (r: GridRow) => React.ReactNode } | undefined)
+                          ?.renderSubRow
+                      }
                     />
                   )}
                 </React.Fragment>
@@ -505,7 +589,14 @@ export function DataGridTable({
                 <React.Fragment key={g.id}>
                   <tr className={cn(overflows && "hidden")}>
                     {g.headers.map((h) => (
-                      <td key={h.id} className={cn("h-(--h-md) tabular-nums", cellPad, meta(h.column).align === "right" && "text-right")}>
+                      <td
+                        key={h.id}
+                        className={cn(
+                          "h-(--h-md) tabular-nums",
+                          cellPad,
+                          meta(h.column).align === "right" && "text-right",
+                        )}
+                      >
                         {h.isPlaceholder ? null : flexRender(h.column.columnDef.footer, h.getContext())}
                       </td>
                     ))}
@@ -514,7 +605,12 @@ export function DataGridTable({
                       leads ("Total"), then each total after its column's name. */}
                   <tr className={cn(!overflows && "hidden")}>
                     <td colSpan={cols} className="p-0">
-                      <div className={cn("sticky left-0 flex w-[100cqw] flex-wrap items-center gap-x-4 gap-y-1 py-3 tabular-nums", cellPad)}>
+                      <div
+                        className={cn(
+                          "sticky left-0 flex w-[100cqw] flex-wrap items-center gap-x-4 gap-y-1 py-3 tabular-nums",
+                          cellPad,
+                        )}
+                      >
                         {g.headers
                           .filter((h) => !h.isPlaceholder && h.column.columnDef.footer)
                           .map((h, i) =>
@@ -570,13 +666,18 @@ export function DataGridColumnHeader<T extends RowData, TFeatures extends DataGr
         <button
           type="button"
           className={cn(
-            "press -mx-1 inline-flex h-(--h-sm) items-center gap-2 rounded-xs px-1 hover:text-foreground data-[state=open]:text-foreground",
+            "-mx-1 inline-flex h-(--h-sm) press items-center gap-2 rounded-xs px-1 hover:text-foreground data-[state=open]:text-foreground",
             sorted && "text-foreground",
           )}
         >
           {title}
           {column.getCanSort() && (
-            <span data-slot="sort-icon" data-sort={sorted || "none"} aria-hidden="true" className="relative flex size-4 shrink-0 items-center justify-center">
+            <span
+              data-slot="sort-icon"
+              data-sort={sorted || "none"}
+              aria-hidden="true"
+              className="relative flex size-4 shrink-0 items-center justify-center"
+            >
               <ArrowUpDown className={cn(swap, "size-4", shown(false))} />
               <ArrowUp className={cn(swap, "size-4", shown("asc"))} />
               <ArrowDown className={cn(swap, "size-4", shown("desc"))} />
@@ -652,7 +753,7 @@ export function DataGridColumnVisibility({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="press inline-flex h-(--h-md) shrink-0 items-center gap-2 rounded-sm px-3 text-sm font-medium ring-1 ring-border ring-inset hover:bg-accent"
+          className="inline-flex h-(--h-md) shrink-0 press items-center gap-2 rounded-sm px-3 text-sm font-medium ring-1 ring-border ring-inset hover:bg-accent"
         >
           <Columns3 aria-hidden="true" className="size-4" /> {label ?? l.columns}
         </button>
@@ -669,7 +770,9 @@ export function DataGridColumnVisibility({
               onCheckedChange={(v) => c.toggleVisibility(v === true)}
               onSelect={(e) => e.preventDefault()}
             >
-              {typeof c.columnDef.header === "string" ? c.columnDef.header : ((c.columnDef.meta as { label?: string } | undefined)?.label ?? c.id)}
+              {typeof c.columnDef.header === "string"
+                ? c.columnDef.header
+                : ((c.columnDef.meta as { label?: string } | undefined)?.label ?? c.id)}
             </DropdownMenuCheckboxItem>
           ))}
       </DropdownMenuContent>
@@ -714,7 +817,10 @@ export function DataGridSelectionSummary({ children }: { children?: React.ReactN
     <div
       role="status"
       onAnimationEnd={(e) => e.target === e.currentTarget && done()}
-      className={cn("flex h-(--h-md) items-center justify-between gap-3 rounded-sm bg-muted px-3 text-sm", leaving ? "animate-disappear" : "animate-appear")}
+      className={cn(
+        "flex h-(--h-md) items-center justify-between gap-3 rounded-sm bg-muted px-3 text-sm",
+        leaving ? "animate-disappear" : "animate-appear",
+      )}
     >
       <span className="tabular-nums">{l.selected(n || last, table.getRowCount())}</span>
       <div className="flex items-center gap-2" inert={leaving || undefined}>
@@ -731,7 +837,10 @@ function SubRow({ row, cols, render }: { row: GridRow; cols: number; render?: (r
   return (
     <tr>
       <td colSpan={cols} className="border-b border-border bg-muted/50 p-4">
-        <div onAnimationEnd={(e) => e.target === e.currentTarget && done()} className={leaving ? "animate-disappear" : "animate-appear"}>
+        <div
+          onAnimationEnd={(e) => e.target === e.currentTarget && done()}
+          className={leaving ? "animate-disappear" : "animate-appear"}
+        >
           {render(row)}
         </div>
       </td>
@@ -776,13 +885,25 @@ function SelectAll({ table }: { table: GridTable }) {
 
 function SelectRow({ row, reason }: { row: GridRow; reason?: (row: RowData) => string | undefined }) {
   const l = useGridLabels()
-  if (row.getCanSelect()) return <Checkbox aria-label={l.selectRow} checked={row.getIsSelected()} onCheckedChange={(v) => row.toggleSelected(v === true)} />
+  if (row.getCanSelect())
+    return (
+      <Checkbox
+        aria-label={l.selectRow}
+        checked={row.getIsSelected()}
+        onCheckedChange={(v) => row.toggleSelected(v === true)}
+      />
+    )
   const why = reason?.(row.original) ?? l.cannotSelect
   // A box that cannot be ticked is filled grey, as a disabled field is, so it does not pass for an empty one; the
   // reason is in its name and, for the pointer, on the cell (a disabled control gets no hover of its own).
   return (
     <span title={why} className="inline-flex">
-      <Checkbox aria-label={`${l.selectRow}, ${why}`} checked={row.getIsSelected()} disabled className="disabled:bg-muted" />
+      <Checkbox
+        aria-label={`${l.selectRow}, ${why}`}
+        checked={row.getIsSelected()}
+        disabled
+        className="disabled:bg-muted"
+      />
     </span>
   )
 }
@@ -794,23 +915,30 @@ function DetailsHeader() {
 function ExpandButton({ row }: { row: GridRow }) {
   const l = useGridLabels()
   return (
-    <button data-slot="data-grid-expand"
+    <button
+      data-slot="data-grid-expand"
       type="button"
       aria-label={row.getIsExpanded() ? l.hideDetails : l.showDetails}
       aria-expanded={row.getIsExpanded()}
       onClick={row.getToggleExpandedHandler()}
-      className="press -ml-2 flex size-(--h-sm) items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+      className="-ml-2 flex size-(--h-sm) press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
     >
       <ChevronRight
         aria-hidden="true"
-        className={cn("size-4 transition-transform duration-(--motion-fast) ease-(--ease-standard)", row.getIsExpanded() && "rotate-90")}
+        className={cn(
+          "size-4 transition-transform duration-(--motion-fast) ease-(--ease-standard)",
+          row.getIsExpanded() && "rotate-90",
+        )}
       />
     </button>
   )
 }
 
 /** A chevron column that opens a row's detail (table meta.renderSubRow draws it). Its type arguments are selectColumn's. */
-export function expandColumn<T extends RowData, TFeatures extends DataGridFeatures = typeof dataGridFeatures>(): ColumnDef<TFeatures, T> {
+export function expandColumn<
+  T extends RowData,
+  TFeatures extends DataGridFeatures = typeof dataGridFeatures,
+>(): ColumnDef<TFeatures, T> {
   const column: ColumnDef<DataGridFeatures, RowData> = {
     id: "expand",
     size: 48,

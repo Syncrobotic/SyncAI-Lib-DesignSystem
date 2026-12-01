@@ -1,4 +1,4 @@
-// @syncrobotic/autocomplete v0.58.0 · update: npx shadcn add @syncrobotic/autocomplete --overwrite
+// @syncrobotic/autocomplete v0.64.0 · update: npx shadcn add @syncrobotic/autocomplete --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,13 @@ import { useField } from "@/registry/syncrobotic/ui/field"
 import { Popover, PopoverAnchor, PopoverContent } from "@/registry/syncrobotic/ui/popover"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
-export type AutocompleteOption = { value: string; label: string; description?: string; group?: string; disabled?: boolean }
+export type AutocompleteOption = {
+  value: string
+  label: string
+  description?: string
+  group?: string
+  disabled?: boolean
+}
 
 export type AutocompleteLabels = {
   /** In the empty field. */
@@ -107,7 +113,10 @@ export function Autocomplete({
   }
 
   const typed = query !== (selected?.label ?? "")
-  const shown = filter && typed ? options.filter((o) => `${o.label} ${o.description ?? ""}`.toLowerCase().includes(query.toLowerCase())) : options
+  const shown =
+    filter && typed
+      ? options.filter((o) => `${o.label} ${o.description ?? ""}`.toLowerCase().includes(query.toLowerCase()))
+      : options
   const enabled = shown.filter((o) => !o.disabled)
   const groups = [...new Set(shown.map((o) => o.group ?? ""))]
 
@@ -138,7 +147,7 @@ export function Autocomplete({
       <PopoverAnchor asChild>
         <div
           className={cn(
-            "flex w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
+            "flex w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input transition-shadow duration-(--motion-fast) ease-(--ease-standard) ring-inset",
             "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
             f?.invalid && "ring-2 ring-danger",
             disabled && "bg-muted text-muted-foreground ring-border",
@@ -146,7 +155,8 @@ export function Autocomplete({
             className,
           )}
         >
-          <input data-slot="autocomplete-input"
+          <input
+            data-slot="autocomplete-input"
             ref={inputRef}
             id={id ?? f?.id}
             role="combobox"
@@ -175,10 +185,11 @@ export function Autocomplete({
           />
           {loading && <Spinner delay={0} className="mr-2 size-4" label={l.searchingStatus} />}
           {clearable && !disabled && (
-            <button data-slot="autocomplete-clear"
+            <button
+              data-slot="autocomplete-clear"
               type="button"
               className={cn(
-                "press flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground transition-[opacity,visibility,background-color,color,scale] duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground",
+                "flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground transition-[opacity,visibility,background-color,color,scale] duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground",
                 query ? "visible opacity-100" : "invisible opacity-0",
               )}
               aria-label={l.clear}
@@ -198,7 +209,8 @@ export function Autocomplete({
             </button>
           )}
           {showTrigger && (
-            <button data-slot="autocomplete-trigger"
+            <button
+              data-slot="autocomplete-trigger"
               type="button"
               tabIndex={-1}
               aria-label={l.showAll}
@@ -207,11 +219,14 @@ export function Autocomplete({
                 setOpen((o) => !o)
                 inputRef.current?.focus()
               }}
-              className="press mr-1 flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="mr-1 flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <ChevronDown
                 aria-hidden="true"
-                className={cn("size-4 transition-transform duration-(--motion-base) ease-(--ease-standard)", open && !disabled && "rotate-180")}
+                className={cn(
+                  "size-4 transition-transform duration-(--motion-base) ease-(--ease-standard)",
+                  open && !disabled && "rotate-180",
+                )}
               />
             </button>
           )}
@@ -220,13 +235,22 @@ export function Autocomplete({
       <PopoverContent
         align="start"
         onOpenAutoFocus={(e) => e.preventDefault()}
-        onInteractOutside={(e) => e.target instanceof Node && inputRef.current?.parentElement?.contains(e.target) && e.preventDefault()}
+        onInteractOutside={(e) =>
+          e.target instanceof Node && inputRef.current?.parentElement?.contains(e.target) && e.preventDefault()
+        }
         // Radix gives the panel role="dialog"; it is named like its list so it is never a nameless dialog.
         aria-label={ariaLabel ?? l.suggestions}
         className="w-(--radix-popover-trigger-width) min-w-56 p-1"
       >
-        <div id={listId} role="listbox" aria-label={ariaLabel ?? l.suggestions} className="flex max-h-72 flex-col overflow-y-auto">
-          {shown.length === 0 && <p className="px-3 py-2 text-sm text-muted-foreground">{loading ? l.searching : (emptyText ?? l.empty)}</p>}
+        <div
+          id={listId}
+          role="listbox"
+          aria-label={ariaLabel ?? l.suggestions}
+          className="flex max-h-72 flex-col overflow-y-auto"
+        >
+          {shown.length === 0 && (
+            <p className="px-3 py-2 text-sm text-muted-foreground">{loading ? l.searching : (emptyText ?? l.empty)}</p>
+          )}
           {groups.map((g) => (
             <div key={g} role={g ? "group" : undefined} aria-label={g || undefined} className="flex flex-col">
               {g && <div className="px-3 pt-2 pb-1 text-xs font-medium text-muted-foreground">{g}</div>}
@@ -259,7 +283,9 @@ export function Autocomplete({
                     >
                       <span className="flex min-w-0 flex-1 flex-col">
                         <span className="truncate">{o.label}</span>
-                        {o.description && <span className="truncate text-xs text-muted-foreground">{o.description}</span>}
+                        {o.description && (
+                          <span className="truncate text-xs text-muted-foreground">{o.description}</span>
+                        )}
                       </span>
                       {o.value === value && <Check aria-hidden="true" className="size-4 shrink-0 animate-fade-in" />}
                     </div>

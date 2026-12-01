@@ -1,7 +1,23 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 // tokens-ok: Radio and RotateCcw are the counter-example in "One icon, one meaning"
-import { Battery, Bell, Bluetooth, Bot, CircleAlert, House, ListChecks, Map, Radio, RotateCcw, Settings, Square, Trash2, Video, Wifi } from "lucide-react"
+import {
+  Battery,
+  Bell,
+  Bluetooth,
+  Bot,
+  CircleAlert,
+  House,
+  ListChecks,
+  Map,
+  Radio,
+  RotateCcw,
+  Settings,
+  Square,
+  Trash2,
+  Video,
+  Wifi,
+} from "lucide-react"
 import { ChargingDock } from "@/registry/syncrobotic/ui/robot-icons"
 import { StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
 import { Code, DocHeader, DoDont, Pager, Section, Specimen, TokenTable } from "@/site/doc"
@@ -29,15 +45,23 @@ export default function IconographyPage() {
           <div className="grid grid-cols-4 gap-6 sm:grid-cols-6">
             {/* Each with its name, as the page asks of every icon. */}
             {set.map((Icon, i) => (
-              <figure key={i} className="flex aspect-square flex-col items-center justify-center gap-2 rounded-sm bg-card p-2 ring-1 ring-border">
+              <figure
+                key={i}
+                className="flex aspect-square flex-col items-center justify-center gap-2 rounded-sm bg-card p-2 ring-1 ring-border"
+              >
                 <Icon aria-hidden className="size-6" />
-                <figcaption className="w-full truncate text-center font-mono text-xs text-muted-foreground">{iconName(Icon)}</figcaption>
+                <figcaption className="w-full truncate text-center font-mono text-xs text-muted-foreground">
+                  {iconName(Icon)}
+                </figcaption>
               </figure>
             ))}
           </div>
         </Specimen>
         <p className="text-sm">
-          <Link href="/icons" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+          <Link
+            href="/icons"
+            className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+          >
             Browse all {iconCount} icons and what each means
           </Link>
         </p>
@@ -104,7 +128,11 @@ export default function IconographyPage() {
         </Specimen>
       </Section>
 
-      <Section id="status" title="Status is a shape, not an icon" lead="State uses the status glyph so it reads in colour and without it. Icons name things; glyphs say how they are.">
+      <Section
+        id="status"
+        title="Status is a shape, not an icon"
+        lead="State uses the status glyph so it reads in colour and without it. Icons name things; glyphs say how they are."
+      >
         <TokenTable
           head={["Glyph", "Status", "Means"]}
           rows={(
@@ -123,7 +151,10 @@ export default function IconographyPage() {
         <DoDont
           good={{
             visual: (
-              <button type="button" className="press flex h-(--h-md) items-center gap-2 rounded-sm px-4 text-sm text-danger ring-1 ring-danger">
+              <button
+                type="button"
+                className="flex h-(--h-md) press items-center gap-2 rounded-sm px-4 text-sm text-danger ring-1 ring-danger"
+              >
                 <Trash2 aria-hidden className="size-5" /> Delete route
               </button>
             ),
@@ -131,7 +162,10 @@ export default function IconographyPage() {
           }}
           bad={{
             visual: (
-              <span aria-hidden className="flex size-(--h-md) items-center justify-center rounded-sm ring-1 ring-border">
+              <span
+                aria-hidden
+                className="flex size-(--h-md) items-center justify-center rounded-sm ring-1 ring-border"
+              >
                 <Trash2 className="size-5" />
               </span>
             ),

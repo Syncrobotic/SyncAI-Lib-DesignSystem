@@ -12,10 +12,20 @@ import { sampleAgentRun } from "@/registry/syncrobotic/blocks/agent-run-gate"
 import { AgentRunGate } from "@/registry/syncrobotic/blocks/agent-run-gate-demo"
 import { sampleAgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome"
 import { AgentRunOutcome } from "@/registry/syncrobotic/blocks/agent-run-outcome-demo"
-import { AgentToolPermissionsContent, sampleToolAgents, sampleToolPolicies } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import {
+  AgentToolPermissionsContent,
+  sampleToolAgents,
+  sampleToolPolicies,
+} from "@/registry/syncrobotic/blocks/agent-tool-permissions"
 import { AgentToolPermissions } from "@/registry/syncrobotic/blocks/agent-tool-permissions-demo"
 import { SignIn } from "@/registry/syncrobotic/blocks/sign-in"
-import { ErrorPage, LoadingPage, NoAccessPage, NotFoundPage, OfflinePage } from "@/registry/syncrobotic/blocks/status-pages"
+import {
+  ErrorPage,
+  LoadingPage,
+  NoAccessPage,
+  NotFoundPage,
+  OfflinePage,
+} from "@/registry/syncrobotic/blocks/status-pages"
 import { RecordForm } from "@/registry/syncrobotic/blocks/record-form-demo"
 import { SettingsPage } from "@/registry/syncrobotic/blocks/settings-page-demo"
 import { UsersRoles } from "@/registry/syncrobotic/blocks/users-roles-demo"
@@ -98,7 +108,13 @@ export const DeviceDetailAirGapped: S = {
     <AppShell product="Device console" nav={deviceNav} current="#devices" title="Devices" user={sampleUser}>
       <DeviceDetailContent
         headingLevel={2}
-        device={{ ...sampleDevice, name: "Hsinchu lab 4", connectivity: "air-gapped", source: "Added by hand from its machine code", lastSeenAt: null }}
+        device={{
+          ...sampleDevice,
+          name: "Hsinchu lab 4",
+          connectivity: "air-gapped",
+          source: "Added by hand from its machine code",
+          lastSeenAt: null,
+        }}
         thresholds={{ laggingAfterMs: 2 * 60_000, staleAfterMs: 10 * 60_000 }}
         licences={sampleDeviceLicences.slice(0, 1)}
         now={Date.parse("2026-11-21T14:00:00Z")}
@@ -134,7 +150,12 @@ export const NotFoundInTopBarShell: S = {
       ]}
       user={sampleUser}
     >
-      <NotFoundPage fill="parent" as="h1" primary={{ label: "Go to catalog", href: "#catalog" }} secondary={{ label: "Search datasets", href: "#search" }} />
+      <NotFoundPage
+        fill="parent"
+        as="h1"
+        primary={{ label: "Go to catalog", href: "#catalog" }}
+        secondary={{ label: "Search datasets", href: "#search" }}
+      />
     </TopBarShell>
   ),
 }
@@ -155,7 +176,9 @@ export const TopBarShellScreen: S = {
         current="#robots"
         user={sampleUser}
       >
-        <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border ring-dashed">Your page</div>
+        <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border">
+          Your page
+        </div>
       </TopBarShell>
     </>
   ),
@@ -187,7 +210,10 @@ export const TopBarShellStickyTabs: S = {
           </TabsList>
           <TabsContent value="overview" className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {Array.from({ length: 48 }, (_, i) => (
-              <div key={i} className="flex aspect-video items-end rounded-sm bg-muted p-2 font-mono text-xs text-muted-foreground">
+              <div
+                key={i}
+                className="flex aspect-video items-end rounded-sm bg-muted p-2 font-mono text-xs text-muted-foreground"
+              >
                 frame-{String(1024 + i * 37).padStart(6, "0")}
               </div>
             ))}
@@ -202,7 +228,6 @@ export const TopBarShellStickyTabs: S = {
     </TopBarShell>
   ),
 }
-
 
 // The action-rail shell as a full-screen workspace (#343, #312): history | main | controls from 1280 px, the history in a
 // Sheet from the top bar below that, the fields after main and the rail as the bottom bar on phones (this frame).
@@ -233,7 +258,12 @@ export const AgentRunGateWaiting: S = { render: () => <AgentRunGate /> }
 export const AgentRunGateExpired: S = {
   render: () => (
     <AgentRunGate
-      run={{ ...sampleAgentRun, steps: sampleAgentRun.steps.map((s) => (s.approval ? { ...s, approval: { ...s.approval, expiresInMin: 0 } } : s)) }}
+      run={{
+        ...sampleAgentRun,
+        steps: sampleAgentRun.steps.map((s) =>
+          s.approval ? { ...s, approval: { ...s.approval, expiresInMin: 0 } } : s,
+        ),
+      }}
     />
   ),
 }
@@ -246,7 +276,9 @@ export const AgentRunOutcomeAllDone: S = {
       run={{
         ...sampleAgentRunOutcome,
         robots: sampleAgentRunOutcome.robots.map((r) =>
-          r.result === "failed" || r.result === "unverified" ? { ...r, result: "succeeded" as const, detail: "Docked at Dock 4" } : r,
+          r.result === "failed" || r.result === "unverified"
+            ? { ...r, result: "succeeded" as const, detail: "Docked at Dock 4" }
+            : r,
         ),
       }}
     />
@@ -259,7 +291,12 @@ export const AgentToolPermissionsScreen: S = { render: () => <AgentToolPermissio
 export const AgentToolPermissionsInOwnFrame: S = {
   render: () => (
     <div className="p-4">
-      <AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={async () => {}} calls={{ items: [], total: 0 }} />
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={sampleToolPolicies}
+        onSave={async () => {}}
+        calls={{ items: [], total: 0 }}
+      />
     </div>
   ),
 }

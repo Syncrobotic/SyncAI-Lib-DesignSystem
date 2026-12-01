@@ -21,7 +21,9 @@ export function AppShellDemo() {
         </>
       }
     >
-      <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border ring-dashed">Your page</div>
+      <div className="flex h-64 items-center justify-center rounded-md text-sm text-muted-foreground ring-1 ring-border">
+        Your page
+      </div>
     </AppShell>
   )
 }

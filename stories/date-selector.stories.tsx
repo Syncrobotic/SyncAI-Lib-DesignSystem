@@ -39,7 +39,12 @@ export const DatePickerFutureOnly: S = {
     const [d, setD] = React.useState<Date | undefined>()
     return (
       <Field label="Maintenance day" hint="Past days and weekends are closed.">
-        <DatePicker value={d} onValueChange={setD} today={day} disabledDays={[{ before: day }, { dayOfWeek: [0, 6] }]} />
+        <DatePicker
+          value={d}
+          onValueChange={setD}
+          today={day}
+          disabledDays={[{ before: day }, { dayOfWeek: [0, 6] }]}
+        />
       </Field>
     )
   },
@@ -131,7 +136,13 @@ export const DatePickerWeekdays: S = {
     const [d, setD] = React.useState<Date | undefined>()
     return (
       <Field label="Service visit" hint="Technicians come Monday to Friday.">
-        <DatePicker value={d} onValueChange={setD} today={day} disabledDays={[{ before: day }, { dayOfWeek: [0, 6] }]} clearable />
+        <DatePicker
+          value={d}
+          onValueChange={setD}
+          today={day}
+          disabledDays={[{ before: day }, { dayOfWeek: [0, 6] }]}
+          clearable
+        />
       </Field>
     )
   },

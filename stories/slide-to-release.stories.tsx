@@ -11,7 +11,8 @@ const meta: Meta<typeof SlideToRelease> = {
   parameters: {
     docs: {
       description: {
-        component: "Drag right: let go past 85% to release; short of that it springs back. Keyboard: hold Enter or Space for 2 s.",
+        component:
+          "Drag right: let go past 85% to release; short of that it springs back. Keyboard: hold Enter or Space for 2 s.",
       },
     },
   },

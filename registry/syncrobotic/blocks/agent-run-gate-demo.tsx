@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-gate-demo v0.63.0 · update: npx shadcn add @syncrobotic/agent-run-gate-demo --overwrite
+// @syncrobotic/agent-run-gate-demo v0.64.0 · update: npx shadcn add @syncrobotic/agent-run-gate-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -39,7 +39,11 @@ const setStatus = (steps: AgentRunStep[], ids: Iterable<string>, status: TraceSt
  * An agent run that stops before a step that would move robots and shows the change, why and when it expires, for a
  * person to Approve, Revise or Deny; AgentRunGateContent drops the frame.
  */
-export function AgentRunGate({ run: initial = sampleAgentRun, onDecide, ...props }: Partial<Omit<AgentRunGateContentProps, "className" | "headingLevel">> = {}) {
+export function AgentRunGate({
+  run: initial = sampleAgentRun,
+  onDecide,
+  ...props
+}: Partial<Omit<AgentRunGateContentProps, "className" | "headingLevel">> = {}) {
   const [run, setRun] = React.useState<AgentRun>(initial)
   const [playing, setPlaying] = React.useState(false)
 
@@ -70,11 +74,15 @@ export function AgentRunGate({ run: initial = sampleAgentRun, onDecide, ...props
     await onDecide?.(d)
     setRun((r) => {
       const steps = r.steps.map((s) =>
-        s.id === d.stepId && s.approval ? { ...s, approval: { ...s.approval, decision: { decision: d.decision, reason: d.reason } } } : s,
+        s.id === d.stepId && s.approval
+          ? { ...s, approval: { ...s.approval, decision: { decision: d.decision, reason: d.reason } } }
+          : s,
       )
-      if (d.decision === "approve") return { ...r, steps: setStatus(steps, [d.stepId], prefersReducedMotion() ? "done" : "running") }
+      if (d.decision === "approve")
+        return { ...r, steps: setStatus(steps, [d.stepId], prefersReducedMotion() ? "done" : "running") }
       // Skipped, not failed: nothing went wrong, a person said no.
-      if (d.decision === "deny") return { ...r, steps: setStatus(steps, agentRunDependents(steps, d.stepId), "skipped") }
+      if (d.decision === "deny")
+        return { ...r, steps: setStatus(steps, agentRunDependents(steps, d.stepId), "skipped") }
       return { ...r, steps }
     })
     if (d.decision !== "revise") setPlaying(true)

@@ -2,21 +2,36 @@ import * as React from "react"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { markdownLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { createMarkdownParser, Markdown, markdownToText, parseInline, parseMarkdown, safeHref, type MarkdownInline } from "@/registry/syncrobotic/ui/markdown"
+import {
+  createMarkdownParser,
+  Markdown,
+  markdownToText,
+  parseInline,
+  parseMarkdown,
+  safeHref,
+  type MarkdownInline,
+} from "@/registry/syncrobotic/ui/markdown"
 import { cpuMs, growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
-const md = (text: string, props: Partial<React.ComponentProps<typeof Markdown>> = {}) => render(<Markdown text={text} {...props} />).container
+const md = (text: string, props: Partial<React.ComponentProps<typeof Markdown>> = {}) =>
+  render(<Markdown text={text} {...props} />).container
 const inline = (text: string, options = {}) => parseInline(text, options)
 const t = (value: string): MarkdownInline => ({ type: "text", value })
 
 describe("parseInline", () => {
   it("reads emphasis, strong, strikethrough and their nesting", () => {
     expect(inline("a *b* c")).toEqual([t("a "), { type: "em", children: [t("b")] }, t(" c")])
-    expect(inline("**b** and __c__")).toEqual([{ type: "strong", children: [t("b")] }, t(" and "), { type: "strong", children: [t("c")] }])
+    expect(inline("**b** and __c__")).toEqual([
+      { type: "strong", children: [t("b")] },
+      t(" and "),
+      { type: "strong", children: [t("c")] },
+    ])
     expect(inline("***both***")).toEqual([{ type: "em", children: [{ type: "strong", children: [t("both")] }] }])
-    expect(inline("*a **b** c*")).toEqual([{ type: "em", children: [t("a "), { type: "strong", children: [t("b")] }, t(" c")] }])
+    expect(inline("*a **b** c*")).toEqual([
+      { type: "em", children: [t("a "), { type: "strong", children: [t("b")] }, t(" c")] },
+    ])
     expect(inline("~~gone~~ ~5 m")).toEqual([{ type: "del", children: [t("gone")] }, t(" ~5 m")])
   })
 
@@ -27,7 +42,11 @@ describe("parseInline", () => {
   })
 
   it("reads strong next to Chinese punctuation", () => {
-    expect(inline("這是**「重點」**之後")).toEqual([t("這是"), { type: "strong", children: [t("「重點」")] }, t("之後")])
+    expect(inline("這是**「重點」**之後")).toEqual([
+      t("這是"),
+      { type: "strong", children: [t("「重點」")] },
+      t("之後"),
+    ])
     expect(inline("**粗體**，然後")).toEqual([{ type: "strong", children: [t("粗體")] }, t("，然後")])
   })
 
@@ -39,12 +58,28 @@ describe("parseInline", () => {
   })
 
   it("reads links, angle links and bare URLs, without the sentence's last punctuation", () => {
-    expect(inline("[the manual](https://example.com/m)")).toEqual([{ type: "link", href: "https://example.com/m", children: [t("the manual")] }])
-    expect(inline('[t](https://e.com/a_(b) "Title")')).toEqual([{ type: "link", href: "https://e.com/a_(b)", children: [t("t")] }])
-    expect(inline("<https://e.com/x>")).toEqual([{ type: "link", href: "https://e.com/x", children: [t("https://e.com/x")] }])
-    expect(inline("See https://e.com/docs.")).toEqual([t("See "), { type: "link", href: "https://e.com/docs", children: [t("https://e.com/docs")] }, t(".")])
-    expect(inline("(https://e.com/a)")).toEqual([t("("), { type: "link", href: "https://e.com/a", children: [t("https://e.com/a")] }, t(")")])
-    expect(inline("[mail](mailto:ops@example.com)")).toEqual([{ type: "link", href: "mailto:ops@example.com", children: [t("mail")] }])
+    expect(inline("[the manual](https://example.com/m)")).toEqual([
+      { type: "link", href: "https://example.com/m", children: [t("the manual")] },
+    ])
+    expect(inline('[t](https://e.com/a_(b) "Title")')).toEqual([
+      { type: "link", href: "https://e.com/a_(b)", children: [t("t")] },
+    ])
+    expect(inline("<https://e.com/x>")).toEqual([
+      { type: "link", href: "https://e.com/x", children: [t("https://e.com/x")] },
+    ])
+    expect(inline("See https://e.com/docs.")).toEqual([
+      t("See "),
+      { type: "link", href: "https://e.com/docs", children: [t("https://e.com/docs")] },
+      t("."),
+    ])
+    expect(inline("(https://e.com/a)")).toEqual([
+      t("("),
+      { type: "link", href: "https://e.com/a", children: [t("https://e.com/a")] },
+      t(")"),
+    ])
+    expect(inline("[mail](mailto:ops@example.com)")).toEqual([
+      { type: "link", href: "mailto:ops@example.com", children: [t("mail")] },
+    ])
   })
 
   it("keeps emphasis inside a link and no link inside a link", () => {
@@ -68,7 +103,9 @@ describe("parseInline", () => {
   })
 
   it("reads images as pieces with their alt text", () => {
-    expect(inline("![a *robot*](https://e.com/r.png)")).toEqual([{ type: "image", src: "https://e.com/r.png", alt: "a robot" }])
+    expect(inline("![a *robot*](https://e.com/r.png)")).toEqual([
+      { type: "image", src: "https://e.com/r.png", alt: "a robot" },
+    ])
   })
 
   it("reads citation tokens only when asked", () => {
@@ -92,7 +129,10 @@ describe("parseInline while streaming (open)", () => {
   it("styles the words after an unclosed ** or * instead of showing the stars", () => {
     expect(inline("a **bol", { open: true })).toEqual([t("a "), { type: "strong", children: [t("bol")] }])
     expect(inline("a *ital", { open: true })).toEqual([t("a "), { type: "em", children: [t("ital")] }])
-    expect(inline("a ***both", { open: true })).toEqual([t("a "), { type: "strong", children: [{ type: "em", children: [t("both")] }] }])
+    expect(inline("a ***both", { open: true })).toEqual([
+      t("a "),
+      { type: "strong", children: [{ type: "em", children: [t("both")] }] },
+    ])
   })
 
   it("never shows half a closing run: **bold* stays strong, not a star and italics", () => {
@@ -151,7 +191,11 @@ describe("parseMarkdown", () => {
     const list = blocks[2]
     expect(list?.type === "list" && list.items[1]?.blocks.map((b) => b.type)).toEqual(["paragraph", "list"])
     const table = blocks[5]
-    expect(table?.type === "table" && [table.head, table.align, table.rows]).toEqual([["A", "B"], ["left", "right"], [["1", "2"]]])
+    expect(table?.type === "table" && [table.head, table.align, table.rows]).toEqual([
+      ["A", "B"],
+      ["left", "right"],
+      [["1", "2"]],
+    ])
     const code = blocks[4]
     expect(code?.type === "code" && [code.lang, code.code, code.closed]).toEqual(["ts", "const a = 1", true])
   })
@@ -201,7 +245,8 @@ describe("parseMarkdown while streaming", () => {
   const types = (text: string) => parseMarkdown(text, { streaming: true }).map((b) => b.type)
 
   it("holds back a line that is only a marker so far", () => {
-    for (const tail of ["#", "## ", "-", "- ", "1.", "> ", "|", "``", "---", "**"]) expect(types(`Intro\n\n${tail}`)).toEqual(["paragraph"])
+    for (const tail of ["#", "## ", "-", "- ", "1.", "> ", "|", "``", "---", "**"])
+      expect(types(`Intro\n\n${tail}`)).toEqual(["paragraph"])
     expect(types("Intro\n\n## Dock")).toEqual(["paragraph", "heading"])
   })
 
@@ -269,7 +314,9 @@ describe("createMarkdownParser (incremental)", () => {
 
 describe("Markdown", () => {
   it("renders real elements", () => {
-    const c = md("# Title\n\nSome *em* and **strong** and `code`.\n\n- a\n- b\n\n1. x\n\n> q\n\n---\n\n| A | B |\n|---|--:|\n| 1 | 2 |")
+    const c = md(
+      "# Title\n\nSome *em* and **strong** and `code`.\n\n- a\n- b\n\n1. x\n\n> q\n\n---\n\n| A | B |\n|---|--:|\n| 1 | 2 |",
+    )
     expect(c.querySelector("h3")?.textContent).toBe("Title")
     expect(c.querySelector("p em")?.textContent).toBe("em")
     expect(c.querySelector("p strong")?.textContent).toBe("strong")
@@ -284,7 +331,12 @@ describe("Markdown", () => {
 
   it("starts headings at headingLevel and never skips a level", () => {
     const c = md("### Deep first\n\n##### Deeper\n\n# Top\n\n### Next", { headingLevel: 2 })
-    expect([...c.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => `${h.tagName}:${h.textContent}`)).toEqual(["H2:Deep first", "H3:Deeper", "H2:Top", "H3:Next"])
+    expect([...c.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => `${h.tagName}:${h.textContent}`)).toEqual([
+      "H2:Deep first",
+      "H3:Deeper",
+      "H2:Top",
+      "H3:Next",
+    ])
     expect(md("# A").querySelector("h3")).toBeTruthy()
     expect(md("###### A", { headingLevel: 6 }).querySelector("h6")).toBeTruthy()
   })
@@ -332,7 +384,9 @@ describe("Markdown", () => {
   })
 
   it("loads a picture only from an allowed origin, without a referrer", () => {
-    const c = md("![Dock](https://cdn.example.com/dock.jpg) ![Other](https://evil.example.net/x.jpg)", { imageOrigins: ["https://cdn.example.com"] })
+    const c = md("![Dock](https://cdn.example.com/dock.jpg) ![Other](https://evil.example.net/x.jpg)", {
+      imageOrigins: ["https://cdn.example.com"],
+    })
     const imgs = c.querySelectorAll("img")
     expect(imgs).toHaveLength(1)
     expect(imgs[0]?.getAttribute("alt")).toBe("Dock")
@@ -384,7 +438,9 @@ describe("Markdown", () => {
 
 describe("markdownToText", () => {
   it("is the words without the syntax, one block per line", () => {
-    const text = markdownToText("## Dock\n\nThe **plate** is [clear](https://e.com).\n\n- one\n- two\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n```py\nx = 1\n```")
+    const text = markdownToText(
+      "## Dock\n\nThe **plate** is [clear](https://e.com).\n\n- one\n- two\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\n```py\nx = 1\n```",
+    )
     expect(text).toBe("Dock\nThe plate is clear.\none\ntwo\nA, B\n1, 2\nCode in py.")
   })
 
@@ -396,7 +452,9 @@ describe("markdownToText", () => {
 
 describe("safety", () => {
   it("never renders raw HTML: tags are text", () => {
-    const c = md('<script>alert(1)</script>\n\n<img src=x onerror="alert(1)">\n\nText with <b>bold</b> and <iframe src="https://e.com"></iframe>')
+    const c = md(
+      '<script>alert(1)</script>\n\n<img src=x onerror="alert(1)">\n\nText with <b>bold</b> and <iframe src="https://e.com"></iframe>',
+    )
     expect(c.querySelector("script, iframe, b")).toBeNull()
     expect(c.querySelector("img")).toBeNull()
     expect(c.textContent).toContain("<script>alert(1)</script>")
@@ -430,7 +488,9 @@ describe("safety", () => {
   })
 
   it("never puts a script URL on a picture", () => {
-    const c = md("![x](javascript:alert(1)) ![y](data:image/svg+xml,<svg onload=alert(1)>)", { imageOrigins: ["null", "data:"] })
+    const c = md("![x](javascript:alert(1)) ![y](data:image/svg+xml,<svg onload=alert(1)>)", {
+      imageOrigins: ["null", "data:"],
+    })
     expect(c.querySelector("img, a")).toBeNull()
   })
 
@@ -445,7 +505,9 @@ describe("safety", () => {
   it("has no dangerouslySetInnerHTML or HTML parsing in its source", async () => {
     const { readFileSync } = await import("node:fs")
     const source = readFileSync("registry/syncrobotic/ui/markdown.tsx", "utf8")
-    expect(source).not.toMatch(/dangerouslySetInnerHTML=|\.innerHTML|\.outerHTML|DOMParser|createContextualFragment|insertAdjacentHTML|document\.write/)
+    expect(source).not.toMatch(
+      /dangerouslySetInnerHTML=|\.innerHTML|\.outerHTML|DOMParser|createContextualFragment|insertAdjacentHTML|document\.write/,
+    )
   })
 })
 
@@ -459,7 +521,10 @@ describe("hostile input (growth)", slow, () => {
     ["mixed delimiters", (n) => "*_~~".repeat(n)],
     ["openers then closers", (n) => "*a ".repeat(n / 2) + "a* ".repeat(n / 2)],
     // Run lengths grow with the run count, so the count grows as the square root of the input.
-    ["backtick runs of growing length", (n) => Array.from({ length: Math.round(Math.sqrt(n * 4.5)) }, (_, i) => "`".repeat(i + 1) + " x ").join("")],
+    [
+      "backtick runs of growing length",
+      (n) => Array.from({ length: Math.round(Math.sqrt(n * 4.5)) }, (_, i) => "`".repeat(i + 1) + " x ").join(""),
+    ],
     ["single backticks", (n) => "`a ".repeat(n)],
     ["brackets", (n) => "[".repeat(n * 5)],
     ["unclosed link destinations", (n) => "[a](".repeat(n)],
@@ -470,7 +535,10 @@ describe("hostile input (growth)", slow, () => {
     ["bare URL starts", (n) => "https://".repeat(n)],
     ["entities", (n) => "&amp".repeat(n)],
     ["escapes", (n) => "\\".repeat(n * 5)],
-    ["deeply nested lists", (n) => Array.from({ length: Math.round(Math.sqrt(n * 50)) }, (_, i) => " ".repeat(i * 2) + "- x").join("\n")],
+    [
+      "deeply nested lists",
+      (n) => Array.from({ length: Math.round(Math.sqrt(n * 50)) }, (_, i) => " ".repeat(i * 2) + "- x").join("\n"),
+    ],
     ["deeply nested quotes", (n) => ">".repeat(n * 5) + " x"],
     ["nested list markers on one line", (n) => "- ".repeat(n)],
     ["many headings", (n) => "# h\n".repeat(n)],
@@ -530,7 +598,12 @@ describe("hostile input (growth)", slow, () => {
     const deep = "*a **b ".repeat(200) + " b** a*".repeat(200)
     const c = md(deep)
     let depth = 0
-    for (let el: Element | null = c.querySelector("p em, p strong"); el; el = el.querySelector(":scope > em, :scope > strong")) depth++
+    for (
+      let el: Element | null = c.querySelector("p em, p strong");
+      el;
+      el = el.querySelector(":scope > em, :scope > strong")
+    )
+      depth++
     expect(depth).toBeLessThanOrEqual(26)
   })
 })
@@ -571,7 +644,9 @@ describe("streaming performance", slow, () => {
     const t1 = cpuMs()
     for (const s of steps) parseMarkdown(s, { streaming: true })
     const full = cpuMs() - t1
-    console.info(`markdown parse, 20 KB in 200 chunks: incremental ${incremental.toFixed(1)} ms, full re-parse ${full.toFixed(1)} ms`)
+    console.info(
+      `markdown parse, 20 KB in 200 chunks: incremental ${incremental.toFixed(1)} ms, full re-parse ${full.toFixed(1)} ms`,
+    )
     // Relative, not a budget: about 30 times faster here, and four times holds on any machine.
     expect(incremental).toBeLessThan(full / 4)
   })
@@ -589,7 +664,9 @@ describe("streaming performance", slow, () => {
     const sorted = [...times].sort((a, b) => a - b)
     const p50 = sorted[100]!
     const max = sorted[199]!
-    console.info(`markdown render, 20 KB in 200 chunks (jsdom): total ${total.toFixed(0)} ms, median ${p50.toFixed(2)} ms, max ${max.toFixed(1)} ms per update`)
+    console.info(
+      `markdown render, 20 KB in 200 chunks (jsdom): total ${total.toFixed(0)} ms, median ${p50.toFixed(2)} ms, max ${max.toFixed(1)} ms per update`,
+    )
     expect(container.querySelectorAll("h3").length).toBeGreaterThan(20)
     // An update at 18 to 20 KB against one at 4 to 6 KB, each the median of 20: four times the text. About 1 here (the
     // finished blocks are kept), linear work in the text about 4, quadratic about 16.

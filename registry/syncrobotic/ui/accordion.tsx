@@ -1,4 +1,4 @@
-// @syncrobotic/accordion v0.53.0 · update: npx shadcn add @syncrobotic/accordion --overwrite
+// @syncrobotic/accordion v0.64.0 · update: npx shadcn add @syncrobotic/accordion --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,7 +15,13 @@ export function Accordion(props: React.ComponentProps<typeof AccordionPrimitive.
 }
 
 export function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item data-slot="accordion-item" className={cn("border-b border-border last:border-b-0", className)} {...props} />
+  return (
+    <AccordionPrimitive.Item
+      data-slot="accordion-item"
+      className={cn("border-b border-border last:border-b-0", className)}
+      {...props}
+    />
+  )
 }
 
 /** The button that opens an item, inside a heading. `as` sets that heading's level so the page outline has no gap. */
@@ -34,7 +40,7 @@ export function AccordionTrigger({
         <AccordionPrimitive.Trigger
           data-slot="accordion-trigger"
           className={cn(
-            "press flex min-h-(--h-row) flex-1 items-center justify-between gap-4 text-left text-sm font-medium",
+            "flex min-h-(--h-row) flex-1 press items-center justify-between gap-4 text-left text-sm font-medium",
             "disabled:pointer-events-none disabled:text-disabled [&[data-state=open]>svg]:rotate-180",
             className,
           )}
@@ -55,11 +61,15 @@ export function AccordionTrigger({
  * Opening animates only once Radix has measured --radix-collapsible-content-height, so an item open in the server's
  * HTML does not replay its animation on every page load.
  */
-export function AccordionContent({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Content>) {
+export function AccordionContent({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof AccordionPrimitive.Content>) {
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-sm [&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand data-[state=closed]:animate-collapse"
+      className="overflow-hidden text-sm data-[state=closed]:animate-collapse [&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand"
       {...props}
     >
       <div className={cn("pb-4 text-muted-foreground", className)}>{children}</div>

@@ -50,7 +50,10 @@ export const MarkdownAnswer: S = {
 export const MarkdownStreaming: S = {
   render: () => (
     <div className="w-full rounded-md bg-card p-4 ring-1 ring-border">
-      <Markdown streaming text={"## Dock check\n\nThe dock plate is **clear and the cont\n\n```bash\nros2 topic echo /dock/st"} />
+      <Markdown
+        streaming
+        text={"## Dock check\n\nThe dock plate is **clear and the cont\n\n```bash\nros2 topic echo /dock/st"}
+      />
     </div>
   ),
 }

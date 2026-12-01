@@ -19,19 +19,37 @@ const stub = (name: string, d: PropertyDescriptor) => {
   Object.defineProperty(HTMLElement.prototype, name, { configurable: true, ...d })
 }
 beforeAll(() => {
-  stub("scrollHeight", { get(this: HTMLElement) { return isViewport(this) ? Math.max(fullHeight(this), VIEW) : 0 } })
-  stub("clientHeight", { get(this: HTMLElement) { return isViewport(this) ? VIEW : 0 } })
+  stub("scrollHeight", {
+    get(this: HTMLElement) {
+      return isViewport(this) ? Math.max(fullHeight(this), VIEW) : 0
+    },
+  })
+  stub("clientHeight", {
+    get(this: HTMLElement) {
+      return isViewport(this) ? VIEW : 0
+    },
+  })
   stub("scrollTop", {
-    get(this: HTMLElement) { return tops.get(this) ?? 0 },
-    set(this: HTMLElement, v: number) { tops.set(this, isViewport(this) ? Math.max(0, Math.min(v, Math.max(fullHeight(this), VIEW) - VIEW)) : v) },
+    get(this: HTMLElement) {
+      return tops.get(this) ?? 0
+    },
+    set(this: HTMLElement, v: number) {
+      tops.set(this, isViewport(this) ? Math.max(0, Math.min(v, Math.max(fullHeight(this), VIEW) - VIEW)) : v)
+    },
   })
   stub("offsetTop", {
     get(this: HTMLElement) {
       const p = this.parentElement
-      return p?.getAttribute("data-slot") === "message-scroller-content" ? Array.from(p.children).indexOf(this) * ROW : 0
+      return p?.getAttribute("data-slot") === "message-scroller-content"
+        ? Array.from(p.children).indexOf(this) * ROW
+        : 0
     },
   })
-  stub("offsetHeight", { get(this: HTMLElement) { return this.parentElement?.getAttribute("data-slot") === "message-scroller-content" ? ROW : 0 } })
+  stub("offsetHeight", {
+    get(this: HTMLElement) {
+      return this.parentElement?.getAttribute("data-slot") === "message-scroller-content" ? ROW : 0
+    },
+  })
 })
 afterAll(() => {
   for (const [name, d] of saved.reverse()) {
@@ -43,7 +61,12 @@ afterAll(() => {
 let reduce = false
 beforeEach(() => {
   reduce = false
-  vi.stubGlobal("matchMedia", (q: string) => ({ matches: reduce && q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} }))
+  vi.stubGlobal("matchMedia", (q: string) => ({
+    matches: reduce && q.includes("reduce"),
+    media: q,
+    addEventListener() {},
+    removeEventListener() {},
+  }))
 })
 afterEach(() => {
   cleanup()
@@ -102,7 +125,11 @@ describe("MessageScroller", () => {
     expect(log().scrollTop).toBe(0)
     expect(jump()!.getAttribute("aria-label")).toBe("Jump to latest, 1 new message")
     expect(jump()!.textContent).toContain("1 new")
-    rerender(<Chat turns={[...start, { id: "5", role: "tool", text: "14 robots" }, { id: "6", role: "assistant", text: "Done." }]} />)
+    rerender(
+      <Chat
+        turns={[...start, { id: "5", role: "tool", text: "14 robots" }, { id: "6", role: "assistant", text: "Done." }]}
+      />,
+    )
     await flush()
     expect(jump()!.getAttribute("aria-label")).toBe("Jump to latest, 2 new messages")
   })
@@ -163,7 +190,15 @@ describe("MessageScroller", () => {
     rerender(<Chat turns={[...start, { id: "5", role: "user", text: "And tomorrow?" }]} />)
     await flush()
     expect(said()).toBe("")
-    rerender(<Chat turns={[...start, { id: "5", role: "user", text: "And tomorrow?" }, { id: "6", role: "tool", text: "14 robots listed" }]} />)
+    rerender(
+      <Chat
+        turns={[
+          ...start,
+          { id: "5", role: "user", text: "And tomorrow?" },
+          { id: "6", role: "tool", text: "14 robots listed" },
+        ]}
+      />,
+    )
     await flush()
     expect(said()).toBe("Tool, 14:05: 14 robots listed")
   })
@@ -194,7 +229,9 @@ describe("MessageScroller", () => {
     expect(log().getAttribute("aria-label")).toBe("對話")
     expect(screen.getByRole("button", { name: "載入較早的訊息" })).toBeTruthy()
     scrollTo(0)
-    rerender(<Chat turns={[...start, { id: "5", role: "tool", text: "x" }]} labels={messageScrollerLabels} locale="zh-TW" />)
+    rerender(
+      <Chat turns={[...start, { id: "5", role: "tool", text: "x" }]} labels={messageScrollerLabels} locale="zh-TW" />,
+    )
     await flush()
     expect(screen.getByRole("button", { name: "跳到最新，1 則新訊息" })).toBeTruthy()
   })

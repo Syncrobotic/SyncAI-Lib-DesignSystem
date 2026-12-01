@@ -1,4 +1,4 @@
-// @syncrobotic/use-ros v0.53.0 · update: npx shadcn add @syncrobotic/use-ros --overwrite
+// @syncrobotic/use-ros v0.64.0 · update: npx shadcn add @syncrobotic/use-ros --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,9 +41,12 @@ export type RosProviderProps = {
 
 /** Gives the hooks below one rosbridge connection. */
 export function RosProvider({ children, url, connection, reconnect, heartbeat }: RosProviderProps) {
-  const [owned, setOwned] = React.useState(() => (connection || url === undefined ? null : createRosConnection({ url, reconnect, heartbeat })))
+  const [owned, setOwned] = React.useState(() =>
+    connection || url === undefined ? null : createRosConnection({ url, reconnect, heartbeat }),
+  )
   // A new url is a new connection, made in the render that brings it. Creating one opens nothing; the effect below does.
-  if (!connection && url !== undefined && owned?.url !== url) setOwned(createRosConnection({ url, reconnect, heartbeat }))
+  if (!connection && url !== undefined && owned?.url !== url)
+    setOwned(createRosConnection({ url, reconnect, heartbeat }))
   React.useEffect(() => {
     if (connection || !owned) return
     owned.connect()
@@ -92,7 +95,10 @@ export function useRosTopic<T = unknown>(name: string, type: string, options: Us
     (notify: () => void) => (enabled ? connection.subscribe(name, type, notify, { throttleMs, queueLength }) : noop),
     [connection, name, type, throttleMs, queueLength, enabled],
   )
-  const snapshot = React.useCallback(() => (enabled ? connection.latest<T>(name) : undefined), [connection, name, enabled])
+  const snapshot = React.useCallback(
+    () => (enabled ? connection.latest<T>(name) : undefined),
+    [connection, name, enabled],
+  )
   return React.useSyncExternalStore(subscribe, snapshot, nothing)
 }
 
@@ -102,9 +108,16 @@ export function useRosTopic<T = unknown>(name: string, type: string, options: Us
  * zero Twist on unmount, a hidden page or a dropped link, then ignores drive commands until the app publishes a stop.
  * `stopMessage` gives another type a stop, or (`null`) turns this off.
  */
-export function useRosPublisher<T = unknown>(name: string, type: string, options?: RosPublisherOptions<T>): (message: T) => boolean {
+export function useRosPublisher<T = unknown>(
+  name: string,
+  type: string,
+  options?: RosPublisherOptions<T>,
+): (message: T) => boolean {
   const connection = useRosConnection()
-  const [publisher, setPublisher] = React.useState(() => ({ connection, it: connection.publisher<T>(name, type, options) }))
+  const [publisher, setPublisher] = React.useState(() => ({
+    connection,
+    it: connection.publisher<T>(name, type, options),
+  }))
   // A new topic, type or connection is a new publisher, made in this render; the effect below releases the old one.
   if (publisher.connection !== connection || publisher.it.topic !== name || publisher.it.type !== type)
     setPublisher({ connection, it: connection.publisher<T>(name, type, options) })
@@ -131,8 +144,15 @@ export type UseRosServiceOptions = {
 }
 
 /** A function that calls a service and resolves with its response, or rejects with RosServiceError, RosTimeoutError or RosConnectionError. */
-export function useRosService<Req = unknown, Res = unknown>(name: string, type?: string, options: UseRosServiceOptions = {}): (request: Req) => Promise<Res> {
+export function useRosService<Req = unknown, Res = unknown>(
+  name: string,
+  type?: string,
+  options: UseRosServiceOptions = {},
+): (request: Req) => Promise<Res> {
   const { timeoutMs } = options
   const connection = useRosConnection()
-  return React.useCallback((request: Req) => connection.call<Req, Res>(name, request, { type, timeoutMs }), [connection, name, type, timeoutMs])
+  return React.useCallback(
+    (request: Req) => connection.call<Req, Res>(name, request, { type, timeoutMs }),
+    [connection, name, type, timeoutMs],
+  )
 }

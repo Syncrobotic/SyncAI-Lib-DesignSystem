@@ -20,7 +20,17 @@ export function DocHeader({ title, lead }: { title: string; lead: string }) {
   )
 }
 
-export function Section({ id, title, lead, children }: { id: string; title: string; lead?: string; children: React.ReactNode }) {
+export function Section({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id: string
+  title: string
+  lead?: string
+  children: React.ReactNode
+}) {
   return (
     <section id={id} className="flex scroll-mt-20 flex-col gap-4 pt-section-sm">
       <div className="flex flex-col gap-1">
@@ -37,7 +47,15 @@ export function Section({ id, title, lead, children }: { id: string; title: stri
 }
 
 /** A framed exhibit on a faint grid, the house style for showing tokens at work. */
-export function Specimen({ children, className, caption }: { children: React.ReactNode; className?: string; caption?: string }) {
+export function Specimen({
+  children,
+  className,
+  caption,
+}: {
+  children: React.ReactNode
+  className?: string
+  caption?: string
+}) {
   return (
     <figure className="flex flex-col gap-2">
       <div className={cn("specimen rounded-md border border-border p-6", className)}>{children}</div>
@@ -50,7 +68,11 @@ export function Specimen({ children, className, caption }: { children: React.Rea
   )
 }
 
-type Case = { visual: React.ReactNode; text: string; /** The measurements, under the visual, when the difference is in numbers. */ caption?: string }
+type Case = {
+  visual: React.ReactNode
+  text: string
+  /** The measurements, under the visual, when the difference is in numbers. */ caption?: string
+}
 
 export function DoDont({ good, bad }: { good: Case; bad: Case }) {
   return (
@@ -64,10 +86,21 @@ export function DoDont({ good, bad }: { good: Case; bad: Case }) {
             {c.visual}
             {c.caption && <span className="font-mono text-xs text-muted-foreground">{c.caption}</span>}
           </div>
-          <figcaption className={cn("flex flex-1 gap-2 border-t-2 bg-card p-4 text-sm", c.ok ? "border-foreground" : "border-danger")}>
-            {c.ok ? <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" /> : <X aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />}
+          <figcaption
+            className={cn(
+              "flex flex-1 gap-2 border-t-2 bg-card p-4 text-sm",
+              c.ok ? "border-foreground" : "border-danger",
+            )}
+          >
+            {c.ok ? (
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground" />
+            ) : (
+              <X aria-hidden className="mt-0.5 size-4 shrink-0 text-danger" />
+            )}
             <span>
-              <span className={cn("font-bold", c.ok ? "text-foreground" : "text-danger")}>{c.ok ? "Do. " : "Don't. "}</span>
+              <span className={cn("font-bold", c.ok ? "text-foreground" : "text-danger")}>
+                {c.ok ? "Do. " : "Don't. "}
+              </span>
               <Inline text={c.text} />
             </span>
           </figcaption>
@@ -91,7 +124,12 @@ export function Code({ children }: { children: React.ReactNode }) {
 
 /** A swatch painted with the literal value, so light and dark can sit side by side. */
 export function Swatch({ value, className }: { value: string; className?: string }) {
-  return <span className={cn("inline-block size-6 shrink-0 rounded-xs border border-edge align-middle", className)} style={{ background: value }} />
+  return (
+    <span
+      className={cn("inline-block size-6 shrink-0 rounded-xs border border-edge align-middle", className)}
+      style={{ background: value }}
+    />
+  )
 }
 
 export function Pager({
@@ -108,23 +146,29 @@ export function Pager({
 }) {
   return (
     <>
-    {trail && <DocJsonLd trail={trail} description={description} />}
-    <nav aria-label="Pagination" className="mt-section-sm grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
-      {prev ? (
-        <Link href={prev.href} className="press flex flex-col gap-1 rounded-md border border-border p-4 hover:border-muted-foreground">
-          <span className="text-xs text-muted-foreground">Previous</span>
-          <span className="font-medium">{prev.title}</span>
-        </Link>
-      ) : (
-        <span />
-      )}
-      {next && (
-        <Link href={next.href} className="press flex flex-col items-end gap-1 rounded-md border border-border p-4 text-right hover:border-muted-foreground">
-          <span className="text-xs text-muted-foreground">Next</span>
-          <span className="font-medium">{next.title}</span>
-        </Link>
-      )}
-    </nav>
+      {trail && <DocJsonLd trail={trail} description={description} />}
+      <nav aria-label="Pagination" className="mt-section-sm grid gap-4 border-t border-border pt-8 sm:grid-cols-2">
+        {prev ? (
+          <Link
+            href={prev.href}
+            className="flex press flex-col gap-1 rounded-md border border-border p-4 hover:border-muted-foreground"
+          >
+            <span className="text-xs text-muted-foreground">Previous</span>
+            <span className="font-medium">{prev.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next && (
+          <Link
+            href={next.href}
+            className="flex press flex-col items-end gap-1 rounded-md border border-border p-4 text-right hover:border-muted-foreground"
+          >
+            <span className="text-xs text-muted-foreground">Next</span>
+            <span className="font-medium">{next.title}</span>
+          </Link>
+        )}
+      </nav>
     </>
   )
 }

@@ -11,10 +11,26 @@ export const foundations = [
   { slug: "elevation", title: "Elevation", lead: "Three layers: surface, float, overlay." },
   { slug: "motion", title: "Motion", lead: "Movement only marks a change of state." },
   { slug: "iconography", title: "Iconography", lead: "Lucide at three sizes, always with a name." },
-  { slug: "accessibility", title: "Accessibility", lead: "Contrast, target size, focus and motion, checked at build time." },
-  { slug: "alarms", title: "Alarms", lead: "Three priorities, one lifecycle, and which surface each message belongs on." },
-  { slug: "data-visualisation", title: "Data visualisation", lead: "The form first, colour by job, a palette checked for colour blindness." },
-  { slug: "permissions-and-data-states", title: "Permissions and data states", lead: "Hidden, disabled with a reason, read-only or forbidden; loading, empty, error or stale: one answer each." },
+  {
+    slug: "accessibility",
+    title: "Accessibility",
+    lead: "Contrast, target size, focus and motion, checked at build time.",
+  },
+  {
+    slug: "alarms",
+    title: "Alarms",
+    lead: "Three priorities, one lifecycle, and which surface each message belongs on.",
+  },
+  {
+    slug: "data-visualisation",
+    title: "Data visualisation",
+    lead: "The form first, colour by job, a palette checked for colour blindness.",
+  },
+  {
+    slug: "permissions-and-data-states",
+    title: "Permissions and data states",
+    lead: "Hidden, disabled with a reason, read-only or forbidden; loading, empty, error or stale: one answer each.",
+  },
 ] as const
 
 export type FoundationSlug = (typeof foundations)[number]["slug"]
@@ -45,14 +61,21 @@ export function startNeighbours(href: string) {
 
 export function neighbours(slug: FoundationSlug) {
   const i = foundations.findIndex((f) => f.slug === slug)
-  const link = (f?: (typeof foundations)[number]) => (f ? { href: `/docs/foundations/${f.slug}`, title: f.title } : undefined)
+  const link = (f?: (typeof foundations)[number]) =>
+    f ? { href: `/docs/foundations/${f.slug}`, title: f.title } : undefined
   const f = foundations[i]
   const path = `/docs/foundations/${f.slug}`
   return {
-    trail: [{ name: "Docs", path: "/docs" }, { name: f.title, path }],
+    trail: [
+      { name: "Docs", path: "/docs" },
+      { name: f.title, path },
+    ],
     description: f.lead,
     prev: i === 0 ? start[start.length - 1] : link(foundations[i - 1]),
-    next: i === foundations.length - 1 ? { href: `/docs/choosing/${choosing[0].slug}`, title: choosing[0].title } : link(foundations[i + 1]),
+    next:
+      i === foundations.length - 1
+        ? { href: `/docs/choosing/${choosing[0].slug}`, title: choosing[0].title }
+        : link(foundations[i + 1]),
   }
 }
 

@@ -13,7 +13,10 @@ describe("chart foreground", () => {
   for (const m of modes) {
     it(`${m}: each chart colour's ink reaches 4.5:1 on it`, () => {
       for (const n of [1, 2, 3, 4, 5]) {
-        expect(contrast(`chart-${n}-foreground`, `chart-${n}`, m), `chart-${n}-foreground on chart-${n}`).toBeGreaterThanOrEqual(4.5)
+        expect(
+          contrast(`chart-${n}-foreground`, `chart-${n}`, m),
+          `chart-${n}-foreground on chart-${n}`,
+        ).toBeGreaterThanOrEqual(4.5)
       }
     })
   }

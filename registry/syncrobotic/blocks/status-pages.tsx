@@ -1,4 +1,4 @@
-// @syncrobotic/status-pages v0.55.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
+// @syncrobotic/status-pages v0.64.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,10 @@ import { Bone, LoadingLine } from "@/registry/syncrobotic/shell/skeleton"
  * A way out of the page. `{ label, href }` is a link (through `linkAs`) that works before scripts load ("Go to overview");
  * `{ label, onClick }` is a button that acts in place (Try again); a plain string is a button calling `onPrimary` / `onSecondary`.
  */
-export type StatusPageAction = string | { label: string; href: string; onClick?: () => void } | { label: string; onClick?: () => void; href?: undefined }
+export type StatusPageAction =
+  | string
+  | { label: string; href: string; onClick?: () => void }
+  | { label: string; onClick?: () => void; href?: undefined }
 
 type PageProps = {
   /** The main way out. Default: the page's own words (`labels.primary`) on a button that calls `onPrimary`. */
@@ -53,7 +56,13 @@ export function StatusPage({
   fill = "screen",
   as,
   className,
-}: Omit<PageProps, "primary"> & { icon: React.ElementType; code?: string; title: string; body: React.ReactNode; primary: StatusPageAction }) {
+}: Omit<PageProps, "primary"> & {
+  icon: React.ElementType
+  code?: string
+  title: string
+  body: React.ReactNode
+  primary: StatusPageAction
+}) {
   const Root = fill === "screen" ? "main" : "section"
   // A route of its own has the page's h1; inside an app shell's content the shell's title is the h1, so this is an h2.
   const Heading = as ?? (fill === "screen" ? "h1" : "h2")
@@ -72,7 +81,13 @@ export function StatusPage({
     )
   }
   return (
-    <Root className={cn("flex items-center justify-center bg-background p-6", fill === "screen" ? "min-h-[var(--app-shell-height,100dvh)]" : "h-full min-h-96", className)}>
+    <Root
+      className={cn(
+        "flex items-center justify-center bg-background p-6",
+        fill === "screen" ? "min-h-[var(--app-shell-height,100dvh)]" : "h-full min-h-96",
+        className,
+      )}
+    >
       <div className="flex max-w-md animate-appear flex-col items-center gap-4 text-center">
         <IconTile variant="muted" size="lg">
           <Icon aria-hidden="true" />
@@ -232,10 +247,18 @@ export const defaultOfflinePageLabels: OfflinePageLabels = {
 
 export function OfflinePage({ labels, primary, ...props }: PageProps & Labelled<OfflinePageLabels>) {
   const l = { ...defaultOfflinePageLabels, ...labels }
-  return <StatusPage icon={CloudOff} code={l.code} title={l.title} body={l.body} primary={primary ?? l.primary} {...props} />
+  return (
+    <StatusPage icon={CloudOff} code={l.code} title={l.title} body={l.body} primary={primary ?? l.primary} {...props} />
+  )
 }
 
-export type LoadingPageLabels = { what: string; robotsOnline: string; patrolHours: string; events: string; avgBattery: string }
+export type LoadingPageLabels = {
+  what: string
+  robotsOnline: string
+  patrolHours: string
+  events: string
+  avgBattery: string
+}
 export const defaultLoadingPageLabels: LoadingPageLabels = {
   what: "Loading the fleet",
   robotsOnline: "Robots online",
@@ -254,7 +277,14 @@ export function LoadingPage({
   const l = { ...defaultLoadingPageLabels, ...labels }
   const Root = fill === "screen" ? "main" : "section"
   return (
-    <Root aria-busy="true" className={cn("flex flex-col gap-4 bg-background p-6", fill === "screen" ? "min-h-[var(--app-shell-height,100dvh)]" : "h-full", className)}>
+    <Root
+      aria-busy="true"
+      className={cn(
+        "flex flex-col gap-4 bg-background p-6",
+        fill === "screen" ? "min-h-[var(--app-shell-height,100dvh)]" : "h-full",
+        className,
+      )}
+    >
       <LoadingLine>{what ?? l.what}</LoadingLine>
       {/* Two by two on phones, as the stats it stands in for are. */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">

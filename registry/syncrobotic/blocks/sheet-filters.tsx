@@ -1,4 +1,4 @@
-// @syncrobotic/sheet-filters v0.53.0 · update: npx shadcn add @syncrobotic/sheet-filters --overwrite
+// @syncrobotic/sheet-filters v0.64.0 · update: npx shadcn add @syncrobotic/sheet-filters --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,11 @@ import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { FacetsDrawer, type Facet, type FacetValue } from "@/registry/syncrobotic/ui/facets"
 
 // Sample data: the robots the filters narrow down.
-type Robot = { id: string; state: "patrolling" | "docked" | "attention" | "offline"; site: "taipei" | "taoyuan" | "hsinchu" }
+type Robot = {
+  id: string
+  state: "patrolling" | "docked" | "attention" | "offline"
+  site: "taipei" | "taoyuan" | "hsinchu"
+}
 const robots: Robot[] = [
   { id: "7F3A", state: "patrolling", site: "taipei" },
   { id: "1715", state: "patrolling", site: "taipei" },
@@ -30,17 +34,35 @@ const states: Record<Robot["state"], { label: string; status: Status }> = {
 }
 const sites: Record<Robot["site"], string> = { taipei: "Taipei HQ", taoyuan: "Taoyuan plant", hsinchu: "Hsinchu lab" }
 
-const matches = (r: Robot, v: FacetValue) => (!v.state?.length || v.state.includes(r.state)) && (!v.site?.length || v.site.includes(r.site))
+const matches = (r: Robot, v: FacetValue) =>
+  (!v.state?.length || v.state.includes(r.state)) && (!v.site?.length || v.site.includes(r.site))
 
 /**
  * The facets, each option with how many robots it would leave once the other facet's picks apply: what the reader sees
  * before they tap it.
  */
 function facetsOf(value: FacetValue): Facet[] {
-  const count = (key: "state" | "site", option: string) => robots.filter((r) => r[key] === option && matches(r, { ...value, [key]: [] })).length
+  const count = (key: "state" | "site", option: string) =>
+    robots.filter((r) => r[key] === option && matches(r, { ...value, [key]: [] })).length
   return [
-    { key: "state", label: "State", options: (Object.keys(states) as Robot["state"][]).map((s) => ({ value: s, label: states[s].label, count: count("state", s) })) },
-    { key: "site", label: "Site", options: (Object.keys(sites) as Robot["site"][]).map((s) => ({ value: s, label: sites[s], count: count("site", s) })) },
+    {
+      key: "state",
+      label: "State",
+      options: (Object.keys(states) as Robot["state"][]).map((s) => ({
+        value: s,
+        label: states[s].label,
+        count: count("state", s),
+      })),
+    },
+    {
+      key: "site",
+      label: "Site",
+      options: (Object.keys(sites) as Robot["site"][]).map((s) => ({
+        value: s,
+        label: sites[s],
+        count: count("site", s),
+      })),
+    },
   ]
 }
 
@@ -105,7 +127,11 @@ export function SheetFilters({
           {shown.map((r) => (
             // The item draws the hairline between rows, as ResponsiveTable's phone rows do.
             <div key={r.id} role="listitem" className="border-b border-border last:border-b-0">
-              <ListRow title={`Patrol dog ${r.id}`} meta={sites[r.site]} trailing={<InlineStatus status={states[r.state].status}>{states[r.state].label}</InlineStatus>} />
+              <ListRow
+                title={`Patrol dog ${r.id}`}
+                meta={sites[r.site]}
+                trailing={<InlineStatus status={states[r.state].status}>{states[r.state].label}</InlineStatus>}
+              />
             </div>
           ))}
         </ListGroup>

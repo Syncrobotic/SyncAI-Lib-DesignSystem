@@ -1,4 +1,4 @@
-// @syncrobotic/mission-schedule-demo v0.61.0 · update: npx shadcn add @syncrobotic/mission-schedule-demo --overwrite
+// @syncrobotic/mission-schedule-demo v0.64.0 · update: npx shadcn add @syncrobotic/mission-schedule-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,7 +6,11 @@ import { Plus } from "lucide-react"
 import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import type { ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { MissionScheduleContent, sampleMissionLanes, sampleScheduleWindows } from "@/registry/syncrobotic/blocks/mission-schedule"
+import {
+  MissionScheduleContent,
+  sampleMissionLanes,
+  sampleScheduleWindows,
+} from "@/registry/syncrobotic/blocks/mission-schedule"
 
 // MissionScheduleContent on sample data in a sample app shell: the mission-schedule demo, to see it working or to start
 // a prototype.

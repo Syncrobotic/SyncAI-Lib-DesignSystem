@@ -1,4 +1,4 @@
-// @syncrobotic/agent-runs v0.63.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
+// @syncrobotic/agent-runs v0.64.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,12 @@ import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import type { TraceStatus } from "@/registry/syncrobotic/ui/trace"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -191,7 +196,12 @@ export function AgentRunsContent({
       phoneCell: (r) => r.goal,
     },
     { id: "agent", header: l.columns.agent, cell: (r) => r.agent, className: "hidden" },
-    { id: "state", header: l.columns.state, cell: (r) => <InlineStatus status={runStatus[r.status]}>{l.states[r.status]}</InlineStatus>, phone: "trailing" },
+    {
+      id: "state",
+      header: l.columns.state,
+      cell: (r) => <InlineStatus status={runStatus[r.status]}>{l.states[r.status]}</InlineStatus>,
+      phone: "trailing",
+    },
     {
       id: "trigger",
       header: l.columns.trigger,
@@ -199,7 +209,14 @@ export function AgentRunsContent({
       phone: "hidden",
       className: "hidden text-muted-foreground lg:table-cell",
     },
-    { id: "steps", header: l.columns.steps, cell: (r) => formatCount(r.steps, { locale }), align: "end", phone: "hidden", className: "hidden tabular-nums lg:table-cell" },
+    {
+      id: "steps",
+      header: l.columns.steps,
+      cell: (r) => formatCount(r.steps, { locale }),
+      align: "end",
+      phone: "hidden",
+      className: "hidden tabular-nums lg:table-cell",
+    },
     {
       id: "time",
       header: l.columns.time,
@@ -210,7 +227,8 @@ export function AgentRunsContent({
     },
   ]
 
-  const count = (f: AgentRunsFilter) => (counts?.[f] === undefined ? "" : ` ${formatCount(counts[f], { compact: true, locale })}`)
+  const count = (f: AgentRunsFilter) =>
+    counts?.[f] === undefined ? "" : ` ${formatCount(counts[f], { compact: true, locale })}`
   const loaded = state !== "loading" && state !== "error" && state !== "forbidden"
 
   return (
@@ -262,7 +280,12 @@ export function AgentRunsContent({
               ? (r) =>
                   r.status === "approval" ? (
                     <PermissionGate allowed={mayApprove} mode="disabled" reason={l.denied}>
-                      <Button size="sm" aria-label={l.reviewName(r.goal)} loading={busy === r.id} onClick={() => void review(r)}>
+                      <Button
+                        size="sm"
+                        aria-label={l.reviewName(r.goal)}
+                        loading={busy === r.id}
+                        onClick={() => void review(r)}
+                      >
                         {l.review}
                       </Button>
                     </PermissionGate>
@@ -274,7 +297,13 @@ export function AgentRunsContent({
       </DataState>
 
       {loaded && page.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={page.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </div>
   )
@@ -282,11 +311,56 @@ export function AgentRunsContent({
 
 // Sample data. An agent that wants to change something in the world waits for a person: that wait is the one call to action.
 export const sampleAgentRuns: Run[] = [
-  { id: "run_8c21", agent: "Route planner", goal: "Reroute around door C3", trigger: "Incident IN-2041", status: "approval", startedAt: "2026-11-26T21:58:00Z", duration: 14200, steps: 6 },
-  { id: "run_8c1f", agent: "Incident writer", goal: "Summarise IN-2041 for the morning shift", trigger: "Every 30 min", status: "running", startedAt: "2026-11-26T21:59:00Z", duration: 8100, steps: 3 },
-  { id: "run_8c0a", agent: "Maintenance planner", goal: "Book overdue services", trigger: "Daily 08:00", status: "error", startedAt: "2026-11-26T08:00:00Z", duration: 3900, steps: 4 },
-  { id: "run_8bf3", agent: "Route planner", goal: "Plan tonight's patrols", trigger: "Daily 17:30", status: "done", startedAt: "2026-11-26T17:30:00Z", duration: 22500, steps: 9 },
-  { id: "run_8be0", agent: "Incident writer", goal: "Summarise IN-2039", trigger: "Every 30 min", status: "done", startedAt: "2026-11-26T17:00:00Z", duration: 6400, steps: 3 },
+  {
+    id: "run_8c21",
+    agent: "Route planner",
+    goal: "Reroute around door C3",
+    trigger: "Incident IN-2041",
+    status: "approval",
+    startedAt: "2026-11-26T21:58:00Z",
+    duration: 14200,
+    steps: 6,
+  },
+  {
+    id: "run_8c1f",
+    agent: "Incident writer",
+    goal: "Summarise IN-2041 for the morning shift",
+    trigger: "Every 30 min",
+    status: "running",
+    startedAt: "2026-11-26T21:59:00Z",
+    duration: 8100,
+    steps: 3,
+  },
+  {
+    id: "run_8c0a",
+    agent: "Maintenance planner",
+    goal: "Book overdue services",
+    trigger: "Daily 08:00",
+    status: "error",
+    startedAt: "2026-11-26T08:00:00Z",
+    duration: 3900,
+    steps: 4,
+  },
+  {
+    id: "run_8bf3",
+    agent: "Route planner",
+    goal: "Plan tonight's patrols",
+    trigger: "Daily 17:30",
+    status: "done",
+    startedAt: "2026-11-26T17:30:00Z",
+    duration: 22500,
+    steps: 9,
+  },
+  {
+    id: "run_8be0",
+    agent: "Incident writer",
+    goal: "Summarise IN-2039",
+    trigger: "Every 30 min",
+    status: "done",
+    startedAt: "2026-11-26T17:00:00Z",
+    duration: 6400,
+    steps: 3,
+  },
 ]
 
 /** Which runs each slice holds: for a demo that filters on the client. Your server filters with the same rule. */

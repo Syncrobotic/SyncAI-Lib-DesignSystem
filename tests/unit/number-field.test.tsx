@@ -10,7 +10,15 @@ const setup = (props: Partial<React.ComponentProps<typeof NumberField>> = {}) =>
   const onValueChange = vi.fn()
   render(
     <Field label="Speed limit">
-      <NumberField defaultValue={1.2} min={0.2} max={2} step={0.1} unit="m/s" onValueChange={onValueChange} {...props} />
+      <NumberField
+        defaultValue={1.2}
+        min={0.2}
+        max={2}
+        step={0.1}
+        unit="m/s"
+        onValueChange={onValueChange}
+        {...props}
+      />
     </Field>,
   )
   return { input: screen.getByRole("spinbutton", { name: "Speed limit" }), onValueChange }
@@ -74,7 +82,10 @@ describe("Field", () => {
     )
     const input = screen.getByLabelText("Robot name")
     expect(input.getAttribute("aria-invalid")).toBe("true")
-    expect(input.getAttribute("aria-describedby") && document.getElementById(input.getAttribute("aria-describedby")!)?.textContent).toBe("Already used")
+    expect(
+      input.getAttribute("aria-describedby") &&
+        document.getElementById(input.getAttribute("aria-describedby")!)?.textContent,
+    ).toBe("Already used")
   })
 })
 

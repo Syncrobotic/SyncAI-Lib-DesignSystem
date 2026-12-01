@@ -14,7 +14,9 @@ const contentIsTheExport = new Set(["app-shell", "states"])
 
 describe("block wiring", () => {
   it("every block declares example, demo or controlled", () => {
-    expect(blocks.filter((i) => !["example", "demo", "controlled"].includes(wiringOf(i) ?? "")).map((i) => i.name)).toEqual([])
+    expect(
+      blocks.filter((i) => !["example", "demo", "controlled"].includes(wiringOf(i) ?? "")).map((i) => i.name),
+    ).toEqual([])
     // The site reads the same three values back, none collapsed into another.
     for (const i of blocks) expect(blockFlags(i.meta).wiring).toBe(wiringOf(i))
   })
@@ -31,7 +33,8 @@ describe("block wiring", () => {
 
 // CONTRIBUTING.md, "Demos": only a shell or a <block>-demo brings app-shell; a demo depends on the block it shows.
 const isShell = (name: string) => name === "app-shell" || name.startsWith("app-shell-") || name.endsWith("-shell")
-const deps = (i: (typeof registry.items)[number]) => ("registryDependencies" in i ? (i.registryDependencies as string[]) : [])
+const deps = (i: (typeof registry.items)[number]) =>
+  "registryDependencies" in i ? (i.registryDependencies as string[]) : []
 
 describe("block demos", () => {
   const demos = registry.items.filter((i) => demoParent(i.name))
@@ -47,7 +50,11 @@ describe("block demos", () => {
   it("no item but a shell or a demo depends on app-shell or imports it", () => {
     const others = registry.items.filter((i) => !isShell(i.name) && !demoParent(i.name))
     expect(others.filter((i) => deps(i).includes("@syncrobotic/app-shell")).map((i) => i.name)).toEqual([])
-    expect(others.filter((i) => i.files.some((f) => /blocks\/app-shell["']/.test(readFileSync(f.path, "utf8")))).map((i) => i.name)).toEqual([])
+    expect(
+      others
+        .filter((i) => i.files.some((f) => /blocks\/app-shell["']/.test(readFileSync(f.path, "utf8"))))
+        .map((i) => i.name),
+    ).toEqual([])
   })
 
   it("a block with a demo keeps a …Content export, and its demo renders it", () => {

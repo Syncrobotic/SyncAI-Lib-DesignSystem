@@ -1,4 +1,4 @@
-// @syncrobotic/kbd v0.53.0 · update: npx shadcn add @syncrobotic/kbd --overwrite
+// @syncrobotic/kbd v0.64.0 · update: npx shadcn add @syncrobotic/kbd --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,7 +15,7 @@ export function Kbd({ className, pressed, ...props }: React.ComponentProps<"kbd"
       data-slot="kbd"
       data-pressed={pressed || undefined}
       className={cn(
-        "inline-flex h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded-2xs bg-muted px-1 font-sans text-xs font-medium text-muted-foreground ring-1 ring-border ring-inset select-none [&_svg]:size-4",
+        "inline-flex h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded-2xs bg-muted px-1 font-sans text-xs font-medium text-muted-foreground ring-1 ring-border select-none ring-inset [&_svg]:size-4",
         "transition-[scale,color,box-shadow] duration-(--motion-fast) ease-(--ease-standard) data-pressed:scale-90 data-pressed:text-foreground data-pressed:ring-2 data-pressed:ring-foreground",
         "[[data-slot=tooltip-content]_&]:bg-primary-foreground/15 [[data-slot=tooltip-content]_&]:text-current [[data-slot=tooltip-content]_&]:ring-primary-foreground/20",
         className,

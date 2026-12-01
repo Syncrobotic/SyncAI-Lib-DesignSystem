@@ -254,7 +254,10 @@ const startsClient = (path: string) => /^["']use client["']/.test(readSource(pat
 const components = items
   .filter((i) => i.group !== "Hooks and libraries")
   .sort((a, b) => a.name.localeCompare(b.name))
-  .map((i) => ({ name: i.name, client: (i as unknown as RegistryItem).files.some((f) => /\.tsx?$/.test(f.path) && startsClient(f.path)) }))
+  .map((i) => ({
+    name: i.name,
+    client: (i as unknown as RegistryItem).files.some((f) => /\.tsx?$/.test(f.path) && startsClient(f.path)),
+  }))
 const clientNames = components.filter((c) => c.client).map((c) => c.name)
 const serverNames = components.filter((c) => !c.client).map((c) => c.name)
 const blocks = (registry.items as RegistryItem[]).filter((i) => i.type === "registry:block" && !demoParent(i.name))
@@ -304,7 +307,7 @@ export default function NextjsPage() {
       />
 
       <H2 id="setup">Set up</H2>
-      <P text="Follow the installation steps, with this `components.json`. Keep `rsc: true`: it tells the CLI the project uses React Server Components, so the `&quot;use client&quot;` line at the top of interactive files stays in." />
+      <P text='Follow the installation steps, with this `components.json`. Keep `rsc: true`: it tells the CLI the project uses React Server Components, so the `"use client"` line at the top of interactive files stays in.' />
       <CodeBlock code={componentsJson} lang="json" title="components.json" />
       <div className="pt-4">
         <Rules
@@ -321,27 +324,38 @@ export default function NextjsPage() {
         <CodeBlock code={globals} lang="css" title="app/globals.css" />
         <CodeBlock code={layout} lang="tsx" title="app/layout.tsx" />
       </Stack>
-      <P className="pt-3" text={'`next/font/google` works the same way: `Geist({ subsets: ["latin"], variable: "--font-geist-sans" })`, and its `.variable` on `<html>`.'} />
+      <P
+        className="pt-3"
+        text={
+          '`next/font/google` works the same way: `Geist({ subsets: ["latin"], variable: "--font-geist-sans" })`, and its `.variable` on `<html>`.'
+        }
+      />
 
       <H2 id="server-client">Server and client components</H2>
-      <P text="Pages and layouts stay Server Components: they fetch data and render. Do not add `&quot;use client&quot;` to a page to use a kit component. The kit's interactive components already start with `&quot;use client&quot;`, so you import them into a server page as they are, and only they ship JavaScript." />
+      <P text='Pages and layouts stay Server Components: they fetch data and render. Do not add `"use client"` to a page to use a kit component. The kit&apos;s interactive components already start with `"use client"`, so you import them into a server page as they are, and only they ship JavaScript.' />
       <Rules
         rules={[
           "Pass them data: strings, numbers, arrays and plain objects, React elements as children, and a link component (`linkAs`).",
-          "Never a function from a server file: an `onValueChange`, an `onSelect`, a Lucide icon in a nav item or tree node (icons are components). Move that part into a small file of your own that starts with `\"use client\"` and pass it the data.",
-          "A Server Function (`\"use server\"`) can be passed; the Forms section below shows one.",
+          'Never a function from a server file: an `onValueChange`, an `onSelect`, a Lucide icon in a nav item or tree node (icons are components). Move that part into a small file of your own that starts with `"use client"` and pass it the data.',
+          'A Server Function (`"use server"`) can be passed; the Forms section below shows one.',
         ]}
       />
       <h3 className="pt-6 pb-2 text-base font-medium">Client components ({clientNames.length})</h3>
       <Names names={clientNames} />
       <h3 className="pt-6 pb-2 text-base font-medium">Render on the server too ({serverNames.length})</h3>
       <Names names={serverNames} />
-      <P className="pt-3" text={`The kit's hooks are for client files only. Of the ${blocks.length} blocks, ${clientBlocks} are client components: they hold state. Either way, import them into a server page as they are.`} />
+      <P
+        className="pt-3"
+        text={`The kit's hooks are for client files only. Of the ${blocks.length} blocks, ${clientBlocks} are client components: they hold state. Either way, import them into a server page as they are.`}
+      />
 
       <H2 id="theme-toggle">Theme without a flash</H2>
       <P text="The stored theme is only known in the browser. The inline script in the root layout above adds `dark` to `<html>` while the page is parsed, before anything paints; the switch reads the same key and keeps it in step. Mount it once, in the app shell's actions." />
       <CodeBlock code={themeSwitch} lang="tsx" title="components/theme-switch.tsx" />
-      <P className="pt-3" text="Put the script in `<body>`, first, not in a hand-written `<head>`: on this site that made hydration fail now and then. Light is the products' default; teleoperation screens put `class=&quot;dark&quot;` on their own root and stay dark." />
+      <P
+        className="pt-3"
+        text='Put the script in `<body>`, first, not in a hand-written `<head>`: on this site that made hydration fail now and then. Light is the products&apos; default; teleoperation screens put `class="dark"` on their own root and stay dark.'
+      />
 
       <H2 id="links">Links: next/link through linkAs</H2>
       <P text="Kit parts that render links take your router's link as `linkAs` and default to a plain `<a>`. Pass `next/link` (or the NavLink below, which adds route progress) and navigation stays client-side, with prefetching." />
@@ -357,7 +371,7 @@ export default function NextjsPage() {
       <div className="pt-4">
         <Rules
           rules={[
-            "A button that navigates: `<Button asChild><Link href=\"/missions/new\">New mission</Link></Button>`.",
+            'A button that navigates: `<Button asChild><Link href="/missions/new">New mission</Link></Button>`.',
             "`BreadcrumbLink` renders its own `<a>`: a crumb loads the page in full. `Pagination` builds its links from an `href` function, so in a server page render it from a client file of your own.",
           ]}
         />
@@ -369,7 +383,10 @@ export default function NextjsPage() {
         <CodeBlock code={appLayout} lang="tsx" title="app/(app)/layout.tsx" />
         <CodeBlock code={appFrame} lang="tsx" title="app/(app)/app-frame.tsx" />
       </Stack>
-      <P className="pt-3" text="The page inside is still a Server Component: a layout passes it to the frame as `children`, already rendered." />
+      <P
+        className="pt-3"
+        text="The page inside is still a Server Component: a layout passes it to the frame as `children`, already rendered."
+      />
 
       <H2 id="route-progress">Route progress</H2>
       <P text="`RouteProgress` shows a thin blue bar while the next page loads, only after 300 ms. In the App Router, drive it from `useLinkStatus`, which reports a pending navigation of the `<Link>` it sits in. Pages that are prefetched or have a `loading.tsx` arrive at once and show no bar, which is right." />
@@ -377,7 +394,10 @@ export default function NextjsPage() {
 
       <H2 id="forms">Forms and lists</H2>
       <p className="max-w-3xl text-base">
-        <Link href="/docs/nextjs/data" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/docs/nextjs/data"
+          className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           Forms and lists in Next.js
         </Link>{" "}
         <Inline text="saves a form through a Server Function and keeps a list's page, sort and search in the URL." />
@@ -395,7 +415,10 @@ export default function NextjsPage() {
       <H2 id="error-pages">Error pages</H2>
       <P text="Draw `not-found.tsx`, `error.tsx` and `global-error.tsx` with the status-pages block (`NotFoundPage`, `ErrorPage`, `StatusPage`). An error in the root layout skips every `error.tsx`, which sit inside it, and reaches only `app/global-error.tsx`: that file renders its own `<html>` and `<body>`, so it brings the font, `globals.css` and the theme script itself." />
       <p className="max-w-3xl text-base">
-        <Link href="/blocks/states#nextjs" className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/blocks/states#nextjs"
+          className="underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           The global-error recipe
         </Link>{" "}
         <Inline text="is on the status pages, with the theme script both files share." />
@@ -416,7 +439,7 @@ export default function NextjsPage() {
         <CodeBlock code={localTime} lang="tsx" title="components/local-time.tsx" />
       </div>
       <h3 className="pt-6 pb-2 text-base font-medium">Missing &quot;use client&quot;</h3>
-      <P text="A file of yours uses a hook or an event handler but has no `&quot;use client&quot;` line. Add it at the top of that file, or move the interactive part into a new file that has it. Kit files carry it already; if one has lost it, `components.json` has `rsc: false`." />
+      <P text='A file of yours uses a hook or an event handler but has no `"use client"` line. Add it at the top of that file, or move the interactive part into a new file that has it. Kit files carry it already; if one has lost it, `components.json` has `rsc: false`.' />
       <CodeBlock code={hookError} lang="bash" title="Build output" />
       <h3 className="pt-6 pb-2 text-base font-medium">A function passed from the server</h3>
       <P text="A server page passed a handler (or an icon, which is a component) to a kit client component. Move that part into a client file, as the app frame above does." />

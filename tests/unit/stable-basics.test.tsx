@@ -23,7 +23,7 @@ afterEach(cleanup)
 describe("cn", () => {
   it("joins conditional classes and lets the later Tailwind class win", () => {
     expect(cn("px-2", false && "hidden", ["text-sm", { "font-medium": true }])).toBe("px-2 text-sm font-medium")
-    expect(cn("px-2 bg-card", "px-4")).toBe("bg-card px-4")
+    expect(cn("bg-card px-2", "px-4")).toBe("bg-card px-4")
   })
 })
 

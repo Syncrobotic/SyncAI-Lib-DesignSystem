@@ -1,4 +1,4 @@
-// @syncrobotic/auth-invite v0.62.0 · update: npx shadcn add @syncrobotic/auth-invite --overwrite
+// @syncrobotic/auth-invite v0.64.0 · update: npx shadcn add @syncrobotic/auth-invite --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,7 +7,12 @@ import { cn } from "@/lib/utils"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
 import { Input } from "@/registry/syncrobotic/ui/input"
@@ -143,7 +148,8 @@ export function AuthInviteContent({
   const form = React.useRef<HTMLFormElement>(null)
   const status = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
-    if (attempt) form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
+    if (attempt)
+      form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
   }, [attempt])
   React.useEffect(() => {
     if (outcome) status.current?.focus()
@@ -188,75 +194,100 @@ export function AuthInviteContent({
   const i = invitation
   const expired = i ? Date.parse(i.expiresAt) <= at : false
   return (
-    <main className={cn("flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4", className)}>
+    <main
+      className={cn(
+        "flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4",
+        className,
+      )}
+    >
       <div className="flex w-full max-w-sm flex-col gap-6">
         {/* Mounted from the start, empty and out of the flow until the invitation is answered, so its message is announced. */}
-        <div ref={status} role="status" tabIndex={-1} className={outcome ? "flex animate-appear flex-col gap-4" : "sr-only"}>
+        <div
+          ref={status}
+          role="status"
+          tabIndex={-1}
+          className={outcome ? "flex animate-appear flex-col gap-4" : "sr-only"}
+        >
           {i && outcome === "accepted" && (
             <>
               <IconTile variant="muted">
                 <Check aria-hidden="true" />
               </IconTile>
-              <PageHeader title={l.joinedTitle(i.site)} description={l.joinedBody(i.role, i.from.name)} className="pb-0" />
+              <PageHeader
+                title={l.joinedTitle(i.site)}
+                description={l.joinedBody(i.role, i.from.name)}
+                className="pb-0"
+              />
               <Button size="lg" onClick={onOpen}>
                 {l.open(product)}
               </Button>
             </>
           )}
-          {i && outcome === "declined" && <PageHeader title={l.declinedTitle} description={l.declinedBody(i.from.name)} className="pb-0" />}
+          {i && outcome === "declined" && (
+            <PageHeader title={l.declinedTitle} description={l.declinedBody(i.from.name)} className="pb-0" />
+          )}
         </div>
         {!outcome && ((state !== "ready" && state !== "stale") || !i) && (
-          <DataState state={state === "ready" || state === "stale" ? "loading" : state} error={error} onRetry={onRetry} labels={l.data} />
+          <DataState
+            state={state === "ready" || state === "stale" ? "loading" : state}
+            error={error}
+            onRetry={onRetry}
+            labels={l.data}
+          />
         )}
         {/* Ready: the content alone, without the data state's own live region beside the status above. */}
         {!outcome && (state === "ready" || state === "stale") && i && (
-              <div className="flex flex-col gap-6">
-                <div className="flex items-center gap-3">
-                  <Avatar className="size-10">
-                    <AvatarFallback>{i.from.initials ?? initialsOf(i.from.name)}</AvatarFallback>
-                  </Avatar>
-                  <p className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground">{i.from.name}</span> {l.invited}
-                  </p>
-                </div>
-                <PageHeader title={l.title(i.site, i.role)} description={l.description(product, i.email)} className="pb-0" />
-                <div className="flex flex-col gap-2 rounded-md bg-card p-4 ring-1 ring-border">
-                  <span className="text-sm font-medium">{l.canTitle(i.role)}</span>
-                  <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
-                    {i.can.map((c) => (
-                      <li key={c} className="flex items-start gap-2">
-                        <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-foreground" />
-                        {c}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                {failure && (
-                  <p role="alert" className="text-sm text-danger">
-                    {failure}
-                  </p>
-                )}
-                <form ref={form} noValidate onSubmit={(e) => void accept(e)} className="flex flex-col gap-4">
-                  {askName && !expired && (
-                    <Field label={l.name} hint={l.nameHint} error={fieldError}>
-                      <Input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
-                    </Field>
-                  )}
-                  {!expired && (
-                    <Button type="submit" size="lg" loading={busy === "accept"}>
-                      {l.accept}
-                    </Button>
-                  )}
-                  {onDecline && (
-                    <Button type="button" variant="ghost" loading={busy === "decline"} onClick={() => void decline()}>
-                      {l.decline}
-                    </Button>
-                  )}
-                </form>
-                <p className={expired ? "text-sm" : "text-xs text-muted-foreground"}>
-                  {(expired ? l.expired : l.expires)(date.format(new Date(i.expiresAt)))}
-                </p>
-              </div>
+          <div className="flex flex-col gap-6">
+            <div className="flex items-center gap-3">
+              <Avatar className="size-10">
+                <AvatarFallback>{i.from.initials ?? initialsOf(i.from.name)}</AvatarFallback>
+              </Avatar>
+              <p className="text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">{i.from.name}</span> {l.invited}
+              </p>
+            </div>
+            <PageHeader
+              title={l.title(i.site, i.role)}
+              description={l.description(product, i.email)}
+              className="pb-0"
+            />
+            <div className="flex flex-col gap-2 rounded-md bg-card p-4 ring-1 ring-border">
+              <span className="text-sm font-medium">{l.canTitle(i.role)}</span>
+              <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
+                {i.can.map((c) => (
+                  <li key={c} className="flex items-start gap-2">
+                    <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-foreground" />
+                    {c}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {failure && (
+              <p role="alert" className="text-sm text-danger">
+                {failure}
+              </p>
+            )}
+            <form ref={form} noValidate onSubmit={(e) => void accept(e)} className="flex flex-col gap-4">
+              {askName && !expired && (
+                <Field label={l.name} hint={l.nameHint} error={fieldError}>
+                  <Input autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+                </Field>
+              )}
+              {!expired && (
+                <Button type="submit" size="lg" loading={busy === "accept"}>
+                  {l.accept}
+                </Button>
+              )}
+              {onDecline && (
+                <Button type="button" variant="ghost" loading={busy === "decline"} onClick={() => void decline()}>
+                  {l.decline}
+                </Button>
+              )}
+            </form>
+            <p className={expired ? "text-sm" : "text-xs text-muted-foreground"}>
+              {(expired ? l.expired : l.expires)(date.format(new Date(i.expiresAt)))}
+            </p>
+          </div>
         )}
       </div>
     </main>

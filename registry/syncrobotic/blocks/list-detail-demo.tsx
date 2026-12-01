@@ -1,4 +1,4 @@
-// @syncrobotic/list-detail-demo v0.61.0 · update: npx shadcn add @syncrobotic/list-detail-demo --overwrite
+// @syncrobotic/list-detail-demo v0.64.0 · update: npx shadcn add @syncrobotic/list-detail-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -49,10 +49,26 @@ export function ListDetail({ robots = sampleRobots }: { robots?: Robot[] }) {
   }
   const stopOf = (r: Robot) => stops[r.id] ?? (r.status === "stopped" ? "stopped" : undefined)
   const stopState = (r: Robot): ListDetailStop["state"] =>
-    stopOf(r) === "stopped" ? "stopped" : r.status === "offline" ? "dead" : stopOf(r) === "sending" ? "sending" : r.status === "docked" ? "idle" : "ready"
+    stopOf(r) === "stopped"
+      ? "stopped"
+      : r.status === "offline"
+        ? "dead"
+        : stopOf(r) === "sending"
+          ? "sending"
+          : r.status === "docked"
+            ? "idle"
+            : "ready"
 
   return (
-    <AppShell product="Fleet console" nav={sampleNav} current="#robots" title="Robots" environment="staging" user={sampleUser} bleed>
+    <AppShell
+      product="Fleet console"
+      nav={sampleNav}
+      current="#robots"
+      title="Robots"
+      environment="staging"
+      user={sampleUser}
+      bleed
+    >
       <ListDetailContent
         page={{ items: shown, total: shown.length }}
         query={query}

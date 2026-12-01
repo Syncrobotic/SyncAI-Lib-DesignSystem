@@ -10,7 +10,12 @@ function Demo({ live }: { live?: boolean }) {
   const [last, setLast] = React.useState("")
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
-      <SearchField live={live} label="Search the data" placeholder="Search classes, tasks, datasets" onNavigate={(url, mode) => setLast(`${mode} ${url}`)} />
+      <SearchField
+        live={live}
+        label="Search the data"
+        placeholder="Search classes, tasks, datasets"
+        onNavigate={(url, mode) => setLast(`${mode} ${url}`)}
+      />
       {/* A caption in the page's own type; only the URL itself is code. */}
       <p className="text-sm text-muted-foreground" aria-live="polite">
         {last ? (

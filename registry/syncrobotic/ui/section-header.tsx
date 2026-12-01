@@ -1,4 +1,4 @@
-// @syncrobotic/section-header v0.58.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
+// @syncrobotic/section-header v0.64.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
@@ -49,7 +49,11 @@ export function SectionHeader({
     <div
       data-slot="section-header"
       data-variant={variant}
-      className={cn("flex flex-wrap justify-between gap-x-4 gap-y-2", description ? "items-start" : "items-center", className)}
+      className={cn(
+        "flex flex-wrap justify-between gap-x-4 gap-y-2",
+        description ? "items-start" : "items-center",
+        className,
+      )}
     >
       <div className="flex min-w-0 flex-col gap-1">
         <Heading id={id} className={cn(level.heading, "text-pretty")}>

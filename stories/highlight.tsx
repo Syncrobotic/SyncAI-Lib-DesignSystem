@@ -13,7 +13,11 @@ import tsx from "shiki/langs/tsx.mjs"
 import dark from "shiki/themes/github-dark-high-contrast.mjs"
 import light from "shiki/themes/github-light-high-contrast.mjs"
 
-const shiki = createHighlighterCoreSync({ themes: [light, dark], langs: [bash, json, tsx], engine: createJavaScriptRegexEngine() })
+const shiki = createHighlighterCoreSync({
+  themes: [light, dark],
+  langs: [bash, json, tsx],
+  engine: createJavaScriptRegexEngine(),
+})
 
 export function Highlighted({ code, lang }: { code: string; lang: "bash" | "json" | "tsx" }) {
   let html = shiki.codeToHtml(code.trimEnd(), {
@@ -25,6 +29,10 @@ export function Highlighted({ code, lang }: { code: string; lang: "bash" | "json
   })
   // A shell command wraps between words and after a "/", never inside a name, as CodeBlock's plain text does.
   if (lang === "bash")
-    html = html.replace(/>([^<]+)</g, (_, text: string) => `>${text.replace(/[^\s/]+\/?|\//g, (w) => `<span class="whitespace-nowrap">${w}</span>${w.endsWith("/") ? "<wbr>" : ""}`)}<`)
+    html = html.replace(
+      />([^<]+)</g,
+      (_, text: string) =>
+        `>${text.replace(/[^\s/]+\/?|\//g, (w) => `<span class="whitespace-nowrap">${w}</span>${w.endsWith("/") ? "<wbr>" : ""}`)}<`,
+    )
   return <div dangerouslySetInnerHTML={{ __html: html }} />
 }

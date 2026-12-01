@@ -27,7 +27,13 @@ describe("DataState", () => {
 
   it("error: copy from the code, the code shown, the message never shown", () => {
     const retry = vi.fn()
-    render(<DataState state="error" error={{ code: "RATE_LIMITED", message: "ThrottlerException: Too Many Requests" }} onRetry={retry} />)
+    render(
+      <DataState
+        state="error"
+        error={{ code: "RATE_LIMITED", message: "ThrottlerException: Too Many Requests" }}
+        onRetry={retry}
+      />,
+    )
     expect(screen.getByText(/Too many requests in a short time/)).toBeTruthy()
     expect(screen.getByText("Code: RATE_LIMITED")).toBeTruthy()
     expect(screen.queryByText(/ThrottlerException/)).toBeNull()
@@ -40,15 +46,28 @@ describe("DataState", () => {
     const { rerender } = render(<DataState state="error" error={{ code: "PROJECT_ARCHIVED" }} />)
     expect(screen.getByText(/Something went wrong on our side/)).toBeTruthy()
     expect(screen.queryByRole("button")).toBeNull()
-    rerender(<DataState state="error" error={{ code: "PROJECT_ARCHIVED" }} labels={{ errors: { PROJECT_ARCHIVED: "This project is archived." } }} />)
+    rerender(
+      <DataState
+        state="error"
+        error={{ code: "PROJECT_ARCHIVED" }}
+        labels={{ errors: { PROJECT_ARCHIVED: "This project is archived." } }}
+      />,
+    )
     expect(screen.getByText("This project is archived.")).toBeTruthy()
     // The defaults for other codes stay.
-    rerender(<DataState state="error" error={{ code: "NETWORK_ERROR" }} labels={{ errors: { PROJECT_ARCHIVED: "x" } }} />)
+    rerender(
+      <DataState state="error" error={{ code: "NETWORK_ERROR" }} labels={{ errors: { PROJECT_ARCHIVED: "x" } }} />,
+    )
     expect(screen.getByText(/could not reach the server/)).toBeTruthy()
   })
 
   it("empty and forbidden take their own words", () => {
-    const { rerender } = render(<DataState state="empty" empty={{ title: "No devices in this project", action: <button>Register a device</button> }} />)
+    const { rerender } = render(
+      <DataState
+        state="empty"
+        empty={{ title: "No devices in this project", action: <button>Register a device</button> }}
+      />,
+    )
     expect(screen.getAllByText("No devices in this project").length).toBe(2)
     expect(screen.getByRole("button", { name: "Register a device" })).toBeTruthy()
     expect(status()).toBe("No devices in this project")

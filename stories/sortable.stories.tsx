@@ -102,7 +102,10 @@ export const SortablePriorities: S = {
               <label className={row}>
                 <SortableHandle label={`Move ${r.label}`} />
                 <span className="flex-1 text-sm">{r.label}</span>
-                <Switch checked={r.on} onCheckedChange={(on) => setRules((rs) => rs.map((x) => (x.id === r.id ? { ...x, on } : x)))} />
+                <Switch
+                  checked={r.on}
+                  onCheckedChange={(on) => setRules((rs) => rs.map((x) => (x.id === r.id ? { ...x, on } : x)))}
+                />
               </label>
             </SortableItem>
           ))}
@@ -114,10 +117,19 @@ export const SortablePriorities: S = {
 
 export const SortableGrid: S = {
   render: function G() {
-    const [cams, setCams] = React.useState(["Front", "Rear", "Left", "Right", "Thermal", "Arm"].map((n, i) => ({ id: String(i), name: n })))
+    const [cams, setCams] = React.useState(
+      ["Front", "Rear", "Left", "Right", "Thermal", "Arm"].map((n, i) => ({ id: String(i), name: n })),
+    )
     return (
       // A width of its own: a grid of tiles has no natural width, and shrunk to fit its content the tiles collapse.
-      <Sortable value={cams} onValueChange={setCams} getId={(c) => c.id} getLabel={(c) => `${c.name} camera`} layout="grid" className="w-lg max-w-full">
+      <Sortable
+        value={cams}
+        onValueChange={setCams}
+        getId={(c) => c.id}
+        getLabel={(c) => `${c.name} camera`}
+        layout="grid"
+        className="w-lg max-w-full"
+      >
         {cams.map((c) => (
           <SortableItem key={c.id} id={c.id}>
             <figure className="flex flex-col gap-2 rounded-sm bg-card p-2 ring-1 ring-border">
@@ -135,7 +147,9 @@ export const SortableGrid: S = {
 
 export const SortableCompact: S = {
   render: function C() {
-    const [cols, setCols] = React.useState(["Robot", "Status", "Battery", "Site", "Last seen"].map((n) => ({ id: n, name: n })))
+    const [cols, setCols] = React.useState(
+      ["Robot", "Status", "Battery", "Site", "Last seen"].map((n) => ({ id: n, name: n })),
+    )
     return (
       <div className="flex w-56 flex-col gap-1">
         <span className="pb-1 text-xs font-medium text-muted-foreground">Column order</span>
@@ -156,7 +170,9 @@ export const SortableCompact: S = {
 
 export const SortableFiles: S = {
   render: function F() {
-    const [files, setFiles] = React.useState(["intro.mp4", "hall-b-walkthrough.mp4", "safety-briefing.pdf"].map((n) => ({ id: n, name: n })))
+    const [files, setFiles] = React.useState(
+      ["intro.mp4", "hall-b-walkthrough.mp4", "safety-briefing.pdf"].map((n) => ({ id: n, name: n })),
+    )
     return (
       <Sortable value={files} onValueChange={setFiles} getId={(f) => f.id} getLabel={(f) => f.name}>
         {files.map((f) => (
@@ -193,7 +209,7 @@ export const SortableRemovable: S = {
                 type="button"
                 aria-label={`Remove ${s.name}`}
                 onClick={() => setStops((p) => p.filter((x) => x.id !== s.id))}
-                className="press flex size-(--h-sm) items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                className="flex size-(--h-sm) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
               >
                 <X aria-hidden="true" className="size-4" />
               </button>
@@ -208,10 +224,19 @@ export const SortableRemovable: S = {
 /** Dashboard widgets in a grid: the order is the layout. */
 export const SortableDashboard: S = {
   render: function D() {
-    const [w, setW] = React.useState(["Fleet status", "Open alarms", "Battery", "Patrols today"].map((n) => ({ id: n, name: n })))
+    const [w, setW] = React.useState(
+      ["Fleet status", "Open alarms", "Battery", "Patrols today"].map((n) => ({ id: n, name: n })),
+    )
     return (
       // Four widgets, two by two: no widget is left alone on a row, and each title has room for one line.
-      <Sortable value={w} onValueChange={setW} getId={(x) => x.id} getLabel={(x) => x.name} layout="grid" className="w-lg max-w-full sm:grid-cols-2">
+      <Sortable
+        value={w}
+        onValueChange={setW}
+        getId={(x) => x.id}
+        getLabel={(x) => x.name}
+        layout="grid"
+        className="w-lg max-w-full sm:grid-cols-2"
+      >
         {w.map((x) => (
           <SortableItem key={x.id} id={x.id}>
             <div className="flex h-24 flex-col gap-2 rounded-md bg-card p-3 ring-1 ring-border">
@@ -231,15 +256,27 @@ export const SortableDashboard: S = {
 /** Column order with a show / hide toggle per column. */
 export const SortableColumnsWithVisibility: S = {
   render: function C() {
-    const [cols, setCols] = React.useState(["Robot", "Status", "Battery", "Site", "Firmware"].map((n, i) => ({ id: n, name: n, on: i < 4 })))
+    const [cols, setCols] = React.useState(
+      ["Robot", "Status", "Battery", "Site", "Firmware"].map((n, i) => ({ id: n, name: n, on: i < 4 })),
+    )
     return (
-      <Sortable value={cols} onValueChange={setCols} getId={(c) => c.id} getLabel={(c) => c.name} className="w-64 gap-1">
+      <Sortable
+        value={cols}
+        onValueChange={setCols}
+        getId={(c) => c.id}
+        getLabel={(c) => c.name}
+        className="w-64 gap-1"
+      >
         {cols.map((c) => (
           <SortableItem key={c.id} id={c.id}>
             <label className="flex h-(--h-md) items-center gap-2 rounded-sm pr-1 text-sm hover:bg-accent">
               <SortableHandle label={`Move ${c.name}`} />
               <span className={c.on ? "flex-1" : "flex-1 text-muted-foreground"}>{c.name}</span>
-              <Switch checked={c.on} aria-label={`Show ${c.name}`} onCheckedChange={(on) => setCols((p) => p.map((x) => (x.id === c.id ? { ...x, on } : x)))} />
+              <Switch
+                checked={c.on}
+                aria-label={`Show ${c.name}`}
+                onCheckedChange={(on) => setCols((p) => p.map((x) => (x.id === c.id ? { ...x, on } : x)))}
+              />
             </label>
           </SortableItem>
         ))}
@@ -251,10 +288,17 @@ export const SortableColumnsWithVisibility: S = {
 /** A longer list in a fixed-height box: dragging near an edge scrolls it. The box cuts a row in half, so it reads as more below. */
 export const SortableLongList: S = {
   render: function L() {
-    const [items, setItems] = React.useState(Array.from({ length: 14 }, (_, i) => ({ id: String(i), name: `Waypoint ${i + 1}` })))
+    const [items, setItems] = React.useState(
+      Array.from({ length: 14 }, (_, i) => ({ id: String(i), name: `Waypoint ${i + 1}` })),
+    )
     return (
-      // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
-      <div role="region" className="h-56 overflow-y-auto rounded-md p-2 ring-1 ring-border" tabIndex={0} aria-label="Waypoints">
+      <div
+        role="region"
+        className="h-56 overflow-y-auto rounded-md p-2 ring-1 ring-border"
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
+        tabIndex={0}
+        aria-label="Waypoints"
+      >
         <Sortable value={items} onValueChange={setItems} getId={(x) => x.id} getLabel={(x) => x.name} className="gap-1">
           {items.map((x) => (
             <SortableItem key={x.id} id={x.id}>
@@ -304,9 +348,18 @@ export const SortableQueue: S = {
 /** Tags in priority order, as a wrapping grid of chips. */
 export const SortableChips: S = {
   render: function T() {
-    const [tags, setTags] = React.useState(["People", "Forklifts", "Doors", "Spills", "Boxes"].map((n) => ({ id: n, name: n })))
+    const [tags, setTags] = React.useState(
+      ["People", "Forklifts", "Doors", "Spills", "Boxes"].map((n) => ({ id: n, name: n })),
+    )
     return (
-      <Sortable value={tags} onValueChange={setTags} getId={(x) => x.id} getLabel={(x) => x.name} layout="grid" className="grid-cols-3">
+      <Sortable
+        value={tags}
+        onValueChange={setTags}
+        getId={(x) => x.id}
+        getLabel={(x) => x.name}
+        layout="grid"
+        className="grid-cols-3"
+      >
         {tags.map((x) => (
           <SortableItem key={x.id} id={x.id}>
             <div className="flex h-(--h-md) items-center gap-1 rounded-sm pr-3 text-sm ring-1 ring-border ring-inset">

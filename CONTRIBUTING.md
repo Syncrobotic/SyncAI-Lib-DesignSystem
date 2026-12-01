@@ -15,6 +15,7 @@ npm run storybook        # http://localhost:6006; the toolbar switches dark and 
 `npm run ci` runs what CI runs on every pull request into `dev`. Each step on its own:
 
 ```bash
+npm run format:check     # Prettier (npm run format writes it; class order sorted by its Tailwind plugin)
 npm run lint:tokens      # any value outside the tokens, in the registry, the docs site and the stories
 npm run lint:registry    # dependencies drifting from imports; "use client"; description and note lengths
 npm run lint:rules       # focus never removed, battery thresholds, a chart's table view; comment length and history
@@ -117,16 +118,16 @@ A block's installable file never imports `app-shell`: installing a block brings 
 
 ## Repository layout
 
-| Path | What |
-| --- | --- |
-| `registry/syncrobotic/styles/` | The theme: every token |
-| `registry/syncrobotic/ui/` | General components (Radix UI based) |
-| `registry/syncrobotic/shell/` | Robot shell: emergency stop, slide to release, dock, island, status |
-| `registry/syncrobotic/blocks/` | Blocks (application and robot-operations screens) and patterns (ready-made uses of one component, such as charts) |
-| `registry/syncrobotic/hooks/`, `lib/` | Interaction hooks and `cn()` |
-| `stories/` | One story per state |
-| `tests/unit/` | Behaviour tests |
-| `app/`, `site/` | The docs site |
+| Path                                  | What                                                                                                              |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `registry/syncrobotic/styles/`        | The theme: every token                                                                                            |
+| `registry/syncrobotic/ui/`            | General components (Radix UI based)                                                                               |
+| `registry/syncrobotic/shell/`         | Robot shell: emergency stop, slide to release, dock, island, status                                               |
+| `registry/syncrobotic/blocks/`        | Blocks (application and robot-operations screens) and patterns (ready-made uses of one component, such as charts) |
+| `registry/syncrobotic/hooks/`, `lib/` | Interaction hooks and `cn()`                                                                                      |
+| `stories/`                            | One story per state                                                                                               |
+| `tests/unit/`                         | Behaviour tests                                                                                                   |
+| `app/`, `site/`                       | The docs site                                                                                                     |
 
 ## Branches and releases
 

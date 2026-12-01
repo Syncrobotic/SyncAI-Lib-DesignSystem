@@ -40,7 +40,9 @@ describe("MetricCard trend", () => {
   })
 
   it("translates the spoken words", () => {
-    const { container } = render(<MetricCard label="事件" value="24" delta="+6" trend="bad" labels={{ worse: "，變差" }} />)
+    const { container } = render(
+      <MetricCard label="事件" value="24" delta="+6" trend="bad" labels={{ worse: "，變差" }} />,
+    )
     expect(delta(container).textContent).toBe("+6，變差")
   })
 
@@ -65,7 +67,9 @@ describe("MetricCard trend", () => {
   })
 
   it("reads label, value, then the change", () => {
-    const { container } = render(<MetricCard label="Events" value="24" delta="+6" trend="bad" caption="3 need review" />)
+    const { container } = render(
+      <MetricCard label="Events" value="24" delta="+6" trend="bad" caption="3 need review" />,
+    )
     expect(card(container).textContent).toBe("Events24+6, worse3 need review")
   })
 })
@@ -73,7 +77,15 @@ describe("MetricCard trend", () => {
 describe("MetricCard unavailable", () => {
   it("shows a dash and the reason, never a value, change or sparkline", () => {
     const { container } = render(
-      <MetricCard label="Avg. battery" value="0" unit="%" delta="+1" series={[1, 2, 3]} caption="Last 7 days" unavailable="Fleet telemetry paused since 14:02" />,
+      <MetricCard
+        label="Avg. battery"
+        value="0"
+        unit="%"
+        delta="+1"
+        series={[1, 2, 3]}
+        caption="Last 7 days"
+        unavailable="Fleet telemetry paused since 14:02"
+      />,
     )
     expect(screen.getByText("—").getAttribute("aria-hidden")).toBe("true")
     expect(screen.getByText("Not available").className).toContain("sr-only")
@@ -87,7 +99,9 @@ describe("MetricCard unavailable", () => {
 
 describe("MetricCard href", () => {
   it("makes the card one link named by its label", () => {
-    const { container } = render(<MetricCard href="/events" label="Events" value="24" delta="+6" trend="bad" caption="3 need review" />)
+    const { container } = render(
+      <MetricCard href="/events" label="Events" value="24" delta="+6" trend="bad" caption="3 need review" />,
+    )
     const links = screen.getAllByRole("link")
     expect(links).toHaveLength(1)
     expect(links[0].getAttribute("href")).toBe("/events")
@@ -99,7 +113,9 @@ describe("MetricCard href", () => {
   })
 
   it("renders through linkAs", () => {
-    const Link = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>((props, ref) => <a ref={ref} data-router="yes" {...props} />)
+    const Link = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>((props, ref) => (
+      <a ref={ref} data-router="yes" {...props} />
+    ))
     render(<MetricCard href="/robots" linkAs={Link} label="Robots online" value="12" />)
     expect(screen.getByRole("link").getAttribute("data-router")).toBe("yes")
   })
@@ -112,7 +128,9 @@ describe("MetricCard href", () => {
 
 describe("MetricCard loading", () => {
   it("is busy, keeps the label and hides the value behind bones", () => {
-    const { container } = render(<MetricCard label="Events" value="24" delta="+6" trend="bad" caption="3 need review" loading />)
+    const { container } = render(
+      <MetricCard label="Events" value="24" delta="+6" trend="bad" caption="3 need review" loading />,
+    )
     expect(card(container).getAttribute("aria-busy")).toBe("true")
     expect(screen.getByText("Events")).toBeTruthy()
     expect(screen.getByText("Loading").className).toContain("sr-only")
@@ -153,7 +171,9 @@ describe("MetricCard tone", () => {
     expect(container.querySelector("[data-tone]")).toBeNull()
   })
   it("puts the status shape and colour on the caption only; the value stays foreground and the card is not tinted", () => {
-    const { container } = render(<MetricCard label="Needs review" value="14" caption="3 blocking a release" tone="warning" />)
+    const { container } = render(
+      <MetricCard label="Needs review" value="14" caption="3 blocking a release" tone="warning" />,
+    )
     const card = container.querySelector("[data-slot=metric-card]")!
     expect(card.getAttribute("data-tone")).toBe("warning")
     expect(card.className).not.toMatch(/bg-(warning|danger)/)

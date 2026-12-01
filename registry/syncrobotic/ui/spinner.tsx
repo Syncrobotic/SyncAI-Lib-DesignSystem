@@ -1,4 +1,4 @@
-// @syncrobotic/spinner v0.53.0 · update: npx shadcn add @syncrobotic/spinner --overwrite
+// @syncrobotic/spinner v0.64.0 · update: npx shadcn add @syncrobotic/spinner --overwrite
 "use client"
 
 import * as React from "react"
@@ -37,7 +37,12 @@ export function Spinner({
   }, [delay])
   if (!visible) return null
   return (
-    <svg role="status" aria-label={label ?? l.loading} viewBox="0 0 24 24" className={cn("size-5 animate-spin", className)}>
+    <svg
+      role="status"
+      aria-label={label ?? l.loading}
+      viewBox="0 0 24 24"
+      className={cn("size-5 animate-spin", className)}
+    >
       <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
       <path d="M12 3a9 9 0 019 9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>

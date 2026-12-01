@@ -1,4 +1,4 @@
-// @syncrobotic/popover v0.53.0 · update: npx shadcn add @syncrobotic/popover --overwrite
+// @syncrobotic/popover v0.64.0 · update: npx shadcn add @syncrobotic/popover --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,7 +15,12 @@ export function PopoverTrigger(props: React.ComponentProps<typeof PopoverPrimiti
 }
 export const PopoverAnchor = PopoverPrimitive.Anchor
 
-export function PopoverContent({ className, align = "center", sideOffset = 8, ...props }: React.ComponentProps<typeof PopoverPrimitive.Content>) {
+export function PopoverContent({
+  className,
+  align = "center",
+  sideOffset = 8,
+  ...props
+}: React.ComponentProps<typeof PopoverPrimitive.Content>) {
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
@@ -23,7 +28,10 @@ export function PopoverContent({ className, align = "center", sideOffset = 8, ..
         align={align}
         sideOffset={sideOffset}
         // focus-ring: the panel only holds focus for what is inside it; it is not a control, its contents show their own rings.
-        className={cn("z-50 w-72 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-overlay ring-1 ring-border outline-none data-[state=open]:animate-appear data-[state=closed]:animate-disappear", className)}
+        className={cn(
+          "z-50 w-72 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-overlay ring-1 ring-border outline-none data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
+          className,
+        )}
         {...props}
       />
     </PopoverPrimitive.Portal>

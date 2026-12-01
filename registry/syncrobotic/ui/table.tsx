@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.53.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.64.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -88,7 +88,7 @@ export function Table({
     <div
       data-slot="table-frame"
       data-bare={bare || undefined}
-      className="relative w-full rounded-md ring-1 ring-border data-bare:ring-0 has-[>[data-slot=table-container]:focus-visible]:outline-2 has-[>[data-slot=table-container]:focus-visible]:outline-offset-2 has-[>[data-slot=table-container]:focus-visible]:outline-ring"
+      className="relative w-full rounded-md ring-1 ring-border has-[>[data-slot=table-container]:focus-visible]:outline-2 has-[>[data-slot=table-container]:focus-visible]:outline-offset-2 has-[>[data-slot=table-container]:focus-visible]:outline-ring data-bare:ring-0"
     >
       <div
         ref={scroller}
@@ -117,7 +117,16 @@ export function TableBody({ className, ...props }: React.ComponentProps<"tbody">
 }
 
 export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return <tr data-slot="table-row" className={cn("border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:shadow-selected", className)} {...props} />
+  return (
+    <tr
+      data-slot="table-row"
+      className={cn(
+        "border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:shadow-selected",
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -147,7 +156,10 @@ export function TableHead({
     <th
       data-slot="table-head"
       aria-sort={sortable ? (sort === "asc" ? "ascending" : sort === "desc" ? "descending" : "none") : undefined}
-      className={cn("h-(--h-md) px-4 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground", className)}
+      className={cn(
+        "h-(--h-md) px-4 text-left align-middle text-xs font-medium whitespace-nowrap text-muted-foreground",
+        className,
+      )}
       {...props}
     >
       {sortable ? (
@@ -155,7 +167,10 @@ export function TableHead({
           type="button"
           data-slot="table-head-sort"
           onClick={onSort}
-          className={cn("press -mx-1 inline-flex h-(--h-sm) items-center gap-2 rounded-xs px-1 hover:text-foreground", sort && "text-foreground")}
+          className={cn(
+            "-mx-1 inline-flex h-(--h-sm) press items-center gap-2 rounded-xs px-1 hover:text-foreground",
+            sort && "text-foreground",
+          )}
         >
           {children}
           <span className="relative flex size-4 items-center justify-center">
@@ -172,7 +187,13 @@ export function TableHead({
 }
 
 export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
-  return <td data-slot="table-cell" className={cn("h-(--h-row) px-4 align-middle whitespace-nowrap", className)} {...props} />
+  return (
+    <td
+      data-slot="table-cell"
+      className={cn("h-(--h-row) px-4 align-middle whitespace-nowrap", className)}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -180,9 +201,17 @@ export function TableCell({ className, ...props }: React.ComponentProps<"td">) {
  * the end, so the ⋯ lines up down the table at every width.
  */
 export function TableActionsCell({ className, ...props }: React.ComponentProps<"td">) {
-  return <td data-slot="table-actions-cell" className={cn("h-(--h-row) w-0 pr-2 pl-0 text-right align-middle whitespace-nowrap sm:px-4", className)} {...props} />
+  return (
+    <td
+      data-slot="table-actions-cell"
+      className={cn("h-(--h-row) w-0 pr-2 pl-0 text-right align-middle whitespace-nowrap sm:px-4", className)}
+      {...props}
+    />
+  )
 }
 
 export function TableCaption({ className, ...props }: React.ComponentProps<"caption">) {
-  return <caption data-slot="table-caption" className={cn("py-3 text-sm text-muted-foreground", className)} {...props} />
+  return (
+    <caption data-slot="table-caption" className={cn("py-3 text-sm text-muted-foreground", className)} {...props} />
+  )
 }

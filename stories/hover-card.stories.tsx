@@ -8,11 +8,43 @@ const meta: Meta = { title: "Overlays/Hover card" }
 export default meta
 type S = StoryObj
 
-type Robot = { id: string; name: string; site: string; state: string; status: Status; battery: number; lastSeen: string }
+type Robot = {
+  id: string
+  name: string
+  site: string
+  state: string
+  status: Status
+  battery: number
+  lastSeen: string
+}
 const robots: Record<string, Robot> = {
-  "7F3A": { id: "7F3A", name: "Patrol dog 7F3A", site: "Warehouse 2", state: "Patrolling", status: "active", battery: 82, lastSeen: "Now" },
-  "9C44": { id: "9C44", name: "Patrol dog 9C44", site: "Warehouse 2", state: "Returning to dock", status: "warning", battery: 12, lastSeen: "Now" },
-  "2B10": { id: "2B10", name: "Patrol dog 2B10", site: "Loading bay", state: "Offline", status: "offline", battery: 64, lastSeen: "2 h ago, 14:02" },
+  "7F3A": {
+    id: "7F3A",
+    name: "Patrol dog 7F3A",
+    site: "Warehouse 2",
+    state: "Patrolling",
+    status: "active",
+    battery: 82,
+    lastSeen: "Now",
+  },
+  "9C44": {
+    id: "9C44",
+    name: "Patrol dog 9C44",
+    site: "Warehouse 2",
+    state: "Returning to dock",
+    status: "warning",
+    battery: 12,
+    lastSeen: "Now",
+  },
+  "2B10": {
+    id: "2B10",
+    name: "Patrol dog 2B10",
+    site: "Loading bay",
+    state: "Offline",
+    status: "offline",
+    battery: 64,
+    lastSeen: "2 h ago, 14:02",
+  },
 }
 
 /** The robot's ID as a link to its page, with a preview of what that page says. Everything on the card is on the page too. */
@@ -21,7 +53,10 @@ function RobotLink({ id, open }: { id: string; open?: boolean }) {
   return (
     <HoverCard defaultOpen={open}>
       <HoverCardTrigger asChild>
-        <a href={`#robots/${r.id}`} className="font-medium underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <a
+          href={`#robots/${r.id}`}
+          className="font-medium underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           {r.id}
         </a>
       </HoverCardTrigger>
@@ -64,7 +99,8 @@ export const HoverCardDefault: S = {
 export const HoverCardInText: S = {
   render: () => (
     <p className="max-w-md text-sm text-pretty">
-      <RobotLink id="9C44" /> is returning to its dock with 12 % battery; <RobotLink id="7F3A" /> takes over the perimeter patrol until it is charged.
+      <RobotLink id="9C44" /> is returning to its dock with 12 % battery; <RobotLink id="7F3A" /> takes over the
+      perimeter patrol until it is charged.
     </p>
   ),
 }

@@ -1,4 +1,4 @@
-// @syncrobotic/file-upload v0.58.0 · update: npx shadcn add @syncrobotic/file-upload --overwrite
+// @syncrobotic/file-upload v0.64.0 · update: npx shadcn add @syncrobotic/file-upload --overwrite
 "use client"
 
 import * as React from "react"
@@ -21,7 +21,13 @@ export function matchesAccept(file: File, accept?: string) {
 }
 
 export const formatBytes = (n: number) =>
-  n < 1024 ? `${n} B` : n < 1024 ** 2 ? `${(n / 1024).toFixed(0)} KB` : n < 1024 ** 3 ? `${(n / 1024 ** 2).toFixed(1)} MB` : `${(n / 1024 ** 3).toFixed(1)} GB`
+  n < 1024
+    ? `${n} B`
+    : n < 1024 ** 2
+      ? `${(n / 1024).toFixed(0)} KB`
+      : n < 1024 ** 3
+        ? `${(n / 1024 ** 2).toFixed(1)} MB`
+        : `${(n / 1024 ** 3).toFixed(1)} GB`
 
 /**
  * A drop zone that is also a button: checks type, size and count, and says what it refused. The upload itself is yours,
@@ -111,15 +117,18 @@ export function FileUpload({
         take(e.dataTransfer.files)
       }}
       className={cn(
-        "press flex cursor-pointer rounded-md border border-dashed border-input bg-card text-sm transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+        "flex press cursor-pointer rounded-md border border-dashed border-input bg-card text-sm transition-colors duration-(--motion-fast) ease-(--ease-standard)",
         "hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "data-[over]:border-ring data-[over]:bg-accent",
-        compact ? "min-h-(--h-md) items-center gap-3 px-3" : "flex-col items-center justify-center gap-3 px-6 py-8 text-center",
+        compact
+          ? "min-h-(--h-md) items-center gap-3 px-3"
+          : "flex-col items-center justify-center gap-3 px-6 py-8 text-center",
         disabled && "pointer-events-none bg-muted text-muted-foreground",
         className,
       )}
     >
-      <input data-slot="file-upload-input"
+      <input
+        data-slot="file-upload-input"
         ref={input}
         type="file"
         hidden

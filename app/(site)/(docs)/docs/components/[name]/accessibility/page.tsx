@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta({
     title: `${item.title} accessibility`,
     description: `${item.title}: roles, WAI-ARIA pattern, keyboard and colour contrast in light and dark.`,
-    path: `/docs/components/${item.name}/accessibility`, image: `/og/components/${item.name}`,
+    path: `/docs/components/${item.name}/accessibility`,
+    image: `/og/components/${item.name}`,
   })
 }
 
@@ -39,8 +40,8 @@ export default async function AccessibilityPage({ params }: Props) {
       </p>
       {a.hidden ? (
         <p className="text-sm">
-          Hidden from screen readers (<code className="rounded-xs bg-muted px-1 font-mono text-sm">aria-hidden</code>): it repeats a word, so
-          write that word beside it. Status eyebrow does.
+          Hidden from screen readers (<code className="rounded-xs bg-muted px-1 font-mono text-sm">aria-hidden</code>):
+          it repeats a word, so write that word beside it. Status eyebrow does.
         </p>
       ) : a.roles.length ? (
         <ul aria-label="Roles" className="flex flex-wrap gap-2" data-wrap="free">
@@ -69,7 +70,11 @@ export default async function AccessibilityPage({ params }: Props) {
           </li>
         )}
         {a.patternNote && <li>{a.patternNote}</li>}
-        {a.live && <li>Announces changes through a live region, so a screen reader reads an update without focus moving to it.</li>}
+        {a.live && (
+          <li>
+            Announces changes through a live region, so a screen reader reads an update without focus moving to it.
+          </li>
+        )}
       </ul>
 
       <H2 id="keyboard">Keyboard</H2>
@@ -96,7 +101,8 @@ export default async function AccessibilityPage({ params }: Props) {
         </div>
       ) : a.tabStops > 0 ? (
         <p className="max-w-3xl text-sm">
-          No keys of its own. <Kbd>Tab</Kbd> reaches each control in it, and each works as the browser&apos;s own button, link or field does.
+          No keys of its own. <Kbd>Tab</Kbd> reaches each control in it, and each works as the browser&apos;s own
+          button, link or field does.
         </p>
       ) : (
         <p className="max-w-3xl text-sm">Nothing in it takes focus: it is read, not operated, so it has no keys.</p>
@@ -104,12 +110,15 @@ export default async function AccessibilityPage({ params }: Props) {
 
       <H2 id="contrast">Colour contrast</H2>
       <p className="max-w-3xl pb-4 text-sm text-muted-foreground">
-        Computed from the shipped theme for the colours this component uses, on page and card backgrounds; the lower of the
-        two is shown. WCAG 2.2 AA.
+        Computed from the shipped theme for the colours this component uses, on page and card backgrounds; the lower of
+        the two is shown. WCAG 2.2 AA.
       </p>
       <div className="overflow-hidden rounded-md border border-border bg-card text-sm">
         {/* A table from 640 px; on a phone each requirement is a block of its own, so nothing scrolls sideways. */}
-        <div aria-hidden="true" className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1.6fr)_6rem_5rem_5rem] gap-4 border-b border-border px-4 py-2 font-medium sm:grid">
+        <div
+          aria-hidden="true"
+          className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1.6fr)_6rem_5rem_5rem] gap-4 border-b border-border px-4 py-2 font-medium sm:grid"
+        >
           <span>Requirement</span>
           <span>Applies to</span>
           <span>Needs</span>
@@ -118,7 +127,10 @@ export default async function AccessibilityPage({ params }: Props) {
         </div>
         <ul aria-label="Colour contrast">
           {a.contrast.map((c) => (
-            <li key={c.label} className="grid gap-1 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1.6fr)_6rem_5rem_5rem] sm:gap-4">
+            <li
+              key={c.label}
+              className="grid gap-1 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1.6fr)_6rem_5rem_5rem] sm:gap-4"
+            >
               <span className="font-medium">
                 {c.label}
                 {/* Never a quiet number: a pair under its threshold says so in words. */}

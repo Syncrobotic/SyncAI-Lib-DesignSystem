@@ -1,4 +1,4 @@
-// @syncrobotic/sheet-robot-detail v0.53.0 · update: npx shadcn add @syncrobotic/sheet-robot-detail --overwrite
+// @syncrobotic/sheet-robot-detail v0.64.0 · update: npx shadcn add @syncrobotic/sheet-robot-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,7 +11,16 @@ import { StopButton } from "@/registry/syncrobotic/shell/stop-button"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import { Timeline, TimelineItem } from "@/registry/syncrobotic/ui/timeline"
 
 /**
@@ -44,7 +53,7 @@ export function SheetRobotDetail({
           {/* A visible way out, as in a dialog: 44 px, 8 px in from the corner, radius 16 = 24 - 8. Esc and the scrim close it too. */}
           <SheetClose
             aria-label="Close"
-            className="press absolute top-2 right-2 flex size-(--h-md) items-center justify-center rounded-md text-muted-foreground hover:bg-accent"
+            className="absolute top-2 right-2 flex size-(--h-md) press items-center justify-center rounded-md text-muted-foreground hover:bg-accent"
           >
             <X aria-hidden="true" className="size-5" />
           </SheetClose>

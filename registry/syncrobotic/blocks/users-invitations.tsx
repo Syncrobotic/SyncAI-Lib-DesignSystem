@@ -1,4 +1,4 @@
-// @syncrobotic/users-invitations v0.61.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
+// @syncrobotic/users-invitations v0.64.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,8 +8,18 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
@@ -207,7 +217,11 @@ export function UsersInvitationsContent({
   const revoke = (i: Invitation) =>
     onRevoke &&
     void run(() => onRevoke(i)).then((ok) => {
-      if (ok) toast({ title: l.revoked(i.email), action: onRestore ? { label: l.undo, onClick: () => void run(() => onRestore(i)) } : undefined })
+      if (ok)
+        toast({
+          title: l.revoked(i.email),
+          action: onRestore ? { label: l.undo, onClick: () => void run(() => onRestore(i)) } : undefined,
+        })
     })
 
   // An expired invitation says so with the warning shape and word; one that is still open is a quiet date.
@@ -222,7 +236,11 @@ export function UsersInvitationsContent({
     <div className="flex flex-col gap-6">
       {(mayWrite || denied === "disabled") && state !== "forbidden" && (
         <PermissionGate allowed={mayWrite} mode="read-only" reason={l.denied}>
-          <form noValidate onSubmit={(e) => void send(e)} className="flex flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
+          <form
+            noValidate
+            onSubmit={(e) => void send(e)}
+            className="flex flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border"
+          >
             <SectionHeader variant="surface" as="h2" title={l.inviteTitle} />
             <div className="grid items-start gap-3 sm:grid-cols-[1fr_12rem_auto]">
               <Field label={l.email} error={fieldError}>
@@ -268,7 +286,11 @@ export function UsersInvitationsContent({
       )}
 
       <section aria-labelledby="pending-title" className="flex flex-col gap-3">
-        <SectionHeader id="pending-title" title={l.pending} count={state === "ready" || state === "stale" ? invitations.total : undefined} />
+        <SectionHeader
+          id="pending-title"
+          title={l.pending}
+          count={state === "ready" || state === "stale" ? invitations.total : undefined}
+        />
         <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
           {/* One list of columns: the email is the row's title, the role the line under it, an expiry its trailing state. */}
           <ResponsiveTable
@@ -276,7 +298,12 @@ export function UsersInvitationsContent({
             rows={invitations.items}
             rowKey={(i) => i.id}
             columns={[
-              { id: "email", header: l.columns.email, cell: (i) => <span className="font-medium">{i.email}</span>, phoneCell: (i) => i.email },
+              {
+                id: "email",
+                header: l.columns.email,
+                cell: (i) => <span className="font-medium">{i.email}</span>,
+                phoneCell: (i) => i.email,
+              },
               { id: "role", header: l.columns.role, cell: (i) => roleName(i.roleId) },
               {
                 id: "by",
@@ -299,7 +326,12 @@ export function UsersInvitationsContent({
                 ? (i) => (
                     <span className="flex items-center gap-2">
                       {expired(i) && onResend && (
-                        <Button size="sm" variant="secondary" onClick={() => resend(i)} aria-label={l.sendAgainTo(i.email)}>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => resend(i)}
+                          aria-label={l.sendAgainTo(i.email)}
+                        >
                           {l.sendAgain}
                         </Button>
                       )}
@@ -326,7 +358,13 @@ export function UsersInvitationsContent({
           />
         </DataState>
         {query && onQueryChange && invitations.total > query.limit && (
-          <Pagination page={query.page - 1} pageSize={query.limit} total={invitations.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+          <Pagination
+            page={query.page - 1}
+            pageSize={query.limit}
+            total={invitations.total}
+            onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+            locale={locale}
+          />
         )}
       </section>
     </div>

@@ -1,4 +1,4 @@
-// @syncrobotic/desired-state v0.56.0 · update: npx shadcn add @syncrobotic/desired-state --overwrite
+// @syncrobotic/desired-state v0.64.0 · update: npx shadcn add @syncrobotic/desired-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,7 +7,12 @@ import { cn } from "@/lib/utils"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { formatAbsolute, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
-import { FreshnessStamp, freshnessOf, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  freshnessOf,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 
 /**
  * Where an order stands: `pending` until the device reports it, `overdue` past `overdueAfterMs`, `blocked` when it
@@ -35,7 +40,12 @@ export type DesiredPhaseInput = {
 export function desiredPhaseOf(input: DesiredPhaseInput, now: number): DesiredPhase {
   if (input.inEffect) return "in-effect"
   if (input.blocked) return "blocked"
-  if (!input.airGapped && input.thresholds && freshnessOf(input.lastCheckInAt, input.thresholds, { now, offline: input.offline }) === "stale") return "blocked"
+  if (
+    !input.airGapped &&
+    input.thresholds &&
+    freshnessOf(input.lastCheckInAt, input.thresholds, { now, offline: input.offline }) === "stale"
+  )
+    return "blocked"
   const t = toTime(input.orderedAt)
   if (t !== null && input.overdueAfterMs !== undefined && now - t >= input.overdueAfterMs) return "overdue"
   return "pending"
@@ -67,10 +77,14 @@ export const defaultDesiredStateLabels: DesiredStateLabels = {
   overdue: "Not in effect yet, later than expected",
   blocked: "Cannot take effect yet",
   inEffect: "In effect",
-  pendingBody: "It takes effect at the device's next check-in. Until the device reports it back, treat the earlier state as still in place.",
-  pendingAirGappedBody: "It takes effect once the signed file is applied on the device; an air-gapped device does not check in to confirm it.",
-  overdueBody: "The device has not confirmed it yet. Treat the earlier state as still in place, and check that the device is reaching the server.",
-  blockedBody: "It travels on a check-in, and none is arriving. Until one does, the earlier state stays in place on the device.",
+  pendingBody:
+    "It takes effect at the device's next check-in. Until the device reports it back, treat the earlier state as still in place.",
+  pendingAirGappedBody:
+    "It takes effect once the signed file is applied on the device; an air-gapped device does not check in to confirm it.",
+  overdueBody:
+    "The device has not confirmed it yet. Treat the earlier state as still in place, and check that the device is reaching the server.",
+  blockedBody:
+    "It travels on a check-in, and none is arriving. Until one does, the earlier state stays in place on the device.",
   inEffectBody: "The device has reported it.",
   ordered: "Ordered",
   believed: "Believed on the device",
@@ -124,12 +138,36 @@ export function DesiredState({
   const clock = useNow(nowProp === undefined ? 30_000 : null)
   const now = nowProp ?? clock
   const headingId = React.useId()
-  const phase = now === null ? (inEffect ? "in-effect" : blocked ? "blocked" : "pending") : desiredPhaseOf({ inEffect, blocked, orderedAt, overdueAfterMs, lastCheckInAt, thresholds, offline, airGapped }, now)
+  const phase =
+    now === null
+      ? inEffect
+        ? "in-effect"
+        : blocked
+          ? "blocked"
+          : "pending"
+      : desiredPhaseOf(
+          { inEffect, blocked, orderedAt, overdueAfterMs, lastCheckInAt, thresholds, offline, airGapped },
+          now,
+        )
   const loud = phase === "overdue" || phase === "blocked"
   const title = phase === "in-effect" ? l.inEffect : l[phase]
   const body =
-    phase === "in-effect" ? l.inEffectBody : phase === "blocked" ? (blockedReason ?? l.blockedBody) : phase === "overdue" ? l.overdueBody : airGapped ? l.pendingAirGappedBody : l.pendingBody
-  const since = now !== null && toTime(orderedAt) !== null ? l.since(formatRelative(orderedAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }), formatAbsolute(orderedAt as DateInput, { locale, timeZone })) : null
+    phase === "in-effect"
+      ? l.inEffectBody
+      : phase === "blocked"
+        ? (blockedReason ?? l.blockedBody)
+        : phase === "overdue"
+          ? l.overdueBody
+          : airGapped
+            ? l.pendingAirGappedBody
+            : l.pendingBody
+  const since =
+    now !== null && toTime(orderedAt) !== null
+      ? l.since(
+          formatRelative(orderedAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }),
+          formatAbsolute(orderedAt as DateInput, { locale, timeZone }),
+        )
+      : null
   return (
     <section
       data-slot="desired-state"
@@ -161,7 +199,15 @@ export function DesiredState({
             {thresholds && !airGapped && (
               <dd className="text-xs">
                 <span className="sr-only">{`${l.lastCheckIn}: `}</span>
-                <FreshnessStamp lastAt={lastCheckInAt} thresholds={thresholds} offline={offline} now={now ?? undefined} locale={locale} timeZone={timeZone} labels={l.freshness} />
+                <FreshnessStamp
+                  lastAt={lastCheckInAt}
+                  thresholds={thresholds}
+                  offline={offline}
+                  now={now ?? undefined}
+                  locale={locale}
+                  timeZone={timeZone}
+                  labels={l.freshness}
+                />
               </dd>
             )}
           </div>

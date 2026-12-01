@@ -1,4 +1,4 @@
-// @syncrobotic/segmented-control v0.53.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
+// @syncrobotic/segmented-control v0.64.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
 "use client"
 
 import * as React from "react"
@@ -116,7 +116,7 @@ export function SegmentedControlItem({ className, ...props }: React.ComponentPro
     <ToggleGroup.Item
       data-slot="segmented-control-item"
       className={cn(
-        "relative inline-flex h-full flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-xs px-3 text-sm text-muted-foreground",
+        "relative inline-flex h-full flex-1 items-center justify-center gap-2 rounded-xs px-3 text-sm whitespace-nowrap text-muted-foreground",
         // The segment draws 36 px inside the 44 px track; its hit area reaches the track's edges, so a finger gets 44.
         "after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
         // The label's colour changes with the thumb's travel (--motion-base), not ahead of it.
@@ -167,7 +167,13 @@ export function ChartViewSwitch({
     { value: "table", label: l.table },
   ]
   return (
-    <SegmentedControl data-slot="chart-view-switch" value={value} onValueChange={onValueChange} aria-label={l.view} className={cn("h-(--h-sm) w-auto", className)}>
+    <SegmentedControl
+      data-slot="chart-view-switch"
+      value={value}
+      onValueChange={onValueChange}
+      aria-label={l.view}
+      className={cn("h-(--h-sm) w-auto", className)}
+    >
       {items.map((v) => (
         <SegmentedControlItem key={v.value} value={v.value}>
           {v.label}

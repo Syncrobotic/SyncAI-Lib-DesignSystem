@@ -8,7 +8,13 @@ afterEach(cleanup)
 const src = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
 const annotations: Annotation[] = [
   { id: "fork", kind: "truth", label: "forklift", shape: { type: "box", x: 300, y: 200, width: 200, height: 180 } },
-  { id: "person", kind: "predicted", label: "person", score: 0.923, shape: { type: "box", x: 100, y: 150, width: 80, height: 240 } },
+  {
+    id: "person",
+    kind: "predicted",
+    label: "person",
+    score: 0.923,
+    shape: { type: "box", x: 100, y: 150, width: 80, height: 240 },
+  },
   { id: "spill", kind: "predicted", label: "spill", score: 0.6, shape: { type: "point", x: 400, y: 440 } },
 ]
 
@@ -32,14 +38,29 @@ function Selectable({ onChange }: { onChange?: (id: string | null) => void }) {
 
 describe("AnnotatedImage", () => {
   it("is one image named by its label and a summary in reading order, with nothing focusable", () => {
-    const { container } = render(<AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={annotations} />)
-    expect(screen.getByRole("img", { name: "Camera 2. 3 annotations: person, predicted, 0.92; forklift, ground truth; spill, predicted, 0.60" })).toBeTruthy()
+    const { container } = render(
+      <AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={annotations} />,
+    )
+    expect(
+      screen.getByRole("img", {
+        name: "Camera 2. 3 annotations: person, predicted, 0.92; forklift, ground truth; spill, predicted, 0.60",
+      }),
+    ).toBeTruthy()
     expect(container.querySelectorAll("[tabindex]")).toHaveLength(0)
     expect(screen.queryAllByRole("button")).toHaveLength(0)
   })
 
   it("names the overlays after the annotations, and says when there are none", () => {
-    render(<AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={[]} overlays={[{ src, label: "Depth" }]} />)
+    render(
+      <AnnotatedImage
+        src={src}
+        width={640}
+        height={480}
+        label="Camera 2"
+        annotations={[]}
+        overlays={[{ src, label: "Depth" }]}
+      />,
+    )
     expect(screen.getByRole("img", { name: "Camera 2. No annotations. Layers: Depth" })).toBeTruthy()
   })
 
@@ -59,7 +80,11 @@ describe("AnnotatedImage", () => {
     render(<Selectable onChange={changed} />)
     const group = screen.getByRole("group", { name: "Camera 2" })
     const buttons = screen.getAllByRole("button")
-    expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual(["person, predicted, 0.92", "forklift, ground truth", "spill, predicted, 0.60"])
+    expect(buttons.map((b) => b.getAttribute("aria-label"))).toEqual([
+      "person, predicted, 0.92",
+      "forklift, ground truth",
+      "spill, predicted, 0.60",
+    ])
     expect(group.querySelectorAll('[tabindex="0"]')).toHaveLength(1)
     expect(buttons[0].getAttribute("tabindex")).toBe("0")
 
@@ -106,12 +131,27 @@ describe("AnnotatedImage", () => {
     const legend = screen.getByRole("list", { name: "Line styles" })
     expect([...legend.querySelectorAll("li")].map((li) => li.textContent)).toEqual(["Predicted", "Ground truth"])
     cleanup()
-    render(<AnnotationLegend kinds={["previous", "predicted"]} labels={{ predicted: "模型預測", previous: "上一版", legend: "線條樣式" }} />)
-    expect([...screen.getByRole("list", { name: "線條樣式" }).querySelectorAll("li")].map((li) => li.textContent)).toEqual(["模型預測", "上一版"])
+    render(
+      <AnnotationLegend
+        kinds={["previous", "predicted"]}
+        labels={{ predicted: "模型預測", previous: "上一版", legend: "線條樣式" }}
+      />,
+    )
+    expect(
+      [...screen.getByRole("list", { name: "線條樣式" }).querySelectorAll("li")].map((li) => li.textContent),
+    ).toEqual(["模型預測", "上一版"])
   })
 
   it("hides the annotations, words and legend when the picture fails, and says so", () => {
-    const { container } = render(<AnnotatedImage src="data:image/png;base64,broken" width={640} height={480} label="Camera 2" annotations={annotations} />)
+    const { container } = render(
+      <AnnotatedImage
+        src="data:image/png;base64,broken"
+        width={640}
+        height={480}
+        label="Camera 2"
+        annotations={annotations}
+      />,
+    )
     // jsdom may already report it broken when it mounts (the server-rendered case); otherwise the error event does.
     const img = container.querySelector("img")
     if (img) fireEvent.error(img)
@@ -141,7 +181,15 @@ describe("AnnotatedImage", () => {
   it("loads the picture and its overlays lazily, and does not call onLoadError while it loads", () => {
     const onLoadError = vi.fn()
     const { container } = render(
-      <AnnotatedImage src={src} overlays={[{ src, label: "Heat map" }]} width={640} height={480} label="Camera 2" annotations={annotations} onLoadError={onLoadError} />,
+      <AnnotatedImage
+        src={src}
+        overlays={[{ src, label: "Heat map" }]}
+        width={640}
+        height={480}
+        label="Camera 2"
+        annotations={annotations}
+        onLoadError={onLoadError}
+      />,
     )
     const imgs = [...container.querySelectorAll("img")]
     expect(imgs).toHaveLength(2)
@@ -163,7 +211,9 @@ describe("AnnotatedImage", () => {
         width={640}
         height={480}
         label="Camera 2"
-        annotations={[{ id: "v2", kind: "previous", label: "person", shape: { type: "box", x: 1, y: 2, width: 3, height: 4 } }]}
+        annotations={[
+          { id: "v2", kind: "previous", label: "person", shape: { type: "box", x: 1, y: 2, width: 3, height: 4 } },
+        ]}
       />,
     )
     const svg = container.querySelector("svg[aria-hidden]")!
@@ -174,11 +224,24 @@ describe("AnnotatedImage", () => {
 })
 
 describe("AnnotatedImage, linked from outside", () => {
-  const lit = (c: HTMLElement) => [...c.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-highlighted]")].map((g) => g.dataset.id)
-  const faded = (c: HTMLElement) => [...c.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-kind]")].filter((g) => g.style.opacity).map((g) => g.dataset.id)
+  const lit = (c: HTMLElement) =>
+    [...c.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-highlighted]")].map((g) => g.dataset.id)
+  const faded = (c: HTMLElement) =>
+    [...c.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-kind]")]
+      .filter((g) => g.style.opacity)
+      .map((g) => g.dataset.id)
 
   it("draws highlighted annotations in the selected ink at 3 px, in their own line style, and fades the rest", () => {
-    const { container } = render(<AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={annotations} highlighted={["fork", "nope"]} />)
+    const { container } = render(
+      <AnnotatedImage
+        src={src}
+        width={640}
+        height={480}
+        label="Camera 2"
+        annotations={annotations}
+        highlighted={["fork", "nope"]}
+      />,
+    )
     expect(lit(container)).toEqual(["fork"])
     expect(faded(container).sort()).toEqual(["person", "spill"])
     const ink = container.querySelector('g[data-id="fork"] path.stroke-annotate-selected')!
@@ -188,8 +251,18 @@ describe("AnnotatedImage, linked from outside", () => {
     expect(container.querySelectorAll('g[data-id="fork"] path[stroke-linecap="square"]')).toHaveLength(0)
   })
 
-  it("shows the highlighted ones' words with showLabels=\"selected\"", () => {
-    const { container } = render(<AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={annotations} highlighted={["spill"]} showLabels="selected" />)
+  it('shows the highlighted ones\' words with showLabels="selected"', () => {
+    const { container } = render(
+      <AnnotatedImage
+        src={src}
+        width={640}
+        height={480}
+        label="Camera 2"
+        annotations={annotations}
+        highlighted={["spill"]}
+        showLabels="selected"
+      />,
+    )
     expect([...container.querySelectorAll("span.absolute.block")].map((s) => s.textContent)).toEqual(["spill 0.60"])
   })
 
@@ -207,7 +280,9 @@ describe("AnnotatedImage, linked from outside", () => {
       />,
     )
     const spill = screen.getByRole("button", { name: "spill, predicted, 0.60" })
-    expect(document.getElementById(spill.getAttribute("aria-describedby")!)!.textContent).toBe("In the text: a wet patch")
+    expect(document.getElementById(spill.getAttribute("aria-describedby")!)!.textContent).toBe(
+      "In the text: a wet patch",
+    )
     expect(screen.getByRole("button", { name: "forklift, ground truth" }).getAttribute("aria-describedby")).toBeNull()
     fireEvent.pointerEnter(spill, { pointerType: "touch" })
     expect(active).not.toHaveBeenCalled()

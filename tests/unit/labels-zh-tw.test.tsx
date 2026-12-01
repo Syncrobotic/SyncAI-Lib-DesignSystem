@@ -19,7 +19,13 @@ const exportName = (component: string) => `${component[0]!.toLowerCase()}${compo
 
 const withLabels = Object.entries(props as unknown as Record<string, Part[] | string>)
   .filter((e): e is [string, Part[]] => Array.isArray(e[1]))
-  .flatMap(([, parts]) => parts.flatMap((part) => part.props.filter((p) => p.name === "labels" && p.keys?.length).map((p) => ({ component: part.name, keys: p.keys! }))))
+  .flatMap(([, parts]) =>
+    parts.flatMap((part) =>
+      part.props
+        .filter((p) => p.name === "labels" && p.keys?.length)
+        .map((p) => ({ component: part.name, keys: p.keys! })),
+    ),
+  )
 
 describe("labels-zh-tw", () => {
   it("has an object for every component with labels, holding every key", () => {
@@ -40,11 +46,15 @@ describe("labels-zh-tw", () => {
           const src = readFileSync(`${d}/${f}`, "utf8")
           // A labels prop written inline has no type to translate against: name it (XxxLabels) so the pack can follow.
           expect(src, `${f}: a labels prop needs a named type`).not.toMatch(/\blabels\??:\s*\{/)
-          return [...src.matchAll(/\blabels\??:\s*(?:Partial<)?(\w+)Labels\b|Labelled<(\w+)Labels>/g)].map((m) => ({ file: f, type: m[1] ?? m[2] }))
+          return [...src.matchAll(/\blabels\??:\s*(?:Partial<)?(\w+)Labels\b|Labelled<(\w+)Labels>/g)].map((m) => ({
+            file: f,
+            type: m[1] ?? m[2],
+          }))
         }),
     )
     expect(wanted.length).toBeGreaterThan(15)
-    for (const { file, type } of wanted) expect(pack[`${type[0]!.toLowerCase()}${type.slice(1)}Labels`], `${type}Labels in ${file}`).toBeTypeOf("object")
+    for (const { file, type } of wanted)
+      expect(pack[`${type[0]!.toLowerCase()}${type.slice(1)}Labels`], `${type}Labels in ${file}`).toBeTypeOf("object")
   })
 
   it("writes Traditional Chinese with Taiwan terms, not Simplified or mainland ones", () => {
@@ -53,7 +63,21 @@ describe("labels-zh-tw", () => {
     for (const ch of "设视频网络连载击据错误选择删录页钮键这个们时间为说")
       expect(src.includes(ch), `Simplified character ${ch}`).toBe(false)
     // Mainland terms, written in Traditional characters, that Taiwan says differently.
-    for (const term of ["文件", "設置", "視頻", "網絡", "連接", "信息", "默認", "屏幕", "鼠標", "軟件", "加載", "保存", "菜單"])
+    for (const term of [
+      "文件",
+      "設置",
+      "視頻",
+      "網絡",
+      "連接",
+      "信息",
+      "默認",
+      "屏幕",
+      "鼠標",
+      "軟件",
+      "加載",
+      "保存",
+      "菜單",
+    ])
       expect(src.includes(term), `mainland term ${term}`).toBe(false)
     // The kit's own terms.
     expect(zh.alarmListLabels.title).toBe("警報")

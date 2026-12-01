@@ -19,11 +19,14 @@ const PLAIN = "0E1116 F0F3F6"
 
 /** shiki's HTML with its token colours as classes (see `pairs`). */
 export function compact(html: string) {
-  return html.replace(/<span style="--shiki-light:#(\w{6});--shiki-dark:#(\w{6})">([^<]*)<\/span>/g, (span, light: string, dark: string, text: string) => {
-    const pair = `${light} ${dark}`
-    if (pair === PLAIN) return text
-    return pairs[pair] ? `<span class="${pairs[pair]}">${text}</span>` : span
-  })
+  return html.replace(
+    /<span style="--shiki-light:#(\w{6});--shiki-dark:#(\w{6})">([^<]*)<\/span>/g,
+    (span, light: string, dark: string, text: string) => {
+      const pair = `${light} ${dark}`
+      if (pair === PLAIN) return text
+      return pairs[pair] ? `<span class="${pairs[pair]}">${text}</span>` : span
+    },
+  )
 }
 
 // "text" is prose to paste (a prompt to an agent): no colours, so nothing in it looks like code it is not.

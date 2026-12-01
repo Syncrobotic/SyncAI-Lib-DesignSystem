@@ -65,7 +65,9 @@ describe("toast", () => {
   })
 
   it("pauses the timers while the pointer is on the stack, and spreads it out", () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"] })
+    vi.useFakeTimers({
+      toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"],
+    })
     render(<Toaster />)
     act(() => {
       toast({ title: "Saved" })
@@ -91,7 +93,9 @@ describe("toast", () => {
   })
 
   it("collapses and runs the timers again after a toast is dismissed with the pointer", () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"] })
+    vi.useFakeTimers({
+      toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"],
+    })
     render(<Toaster />)
     act(() => {
       toast({ title: "Saved" })
@@ -119,7 +123,9 @@ describe("toast", () => {
   })
 
   it("stays spread, timers paused, while the keyboard is in the stack", () => {
-    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"] })
+    vi.useFakeTimers({
+      toFake: ["setTimeout", "clearTimeout", "Date", "requestAnimationFrame", "cancelAnimationFrame"],
+    })
     render(<Toaster />)
     act(() => {
       toast({ title: "Saved" })

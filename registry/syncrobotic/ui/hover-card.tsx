@@ -1,4 +1,4 @@
-// @syncrobotic/hover-card v0.53.0 · update: npx shadcn add @syncrobotic/hover-card --overwrite
+// @syncrobotic/hover-card v0.64.0 · update: npx shadcn add @syncrobotic/hover-card --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,7 +10,11 @@ import { cn } from "@/lib/utils"
  * Touch never shows it and screen readers are not told, so nothing in it is a control. Opens after 500 ms (no flashing
  * across a table of links) and closes after 300 ms (time to cross onto the card).
  */
-export function HoverCard({ openDelay = 500, closeDelay = 300, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
+export function HoverCard({
+  openDelay = 500,
+  closeDelay = 300,
+  ...props
+}: React.ComponentProps<typeof HoverCardPrimitive.Root>) {
   return <HoverCardPrimitive.Root openDelay={openDelay} closeDelay={closeDelay} {...props} />
 }
 
@@ -20,7 +24,13 @@ export function HoverCardTrigger(props: React.ComponentProps<typeof HoverCardPri
 }
 
 /** The card: styled like PopoverContent, 288 px wide. It keeps 8 px from the screen's edges, the app shell's gutter. */
-export function HoverCardContent({ className, align = "center", sideOffset = 8, collisionPadding = 8, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
+export function HoverCardContent({
+  className,
+  align = "center",
+  sideOffset = 8,
+  collisionPadding = 8,
+  ...props
+}: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
   return (
     <HoverCardPrimitive.Portal>
       <HoverCardPrimitive.Content
@@ -30,7 +40,7 @@ export function HoverCardContent({ className, align = "center", sideOffset = 8, 
         collisionPadding={collisionPadding}
         // focus-ring: the card never takes focus (focus stays on its link, which shows its own ring); nothing in it is a control.
         className={cn(
-          "z-50 w-72 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-overlay ring-1 ring-border outline-none data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+          "z-50 w-72 rounded-md bg-popover p-4 text-sm text-popover-foreground shadow-overlay ring-1 ring-border outline-none data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           className,
         )}
         {...props}

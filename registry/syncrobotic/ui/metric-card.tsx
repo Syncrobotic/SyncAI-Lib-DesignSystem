@@ -1,4 +1,4 @@
-// @syncrobotic/metric-card v0.53.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
+// @syncrobotic/metric-card v0.64.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
 import * as React from "react"
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -18,7 +18,12 @@ export type MetricCardLabels = {
   unavailable?: string
 }
 
-const defaultLabels: Required<MetricCardLabels> = { better: ", better", worse: ", worse", loading: "Loading", unavailable: "Not available" }
+const defaultLabels: Required<MetricCardLabels> = {
+  better: ", better",
+  worse: ", worse",
+  loading: "Loading",
+  unavailable: "Not available",
+}
 
 // Only a change for the worse gets colour. Good news and the sparkline stay neutral, so the bad number is the one you see.
 const trendText = { good: "text-foreground", bad: "text-danger", flat: "text-muted-foreground" } as const
@@ -30,10 +35,24 @@ const trendText = { good: "text-foreground", bad: "text-danger", flat: "text-mut
 function Sparkline({ series, className }: { series: number[]; className?: string }) {
   const min = Math.min(...series)
   const max = Math.max(...series)
-  const points = series.map((v, i) => `${(i / (series.length - 1)) * 100},${max === min ? 50 : 100 - ((v - min) / (max - min)) * 100}`).join(" ")
+  const points = series
+    .map((v, i) => `${(i / (series.length - 1)) * 100},${max === min ? 50 : 100 - ((v - min) / (max - min)) * 100}`)
+    .join(" ")
   return (
-    <svg aria-hidden="true" viewBox="-2 -6 104 112" preserveAspectRatio="none" className={cn("h-8 w-24 min-w-0 shrink text-muted-foreground", className)}>
-      <polyline points={points} fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+    <svg
+      aria-hidden="true"
+      viewBox="-2 -6 104 112"
+      preserveAspectRatio="none"
+      className={cn("h-8 w-24 min-w-0 shrink text-muted-foreground", className)}
+    >
+      <polyline
+        points={points}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -108,7 +127,8 @@ export function MetricCard({
       // change on a line of its own moves every value in the row down together: the values stay on one line.
       className={cn(
         "gap-3 [[data-slot=metric-grid]>&]:row-span-2 [[data-slot=metric-grid]>&]:grid [[data-slot=metric-grid]>&]:grid-cols-1 [[data-slot=metric-grid]>&]:grid-rows-subgrid",
-        href && "press relative hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
+        href &&
+          "relative press hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
         className,
       )}
       {...props}
@@ -120,7 +140,11 @@ export function MetricCard({
         <span className="text-sm text-muted-foreground">
           {href ? (
             // focus-ring: the whole card draws the ring (has-[a:focus-visible] on the card), since the link covers it.
-            <Link data-slot="metric-card-link" href={href} className="inline-flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-[inherit]">
+            <Link
+              data-slot="metric-card-link"
+              href={href}
+              className="inline-flex items-center gap-2 outline-none after:absolute after:inset-0 after:rounded-[inherit]"
+            >
               {label}
               <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
             </Link>
@@ -145,7 +169,9 @@ export function MetricCard({
               {unit && <span className="text-sm text-muted-foreground">{unit}</span>}
             </span>
           )}
-          {!loading && !missing && series && series.length > 1 && <Sparkline series={series} className="max-sm:h-6 max-sm:w-full" />}
+          {!loading && !missing && series && series.length > 1 && (
+            <Sparkline series={series} className="max-sm:h-6 max-sm:w-full" />
+          )}
         </div>
         {loading ? (
           <Bone className="h-5 w-10" />

@@ -112,7 +112,8 @@ const labels: Partial<DataGridLabels> = {
 }`
 
 const mono = "font-mono text-sm"
-const linkCls = "whitespace-nowrap font-mono text-sm underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+const linkCls =
+  "whitespace-nowrap font-mono text-sm underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
 
 function ItemLink({ item, names }: { item: string; names: string[] }) {
   const text = names.join(", ")
@@ -162,7 +163,7 @@ export default function LocalisationPage() {
 
       <H2 id="zh-tw">Traditional Chinese, ready-made</H2>
       <P text="For a Taiwan console, install the kit's own Traditional Chinese words instead of writing them: `labels-zh-tw` exports one object per component that takes `labels` (`dataGridLabels`, `stopButtonLabels`, `robotMapLabels`…), and `locale` (`&quot;zh-TW&quot;`). The wording is Taiwan usage (檔案, 設定, 影片, 連線, 網路) with the kit's terms: 警報 for alarm, 急停 for emergency stop, 機器人, 任務. Words that hold a number or a unit stay functions, so counts, distances and durations are written as the English ones are." />
-      <P text="Each object is typed with its component's labels type, so when an update adds a key the file stops compiling until it has the Chinese word. Spread one to change a word: `{ ...dataGridLabels, empty: &quot;沒有符合的機器人&quot; }`." />
+      <P text='Each object is typed with its component&apos;s labels type, so when an update adds a key the file stops compiling until it has the Chinese word. Spread one to change a word: `{ ...dataGridLabels, empty: "沒有符合的機器人" }`.' />
       <div className="flex flex-col gap-4">
         <CodeBlock code={packInstall} lang="bash" title="Terminal" />
         <CodeBlock code={packUsage} lang="tsx" title="app/(app)/charging/charge-window.tsx" />
@@ -191,11 +192,13 @@ export default function LocalisationPage() {
       />
       <P
         className="pt-3"
-        text="Calendar takes react-day-picker's own `locale` and `labels` (`import { zhTW } from &quot;react-day-picker/locale/zh-TW&quot;`, one module per language; `react-day-picker/locale` exports the same objects): month names, weekdays and its buttons follow it."
+        text='Calendar takes react-day-picker&apos;s own `locale` and `labels` (`import { zhTW } from "react-day-picker/locale/zh-TW"`, one module per language; `react-day-picker/locale` exports the same objects): month names, weekdays and its buttons follow it.'
       />
 
       <H2 id="labels">Every component&apos;s labels</H2>
-      <P text={`${labelTables} components, each key with its English default and what it is. Functions receive the number or name to place in the sentence.`} />
+      <P
+        text={`${labelTables} components, each key with its English default and what it is. Functions receive the number or name to place in the sentence.`}
+      />
       <LabelCatalog />
       <Pager {...startNeighbours("/docs/localisation")} />
     </article>

@@ -1,4 +1,4 @@
-// @syncrobotic/point-cloud v0.53.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
+// @syncrobotic/point-cloud v0.64.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
 "use client"
 
 import * as React from "react"
@@ -93,7 +93,8 @@ export const defaultPointCloudLabels: PointCloudLabels = {
   lastScan: (time) => `last scan ${time}`,
   formatTime: (d) => formatClockTime(d),
   noWebGL: "This browser cannot draw the 3D view.",
-  noWebGLHint: "WebGL 2 is turned off or not supported. Turn on hardware acceleration, or open this page in a current browser.",
+  noWebGLHint:
+    "WebGL 2 is turned off or not supported. Turn on hardware acceleration, or open this page in a current browser.",
   contextLost: "Restoring the 3D view…",
   resetView: "Reset view",
   fit: "Fit to points",
@@ -169,7 +170,12 @@ export function pointCloudBounds(points: Float32Array): PointCloudBounds | null 
  * The camera at `yaw` and `pitch` that keeps every corner of `bounds` in view at `aspect`, so a long flat cloud fills the
  * view. With no bounds it frames ten metres square round the origin.
  */
-export function fitPointCloudCamera(bounds: PointCloudBounds | null, aspect: number, yaw = DEFAULT_YAW, pitch = DEFAULT_PITCH): PointCloudCamera {
+export function fitPointCloudCamera(
+  bounds: PointCloudBounds | null,
+  aspect: number,
+  yaw = DEFAULT_YAW,
+  pitch = DEFAULT_PITCH,
+): PointCloudCamera {
   const min = bounds?.min ?? [-5, -5, 0]
   const max = bounds?.max ?? [5, 5, 0]
   const target: [number, number, number] = [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2]
@@ -206,7 +212,9 @@ export function pointCloudWheelZoom(deltaY: number, deltaMode: number, pageHeigh
 
 /** The camera moved closer by `factor` (above 1 zooms in, below 1 out). */
 export function zoomPointCloudCamera(c: PointCloudCamera, factor: number): PointCloudCamera {
-  return factor > 0 && Number.isFinite(factor) ? { ...c, distance: clamp(c.distance / factor, MIN_DISTANCE, MAX_DISTANCE) } : c
+  return factor > 0 && Number.isFinite(factor)
+    ? { ...c, distance: clamp(c.distance / factor, MIN_DISTANCE, MAX_DISTANCE) }
+    : c
 }
 
 /** The eye's right and up directions in the world, for panning and for the axes gizmo. */
@@ -233,7 +241,11 @@ export function panPointCloudCamera(c: PointCloudCamera, dx: number, dy: number,
   const t = c.target
   return {
     ...c,
-    target: [t[0] - (right[0] * dx - up[0] * dy) * perPx, t[1] - (right[1] * dx - up[1] * dy) * perPx, t[2] - (right[2] * dx - up[2] * dy) * perPx],
+    target: [
+      t[0] - (right[0] * dx - up[0] * dy) * perPx,
+      t[1] - (right[1] * dx - up[1] * dy) * perPx,
+      t[2] - (right[2] * dx - up[2] * dy) * perPx,
+    ],
   }
 }
 
@@ -254,9 +266,13 @@ export function pointCloudCameraForKey(
     case "ArrowRight":
       return e.shiftKey ? panPointCloudCamera(c, step, 0, viewHeight) : { ...c, yaw: c.yaw - KEY_YAW }
     case "ArrowUp":
-      return e.shiftKey ? panPointCloudCamera(c, 0, -step, viewHeight) : { ...c, pitch: clamp(c.pitch + KEY_PITCH, -PITCH_LIMIT, PITCH_LIMIT) }
+      return e.shiftKey
+        ? panPointCloudCamera(c, 0, -step, viewHeight)
+        : { ...c, pitch: clamp(c.pitch + KEY_PITCH, -PITCH_LIMIT, PITCH_LIMIT) }
     case "ArrowDown":
-      return e.shiftKey ? panPointCloudCamera(c, 0, step, viewHeight) : { ...c, pitch: clamp(c.pitch - KEY_PITCH, -PITCH_LIMIT, PITCH_LIMIT) }
+      return e.shiftKey
+        ? panPointCloudCamera(c, 0, step, viewHeight)
+        : { ...c, pitch: clamp(c.pitch - KEY_PITCH, -PITCH_LIMIT, PITCH_LIMIT) }
     case "+":
     case "=":
       return zoomPointCloudCamera(c, KEY_ZOOM)
@@ -378,7 +394,11 @@ function perspective(fovy: number, aspect: number, near: number, far: number) {
 
 function viewMatrix(c: PointCloudCamera) {
   const { back, right, up } = cameraBasis(c)
-  const eye = [c.target[0] + back[0] * c.distance, c.target[1] + back[1] * c.distance, c.target[2] + back[2] * c.distance] as const
+  const eye = [
+    c.target[0] + back[0] * c.distance,
+    c.target[1] + back[1] * c.distance,
+    c.target[2] + back[2] * c.distance,
+  ] as const
   const dot = (a: readonly number[], b: readonly number[]) => a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!
   // prettier-ignore
   return new Float32Array([
@@ -514,7 +534,13 @@ type Resources = {
     ramp: WebGLUniformLocation | null
     round: WebGLUniformLocation | null
   }
-  lines: { program: WebGLProgram; vao: WebGLVertexArrayObject; buffer: WebGLBuffer; mvp: WebGLUniformLocation | null; color: WebGLUniformLocation | null }
+  lines: {
+    program: WebGLProgram
+    vao: WebGLVertexArrayObject
+    buffer: WebGLBuffer
+    mvp: WebGLUniformLocation | null
+    color: WebGLUniformLocation | null
+  }
   maxPointSize: number
 }
 
@@ -549,7 +575,12 @@ function createResources(gl: WebGL2RenderingContext): Resources | null {
       ramp: gl.getUniformLocation(pp, "u_ramp"),
       round: gl.getUniformLocation(pp, "u_round"),
     },
-    lines: { program: lp, ...vao(12, 3), mvp: gl.getUniformLocation(lp, "u_mvp"), color: gl.getUniformLocation(lp, "u_color") },
+    lines: {
+      program: lp,
+      ...vao(12, 3),
+      mvp: gl.getUniformLocation(lp, "u_mvp"),
+      color: gl.getUniformLocation(lp, "u_color"),
+    },
     maxPointSize: range?.[1] ?? 64,
   }
 }
@@ -708,7 +739,11 @@ class Renderer {
       const e = easeStandard(t)
       const lerp = (a: number, b: number) => a + (b - a) * e
       this.camera = {
-        target: [lerp(from.target[0], to.target[0]), lerp(from.target[1], to.target[1]), lerp(from.target[2], to.target[2])],
+        target: [
+          lerp(from.target[0], to.target[0]),
+          lerp(from.target[1], to.target[1]),
+          lerp(from.target[2], to.target[2]),
+        ],
         yaw: from.yaw + turn * e,
         pitch: lerp(from.pitch, to.pitch),
         // Distance moves on a log scale, so each step of the glide looks the same size.
@@ -764,7 +799,10 @@ class Renderer {
       : 10
     const near = Math.max(0.01, c.distance / 1000)
     const far = c.distance + radius * 4 + 100
-    const mvp = multiply(perspective(FOV, this.canvas.width / Math.max(1, this.canvas.height), near, far), viewMatrix(c))
+    const mvp = multiply(
+      perspective(FOV, this.canvas.width / Math.max(1, this.canvas.height), near, far),
+      viewMatrix(c),
+    )
 
     // The grid first, recessive and translucent, without writing depth so no point is hidden behind a hairline.
     gl.enable(gl.BLEND)
@@ -840,7 +878,13 @@ class Renderer {
  * Canvas, grid GrayText, robot Highlight), where the tokens may all resolve to one colour and the points would vanish.
  */
 export function pointCloudPaletteSources(colorBy: PointCloudColorBy, forced = false) {
-  if (forced) return { background: "Canvas", grid: "GrayText", robot: "Highlight", ramp: Array<string>(RAMP_STOPS).fill("CanvasText") }
+  if (forced)
+    return {
+      background: "Canvas",
+      grid: "GrayText",
+      robot: "Highlight",
+      ramp: Array<string>(RAMP_STOPS).fill("CanvasText"),
+    }
   const ramp = Array.from({ length: RAMP_STOPS }, (_, i) => {
     if (colorBy === "none") return "var(--map-point)"
     const pct = RAMP_FLOOR + ((100 - RAMP_FLOOR) * i) / (RAMP_STOPS - 1)
@@ -877,7 +921,12 @@ function readPalette(el: HTMLElement, colorBy: PointCloudColorBy, forced: boolea
     seen.set(css, c)
     ramp.set(c.slice(0, 3), i * 3)
   })
-  const palette: Palette = { background: read(sources.background), grid: read(sources.grid), robot: read(sources.robot), ramp }
+  const palette: Palette = {
+    background: read(sources.background),
+    grid: read(sources.grid),
+    robot: read(sources.robot),
+    ramp,
+  }
   probe.remove()
   return paint ? palette : null
 }
@@ -984,14 +1033,21 @@ export function PointCloud({
   const gizmoRef = React.useRef<SVGSVGElement>(null)
   const renderer = React.useRef<Renderer | null>(null)
 
-  const colorBy: PointCloudColorBy = colorByProp === "intensity" && !intensity ? "height" : (colorByProp ?? (intensity ? "intensity" : "height"))
+  const colorBy: PointCloudColorBy =
+    colorByProp === "intensity" && !intensity ? "height" : (colorByProp ?? (intensity ? "intensity" : "height"))
   const bounds = React.useMemo(() => pointCloudBounds(points), [points])
   // The fixed range is followed by its two numbers, not the array: an inline `colorRange={[0, 3]}` is a new array on every
   // render of the parent, and depending on it would pack and upload the whole cloud again each time.
   const rangeLo = colorRange?.[0]
   const rangeHi = colorRange?.[1]
   const range = React.useMemo(
-    () => pointCloudColorRange(points, colorBy, intensity, rangeLo !== undefined && rangeHi !== undefined ? [rangeLo, rangeHi] : undefined),
+    () =>
+      pointCloudColorRange(
+        points,
+        colorBy,
+        intensity,
+        rangeLo !== undefined && rangeHi !== undefined ? [rangeLo, rangeHi] : undefined,
+      ),
     [points, colorBy, intensity, rangeLo, rangeHi],
   )
   const footprint = robot === true ? { length: 0.9, width: 0.6 } : robot || null
@@ -1012,21 +1068,25 @@ export function PointCloud({
     const canvas = canvasRef.current
     const root = rootRef.current
     if (!canvas || !root) return
-    const r = new Renderer(canvas, (camera) => {
-      const svg = gizmoRef.current
-      if (!svg) return
-      const words = [...svg.querySelectorAll("text")].map((t) => t.textContent ?? "")
-      pointCloudGizmoLayout(camera, words, GIZMO_ARM).forEach((g, i) => {
-        const line = svg.querySelector<SVGLineElement>(`[data-axis="${i}"] line`)
-        const text = svg.querySelector<SVGTextElement>(`[data-axis="${i}"] text`)
-        line?.setAttribute("x2", g.tip.x.toFixed(1))
-        line?.setAttribute("y2", g.tip.y.toFixed(1))
-        text?.setAttribute("x", g.label.x.toFixed(1))
-        text?.setAttribute("y", g.label.y.toFixed(1))
-      })
-    }, (ms) => {
-      if (frameTimeRef.current) frameTimeRef.current.textContent = frameLabel.current(ms)
-    })
+    const r = new Renderer(
+      canvas,
+      (camera) => {
+        const svg = gizmoRef.current
+        if (!svg) return
+        const words = [...svg.querySelectorAll("text")].map((t) => t.textContent ?? "")
+        pointCloudGizmoLayout(camera, words, GIZMO_ARM).forEach((g, i) => {
+          const line = svg.querySelector<SVGLineElement>(`[data-axis="${i}"] line`)
+          const text = svg.querySelector<SVGTextElement>(`[data-axis="${i}"] text`)
+          line?.setAttribute("x2", g.tip.x.toFixed(1))
+          line?.setAttribute("y2", g.tip.y.toFixed(1))
+          text?.setAttribute("x", g.label.x.toFixed(1))
+          text?.setAttribute("y", g.label.y.toFixed(1))
+        })
+      },
+      (ms) => {
+        if (frameTimeRef.current) frameTimeRef.current.textContent = frameLabel.current(ms)
+      },
+    )
     renderer.current = r
     const start = () => status.set(r.start() ? "ready" : "unsupported")
     const onLost = (e: Event) => {
@@ -1107,8 +1167,22 @@ export function PointCloud({
     return () => clearTimeout(id)
   }, [scanKey, receivedAt, staleAfterMs])
 
-  const state: PointCloudState = loading ? "loading" : error ? "error" : gl === "unsupported" ? "no-webgl" : !bounds ? "empty" : "ready"
-  const stale = staleAfterMs !== null && Number.isFinite(staleAfterMs) && staleOn !== null && staleOn.key === scanKey && state !== "loading" && state !== "error"
+  const state: PointCloudState = loading
+    ? "loading"
+    : error
+      ? "error"
+      : gl === "unsupported"
+        ? "no-webgl"
+        : !bounds
+          ? "empty"
+          : "ready"
+  const stale =
+    staleAfterMs !== null &&
+    Number.isFinite(staleAfterMs) &&
+    staleOn !== null &&
+    staleOn.key === scanKey &&
+    state !== "loading" &&
+    state !== "error"
   const interactive = state === "ready" && gl === "ready"
 
   // Buttons and the 0 key glide to the new view at --motion-base; with reduced motion, or no motion token in the page,
@@ -1211,14 +1285,19 @@ export function PointCloud({
         ? [typeof error === "string" ? error : l.error]
         : state === "empty"
           ? [l.empty, lastScan]
-          : [state === "no-webgl" ? l.noWebGL : "", l.count(count), bounds ? l.bounds(bounds) : "", footprint ? l.robotAtOrigin : "", lastScan]
+          : [
+              state === "no-webgl" ? l.noWebGL : "",
+              l.count(count),
+              bounds ? l.bounds(bounds) : "",
+              footprint ? l.robotAtOrigin : "",
+              lastScan,
+            ]
   )
     .filter(Boolean)
     // Sentences are joined with full stops, so a label's own closing stop is dropped rather than doubled.
     .map((part) => part.replace(/\.$/, ""))
     .join(". ")
-  const statusLine =
-    state === "loading" ? l.loading : gl === "lost" ? l.contextLost : lastScan
+  const statusLine = state === "loading" ? l.loading : gl === "lost" ? l.contextLost : lastScan
 
   // The description: the summary at once when the view's state changes, and otherwise at most every SUMMARY_EVERY_MS, so a
   // live cloud's count and extent do not change it at the sensor's rate. The state is compared during render, as the
@@ -1288,7 +1367,11 @@ export function PointCloud({
           <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className={cn("block size-full transition-opacity duration-(--motion-base) ease-(--ease-standard)", state !== "ready" && "invisible", stale && "opacity-50")}
+            className={cn(
+              "block size-full transition-opacity duration-(--motion-base) ease-(--ease-standard)",
+              state !== "ready" && "invisible",
+              stale && "opacity-50",
+            )}
           />
         </div>
 
@@ -1318,7 +1401,12 @@ export function PointCloud({
 
         {(state === "empty" || state === "no-webgl") && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center p-4">
-            <EmptyState variant="overlay" icon={Radar} title={state === "empty" ? l.empty : l.noWebGL} description={state === "no-webgl" ? l.noWebGLHint : undefined} />
+            <EmptyState
+              variant="overlay"
+              icon={Radar}
+              title={state === "empty" ? l.empty : l.noWebGL}
+              description={state === "no-webgl" ? l.noWebGLHint : undefined}
+            />
           </div>
         )}
 
@@ -1331,10 +1419,11 @@ export function PointCloud({
         {stale && staleOn && (
           <ViewportOverlay position="top-left">
             <ViewportPanel as="p" data-slot="point-cloud-stale" className="flex items-center gap-2">
-            <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
-            <span>
-              <span className="font-medium">{l.stale}</span> · <span className="tabular-nums">{l.lastScan(l.formatTime(new Date(staleOn.at)))}</span>
-            </span>
+              <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
+              <span>
+                <span className="font-medium">{l.stale}</span> ·{" "}
+                <span className="tabular-nums">{l.lastScan(l.formatTime(new Date(staleOn.at)))}</span>
+              </span>
             </ViewportPanel>
           </ViewportOverlay>
         )}
@@ -1349,8 +1438,25 @@ export function PointCloud({
           >
             {[l.axisX, l.axisY, l.axisZ].map((word, i) => (
               <g key={i} data-axis={i}>
-                <line x1="0" y1="0" x2="0" y2="0" strokeWidth={i === 2 ? 2 : 1.5} strokeDasharray={i === 1 ? "3 2" : undefined} className="stroke-muted-foreground" />
-                <text x="0" y="0" textAnchor="middle" dominantBaseline="central" className="fill-foreground font-mono" paintOrder="stroke" strokeWidth="3" stroke="var(--map)">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="0"
+                  strokeWidth={i === 2 ? 2 : 1.5}
+                  strokeDasharray={i === 1 ? "3 2" : undefined}
+                  className="stroke-muted-foreground"
+                />
+                <text
+                  x="0"
+                  y="0"
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="fill-foreground font-mono"
+                  paintOrder="stroke"
+                  strokeWidth="3"
+                  stroke="var(--map)"
+                >
                   {word}
                 </text>
               </g>
@@ -1375,12 +1481,15 @@ export function PointCloud({
       </div>
 
       {state === "ready" && (
-        <div data-slot="point-cloud-footer" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        <div
+          data-slot="point-cloud-footer"
+          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground"
+        >
           <p className="flex items-center gap-2 tabular-nums">
             <span>{l.count(count)}</span>
             {gl === "ready" && count > 0 && (
               // Empty until the camera first moves; the separator hides with it.
-              <span ref={frameTimeRef} className="empty:hidden before:mr-2 before:content-['·']" />
+              <span ref={frameTimeRef} className="before:mr-2 before:content-['·'] empty:hidden" />
             )}
           </p>
           {range && count > 0 && (

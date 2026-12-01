@@ -1,10 +1,15 @@
-// @syncrobotic/permission-matrix v0.61.0 · update: npx shadcn add @syncrobotic/permission-matrix --overwrite
+// @syncrobotic/permission-matrix v0.64.0 · update: npx shadcn add @syncrobotic/permission-matrix --overwrite
 "use client"
 
 import { Check, Minus } from "lucide-react"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Code } from "@/registry/syncrobotic/ui/code"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 
@@ -74,7 +79,16 @@ export type PermissionMatrixContentProps = {
  * Which role holds which permission, as a read-only reference: one table per axis, permission strings as rows grouped by
  * resource, roles as columns. It documents the server's bundles and decides nothing.
  */
-export function PermissionMatrixContent({ axes, resourceLabels, state = "ready", error, onRetry, headingLevel = 1, locale, labels }: PermissionMatrixContentProps) {
+export function PermissionMatrixContent({
+  axes,
+  resourceLabels,
+  state = "ready",
+  error,
+  onRetry,
+  headingLevel = 1,
+  locale,
+  labels,
+}: PermissionMatrixContentProps) {
   const l = { ...defaultPermissionMatrixLabels, ...labels }
   const heading = headingLevel === 1 ? "h2" : "h3"
   return (
@@ -91,7 +105,12 @@ export function PermissionMatrixContent({ axes, resourceLabels, state = "ready",
                 description={
                   <>
                     {axis.description && <span className="block">{axis.description}</span>}
-                    <span className="block tabular-nums">{l.summary(formatCount(axis.permissions.length, { locale }), formatCount(axis.roles.length, { locale }))}</span>
+                    <span className="block tabular-nums">
+                      {l.summary(
+                        formatCount(axis.permissions.length, { locale }),
+                        formatCount(axis.roles.length, { locale }),
+                      )}
+                    </span>
                   </>
                 }
               />
@@ -121,10 +140,15 @@ export function PermissionMatrixContent({ axes, resourceLabels, state = "ready",
                       {rows.map((p) => (
                         <TableRow key={p.value}>
                           {/* The permission stays in view while a phone scrolls the roles under it. */}
-                          <TableHead scope="row" className="sticky left-0 z-10 h-auto bg-card py-2 font-normal whitespace-normal">
+                          <TableHead
+                            scope="row"
+                            className="sticky left-0 z-10 h-auto bg-card py-2 font-normal whitespace-normal"
+                          >
                             <span className="flex flex-col items-start gap-1">
                               <Code>{p.value}</Code>
-                              {(p.label || p.description) && <span className="text-xs text-muted-foreground">{p.label ?? p.description}</span>}
+                              {(p.label || p.description) && (
+                                <span className="text-xs text-muted-foreground">{p.label ?? p.description}</span>
+                              )}
                             </span>
                           </TableHead>
                           {axis.roles.map((r) => {
@@ -132,7 +156,11 @@ export function PermissionMatrixContent({ axes, resourceLabels, state = "ready",
                             return (
                               <TableCell key={r.id} className="text-center" data-granted={on || undefined}>
                                 {/* Granted is ink, not green: a reference, not a status. */}
-                                {on ? <Check aria-hidden="true" className="inline size-4 text-foreground" /> : <Minus aria-hidden="true" className="inline size-4 text-muted-foreground" />}
+                                {on ? (
+                                  <Check aria-hidden="true" className="inline size-4 text-foreground" />
+                                ) : (
+                                  <Minus aria-hidden="true" className="inline size-4 text-muted-foreground" />
+                                )}
                                 <span className="sr-only">{on ? l.granted : l.notGranted}</span>
                               </TableCell>
                             )
@@ -151,7 +179,17 @@ export function PermissionMatrixContent({ axes, resourceLabels, state = "ready",
   )
 }
 
-const systemPermissions = ["users:read", "users:write", "projects:read", "projects:write", "audit-logs:read", "billing:read", "billing:write", "support:read", "support:write"]
+const systemPermissions = [
+  "users:read",
+  "users:write",
+  "projects:read",
+  "projects:write",
+  "audit-logs:read",
+  "billing:read",
+  "billing:write",
+  "support:read",
+  "support:write",
+]
 const projectPermissions = [
   "project:read",
   "project:write",
@@ -183,7 +221,14 @@ export const samplePermissionAxes: PermissionAxis[] = [
       "super-admin": systemPermissions,
       "platform-manager": ["users:read", "users:write", "projects:read", "projects:write", "audit-logs:read"],
       "billing-manager": ["users:read", "projects:read", "audit-logs:read", "billing:read", "billing:write"],
-      "support-agent": ["users:read", "projects:read", "audit-logs:read", "billing:read", "support:read", "support:write"],
+      "support-agent": [
+        "users:read",
+        "projects:read",
+        "audit-logs:read",
+        "billing:read",
+        "support:read",
+        "support:write",
+      ],
     },
   },
   {
@@ -199,7 +244,18 @@ export const samplePermissionAxes: PermissionAxis[] = [
     ],
     bundles: {
       owner: projectPermissions,
-      admin: ["project:read", "project:write", "members:read", "members:write", "apikeys:read", "apikeys:write", "webhooks:read", "webhooks:write", "devices:read", "devices:write"],
+      admin: [
+        "project:read",
+        "project:write",
+        "members:read",
+        "members:write",
+        "apikeys:read",
+        "apikeys:write",
+        "webhooks:read",
+        "webhooks:write",
+        "devices:read",
+        "devices:write",
+      ],
       member: ["project:read", "members:read", "devices:read"],
       viewer: ["project:read", "members:read", "devices:read"],
     },

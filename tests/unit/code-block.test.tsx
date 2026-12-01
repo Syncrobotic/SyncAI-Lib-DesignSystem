@@ -57,7 +57,9 @@ describe("CodeBlock", () => {
     expect(container.querySelectorAll("pre wbr")).toHaveLength(1)
     // A scheme stays with its host.
     const { container: url } = render(<CodeBlock code="dvc import https://git.example.com/data" wrap="words" />)
-    expect([...url.querySelectorAll("pre .whitespace-nowrap")].map((s) => s.textContent)).toContain("https://git.example.com/")
+    expect([...url.querySelectorAll("pre .whitespace-nowrap")].map((s) => s.textContent)).toContain(
+      "https://git.example.com/",
+    )
   })
 
   it("source scrolls in a box that takes focus and is named by the title", () => {

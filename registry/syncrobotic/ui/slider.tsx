@@ -1,4 +1,4 @@
-// @syncrobotic/slider v0.53.0 · update: npx shadcn add @syncrobotic/slider --overwrite
+// @syncrobotic/slider v0.64.0 · update: npx shadcn add @syncrobotic/slider --overwrite
 "use client"
 
 import * as React from "react"
@@ -26,7 +26,8 @@ export function Slider({
 }) {
   const thumbs = (value ?? defaultValue ?? [min]).length
   const label = props["aria-label"]
-  const nameOf = (i: number) => thumbLabels?.[i] ?? (label && thumbs > 1 ? `${label} ${i === 0 ? "minimum" : "maximum"}` : label)
+  const nameOf = (i: number) =>
+    thumbLabels?.[i] ?? (label && thumbs > 1 ? `${label} ${i === 0 ? "minimum" : "maximum"}` : label)
   return (
     <SliderPrimitive.Root
       data-slot="slider"
@@ -34,7 +35,10 @@ export function Slider({
       value={value}
       min={min}
       max={max}
-      className={cn("relative flex h-(--h-md) w-full touch-none select-none items-center data-disabled:cursor-not-allowed", className)}
+      className={cn(
+        "relative flex h-(--h-md) w-full touch-none items-center select-none data-disabled:cursor-not-allowed",
+        className,
+      )}
       {...props}
     >
       <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-track">

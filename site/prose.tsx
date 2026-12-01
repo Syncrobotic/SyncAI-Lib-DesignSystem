@@ -46,7 +46,15 @@ export function Inline({ text }: { text: string }) {
   )
 }
 
-export function PageTitle({ title, lead, aside }: { title: string; lead?: string; /** Beside the title: a component's version and status. */ aside?: React.ReactNode }) {
+export function PageTitle({
+  title,
+  lead,
+  aside,
+}: {
+  title: string
+  lead?: string
+  /** Beside the title: a component's version and status. */ aside?: React.ReactNode
+}) {
   return (
     <div className="flex flex-col gap-2 pb-8">
       {aside ? (

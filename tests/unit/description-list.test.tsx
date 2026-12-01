@@ -37,7 +37,11 @@ describe("DescriptionList items", () => {
   })
 
   it("hint under the value, mono for ids, an icon before the label", () => {
-    render(<DescriptionList items={[{ label: "Instance ID", value: "7f3a-9c21", mono: true, hint: "Sent by the device", icon: Cpu }]} />)
+    render(
+      <DescriptionList
+        items={[{ label: "Instance ID", value: "7f3a-9c21", mono: true, hint: "Sent by the device", icon: Cpu }]}
+      />,
+    )
     expect(dd("Instance ID").className).toContain("font-mono")
     expect(document.querySelectorAll("dd")[1]!.textContent).toBe("Sent by the device")
     expect(document.querySelector("dt svg")!.getAttribute("aria-hidden")).toBe("true")
@@ -59,7 +63,15 @@ describe("DescriptionList items", () => {
   })
 
   it("zh-TW labels", () => {
-    render(<DescriptionList labels={descriptionListLabels} items={[{ label: "版本", value: null }, { label: "ID", value: "x", copy: true }]} />)
+    render(
+      <DescriptionList
+        labels={descriptionListLabels}
+        items={[
+          { label: "版本", value: null },
+          { label: "ID", value: "x", copy: true },
+        ]}
+      />,
+    )
     expect(dd("版本").textContent).toBe("—未設定")
     expect(screen.getByRole("button", { name: "複製ID" })).toBeTruthy()
   })

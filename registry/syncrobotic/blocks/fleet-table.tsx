@@ -1,4 +1,4 @@
-// @syncrobotic/fleet-table v0.56.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
+// @syncrobotic/fleet-table v0.64.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,8 +12,19 @@ import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
@@ -35,7 +46,13 @@ export type Robot = {
   lastSeenAt?: string
 }
 
-const tones: Record<Robot["status"], Status> = { patrolling: "active", docked: "normal", attention: "warning", stopped: "danger", offline: "offline" }
+const tones: Record<Robot["status"], Status> = {
+  patrolling: "active",
+  docked: "normal",
+  attention: "warning",
+  stopped: "danger",
+  offline: "offline",
+}
 
 export const sampleRobots: Robot[] = [
   { id: "7F3A", name: "Patrol dog 7F3A", status: "patrolling", battery: 72, site: "North gate", lastSeen: "now" },
@@ -88,7 +105,13 @@ export const defaultFleetTableLabels: FleetTableLabels = {
   search: "Search robots",
   searchPlaceholder: "Search name or site",
   columns: { name: "Robot", status: "Status", battery: "Battery", site: "Site", seen: "Last seen" },
-  status: { patrolling: "Patrolling", docked: "Docked", attention: "Needs attention", stopped: "Stopped", offline: "Offline" },
+  status: {
+    patrolling: "Patrolling",
+    docked: "Docked",
+    attention: "Needs attention",
+    stopped: "Stopped",
+    offline: "Offline",
+  },
   battery: (name) => `Battery, ${name}`,
   low: (percent) => `${percent}, low`,
   showOnMap: "Show on map",
@@ -195,17 +218,28 @@ export function FleetTableContent({
   const l = { ...defaultFleetTableLabels, ...labels }
   const write = permissions?.write ?? "devices:write"
   const mayWrite = can ? can(write) : true
-  const [search, setSearch] = useSearchText(query.search, (s) => onQueryChange({ ...query, search: s, page: 1 }), searchDelay)
+  const [search, setSearch] = useSearchText(
+    query.search,
+    (s) => onQueryChange({ ...query, search: s, page: 1 }),
+    searchDelay,
+  )
   const [failure, setFailure] = React.useState<string | null>(null)
   const [clock] = React.useState(() => now?.getTime() ?? Date.now())
   const at = now?.getTime() ?? clock
 
-  const count = (f: FleetTableFilter) => (counts?.[f] === undefined ? "" : ` ${formatCount(counts[f], { compact: true, locale })}`)
+  const count = (f: FleetTableFilter) =>
+    counts?.[f] === undefined ? "" : ` ${formatCount(counts[f], { compact: true, locale })}`
   const sortOf = (id: "name" | "battery" | "lastSeen") =>
     sortable.includes(id)
       ? {
           sort: query.sortBy === id ? (query.order ?? "asc") : (false as const),
-          onSort: () => onQueryChange({ ...query, sortBy: id, order: query.sortBy === id && query.order !== "desc" ? "desc" : "asc", page: 1 }),
+          onSort: () =>
+            onQueryChange({
+              ...query,
+              sortBy: id,
+              order: query.sortBy === id && query.order !== "desc" ? "desc" : "asc",
+              page: 1,
+            }),
         }
       : {}
 
@@ -222,7 +256,13 @@ export function FleetTableContent({
   // word, the battery and the site the line under it; last seen stays in the table.
   const columns: ResponsiveTableColumn<Robot>[] = [
     { id: "name", header: l.columns.name, cell: (r) => r.name, ...sortOf("name") },
-    { id: "status", header: l.columns.status, cell: (r) => <InlineStatus status={tones[r.status]}>{l.status[r.status]}</InlineStatus>, phone: "trailing", className: "w-44" },
+    {
+      id: "status",
+      header: l.columns.status,
+      cell: (r) => <InlineStatus status={tones[r.status]}>{l.status[r.status]}</InlineStatus>,
+      phone: "trailing",
+      className: "w-44",
+    },
     {
       id: "battery",
       header: l.columns.battery,
@@ -231,11 +271,17 @@ export function FleetTableContent({
       className: "w-48",
       ...sortOf("battery"),
     },
-    { id: "site", header: l.columns.site, cell: (r) => r.site, className: "hidden text-muted-foreground lg:table-cell lg:w-40" },
+    {
+      id: "site",
+      header: l.columns.site,
+      cell: (r) => r.site,
+      className: "hidden text-muted-foreground lg:table-cell lg:w-40",
+    },
     {
       id: "seen",
       header: l.columns.seen,
-      cell: (r) => (r.lastSeenAt ? <time dateTime={r.lastSeenAt}>{relative(r.lastSeenAt, at, locale)}</time> : r.lastSeen),
+      cell: (r) =>
+        r.lastSeenAt ? <time dateTime={r.lastSeenAt}>{relative(r.lastSeenAt, at, locale)}</time> : r.lastSeen,
       phone: "hidden",
       className: "hidden text-muted-foreground lg:table-cell lg:w-32",
       ...sortOf("lastSeen"),
@@ -257,7 +303,12 @@ export function FleetTableContent({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className={cn("flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between", state === "forbidden" && "hidden")}>
+      <div
+        className={cn(
+          "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between",
+          state === "forbidden" && "hidden",
+        )}
+      >
         <SegmentedControl
           value={filter}
           onValueChange={(v) => {
@@ -279,7 +330,13 @@ export function FleetTableContent({
           <InputGroupAddon>
             <Search aria-hidden="true" />
           </InputGroupAddon>
-          <Input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={l.searchPlaceholder} aria-label={l.search} />
+          <Input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder={l.searchPlaceholder}
+            aria-label={l.search}
+          />
         </InputGroup>
       </div>
 
@@ -382,15 +439,27 @@ const matches: Record<FleetTableFilter, (r: Robot) => boolean> = {
  * with the emergency stop left to the screen around it. A table where there is room, a list on a phone, as in
  * console-overview. This is FleetTableContent on sample data, the sample answering as a server would.
  */
-export function FleetTable({ robots = sampleRobots, pageSize = 5, onOpen }: { robots?: Robot[]; pageSize?: number; onOpen?: (r: Robot) => void }) {
+export function FleetTable({
+  robots = sampleRobots,
+  pageSize = 5,
+  onOpen,
+}: {
+  robots?: Robot[]
+  pageSize?: number
+  onOpen?: (r: Robot) => void
+}) {
   const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: pageSize })
   const [filter, setFilter] = React.useState<FleetTableFilter>("all")
   const [list, setList] = React.useState(robots)
   // The sample's stand-in for the server: it filters, counts and pages; the content only draws what it is given.
-  const rows = list.filter((r) => matches[filter](r) && `${r.name} ${r.site}`.toLowerCase().includes((query.search ?? "").toLowerCase()))
+  const rows = list.filter(
+    (r) => matches[filter](r) && `${r.name} ${r.site}`.toLowerCase().includes((query.search ?? "").toLowerCase()),
+  )
   const last = Math.max(1, Math.ceil(rows.length / query.limit))
   const current = { ...query, page: Math.min(query.page, last) }
-  const counts = Object.fromEntries((Object.keys(matches) as FleetTableFilter[]).map((f) => [f, list.filter(matches[f]).length]))
+  const counts = Object.fromEntries(
+    (Object.keys(matches) as FleetTableFilter[]).map((f) => [f, list.filter(matches[f]).length]),
+  )
   return (
     <FleetTableContent
       page={{ items: rows.slice((current.page - 1) * query.limit, current.page * query.limit), total: rows.length }}

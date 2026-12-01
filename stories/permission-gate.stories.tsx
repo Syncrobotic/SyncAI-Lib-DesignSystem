@@ -20,13 +20,23 @@ const can = permissionsFrom(["devices:read", "devices:create", "project:read"])
 export const PermissionGateDisabled: S = {
   render: () => (
     <div className="flex flex-wrap gap-2">
-      <PermissionGate can={can} permission="devices:create" mode="disabled" reason="Adding devices needs the devices:create permission.">
+      <PermissionGate
+        can={can}
+        permission="devices:create"
+        mode="disabled"
+        reason="Adding devices needs the devices:create permission."
+      >
         <Button>
           <Plus aria-hidden="true" />
           Add device
         </Button>
       </PermissionGate>
-      <PermissionGate can={can} permission="devices:delete" mode="disabled" reason="Only a project admin or owner can remove devices.">
+      <PermissionGate
+        can={can}
+        permission="devices:delete"
+        mode="disabled"
+        reason="Only a project admin or owner can remove devices."
+      >
         <Button variant="destructive">
           <Trash2 aria-hidden="true" />
           Remove device
@@ -98,7 +108,12 @@ export const PermissionGateReadOnlyForm: S = {
 export const PermissionGateForbidden: S = {
   render: () => (
     <Card className="w-full max-w-md">
-      <PermissionGate can={can} permission="auditLogs:read" mode="forbidden" reason="The audit log needs the auditLogs:read permission. A project owner can grant it.">
+      <PermissionGate
+        can={can}
+        permission="auditLogs:read"
+        mode="forbidden"
+        reason="The audit log needs the auditLogs:read permission. A project owner can grant it."
+      >
         <p>Audit log</p>
       </PermissionGate>
     </Card>

@@ -1,9 +1,10 @@
-// @syncrobotic/viewport-overlay v0.53.0 · update: npx shadcn add @syncrobotic/viewport-overlay --overwrite
+// @syncrobotic/viewport-overlay v0.64.0 · update: npx shadcn add @syncrobotic/viewport-overlay --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /** Where chrome sits over a canvas, a map or a picture. `top` and `bottom` span the width; `center` fills the frame. */
-export type ViewportOverlayPosition = "top-left" | "top" | "top-right" | "bottom-left" | "bottom" | "bottom-right" | "center"
+export type ViewportOverlayPosition =
+  "top-left" | "top" | "top-right" | "bottom-left" | "bottom" | "bottom-right" | "center"
 
 // One inset for everything drawn over a viewport: 16 px from the frame's edges (24 would eat a phone-sized map, 8 crowds
 // the frame's ring), pieces 8 px apart. The top corners stack downwards; the bottom ones sit in a row on the bottom edge.
@@ -34,7 +35,12 @@ export function ViewportOverlay({
     <div
       data-slot="viewport-overlay"
       data-position={position}
-      className={cn("pointer-events-none absolute", position !== "center" && "flex gap-2", placement[position], className)}
+      className={cn(
+        "pointer-events-none absolute",
+        position !== "center" && "flex gap-2",
+        placement[position],
+        className,
+      )}
       {...props}
     />
   )
@@ -57,14 +63,18 @@ export function ViewportPanel({
   ref?: React.Ref<HTMLElement>
 }) {
   // One element of a few, with the props of any of them: the cast only widens the tag for the type checker.
-  const Comp = as as unknown as React.ComponentType<React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement>; "data-slot": string; "data-variant": string }>
+  const Comp = as as unknown as React.ComponentType<
+    React.HTMLAttributes<HTMLElement> & { ref?: React.Ref<HTMLElement>; "data-slot": string; "data-variant": string }
+  >
   return (
     <Comp
       data-slot="viewport-panel"
       data-variant={variant}
       className={cn(
         "rounded-sm px-3 py-2 text-sm",
-        variant === "float" ? "bg-float text-foreground shadow-float ring-1 ring-edge backdrop-blur-xl" : "dark bg-scrim text-foreground",
+        variant === "float"
+          ? "bg-float text-foreground shadow-float ring-1 ring-edge backdrop-blur-xl"
+          : "dark bg-scrim text-foreground",
         className,
       )}
       {...props}

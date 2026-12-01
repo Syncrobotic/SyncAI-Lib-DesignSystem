@@ -1,4 +1,4 @@
-// @syncrobotic/search-field v0.53.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
+// @syncrobotic/search-field v0.64.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -90,7 +90,14 @@ export function SearchField({
     if (!hotkey) return
     const onKey = (e: KeyboardEvent) => {
       const t = e.target instanceof Element ? e.target : null
-      if (e.key !== hotkey || e.metaKey || e.ctrlKey || e.altKey || t?.closest("input, textarea, select, [contenteditable]")) return
+      if (
+        e.key !== hotkey ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        t?.closest("input, textarea, select, [contenteditable]")
+      )
+        return
       e.preventDefault()
       input.current?.focus()
     }
@@ -131,7 +138,9 @@ export function SearchField({
           type="search"
           autoComplete="off"
           placeholder={placeholder}
-          {...(onValueChange ? { value, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onValueChange(e.target.value) } : {})}
+          {...(onValueChange
+            ? { value, onChange: (e: React.ChangeEvent<HTMLInputElement>) => onValueChange(e.target.value) }
+            : {})}
         />
         {hotkey && (
           <InputGroupAddon aria-hidden="true" className="max-md:hidden">

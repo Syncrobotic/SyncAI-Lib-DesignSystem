@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell-mobile-tabs v0.63.0 · update: npx shadcn add @syncrobotic/app-shell-mobile-tabs --overwrite
+// @syncrobotic/app-shell-mobile-tabs v0.64.0 · update: npx shadcn add @syncrobotic/app-shell-mobile-tabs --overwrite
 "use client"
 
 import * as React from "react"
@@ -95,7 +95,10 @@ export function AppShellMobileTabs({
       style={barHeight === null ? undefined : ({ "--shell-top": `${barHeight}px` } as React.CSSProperties)}
       className="flex min-h-[var(--app-shell-height,100dvh)] flex-col bg-background [--shell-surface:var(--color-background)] [--shell-top:var(--h-lg)]"
     >
-      <header ref={bar} className="sticky top-0 z-20 flex min-h-(--h-lg) items-center justify-between gap-3 border-b border-border bg-background px-4 py-2">
+      <header
+        ref={bar}
+        className="sticky top-0 z-20 flex min-h-(--h-lg) items-center justify-between gap-3 border-b border-border bg-background px-4 py-2"
+      >
         <div className="flex min-w-0 flex-col">
           <span className="text-xs text-muted-foreground">{product}</span>
           {/* An empty tab list has no current tab, so the title is left blank rather than throwing. */}
@@ -116,7 +119,11 @@ export function AppShellMobileTabs({
                 <span className="sr-only">{l.account(user.name)}</span>
               </Button>
             ) : (
-              <span role="img" aria-label={l.account(user.name)} className="flex size-(--h-md) items-center justify-center">
+              <span
+                role="img"
+                aria-label={l.account(user.name)}
+                className="flex size-(--h-md) items-center justify-center"
+              >
                 {initials}
               </span>
             ))}

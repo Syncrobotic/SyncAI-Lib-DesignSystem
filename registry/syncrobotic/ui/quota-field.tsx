@@ -1,4 +1,4 @@
-// @syncrobotic/quota-field v0.57.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
+// @syncrobotic/quota-field v0.64.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -39,7 +39,10 @@ export const defaultQuotaFieldLabels: QuotaFieldLabels = {
 }
 
 /** A quota in words: "Unlimited" for null, the number (and unit) otherwise. 0 stays 0. */
-export function formatQuota(value: number | null, { unit, locale, labels }: { unit?: string; locale?: string; labels?: Partial<QuotaFieldLabels> } = {}) {
+export function formatQuota(
+  value: number | null,
+  { unit, locale, labels }: { unit?: string; locale?: string; labels?: Partial<QuotaFieldLabels> } = {},
+) {
   if (value === null) return labels?.unlimited ?? defaultQuotaFieldLabels.unlimited
   return unit ? `${formatCount(value, { locale })} ${unit}` : formatCount(value, { locale })
 }
@@ -94,7 +97,17 @@ export function QuotaField({
   const n = (x: number) => formatCount(x, { locale })
   const over = used !== undefined && value !== null && used > value
   const usage =
-    used === undefined ? (value === 0 ? l.zero : null) : value === null ? l.usedUnlimited(n(used)) : over ? l.over(n(used), n(value)) : value === 0 ? l.zero : l.usedOf(n(used), n(value))
+    used === undefined
+      ? value === 0
+        ? l.zero
+        : null
+      : value === null
+        ? l.usedUnlimited(n(used))
+        : over
+          ? l.over(n(used), n(value))
+          : value === 0
+            ? l.zero
+            : l.usedOf(n(used), n(value))
 
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={className}>
@@ -103,7 +116,9 @@ export function QuotaField({
           controlAt="end"
           label={l.unlimited}
           description={l.unlimitedHint}
-          control={<Switch disabled={disabled} checked={unlimited} onCheckedChange={(on) => onValueChange(on ? null : kept)} />}
+          control={
+            <Switch disabled={disabled} checked={unlimited} onCheckedChange={(on) => onValueChange(on ? null : kept)} />
+          }
         />
         {!unlimited && (
           <NumberField
@@ -124,7 +139,13 @@ export function QuotaField({
           />
         )}
         {usage && (
-          <p data-slot="quota-field-usage" className={cn("flex items-start gap-2 text-xs tabular-nums", over ? "text-warning" : "text-muted-foreground")}>
+          <p
+            data-slot="quota-field-usage"
+            className={cn(
+              "flex items-start gap-2 text-xs tabular-nums",
+              over ? "text-warning" : "text-muted-foreground",
+            )}
+          >
             {over && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
             <span>{usage}</span>
           </p>

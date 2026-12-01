@@ -62,13 +62,25 @@ import type { ThemeChoice } from "@/registry/syncrobotic/ui/theme-toggle"
 import type { TimePickerLabels } from "@/registry/syncrobotic/ui/time-picker"
 import type { TraceLabels } from "@/registry/syncrobotic/ui/trace"
 import type { TreeLabels } from "@/registry/syncrobotic/ui/tree"
-import type { IslandAlarm, IslandLabels, IslandNotificationsLabels, IslandRobotsLabels, IslandStatusLabels } from "@/registry/syncrobotic/shell/island"
+import type {
+  IslandAlarm,
+  IslandLabels,
+  IslandNotificationsLabels,
+  IslandRobotsLabels,
+  IslandStatusLabels,
+} from "@/registry/syncrobotic/shell/island"
 import type { StopButtonLabels } from "@/registry/syncrobotic/shell/stop-button"
 import type { TeleopPadLabels } from "@/registry/syncrobotic/shell/teleop-pad"
 import type { TopBarShellLabels } from "@/registry/syncrobotic/blocks/top-bar-shell"
 import type { ShellSearchLabels } from "@/registry/syncrobotic/blocks/app-shell"
 import type { ActionRailShellLabels } from "@/registry/syncrobotic/blocks/action-rail-shell"
-import type { ErrorPageLabels, LoadingPageLabels, NoAccessPageLabels, NotFoundPageLabels, OfflinePageLabels } from "@/registry/syncrobotic/blocks/status-pages"
+import type {
+  ErrorPageLabels,
+  LoadingPageLabels,
+  NoAccessPageLabels,
+  NotFoundPageLabels,
+  OfflinePageLabels,
+} from "@/registry/syncrobotic/blocks/status-pages"
 import type { DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
 import type { PermissionGateLabels } from "@/registry/syncrobotic/ui/permission-gate"
 import type { StepUpDialogLabels } from "@/registry/syncrobotic/ui/step-up-dialog"
@@ -127,11 +139,13 @@ import type { MissionScheduleLabels } from "@/registry/syncrobotic/blocks/missio
 import { expect, it } from "vitest"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
 
-type LabelsOf<C extends (...args: never[]) => unknown> = Parameters<C>[0] extends { labels?: infer L } ? Required<NonNullable<L>> : never
+type LabelsOf<C extends (...args: never[]) => unknown> = Parameters<C>[0] extends { labels?: infer L }
+  ? Required<NonNullable<L>>
+  : never
 // Exact: no key beyond the type's, so a stale key left behind in the pack is caught too.
 type Exact<T, Shape> = T & Record<Exclude<keyof T, keyof Shape>, never>
 const fits =
-  <Shape,>() =>
+  <Shape>() =>
   <T extends Shape>(value: Exact<T, Shape>) =>
     value
 

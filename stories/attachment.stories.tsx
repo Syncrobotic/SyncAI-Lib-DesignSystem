@@ -14,7 +14,14 @@ export const AttachmentStates: S = {
     <div className="flex flex-col gap-2">
       <Attachment name="incident-7F3A.mcap" size={86 * 1024 ** 2} status="done" onDownload={noop} onRemove={noop} />
       <Attachment name="hall-b-map-v12.pgm" size={3.2 * 1024 ** 2} status="uploading" progress={68} onRemove={noop} />
-      <Attachment name="route.geojson" size={48 * 1024} status="error" error="Not a valid GeoJSON file." onRetry={noop} onRemove={noop} />
+      <Attachment
+        name="route.geojson"
+        size={48 * 1024}
+        status="error"
+        error="Not a valid GeoJSON file."
+        onRetry={noop}
+        onRemove={noop}
+      />
       <Attachment name="handover.pdf" size={220 * 1024} status="idle" onRemove={noop} />
     </div>
   ),
@@ -24,8 +31,22 @@ export const AttachmentChips: S = {
   render: () => (
     <div className="flex flex-wrap gap-2">
       <Attachment variant="chip" name="door-3.jpg" size={1.2 * 1024 ** 2} onRemove={noop} />
-      <Attachment variant="chip" name="lidar-scan.pcd" status="uploading" progress={30} size={24 * 1024 ** 2} onRemove={noop} />
-      <Attachment variant="chip" name="notes.txt" status="error" error="Connection lost, try again" onRetry={noop} onRemove={noop} />
+      <Attachment
+        variant="chip"
+        name="lidar-scan.pcd"
+        status="uploading"
+        progress={30}
+        size={24 * 1024 ** 2}
+        onRemove={noop}
+      />
+      <Attachment
+        variant="chip"
+        name="notes.txt"
+        status="error"
+        error="Connection lost, try again"
+        onRetry={noop}
+        onRemove={noop}
+      />
     </div>
   ),
 }
@@ -94,8 +115,18 @@ export const AttachmentGallery: S = {
 export const AttachmentLongName: S = {
   render: () => (
     <div className="flex max-w-sm flex-col gap-2">
-      <Attachment name="taipei-warehouse-hall-b-night-patrol-2026-11-17-full-recording.mcap" size={1.8 * 1024 ** 3} onDownload={noop} onRemove={noop} />
-      <Attachment variant="chip" name="taipei-warehouse-floor-plan-revision-12-final.pdf" size={4.1 * 1024 ** 2} onRemove={noop} />
+      <Attachment
+        name="taipei-warehouse-hall-b-night-patrol-2026-11-17-full-recording.mcap"
+        size={1.8 * 1024 ** 3}
+        onDownload={noop}
+        onRemove={noop}
+      />
+      <Attachment
+        variant="chip"
+        name="taipei-warehouse-floor-plan-revision-12-final.pdf"
+        size={4.1 * 1024 ** 2}
+        onRemove={noop}
+      />
     </div>
   ),
 }

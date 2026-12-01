@@ -27,7 +27,14 @@ describe("compiled", () => {
       push = (chunk) => setText((t) => t + chunk)
       end = setPhase
       // Labels rebuilt every render, as product code often writes them.
-      return <StreamingText text={text} phase={phase} labels={{ generating: "Writing" }} onStop={() => setPhase("stopped")} />
+      return (
+        <StreamingText
+          text={text}
+          phase={phase}
+          labels={{ generating: "Writing" }}
+          onStop={() => setPhase("stopped")}
+        />
+      )
     }
     render(<Panel />)
     for (const chunk of ["The ", "dock ", "is ", "clear. ", "A ", "box"]) act(() => push(chunk))

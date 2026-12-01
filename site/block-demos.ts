@@ -7,7 +7,8 @@ import registry from "../registry.json"
 const names = new Set(registry.items.map((i) => i.name))
 
 /** The block a `-demo` item belongs to, or undefined for any other item. */
-export const demoParent = (name: string) => (name.endsWith("-demo") && names.has(name.slice(0, -"-demo".length)) ? name.slice(0, -"-demo".length) : undefined)
+export const demoParent = (name: string) =>
+  name.endsWith("-demo") && names.has(name.slice(0, -"-demo".length)) ? name.slice(0, -"-demo".length) : undefined
 
 /** A block's demo item, if it has one. */
 export const demoOf = (name: string) => (names.has(`${name}-demo`) ? `${name}-demo` : undefined)

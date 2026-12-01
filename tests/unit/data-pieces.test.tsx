@@ -26,7 +26,15 @@ describe("ShareBar", () => {
     expect((parts[0] as HTMLElement).style.width).toBe("75%")
   })
   it("keeps colour by order, not by size", () => {
-    const { container } = render(<ShareBar label="x" segments={[{ key: "a", label: "A", value: 1 }, { key: "b", label: "B", value: 9 }]} />)
+    const { container } = render(
+      <ShareBar
+        label="x"
+        segments={[
+          { key: "a", label: "A", value: 1 },
+          { key: "b", label: "B", value: 9 },
+        ]}
+      />,
+    )
     const [a, b] = container.querySelectorAll("[data-slot=share-bar] span")
     expect(a.className).toContain("bg-chart-1")
     expect(b.className).toContain("bg-chart-2")
@@ -35,7 +43,13 @@ describe("ShareBar", () => {
     const segments = ["a", "b", "c", "d", "e"].map((key) => ({ key, label: key, value: 1 }))
     const { container } = render(<ShareBar label="x" total={10} segments={segments} />)
     const parts = [...container.querySelectorAll("[data-slot=share-bar] span")].map((s) => s.className)
-    expect(parts.slice(0, 5).map((c) => c.match(/bg-chart-\d/)?.[0])).toEqual(["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-4"])
+    expect(parts.slice(0, 5).map((c) => c.match(/bg-chart-\d/)?.[0])).toEqual([
+      "bg-chart-1",
+      "bg-chart-2",
+      "bg-chart-3",
+      "bg-chart-4",
+      "bg-chart-4",
+    ])
     expect(parts[5]).toContain("bg-track")
   })
   it("makes the legend entry of a part with href a link named with its share, and leaves the bar a picture", () => {
@@ -75,7 +89,8 @@ describe("ShareLegend", () => {
     { key: "x", label: "Extra" },
     { key: "other", label: "Other", tone: "other" as const },
   ]
-  const dots = (root: ParentNode) => [...root.querySelectorAll("[aria-hidden=true]")].map((d) => d.className.match(/bg-chart-\d/)?.[0])
+  const dots = (root: ParentNode) =>
+    [...root.querySelectorAll("[aria-hidden=true]")].map((d) => d.className.match(/bg-chart-\d/)?.[0])
   it("colours each entry as ShareBar colours the same segment, by order, and keeps entries whose rows are empty", () => {
     const { container } = render(
       <>
@@ -84,7 +99,9 @@ describe("ShareLegend", () => {
       </>,
     )
     const legend = container.querySelector("[data-slot=share-legend]")!
-    const bar = [...container.querySelectorAll("[data-slot=share-bar] span")].map((s) => s.className.match(/bg-chart-\d/)?.[0])
+    const bar = [...container.querySelectorAll("[data-slot=share-bar] span")].map(
+      (s) => s.className.match(/bg-chart-\d/)?.[0],
+    )
     expect(dots(legend)).toEqual(["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4"])
     expect(dots(legend)).toEqual(bar)
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["Manual", "Model", "Extra", "Other"])

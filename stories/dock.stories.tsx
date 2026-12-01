@@ -29,7 +29,10 @@ function StoppedFlow({ example }: { example: string }) {
       className="static"
       state={
         stopped ? (
-          <SlideToRelease tag="7F3A" onRelease={() => (timer.current = window.setTimeout(() => setStopped(false), 1500))} />
+          <SlideToRelease
+            tag="7F3A"
+            onRelease={() => (timer.current = window.setTimeout(() => setStopped(false), 1500))}
+          />
         ) : (
           <StopButton tag="7F3A" onStop={() => setStopped(true)} />
         )
@@ -43,18 +46,31 @@ const meta: Meta = { title: "Shell/Dock" }
 export default meta
 type S = StoryObj
 
-export const Moving: S = { render: () => <Dock className="static" state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />} nav={nav("moving")} /> }
-export const StandingStill: S = {
-  render: () => <Dock className="static" state={<StopButton state="idle" tag="7F3A" onStop={fn()} />} nav={nav("standing still")} />,
+export const Moving: S = {
+  render: () => (
+    <Dock className="static" state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />} nav={nav("moving")} />
+  ),
 }
-export const LyingDown: S = { render: () => <Dock className="static" state={<WakeButton onWake={fn()} />} nav={nav("lying down")} /> }
+export const StandingStill: S = {
+  render: () => (
+    <Dock className="static" state={<StopButton state="idle" tag="7F3A" onStop={fn()} />} nav={nav("standing still")} />
+  ),
+}
+export const LyingDown: S = {
+  render: () => <Dock className="static" state={<WakeButton onWake={fn()} />} nav={nav("lying down")} />,
+}
 export const Stopped: S = { render: () => <StoppedFlow example="stopped" /> }
 export const ThreeTiersWithPageAction: S = {
   render: () => (
     <Dock
       className="static"
       state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />}
-      action={<DockActions secondary={{ label: "End task", onClick: fn() }} primary={{ label: "Resume task", onClick: fn() }} />}
+      action={
+        <DockActions
+          secondary={{ label: "End task", onClick: fn() }}
+          primary={{ label: "Resume task", onClick: fn() }}
+        />
+      }
       nav={nav("three tiers")}
     />
   ),
@@ -64,7 +80,12 @@ export const PushedPage: S = {
     <Dock
       className="static"
       state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />}
-      nav={<DockActions secondary={{ label: "Pause", onClick: fn(), icon: Pause }} primary={{ label: "End task", onClick: fn() }} />}
+      nav={
+        <DockActions
+          secondary={{ label: "Pause", onClick: fn(), icon: Pause }}
+          primary={{ label: "End task", onClick: fn() }}
+        />
+      }
     />
   ),
 }
@@ -73,7 +94,13 @@ export const DestructiveConfirm: S = {
     <Dock
       className="static"
       state={<StopButton tag="7F3A" onStop={fn()} />}
-      nav={<DockActions secondary={{ label: "Cancel", onClick: fn() }} primary={{ label: "Delete 38 GB of video", onClick: fn() }} destructive />}
+      nav={
+        <DockActions
+          secondary={{ label: "Cancel", onClick: fn() }}
+          primary={{ label: "Delete 38 GB of video", onClick: fn() }}
+          destructive
+        />
+      }
     />
   ),
 }
@@ -83,8 +110,19 @@ export const DockRobotStates: S = {
   render: () => (
     <States
       items={[
-        ["Standing still", <Dock key="s" className="static" state={<StopButton state="idle" tag="7F3A" onStop={fn()} />} nav={nav("standing still")} />],
-        ["Lying down", <Dock key="l" className="static" state={<WakeButton onWake={fn()} />} nav={nav("lying down")} />],
+        [
+          "Standing still",
+          <Dock
+            key="s"
+            className="static"
+            state={<StopButton state="idle" tag="7F3A" onStop={fn()} />}
+            nav={nav("standing still")}
+          />,
+        ],
+        [
+          "Lying down",
+          <Dock key="l" className="static" state={<WakeButton onWake={fn()} />} nav={nav("lying down")} />,
+        ],
         ["Stopped", <StoppedFlow key="t" example="stopped" />],
       ]}
     />
@@ -102,7 +140,12 @@ export const DockActionStates: S = {
             key="a"
             className="static"
             state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />}
-            action={<DockActions secondary={{ label: "End task", onClick: fn() }} primary={{ label: "Resume task", onClick: fn() }} />}
+            action={
+              <DockActions
+                secondary={{ label: "End task", onClick: fn() }}
+                primary={{ label: "Resume task", onClick: fn() }}
+              />
+            }
             nav={nav("three tiers")}
           />,
         ],
@@ -112,7 +155,12 @@ export const DockActionStates: S = {
             key="p"
             className="static"
             state={<StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} />}
-            nav={<DockActions secondary={{ label: "Pause", onClick: fn(), icon: Pause }} primary={{ label: "End task", onClick: fn() }} />}
+            nav={
+              <DockActions
+                secondary={{ label: "Pause", onClick: fn(), icon: Pause }}
+                primary={{ label: "End task", onClick: fn() }}
+              />
+            }
           />,
         ],
         [
@@ -121,7 +169,13 @@ export const DockActionStates: S = {
             key="d"
             className="static"
             state={<StopButton tag="7F3A" onStop={fn()} />}
-            nav={<DockActions secondary={{ label: "Cancel", onClick: fn() }} primary={{ label: "Delete 38 GB of video", onClick: fn() }} destructive />}
+            nav={
+              <DockActions
+                secondary={{ label: "Cancel", onClick: fn() }}
+                primary={{ label: "Delete 38 GB of video", onClick: fn() }}
+                destructive
+              />
+            }
           />,
         ],
       ]}

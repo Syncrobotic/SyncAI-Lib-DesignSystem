@@ -93,7 +93,9 @@ export const installed = (from: string) =>
 function withImports(file: string, code: string) {
   if (!code) return code
   const src = readSource(`stories/${file}.stories.tsx`)
-  const body = /^(?:export )?function /.test(code) ? code : `export function Example() {\n  return (\n${code.replace(/^/gm, "    ")}\n  )\n}`
+  const body = /^(?:export )?function /.test(code)
+    ? code
+    : `export function Example() {\n  return (\n${code.replace(/^/gm, "    ")}\n  )\n}`
   const lines: string[] = []
   if (/\bReact\./.test(body)) lines.push('import * as React from "react"')
   for (const m of src.matchAll(/^import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+"([^"]+)"/gm)) {
@@ -103,7 +105,10 @@ function withImports(file: string, code: string) {
       .map((n) => n.trim())
       .filter(Boolean)
       .filter((n) => {
-        const local = n.replace(/^type\s+/, "").split(/\s+as\s+/).pop()!
+        const local = n
+          .replace(/^type\s+/, "")
+          .split(/\s+as\s+/)
+          .pop()!
         return new RegExp(`\\b${local}\\b`).test(body)
       })
     if (used.length) lines.push(`import { ${used.join(", ")} } from "${installed(m[2])}"`)
@@ -156,7 +161,10 @@ function rawStorySource(file: string, name: string) {
     else if (value === "true") props.push(k)
     else props.push(`${k}={${value}}`)
   }
-  const open = props.length > 2 ? `<${component}\n  ${props.join("\n  ")}\n` : `<${component}${props.length ? " " + props.join(" ") : ""}`
+  const open =
+    props.length > 2
+      ? `<${component}\n  ${props.join("\n  ")}\n`
+      : `<${component}${props.length ? " " + props.join(" ") : ""}`
   if (!children) return `${open}${props.length > 2 ? "/>" : " />"}`
   return `${open}${props.length > 2 ? "" : ""}>\n  ${children}\n</${component}>`
 }

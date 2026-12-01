@@ -1,10 +1,18 @@
-// @syncrobotic/bar-chart-variance v0.53.0 · update: npx shadcn add @syncrobotic/bar-chart-variance --overwrite
+// @syncrobotic/bar-chart-variance v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-variance --overwrite
 "use client"
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, ReferenceLine, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, chartNumber, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  chartNumber,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = { delta: { label: "Against plan", color: 1, unit: "min" } } satisfies ChartConfig
@@ -30,21 +38,29 @@ export function BarChartVariance() {
             Patrol time against plan <span className="font-normal text-muted-foreground">· min</span>
           </>
         }
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       >
         <p className="text-xs text-muted-foreground tabular-nums">
           Biggest gap: {worst.r}, {Math.abs(worst.delta)} min {worst.delta < 0 ? "short" : "over"}
         </p>
       </CardDataHeader>
       {view === "chart" ? (
-        <ChartContainer config={config} label="Minutes each robot's patrol ran over or under plan today" className="h-48">
+        <ChartContainer
+          config={config}
+          label="Minutes each robot's patrol ran over or under plan today"
+          className="h-48"
+        >
           {/* 8 px above the plot: the top tick's label is centred on its gridline and needs half its line height clear. */}
           <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             <XAxis dataKey="r" {...chartAxis} />
-            <YAxis {...chartAxis} domain={[-12, 12]} ticks={[-12, -6, 0, 6, 12]} tickFormatter={chartNumber} width={40} />
+            <YAxis
+              {...chartAxis}
+              domain={[-12, 12]}
+              ticks={[-12, -6, 0, 6, 12]}
+              tickFormatter={chartNumber}
+              width={40}
+            />
             <ReferenceLine y={0} stroke="var(--muted-foreground)" />
             <ChartTooltip />
             <Bar dataKey="delta" fill="var(--color-delta)" radius={4} maxBarSize={24} {...chartMotion} />

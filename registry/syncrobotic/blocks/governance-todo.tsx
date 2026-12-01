@@ -1,4 +1,4 @@
-// @syncrobotic/governance-todo v0.61.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
+// @syncrobotic/governance-todo v0.64.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,7 +15,14 @@ import { Separator } from "@/registry/syncrobotic/ui/separator"
 // What needs a maintainer or the compliance reviewer, most blocking first, read-only for viewers; GovernanceTodoContent
 // drops the sample frame for your own shell.
 
-export type Todo = { id: string; who: "Maintainer" | "Compliance"; dataset: string; what: string; state: { tone: Status; label: string }; action: string }
+export type Todo = {
+  id: string
+  who: "Maintainer" | "Compliance"
+  dataset: string
+  what: string
+  state: { tone: Status; label: string }
+  action: string
+}
 
 export const sampleTodos: Todo[] = [
   {
@@ -70,21 +77,31 @@ export function GovernanceTodoContent({ todos = sampleTodos, readOnly, onDone }:
   const open = onDone ? todos : todos.filter((t) => !done.includes(t.id))
   const shown = open.filter((t) => who === "all" || t.who === who)
   // Slices that cover the to-do, one always on: a SegmentedControl, each count after its word (compact, as on a tab).
-  const count = (w: "all" | Todo["who"]) => formatCount(open.filter((t) => w === "all" || t.who === w).length, { compact: true })
+  const count = (w: "all" | Todo["who"]) =>
+    formatCount(open.filter((t) => w === "all" || t.who === w).length, { compact: true })
 
   // A finished task fades out where it was, rather than the list jumping under the pointer.
   const { rendered, done: finish } = usePresenceList(shown, (t) => t.id)
 
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl value={who} onValueChange={(v) => v && setWho(v as typeof who)} aria-label="Owner" className="sm:w-auto sm:self-start">
+      <SegmentedControl
+        value={who}
+        onValueChange={(v) => v && setWho(v as typeof who)}
+        aria-label="Owner"
+        className="sm:w-auto sm:self-start"
+      >
         <SegmentedControlItem value="all">All {count("all")}</SegmentedControlItem>
         <SegmentedControlItem value="Maintainer">Maintainers {count("Maintainer")}</SegmentedControlItem>
         <SegmentedControlItem value="Compliance">Compliance {count("Compliance")}</SegmentedControlItem>
       </SegmentedControl>
 
       {rendered.length === 0 ? (
-        <EmptyState icon={CircleCheck} title="Nothing to do" description="Every dataset is ready for the releases it is meant for." />
+        <EmptyState
+          icon={CircleCheck}
+          title="Nothing to do"
+          description="Every dataset is ready for the releases it is meant for."
+        />
       ) : (
         <ul aria-label="To-do" className="flex flex-col rounded-md bg-card ring-1 ring-border">
           {rendered.map(({ item: t, leaving }, i) => (
@@ -104,7 +121,11 @@ export function GovernanceTodoContent({ todos = sampleTodos, readOnly, onDone }:
                 </div>
                 <InlineStatus status={t.state.tone}>{t.state.label}</InlineStatus>
                 {!readOnly && (
-                  <Button variant="secondary" size="sm" onClick={() => (onDone ? onDone(t.id) : setDone((d) => [...d, t.id]))}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => (onDone ? onDone(t.id) : setDone((d) => [...d, t.id]))}
+                  >
                     {t.action}
                   </Button>
                 )}

@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail v0.61.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.64.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,18 +9,47 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { formatAbsolute, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Badge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card, CardHeader, CardTitle } from "@/registry/syncrobotic/ui/card"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList, type DescriptionListLabels } from "@/registry/syncrobotic/ui/description-list"
 import { DesiredState, type DesiredStateLabels } from "@/registry/syncrobotic/ui/desired-state"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
-import { FreshnessStamp, freshnessOf, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
-import { HeartbeatStrip, type HeartbeatBucket, type HeartbeatEvent, type HeartbeatStripLabels } from "@/registry/syncrobotic/ui/heartbeat-strip"
+import {
+  FreshnessStamp,
+  freshnessOf,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  HeartbeatStrip,
+  type HeartbeatBucket,
+  type HeartbeatEvent,
+  type HeartbeatStripLabels,
+} from "@/registry/syncrobotic/ui/heartbeat-strip"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
@@ -50,7 +79,12 @@ export type DeviceRecord = {
 }
 
 /** A service the device says it runs. */
-export type DeviceService = { name: string; version?: string | null; state: "running" | "degraded" | "stopped"; note?: string | null }
+export type DeviceService = {
+  name: string
+  version?: string | null
+  state: "running" | "degraded" | "stopped"
+  note?: string | null
+}
 
 /** What the device said about itself at its last check-in. A field it did not send is null: "Not reported", never 0. */
 export type DeviceReport = {
@@ -64,7 +98,13 @@ export type DeviceReport = {
 }
 
 /** A licence on the server's books. */
-export type DeviceLicence = { id: string; modules: string; issuedAt: DateInput; expiresAt?: DateInput | null; state: "active" | "expired" | "revoked" }
+export type DeviceLicence = {
+  id: string
+  modules: string
+  issuedAt: DateInput
+  expiresAt?: DateInput | null
+  state: "active" | "expired" | "revoked"
+}
 
 /** An order travelling to the device on its next check-in (a revocation): ordered is not in effect until it reports so. */
 export type DeviceOrder = {
@@ -231,13 +271,16 @@ export const defaultDeviceDetailLabels: DeviceDetailLabels = {
   noLicencesBody: "Issue one to open the device's features.",
   revoke: "Stop the features…",
   revokeTitle: (name) => `Stop the features on ${name}?`,
-  revokeBody: "The revocation travels on the device's next check-in. Until the device reports it back, treat its modules as still running. It stays in the project and keeps its seat.",
+  revokeBody:
+    "The revocation travels on the device's next check-in. Until the device reports it back, treat its modules as still running. It stays in the project and keeps its seat.",
   revokeConfirm: "Stop the features",
-  revokeAirGapped: "An air-gapped device never checks in, so a revocation cannot reach it. Let its licence expire, or remove it.",
+  revokeAirGapped:
+    "An air-gapped device never checks in, so a revocation cannot reach it. Let its licence expire, or remove it.",
   revokeWaiting: "A revocation is already on its way. It takes effect at the device's next check-in.",
   remove: "Remove from project…",
   removeTitle: (name) => `Remove ${name} from the project?`,
-  removeBody: "Its features stop at its next check-in, then it is removed and its seat is released. Until it confirms, it stays enrolled.",
+  removeBody:
+    "Its features stop at its next check-in, then it is removed and its seat is released. Until it confirms, it stays enrolled.",
   removeConfirm: "Remove device",
   cancelRemoval: "Cancel removal",
   cancelTitle: "Cancel this removal?",
@@ -245,7 +288,8 @@ export const defaultDeviceDetailLabels: DeviceDetailLabels = {
   cancelConfirm: "Cancel removal",
   force: "Force removal…",
   forceTitle: (name) => `Force the removal of ${name}?`,
-  forceBody: "This does not switch off the modules on that machine. It closes this project's books on the device: after this, even if it comes back, it cannot receive the revocation. Switching them off then needs someone at the machine.",
+  forceBody:
+    "This does not switch off the modules on that machine. It closes this project's books on the device: after this, even if it comes back, it cannot receive the revocation. Switching them off then needs someone at the machine.",
   forceReason: "Reason",
   forceReasonHint: (min) => `At least ${min} characters. Recorded in the audit log.`,
   forceConfirm: "Force removal",
@@ -293,8 +337,16 @@ export type DeviceDetailContentProps = {
 
 type Confirm = "revoke" | "remove" | "cancel" | "force"
 
-const serviceStatus: Record<DeviceService["state"], Status> = { running: "normal", degraded: "warning", stopped: "danger" }
-const lifecycleStatus: Record<DeviceRecord["lifecycle"], Status> = { active: "normal", removing: "active", removed: "offline" }
+const serviceStatus: Record<DeviceService["state"], Status> = {
+  running: "normal",
+  degraded: "warning",
+  stopped: "danger",
+}
+const lifecycleStatus: Record<DeviceRecord["lifecycle"], Status> = {
+  active: "normal",
+  removing: "active",
+  removed: "offline",
+}
 
 /**
  * One device: what the server knows first (its record, the licences it signed), then what the device claims (version,
@@ -337,8 +389,10 @@ export function DeviceDetailContent({
   const [reason, setReason] = React.useState("")
   const airGapped = device.connectivity === "air-gapped"
   const level = (n: number) => `h${Math.min(headingLevel + n, 4)}` as "h2" | "h3" | "h4"
-  const exact = (t: DateInput | null | undefined) => (toTime(t) === null ? null : formatAbsolute(t as DateInput, { locale, timeZone }))
-  const freshness = now === null ? null : freshnessOf(device.lastSeenAt, thresholds, { now, airGapped, offline: device.offline })
+  const exact = (t: DateInput | null | undefined) =>
+    toTime(t) === null ? null : formatAbsolute(t as DateInput, { locale, timeZone })
+  const freshness =
+    now === null ? null : freshnessOf(device.lastSeenAt, thresholds, { now, airGapped, offline: device.offline })
   const stamp = (props?: { variant?: "text" | "icon"; hideWhenLive?: boolean }) => (
     <FreshnessStamp
       lastAt={device.lastSeenAt}
@@ -392,7 +446,9 @@ export function DeviceDetailContent({
     )
   }
   const menuItems = [
-    onRevoke && device.lifecycle === "active" && item("revoke", l.revoke, { reason: airGapped ? l.revokeAirGapped : revoking ? l.revokeWaiting : undefined }),
+    onRevoke &&
+      device.lifecycle === "active" &&
+      item("revoke", l.revoke, { reason: airGapped ? l.revokeAirGapped : revoking ? l.revokeWaiting : undefined }),
     onCancelRemoval && device.lifecycle === "removing" && item("cancel", l.cancelRemoval, {}),
     onRemove && device.lifecycle === "active" && item("remove", l.remove, { destructive: true }),
     onForceRemove && device.lifecycle === "removing" && item("force", l.force, { destructive: true }),
@@ -437,9 +493,13 @@ export function DeviceDetailContent({
     : toTime(device.lastSeenAt) === null
       ? { value: l.never, caption: l.neverCaption }
       : {
-          value: now === null ? "" : formatRelative(device.lastSeenAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }),
+          value:
+            now === null
+              ? ""
+              : formatRelative(device.lastSeenAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }),
           caption: freshness === "stale" ? l.stale : freshness === "lagging" ? l.lagging : exact(device.lastSeenAt),
-          tone: freshness === "stale" ? ("danger" as const) : freshness === "lagging" ? ("warning" as const) : undefined,
+          tone:
+            freshness === "stale" ? ("danger" as const) : freshness === "lagging" ? ("warning" as const) : undefined,
         }
   const licenceValue = revoking ? l.licenceState.revoking : latest ? l.licenceState[latest.state] : l.licenceState.none
   const reportedLabel = (text: string) => (
@@ -457,11 +517,22 @@ export function DeviceDetailContent({
       <DataState state={state} error={error} onRetry={onRetry} labels={l.data}>
         <div className="flex flex-col gap-6">
           <MetricGrid>
-            <MetricCard label={l.lastCheckIn} value={checkIn.value} caption={checkIn.caption} tone={"tone" in checkIn ? checkIn.tone : undefined} />
+            <MetricCard
+              label={l.lastCheckIn}
+              value={checkIn.value}
+              caption={checkIn.caption}
+              tone={"tone" in checkIn ? checkIn.tone : undefined}
+            />
             <MetricCard
               label={l.licence}
               value={licenceValue}
-              caption={latest?.state === "active" && !revoking ? (latest.expiresAt ? l.expires(exact(latest.expiresAt) ?? "") : l.noExpiry) : undefined}
+              caption={
+                latest?.state === "active" && !revoking
+                  ? latest.expiresAt
+                    ? l.expires(exact(latest.expiresAt) ?? "")
+                    : l.noExpiry
+                  : undefined
+              }
             />
             <MetricCard
               label={reportedLabel(l.version)}
@@ -552,9 +623,13 @@ export function DeviceDetailContent({
                       <TableRow key={s.name}>
                         <TableCell className="whitespace-normal">
                           <span className="font-medium">{s.name}</span>
-                          {s.version && <span className="block font-mono text-xs text-muted-foreground sm:hidden">{s.version}</span>}
+                          {s.version && (
+                            <span className="block font-mono text-xs text-muted-foreground sm:hidden">{s.version}</span>
+                          )}
                         </TableCell>
-                        <TableCell className="hidden font-mono text-xs sm:table-cell">{s.version ?? <span className="font-sans text-muted-foreground">{l.notReported}</span>}</TableCell>
+                        <TableCell className="hidden font-mono text-xs sm:table-cell">
+                          {s.version ?? <span className="font-sans text-muted-foreground">{l.notReported}</span>}
+                        </TableCell>
                         <TableCell className="whitespace-normal">
                           <InlineStatus status={serviceStatus[s.state]}>{l.serviceStates[s.state]}</InlineStatus>
                           {s.note && <span className="block text-xs text-muted-foreground">{s.note}</span>}
@@ -568,7 +643,12 @@ export function DeviceDetailContent({
           </div>
 
           <section aria-labelledby="device-detail-check-ins" className="flex flex-col gap-3">
-            <SectionHeader id="device-detail-check-ins" as={level(1)} title={l.checkIns} description={airGapped ? undefined : l.checkInsBody} />
+            <SectionHeader
+              id="device-detail-check-ins"
+              as={level(1)}
+              title={l.checkIns}
+              description={airGapped ? undefined : l.checkInsBody}
+            />
             <Card>
               {airGapped ? (
                 <EmptyState size="inline" title={l.airGapped} description={l.checkInsAirGapped} />
@@ -591,7 +671,11 @@ export function DeviceDetailContent({
               actions={
                 onIssueLicence &&
                 (mayWrite || denied === "disabled") && (
-                  <PermissionGate allowed={mayWrite && device.lifecycle === "active"} mode="disabled" reason={mayWrite ? l.issueRemoving : l.denied}>
+                  <PermissionGate
+                    allowed={mayWrite && device.lifecycle === "active"}
+                    mode="disabled"
+                    reason={mayWrite ? l.issueRemoving : l.denied}
+                  >
                     <Button variant="secondary" size="sm" onClick={onIssueLicence}>
                       <Plus aria-hidden="true" />
                       {l.issue}
@@ -638,10 +722,14 @@ export function DeviceDetailContent({
                       <TableRow key={x.id}>
                         <TableCell className="whitespace-normal">{x.modules}</TableCell>
                         <TableCell className="hidden tabular-nums md:table-cell">{exact(x.issuedAt)}</TableCell>
-                        <TableCell className="hidden tabular-nums sm:table-cell">{x.expiresAt ? exact(x.expiresAt) : l.noExpiry}</TableCell>
+                        <TableCell className="hidden tabular-nums sm:table-cell">
+                          {x.expiresAt ? exact(x.expiresAt) : l.noExpiry}
+                        </TableCell>
                         <TableCell>
                           {/* The server's books, grey in every state: whether the device has it is the order's to say. */}
-                          <InlineStatus status={x.state === "active" ? "normal" : "offline"}>{l.licenceState[x.state]}</InlineStatus>
+                          <InlineStatus status={x.state === "active" ? "normal" : "offline"}>
+                            {l.licenceState[x.state]}
+                          </InlineStatus>
                         </TableCell>
                       </TableRow>
                     ))}
@@ -666,7 +754,13 @@ export function DeviceDetailContent({
                     : l.cancelTitle}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {confirm === "revoke" ? l.revokeBody : confirm === "remove" ? l.removeBody : confirm === "force" ? l.forceBody : l.cancelBody}
+              {confirm === "revoke"
+                ? l.revokeBody
+                : confirm === "remove"
+                  ? l.removeBody
+                  : confirm === "force"
+                    ? l.forceBody
+                    : l.cancelBody}
             </AlertDialogDescription>
           </AlertDialogHeader>
           {confirm === "force" && (
@@ -693,7 +787,13 @@ export function DeviceDetailContent({
                 else if (c === "force" && onForceRemove) void run(() => onForceRemove(device, reason.trim()))
               }}
             >
-              {confirm === "revoke" ? l.revokeConfirm : confirm === "remove" ? l.removeConfirm : confirm === "force" ? l.forceConfirm : l.cancelConfirm}
+              {confirm === "revoke"
+                ? l.revokeConfirm
+                : confirm === "remove"
+                  ? l.removeConfirm
+                  : confirm === "force"
+                    ? l.forceConfirm
+                    : l.cancelConfirm}
             </Button>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -734,6 +834,18 @@ export const sampleDeviceReport: DeviceReport = {
 }
 
 export const sampleDeviceLicences: DeviceLicence[] = [
-  { id: "l2", modules: "Vision, Speech, Search, Agents", issuedAt: new Date(sampleNowAt - 12 * 24 * HOUR).toISOString(), expiresAt: "2027-11-20T00:00:00Z", state: "active" },
-  { id: "l1", modules: "Vision, Search", issuedAt: new Date(sampleNowAt - 41 * 24 * HOUR).toISOString(), expiresAt: "2026-12-31T00:00:00Z", state: "revoked" },
+  {
+    id: "l2",
+    modules: "Vision, Speech, Search, Agents",
+    issuedAt: new Date(sampleNowAt - 12 * 24 * HOUR).toISOString(),
+    expiresAt: "2027-11-20T00:00:00Z",
+    state: "active",
+  },
+  {
+    id: "l1",
+    modules: "Vision, Search",
+    issuedAt: new Date(sampleNowAt - 41 * 24 * HOUR).toISOString(),
+    expiresAt: "2026-12-31T00:00:00Z",
+    state: "revoked",
+  },
 ]

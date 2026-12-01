@@ -46,7 +46,15 @@ import {
   CommandSeparator,
   CommandShortcut,
 } from "@/registry/syncrobotic/ui/command"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/syncrobotic/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/syncrobotic/ui/dialog"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -64,7 +72,16 @@ import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { Label } from "@/registry/syncrobotic/ui/label"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 
 // Each overlay has a closed story (click to open; used on the docs site) and an *Open story for visual tests.
@@ -102,7 +119,9 @@ const DeleteConfirm = ({ open }: { open?: boolean }) => (
     <AlertDialogContent>
       <AlertDialogHeader>
         <AlertDialogTitle>Delete 38 GB of video?</AlertDialogTitle>
-        <AlertDialogDescription>Footage from 11/01 to 11/14 is removed from the robot and the cloud. This cannot be undone.</AlertDialogDescription>
+        <AlertDialogDescription>
+          Footage from 11/01 to 11/14 is removed from the robot and the cloud. This cannot be undone.
+        </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>Keep video</AlertDialogCancel>
@@ -227,7 +246,9 @@ export const AlertDialogConfirm: S = {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Send 12 robots back to their docks?</AlertDialogTitle>
-          <AlertDialogDescription>Current patrols end now. You can restart them from the schedule.</AlertDialogDescription>
+          <AlertDialogDescription>
+            Current patrols end now. You can restart them from the schedule.
+          </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Keep patrolling</AlertDialogCancel>
@@ -331,7 +352,9 @@ export const DropdownMenuWithCheckboxes: S = {
 
 const PaletteResults = () => (
   <>
-    <CommandEmpty>{(query) => `No robot, page or action matches “${query}”. Try a robot ID such as 7F3A.`}</CommandEmpty>
+    <CommandEmpty>
+      {(query) => `No robot, page or action matches “${query}”. Try a robot ID such as 7F3A.`}
+    </CommandEmpty>
     <CommandGroup heading="Robots">
       <CommandItem value="Patrol dog 7F3A">
         <Bot /> <span className="flex-1">Patrol dog 7F3A</span>
@@ -416,7 +439,10 @@ export const SheetNavigationDrawer: S = {
               { icon: Bell, t: "Alarms" },
             ].map(({ icon: Icon, t }) => (
               <li key={t}>
-                <a href={`#${t.toLowerCase()}`} className="flex min-h-(--h-md) items-center gap-2 rounded-sm px-2 text-sm hover:bg-muted">
+                <a
+                  href={`#${t.toLowerCase()}`}
+                  className="flex min-h-(--h-md) items-center gap-2 rounded-sm px-2 text-sm hover:bg-muted"
+                >
                   <Icon aria-hidden="true" className="size-5 text-muted-foreground" /> {t}
                 </a>
               </li>
@@ -449,7 +475,10 @@ export const SheetBottomActions: S = {
             { icon: Pencil, t: "Rename" },
           ].map(({ icon: Icon, t }) => (
             <SheetClose key={t} asChild>
-              <button type="button" className="press flex min-h-(--h-md) items-center gap-2 rounded-sm px-2 text-left text-sm hover:bg-muted">
+              <button
+                type="button"
+                className="flex min-h-(--h-md) press items-center gap-2 rounded-sm px-2 text-left text-sm hover:bg-muted"
+              >
                 <Icon aria-hidden="true" className="size-5 text-muted-foreground" /> {t}
               </button>
             </SheetClose>
@@ -527,7 +556,9 @@ export const CommandNoResults: S = {
     <Command className="max-w-md rounded-md ring-1 ring-border">
       <CommandInput placeholder="Find a robot" value="gate x" readOnly />
       <CommandList>
-        <CommandEmpty>{(query) => `No robot, page or action matches “${query}”. Try a robot ID such as 7F3A.`}</CommandEmpty>
+        <CommandEmpty>
+          {(query) => `No robot, page or action matches “${query}”. Try a robot ID such as 7F3A.`}
+        </CommandEmpty>
         <CommandGroup heading="Robots">
           <CommandItem value="Patrol dog 7F3A">Patrol dog 7F3A</CommandItem>
         </CommandGroup>
@@ -576,7 +607,11 @@ export const CommandNestedPages: S = {
       >
         {robot && (
           <div className="flex items-center gap-2 px-3 pt-3 text-xs text-muted-foreground">
-            <button type="button" className="press rounded-xs underline-offset-4 hover:underline" onClick={() => setRobot(undefined)}>
+            <button
+              type="button"
+              className="press rounded-xs underline-offset-4 hover:underline"
+              onClick={() => setRobot(undefined)}
+            >
               Robots
             </button>
             <span aria-hidden="true">/</span>
@@ -585,7 +620,9 @@ export const CommandNestedPages: S = {
         )}
         <CommandInput value={q} onValueChange={setQ} placeholder={robot ? `Action for ${robot}` : "Find a robot"} />
         <CommandList>
-          <CommandEmpty>{(query) => (robot ? `No action for ${robot} matches “${query}”.` : `No robot matches “${query}”.`)}</CommandEmpty>
+          <CommandEmpty>
+            {(query) => (robot ? `No action for ${robot} matches “${query}”.` : `No robot matches “${query}”.`)}
+          </CommandEmpty>
           {robot ? (
             <CommandGroup heading="Actions">
               <CommandItem>

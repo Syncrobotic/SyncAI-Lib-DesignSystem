@@ -8,15 +8,23 @@ import { pageMeta } from "@/site/config"
 import { TokenTable, Pager } from "@/site/doc"
 import { H2, Inline, PageTitle, textLink } from "@/site/prose"
 
-const description = "Upgrading to SYNCROBOTIC 0.61: a screen's demo installs apart, as <block>-demo, so installing the block no longer brings the app shell."
+const description =
+  "Upgrading to SYNCROBOTIC 0.61: a screen's demo installs apart, as <block>-demo, so installing the block no longer brings the app shell."
 
 export const metadata: Metadata = pageMeta({ title: "0.61 migration", description, path: "/docs/upgrading/0-61" })
 
 const fileOf = (name: string) => registry.items.find((i) => i.name === name)?.files[0]?.path ?? ""
 /** What each demo item exports: what moved out of its block, read from the source. */
-const exportsOf = (name: string) => [...readSource(fileOf(name)).matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1])
+const exportsOf = (name: string) =>
+  [...readSource(fileOf(name)).matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1])
 
-const rows = demoBlocks.map((b) => [b, `${b}-demo`, exportsOf(`${b}-demo`).map((e) => `\`${e}\``).join(", ")])
+const rows = demoBlocks.map((b) => [
+  b,
+  `${b}-demo`,
+  exportsOf(`${b}-demo`)
+    .map((e) => `\`${e}\``)
+    .join(", "),
+])
 
 const steps = `# 1. Your screens built on a block's Content: nothing to do. To take 0.61, overwrite as usual.
 npx shadcn add @syncrobotic/project-members --overwrite

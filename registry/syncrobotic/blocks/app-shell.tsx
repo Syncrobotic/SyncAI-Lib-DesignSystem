@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell v0.53.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
+// @syncrobotic/app-shell v0.64.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -30,7 +30,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandShortcut } from "@/registry/syncrobotic/ui/command"
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "@/registry/syncrobotic/ui/command"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
 import { StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
@@ -181,9 +189,30 @@ export const sampleSearch: AppSearch = {
       heading: "Robots",
       scope: "robots",
       items: [
-        { label: "Patrol dog 7F3A", icon: Bot, hint: "Patrolling", status: "active", href: "#robots/7F3A", keywords: ["7F3A"] },
-        { label: "Patrol dog 2B10", icon: Bot, hint: "Docked", status: "offline", href: "#robots/2B10", keywords: ["2B10"] },
-        { label: "Patrol dog 4D21", icon: Bot, hint: "Stopped", status: "danger", href: "#robots/4D21", keywords: ["4D21"] },
+        {
+          label: "Patrol dog 7F3A",
+          icon: Bot,
+          hint: "Patrolling",
+          status: "active",
+          href: "#robots/7F3A",
+          keywords: ["7F3A"],
+        },
+        {
+          label: "Patrol dog 2B10",
+          icon: Bot,
+          hint: "Docked",
+          status: "offline",
+          href: "#robots/2B10",
+          keywords: ["2B10"],
+        },
+        {
+          label: "Patrol dog 4D21",
+          icon: Bot,
+          hint: "Stopped",
+          status: "danger",
+          href: "#robots/4D21",
+          keywords: ["4D21"],
+        },
       ],
     },
     {
@@ -296,7 +325,15 @@ export function SkipLink({ target, children = "Skip to content" }: { target: str
   )
 }
 
-function AppNav({ nav, current, linkAs: Link = "a" }: { nav: AppNavGroup[]; current?: string; linkAs?: React.ElementType }) {
+function AppNav({
+  nav,
+  current,
+  linkAs: Link = "a",
+}: {
+  nav: AppNavGroup[]
+  current?: string
+  linkAs?: React.ElementType
+}) {
   const { state, isMobile } = useSidebar()
   const rail = state === "collapsed" && !isMobile
   return nav.map((g, i) => (
@@ -351,7 +388,15 @@ function AppNav({ nav, current, linkAs: Link = "a" }: { nav: AppNavGroup[]; curr
  * upwards. As a rail only the avatar shows, with the name as its tooltip. The same control in every tool. It reads the
  * sidebar's state, so it goes inside a SidebarProvider (the AppShell has one).
  */
-export function SidebarUserMenu({ user, items = sampleUserMenu, linkAs: Link = "a" }: { user: AppUser; items?: AppUserMenuItem[]; linkAs?: React.ElementType }) {
+export function SidebarUserMenu({
+  user,
+  items = sampleUserMenu,
+  linkAs: Link = "a",
+}: {
+  user: AppUser
+  items?: AppUserMenuItem[]
+  linkAs?: React.ElementType
+}) {
   const { state, isMobile, setOpen } = useSidebar()
   const rail = state === "collapsed" && !isMobile
   const [menuOpen, setMenuOpen] = React.useState(false)
@@ -413,7 +458,11 @@ export function SidebarUserMenu({ user, items = sampleUserMenu, linkAs: Link = "
         {items.map((item) => (
           <React.Fragment key={item.label}>
             {item.separatorBefore && <DropdownMenuSeparator />}
-            <DropdownMenuItem asChild={!!item.href} onSelect={item.onSelect} className={cn(item.exit && "focus:bg-danger-subtle focus:text-danger")}>
+            <DropdownMenuItem
+              asChild={!!item.href}
+              onSelect={item.onSelect}
+              className={cn(item.exit && "focus:bg-danger-subtle focus:text-danger")}
+            >
               {item.href ? (
                 <Link href={item.href}>
                   {item.icon && <item.icon aria-hidden="true" />}
@@ -473,7 +522,7 @@ export function ShellSearch({ search, linkAs: Link = "a" }: { search: AppSearch;
           data-slot="shell-search-scope"
           aria-label={l.scope(scopeLabel ?? "")}
           className={cn(
-            "press mx-1 flex shrink-0 items-center gap-2 rounded-xs px-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground",
+            "mx-1 flex shrink-0 press items-center gap-2 rounded-xs px-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground",
             inField ? "my-1 self-stretch" : "h-(--h-sm)",
           )}
         >
@@ -505,7 +554,7 @@ export function ShellSearch({ search, linkAs: Link = "a" }: { search: AppSearch;
           type="button"
           data-slot="shell-search"
           onClick={() => setOpen(true)}
-          className="press flex h-full min-w-0 flex-1 items-center gap-2 rounded-l-sm pl-3 text-left text-sm text-muted-foreground hover:text-foreground"
+          className="flex h-full min-w-0 flex-1 press items-center gap-2 rounded-l-sm pl-3 text-left text-sm text-muted-foreground hover:text-foreground"
         >
           <Search aria-hidden="true" className="size-4 shrink-0" />
           <span className="truncate">{search.label ?? l.search}</span>
@@ -518,13 +567,16 @@ export function ShellSearch({ search, linkAs: Link = "a" }: { search: AppSearch;
         data-slot="shell-search"
         aria-label={l.search}
         onClick={() => setOpen(true)}
-        className="press flex size-(--h-md) items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground lg:hidden"
+        className="flex size-(--h-md) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground lg:hidden"
       >
         <Search aria-hidden="true" className="size-5" />
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen} title={l.search} description={search.placeholder}>
-        <CommandInput placeholder={search.placeholder ?? l.search} end={scopes.length > 1 ? scopeMenu(false) : undefined} />
+        <CommandInput
+          placeholder={search.placeholder ?? l.search}
+          end={scopes.length > 1 ? scopeMenu(false) : undefined}
+        />
         <CommandList>
           <CommandEmpty>{(query) => l.empty(query, scopeLabel ?? "")}</CommandEmpty>
           {groups.map((g) => (
@@ -636,15 +688,15 @@ export function AppShell({
         {/* The mark stays centred in the row in both states (14 px from the top), level with the page's title across the
             gap: raising it on the rail to mirror the avatar's 12 px broke that line, and the line reads first. */}
         <SidebarHeader
-          className={cn(
-            "h-(--h-row) justify-center border-b py-0",
-            inset ? "border-transparent" : "border-border",
-          )}
+          className={cn("h-(--h-row) justify-center border-b py-0", inset ? "border-transparent" : "border-border")}
         >
           <span className="flex min-w-0 items-center gap-2">
             <span className="ml-2 flex size-7 shrink-0 items-center justify-center">
               {logo ?? (
-                <span aria-hidden="true" className="flex size-7 items-center justify-center rounded-xs bg-primary text-sm font-bold text-primary-foreground">
+                <span
+                  aria-hidden="true"
+                  className="flex size-7 items-center justify-center rounded-xs bg-primary text-sm font-bold text-primary-foreground"
+                >
                   {product.slice(0, 1)}
                 </span>
               )}
@@ -704,17 +756,32 @@ export function AppShell({
                 <InputGroupAddon>
                   <Search aria-hidden="true" />
                 </InputGroupAddon>
-                <Input type="search" aria-label="Search" placeholder="Search" onChange={(e) => onSearch(e.target.value)} />
+                <Input
+                  type="search"
+                  aria-label="Search"
+                  placeholder="Search"
+                  onChange={(e) => onSearch(e.target.value)}
+                />
               </InputGroup>
             )}
             {actions}
           </div>
         </header>
-        <main id={main} tabIndex={-1} className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", inset && "rounded-md bg-card ring-1 ring-border")}>
+        <main
+          id={main}
+          tabIndex={-1}
+          className={cn(
+            "flex min-h-0 flex-1 flex-col overflow-y-auto",
+            inset && "rounded-md bg-card ring-1 ring-border",
+          )}
+        >
           <div className={cn("flex-1", !bleed && (inset ? "p-4" : "p-6"))}>{children}</div>
           {footer && (
             <footer
-              className={cn("flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-xs text-muted-foreground", inset ? "px-4" : "px-6")}
+              className={cn(
+                "flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-xs text-muted-foreground",
+                inset ? "px-4" : "px-6",
+              )}
             >
               {footer}
             </footer>

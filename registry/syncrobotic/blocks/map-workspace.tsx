@@ -1,4 +1,4 @@
-// @syncrobotic/map-workspace v0.61.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
+// @syncrobotic/map-workspace v0.64.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
 "use client"
 
 import * as React from "react"
@@ -14,10 +14,27 @@ import { StopButton, type StopButtonLabels, type StopButtonState } from "@/regis
 import { Tray } from "@/registry/syncrobotic/shell/tray"
 import { type AlarmData } from "@/registry/syncrobotic/ui/alarm"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
-import { RobotMap, RobotMapList, type RobotMapLabels, type RobotMapPoint, type RobotMapProps, type RobotMapRobot, type RobotMapZone } from "@/registry/syncrobotic/ui/robot-map"
+import {
+  RobotMap,
+  RobotMapList,
+  type RobotMapLabels,
+  type RobotMapPoint,
+  type RobotMapProps,
+  type RobotMapRobot,
+  type RobotMapZone,
+} from "@/registry/syncrobotic/ui/robot-map"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
 import { ViewportOverlay } from "@/registry/syncrobotic/ui/viewport-overlay"
@@ -122,7 +139,7 @@ export function MapWorkspaceRobots({ robots, zones = [], selectedId, onSelect, l
       <SheetContent side="end">
         <SheetClose
           aria-label={l.close}
-          className="press absolute top-2 right-2 flex size-(--h-md) items-center justify-center rounded-md text-muted-foreground hover:bg-accent"
+          className="absolute top-2 right-2 flex size-(--h-md) press items-center justify-center rounded-md text-muted-foreground hover:bg-accent"
         >
           <X aria-hidden="true" className="size-5" />
         </SheetClose>
@@ -151,7 +168,10 @@ export type MapWorkspaceContentProps = {
   robots: MapWorkspaceRobot[]
   zones?: RobotMapZone[]
   /** The rest of RobotMap's props: your floor plan, an occupancy grid, scans, north, other paths. */
-  map?: Omit<RobotMapProps, "label" | "width" | "height" | "robots" | "zones" | "selectedId" | "onSelect" | "fill" | "labels">
+  map?: Omit<
+    RobotMapProps,
+    "label" | "width" | "height" | "robots" | "zones" | "selectedId" | "onSelect" | "fill" | "labels"
+  >
   selectedId?: string | null
   /** A click on the empty map sends null; ignore it if the tray should always show a robot. */
   onSelect?: (id: string | null) => void
@@ -233,7 +253,11 @@ export function MapWorkspaceContent({
       setBusy(null)
     }
   }
-  const command = (what: "pause" | "dock", Icon: React.ElementType, fn?: (r: MapWorkspaceRobot) => void | Promise<void>) =>
+  const command = (
+    what: "pause" | "dock",
+    Icon: React.ElementType,
+    fn?: (r: MapWorkspaceRobot) => void | Promise<void>,
+  ) =>
     fn &&
     robot && (
       <PermissionGate allowed={mayCommand} mode="disabled" reason={l.denied}>
@@ -247,9 +271,15 @@ export function MapWorkspaceContent({
     // On a phone the trays would cover a third of the map, and a focused marker under one cannot be seen (WCAG 2.4.11):
     // there the robot's tray and the alarm sit above the map and the stop below it. From sm up they float over the map's
     // corners: the robot top left, the alarm top right, or under the robot when the two do not fit side by side.
-    <div data-slot="map-workspace" className="flex h-full min-h-96 flex-col gap-4 overflow-hidden bg-map sm:relative sm:block">
+    <div
+      data-slot="map-workspace"
+      className="flex h-full min-h-96 flex-col gap-4 overflow-hidden bg-map sm:relative sm:block"
+    >
       {shown && (
-        <ViewportOverlay position="top" className="z-10 shrink-0 max-sm:static max-sm:m-4 max-sm:mb-0 max-sm:items-stretch sm:flex-row sm:flex-wrap sm:justify-between">
+        <ViewportOverlay
+          position="top"
+          className="z-10 shrink-0 max-sm:static max-sm:m-4 max-sm:mb-0 max-sm:items-stretch sm:flex-row sm:flex-wrap sm:justify-between"
+        >
           <Tray className="pointer-events-auto shrink-0 sm:w-72">
             {/* Stale keeps the map and says how old it is, in the tray people read first. */}
             {state === "stale" && <DataState state="stale" onRetry={onRetry} updatedAt={updatedAt} labels={l.data} />}
@@ -262,17 +292,34 @@ export function MapWorkspaceContent({
                     title={robot.fullName ?? robot.name}
                     actions={<InlineStatus status={robot.status}>{robot.statusLabel}</InlineStatus>}
                   />
-                  {robot.battery == null ? <p className="text-sm text-muted-foreground">{l.noBattery}</p> : <Meter value={robot.battery} low={15} label={l.battery} />}
+                  {robot.battery == null ? (
+                    <p className="text-sm text-muted-foreground">{l.noBattery}</p>
+                  ) : (
+                    <Meter value={robot.battery} low={15} label={l.battery} />
+                  )}
                   {/* A live report stays unmarked: a stamp on every healthy tray teaches people to stop reading stamps. */}
                   {thresholds && (
-                    <FreshnessStamp lastAt={robot.reportedAt} thresholds={thresholds} now={now} hideWhenLive locale={locale} timeZone={timeZone} labels={l.freshness} />
+                    <FreshnessStamp
+                      lastAt={robot.reportedAt}
+                      thresholds={thresholds}
+                      now={now}
+                      hideWhenLive
+                      locale={locale}
+                      timeZone={timeZone}
+                      labels={l.freshness}
+                    />
                   )}
                   {(onPause || onDock || onCentre) && (
                     <div className="flex gap-2">
                       {command("pause", Pause, onPause)}
                       {command("dock", ChargingDock, onDock)}
                       {onCentre && (
-                        <Button variant="secondary" size="icon-sm" aria-label={l.centre} onClick={() => onCentre(robot)}>
+                        <Button
+                          variant="secondary"
+                          size="icon-sm"
+                          aria-label={l.centre}
+                          onClick={() => onCentre(robot)}
+                        >
                           <Crosshair aria-hidden="true" />
                         </Button>
                       )}
@@ -296,8 +343,14 @@ export function MapWorkspaceContent({
             stays mounted so it hears new alarms.
           */}
           <Tray className="pointer-events-auto hidden min-w-0 has-[[role=group]]:flex sm:w-72 lg:w-96">
-            <IslandAlarm alarms={alarms} onAcknowledge={onAcknowledge && mayAcknowledge ? (id) => void run(() => onAcknowledge(id)) : undefined} labels={l.alarm} />
-            {onAcknowledge && !mayAcknowledge && <p className="px-2 pb-1 text-xs text-muted-foreground">{l.acknowledgeDenied}</p>}
+            <IslandAlarm
+              alarms={alarms}
+              onAcknowledge={onAcknowledge && mayAcknowledge ? (id) => void run(() => onAcknowledge(id)) : undefined}
+              labels={l.alarm}
+            />
+            {onAcknowledge && !mayAcknowledge && (
+              <p className="px-2 pb-1 text-xs text-muted-foreground">{l.acknowledgeDenied}</p>
+            )}
           </Tray>
         </ViewportOverlay>
       )}
@@ -311,7 +364,14 @@ export function MapWorkspaceContent({
             {...site}
             zones={zones}
             robots={robots}
-            paths={robot?.route ? [{ id: `${robot.id}-route`, kind: "planned", robotId: robot.id, points: robot.route }, ...(map?.paths ?? [])] : map?.paths}
+            paths={
+              robot?.route
+                ? [
+                    { id: `${robot.id}-route`, kind: "planned", robotId: robot.id, points: robot.route },
+                    ...(map?.paths ?? []),
+                  ]
+                : map?.paths
+            }
             selectedId={selectedId}
             onSelect={onSelect}
             labels={l.robotMap}
@@ -319,14 +379,26 @@ export function MapWorkspaceContent({
             className="absolute inset-0 rounded-none ring-0"
           />
         ) : (
-          <DataState state={state} error={error} onRetry={onRetry} labels={l.data} className="h-full justify-center p-4" />
+          <DataState
+            state={state}
+            error={error}
+            onRetry={onRetry}
+            labels={l.data}
+            className="h-full justify-center p-4"
+          />
         )}
       </div>
 
       {shown && robotList === "button" && (
         <ViewportOverlay position="bottom-left" className="z-10 shrink-0 max-sm:static max-sm:mx-4">
           <div className="pointer-events-auto">
-            <MapWorkspaceRobots robots={robots} zones={zones} selectedId={selectedId} onSelect={onSelect} labels={labels} />
+            <MapWorkspaceRobots
+              robots={robots}
+              zones={zones}
+              selectedId={selectedId}
+              onSelect={onSelect}
+              labels={labels}
+            />
           </div>
         </ViewportOverlay>
       )}
@@ -390,12 +462,58 @@ export const sampleMapRobots: MapWorkspaceRobot[] = [
       [70, 60],
     ],
   },
-  { id: "9C44", name: "9C44", fullName: "Patrol dog 9C44", x: 72, y: 22, heading: 180, status: "warning", statusLabel: "Needs attention", battery: 14 },
-  { id: "4D21", name: "4D21", fullName: "Patrol dog 4D21", x: 48, y: 70, heading: 270, status: "danger", statusLabel: "Stopped", battery: 64 },
-  { id: "2B10", name: "2B10", fullName: "Patrol dog 2B10", x: 85, y: 78, heading: 0, status: "normal", statusLabel: "Docked", battery: 100 },
+  {
+    id: "9C44",
+    name: "9C44",
+    fullName: "Patrol dog 9C44",
+    x: 72,
+    y: 22,
+    heading: 180,
+    status: "warning",
+    statusLabel: "Needs attention",
+    battery: 14,
+  },
+  {
+    id: "4D21",
+    name: "4D21",
+    fullName: "Patrol dog 4D21",
+    x: 48,
+    y: 70,
+    heading: 270,
+    status: "danger",
+    statusLabel: "Stopped",
+    battery: 64,
+  },
+  {
+    id: "2B10",
+    name: "2B10",
+    fullName: "Patrol dog 2B10",
+    x: 85,
+    y: 78,
+    heading: 0,
+    status: "normal",
+    statusLabel: "Docked",
+    battery: 100,
+  },
 ]
 
 export const sampleMapAlarms: AlarmData[] = [
-  { id: "a1", priority: "critical", title: "Emergency stop", source: "4D21, Warehouse", time: "14:02", active: true, acknowledged: false },
-  { id: "a2", priority: "high", title: "Battery 14 %", source: "9C44", time: "14:01", active: true, acknowledged: false },
+  {
+    id: "a1",
+    priority: "critical",
+    title: "Emergency stop",
+    source: "4D21, Warehouse",
+    time: "14:02",
+    active: true,
+    acknowledged: false,
+  },
+  {
+    id: "a2",
+    priority: "high",
+    title: "Battery 14 %",
+    source: "9C44",
+    time: "14:01",
+    active: true,
+    acknowledged: false,
+  },
 ]

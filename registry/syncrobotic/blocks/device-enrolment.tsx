@@ -1,4 +1,4 @@
-// @syncrobotic/device-enrolment v0.61.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
+// @syncrobotic/device-enrolment v0.64.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,13 +8,31 @@ import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
-import { formatAbsolute, formatDuration, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
+import {
+  formatAbsolute,
+  formatDuration,
+  formatRelative,
+  toTime,
+  type DateInput,
+} from "@/registry/syncrobotic/lib/relative-time"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { CopyButton } from "@/registry/syncrobotic/ui/copy-button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/syncrobotic/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/syncrobotic/ui/dialog"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { EvidencePanel, type EvidencePanelLabels, type EvidenceRow } from "@/registry/syncrobotic/ui/evidence-panel"
 import { Field } from "@/registry/syncrobotic/ui/field"
@@ -126,7 +144,8 @@ export type DeviceEnrolmentLabels = {
 export const defaultDeviceEnrolmentLabels: DeviceEnrolmentLabels = {
   title: "Enrolment",
   description: "Machines that reached out to this project on their own. A machine asked; you decide.",
-  waiting: (count, n) => (count === 1 ? `${n} machine is waiting for a decision.` : `${n} machines are waiting for a decision.`),
+  waiting: (count, n) =>
+    count === 1 ? `${n} machine is waiting for a decision.` : `${n} machines are waiting for a decision.`,
   filter: "Show",
   filters: { all: "All", pending: "To review", "awaiting-claim": "Unclaimed" },
   queue: "Enrolment queue",
@@ -140,36 +159,43 @@ export const defaultDeviceEnrolmentLabels: DeviceEnrolmentLabels = {
   routesTitle: "How a device gets in",
   routesBody: "One question decides it: can the machine reach this project over a network?",
   connected: "It has a network",
-  connectedBody: "Put this slug in the device's configuration. It registers itself on boot and appears here, waiting for your decision.",
+  connectedBody:
+    "Put this slug in the device's configuration. It registers itself on boot and appears here, waiting for your decision.",
   slug: "Project slug",
   airGapped: "It has no network (air-gapped)",
-  airGappedBody: "An air-gapped machine never registers itself. Create it here from the machine code it prints, sign a licence, and carry the file to it.",
+  airGappedBody:
+    "An air-gapped machine never registers itself. Create it here from the machine code it prints, sign a licence, and carry the file to it.",
   registerOffline: "Register an offline device",
   registerOfflineDenied: "Ask a project admin to register it: you need the devices:write permission.",
   reviewTitle: "Review this registration",
-  reviewWarning: "It registered with this project's slug, which is public, so an entry here proves nothing. Until you approve it, it holds no seat and nothing it reports is kept.",
+  reviewWarning:
+    "It registered with this project's slug, which is public, so an entry here proves nothing. Until you approve it, it holds no seat and nothing it reports is kept.",
   instanceId: "Instance ID",
   claimedName: "Name it gave itself",
   claimedNameHint: "Chosen by the machine, not its name here.",
   sourceIp: "Source address",
   sourceIpHint: "As the server saw it. Can be spoofed.",
-  evidenceMeta: (source, firstSeen) => [source && `From ${source}`, firstSeen && `first seen ${firstSeen}`].filter(Boolean).join(" · "),
+  evidenceMeta: (source, firstSeen) =>
+    [source && `From ${source}`, firstSeen && `first seen ${firstSeen}`].filter(Boolean).join(" · "),
   holdsModules: (count) =>
     `This device is still running ${count === 1 ? "1 licensed module" : `${count} licensed modules`}. Its check-ins are refused while it waits here, so neither approving nor rejecting reaches it.`,
-  holdsAll: "This device is still running an all-access licence. Its check-ins are refused while it waits here, so neither approving nor rejecting reaches it.",
+  holdsAll:
+    "This device is still running an all-access licence. Its check-ins are refused while it waits here, so neither approving nor rejecting reaches it.",
   name: "Name it before approving",
   nameHint: "Yours, not the machine's: the fleet list shows this name.",
   approve: "Approve",
   reject: "Reject",
   rejectTitle: "Reject this registration?",
-  rejectBody: (cooldown) => `The machine is told nothing: its check-ins keep failing as if it did not exist. It cannot ask again for ${cooldown}.`,
+  rejectBody: (cooldown) =>
+    `The machine is told nothing: its check-ins keep failing as if it did not exist. It cannot ask again for ${cooldown}.`,
   goBack: "Go back",
   approved: (name) => `${name} approved`,
   rejected: (name) => `${name} rejected`,
   denied: "You need the devices:write permission. A project admin can grant it.",
   noSeats: "Every seat in this project is taken. Remove a device or raise the quota, then approve.",
   claimTitle: "Waiting for its machine",
-  claimBody: "Nothing has claimed this place yet. When the machine claims it with its join code, it moves to Awaiting review.",
+  claimBody:
+    "Nothing has claimed this place yet. When the machine claims it with its join code, it moves to Awaiting review.",
   claimName: "Name",
   claimExpires: "Join code expires",
   nothingSelected: "Nothing selected",
@@ -274,8 +300,12 @@ export function DeviceEnrolmentContent({
   }
   const [announced, setAnnounced] = React.useState("")
   const selected = requests.items.find((r) => r.id === selectedId) ?? null
-  const ago = (t: DateInput | null | undefined) => (now === null || toTime(t) === null ? "" : formatRelative(t as DateInput, { now, locale, minUnit: "minute", future: "clamp" }))
-  const exact = (t: DateInput | null | undefined) => (toTime(t) === null ? "" : formatAbsolute(t as DateInput, { locale, timeZone }))
+  const ago = (t: DateInput | null | undefined) =>
+    now === null || toTime(t) === null
+      ? ""
+      : formatRelative(t as DateInput, { now, locale, minUnit: "minute", future: "clamp" })
+  const exact = (t: DateInput | null | undefined) =>
+    toTime(t) === null ? "" : formatAbsolute(t as DateInput, { locale, timeZone })
   const nameOf = (r: EnrolmentRequest) => r.name || r.claimedName || r.instanceId || l.unnamed
   const count = (f: EnrolmentFilter) => (counts?.[f] === undefined ? "" : ` ${formatCount(counts[f], { locale })}`)
   const pendingCount = counts?.pending
@@ -305,7 +335,11 @@ export function DeviceEnrolmentContent({
         description={
           <>
             {l.description}
-            {ready && pendingCount !== undefined && <span className="block pt-1 text-sm">{l.waiting(pendingCount, formatCount(pendingCount, { locale }))}</span>}
+            {ready && pendingCount !== undefined && (
+              <span className="block pt-1 text-sm">
+                {l.waiting(pendingCount, formatCount(pendingCount, { locale }))}
+              </span>
+            )}
           </>
         }
         actions={state !== "forbidden" ? routes : undefined}
@@ -366,7 +400,7 @@ export function DeviceEnrolmentContent({
                           aria-current={current || undefined}
                           onClick={() => select(r.id)}
                           className={cn(
-                            "press flex min-h-(--h-lg) w-full flex-col items-start gap-1 rounded-md bg-card p-3 text-left ring-1 ring-border transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
+                            "flex min-h-(--h-lg) w-full press flex-col items-start gap-1 rounded-md bg-card p-3 text-left ring-1 ring-border transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
                             "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                             current && "ring-2 ring-foreground",
                           )}
@@ -374,13 +408,22 @@ export function DeviceEnrolmentContent({
                           <span className="flex w-full flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                             <span className="min-w-0 truncate font-medium">{nameOf(r)}</span>
                             {/* A state, not a category: words, no badge. Waiting is not a fault, so no colour. */}
-                            <span className={cn("text-xs", r.state === "pending" ? "font-medium" : "text-muted-foreground")}>
+                            <span
+                              className={cn("text-xs", r.state === "pending" ? "font-medium" : "text-muted-foreground")}
+                            >
                               {r.state === "pending" ? l.pending : l.awaitingClaim}
                             </span>
                           </span>
-                          {r.instanceId && <span className="max-w-full truncate font-mono text-xs text-muted-foreground">{r.instanceId}</span>}
+                          {r.instanceId && (
+                            <span className="max-w-full truncate font-mono text-xs text-muted-foreground">
+                              {r.instanceId}
+                            </span>
+                          )}
                           {r.firstSeenAt && now !== null && (
-                            <time dateTime={new Date(toTime(r.firstSeenAt) ?? 0).toISOString()} className="text-xs text-muted-foreground">
+                            <time
+                              dateTime={new Date(toTime(r.firstSeenAt) ?? 0).toISOString()}
+                              className="text-xs text-muted-foreground"
+                            >
                               {(r.state === "pending" ? l.firstSeen : l.placeMade)(ago(r.firstSeenAt))}
                             </time>
                           )}
@@ -410,11 +453,23 @@ export function DeviceEnrolmentContent({
                 </Button>
               )}
               {!selected ? (
-                <EmptyState size="panel" title={l.nothingSelected} description={l.nothingSelectedBody} className="rounded-md ring-1 ring-border" />
+                <EmptyState
+                  size="panel"
+                  title={l.nothingSelected}
+                  description={l.nothingSelectedBody}
+                  className="rounded-md ring-1 ring-border"
+                />
               ) : selected.state === "awaiting-claim" ? (
-                <section aria-labelledby="device-enrolment-claim" className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
+                <section
+                  aria-labelledby="device-enrolment-claim"
+                  className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+                >
                   <header className="flex flex-col gap-1">
-                    {React.createElement(h(headingLevel + 1), { id: "device-enrolment-claim", className: "text-base font-bold" }, l.claimTitle)}
+                    {React.createElement(
+                      h(headingLevel + 1),
+                      { id: "device-enrolment-claim", className: "text-base font-bold" },
+                      l.claimTitle,
+                    )}
                     <p className="text-sm text-muted-foreground">{l.claimBody}</p>
                   </header>
                   <DescriptionList
@@ -425,7 +480,9 @@ export function DeviceEnrolmentContent({
                       { label: l.claimExpires, value: exact(selected.claimExpiresAt) },
                     ]}
                   />
-                  {selected.evidence && selected.evidence.length > 0 && <EvidencePanel rows={selected.evidence} labels={l.evidence} headingAs={h(headingLevel + 2)} />}
+                  {selected.evidence && selected.evidence.length > 0 && (
+                    <EvidencePanel rows={selected.evidence} labels={l.evidence} headingAs={h(headingLevel + 2)} />
+                  )}
                 </section>
               ) : (
                 <Review
@@ -438,7 +495,12 @@ export function DeviceEnrolmentContent({
                   seatsLeft={seatsLeft}
                   nameMaxLength={nameMaxLength}
                   cooldown={formatDuration(rejectCooldownMs, { locale })}
-                  firstSeen={[ago(selected.firstSeenAt), exact(selected.firstSeenAt) && `(${exact(selected.firstSeenAt)})`].filter(Boolean).join(" ")}
+                  firstSeen={[
+                    ago(selected.firstSeenAt),
+                    exact(selected.firstSeenAt) && `(${exact(selected.firstSeenAt)})`,
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
                   onApprove={onApprove}
                   onReject={onReject}
                   onDecided={(said) => {
@@ -552,7 +614,8 @@ function Review({
     }
   }
 
-  const held = request.heldModules === "all" ? l.holdsAll : request.heldModules ? l.holdsModules(request.heldModules) : null
+  const held =
+    request.heldModules === "all" ? l.holdsAll : request.heldModules ? l.holdsModules(request.heldModules) : null
   const heldAlert = held && (
     <Alert tone="warning">
       <TriangleAlert aria-hidden="true" />
@@ -573,9 +636,17 @@ function Review({
     )
 
   return (
-    <section data-slot="device-enrolment-review" aria-labelledby={headingId} className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
+    <section
+      data-slot="device-enrolment-review"
+      aria-labelledby={headingId}
+      className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+    >
       <header className="flex flex-col gap-1">
-        {React.createElement(h(level + 1), { id: headingId, className: "text-base font-bold" }, confirming ? l.rejectTitle : l.reviewTitle)}
+        {React.createElement(
+          h(level + 1),
+          { id: headingId, className: "text-base font-bold" },
+          confirming ? l.rejectTitle : l.reviewTitle,
+        )}
         <p className="text-sm text-muted-foreground">{confirming ? l.rejectBody(cooldown) : l.reviewWarning}</p>
       </header>
 
@@ -599,7 +670,12 @@ function Review({
             ]}
           />
           {request.evidence && request.evidence.length > 0 && (
-            <EvidencePanel rows={request.evidence} meta={l.evidenceMeta(request.sourceIp ?? null, firstSeen)} labels={l.evidence} headingAs={h(level + 2)} />
+            <EvidencePanel
+              rows={request.evidence}
+              meta={l.evidenceMeta(request.sourceIp ?? null, firstSeen)}
+              labels={l.evidence}
+              headingAs={h(level + 2)}
+            />
           )}
           <Field label={l.name} hint={l.nameHint}>
             <Input
@@ -676,8 +752,21 @@ export const sampleEnrolmentRequests: EnrolmentRequest[] = [
     firstSeenAt: minutes(12),
     sourceIp: "203.0.113.24",
     evidence: [
-      { id: "fingerprint", label: "Identity key hash", reported: "SHA256:9c21e4b07f3a…d81e", mono: true, copy: true, hint: "Check it against what the device prints on its own console." },
-      { id: "product", label: "Product UUID", reported: "4c4c4544-0052-3610-8048-b4c04f4a3732", expected: "4c4c4544-0052-3610-8048-b4c04f4a3732", mono: true },
+      {
+        id: "fingerprint",
+        label: "Identity key hash",
+        reported: "SHA256:9c21e4b07f3a…d81e",
+        mono: true,
+        copy: true,
+        hint: "Check it against what the device prints on its own console.",
+      },
+      {
+        id: "product",
+        label: "Product UUID",
+        reported: "4c4c4544-0052-3610-8048-b4c04f4a3732",
+        expected: "4c4c4544-0052-3610-8048-b4c04f4a3732",
+        mono: true,
+      },
       {
         id: "gpus",
         label: "GPU UUIDs",
@@ -701,6 +790,19 @@ export const sampleEnrolmentRequests: EnrolmentRequest[] = [
       { id: "version", label: "Device version", reported: "2.3.0", mono: true },
     ],
   },
-  { id: "r3", state: "pending", claimedName: null, instanceId: "inst_e04c5a7b3d19", firstSeenAt: minutes(60 * 26), sourceIp: null },
-  { id: "r4", state: "awaiting-claim", name: "Kaohsiung DC-03", firstSeenAt: minutes(60 * 30), claimExpiresAt: new Date(sampleNowAt + 5 * 86_400_000).toISOString() },
+  {
+    id: "r3",
+    state: "pending",
+    claimedName: null,
+    instanceId: "inst_e04c5a7b3d19",
+    firstSeenAt: minutes(60 * 26),
+    sourceIp: null,
+  },
+  {
+    id: "r4",
+    state: "awaiting-claim",
+    name: "Kaohsiung DC-03",
+    firstSeenAt: minutes(60 * 30),
+    claimExpiresAt: new Date(sampleNowAt + 5 * 86_400_000).toISOString(),
+  },
 ]

@@ -48,7 +48,7 @@ export function ChangelogList({ entries, shown = 3 }: { entries: Entry[]; shown?
             aria-expanded={open}
             aria-controls="changelog-older"
             onClick={() => setOpen((o) => !o)}
-            className="press -ml-3 inline-flex h-(--h-sm) w-fit items-center rounded-xs px-3 text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="-ml-3 inline-flex h-(--h-sm) w-fit press items-center rounded-xs px-3 text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             {open ? "Show fewer" : `Show all ${entries.length}`}
           </button>

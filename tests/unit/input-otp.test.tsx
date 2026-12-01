@@ -1,10 +1,21 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS } from "@/registry/syncrobotic/ui/input-otp"
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+  REGEXP_ONLY_DIGITS,
+} from "@/registry/syncrobotic/ui/input-otp"
 
 afterEach(cleanup)
 
-type CodeProps = { value?: string; defaultValue?: string; onChange?: (v: string) => void; onComplete?: (v: string) => void }
+type CodeProps = {
+  value?: string
+  defaultValue?: string
+  onChange?: (v: string) => void
+  onComplete?: (v: string) => void
+}
 
 function Code(props: CodeProps) {
   return (

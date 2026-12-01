@@ -11,7 +11,11 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/u
 
 const modes = [
   { value: "default", label: "Default", note: "Calm, for indoor screens." },
-  { value: "more", label: "High contrast", note: "Bright sun and low vision: 7:1 text, 3:1 edges, nothing translucent." },
+  {
+    value: "more",
+    label: "High contrast",
+    note: "Bright sun and low vision: 7:1 text, 3:1 edges, nothing translucent.",
+  },
 ] as const
 
 /** The same screen in each contrast: only the attribute on the container changes. */
@@ -20,7 +24,12 @@ export function ContrastDemo() {
   const m = modes.find((x) => x.value === mode)!
   return (
     <div className="flex flex-col gap-4">
-      <SegmentedControl aria-label="Contrast" value={mode} onValueChange={(v) => v && setMode(v as typeof mode)} className="sm:w-auto sm:self-start">
+      <SegmentedControl
+        aria-label="Contrast"
+        value={mode}
+        onValueChange={(v) => v && setMode(v as typeof mode)}
+        className="sm:w-auto sm:self-start"
+      >
         {modes.map((x) => (
           <SegmentedControlItem key={x.value} value={x.value}>
             {x.label}
@@ -28,9 +37,15 @@ export function ContrastDemo() {
         ))}
       </SegmentedControl>
       <p aria-live="polite" className="text-sm text-muted-foreground">
-        <code className="font-mono text-xs text-foreground">{mode === "default" ? "no attribute" : `data-contrast="more"`}</code> · {m.note}
+        <code className="font-mono text-xs text-foreground">
+          {mode === "default" ? "no attribute" : `data-contrast="more"`}
+        </code>{" "}
+        · {m.note}
       </p>
-      <div data-contrast={mode === "default" ? undefined : mode} className="flex max-w-md flex-col gap-3 rounded-md bg-background p-4 text-foreground">
+      <div
+        data-contrast={mode === "default" ? undefined : mode}
+        className="flex max-w-md flex-col gap-3 rounded-md bg-background p-4 text-foreground"
+      >
         <div className="flex gap-2">
           <Input aria-label="Robot name" defaultValue="Patrol dog 7F3A" />
           <Button variant="secondary">
@@ -43,7 +58,10 @@ export function ContrastDemo() {
             { r: "Courier 2B19", s: <InlineStatus status="warning">Battery 12 %</InlineStatus> },
             { r: "Courier 4C02", s: <InlineStatus status="offline">Offline</InlineStatus> },
           ].map(({ r, s }) => (
-            <li key={r} className="flex h-(--h-row) items-center justify-between gap-3 border-b border-border px-4 text-sm last:border-b-0">
+            <li
+              key={r}
+              className="flex h-(--h-row) items-center justify-between gap-3 border-b border-border px-4 text-sm last:border-b-0"
+            >
               <span className="flex flex-col">
                 {r}
                 <span className="text-xs text-muted-foreground">Hall B</span>
