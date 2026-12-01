@@ -129,9 +129,9 @@ jobs:
           name: story-test-results-${{ matrix.shard }}
           path: test-results
 
-  # On a pull request into dev, the stories it can change (scripts/changed-stories.mjs) run twice: once with axe, writing
-  # their pictures, then again against those pictures. Their baselines move with the change, so a comparison with them
-  # says nothing yet; drawing the same picture twice is what a story must do before the baseline is written on dev.
+  # On a pull request into dev, the stories it can change (scripts/changed-stories.mjs) are compared with dev's baselines
+  # (reported, not failed: see below), then run twice: once with axe, writing their pictures, then against those pictures,
+  # since a story must draw the same picture twice before visual-baseline proposes it.
   # Split over four runners like stories: a change to every item picks all ~1,700 stories (two passes, 21 min on one).
   stories-changed:
     if: github.event_name == 'pull_request' && github.base_ref == 'dev'
@@ -160,6 +160,21 @@ jobs:
       - if: steps.changed.outputs.run == 'true'
         id: pick
         run: echo "grep=$(node scripts/changed-stories.mjs origin/${{ github.base_ref }})" >> "$GITHUB_OUTPUT"
+      # First against dev's baselines, to show what the change moves. It never fails the job (an intended change moves
+      # pictures too); the diffs are listed in the summary and kept as visual-diff-N for the review.
+      - if: steps.pick.outputs.grep != ''
+        id: against
+        continue-on-error: true
+        run: STORY_CHECKS=visual npx playwright test --update-snapshots=none --shard=${{ matrix.shard }}/4 --grep "${{ steps.pick.outputs.grep }}"
+      - if: steps.against.outcome == 'failure'
+        run: |
+          mkdir -p visual-diff && cp -R test-results/. visual-diff/
+          { echo "### Pictures that differ from dev's baselines (shard ${{ matrix.shard }})"; echo
+            find visual-diff -name '*-diff.png' | sed 's|^visual-diff/||; s|-diff\.png$||' | sort | sed 's/^/- /'
+            echo; echo "Stories without a baseline are new. Diffs: artifact visual-diff-${{ matrix.shard }}."; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: steps.against.outcome == 'failure'
+        with: { name: "visual-diff-${{ matrix.shard }}", path: visual-diff, retention-days: 14 }
       - if: steps.pick.outputs.grep != ''
         run: npx playwright test --update-snapshots=all --shard=${{ matrix.shard }}/4 --grep "${{ steps.pick.outputs.grep }}"
       - if: steps.pick.outputs.grep != ''
