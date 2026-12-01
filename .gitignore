@@ -3,6 +3,7 @@ storybook-static
 public/r
 test-results
 playwright-report
+coverage
 .DS_Store
 .next
 next-env.d.ts

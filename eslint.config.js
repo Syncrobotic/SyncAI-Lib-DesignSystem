@@ -6,7 +6,7 @@ import jsxA11y from "eslint-plugin-jsx-a11y"
 import { fixupPluginRules } from "@eslint/compat"
 
 export default tseslint.config(
-  { ignores: [".claude", "node_modules", ".next", "public", "storybook-static", "test-results", "playwright-report", "next-env.d.ts"] },
+  { ignores: [".claude", "node_modules", ".next", "public", "storybook-static", "test-results", "playwright-report", "coverage", "next-env.d.ts"] },
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
