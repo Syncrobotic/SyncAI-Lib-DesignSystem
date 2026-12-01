@@ -1,4 +1,4 @@
-// @syncrobotic/event-log-demo v0.61.0 · update: npx shadcn add @syncrobotic/event-log-demo --overwrite
+// @syncrobotic/event-log-demo v0.64.0 · update: npx shadcn add @syncrobotic/event-log-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,7 +6,12 @@ import { Download } from "lucide-react"
 import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import type { ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { EventLogContent, type EventLogFilters, type LogEvent, sampleEvents } from "@/registry/syncrobotic/blocks/event-log"
+import {
+  EventLogContent,
+  type EventLogFilters,
+  type LogEvent,
+  sampleEvents,
+} from "@/registry/syncrobotic/blocks/event-log"
 
 // EventLogContent on sample data in a sample app shell: the event-log demo, to see it working or to start a prototype.
 

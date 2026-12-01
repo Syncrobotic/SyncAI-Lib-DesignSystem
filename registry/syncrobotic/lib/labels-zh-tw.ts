@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.63.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.64.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -58,8 +58,12 @@ export const alarmListLabels = {
   acknowledgedCount: (n: number) => `已確認 ${n} 個警報`,
   acknowledgedOne: (title: string, n: number) => `已確認：${title}。尚有 ${n} 個未確認。`,
   shelvedGroup: (n: number) => `已擱置 · ${n}`,
-  hidden: (suppressed: number, outOfService: number) => [suppressed && `${suppressed} 個依設計抑制`, outOfService && `${outOfService} 個停用中`].filter(Boolean).join(" · "),
-  flood: (n: number, minutes: number) => `警報氾濫：${minutes} 分鐘內 ${n} 個警報。請先處理緊急與高優先級，低優先級警報已合併顯示。`,
+  hidden: (suppressed: number, outOfService: number) =>
+    [suppressed && `${suppressed} 個依設計抑制`, outOfService && `${outOfService} 個停用中`]
+      .filter(Boolean)
+      .join(" · "),
+  flood: (n: number, minutes: number) =>
+    `警報氾濫：${minutes} 分鐘內 ${n} 個警報。請先處理緊急與高優先級，低優先級警報已合併顯示。`,
   lowGroup: (n: number) => `${n} 個低優先級警報`,
   many: (n: number) => `${n} 個新警報`,
   loading: "正在載入警報",
@@ -193,7 +197,9 @@ export const cameraWallLabels = {
   announce: (changes: { name: string; state: string }[], locale: string | undefined) => {
     const shown = changes.slice(0, 3).map((c) => `${c.name}：${c.state}。`)
     const more = changes.length - shown.length
-    return shown.join("") + (more > 0 ? `另有 ${formatCount(more, { locale: locale ?? "zh-TW" })} 台攝影機狀態改變。` : "")
+    return (
+      shown.join("") + (more > 0 ? `另有 ${formatCount(more, { locale: locale ?? "zh-TW" })} 台攝影機狀態改變。` : "")
+    )
   },
   feed: cameraFeedLabels,
 }
@@ -221,7 +227,10 @@ export const jointStateLabels = {
   beyondUpper: "超出上限",
   stale: "資料過時",
   lastUpdate: (time: string) => `最後更新 ${time}`,
-  formatTime: (d: Date, locale: string | undefined) => (locale ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }) : clock(d)),
+  formatTime: (d: Date, locale: string | undefined) =>
+    locale
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      : clock(d),
   loading: "正在載入關節狀態…",
   empty: "尚無關節狀態",
   emptyHint: "機器人發布關節位置後，會顯示在這裡。",
@@ -234,7 +243,9 @@ export const diagnosticsLabels = {
   error: "錯誤",
   stale: "未更新",
   summary: (problems: number, total: number, locale: string) =>
-    problems === 0 ? `共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 項，沒有需要注意的項目` : `${formatCount(total, { locale: locale ?? "zh-TW" })} 項中有 ${formatCount(problems, { locale: locale ?? "zh-TW" })} 項需要注意`,
+    problems === 0
+      ? `共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 項，沒有需要注意的項目`
+      : `${formatCount(total, { locale: locale ?? "zh-TW" })} 項中有 ${formatCount(problems, { locale: locale ?? "zh-TW" })} 項需要注意`,
   updatedAgo: (ms: number, locale: string) => {
     const s = Math.max(0, Math.floor(ms / 1000))
     if (s < 60) return `${formatCount(s, { locale: locale ?? "zh-TW" })} 秒前更新`
@@ -285,7 +296,8 @@ export const robotModelLabels = {
   summary: (robot: string, n: number) => `${robot}，3D 視圖，${n} 個關節`,
   highlighted: (items: string[]) => `標示：${items.join("；")}`,
   // A planar or floating joint given as one number is its x, a distance.
-  jointValue: (value: number, type: "revolute" | "continuous" | "prismatic" | "fixed" | "floating" | "planar") => (type === "prismatic" || type === "planar" || type === "floating" ? millimetres(value) : degrees(value)),
+  jointValue: (value: number, type: "revolute" | "continuous" | "prismatic" | "fixed" | "floating" | "planar") =>
+    type === "prismatic" || type === "planar" || type === "floating" ? millimetres(value) : degrees(value),
   poseValue: (values: readonly number[], type: "floating" | "planar") =>
     POSE_AXES[type]
       .flatMap(([axis, angle], i) => {
@@ -293,7 +305,10 @@ export const robotModelLabels = {
         return v === undefined || !Number.isFinite(v) ? [] : [`${axis} ${angle ? degrees(v) : millimetres(v)}`]
       })
       .join("、"),
-  jointDetail: (value: string | undefined, lower: string | undefined, upper: string | undefined) => [value && `目前 ${value}`, lower !== undefined && upper !== undefined && `限位 ${lower} 至 ${upper}`].filter(Boolean).join("，"),
+  jointDetail: (value: string | undefined, lower: string | undefined, upper: string | undefined) =>
+    [value && `目前 ${value}`, lower !== undefined && upper !== undefined && `限位 ${lower} 至 ${upper}`]
+      .filter(Boolean)
+      .join("，"),
   link: "連桿",
   loading: "正在載入機器人模型…",
   loadingMeshes: (loaded: number, total: number) => `正在載入網格，${loaded} / ${total}`,
@@ -383,7 +398,8 @@ export const robotMapLabels = {
   zoneDrawHint: "點一下新增角點；點第一個角點或按 Enter 完成。Backspace 移除最後一個角點，Esc 取消。",
   panHint: "按右鍵拖曳或用兩指可移動地圖。",
   goalPlaced: (x: number, y: number) => `目標點位於 ${mapAt(x, y)}。左右方向鍵旋轉方向，Enter 確定。`,
-  goalSet: (x: number, y: number, heading: number | undefined) => `已設定目標點於 ${mapAt(x, y)}${heading === undefined ? "" : `，朝向 ${Math.round(heading)}°`}`,
+  goalSet: (x: number, y: number, heading: number | undefined) =>
+    `已設定目標點於 ${mapAt(x, y)}${heading === undefined ? "" : `，朝向 ${Math.round(heading)}°`}`,
   goalCancelled: "已取消目標點",
   waypointAdded: (n: number, x: number, y: number) => `已新增航點 ${n}，位於 ${mapAt(x, y)}`,
   waypointPicked: (n: number) => `已拿起航點 ${n}。方向鍵移動，Enter 放下，Esc 放回原位。`,
@@ -401,7 +417,8 @@ export const robotMapLabels = {
 export const robotMapListLabels = robotMapLabels
 
 // 航點 (waypoint) and 路線 (route), as robot-map says them; 停留 for dwell, the word a dispatcher uses for time at a stop.
-const routeNumber = (n: number, locale: string | undefined, digits = 1) => formatNumber(n, { locale: locale ?? "zh-TW", minimumFractionDigits: digits, maximumFractionDigits: digits })
+const routeNumber = (n: number, locale: string | undefined, digits = 1) =>
+  formatNumber(n, { locale: locale ?? "zh-TW", minimumFractionDigits: digits, maximumFractionDigits: digits })
 export const waypointEditorLabels = {
   name: "路線",
   map: "路線地圖",
@@ -431,11 +448,21 @@ export const waypointEditorLabels = {
   remove: "刪除",
   removed: (name: string) => `已刪除 ${name}`,
   undo: "復原",
-  position: (x: number, y: number, locale: string | undefined) => `${routeNumber(x, locale)}, ${routeNumber(y, locale)} m`,
-  geoPosition: (lat: number, lon: number, locale: string | undefined) => `${routeNumber(lat, locale, 6)}, ${routeNumber(lon, locale, 6)}`,
+  position: (x: number, y: number, locale: string | undefined) =>
+    `${routeNumber(x, locale)}, ${routeNumber(y, locale)} m`,
+  geoPosition: (lat: number, lon: number, locale: string | undefined) =>
+    `${routeNumber(lat, locale, 6)}, ${routeNumber(lon, locale, 6)}`,
   headingShort: (deg: number) => `朝向 ${compass(deg)}°`,
   actionShort: (a: { type: string; seconds?: number; name?: string }, locale: string | undefined) =>
-    a.type === "wait" ? `等待 ${formatNumber(a.seconds ?? 0, { locale: locale ?? "zh-TW" })} 秒` : a.type === "dock" ? "回充電座" : a.type === "photo" ? "拍照" : a.type === "custom" ? a.name || "自訂動作" : "",
+    a.type === "wait"
+      ? `等待 ${formatNumber(a.seconds ?? 0, { locale: locale ?? "zh-TW" })} 秒`
+      : a.type === "dock"
+        ? "回充電座"
+        : a.type === "photo"
+          ? "拍照"
+          : a.type === "custom"
+            ? a.name || "自訂動作"
+            : "",
   dwellShort: (s: number, locale: string | undefined) => `停留 ${formatNumber(s, { locale: locale ?? "zh-TW" })} 秒`,
   problem: (p: { kind: string; zone?: string; distance?: number }, min: number, locale: string | undefined) =>
     p.kind === "noName"
@@ -452,7 +479,8 @@ export const waypointEditorLabels = {
   count: (n: number, locale: string | undefined) => `${formatCount(n, { locale: locale ?? "zh-TW" })} 個航點`,
   distanceTitle: "距離",
   durationTitle: "預估時間",
-  distance: (m: number, locale: string | undefined) => (m >= 1000 ? `${routeNumber(m / 1000, locale, 2)} km` : `${routeNumber(m, locale)} m`),
+  distance: (m: number, locale: string | undefined) =>
+    m >= 1000 ? `${routeNumber(m / 1000, locale, 2)} km` : `${routeNumber(m, locale)} m`,
   duration: (s: number, locale: string | undefined) => {
     const t = Math.round(s)
     const n = (v: number) => formatCount(v, { locale: locale ?? "zh-TW" })
@@ -467,11 +495,13 @@ export const waypointEditorLabels = {
   cancel: "取消",
   noChanges: "沒有要儲存的變更",
   needsWaypoint: "請先新增航點再儲存",
-  blocked: (n: number, locale: string | undefined) => `請先修正 ${formatCount(n, { locale: locale ?? "zh-TW" })} 個問題再儲存`,
+  blocked: (n: number, locale: string | undefined) =>
+    `請先修正 ${formatCount(n, { locale: locale ?? "zh-TW" })} 個問題再儲存`,
   saveFailed: "無法儲存路線，請再試一次。",
   savedNotice: "已儲存路線",
   discarded: "已捨棄變更",
-  problems: (n: number, locale: string | undefined) => (n === 0 ? "已沒有問題" : `${formatCount(n, { locale: locale ?? "zh-TW" })} 個問題`),
+  problems: (n: number, locale: string | undefined) =>
+    n === 0 ? "已沒有問題" : `${formatCount(n, { locale: locale ?? "zh-TW" })} 個問題`,
   added: (name: string, n: number) => `已新增 ${name}，為第 ${n} 個航點`,
   duplicated: (name: string, n: number) => `已新增 ${name}，為第 ${n} 個航點`,
   readOnly: "僅供檢視：你無法變更這條路線。",
@@ -480,7 +510,12 @@ export const waypointEditorLabels = {
 
 // The outdoor map writes coordinates with fixed decimals and no grouping, in the locale's digits.
 const geoNumber = (n: number, max: number, locale: string | undefined, min = max) =>
-  formatNumber(n, { locale: locale ?? "en", minimumFractionDigits: min, maximumFractionDigits: max, useGrouping: false })
+  formatNumber(n, {
+    locale: locale ?? "en",
+    minimumFractionDigits: min,
+    maximumFractionDigits: max,
+    useGrouping: false,
+  })
 const geoCompass = ["北", "東北", "東", "東南", "南", "西南", "西", "西北"]
 
 export const geoMapLabels = {
@@ -492,7 +527,9 @@ export const geoMapLabels = {
   fix: { "rtk-fixed": "RTK 固定解", "rtk-float": "RTK 浮動解", dgps: "DGPS 定位", gps: "GPS 定位", none: "未定位" },
   fixWithAccuracy: (fix: string, accuracy: string) => `${fix} · ${accuracy}`,
   accuracy: (m: number, locale: string | undefined) =>
-    m < 1 ? `±${geoNumber(Math.max(1, Math.round(m * 100)), 0, locale)} cm` : `±${geoNumber(m, m < 10 ? 1 : 0, locale, 0)} m`,
+    m < 1
+      ? `±${geoNumber(Math.max(1, Math.round(m * 100)), 0, locale)} cm`
+      : `±${geoNumber(m, m < 10 ? 1 : 0, locale, 0)} m`,
   fenceKind: { allowed: "作業區", "keep-out": "禁入區" },
   empty: "此地圖目前沒有機器人。",
   loading: "正在載入地圖",
@@ -501,15 +538,19 @@ export const geoMapLabels = {
   tilesFailed: "無法載入地圖圖磚，改以座標格線顯示。",
   count: (n: number) => `${n} 台機器人`,
   selected: (name: string, status: string) => `已選取：${name}，${status}`,
-  latitude: (deg: number, digits: number, locale: string | undefined) => `${deg < 0 ? "南緯" : "北緯"} ${geoNumber(Math.abs(deg), digits, locale)}°`,
-  longitude: (deg: number, digits: number, locale: string | undefined) => `${deg < 0 ? "西經" : "東經"} ${geoNumber(Math.abs(deg), digits, locale)}°`,
+  latitude: (deg: number, digits: number, locale: string | undefined) =>
+    `${deg < 0 ? "南緯" : "北緯"} ${geoNumber(Math.abs(deg), digits, locale)}°`,
+  longitude: (deg: number, digits: number, locale: string | undefined) =>
+    `${deg < 0 ? "西經" : "東經"} ${geoNumber(Math.abs(deg), digits, locale)}°`,
   position: (lat: string, lon: string) => `${lat}，${lon}`,
   heading: (deg: number) => `航向 ${compass(deg)}°（${geoCompass[Math.round(compass(deg) / 45) % 8]}）`,
   inFence: (name: string, kind: string) => `位於 ${name}（${kind}）`,
   inUnnamedFence: (kind: string) => `位於${kind}內`,
   outsideAllowed: "在作業區外",
-  distance: (m: number, locale: string | undefined) => (m >= 1000 ? `${geoNumber(m / 1000, 1, locale, 0)} km` : `${geoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`),
-  editKeys: "方向鍵移動十字準線，按住 Shift 可加大步距；Enter 或空白鍵放置目標點，Esc 取消。按右鍵拖曳或用兩指可移動地圖。",
+  distance: (m: number, locale: string | undefined) =>
+    m >= 1000 ? `${geoNumber(m / 1000, 1, locale, 0)} km` : `${geoNumber(m, m < 1 ? 1 : 0, locale, 0)} m`,
+  editKeys:
+    "方向鍵移動十字準線，按住 Shift 可加大步距；Enter 或空白鍵放置目標點，Esc 取消。按右鍵拖曳或用兩指可移動地圖。",
   goalHint: "點一下放置目標點，拖曳以設定方向。Esc 取消。",
   goalConfirm: "要送出這個目標點嗎？",
   goalConfirmKeys: "左右方向鍵旋轉方向，Enter 送出，Esc 取消。",
@@ -518,9 +559,11 @@ export const geoMapLabels = {
   goalInKeepOut: (fence: string) => `位於禁入區 ${fence} 內`,
   goalOutsideAllowed: (area: string | undefined) => (area ? `在作業區 ${area} 外` : "在作業區外"),
   goalPlaced: (position: string) => `目標點位於 ${position}。Enter 送出，Esc 取消。`,
-  goalBlocked: (position: string, reason: string) => `目標點位於 ${position}。${reason}，無法送出。請重新放置，或按 Esc 取消。`,
+  goalBlocked: (position: string, reason: string) =>
+    `目標點位於 ${position}。${reason}，無法送出。請重新放置，或按 Esc 取消。`,
   goalNotSent: (reason: string) => `${reason}，無法送出這個目標點。`,
-  goalSet: (position: string, heading: number | undefined) => `已送出目標點：${position}${heading === undefined ? "" : `，航向 ${compass(heading)}°`}`,
+  goalSet: (position: string, heading: number | undefined) =>
+    `已送出目標點：${position}${heading === undefined ? "" : `，航向 ${compass(heading)}°`}`,
   goalCancelled: "已取消目標點",
   fixChanged: (name: string, fix: string) => `${name}：${fix}`,
 }
@@ -533,7 +576,8 @@ export const annotatedImageLabels = {
   previous: "上一版",
   legend: "線條樣式",
   count: (n: number) => (n === 0 ? "沒有標註" : `${n} 個標註`),
-  annotation: ({ label, kind, score }: { label: string; kind: string; score?: string | undefined; }) => [label, kind, score].filter(Boolean).join("，"),
+  annotation: ({ label, kind, score }: { label: string; kind: string; score?: string | undefined }) =>
+    [label, kind, score].filter(Boolean).join("，"),
   score: (n: number) => n.toFixed(2),
   layers: (names: string[]) => `圖層：${list(names)}`,
   loading: "正在載入圖片",
@@ -702,8 +746,10 @@ export const paginationLabels = {
 export const dataGridPaginationLabels = paginationLabels
 
 export const loadMoreLabels = {
-  showing: (shown: number, total: number, locale: string | undefined) => `已顯示 ${formatCount(shown, { locale: locale ?? "zh-TW" })} / ${formatCount(total, { locale: locale ?? "zh-TW" })} 筆`,
-  more: (next: number, left: number, locale: string | undefined) => `再顯示 ${formatCount(next, { locale: locale ?? "zh-TW" })} 筆（剩 ${formatCount(left, { locale: locale ?? "zh-TW" })} 筆）`,
+  showing: (shown: number, total: number, locale: string | undefined) =>
+    `已顯示 ${formatCount(shown, { locale: locale ?? "zh-TW" })} / ${formatCount(total, { locale: locale ?? "zh-TW" })} 筆`,
+  more: (next: number, left: number, locale: string | undefined) =>
+    `再顯示 ${formatCount(next, { locale: locale ?? "zh-TW" })} 筆（剩 ${formatCount(left, { locale: locale ?? "zh-TW" })} 筆）`,
 }
 
 export const streamingChartLabels = {
@@ -716,7 +762,12 @@ export const streamingChartLabels = {
   resume: "繼續",
   jumpToLive: "回到即時",
   window: "時間範圍",
-  windowOption: (ms: number) => (ms < 60_000 ? `${Math.round(ms / 1000)} 秒` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} 分鐘` : `${Math.round(ms / 3_600_000)} 小時`),
+  windowOption: (ms: number) =>
+    ms < 60_000
+      ? `${Math.round(ms / 1000)} 秒`
+      : ms < 3_600_000
+        ? `${Math.round(ms / 60_000)} 分鐘`
+        : `${Math.round(ms / 3_600_000)} 小時`,
   view: "顯示方式",
   viewOptions: "顯示選項",
   chart: "圖表",
@@ -732,7 +783,10 @@ export const streamingChartLabels = {
   noValue: "–",
   reading: (series: string, value: string) => `${series} ${value}`,
   keys: "空白鍵暫停或繼續。左右方向鍵在時間上往前或往後移動。End 鍵回到即時。",
-  formatTime: (d: Date, locale: string | undefined) => (locale ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }) : clock(d)),
+  formatTime: (d: Date, locale: string | undefined) =>
+    locale
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      : clock(d),
 }
 
 // Attitude in the words of Taiwan's flight instruments: 滾轉 (roll), 俯仰 (pitch), 航向 (heading); the nose 抬頭 or 低頭.
@@ -758,7 +812,10 @@ export const attitudeIndicatorLabels = {
   lastUpdate: (time: string) => `最後更新 ${time}`,
   summary: ({ roll, pitch, heading }: { roll?: string; pitch?: string; heading?: string }) =>
     [roll && `滾轉 ${roll}`, pitch && `俯仰 ${pitch}`, heading && `航向 ${heading}`].filter(Boolean).join("，"),
-  formatTime: (d: Date, locale: string | undefined) => (locale ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }) : clock(d)),
+  formatTime: (d: Date, locale: string | undefined) =>
+    locale
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      : clock(d),
 }
 
 export const gaugeLabels = {
@@ -772,7 +829,10 @@ export const gaugeLabels = {
   waiting: "等待資料",
   stale: "資料過時",
   lastUpdate: (time: string) => `最後更新 ${time}`,
-  formatTime: (d: Date, locale: string | undefined) => (locale ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }) : clock(d)),
+  formatTime: (d: Date, locale: string | undefined) =>
+    locale
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+      : clock(d),
 }
 
 export const meterLabels = {
@@ -804,7 +864,8 @@ export const textDiffLabels = {
   added: "新增：",
   removed: "刪除：",
   end: "（結束）",
-  summary: (added: number, removed: number) => [added ? `+${added} 個字詞` : "", removed ? `−${removed} 個字詞` : ""].filter(Boolean).join("，"),
+  summary: (added: number, removed: number) =>
+    [added ? `+${added} 個字詞` : "", removed ? `−${removed} 個字詞` : ""].filter(Boolean).join("，"),
   none: "沒有變更",
   empty: "空白",
 }
@@ -824,7 +885,11 @@ export const logViewerLabels = {
   search: "搜尋日誌",
   searchPlaceholder: "搜尋訊息與來源",
   matches: (current: number, total: number, locale: string | undefined) =>
-    total === 0 ? "沒有符合的結果" : current ? `第 ${formatCount(current, { locale: locale ?? "zh-TW" })} 筆，共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 筆` : `${formatCount(total, { locale: locale ?? "zh-TW" })} 筆符合`,
+    total === 0
+      ? "沒有符合的結果"
+      : current
+        ? `第 ${formatCount(current, { locale: locale ?? "zh-TW" })} 筆，共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 筆`
+        : `${formatCount(total, { locale: locale ?? "zh-TW" })} 筆符合`,
   previousMatch: "上一筆符合",
   nextMatch: "下一筆符合",
   levels: "層級",
@@ -842,8 +907,11 @@ export const logViewerLabels = {
   following: "持續顯示最新",
   paused: "已暫停",
   total: (shown: number, total: number, locale: string | undefined) =>
-    shown === total ? `共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 行` : `顯示 ${formatCount(shown, { locale: locale ?? "zh-TW" })} 行，共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 行`,
-  capped: (max: number, locale: string | undefined) => `只保留最近 ${formatCount(max, { locale: locale ?? "zh-TW" })} 行`,
+    shown === total
+      ? `共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 行`
+      : `顯示 ${formatCount(shown, { locale: locale ?? "zh-TW" })} 行，共 ${formatCount(total, { locale: locale ?? "zh-TW" })} 行`,
+  capped: (max: number, locale: string | undefined) =>
+    `只保留最近 ${formatCount(max, { locale: locale ?? "zh-TW" })} 行`,
   empty: "尚無日誌",
   noMatch: "沒有符合篩選條件的行",
   showAll: "顯示全部",
@@ -863,15 +931,25 @@ export const logViewerLabels = {
     if (s < 86400) return rtf.format(-Math.floor(s / 3600), "hour")
     return rtf.format(-Math.floor(s / 86400), "day")
   },
-  announce: ({ lines, errors, warnings }: { lines: number; errors: number; warnings: number }, locale: string | undefined) =>
-    [`${formatCount(lines, { locale: locale ?? "zh-TW" })} 行新訊息`, errors && `${formatCount(errors, { locale: locale ?? "zh-TW" })} 個錯誤`, warnings && `${formatCount(warnings, { locale: locale ?? "zh-TW" })} 個警告`].filter(Boolean).join("，"),
+  announce: (
+    { lines, errors, warnings }: { lines: number; errors: number; warnings: number },
+    locale: string | undefined,
+  ) =>
+    [
+      `${formatCount(lines, { locale: locale ?? "zh-TW" })} 行新訊息`,
+      errors && `${formatCount(errors, { locale: locale ?? "zh-TW" })} 個錯誤`,
+      warnings && `${formatCount(warnings, { locale: locale ?? "zh-TW" })} 個警告`,
+    ]
+      .filter(Boolean)
+      .join("，"),
   keys: "上下方向鍵在各行之間移動，按住 Shift 可選取多行，Enter 展開該行，C 複製，End 跳到最新一行，斜線鍵開始搜尋。",
 }
 
 // A model's answer as it streams: 生成 (generate), 推理 (reasoning), 首個 token (first token, the term engineers use).
 const streamDuration = (ms: number, locale: string | undefined) => {
   const s = Math.max(0, ms) / 1000
-  const n = (v: number, digits = 0) => formatNumber(v, { locale: locale ?? "zh-TW", minimumFractionDigits: digits, maximumFractionDigits: digits })
+  const n = (v: number, digits = 0) =>
+    formatNumber(v, { locale: locale ?? "zh-TW", minimumFractionDigits: digits, maximumFractionDigits: digits })
   if (s < 10) return `${n(s, 1)} 秒`
   if (s < 60) return `${n(Math.round(s))} 秒`
   const whole = Math.round(s)
@@ -881,15 +959,26 @@ const streamDuration = (ms: number, locale: string | undefined) => {
 export const streamingTextLabels = {
   name: "回答",
   queued: (position: number | undefined, locale: string | undefined) =>
-    position === undefined ? "排隊等候中" : position <= 1 ? "下一個就輪到" : `排隊中，第 ${formatCount(position, { locale: locale ?? "zh-TW" })} 位`,
+    position === undefined
+      ? "排隊等候中"
+      : position <= 1
+        ? "下一個就輪到"
+        : `排隊中，第 ${formatCount(position, { locale: locale ?? "zh-TW" })} 位`,
   thinking: "思考中",
   generating: "生成中",
   done: ({ durationMs, firstTokenMs }: { durationMs?: number; firstTokenMs?: number }, locale: string | undefined) =>
-    [durationMs === undefined ? "已完成" : `已完成，耗時 ${streamDuration(durationMs, locale)}`, firstTokenMs !== undefined && `首個 token ${streamDuration(firstTokenMs, locale)}`]
+    [
+      durationMs === undefined ? "已完成" : `已完成，耗時 ${streamDuration(durationMs, locale)}`,
+      firstTokenMs !== undefined && `首個 token ${streamDuration(firstTokenMs, locale)}`,
+    ]
       .filter(Boolean)
       .join(" · "),
   stopped: ({ durationMs, empty }: { durationMs?: number; empty: boolean }, locale: string | undefined) =>
-    empty ? "已在回答開始前取消" : [durationMs === undefined ? "已停止" : `已在 ${streamDuration(durationMs, locale)} 後停止`, "回答不完整"].join(" · "),
+    empty
+      ? "已在回答開始前取消"
+      : [durationMs === undefined ? "已停止" : `已在 ${streamDuration(durationMs, locale)} 後停止`, "回答不完整"].join(
+          " · ",
+        ),
   failed: "失敗",
   incomplete: "回答不完整",
   empty: "回答沒有內容",
@@ -903,7 +992,8 @@ export const streamingTextLabels = {
 // One turn of a conversation: 你 (you) for the person's own turns, 助理 (assistant), 工具 (tool), 系統 (system).
 export const messageLabels = {
   roles: { user: "你", assistant: "助理", tool: "工具", system: "系統" },
-  label: ({ role, name, time }: { role: string; name?: string; time?: string }) => [role, name, time].filter(Boolean).join("，"),
+  label: ({ role, name, time }: { role: string; name?: string; time?: string }) =>
+    [role, name, time].filter(Boolean).join("，"),
   failed: "失敗",
   stopped: "已停止",
   retry: "重試",
@@ -949,7 +1039,11 @@ export const promptComposerLabels = {
   overLimit: (over: number, max: number, locale: string | undefined) =>
     `超過 ${formatCount(max, { locale: locale ?? "zh-TW" })} 字上限 ${formatCount(over, { locale: locale ?? "zh-TW" })} 字`,
   rejected: ({ file, reason }: { file: { name: string }; reason: "type" | "size" | "count" }) =>
-    reason === "type" ? `${file.name}：不支援這種檔案類型` : reason === "size" ? `${file.name}：檔案太大` : `${file.name}：檔案數量超過上限`,
+    reason === "type"
+      ? `${file.name}：不支援這種檔案類型`
+      : reason === "size"
+        ? `${file.name}：檔案太大`
+        : `${file.name}：檔案數量超過上限`,
   attachment: attachmentLabels,
 }
 
@@ -957,7 +1051,8 @@ export const messageScrollerLabels = {
   name: "對話",
   jump: "跳到最新",
   newCount: (n: number, locale: string | undefined) => `${formatCount(n, { locale: locale ?? "zh-TW" })} 則新訊息`,
-  jumpLabel: (n: number, locale: string | undefined) => (n > 0 ? `跳到最新，${formatCount(n, { locale: locale ?? "zh-TW" })} 則新訊息` : "跳到最新"),
+  jumpLabel: (n: number, locale: string | undefined) =>
+    n > 0 ? `跳到最新，${formatCount(n, { locale: locale ?? "zh-TW" })} 則新訊息` : "跳到最新",
   loadEarlier: "載入較早的訊息",
   newTurn: (name: string, text: string) => (text ? `${name}：${text}` : name),
 }
@@ -1284,7 +1379,8 @@ export const dataStateLabels = {
   code: (code: string) => `錯誤代碼：${code}`,
   forbidden: "你沒有權限查看",
   forbiddenBody: "你的權限不包含這項內容。這個專案的管理員可以變更權限。",
-  stale: (updatedAt?: string) => (updatedAt ? `顯示的是 ${updatedAt} 的資料，可能已經過時。` : "可能已經過時：最近一次更新沒有送達。"),
+  stale: (updatedAt?: string) =>
+    updatedAt ? `顯示的是 ${updatedAt} 的資料，可能已經過時。` : "可能已經過時：最近一次更新沒有送達。",
   retry: "再試一次",
 }
 
@@ -1348,7 +1444,9 @@ export const evidencePanelLabels = {
   notReported: "未回報",
   noRecord: "沒有紀錄",
   summary: (mismatches: number, missing: number) =>
-    [mismatches && `${formatCount(mismatches)} 項與紀錄不相符`, missing && `${formatCount(missing)} 項未回報`].filter(Boolean).join("，") || "所有有紀錄的值都相符",
+    [mismatches && `${formatCount(mismatches)} 項與紀錄不相符`, missing && `${formatCount(missing)} 項未回報`]
+      .filter(Boolean)
+      .join("，") || "所有有紀錄的值都相符",
   copy: (field: string) => `複製${field}`,
 }
 
@@ -1376,9 +1474,11 @@ export const heartbeatStripLabels = {
   silent: "沒有心跳",
   warning: "效能下降",
   danger: "故障",
-  beats: (beats: string, expected: string, full: boolean) => (full ? `收到 ${beats} 次心跳` : `${expected} 次中收到 ${beats} 次`),
+  beats: (beats: string, expected: string, full: boolean) =>
+    full ? `收到 ${beats} 次心跳` : `${expected} 次中收到 ${beats} 次`,
   summary: (beats: string, expected: string, gaps: number, silent: string, full: boolean) =>
-    (full ? `收到 ${beats} 次心跳` : `${expected} 次中收到 ${beats} 次心跳`) + (gaps ? `，${formatCount(gaps)} 段中斷（共 ${silent}沒有心跳）` : "，沒有中斷"),
+    (full ? `收到 ${beats} 次心跳` : `${expected} 次中收到 ${beats} 次心跳`) +
+    (gaps ? `，${formatCount(gaps)} 段中斷（共 ${silent}沒有心跳）` : "，沒有中斷"),
   window: "時間範圍",
   time: "時間",
   checkIns: "心跳",
@@ -1630,11 +1730,13 @@ export const settingsWebhooksLabels = {
   enableToTest: "請先啟用端點，才能傳送測試事件。",
   rotate: "輪替密鑰",
   rotateTitle: (host: string) => `要輪替 ${host} 的簽章密鑰嗎？`,
-  rotateBody: "接下來 24 小時內，每個事件會同時用新舊密鑰簽章；之後只用新的密鑰。請在這段時間內把新密鑰放到你的伺服器上。",
+  rotateBody:
+    "接下來 24 小時內，每個事件會同時用新舊密鑰簽章；之後只用新的密鑰。請在這段時間內把新密鑰放到你的伺服器上。",
   keepSecret: "保留目前的密鑰",
   remove: "刪除端點",
   removeTitle: (host: string) => `要刪除 ${host} 的端點嗎？`,
-  removeBody: (events: number) => `會立即停止接收它的 ${events} 個事件，傳送紀錄也會一併刪除。這個動作無法復原；若只想暫停，請改為停用。`,
+  removeBody: (events: number) =>
+    `會立即停止接收它的 ${events} 個事件，傳送紀錄也會一併刪除。這個動作無法復原；若只想暫停，請改為停用。`,
   typeToConfirm: (host: string) => `輸入 ${host} 以確認`,
   keep: "保留端點",
   removed: (host: string) => `已刪除 ${host} 的端點。`,
@@ -1657,7 +1759,12 @@ export const settingsWebhooksLabels = {
   noDeliveriesBody: "事件傳送後會顯示在這裡。現在可以傳送測試事件檢查端點。",
   failed: "沒有成功。沒有任何資料被變更，請再試一次。",
   errors: { INVALID_WEBHOOK_URL: "這個位址無法接收事件，請使用公開的 https:// 網址。" } as Record<string, string>,
-  data: { ...dataStateLabels, loading: "正在載入 Webhook…", error: "無法載入 Webhook", errorBody: "無法連線到伺服器。你的端點仍會收到事件，只有這個頁面受到影響。" },
+  data: {
+    ...dataStateLabels,
+    loading: "正在載入 Webhook…",
+    error: "無法載入 Webhook",
+    errorBody: "無法連線到伺服器。你的端點仍會收到事件，只有這個頁面受到影響。",
+  },
 }
 
 export const settingsSessionsLabels = {
@@ -1690,7 +1797,12 @@ export const settingsSessionsLabels = {
   noTrustedBody: "每次登入都會要求驗證器 App 上的驗證碼。",
   failed: "沒有成功。沒有任何瀏覽器被登出，請再試一次。",
   errors: {} as Record<string, string>,
-  data: { ...dataStateLabels, loading: "正在載入瀏覽器…", error: "無法載入這份清單", errorBody: "無法連線到伺服器。沒有任何瀏覽器被登出。" },
+  data: {
+    ...dataStateLabels,
+    loading: "正在載入瀏覽器…",
+    error: "無法載入這份清單",
+    errorBody: "無法連線到伺服器。沒有任何瀏覽器被登出。",
+  },
 }
 
 // ---------- Sign-in ----------
@@ -1780,7 +1892,10 @@ export const authInviteLabels = {
 
 export const authTwoFactorLabels = {
   title: { app: "輸入 2FA 驗證碼", recovery: "使用復原碼" },
-  description: { app: (product: string) => `開啟驗證器 App，輸入 ${product} 的驗證碼。`, recovery: "每個復原碼只能使用一次。" },
+  description: {
+    app: (product: string) => `開啟驗證器 App，輸入 ${product} 的驗證碼。`,
+    recovery: "每個復原碼只能使用一次。",
+  },
   signingInAs: (email: ReactNode): ReactNode => createElement(Fragment, null, "登入身分：", email, "。"),
   code: "6 位數驗證碼",
   codeShort: "請輸入完整的 6 位數。",
@@ -1822,7 +1937,8 @@ export const settingsNotificationsLabels = {
   lockedNote: "鎖定的項目一律開啟：它們傳遞你不能錯過的事。",
   quietTitle: (from: string, to: string) => `勿擾時段，${from} 至 ${to}`,
   quietBody: "電子郵件和手機通知會延到早上再送。一律開啟的項目仍會送達。",
-  saved: (event: string, channel: string, enabled: boolean) => `${event}（${channel}）：已${enabled ? "開啟" : "關閉"}。`,
+  saved: (event: string, channel: string, enabled: boolean) =>
+    `${event}（${channel}）：已${enabled ? "開啟" : "關閉"}。`,
   quietSaved: (enabled: boolean) => (enabled ? "已開啟勿擾時段。" : "已關閉勿擾時段。"),
   readOnly: "你可以查看這些設定，但無法變更。",
   failed: "這項變更沒有儲存，已恢復原狀，請再試一次。",
@@ -1849,7 +1965,8 @@ export const settingsBillingLabels = {
   included: "方案包含",
   of: (included: number) => `/ ${formatCount(included, { locale: "zh-TW" })}`,
   ofUnit: (included: number, unit: string) => `/ ${formatNumber(included, { locale: "zh-TW" })} ${unit}`,
-  overage: (included: number, money: string, interval: "month" | "year") => `超過 ${formatCount(included, { locale: "zh-TW" })} 後，每多一個${perInterval(interval)}加收 ${money}。`,
+  overage: (included: number, money: string, interval: "month" | "year") =>
+    `超過 ${formatCount(included, { locale: "zh-TW" })} 後，每多一個${perInterval(interval)}加收 ${money}。`,
   usage: "本期用量",
   invoices: "發票",
   invoiceColumns: { date: "日期", number: "發票", amount: "金額", status: "狀態" },
@@ -1866,7 +1983,12 @@ export const settingsBillingLabels = {
   denied: "你需要 billing:write 權限，組織管理員可以授予。",
   failed: "沒有成功。沒有任何資料被變更，請再試一次。",
   errors: {} as Record<string, string>,
-  data: { ...dataStateLabels, loading: "正在載入方案與發票", error: "無法載入帳單", errorBody: "你的方案不受影響。請再試一次，或幾分鐘後再回來。" },
+  data: {
+    ...dataStateLabels,
+    loading: "正在載入方案與發票",
+    error: "無法載入帳單",
+    errorBody: "你的方案不受影響。請再試一次，或幾分鐘後再回來。",
+  },
   pagination: paginationLabels,
 }
 
@@ -1892,7 +2014,12 @@ export const notificationCenterLabels = {
   loadMore: loadMoreLabels,
   failed: "沒有送到伺服器，請再試一次。",
   errors: {} as Record<string, string>,
-  data: { ...dataStateLabels, loading: "正在載入通知", error: "無法載入通知", errorBody: "你的機器人不受影響，警報仍會送達。" },
+  data: {
+    ...dataStateLabels,
+    loading: "正在載入通知",
+    error: "無法載入通知",
+    errorBody: "你的機器人不受影響，警報仍會送達。",
+  },
 }
 
 export const settingsPageLabels = {
@@ -1952,21 +2079,25 @@ export const deviceEnrolmentLabels = {
   registerOffline: "註冊離線設備",
   registerOfflineDenied: "請專案管理員註冊：你需要 devices:write 權限。",
   reviewTitle: "審核這筆註冊",
-  reviewWarning: "它是用這個專案的代稱註冊的，而代稱是公開的，所以出現在這裡不代表任何事。在你核准之前，它不佔用席位，它回報的內容也不會被留存。",
+  reviewWarning:
+    "它是用這個專案的代稱註冊的，而代稱是公開的，所以出現在這裡不代表任何事。在你核准之前，它不佔用席位，它回報的內容也不會被留存。",
   instanceId: "執行個體 ID",
   claimedName: "它自稱的名稱",
   claimedNameHint: "由機器自己取的，不是它在這裡的名稱。",
   sourceIp: "來源位址",
   sourceIpHint: "伺服器看到的位址，可能被偽造。",
-  evidenceMeta: (source: string | null, firstSeen: string) => [source && `來自 ${source}`, firstSeen && `首次出現 ${firstSeen}`].filter(Boolean).join(" · "),
-  holdsModules: (count: number) => `這台設備仍在執行 ${formatCount(count)} 個授權模組。它在這裡等待期間，回報會被拒絕，所以核准或拒絕都傳不到它。`,
+  evidenceMeta: (source: string | null, firstSeen: string) =>
+    [source && `來自 ${source}`, firstSeen && `首次出現 ${firstSeen}`].filter(Boolean).join(" · "),
+  holdsModules: (count: number) =>
+    `這台設備仍在執行 ${formatCount(count)} 個授權模組。它在這裡等待期間，回報會被拒絕，所以核准或拒絕都傳不到它。`,
   holdsAll: "這台設備仍在執行全功能授權。它在這裡等待期間，回報會被拒絕，所以核准或拒絕都傳不到它。",
   name: "核准前先命名",
   nameHint: "由你決定，不是機器自稱的：設備清單會顯示這個名稱。",
   approve: "核准",
   reject: "拒絕",
   rejectTitle: "要拒絕這筆註冊嗎？",
-  rejectBody: (cooldown: string) => `機器不會收到任何通知：它的回報會繼續失敗，就像不存在一樣。${cooldown}內無法再次申請。`,
+  rejectBody: (cooldown: string) =>
+    `機器不會收到任何通知：它的回報會繼續失敗，就像不存在一樣。${cooldown}內無法再次申請。`,
   goBack: "返回",
   approved: (name: string) => `已核准 ${name}`,
   rejected: (name: string) => `已拒絕 ${name}`,
@@ -2060,7 +2191,8 @@ export const deviceDetailLabels = {
   cancelConfirm: "取消移除",
   force: "強制移除…",
   forceTitle: (name: string) => `要強制移除 ${name} 嗎？`,
-  forceBody: "這不會關閉那台機器上的模組。它只會結束這個專案對設備的紀錄：之後即使設備回來，也收不到撤銷。屆時要關閉模組，需要有人到機器旁處理。",
+  forceBody:
+    "這不會關閉那台機器上的模組。它只會結束這個專案對設備的紀錄：之後即使設備回來，也收不到撤銷。屆時要關閉模組，需要有人到機器旁處理。",
   forceReason: "原因",
   forceReasonHint: (min: number) => `至少 ${formatCount(min)} 個字元，會記錄在稽核紀錄中。`,
   forceConfirm: "強制移除",
@@ -2104,7 +2236,8 @@ export const projectMembersLabels = {
   noCandidates: "還沒有其他人加入。擁有權只能移轉給成員：請先邀請。",
   deniedTransfer: "你需要 project:transfer-ownership 權限。",
   pendingTitle: (name: string) => `正在等待 ${name} 接受擁有權`,
-  pendingBody: (until: string | null) => `在對方接受之前什麼都不會改變，你仍是擁有者${until ? `；這項移轉會在 ${until} 失效` : ""}。`,
+  pendingBody: (until: string | null) =>
+    `在對方接受之前什麼都不會改變，你仍是擁有者${until ? `；這項移轉會在 ${until} 失效` : ""}。`,
   cancelTransfer: "取消移轉",
   empty: "還沒有成員",
   emptyBody: "邀請在這個專案工作的人，他們會用自己的帳號登入。",
@@ -2402,7 +2535,8 @@ export const maintenanceDueLabels = {
   hoursOf: (hours: string, every: string) => `${hours} / ${every} 小時`,
   overdue: "已逾期",
   dueSoon: "即將到期",
-  summary: (overdue: number, dueSoon: number) => `${formatCount(overdue)} 項已逾期 · ${formatCount(dueSoon)} 項本週到期`,
+  summary: (overdue: number, dueSoon: number) =>
+    `${formatCount(overdue)} 項已逾期 · ${formatCount(dueSoon)} 項本週到期`,
   book: "預約",
   bookName: (robot: string) => `預約 ${robot} 的保養`,
   booked: (when: string) => `已預約 ${when}`,
@@ -2445,8 +2579,10 @@ export const maintenanceWorkOrderLabels = {
 
 export const rolloutOverviewLabels = {
   stageOf: (stage: number, of: number, name: string) => `第 ${stage} / ${of} 階段，車隊的 ${name}`,
-  pausedAt: (stage: number, who?: string | null) => (who ? `${who} 在第 ${stage} 階段暫停` : `已在第 ${stage} 階段暫停`),
-  progress: (updated: string, total: string, failed: string) => `${updated} / ${total} 台機器人已更新 · ${failed} 台失敗`,
+  pausedAt: (stage: number, who?: string | null) =>
+    who ? `${who} 在第 ${stage} 階段暫停` : `已在第 ${stage} 階段暫停`,
+  progress: (updated: string, total: string, failed: string) =>
+    `${updated} / ${total} 台機器人已更新 · ${failed} 台失敗`,
   stageRobots: (n: number) => `${formatCount(n)} 台機器人`,
   pause: "暫停推送",
   resume: "繼續推送",
@@ -2487,7 +2623,19 @@ export const rolloutPlanLabels = {
   autoPauseBody: "一個階段內超過 2 台更新失敗、30 分鐘內有機器人停止，或任務成功率低於 95 %。",
   rollback: "把更新失敗的機器人回復到上一個版本",
   rollbackBody: "否則它們會留在目前的版本，繼續運作。",
-  summary: ({ version, robots, hours, window, autoPause }: { version: string; robots: string[]; hours: string; window: string; autoPause: boolean }) =>
+  summary: ({
+    version,
+    robots,
+    hours,
+    window,
+    autoPause,
+  }: {
+    version: string
+    robots: string[]
+    hours: string
+    window: string
+    autoPause: boolean
+  }) =>
     `${version} 會先推送給 ${robots[0] ?? "0"} 台機器人${robots.length > 1 ? `，接著依序是 ${list(robots.slice(1))} 台` : ""}。從開始到整個車隊至少 ${hours} 小時，更新時段：${window}。${autoPause ? "任一關卡未通過時會自動暫停。" : "不會自動暫停：請隨時留意。"}`,
   start: "開始推送",
   draft: "儲存為草稿",
@@ -2618,13 +2766,25 @@ export const agentRunsLabels = {
   note: "代理程式只會建議變更機器人，由人員核准。",
   table: "代理程式執行紀錄",
   columns: { run: "執行", agent: "代理程式", state: "狀態", trigger: "觸發來源", steps: "步驟", time: "耗時" },
-  states: { approval: "等待你核准", running: "執行中", error: "失敗", done: "完成", warning: "完成，有警告", pending: "排隊中", skipped: "已略過" },
+  states: {
+    approval: "等待你核准",
+    running: "執行中",
+    error: "失敗",
+    done: "完成",
+    warning: "完成，有警告",
+    pending: "排隊中",
+    skipped: "已略過",
+  },
   startedBy: (trigger: string, time: string) => (time ? `${trigger}，${time}` : trigger),
   review: "審核",
   reviewName: (goal: string) => `審核：${goal}`,
   denied: "你需要 agents:approve 權限，專案管理員可以授予。",
   empty: { all: "還沒有執行紀錄", attention: "沒有需要你處理的項目", running: "沒有執行中的項目" },
-  emptyBody: { all: "代理程式開始執行後會顯示在這裡。", attention: "等待核准與失敗的執行會顯示在這裡。", running: "代理程式工作時會顯示在這裡。" },
+  emptyBody: {
+    all: "代理程式開始執行後會顯示在這裡。",
+    attention: "等待核准與失敗的執行會顯示在這裡。",
+    running: "代理程式工作時會顯示在這裡。",
+  },
   failed: "沒有成功",
   failedBody: "沒有任何資料被變更，請再試一次。",
   errors: {} as Record<string, string>,
@@ -2711,7 +2871,8 @@ export const agentRunGateLabels = {
   agent: "代理程式",
   trigger: "觸發來源",
   tools: "可使用的工具",
-  gateWaiting: (at: string, left: string) => (left ? `等待你核准 · ${at} 到期，還有 ${left}` : `等待你核准 · ${at} 到期`),
+  gateWaiting: (at: string, left: string) =>
+    left ? `等待你核准 · ${at} 到期，還有 ${left}` : `等待你核准 · ${at} 到期`,
   gateLater: "會移動機器人：等待人員核准",
   gateExpired: (at: string) => `已於 ${at} 過期：沒有任何變更`,
   gateSentBack: "已退回修改",
@@ -2723,7 +2884,8 @@ export const agentRunGateLabels = {
   why: "原因",
   factsUsed: "依據的資料",
   sentBack: (reason: string) => `你已退回：${reason} 代理程式還沒有重新提出；你仍然可以核准或拒絕這一項。`,
-  nothingMoves: (held: number) => `你核准之前不會有任何移動。${held > 0 ? `拒絕會略過這個步驟，以及依賴它的 ${formatCount(held)} 個步驟。` : "拒絕會略過這個步驟。"}`,
+  nothingMoves: (held: number) =>
+    `你核准之前不會有任何移動。${held > 0 ? `拒絕會略過這個步驟，以及依賴它的 ${formatCount(held)} 個步驟。` : "拒絕會略過這個步驟。"}`,
   approve: "核准並傳送給機器人",
   revise: "要求修改",
   deny: "拒絕",
@@ -2731,7 +2893,8 @@ export const agentRunGateLabels = {
   denyForm: "拒絕這個步驟",
   reviseLabel: "需要改什麼？",
   denyLabel: "為什麼拒絕？",
-  denyHint: (held: number) => `略過這個步驟${held > 0 ? `，以及依賴它的 ${formatCount(held)} 個步驟` : ""}。不會移動任何機器人。`,
+  denyHint: (held: number) =>
+    `略過這個步驟${held > 0 ? `，以及依賴它的 ${formatCount(held)} 個步驟` : ""}。不會移動任何機器人。`,
   reviseRequired: "請說明要改什麼，讓代理程式重新提出。",
   denyRequired: "請說明原因，讓代理程式與下一位人員知道。",
   sendBack: "退回",
@@ -2771,7 +2934,8 @@ export const agentRunOutcomeLabels = {
   table: "這次執行的機器人",
   columns: { robot: "機器人", result: "結果", detail: "說明", time: "時間" },
   results: { succeeded: "成功", failed: "失敗", unverified: "未確認", skipped: "已略過", retrying: "重試中" },
-  retryHint: (failed: number) => `重試只會再傳送指令給失敗的 ${formatCount(failed)} 台。未確認的機器人不包含在內：指令可能已經送達。`,
+  retryHint: (failed: number) =>
+    `重試只會再傳送指令給失敗的 ${formatCount(failed)} 台。未確認的機器人不包含在內：指令可能已經送達。`,
   nothingToRetry: "沒有失敗的項目，不需要重試。",
   retry: (failed: number) => (failed ? `重試 ${formatCount(failed)} 台失敗的機器人` : "重試失敗的機器人"),
   confirmTitle: (failed: number) => `要再傳送指令給 ${formatCount(failed)} 台機器人嗎？`,

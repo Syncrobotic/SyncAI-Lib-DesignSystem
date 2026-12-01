@@ -1,4 +1,4 @@
-// @syncrobotic/filter-form v0.53.0 · update: npx shadcn add @syncrobotic/filter-form --overwrite
+// @syncrobotic/filter-form v0.64.0 · update: npx shadcn add @syncrobotic/filter-form --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,8 @@ export type NavigateMode = "push" | "replace"
 export type Navigate = (url: string, mode: NavigateMode) => void
 
 /** Without a router, the browser itself: a full load, so it works in any app. Pass `onNavigate` to stay client-side. */
-export const browserNavigate: Navigate = (url, mode) => (mode === "push" ? window.location.assign(url) : window.location.replace(url))
+export const browserNavigate: Navigate = (url, mode) =>
+  mode === "push" ? window.location.assign(url) : window.location.replace(url)
 
 /** The URL a form's filters lead to: its non-empty fields, in order; keys in `drop` (the page number) left out. */
 export function filterUrl(path: string, data: Iterable<[string, FormDataEntryValue]>, drop: string[] = ["page"]) {

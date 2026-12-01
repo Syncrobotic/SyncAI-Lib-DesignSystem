@@ -54,7 +54,12 @@ export function ConfirmDialog({
           <AlertDialogCancel disabled={isLoading}>{cancelLabel}</AlertDialogCancel>
           <AlertDialogAction asChild>
             {/* The danger outline for a destructive confirm: solid red is the emergency stop's alone. */}
-            <Button variant={variant === "destructive" ? "destructive" : "primary"} loading={isLoading} disabled={confirmDisabled} onClick={onConfirm}>
+            <Button
+              variant={variant === "destructive" ? "destructive" : "primary"}
+              loading={isLoading}
+              disabled={confirmDisabled}
+              onClick={onConfirm}
+            >
               {!isLoading && confirmIcon}
               {confirmLabel}
             </Button>

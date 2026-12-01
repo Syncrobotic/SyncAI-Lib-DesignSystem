@@ -1,7 +1,12 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { heartbeatStripLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { HeartbeatStrip, heartbeatCell, heartbeatGaps, type HeartbeatBucket } from "@/registry/syncrobotic/ui/heartbeat-strip"
+import {
+  HeartbeatStrip,
+  heartbeatCell,
+  heartbeatGaps,
+  type HeartbeatBucket,
+} from "@/registry/syncrobotic/ui/heartbeat-strip"
 
 afterEach(cleanup)
 
@@ -34,7 +39,9 @@ describe("heartbeatCell and heartbeatGaps", () => {
 describe("HeartbeatStrip", () => {
   it("says the window in words: check-ins, gaps and silent time", () => {
     render(<HeartbeatStrip buckets={buckets} bucketMs={B} timeZone="UTC" />)
-    expect(document.querySelector("[data-slot=heartbeat-strip-summary]")!.textContent).toBe("44 of 70 check-ins, 1 gap (20 min silent)")
+    expect(document.querySelector("[data-slot=heartbeat-strip-summary]")!.textContent).toBe(
+      "44 of 70 check-ins, 1 gap (20 min silent)",
+    )
   })
 
   it("one cell per stretch, named with its time, count and state; colour only on the problem", () => {
@@ -76,7 +83,11 @@ describe("HeartbeatStrip", () => {
       />,
     )
     const list = screen.getByRole("list", { name: "Events" })
-    expect(within(list).getAllByRole("listitem").map((li) => li.textContent)).toEqual(["1Nov 27, 2026, 00:19Restarted", "2Nov 27, 2026, 00:21Updated to 2.4.1"])
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual(["1Nov 27, 2026, 00:19Restarted", "2Nov 27, 2026, 00:21Updated to 2.4.1"])
     expect(screen.getAllByRole("img")[2]!.getAttribute("aria-label")).toContain("2. Updated to 2.4.1")
     // Two minutes apart in a 70-minute window: one mark, both numbers.
     expect(screen.getByText("1, 2")).toBeTruthy()
@@ -118,12 +129,16 @@ describe("HeartbeatStrip", () => {
         onWindowChange={onWindowChange}
       />,
     )
-    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Time window" })).getByRole("radio", { name: "24 h" }))
+    fireEvent.click(
+      within(screen.getByRole("radiogroup", { name: "Time window" })).getByRole("radio", { name: "24 h" }),
+    )
     expect(onWindowChange).toHaveBeenCalledWith("24h")
   })
 
   it("zh-TW", () => {
     render(<HeartbeatStrip buckets={buckets} bucketMs={B} locale="zh-TW" labels={heartbeatStripLabels} />)
-    expect(document.querySelector("[data-slot=heartbeat-strip-summary]")!.textContent).toBe("70 次中收到 44 次心跳，1 段中斷（共 20 分鐘沒有心跳）")
+    expect(document.querySelector("[data-slot=heartbeat-strip-summary]")!.textContent).toBe(
+      "70 次中收到 44 次心跳，1 段中斷（共 20 分鐘沒有心跳）",
+    )
   })
 })

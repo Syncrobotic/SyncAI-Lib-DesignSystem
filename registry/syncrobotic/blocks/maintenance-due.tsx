@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-due v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
+// @syncrobotic/maintenance-due v0.64.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,9 +9,18 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -155,12 +164,29 @@ export function MaintenanceDueContent({
   // One list of columns for the table and the phone rows: the robot is the row's title, the service and the hours the line
   // under it, and a due state, when there is one, its trailing shape and word.
   const columns: ResponsiveTableColumn<Due>[] = [
-    { id: "robot", header: l.columns.robot, cell: (r) => <span className="font-medium">{r.robot}</span>, phoneCell: (r) => r.robot },
+    {
+      id: "robot",
+      header: l.columns.robot,
+      cell: (r) => <span className="font-medium">{r.robot}</span>,
+      phoneCell: (r) => r.robot,
+    },
     { id: "task", header: l.columns.task, cell: (r) => r.task, className: "hidden lg:table-cell" },
     {
       id: "hours",
       header: l.columns.hours,
-      cell: (r) => <Meter inline label={l.meter(r.robot, r.task)} value={r.hours} max={r.every} unit={l.of(n(r.every))} higherIsWorse low={r.every * 0.9} critical={r.every} locale={locale} />,
+      cell: (r) => (
+        <Meter
+          inline
+          label={l.meter(r.robot, r.task)}
+          value={r.hours}
+          max={r.every}
+          unit={l.of(n(r.every))}
+          higherIsWorse
+          low={r.every * 0.9}
+          critical={r.every}
+          locale={locale}
+        />
+      ),
       phoneCell: (r) => l.hoursOf(n(r.hours), n(r.every)),
       className: "lg:w-56",
     },
@@ -195,7 +221,15 @@ export function MaintenanceDueContent({
             {counts && note && " · "}
             {note}
           </p>
-          {thresholds && <FreshnessStamp lastAt={reportedAt} thresholds={thresholds} locale={locale} timeZone={timeZone} labels={l.freshness} />}
+          {thresholds && (
+            <FreshnessStamp
+              lastAt={reportedAt}
+              thresholds={thresholds}
+              locale={locale}
+              timeZone={timeZone}
+              labels={l.freshness}
+            />
+          )}
         </div>
       )}
       {failure && (
@@ -213,11 +247,19 @@ export function MaintenanceDueContent({
             showBook
               ? (r) =>
                   r.booked || r.bookedAt ? (
-                    <span className="text-sm whitespace-nowrap text-muted-foreground">{l.booked(r.bookedAt ? formatAbsolute(r.bookedAt, { locale, timeZone }) : r.booked!)}</span>
+                    <span className="text-sm whitespace-nowrap text-muted-foreground">
+                      {l.booked(r.bookedAt ? formatAbsolute(r.bookedAt, { locale, timeZone }) : r.booked!)}
+                    </span>
                   ) : (
                     // One style on every row: the urgency is in the meter and the due date, not in the button.
                     <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                      <Button size="sm" variant="secondary" aria-label={l.bookName(r.robot)} loading={busy === keyOf(r)} onClick={() => void book(r)}>
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        aria-label={l.bookName(r.robot)}
+                        loading={busy === keyOf(r)}
+                        onClick={() => void book(r)}
+                      >
                         {l.book}
                       </Button>
                     </PermissionGate>
@@ -228,7 +270,13 @@ export function MaintenanceDueContent({
         />
       </DataState>
       {state !== "loading" && state !== "error" && state !== "forbidden" && page.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={page.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </div>
   )
@@ -238,6 +286,13 @@ export function MaintenanceDueContent({
 export const sampleDue: Due[] = [
   { robot: "Patrol dog 9E37", task: "Leg joints and bearings", hours: 212, every: 200, due: "12 h over" },
   { robot: "Patrol dog 7F3A", task: "Lidar clean and calibrate", hours: 186, every: 200, due: "In about 2 days" },
-  { robot: "Patrol dog 1715", task: "Battery health check", hours: 140, every: 250, due: "In about 9 days", booked: "Thu 26 Nov" },
+  {
+    robot: "Patrol dog 1715",
+    task: "Battery health check",
+    hours: 140,
+    every: 250,
+    due: "In about 9 days",
+    booked: "Thu 26 Nov",
+  },
   { robot: "Patrol dog DAA6", task: "Leg joints and bearings", hours: 64, every: 200, due: "In about 3 weeks" },
 ]

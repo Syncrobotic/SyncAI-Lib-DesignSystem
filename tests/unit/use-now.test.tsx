@@ -41,7 +41,9 @@ describe("useNow", () => {
   })
 
   it("restarts its timer when the interval changes, and clears it on unmount", () => {
-    const { result, rerender, unmount } = renderHook(({ ms }) => useNow(ms), { initialProps: { ms: 1000 as number | null } })
+    const { result, rerender, unmount } = renderHook(({ ms }) => useNow(ms), {
+      initialProps: { ms: 1000 as number | null },
+    })
     expect(vi.getTimerCount()).toBe(2)
     rerender({ ms: 500 })
     expect(vi.getTimerCount()).toBe(2)

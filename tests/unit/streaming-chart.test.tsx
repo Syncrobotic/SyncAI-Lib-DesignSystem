@@ -18,7 +18,16 @@ import {
 // loop and a few timers, so the clock, the frames and the timers are faked together and run forward by hand.
 beforeEach(() => {
   vi.useFakeTimers({
-    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "requestAnimationFrame", "cancelAnimationFrame", "performance", "Date"],
+    toFake: [
+      "setTimeout",
+      "clearTimeout",
+      "setInterval",
+      "clearInterval",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+      "performance",
+      "Date",
+    ],
   })
 })
 afterEach(() => {
@@ -32,11 +41,16 @@ const motors = {
 } satisfies StreamingChartConfig
 const run = (ms: number) => act(() => void vi.advanceTimersByTime(ms))
 const root = () => document.querySelector<HTMLElement>("[data-slot=streaming-chart]")!
-const legendItem = (name: string) => [...document.querySelectorAll("[data-slot=streaming-chart-legend] li")].find((li) => li.textContent?.includes(name))!
+const legendItem = (name: string) =>
+  [...document.querySelectorAll("[data-slot=streaming-chart-legend] li")].find((li) => li.textContent?.includes(name))!
 const legendValue = (name: string) => legendItem(name).querySelector("[data-slot=streaming-chart-value]")!.textContent
 const pauseButton = () => document.querySelector<HTMLElement>("[data-slot=streaming-chart-pause]")!
 
-function Chart(props: Partial<React.ComponentProps<typeof StreamingChart>> & { handle?: React.RefObject<StreamingChartHandle | null> }) {
+function Chart(
+  props: Partial<React.ComponentProps<typeof StreamingChart>> & {
+    handle?: React.RefObject<StreamingChartHandle | null>
+  },
+) {
   const { handle, ...rest } = props
   return <StreamingChart config={motors} label="Motor currents" ref={handle} {...rest} />
 }
@@ -248,7 +262,14 @@ describe("StreamingChart", () => {
 
   it("treats a floor as past when below it", () => {
     const handle = React.createRef<StreamingChartHandle>()
-    render(<StreamingChart ref={handle} config={{ pack: { label: "Pack", color: 1, unit: "V" } }} label="Battery" limits={[{ value: 45, over: "below" }]} />)
+    render(
+      <StreamingChart
+        ref={handle}
+        config={{ pack: { label: "Pack", color: 1, unit: "V" } }}
+        label="Battery"
+        limits={[{ value: 45, over: "below" }]}
+      />,
+    )
     act(() => handle.current!.push({ pack: 44.2 }))
     run(300)
     expect(screen.getByText("Under limit")).toBeTruthy()
@@ -302,7 +323,12 @@ describe("StreamingChart", () => {
 
   it("takes every word from labels", () => {
     const handle = React.createRef<StreamingChartHandle>()
-    render(<Chart handle={handle} labels={{ pause: "暫停", resume: "繼續", waiting: "等待資料", chart: "圖表", table: "表格" }} />)
+    render(
+      <Chart
+        handle={handle}
+        labels={{ pause: "暫停", resume: "繼續", waiting: "等待資料", chart: "圖表", table: "表格" }}
+      />,
+    )
     expect(screen.getByText("等待資料")).toBeTruthy()
     expect(pauseButton().textContent).toBe("暫停")
     fireEvent.click(pauseButton())
@@ -317,7 +343,7 @@ describe("StreamingChart", () => {
     render(<Chart onWindowChange={onWindowChange} />)
     const more = screen.getByRole("button", { name: "View options" })
     expect(more.className).toContain("@xl:hidden")
-    expect(document.querySelector("[aria-label=\"Time window\"]")!.className).toContain("@xl:inline-flex")
+    expect(document.querySelector('[aria-label="Time window"]')!.className).toContain("@xl:inline-flex")
     fireEvent.keyDown(more, { key: "Enter" })
     expect(screen.getByRole("menuitemradio", { name: "30 s" }).getAttribute("aria-checked")).toBe("true")
     fireEvent.click(screen.getByRole("menuitemradio", { name: "10 min" }))
@@ -331,7 +357,9 @@ describe("StreamingChart", () => {
   it("lets the parent drive the window and the pause", () => {
     const onPausedChange = vi.fn()
     const onWindowChange = vi.fn()
-    const { rerender } = render(<Chart paused={false} onPausedChange={onPausedChange} window={30_000} onWindowChange={onWindowChange} />)
+    const { rerender } = render(
+      <Chart paused={false} onPausedChange={onPausedChange} window={30_000} onWindowChange={onWindowChange} />,
+    )
     fireEvent.click(pauseButton())
     expect(onPausedChange).toHaveBeenCalledWith(true)
     expect(root().dataset.state).toBe("waiting")

@@ -4,7 +4,14 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import { site } from "./config"
 import { areaOf, loadNav, navVersion, subscribeNav } from "./nav-data"
 import type { AreaNav, Scope } from "./scopes"
@@ -51,7 +58,11 @@ export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactN
   // cannot), the area's front page, so the drawer always leads somewhere.
   React.useSyncExternalStore(subscribeNav, navVersion, () => 0)
   const tab = scopes.find((s) => s.key === area) ?? scopes[0]
-  const shownArea: AreaNav = areaOf(area) ?? { key: tab.key, label: tab.label, groups: [{ title: tab.label, links: [{ href: tab.href, label: tab.label }] }] }
+  const shownArea: AreaNav = areaOf(area) ?? {
+    key: tab.key,
+    label: tab.label,
+    groups: [{ title: tab.label, links: [{ href: tab.href, label: tab.label }] }],
+  }
   React.useEffect(() => {
     if (!window.matchMedia(narrow).matches) return
     const idle = window.requestIdleCallback ?? ((f: () => void) => window.setTimeout(f, 1))
@@ -97,7 +108,7 @@ export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactN
         aria-label="Open navigation"
         onPointerDown={() => void loadNav()}
         onFocus={() => void loadNav()}
-        className="press flex size-(--h-md) shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground lg:hidden"
+        className="flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground lg:hidden"
       >
         <Menu aria-hidden="true" className="size-5" />
       </SheetTrigger>
@@ -119,11 +130,13 @@ export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactN
               {logo}
             </Link>
             <SheetTitle className="sr-only">Navigation</SheetTitle>
-            <SheetDescription className="sr-only">The areas of the design system and the pages of the one you are in.</SheetDescription>
+            <SheetDescription className="sr-only">
+              The areas of the design system and the pages of the one you are in.
+            </SheetDescription>
             <SheetClose
               ref={close}
               aria-label="Close navigation"
-              className="press flex size-(--h-md) items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+              className="flex size-(--h-md) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
             >
               <X aria-hidden="true" className="size-5" />
             </SheetClose>
@@ -147,7 +160,7 @@ export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactN
           <div className="shrink-0 border-t border-border pt-4 sm:hidden">
             <a
               href={site.repo}
-              className="press flex h-(--h-sm) items-center rounded-xs px-3 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground"
+              className="flex h-(--h-sm) press items-center rounded-xs px-3 text-sm text-muted-foreground transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent hover:text-foreground"
             >
               GitHub
             </a>

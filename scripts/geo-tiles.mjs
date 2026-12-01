@@ -20,15 +20,40 @@ const ZOOMS = [
 // Tile palettes. Hex here, not tokens: a tile is an image from a tile server, which has its own style; these are a muted
 // light style and a dark one, so the stories look like what a product would serve.
 const THEMES = {
-  light: { land: "#e9ebe3", field: "#dfe5d2", orchard: "#d4dfc6", tree: "#b7c8a4", crop: "#cdd8bb", water: "#c7d7e6", road: "#ffffff", edge: "#c9ccc2", yard: "#e2e1dc", roof: "#c4c2bb" },
-  dark: { land: "#1d1f1c", field: "#22261f", orchard: "#212a1f", tree: "#2e3a2a", crop: "#283023", water: "#1c2733", road: "#3a3c38", edge: "#2c2f2a", yard: "#262624", roof: "#33322f" },
+  light: {
+    land: "#e9ebe3",
+    field: "#dfe5d2",
+    orchard: "#d4dfc6",
+    tree: "#b7c8a4",
+    crop: "#cdd8bb",
+    water: "#c7d7e6",
+    road: "#ffffff",
+    edge: "#c9ccc2",
+    yard: "#e2e1dc",
+    roof: "#c4c2bb",
+  },
+  dark: {
+    land: "#1d1f1c",
+    field: "#22261f",
+    orchard: "#212a1f",
+    tree: "#2e3a2a",
+    crop: "#283023",
+    water: "#1c2733",
+    road: "#3a3c38",
+    edge: "#2c2f2a",
+    yard: "#262624",
+    roof: "#33322f",
+  },
 }
 
 const M_PER_DEG = 111320
 /** @typedef {[number, number]} Pt */
 /** @typedef {keyof typeof THEMES.light} Kind */
 /** @param {Pt} p */
-const toGeo = ([e, n]) => ({ lat: CENTRE.lat + n / M_PER_DEG, lon: CENTRE.lon + e / (M_PER_DEG * Math.cos((CENTRE.lat * Math.PI) / 180)) })
+const toGeo = ([e, n]) => ({
+  lat: CENTRE.lat + n / M_PER_DEG,
+  lon: CENTRE.lon + e / (M_PER_DEG * Math.cos((CENTRE.lat * Math.PI) / 180)),
+})
 /** @param {{ lat: number, lon: number }} g @param {number} z @returns {Pt} */
 const project = ({ lat, lon }, z) => {
   const phi = (lat * Math.PI) / 180
@@ -43,7 +68,11 @@ const rect = (e0, n0, e1, n1) => [
   [e0, n1],
 ]
 /** @param {number} e @param {number} n @param {number} r @returns {Pt[]} */
-const circle = (e, n, r, k = 24) => Array.from({ length: k }, (_, i) => [e + r * Math.cos((i / k) * 2 * Math.PI) * (1 + 0.15 * Math.sin(i * 1.7)), n + r * Math.sin((i / k) * 2 * Math.PI)])
+const circle = (e, n, r, k = 24) =>
+  Array.from({ length: k }, (_, i) => [
+    e + r * Math.cos((i / k) * 2 * Math.PI) * (1 + 0.15 * Math.sin(i * 1.7)),
+    n + r * Math.sin((i / k) * 2 * Math.PI),
+  ])
 
 /** @typedef {{ kind: Kind, points: Pt[], width?: number }} Shape */
 /** @param {Kind} kind @param {Pt[]} points @returns {Shape} */
@@ -82,9 +111,16 @@ function tile(z, x, y, palette) {
     const ys = px.map((p) => p[1])
     const pad = width ? width / metresPerPx : 2
     // Only what reaches this tile is written into it.
-    if (Math.max(...xs) + pad < x0 || Math.min(...xs) - pad > x0 + 256 || Math.max(...ys) + pad < y0 || Math.min(...ys) - pad > y0 + 256) continue
+    if (
+      Math.max(...xs) + pad < x0 ||
+      Math.min(...xs) - pad > x0 + 256 ||
+      Math.max(...ys) + pad < y0 ||
+      Math.min(...ys) - pad > y0 + 256
+    )
+      continue
     const d = px.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")
-    if (width) body += `<polyline points="${d}" fill="none" stroke="${palette[kind]}" stroke-width="${Math.max(1, width / metresPerPx).toFixed(1)}" stroke-linecap="round"/>`
+    if (width)
+      body += `<polyline points="${d}" fill="none" stroke="${palette[kind]}" stroke-width="${Math.max(1, width / metresPerPx).toFixed(1)}" stroke-linecap="round"/>`
     else {
       const edge = edgeOf(kind)
       body += `<polygon points="${d}" fill="${palette[kind]}"${edge ? ` stroke="${palette[edge]}" stroke-width="1"` : ""}/>`

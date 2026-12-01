@@ -77,17 +77,45 @@ const flood: AlarmData[] = Array.from({ length: 12 }, (_, i) => ({
   raisedAt: raised(1 + (i % 5)),
 }))
 
-const lines: LogLine[] = Array.from({ length: 5 }, (_, i) => ({ time: SERVER_AT - i * 5000, level: "info", source: "/planner", message: `Line ${i}` }))
+const lines: LogLine[] = Array.from({ length: 5 }, (_, i) => ({
+  time: SERVER_AT - i * 5000,
+  level: "info",
+  source: "/planner",
+  message: `Line ${i}`,
+}))
 
 describe("hydrates without a mismatch across a time zone and a later clock", () => {
   it.each([
     ["AlarmList", () => <AlarmList alarms={flood} feedback={false} />],
     ["LogViewer, relative times", () => <LogViewer lines={lines} defaultTimeMode="relative" timeZone="UTC" />],
     ["LogViewer, times of day in a fixed zone", () => <LogViewer lines={lines} timeZone="UTC" />],
-    ["Diagnostics", () => <Diagnostics label="AMR-07" statuses={[{ name: "/Lidar/Front", level: "ok", message: "15 Hz", receivedAt: SERVER_AT - 3000 }]} />],
-    ["StreamingChart", () => <StreamingChart label="Motor current" config={{ left: { label: "Left", unit: "A", color: 1 } }} />],
-    ["JointState", () => <JointState label="Arm" joints={[{ name: "elbow", position: 0.5, lower: -1, upper: 1 }]} updatedAt={SERVER_AT - 2000} />],
-    ["AttitudeIndicator", () => <AttitudeIndicator label="Attitude" roll={4} pitch={-2} heading={271} updatedAt={SERVER_AT - 2000} />],
+    [
+      "Diagnostics",
+      () => (
+        <Diagnostics
+          label="AMR-07"
+          statuses={[{ name: "/Lidar/Front", level: "ok", message: "15 Hz", receivedAt: SERVER_AT - 3000 }]}
+        />
+      ),
+    ],
+    [
+      "StreamingChart",
+      () => <StreamingChart label="Motor current" config={{ left: { label: "Left", unit: "A", color: 1 } }} />,
+    ],
+    [
+      "JointState",
+      () => (
+        <JointState
+          label="Arm"
+          joints={[{ name: "elbow", position: 0.5, lower: -1, upper: 1 }]}
+          updatedAt={SERVER_AT - 2000}
+        />
+      ),
+    ],
+    [
+      "AttitudeIndicator",
+      () => <AttitudeIndicator label="Attitude" roll={4} pitch={-2} heading={271} updatedAt={SERVER_AT - 2000} />,
+    ],
     ["Gauge", () => <Gauge label="Speed" value={1.2} max={2} unit="m/s" updatedAt={SERVER_AT - 2000} />],
   ])("%s", async (_, node) => {
     const { recoverable, logged, html } = await hydrate(node)
@@ -99,7 +127,10 @@ describe("hydrates without a mismatch across a time zone and a later clock", () 
   it("AlarmList counts a flood only in the browser, once hydrated, by the browser's clock", async () => {
     // Hydrated a minute later, the alarms are still within the window: the server's HTML has no flood (it cannot know the
     // browser's clock), the hydrated list has one.
-    const { html, after, recoverable } = await hydrate(() => <AlarmList alarms={flood} feedback={false} />, SERVER_AT + 60_000)
+    const { html, after, recoverable } = await hydrate(
+      () => <AlarmList alarms={flood} feedback={false} />,
+      SERVER_AT + 60_000,
+    )
     expect(recoverable).toEqual([])
     expect(html).not.toContain("Alarm flood")
     expect(after).toContain("Alarm flood")

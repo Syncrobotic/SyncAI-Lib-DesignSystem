@@ -25,7 +25,9 @@ export const WakeWhileLyingDown: StoryObj<typeof WakeButton> = { render: () => <
 export const BatteryTooLowToWake: StoryObj<typeof WakeButton> = { render: () => <WakeButton onWake={fn()} disabled /> }
 
 // For the docs: the states above grouped by what they are about, so the page is four examples instead of ten.
-const stop = (props: Partial<React.ComponentProps<typeof StopButton>>) => <StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} {...props} />
+const stop = (props: Partial<React.ComponentProps<typeof StopButton>>) => (
+  <StopButton tag="7F3A" onStop={fn()} onStopAll={fn()} {...props} />
+)
 
 /** Ready, standing still, and a single robot (no tag, no stop-all). */
 export const StopStates: S = {

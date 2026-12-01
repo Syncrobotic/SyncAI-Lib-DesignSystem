@@ -6,11 +6,23 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: "Appearance",
-      toolbar: { icon: "contrast", items: [{ value: "light", title: "Light" }, { value: "dark", title: "Dark" }] },
+      toolbar: {
+        icon: "contrast",
+        items: [
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
+        ],
+      },
     },
     contrast: {
       description: "Contrast",
-      toolbar: { icon: "eye", items: [{ value: "default", title: "Default contrast" }, { value: "more", title: "High contrast" }] },
+      toolbar: {
+        icon: "eye",
+        items: [
+          { value: "default", title: "Default contrast" },
+          { value: "more", title: "High contrast" },
+        ],
+      },
     },
   },
   initialGlobals: { theme: "light", contrast: "default" },

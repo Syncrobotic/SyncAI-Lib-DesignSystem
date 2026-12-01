@@ -18,7 +18,10 @@ async function verify({ method, value }: StepUpProof) {
     throw { error: { code: method === "totp" ? "INVALID_CODE" : "INVALID_PASSWORD", message: "Unauthorized" } }
 }
 
-function Opener({ label = "Revoke API key", ...props }: Partial<React.ComponentProps<typeof StepUpDialog>> & { label?: string }) {
+function Opener({
+  label = "Revoke API key",
+  ...props
+}: Partial<React.ComponentProps<typeof StepUpDialog>> & { label?: string }) {
   const [open, setOpen] = React.useState(false)
   const [said, setSaid] = React.useState("")
   return (

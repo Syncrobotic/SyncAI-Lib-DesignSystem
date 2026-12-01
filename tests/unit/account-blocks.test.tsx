@@ -31,7 +31,9 @@ describe("SettingsWebhooks", () => {
     render(<SettingsWebhooks />)
     fireEvent.click(screen.getByRole("button", { name: "Add endpoint" }))
     const sheet = await screen.findByRole("dialog")
-    fireEvent.change(within(sheet).getByLabelText("Endpoint URL"), { target: { value: "https://ops.example.com/hooks/new" } })
+    fireEvent.change(within(sheet).getByLabelText("Endpoint URL"), {
+      target: { value: "https://ops.example.com/hooks/new" },
+    })
     fireEvent.click(within(sheet).getByRole("button", { name: "Add endpoint" }))
     await flush()
     expect(screen.getByText(/Copy the signing secret now/)).toBeTruthy()
@@ -61,7 +63,9 @@ describe("SettingsWebhooks", () => {
     expect(failed.getAttribute("aria-expanded")).toBe("false")
     fireEvent.click(failed)
     expect(failed.getAttribute("aria-expanded")).toBe("true")
-    expect(document.getElementById(failed.getAttribute("aria-controls")!)?.textContent).toMatch(/upstream ticketing service unavailable/)
+    expect(document.getElementById(failed.getAttribute("aria-controls")!)?.textContent).toMatch(
+      /upstream ticketing service unavailable/,
+    )
   })
 
   it("rotating shows the new secret once", async () => {
@@ -80,7 +84,9 @@ describe("SettingsWebhooks", () => {
     const dialog = await screen.findByRole("alertdialog")
     const confirm = within(dialog).getByRole("button", { name: "Delete endpoint" }) as HTMLButtonElement
     expect(confirm.disabled).toBe(true)
-    fireEvent.change(within(dialog).getByLabelText("Type ops.example.com to confirm"), { target: { value: "ops.example.com" } })
+    fireEvent.change(within(dialog).getByLabelText("Type ops.example.com to confirm"), {
+      target: { value: "ops.example.com" },
+    })
     expect(confirm.disabled).toBe(false)
     fireEvent.click(confirm)
     await flush()
@@ -174,7 +180,9 @@ describe("AuthTwoFactor", () => {
   })
 
   it("treats a cancelled passkey prompt (a rejected promise) as a failed try, never a button left waiting", async () => {
-    const cancelled = Object.assign(new Error("The operation either timed out or was not allowed."), { name: "NotAllowedError" })
+    const cancelled = Object.assign(new Error("The operation either timed out or was not allowed."), {
+      name: "NotAllowedError",
+    })
     render(<AuthTwoFactor onPasskey={() => Promise.reject(cancelled)} />)
     fireEvent.click(screen.getByRole("button", { name: /Use a passkey instead/ }))
     await flush()

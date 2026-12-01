@@ -10,7 +10,8 @@ const budget: Record<string, number> = { docs: 3, components: 18, blocks: 4, ico
 
 describe("sidebar payload", () => {
   it("sends an area's pages without their sections", () => {
-    for (const a of allAreaNav()) for (const g of a.groups) for (const l of g.links) expect(l, `${a.key}: ${l.href}`).not.toHaveProperty("sections")
+    for (const a of allAreaNav())
+      for (const g of a.groups) for (const l of g.links) expect(l, `${a.key}: ${l.href}`).not.toHaveProperty("sections")
   })
 
   it("keeps each area's pages within its budget", () => {

@@ -2,11 +2,22 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/registry/syncrobotic/ui/command"
+import {
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/registry/syncrobotic/ui/command"
 import type { SearchEntry } from "./search-index"
 
 const order: SearchEntry["group"][] = ["Pages", "Foundations", "Components", "Blocks", "Icons"]
-const fold = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+const fold = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
 
 /**
  * Every word must appear (fuzzy letter-skipping found "Accessibility" for "fleet table"). The title outranks the text:
@@ -34,7 +45,15 @@ export function score(e: SearchEntry, q: string) {
 // Most of the index is icons; cap each group so a broad word does not bury the rest.
 const cap: Record<SearchEntry["group"], number> = { Pages: 5, Foundations: 6, Components: 8, Blocks: 6, Icons: 8 }
 /** The search's dialog, loaded the first time the search opens (site/site-search.tsx), so cmdk is not in every page's scripts. */
-export function SiteSearchDialog({ open, onOpenChange, index }: { open: boolean; onOpenChange: (open: boolean) => void; index: SearchEntry[] | null }) {
+export function SiteSearchDialog({
+  open,
+  onOpenChange,
+  index,
+}: {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  index: SearchEntry[] | null
+}) {
   const router = useRouter()
   const [query, setQuery] = React.useState("")
   const go = (href: string) => {
@@ -56,10 +75,20 @@ export function SiteSearchDialog({ open, onOpenChange, index }: { open: boolean;
   const groupOrder = q ? [...new Set(shown.map((e) => e.group))] : order
 
   return (
-    <CommandDialog open={open} onOpenChange={onOpenChange} title="Search the docs" description="Components, blocks, foundations and icons" shouldFilter={false}>
+    <CommandDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      title="Search the docs"
+      description="Components, blocks, foundations and icons"
+      shouldFilter={false}
+    >
       <CommandInput value={query} onValueChange={setQuery} placeholder="Search components, blocks, rules, icons" />
       <CommandList>
-        <CommandEmpty>{(query) => (index ? `Nothing matches “${query}”. Try a component, a rule or an icon's meaning.` : "Loading…")}</CommandEmpty>
+        <CommandEmpty>
+          {(query) =>
+            index ? `Nothing matches “${query}”. Try a component, a rule or an icon's meaning.` : "Loading…"
+          }
+        </CommandEmpty>
         {groupOrder.map((g) => {
           const list = shown.filter((e) => e.group === g).slice(0, cap[g])
           if (list.length === 0) return null

@@ -1,10 +1,18 @@
-// @syncrobotic/bar-chart-stacked v0.53.0 · update: npx shadcn add @syncrobotic/bar-chart-stacked --overwrite
+// @syncrobotic/bar-chart-stacked v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-stacked --overwrite
 "use client"
 
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = {
@@ -34,9 +42,7 @@ export function BarChartStacked() {
             Robot hours by site <span className="font-normal text-muted-foreground">· this week</span>
           </>
         }
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       />
       {view === "chart" ? (
         <ChartContainer config={config} label="Patrolling, charging and idle hours per site this week">
@@ -46,8 +52,24 @@ export function BarChartStacked() {
             <YAxis {...chartAxis} width={40} />
             <ChartTooltip />
             <ChartLegend />
-            <Bar dataKey="patrol" stackId="h" fill="var(--color-patrol)" stroke="var(--card)" strokeWidth={2} maxBarSize={32} {...chartMotion} />
-            <Bar dataKey="charging" stackId="h" fill="var(--color-charging)" stroke="var(--card)" strokeWidth={2} maxBarSize={32} {...chartMotion} />
+            <Bar
+              dataKey="patrol"
+              stackId="h"
+              fill="var(--color-patrol)"
+              stroke="var(--card)"
+              strokeWidth={2}
+              maxBarSize={32}
+              {...chartMotion}
+            />
+            <Bar
+              dataKey="charging"
+              stackId="h"
+              fill="var(--color-charging)"
+              stroke="var(--card)"
+              strokeWidth={2}
+              maxBarSize={32}
+              {...chartMotion}
+            />
             <Bar
               dataKey="idle"
               stackId="h"

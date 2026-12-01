@@ -1,4 +1,4 @@
-// @syncrobotic/date-selector v0.58.0 · update: npx shadcn add @syncrobotic/date-selector --overwrite
+// @syncrobotic/date-selector v0.64.0 · update: npx shadcn add @syncrobotic/date-selector --overwrite
 "use client"
 
 import * as React from "react"
@@ -110,10 +110,24 @@ export function DatePicker({
       {...rest}
     >
       {presets && (
-        <Presets presets={presets} label={l.presets} active={(p) => !!value && isSameDay(p.value(), value)} onPick={(p) => pick(p.value())} />
+        <Presets
+          presets={presets}
+          label={l.presets}
+          active={(p) => !!value && isSameDay(p.value(), value)}
+          onPick={(p) => pick(p.value())}
+        />
       )}
-      {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the calendar opens on a press of the trigger; focus goes to the picked day */}
-      <Calendar mode="single" selected={value} onSelect={pick} defaultMonth={value} disabled={disabledDays} today={today} locale={calendarLocale} autoFocus />
+      <Calendar
+        mode="single"
+        selected={value}
+        onSelect={pick}
+        defaultMonth={value}
+        disabled={disabledDays}
+        today={today}
+        locale={calendarLocale}
+        // eslint-disable-next-line jsx-a11y/no-autofocus -- the calendar opens on a press of the trigger; focus goes to the picked day
+        autoFocus
+      />
     </Picker>
   )
 }
@@ -138,7 +152,12 @@ export function DateRangePicker({
   clearable,
   className,
   ...rest
-}: Common & { value?: DateRange; onValueChange?: (r: DateRange | undefined) => void; presets?: DatePreset<DateRange>[]; numberOfMonths?: number }) {
+}: Common & {
+  value?: DateRange
+  onValueChange?: (r: DateRange | undefined) => void
+  presets?: DatePreset<DateRange>[]
+  numberOfMonths?: number
+}) {
   const l = { ...defaultDatePickerLabels, ...labels }
   const show = dayFormatter(displayFormat, locale)
   const [open, setOpen] = React.useState(false)
@@ -166,7 +185,14 @@ export function DateRangePicker({
           label={l.presets}
           active={(p) => {
             const r = p.value()
-            return !!(value?.from && value.to && r.from && r.to && isSameDay(r.from, value.from) && isSameDay(r.to, value.to))
+            return !!(
+              value?.from &&
+              value.to &&
+              r.from &&
+              r.to &&
+              isSameDay(r.from, value.from) &&
+              isSameDay(r.to, value.to)
+            )
           }}
           onPick={(p) => {
             onValueChange?.(p.value())
@@ -204,8 +230,15 @@ function dayFormatter(displayFormat: string | undefined, locale: string | undefi
 }
 
 /** A range as the language writes it (Intl's formatRange) when only `locale` is given; "3 Nov 2026 – 5 Nov 2026" otherwise. */
-function rangeText(from: Date, to: Date, show: (d: Date) => string, displayFormat: string | undefined, locale: string | undefined) {
-  if (!displayFormat && locale) return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(from, to)
+function rangeText(
+  from: Date,
+  to: Date,
+  show: (d: Date) => string,
+  displayFormat: string | undefined,
+  locale: string | undefined,
+) {
+  if (!displayFormat && locale)
+    return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(from, to)
   return `${show(from)} – ${show(to)}`
 }
 
@@ -276,7 +309,8 @@ function Picker({
         </PopoverContent>
       </Popover>
       {onClear && (
-        <button data-slot="date-selector-clear"
+        <button
+          data-slot="date-selector-clear"
           type="button"
           aria-label={clearLabel}
           onClick={onClear}
@@ -285,7 +319,7 @@ function Picker({
           aria-hidden={empty || disabled || undefined}
           tabIndex={empty || disabled ? -1 : undefined}
           className={cn(
-            "press absolute top-1/2 right-1 flex size-(--h-sm) -translate-y-1/2 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground",
+            "absolute top-1/2 right-1 flex size-(--h-sm) -translate-y-1/2 press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground",
             "transition-[opacity,visibility,background-color,color,scale] duration-(--motion-fast) ease-(--ease-standard)",
             empty || disabled ? "invisible opacity-0" : "visible opacity-100",
           )}
@@ -309,14 +343,19 @@ function Presets<T>({
   onPick: (p: DatePreset<T>) => void
 }) {
   return (
-    <div role="group" aria-label={label} className="flex gap-1 overflow-x-auto sm:w-36 sm:flex-col sm:border-r sm:border-border sm:pr-3">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex gap-1 overflow-x-auto sm:w-36 sm:flex-col sm:border-r sm:border-border sm:pr-3"
+    >
       {presets.map((p) => (
-        <button data-slot="date-selector-preset"
+        <button
+          data-slot="date-selector-preset"
           key={p.label}
           type="button"
           aria-pressed={active(p)}
           onClick={() => onPick(p)}
-          className="press flex h-(--h-sm) shrink-0 items-center rounded-xs px-3 text-left text-sm whitespace-nowrap hover:bg-accent aria-pressed:bg-muted aria-pressed:font-medium"
+          className="flex h-(--h-sm) shrink-0 press items-center rounded-xs px-3 text-left text-sm whitespace-nowrap hover:bg-accent aria-pressed:bg-muted aria-pressed:font-medium"
         >
           {p.label}
         </button>

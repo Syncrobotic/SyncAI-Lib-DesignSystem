@@ -1,4 +1,4 @@
-// @syncrobotic/camera-wall v0.54.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
+// @syncrobotic/camera-wall v0.64.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
 "use client"
 
 import * as React from "react"
@@ -99,7 +99,8 @@ export const defaultCameraWallLabels: CameraWallLabels = {
   high: "High",
   low: "Low",
   alarm: (priority, title) => `${priority} · ${title}`,
-  range: (from, to, total, locale) => `${formatCount(from, { locale })}–${formatCount(to, { locale })} of ${formatCount(total, { locale })} cameras`,
+  range: (from, to, total, locale) =>
+    `${formatCount(from, { locale })}–${formatCount(to, { locale })} of ${formatCount(total, { locale })} cameras`,
   previousPage: "Previous cameras",
   nextPage: "Next cameras",
   empty: "No cameras",
@@ -108,7 +109,12 @@ export const defaultCameraWallLabels: CameraWallLabels = {
   announce: (changes, locale) => {
     const shown = changes.slice(0, 3).map((c) => `${c.name}: ${c.state}.`)
     const more = changes.length - shown.length
-    return [...shown, more > 0 ? `${formatCount(more, { locale })} more ${more === 1 ? "camera" : "cameras"} changed.` : ""].filter(Boolean).join(" ")
+    return [
+      ...shown,
+      more > 0 ? `${formatCount(more, { locale })} more ${more === 1 ? "camera" : "cameras"} changed.` : "",
+    ]
+      .filter(Boolean)
+      .join(" ")
   },
   feed: {},
 }
@@ -256,7 +262,8 @@ export function CameraWall({
     const s = feedState(c)
     return Math.min(c.alarm ? alarmRank[c.alarm.priority] : CALM, s === "offline" ? 2 : s === "stalled" ? 3 : CALM)
   }
-  const byName = (a: CameraWallCamera, b: CameraWallCamera) => collator.compare(a.label, b.label) || collator.compare(a.source ?? "", b.source ?? "")
+  const byName = (a: CameraWallCamera, b: CameraWallCamera) =>
+    collator.compare(a.label, b.label) || collator.compare(a.source ?? "", b.source ?? "")
   const attentionCount = cameras.filter((c) => rank(c) < CALM).length
   const shown = (attentionOnly ? cameras.filter((c) => rank(c) < CALM) : [...cameras]).sort(
     sort === "attention" ? (a, b) => rank(a) - rank(b) || byName(a, b) : byName,
@@ -329,11 +336,15 @@ export function CameraWall({
   const report = (camera: CameraWallCamera, state: CameraFeedState, at: number | null) => {
     const prev = known.current.get(camera.id)
     known.current.set(camera.id, state)
-    setReported((r) => (r[camera.id]?.state === state && r[camera.id]?.at === at ? r : { ...r, [camera.id]: { state, at } }))
+    setReported((r) =>
+      r[camera.id]?.state === state && r[camera.id]?.at === at ? r : { ...r, [camera.id]: { state, at } },
+    )
     const bad = (s?: CameraFeedState) => s === "stalled" || s === "offline"
     if (prev === undefined || prev === state || !(bad(state) || (state === "live" && bad(prev)))) return
     const word =
-      state === "stalled" && at !== null ? `${feedLabels.stalled}, ${feedLabels.lastFrame(feedLabels.formatTime(new Date(at)))}` : cameraFeedStateWord(state, feedLabels)
+      state === "stalled" && at !== null
+        ? `${feedLabels.stalled}, ${feedLabels.lastFrame(feedLabels.formatTime(new Date(at)))}`
+        : cameraFeedStateWord(state, feedLabels)
     queue.current = [...queue.current.filter((q) => q.name !== nameOf(camera)), { name: nameOf(camera), state: word }]
     if (timer.current !== undefined) return
     timer.current = setTimeout(flush, Math.max(0, lastSpoken.current + announceEveryMs - clockNow()))
@@ -377,7 +388,8 @@ export function CameraWall({
     const root = rootRef.current
     if (!want || !root) return
     pendingFocus.current = null
-    if (want.to === "feed") root.querySelector<HTMLElement>('[data-slot="camera-wall-focus"] [data-slot="camera-feed"]')?.focus()
+    if (want.to === "feed")
+      root.querySelector<HTMLElement>('[data-slot="camera-wall-focus"] [data-slot="camera-feed"]')?.focus()
     else tileButton(root, want.id)?.focus()
   }, [focusedId])
 
@@ -457,7 +469,8 @@ export function CameraWall({
   const rovingId = tiles.some((c) => c.id === activeId) ? activeId : (tiles[0]?.id ?? null)
   const tileProps = (camera: CameraWallCamera) => {
     const playing = camera.status === "offline" || live.has(camera.id)
-    const source = playing && camera.status !== "offline" ? getSource(camera, { quality: quality(camera.id) }) : undefined
+    const source =
+      playing && camera.status !== "offline" ? getSource(camera, { quality: quality(camera.id) }) : undefined
     return {
       camera,
       playing,
@@ -479,7 +492,8 @@ export function CameraWall({
     }
   }
 
-  const focusSource = focusedCamera && live.has(focusedCamera.id) ? getSource(focusedCamera, { quality: "high" }) : undefined
+  const focusSource =
+    focusedCamera && live.has(focusedCamera.id) ? getSource(focusedCamera, { quality: "high" }) : undefined
 
   return (
     // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc bubbled from a focused tile leaves the focus view; the tiles are the Tab stops
@@ -526,10 +540,7 @@ export function CameraWall({
             onStateChange={(state, at) => report(focusedCamera, state, at)}
           />
           {strip.length > 0 && (
-            <ul
-              data-slot="camera-wall-strip"
-              className="flex snap-x gap-3 overflow-x-auto overscroll-x-contain pb-2"
-            >
+            <ul data-slot="camera-wall-strip" className="flex snap-x gap-3 overflow-x-auto overscroll-x-contain pb-2">
               {strip.map((c) => (
                 <Tile key={c.id} {...tileProps(c)} className="w-64 shrink-0 snap-start" />
               ))}
@@ -632,7 +643,14 @@ function movers(root: HTMLElement, chosen: string) {
  */
 function morph(root: HTMLElement | null, prefix: string, chosen: string, change: () => void) {
   const still = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  if (!root || typeof document.startViewTransition !== "function" || still || document.hidden || document.fullscreenElement) return change()
+  if (
+    !root ||
+    typeof document.startViewTransition !== "function" ||
+    still ||
+    document.hidden ||
+    document.fullscreenElement
+  )
+    return change()
   const names = new Map<string, string>()
   const named: HTMLElement[] = []
   const name = () => {
@@ -695,7 +713,8 @@ function pace() {
   const easing = css.getPropertyValue("--ease-standard").trim() || "cubic-bezier(0.2, 0, 0, 1)"
   for (const a of document.documentElement.getAnimations?.({ subtree: true }) ?? []) {
     const effect = a.effect as KeyframeEffect | null
-    if (effect?.pseudoElement?.startsWith("::view-transition")) effect.updateTiming({ duration: Number.isFinite(duration) ? duration : 320, easing })
+    if (effect?.pseudoElement?.startsWith("::view-transition"))
+      effect.updateTiming({ duration: Number.isFinite(duration) ? duration : 320, easing })
   }
 }
 
@@ -705,7 +724,8 @@ const clockNow = () => Date.now()
 const nameOf = (c: CameraWallCamera) => (c.source ? `${c.label}, ${c.source}` : c.label)
 
 function tileButton(root: HTMLElement, id: string) {
-  for (const el of root.querySelectorAll<HTMLElement>("[data-camera-id]")) if (el.dataset.cameraId === id) return el.querySelector<HTMLElement>('[role="button"]')
+  for (const el of root.querySelectorAll<HTMLElement>("[data-camera-id]"))
+    if (el.dataset.cameraId === id) return el.querySelector<HTMLElement>('[role="button"]')
   return null
 }
 
@@ -723,7 +743,11 @@ function AlarmMarker({
 }) {
   const Icon = alarmIcon[alarm.priority]
   return (
-    <p data-slot="camera-wall-alarm" data-priority={alarm.priority} className={cn("flex min-w-0 gap-2 text-sm", wrap ? "items-start" : "items-center", className)}>
+    <p
+      data-slot="camera-wall-alarm"
+      data-priority={alarm.priority}
+      className={cn("flex min-w-0 gap-2 text-sm", wrap ? "items-start" : "items-center", className)}
+    >
       <Icon aria-hidden="true" className={cn("size-4 shrink-0", wrap && "mt-0.5", alarmText[alarm.priority])} />
       <span className={wrap ? "min-w-0 break-words" : "truncate"}>
         <span className={cn("font-medium", alarmText[alarm.priority])}>{l[alarm.priority]}</span> · {alarm.title}
@@ -776,7 +800,10 @@ function Tile({
   // The tile is named by its words, as they are on screen (name and robot, state, the alarm), so the name a voice-control
   // user reads off it is the one that works. The picture's own overlays repeat the state and are left out of the name;
   // a stalled feed's last frame time is added, and a paused tile says why instead of repeating Paused.
-  const lastFrame = playing && state === "stalled" && lastFrameAt !== null ? feedLabels.lastFrame(feedLabels.formatTime(new Date(lastFrameAt))) : null
+  const lastFrame =
+    playing && state === "stalled" && lastFrameAt !== null
+      ? feedLabels.lastFrame(feedLabels.formatTime(new Date(lastFrameAt)))
+      : null
   return (
     <li data-slot="camera-wall-tile" data-camera-id={camera.id} data-state={state} className={cn("min-w-0", className)}>
       <div
@@ -786,7 +813,7 @@ function Tile({
         onClick={onOpen}
         onKeyDown={onKeyDown}
         onFocus={onFocus}
-        className="press flex h-full cursor-pointer flex-col gap-2 rounded-lg p-1 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="flex h-full press cursor-pointer flex-col gap-2 rounded-lg p-1 hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         {/* The name wraps rather than cutting the robot off; the pictures of a row stay level at the bottom. */}
         <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1 pt-1 text-sm">
@@ -824,7 +851,12 @@ function Tile({
             </div>
           )}
           {/* The last frame, drawn when the stream was let go; it stays while the tile is paused. */}
-          <canvas ref={still} aria-hidden="true" hidden={playing} className="pointer-events-none absolute inset-0 size-full rounded-md object-contain" />
+          <canvas
+            ref={still}
+            aria-hidden="true"
+            hidden={playing}
+            className="pointer-events-none absolute inset-0 size-full rounded-md object-contain"
+          />
           {!playing && (
             <div className="dark pointer-events-none absolute inset-0 grid place-items-center rounded-md bg-(--scrim) p-3 text-foreground">
               <ViewportPanel as="p" className="flex items-center gap-2 text-center">
@@ -889,17 +921,17 @@ function TileFeed({
   return (
     <div aria-hidden="true">
       <CameraFeed
-      bare
-      label={camera.label}
-      source={camera.source}
-      stream={stream}
-      src={src}
-      status={camera.status ?? (stream || src ? undefined : "connecting")}
-      offlineReason={camera.offlineReason}
-      staleAfterMs={staleAfterMs}
-      aspectRatio={aspectRatio}
-      labels={feedLabels}
-      onStateChange={onStateChange}
+        bare
+        label={camera.label}
+        source={camera.source}
+        stream={stream}
+        src={src}
+        status={camera.status ?? (stream || src ? undefined : "connecting")}
+        offlineReason={camera.offlineReason}
+        staleAfterMs={staleAfterMs}
+        aspectRatio={aspectRatio}
+        labels={feedLabels}
+        onStateChange={onStateChange}
       />
     </div>
   )

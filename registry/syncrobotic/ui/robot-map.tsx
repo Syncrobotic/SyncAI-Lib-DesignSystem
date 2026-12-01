@@ -1,4 +1,4 @@
-// @syncrobotic/robot-map v0.53.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
+// @syncrobotic/robot-map v0.64.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -106,13 +106,17 @@ const gridRect = (grid: RobotMapGrid, frame: RobotMapFrame) => {
  * Occupied (1–100): white at alpha value / 100 (the obstacle grey); unknown (−1): opaque black (the no-data hatch);
  * free (0): transparent. For a costmap (`kind: "cost"`) only costs above 0 are drawn; unknown is left clear.
  */
-export function rasteriseGrid(grid: Pick<RobotMapGrid, "width" | "height" | "data">, kind: "occupancy" | "cost" = "occupancy") {
+export function rasteriseGrid(
+  grid: Pick<RobotMapGrid, "width" | "height" | "data">,
+  kind: "occupancy" | "cost" = "occupancy",
+) {
   const { width: w, height: h, data } = grid
   const out = new Uint8ClampedArray(w * h * 4)
   // One 32-bit word per pixel is four times fewer writes than bytes; its byte order is the platform's.
   const px = new Uint32Array(out.buffer)
   const little = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1
-  const word = (r: number, a: number) => (little ? ((a << 24) | (r << 16) | (r << 8) | r) >>> 0 : ((r << 24) | (r << 16) | (r << 8) | a) >>> 0)
+  const word = (r: number, a: number) =>
+    little ? ((a << 24) | (r << 16) | (r << 8) | r) >>> 0 : ((r << 24) | (r << 16) | (r << 8) | a) >>> 0
   const shades = Array.from({ length: 101 }, (_, v) => word(255, Math.round((v * 255) / 100)))
   const unknown = kind === "occupancy" ? word(0, 255) : 0
   for (let row = 0; row < h; row++) {
@@ -208,7 +212,11 @@ function useGridImage(grid: RobotMapGrid | undefined, kind: "occupancy" | "cost"
   if (!grid && image) setImage(null)
   const current = React.useEffectEvent(() => grid)
   // The encode in flight and the grid waiting for it, kept across renders; `mounted` stops a late image landing after unmount.
-  const queue = React.useRef<{ busy: boolean; next: RobotMapGrid | null; mounted: boolean }>({ busy: false, next: null, mounted: true })
+  const queue = React.useRef<{ busy: boolean; next: RobotMapGrid | null; mounted: boolean }>({
+    busy: false,
+    next: null,
+    mounted: true,
+  })
   React.useEffect(() => {
     const q = queue.current
     q.mounted = true
@@ -331,7 +339,8 @@ export type RobotMapLabels = {
 const metres = (n: number) => (Math.abs(n) >= 10 ? n.toFixed(0) : n.toFixed(1))
 
 const defaultLabels: RobotMapLabels = {
-  instructions: "Arrow keys move the map, plus and minus zoom, 0 shows the whole site. The robot list beside the map has the same robots as text.",
+  instructions:
+    "Arrow keys move the map, plus and minus zoom, 0 shows the whole site. The robot list beside the map has the same robots as text.",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
   fit: "Show the whole site",
@@ -355,17 +364,20 @@ const defaultLabels: RobotMapLabels = {
   costLow: "low",
   costHigh: "lethal",
   at: (x, y) => `${x.toFixed(1)}, ${y.toFixed(1)} m`,
-  editKeys: "Arrow keys move the crosshair, Shift for bigger steps; Enter or Space places, Esc cancels. Right-drag or two fingers move the map.",
+  editKeys:
+    "Arrow keys move the crosshair, Shift for bigger steps; Enter or Space places, Esc cancels. Right-drag or two fingers move the map.",
   goalHint: "Press to place the goal, drag to point it. Esc cancels.",
   goalTurnHint: "Left and right arrows turn the goal, Enter sets it, Esc cancels.",
   waypointsHint: "Click to add a waypoint, drag one to move it. Delete removes the selected one.",
   carryHint: "Arrow keys move it, Enter drops it, Esc puts it back.",
   zoneHint: "Click to place a new zone's first corner.",
   zoneEditableHint: "Click to start a new zone, or drag a corner to move it.",
-  zoneDrawHint: "Click to add a corner; click the first corner or press Enter to finish. Backspace removes the last, Esc cancels.",
+  zoneDrawHint:
+    "Click to add a corner; click the first corner or press Enter to finish. Backspace removes the last, Esc cancels.",
   panHint: "Right-drag or two fingers move the map.",
   goalPlaced: (x, y) => `Goal at ${defaultLabels.at(x, y)}. Left and right arrows turn it, Enter sets it.`,
-  goalSet: (x, y, heading) => `Goal set at ${defaultLabels.at(x, y)}${heading === undefined ? "" : `, heading ${Math.round(heading)}°`}`,
+  goalSet: (x, y, heading) =>
+    `Goal set at ${defaultLabels.at(x, y)}${heading === undefined ? "" : `, heading ${Math.round(heading)}°`}`,
   goalCancelled: "Goal cancelled",
   waypointAdded: (n, x, y) => `Waypoint ${n} added at ${defaultLabels.at(x, y)}`,
   waypointPicked: (n) => `Waypoint ${n} picked up. Arrow keys move it, Enter drops it, Esc puts it back.`,
@@ -403,7 +415,8 @@ export function pointInPolygon([x, y]: RobotMapPoint, poly: RobotMapPoint[]) {
 }
 
 /** The first zone a robot stands in, in the order given. */
-export const zoneOf = (r: RobotMapRobot, zones: RobotMapZone[]) => zones.find((z) => pointInPolygon([r.x, r.y], z.points))
+export const zoneOf = (r: RobotMapRobot, zones: RobotMapZone[]) =>
+  zones.find((z) => pointInPolygon([r.x, r.y], z.points))
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The view: `k` is the zoom (1 = the whole site fits), `cx`/`cy` the point of the site, in metres, at the frame's centre.
@@ -469,7 +482,8 @@ type Edit = { x: number; y: number; at: RobotMapPoint; moved: boolean } & (
  * A waypoint or a zone's corner picked up by the keys, with where it was, so Esc can put it back. A carried waypoint is
  * the selected one (its pick is the selection's); a corner keeps its own.
  */
-type Carry = { kind: "waypoint"; from: RobotMapPoint } | { kind: "vertex"; zoneId: string; pick: Picked; from: RobotMapPoint }
+type Carry =
+  { kind: "waypoint"; from: RobotMapPoint } | { kind: "vertex"; zoneId: string; pick: Picked; from: RobotMapPoint }
 
 /**
  * One waypoint edit made on the map, by its place in the list: for an app whose waypoints carry more than a point (a name,
@@ -696,7 +710,10 @@ export function RobotMap({
   // Only while the banner is there: in view mode the plan has the whole frame again.
   const framed: Size = { ...size, top: mode !== "view" && bannerH ? INSET + bannerH + 8 : INSET }
   const sizeRef = React.useRef(framed)
-  const base = Math.max(1e-6, Math.min((size.w - 2 * INSET) / width, (size.h - (framed.top ?? INSET) - BOTTOM) / height))
+  const base = Math.max(
+    1e-6,
+    Math.min((size.w - 2 * INSET) / width, (size.h - (framed.top ?? INSET) - BOTTOM) / height),
+  )
   const baseRef = React.useRef(base)
   // The wheel and pointer handlers read the frame's size and scale from refs; they are updated after each commit, never
   // during render, so the React Compiler can keep this component.
@@ -740,9 +757,12 @@ export function RobotMap({
     }
     frameId.current = requestAnimationFrame(step)
   }
-  React.useEffect(() => () => {
-    if (frameId.current !== undefined) cancelAnimationFrame(frameId.current)
-  }, [])
+  React.useEffect(
+    () => () => {
+      if (frameId.current !== undefined) cancelAnimationFrame(frameId.current)
+    },
+    [],
+  )
 
   /** The view after zooming by `factor` around a point of the frame (px), which stays where it is. */
   const zoomed = (v: View, factor: number, px: number, py: number): View => {
@@ -831,7 +851,8 @@ export function RobotMap({
     : findPick(activePick, waypoints)
   const activeAt = active === null ? undefined : waypoints[active]
   // The selected waypoint as a pick, for moves and the carry: when controlled, the app's index and its point now.
-  const activeNow: Picked | null = active === null || !activeAt ? null : controlledPick ? { index: active, at: activeAt, was: activeAt } : activePick
+  const activeNow: Picked | null =
+    active === null || !activeAt ? null : controlledPick ? { index: active, at: activeAt, was: activeAt } : activePick
   /** Selects a waypoint (or none), and tells the app when it is another one than before. */
   const choose = (pick: Picked | null) => {
     setActive(pick)
@@ -840,7 +861,8 @@ export function RobotMap({
   }
   const zonePoints = (zoneId: string) => zones.find((z) => z.id === zoneId)?.points ?? []
   // What the keys carry, while it is still in the app's lists; a waypoint or corner the app took away is let go.
-  const carryIndex = carry === null ? null : carry.kind === "waypoint" ? active : findPick(carry.pick, zonePoints(carry.zoneId))
+  const carryIndex =
+    carry === null ? null : carry.kind === "waypoint" ? active : findPick(carry.pick, zonePoints(carry.zoneId))
   const carrying = carryIndex === null ? null : carry
   // A pick that lost its point is dropped for good, so it cannot come back to life on another point later: a carry that
   // outlived its waypoint would otherwise take over the next waypoint selected, with the old one's place to go back to.
@@ -910,7 +932,9 @@ export function RobotMap({
     const points = zonePoints(zoneId)
     const i = findPick(pick, points)
     if (i === null) return null
-    onZonesChange?.(zones.map((z) => (z.id === zoneId ? { ...z, points: z.points.map((q, j) => (j === i ? p : q)) } : z)))
+    onZonesChange?.(
+      zones.map((z) => (z.id === zoneId ? { ...z, points: z.points.map((q, j) => (j === i ? p : q)) } : z)),
+    )
     return { index: i, at: p, was: points[i] ?? p }
   }
   /**
@@ -945,7 +969,13 @@ export function RobotMap({
   // In an edit mode the primary pointer (left button, one finger, a pen) edits, and everything else pans: the right or
   // middle button, or a second finger (which also cancels what the first had started).
   const pointers = React.useRef(new Map<number, { x: number; y: number }>())
-  const gesture = React.useRef<{ moved: boolean; x: number; y: number; robot: string | null; waypoint?: number } | null>(null)
+  const gesture = React.useRef<{
+    moved: boolean
+    x: number
+    y: number
+    robot: string | null
+    waypoint?: number
+  } | null>(null)
   const edit = React.useRef<Edit | null>(null)
   const local = (e: React.PointerEvent) => {
     const r = root.current!.getBoundingClientRect()
@@ -977,7 +1007,16 @@ export function RobotMap({
       } else if (mode === "zone" && vertex !== null && corners.length === 0) {
         const [zoneId = "", i = "0"] = vertex.split("|")
         const from = zonePoints(zoneId)[Number(i)] ?? at
-        edit.current = { kind: "vertex", zoneId, pick: { index: Number(i), at: from, was: from }, from, x: p.x, y: p.y, at, moved: false }
+        edit.current = {
+          kind: "vertex",
+          zoneId,
+          pick: { index: Number(i), at: from, was: from },
+          from,
+          x: p.x,
+          y: p.y,
+          at,
+          moved: false,
+        }
       } else if (mode === "zone" && first && corners.length >= 3) {
         edit.current = { kind: "close", x: p.x, y: p.y, at, moved: false }
       } else edit.current = { kind: "add", x: p.x, y: p.y, at, moved: false }
@@ -986,7 +1025,8 @@ export function RobotMap({
       // The right or middle button pans from the first pixel; a click with it means nothing.
       const robot = editing ? null : (target.closest?.("[data-robot-id]")?.getAttribute("data-robot-id") ?? null)
       // In view mode a waypoint selects when the app listens for it (a read-only route beside its list).
-      const wp = !editing && onWaypointSelect ? target.closest?.("[data-waypoint]")?.getAttribute("data-waypoint") : null
+      const wp =
+        !editing && onWaypointSelect ? target.closest?.("[data-waypoint]")?.getAttribute("data-waypoint") : null
       gesture.current = { moved: !primary, x: p.x, y: p.y, robot, ...(wp != null ? { waypoint: Number(wp) } : {}) }
     } else {
       // A second finger: a pinch, and the end of whatever the first finger was drawing, which goes back as it was.
@@ -1013,7 +1053,8 @@ export function RobotMap({
     if (ed) {
       const far = Math.hypot(p.x - ed.x, p.y - ed.y) > 4
       if (far) ed.moved = true
-      if (ed.kind === "goal" && Math.hypot(p.x - ed.x, p.y - ed.y) > 8) setGoalDraft({ x: ed.at[0], y: ed.at[1], heading: headingTo(p.x - ed.x, p.y - ed.y) })
+      if (ed.kind === "goal" && Math.hypot(p.x - ed.x, p.y - ed.y) > 8)
+        setGoalDraft({ x: ed.at[0], y: ed.at[1], heading: headingTo(p.x - ed.x, p.y - ed.y) })
       else if ((ed.kind === "waypoint" || ed.kind === "vertex") && ed.moved) {
         const to = place(planAt(p.x, p.y))
         const next = ed.kind === "waypoint" ? moveWaypoint(ed.pick, to) : moveCorner(ed.zoneId, ed.pick, to)
@@ -1092,13 +1133,18 @@ export function RobotMap({
   /** The keys of an edit mode; true when the key was used, so the map's own keys (zoom, Esc to clear) get the rest. */
   const editKey = (e: React.KeyboardEvent): boolean => {
     const cur = cursorState ?? place([viewRef.current.cx, viewRef.current.cy])
-    const dirs: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+    const dirs: Record<string, [number, number]> = {
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowUp: [0, -1],
+      ArrowDown: [0, 1],
+    }
     const dir = dirs[e.key]
     if (dir) {
       // A goal placed by the keys turns with left and right before Enter sets it: 15° a press, 45° with Shift.
       if (mode === "goal" && goalDraft) {
         if (dir[0]) {
-          const heading = (((goalDraft.heading ?? 0) + dir[0] * (e.shiftKey ? 45 : 15)) % 360 + 360) % 360
+          const heading = ((((goalDraft.heading ?? 0) + dir[0] * (e.shiftKey ? 45 : 15)) % 360) + 360) % 360
           setGoalDraft({ ...goalDraft, heading })
           sayWhenStill(labels.heading(heading))
         }
@@ -1139,7 +1185,11 @@ export function RobotMap({
         }
       } else if (carrying) {
         setCarry(null)
-        say(carrying.kind === "waypoint" ? labels.waypointMoved((carryIndex ?? 0) + 1, cur[0], cur[1]) : labels.cornerMoved(cur[0], cur[1]))
+        say(
+          carrying.kind === "waypoint"
+            ? labels.waypointMoved((carryIndex ?? 0) + 1, cur[0], cur[1])
+            : labels.cornerMoved(cur[0], cur[1]),
+        )
       } else if (mode === "waypoints") {
         const hit = near(cur, waypoints)
         const point = hit === null ? undefined : waypoints[hit]
@@ -1151,7 +1201,12 @@ export function RobotMap({
         }
       } else if (corners.length >= 3 && (e.key === "Enter" || near(cur, corners.slice(0, 1)) !== null)) closeZone()
       else {
-        const hit = corners.length ? null : near(cur, zoneCorners.map((c) => c.p))
+        const hit = corners.length
+          ? null
+          : near(
+              cur,
+              zoneCorners.map((c) => c.p),
+            )
         const c = hit === null ? undefined : zoneCorners[hit]
         if (c) {
           setCarry({ kind: "vertex", zoneId: c.zoneId, pick: { index: c.i, at: c.p, was: c.p }, from: c.p })
@@ -1270,7 +1325,8 @@ export function RobotMap({
     if (!selectedRobot) return
     const [x, y] = toScreen(selectedRobot.x, selectedRobot.y)
     const m = 2 * DISC
-    if (x < m || y < m || x > size.w - m || y > size.h - m) glideTo({ ...viewRef.current, cx: selectedRobot.x, cy: selectedRobot.y })
+    if (x < m || y < m || x > size.w - m || y > size.h - m)
+      glideTo({ ...viewRef.current, cx: selectedRobot.x, cy: selectedRobot.y })
   })
   React.useEffect(() => {
     glideToSelected()
@@ -1279,7 +1335,15 @@ export function RobotMap({
   const hint = `${uid}-hint`
   if (loading) {
     return (
-      <div data-slot="robot-map" data-loading="" role="group" aria-label={name} aria-busy="true" style={proportions(width, height, fill)} className={cn(frame, className)}>
+      <div
+        data-slot="robot-map"
+        data-loading=""
+        role="group"
+        aria-label={name}
+        aria-busy="true"
+        style={proportions(width, height, fill)}
+        className={cn(frame, className)}
+      >
         <p role="status" className="sr-only">
           {labels.loading}
         </p>
@@ -1328,7 +1392,14 @@ export function RobotMap({
   // The scale bar: the longest round length up to 120 px, or the finest step when even that is longer.
   const scaleM = [...NICE].reverse().find((n) => n * s <= 120) ?? Math.min(...NICE)
   const [ox, oy] = toScreen(0, 0)
-  const pts = (p: RobotMapPoint[]) => p.map(([x, y]) => toScreen(x, y).map((n) => n.toFixed(1)).join(",")).join(" ")
+  const pts = (p: RobotMapPoint[]) =>
+    p
+      .map(([x, y]) =>
+        toScreen(x, y)
+          .map((n) => n.toFixed(1))
+          .join(","),
+      )
+      .join(" ")
 
   // Names: below the marker, else right, above, left; the first place that covers no other name or marker. The selected
   // robot is placed first, so its name never moves aside.
@@ -1340,7 +1411,14 @@ export function RobotMap({
   // The banner and legend in the top-left corner, about as tall as the cards they hold: no name goes under them.
   const cards: Box[] =
     editing || costmap || robots.length === 0
-      ? [{ x: 0, y: 0, w: Math.min(size.w, INSET + 360), h: INSET + 36 * ((editing ? 2 : 0) + (costmap ? 1 : 0) + (robots.length ? 0 : 1)) }]
+      ? [
+          {
+            x: 0,
+            y: 0,
+            w: Math.min(size.w, INSET + 360),
+            h: INSET + 36 * ((editing ? 2 : 0) + (costmap ? 1 : 0) + (robots.length ? 0 : 1)),
+          },
+        ]
       : []
   // A zone's name sits in its first inside corner that no robot or card covers: top left, top right, bottom left, bottom right.
   // Robots move and a zone does not, so the name moves aside rather than hide under a robot.
@@ -1360,12 +1438,17 @@ export function RobotMap({
       { x: x0 + 4, y: y1 - 4 - LINE, w, h: LINE },
       { x: x1 - 4 - w, y: y1 - 4 - LINE, w, h: LINE },
     ]
-    zoneSpots.set(z.id, spots.find((c) => !discs.some((d) => overlap(d.box, c)) && !cards.some((b) => overlap(b, c))) ?? spots[0])
+    zoneSpots.set(
+      z.id,
+      spots.find((c) => !discs.some((d) => overlap(d.box, c)) && !cards.some((b) => overlap(b, c))) ?? spots[0],
+    )
   }
   // What a name must not cover either: the zone names, and the buttons and scale bar in the bottom-left corner.
   const vertical = size.h >= 400
   const blocked: Box[] = [
-    vertical ? { x: 0, y: size.h - INSET - 3 * 44, w: INSET + 44 + 8 + 120, h: 3 * 44 + INSET } : { x: 0, y: size.h - BOTTOM, w: INSET + 3 * 44 + 8 + 120, h: BOTTOM },
+    vertical
+      ? { x: 0, y: size.h - INSET - 3 * 44, w: INSET + 44 + 8 + 120, h: 3 * 44 + INSET }
+      : { x: 0, y: size.h - BOTTOM, w: INSET + 3 * 44 + 8 + 120, h: BOTTOM },
     ...zoneSpots.values(),
     ...cards,
   ]
@@ -1398,12 +1481,24 @@ export function RobotMap({
   }
   // Nearest-neighbour once a cell is two pixels or more, so cells read as cells; smoothed below that, so a thin wall in a
   // large grid does not vanish between the pixels it falls on.
-  const cells = (g: RobotMapGrid): React.CSSProperties => ({ imageRendering: g.resolution * s >= 2 ? "pixelated" : "auto" })
+  const cells = (g: RobotMapGrid): React.CSSProperties => ({
+    imageRendering: g.resolution * s >= 2 ? "pixelated" : "auto",
+  })
   const costLayer = costShown && (
     <g data-layer="costmap">
       <defs>
-        <mask id={`${uid}-cost`} maskUnits="userSpaceOnUse" {...onScreen(costShown.grid)} style={{ maskType: "luminance" }}>
-          <image href={costShown.url} preserveAspectRatio="none" {...onScreen(costShown.grid)} style={cells(costShown.grid)} />
+        <mask
+          id={`${uid}-cost`}
+          maskUnits="userSpaceOnUse"
+          {...onScreen(costShown.grid)}
+          style={{ maskType: "luminance" }}
+        >
+          <image
+            href={costShown.url}
+            preserveAspectRatio="none"
+            {...onScreen(costShown.grid)}
+            style={cells(costShown.grid)}
+          />
         </mask>
       </defs>
       {/* The accent's sequential ramp, as heatmaps use it: clear at no cost, at most 60 % at lethal, so the floor and its
@@ -1466,7 +1561,11 @@ export function RobotMap({
       data-mode={mode}
       // Kept to the site's proportions, a frame grows by the edit banner's height (padding on a content-box), so the plan keeps
       // its full width below the banner instead of shrinking to fit under it.
-      style={!fill && framed.top !== INSET ? { ...proportions(width, height), boxSizing: "content-box", paddingTop: (framed.top ?? INSET) - INSET } : proportions(width, height, fill)}
+      style={
+        !fill && framed.top !== INSET
+          ? { ...proportions(width, height), boxSizing: "content-box", paddingTop: (framed.top ?? INSET) - INSET }
+          : proportions(width, height, fill)
+      }
       className={cn(
         frame,
         editing ? "cursor-crosshair select-none" : "cursor-grab select-none active:cursor-grabbing",
@@ -1495,15 +1594,41 @@ export function RobotMap({
               {gridShown && (
                 <>
                   <defs>
-                    <pattern id={`${uid}-hatch`} patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
+                    <pattern
+                      id={`${uid}-hatch`}
+                      patternUnits="userSpaceOnUse"
+                      width="5"
+                      height="5"
+                      patternTransform="rotate(45)"
+                    >
                       {/* The theme's no-data hatch (a 1 px line every 5 px in the field-edge colour), in screen pixels at any zoom. */}
                       <line x1="0.5" y1="0" x2="0.5" y2="5" className="stroke-input" strokeWidth="1" />
                     </pattern>
-                    <mask id={`${uid}-unknown`} maskUnits="userSpaceOnUse" {...onScreen(gridShown.grid)} style={{ maskType: "alpha" }}>
-                      <image href={gridShown.url} preserveAspectRatio="none" {...onScreen(gridShown.grid)} style={cells(gridShown.grid)} />
+                    <mask
+                      id={`${uid}-unknown`}
+                      maskUnits="userSpaceOnUse"
+                      {...onScreen(gridShown.grid)}
+                      style={{ maskType: "alpha" }}
+                    >
+                      <image
+                        href={gridShown.url}
+                        preserveAspectRatio="none"
+                        {...onScreen(gridShown.grid)}
+                        style={cells(gridShown.grid)}
+                      />
                     </mask>
-                    <mask id={`${uid}-occupied`} maskUnits="userSpaceOnUse" {...onScreen(gridShown.grid)} style={{ maskType: "luminance" }}>
-                      <image href={gridShown.url} preserveAspectRatio="none" {...onScreen(gridShown.grid)} style={cells(gridShown.grid)} />
+                    <mask
+                      id={`${uid}-occupied`}
+                      maskUnits="userSpaceOnUse"
+                      {...onScreen(gridShown.grid)}
+                      style={{ maskType: "luminance" }}
+                    >
+                      <image
+                        href={gridShown.url}
+                        preserveAspectRatio="none"
+                        {...onScreen(gridShown.grid)}
+                        style={cells(gridShown.grid)}
+                      />
                     </mask>
                   </defs>
                   <rect {...onScreen(gridShown.grid)} fill={`url(#${uid}-hatch)`} mask={`url(#${uid}-unknown)`} />
@@ -1512,7 +1637,11 @@ export function RobotMap({
                   {!floorplan && costLayer}
                   {/* Obstacles in the muted grey, not ink: they are the background the robots move on, and a block of ink (white
                       in dark mode) outweighed the robots and their states. Still 4.5:1 on the map, and scan dots in ink show on it. */}
-                  <rect {...onScreen(gridShown.grid)} className="fill-muted-foreground" mask={`url(#${uid}-occupied)`} />
+                  <rect
+                    {...onScreen(gridShown.grid)}
+                    className="fill-muted-foreground"
+                    mask={`url(#${uid}-occupied)`}
+                  />
                 </>
               )}
             </g>
@@ -1522,7 +1651,14 @@ export function RobotMap({
           ) : floorplan ? (
             <g transform={`translate(${ox} ${oy}) scale(${s})`}>{floorplan}</g>
           ) : null}
-          <rect x={ox} y={oy} width={width * s} height={height * s} className="fill-none stroke-map-point" strokeWidth="1" />
+          <rect
+            x={ox}
+            y={oy}
+            width={width * s}
+            height={height * s}
+            className="fill-none stroke-map-point"
+            strokeWidth="1"
+          />
           {(floorplan || !gridShown) && costLayer}
           {zones.map((z) => (
             <polygon
@@ -1544,7 +1680,16 @@ export function RobotMap({
               const [px, py] = toScreen(x, y)
               d += `M${px.toFixed(1)} ${py.toFixed(1)}h0`
             }
-            return <path key={`${scan.robotId}-${k}`} data-scan={scan.robotId} d={d} strokeWidth="3" strokeLinecap="round" className={cn("fill-none opacity-80", scanStroke[scanColor])} />
+            return (
+              <path
+                key={`${scan.robotId}-${k}`}
+                data-scan={scan.robotId}
+                d={d}
+                strokeWidth="3"
+                strokeLinecap="round"
+                className={cn("fill-none opacity-80", scanStroke[scanColor])}
+              />
+            )
           })}
           {paths.map((p) => (
             <polyline
@@ -1583,23 +1728,59 @@ export function RobotMap({
             if (!item) return null
             const [x, y] = toScreen(item.g.x, item.g.y)
             return (
-              <g key={item.draft ? "draft" : "goal"} data-goal={item.draft ? "draft" : "set"} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+              <g
+                key={item.draft ? "draft" : "goal"}
+                data-goal={item.draft ? "draft" : "set"}
+                transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}
+              >
                 {item.g.heading !== undefined && (
                   <g transform={`rotate(${item.g.heading})`}>
                     {/* The arrow over a halo in the map's colour, so it reads on walls and on the floor alike. */}
-                    <path d="M0 -7V-30M-6 -23L0 -31L6 -23" className="fill-none stroke-map" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M0 -7V-30M-6 -23L0 -31L6 -23" className="fill-none stroke-foreground" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d="M0 -7V-30M-6 -23L0 -31L6 -23"
+                      className="fill-none stroke-map"
+                      strokeWidth="5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M0 -7V-30M-6 -23L0 -31L6 -23"
+                      className="fill-none stroke-foreground"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </g>
                 )}
-                <circle r="7" className="fill-card stroke-foreground" strokeWidth="2" strokeDasharray={item.draft ? "3 2" : undefined} />
+                <circle
+                  r="7"
+                  className="fill-card stroke-foreground"
+                  strokeWidth="2"
+                  strokeDasharray={item.draft ? "3 2" : undefined}
+                />
                 <circle r="2.5" className="fill-foreground" />
               </g>
             )
           })}
           {showCursor && (
-            <g data-cursor="" transform={`translate(${toScreen(cursor[0], cursor[1]).map((n) => n.toFixed(1)).join(" ")})`}>
-              <path d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14" className="fill-none stroke-map" strokeWidth="4" strokeLinecap="round" />
-              <path d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14" className="fill-none stroke-foreground" strokeWidth="1.5" strokeLinecap="round" />
+            <g
+              data-cursor=""
+              transform={`translate(${toScreen(cursor[0], cursor[1])
+                .map((n) => n.toFixed(1))
+                .join(" ")})`}
+            >
+              <path
+                d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14"
+                className="fill-none stroke-map"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              <path
+                d="M-14 0H-5M5 0H14M0 -14V-5M0 5V14"
+                className="fill-none stroke-foreground"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
               <circle r="2" className="fill-foreground" />
             </g>
           )}
@@ -1633,12 +1814,31 @@ export function RobotMap({
                 data-robot-id={r.id}
                 data-state={isSelected ? "selected" : undefined}
                 style={{ left: x, top: y }}
-                className={cn("absolute flex size-(--h-md) -translate-x-1/2 -translate-y-1/2 items-center justify-center", editing ? "pointer-events-none" : "cursor-pointer")}
+                className={cn(
+                  "absolute flex size-(--h-md) -translate-x-1/2 -translate-y-1/2 items-center justify-center",
+                  editing ? "pointer-events-none" : "cursor-pointer",
+                )}
               >
-                <svg viewBox="-22 -22 44 44" className={cn("absolute inset-0 size-full", abnormal(r.status) ? statusText[r.status] : r.status === "offline" ? "text-muted-foreground" : "text-foreground")}>
+                <svg
+                  viewBox="-22 -22 44 44"
+                  className={cn(
+                    "absolute inset-0 size-full",
+                    abnormal(r.status)
+                      ? statusText[r.status]
+                      : r.status === "offline"
+                        ? "text-muted-foreground"
+                        : "text-foreground",
+                  )}
+                >
                   {/* Selected: a 2 px ring in the focus ring's ink, outside the disc, so it reads without colour. */}
                   {isSelected && <circle r={DISC + 5} className="fill-none stroke-ring" strokeWidth="2" />}
-                  {r.heading !== undefined && <path d={`M0 ${-DISC - 6}L5 ${-DISC + 1}H-5Z`} transform={`rotate(${r.heading})`} fill="currentColor" />}
+                  {r.heading !== undefined && (
+                    <path
+                      d={`M0 ${-DISC - 6}L5 ${-DISC + 1}H-5Z`}
+                      transform={`rotate(${r.heading})`}
+                      fill="currentColor"
+                    />
+                  )}
                   <circle r={DISC} className="fill-card stroke-edge" strokeWidth="1" />
                 </svg>
                 <StatusGlyph status={r.status} className="relative size-4" />
@@ -1653,7 +1853,11 @@ export function RobotMap({
               >
                 {r.name}
                 {(abnormal(r.status) || isSelected) && (
-                  <span className={cn("font-sans", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}>&nbsp;· {statusWord(r, labels.status)}</span>
+                  <span
+                    className={cn("font-sans", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}
+                  >
+                    &nbsp;· {statusWord(r, labels.status)}
+                  </span>
                 )}
               </span>
             </React.Fragment>
@@ -1675,26 +1879,57 @@ export function RobotMap({
               style={{ left: x, top: y }}
               className={cn(
                 "absolute flex size-(--h-sm) -translate-x-1/2 -translate-y-1/2 items-center justify-center",
-                mode === "waypoints" ? "cursor-move" : mode === "view" && onWaypointSelect ? "cursor-pointer" : "pointer-events-none",
+                mode === "waypoints"
+                  ? "cursor-move"
+                  : mode === "view" && onWaypointSelect
+                    ? "cursor-pointer"
+                    : "pointer-events-none",
               )}
             >
               <svg viewBox="-12 -12 24 24" className="size-6 overflow-visible">
                 {/* Where to face on arrival: a tick outside the selection ring, as a robot's heading, over a halo in the map's colour. */}
                 {mark?.heading !== undefined && (
-                  <path d="M0 -23L5 -16H-5Z" transform={`rotate(${mark.heading})`} className="fill-foreground stroke-map" strokeWidth="2" strokeLinejoin="round" paintOrder="stroke" />
+                  <path
+                    d="M0 -23L5 -16H-5Z"
+                    transform={`rotate(${mark.heading})`}
+                    className="fill-foreground stroke-map"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
+                  />
                 )}
                 {/* Selected: the focus ring's ink outside the disc, as a selected robot. */}
                 {isActive && <circle r="14" className="fill-none stroke-ring" strokeWidth="2" />}
                 <circle r="10" className="fill-card stroke-foreground" strokeWidth="1.5" />
-                <text textAnchor="middle" dominantBaseline="central" className="fill-foreground font-mono text-xs font-medium">
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="fill-foreground font-mono text-xs font-medium"
+                >
                   {i + 1}
                 </text>
               </svg>
               {/* A problem: the warning shape on the disc's corner, over a halo in the map's colour; the words are in the list. */}
               {mark?.problem && (
-                <svg aria-hidden="true" viewBox="0 0 12 12" className="absolute top-0 right-0 size-3 overflow-visible text-warning">
-                  <path d="M6 2.2 10.2 9.6H1.8Z" fill="none" className="stroke-map" strokeWidth="4" strokeLinejoin="round" />
-                  <path d="M6 2.2 10.2 9.6H1.8Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 12 12"
+                  className="absolute top-0 right-0 size-3 overflow-visible text-warning"
+                >
+                  <path
+                    d="M6 2.2 10.2 9.6H1.8Z"
+                    fill="none"
+                    className="stroke-map"
+                    strokeWidth="4"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M6 2.2 10.2 9.6H1.8Z"
+                    fill="currentColor"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
                 </svg>
               )}
             </div>
@@ -1710,7 +1945,10 @@ export function RobotMap({
                 key={i}
                 data-draft-corner={i}
                 style={{ left: x, top: y }}
-                className={cn("absolute flex size-(--h-sm) -translate-x-1/2 -translate-y-1/2 items-center justify-center", closes ? "cursor-pointer" : "pointer-events-none")}
+                className={cn(
+                  "absolute flex size-(--h-sm) -translate-x-1/2 -translate-y-1/2 items-center justify-center",
+                  closes ? "cursor-pointer" : "pointer-events-none",
+                )}
               >
                 <svg viewBox="-12 -12 24 24" className="size-6 overflow-visible">
                   {closes && <circle r="10" className="fill-none stroke-ring" strokeWidth="2" />}
@@ -1735,7 +1973,14 @@ export function RobotMap({
                 >
                   <svg viewBox="-12 -12 24 24" className="size-6 overflow-visible">
                     {carried && <circle r="10" className="fill-none stroke-ring" strokeWidth="2" />}
-                    <rect x="-4" y="-4" width="8" height="8" className="fill-card stroke-foreground" strokeWidth="1.5" />
+                    <rect
+                      x="-4"
+                      y="-4"
+                      width="8"
+                      height="8"
+                      className="fill-card stroke-foreground"
+                      strokeWidth="1.5"
+                    />
                   </svg>
                 </div>
               )
@@ -1769,10 +2014,17 @@ export function RobotMap({
             </ViewportPanel>
           )}
           {costmap && (
-            <ViewportPanel as="p" data-slot="robot-map-legend" className="flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground">
+            <ViewportPanel
+              as="p"
+              data-slot="robot-map-legend"
+              className="flex items-center gap-2 px-2 py-1 text-xs text-muted-foreground"
+            >
               <span className="font-medium text-foreground">{labels.costTitle}</span>
               {labels.costLow}
-              <span aria-hidden="true" className="h-2 w-12 rounded-2xs bg-map bg-linear-to-r from-transparent to-chart-1/60 ring-1 ring-border" />
+              <span
+                aria-hidden="true"
+                className="h-2 w-12 rounded-2xs bg-map bg-linear-to-r from-transparent to-chart-1/60 ring-1 ring-border"
+              />
               {labels.costHigh}
             </ViewportPanel>
           )}
@@ -1786,11 +2038,15 @@ export function RobotMap({
 
       {northDeg !== undefined && (
         <ViewportOverlay position="top-right">
-          <ViewportPanel aria-hidden="true" data-slot="robot-map-north" className="flex size-(--h-md) flex-col items-center justify-center p-0">
-          <svg viewBox="-12 -12 24 24" className="size-6" style={{ transform: `rotate(${northDeg}deg)` }}>
-            <path d="M0 -10L5 4L0 1L-5 4Z" className="fill-foreground" />
-          </svg>
-          <span className="text-xs leading-none font-bold">{labels.northLetter}</span>
+          <ViewportPanel
+            aria-hidden="true"
+            data-slot="robot-map-north"
+            className="flex size-(--h-md) flex-col items-center justify-center p-0"
+          >
+            <svg viewBox="-12 -12 24 24" className="size-6" style={{ transform: `rotate(${northDeg}deg)` }}>
+              <path d="M0 -10L5 4L0 1L-5 4Z" className="fill-foreground" />
+            </svg>
+            <span className="text-xs leading-none font-bold">{labels.northLetter}</span>
           </ViewportPanel>
         </ViewportOverlay>
       )}
@@ -1798,18 +2054,45 @@ export function RobotMap({
       {/* Bottom left, clear of the emergency stop, which products keep bottom right. */}
       <ViewportOverlay position="bottom-left">
         {/* Stacked on a tall map; in a row on a short one (a phone), where a column would cover a third of it. */}
-        <ButtonGroup orientation={vertical ? "vertical" : "horizontal"} className="pointer-events-auto rounded-sm shadow-float">
-          <Button variant="secondary" size="icon" aria-label={labels.zoomIn} title={labels.zoomIn} disabled={view.k >= MAX_ZOOM} onClick={() => zoomBy(STEP)}>
+        <ButtonGroup
+          orientation={vertical ? "vertical" : "horizontal"}
+          className="pointer-events-auto rounded-sm shadow-float"
+        >
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.zoomIn}
+            title={labels.zoomIn}
+            disabled={view.k >= MAX_ZOOM}
+            onClick={() => zoomBy(STEP)}
+          >
             <ZoomIn aria-hidden="true" />
           </Button>
-          <Button variant="secondary" size="icon" aria-label={labels.zoomOut} title={labels.zoomOut} disabled={view.k <= 1} onClick={() => zoomBy(1 / STEP)}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.zoomOut}
+            title={labels.zoomOut}
+            disabled={view.k <= 1}
+            onClick={() => zoomBy(1 / STEP)}
+          >
             <ZoomOut aria-hidden="true" />
           </Button>
-          <Button variant="secondary" size="icon" aria-label={labels.fit} title={labels.fit} onClick={() => glideTo(fitView)}>
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={labels.fit}
+            title={labels.fit}
+            onClick={() => glideTo(fitView)}
+          >
             <Crosshair aria-hidden="true" />
           </Button>
         </ButtonGroup>
-        <div aria-hidden="true" data-slot="robot-map-scale" className="flex flex-col items-start gap-1 rounded-2xs bg-map px-1 pb-1 text-xs">
+        <div
+          aria-hidden="true"
+          data-slot="robot-map-scale"
+          className="flex flex-col items-start gap-1 rounded-2xs bg-map px-1 pb-1 text-xs"
+        >
           <span>{labels.metres(scaleM)}</span>
           <span style={{ width: scaleM * s }} className="h-2 border-x-2 border-b-2 border-foreground" />
         </div>
@@ -1818,13 +2101,27 @@ export function RobotMap({
   )
 }
 
-export type RobotMapListProps = Pick<RobotMapProps, "label" | "robots" | "zones" | "selectedId" | "onSelect" | "loading" | "error" | "onRetry" | "labels" | "className">
+export type RobotMapListProps = Pick<
+  RobotMapProps,
+  "label" | "robots" | "zones" | "selectedId" | "onSelect" | "loading" | "error" | "onRetry" | "labels" | "className"
+>
 
 /**
  * The map's robots as text, one row each. Offer it beside every RobotMap (a Map / List switch, or a sheet over a
  * full-screen map), as charts offer a table. A row selects its robot.
  */
-export function RobotMapList({ label: name, robots = [], zones = [], selectedId, onSelect, loading, error, onRetry, labels: given, className }: RobotMapListProps) {
+export function RobotMapList({
+  label: name,
+  robots = [],
+  zones = [],
+  selectedId,
+  onSelect,
+  loading,
+  error,
+  onRetry,
+  labels: given,
+  className,
+}: RobotMapListProps) {
   const labels = merge(given)
   const list = "flex flex-col divide-y divide-border overflow-hidden rounded-md bg-card ring-1 ring-border"
 
@@ -1845,7 +2142,11 @@ export function RobotMapList({ label: name, robots = [], zones = [], selectedId,
   }
   if (error) {
     return (
-      <div data-slot="robot-map-list" data-error="" className={cn("flex flex-col items-start gap-3 rounded-md bg-card p-4 ring-1 ring-border", className)}>
+      <div
+        data-slot="robot-map-list"
+        data-error=""
+        className={cn("flex flex-col items-start gap-3 rounded-md bg-card p-4 ring-1 ring-border", className)}
+      >
         <p role="alert" className="flex items-center gap-2 text-sm">
           <CircleAlert aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
           {error === true ? labels.error : error}
@@ -1880,13 +2181,14 @@ export function RobotMapList({ label: name, robots = [], zones = [], selectedId,
         const word = statusWord(r, labels.status)
         return (
           <li key={r.id} className="min-w-0">
-            <button data-slot="robot-map-list-item"
+            <button
+              data-slot="robot-map-list-item"
               type="button"
               aria-pressed={isSelected}
               data-robot-id={r.id}
               onClick={() => onSelect?.(r.id, r)}
               className={cn(
-                "press flex min-h-(--h-row) w-full border-l-2 min-w-0 flex-col items-start justify-center gap-1 px-4 py-3 text-left",
+                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 border-l-2 px-4 py-3 text-left",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                 // Selected: weight and a 2 px ink edge on the start side, not a colour.
                 isSelected ? "border-foreground bg-muted" : "border-transparent hover:bg-accent",
@@ -1894,7 +2196,12 @@ export function RobotMapList({ label: name, robots = [], zones = [], selectedId,
             >
               <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
                 <span className={cn("font-mono text-sm", isSelected ? "font-bold" : "font-medium")}>{r.name}</span>
-                <span className={cn("flex items-center gap-2 text-xs", abnormal(r.status) ? statusText[r.status] : "text-muted-foreground")}>
+                <span
+                  className={cn(
+                    "flex items-center gap-2 text-xs",
+                    abnormal(r.status) ? statusText[r.status] : "text-muted-foreground",
+                  )}
+                >
                   <StatusGlyph status={r.status} />
                   {word}
                 </span>

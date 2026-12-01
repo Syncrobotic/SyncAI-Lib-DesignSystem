@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest"
 import { assistiveTech, matrix, results } from "@/site/a11y-manual"
 import { items } from "@/site/catalog"
 
-const stable = items.filter((i) => (i.type === "registry:ui" || i.type === "registry:component") && i.meta?.status === "stable").map((i) => i.name)
+const stable = items
+  .filter((i) => (i.type === "registry:ui" || i.type === "registry:component") && i.meta?.status === "stable")
+  .map((i) => i.name)
 
 describe("manual test matrix", () => {
   const rows = matrix()

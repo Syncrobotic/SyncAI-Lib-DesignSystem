@@ -1,4 +1,4 @@
-// @syncrobotic/message-scroller v0.53.0 · update: npx shadcn add @syncrobotic/message-scroller --overwrite
+// @syncrobotic/message-scroller v0.64.0 · update: npx shadcn add @syncrobotic/message-scroller --overwrite
 "use client"
 
 import * as React from "react"
@@ -35,7 +35,8 @@ export const defaultMessageScrollerLabels: MessageScrollerLabels = {
   name: "Conversation",
   jump: "Jump to latest",
   newCount: (n, locale) => `${formatCount(n, { locale })} new`,
-  jumpLabel: (n, locale) => (n > 0 ? `Jump to latest, ${formatCount(n, { locale })} new ${n === 1 ? "message" : "messages"}` : "Jump to latest"),
+  jumpLabel: (n, locale) =>
+    n > 0 ? `Jump to latest, ${formatCount(n, { locale })} new ${n === 1 ? "message" : "messages"}` : "Jump to latest",
   loadEarlier: "Load earlier messages",
   newTurn: (name, text) => (text ? `${name}: ${text}` : name),
 }
@@ -157,8 +158,14 @@ export function MessageScroller({
       if (r.type === "attributes") {
         // A streamed turn that ended: read it only when nothing inside it read it already.
         const el = r.target as Element
-        if (el.getAttribute("data-slot") !== "message" || r.oldValue !== "true" || el.getAttribute("aria-busy") === "true") continue
-        if (el.getAttribute("data-role") === "user" || el.querySelector("[data-slot=streaming-text-announcer]")) continue
+        if (
+          el.getAttribute("data-slot") !== "message" ||
+          r.oldValue !== "true" ||
+          el.getAttribute("aria-busy") === "true"
+        )
+          continue
+        if (el.getAttribute("data-role") === "user" || el.querySelector("[data-slot=streaming-text-announcer]"))
+          continue
         setSaid(spoken(el, l))
         continue
       }
@@ -192,7 +199,13 @@ export function MessageScroller({
     if (!c || !v) return
     const mo = new MutationObserver((records) => onArrive(records))
     // One call: a second observe() on the same node would replace these options, not add to them.
-    mo.observe(c, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-busy"], attributeOldValue: true })
+    mo.observe(c, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["aria-busy"],
+      attributeOldValue: true,
+    })
     let ro: ResizeObserver | undefined
     if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(() => follow())
@@ -239,12 +252,22 @@ export function MessageScroller({
       >
         {hasEarlier && onLoadEarlier && (
           <div className="flex justify-center pt-4">
-            <Button data-slot="message-scroller-earlier" variant="ghost" size="sm" loading={loadingEarlier} onClick={onLoadEarlier}>
+            <Button
+              data-slot="message-scroller-earlier"
+              variant="ghost"
+              size="sm"
+              loading={loadingEarlier}
+              onClick={onLoadEarlier}
+            >
               {l.loadEarlier}
             </Button>
           </div>
         )}
-        <div ref={content} data-slot="message-scroller-content" className={cn("@container flex min-w-0 flex-col gap-6 p-4", contentClassName)}>
+        <div
+          ref={content}
+          data-slot="message-scroller-content"
+          className={cn("@container flex min-w-0 flex-col gap-6 p-4", contentClassName)}
+        >
           {hasTurns ? children : empty}
         </div>
       </div>
@@ -253,7 +276,10 @@ export function MessageScroller({
         <div
           // Leaving, it is gone for everyone at once; only the fade is left to see.
           aria-hidden={presence.leaving || undefined}
-          className={cn("pointer-events-none absolute inset-x-0 bottom-4 flex justify-center", presence.leaving ? "animate-disappear" : "animate-appear")}
+          className={cn(
+            "pointer-events-none absolute inset-x-0 bottom-4 flex justify-center",
+            presence.leaving ? "animate-disappear" : "animate-appear",
+          )}
           onAnimationEnd={(e) => e.target === e.currentTarget && presence.done()}
         >
           <Button

@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail-demo v0.61.0 · update: npx shadcn add @syncrobotic/device-detail-demo --overwrite
+// @syncrobotic/device-detail-demo v0.64.0 · update: npx shadcn add @syncrobotic/device-detail-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,7 +6,13 @@ import { Server } from "lucide-react"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
 import { type HeartbeatBucket } from "@/registry/syncrobotic/ui/heartbeat-strip"
-import { DeviceDetailContent, type DeviceOrder, sampleDevice, sampleDeviceLicences, sampleDeviceReport } from "@/registry/syncrobotic/blocks/device-detail"
+import {
+  DeviceDetailContent,
+  type DeviceOrder,
+  sampleDevice,
+  sampleDeviceLicences,
+  sampleDeviceReport,
+} from "@/registry/syncrobotic/blocks/device-detail"
 
 // DeviceDetailContent on sample data in a sample app shell: the device-detail demo, to see it working or to start a
 // prototype.
@@ -31,7 +37,11 @@ const sampleOrder: DeviceOrder = {
   orderedAt: new Date(sampleNowAt - 4 * 60_000).toISOString(),
 }
 
-const nav: AppNavGroup[] = [{ items: [{ label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] }] }]
+const nav: AppNavGroup[] = [
+  {
+    items: [{ label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] }],
+  },
+]
 
 /**
  * One device: what the server knows first, then what the device claims with how old it is, check-ins full width,

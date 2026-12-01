@@ -29,7 +29,9 @@ describe("AccordionContent first paint", () => {
   it("gates the expand animation on the measured height, not on data-state alone", () => {
     render(faq())
     const content = document.querySelector("[data-slot=accordion-content]")!
-    expect(content.className).toContain("[&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand")
+    expect(content.className).toContain(
+      "[&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand",
+    )
     expect(content.className).not.toMatch(/(^|\s)data-\[state=open\]:animate-expand/)
     // Closing keeps its motion.
     expect(content.className).toContain("data-[state=closed]:animate-collapse")

@@ -32,7 +32,16 @@ const preShift: Question[] = [
       { value: "estop", label: "Emergency stop tested" },
     ],
   },
-  { id: "confidence", type: "scale", title: "How ready is the robot?", min: 1, max: 5, minLabel: "Not ready", maxLabel: "Fully ready", required: true },
+  {
+    id: "confidence",
+    type: "scale",
+    title: "How ready is the robot?",
+    min: 1,
+    max: 5,
+    minLabel: "Not ready",
+    maxLabel: "Fully ready",
+    required: true,
+  },
   { id: "notes", type: "text", title: "Anything the next shift should know?", placeholder: "Optional" },
 ]
 
@@ -42,7 +51,9 @@ function Done({ answers, onReset }: { answers: Answers; onReset: () => void }) {
       <span className="flex items-center gap-2 text-sm font-medium">
         <CircleCheck aria-hidden="true" className="size-5" /> Checklist sent
       </span>
-      <pre className="w-full overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">{JSON.stringify(answers, null, 2)}</pre>
+      <pre className="w-full overflow-x-auto rounded-md bg-muted p-3 font-mono text-xs">
+        {JSON.stringify(answers, null, 2)}
+      </pre>
       <Button variant="outline" size="sm" onClick={onReset}>
         Start again
       </Button>
@@ -131,7 +142,16 @@ export const QuestionnaireSingleQuestion: S = {
 export const QuestionnaireRequiredError: S = {
   render: () => (
     <QuestionField
-      question={{ id: "err", type: "scale", title: "How ready is the robot?", min: 1, max: 5, minLabel: "Not ready", maxLabel: "Fully ready", required: true }}
+      question={{
+        id: "err",
+        type: "scale",
+        title: "How ready is the robot?",
+        min: 1,
+        max: 5,
+        minLabel: "Not ready",
+        maxLabel: "Fully ready",
+        required: true,
+      }}
       value={undefined}
       onChange={() => {}}
       error="Answer this question to continue."
@@ -198,7 +218,15 @@ export const QuestionnaireScaleOnly: S = {
 
 /** Picked up where it was left: page 2 of 4, earlier answers kept. */
 export const QuestionnaireResume: S = {
-  render: () => <Questionnaire questions={preShift} defaultAnswers={{ area: "north" }} defaultStep={1} onSubmit={() => {}} submitLabel="Send checklist" />,
+  render: () => (
+    <Questionnaire
+      questions={preShift}
+      defaultAnswers={{ area: "north" }}
+      defaultStep={1}
+      onSubmit={() => {}}
+      submitLabel="Send checklist"
+    />
+  ),
 }
 
 /** Options that need a word of explanation each. */
@@ -228,7 +256,13 @@ export const QuestionnaireDescribedOptions: S = {
 export const QuestionnaireTextRequired: S = {
   render: () => (
     <QuestionField
-      question={{ id: "why", type: "text", title: "Why are you stopping the patrol early?", required: true, placeholder: "e.g. Event in the hall tonight" }}
+      question={{
+        id: "why",
+        type: "text",
+        title: "Why are you stopping the patrol early?",
+        required: true,
+        placeholder: "e.g. Event in the hall tonight",
+      }}
       value=""
       onChange={() => {}}
       error="Answer this question to continue."

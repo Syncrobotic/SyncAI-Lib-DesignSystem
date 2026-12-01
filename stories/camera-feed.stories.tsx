@@ -13,9 +13,14 @@ type S = StoryObj
 // every 100 ms (captureStream(0) and requestFrame), so the feed stays Live and every screenshot is the same. The feed's
 // `formatTime` is that camera clock too, so "last frame 14:02:31" matches the picture whenever it runs.
 const STILL_AT = 14 * 3600 + 2 * 60 + 31
-const still = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+const still = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const clock = (seconds: number) =>
-  [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60].map((n) => String(n).padStart(2, "0")).join(":")
+  [Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, Math.floor(seconds) % 60]
+    .map((n) => String(n).padStart(2, "0"))
+    .join(":")
 // tokens-ok: a camera picture, not UI
 const grey = (v: number) => `rgb(${v} ${v} ${v})`
 
@@ -120,7 +125,8 @@ function useDemoStream({ stopAfter }: { stopAfter?: number } = {}) {
 }
 
 /** In the still, the feed's clock is the drawn camera's, so the last frame's time matches the picture in the screenshot. */
-const stillLabels = (): Partial<CameraFeedLabels> | undefined => (still() ? { formatTime: () => clock(STILL_AT) } : undefined)
+const stillLabels = (): Partial<CameraFeedLabels> | undefined =>
+  still() ? { formatTime: () => clock(STILL_AT) } : undefined
 
 /** A robot's front camera, live, with the latency the app measured. Snapshot saves the frame on screen. */
 export const CameraFeedLive: S = {
@@ -144,7 +150,13 @@ export const CameraFeedWithOverlay: S = {
   render: function Render() {
     const stream = useDemoStream()
     return (
-      <CameraFeed label="Front camera" source="Forklift 2" stream={stream} status={stream ? "live" : "connecting"} latencyMs={240}>
+      <CameraFeed
+        label="Front camera"
+        source="Forklift 2"
+        stream={stream}
+        status={stream ? "live" : "connecting"}
+        latencyMs={240}
+      >
         <svg viewBox="0 0 640 360" className="size-full" aria-hidden="true">
           <line x1="320" y1="160" x2="320" y2="200" stroke="var(--annotate-halo)" strokeWidth="4" />
           <line x1="300" y1="180" x2="340" y2="180" stroke="var(--annotate-halo)" strokeWidth="4" />
@@ -184,7 +196,13 @@ export const CameraFeedStalled: S = {
 /** The robot is out of reach: why, and Reconnect because reconnecting can help. Grey: offline is a state, not an alarm. */
 export const CameraFeedOffline: S = {
   render: () => (
-    <CameraFeed label="Front camera" source="Patrol dog 7F3A" status="offline" offlineReason="The robot is out of network range." onRetry={() => {}} />
+    <CameraFeed
+      label="Front camera"
+      source="Patrol dog 7F3A"
+      status="offline"
+      offlineReason="The robot is out of network range."
+      onRetry={() => {}}
+    />
   ),
 }
 

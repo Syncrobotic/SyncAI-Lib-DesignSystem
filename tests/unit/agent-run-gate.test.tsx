@@ -14,7 +14,9 @@ afterEach(() => {
 
 const step = (id: string) => {
   const title = sampleAgentRun.steps.find((s) => s.id === id)!.title
-  return Array.from(document.querySelectorAll<HTMLElement>("[data-slot=trace-item]")).find((li) => li.textContent!.includes(title))!
+  return Array.from(document.querySelectorAll<HTMLElement>("[data-slot=trace-item]")).find((li) =>
+    li.textContent!.includes(title),
+  )!
 }
 const statusOf = (id: string) => step(id).getAttribute("data-status")
 // Each timer is set by an effect after the render before it, so time moves in small steps, a render between each.
@@ -35,7 +37,8 @@ describe("agent-run-gate", () => {
     expect(statusOf("dispatch")).toBe("pending")
     expect(step("dispatch").getAttribute("data-gate")).toBe("open")
     expect(step("dispatch").textContent).toContain("Needs your approval · expires 22:23, in 25 min")
-    for (const r of ["Patrol dog 9E37", "Patrol dog 1715", "AMR 12"]) expect(screen.getAllByText(r).length).toBeGreaterThan(0)
+    for (const r of ["Patrol dog 9E37", "Patrol dog 1715", "AMR 12"])
+      expect(screen.getAllByText(r).length).toBeGreaterThan(0)
     expect(screen.getByRole("heading", { name: /What changes/, level: 3 })).toBeTruthy()
     expect(screen.getByRole("heading", { name: "Why", level: 3 })).toBeTruthy()
     expect(screen.getByRole("heading", { name: "Facts it used", level: 3 })).toBeTruthy()
@@ -57,11 +60,17 @@ describe("agent-run-gate", () => {
     expect(statusOf("dispatch")).toBe("pending")
     type("Bay C has a delivery at 23:00.")
     await submit()
-    expect(onDecide).toHaveBeenCalledWith({ stepId: "dispatch", decision: "deny", reason: "Bay C has a delivery at 23:00." })
+    expect(onDecide).toHaveBeenCalledWith({
+      stepId: "dispatch",
+      decision: "deny",
+      reason: "Bay C has a delivery at 23:00.",
+    })
     for (const id of ["dispatch", "confirm", "schedule"]) expect(statusOf(id)).toBe("skipped")
     expect(document.querySelector("[data-slot=trace-item][data-status=error]")).toBeNull()
     expect(step("dispatch").textContent).toContain("Skipped: you denied it. Bay C has a delivery at 23:00.")
-    expect(step("confirm").textContent).toContain("Skipped: it depends on “Send the new routes to 3 robots”, which you denied")
+    expect(step("confirm").textContent).toContain(
+      "Skipped: it depends on “Send the new routes to 3 robots”, which you denied",
+    )
     // "schedule" depends on "confirm": skipped too, however far down.
     expect(step("schedule").textContent).toContain("which you denied")
     expect(outcome().textContent).toContain("You denied it: Bay C has a delivery at 23:00. No robot moved.")
@@ -91,7 +100,11 @@ describe("agent-run-gate", () => {
   })
 
   it("under reduced motion the steps after Approve settle at once", async () => {
-    vi.stubGlobal("matchMedia", (q: string) => ({ matches: q.includes("reduce"), addEventListener() {}, removeEventListener() {} }))
+    vi.stubGlobal("matchMedia", (q: string) => ({
+      matches: q.includes("reduce"),
+      addEventListener() {},
+      removeEventListener() {},
+    }))
     render(<AgentRunGate />)
     await press("Approve and send to robots")
     expect(statusOf("dispatch")).toBe("done")
@@ -107,7 +120,11 @@ describe("agent-run-gate", () => {
     expect(screen.getByText("Say what to change, so the agent can propose again.")).toBeTruthy()
     type("Keep 9E37 at the door until security arrives.")
     await submit()
-    expect(onDecide).toHaveBeenCalledWith({ stepId: "dispatch", decision: "revise", reason: "Keep 9E37 at the door until security arrives." })
+    expect(onDecide).toHaveBeenCalledWith({
+      stepId: "dispatch",
+      decision: "revise",
+      reason: "Keep 9E37 at the door until security arrives.",
+    })
     expect(eyebrow()).toBe("Sent back to the agent")
     expect(statusOf("dispatch")).toBe("pending")
     expect(statusOf("confirm")).toBe("pending")

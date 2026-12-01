@@ -86,7 +86,14 @@ function GalleryInAddress(props: GalleryProps) {
  * details in the site's side panel, the one the Code button opens: the drawing at the kit's sizes, what it means, and
  * what to copy. The address names the open icon, so it can be linked; closing the panel puts focus back on the tile.
  */
-function Gallery({ groups, total, placeholder, markKit = false, aliases, category: asked }: GalleryProps & { category: string | null }) {
+function Gallery({
+  groups,
+  total,
+  placeholder,
+  markKit = false,
+  aliases,
+  category: asked,
+}: GalleryProps & { category: string | null }) {
   const category = (asked && aliases?.[asked]) ?? asked
   const [query, setQuery] = React.useState("")
   const [size, setSize] = React.useState<Size>("24")
@@ -95,7 +102,11 @@ function Gallery({ groups, total, placeholder, markKit = false, aliases, categor
   const [open, setOpen] = React.useState(false)
   // Arriving with ?icon=Battery (a shared link, the site search): open that icon's details. Done once per groups, on the
   // client after hydration, during render rather than in an effect that renders twice.
-  const client = React.useSyncExternalStore(subscribeNothing, () => true, () => false)
+  const client = React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  )
   const [seeded, setSeeded] = React.useState<GalleryGroup[] | null>(null)
   if (client && seeded !== groups) {
     setSeeded(groups)
@@ -145,7 +156,11 @@ function Gallery({ groups, total, placeholder, markKit = false, aliases, categor
       icons: q
         ? g.icons
             .filter((i) => i.name.toLowerCase().includes(q) || i.means?.toLowerCase().includes(q))
-            .map((i, n) => ({ i, n, rank: i.name.toLowerCase() === q ? 0 : i.name.toLowerCase().startsWith(q) ? 1 : 2 }))
+            .map((i, n) => ({
+              i,
+              n,
+              rank: i.name.toLowerCase() === q ? 0 : i.name.toLowerCase().startsWith(q) ? 1 : 2,
+            }))
             .sort((a, b) => a.rank - b.rank || a.i.name.length - b.i.name.length || a.n - b.n)
             .map((x) => x.i)
         : g.icons,
@@ -163,9 +178,20 @@ function Gallery({ groups, total, placeholder, markKit = false, aliases, categor
           <InputGroupAddon>
             <Search aria-hidden="true" />
           </InputGroupAddon>
-          <Input type="search" aria-label="Search icons" placeholder={placeholder} value={query} onChange={(e) => setQuery(e.target.value)} />
+          <Input
+            type="search"
+            aria-label="Search icons"
+            placeholder={placeholder}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
         </InputGroup>
-        <SegmentedControl aria-label="Icon size" value={size} onValueChange={(v) => v && setSize(v as Size)} className="sm:w-auto">
+        <SegmentedControl
+          aria-label="Icon size"
+          value={size}
+          onValueChange={(v) => v && setSize(v as Size)}
+          className="sm:w-auto"
+        >
           {sizes.map((s) => (
             <SegmentedControlItem key={s.value} value={s.value} className="tabular-nums">
               {s.value} px
@@ -180,103 +206,114 @@ function Gallery({ groups, total, placeholder, markKit = false, aliases, categor
           label="Categories"
           linkAs={StayLink}
           value={inCategory?.slug ?? "all"}
-          items={[{ value: "all", label: "All", count: total, href: path }, ...categories.map((g) => ({ value: g.slug!, label: g.title, count: g.icons.length, href: `${path}?category=${g.slug}` }))]}
+          items={[
+            { value: "all", label: "All", count: total, href: path },
+            ...categories.map((g) => ({
+              value: g.slug!,
+              label: g.title,
+              count: g.icons.length,
+              href: `${path}?category=${g.slug}`,
+            })),
+          ]}
           className="-mx-4 lg:hidden [&_a]:h-(--h-md) [&_ul]:scroll-row [&_ul]:flex-nowrap [&_ul]:overflow-x-auto [&_ul]:px-4 [&_ul]:py-1"
         />
       )}
 
       <div ref={results} className="flex scroll-mt-24 flex-col gap-6">
-      {/* Only the count is live, so a screen reader hears the new count as you type, not the legend each time. */}
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground tabular-nums">
-        <span aria-live="polite">{q ? `${count} of ${of} icons${where}` : `${of} icons${where}`}</span>
-        {markKit && (
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden className="size-1.5 rounded-full bg-foreground" /> In the kit, with a meaning
-          </span>
-        )}
-      </p>
-
-      {shown.length === 0 && (
-        <div className="flex flex-col items-start gap-3 border-y border-border py-8">
-          <p className="text-sm text-muted-foreground">
-            No icon matches “{query.trim()}”{where}. Search for the thing it stands for{markKit ? "" : ", or look through every Lucide icon"}.
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {inCategory ? (
-              <Button variant="secondary" size="sm" asChild>
-                <StayLink href={path}>Search every category</StayLink>
-              </Button>
-            ) : (
-              <Button variant="secondary" size="sm" onClick={() => setQuery("")}>
-                Clear search
-              </Button>
-            )}
-            {!markKit && (
-              <Button variant="ghost" size="sm" asChild>
-                <Link href="/icons/lucide">All Lucide icons</Link>
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {shown.map((g) => (
-        <section key={g.title} aria-label={g.title} className="flex flex-col gap-3">
-          {groups.length > 1 && !inCategory && (
-            <div className="flex flex-col gap-1">
-              <h2 className="text-sm font-bold">
-                {g.title} <span className="font-normal text-muted-foreground tabular-nums">{g.icons.length}</span>
-              </h2>
-            </div>
+        {/* Only the count is live, so a screen reader hears the new count as you type, not the legend each time. */}
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground tabular-nums">
+          <span aria-live="polite">{q ? `${count} of ${of} icons${where}` : `${of} icons${where}`}</span>
+          {markKit && (
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="size-1.5 rounded-full bg-foreground" /> In the kit, with a meaning
+            </span>
           )}
-          {/* Square tiles, the drawing alone at rest; the name shows on hover and keyboard focus, and in the details. A touch screen
+        </p>
+
+        {shown.length === 0 && (
+          <div className="flex flex-col items-start gap-3 border-y border-border py-8">
+            <p className="text-sm text-muted-foreground">
+              No icon matches “{query.trim()}”{where}. Search for the thing it stands for
+              {markKit ? "" : ", or look through every Lucide icon"}.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {inCategory ? (
+                <Button variant="secondary" size="sm" asChild>
+                  <StayLink href={path}>Search every category</StayLink>
+                </Button>
+              ) : (
+                <Button variant="secondary" size="sm" onClick={() => setQuery("")}>
+                  Clear search
+                </Button>
+              )}
+              {!markKit && (
+                <Button variant="ghost" size="sm" asChild>
+                  <Link href="/icons/lucide">All Lucide icons</Link>
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {shown.map((g) => (
+          <section key={g.title} aria-label={g.title} className="flex flex-col gap-3">
+            {groups.length > 1 && !inCategory && (
+              <div className="flex flex-col gap-1">
+                <h2 className="text-sm font-bold">
+                  {g.title} <span className="font-normal text-muted-foreground tabular-nums">{g.icons.length}</span>
+                </h2>
+              </div>
+            )}
+            {/* Square tiles, the drawing alone at rest; the name shows on hover and keyboard focus, and in the details. A touch screen
               has no hover, so there (a coarse pointer) every tile shows its name. */}
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]">
-            {g.icons.map((i) => (
-              // A tile's classes are app/globals.css's icon-tile*, written once there instead of on each of a few hundred tiles.
-              <li key={i.name} className="icon-tile-cell">
-                <button
-                  type="button"
-                  aria-haspopup="dialog"
-                  aria-pressed={open && picked?.name === i.name}
-                  data-icon={i.name}
-                  aria-label={`${i.name}${i.from === "lucide-react" ? "" : " Kit"}${i.means ? `: ${i.means}` : ""}${i.from === "lucide-react" ? "" : " (drawn for the kit, not in Lucide)"}`}
-                  onClick={() => pick(i)}
-                  className="press group icon-tile"
-                >
-                  {/* The drawing moves up to make room when the name shows, so the two never overlap. */}
-                  <span
-                    aria-hidden
-                    className={cn("icon-tile-glyph", current.glyph)}
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]">
+              {g.icons.map((i) => (
+                // A tile's classes are app/globals.css's icon-tile*, written once there instead of on each of a few hundred tiles.
+                <li key={i.name} className="icon-tile-cell">
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-pressed={open && picked?.name === i.name}
+                    data-icon={i.name}
+                    aria-label={`${i.name}${i.from === "lucide-react" ? "" : " Kit"}${i.means ? `: ${i.means}` : ""}${i.from === "lucide-react" ? "" : " (drawn for the kit, not in Lucide)"}`}
+                    onClick={() => pick(i)}
+                    className="group icon-tile press"
                   >
-                    {i.glyph}
-                  </span>
-                  {/* The name, over two lines if it needs them. The tile's accessible name already says it, so this is for the eye. */}
-                  <span aria-hidden className="icon-tile-name">
-                    {/* Breaks only between words of the name: Battery|Charging, never BatteryChar|ging. */}
-                    {i.name.split(/(?=[A-Z])/).map((w, k) => (
-                      <React.Fragment key={k}>
-                        {k > 0 && <wbr />}
-                        {w}
-                      </React.Fragment>
-                    ))}
-                  </span>
-                  {/* An icon the kit draws itself says so on its tile: it installs from robot-icons, not lucide-react. */}
-                  {/* The space keeps "RobotArm Kit" two words, as the tile's name reads it (WCAG 2.5.3). */}
-                  {i.from !== "lucide-react" && " "}
-                  {i.from !== "lucide-react" && (
-                    <span aria-hidden className="absolute top-1.5 left-1.5 rounded-xs px-1 text-xs leading-4 text-muted-foreground ring-1 ring-border">
-                      Kit
+                    {/* The drawing moves up to make room when the name shows, so the two never overlap. */}
+                    <span aria-hidden className={cn("icon-tile-glyph", current.glyph)}>
+                      {i.glyph}
                     </span>
-                  )}
-                  {/* In the full Lucide list, a dot marks the icons the kit has given a meaning. */}
-                  {markKit && i.means && <span aria-hidden className="absolute top-2 right-2 size-1.5 rounded-full bg-foreground" />}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+                    {/* The name, over two lines if it needs them. The tile's accessible name already says it, so this is for the eye. */}
+                    <span aria-hidden className="icon-tile-name">
+                      {/* Breaks only between words of the name: Battery|Charging, never BatteryChar|ging. */}
+                      {i.name.split(/(?=[A-Z])/).map((w, k) => (
+                        <React.Fragment key={k}>
+                          {k > 0 && <wbr />}
+                          {w}
+                        </React.Fragment>
+                      ))}
+                    </span>
+                    {/* An icon the kit draws itself says so on its tile: it installs from robot-icons, not lucide-react. */}
+                    {/* The space keeps "RobotArm Kit" two words, as the tile's name reads it (WCAG 2.5.3). */}
+                    {i.from !== "lucide-react" && " "}
+                    {i.from !== "lucide-react" && (
+                      <span
+                        aria-hidden
+                        className="absolute top-1.5 left-1.5 rounded-xs px-1 text-xs leading-4 text-muted-foreground ring-1 ring-border"
+                      >
+                        Kit
+                      </span>
+                    )}
+                    {/* In the full Lucide list, a dot marks the icons the kit has given a meaning. */}
+                    {markKit && i.means && (
+                      <span aria-hidden className="absolute top-2 right-2 size-1.5 rounded-full bg-foreground" />
+                    )}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
 
       <Sheet open={open} onOpenChange={onOpenChange}>
@@ -328,7 +365,10 @@ function Details({ icon, size }: { icon: GalleryIcon; size: (typeof sizes)[numbe
   return (
     <div className="flex flex-col gap-6 p-6">
       <section aria-label="Preview" className="flex flex-col gap-2">
-        <div ref={drawing} className="specimen flex h-40 items-center sm:h-48 justify-center rounded-md ring-1 ring-border [&_svg]:size-16">
+        <div
+          ref={drawing}
+          className="specimen flex h-40 items-center justify-center rounded-md ring-1 ring-border sm:h-48 [&_svg]:size-16"
+        >
           {icon.glyph}
         </div>
         {/* The kit's three sizes, each with where it goes. Plain cards, all alike: they are a reference, not a choice, so none
@@ -337,7 +377,7 @@ function Details({ icon, size }: { icon: GalleryIcon; size: (typeof sizes)[numbe
           {sizes.map((s) => (
             <li
               key={s.value}
-              className="grid grid-cols-[1.5rem_1fr] items-center gap-x-4 gap-y-1 rounded-md bg-card px-4 py-3 ring-1 sm:flex sm:flex-col sm:gap-2 sm:px-2 sm:py-4 sm:text-center ring-border"
+              className="grid grid-cols-[1.5rem_1fr] items-center gap-x-4 gap-y-1 rounded-md bg-card px-4 py-3 ring-1 ring-border sm:flex sm:flex-col sm:gap-2 sm:px-2 sm:py-4 sm:text-center"
             >
               <span aria-hidden className={cn("row-span-2 flex size-6 items-center justify-center", s.glyph)}>
                 {icon.glyph}
@@ -359,8 +399,9 @@ function Details({ icon, size }: { icon: GalleryIcon; size: (typeof sizes)[numbe
           <p className="flex gap-2 text-sm text-muted-foreground">
             <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
             <span>
-              Not in the kit&apos;s set yet, so lint rejects it. Add it to <code className="font-mono text-xs">site/icons.ts</code> with the one thing it means, unless an
-              icon there already means that.
+              Not in the kit&apos;s set yet, so lint rejects it. Add it to{" "}
+              <code className="font-mono text-xs">site/icons.ts</code> with the one thing it means, unless an icon there
+              already means that.
             </span>
           </p>
         )}
@@ -369,7 +410,9 @@ function Details({ icon, size }: { icon: GalleryIcon; size: (typeof sizes)[numbe
       {kitDrawn && (
         <section aria-label="Install" className="flex flex-col gap-2">
           <h3 className="text-sm font-medium">Install</h3>
-          <p className="text-sm text-muted-foreground">Drawn for the kit, not in Lucide. It takes Lucide&apos;s props.</p>
+          <p className="text-sm text-muted-foreground">
+            Drawn for the kit, not in Lucide. It takes Lucide&apos;s props.
+          </p>
           <CopyRow label="Command" value="npx shadcn add @syncrobotic/robot-icons" />
         </section>
       )}
@@ -384,7 +427,10 @@ function Details({ icon, size }: { icon: GalleryIcon; size: (typeof sizes)[numbe
 
       <p className="text-sm text-muted-foreground">
         Sizes, labels and naming:{" "}
-        <Link href="/docs/foundations/iconography" className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+        <Link
+          href="/docs/foundations/iconography"
+          className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+        >
           Iconography
         </Link>
         .

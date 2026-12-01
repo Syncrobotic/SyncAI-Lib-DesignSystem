@@ -2,7 +2,12 @@ import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { SearchX } from "lucide-react"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 
 afterEach(cleanup)
@@ -20,7 +25,9 @@ const more = (props: React.ComponentProps<typeof DropdownMenuMoreTrigger>) =>
 describe("DropdownMenuMoreTrigger", () => {
   it("names a row's menu after the row and a toolbar's menu plainly", () => {
     more({ name: "Patrol dog 7F3A" })
-    expect(screen.getByRole("button", { name: "More actions for Patrol dog 7F3A" }).getAttribute("data-slot")).toBe("dropdown-menu-more")
+    expect(screen.getByRole("button", { name: "More actions for Patrol dog 7F3A" }).getAttribute("data-slot")).toBe(
+      "dropdown-menu-more",
+    )
     cleanup()
     more({})
     expect(screen.getByRole("button", { name: "More actions" }).getAttribute("aria-haspopup")).toBe("menu")

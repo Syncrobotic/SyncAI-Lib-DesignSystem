@@ -2,7 +2,13 @@
 
 import * as React from "react"
 import { Crosshair, RotateCw } from "lucide-react"
-import { RosProvider, useRosConnection, useRosPublisher, useRosStatus, useRosTopic } from "@/registry/syncrobotic/hooks/use-ros"
+import {
+  RosProvider,
+  useRosConnection,
+  useRosPublisher,
+  useRosStatus,
+  useRosTopic,
+} from "@/registry/syncrobotic/hooks/use-ros"
 import {
   goalToPoseStamped,
   jointStateToJoints,
@@ -24,7 +30,13 @@ import { TeleopPad, type TeleopCommand } from "@/registry/syncrobotic/shell/tele
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { JointState } from "@/registry/syncrobotic/ui/joint-state"
-import { gridToPlan, RobotMap, RobotMapList, type RobotMapPose, type RobotMapRobot } from "@/registry/syncrobotic/ui/robot-map"
+import {
+  gridToPlan,
+  RobotMap,
+  RobotMapList,
+  type RobotMapPose,
+  type RobotMapRobot,
+} from "@/registry/syncrobotic/ui/robot-map"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
 // A robot's page fed from its rosbridge: the map, its pose and its laser scan on RobotMap, a goal sent from the map, the
@@ -40,7 +52,8 @@ import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 export function RosConnectionLine() {
   const status = useRosStatus()
   const ros = useRosConnection()
-  const retrying = (status.state === "connecting" && status.attempt > 0) || (status.state === "error" && status.retryAt !== undefined)
+  const retrying =
+    (status.state === "connecting" && status.attempt > 0) || (status.state === "error" && status.retryAt !== undefined)
   const word =
     status.state === "open"
       ? "Connected"
@@ -61,7 +74,9 @@ export function RosConnectionLine() {
         ) : (
           <StatusGlyph status={status.state === "open" ? "normal" : "offline"} />
         )}
-        <span className={cn("tabular-nums", status.state === "open" ? "font-medium" : "text-muted-foreground")}>{word}</span>
+        <span className={cn("tabular-nums", status.state === "open" ? "font-medium" : "text-muted-foreground")}>
+          {word}
+        </span>
         <span className="font-mono text-xs text-muted-foreground">
           {ros.url}
           {status.state === "open" && status.latencyMs !== undefined && ` · ${status.latencyMs} ms`}
@@ -146,7 +161,13 @@ export function SiteMap({ robotId = "amr-7", name = "AMR-07" }: { robotId?: stri
         goal={goal}
         onGoal={onGoal}
       />
-      <RobotMapList label="Robots in the warehouse" robots={robots} loading={!grid} selectedId={selected} onSelect={setSelected} />
+      <RobotMapList
+        label="Robots in the warehouse"
+        robots={robots}
+        loading={!grid}
+        selectedId={selected}
+        onSelect={setSelected}
+      />
     </div>
   )
 }

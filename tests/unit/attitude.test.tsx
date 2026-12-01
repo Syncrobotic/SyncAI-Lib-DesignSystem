@@ -18,7 +18,16 @@ import { Meter } from "@/registry/syncrobotic/ui/meter"
 // are faked together and run forward by hand.
 beforeEach(() => {
   vi.useFakeTimers({
-    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "requestAnimationFrame", "cancelAnimationFrame", "performance", "Date"],
+    toFake: [
+      "setTimeout",
+      "clearTimeout",
+      "setInterval",
+      "clearInterval",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+      "performance",
+      "Date",
+    ],
   })
 })
 afterEach(() => {
@@ -75,12 +84,16 @@ describe("AttitudeIndicator", () => {
     expect(readout("pitch").dataset.tone).toBe("normal")
     expect(instrument().getAttribute("aria-label")).toBe("Roll 25° right, over limit, pitch 4° nose up")
     // The two roll warning triangles light up; the critical squares do not.
-    expect(document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]")).toHaveLength(2)
+    expect(
+      document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]"),
+    ).toHaveLength(2)
     rerender(<AttitudeIndicator label="Attitude" roll={-36} pitch={-4} limits={limits} />)
     expect(readout("roll").dataset.tone).toBe("danger")
     expect(readout("roll").textContent).toContain("Critical")
     expect(root().dataset.tone).toBe("danger")
-    expect(document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]")).toHaveLength(4)
+    expect(
+      document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]"),
+    ).toHaveLength(4)
   })
 
   it("leaves the compass off and the heading row out without a heading", () => {
@@ -165,7 +178,14 @@ describe("AttitudeIndicator", () => {
   })
 
   it("steps the drawing with the numbers under reduced motion", () => {
-    vi.spyOn(window, "matchMedia").mockImplementation((q: string) => ({ matches: q.includes("reduce"), addEventListener: () => {}, removeEventListener: () => {} }) as unknown as MediaQueryList)
+    vi.spyOn(window, "matchMedia").mockImplementation(
+      (q: string) =>
+        ({
+          matches: q.includes("reduce"),
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
+    )
     const handle = React.createRef<AttitudeHandle>()
     render(<AttitudeIndicator ref={handle} label="Attitude" />)
     act(() => handle.current!.push({ roll: 1, pitch: 0 }))
@@ -182,7 +202,17 @@ describe("AttitudeIndicator", () => {
   })
 
   it("takes its words from labels", () => {
-    render(<AttitudeIndicator label="姿態" roll={27} pitch={3} heading={271} limits={limits} labels={attitudeIndicatorLabels} locale="zh-TW" />)
+    render(
+      <AttitudeIndicator
+        label="姿態"
+        roll={27}
+        pitch={3}
+        heading={271}
+        limits={limits}
+        labels={attitudeIndicatorLabels}
+        locale="zh-TW"
+      />,
+    )
     expect(instrument()!.getAttribute("aria-label")).toBe("滾轉 向右 27°，超過限制，俯仰 低頭 3°，航向 271°（西）")
     expect(readout("roll").textContent).toBe("27°向右超過限制")
   })
@@ -190,7 +220,9 @@ describe("AttitudeIndicator", () => {
 
 describe("Gauge", () => {
   it("is a meter whose aria-valuetext reads as Meter's does", () => {
-    const { unmount } = render(<Meter label="Motor" value={73.8} unit="°C" min={20} max={90} low={70} critical={80} higherIsWorse />)
+    const { unmount } = render(
+      <Meter label="Motor" value={73.8} unit="°C" min={20} max={90} low={70} critical={80} higherIsWorse />,
+    )
     const meterText = screen.getByRole("meter").getAttribute("aria-valuetext")
     unmount()
     render(<Gauge label="Motor" value={73.8} unit="°C" min={20} max={90} low={70} critical={80} higherIsWorse />)
@@ -237,7 +269,18 @@ describe("Gauge", () => {
 
   it("announces crossing a threshold and coming back, and goes stale", () => {
     const handle = React.createRef<GaugeHandle>()
-    render(<Gauge ref={handle} label="Speed" max={2} unit="m/s" low={1.5} critical={1.8} higherIsWorse staleAfterMs={1000} />)
+    render(
+      <Gauge
+        ref={handle}
+        label="Speed"
+        max={2}
+        unit="m/s"
+        low={1.5}
+        critical={1.8}
+        higherIsWorse
+        staleAfterMs={1000}
+      />,
+    )
     act(() => handle.current!.push(1))
     run(300)
     act(() => handle.current!.push(1.6))

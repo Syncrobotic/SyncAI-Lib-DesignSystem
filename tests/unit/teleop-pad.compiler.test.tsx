@@ -40,7 +40,14 @@ function Console({ sent, stops }: { sent: { gen: number; cmd: Cmd }[]; stops: st
       setGen((g) => g + 1)
     }
   }, [])
-  return <TeleopPad maxSpeed={limit} speed={speed} onCommand={(cmd) => sent.push({ gen, cmd })} onStop={(reason) => stops.push(`${gen}:${reason}`)} />
+  return (
+    <TeleopPad
+      maxSpeed={limit}
+      speed={speed}
+      onCommand={(cmd) => sent.push({ gen, cmd })}
+      onStop={(reason) => stops.push(`${gen}:${reason}`)}
+    />
+  )
 }
 
 function setup() {
@@ -53,8 +60,10 @@ function setup() {
   return { sent, stops, pad, ...utils }
 }
 const T = 84
-const press = (pad: HTMLElement) => fireEvent.pointerDown(pad, { pointerId: 1, pointerType: "touch", clientX: 100, clientY: 100 })
-const move = (pad: HTMLElement, dx: number, dy: number) => fireEvent.pointerMove(pad, { pointerId: 1, pointerType: "touch", clientX: 100 + dx, clientY: 100 + dy })
+const press = (pad: HTMLElement) =>
+  fireEvent.pointerDown(pad, { pointerId: 1, pointerType: "touch", clientX: 100, clientY: 100 })
+const move = (pad: HTMLElement, dx: number, dy: number) =>
+  fireEvent.pointerMove(pad, { pointerId: 1, pointerType: "touch", clientX: 100 + dx, clientY: 100 + dy })
 
 describe("compiled", () => {
   it("keeps driving through re-renders, with the newest callback and the newest speed limit", () => {

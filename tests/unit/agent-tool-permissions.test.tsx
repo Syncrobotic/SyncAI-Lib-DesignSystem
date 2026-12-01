@@ -1,13 +1,19 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { AgentToolPermissionsContent, sampleToolAgents, sampleToolCalls, sampleToolPolicies } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import {
+  AgentToolPermissionsContent,
+  sampleToolAgents,
+  sampleToolCalls,
+  sampleToolPolicies,
+} from "@/registry/syncrobotic/blocks/agent-tool-permissions"
 import { AgentToolPermissions } from "@/registry/syncrobotic/blocks/agent-tool-permissions-demo"
 
 afterEach(cleanup)
 
 const policy = (tool: string, agent: string) => screen.getByRole("radiogroup", { name: `${tool}, ${agent}` })
-const segment = (tool: string, agent: string, word: string) => within(policy(tool, agent)).getByRole("radio", { name: word })
+const segment = (tool: string, agent: string, word: string) =>
+  within(policy(tool, agent)).getByRole("radio", { name: word })
 const pressed = (tool: string, agent: string) =>
   within(policy(tool, agent))
     .getAllByRole("radio")
@@ -24,11 +30,18 @@ describe("AgentToolPermissions", () => {
     expect(status()).toBe("No unsaved changes")
     // The reason is read with the control.
     const describedBy = policy("Send robot to a place", "Route planner").getAttribute("aria-describedby")!
-    expect(document.getElementById(describedBy)!.textContent).toMatch(/a person approves every call\. Auto is not available/)
+    expect(document.getElementById(describedBy)!.textContent).toMatch(
+      /a person approves every call\. Auto is not available/,
+    )
   })
 
   it("a robot-moving tool saved as Auto is read as Ask", () => {
-    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={{ "route-planner": { "send-robot": "auto" } }} />)
+    render(
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={{ "route-planner": { "send-robot": "auto" } }}
+      />,
+    )
     expect(pressed("Send robot to a place", "Route planner")).toBe("Ask")
   })
 
@@ -64,7 +77,11 @@ describe("AgentToolPermissions", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save changes" })))
     const dialog = screen.getByRole("alertdialog", { name: "Loosen 2 policies?" })
     const list = within(dialog).getByRole("list", { name: "Policies that loosen" })
-    expect(within(list).getAllByRole("listitem").map((li) => li.textContent)).toEqual([
+    expect(
+      within(list)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual([
       "Fleet assistant, Read camera frame: Ask →to Auto",
       "Fleet assistant, Send robot to a place: Blocked →to Ask",
     ])
@@ -111,7 +128,13 @@ describe("the call audit", () => {
   const rows = () => within(table()).getAllByRole("row").slice(1)
 
   it("lists each call with its arguments and result in words", () => {
-    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} calls={{ items: sampleToolCalls, total: sampleToolCalls.length }} />)
+    render(
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={sampleToolPolicies}
+        calls={{ items: sampleToolCalls, total: sampleToolCalls.length }}
+      />,
+    )
     expect(rows()).toHaveLength(sampleToolCalls.length)
     const first = rows()[0]!
     expect(first.textContent).toContain("Send robot to a place")

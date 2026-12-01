@@ -1,4 +1,4 @@
-// @syncrobotic/agent-runs-demo v0.63.0 · update: npx shadcn add @syncrobotic/agent-runs-demo --overwrite
+// @syncrobotic/agent-runs-demo v0.64.0 · update: npx shadcn add @syncrobotic/agent-runs-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -16,11 +16,18 @@ import {
 // AgentRunsContent on sample data in a sample app shell: the agent-runs demo, to see it working or to start a
 // prototype. The sample filters, counts and pages on the client, as your server would.
 
-export function AgentRuns({ runs = sampleAgentRuns, ...props }: Partial<Omit<AgentRunsContentProps, "page" | "query" | "onQueryChange">> & { runs?: Run[] } = {}) {
+export function AgentRuns({
+  runs = sampleAgentRuns,
+  ...props
+}: Partial<Omit<AgentRunsContentProps, "page" | "query" | "onQueryChange">> & { runs?: Run[] } = {}) {
   const [filter, setFilter] = React.useState<AgentRunsFilter>("all")
   const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })
   const shown = runs.filter(agentRunsFilters[filter])
-  const counts = { all: runs.length, attention: runs.filter(agentRunsFilters.attention).length, running: runs.filter(agentRunsFilters.running).length }
+  const counts = {
+    all: runs.length,
+    attention: runs.filter(agentRunsFilters.attention).length,
+    running: runs.filter(agentRunsFilters.running).length,
+  }
   return (
     <AppShell product="Fleet console" nav={sampleNav} current="#agents" title="Agent runs" user={sampleUser}>
       <AgentRunsContent

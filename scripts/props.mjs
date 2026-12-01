@@ -27,7 +27,9 @@ const files = DIRS.flatMap((d) =>
     .map((f) => path.resolve(d, f)),
 )
 // The repository's own tsconfig.json always parses; were it missing, reading its options below fails loudly, as it should.
-const config = /** @type {ts.ParsedCommandLine} */ (ts.getParsedCommandLineOfConfigFile("tsconfig.json", {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} }))
+const config = /** @type {ts.ParsedCommandLine} */ (
+  ts.getParsedCommandLineOfConfigFile("tsconfig.json", {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} })
+)
 const program = ts.createProgram(files, { ...config.options, noEmit: true })
 const checker = program.getTypeChecker()
 /** @param {ts.Node} decl */
@@ -36,7 +38,19 @@ const own = (decl) => {
   return f.startsWith(ROOT) && !f.includes("node_modules")
 }
 /** @param {string} s */
-const clean = (s) => s.replace(/\s+/g, " ").replace(/import\("[^"]+"\)\./g, "").trim()
+// Onto one line as written by hand: no space where a formatter broke the line before `.method` or inside brackets or a
+// type's <…>, and no trailing comma or leading `|`.
+const clean = (s) =>
+  s
+    .replace(/\s+/g, " ")
+    .replace(/ \.(?=\w)/g, ".")
+    .replace(/([[(]) /g, "$1")
+    .replace(/,? ([\])])/g, "$1")
+    .replace(/(\w)< /g, "$1<")
+    .replace(/, \| /g, ", ")
+    .replace(/ >(?=$|[,)\]>&|])/g, ">")
+    .replace(/import\("[^"]+"\)\./g, "")
+    .trim()
 
 /**
  * A prop's JSDoc, and its @deprecated note in front of it: "Deprecated: Use `status`." A deprecated prop says so on the
@@ -60,7 +74,10 @@ const reactNames = (s) =>
     .replace(/React\.ReactElement<unknown, string \| React\.JSXElementConstructor<any>>/g, "ReactElement")
     .replace(/React\.ElementType<any, keyof React\.JSX\.IntrinsicElements>/g, "ElementType")
     .replace(/\bReact\.(\w+)/g, "$1")
-    .replace(/string \| number \| bigint \| boolean \| ReactElement \| Iterable<ReactNode> \| ReactPortal \| Promise<AwaitedReactNode>/g, "ReactNode")
+    .replace(
+      /string \| number \| bigint \| boolean \| ReactElement \| Iterable<ReactNode> \| ReactPortal \| Promise<AwaitedReactNode>/g,
+      "ReactNode",
+    )
 
 /** Small local aliases (`type Tone = "a" | "b"`) are printed as what they stand for; longer ones keep their name. */
 const ALIAS_MAX = 64
@@ -75,7 +92,8 @@ function aliasText(name, sf) {
   if (!aliases.has(key)) {
     let text = null
     for (const st of sf.statements)
-      if (ts.isTypeAliasDeclaration(st) && st.name.text === name && !st.typeParameters) text = reactNames(clean(st.type.getText(sf)))
+      if (ts.isTypeAliasDeclaration(st) && st.name.text === name && !st.typeParameters)
+        text = reactNames(clean(st.type.getText(sf)))
     aliases.set(key, text)
   }
   return aliases.get(key)
@@ -87,7 +105,7 @@ function aliasText(name, sf) {
  * @param {ts.SourceFile} sf
  */
 function inheritedName(text, sf) {
-  let t = text.replace(/\s+/g, " ")
+  let t = clean(text)
   /** @type {string[]} */
   let except = []
   const omit = t.match(/^Omit<(.+), ((?:"[^"]+"\s*\|?\s*)+)>$/)
@@ -102,7 +120,9 @@ function inheritedName(text, sf) {
   const typeofPart = name.match(/^typeof (\w+)\.(\w+)$/)
   if (typeofPart) {
     const [, ns, part] = typeofPart
-    const imp = sf.text.match(new RegExp(`(\\w+) as ${ns}\\b[^\\n]*from "radix-ui"`)) ?? sf.text.match(new RegExp(`import \\* as ${ns} from "@radix-ui/react-([\\w-]+)"`))
+    const imp =
+      sf.text.match(new RegExp(`(\\w+) as ${ns}\\b[^\\n]*from "radix-ui"`)) ??
+      sf.text.match(new RegExp(`import \\* as ${ns} from "@radix-ui/react-([\\w-]+)"`))
     name = imp ? `Radix ${imp[1].replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}.${part}` : `${ns}.${part}`
   }
   const typeofOwn = name.match(/^typeof (\w+)$/)
@@ -132,14 +152,17 @@ function parts(node, sf, seen = new Set()) {
       if (ts.isTypeAliasDeclaration(decl)) return parts(decl.type, decl.getSourceFile(), seen)
       if (ts.isInterfaceDeclaration(decl)) {
         /** @type {Part[]} */
-        const heritage = (decl.heritageClauses ?? []).flatMap((h) => h.types.map((t) => ({ kind: "inherit", text: t.getText(decl.getSourceFile()), sf: decl.getSourceFile() })))
+        const heritage = (decl.heritageClauses ?? []).flatMap((h) =>
+          h.types.map((t) => ({ kind: "inherit", text: t.getText(decl.getSourceFile()), sf: decl.getSourceFile() })),
+        )
         return [{ kind: "own" }, ...heritage]
       }
     }
   }
   if (ts.isTypeLiteralNode(node)) return [{ kind: "own" }]
   // A discriminated union of our own shapes (`type: "single" | "multiple"`): its props are listed as the component's own.
-  if (ts.isUnionTypeNode(node) && node.types.every((t) => parts(t, sf, new Set(seen)).every((p) => p.kind === "own"))) return [{ kind: "own" }]
+  if (ts.isUnionTypeNode(node) && node.types.every((t) => parts(t, sf, new Set(seen)).every((p) => p.kind === "own")))
+    return [{ kind: "own" }]
   const text = node.getText(sf)
   if (/^VariantProps</.test(text)) return [{ kind: "variants", text }]
   return [{ kind: "inherit", text, sf }]
@@ -172,11 +195,21 @@ function variantDefaults(text, sf) {
   /** @type {Record<string, string>} */
   const out = {}
   sf.forEachChild(function visit(n) {
-    if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.name.text === m[1] && n.initializer && ts.isCallExpression(n.initializer)) {
+    if (
+      ts.isVariableDeclaration(n) &&
+      ts.isIdentifier(n.name) &&
+      n.name.text === m[1] &&
+      n.initializer &&
+      ts.isCallExpression(n.initializer)
+    ) {
       const cfg = n.initializer.arguments[1]
-      const dv = cfg && ts.isObjectLiteralExpression(cfg) && cfg.properties.find((p) => p.name?.getText(sf) === "defaultVariants")
+      const dv =
+        cfg &&
+        ts.isObjectLiteralExpression(cfg) &&
+        cfg.properties.find((p) => p.name?.getText(sf) === "defaultVariants")
       if (dv && ts.isPropertyAssignment(dv) && ts.isObjectLiteralExpression(dv.initializer))
-        for (const p of dv.initializer.properties) if (ts.isPropertyAssignment(p)) out[p.name.getText(sf).replace(/"/g, "")] = clean(p.initializer.getText(sf))
+        for (const p of dv.initializer.properties)
+          if (ts.isPropertyAssignment(p)) out[p.name.getText(sf).replace(/"/g, "")] = clean(p.initializer.getText(sf))
     }
     n.forEachChild(visit)
   })
@@ -201,7 +234,9 @@ function objectEntries(obj, sf, out = {}) {
       const init = constObject(p.expression)
       if (init) objectEntries(init.node, init.sf, out)
     } else if ((ts.isPropertyAssignment(p) || ts.isMethodDeclaration(p)) && p.name && !(p.name.getText(sf) in out))
-      out[p.name.getText(sf).replace(/"/g, "")] = clean(ts.isPropertyAssignment(p) ? p.initializer.getText(sf) : p.getText(sf))
+      out[p.name.getText(sf).replace(/"/g, "")] = clean(
+        ts.isPropertyAssignment(p) ? p.initializer.getText(sf) : p.getText(sf),
+      )
   }
   return out
 }
@@ -238,11 +273,16 @@ function labelDefaults(fn, sf, propDecl, type) {
       if (el.initializer && ts.isObjectLiteralExpression(el.initializer)) objectEntries(el.initializer, sf, out)
     }
   fn.body?.forEachChild(function visit(n) {
-    if (ts.isObjectLiteralExpression(n) && n.properties.some((q) => ts.isSpreadAssignment(q) && q.expression.getText(sf) === local)) objectEntries(n, sf, out)
+    if (
+      ts.isObjectLiteralExpression(n) &&
+      n.properties.some((q) => ts.isSpreadAssignment(q) && q.expression.getText(sf) === local)
+    )
+      objectEntries(n, sf, out)
     n.forEachChild(visit)
   })
   // labels?.decrease ?? "Decrease"
-  for (const m of (fn.body?.getText(sf) ?? "").matchAll(new RegExp(`\\b${local}\\?\\.(\\w+) \\?\\? ("[^"]*")`, "g"))) out[m[1]] ??= m[2]
+  for (const m of (fn.body?.getText(sf) ?? "").matchAll(new RegExp(`\\b${local}\\?\\.(\\w+) \\?\\? ("[^"]*")`, "g")))
+    out[m[1]] ??= m[2]
   if (Object.keys(out).length || !propDecl?.type) return out
   // A const typed as the labels type, in the file that declares the type (DataGridPagination passes Pagination's).
   /** @type {Set<ts.Identifier>} */
@@ -251,7 +291,8 @@ function labelDefaults(fn, sf, propDecl, type) {
     if (ts.isTypeReferenceNode(n) && ts.isIdentifier(n.typeName)) names.add(n.typeName)
     n.forEachChild(refs)
   })
-  if (ts.isTypeReferenceNode(propDecl.type) && ts.isIdentifier(propDecl.type.typeName)) names.add(propDecl.type.typeName)
+  if (ts.isTypeReferenceNode(propDecl.type) && ts.isIdentifier(propDecl.type.typeName))
+    names.add(propDecl.type.typeName)
   // Written as another component's prop type (`React.ComponentProps<typeof Pagination>["labels"]`): the alias it resolves to.
   const syms = [...names].map((id) => checker.getSymbolAtLocation(id))
   for (const t of [type, ...(type.aliasTypeArguments ?? [])]) if (t.aliasSymbol) syms.push(t.aliasSymbol)
@@ -265,7 +306,10 @@ function labelDefaults(fn, sf, propDecl, type) {
     file.forEachChild(function visit(n) {
       // Typed as the labels type, or an untyped `defaults` beside it (pagination.tsx).
       /** @param {ts.VariableDeclaration} v */
-      const typed = (v) => (v.type ? new RegExp(`\\b${symbol.getName()}\\b`).test(v.type.getText(file)) : /^default/.test(v.name.getText(file)))
+      const typed = (v) =>
+        v.type
+          ? new RegExp(`\\b${symbol.getName()}\\b`).test(v.type.getText(file))
+          : /^default/.test(v.name.getText(file))
       if (ts.isVariableDeclaration(n) && n.initializer && ts.isObjectLiteralExpression(n.initializer) && typed(n))
         objectEntries(n.initializer, file, out)
       n.forEachChild(visit)
@@ -305,14 +349,19 @@ for (const sf of program.getSourceFiles().filter((s) => files.includes(path.reso
   const components = []
   for (const st of sf.statements) {
     // Every statement kind carries modifier flags; the checker's signature asks for a declaration only by its type.
-    const exported = ts.getCombinedModifierFlags(/** @type {ts.Declaration} */ (/** @type {ts.Node} */ (st))) & ts.ModifierFlags.Export
+    const exported =
+      ts.getCombinedModifierFlags(/** @type {ts.Declaration} */ (/** @type {ts.Node} */ (st))) & ts.ModifierFlags.Export
     if (!exported) continue
     // export const Dialog = DialogPrimitive.Root
     if (ts.isVariableStatement(st)) {
       for (const d of st.declarationList.declarations) {
         if (!ts.isIdentifier(d.name) || !/^[A-Z]/.test(d.name.text) || !d.initializer) continue
         if (ts.isPropertyAccessExpression(d.initializer))
-          components.push({ name: d.name.text, props: [], inherits: [inheritedName(`React.ComponentProps<typeof ${d.initializer.getText(sf)}>`, sf)] })
+          components.push({
+            name: d.name.text,
+            props: [],
+            inherits: [inheritedName(`React.ComponentProps<typeof ${d.initializer.getText(sf)}>`, sf)],
+          })
       }
       continue
     }
@@ -335,15 +384,25 @@ for (const sf of program.getSourceFiles().filter((s) => files.includes(path.reso
       // Ours: declared in this repository (a cva's variants resolve to the cva config, also ours).
       if (!decls.length || !decls.some(own)) continue
       const name = sym.getName()
-      if (name === "className" || name === "children" && !decls.some((d) => own(d) && d.getSourceFile() === sf)) continue
+      if (name === "className" || (name === "children" && !decls.some((d) => own(d) && d.getSourceFile() === sf)))
+        continue
       const t = checker.getTypeOfSymbolAtLocation(sym, param)
-      let typeText = clean(checker.typeToString(checker.getNonNullableType(t), param, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope))
+      let typeText = clean(
+        checker.typeToString(
+          checker.getNonNullableType(t),
+          param,
+          ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope,
+        ),
+      )
       // cva variants come through as `"a" | "b" | null`; the null is cva's, not an option.
       typeText = reactNames(typeText.replace(/ \| null$/, ""))
       if (/^\w+$/.test(typeText)) {
         // Follow the prop's own annotation to the alias, through an import if there is one.
         const ref = decls.find(own)?.type
-        let target = ref && ts.isTypeReferenceNode(ref) && ts.isIdentifier(ref.typeName) ? checker.getSymbolAtLocation(ref.typeName) : undefined
+        let target =
+          ref && ts.isTypeReferenceNode(ref) && ts.isIdentifier(ref.typeName)
+            ? checker.getSymbolAtLocation(ref.typeName)
+            : undefined
         if (target && target.flags & ts.SymbolFlags.Alias) target = checker.getAliasedSymbol(target)
         const decl = target?.declarations?.find((d) => ts.isTypeAliasDeclaration(d) && own(d))
         const expanded = decl ? aliasText(typeText, decl.getSourceFile()) : aliasText(typeText, sf)
@@ -351,7 +410,13 @@ for (const sf of program.getSourceFiles().filter((s) => files.includes(path.reso
       }
       // A `| null` the prop declares itself (`value?: number | null`, where null means empty) is part of its type: it is
       // written back after the rest. Only an optional prop's `| undefined` goes, which the "required" column says.
-      const ownNull = decls.some((d) => own(d) && !!d.type && ts.isUnionTypeNode(d.type) && d.type.types.some((x) => ts.isLiteralTypeNode(x) && x.literal.kind === ts.SyntaxKind.NullKeyword))
+      const ownNull = decls.some(
+        (d) =>
+          own(d) &&
+          !!d.type &&
+          ts.isUnionTypeNode(d.type) &&
+          d.type.types.some((x) => ts.isLiteralTypeNode(x) && x.literal.kind === ts.SyntaxKind.NullKeyword),
+      )
       if (ownNull && !/\bnull$/.test(typeText)) typeText = `${typeText} | null`
       const optional = (sym.flags & ts.SymbolFlags.Optional) !== 0
       props.push({
@@ -369,8 +434,20 @@ for (const sf of program.getSourceFiles().filter((s) => files.includes(path.reso
   if (components.length) result[item] = [...(result[item] ?? []), ...components]
 }
 
-const sorted = Object.fromEntries(Object.keys(result).sort().map((k) => [k, result[k]]))
-const text = JSON.stringify({ $description: "Props per component, generated from the registry source by scripts/props.mjs; do not edit.", ...sorted }, null, 1) + "\n"
+const sorted = Object.fromEntries(
+  Object.keys(result)
+    .sort()
+    .map((k) => [k, result[k]]),
+)
+const text =
+  JSON.stringify(
+    {
+      $description: "Props per component, generated from the registry source by scripts/props.mjs; do not edit.",
+      ...sorted,
+    },
+    null,
+    1,
+  ) + "\n"
 let current = ""
 try {
   current = readFileSync(OUT, "utf8")

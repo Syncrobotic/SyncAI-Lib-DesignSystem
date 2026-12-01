@@ -21,16 +21,88 @@ function seeded(seed: number) {
 }
 
 const start = Date.UTC(2026, 10, 21, 14, 2, 0)
-type Template = { source: string; level: LogLevel; file: string; fn: string; line: number; text: (r: () => number) => string; weight: number }
+type Template = {
+  source: string
+  level: LogLevel
+  file: string
+  fn: string
+  line: number
+  text: (r: () => number) => string
+  weight: number
+}
 const templates: Template[] = [
-  { source: "/controller_server", level: "debug", file: "controller_server.cpp", fn: "computeControl", line: 412, weight: 6, text: (r) => `Passing new path to controller, ${Math.round(40 + r() * 80)} poses` },
-  { source: "/amcl", level: "debug", file: "amcl_node.cpp", fn: "laserReceived", line: 788, weight: 5, text: (r) => `Pose update: x ${(r() * 40).toFixed(2)} y ${(r() * 12).toFixed(2)} yaw ${(r() * 3.14).toFixed(3)}` },
-  { source: "/bt_navigator", level: "info", file: "bt_navigator.cpp", fn: "onGoalPoseReceived", line: 233, weight: 3, text: (r) => `Begin navigating from current location to waypoint ${Math.ceil(r() * 6)} of 6` },
-  { source: "/planner_server", level: "info", file: "planner_server.cpp", fn: "computePlan", line: 380, weight: 3, text: (r) => `Planned path in ${(8 + r() * 30).toFixed(1)} ms, ${(5 + r() * 40).toFixed(1)} m` },
-  { source: "/battery_monitor", level: "info", file: "battery_monitor.py", fn: "on_state", line: 58, weight: 2, text: (r) => `Battery ${Math.round(62 - r() * 4)} %, ${(47.8 + r()).toFixed(2)} V, discharging` },
-  { source: "/lidar_driver", level: "warn", file: "driver.cpp", fn: "poll", line: 156, weight: 1, text: (r) => `Dropped ${Math.ceil(r() * 4)} packets; scan rate ${(9.2 + r() * 0.6).toFixed(1)} Hz below 10 Hz` },
-  { source: "/controller_server", level: "warn", file: "controller_server.cpp", fn: "isGoalReached", line: 519, weight: 1, text: () => "Control loop missed its desired rate of 20.0 Hz" },
-  { source: "/camera/front", level: "info", file: "camera_node.cpp", fn: "publishImage", line: 97, weight: 1, text: (r) => `Exposure ${Math.round(8 + r() * 12)} ms, gain ${(1 + r() * 3).toFixed(1)} dB` },
+  {
+    source: "/controller_server",
+    level: "debug",
+    file: "controller_server.cpp",
+    fn: "computeControl",
+    line: 412,
+    weight: 6,
+    text: (r) => `Passing new path to controller, ${Math.round(40 + r() * 80)} poses`,
+  },
+  {
+    source: "/amcl",
+    level: "debug",
+    file: "amcl_node.cpp",
+    fn: "laserReceived",
+    line: 788,
+    weight: 5,
+    text: (r) => `Pose update: x ${(r() * 40).toFixed(2)} y ${(r() * 12).toFixed(2)} yaw ${(r() * 3.14).toFixed(3)}`,
+  },
+  {
+    source: "/bt_navigator",
+    level: "info",
+    file: "bt_navigator.cpp",
+    fn: "onGoalPoseReceived",
+    line: 233,
+    weight: 3,
+    text: (r) => `Begin navigating from current location to waypoint ${Math.ceil(r() * 6)} of 6`,
+  },
+  {
+    source: "/planner_server",
+    level: "info",
+    file: "planner_server.cpp",
+    fn: "computePlan",
+    line: 380,
+    weight: 3,
+    text: (r) => `Planned path in ${(8 + r() * 30).toFixed(1)} ms, ${(5 + r() * 40).toFixed(1)} m`,
+  },
+  {
+    source: "/battery_monitor",
+    level: "info",
+    file: "battery_monitor.py",
+    fn: "on_state",
+    line: 58,
+    weight: 2,
+    text: (r) => `Battery ${Math.round(62 - r() * 4)} %, ${(47.8 + r()).toFixed(2)} V, discharging`,
+  },
+  {
+    source: "/lidar_driver",
+    level: "warn",
+    file: "driver.cpp",
+    fn: "poll",
+    line: 156,
+    weight: 1,
+    text: (r) => `Dropped ${Math.ceil(r() * 4)} packets; scan rate ${(9.2 + r() * 0.6).toFixed(1)} Hz below 10 Hz`,
+  },
+  {
+    source: "/controller_server",
+    level: "warn",
+    file: "controller_server.cpp",
+    fn: "isGoalReached",
+    line: 519,
+    weight: 1,
+    text: () => "Control loop missed its desired rate of 20.0 Hz",
+  },
+  {
+    source: "/camera/front",
+    level: "info",
+    file: "camera_node.cpp",
+    fn: "publishImage",
+    line: 97,
+    weight: 1,
+    text: (r) => `Exposure ${Math.round(8 + r() * 12)} ms, gain ${(1 + r() * 3).toFixed(1)} dB`,
+  },
 ]
 const pickers = templates.flatMap((t) => Array.from({ length: t.weight }, () => t))
 
@@ -40,7 +112,8 @@ const incidents: Omit<LogLine, "time">[] = [
     id: "plan-failed",
     level: "error",
     source: "/planner_server",
-    message: "Failed to create a plan from (12.40, 3.05) to (18.20, 7.75): goal is inside an obstacle\n  costmap: global_costmap\n  tolerance: 0.25 m\n  attempts: 3",
+    message:
+      "Failed to create a plan from (12.40, 3.05) to (18.20, 7.75): goal is inside an obstacle\n  costmap: global_costmap\n  tolerance: 0.25 m\n  attempts: 3",
     file: "planner_server.cpp",
     function: "computePlanThroughPoses",
     line: 466,
@@ -79,7 +152,16 @@ function makeLog(count: number, seed = 3): LogLine[] {
       continue
     }
     const p = pickers[Math.floor(r() * pickers.length)]!
-    out.push({ id: i, time: t, level: p.level, source: p.source, message: p.text(r), file: p.file, function: p.fn, line: p.line })
+    out.push({
+      id: i,
+      time: t,
+      level: p.level,
+      source: p.source,
+      message: p.text(r),
+      file: p.file,
+      function: p.fn,
+      line: p.line,
+    })
   }
   return out
 }
@@ -88,7 +170,13 @@ const log = makeLog(240)
 
 /** A robot's /rosout, following the newest line. Scroll up and it pauses; "Jump to latest" brings it back. */
 export const LogViewerRosout: S = {
-  render: () => <LogViewer lines={log} timeZone="UTC" labels={{ sources: "Nodes", allSources: "All nodes", sourceCount: (n) => `${n} nodes` }} />,
+  render: () => (
+    <LogViewer
+      lines={log}
+      timeZone="UTC"
+      labels={{ sources: "Nodes", allSources: "All nodes", sourceCount: (n) => `${n} nodes` }}
+    />
+  ),
 }
 
 /** Searching: every match is marked; Enter or ↓ goes to the next one, Shift+Enter or ↑ to the previous. */
@@ -98,17 +186,33 @@ export const LogViewerSearch: S = {
 
 /** A line opened: the whole message, its node, where it was written and the fields it carries, with Copy line. */
 export const LogViewerExpanded: S = {
-  render: () => <LogViewer lines={log} timeZone="UTC" defaultExpanded={["plan-failed"]} defaultLevels={["warn", "error", "fatal"]} />,
+  render: () => (
+    <LogViewer
+      lines={log}
+      timeZone="UTC"
+      defaultExpanded={["plan-failed"]}
+      defaultLevels={["warn", "error", "fatal"]}
+    />
+  ),
 }
 
 /** Only warnings and worse, from two nodes. */
 export const LogViewerFiltered: S = {
-  render: () => <LogViewer lines={log} timeZone="UTC" defaultLevels={["warn", "error", "fatal"]} defaultSources={["/planner_server", "/bt_navigator"]} />,
+  render: () => (
+    <LogViewer
+      lines={log}
+      timeZone="UTC"
+      defaultLevels={["warn", "error", "fatal"]}
+      defaultSources={["/planner_server", "/bt_navigator"]}
+    />
+  ),
 }
 
 /** Long lines wrapped, and time shown as time ago. */
 export const LogViewerWrappedRelative: S = {
-  render: () => <LogViewer lines={log} timeZone="UTC" defaultWrap defaultTimeMode="relative" now={log.at(-1)!.time + 4_000} />,
+  render: () => (
+    <LogViewer lines={log} timeZone="UTC" defaultWrap defaultTimeMode="relative" now={log.at(-1)!.time + 4_000} />
+  ),
 }
 
 /** 100,000 lines: only the lines in view are drawn, so it scrolls as smoothly as 100. */
@@ -136,7 +240,15 @@ export const LogViewerLive: S = {
         for (let i = 0; i < 10; i++) {
           const p = pickers[Math.floor(r() * pickers.length)]!
           t += 10
-          batch.push({ time: t, level: p.level, source: p.source, message: p.text(r), file: p.file, function: p.fn, line: p.line })
+          batch.push({
+            time: t,
+            level: p.level,
+            source: p.source,
+            message: p.text(r),
+            file: p.file,
+            function: p.fn,
+            line: p.line,
+          })
         }
         viewer.current?.append(batch)
       }, 100)
@@ -153,7 +265,15 @@ export const LogViewerEmpty: S = {
 
 /** In Traditional Chinese, from the zh-TW label pack. */
 export const LogViewerZhTw: S = {
-  render: () => <LogViewer lines={log} timeZone="UTC" locale={zhTW} labels={logViewerLabels} defaultLevels={["info", "warn", "error", "fatal"]} />,
+  render: () => (
+    <LogViewer
+      lines={log}
+      timeZone="UTC"
+      locale={zhTW}
+      labels={logViewerLabels}
+      defaultLevels={["info", "warn", "error", "fatal"]}
+    />
+  ),
 }
 
 function subscribeMotion(onChange: () => void) {
@@ -161,4 +281,7 @@ function subscribeMotion(onChange: () => void) {
   q?.addEventListener?.("change", onChange)
   return () => q?.removeEventListener?.("change", onChange)
 }
-const reduced = () => typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true || navigator.webdriver === true
+const reduced = () =>
+  typeof window === "undefined" ||
+  window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true ||
+  navigator.webdriver === true

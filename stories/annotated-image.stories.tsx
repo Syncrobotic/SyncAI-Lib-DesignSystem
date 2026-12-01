@@ -10,7 +10,8 @@ type S = StoryObj
 
 const W = 640
 const H = 480
-const svg = (body: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${body}</svg>`)}`
+const svg = (body: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${body}</svg>`)}`
 const frame = warehouseFrame
 // A depth map of the same frame, near is light: what a stereo camera adds beside the picture.
 const depth = svg(
@@ -32,7 +33,9 @@ const evaluation: Annotation[] = [
 
 /** Predicted against ground truth on one picture: solid lines are the model, dashed the labels a person drew. */
 export const AnnotatedImageEvaluation: S = {
-  render: () => <AnnotatedImage src={frame} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={evaluation} />,
+  render: () => (
+    <AnnotatedImage src={frame} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={evaluation} />
+  ),
 }
 
 /** The same frame against the previous version of the model: last version dotted and faded under this one. */
@@ -86,7 +89,8 @@ const bones: [number, number][] = [
   [9, 11],
   [11, 13],
 ]
-const nudge = (p: [number, number] | null, dx: number, dy: number): [number, number] | null => (p ? [p[0] + dx, p[1] + dy] : null)
+const nudge = (p: [number, number] | null, dx: number, dy: number): [number, number] | null =>
+  p ? [p[0] + dx, p[1] + dy] : null
 
 /** A pose: keypoints joined by the skeleton, in the same line styles. A keypoint that is not visible is left out, with its bones. */
 export const AnnotatedImageKeypoints: S = {
@@ -97,8 +101,19 @@ export const AnnotatedImageKeypoints: S = {
       height={H}
       label="Camera 2, aisle 3, 14:08, pose of the person"
       annotations={[
-        { id: "t-pose", kind: "truth", label: "person", shape: { type: "keypoints", points: joints.map((p, i) => nudge(p, i % 2 ? 3 : -3, 4)), skeleton: bones } },
-        { id: "p-pose", kind: "predicted", label: "person", score: 0.86, shape: { type: "keypoints", points: joints, skeleton: bones } },
+        {
+          id: "t-pose",
+          kind: "truth",
+          label: "person",
+          shape: { type: "keypoints", points: joints.map((p, i) => nudge(p, i % 2 ? 3 : -3, 4)), skeleton: bones },
+        },
+        {
+          id: "p-pose",
+          kind: "predicted",
+          label: "person",
+          score: 0.86,
+          shape: { type: "keypoints", points: joints, skeleton: bones },
+        },
       ]}
     />
   ),
@@ -154,7 +169,9 @@ function Review({ showLabels }: { showLabels?: "all" | "selected" }) {
           ]}
         />
       ) : (
-        <p className="text-sm text-muted-foreground">Select an annotation to see its details. Tab to the picture, then use the arrow keys.</p>
+        <p className="text-sm text-muted-foreground">
+          Select an annotation to see its details. Tab to the picture, then use the arrow keys.
+        </p>
       )}
     </div>
   )
@@ -187,7 +204,9 @@ export const AnnotatedImageLoading: S = {
 
 /** The picture could not load: the annotations are hidden, since there is nothing to check them against. */
 export const AnnotatedImageFailed: S = {
-  render: () => <AnnotatedImage src={brokenPhoto} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={evaluation} />,
+  render: () => (
+    <AnnotatedImage src={brokenPhoto} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={evaluation} />
+  ),
 }
 
 function Gallery() {
@@ -199,7 +218,9 @@ function Gallery() {
   return (
     <div className="flex flex-col gap-3">
       <p role="status" className="text-sm text-muted-foreground">
-        {failed.length ? `${failed.length} of ${pictures.length} pictures could not be loaded` : `${pictures.length} pictures`}
+        {failed.length
+          ? `${failed.length} of ${pictures.length} pictures could not be loaded`
+          : `${pictures.length} pictures`}
       </p>
       <ul className="grid gap-4 sm:grid-cols-2">
         {pictures.map((p) => (

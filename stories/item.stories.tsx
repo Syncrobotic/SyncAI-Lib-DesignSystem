@@ -1,10 +1,28 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
-import { Bell, ChevronRight, FileText, KeyRound, Map, Plug, Route, Settings, ShieldCheck, Users, Wifi } from "lucide-react"
+import {
+  Bell,
+  ChevronRight,
+  FileText,
+  KeyRound,
+  Map,
+  Plug,
+  Route,
+  Settings,
+  ShieldCheck,
+  Users,
+  Wifi,
+} from "lucide-react"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { Badge, CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import {
   Item,
   ItemActions,

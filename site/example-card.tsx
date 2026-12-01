@@ -22,10 +22,17 @@ export function ExampleCard({
   prefetch?: string
 }) {
   // "Button variants" -> button-variants.tsx: a file name you could save it as.
-  const file = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.tsx`
+  const file = `${title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")}.tsx`
   const Heading = level === 2 ? "h2" : "h3"
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 overflow-hidden rounded-md border border-border bg-card">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className="scroll-mt-20 overflow-hidden rounded-md border border-border bg-card"
+    >
       <div className="specimen flex min-h-32 items-center justify-center p-4 sm:min-h-48 sm:p-8">
         {/* The Stage inside centres the example and sizes it to its content (site/examples.tsx). */}
         <div className="w-full">{preview}</div>
@@ -34,7 +41,12 @@ export function ExampleCard({
         <Heading id={`${id}-title`} className="truncate text-sm text-muted-foreground">
           {title}
         </Heading>
-        <CodeSheet title={file} install={install} files={[{ name: file, code }]} prefetch={prefetch ? [prefetch] : undefined} />
+        <CodeSheet
+          title={file}
+          install={install}
+          files={[{ name: file, code }]}
+          prefetch={prefetch ? [prefetch] : undefined}
+        />
       </div>
     </section>
   )

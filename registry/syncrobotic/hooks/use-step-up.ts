@@ -1,4 +1,4 @@
-// @syncrobotic/use-step-up v0.55.0 · update: npx shadcn add @syncrobotic/use-step-up --overwrite
+// @syncrobotic/use-step-up v0.64.0 · update: npx shadcn add @syncrobotic/use-step-up --overwrite
 "use client"
 
 import * as React from "react"
@@ -37,7 +37,8 @@ export class StepUpCancelledError extends Error {
   }
 }
 
-export const isStepUpCancelled = (error: unknown): error is StepUpCancelledError => error instanceof StepUpCancelledError
+export const isStepUpCancelled = (error: unknown): error is StepUpCancelledError =>
+  error instanceof StepUpCancelledError
 
 type Pending = { action: () => Promise<unknown>; resolve: (v: unknown) => void; reject: (e: unknown) => void }
 
@@ -66,16 +67,18 @@ export function useStepUp({
   }
 
   const run = <T>(action: () => Promise<T>): Promise<T> =>
-    Promise.resolve().then(action).catch((error: unknown) => {
-      const c = errorCodeOf(error)
-      if (!c || !codes.includes(c)) throw error
-      // One check at a time: a second action asking for it replaces the first, which is cancelled.
-      pending.current?.reject(new StepUpCancelledError())
-      return new Promise<T>((resolve, reject) => {
-        pending.current = { action, resolve: resolve as (v: unknown) => void, reject }
-        setCode(c)
+    Promise.resolve()
+      .then(action)
+      .catch((error: unknown) => {
+        const c = errorCodeOf(error)
+        if (!c || !codes.includes(c)) throw error
+        // One check at a time: a second action asking for it replaces the first, which is cancelled.
+        pending.current?.reject(new StepUpCancelledError())
+        return new Promise<T>((resolve, reject) => {
+          pending.current = { action, resolve: resolve as (v: unknown) => void, reject }
+          setCode(c)
+        })
       })
-    })
 
   const onVerified = () =>
     settle((p) => {

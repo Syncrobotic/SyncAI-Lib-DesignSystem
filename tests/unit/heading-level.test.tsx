@@ -16,7 +16,11 @@ describe("CardTitle", () => {
   })
 
   it.each(["h2", "h4"] as const)("takes as=%s with the same classes", (as) => {
-    render(<CardTitle as={as} className="extra">Storage</CardTitle>)
+    render(
+      <CardTitle as={as} className="extra">
+        Storage
+      </CardTitle>,
+    )
     const h = screen.getByRole("heading", { name: "Storage" })
     expect(h.tagName).toBe(as.toUpperCase())
     expect(h.className).toBe("text-base font-bold extra")

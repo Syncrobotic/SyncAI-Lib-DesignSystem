@@ -1,4 +1,4 @@
-// @syncrobotic/format-number v0.58.0 · update: npx shadcn add @syncrobotic/format-number --overwrite
+// @syncrobotic/format-number v0.64.0 · update: npx shadcn add @syncrobotic/format-number --overwrite
 /**
  * The kit's one number path: formatCount (135,287, or compact 135K only where space is short), formatNumber for other
  * numbers and resolveLocale, in English by default so server and browser match. The locale changes in one place. Never
@@ -45,7 +45,10 @@ export function numberFormat(locale: string | undefined, options: Intl.NumberFor
  * grouping and up to three decimals unless `options` say otherwise, e.g. `{ maximumFractionDigits: 1 }` or
  * `{ minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false }`. For a count use `formatCount`.
  */
-export function formatNumber(n: number, { locale, ...options }: Intl.NumberFormatOptions & { locale?: string } = {}): string {
+export function formatNumber(
+  n: number,
+  { locale, ...options }: Intl.NumberFormatOptions & { locale?: string } = {},
+): string {
   return numberFormat(locale, options).format(n)
 }
 

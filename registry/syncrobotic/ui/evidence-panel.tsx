@@ -1,4 +1,4 @@
-// @syncrobotic/evidence-panel v0.56.0 · update: npx shadcn add @syncrobotic/evidence-panel --overwrite
+// @syncrobotic/evidence-panel v0.64.0 · update: npx shadcn add @syncrobotic/evidence-panel --overwrite
 "use client"
 
 import * as React from "react"
@@ -30,9 +30,11 @@ export type EvidenceRow = {
 /** match and mismatch compare two values; missing is a value the record expects and the device did not send. */
 export type EvidenceVerdict = "match" | "mismatch" | "missing" | "unchecked"
 
-const list = (v: EvidenceValue): string[] => (v === null || v === undefined ? [] : (Array.isArray(v) ? v : [v]).map((s) => s.trim()).filter(Boolean))
+const list = (v: EvidenceValue): string[] =>
+  v === null || v === undefined ? [] : (Array.isArray(v) ? v : [v]).map((s) => s.trim()).filter(Boolean)
 
-const sameSet = (a: string[], b: string[]) => a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i])
+const sameSet = (a: string[], b: string[]) =>
+  a.length === b.length && [...a].sort().every((x, i) => x === [...b].sort()[i])
 
 /** The verdict on one row: unchecked with nothing expected, missing when the device sent nothing, else match or mismatch. */
 export function compareEvidence(row: Pick<EvidenceRow, "reported" | "expected" | "matches">): EvidenceVerdict {
@@ -68,7 +70,8 @@ export type EvidencePanelLabels = {
 
 export const defaultEvidencePanelLabels: EvidencePanelLabels = {
   source: "Reported by the device",
-  unverified: "Unverified: the device sent this about itself, and nothing has checked it. Weigh it; do not treat it as fact.",
+  unverified:
+    "Unverified: the device sent this about itself, and nothing has checked it. Weigh it; do not treat it as fact.",
   field: "Field",
   reported: "Device says",
   expected: "On record",
@@ -80,8 +83,12 @@ export const defaultEvidencePanelLabels: EvidencePanelLabels = {
   notReported: "Not reported",
   noRecord: "No record",
   summary: (mismatches, missing) =>
-    [mismatches && `${mismatches} ${mismatches === 1 ? "value does" : "values do"} not match the record`, missing && `${missing} not reported`].filter(Boolean).join(", ") ||
-    "Every value on record matches",
+    [
+      mismatches && `${mismatches} ${mismatches === 1 ? "value does" : "values do"} not match the record`,
+      missing && `${missing} not reported`,
+    ]
+      .filter(Boolean)
+      .join(", ") || "Every value on record matches",
   copy: (field) => `Copy ${field}`,
 }
 
@@ -130,7 +137,10 @@ export function EvidencePanel({
       data-slot="evidence-panel"
       aria-labelledby={headingId}
       // Dashed: the frame of what is unverified, so it never reads as the record's own card beside it.
-      className={cn("@container flex min-w-0 flex-col gap-4 rounded-md border border-dashed border-input p-4", className)}
+      className={cn(
+        "@container flex min-w-0 flex-col gap-4 rounded-md border border-dashed border-input p-4",
+        className,
+      )}
     >
       <header className="flex flex-col gap-1">
         <Heading id={headingId} className="text-sm font-medium">
@@ -140,7 +150,13 @@ export function EvidencePanel({
         {meta && <p className="text-xs text-muted-foreground">{meta}</p>}
       </header>
       {compared && (
-        <p data-slot="evidence-panel-summary" className={cn("flex items-center gap-2 text-sm", mismatches ? "text-danger" : missing ? "text-warning" : "text-muted-foreground")}>
+        <p
+          data-slot="evidence-panel-summary"
+          className={cn(
+            "flex items-center gap-2 text-sm",
+            mismatches ? "text-danger" : missing ? "text-warning" : "text-muted-foreground",
+          )}
+        >
           {(() => {
             const Icon = verdictIcon[mismatches ? "mismatch" : missing ? "missing" : "match"]
             return <Icon aria-hidden="true" className="size-4 shrink-0" />
@@ -150,7 +166,13 @@ export function EvidencePanel({
       )}
       <div role="table" aria-labelledby={headingId} className="flex flex-col">
         <div role="rowgroup" className="sr-only @xl:not-sr-only">
-          <div role="row" className={cn("@xl:grid @xl:gap-4 @xl:border-b @xl:border-border @xl:pb-2 @xl:text-xs @xl:text-muted-foreground", compared ? "@xl:grid-cols-4" : "@xl:grid-cols-3")}>
+          <div
+            role="row"
+            className={cn(
+              "@xl:grid @xl:gap-4 @xl:border-b @xl:border-border @xl:pb-2 @xl:text-xs @xl:text-muted-foreground",
+              compared ? "@xl:grid-cols-4" : "@xl:grid-cols-3",
+            )}
+          >
             <span role="columnheader">{l.field}</span>
             <span role="columnheader" className={cn(!compared && "@xl:col-span-2")}>
               {l.reported}
@@ -175,25 +197,54 @@ export function EvidencePanel({
                   compared ? "@xl:grid-cols-4" : "@xl:grid-cols-3",
                 )}
               >
-                <span role="rowheader" className="flex flex-col gap-1 text-xs text-muted-foreground @xl:text-sm @xl:text-foreground">
+                <span
+                  role="rowheader"
+                  className="flex flex-col gap-1 text-xs text-muted-foreground @xl:text-sm @xl:text-foreground"
+                >
                   {r.label}
                   {r.hint && <span className="text-xs text-muted-foreground">{r.hint}</span>}
                 </span>
-                <span role="cell" className={cn("flex min-w-0 items-start gap-2 text-sm", !compared && "@xl:col-span-2")}>
-                  <span aria-hidden="true" className="w-20 shrink-0 text-xs text-muted-foreground @xl:hidden">{l.reported}</span>
+                <span
+                  role="cell"
+                  className={cn("flex min-w-0 items-start gap-2 text-sm", !compared && "@xl:col-span-2")}
+                >
+                  <span aria-hidden="true" className="w-20 shrink-0 text-xs text-muted-foreground @xl:hidden">
+                    {l.reported}
+                  </span>
                   <Values values={reported} mono={r.mono} empty={l.notReported} />
-                  {r.copy && reported.length > 0 && <CopyButton value={reported.join("\n")} label={l.copy(name)} className="-my-2 ml-auto shrink-0" />}
+                  {r.copy && reported.length > 0 && (
+                    <CopyButton value={reported.join("\n")} label={l.copy(name)} className="-my-2 ml-auto shrink-0" />
+                  )}
                 </span>
                 {compared && (
                   // A row with nothing on record keeps its cells for the table's columns; a phone shows only the claim.
-                  <span role="cell" className={cn("flex min-w-0 items-start gap-2 text-sm", v === "unchecked" && "hidden @xl:flex")}>
-                    <span aria-hidden="true" className="w-20 shrink-0 text-xs text-muted-foreground @xl:hidden">{l.expected}</span>
-                    {r.expected === undefined ? <span className="text-muted-foreground">{l.noRecord}</span> : <Values values={list(r.expected)} mono={r.mono} empty={l.noRecord} />}
+                  <span
+                    role="cell"
+                    className={cn("flex min-w-0 items-start gap-2 text-sm", v === "unchecked" && "hidden @xl:flex")}
+                  >
+                    <span aria-hidden="true" className="w-20 shrink-0 text-xs text-muted-foreground @xl:hidden">
+                      {l.expected}
+                    </span>
+                    {r.expected === undefined ? (
+                      <span className="text-muted-foreground">{l.noRecord}</span>
+                    ) : (
+                      <Values values={list(r.expected)} mono={r.mono} empty={l.noRecord} />
+                    )}
                   </span>
                 )}
                 {compared && (
-                  <span role="cell" className={cn("flex items-center gap-2 text-sm", v === "unchecked" ? "hidden text-muted-foreground @xl:flex" : verdictInk[v])}>
-                    {Icon ? <Icon aria-hidden="true" className="size-4 shrink-0" /> : <CircleDashed aria-hidden="true" className="size-4 shrink-0" />}
+                  <span
+                    role="cell"
+                    className={cn(
+                      "flex items-center gap-2 text-sm",
+                      v === "unchecked" ? "hidden text-muted-foreground @xl:flex" : verdictInk[v],
+                    )}
+                  >
+                    {Icon ? (
+                      <Icon aria-hidden="true" className="size-4 shrink-0" />
+                    ) : (
+                      <CircleDashed aria-hidden="true" className="size-4 shrink-0" />
+                    )}
                     {v === "unchecked" ? l.unchecked : l[v]}
                   </span>
                 )}

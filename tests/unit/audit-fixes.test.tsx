@@ -16,12 +16,27 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const a = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({ id, priority, title: `Alarm ${id}`, active: true, acknowledged: false, ...more })
+const a = (id: string, priority: AlarmData["priority"], more: Partial<AlarmData> = {}): AlarmData => ({
+  id,
+  priority,
+  title: `Alarm ${id}`,
+  active: true,
+  acknowledged: false,
+  ...more,
+})
 
 describe("alarm signals", () => {
   it("stay silent for shelved, suppressed and out-of-service alarms", () => {
     const { rerender } = render(<AlarmList alarms={[]} />)
-    rerender(<AlarmList alarms={[a("1", "high", { shelvedUntil: "15:30" }), a("2", "critical", { suppressed: true }), a("3", "high", { outOfService: true })]} />)
+    rerender(
+      <AlarmList
+        alarms={[
+          a("1", "high", { shelvedUntil: "15:30" }),
+          a("2", "critical", { suppressed: true }),
+          a("3", "high", { outOfService: true }),
+        ]}
+      />,
+    )
     expect(vibrate).not.toHaveBeenCalled()
   })
 
@@ -54,7 +69,12 @@ describe("alarm signals", () => {
   })
 
   it("count only live alarms as more on the island", () => {
-    render(<IslandAlarm alarms={[a("1", "critical"), a("2", "high", { shelvedUntil: "15:30" }), a("3", "low", { suppressed: true })]} onShowAll={() => {}} />)
+    render(
+      <IslandAlarm
+        alarms={[a("1", "critical"), a("2", "high", { shelvedUntil: "15:30" }), a("3", "low", { suppressed: true })]}
+        onShowAll={() => {}}
+      />,
+    )
     expect(screen.queryByText("+2")).toBeNull()
   })
 })

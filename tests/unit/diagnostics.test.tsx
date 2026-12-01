@@ -23,8 +23,22 @@ const NOW = 1_800_000_000_000
 const at = (secondsAgo: number) => NOW - secondsAgo * 1000
 
 const amr: DiagnosticStatus[] = [
-  { name: "/Power/Battery", level: "ok", message: "64 %", hardwareId: "bms-7f21", receivedAt: at(1), values: [{ key: "Voltage", value: "51.2 V" }] },
-  { name: "/Motors/Left wheel", level: "error", message: "Overcurrent", hardwareId: "can0:0x21", receivedAt: at(1), values: [{ key: "Current", value: "18.6 A" }] },
+  {
+    name: "/Power/Battery",
+    level: "ok",
+    message: "64 %",
+    hardwareId: "bms-7f21",
+    receivedAt: at(1),
+    values: [{ key: "Voltage", value: "51.2 V" }],
+  },
+  {
+    name: "/Motors/Left wheel",
+    level: "error",
+    message: "Overcurrent",
+    hardwareId: "can0:0x21",
+    receivedAt: at(1),
+    values: [{ key: "Current", value: "18.6 A" }],
+  },
   { name: "/Motors/Right wheel", level: "ok", message: "Running", hardwareId: "can0:0x22", receivedAt: at(1) },
   { name: "/Sensors/Front lidar", level: "ok", receivedAt: at(1) },
   { name: "/Sensors/Rear lidar", level: "ok", receivedAt: at(12) },
@@ -40,7 +54,10 @@ const find = (nodes: DiagnosticsNode[], id: string): DiagnosticsNode | undefined
   return undefined
 }
 const ids = (nodes: DiagnosticsNode[]): string[] => nodes.flatMap((n) => [n.id, ...ids(n.children)])
-const rowOf = (name: string) => screen.getByText(name, { selector: "[data-slot=diagnostics-row] span" }).closest<HTMLElement>("[data-slot=diagnostics-row]")!
+const rowOf = (name: string) =>
+  screen
+    .getByText(name, { selector: "[data-slot=diagnostics-row] span" })
+    .closest<HTMLElement>("[data-slot=diagnostics-row]")!
 
 describe("the tree and its roll-up", () => {
   it("builds the hierarchy from the names' / paths, in arrival order", () => {
@@ -94,7 +111,12 @@ describe("the tree and its roll-up", () => {
       { name: "/Sensors", level: "error", message: "Missing item" },
       { name: "/Sensors/Lidar", level: "ok" },
     ])
-    expect(countedDiagnostics(tree).map((n) => n.id)).toEqual(["/Motors/Left", "/Motors/Right", "/Sensors", "/Sensors/Lidar"])
+    expect(countedDiagnostics(tree).map((n) => n.id)).toEqual([
+      "/Motors/Left",
+      "/Motors/Right",
+      "/Sensors",
+      "/Sensors/Lidar",
+    ])
   })
 })
 
@@ -145,8 +167,17 @@ describe("summary", () => {
   })
 
   it("says nothing needs attention when all is OK", () => {
-    render(<Diagnostics statuses={[{ name: "/A", level: "ok" }, { name: "/B", level: "ok" }]} />)
-    expect(document.querySelector("[data-slot=diagnostics-summary]")!.textContent).toContain("2 statuses, nothing needs attention")
+    render(
+      <Diagnostics
+        statuses={[
+          { name: "/A", level: "ok" },
+          { name: "/B", level: "ok" },
+        ]}
+      />,
+    )
+    expect(document.querySelector("[data-slot=diagnostics-summary]")!.textContent).toContain(
+      "2 statuses, nothing needs attention",
+    )
   })
 
   it("never tints a row: colour is on the glyph and the word only", () => {
@@ -165,10 +196,21 @@ describe("filtering", () => {
 
   it("search matches the full name or the hardware ID in any case, and keeps what is under a matching group", () => {
     const tree = buildDiagnosticsTree(amr, { now: NOW })
-    expect(ids(filterDiagnosticsTree(tree, { query: "LIDAR" }))).toEqual(["/Sensors", "/Sensors/Front lidar", "/Sensors/Rear lidar"])
+    expect(ids(filterDiagnosticsTree(tree, { query: "LIDAR" }))).toEqual([
+      "/Sensors",
+      "/Sensors/Front lidar",
+      "/Sensors/Rear lidar",
+    ])
     expect(ids(filterDiagnosticsTree(tree, { query: "0x22" }))).toEqual(["/Motors", "/Motors/Right wheel"])
-    expect(ids(filterDiagnosticsTree(tree, { query: "motors" }))).toEqual(["/Motors", "/Motors/Left wheel", "/Motors/Right wheel"])
-    expect(ids(filterDiagnosticsTree(tree, { query: "motors", problems: true }))).toEqual(["/Motors", "/Motors/Left wheel"])
+    expect(ids(filterDiagnosticsTree(tree, { query: "motors" }))).toEqual([
+      "/Motors",
+      "/Motors/Left wheel",
+      "/Motors/Right wheel",
+    ])
+    expect(ids(filterDiagnosticsTree(tree, { query: "motors", problems: true }))).toEqual([
+      "/Motors",
+      "/Motors/Left wheel",
+    ])
   })
 
   it("narrows the tree as you type and choose Problems, and opens what it keeps", () => {
@@ -218,12 +260,25 @@ describe("filtering", () => {
     expect(formatDiagnosticValue("64 %")).toBe("64 %")
     expect(formatDiagnosticValue("412")).toBe("412")
     expect(formatDiagnosticValue("31 °C")).toBe("31 °C")
-    for (const raw of ["2.4.1", "0x21", "OVERCURRENT", "1,204", "007", "1e-5", "Wi-Fi, −58 dBm", ""]) expect(formatDiagnosticValue(raw)).toBe(raw)
+    for (const raw of ["2.4.1", "0x21", "OVERCURRENT", "1,204", "007", "1e-5", "Wi-Fi, −58 dBm", ""])
+      expect(formatDiagnosticValue(raw)).toBe(raw)
   })
 
   it("shows a status's numeric values grouped in its locale", () => {
-    const encoder: DiagnosticStatus[] = [{ name: "/Motors/Left wheel", level: "ok", receivedAt: at(1), values: [{ key: "Encoder", value: "1204553 ticks" }, { key: "Firmware", value: "2.4.1" }] }]
-    render(<Diagnostics statuses={encoder} now={NOW} locale="zh-TW" defaultExpanded={["/Motors", "/Motors/Left wheel"]} />)
+    const encoder: DiagnosticStatus[] = [
+      {
+        name: "/Motors/Left wheel",
+        level: "ok",
+        receivedAt: at(1),
+        values: [
+          { key: "Encoder", value: "1204553 ticks" },
+          { key: "Firmware", value: "2.4.1" },
+        ],
+      },
+    ]
+    render(
+      <Diagnostics statuses={encoder} now={NOW} locale="zh-TW" defaultExpanded={["/Motors", "/Motors/Left wheel"]} />,
+    )
     const dds = [...document.querySelectorAll("[data-slot=diagnostics-details] dd")].map((d) => d.textContent)
     expect(dds).toEqual(["1,204,553 ticks", "2.4.1"])
   })
@@ -231,10 +286,20 @@ describe("filtering", () => {
   it("keeps a group closed by hand closed when its level changes", () => {
     const { rerender } = render(<Diagnostics statuses={amr} now={NOW} />)
     fireEvent.click(screen.getByRole("button", { name: "Items under Motors" }))
-    rerender(<Diagnostics statuses={amr.map((s) => (s.name === "/Motors/Right wheel" ? { ...s, level: "warn" as const } : s))} now={NOW} />)
+    rerender(
+      <Diagnostics
+        statuses={amr.map((s) => (s.name === "/Motors/Right wheel" ? { ...s, level: "warn" as const } : s))}
+        now={NOW}
+      />,
+    )
     expect(screen.getByRole("button", { name: "Items under Motors" }).getAttribute("aria-expanded")).toBe("false")
     // A group that turns bad opens by itself.
-    rerender(<Diagnostics statuses={amr.map((s) => (s.name === "/Power/Battery" ? { ...s, level: "warn" as const } : s))} now={NOW} />)
+    rerender(
+      <Diagnostics
+        statuses={amr.map((s) => (s.name === "/Power/Battery" ? { ...s, level: "warn" as const } : s))}
+        now={NOW}
+      />,
+    )
     expect(screen.getByRole("button", { name: "Items under Power" }).getAttribute("aria-expanded")).toBe("true")
   })
 })
@@ -254,7 +319,9 @@ describe("announcements", () => {
     act(() => vi.advanceTimersByTime(10))
     expect(live()).toBe("")
 
-    const right = base.map((s) => (s.name === "/Motors/Right wheel" ? { ...s, level: "error" as const, message: "Encoder lost" } : s))
+    const right = base.map((s) =>
+      s.name === "/Motors/Right wheel" ? { ...s, level: "error" as const, message: "Encoder lost" } : s,
+    )
     rerender(<Diagnostics statuses={right} />)
     act(() => vi.advanceTimersByTime(10))
     expect(live()).toBe("Error: Right wheel, Encoder lost")

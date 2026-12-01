@@ -1,4 +1,4 @@
-// @syncrobotic/attachment v0.53.0 · update: npx shadcn add @syncrobotic/attachment --overwrite
+// @syncrobotic/attachment v0.64.0 · update: npx shadcn add @syncrobotic/attachment --overwrite
 "use client"
 
 import * as React from "react"
@@ -94,14 +94,26 @@ export function Attachment({
     <>
       {status === "error" && onRetry && <IconAction label={l.retry(name)} onClick={onRetry} icon={RotateCw} />}
       {status === "done" && onDownload && <IconAction label={l.download(name)} onClick={onDownload} icon={Download} />}
-      {onRemove && <IconAction label={status === "uploading" ? l.cancel(name) : l.remove(name)} onClick={onRemove} icon={X} />}
+      {onRemove && (
+        <IconAction label={status === "uploading" ? l.cancel(name) : l.remove(name)} onClick={onRemove} icon={X} />
+      )}
     </>
   )
 
   if (variant === "image")
     return (
-      <figure data-slot="attachment" data-status={status} onAnimationEnd={onAnimationEnd} className={cn("group relative flex w-28 flex-col gap-1", className)}>
-        <div className={cn("relative aspect-square overflow-hidden rounded-sm bg-muted ring-1 ring-border", status === "error" && "ring-2 ring-danger")}>
+      <figure
+        data-slot="attachment"
+        data-status={status}
+        onAnimationEnd={onAnimationEnd}
+        className={cn("group relative flex w-28 flex-col gap-1", className)}
+      >
+        <div
+          className={cn(
+            "relative aspect-square overflow-hidden rounded-sm bg-muted ring-1 ring-border",
+            status === "error" && "ring-2 ring-danger",
+          )}
+        >
           {previewUrl ? (
             <img src={previewUrl} alt="" className="size-full object-cover" />
           ) : (
@@ -120,7 +132,9 @@ export function Attachment({
             </span>
           )}
         </div>
-        <figcaption className={cn("min-w-0 truncate text-xs", status === "error" ? "text-danger" : "text-muted-foreground")}>
+        <figcaption
+          className={cn("min-w-0 truncate text-xs", status === "error" ? "text-danger" : "text-muted-foreground")}
+        >
           {status === "error" ? (error ?? l.failed) : <FileName name={name} />}
         </figcaption>
       </figure>
@@ -141,7 +155,16 @@ export function Attachment({
         <FileTypeIcon name={name} variant="icon" size="sm" />
         <span className="flex min-w-0 flex-col leading-tight">
           <FileName name={name} className="text-sm" />
-          {meta && <span className={cn("truncate text-xs tabular-nums", status === "error" ? "text-danger" : "text-muted-foreground")}>{meta}</span>}
+          {meta && (
+            <span
+              className={cn(
+                "truncate text-xs tabular-nums",
+                status === "error" ? "text-danger" : "text-muted-foreground",
+              )}
+            >
+              {meta}
+            </span>
+          )}
         </span>
         {actions}
       </span>
@@ -167,7 +190,12 @@ export function Attachment({
             <span className="text-xs text-muted-foreground tabular-nums">{l.percent(progress ?? 0)}</span>
           </span>
         ) : (
-          <span className={cn("flex items-center gap-2 text-xs tabular-nums", status === "error" ? "text-danger" : "text-muted-foreground")}>
+          <span
+            className={cn(
+              "flex items-center gap-2 text-xs tabular-nums",
+              status === "error" ? "text-danger" : "text-muted-foreground",
+            )}
+          >
             {status === "error" && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
             {meta}
           </span>
@@ -194,14 +222,25 @@ function FileName({ name, className }: { name: string; className?: string }) {
   )
 }
 
-function IconAction({ label, onClick, icon: Icon, className }: { label: string; onClick: () => void; icon: React.ElementType; className?: string }) {
+function IconAction({
+  label,
+  onClick,
+  icon: Icon,
+  className,
+}: {
+  label: string
+  onClick: () => void
+  icon: React.ElementType
+  className?: string
+}) {
   return (
-    <button data-slot="attachment-action"
+    <button
+      data-slot="attachment-action"
       type="button"
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "press flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground",
+        "flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground",
         className,
       )}
     >

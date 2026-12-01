@@ -17,7 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # The same image the story checks run in, so baselines and checks render with the same fonts.
-    container: { image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579" }
+    container:
+      {
+        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+      }
     env: { HOME: /root }
     strategy:
       fail-fast: true
@@ -45,7 +48,10 @@ jobs:
   thumbs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container: { image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579" }
+    container:
+      {
+        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+      }
     env: { HOME: /root }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -62,7 +68,10 @@ jobs:
   block-thumbs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    container: { image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579" }
+    container:
+      {
+        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+      }
     env: { HOME: /root }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -84,7 +93,12 @@ jobs:
       # token is allowed: its checks land on the new commit, so the pull request shows them.
       actions: write
     timeout-minutes: 10
-    env: { BASE: "${{ github.ref_name }}", HEAD: "ci/visual-baseline-${{ github.run_id }}", GH_TOKEN: "${{ github.token }}" }
+    env:
+      {
+        BASE: "${{ github.ref_name }}",
+        HEAD: "ci/visual-baseline-${{ github.run_id }}",
+        GH_TOKEN: "${{ github.token }}",
+      }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { fetch-depth: 0 }

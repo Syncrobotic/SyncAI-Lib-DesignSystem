@@ -1,4 +1,4 @@
-// @syncrobotic/incident-detail v0.61.0 · update: npx shadcn add @syncrobotic/incident-detail --overwrite
+// @syncrobotic/incident-detail v0.64.0 · update: npx shadcn add @syncrobotic/incident-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,12 @@ import { formatAbsolute, formatDuration, toTime } from "@/registry/syncrobotic/l
 import { StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { LoadMore } from "@/registry/syncrobotic/ui/load-more"
@@ -180,7 +185,12 @@ export function IncidentDetailContent({
   const age = started !== null && now !== null ? formatDuration(Math.max(0, now - started), { locale }) : ""
 
   return (
-    <DataState state={state === "ready" && !incident ? "loading" : state} error={error} onRetry={onRetry} labels={l.data}>
+    <DataState
+      state={state === "ready" && !incident ? "loading" : state}
+      error={error}
+      onRetry={onRetry}
+      labels={l.data}
+    >
       {incident && (
         <div data-slot="incident-detail" className="grid gap-6 lg:grid-cols-[1fr_20rem]">
           <div className="flex min-w-0 flex-col gap-6">
@@ -195,7 +205,11 @@ export function IncidentDetailContent({
             </Stepper>
 
             {onPost && (mayWrite || denied === "disabled") && (
-              <form noValidate onSubmit={(e) => void post(e)} className="flex flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
+              <form
+                noValidate
+                onSubmit={(e) => void post(e)}
+                className="flex flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border"
+              >
                 <Field label={l.post}>
                   <Textarea rows={3} value={text} disabled={!mayWrite} onChange={(e) => setText(e.target.value)} />
                 </Field>
@@ -221,7 +235,12 @@ export function IncidentDetailContent({
                       </span>
                     )}
                     <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                      <Button type="submit" loading={busy} disabled={mayWrite && empty} aria-describedby={empty && mayWrite ? reasonId : undefined}>
+                      <Button
+                        type="submit"
+                        loading={busy}
+                        disabled={mayWrite && empty}
+                        aria-describedby={empty && mayWrite ? reasonId : undefined}
+                      >
                         {l.postButton}
                       </Button>
                     </PermissionGate>
@@ -241,13 +260,25 @@ export function IncidentDetailContent({
               </h3>
               <Timeline>
                 {updates.items.map((u) => (
-                  <TimelineItem key={u.id} time={when(u.at)} dateTime={u.at} title={u.state ? l.moved(u.who, l.phases[u.state]) : u.who}>
+                  <TimelineItem
+                    key={u.id}
+                    time={when(u.at)}
+                    dateTime={u.at}
+                    title={u.state ? l.moved(u.who, l.phases[u.state]) : u.who}
+                  >
                     {u.text}
                   </TimelineItem>
                 ))}
               </Timeline>
               {onLoadOlder && updates.total > updates.items.length && (
-                <LoadMore shown={updates.items.length} total={updates.total} step={updates.items.length || 1} onMore={() => void onLoadOlder()} loading={loadingOlder} locale={locale} />
+                <LoadMore
+                  shown={updates.items.length}
+                  total={updates.total}
+                  step={updates.items.length || 1}
+                  onMore={() => void onLoadOlder()}
+                  loading={loadingOlder}
+                  locale={locale}
+                />
               )}
             </section>
           </div>
@@ -288,7 +319,19 @@ export const sampleIncident: IncidentRecord = {
 }
 
 export const sampleIncidentUpdates: IncidentUpdate[] = [
-  { id: "u3", at: at(12), who: "Kai Chen", text: "Facilities say the door controller lost power. Electrician on the way, about 30 min.", state: "investigating" },
+  {
+    id: "u3",
+    at: at(12),
+    who: "Kai Chen",
+    text: "Facilities say the door controller lost power. Electrician on the way, about 30 min.",
+    state: "investigating",
+  },
   { id: "u2", at: at(6), who: "Kai Chen", text: "Taking this. 9E37 is safe at checkpoint 2, waiting." },
-  { id: "u1", at: at(1), who: "System", text: "Declared from alarm: Patrol dog 9E37 stopped at door C3.", state: "declared" },
+  {
+    id: "u1",
+    at: at(1),
+    who: "System",
+    text: "Declared from alarm: Patrol dog 9E37 stopped at door C3.",
+    state: "declared",
+  },
 ]

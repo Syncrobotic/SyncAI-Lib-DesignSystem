@@ -1,18 +1,35 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { citationsLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { CitationMarker, Citations, CitationSources, citationLocation, citationMarker, type CitationSource } from "@/registry/syncrobotic/ui/citations"
+import {
+  CitationMarker,
+  Citations,
+  CitationSources,
+  citationLocation,
+  citationMarker,
+  type CitationSource,
+} from "@/registry/syncrobotic/ui/citations"
 import { Markdown } from "@/registry/syncrobotic/ui/markdown"
 
 afterEach(cleanup)
 
 const sources: CitationSource[] = [
-  { title: "Docking manual", url: "https://www.docs.example.com/manual/docking", snippet: "The plate must be clear of objects within 30 cm." },
+  {
+    title: "Docking manual",
+    url: "https://www.docs.example.com/manual/docking",
+    snippet: "The plate must be clear of objects within 30 cm.",
+  },
   { title: "Site map, aisle 4", location: "site-maps.pdf, page 12" },
   { title: "Night shift log", url: "ftp://files.example.com/log.txt" },
 ]
 
-function Answer({ text = "The plate is clear [1] and the box is outside the path [2]. See also [1].", onActiveChange }: { text?: string; onActiveChange?: (n: number | null) => void }) {
+function Answer({
+  text = "The plate is clear [1] and the box is outside the path [2]. See also [1].",
+  onActiveChange,
+}: {
+  text?: string
+  onActiveChange?: (n: number | null) => void
+}) {
   return (
     <Citations sources={sources} onActiveChange={onActiveChange}>
       <Markdown text={text} cite={citationMarker} />
@@ -23,7 +40,10 @@ function Answer({ text = "The plate is clear [1] and the box is outside the path
 
 const marker = (name: string, i = 0) => screen.getAllByRole("link", { name })[i]!
 const entry = (n: number) => document.querySelectorAll<HTMLLIElement>("[data-slot=citation-source]")[n - 1]!
-const lit = () => [...document.querySelectorAll("[data-active]")].map((el) => `${el.getAttribute("data-slot")}:${el.textContent?.slice(0, 1)}`)
+const lit = () =>
+  [...document.querySelectorAll("[data-active]")].map(
+    (el) => `${el.getAttribute("data-slot")}:${el.textContent?.slice(0, 1)}`,
+  )
 // Keyboard focus: jsdom has no :focus-visible, so treat every focus as from the keyboard.
 const matches = Element.prototype.matches
 const keyboard = () =>

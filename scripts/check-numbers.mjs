@@ -23,8 +23,14 @@ const walk = (dir) =>
   })
 
 const RULES = [
-  { re: /\.toLocaleString\(/, msg: "toLocaleString: use formatCount (a count) or formatNumber (any other number) from @syncrobotic/format-number" },
-  { re: /new Intl\.NumberFormat\(/, msg: "Intl.NumberFormat: use formatNumber or numberFormat from @syncrobotic/format-number" },
+  {
+    re: /\.toLocaleString\(/,
+    msg: "toLocaleString: use formatCount (a count) or formatNumber (any other number) from @syncrobotic/format-number",
+  },
+  {
+    re: /new Intl\.NumberFormat\(/,
+    msg: "Intl.NumberFormat: use formatNumber or numberFormat from @syncrobotic/format-number",
+  },
 ]
 
 let bad = 0

@@ -130,7 +130,8 @@ describe("pointCloudGizmoLayout", () => {
 
   it("never lets two words cover each other, at any angle", () => {
     for (let yaw = 0; yaw < 2 * Math.PI; yaw += Math.PI / 16)
-      for (const pitch of [-1.4, -0.6, 0, 0.3, 0.8, 1.4]) expect(overlaps(boxes({ target: [0, 0, 0], yaw, pitch, distance: 5 }))).toBe(false)
+      for (const pitch of [-1.4, -0.6, 0, 0.3, 0.8, 1.4])
+        expect(overlaps(boxes({ target: [0, 0, 0], yaw, pitch, distance: 5 }))).toBe(false)
   })
 
   it("puts each word past its arm's tip", () => {
@@ -246,7 +247,11 @@ describe("PointCloud without WebGL2", () => {
       <PointCloud
         label="Lidar avant"
         points={pts}
-        labels={{ noWebGL: "Ce navigateur ne peut pas afficher la 3D.", count: (n) => `${n} points`, bounds: () => "étendue" }}
+        labels={{
+          noWebGL: "Ce navigateur ne peut pas afficher la 3D.",
+          count: (n) => `${n} points`,
+          bounds: () => "étendue",
+        }}
       />,
     )
     expect(screen.getByText("Ce navigateur ne peut pas afficher la 3D.")).toBeTruthy()
@@ -283,7 +288,9 @@ describe("PointCloud states", () => {
   it("goes stale after staleAfterMs without a new cloud, with when the last one arrived, and a new cloud clears it", () => {
     const at = new Date(2026, 10, 21, 14, 2, 31).getTime()
     vi.useFakeTimers({ now: at + 500, toFake: ["setTimeout", "clearTimeout", "Date"] })
-    const { container, rerender } = render(<PointCloud label="Front lidar" points={cloud(1, 1, 1)} staleAfterMs={2000} receivedAt={at} />)
+    const { container, rerender } = render(
+      <PointCloud label="Front lidar" points={cloud(1, 1, 1)} staleAfterMs={2000} receivedAt={at} />,
+    )
     const root = container.querySelector("[data-slot=point-cloud]")!
     expect(root.hasAttribute("data-stale")).toBe(false)
     act(() => void vi.advanceTimersByTime(1600))
@@ -298,13 +305,21 @@ describe("PointCloud states", () => {
 function fakeGl() {
   const fn = () => ({})
   return new Proxy({} as Record<string, unknown>, {
-    get: (_, prop) => (prop === "isContextLost" ? () => false : prop === "getParameter" ? () => null : typeof prop === "string" && /^[A-Z_0-9]+$/.test(prop) ? 1 : fn),
+    get: (_, prop) =>
+      prop === "isContextLost"
+        ? () => false
+        : prop === "getParameter"
+          ? () => null
+          : typeof prop === "string" && /^[A-Z_0-9]+$/.test(prop)
+            ? 1
+            : fn,
   })
 }
 
 /** WebGL2 through the stand-in; any other context (the 2D one the theme's colours are read through) is not there. */
 function withWebGL() {
-  vi.mocked(HTMLCanvasElement.prototype.getContext).mockImplementation(((type: string) => (type === "webgl2" ? fakeGl() : null)) as never)
+  vi.mocked(HTMLCanvasElement.prototype.getContext).mockImplementation(((type: string) =>
+    type === "webgl2" ? fakeGl() : null) as never)
 }
 
 describe("PointCloud with WebGL2", () => {
@@ -319,8 +334,14 @@ describe("PointCloud with WebGL2", () => {
     try {
       const loseContext = vi.fn()
       const gl = fakeGl()
-      const real = new Proxy(gl, { get: (t, p) => (p === "getExtension" ? (name: string) => (name === "WEBGL_lose_context" ? { loseContext } : {}) : t[p as string]) })
-      vi.mocked(HTMLCanvasElement.prototype.getContext).mockImplementation(((type: string) => (type === "webgl2" ? real : null)) as never)
+      const real = new Proxy(gl, {
+        get: (t, p) =>
+          p === "getExtension"
+            ? (name: string) => (name === "WEBGL_lose_context" ? { loseContext } : {})
+            : t[p as string],
+      })
+      vi.mocked(HTMLCanvasElement.prototype.getContext).mockImplementation(((type: string) =>
+        type === "webgl2" ? real : null) as never)
       const { unmount } = render(
         <React.StrictMode>
           <PointCloud label="Front lidar" points={pts} />
@@ -348,7 +369,8 @@ describe("PointCloud with WebGL2", () => {
   it("takes the arrows, + − and 0 on the view, and lets every other key through", () => {
     render(<PointCloud label="Front lidar" points={pts} />)
     const img = screen.getByRole("img")
-    for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "-", "0"]) expect(fireEvent.keyDown(img, { key })).toBe(false)
+    for (const key of ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "-", "0"])
+      expect(fireEvent.keyDown(img, { key })).toBe(false)
     expect(fireEvent.keyDown(img, { key: "ArrowLeft", shiftKey: true })).toBe(false)
     expect(fireEvent.keyDown(img, { key: "Tab" })).toBe(true)
     expect(fireEvent.keyDown(img, { key: "a" })).toBe(true)
@@ -368,7 +390,9 @@ describe("PointCloud with WebGL2", () => {
   })
 
   it("colours by intensity when it is given, and falls back to height when it is asked for without the array", () => {
-    const { container, rerender } = render(<PointCloud label="Front lidar" points={pts} intensity={new Float32Array([5, 80])} />)
+    const { container, rerender } = render(
+      <PointCloud label="Front lidar" points={pts} intensity={new Float32Array([5, 80])} />,
+    )
     const scale = () => container.querySelector("[data-slot=point-cloud-scale]")!.textContent
     expect(scale()).toContain("Intensity")
     expect(scale()).toContain("80")
@@ -407,7 +431,8 @@ function recordingGl(options: { failLinkAfter?: number } = {}) {
         calls.push({ name: prop, args })
         if (prop === "isContextLost") return false
         if (prop === "getParameter") return null
-        if (prop === "getProgramParameter") return options.failLinkAfter === undefined || ++links <= options.failLinkAfter
+        if (prop === "getProgramParameter")
+          return options.failLinkAfter === undefined || ++links <= options.failLinkAfter
         if (prop === "getSyncParameter") return "SIGNALED"
         return {}
       }
@@ -419,8 +444,10 @@ function recordingGl(options: { failLinkAfter?: number } = {}) {
     fillRect: () => {},
     getImageData: () => ({ data: new Uint8ClampedArray([40, 80, 120, 255]) }),
   }
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((type: string) => (type === "webgl2" ? gl : type === "2d" ? paint : null)) as never)
-  const count = (name: string, arg?: unknown) => calls.filter((c) => c.name === name && (arg === undefined || c.args.includes(arg))).length
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(((type: string) =>
+    type === "webgl2" ? gl : type === "2d" ? paint : null) as never)
+  const count = (name: string, arg?: unknown) =>
+    calls.filter((c) => c.name === name && (arg === undefined || c.args.includes(arg))).length
   return { calls, count, reset: () => void (calls.length = 0) }
 }
 
@@ -508,7 +535,8 @@ describe("PointCloud: pointer, wheel and forced colours", () => {
     vi.useFakeTimers()
   })
   const pts = cloud(0, 0, 0, 4, 2, 1)
-  const gizmo = (container: HTMLElement) => [...container.querySelectorAll("[data-slot=point-cloud-axes] line")].map((l) => l.getAttribute("x2")).join()
+  const gizmo = (container: HTMLElement) =>
+    [...container.querySelectorAll("[data-slot=point-cloud-axes] line")].map((l) => l.getAttribute("x2")).join()
 
   it("ends the drag when the pointer capture is lost, so moving over the view afterwards does not turn it", () => {
     recordingGl()
@@ -554,7 +582,12 @@ describe("PointCloud: pointer, wheel and forced colours", () => {
     expect(new Set(pointCloudPaletteSources("none").ramp)).toEqual(new Set(["var(--map-point)"]))
 
     const listened: string[] = []
-    vi.stubGlobal("matchMedia", (q: string) => ({ matches: false, media: q, addEventListener: () => listened.push(q), removeEventListener: () => {} }))
+    vi.stubGlobal("matchMedia", (q: string) => ({
+      matches: false,
+      media: q,
+      addEventListener: () => listened.push(q),
+      removeEventListener: () => {},
+    }))
     recordingGl()
     render(<PointCloud label="Front lidar" points={pts} />)
     expect(listened).toContain("(forced-colors: active)")

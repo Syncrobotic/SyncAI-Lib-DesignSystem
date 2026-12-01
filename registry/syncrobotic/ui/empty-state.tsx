@@ -1,4 +1,4 @@
-// @syncrobotic/empty-state v0.53.0 · update: npx shadcn add @syncrobotic/empty-state --overwrite
+// @syncrobotic/empty-state v0.64.0 · update: npx shadcn add @syncrobotic/empty-state --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
@@ -53,7 +53,7 @@ export function EmptyState({
       <div className="flex flex-col gap-1">
         {/* Centred lines balanced, so a description never ends on one word alone. */}
         <p className={cn("font-medium text-balance text-foreground", s === "inline" && "text-sm")}>{title}</p>
-        {description && <p className="text-sm text-balance text-muted-foreground wrap-anywhere">{description}</p>}
+        {description && <p className="text-sm text-balance wrap-anywhere text-muted-foreground">{description}</p>}
       </div>
       {action}
     </div>

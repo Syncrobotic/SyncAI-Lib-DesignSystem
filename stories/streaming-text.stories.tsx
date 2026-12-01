@@ -87,7 +87,14 @@ export const StreamingTextReasoning: S = {
 export const StreamingTextReasoningOpen: S = {
   render: () => (
     <Panel>
-      <StreamingText text={answer} reasoning={reasoning} defaultReasoningOpen phase="done" durationMs={4800} firstTokenMs={2900} />
+      <StreamingText
+        text={answer}
+        reasoning={reasoning}
+        defaultReasoningOpen
+        phase="done"
+        durationMs={4800}
+        firstTokenMs={2900}
+      />
     </Panel>
   ),
 }
@@ -104,17 +111,32 @@ export const StreamingTextMarkdown: S = {
   ),
 }
 
-const zhAnswer = "大致淨空。充電座平台清楚可見，沒有雜物，充電接點也沒有被遮住。\n\n平台左側約 40 公分處有一個紙箱。它不在對接路徑上，但機器人靠近時左側可能會擦到它。"
+const zhAnswer =
+  "大致淨空。充電座平台清楚可見，沒有雜物，充電接點也沒有被遮住。\n\n平台左側約 40 公分處有一個紙箱。它不在對接路徑上，但機器人靠近時左側可能會擦到它。"
 
 /** In Traditional Chinese: `streamingTextLabels` from labels-zh-tw, with the locale for the numbers. */
 export const StreamingTextZhTw: S = {
   render: () => (
     <div className="flex w-full flex-col gap-4">
       <Panel>
-        <StreamingText text={zhAnswer} phase="done" durationMs={2400} firstTokenMs={310} labels={streamingTextLabels} locale={zhTW} />
+        <StreamingText
+          text={zhAnswer}
+          phase="done"
+          durationMs={2400}
+          firstTokenMs={310}
+          labels={streamingTextLabels}
+          locale={zhTW}
+        />
       </Panel>
       <Panel>
-        <StreamingText text="" phase="queued" queuePosition={2} onStop={noop} labels={streamingTextLabels} locale={zhTW} />
+        <StreamingText
+          text=""
+          phase="queued"
+          queuePosition={2}
+          onStop={noop}
+          labels={streamingTextLabels}
+          locale={zhTW}
+        />
       </Panel>
     </div>
   ),
@@ -138,7 +160,14 @@ export const StreamingTextLive: S = {
   },
 }
 
-type Live = { phase: StreamingTextPhase; text: string; position?: number; startedAt?: number; firstTokenAt?: number; finishedAt?: number }
+type Live = {
+  phase: StreamingTextPhase
+  text: string
+  position?: number
+  startedAt?: number
+  firstTokenAt?: number
+  finishedAt?: number
+}
 
 function LiveAnswer({ onAgain }: { onAgain: () => void }) {
   const [state, setState] = React.useState<Live>({ phase: "queued", text: "", position: 2 })
@@ -154,7 +183,12 @@ function LiveAnswer({ onAgain }: { onAgain: () => void }) {
         setState((s) => ({ ...s, phase: "done", text: answer, finishedAt: performance.now() }))
         return
       }
-      setState((s) => ({ ...s, phase: "streaming", text: words.slice(0, i).join(""), firstTokenAt: s.firstTokenAt ?? performance.now() }))
+      setState((s) => ({
+        ...s,
+        phase: "streaming",
+        text: words.slice(0, i).join(""),
+        firstTokenAt: s.firstTokenAt ?? performance.now(),
+      }))
       timer = setTimeout(chunk, 90)
     }
     timer = setTimeout(() => {

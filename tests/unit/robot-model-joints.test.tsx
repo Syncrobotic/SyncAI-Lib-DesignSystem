@@ -119,7 +119,9 @@ describe("words for mimic, planar and floating joints", () => {
     expect([...highlightedLinks(info, ["finger_right"])]).toEqual(["finger_right_link"])
     expect(jointValueOf("finger_right", info, { finger_left: 0.03 })).toBeCloseTo(-0.03)
     expect(jointValueOf("finger_right", info, { finger_right: -0.01 })).toBeCloseTo(-0.01)
-    expect(describeHighlight("finger_right", info, { finger_left: 0.03 }, l)).toBe("finger_right at −30 mm, limits −40 mm to 0 mm")
+    expect(describeHighlight("finger_right", info, { finger_left: 0.03 }, l)).toBe(
+      "finger_right at −30 mm, limits −40 mm to 0 mm",
+    )
     expect(describeHighlight("pad", info, { finger_left: 0.03 }, l)).toBe("pad at 16 mm, limits 0 mm to 10 mm")
   })
 
@@ -127,11 +129,15 @@ describe("words for mimic, planar and floating joints", () => {
     expect(jointValueWords([0.12, -0.04, Math.PI / 6], "planar", l)).toBe("x 120 mm, y −40 mm, θ 30°")
     expect(jointValueWords(0.12, "planar", l)).toBe("x 120 mm")
     expect(l.jointValue(0.12, "planar")).toBe("120 mm")
-    expect(describeHighlight("base_planar", info, { base_planar: [0.12, -0.04, Math.PI / 6] }, l)).toBe("base_planar at x 120 mm, y −40 mm, θ 30°")
+    expect(describeHighlight("base_planar", info, { base_planar: [0.12, -0.04, Math.PI / 6] }, l)).toBe(
+      "base_planar at x 120 mm, y −40 mm, θ 30°",
+    )
   })
 
   it("writes all six components of a floating joint, each with its unit", () => {
-    expect(jointValueWords([1, 0, 0.5, 0, Math.PI / 2, -Math.PI], "floating", l)).toBe("x 1000 mm, y 0 mm, z 500 mm, roll 0°, pitch 90°, yaw −180°")
+    expect(jointValueWords([1, 0, 0.5, 0, Math.PI / 2, -Math.PI], "floating", l)).toBe(
+      "x 1000 mm, y 0 mm, z 500 mm, roll 0°, pitch 90°, yaw −180°",
+    )
     expect(jointValueWords([NaN, NaN], "floating", l)).toBeUndefined()
   })
 
@@ -142,7 +148,13 @@ describe("words for mimic, planar and floating joints", () => {
   })
 
   it("lists planar joints with their units in the fallback and marks the row a highlighted mimic joint follows", async () => {
-    render(<RobotModel urdf={urdf} joints={{ base_planar: [0.12, -0.04, Math.PI / 6], finger_left: 0.03 }} highlight={["finger_right"]} />)
+    render(
+      <RobotModel
+        urdf={urdf}
+        joints={{ base_planar: [0.12, -0.04, Math.PI / 6], finger_left: 0.03 }}
+        highlight={["finger_right"]}
+      />,
+    )
     await flush()
     const list = screen.getByRole("region", { name: "Joint positions" })
     expect(list.textContent).toContain("x 120 mm, y −40 mm, θ 30°")

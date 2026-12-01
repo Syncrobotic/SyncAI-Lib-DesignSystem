@@ -1,4 +1,4 @@
-// @syncrobotic/auth-passkey v0.62.0 · update: npx shadcn add @syncrobotic/auth-passkey --overwrite
+// @syncrobotic/auth-passkey v0.64.0 · update: npx shadcn add @syncrobotic/auth-passkey --overwrite
 "use client"
 
 import * as React from "react"
@@ -89,8 +89,20 @@ export type AuthPasskeyContentProps = {
 type Step = "passkey" | "waiting" | "failed" | "code" | "register" | "done"
 
 /** Passkey sign-in with a code as the way back in, from your callbacks; errors by `code`, focus on the field in error. */
-export function AuthPasskeyContent({ product = "Fleet console", onPasskey, onCode, onRegister, onSignedIn, labels, className }: AuthPasskeyContentProps) {
-  const l = { ...defaultAuthPasskeyLabels, ...labels, errors: { ...defaultAuthPasskeyLabels.errors, ...labels?.errors } }
+export function AuthPasskeyContent({
+  product = "Fleet console",
+  onPasskey,
+  onCode,
+  onRegister,
+  onSignedIn,
+  labels,
+  className,
+}: AuthPasskeyContentProps) {
+  const l = {
+    ...defaultAuthPasskeyLabels,
+    ...labels,
+    errors: { ...defaultAuthPasskeyLabels.errors, ...labels?.errors },
+  }
   const [step, setStep] = React.useState<Step>("passkey")
   const [problem, setProblem] = React.useState<string>()
   const [code, setCode] = React.useState("")
@@ -103,7 +115,8 @@ export function AuthPasskeyContent({ product = "Fleet console", onPasskey, onCod
   const form = React.useRef<HTMLFormElement>(null)
   const status = React.useRef<HTMLParagraphElement>(null)
   React.useEffect(() => {
-    if (attempt) form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
+    if (attempt)
+      form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
   }, [attempt])
   React.useEffect(() => {
     if (step === "done" || step === "register") status.current?.focus()
@@ -167,12 +180,22 @@ export function AuthPasskeyContent({ product = "Fleet console", onPasskey, onCod
   }
 
   return (
-    <main className={cn("flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4", className)}>
+    <main
+      className={cn(
+        "flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4",
+        className,
+      )}
+    >
       <div className="flex w-full max-w-sm flex-col gap-6">
         <PageHeader title={l.title(product)} description={l.description} className="pb-0" />
 
         {/* Mounted from the start, empty and out of the flow until signed in, so its message is announced. */}
-        <p ref={status} role="status" tabIndex={-1} className={step === "done" || step === "register" ? "animate-appear text-sm" : "sr-only"}>
+        <p
+          ref={status}
+          role="status"
+          tabIndex={-1}
+          className={step === "done" || step === "register" ? "animate-appear text-sm" : "sr-only"}
+        >
           {step === "done" || step === "register" ? said : ""}
         </p>
 
@@ -196,7 +219,12 @@ export function AuthPasskeyContent({ product = "Fleet console", onPasskey, onCod
             </Button>
           </div>
         ) : step === "done" ? null : step === "code" ? (
-          <form ref={form} noValidate onSubmit={(e) => void submitCode(e)} className="flex animate-appear flex-col gap-4">
+          <form
+            ref={form}
+            noValidate
+            onSubmit={(e) => void submitCode(e)}
+            className="flex animate-appear flex-col gap-4"
+          >
             <Field label={l.code} error={codeError}>
               <InputOTP
                 maxLength={6}
@@ -285,5 +313,11 @@ export function AuthPasskey({
   onCode?: (code: string) => Promise<boolean>
 }) {
   const reply = useSampleReply()
-  return <AuthPasskeyContent product={product} onPasskey={onPasskey ?? (() => reply(900, false))} onCode={onCode ?? ((code) => reply(600, code === "123456"))} />
+  return (
+    <AuthPasskeyContent
+      product={product}
+      onPasskey={onPasskey ?? (() => reply(900, false))}
+      onCode={onCode ?? ((code) => reply(600, code === "123456"))}
+    />
+  )
 }

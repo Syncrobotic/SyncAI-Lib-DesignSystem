@@ -1,4 +1,4 @@
-// @syncrobotic/list-query v0.55.0 · update: npx shadcn add @syncrobotic/list-query --overwrite
+// @syncrobotic/list-query v0.64.0 · update: npx shadcn add @syncrobotic/list-query --overwrite
 /**
  * The query a server-paged list sends (page, limit, sortBy, order, search) and the page it gets back (items, total),
  * read from and written to URLSearchParams. The URL, the request and a server render share this one grammar. Counts
@@ -34,7 +34,14 @@ export type ListQueryOptions = {
 
 export const defaultListQuery = { page: 1, limit: 20 } as const
 
-const keysOf = (o?: ListQueryOptions): ListQueryKeys => ({ page: "page", limit: "limit", sortBy: "sortBy", order: "order", search: "search", ...o?.keys })
+const keysOf = (o?: ListQueryOptions): ListQueryKeys => ({
+  page: "page",
+  limit: "limit",
+  sortBy: "sortBy",
+  order: "order",
+  search: "search",
+  ...o?.keys,
+})
 
 /** A query string, URLSearchParams, or a framework's `searchParams` object (a key may hold several values). */
 export type ListQueryInput = string | URLSearchParams | Record<string, string | string[] | undefined>
@@ -42,7 +49,8 @@ export type ListQueryInput = string | URLSearchParams | Record<string, string | 
 function toParams(input: ListQueryInput): URLSearchParams {
   if (typeof input === "string" || input instanceof URLSearchParams) return new URLSearchParams(input)
   const params = new URLSearchParams()
-  for (const [k, v] of Object.entries(input)) for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) params.append(k, one)
+  for (const [k, v] of Object.entries(input))
+    for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) params.append(k, one)
   return params
 }
 
@@ -75,7 +83,10 @@ export function parseListQuery(input: ListQueryInput, options?: ListQueryOptions
  * to the defaults are left out, so the first page of an unfiltered list has a clean URL; `complete: true` writes every
  * field, for an API request. `order` goes out only with a `sortBy`.
  */
-export function serializeListQuery(query: Partial<ListQuery>, options?: ListQueryOptions & { base?: ListQueryInput; complete?: boolean }): URLSearchParams {
+export function serializeListQuery(
+  query: Partial<ListQuery>,
+  options?: ListQueryOptions & { base?: ListQueryInput; complete?: boolean },
+): URLSearchParams {
   const p = options?.base ? toParams(options.base) : new URLSearchParams()
   const k = keysOf(options)
   const d = { ...defaultListQuery, ...options?.defaults }

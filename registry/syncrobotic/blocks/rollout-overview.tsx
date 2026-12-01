@@ -1,4 +1,4 @@
-// @syncrobotic/rollout-overview v0.61.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
+// @syncrobotic/rollout-overview v0.64.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,8 +10,17 @@ import type { DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
@@ -90,7 +99,12 @@ export const defaultRolloutOverviewLabels: RolloutOverviewLabels = {
   errors: {},
 }
 
-const tone: Record<RolloutRobotState, Status> = { updated: "normal", updating: "active", failed: "danger", waiting: "offline" }
+const tone: Record<RolloutRobotState, Status> = {
+  updated: "normal",
+  updating: "active",
+  failed: "danger",
+  waiting: "offline",
+}
 
 export type RolloutOverviewContentProps = {
   rollout?: Rollout | null
@@ -164,8 +178,18 @@ export function RolloutOverviewContent({
   // One list of columns for the table and the phone rows: the robot is the row's title, its state the trailing shape and
   // word, and the progress and detail the line under it.
   const columns: ResponsiveTableColumn<RolloutRobot>[] = [
-    { id: "robot", header: l.columns.robot, cell: (r) => <span className="font-medium">{r.robot}</span>, phoneCell: (r) => r.robot },
-    { id: "state", header: l.columns.state, cell: (r) => <InlineStatus status={tone[r.state]}>{l.states[r.state]}</InlineStatus>, phone: "trailing" },
+    {
+      id: "robot",
+      header: l.columns.robot,
+      cell: (r) => <span className="font-medium">{r.robot}</span>,
+      phoneCell: (r) => r.robot,
+    },
+    {
+      id: "state",
+      header: l.columns.state,
+      cell: (r) => <InlineStatus status={tone[r.state]}>{l.states[r.state]}</InlineStatus>,
+      phone: "trailing",
+    },
     {
       id: "progress",
       header: l.columns.progress,
@@ -185,11 +209,23 @@ export function RolloutOverviewContent({
     { id: "note", header: l.columns.note, cell: (r) => r.note, className: "whitespace-normal text-muted-foreground" },
   ]
 
-  const action = (key: string, fn: (() => Promise<void>) | undefined, icon: React.ReactNode, word: string, variant: "ghost" | "secondary") =>
+  const action = (
+    key: string,
+    fn: (() => Promise<void>) | undefined,
+    icon: React.ReactNode,
+    word: string,
+    variant: "ghost" | "secondary",
+  ) =>
     fn && (
       <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
         {/* Icon-only on a phone, so the row keeps its room; the words come back from 640 px. */}
-        <Button size="sm" variant={variant} className="max-sm:w-(--h-sm) max-sm:px-0" loading={busy === key} onClick={() => void run(key, fn)}>
+        <Button
+          size="sm"
+          variant={variant}
+          className="max-sm:w-(--h-sm) max-sm:px-0"
+          loading={busy === key}
+          onClick={() => void run(key, fn)}
+        >
           {icon}
           <span className="max-sm:sr-only">{word}</span>
         </Button>
@@ -197,13 +233,20 @@ export function RolloutOverviewContent({
     )
 
   return (
-    <DataState state={state === "ready" && !rollout ? "loading" : state} error={error} onRetry={onRetry} labels={l.data}>
+    <DataState
+      state={state === "ready" && !rollout ? "loading" : state}
+      error={error}
+      onRetry={onRetry}
+      labels={l.data}
+    >
       {rollout && (
         <div data-slot="rollout-overview" className="flex flex-col gap-6">
           <div className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-sm font-medium">
-                {rollout.paused ? l.pausedAt(rollout.stage, rollout.pausedBy) : l.stageOf(rollout.stage, rollout.stages.length, rollout.stages[rollout.stage - 1]?.name ?? "")}
+                {rollout.paused
+                  ? l.pausedAt(rollout.stage, rollout.pausedBy)
+                  : l.stageOf(rollout.stage, rollout.stages.length, rollout.stages[rollout.stage - 1]?.name ?? "")}
               </span>
               <span className="flex items-center gap-2">
                 {action("rollback", onRollBack, <Undo2 aria-hidden="true" />, l.rollBack, "ghost")}
@@ -213,8 +256,18 @@ export function RolloutOverviewContent({
               </span>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm text-muted-foreground tabular-nums">{l.progress(n(rollout.updated), n(rollout.total), n(rollout.failed))}</span>
-              {thresholds && <FreshnessStamp lastAt={rollout.reportedAt} thresholds={thresholds} locale={locale} timeZone={timeZone} labels={l.freshness} />}
+              <span className="text-sm text-muted-foreground tabular-nums">
+                {l.progress(n(rollout.updated), n(rollout.total), n(rollout.failed))}
+              </span>
+              {thresholds && (
+                <FreshnessStamp
+                  lastAt={rollout.reportedAt}
+                  thresholds={thresholds}
+                  locale={locale}
+                  timeZone={timeZone}
+                  labels={l.freshness}
+                />
+              )}
             </div>
             <Stepper value={rollout.stage} size="sm">
               {rollout.stages.map((s) => (
@@ -235,12 +288,19 @@ export function RolloutOverviewContent({
               {/* The cards share their rows (subgrid), so a title on two lines moves every value down with it, never one alone. */}
               <ul className="grid gap-3 sm:grid-cols-3">
                 {gates.map((g) => (
-                  <li key={g.name} className="flex flex-col gap-1 rounded-md bg-card p-4 ring-1 ring-border sm:row-span-3 sm:grid sm:grid-rows-subgrid">
+                  <li
+                    key={g.name}
+                    className="flex flex-col gap-1 rounded-md bg-card p-4 ring-1 ring-border sm:row-span-3 sm:grid sm:grid-rows-subgrid"
+                  >
                     <span className="text-sm text-muted-foreground">{g.name}</span>
                     <span className="text-xl font-bold tabular-nums">{g.value}</span>
                     {/* A passing gate stays grey; a failing one takes the danger shape and word. */}
                     <span className="text-xs text-muted-foreground">
-                      {g.ok ? `${l.passing}: ${g.rule}` : <InlineStatus status="danger">{`${l.failing}: ${g.rule}`}</InlineStatus>}
+                      {g.ok ? (
+                        `${l.passing}: ${g.rule}`
+                      ) : (
+                        <InlineStatus status="danger">{`${l.failing}: ${g.rule}`}</InlineStatus>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -260,7 +320,13 @@ export function RolloutOverviewContent({
                   ? (r) =>
                       r.state === "failed" ? (
                         <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                          <Button size="sm" variant="secondary" aria-label={l.retryName(r.robot)} loading={busy === `retry:${r.id ?? r.robot}`} onClick={() => void run(`retry:${r.id ?? r.robot}`, () => onRetryRobot(r))}>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            aria-label={l.retryName(r.robot)}
+                            loading={busy === `retry:${r.id ?? r.robot}`}
+                            onClick={() => void run(`retry:${r.id ?? r.robot}`, () => onRetryRobot(r))}
+                          >
                             {l.retry}
                           </Button>
                         </PermissionGate>
@@ -269,7 +335,13 @@ export function RolloutOverviewContent({
               }
             />
             {robots.total > query.limit && (
-              <Pagination page={query.page - 1} pageSize={query.limit} total={robots.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+              <Pagination
+                page={query.page - 1}
+                pageSize={query.limit}
+                total={robots.total}
+                onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+                locale={locale}
+              />
             )}
           </section>
         </div>
@@ -299,7 +371,11 @@ export const sampleRolloutGates: RolloutGate[] = [
 ]
 
 export const sampleRolloutRobots: RolloutRobot[] = [
-  { robot: "Patrol dog 4A11", state: "failed", note: "Checksum mismatch after download. Still on 2.4.0, working normally." },
+  {
+    robot: "Patrol dog 4A11",
+    state: "failed",
+    note: "Checksum mismatch after download. Still on 2.4.0, working normally.",
+  },
   { robot: "Patrol dog 7F3A", state: "updating", progress: 62, note: "Installing, robot docked" },
   { robot: "Patrol dog 1715", state: "updating", progress: 18, note: "Downloading" },
   { robot: "Patrol dog DAA6", state: "updated", note: "2.4.1, health checks passed" },

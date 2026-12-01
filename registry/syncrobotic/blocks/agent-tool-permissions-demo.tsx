@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions-demo v0.63.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions-demo --overwrite
+// @syncrobotic/agent-tool-permissions-demo v0.64.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -23,7 +23,12 @@ type DemoProps = Partial<Omit<AgentToolPermissionsContentProps, "className" | "c
  * Which tools each AI agent may call (Auto, Ask or Blocked; robot-moving tools never Auto), with a confirmation before
  * a policy loosens and the call audit below.
  */
-export function AgentToolPermissions({ policies: initial = sampleToolPolicies, calls = sampleToolCalls, onSave, ...props }: DemoProps) {
+export function AgentToolPermissions({
+  policies: initial = sampleToolPolicies,
+  calls = sampleToolCalls,
+  onSave,
+  ...props
+}: DemoProps) {
   const [policies, setPolicies] = React.useState<ToolPolicies>(initial)
   const [agentFilter, setAgentFilter] = React.useState("all")
   const [query, setQuery] = React.useState<ListQuery>({ page: 1, limit: 20 })

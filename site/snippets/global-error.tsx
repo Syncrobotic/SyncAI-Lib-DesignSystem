@@ -11,7 +11,8 @@ import "./globals.css"
 // layout, so it brings what the layout gave every page: <html> and <body>, the font, the styles and the theme.
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
   // In production an error from the server arrives without its message, only a digest that matches the server's log.
-  const digest = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : undefined
+  const digest =
+    error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : undefined
 
   React.useEffect(() => {
     console.error(error) // or send it to your error reporting
@@ -34,7 +35,8 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
           body={
             digest ? (
               <>
-                Try again. If it keeps happening, send support this reference: <span className="font-mono text-foreground">{digest}</span>
+                Try again. If it keeps happening, send support this reference:{" "}
+                <span className="font-mono text-foreground">{digest}</span>
               </>
             ) : (
               "Try again. If it keeps happening, tell support what you were doing."

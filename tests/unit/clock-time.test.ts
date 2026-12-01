@@ -24,7 +24,15 @@ describe("formatClockTime", () => {
   it("with a locale: that locale's formatting, still 24-hour", () => {
     const d = new Date("2026-01-02T14:02:31Z")
     expect(formatClockTime(d, "en-US", "UTC")).toBe("14:02:31")
-    expect(formatClockTime(d, "zh-TW", "UTC")).toBe(d.toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone: "UTC" }))
+    expect(formatClockTime(d, "zh-TW", "UTC")).toBe(
+      d.toLocaleTimeString("zh-TW", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hourCycle: "h23",
+        timeZone: "UTC",
+      }),
+    )
     expect(formatClockTime(d, "zh-TW", "UTC")).toContain("14")
   })
 })

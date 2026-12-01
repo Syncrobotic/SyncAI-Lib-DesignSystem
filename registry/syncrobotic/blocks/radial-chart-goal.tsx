@@ -1,4 +1,4 @@
-// @syncrobotic/radial-chart-goal v0.53.0 · update: npx shadcn add @syncrobotic/radial-chart-goal --overwrite
+// @syncrobotic/radial-chart-goal v0.64.0 · update: npx shadcn add @syncrobotic/radial-chart-goal --overwrite
 "use client"
 
 import * as React from "react"
@@ -25,7 +25,14 @@ function Ring({
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg aria-hidden="true" width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-track in-data-[contrast=more]:stroke-input" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          className="stroke-track in-data-[contrast=more]:stroke-input"
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -56,7 +63,13 @@ export function RadialChartGoal() {
     <Card>
       <CardDataHeader title="Patrol coverage · today" />
       <div className="flex flex-wrap items-center gap-6">
-        <span role="meter" aria-label="Patrol coverage today" aria-valuemin={0} aria-valuemax={100} aria-valuenow={covered}>
+        <span
+          role="meter"
+          aria-label="Patrol coverage today"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={covered}
+        >
           <Ring value={covered} size={144} stroke={12} className="stroke-foreground">
             <span className="flex flex-col items-center">
               <span className="text-2xl font-bold tabular-nums">{covered} %</span>

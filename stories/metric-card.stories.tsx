@@ -9,11 +9,42 @@ type S = StoryObj
 export const MetricCardRow: S = {
   render: () => (
     <MetricGrid>
-      <MetricCard label="Robots online" value="12" unit="/ 14" delta="+1" trend="good" series={[9, 10, 10, 11, 11, 12, 12]} caption="2 docked for charging" />
-      <MetricCard label="Patrol hours" value="286" unit="h" delta="+8 %" trend="good" series={[210, 230, 228, 250, 262, 270, 286]} caption="Last 7 days" />
-      <MetricCard label="Events" value="24" delta="+6" trend="bad" series={[12, 15, 14, 18, 16, 18, 24]} caption="3 need review" />
+      <MetricCard
+        label="Robots online"
+        value="12"
+        unit="/ 14"
+        delta="+1"
+        trend="good"
+        series={[9, 10, 10, 11, 11, 12, 12]}
+        caption="2 docked for charging"
+      />
+      <MetricCard
+        label="Patrol hours"
+        value="286"
+        unit="h"
+        delta="+8 %"
+        trend="good"
+        series={[210, 230, 228, 250, 262, 270, 286]}
+        caption="Last 7 days"
+      />
+      <MetricCard
+        label="Events"
+        value="24"
+        delta="+6"
+        trend="bad"
+        series={[12, 15, 14, 18, 16, 18, 24]}
+        caption="3 need review"
+      />
       {/* A count or a total, never a level: a battery or storage level is a Meter. */}
-      <MetricCard label="Distance driven" value="1,284" unit="km" delta="−2 %" trend="flat" series={[1340, 1322, 1310, 1296, 1301, 1290, 1284]} caption="Last 7 days" />
+      <MetricCard
+        label="Distance driven"
+        value="1,284"
+        unit="km"
+        delta="−2 %"
+        trend="flat"
+        series={[1340, 1322, 1310, 1296, 1301, 1290, 1284]}
+        caption="Last 7 days"
+      />
     </MetricGrid>
   ),
 }
@@ -44,7 +75,15 @@ export const MetricCardTone: S = {
 export const MetricCardWithLink: S = {
   render: () => (
     <MetricGrid>
-      <MetricCard href="#robots" label="Robots online" value="12" unit="/ 14" delta="+1" trend="good" caption="2 docked for charging" />
+      <MetricCard
+        href="#robots"
+        label="Robots online"
+        value="12"
+        unit="/ 14"
+        delta="+1"
+        trend="good"
+        caption="2 docked for charging"
+      />
       <MetricCard href="#events" label="Events" value="24" delta="+6" trend="bad" caption="3 need review" />
     </MetricGrid>
   ),
@@ -66,7 +105,14 @@ export const MetricCardLoading: S = {
 export const MetricCardUnavailable: S = {
   render: () => (
     <MetricGrid>
-      <MetricCard label="Robots online" value="12" unit="/ 14" delta="+1" trend="good" caption="2 docked for charging" />
+      <MetricCard
+        label="Robots online"
+        value="12"
+        unit="/ 14"
+        delta="+1"
+        trend="good"
+        caption="2 docked for charging"
+      />
       <MetricCard label="Distance driven" unit="km" unavailable="Fleet telemetry paused since 14:02" />
     </MetricGrid>
   ),
@@ -77,7 +123,14 @@ export const MetricCardWithoutSparkline: S = {
   render: () => (
     <MetricGrid>
       <MetricCard label="Open incidents" value="2" caption="Both at Taoyuan plant" />
-      <MetricCard label="Avg. mission time" value="18" unit="min" delta="+0.3 min" trend="flat" caption="Within the usual range" />
+      <MetricCard
+        label="Avg. mission time"
+        value="18"
+        unit="min"
+        delta="+0.3 min"
+        trend="flat"
+        caption="Within the usual range"
+      />
     </MetricGrid>
   ),
 }

@@ -1,7 +1,12 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { streamingTextLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
-import { StreamingText, formatDuration, sentenceEnd, streamingTextTiming } from "@/registry/syncrobotic/ui/streaming-text"
+import {
+  StreamingText,
+  formatDuration,
+  sentenceEnd,
+  streamingTextTiming,
+} from "@/registry/syncrobotic/ui/streaming-text"
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "performance", "Date"] })
@@ -27,10 +32,19 @@ describe("words", () => {
   })
 
   it("takes durations over timestamps and drops what is unknown or negative", () => {
-    expect(streamingTextTiming({ startedAt: 1000, firstTokenAt: 1300, finishedAt: 3400 })).toEqual({ durationMs: 2400, firstTokenMs: 300 })
-    expect(streamingTextTiming({ startedAt: 1000, finishedAt: 3400, durationMs: 2000 })).toEqual({ durationMs: 2000, firstTokenMs: undefined })
+    expect(streamingTextTiming({ startedAt: 1000, firstTokenAt: 1300, finishedAt: 3400 })).toEqual({
+      durationMs: 2400,
+      firstTokenMs: 300,
+    })
+    expect(streamingTextTiming({ startedAt: 1000, finishedAt: 3400, durationMs: 2000 })).toEqual({
+      durationMs: 2000,
+      firstTokenMs: undefined,
+    })
     expect(streamingTextTiming({ firstTokenAt: 5 })).toEqual({ durationMs: undefined, firstTokenMs: undefined })
-    expect(streamingTextTiming({ startedAt: 10, finishedAt: 5 })).toEqual({ durationMs: undefined, firstTokenMs: undefined })
+    expect(streamingTextTiming({ startedAt: 10, finishedAt: 5 })).toEqual({
+      durationMs: undefined,
+      firstTokenMs: undefined,
+    })
   })
 
   it("ends a reading after the last whole sentence or line", () => {
@@ -107,7 +121,16 @@ describe("phases", () => {
   })
 
   it("takes zh-TW labels and a locale", () => {
-    render(<StreamingText text="大致淨空。" phase="done" durationMs={2400} firstTokenMs={310} labels={streamingTextLabels} locale="zh-TW" />)
+    render(
+      <StreamingText
+        text="大致淨空。"
+        phase="done"
+        durationMs={2400}
+        firstTokenMs={310}
+        labels={streamingTextLabels}
+        locale="zh-TW"
+      />,
+    )
     expect(words().textContent).toBe("已完成，耗時 2.4 秒 · 首個 token 0.3 秒")
     expect(screen.getByRole("article", { name: "回答" })).toBeTruthy()
   })
@@ -181,7 +204,8 @@ describe("announcements", () => {
 })
 
 describe('format="markdown"', () => {
-  const answer = "## Dock\n\nThe **plate** is clear. A `box` sits left.\n\n- Contacts: uncovered.\n\n```bash\nros2 topic echo /dock\n```\n\nDone [1]."
+  const answer =
+    "## Dock\n\nThe **plate** is clear. A `box` sits left.\n\n- Contacts: uncovered.\n\n```bash\nros2 topic echo /dock\n```\n\nDone [1]."
 
   it("renders the answer with Markdown while it streams, and plain text by default", () => {
     const { container, rerender } = render(<StreamingText text={answer} phase="streaming" format="markdown" />)
@@ -211,8 +235,22 @@ describe('format="markdown"', () => {
   })
 
   it("passes markdownProps to Markdown and leaves citations out of the reading", () => {
-    const { rerender } = render(<StreamingText text="" phase="streaming" format="markdown" markdownProps={{ cite: (n) => <sup key={n}>{n}</sup>, headingLevel: 4 }} />)
-    rerender(<StreamingText text={"# Title\n\nClear [1]. More"} phase="streaming" format="markdown" markdownProps={{ cite: (n) => <sup key={n}>{n}</sup>, headingLevel: 4 }} />)
+    const { rerender } = render(
+      <StreamingText
+        text=""
+        phase="streaming"
+        format="markdown"
+        markdownProps={{ cite: (n) => <sup key={n}>{n}</sup>, headingLevel: 4 }}
+      />,
+    )
+    rerender(
+      <StreamingText
+        text={"# Title\n\nClear [1]. More"}
+        phase="streaming"
+        format="markdown"
+        markdownProps={{ cite: (n) => <sup key={n}>{n}</sup>, headingLevel: 4 }}
+      />,
+    )
     expect(document.querySelector("h4")?.textContent).toBe("Title")
     expect(document.querySelector("sup")?.textContent).toBe("1")
     run(5000)

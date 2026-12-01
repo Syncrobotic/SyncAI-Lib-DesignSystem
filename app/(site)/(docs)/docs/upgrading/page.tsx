@@ -10,7 +10,8 @@ import { TokenTable, Pager } from "@/site/doc"
 import { H2, Inline, PageTitle, textLink } from "@/site/prose"
 import { VersionTable, type VersionRow } from "@/site/version-table"
 
-const description = "How SYNCROBOTIC components are versioned, how to see what a project has installed, and how to upgrade without losing local changes."
+const description =
+  "How SYNCROBOTIC components are versioned, how to see what a project has installed, and how to upgrade without losing local changes."
 
 export const metadata: Metadata = pageMeta({ title: "Versions and upgrades", description, path: "/docs/upgrading" })
 
@@ -55,7 +56,11 @@ export default function UpgradingPage() {
         head={["Change", "Version", "Example"]}
         rows={[
           ["Fix, no API change", "patch · 0.5.1", "Contrast fix, keyboard bug"],
-          ["New item, token or prop, or a compatible change of behaviour", "minor · 0.6.0", "Combobox, --space-section, a labels prop"],
+          [
+            "New item, token or prop, or a compatible change of behaviour",
+            "minor · 0.6.0",
+            "Combobox, --space-section, a labels prop",
+          ],
           ["Rename or remove a prop, token or item", "major (minor before 1.0)", "tone renamed"],
         ]}
       />
@@ -63,7 +68,11 @@ export default function UpgradingPage() {
         <Inline text="CI refuses a change to an item's files without a version bump and a changelog line, so the header never lies." />
       </p>
       <p className="max-w-3xl pt-3 text-sm text-muted-foreground">
-        <Inline text={"To compare an installed file with its source, check out the kit tag that shipped it: an item at `v0.24.0` is in the tag `v0.24.0`. Some older items carry a version no kit release was called, such as `slider` `v0.21.1`; `/r/kit-tags.json` maps each of those to its tag (`\"slider@0.21.1\": \"v0.24.0\"`)."} />
+        <Inline
+          text={
+            'To compare an installed file with its source, check out the kit tag that shipped it: an item at `v0.24.0` is in the tag `v0.24.0`. Some older items carry a version no kit release was called, such as `slider` `v0.21.1`; `/r/kit-tags.json` maps each of those to its tag (`"slider@0.21.1": "v0.24.0"`).'
+          }
+        />
       </p>
 
       <H2 id="cadence">Release cadence</H2>
@@ -82,7 +91,10 @@ export default function UpgradingPage() {
         head={["Criterion", "Evidence"]}
         rows={[
           ["Settled", "Shipped in each of the last ten releases, and no Breaking entry in them names it"],
-          ["Tested", "A unit test exercises it; a block's test renders its `Content` export from props, an example's test the example"],
+          [
+            "Tested",
+            "A unit test exercises it; a block's test renders its `Content` export from props, an example's test the example",
+          ],
           ["Measured", "A component's roles and Tab stops are in the accessibility data"],
           ["Documented", "Its page says when to use it and what to use instead; a block's type does"],
           ["Dependencies", "Every item it installs is stable"],
@@ -112,13 +124,19 @@ export default function UpgradingPage() {
           <a href="/docs/migrating-from-local-components" className={textLink}>
             From local components
           </a>
-          <span className="text-muted-foreground"> · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod</span>
+          <span className="text-muted-foreground">
+            {" "}
+            · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod
+          </span>
         </li>
         <li id="0-63">
           <a href="/docs/upgrading/0-63" className={textLink}>
             0.63: agent blocks and phone shells from your data
           </a>
-          <span className="text-muted-foreground"> · seven agent blocks and two phone shells take no sample defaults</span>
+          <span className="text-muted-foreground">
+            {" "}
+            · seven agent blocks and two phone shells take no sample defaults
+          </span>
         </li>
         <li id="0-62">
           <a href="/docs/upgrading/0-62" className={textLink}>
@@ -130,19 +148,27 @@ export default function UpgradingPage() {
           <a href="/docs/upgrading/0-61" className={textLink}>
             0.61: block demos install apart
           </a>
-          <span className="text-muted-foreground">{" · 34 screens' demos move to <block>-demo, so installing a block no longer brings app-shell"}</span>
+          <span className="text-muted-foreground">
+            {" · 34 screens' demos move to <block>-demo, so installing a block no longer brings app-shell"}
+          </span>
         </li>
         <li id="0-42">
           <a href="/docs/upgrading/0-42" className={textLink}>
             0.42: resizable on react-resizable-panels 4
           </a>
-          <span className="text-muted-foreground"> · onLayout → onLayoutChanged, ref → panelRef and groupRef, data-separator</span>
+          <span className="text-muted-foreground">
+            {" "}
+            · onLayout → onLayoutChanged, ref → panelRef and groupRef, data-separator
+          </span>
         </li>
         <li id="0-40">
           <a href="/docs/upgrading/0-40" className={textLink}>
             0.40: the pre-1.0 cleanup
           </a>
-          <span className="text-muted-foreground"> · tone → status, density → size, Badge states, format-number, removed shims</span>
+          <span className="text-muted-foreground">
+            {" "}
+            · tone → status, density → size, Badge states, format-number, removed shims
+          </span>
         </li>
       </ul>
 

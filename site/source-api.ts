@@ -18,7 +18,13 @@ function docAbove(lines: string[], at: number) {
   if (start < 0) return undefined
   const text = lines
     .slice(start, at)
-    .map((l) => l.trim().replace(/^\/\*\*\s?/, "").replace(/\*\/$/, "").replace(/^\*\s?/, ""))
+    .map((l) =>
+      l
+        .trim()
+        .replace(/^\/\*\*\s?/, "")
+        .replace(/\*\/$/, "")
+        .replace(/^\*\s?/, ""),
+    )
     .join(" ")
     .replace(/\s+/g, " ")
     .trim()

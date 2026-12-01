@@ -1,4 +1,4 @@
-// @syncrobotic/ros v0.53.0 · update: npx shadcn add @syncrobotic/ros --overwrite
+// @syncrobotic/ros v0.64.0 · update: npx shadcn add @syncrobotic/ros --overwrite
 /*
   ROS and ROS 2 over rosbridge with no ROS library: a rosbridge v2 client on WebSocket and pure converters between ROS
   messages and the kit's maps, scans, clouds, joints, poses and Nav2 goals. `use-ros` is the React layer. Subscriptions
@@ -174,7 +174,12 @@ export type RosConnection = {
   getStatus: () => RosStatus
   subscribeStatus: (listener: () => void) => () => void
   /** Listens to a topic; returns the function that stops listening. One wire subscription per topic, however many listeners. */
-  subscribe: <T = unknown>(topic: string, type: string, listener: (message: T) => void, options?: RosSubscribeOptions) => () => void
+  subscribe: <T = unknown>(
+    topic: string,
+    type: string,
+    listener: (message: T) => void,
+    options?: RosSubscribeOptions,
+  ) => () => void
   /** The last message on a topic someone is subscribed to, or undefined. */
   latest: <T = unknown>(topic: string) => T | undefined
   /** A ref-counted publisher on a topic. Creating it sends nothing. */
@@ -196,10 +201,22 @@ type Subscription = {
   /** The options last sent, so a change in what the listeners ask for is sent again under the same id (rosbridge updates it). */
   sent?: string
 }
-type Advertisement = { topic: string; type: string; id: string; holders: number; linger?: ReturnType<typeof setTimeout> }
+type Advertisement = {
+  topic: string
+  type: string
+  id: string
+  holders: number
+  linger?: ReturnType<typeof setTimeout>
+}
 /** A message waiting for the socket. `stop` never expires: a stop sent late is still safe, and it may be the robot's only one. */
 type Held = { at: number; message: Record<string, unknown>; topic?: string; callId?: string; stop?: boolean }
-type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout>; sent: boolean; service: string }
+type Pending = {
+  resolve: (v: unknown) => void
+  reject: (e: Error) => void
+  timer: ReturnType<typeof setTimeout>
+  sent: boolean
+  service: string
+}
 
 const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now())
 const TWIST = /^geometry_msgs\/(msg\/)?Twist$/
@@ -248,18 +265,28 @@ function report(error: unknown) {
   // A listener that throws must not stop the others or the socket's handler; the error still reaches the console.
   // timer-ok: rethrows on a fresh stack so the console shows it; nothing to clear.
   if (typeof reportError === "function") reportError(error)
-  else setTimeout(() => {
-    throw error
-  })
+  else
+    setTimeout(() => {
+      throw error
+    })
 }
 
 /** Creates the connection. Nothing happens on the network until `connect()`. */
 export function createRosConnection(options: RosConnectionOptions): RosConnection {
   const { url, connectTimeoutMs = 10_000, maxQueue = 100, queueTtlMs = 5_000, random = Math.random } = options
-  const backoff = options.reconnect === false ? null : { minDelayMs: 500, maxDelayMs: 10_000, factor: 2, ...(options.reconnect === true ? {} : options.reconnect) }
+  const backoff =
+    options.reconnect === false
+      ? null
+      : { minDelayMs: 500, maxDelayMs: 10_000, factor: 2, ...(options.reconnect === true ? {} : options.reconnect) }
   const heartbeat = !options.heartbeat
     ? null
-    : { service: "/rosapi/get_time", type: "rosapi/GetTime", intervalMs: 5_000, timeoutMs: 4_000, ...(options.heartbeat === true ? {} : options.heartbeat) }
+    : {
+        service: "/rosapi/get_time",
+        type: "rosapi/GetTime",
+        intervalMs: 5_000,
+        timeoutMs: 4_000,
+        ...(options.heartbeat === true ? {} : options.heartbeat),
+      }
 
   let socket: RosSocket | null = null
   let wanted = false
@@ -273,7 +300,10 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
   const ads = new Map<string, Advertisement>()
   const held: Held[] = []
   const pending = new Map<string, Pending>()
-  const fragments = new Map<string, { total: number; parts: string[]; count: number; timer: ReturnType<typeof setTimeout> | undefined }>()
+  const fragments = new Map<
+    string,
+    { total: number; parts: string[]; count: number; timer: ReturnType<typeof setTimeout> | undefined }
+  >()
   function dropFragments() {
     for (const f of fragments.values()) clearTimeout(f.timer)
     fragments.clear()
@@ -309,7 +339,8 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
     held.push(entry)
     while (held.length > maxQueue) {
       const dropped = held.shift()
-      if (dropped?.callId) failCall(dropped.callId, new RosConnectionError("Dropped from the send queue: too many messages waiting"))
+      if (dropped?.callId)
+        failCall(dropped.callId, new RosConnectionError("Dropped from the send queue: too many messages waiting"))
     }
   }
 
@@ -321,7 +352,13 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
       throttle = Math.min(throttle, Math.max(0, o.throttleMs ?? 0))
       queue = Math.max(queue, Math.max(0, o.queueLength ?? 0))
     }
-    const message: Record<string, unknown> = { op: "subscribe", id: sub.id, topic: sub.topic, type: sub.type, compression: "none" }
+    const message: Record<string, unknown> = {
+      op: "subscribe",
+      id: sub.id,
+      topic: sub.topic,
+      type: sub.type,
+      compression: "none",
+    }
     if (Number.isFinite(throttle) && throttle > 0) message.throttle_rate = Math.round(throttle)
     if (queue > 0) message.queue_length = Math.round(queue)
     return message
@@ -344,7 +381,8 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
       sub.sent = undefined
       syncSubscription(sub)
     }
-    for (const ad of ads.values()) if (ad.holders > 0 || ad.linger) sendNow({ op: "advertise", id: ad.id, topic: ad.topic, type: ad.type })
+    for (const ad of ads.values())
+      if (ad.holders > 0 || ad.linger) sendNow({ op: "advertise", id: ad.id, topic: ad.topic, type: ad.type })
     const cutoff = now() - queueTtlMs
     for (const h of held.splice(0)) {
       if (h.callId) {
@@ -375,7 +413,8 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
     if (socket) detach(socket)
     socket = null
     // Calls already sent will never be answered on this socket.
-    for (const [id, p] of pending) if (p.sent) failCall(id, new RosConnectionError("The connection closed before the service answered"))
+    for (const [id, p] of pending)
+      if (p.sent) failCall(id, new RosConnectionError("The connection closed before the service answered"))
     for (const sub of subs.values()) sub.sent = undefined
     dropFragments()
     for (const stop of [...stoppers]) stop("connection-lost")
@@ -400,7 +439,11 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
       s = new Ctor(url)
     } catch (e) {
       // A malformed URL throws at once; it will not get better by retrying.
-      return setStatus({ state: "error", error: e instanceof Error ? e : new RosConnectionError(String(e)), retryAt: undefined })
+      return setStatus({
+        state: "error",
+        error: e instanceof Error ? e : new RosConnectionError(String(e)),
+        retryAt: undefined,
+      })
     }
     socket = s
     setStatus({ state: "connecting", retryAt: undefined })
@@ -415,13 +458,20 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
     }
     s.onerror = () => {
       // The browser says nothing about why; the close that follows carries the code.
-      if (socket === s && status.state === "open") setStatus({ error: new RosConnectionError(`The connection to ${url} failed`) })
+      if (socket === s && status.state === "open")
+        setStatus({ error: new RosConnectionError(`The connection to ${url} failed`) })
     }
     s.onclose = (event) => {
       if (socket !== s) return
       const was = status.state
       const code = event?.code
-      lost(new RosConnectionError(was === "open" ? `Connection to ${url} lost${code ? ` (code ${code})` : ""}` : `Could not connect to ${url}${code ? ` (code ${code})` : ""}`))
+      lost(
+        new RosConnectionError(
+          was === "open"
+            ? `Connection to ${url} lost${code ? ` (code ${code})` : ""}`
+            : `Could not connect to ${url}${code ? ` (code ${code})` : ""}`,
+        ),
+      )
     }
     s.onmessage = (event) => {
       if (socket === s) receive(event.data)
@@ -430,7 +480,9 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
 
   function receive(data: unknown) {
     if (typeof data !== "string") {
-      setStatus({ error: new RosConnectionError("Received a binary message: only JSON (compression \"none\") is supported") })
+      setStatus({
+        error: new RosConnectionError('Received a binary message: only JSON (compression "none") is supported'),
+      })
       return
     }
     let message: unknown
@@ -475,9 +527,17 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
         const id = String(m.id)
         const total = Number(m.total)
         const num = Number(m.num)
-        if (!(Number.isInteger(total) && Number.isInteger(num) && total > 0 && num >= 0 && num < total) || typeof m.data !== "string") return
+        if (
+          !(Number.isInteger(total) && Number.isInteger(num) && total > 0 && num >= 0 && num < total) ||
+          typeof m.data !== "string"
+        )
+          return
         if (total > MAX_FRAGMENTS) {
-          setStatus({ error: new RosConnectionError(`A fragmented message of ${total} parts was refused (at most ${MAX_FRAGMENTS})`) })
+          setStatus({
+            error: new RosConnectionError(
+              `A fragmented message of ${total} parts was refused (at most ${MAX_FRAGMENTS})`,
+            ),
+          })
           return
         }
         const f = fragments.get(id) ?? { total, parts: new Array<string>(total).fill(""), count: 0, timer: undefined }
@@ -500,7 +560,8 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
       }
       case "status": {
         // rosbridge's own reports: an unknown type, a failed advertise. They do not change the connection's state.
-        if (m.level === "error" || m.level === "warning") setStatus({ error: new RosConnectionError(String(m.msg ?? "rosbridge reported an error")) })
+        if (m.level === "error" || m.level === "warning")
+          setStatus({ error: new RosConnectionError(String(m.msg ?? "rosbridge reported an error")) })
         return
       }
     }
@@ -624,10 +685,13 @@ export function createRosConnection(options: RosConnectionOptions): RosConnectio
   }
 
   function publisher<T>(topic: string, type: string, opts: RosPublisherOptions<T> = {}): RosPublisher<T> {
-    const stopMessage = (opts.stopMessage === undefined ? defaultStopMessage(type) : opts.stopMessage) as T | null | undefined
+    const stopMessage = (opts.stopMessage === undefined ? defaultStopMessage(type) : opts.stopMessage) as
+      T | null | undefined
     const hasStop = stopMessage !== null && stopMessage !== undefined
     const velocity = opts.stopMessage === undefined && (TWIST.test(type) || TWIST_STAMPED.test(type))
-    const isStop = opts.isStop ?? ((m: T) => hasStop && (velocity ? isZeroTwist(m as RosTwist | { twist: RosTwist }) : sameValue(m, stopMessage)))
+    const isStop =
+      opts.isStop ??
+      ((m: T) => hasStop && (velocity ? isZeroTwist(m as RosTwist | { twist: RosTwist }) : sameValue(m, stopMessage)))
     let ad: Advertisement | null = null
     // Whether the last message sent was not a stop, and whether non-stop messages are refused until a stop comes.
     let moving = false
@@ -888,7 +952,8 @@ export function yawToQuaternion(yaw: number): RosQuaternion {
 export function poseOf(message: RosPoseLike): RosPose {
   let m: unknown = message
   // Unwrap `pose` until the object has a position: PoseWithCovarianceStamped nests it twice.
-  for (let i = 0; i < 3 && m && typeof m === "object" && !("position" in m) && "pose" in m; i++) m = (m as { pose: unknown }).pose
+  for (let i = 0; i < 3 && m && typeof m === "object" && !("position" in m) && "pose" in m; i++)
+    m = (m as { pose: unknown }).pose
   return m as RosPose
 }
 
@@ -957,10 +1022,14 @@ export function imuToAttitude(message: RosImu, options: { heading?: boolean } = 
  * (`child_frame_id`), as REP 105 has it. `{ signed: true }` gives linear x alone with its sign instead, negative when
  * reversing, for a gauge whose range runs below zero.
  */
-export function odometryToSpeed(message: RosOdometry | { twist: RosTwist } | RosTwist, options: { signed?: boolean } = {}): number {
+export function odometryToSpeed(
+  message: RosOdometry | { twist: RosTwist } | RosTwist,
+  options: { signed?: boolean } = {},
+): number {
   let t: unknown = message
   // Unwrap `twist` until the object has `linear`: Odometry nests it twice (TwistWithCovariance), TwistStamped once.
-  for (let i = 0; i < 3 && t && typeof t === "object" && !("linear" in t) && "twist" in t; i++) t = (t as { twist: unknown }).twist
+  for (let i = 0; i < 3 && t && typeof t === "object" && !("linear" in t) && "twist" in t; i++)
+    t = (t as { twist: unknown }).twist
   const linear = (t as Partial<RosTwist> | undefined)?.linear
   const x = Number(linear?.x ?? 0)
   const y = Number(linear?.y ?? 0)
@@ -974,7 +1043,11 @@ export function odometryToSpeed(message: RosOdometry | { twist: RosTwist } | Ros
  * `poseToRobotMapPose`. Without a heading the goal faces +x. The stamp is left out unless given, and rosbridge for ROS 2
  * fills in the current time; ROS 1 leaves it at zero, which Nav2 and move_base read as "latest".
  */
-export function goalToPoseStamped(goal: RosPlanPose, frame: RosPlanFrame, options: { frameId?: string; stamp?: RosTime } = {}): RosPoseStamped {
+export function goalToPoseStamped(
+  goal: RosPlanPose,
+  frame: RosPlanFrame,
+  options: { frameId?: string; stamp?: RosTime } = {},
+): RosPoseStamped {
   const yaw = goal.heading === undefined ? 0 : ((90 - goal.heading) * Math.PI) / 180
   const header: RosHeader = { frame_id: options.frameId ?? "map" }
   if (options.stamp) header.stamp = options.stamp
@@ -1001,20 +1074,34 @@ export type RosNavigateThroughPosesGoal = { poses: RosPoseStamped[]; behavior_tr
 export type RosRouteCoordinate = { kind: "plan"; x: number; y: number } | { kind: "geo"; lat: number; lon: number }
 
 /** waypoint-editor's `Waypoint`, as these converters write it: a name, a place, a heading, and no action yet. */
-export type RosRouteWaypoint = { id: string; name: string; at: RosRouteCoordinate; heading?: number; action: { type: "none" }; dwell?: number }
+export type RosRouteWaypoint = {
+  id: string
+  name: string
+  at: RosRouteCoordinate
+  heading?: number
+  action: { type: "none" }
+  dwell?: number
+}
 
 /** The plan degrees (clockwise from the top) from one point to another; 0 when they are the same point. */
 const planHeading = (from: { x: number; y: number }, to: { x: number; y: number }) =>
-  from.x === to.x && from.y === to.y ? 0 : ((((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI) % 360) + 360) % 360
+  from.x === to.x && from.y === to.y
+    ? 0
+    : ((((Math.atan2(to.x - from.x, from.y - to.y) * 180) / Math.PI) % 360) + 360) % 360
 
 /**
  * The route's poses in the map frame, one per waypoint, by `goalToPoseStamped`. A waypoint with no heading faces the next
  * one (the last faces on along the last leg), as a robot driving the route would, unless `faceAlong` is false (then +x).
  * Throws on a `geo` waypoint: latitude and longitude are not in the map frame.
  */
-function routePoses(waypoints: readonly { at: RosRouteCoordinate; heading?: number }[], frame: RosPlanFrame, options: { frameId?: string; stamp?: RosTime; faceAlong?: boolean }) {
+function routePoses(
+  waypoints: readonly { at: RosRouteCoordinate; heading?: number }[],
+  frame: RosPlanFrame,
+  options: { frameId?: string; stamp?: RosTime; faceAlong?: boolean },
+) {
   const points = waypoints.map((w) => {
-    if (w.at.kind !== "plan") throw new Error("A geo waypoint has no place in the map frame: convert it with your map's projection first.")
+    if (w.at.kind !== "plan")
+      throw new Error("A geo waypoint has no place in the map frame: convert it with your map's projection first.")
     return { x: w.at.x, y: w.at.y }
   })
   return waypoints.map((w, i) => {
@@ -1092,7 +1179,14 @@ export function navigateThroughPosesToWaypoints(
 export type RosGeoFix = "rtk-fixed" | "rtk-float" | "dgps" | "gps" | "none"
 
 /** A robot's place for geo-map: `lat`, `lon`, `fix` and `accuracy` are GeoMapRobot's fields; spread it into the robot. */
-export type RosGeoPosition = { lat: number; lon: number; fix: RosGeoFix; accuracy?: number; altitude?: number; time?: number }
+export type RosGeoPosition = {
+  lat: number
+  lon: number
+  fix: RosGeoFix
+  accuracy?: number
+  altitude?: number
+  time?: number
+}
 
 /**
  * A `sensor_msgs/NavSatFix` as geo-map's robot fields: `lat` and `lon`, the fix in geo-map's words, and `accuracy`, the
@@ -1126,7 +1220,10 @@ export function navSatFixToGeo(message: RosNavSatFix, options: { rtkFixedWithin?
 }
 
 /** The latitude and longitude of a `geographic_msgs/GeoPoint`, or of the GeoPose or GeoPoseStamped around one. */
-export function geoPointToGeo(message: RosGeoPoint | { position: RosGeoPoint } | { pose: { position: RosGeoPoint } }): { lat: number; lon: number } {
+export function geoPointToGeo(message: RosGeoPoint | { position: RosGeoPoint } | { pose: { position: RosGeoPoint } }): {
+  lat: number
+  lon: number
+} {
   const p: RosGeoPoint = "pose" in message ? message.pose.position : "position" in message ? message.position : message
   return { lat: p.latitude, lon: p.longitude }
 }
@@ -1161,7 +1258,10 @@ export function geoGoalToGeoPoseStamped(
  * A goal placed on geo-map as a `sensor_msgs/NavSatFix`, for waypoint followers that take one: status 0 (a fix), service
  * 1 (GPS) and the covariance unknown (type 0). A NavSatFix has no heading, so the goal's is dropped.
  */
-export function geoGoalToNavSatFix(goal: { lat: number; lon: number }, options: { frameId?: string; stamp?: RosTime; altitude?: number } = {}): RosNavSatFix & { header: RosHeader } {
+export function geoGoalToNavSatFix(
+  goal: { lat: number; lon: number },
+  options: { frameId?: string; stamp?: RosTime; altitude?: number } = {},
+): RosNavSatFix & { header: RosHeader } {
   const header: RosHeader = { frame_id: options.frameId ?? "wgs84" }
   if (options.stamp) header.stamp = options.stamp
   return {
@@ -1176,7 +1276,13 @@ export function geoGoalToNavSatFix(goal: { lat: number; lon: number }, options: 
 }
 
 /** robot-map's `RobotMapGrid`. */
-export type RosMapGrid = { width: number; height: number; resolution: number; origin: { x: number; y: number }; data: Int8Array }
+export type RosMapGrid = {
+  width: number
+  height: number
+  resolution: number
+  origin: { x: number; y: number }
+  data: Int8Array
+}
 
 /**
  * A `nav_msgs/OccupancyGrid` as robot-map's `grid` (or `costmap`): row 0 at the bottom, as the message has it; robot-map
@@ -1196,7 +1302,14 @@ export function occupancyGridToGrid(message: RosOccupancyGrid): RosMapGrid {
 }
 
 /** robot-map's `RobotMapScan`. */
-export type RosMapScan = { robotId: string; angleMin: number; angleIncrement: number; ranges: Float32Array; rangeMin: number; rangeMax: number }
+export type RosMapScan = {
+  robotId: string
+  angleMin: number
+  angleIncrement: number
+  ranges: Float32Array
+  rangeMin: number
+  rangeMax: number
+}
 
 /**
  * A `sensor_msgs/LaserScan` as one of robot-map's `scans`, drawn from the robot `robotId`. A null range (how JSON carries
@@ -1210,7 +1323,14 @@ export function laserScanToScan(message: RosLaserScan, robotId: string): RosMapS
     const r = ranges[i]
     out[i] = typeof r === "number" ? r : NaN
   }
-  return { robotId, angleMin: message.angle_min, angleIncrement: message.angle_increment, ranges: out, rangeMin: message.range_min, rangeMax: message.range_max }
+  return {
+    robotId,
+    angleMin: message.angle_min,
+    angleIncrement: message.angle_increment,
+    ranges: out,
+    rangeMin: message.range_min,
+    rangeMax: message.range_max,
+  }
 }
 
 // sensor_msgs/PointField datatypes.
@@ -1249,7 +1369,10 @@ export type RosCloudPoints = { points: Float32Array; intensity?: Float32Array }
  * point by point (`point_step`). Points with a NaN or infinite coordinate are left out whatever `is_dense` says, since
  * drivers do not always set it truly. The points stay in the cloud's own frame (`header.frame_id`).
  */
-export function pointCloud2ToPoints(message: RosPointCloud2, options: { intensityField?: string | null } = {}): RosCloudPoints {
+export function pointCloud2ToPoints(
+  message: RosPointCloud2,
+  options: { intensityField?: string | null } = {},
+): RosCloudPoints {
   const field = (name: string) => message.fields.find((f) => f.name === name)
   const fx = field("x")
   const fy = field("y")
@@ -1303,14 +1426,20 @@ export type RosJoint = {
 }
 
 /** What the URDF says about a joint, which the message does not carry. */
-export type RosJointLimits = Record<string, { unit?: "rad" | "m"; lower?: number; upper?: number; effortLimit?: number }>
+export type RosJointLimits = Record<
+  string,
+  { unit?: "rad" | "m"; lower?: number; upper?: number; effortLimit?: number }
+>
 
 /**
  * A `sensor_msgs/JointState` as joint-state's `joints`, with the URDF's limits added by name. `order` lists and orders the
  * joints to show (the URDF's chain order); without it they come in the message's order. A joint with no finite position is
  * left out. Values stay in SI units, as the panel wants them. For robot-model, use its own `jointStateToRecord`.
  */
-export function jointStateToJoints(message: RosJointState, options: { limits?: RosJointLimits; order?: readonly string[] } = {}): RosJoint[] {
+export function jointStateToJoints(
+  message: RosJointState,
+  options: { limits?: RosJointLimits; order?: readonly string[] } = {},
+): RosJoint[] {
   const { limits = {}, order } = options
   const index = new Map(message.name.map((name, i) => [name, i]))
   const finite = (v: number | null | undefined) => (typeof v === "number" && Number.isFinite(v) ? v : undefined)
@@ -1363,10 +1492,17 @@ function diagnosticLevelByte(level: number | string): number {
  * it shows as unknown rather than fine. Each status is stamped `receivedAt` (by default `Date.now()`), so call this when
  * the message arrives, in the subscription's callback, not while rendering.
  */
-export function diagnosticArrayToStatuses(message: RosDiagnosticArray, options: { receivedAt?: number } = {}): RosDiagnostic[] {
+export function diagnosticArrayToStatuses(
+  message: RosDiagnosticArray,
+  options: { receivedAt?: number } = {},
+): RosDiagnostic[] {
   const receivedAt = options.receivedAt ?? Date.now()
   return message.status.map((s) => {
-    const out: RosDiagnostic = { name: s.name, level: DIAGNOSTIC_LEVELS[diagnosticLevelByte(s.level)] ?? "stale", receivedAt }
+    const out: RosDiagnostic = {
+      name: s.name,
+      level: DIAGNOSTIC_LEVELS[diagnosticLevelByte(s.level)] ?? "stale",
+      receivedAt,
+    }
     if (s.message) out.message = s.message
     if (s.hardware_id) out.hardwareId = s.hardware_id
     if (s.values?.length) out.values = s.values.map(({ key, value }) => ({ key, value: String(value) }))
@@ -1409,8 +1545,24 @@ export function rosLogToLogLine(message: RosLog, options: { receivedAt?: number 
   const n = Number(message.level)
   const ros1 = n === 1 || n === 2 || n === 4 || n === 8 || n === 16
   const level: RosLogLine["level"] = ros1
-    ? n >= 16 ? "fatal" : n >= 8 ? "error" : n >= 4 ? "warn" : n >= 2 ? "info" : "debug"
-    : n >= 50 ? "fatal" : n >= 40 ? "error" : n >= 30 ? "warn" : n >= 20 ? "info" : "debug"
+    ? n >= 16
+      ? "fatal"
+      : n >= 8
+        ? "error"
+        : n >= 4
+          ? "warn"
+          : n >= 2
+            ? "info"
+            : "debug"
+    : n >= 50
+      ? "fatal"
+      : n >= 40
+        ? "error"
+        : n >= 30
+          ? "warn"
+          : n >= 20
+            ? "info"
+            : "debug"
   const time = stampToMs(message.stamp ?? message.header?.stamp) ?? options.receivedAt ?? Date.now()
   const line: RosLogLine = { time, level, message: String(message.msg ?? "") }
   if (message.name) line.source = message.name
@@ -1427,7 +1579,11 @@ export function rosLogToLogLine(message: RosLog, options: { receivedAt?: number 
 export type RosDetection2D = {
   id?: string
   results?: readonly { hypothesis?: { class_id: string; score: number }; id?: string | number; score?: number }[]
-  bbox: { center: { position?: { x: number; y: number }; x?: number; y?: number; theta?: number }; size_x: number; size_y: number }
+  bbox: {
+    center: { position?: { x: number; y: number }; x?: number; y?: number; theta?: number }
+    size_x: number
+    size_y: number
+  }
 }
 export type RosDetection2DArray = { header?: RosHeader; detections: readonly RosDetection2D[] }
 
@@ -1461,7 +1617,13 @@ export function detection2DArrayToAnnotations(
       id: d.id || `${prefix}${i}`,
       kind,
       label: best ? (classes?.[best.cls] ?? best.cls) : "",
-      shape: { type: "box", x: cx - d.bbox.size_x / 2, y: cy - d.bbox.size_y / 2, width: d.bbox.size_x, height: d.bbox.size_y },
+      shape: {
+        type: "box",
+        x: cx - d.bbox.size_x / 2,
+        y: cy - d.bbox.size_y / 2,
+        width: d.bbox.size_x,
+        height: d.bbox.size_y,
+      },
     }
     if (best?.score !== undefined) a.score = best.score
     return a
@@ -1485,7 +1647,14 @@ export const webVideoQuality = {
 export function webVideoServerSrc(
   server: string,
   topic: string,
-  options: { quality?: keyof typeof webVideoQuality; type?: "vp8" | "vp9" | "h264"; width?: number; height?: number; bitrate?: number; transport?: "raw" | "compressed" } = {},
+  options: {
+    quality?: keyof typeof webVideoQuality
+    type?: "vp8" | "vp9" | "h264"
+    width?: number
+    height?: number
+    bitrate?: number
+    transport?: "raw" | "compressed"
+  } = {},
 ): string {
   const preset = webVideoQuality[options.quality ?? "low"]
   const params = new URLSearchParams({
@@ -1517,7 +1686,10 @@ const clamp1 = (v: number) => (Number.isFinite(v) ? Math.min(1, Math.max(-1, v))
  * `geometry_msgs/Twist` for a differential or skid-steer base: `linear.x = linear × maxLinear` (m/s),
  * `angular.z = angular × maxAngular` (rad/s). Out-of-range or non-finite values are clamped first. Clamp again on the robot.
  */
-export function teleopToTwist(command: { linear: number; angular: number }, limits: { maxLinear: number; maxAngular: number }): RosTwist {
+export function teleopToTwist(
+  command: { linear: number; angular: number },
+  limits: { maxLinear: number; maxAngular: number },
+): RosTwist {
   // `|| 0` turns −0 into 0, so a stop is exactly the zero Twist.
   return {
     linear: { x: clamp1(command.linear) * limits.maxLinear || 0, y: 0, z: 0 },

@@ -1,4 +1,4 @@
-// @syncrobotic/theme-change v0.53.0 · update: npx shadcn add @syncrobotic/theme-change --overwrite
+// @syncrobotic/theme-change v0.64.0 · update: npx shadcn add @syncrobotic/theme-change --overwrite
 /*
   onThemeChange: tells a canvas or WebGL view when to read the theme's colours again (dark mode, high contrast, forced
   colours, a theme class or attribute). Such a view cannot use CSS variables: it reads the colours once and draws with
@@ -19,8 +19,10 @@ const QUERIES = ["(prefers-color-scheme: dark)", "(prefers-contrast: more)", "(f
 export function onThemeChange(listener: () => void, elements?: Iterable<Element>): () => void {
   if (typeof window === "undefined" || typeof document === "undefined") return () => {}
   const mo = typeof MutationObserver === "undefined" ? null : new MutationObserver(listener)
-  for (const el of elements ?? [document.documentElement]) mo?.observe(el, { attributes: true, attributeFilter: ATTRIBUTES })
-  const queries = typeof window.matchMedia === "function" ? QUERIES.map((q) => window.matchMedia(q)).filter((q) => !!q) : []
+  for (const el of elements ?? [document.documentElement])
+    mo?.observe(el, { attributes: true, attributeFilter: ATTRIBUTES })
+  const queries =
+    typeof window.matchMedia === "function" ? QUERIES.map((q) => window.matchMedia(q)).filter((q) => !!q) : []
   for (const q of queries) q.addEventListener?.("change", listener)
   return () => {
     mo?.disconnect()

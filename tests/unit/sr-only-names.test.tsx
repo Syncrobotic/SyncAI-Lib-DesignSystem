@@ -11,12 +11,17 @@ import { IslandAlarm } from "@/registry/syncrobotic/shell/island"
 afterEach(cleanup)
 
 // A positioned sr-only text that opens with punctuation (", low", ": ") is read with a stray space before it ("14 % , low").
-const strays = () => [...document.querySelectorAll(".sr-only")].map((n) => n.textContent ?? "").filter((t) => /^\s*[,:;.·]/.test(t))
+const strays = () =>
+  [...document.querySelectorAll(".sr-only")].map((n) => n.textContent ?? "").filter((t) => /^\s*[,:;.·]/.test(t))
 
 describe("names and text read without a stray space before a separator", () => {
   it("TopBarShell names the account button by the person, the initials hidden", () => {
     render(
-      <TopBarShell product="Fleet" links={[{ label: "Robots", href: "#robots" }]} user={{ name: "Ada Lovelace", email: "ada@example.com", initials: "AL" }}>
+      <TopBarShell
+        product="Fleet"
+        links={[{ label: "Robots", href: "#robots" }]}
+        user={{ name: "Ada Lovelace", email: "ada@example.com", initials: "AL" }}
+      >
         <p>Content</p>
       </TopBarShell>,
     )
@@ -58,7 +63,12 @@ describe("names and text read without a stray space before a separator", () => {
   })
 
   it("IslandAlarm says the priority and the title as one string", () => {
-    render(<IslandAlarm feedback={false} alarms={[{ id: "a", priority: "high", title: "Lidar fault", active: true, acknowledged: false }]} />)
+    render(
+      <IslandAlarm
+        feedback={false}
+        alarms={[{ id: "a", priority: "high", title: "Lidar fault", active: true, acknowledged: false }]}
+      />,
+    )
     expect([...document.querySelectorAll(".sr-only")].map((n) => n.textContent)).toContain("High: ")
     expect(strays()).toEqual([])
   })

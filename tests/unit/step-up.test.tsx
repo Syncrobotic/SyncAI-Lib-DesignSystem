@@ -1,13 +1,23 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { errorCodeOf, isStepUpCancelled, StepUpCancelledError, type StepUpProof, useStepUp } from "@/registry/syncrobotic/hooks/use-step-up"
+import {
+  errorCodeOf,
+  isStepUpCancelled,
+  StepUpCancelledError,
+  type StepUpProof,
+  useStepUp,
+} from "@/registry/syncrobotic/hooks/use-step-up"
 import { stepUpDialogLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { StepUpDialog } from "@/registry/syncrobotic/ui/step-up-dialog"
 
 afterEach(cleanup)
 
-const refused = (code: string) => ({ statusCode: 403, message: "Forbidden", error: { code, message: "Elevation required" } })
+const refused = (code: string) => ({
+  statusCode: 403,
+  message: "Forbidden",
+  error: { code, message: "Elevation required" },
+})
 
 describe("errorCodeOf", () => {
   it("reads the code, or the envelope's error.code, never the message", () => {
@@ -26,7 +36,9 @@ describe("useStepUp", () => {
   it("passes results and other errors straight through", async () => {
     const { result } = renderHook(() => useStepUp({ verify }))
     await expect(result.current.run(async () => 7)).resolves.toBe(7)
-    await expect(result.current.run(async () => Promise.reject(refused("LAST_OWNER")))).rejects.toMatchObject({ error: { code: "LAST_OWNER" } })
+    await expect(result.current.run(async () => Promise.reject(refused("LAST_OWNER")))).rejects.toMatchObject({
+      error: { code: "LAST_OWNER" },
+    })
     expect(result.current.dialog.open).toBe(false)
   })
 
@@ -71,16 +83,27 @@ describe("useStepUp", () => {
       void result.current.run(async () => Promise.reject({ code: "SUDO" }))
     })
     expect(result.current.dialog.open).toBe(true)
-    await expect(result.current.run(async () => Promise.reject(refused("ELEVATED_SESSION_REQUIRED")))).rejects.toBeTruthy()
+    await expect(
+      result.current.run(async () => Promise.reject(refused("ELEVATED_SESSION_REQUIRED"))),
+    ).rejects.toBeTruthy()
   })
 })
 
-function Harness({ verify, ...props }: { verify: (p: StepUpProof) => Promise<void> } & Partial<React.ComponentProps<typeof StepUpDialog>>) {
+function Harness({
+  verify,
+  ...props
+}: { verify: (p: StepUpProof) => Promise<void> } & Partial<React.ComponentProps<typeof StepUpDialog>>) {
   const [open, setOpen] = React.useState(true)
   return (
     <>
       <p data-testid="open">{String(open)}</p>
-      <StepUpDialog open={open} verify={verify} onVerified={() => setOpen(false)} onCancel={() => setOpen(false)} {...props} />
+      <StepUpDialog
+        open={open}
+        verify={verify}
+        onVerified={() => setOpen(false)}
+        onCancel={() => setOpen(false)}
+        {...props}
+      />
     </>
   )
 }
@@ -141,7 +164,12 @@ describe("StepUpDialog", () => {
       return (
         <>
           <button onClick={() => setOpen(true)}>Revoke key</button>
-          <StepUpDialog open={open} verify={async () => {}} onVerified={() => setOpen(false)} onCancel={() => setOpen(false)} />
+          <StepUpDialog
+            open={open}
+            verify={async () => {}}
+            onVerified={() => setOpen(false)}
+            onCancel={() => setOpen(false)}
+          />
         </>
       )
     }
@@ -165,7 +193,9 @@ describe("StepUpDialog", () => {
   it("setup: no field, offers the setup and cancels the action", () => {
     const onCancel = vi.fn()
     const onSetup = vi.fn()
-    render(<StepUpDialog open setup verify={async () => {}} onVerified={() => {}} onCancel={onCancel} onSetup={onSetup} />)
+    render(
+      <StepUpDialog open setup verify={async () => {}} onVerified={() => {}} onCancel={onCancel} onSetup={onSetup} />,
+    )
     expect(screen.getByRole("dialog", { name: "Turn on two-step verification" })).toBeTruthy()
     expect(screen.queryByRole("textbox")).toBeNull()
     fireEvent.click(screen.getByRole("button", { name: "Set up two-step verification" }))
@@ -174,7 +204,15 @@ describe("StepUpDialog", () => {
   })
 
   it("speaks Traditional Chinese through stepUpDialogLabels", () => {
-    render(<StepUpDialog open verify={async () => {}} onVerified={() => {}} onCancel={() => {}} labels={stepUpDialogLabels} />)
+    render(
+      <StepUpDialog
+        open
+        verify={async () => {}}
+        onVerified={() => {}}
+        onCancel={() => {}}
+        labels={stepUpDialogLabels}
+      />,
+    )
     expect(screen.getByRole("dialog", { name: "確認是你本人" })).toBeTruthy()
     expect(screen.getByRole("textbox", { name: "6 位數驗證碼" })).toBeTruthy()
   })

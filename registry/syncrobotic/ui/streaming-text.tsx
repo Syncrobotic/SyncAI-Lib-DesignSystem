@@ -1,4 +1,4 @@
-// @syncrobotic/streaming-text v0.53.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
+// @syncrobotic/streaming-text v0.64.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
 "use client"
 
 import * as React from "react"
@@ -59,20 +59,35 @@ export function formatDuration(ms: number, locale?: string) {
   const whole = Math.round(s)
   const m = Math.floor(whole / 60)
   const rest = whole % 60
-  return rest ? `${formatCount(m, { locale })} min ${formatCount(rest, { locale })} s` : `${formatCount(m, { locale })} min`
+  return rest
+    ? `${formatCount(m, { locale })} min ${formatCount(rest, { locale })} s`
+    : `${formatCount(m, { locale })} min`
 }
 
 export const defaultStreamingTextLabels: StreamingTextLabels = {
   name: "Answer",
-  queued: (position, locale) => (position === undefined ? "Waiting in the queue" : position <= 1 ? "Next in the queue" : `Number ${formatCount(position, { locale })} in the queue`),
+  queued: (position, locale) =>
+    position === undefined
+      ? "Waiting in the queue"
+      : position <= 1
+        ? "Next in the queue"
+        : `Number ${formatCount(position, { locale })} in the queue`,
   thinking: "Thinking",
   generating: "Generating",
   done: ({ durationMs, firstTokenMs }, locale) =>
-    [durationMs === undefined ? "Done" : `Done in ${formatDuration(durationMs, locale)}`, firstTokenMs !== undefined && `first token ${formatDuration(firstTokenMs, locale)}`]
+    [
+      durationMs === undefined ? "Done" : `Done in ${formatDuration(durationMs, locale)}`,
+      firstTokenMs !== undefined && `first token ${formatDuration(firstTokenMs, locale)}`,
+    ]
       .filter(Boolean)
       .join(" · "),
   stopped: ({ durationMs, empty }, locale) =>
-    empty ? "Cancelled before the answer started" : [durationMs === undefined ? "Stopped" : `Stopped after ${formatDuration(durationMs, locale)}`, "answer incomplete"].join(" · "),
+    empty
+      ? "Cancelled before the answer started"
+      : [
+          durationMs === undefined ? "Stopped" : `Stopped after ${formatDuration(durationMs, locale)}`,
+          "answer incomplete",
+        ].join(" · "),
   failed: "Failed",
   incomplete: "answer incomplete",
   empty: "The answer has no text",
@@ -202,7 +217,13 @@ export function StreamingText({
     if (announce !== "text") return
     // Markdown is read as its words: the syntax never reaches the live region.
     const source =
-      format === "markdown" ? markdownToText(text, { streaming: phase === "streaming", cite: !!markdownProps?.cite, labels: markdownProps?.labels }) : text
+      format === "markdown"
+        ? markdownToText(text, {
+            streaming: phase === "streaming",
+            cite: !!markdownProps?.cite,
+            labels: markdownProps?.labels,
+          })
+        : text
     if (source.length < spoken.current) spoken.current = 0 // a new answer in the same place
     const rest = source.slice(spoken.current)
     const end = all ? rest.length : sentenceEnd(rest)
@@ -275,7 +296,10 @@ export function StreamingText({
       <div data-slot="streaming-text-status" className="flex min-h-(--h-md) flex-wrap items-center gap-x-3 gap-y-1">
         <span className="flex min-w-0 flex-1 items-center gap-2 text-sm text-muted-foreground">
           {/* A fixed box, so the words do not shift when the Spinner appears after its delay. */}
-          <span aria-hidden="true" className={cn("flex size-4 shrink-0 items-center justify-center", tone === "danger" && "text-danger")}>
+          <span
+            aria-hidden="true"
+            className={cn("flex size-4 shrink-0 items-center justify-center", tone === "danger" && "text-danger")}
+          >
             {glyph}
           </span>
           {/* focus-ring: the status words take focus only when Stop leaves under it; the ring is the kit's own. */}

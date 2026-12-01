@@ -26,7 +26,9 @@ const after = (a, b) => {
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]
   return false
 }
-const releases = new Set([...readFileSync("CHANGELOG.md", "utf8").matchAll(/^## (\d+\.\d+\.\d+) · /gm)].map((m) => m[1]))
+const releases = new Set(
+  [...readFileSync("CHANGELOG.md", "utf8").matchAll(/^## (\d+\.\d+\.\d+) · /gm)].map((m) => m[1]),
+)
 const latestRelease = [...releases].reduce((a, b) => (after(b, a) ? b : a), "0.0.0")
 
 const HEADER = /^(\/\/ @syncrobotic\/\S+ v\S+.*\n|\/\* @syncrobotic\/\S+ v\S+.*\*\/\n)/
@@ -60,15 +62,21 @@ for (const item of registry.items) {
     errors.push(`${item.name}: no meta.version in registry.json`)
     continue
   }
-  if (!item.meta?.changelog?.some((c) => c.version === version)) errors.push(`${item.name}: no meta.changelog entry for ${version}`)
+  if (!item.meta?.changelog?.some((c) => c.version === version))
+    errors.push(`${item.name}: no meta.changelog entry for ${version}`)
 
   // Not yet released (newer than every dated CHANGELOG section): it ships, and is tagged, with the next release.
   if (!releases.has(version) && !kitTags[`${item.name}@${version}`] && !after(version, latestRelease))
-    errors.push(`${item.name}@${version}: no kit release is called ${version}. Add "${item.name}@${version}": "v<the release that ships it>" to ${KIT_TAGS}`)
+    errors.push(
+      `${item.name}@${version}: no kit release is called ${version}. Add "${item.name}@${version}": "v<the release that ships it>" to ${KIT_TAGS}`,
+    )
 
   const h = hash(item)
   const was = lock[item.name]
-  if (was && was.hash !== h && was.version === version) errors.push(`${item.name}: files changed but version is still ${version}. Bump meta.version and add a changelog line, then run npm run versions`)
+  if (was && was.hash !== h && was.version === version)
+    errors.push(
+      `${item.name}: files changed but version is still ${version}. Bump meta.version and add a changelog line, then run npm run versions`,
+    )
   nextLock[item.name] = { version, hash: h }
 
   for (const f of item.files) {
@@ -78,14 +86,17 @@ for (const item of registry.items) {
     if (WRITE) writeFileSync(f.path, want + body(src))
     else errors.push(`${f.path}: header should be ${want.trim()}. Run npm run versions`)
   }
-  if (!WRITE && (!was || was.hash !== h || was.version !== version)) errors.push(`${item.name}: ${LOCK} is stale. Run npm run versions`)
+  if (!WRITE && (!was || was.hash !== h || was.version !== version))
+    errors.push(`${item.name}: ${LOCK} is stale. Run npm run versions`)
 }
 
 // The kit's own version: package.json and package-lock.json move together (npm version <x> --no-git-tag-version).
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
 const pkgLock = existsSync("package-lock.json") ? JSON.parse(readFileSync("package-lock.json", "utf8")) : null
 if (pkgLock && (pkgLock.version !== pkg.version || pkgLock.packages?.[""]?.version !== pkg.version))
-  errors.push(`package-lock.json says ${pkgLock.version}, package.json ${pkg.version}. Run npm version ${pkg.version} --no-git-tag-version --allow-same-version`)
+  errors.push(
+    `package-lock.json says ${pkgLock.version}, package.json ${pkg.version}. Run npm version ${pkg.version} --no-git-tag-version --allow-same-version`,
+  )
 
 // --write refuses to record a change that skipped its bump, so the lock can never hide one.
 const unbumped = errors.filter((e) => e.includes("files changed but version"))

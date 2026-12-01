@@ -1,8 +1,14 @@
-// @syncrobotic/phone-input v0.58.0 · update: npx shadcn add @syncrobotic/phone-input --overwrite
+// @syncrobotic/phone-input v0.64.0 · update: npx shadcn add @syncrobotic/phone-input --overwrite
 "use client"
 
 import * as React from "react"
-import { AsYouType, getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js"
+import {
+  AsYouType,
+  getCountries,
+  getCountryCallingCode,
+  parsePhoneNumberFromString,
+  type CountryCode,
+} from "libphonenumber-js"
 import { cn } from "@/lib/utils"
 import { useField } from "@/registry/syncrobotic/ui/field"
 import { Select, SelectContent, SelectItem, SelectTrigger } from "@/registry/syncrobotic/ui/select"
@@ -18,7 +24,10 @@ function countriesIn(locale: string) {
   if (!list) {
     let names: Intl.DisplayNames | null = null
     try {
-      names = typeof Intl !== "undefined" && "DisplayNames" in Intl ? new Intl.DisplayNames([locale], { type: "region" }) : null
+      names =
+        typeof Intl !== "undefined" && "DisplayNames" in Intl
+          ? new Intl.DisplayNames([locale], { type: "region" })
+          : null
     } catch {
       names = null
     }
@@ -108,7 +117,7 @@ export function PhoneInput({
       data-slot="phone-input"
       aria-invalid={f?.invalid || undefined}
       className={cn(
-        "flex h-(--h-md) w-full min-w-0 items-stretch rounded-sm bg-card ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
+        "flex h-(--h-md) w-full min-w-0 items-stretch rounded-sm bg-card ring-1 ring-input transition-shadow duration-(--motion-fast) ease-(--ease-standard) ring-inset",
         "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring aria-invalid:ring-2 aria-invalid:ring-danger",
         disabled && "bg-muted text-muted-foreground ring-border",
         // Read-only is not disabled: it stays full contrast so it can be read and copied.
@@ -128,7 +137,10 @@ export function PhoneInput({
           aria-label={l.country}
           // Transparent in every state, disabled and invalid too: a fill or a ring of its own would paint over the field's
           // inset outline, which must run unbroken round both segments (the field's own ring says it is invalid).
-          className={cn("h-full w-auto shrink-0 gap-1 rounded-r-none bg-transparent px-3 ring-0 disabled:bg-transparent aria-invalid:ring-0", readOnly && "disabled:opacity-100")}
+          className={cn(
+            "h-full w-auto shrink-0 gap-1 rounded-r-none bg-transparent px-3 ring-0 disabled:bg-transparent aria-invalid:ring-0",
+            readOnly && "disabled:opacity-100",
+          )}
         >
           <span className="flex items-center gap-2">
             <span aria-hidden="true">{flag(country)}</span>
@@ -139,7 +151,11 @@ export function PhoneInput({
             left edge: names fit, a long one ends in an ellipsis, and the code keeps its column on the right. */}
         <SelectContent align="start" className="max-h-72 w-72">
           {list.map((c) => (
-            <SelectItem key={c.code} value={c.code} className="[&>span:first-child]:min-w-0 [&>span:first-child]:flex-1">
+            <SelectItem
+              key={c.code}
+              value={c.code}
+              className="[&>span:first-child]:min-w-0 [&>span:first-child]:flex-1"
+            >
               <span className="flex w-full min-w-0 items-center gap-2">
                 <span aria-hidden="true">{flag(c.code)}</span>
                 <span className="min-w-0 flex-1 truncate">{c.name}</span>
@@ -150,7 +166,8 @@ export function PhoneInput({
         </SelectContent>
       </Select>
       <span aria-hidden="true" className="my-2 w-px bg-border" />
-      <input data-slot="phone-input-number"
+      <input
+        data-slot="phone-input-number"
         type="tel"
         id={id ?? f?.id}
         // Inside a Field its label names the box, so the name is what people see ("On-call phone"); a fixed aria-label

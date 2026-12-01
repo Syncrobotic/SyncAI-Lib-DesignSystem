@@ -24,7 +24,10 @@ const groupNotes: Partial<Record<(typeof groups)[number], ReactNode>> = {
   Charts: (
     <>
       Sparklines, status strips, rings and heatmaps drawn without a chart library are blocks:{" "}
-      <Link href="/blocks/data-visualisation" className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground">
+      <Link
+        href="/blocks/data-visualisation"
+        className="text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground"
+      >
         Small charts
       </Link>
       .
@@ -52,7 +55,10 @@ export default function ComponentsIndex() {
               {groupNotes[g] && <p className="max-w-2xl text-sm text-muted-foreground">{groupNotes[g]}</p>}
             </div>
             {pictured ? (
-              <ComponentCards cards={list.map((i) => [i.name, i.title, i.description ?? ""])} priority={g === components[0]} />
+              <ComponentCards
+                cards={list.map((i) => [i.name, i.title, i.description ?? ""])}
+                priority={g === components[0]}
+              />
             ) : (
               <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
                 {list.map((i) => (

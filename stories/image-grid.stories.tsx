@@ -109,7 +109,13 @@ function PickOne() {
   const [cover, setCover] = React.useState<string[]>([items[2].id])
   return (
     <div className="flex flex-col gap-3">
-      <ImageGrid label="Choose the cover picture" items={items} selection="single" selected={cover} onSelectedChange={setCover} />
+      <ImageGrid
+        label="Choose the cover picture"
+        items={items}
+        selection="single"
+        selected={cover}
+        onSelectedChange={setCover}
+      />
       <p className="text-sm text-muted-foreground">Cover: {cover[0] ?? "none"}</p>
     </div>
   )
@@ -129,7 +135,15 @@ function PickMany() {
           Clear
         </Button>
       </div>
-      <ImageGrid label="Pictures to label" items={items} size="sm" aspect="square" selection="multiple" selected={picked} onSelectedChange={setPicked} />
+      <ImageGrid
+        label="Pictures to label"
+        items={items}
+        size="sm"
+        aspect="square"
+        selection="multiple"
+        selected={picked}
+        onSelectedChange={setPicked}
+      />
     </div>
   )
 }
@@ -152,7 +166,9 @@ export const ImageGridHidden: S = {
   render: () => (
     <ImageGrid
       label="Images in Hall B, people"
-      items={frames(6, "hall-b").map((item, i) => (i % 3 === 1 ? { ...item, restricted: true, reason: "T2 · faces" } : item))}
+      items={frames(6, "hall-b").map((item, i) =>
+        i % 3 === 1 ? { ...item, restricted: true, reason: "T2 · faces" } : item,
+      )}
     />
   ),
 }

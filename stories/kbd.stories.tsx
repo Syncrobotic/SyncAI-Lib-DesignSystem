@@ -144,7 +144,10 @@ export const KbdShortcutList: S = {
     return (
       <dl className="flex w-72 flex-col text-sm">
         {shortcuts.map(({ label, keys, hold }) => (
-          <div key={label} className="flex h-(--h-md) items-center justify-between border-b border-border last:border-b-0">
+          <div
+            key={label}
+            className="flex h-(--h-md) items-center justify-between border-b border-border last:border-b-0"
+          >
             <dt>{label}</dt>
             <dd className="flex items-center gap-2 text-xs text-muted-foreground">
               {hold && "Hold"}

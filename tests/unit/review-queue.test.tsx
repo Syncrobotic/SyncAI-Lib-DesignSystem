@@ -4,7 +4,10 @@ import { ReviewQueue, sampleItems } from "@/registry/syncrobotic/blocks/review-q
 
 afterEach(cleanup)
 
-const key = (k: string, init: KeyboardEventInit = {}) => act(() => void window.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init })))
+const key = (k: string, init: KeyboardEventInit = {}) =>
+  act(
+    () => void window.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...init })),
+  )
 const items = sampleItems.slice(0, 3)
 
 describe("ReviewQueue", () => {

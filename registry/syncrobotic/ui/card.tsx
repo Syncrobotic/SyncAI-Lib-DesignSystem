@@ -1,4 +1,4 @@
-// @syncrobotic/card v0.53.0 · update: npx shadcn add @syncrobotic/card --overwrite
+// @syncrobotic/card v0.64.0 · update: npx shadcn add @syncrobotic/card --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -7,7 +7,13 @@ import { cn } from "@/lib/utils"
  * group rows inside one card instead.
  */
 export function Card({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="card" className={cn("flex flex-col gap-4 rounded-md bg-card p-4 text-card-foreground ring-1 ring-border", className)} {...props} />
+  return (
+    <div
+      data-slot="card"
+      className={cn("flex flex-col gap-4 rounded-md bg-card p-4 text-card-foreground ring-1 ring-border", className)}
+      {...props}
+    />
+  )
 }
 
 const mediaAspects = { video: "aspect-video", "4/3": "aspect-4/3", square: "aspect-square", auto: "" } as const

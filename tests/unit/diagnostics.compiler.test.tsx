@@ -1,7 +1,12 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { diagnosticArrayToStatuses, mergeDiagnostics, type RosDiagnosticArray, type RosDiagnosticStatus } from "@/registry/syncrobotic/lib/ros"
+import {
+  diagnosticArrayToStatuses,
+  mergeDiagnostics,
+  type RosDiagnosticArray,
+  type RosDiagnosticStatus,
+} from "@/registry/syncrobotic/lib/ros"
 import { Diagnostics, type DiagnosticStatus } from "@/registry/syncrobotic/ui/diagnostics?react-compiler"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's own component, which merges
@@ -30,13 +35,18 @@ function RobotHealth() {
 }
 
 const msg = (...status: RosDiagnosticStatus[]): RosDiagnosticArray => ({ status })
-const row = (name: string) => screen.getByText(name, { selector: "[data-slot=diagnostics-row] span" }).closest<HTMLElement>("[data-slot=diagnostics-row]")!
+const row = (name: string) =>
+  screen
+    .getByText(name, { selector: "[data-slot=diagnostics-row] span" })
+    .closest<HTMLElement>("[data-slot=diagnostics-row]")!
 const summary = () => document.querySelector("[data-slot=diagnostics-summary]")!.textContent
 
 describe("compiled", () => {
   it("follows each new message, a level change in place, and the clock", () => {
     render(<RobotHealth />)
-    act(() => publish(msg({ level: 0, name: "Left wheel", message: "Running" }, { level: 0, name: "Lidar", message: "15 Hz" })))
+    act(() =>
+      publish(msg({ level: 0, name: "Left wheel", message: "Running" }, { level: 0, name: "Lidar", message: "15 Hz" })),
+    )
     act(() => vi.advanceTimersByTime(10))
     expect(row("Left wheel").dataset.level).toBe("ok")
     expect(summary()).toContain("2 statuses, nothing needs attention")
@@ -58,9 +68,31 @@ describe("compiled", () => {
 
   it("announces a new error, filters, searches and opens rows", () => {
     render(<RobotHealth />)
-    act(() => publish(msg({ level: 0, name: "/Motors/Left wheel", hardware_id: "can0:0x21", values: [{ key: "Current", value: "6.1 A" }] }, { level: 0, name: "/Power/Battery" })))
+    act(() =>
+      publish(
+        msg(
+          {
+            level: 0,
+            name: "/Motors/Left wheel",
+            hardware_id: "can0:0x21",
+            values: [{ key: "Current", value: "6.1 A" }],
+          },
+          { level: 0, name: "/Power/Battery" },
+        ),
+      ),
+    )
     act(() => vi.advanceTimersByTime(10))
-    act(() => publish(msg({ level: 2, name: "/Motors/Left wheel", message: "Overcurrent", hardware_id: "can0:0x21", values: [{ key: "Current", value: "18.6 A" }] })))
+    act(() =>
+      publish(
+        msg({
+          level: 2,
+          name: "/Motors/Left wheel",
+          message: "Overcurrent",
+          hardware_id: "can0:0x21",
+          values: [{ key: "Current", value: "18.6 A" }],
+        }),
+      ),
+    )
     act(() => vi.advanceTimersByTime(10))
     expect(document.querySelector("[aria-live=polite]")!.textContent).toBe("Error: Left wheel, Overcurrent")
 

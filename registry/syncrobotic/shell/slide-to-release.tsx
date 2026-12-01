@@ -1,4 +1,4 @@
-// @syncrobotic/slide-to-release v0.53.0 · update: npx shadcn add @syncrobotic/slide-to-release --overwrite
+// @syncrobotic/slide-to-release v0.64.0 · update: npx shadcn add @syncrobotic/slide-to-release --overwrite
 "use client"
 
 import * as React from "react"
@@ -83,10 +83,17 @@ export function SlideToRelease({
         aria-valuenow={Math.round(position * 100)}
         aria-disabled={locked || undefined}
         {...trackHandlers}
-        className={cn("relative flex h-(--h-stop) w-full select-none items-center justify-center overflow-hidden rounded-md bg-stop-deep text-white", className)}
+        className={cn(
+          "relative flex h-(--h-stop) w-full items-center justify-center overflow-hidden rounded-md bg-stop-deep text-white select-none",
+          className,
+        )}
       >
         {position > 0 && (
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-stop" style={{ width: `calc(${thumbLeft} + var(--h-thumb))` }} />
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 bg-stop"
+            style={{ width: `calc(${thumbLeft} + var(--h-thumb))` }}
+          />
         )}
         {!locked && (
           <span id={hintId} className="sr-only">
@@ -99,7 +106,11 @@ export function SlideToRelease({
           style={{ opacity: released ? 1 : Math.max(0, 1 - position * 1.6) }}
         >
           {text}
-          {tag && !locked && <span className="inline-flex h-(--h-tag) items-center rounded-xs px-2 text-xs font-medium ring-1 ring-white ring-inset">{tag}</span>}
+          {tag && !locked && (
+            <span className="inline-flex h-(--h-tag) items-center rounded-xs px-2 text-xs font-medium ring-1 ring-white ring-inset">
+              {tag}
+            </span>
+          )}
         </span>
         <div
           ref={thumbRef}
@@ -112,7 +123,11 @@ export function SlideToRelease({
           )}
           style={{ left: thumbLeft }}
         >
-          {locked ? <Lock aria-hidden="true" className="size-6" /> : <ChevronsRight aria-hidden="true" className="size-6" strokeWidth={2} />}
+          {locked ? (
+            <Lock aria-hidden="true" className="size-6" />
+          ) : (
+            <ChevronsRight aria-hidden="true" className="size-6" strokeWidth={2} />
+          )}
         </div>
       </div>
       {/* Beside the slider, not in it: a slider's content is presentational, so an alert inside it would not be heard. */}

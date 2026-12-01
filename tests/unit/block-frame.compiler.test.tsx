@@ -15,7 +15,8 @@ beforeEach(() => {
     class {
       constructor(private cb: IntersectionObserverCallback) {}
       observe() {
-        near = () => this.cb([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
+        near = () =>
+          this.cb([{ isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver)
       }
       disconnect() {}
     },
@@ -33,7 +34,8 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-const card = () => render(<BlockFrame name="bar-chart-missions" height={420} initial="desktop" code={<pre>listing</pre>} />)
+const card = () =>
+  render(<BlockFrame name="bar-chart-missions" height={420} initial="desktop" code={<pre>listing</pre>} />)
 
 describe("BlockFrame", () => {
   it("is a still card until it nears the screen, with its controls named as the live ones", () => {

@@ -1,4 +1,4 @@
-// @syncrobotic/settings-api-keys v0.57.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
+// @syncrobotic/settings-api-keys v0.64.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
 "use client"
 
 import * as React from "react"
@@ -21,11 +21,24 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Code } from "@/registry/syncrobotic/ui/code"
 import { CodeBlock } from "@/registry/syncrobotic/ui/code-block"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/registry/syncrobotic/ui/item"
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemDescription,
+  ItemGroup,
+  ItemMedia,
+  ItemTitle,
+} from "@/registry/syncrobotic/ui/item"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ScopePicker, type ScopeOption, type ScopePickerLabels } from "@/registry/syncrobotic/ui/scope-picker"
@@ -124,7 +137,8 @@ export const defaultSettingsApiKeysLabels: SettingsApiKeysLabels = {
   revoke: "Revoke",
   revokeName: (name) => `Revoke ${name}`,
   revokeTitle: (name) => `Revoke ${name}?`,
-  revokeBody: (prefix) => `Anything using ${prefix}… stops working at once. You cannot undo this; create a new key instead.`,
+  revokeBody: (prefix) =>
+    `Anything using ${prefix}… stops working at once. You cannot undo this; create a new key instead.`,
   keep: "Keep key",
   revokeKey: "Revoke key",
   denied: "You need the apikeys:write permission. A project admin can grant it.",
@@ -210,7 +224,8 @@ export function SettingsApiKeysContent({
   const at = now?.getTime() ?? clock
   const date = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, day: "numeric", month: "short", year: "numeric" })
   const say = (e: unknown) => (isStepUpCancelled(e) ? undefined : (l.errors[errorCodeOf(e) ?? ""] ?? l.failed))
-  const expiresAt = (choice: string) => (choice === "null" ? null : new Date(at + Number(choice) * 86_400_000).toISOString())
+  const expiresAt = (choice: string) =>
+    choice === "null" ? null : new Date(at + Number(choice) * 86_400_000).toISOString()
 
   const create = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -248,7 +263,10 @@ export function SettingsApiKeysContent({
   )
 
   const facts = (k: ApiKey) => {
-    const out = [l.created(date.format(new Date(k.createdAt))), k.lastUsedAt ? l.lastUsed(relative(k.lastUsedAt, at, locale)) : l.neverUsed]
+    const out = [
+      l.created(date.format(new Date(k.createdAt))),
+      k.lastUsedAt ? l.lastUsed(relative(k.lastUsedAt, at, locale)) : l.neverUsed,
+    ]
     if (k.expiresAt && Date.parse(k.expiresAt) > at) out.push(l.expires(date.format(new Date(k.expiresAt))))
     return out.join(" · ")
   }
@@ -258,7 +276,11 @@ export function SettingsApiKeysContent({
       <SectionHeader id="keys-title" title={l.title} description={l.description} actions={createButton} />
 
       {creating && (
-        <form noValidate onSubmit={(e) => void create(e)} className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
+        <form
+          noValidate
+          onSubmit={(e) => void create(e)}
+          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+        >
           <Field label={l.name} hint={l.nameHint} error={errors.name}>
             {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Create key; the name is the next thing to type */}
             <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />
@@ -275,7 +297,10 @@ export function SettingsApiKeysContent({
               labels={{ outside: l.scopeAbove, ...l.scopePicker }}
             />
           )}
-          <Field label={l.expiry} hint={expiry === "null" ? undefined : l.expiresOn(date.format(new Date(expiresAt(expiry)!)))}>
+          <Field
+            label={l.expiry}
+            hint={expiry === "null" ? undefined : l.expiresOn(date.format(new Date(expiresAt(expiry)!)))}
+          >
             <Select value={expiry} onValueChange={setExpiry}>
               <SelectTrigger>
                 <SelectValue />
@@ -333,7 +358,11 @@ export function SettingsApiKeysContent({
               {keys.items.map((k) => {
                 const expired = !!k.expiresAt && Date.parse(k.expiresAt) <= at
                 return (
-                  <Item key={k.id} role="listitem" className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0">
+                  <Item
+                    key={k.id}
+                    role="listitem"
+                    className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0"
+                  >
                     <ItemMedia variant="plain">
                       <KeyRound aria-hidden="true" className="size-5 text-muted-foreground" />
                     </ItemMedia>
@@ -347,7 +376,9 @@ export function SettingsApiKeysContent({
                       <ItemDescription className="line-clamp-none text-xs">
                         <Code>{k.prefix}…</Code> · {facts(k)}
                       </ItemDescription>
-                      {k.scopes && k.scopes.length > 0 && <ItemDescription className="font-mono text-xs">{k.scopes.join(", ")}</ItemDescription>}
+                      {k.scopes && k.scopes.length > 0 && (
+                        <ItemDescription className="font-mono text-xs">{k.scopes.join(", ")}</ItemDescription>
+                      )}
                     </ItemContent>
                     {(mayWrite || denied === "disabled") && (
                       <ItemActions>
@@ -384,7 +415,13 @@ export function SettingsApiKeysContent({
         </Card>
       </DataState>
       {query && onQueryChange && keys.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={keys.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={keys.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </section>
   )
@@ -403,20 +440,40 @@ export const sampleKeys: ApiKey[] = [
     expiresAt: "2027-03-03T10:00:00+08:00",
     scopes: ["robots:read", "missions:write"],
   },
-  { id: "k2", name: "Nightly report export", prefix: "sk_live_c2b0", createdAt: "2026-06-18T09:00:00+08:00", lastUsedAt: "2026-11-20T02:00:00+08:00", scopes: ["robots:read"] },
-  { id: "k3", name: "Old test script", prefix: "sk_live_9e37", createdAt: "2026-01-09T14:00:00+08:00", lastUsedAt: null, expiresAt: "2026-04-09T14:00:00+08:00", scopes: ["robots:read"] },
+  {
+    id: "k2",
+    name: "Nightly report export",
+    prefix: "sk_live_c2b0",
+    createdAt: "2026-06-18T09:00:00+08:00",
+    lastUsedAt: "2026-11-20T02:00:00+08:00",
+    scopes: ["robots:read"],
+  },
+  {
+    id: "k3",
+    name: "Old test script",
+    prefix: "sk_live_9e37",
+    createdAt: "2026-01-09T14:00:00+08:00",
+    lastUsedAt: null,
+    expiresAt: "2026-04-09T14:00:00+08:00",
+    scopes: ["robots:read"],
+  },
 ]
 
 const sampleScopes: ApiKeyScope[] = [
   { value: "robots:read", label: "Read robots", description: "Where each robot is, its state and battery." },
   { value: "missions:read", label: "Read missions", description: "Routes, schedules and results." },
-  { value: "missions:write", label: "Start and stop missions", description: "Send robots on a route and call them back." },
+  {
+    value: "missions:write",
+    label: "Start and stop missions",
+    description: "Send robots on a route and call them back.",
+  },
   { value: "datasets:read", label: "Download datasets", description: "Recordings and their labels." },
   { value: "members:write", label: "Manage people", description: "Invite, remove and change roles." },
 ]
 
 // The sample's stand-in for the server. A real key comes from your API once, in the create response.
-const fakeSecret = (name: string) => `sk_live_${(name.length * 7919).toString(16).padStart(4, "0")}_${"x7Kq2mVb9TzR4wYp8NcH3sLd".slice(0, 24)}`
+const fakeSecret = (name: string) =>
+  `sk_live_${(name.length * 7919).toString(16).padStart(4, "0")}_${"x7Kq2mVb9TzR4wYp8NcH3sLd".slice(0, 24)}`
 
 /**
  * Create, list and revoke API keys: a new secret shown once with a copy button, revoking confirmed first. The secret is
@@ -435,7 +492,17 @@ export function SettingsApiKeys({ keys: initial = sampleKeys }: { keys?: ApiKey[
       timeZone="Asia/Taipei"
       onCreate={async ({ name, scopes, expiresAt }) => {
         const secret = fakeSecret(name)
-        setKeys((k) => [{ id: `k${k.length + 1}`, name, prefix: secret.slice(0, 12), createdAt: sampleNow.toISOString(), expiresAt, scopes }, ...k])
+        setKeys((k) => [
+          {
+            id: `k${k.length + 1}`,
+            name,
+            prefix: secret.slice(0, 12),
+            createdAt: sampleNow.toISOString(),
+            expiresAt,
+            scopes,
+          },
+          ...k,
+        ])
         return { secret }
       }}
       onRevoke={async (k) => setKeys((all) => all.filter((x) => x.id !== k.id))}

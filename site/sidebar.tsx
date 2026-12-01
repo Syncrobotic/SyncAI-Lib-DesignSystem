@@ -20,11 +20,32 @@ export const scopeFor = (scopes: Pick<Scope, "match">[], path: string) =>
  * its pages under the tabs without leaving the page you are on; the list is the tab panel. Its baseline is the drawer
  * header's edge, drawn once the list has scrolled under it (`edge`). Arrow keys, Home and End move between tabs.
  */
-export function AreaTabs({ scopes, area, onArea, panel, edge }: { scopes: Pick<Scope, "key" | "label">[]; area: string; onArea: (key: string) => void; panel: string; edge: boolean }) {
+export function AreaTabs({
+  scopes,
+  area,
+  onArea,
+  panel,
+  edge,
+}: {
+  scopes: Pick<Scope, "key" | "label">[]
+  area: string
+  onArea: (key: string) => void
+  panel: string
+  edge: boolean
+}) {
   const tabs = React.useRef<HTMLDivElement>(null)
   const move = (e: React.KeyboardEvent) => {
     const i = scopes.findIndex((s) => s.key === area)
-    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? scopes.length - 1 : null
+    const next =
+      e.key === "ArrowRight"
+        ? i + 1
+        : e.key === "ArrowLeft"
+          ? i - 1
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? scopes.length - 1
+              : null
     if (next === null) return
     e.preventDefault()
     const key = scopes[(next + scopes.length) % scopes.length].key
@@ -56,7 +77,9 @@ export function AreaTabs({ scopes, area, onArea, panel, edge }: { scopes: Pick<S
           className={cn(
             // The ring sits inside the tab: the row scrolls sideways, so it clips anything drawn outside it.
             "-mb-px inline-flex h-(--h-md) shrink-0 items-center border-b-2 text-sm whitespace-nowrap transition-colors duration-(--motion-fast) ease-(--ease-standard) focus-visible:-outline-offset-2",
-            s.key === area ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
+            s.key === area
+              ? "border-foreground font-medium text-foreground"
+              : "border-transparent text-muted-foreground hover:text-foreground",
           )}
         >
           {s.label}
@@ -70,7 +93,17 @@ export function AreaTabs({ scopes, area, onArea, panel, edge }: { scopes: Pick<S
  * The groups of an area: in the sidebar, of the page's own (its area's sidebar layout passes it, and the page its
  * `sections`); in the drawer (`switcher`), of the area its tabs have chosen.
  */
-export function Sidebar({ area: active, switcher = false, path: frozen, sections }: { area: AreaNav; switcher?: boolean; path?: string; sections?: React.ReactNode }) {
+export function Sidebar({
+  area: active,
+  switcher = false,
+  path: frozen,
+  sections,
+}: {
+  area: AreaNav
+  switcher?: boolean
+  path?: string
+  sections?: React.ReactNode
+}) {
   // The drawer passes the page it was opened on, so its list holds still while it closes on the way to another page.
   const current = usePathname()
   const router = useRouter()
@@ -106,7 +139,10 @@ export function Sidebar({ area: active, switcher = false, path: frozen, sections
     if (l.top >= b.top && l.bottom <= b.bottom) return
     // Centre it, then move up to the nearest whole row or group heading, so no item sits half cut at the top edge.
     const centred = box.scrollTop + l.top - b.top - b.height / 2 + l.height / 2
-    const rows = [...box.querySelectorAll<HTMLElement>("a, nav > div > p")].map((e) => ({ heading: e.tagName === "P", top: e.getBoundingClientRect().top - b.top + box.scrollTop }))
+    const rows = [...box.querySelectorAll<HTMLElement>("a, nav > div > p")].map((e) => ({
+      heading: e.tagName === "P",
+      top: e.getBoundingClientRect().top - b.top + box.scrollTop,
+    }))
     // Near the end of the list the column cannot scroll that far: start from the last row it can bring to the top.
     const max = box.scrollHeight - box.clientHeight + 12
     let i = rows.filter((r) => r.top <= Math.min(centred, max) + 1).length - 1
@@ -142,8 +178,10 @@ export function Sidebar({ area: active, switcher = false, path: frozen, sections
                 aria-current={path === l.href ? "page" : here === l.href ? "true" : undefined}
                 data-current={here === l.href || undefined}
                 className={cn(
-                  "press relative flex h-(--h-sm) items-center rounded-xs px-3 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent focus-visible:-outline-offset-2",
-                  here === l.href ? "bg-muted font-medium text-foreground hover:bg-muted" : "text-muted-foreground hover:text-foreground",
+                  "relative flex h-(--h-sm) press items-center rounded-xs px-3 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent focus-visible:-outline-offset-2",
+                  here === l.href
+                    ? "bg-muted font-medium text-foreground hover:bg-muted"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {/* The current page's grey is the link's own background, so the inset focus ring draws over it. It does not
@@ -165,7 +203,15 @@ export function Sidebar({ area: active, switcher = false, path: frozen, sections
 }
 
 /** An area's own sidebar, unless the page is in an area nested under its address (`segment`: Components under /docs). */
-export function UnlessNested({ segment, own, children }: { segment: string; own: React.ReactNode; children: React.ReactNode }) {
+export function UnlessNested({
+  segment,
+  own,
+  children,
+}: {
+  segment: string
+  own: React.ReactNode
+  children: React.ReactNode
+}) {
   return useSelectedLayoutSegment() === segment ? children : own
 }
 
@@ -180,15 +226,31 @@ export function SidebarSections({ label, href, sections }: PageSections) {
       <FilterSections label={label} sections={sections} />
     </React.Suspense>
   ) : (
-    <Sections label={label} sections={sections.map((x) => (x.href.startsWith("#") ? { ...x, href: href + x.href } : x))} />
+    <Sections
+      label={label}
+      sections={sections.map((x) => (x.href.startsWith("#") ? { ...x, href: href + x.href } : x))}
+    />
   )
 }
 
 /** The open page's sections under its link: examples to jump to, or, on /icons, categories to filter by. */
 // A filter keeps the page where it is (scroll={false}); an example link is a jump to its anchor, so it scrolls as usual.
-function Sections({ label, sections, current, filter = false }: { label: string; sections: Section[]; current?: string; filter?: boolean }) {
+function Sections({
+  label,
+  sections,
+  current,
+  filter = false,
+}: {
+  label: string
+  sections: Section[]
+  current?: string
+  filter?: boolean
+}) {
   return (
-    <ul aria-label={`${label} ${filter ? "categories" : "examples"}`} className="ml-3 flex flex-col border-l border-border">
+    <ul
+      aria-label={`${label} ${filter ? "categories" : "examples"}`}
+      className="ml-3 flex flex-col border-l border-border"
+    >
       {sections.map((s) => (
         <li key={s.href}>
           <Link
@@ -197,11 +259,15 @@ function Sections({ label, sections, current, filter = false }: { label: string;
             aria-current={s.href === current ? "true" : undefined}
             className={cn(
               "-ml-px flex min-h-(--h-sm) items-center gap-2 border-l py-1 pr-2 pl-3 text-sm transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:text-foreground focus-visible:-outline-offset-2",
-              s.href === current ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground",
+              s.href === current
+                ? "border-foreground font-medium text-foreground"
+                : "border-transparent text-muted-foreground",
             )}
           >
             <span className="min-w-0 flex-1 truncate">{s.label}</span>
-            {s.count !== undefined && <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{s.count}</span>}
+            {s.count !== undefined && (
+              <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{s.count}</span>
+            )}
           </Link>
         </li>
       ))}

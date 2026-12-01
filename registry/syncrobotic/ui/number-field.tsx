@@ -1,4 +1,4 @@
-// @syncrobotic/number-field v0.58.0 · update: npx shadcn add @syncrobotic/number-field --overwrite
+// @syncrobotic/number-field v0.64.0 · update: npx shadcn add @syncrobotic/number-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,7 +7,10 @@ import { cn } from "@/lib/utils"
 import { InputGroup } from "@/registry/syncrobotic/ui/input-group"
 import { clamp } from "@/registry/syncrobotic/lib/math"
 
-type NumberFieldProps = Omit<React.ComponentProps<"input">, "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step"> & {
+type NumberFieldProps = Omit<
+  React.ComponentProps<"input">,
+  "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step"
+> & {
   value?: number | null
   defaultValue?: number | null
   onValueChange?: (value: number | null) => void
@@ -69,13 +72,14 @@ export function NumberField({
 
   return (
     <InputGroup className={cn("w-auto", className)}>
-      <button data-slot="number-field-decrease"
+      <button
+        data-slot="number-field-decrease"
         type="button"
         tabIndex={-1}
         aria-label={labels?.decrease ?? "Decrease"}
         disabled={disabled || (min !== undefined && value !== null && value <= min)}
         onClick={() => nudge(-step)}
-        className="press flex h-full w-(--h-md) shrink-0 items-center justify-center rounded-l-sm text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4"
+        className="flex h-full w-(--h-md) shrink-0 press items-center justify-center rounded-l-sm text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4"
       >
         <Minus aria-hidden="true" />
       </button>
@@ -102,7 +106,9 @@ export function NumberField({
           aria-valuenow={value ?? undefined}
           aria-valuemin={min}
           aria-valuemax={max}
-          aria-valuetext={value === null ? undefined : `${format(value)}${unit ? `${tight(unit) ? "" : " "}${unit}` : ""}`}
+          aria-valuetext={
+            value === null ? undefined : `${format(value)}${unit ? `${tight(unit) ? "" : " "}${unit}` : ""}`
+          }
           value={draft}
           onChange={(e) => {
             typing.current = true
@@ -147,13 +153,14 @@ export function NumberField({
           </span>
         )}
       </div>
-      <button data-slot="number-field-increase"
+      <button
+        data-slot="number-field-increase"
         type="button"
         tabIndex={-1}
         aria-label={labels?.increase ?? "Increase"}
         disabled={disabled || (max !== undefined && value !== null && value >= max)}
         onClick={() => nudge(step)}
-        className="press flex h-full w-(--h-md) shrink-0 items-center justify-center rounded-r-sm text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4"
+        className="flex h-full w-(--h-md) shrink-0 press items-center justify-center rounded-r-sm text-muted-foreground hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4"
       >
         <Plus aria-hidden="true" />
       </button>

@@ -1,11 +1,16 @@
-// @syncrobotic/heartbeat-strip v0.56.0 · update: npx shadcn add @syncrobotic/heartbeat-strip --overwrite
+// @syncrobotic/heartbeat-strip v0.64.0 · update: npx shadcn add @syncrobotic/heartbeat-strip --overwrite
 "use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { formatAbsolute, formatDuration, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
-import { ChartViewSwitch, SegmentedControl, SegmentedControlItem, type ChartViewSwitchLabels } from "@/registry/syncrobotic/ui/segmented-control"
+import {
+  ChartViewSwitch,
+  SegmentedControl,
+  SegmentedControlItem,
+  type ChartViewSwitchLabels,
+} from "@/registry/syncrobotic/ui/segmented-control"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 
@@ -78,7 +83,8 @@ export const defaultHeartbeatStripLabels: HeartbeatStripLabels = {
   danger: "Failing",
   beats: (beats, expected, full) => (full ? `${beats} check-ins` : `${beats} of ${expected} check-ins`),
   summary: (beats, expected, gaps, silent, full) =>
-    (full ? `${beats} check-ins` : `${beats} of ${expected} check-ins`) + (gaps ? `, ${gaps} ${gaps === 1 ? "gap" : "gaps"} (${silent} silent)` : ", no gaps"),
+    (full ? `${beats} check-ins` : `${beats} of ${expected} check-ins`) +
+    (gaps ? `, ${gaps} ${gaps === 1 ? "gap" : "gaps"} (${silent} silent)` : ", no gaps"),
   window: "Time window",
   time: "Time",
   checkIns: "Check-ins",
@@ -162,9 +168,20 @@ export function HeartbeatStrip({
   const expected = buckets.reduce((s, b) => s + b.expected, 0)
   const gaps = heartbeatGaps(buckets, bucketMs)
   const silentMs = gaps.reduce((s, g) => s + g.to - g.from, 0)
-  const summary = l.summary(num(beats), num(expected), gaps.length, formatDuration(silentMs, { locale }), beats >= expected)
+  const summary = l.summary(
+    num(beats),
+    num(expected),
+    gaps.length,
+    formatDuration(silentMs, { locale }),
+    beats >= expected,
+  )
   const kinds = buckets.map(heartbeatCell)
-  const legend: HeartbeatCell[] = ["full", "partial", "silent", ...(["warning", "danger"] as const).filter((k) => kinds.includes(k))]
+  const legend: HeartbeatCell[] = [
+    "full",
+    "partial",
+    "silent",
+    ...(["warning", "danger"] as const).filter((k) => kinds.includes(k)),
+  ]
   const placed = events
     .map((e) => ({ ...e, t: toTime(e.at) }))
     .filter((e): e is HeartbeatEvent & { t: number } => e.t !== null && e.t >= from && e.t <= to)
@@ -182,7 +199,15 @@ export function HeartbeatStrip({
     return placed.map((e, i) => ({ ...e, n: i + 1 })).filter((e) => e.t >= t && e.t < t + bucketMs)
   }
   const describe = (b: HeartbeatBucket) =>
-    [when(b.at), l.beats(num(b.beats), num(b.expected), b.beats >= b.expected), l[heartbeatCell(b)], b.note, ...eventsIn(b).map((e) => `${e.n}. ${e.label}`)].filter(Boolean).join(" · ")
+    [
+      when(b.at),
+      l.beats(num(b.beats), num(b.expected), b.beats >= b.expected),
+      l[heartbeatCell(b)],
+      b.note,
+      ...eventsIn(b).map((e) => `${e.n}. ${e.label}`),
+    ]
+      .filter(Boolean)
+      .join(" · ")
   const go = (i: number) => {
     const next = Math.max(0, Math.min(count - 1, i))
     setActive(next)
@@ -198,7 +223,12 @@ export function HeartbeatStrip({
     <div data-slot="heartbeat-strip" className={cn("flex min-w-0 flex-col gap-3", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         {windows && windows.length > 1 ? (
-          <SegmentedControl value={windowValue} onValueChange={onWindowChange} aria-label={l.window} className="h-(--h-sm) w-auto">
+          <SegmentedControl
+            value={windowValue}
+            onValueChange={onWindowChange}
+            aria-label={l.window}
+            className="h-(--h-sm) w-auto"
+          >
             {windows.map((w) => (
               <SegmentedControlItem key={w.value} value={w.value}>
                 {w.label}
@@ -210,7 +240,7 @@ export function HeartbeatStrip({
         )}
         <ChartViewSwitch value={view} onValueChange={setView} labels={l.view} />
       </div>
-      <p data-slot="heartbeat-strip-summary" className="text-sm tabular-nums text-muted-foreground">
+      <p data-slot="heartbeat-strip-summary" className="text-sm text-muted-foreground tabular-nums">
         {summary}
       </p>
       {view === "chart" ? (
@@ -223,7 +253,12 @@ export function HeartbeatStrip({
               aria-label={l.strip}
               className="flex h-8 w-full"
               onKeyDown={(e) => {
-                const keys: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: count - 1 }
+                const keys: Record<string, number> = {
+                  ArrowRight: active + 1,
+                  ArrowLeft: active - 1,
+                  Home: 0,
+                  End: count - 1,
+                }
                 const next = keys[e.key]
                 if (next === undefined) return
                 e.preventDefault()
@@ -259,7 +294,7 @@ export function HeartbeatStrip({
                 {marks.map((m) => (
                   <span
                     key={m.n[0]}
-                    className="absolute top-0 -translate-x-1/2 whitespace-nowrap text-xs leading-none font-medium tabular-nums text-foreground"
+                    className="absolute top-0 -translate-x-1/2 text-xs leading-none font-medium whitespace-nowrap text-foreground tabular-nums"
                     style={{ left: `${Math.min(97, Math.max(3, m.at))}%` }}
                   >
                     {m.n.join(", ")}
@@ -267,7 +302,7 @@ export function HeartbeatStrip({
                 ))}
               </span>
             )}
-            <span aria-hidden="true" className="flex justify-between text-xs tabular-nums text-muted-foreground">
+            <span aria-hidden="true" className="flex justify-between text-xs text-muted-foreground tabular-nums">
               <span>{tick(from)}</span>
               <span className="hidden sm:inline">{tick(from + span / 2)}</span>
               <span>{tick(to)}</span>
@@ -278,7 +313,7 @@ export function HeartbeatStrip({
               {placed.map((e, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="font-medium tabular-nums">{i + 1}</span>
-                  <span className="tabular-nums text-muted-foreground">{when(e.t)}</span>
+                  <span className="text-muted-foreground tabular-nums">{when(e.t)}</span>
                   <span>{e.label}</span>
                 </li>
               ))}
@@ -305,8 +340,10 @@ export function HeartbeatStrip({
           <TableBody>
             {buckets.map((b, i) => (
               <TableRow key={i}>
-                <TableCell className="tabular-nums whitespace-nowrap">{when(b.at)}</TableCell>
-                <TableCell className="text-right tabular-nums">{l.beats(num(b.beats), num(b.expected), b.beats >= b.expected)}</TableCell>
+                <TableCell className="whitespace-nowrap tabular-nums">{when(b.at)}</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {l.beats(num(b.beats), num(b.expected), b.beats >= b.expected)}
+                </TableCell>
                 <TableCell>
                   <span className="flex items-center gap-2">
                     <Swatch cell={heartbeatCell(b)} />

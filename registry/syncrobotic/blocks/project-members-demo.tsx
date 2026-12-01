@@ -1,17 +1,32 @@
-// @syncrobotic/project-members-demo v0.61.0 · update: npx shadcn add @syncrobotic/project-members-demo --overwrite
+// @syncrobotic/project-members-demo v0.64.0 · update: npx shadcn add @syncrobotic/project-members-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { KeyRound, Server, Users, Webhook } from "lucide-react"
 import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
-import { type PendingOwnershipTransfer, type ProjectMember, ProjectMembersContent, type ProjectRole } from "@/registry/syncrobotic/blocks/project-members"
+import {
+  type PendingOwnershipTransfer,
+  type ProjectMember,
+  ProjectMembersContent,
+  type ProjectRole,
+} from "@/registry/syncrobotic/blocks/project-members"
 
 // ProjectMembersContent on sample data in a sample app shell: the project-members demo, to see it working or to start a
 // prototype.
 
 const sampleRoles: ProjectRole[] = [
-  { id: "owner", name: "Owner", description: "Everything, including deleting the project", permissions: ["project:delete", "project:transfer-ownership", "members:write", "devices:write"] },
-  { id: "admin", name: "Admin", description: "Members, devices, keys and webhooks", permissions: ["members:write", "devices:write"] },
+  {
+    id: "owner",
+    name: "Owner",
+    description: "Everything, including deleting the project",
+    permissions: ["project:delete", "project:transfer-ownership", "members:write", "devices:write"],
+  },
+  {
+    id: "admin",
+    name: "Admin",
+    description: "Members, devices, keys and webhooks",
+    permissions: ["members:write", "devices:write"],
+  },
   { id: "member", name: "Member", description: "Work with the project's resources", permissions: ["resources:write"] },
   { id: "viewer", name: "Viewer", description: "See everything, change nothing", permissions: ["project:read"] },
 ]

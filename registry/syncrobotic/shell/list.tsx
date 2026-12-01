@@ -1,4 +1,4 @@
-// @syncrobotic/list v0.53.0 · update: npx shadcn add @syncrobotic/list --overwrite
+// @syncrobotic/list v0.64.0 · update: npx shadcn add @syncrobotic/list --overwrite
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -32,7 +32,11 @@ export function ListRow({ title, meta, lead, trailing, chevron, onClick, wrap }:
   const Comp = onClick ? "button" : "div"
   const end = (
     <>
-      {typeof trailing === "string" ? <span className="shrink-0 whitespace-nowrap text-sm text-muted-foreground">{trailing}</span> : trailing}
+      {typeof trailing === "string" ? (
+        <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground">{trailing}</span>
+      ) : (
+        trailing
+      )}
       {chevron && <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />}
     </>
   )

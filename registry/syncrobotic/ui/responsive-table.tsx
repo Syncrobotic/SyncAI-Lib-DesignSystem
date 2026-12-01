@@ -1,10 +1,18 @@
-// @syncrobotic/responsive-table v0.58.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.64.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { ListGroup, ListRow } from "@/registry/syncrobotic/shell/list"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 
 /** One column, written once for both layouts. */
 export type ResponsiveTableColumn<T> = {
@@ -99,7 +107,12 @@ export function ResponsiveTable<T>({
       <TableHeader>
         <TableRow>
           {columns.map((c) => (
-            <TableHead key={c.id} sort={c.sort} onSort={c.onSort} className={cn(c.align === "end" && "text-right", c.wrap && "min-w-48", c.className)}>
+            <TableHead
+              key={c.id}
+              sort={c.sort}
+              onSort={c.onSort}
+              className={cn(c.align === "end" && "text-right", c.wrap && "min-w-48", c.className)}
+            >
               {c.header}
             </TableHead>
           ))}
@@ -121,13 +134,20 @@ export function ResponsiveTable<T>({
           rows.map((row) => (
             <TableRow key={rowKey(row)} data-slot="responsive-table-row">
               {columns.map((c) => (
-                <TableCell key={c.id} className={cn(c.align === "end" && "text-right", c.wrap && "min-w-48 py-3 whitespace-normal", c.className)}>
+                <TableCell
+                  key={c.id}
+                  className={cn(
+                    c.align === "end" && "text-right",
+                    c.wrap && "min-w-48 py-3 whitespace-normal",
+                    c.className,
+                  )}
+                >
                   {c === titleColumn && onRowClick ? (
                     <button
                       type="button"
                       data-slot="responsive-table-open"
                       onClick={() => onRowClick(row)}
-                      className="press flex min-h-(--h-md) items-center text-left font-medium hover:underline"
+                      className="flex min-h-(--h-md) press items-center text-left font-medium hover:underline"
                     >
                       {c.cell(row)}
                     </button>
@@ -146,7 +166,9 @@ export function ResponsiveTable<T>({
 
   const list =
     rows.length === 0 ? (
-      empty ? <ListGroup className="py-4">{empty}</ListGroup> : null
+      empty ? (
+        <ListGroup className="py-4">{empty}</ListGroup>
+      ) : null
     ) : (
       <ListGroup role="list" aria-label={label}>
         {rows.map((row) => {
@@ -158,7 +180,12 @@ export function ResponsiveTable<T>({
           const trailing = trailingColumn ? phoneValue(trailingColumn, row) : undefined
           return (
             // The item draws the hairline, so a row and its actions share one line between rows.
-            <div key={rowKey(row)} role="listitem" data-slot="responsive-table-item" className="flex items-center gap-2 border-b border-border last:border-b-0">
+            <div
+              key={rowKey(row)}
+              role="listitem"
+              data-slot="responsive-table-item"
+              className="flex items-center gap-2 border-b border-border last:border-b-0"
+            >
               <div className="min-w-0 flex-1">
                 <ListRow
                   title={phoneValue(titleColumn, row)}
@@ -167,7 +194,7 @@ export function ResponsiveTable<T>({
                       <>
                         {facts.length > 0 && <span className="block truncate">{joined(facts)}</span>}
                         {prose.map((m) => (
-                          <span key={m.id} className="block whitespace-normal break-words">
+                          <span key={m.id} className="block break-words whitespace-normal">
                             {m.value}
                           </span>
                         ))}
@@ -191,7 +218,12 @@ export function ResponsiveTable<T>({
     )
 
   return (
-    <div ref={frame} data-slot="responsive-table" data-layout={mode ?? undefined} className={cn("@container w-full", className)}>
+    <div
+      ref={frame}
+      data-slot="responsive-table"
+      data-layout={mode ?? undefined}
+      className={cn("@container w-full", className)}
+    >
       {mode === null ? (
         <>
           <div className="hidden @xl:block">{table}</div>

@@ -10,7 +10,14 @@ import {
   unreadCount,
   type FleetNotification,
 } from "@/registry/syncrobotic/blocks/notification-center"
-import { SettingsBilling, formatMoney, invoiceStatus, invoiceStatusText, sampleBilling, type Invoice } from "@/registry/syncrobotic/blocks/settings-billing"
+import {
+  SettingsBilling,
+  formatMoney,
+  invoiceStatus,
+  invoiceStatusText,
+  sampleBilling,
+  type Invoice,
+} from "@/registry/syncrobotic/blocks/settings-billing"
 
 afterEach(cleanup)
 
@@ -18,7 +25,13 @@ const clock = { now: sampleNow, timeZone: "Asia/Taipei" }
 const flush = () => act(() => void vi.runAllTimers())
 
 /** The panel with its own state, as NotificationCenter keeps it. */
-function Panel({ initial = sampleNotifications, onMarkRead }: { initial?: FleetNotification[]; onMarkRead?: (ids: string[]) => void }) {
+function Panel({
+  initial = sampleNotifications,
+  onMarkRead,
+}: {
+  initial?: FleetNotification[]
+  onMarkRead?: (ids: string[]) => void
+}) {
   const [items, setItems] = React.useState(initial)
   return (
     <NotificationPanel
@@ -124,7 +137,15 @@ describe("notification center", () => {
 })
 
 describe("settings billing", () => {
-  const invoice = (status: Invoice["status"]): Invoice => ({ id: "x", number: "INV-1", date: "2026-11-01", dueDate: "2026-12-01", amount: 10, status, pdfHref: "#" })
+  const invoice = (status: Invoice["status"]): Invoice => ({
+    id: "x",
+    number: "INV-1",
+    date: "2026-11-01",
+    dueDate: "2026-12-01",
+    amount: 10,
+    status,
+    pdfHref: "#",
+  })
 
   it("words each invoice status as an InlineStatus; only overdue is in colour, warning (robots keep working)", () => {
     expect(invoiceStatusText(invoice("paid"))).toBe("Paid")
@@ -156,7 +177,9 @@ describe("settings billing", () => {
 
     // ResponsiveTable renders its table and its phone list until it has measured itself (jsdom never does): count one.
     const table = screen.getByRole("table", { name: "Invoices" })
-    expect(within(table).getAllByRole("link", { name: /^Download invoice INV-2026-\d+, PDF$/ })).toHaveLength(sampleBilling.invoices.length)
+    expect(within(table).getAllByRole("link", { name: /^Download invoice INV-2026-\d+, PDF$/ })).toHaveLength(
+      sampleBilling.invoices.length,
+    )
   })
 
   it("cancels the plan only after confirming", async () => {

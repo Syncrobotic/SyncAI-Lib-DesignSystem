@@ -1,4 +1,4 @@
-// @syncrobotic/stats-filtered v0.53.0 · update: npx shadcn add @syncrobotic/stats-filtered --overwrite
+// @syncrobotic/stats-filtered v0.64.0 · update: npx shadcn add @syncrobotic/stats-filtered --overwrite
 "use client"
 
 import * as React from "react"
@@ -14,14 +14,22 @@ type Kpi = { label: string; unit?: string; good: "up" | "down"; values: Record<R
 
 // Sample data per range. Whether a change is good depends on the measure: fewer stops is better, more hours is better.
 const kpis: Kpi[] = [
-  { label: "Missions done", good: "up", values: { "24h": { now: 142, before: 131 }, "7d": { now: 968, before: 1004 }, "30d": { now: 4120, before: 3890 } } },
+  {
+    label: "Missions done",
+    good: "up",
+    values: { "24h": { now: 142, before: 131 }, "7d": { now: 968, before: 1004 }, "30d": { now: 4120, before: 3890 } },
+  },
   {
     label: "Patrol hours",
     unit: "h",
     good: "up",
     values: { "24h": { now: 41, before: 40 }, "7d": { now: 286, before: 265 }, "30d": { now: 1190, before: 1150 } },
   },
-  { label: "Unplanned stops", good: "down", values: { "24h": { now: 6, before: 2 }, "7d": { now: 19, before: 24 }, "30d": { now: 77, before: 81 } } },
+  {
+    label: "Unplanned stops",
+    good: "down",
+    values: { "24h": { now: 6, before: 2 }, "7d": { now: 19, before: 24 }, "30d": { now: 77, before: 81 } },
+  },
   {
     label: "Time to recover",
     unit: "min",
@@ -30,7 +38,11 @@ const kpis: Kpi[] = [
   },
 ]
 
-const rangeLabel: Record<Range, string> = { "24h": "previous 24 hours", "7d": "previous 7 days", "30d": "previous 30 days" }
+const rangeLabel: Record<Range, string> = {
+  "24h": "previous 24 hours",
+  "7d": "previous 7 days",
+  "30d": "previous 30 days",
+}
 
 /**
  * A KPI row that follows a site and a time range chosen above it, each change compared with the period before. A change
@@ -56,7 +68,12 @@ export function StatsFiltered({ className }: { className?: string }) {
                 <SelectItem value="taoyuan">Taoyuan plant</SelectItem>
               </SelectContent>
             </Select>
-            <SegmentedControl aria-label="Time range" value={range} onValueChange={(v) => v && setRange(v as Range)} className="w-auto">
+            <SegmentedControl
+              aria-label="Time range"
+              value={range}
+              onValueChange={(v) => v && setRange(v as Range)}
+              className="w-auto"
+            >
               <SegmentedControlItem value="24h">24 h</SegmentedControlItem>
               <SegmentedControlItem value="7d">7 days</SegmentedControlItem>
               <SegmentedControlItem value="30d">30 days</SegmentedControlItem>

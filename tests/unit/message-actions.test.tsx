@@ -16,7 +16,12 @@ describe("MessageActions", () => {
     const { rerender } = render(<MessageActions copyText="Two can." />)
     expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Copy"])
     rerender(<MessageActions copyText="Two can." onRegenerate={() => {}} onFeedbackChange={() => {}} />)
-    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Copy", "Regenerate", "Good answer", "Bad answer"])
+    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Copy",
+      "Regenerate",
+      "Good answer",
+      "Bad answer",
+    ])
     expect(screen.getByRole("group", { name: "Answer actions" })).toBeTruthy()
   })
 
@@ -88,7 +93,17 @@ describe("MessageActions", () => {
   })
 
   it("translates every word", () => {
-    render(<MessageActions copyText="x" onRegenerate={() => {}} onFeedbackChange={() => {}} version={2} versions={3} labels={messageActionsLabels} locale="zh-TW" />)
+    render(
+      <MessageActions
+        copyText="x"
+        onRegenerate={() => {}}
+        onFeedbackChange={() => {}}
+        version={2}
+        versions={3}
+        labels={messageActionsLabels}
+        locale="zh-TW"
+      />,
+    )
     expect(screen.getByRole("button", { name: "重新生成" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "回答不佳" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "複製" })).toBeTruthy()

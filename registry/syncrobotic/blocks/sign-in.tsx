@@ -1,4 +1,4 @@
-// @syncrobotic/sign-in v0.62.0 · update: npx shadcn add @syncrobotic/sign-in --overwrite
+// @syncrobotic/sign-in v0.64.0 · update: npx shadcn add @syncrobotic/sign-in --overwrite
 "use client"
 
 import * as React from "react"
@@ -75,7 +75,15 @@ export type SignInContentProps = {
  * Sign in with SSO first and an email link as the fallback, from your callbacks: errors under the field by `code`,
  * a confirmation that says where the link went, and Send again after `resendAfter` seconds.
  */
-export function SignInContent({ product = "Fleet console", onSso, onEmail, onResend, resendAfter = 30, labels, className }: SignInContentProps) {
+export function SignInContent({
+  product = "Fleet console",
+  onSso,
+  onEmail,
+  onResend,
+  resendAfter = 30,
+  labels,
+  className,
+}: SignInContentProps) {
   const l = { ...defaultSignInLabels, ...labels, errors: { ...defaultSignInLabels.errors, ...labels?.errors } }
   const [email, setEmail] = React.useState("")
   const [error, setError] = React.useState<string>()
@@ -91,7 +99,8 @@ export function SignInContent({ product = "Fleet console", onSso, onEmail, onRes
   const status = React.useRef<HTMLDivElement>(null)
   const wasSent = React.useRef(false)
   React.useEffect(() => {
-    if (attempt) form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
+    if (attempt)
+      form.current?.querySelector<HTMLElement>(":is(input, textarea, select, button)[aria-invalid=true]")?.focus()
   }, [attempt])
   React.useEffect(() => {
     if (sent) status.current?.focus()
@@ -161,7 +170,12 @@ export function SignInContent({ product = "Fleet console", onSso, onEmail, onRes
   }
 
   return (
-    <main className={cn("flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4", className)}>
+    <main
+      className={cn(
+        "flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-4",
+        className,
+      )}
+    >
       <div className="flex w-full max-w-sm flex-col gap-6">
         <PageHeader title={l.title(product)} description={l.description} className="pb-0" />
 
@@ -180,7 +194,13 @@ export function SignInContent({ product = "Fleet console", onSso, onEmail, onRes
               {said && <span className="text-sm">{said}</span>}
               <span className="flex flex-wrap gap-2">
                 {(onResend ?? onEmail) && (
-                  <Button variant="secondary" size="sm" disabled={wait > 0} loading={busy === "resend"} onClick={() => void resend()}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled={wait > 0}
+                    loading={busy === "resend"}
+                    onClick={() => void resend()}
+                  >
                     {/* The countdown is the button's own text, not announced every second. */}
                     {wait > 0 ? <span className="tabular-nums">{l.resendIn(clockOf(wait))}</span> : l.resend}
                   </Button>
@@ -216,7 +236,13 @@ export function SignInContent({ product = "Fleet console", onSso, onEmail, onRes
             {onEmail && (
               <form ref={form} noValidate onSubmit={(e) => void submit(e)} className="flex flex-col gap-4">
                 <Field label={l.email} error={error}>
-                  <Input type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <Input
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
                 </Field>
                 <Button type="submit" variant={onSso ? "secondary" : "primary"} size="lg" loading={busy === "email"}>
                   {l.send}
@@ -254,7 +280,13 @@ function useSampleReply() {
  * Sign in to an internal tool with company SSO first and an email link as the fallback: one column, errors under the
  * field, a confirmation that says where the link went. This is SignInContent on a sample server.
  */
-export function SignIn({ product = "Fleet console", onSignIn }: { product?: string; onSignIn?: (method: "sso" | "email", email?: string) => void }) {
+export function SignIn({
+  product = "Fleet console",
+  onSignIn,
+}: {
+  product?: string
+  onSignIn?: (method: "sso" | "email", email?: string) => void
+}) {
   const reply = useSampleReply()
   return (
     <SignInContent

@@ -15,7 +15,11 @@ import { promptFor } from "./ai-prompt"
 // Everything comes from the same data the pages render, so the two never disagree.
 
 type Meta = { version: string; changelog: { version: string; date: string; note: string }[] }
-type RegistryItem = (typeof registry.items)[number] & { meta?: Meta; registryDependencies?: string[]; dependencies?: string[] }
+type RegistryItem = (typeof registry.items)[number] & {
+  meta?: Meta
+  registryDependencies?: string[]
+  dependencies?: string[]
+}
 
 const url = (path: string) => `${site.url}${path}`
 const install = (name: string) => `npx shadcn add @syncrobotic/${name}`
@@ -48,7 +52,10 @@ export function componentMarkdown(name: string) {
   if (!item) return null
   const meta = (item as unknown as RegistryItem).meta
   const o = overviews[name]
-  const deps = [...((item as unknown as RegistryItem).dependencies ?? []), ...((item as unknown as RegistryItem).registryDependencies ?? [])]
+  const deps = [
+    ...((item as unknown as RegistryItem).dependencies ?? []),
+    ...((item as unknown as RegistryItem).registryDependencies ?? []),
+  ]
   const out = [
     `# ${item.title}`,
     "",
@@ -66,10 +73,19 @@ export function componentMarkdown(name: string) {
     out.push("", "## When to use", "", list(o.use))
     if (o.instead?.length) out.push("", "## When not to use", "", list(o.instead))
     if (o.notes?.length) out.push("", "## Agent notes", "", list(o.notes))
-    for (const c of choosingFor(name)) out.push("", `Which one: [${c.title}](${url(`/docs/choosing/${c.slug}`)}). ${c.rule}`)
+    for (const c of choosingFor(name))
+      out.push("", `Which one: [${c.title}](${url(`/docs/choosing/${c.slug}`)}). ${c.rule}`)
   }
   if (item.rules?.length) out.push("", "## Rules", "", list(item.rules))
-  if (item.keyboard?.length) out.push("", "## Keyboard", "", "| Keys | Action |", "| --- | --- |", ...item.keyboard.map(([k, a]) => `| ${k} | ${a} |`))
+  if (item.keyboard?.length)
+    out.push(
+      "",
+      "## Keyboard",
+      "",
+      "| Keys | Action |",
+      "| --- | --- |",
+      ...item.keyboard.map(([k, a]) => `| ${k} | ${a} |`),
+    )
   out.push(...a11yMarkdown(name))
   // The API, generated from the types: own props, then what the rest come from.
   const api = propsOf(name).filter((p) => p.props.length || p.inherits.length)
@@ -77,15 +93,35 @@ export function componentMarkdown(name: string) {
     out.push("", "## API")
     for (const part of api) {
       out.push("", `### ${part.name}`)
-      if (part.inherits.length) out.push("", `${part.props.length ? "Also takes" : "Takes"} every prop of ${part.inherits.map((i) => `\`${i}\``).join(", ")}.`)
+      if (part.inherits.length)
+        out.push(
+          "",
+          `${part.props.length ? "Also takes" : "Takes"} every prop of ${part.inherits.map((i) => `\`${i}\``).join(", ")}.`,
+        )
       if (part.props.length)
-        out.push("", "| Prop | Type | Default | Description |", "| --- | --- | --- | --- |", ...part.props.map((p) => `| \`${p.name}\`${p.required ? " (required)" : ""} | \`${p.type.replace(/\|/g, "\\|")}\` | ${p.default !== undefined ? `\`${p.default}\`` : ""} | ${p.description.replace(/\|/g, "\\|")} |`))
+        out.push(
+          "",
+          "| Prop | Type | Default | Description |",
+          "| --- | --- | --- | --- |",
+          ...part.props.map(
+            (p) =>
+              `| \`${p.name}\`${p.required ? " (required)" : ""} | \`${p.type.replace(/\|/g, "\\|")}\` | ${p.default !== undefined ? `\`${p.default}\`` : ""} | ${p.description.replace(/\|/g, "\\|")} |`,
+          ),
+        )
     }
   }
   if (item.examples)
-    out.push("", "## Examples", "", ...storyNames(item.examples).map((n) => `- ${storyTitle(n, name)}: ${url(`/docs/components/${name}#example-${n}`)}`))
+    out.push(
+      "",
+      "## Examples",
+      "",
+      ...storyNames(item.examples).map(
+        (n) => `- ${storyTitle(n, name)}: ${url(`/docs/components/${name}#example-${n}`)}`,
+      ),
+    )
   if (!item.examples) out.push("", "## Source", "", "```tsx", readSource(item.files[0].path).trim(), "```")
-  if (meta?.changelog?.length) out.push("", "## Changelog", "", ...meta.changelog.slice(0, 5).map((c) => `- ${c.version} (${c.date}): ${c.note}`))
+  if (meta?.changelog?.length)
+    out.push("", "## Changelog", "", ...meta.changelog.slice(0, 5).map((c) => `- ${c.version} (${c.date}): ${c.note}`))
   out.push("", `Index: ${url("/llms.txt")}`)
   return out.join("\n") + "\n"
 }
@@ -118,7 +154,11 @@ export function blockMarkdown(name: string) {
       `- Status: ${blockFlags(b.meta).status === "beta" ? "beta (its props and structure may still change in a minor release)" : "stable"}`,
       `- Wiring: ${blockFlags(b.meta).wiring}. ${wiringText[blockFlags(b.meta).wiring].line}`,
       `- Install: \`${install(name)}\``,
-      ...(demo ? [`- Demo: \`${install(demo)}\`, the block on sample data in the app shell (installs app-shell too); import its demo from \`@/components/${demo}\``] : []),
+      ...(demo
+        ? [
+            `- Demo: \`${install(demo)}\`, the block on sample data in the app shell (installs app-shell too); import its demo from \`@/components/${demo}\``,
+          ]
+        : []),
       `- Preview: ${url(`/preview/${name}`)}`,
       `- Page: ${url(blockHref(name))}`,
       `- Source: ${site.repo}/blob/main/${b.files[0].path}`,
@@ -130,9 +170,11 @@ export function blockMarkdown(name: string) {
       "## Agent notes",
       "",
       {
-        controlled: "- Keep the block's structure and classes; pass your data and handlers as props, wire your router through `linkAs` where offered.",
+        controlled:
+          "- Keep the block's structure and classes; pass your data and handlers as props, wire your router through `linkAs` where offered.",
         demo: "- Keep the block's structure and classes; replace the sample data and the hrefs, wire your router through `linkAs` where offered.",
-        example: "- Copy it into your screen and adapt it: keep its rules and classes, replace the sample data. It has no `…Content` contract to wire.",
+        example:
+          "- Copy it into your screen and adapt it: keep its rules and classes, replace the sample data. It has no `…Content` contract to wire.",
       }[blockFlags(b.meta).wiring],
       "- App-shell blocks take `layout`, `search`, `breadcrumb`, `footer`, `user` and `userMenu`; read the app-shell twin before adding your own chrome.",
       ...(blockNotes[name] ?? []).map((n) => `- ${n}`),
@@ -177,8 +219,17 @@ export function foundationMarkdown(slug: string) {
   const f = foundations.find((x) => x.slug === slug)
   if (!f) return null
   return (
-    [`# ${f.title}`, "", `> ${f.lead}`, "", `- Page: ${url(`/docs/foundations/${slug}`)}`, "", designLanguage(), "", `Index: ${url("/llms.txt")}`].join("\n") +
-    "\n"
+    [
+      `# ${f.title}`,
+      "",
+      `> ${f.lead}`,
+      "",
+      `- Page: ${url(`/docs/foundations/${slug}`)}`,
+      "",
+      designLanguage(),
+      "",
+      `Index: ${url("/llms.txt")}`,
+    ].join("\n") + "\n"
   )
 }
 
@@ -194,10 +245,16 @@ const intro = [
   "",
   "Every page below also answers as plain markdown at its URL plus `.md`: what the item is, when to use it, when not to (and what to use instead), rules, keyboard, agent notes, install command and version.",
   "",
-  "Status: a stable item breaks only in a release that says Breaking, after an earlier release marked the old way Deprecated; a beta item may change in any minor. Prefer stable items. At most one minor release a week. Policy: " + url("/docs/upgrading#status") + ".",
+  "Status: a stable item breaks only in a release that says Breaking, after an earlier release marked the old way Deprecated; a beta item may change in any minor. Prefer stable items. At most one minor release a week. Policy: " +
+    url("/docs/upgrading#status") +
+    ".",
   "",
   "Wiring, on every block: " +
-    (["controlled", "demo", "example"] as const).map((w) => `${wiringText[w].short}: ${wiringText[w].line.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`).join("; ") +
+    (["controlled", "demo", "example"] as const)
+      .map(
+        (w) => `${wiringText[w].short}: ${wiringText[w].line.replace(/\.$/, "").replace(/^./, (c) => c.toLowerCase())}`,
+      )
+      .join("; ") +
     ". Policy: " +
     url("/docs/upgrading#wiring") +
     ".",
@@ -210,7 +267,14 @@ const intro = [
 ]
 
 export function llmsTxt() {
-  const out = [...intro, "", "## Foundations", "", "Each foundation's `.md` twin carries the whole design language.", ""]
+  const out = [
+    ...intro,
+    "",
+    "## Foundations",
+    "",
+    "Each foundation's `.md` twin carries the whole design language.",
+    "",
+  ]
   for (const f of foundations) out.push(`- [${f.title}](${url(`/docs/foundations/${f.slug}.md`)}): ${f.lead}`)
   out.push(
     ...choosing.map((c) => `- Choosing: [${c.title}](${url(`/docs/choosing/${c.slug}`)}): ${c.rule}`),
@@ -222,7 +286,8 @@ export function llmsTxt() {
       const inType = blocks.filter((b) => placement[b.name]?.type === t.slug)
       if (!inType.length) continue
       out.push("", `## Blocks: ${g} › ${t.title}`, "")
-      for (const b of inType) out.push(`- [${b.title}](${url(`/blocks/${b.name}.md`)}) (${flagsOf(b.meta)}): ${b.description}`)
+      for (const b of inType)
+        out.push(`- [${b.title}](${url(`/blocks/${b.name}.md`)}) (${flagsOf(b.meta)}): ${b.description}`)
     }
   }
   for (const g of groups) {
@@ -231,11 +296,15 @@ export function llmsTxt() {
     out.push("", `## Components: ${g}`, "")
     for (const i of inGroup) {
       const beta = (i as unknown as { meta?: { status?: string } }).meta?.status === "beta"
-      out.push(`- [${i.title}](${url(`/docs/components/${i.name}.md`)})${beta ? " (beta)" : ""}: ${i.description ?? ""}`)
+      out.push(
+        `- [${i.title}](${url(`/docs/components/${i.name}.md`)})${beta ? " (beta)" : ""}: ${i.description ?? ""}`,
+      )
       // Its patterns: ready-made uses of this one component, each installable under its own name.
       for (const t of blockTypes.filter((x) => x.home === i.name))
         for (const b of blocks.filter((x) => placement[x.name]?.type === t.slug))
-          out.push(`  - Pattern, ${t.title}: [${b.title}](${url(`/blocks/${b.name}.md`)}) (${flagsOf(b.meta)}): ${b.description}`)
+          out.push(
+            `  - Pattern, ${t.title}: [${b.title}](${url(`/blocks/${b.name}.md`)}) (${flagsOf(b.meta)}): ${b.description}`,
+          )
     }
   }
   out.push(
@@ -254,7 +323,8 @@ export function llmsFull() {
     `Icons by meaning, one meaning each. Use the icon listed for a meaning; do not import another Lucide icon for it. Those marked [kit] are not in Lucide: \`${install("robot-icons")}\`, then import from \`@/components/ui/robot-icons\`.`,
     "",
   )
-  for (const g of iconGroups) out.push(`- ${g.title}: ${g.icons.map((i) => `${i.name}${i.from ? " [kit]" : ""} (${i.means})`).join("; ")}`)
+  for (const g of iconGroups)
+    out.push(`- ${g.title}: ${g.icons.map((i) => `${i.name}${i.from ? " [kit]" : ""} (${i.means})`).join("; ")}`)
   // Blocks as llms.txt lists them: by group and type, then the patterns by the component whose page shows them.
   const blockLine = (b: (typeof blocks)[number]) =>
     `- **${b.title}** (\`${b.name}\`, ${flagsOf(b.meta)}): ${b.description} Install: \`${install(b.name)}\``
@@ -266,7 +336,8 @@ export function llmsFull() {
     }
   for (const t of blockTypes.filter((x) => x.home)) {
     const inType = blocks.filter((b) => placement[b.name]?.type === t.slug)
-    if (inType.length) out.push("", `## Patterns: ${getItem(t.home!)?.title ?? t.home} › ${t.title}`, "", ...inType.map(blockLine))
+    if (inType.length)
+      out.push("", `## Patterns: ${getItem(t.home!)?.title ?? t.home} › ${t.title}`, "", ...inType.map(blockLine))
   }
   const unplaced = blocks.filter((b) => !placement[b.name])
   if (unplaced.length) out.push("", "## Other blocks", "", ...unplaced.map(blockLine))
@@ -286,7 +357,9 @@ export function llmsFull() {
 }
 
 export const markdownResponse = (body: string | null) =>
-  body === null ? new Response("Not found", { status: 404 }) : new Response(body, { headers: { "content-type": "text/markdown; charset=utf-8" } })
+  body === null
+    ? new Response("Not found", { status: 404 })
+    : new Response(body, { headers: { "content-type": "text/markdown; charset=utf-8" } })
 
 export const blockNames = () => blocks.map((b) => b.name)
 

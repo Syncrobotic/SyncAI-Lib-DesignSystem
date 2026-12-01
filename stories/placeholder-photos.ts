@@ -2,7 +2,16 @@
 // a wall and floor in two named colours, a few pallets, and a label naming the frame, centred at the bottom. Named colours, not tokens:
 // these stand for camera pictures, which do not follow the theme.
 
-const walls = ["slategray", "lightsteelblue", "darkslategray", "cadetblue", "lightslategray", "steelblue", "dimgray", "silver"]
+const walls = [
+  "slategray",
+  "lightsteelblue",
+  "darkslategray",
+  "cadetblue",
+  "lightslategray",
+  "steelblue",
+  "dimgray",
+  "silver",
+]
 const floors = ["tan", "darkkhaki", "rosybrown", "burlywood", "gainsboro", "peru", "darkgray", "wheat"]
 const loads = ["sienna", "olivedrab", "goldenrod", "indianred", "teal", "chocolate"]
 
@@ -33,7 +42,8 @@ export function placeholderPhoto(seed: number, label: string) {
 /** A source that never loads, for the broken state. */
 export const brokenPhoto = "data:image/png;base64,broken"
 
-const frameSvg = (body: string) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">${body}</svg>`)}`
+const frameSvg = (body: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">${body}</svg>`)}`
 
 // A camera frame drawn in code (named colours: a camera picture does not follow the theme), 640 × 480, with things at known
 // places so the annotations below land on them: a person on the left, a pallet in the middle, a forklift on the right
@@ -72,8 +82,12 @@ const zebra = ([x, y]: [number, number], i: number) => {
   // Facing left or right by turns; the far ones (higher up) a little smaller.
   const s = 0.75 + (y - 280) / 400
   const f = i % 2 ? -1 : 1
-  const stripes = [-18, -8, 2, 12, 22].map((dx) => `<line x1="${dx}" y1="-14" x2="${dx - 4}" y2="14" stroke="black" stroke-width="4"/>`).join("")
-  const legs = [-22, -12, 14, 24].map((dx) => `<rect x="${dx - 2}" y="10" width="5" height="26" fill="white" stroke="black" stroke-width="1.5"/>`).join("")
+  const stripes = [-18, -8, 2, 12, 22]
+    .map((dx) => `<line x1="${dx}" y1="-14" x2="${dx - 4}" y2="14" stroke="black" stroke-width="4"/>`)
+    .join("")
+  const legs = [-22, -12, 14, 24]
+    .map((dx) => `<rect x="${dx - 2}" y="10" width="5" height="26" fill="white" stroke="black" stroke-width="1.5"/>`)
+    .join("")
   return (
     `<g transform="translate(${x} ${y}) scale(${(s * f).toFixed(2)} ${s.toFixed(2)})">` +
     legs +

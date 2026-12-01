@@ -1,4 +1,4 @@
-// @syncrobotic/questionnaire v0.58.0 · update: npx shadcn add @syncrobotic/questionnaire --overwrite
+// @syncrobotic/questionnaire v0.64.0 · update: npx shadcn add @syncrobotic/questionnaire --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,8 +12,23 @@ import { cn } from "@/lib/utils"
 
 export type QuestionOption = { value: string; label: React.ReactNode; description?: React.ReactNode }
 export type Question =
-  | { id: string; type: "single"; title: React.ReactNode; description?: React.ReactNode; required?: boolean; options: QuestionOption[] }
-  | { id: string; type: "multiple"; title: React.ReactNode; description?: React.ReactNode; required?: boolean; options: QuestionOption[]; max?: number }
+  | {
+      id: string
+      type: "single"
+      title: React.ReactNode
+      description?: React.ReactNode
+      required?: boolean
+      options: QuestionOption[]
+    }
+  | {
+      id: string
+      type: "multiple"
+      title: React.ReactNode
+      description?: React.ReactNode
+      required?: boolean
+      options: QuestionOption[]
+      max?: number
+    }
   | {
       id: string
       type: "scale"
@@ -26,7 +41,14 @@ export type Question =
       minLabel?: React.ReactNode
       maxLabel?: React.ReactNode
     }
-  | { id: string; type: "text"; title: React.ReactNode; description?: React.ReactNode; required?: boolean; placeholder?: string }
+  | {
+      id: string
+      type: "text"
+      title: React.ReactNode
+      description?: React.ReactNode
+      required?: boolean
+      placeholder?: string
+    }
 
 export type Answers = Record<string, string | string[] | number | undefined>
 
@@ -80,7 +102,11 @@ export const defaultQuestionnaireLabels: QuestionnaireLabels = {
 }
 
 const isAnswered = (q: Question, a: Answers[string]) =>
-  q.type === "multiple" ? Array.isArray(a) && a.length > 0 : q.type === "text" ? typeof a === "string" && a.trim() !== "" : a !== undefined && a !== ""
+  q.type === "multiple"
+    ? Array.isArray(a) && a.length > 0
+    : q.type === "text"
+      ? typeof a === "string" && a.trim() !== ""
+      : a !== undefined && a !== ""
 
 /**
  * A short set of questions, one per page or all on one form: single and multiple choice, scales and text, required
@@ -222,7 +248,10 @@ export function Questionnaire({
           aria-valuenow={Math.round(pct)}
           className="h-1 overflow-hidden rounded-full bg-track"
         >
-          <div className="h-full rounded-full bg-foreground transition-[width] duration-(--motion-base) ease-(--ease-standard)" style={{ width: `${pct}%` }} />
+          <div
+            className="h-full rounded-full bg-foreground transition-[width] duration-(--motion-base) ease-(--ease-standard)"
+            style={{ width: `${pct}%` }}
+          />
         </div>
       </div>
       <div
@@ -309,9 +338,19 @@ export function QuestionField({
     return (
       <div id={id}>
         <FieldSet legend={legend} error={error}>
-          <RadioGroup value={(value as string) ?? ""} onValueChange={onChange} aria-required={q.required} className="gap-0 pt-1">
+          <RadioGroup
+            value={(value as string) ?? ""}
+            onValueChange={onChange}
+            aria-required={q.required}
+            className="gap-0 pt-1"
+          >
             {q.options.map((o) => (
-              <ChoiceField key={o.value} label={o.label} description={o.description} control={<RadioGroupItem value={o.value} />} />
+              <ChoiceField
+                key={o.value}
+                label={o.label}
+                description={o.description}
+                control={<RadioGroupItem value={o.value} />}
+              />
             ))}
           </RadioGroup>
         </FieldSet>
@@ -371,7 +410,7 @@ export function QuestionField({
                 value={String(n)}
                 aria-label={String(n)}
                 className={cn(
-                  "press grid h-(--h-md) min-w-(--h-md) flex-1 place-items-center rounded-sm bg-card text-sm font-medium tabular-nums ring-1 ring-border ring-inset",
+                  "grid h-(--h-md) min-w-(--h-md) flex-1 press place-items-center rounded-sm bg-card text-sm font-medium tabular-nums ring-1 ring-border ring-inset",
                   "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                   "data-[state=checked]:bg-primary data-[state=checked]:text-primary-foreground data-[state=checked]:ring-primary",
                 )}

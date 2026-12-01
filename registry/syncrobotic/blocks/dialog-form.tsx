@@ -1,10 +1,19 @@
-// @syncrobotic/dialog-form v0.53.0 · update: npx shadcn add @syncrobotic/dialog-form --overwrite
+// @syncrobotic/dialog-form v0.64.0 · update: npx shadcn add @syncrobotic/dialog-form --overwrite
 "use client"
 
 import * as React from "react"
 import { Plus } from "lucide-react"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/syncrobotic/ui/dialog"
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/registry/syncrobotic/ui/dialog"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
@@ -42,7 +51,9 @@ export function DialogForm({
   const [start, setStart] = React.useState("now")
   // Errors are worked out from the values once a submit has been tried, so a fixed field clears as you type.
   const [submitted, setSubmitted] = React.useState(false)
-  const errors: ReturnType<typeof validate> = submitted ? validate({ name, robot }) : { name: undefined, robot: undefined }
+  const errors: ReturnType<typeof validate> = submitted
+    ? validate({ name, robot })
+    : { name: undefined, robot: undefined }
   const form = React.useRef<HTMLFormElement>(null)
 
   const submit = (e: React.FormEvent) => {
@@ -112,7 +123,12 @@ export function DialogForm({
               <span id="mission-start" className="text-sm font-medium">
                 Start
               </span>
-              <SegmentedControl aria-labelledby="mission-start" value={start} onValueChange={(v) => v && setStart(v)} className="self-start">
+              <SegmentedControl
+                aria-labelledby="mission-start"
+                value={start}
+                onValueChange={(v) => v && setStart(v)}
+                className="self-start"
+              >
                 <SegmentedControlItem value="now">Now</SegmentedControlItem>
                 <SegmentedControlItem value="next">At the next shift</SegmentedControlItem>
               </SegmentedControl>

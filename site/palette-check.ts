@@ -46,7 +46,10 @@ export function separation(a: string, b: string) {
   const [x, y] = [lin(a), lin(b)]
   return {
     normal: dist(x, y),
-    cvd: Math.min(dist(simulate(x, "protan"), simulate(y, "protan")), dist(simulate(x, "deutan"), simulate(y, "deutan"))),
+    cvd: Math.min(
+      dist(simulate(x, "protan"), simulate(y, "protan")),
+      dist(simulate(x, "deutan"), simulate(y, "deutan")),
+    ),
   }
 }
 

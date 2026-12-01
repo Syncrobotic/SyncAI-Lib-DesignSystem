@@ -1,4 +1,4 @@
-// @syncrobotic/toggle v0.53.0 · update: npx shadcn add @syncrobotic/toggle --overwrite
+// @syncrobotic/toggle v0.64.0 · update: npx shadcn add @syncrobotic/toggle --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,11 @@ import { cn } from "@/lib/utils"
  * An on/off button for a layer or option, inverted when on like a selected segment. For one choice among several, use
  * SegmentedControl.
  */
-export function Toggle({ className, size = "md", ...props }: React.ComponentProps<typeof TogglePrimitive.Root> & { size?: "sm" | "md" }) {
+export function Toggle({
+  className,
+  size = "md",
+  ...props
+}: React.ComponentProps<typeof TogglePrimitive.Root> & { size?: "sm" | "md" }) {
   return (
     <TogglePrimitive.Root
       data-slot="toggle"

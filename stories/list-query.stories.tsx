@@ -42,14 +42,25 @@ export const UseListQueryTable: S = {
     const { query } = list
     const page = fetchDevices(query)
     const { from, to } = pageRange(query, page.total)
-    const sort = (col: string) => (query.sortBy === col || (!query.sortBy && col === "name") ? (query.order ?? "asc") : false)
+    const sort = (col: string) =>
+      query.sortBy === col || (!query.sortBy && col === "name") ? (query.order ?? "asc") : false
     return (
       <div className="flex w-full max-w-xl flex-col gap-3">
-        <Input type="search" aria-label="Search devices" placeholder="Search devices" value={list.search} onChange={(e) => list.setSearch(e.target.value)} />
+        <Input
+          type="search"
+          aria-label="Search devices"
+          placeholder="Search devices"
+          value={list.search}
+          onChange={(e) => list.setSearch(e.target.value)}
+        />
         <p className="text-sm text-muted-foreground tabular-nums">
           {page.total ? `${formatCount(from)}–${formatCount(to)} of ${formatCount(page.total)} devices` : "No devices"}
         </p>
-        <DataState state={page.total ? "ready" : "empty"} size="inline" empty={{ title: `No devices match “${query.search ?? ""}”` }}>
+        <DataState
+          state={page.total ? "ready" : "empty"}
+          size="inline"
+          empty={{ title: `No devices match “${query.search ?? ""}”` }}
+        >
           <Table>
             <TableHeader>
               <TableRow>
@@ -68,16 +79,24 @@ export const UseListQueryTable: S = {
                   <TableCell>{d.name}</TableCell>
                   <TableCell>{d.site}</TableCell>
                   <TableCell>
-                    <InlineStatus status={d.online ? "normal" : "offline"}>{d.online ? "Online" : "Offline"}</InlineStatus>
+                    <InlineStatus status={d.online ? "normal" : "offline"}>
+                      {d.online ? "Online" : "Offline"}
+                    </InlineStatus>
                   </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </Table>
         </DataState>
-        <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => list.setPage(p + 1)} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={page.total}
+          onPageChange={(p) => list.setPage(p + 1)}
+        />
         <p className="text-xs text-muted-foreground">
-          URL: <Code>?{adapter.current()}</Code> · request: <Code>?{serializeListQuery(query, { complete: true }).toString()}</Code>
+          URL: <Code>?{adapter.current()}</Code> · request:{" "}
+          <Code>?{serializeListQuery(query, { complete: true }).toString()}</Code>
         </p>
       </div>
     )

@@ -1,4 +1,4 @@
-// @syncrobotic/description-list v0.56.0 · update: npx shadcn add @syncrobotic/description-list --overwrite
+// @syncrobotic/description-list v0.64.0 · update: npx shadcn add @syncrobotic/description-list --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { CopyButton, type CopyButtonLabels } from "@/registry/syncrobotic/ui/copy-button"
@@ -57,11 +57,23 @@ export function DescriptionList({
   return (
     <dl
       data-slot="description-list"
-      className={cn("grid gap-4", cols[columns], variant === "plain" && "rounded-md bg-card p-4 ring-1 ring-border", variant === "tiles" && "gap-2", className)}
+      className={cn(
+        "grid gap-4",
+        cols[columns],
+        variant === "plain" && "rounded-md bg-card p-4 ring-1 ring-border",
+        variant === "tiles" && "gap-2",
+        className,
+      )}
     >
       {items.map((it, i) => {
         const empty = isEmpty(it.value)
-        const copyValue = empty ? undefined : typeof it.copy === "string" ? it.copy : it.copy && (typeof it.value === "string" || typeof it.value === "number") ? String(it.value) : undefined
+        const copyValue = empty
+          ? undefined
+          : typeof it.copy === "string"
+            ? it.copy
+            : it.copy && (typeof it.value === "string" || typeof it.value === "number")
+              ? String(it.value)
+              : undefined
         const Icon = it.icon
         return (
           <div key={i} className={cn("flex min-w-0 flex-col gap-1", variant === "tiles" && "rounded-sm bg-muted p-3")}>
@@ -69,7 +81,12 @@ export function DescriptionList({
               {Icon && <Icon aria-hidden="true" className="size-4 shrink-0" />}
               {it.label}
             </dt>
-            <dd className={cn("flex min-w-0 items-center gap-2", it.mono ? "font-mono text-xs break-all" : "text-sm font-medium tabular-nums")}>
+            <dd
+              className={cn(
+                "flex min-w-0 items-center gap-2",
+                it.mono ? "font-mono text-xs break-all" : "text-sm font-medium tabular-nums",
+              )}
+            >
               {empty ? (
                 <span data-slot="description-list-empty" className="text-muted-foreground">
                   <span aria-hidden="true">—</span>

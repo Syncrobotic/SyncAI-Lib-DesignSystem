@@ -1,11 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { TextDiff, diffStats, diffWords, tokenize } from "@/registry/syncrobotic/ui/text-diff"
+import { growth, GROWTH_LIMIT, slow } from "./growth"
 
 afterEach(cleanup)
 
 const join = (parts: { text: string }[]) => parts.map((p) => p.text).join("")
-const side = (parts: ReturnType<typeof diffWords>, keep: "added" | "removed") => join(parts.filter((p) => p.type === "same" || p.type === keep))
+const side = (parts: ReturnType<typeof diffWords>, keep: "added" | "removed") =>
+  join(parts.filter((p) => p.type === "same" || p.type === keep))
 
 describe("tokenize", () => {
   it("splits on spaces, keeps the spacing after each word, and gives back the original", () => {
@@ -32,10 +34,36 @@ describe("tokenize", () => {
     }
     // Latin words, punctuation, CJK and full-width forms, emoji (surrogate pairs) and every kind of spacing, including
     // the ideographic space and no-break space.
-    const alphabet = ["a", "Z", "9", ".", ",", "-", "é", "一", "台", "機", "の", "カ", "！", "（", "😀", "𠀋", " ", "  ", "\n", "\t", "\r\n", "\u3000", "\u00a0"]
+    const alphabet = [
+      "a",
+      "Z",
+      "9",
+      ".",
+      ",",
+      "-",
+      "é",
+      "一",
+      "台",
+      "機",
+      "の",
+      "カ",
+      "！",
+      "（",
+      "😀",
+      "𠀋",
+      " ",
+      "  ",
+      "\n",
+      "\t",
+      "\r\n",
+      "\u3000",
+      "\u00a0",
+    ]
     const pick = () => alphabet[Math.floor(random() * alphabet.length)]!
     const fixed = ["", " ", "  ", "\n", " a", "a ", "  a  b  ", "\u3000一台\u3000", " 一 ", "a\n\n"]
-    const generated = Array.from({ length: 2000 }, () => Array.from({ length: Math.floor(random() * 12) }, pick).join(""))
+    const generated = Array.from({ length: 2000 }, () =>
+      Array.from({ length: Math.floor(random() * 12) }, pick).join(""),
+    )
     for (const input of [...fixed, ...generated]) {
       const tokens = tokenize(input)
       expect(tokens.map((x) => x.text).join(""), JSON.stringify(input)).toBe(input)
@@ -102,13 +130,24 @@ describe("diffWords", () => {
   it("diffs Chinese by character", () => {
     expect(diffStats(diffWords("一台堆高機", "兩台堆高機"))).toEqual({ added: 1, removed: 1 })
   })
-  it("stays fast on long texts", () => {
+  it("diffs a long text word by word", () => {
     const words = Array.from({ length: 1500 }, (_, i) => `w${i % 97}`)
     const changed = words.map((w, i) => (i % 50 === 0 ? "CHANGED" : w))
-    const t = performance.now()
-    const parts = diffWords(words.join(" "), changed.join(" "))
-    expect(performance.now() - t).toBeLessThan(2000)
-    expect(diffStats(parts)).toEqual({ added: 30, removed: 30 })
+    expect(diffStats(diffWords(words.join(" "), changed.join(" ")))).toEqual({ added: 30, removed: 30 })
+  })
+  // The word table is quadratic, so past MAX_CELLS (4M) the change is shown whole: the work stays linear.
+  const unlike = (n: number) =>
+    [
+      Array.from({ length: n }, (_, i) => `a${i}`).join(" "),
+      Array.from({ length: n }, (_, i) => `b${i}`).join(" "),
+    ] as const
+  it("shows a change past the table's limit whole", () => {
+    const [before, after] = unlike(2100)
+    expect(diffWords(before, after).map((p) => p.type)).toEqual(["removed", "added"])
+  })
+  it("grows about linearly past the table's limit", slow, () => {
+    const sized = { 1: unlike(2100), 4: unlike(8400) }
+    expect(growth((scale) => diffWords(...sized[scale as 1 | 4]))).toBeLessThan(GROWTH_LIMIT)
   })
 })
 
@@ -131,7 +170,9 @@ describe("TextDiff", () => {
       copy.querySelectorAll(".sr-only").forEach((s) => s.remove())
       return copy.textContent
     }
-    const one = render(<TextDiff showSummary={false} before="across the warehouse floor." after="past the loading dock." />)
+    const one = render(
+      <TextDiff showSummary={false} before="across the warehouse floor." after="past the loading dock." />,
+    )
     expect(seen(one.container)).toBe("across past the warehouse floor. loading dock.")
     one.unmount()
     const two = render(<TextDiff showSummary={false} mode="side-by-side" before="a b c" after="a b" />)
@@ -149,7 +190,15 @@ describe("TextDiff", () => {
     expect(screen.getByText("No changes")).toBeTruthy()
   })
   it("side by side: removals on the left, insertions on the right, each column named", () => {
-    render(<TextDiff mode="side-by-side" beforeLabel="Base model" afterLabel="Fine-tuned" before="A red cup" after="A blue cup" />)
+    render(
+      <TextDiff
+        mode="side-by-side"
+        beforeLabel="Base model"
+        afterLabel="Fine-tuned"
+        before="A red cup"
+        after="A blue cup"
+      />,
+    )
     const left = screen.getByRole("region", { name: "Base model" })
     const right = screen.getByRole("region", { name: "Fine-tuned" })
     expect(left.querySelector("del")?.textContent).toContain("red")

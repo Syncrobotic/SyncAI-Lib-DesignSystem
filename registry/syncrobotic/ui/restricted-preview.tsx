@@ -1,4 +1,4 @@
-// @syncrobotic/restricted-preview v0.58.0 · update: npx shadcn add @syncrobotic/restricted-preview --overwrite
+// @syncrobotic/restricted-preview v0.64.0 · update: npx shadcn add @syncrobotic/restricted-preview --overwrite
 "use client"
 
 import * as React from "react"
@@ -51,7 +51,7 @@ export function RestrictedPreview({
         onReveal?.()
       }}
       className={cn(
-        "press flex flex-col items-center justify-center gap-1 rounded-sm bg-muted p-2 text-center text-xs text-muted-foreground border border-dashed border-border hover:text-foreground",
+        "flex press flex-col items-center justify-center gap-1 rounded-sm border border-dashed border-border bg-muted p-2 text-center text-xs text-muted-foreground hover:text-foreground",
         className,
       )}
     >

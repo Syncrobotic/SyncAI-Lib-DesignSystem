@@ -1,4 +1,4 @@
-// @syncrobotic/sparkline-table v0.53.0 · update: npx shadcn add @syncrobotic/sparkline-table --overwrite
+// @syncrobotic/sparkline-table v0.64.0 · update: npx shadcn add @syncrobotic/sparkline-table --overwrite
 "use client"
 
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
@@ -45,7 +45,12 @@ export function SparklineTable() {
         rows={sites}
         rowKey={(s) => s.name}
         columns={[
-          { id: "site", header: "Site", cell: (s) => <span className="font-medium">{s.name}</span>, phoneCell: (s) => s.name },
+          {
+            id: "site",
+            header: "Site",
+            cell: (s) => <span className="font-medium">{s.name}</span>,
+            phoneCell: (s) => s.name,
+          },
           {
             id: "robots",
             header: "Robots",

@@ -24,248 +24,248 @@ const meta: Record<string, Meta> = {
   "line-chart-telemetry": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 392
+    height: 392,
   },
   "histogram-battery": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 400
+    height: 400,
   },
   "line-chart-limit": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 368
+    height: 368,
   },
   "line-chart-compare": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 408
+    height: 408,
   },
   "area-chart-battery": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 364
+    height: 364,
   },
   "area-chart-fleet-states": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 392
+    height: 392,
   },
   "area-chart-cumulative": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 364
+    height: 364,
   },
   "bar-chart-missions": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 392
+    height: 392,
   },
   "bar-chart-ranked": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 360
+    height: 360,
   },
   "bar-chart-stacked": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 388
+    height: 388,
   },
   "bar-chart-variance": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 328
+    height: 328,
   },
   "sparkline-robot-list": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 317
+    height: 317,
   },
   "sparkline-table": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 361
+    height: 361,
   },
   "status-tracker-uptime": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 328
+    height: 328,
   },
   "status-tracker-runs": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 278
+    height: 278,
   },
   "status-tracker-rollout": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 192
+    height: 192,
   },
   "radial-chart-battery": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 264
+    height: 264,
   },
   "radial-chart-goal": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 260
+    height: 260,
   },
   "radial-chart-capacity": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 276
+    height: 276,
   },
   "heatmap-week-hours": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 380
+    height: 380,
   },
   "heatmap-zones": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 484
+    height: 484,
   },
   // App shells: whole screens for internal engineering tools. Install one, replace the sample data, and you have a prototype.
   "app-shell": {
     viewport: "desktop",
-    height: 720
+    height: 720,
   },
   // Data tools: internal tools for datasets, after DataCore. Same shell, same rules.
-  "data-catalog": { viewport: "desktop", height: 760},
-  "dataset-detail": { viewport: "desktop", height: 820},
-  "governance-todo": { viewport: "desktop", height: 600},
+  "data-catalog": { viewport: "desktop", height: 760 },
+  "dataset-detail": { viewport: "desktop", height: 820 },
+  "governance-todo": { viewport: "desktop", height: 600 },
   // Keyboard review: a focused screen of its own, without the shell, so nothing competes with the item.
-  "review-queue": { viewport: "desktop", thumbWidth: 960, height: 820},
-  "settings-page": { viewport: "desktop", height: 820},
-  "record-form": { viewport: "desktop", height: 820},
-  "users-roles": { viewport: "desktop", height: 620},
-  "sign-in": { viewport: "desktop", height: 640, thumb: { x: 400, y: 112, width: 480 }},
+  "review-queue": { viewport: "desktop", thumbWidth: 960, height: 820 },
+  "settings-page": { viewport: "desktop", height: 820 },
+  "record-form": { viewport: "desktop", height: 820 },
+  "users-roles": { viewport: "desktop", height: 620 },
+  "sign-in": { viewport: "desktop", height: 640, thumb: { x: 400, y: 112, width: 480 } },
   "status-pages": {
     viewport: "desktop",
     height: 1304,
-    thumb: { x: 84, y: 72, width: 480 }
+    thumb: { x: 84, y: 72, width: 480 },
   },
-  "top-bar-shell": { viewport: "desktop", height: 720},
+  "top-bar-shell": { viewport: "desktop", height: 720 },
   // The bare shells hold an empty page; this one holds frames and its next step, so it stands for the type on /blocks.
-  "action-rail-shell": { viewport: "desktop", height: 720, cover: true, thumb: { x: 704, width: 576 }},
-  "console-overview": { viewport: "desktop", height: 900},
-  "list-detail": { viewport: "desktop", height: 720},
-  "event-log": { viewport: "desktop", height: 720},
-  "map-workspace": { viewport: "desktop", height: 720},
+  "action-rail-shell": { viewport: "desktop", height: 720, cover: true, thumb: { x: 704, width: 576 } },
+  "console-overview": { viewport: "desktop", height: 900 },
+  "list-detail": { viewport: "desktop", height: 720 },
+  "event-log": { viewport: "desktop", height: 720 },
+  "map-workspace": { viewport: "desktop", height: 720 },
 
   "stats-cards": {
     viewport: "desktop",
     height: 172,
-    thumb: { x: 8, y: -36, width: 400 }
+    thumb: { x: 8, y: -36, width: 400 },
   },
   "fleet-table": {
     viewport: "desktop",
-    height: 484
+    height: 484,
   },
   "robot-status-card": {
     viewport: "mobile",
-    height: 340
+    height: 340,
   },
-  "marketing-hero": { viewport: "desktop", height: 548, thumb: { x: 56, y: 104, width: 600 }},
+  "marketing-hero": { viewport: "desktop", height: 548, thumb: { x: 56, y: 104, width: 600 } },
   // Whole screens in the app shell.
-  "mission-schedule": { viewport: "desktop", height: 720},
-  "users-invitations": { viewport: "desktop", height: 680},
-  "users-audit-log": { viewport: "desktop", height: 680},
+  "mission-schedule": { viewport: "desktop", height: 720 },
+  "users-invitations": { viewport: "desktop", height: 680 },
+  "users-audit-log": { viewport: "desktop", height: 680 },
   // The review, not the queue: claims beside the record are what this type is for.
-  "device-enrolment": { viewport: "desktop", height: 900, thumb: { x: 664, y: 256, width: 600 }},
-  "device-detail": { viewport: "desktop", height: 1200},
-  "offline-licence": { viewport: "desktop", height: 640},
-  "project-members": { viewport: "desktop", height: 640},
-  "permission-matrix": { viewport: "desktop", height: 1100},
-  "webhook-deliveries": { viewport: "desktop", height: 640},
+  "device-enrolment": { viewport: "desktop", height: 900, thumb: { x: 664, y: 256, width: 600 } },
+  "device-detail": { viewport: "desktop", height: 1200 },
+  "offline-licence": { viewport: "desktop", height: 640 },
+  "project-members": { viewport: "desktop", height: 640 },
+  "permission-matrix": { viewport: "desktop", height: 1100 },
+  "webhook-deliveries": { viewport: "desktop", height: 640 },
   // The quotas, not the sidebar: seats against devices and the modules beside them.
-  "tenant-admin": { viewport: "desktop", height: 680, thumb: { x: 264, y: 120, width: 1000 }},
-  "platform-health": { viewport: "desktop", height: 1500},
-  "incident-queue": { viewport: "desktop", height: 620},
-  "incident-detail": { viewport: "desktop", height: 900},
-  "maintenance-due": { viewport: "desktop", height: 600},
-  "maintenance-work-order": { viewport: "desktop", height: 1000},
-  "rollout-overview": { viewport: "desktop", height: 900},
-  "rollout-plan": { viewport: "desktop", height: 960},
-  "agent-runs": { viewport: "desktop", height: 620},
-  "agent-trace": { viewport: "desktop", height: 820},
-  "agent-approval": { viewport: "desktop", height: 880},
-  "agent-chat": { viewport: "desktop", height: 880},
-  "agent-run-gate": { viewport: "desktop", height: 1200},
-  "agent-run-outcome": { viewport: "desktop", height: 960},
-  "agent-tool-permissions": { viewport: "desktop", height: 1400},
+  "tenant-admin": { viewport: "desktop", height: 680, thumb: { x: 264, y: 120, width: 1000 } },
+  "platform-health": { viewport: "desktop", height: 1500 },
+  "incident-queue": { viewport: "desktop", height: 620 },
+  "incident-detail": { viewport: "desktop", height: 900 },
+  "maintenance-due": { viewport: "desktop", height: 600 },
+  "maintenance-work-order": { viewport: "desktop", height: 1000 },
+  "rollout-overview": { viewport: "desktop", height: 900 },
+  "rollout-plan": { viewport: "desktop", height: 960 },
+  "agent-runs": { viewport: "desktop", height: 620 },
+  "agent-trace": { viewport: "desktop", height: 820 },
+  "agent-approval": { viewport: "desktop", height: 880 },
+  "agent-chat": { viewport: "desktop", height: 880 },
+  "agent-run-gate": { viewport: "desktop", height: 1200 },
+  "agent-run-outcome": { viewport: "desktop", height: 960 },
+  "agent-tool-permissions": { viewport: "desktop", height: 1400 },
   // Dialogs and sheets open on load in the preview without taking the page's focus.
-  "app-shell-mobile-tabs": { viewport: "mobile", height: 720},
-  "app-shell-control": { viewport: "mobile", height: 760},
+  "app-shell-mobile-tabs": { viewport: "mobile", height: 720 },
+  "app-shell-control": { viewport: "mobile", height: 760 },
   "stats-meters": {
     viewport: "desktop",
-    height: 145
+    height: 145,
   },
   "stats-filtered": {
     viewport: "desktop",
-    height: 232
+    height: 232,
   },
   "card-site": {
     viewport: "desktop",
-    height: 272
+    height: 272,
   },
   "card-mission": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 376
+    height: 376,
   },
-  "auth-passkey": { viewport: "desktop", height: 640},
-  "auth-invite": { viewport: "desktop", height: 760},
-  "auth-2fa": { viewport: "desktop", height: 720},
+  "auth-passkey": { viewport: "desktop", height: 640 },
+  "auth-invite": { viewport: "desktop", height: 760 },
+  "auth-2fa": { viewport: "desktop", height: 720 },
   "settings-notifications": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 564
+    height: 564,
   },
   "settings-api-keys": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 345
+    height: 345,
   },
   "settings-billing": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 1101
+    height: 1101,
   },
   // The bell in a real top bar, its popover open on load so the card shows the list, not a closed bell.
-  "notification-center": { viewport: "desktop", height: 720, thumb: { x: 760, y: 0, width: 520 }},
+  "notification-center": { viewport: "desktop", height: 720, thumb: { x: 760, y: 0, width: 520 } },
   "settings-webhooks": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 754
+    height: 754,
   },
   "settings-sessions": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 638
+    height: 638,
   },
   "dialog-confirm-destructive": {
     viewport: "desktop",
     thumbWidth: 960,
-    height: 640
+    height: 640,
   },
-  "dialog-form": { viewport: "desktop", thumbWidth: 960, height: 600},
-  "dialog-share": { viewport: "desktop", thumbWidth: 960, height: 680},
-  "sheet-robot-detail": { viewport: "desktop", thumbWidth: 960, height: 760},
-  "sheet-filters": { viewport: "mobile", height: 760},
+  "dialog-form": { viewport: "desktop", thumbWidth: 960, height: 600 },
+  "dialog-share": { viewport: "desktop", thumbWidth: 960, height: 680 },
+  "sheet-robot-detail": { viewport: "desktop", thumbWidth: 960, height: 760 },
+  "sheet-filters": { viewport: "mobile", height: 760 },
   "timeline-activity": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 632
+    height: 632,
   },
   "timeline-audit": {
     viewport: "desktop",
     thumbWidth: 720,
-    height: 452
+    height: 452,
   },
-  "wizard-commission": { viewport: "desktop", height: 520, thumb: { x: 296, width: 560 }},
-  "wizard-import": { viewport: "desktop", thumbWidth: 960, height: 760},
+  "wizard-commission": { viewport: "desktop", height: 520, thumb: { x: 296, width: 560 } },
+  "wizard-import": { viewport: "desktop", thumbWidth: 960, height: 760 },
 }
 
 // Screens in the app shell: their /blocks card skips the sidebar (the same on every one) for the page's title and first panel.
@@ -308,28 +308,72 @@ const inShell = new Set([
 ])
 
 // The navigation lists blocks from site/block-list.ts, which does not import them; each one listed there needs a preview here.
-for (const b of blockList) if (!(b.name in meta)) throw new Error(`Block ${b.name} has a place (block-types.ts) but no preview (site/blocks.tsx)`)
+for (const b of blockList)
+  if (!(b.name in meta))
+    throw new Error(`Block ${b.name} has a place (block-types.ts) but no preview (site/blocks.tsx)`)
 
 export const blocks = Object.keys(placement)
   .map((name) => registry.items.find((i) => i.type === "registry:block" && i.name === name))
   .filter((i): i is NonNullable<typeof i> => !!i && i.name in meta)
-  .map((i) => ({ ...i, thumb: inShell.has(i.name) ? shellView : undefined, ...meta[i.name], ...placement[i.name], ...blockFlags(i.meta) }))
+  .map((i) => ({
+    ...i,
+    thumb: inShell.has(i.name) ? shellView : undefined,
+    ...meta[i.name],
+    ...placement[i.name],
+    ...blockFlags(i.meta),
+  }))
 
 /** Blocks that render an h1 of their own: their preview page adds none (one h1 a page; lint:html-size checks). */
 export const ownHeading = new Set<string>([
-  "action-rail-shell", "agent-approval", "agent-chat", "agent-run-gate", "agent-run-outcome", "agent-runs",
-  "agent-tool-permissions", "agent-trace", "app-shell-mobile-tabs", "app-shell", "auth-2fa", "auth-invite",
-  "auth-passkey", "console-overview", "data-catalog", "dataset-detail", "device-detail", "device-enrolment", "event-log", "governance-todo",
-  "offline-licence", "permission-matrix", "platform-health", "project-members", "tenant-admin", "webhook-deliveries",
-  "incident-detail", "incident-queue", "list-detail", "maintenance-due", "maintenance-work-order", "map-workspace",
-  "marketing-hero", "mission-schedule", "notification-center", "record-form", "rollout-overview", "rollout-plan",
-  "settings-page", "sign-in", "users-audit-log", "users-invitations", "users-roles", "wizard-commission",
+  "action-rail-shell",
+  "agent-approval",
+  "agent-chat",
+  "agent-run-gate",
+  "agent-run-outcome",
+  "agent-runs",
+  "agent-tool-permissions",
+  "agent-trace",
+  "app-shell-mobile-tabs",
+  "app-shell",
+  "auth-2fa",
+  "auth-invite",
+  "auth-passkey",
+  "console-overview",
+  "data-catalog",
+  "dataset-detail",
+  "device-detail",
+  "device-enrolment",
+  "event-log",
+  "governance-todo",
+  "offline-licence",
+  "permission-matrix",
+  "platform-health",
+  "project-members",
+  "tenant-admin",
+  "webhook-deliveries",
+  "incident-detail",
+  "incident-queue",
+  "list-detail",
+  "maintenance-due",
+  "maintenance-work-order",
+  "map-workspace",
+  "marketing-hero",
+  "mission-schedule",
+  "notification-center",
+  "record-form",
+  "rollout-overview",
+  "rollout-plan",
+  "settings-page",
+  "sign-in",
+  "users-audit-log",
+  "users-invitations",
+  "users-roles",
+  "wizard-commission",
   "wizard-import",
 ])
 
 export const getBlock = (name: string) => blocks.find((b) => b.name === name)
 export const blocksOfType = (slug: string) => blocks.filter((b) => b.type === slug)
-
 
 /**
  * The /blocks cards: one per type with a page of its own (not a component's patterns), showing the block that stands for the type (its
@@ -349,6 +393,20 @@ export function blockCards() {
       const beta = list.some((x) => x.status === "beta")
       const examples = list.every((x) => x.wiring === "example")
       const controlled = list.filter((x) => x.wiring === "controlled").length
-      return { type: t.slug, group: t.group, title: t.title, description: t.description, count: list.length, beta, examples, controlled, name: b.name, width, height: b.height, fit: b.fit, view }
+      return {
+        type: t.slug,
+        group: t.group,
+        title: t.title,
+        description: t.description,
+        count: list.length,
+        beta,
+        examples,
+        controlled,
+        name: b.name,
+        width,
+        height: b.height,
+        fit: b.fit,
+        view,
+      }
     })
 }

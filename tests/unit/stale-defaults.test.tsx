@@ -14,7 +14,18 @@ import { demoArmPose, demoArmUrdf } from "../../stories/robot-model-arm"
 
 const NOW = new Date(2026, 10, 21, 14, 2, 31).getTime()
 beforeEach(() => {
-  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "Date", "performance", "requestAnimationFrame", "cancelAnimationFrame"] })
+  vi.useFakeTimers({
+    toFake: [
+      "setTimeout",
+      "clearTimeout",
+      "setInterval",
+      "clearInterval",
+      "Date",
+      "performance",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+    ],
+  })
   vi.setSystemTime(NOW)
 })
 afterEach(() => {
@@ -95,7 +106,14 @@ describe("stale by default", () => {
   })
 
   it("Diagnostics takes null for never: a status keeps its own level however old", () => {
-    render(<Diagnostics label="AMR-07" now={NOW + 600_000} staleAfterMs={null} statuses={[{ name: "Lidar", level: "ok", receivedAt: NOW }]} />)
+    render(
+      <Diagnostics
+        label="AMR-07"
+        now={NOW + 600_000}
+        staleAfterMs={null}
+        statuses={[{ name: "Lidar", level: "ok", receivedAt: NOW }]}
+      />,
+    )
     expect(document.querySelector<HTMLElement>("[data-slot=diagnostics-row]")!.dataset.level).toBe("ok")
   })
 })

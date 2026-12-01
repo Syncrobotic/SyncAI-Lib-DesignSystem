@@ -18,7 +18,13 @@ const common = { thresholds, now: NOW, timeZone: tz, overdueAfterMs: 15 * min }
 export const DesiredStatePending: S = {
   render: () => (
     <div className="w-full max-w-xl">
-      <DesiredState {...common} desired="Revoked: every module off" reported="Running 4 licensed modules" orderedAt={NOW - 1 * min} lastCheckInAt={NOW - 30_000} />
+      <DesiredState
+        {...common}
+        desired="Revoked: every module off"
+        reported="Running 4 licensed modules"
+        orderedAt={NOW - 1 * min}
+        lastCheckInAt={NOW - 30_000}
+      />
     </div>
   ),
 }
@@ -27,7 +33,13 @@ export const DesiredStatePending: S = {
 export const DesiredStateOverdue: S = {
   render: () => (
     <div className="w-full max-w-xl">
-      <DesiredState {...common} desired="Removed from the project" reported="Enrolled, running 4 modules" orderedAt={NOW - 3 * 60 * min} lastCheckInAt={NOW - 40_000}>
+      <DesiredState
+        {...common}
+        desired="Removed from the project"
+        reported="Enrolled, running 4 modules"
+        orderedAt={NOW - 3 * 60 * min}
+        lastCheckInAt={NOW - 40_000}
+      >
         <Button variant="secondary">Cancel removal</Button>
       </DesiredState>
     </div>
@@ -38,7 +50,13 @@ export const DesiredStateOverdue: S = {
 export const DesiredStateBlocked: S = {
   render: () => (
     <div className="flex w-full max-w-xl flex-col gap-4">
-      <DesiredState {...common} desired="Revoked: every module off" reported="Running 4 licensed modules" orderedAt={NOW - 20 * min} lastCheckInAt={NOW - 2 * 60 * min} />
+      <DesiredState
+        {...common}
+        desired="Revoked: every module off"
+        reported="Running 4 licensed modules"
+        orderedAt={NOW - 20 * min}
+        lastCheckInAt={NOW - 2 * 60 * min}
+      />
       <DesiredState
         {...common}
         desired="Revoked: every module off"
@@ -56,7 +74,14 @@ export const DesiredStateBlocked: S = {
 export const DesiredStateAirGapped: S = {
   render: () => (
     <div className="w-full max-w-xl">
-      <DesiredState {...common} overdueAfterMs={undefined} airGapped desired="Licence renewed to Dec 31, 2027" reported="Licence until Dec 31, 2026" orderedAt={NOW - 2 * 24 * 60 * min} />
+      <DesiredState
+        {...common}
+        overdueAfterMs={undefined}
+        airGapped
+        desired="Licence renewed to Dec 31, 2027"
+        reported="Licence until Dec 31, 2026"
+        orderedAt={NOW - 2 * 24 * 60 * min}
+      />
     </div>
   ),
 }
@@ -65,7 +90,14 @@ export const DesiredStateAirGapped: S = {
 export const DesiredStateInEffect: S = {
   render: () => (
     <div className="w-full max-w-xl">
-      <DesiredState {...common} inEffect desired="Revoked: every module off" reported="No modules running" orderedAt={NOW - 3 * min} lastCheckInAt={NOW - 20_000} />
+      <DesiredState
+        {...common}
+        inEffect
+        desired="Revoked: every module off"
+        reported="No modules running"
+        orderedAt={NOW - 3 * min}
+        lastCheckInAt={NOW - 20_000}
+      />
     </div>
   ),
 }
@@ -74,7 +106,15 @@ export const DesiredStateInEffect: S = {
 export const DesiredStateZhTw: S = {
   render: () => (
     <div className="w-full max-w-xl">
-      <DesiredState {...common} locale="zh-TW" labels={desiredStateLabels} desired="撤銷：關閉所有模組" reported="正在執行 4 個授權模組" orderedAt={NOW - 1 * min} lastCheckInAt={NOW - 30_000} />
+      <DesiredState
+        {...common}
+        locale="zh-TW"
+        labels={desiredStateLabels}
+        desired="撤銷：關閉所有模組"
+        reported="正在執行 4 個授權模組"
+        orderedAt={NOW - 1 * min}
+        lastCheckInAt={NOW - 30_000}
+      />
     </div>
   ),
 }

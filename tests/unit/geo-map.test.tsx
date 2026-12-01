@@ -23,15 +23,40 @@ afterEach(() => {
 
 // A patrol site about 500 × 300 m, built from metres east and north of its centre.
 const C = { lat: 24.8812, lon: 121.1468 }
-const at = (east: number, north: number): GeoPoint => ({ lat: C.lat + north / 111320, lon: C.lon + east / (111320 * Math.cos((C.lat * Math.PI) / 180)) })
+const at = (east: number, north: number): GeoPoint => ({
+  lat: C.lat + north / 111320,
+  lon: C.lon + east / (111320 * Math.cos((C.lat * Math.PI) / 180)),
+})
 const fences: GeoMapFence[] = [
-  { id: "perimeter", kind: "allowed", label: "Solar farm", points: [at(-250, -150), at(250, -150), at(250, 150), at(-250, 150)] },
+  {
+    id: "perimeter",
+    kind: "allowed",
+    label: "Solar farm",
+    points: [at(-250, -150), at(250, -150), at(250, 150), at(-250, 150)],
+  },
   { id: "sub", kind: "keep-out", label: "Substation", points: [at(100, 40), at(200, 40), at(200, 100), at(100, 100)] },
   { id: "pit", kind: "keep-out", points: [at(-200, -140), at(-150, -140), at(-150, -100), at(-200, -100)] },
 ]
 const robots: GeoMapRobot[] = [
-  { id: "p1", name: "Patrol-1", ...at(0, 0), heading: 90, status: "active", fix: "rtk-fixed", accuracy: 0.02, trail: [at(-100, 0), at(-50, 0)] },
-  { id: "p2", name: "Patrol-2", ...at(-150, 60), status: "warning", statusLabel: "Battery 14 %", fix: "gps", accuracy: 3.2 },
+  {
+    id: "p1",
+    name: "Patrol-1",
+    ...at(0, 0),
+    heading: 90,
+    status: "active",
+    fix: "rtk-fixed",
+    accuracy: 0.02,
+    trail: [at(-100, 0), at(-50, 0)],
+  },
+  {
+    id: "p2",
+    name: "Patrol-2",
+    ...at(-150, 60),
+    status: "warning",
+    statusLabel: "Battery 14 %",
+    fix: "gps",
+    accuracy: 3.2,
+  },
   { id: "p4", name: "Patrol-4", ...at(150, 70), status: "normal", fix: "none" },
 ]
 
@@ -61,7 +86,9 @@ describe("projection", () => {
   })
 
   it("fills a tile template, or asks a function", () => {
-    expect(tileUrlFor("https://t.example/{z}/{x}/{y}.png", { z: 17, x: 109665, y: 56170 })).toBe("https://t.example/17/109665/56170.png")
+    expect(tileUrlFor("https://t.example/{z}/{x}/{y}.png", { z: 17, x: 109665, y: 56170 })).toBe(
+      "https://t.example/17/109665/56170.png",
+    )
     expect(tileUrlFor((t) => `/cache/${t.z}-${t.x}-${t.y}`, { z: 1, x: 0, y: 1 })).toBe("/cache/1-0-1")
   })
 
@@ -96,7 +123,11 @@ describe("GeoMap", () => {
     expect(hint.textContent).toContain("Arrow keys move the map")
     expect(hint.textContent).toContain("3 robots")
     expect(map.querySelectorAll("[data-robot-id]")).toHaveLength(3)
-    expect(within(map).getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Zoom in", "Zoom out", "Show all robots"])
+    expect(
+      within(map)
+        .getAllByRole("button")
+        .map((b) => b.getAttribute("aria-label")),
+    ).toEqual(["Zoom in", "Zoom out", "Show all robots"])
   })
 
   it("keys every robot's name label, so React and react/jsx-key have nothing to say (#301)", () => {
@@ -222,7 +253,16 @@ describe("GeoMap", () => {
   })
 
   it("draws tiles from the template, says when they are ready, and falls back to the grid when none load", () => {
-    render(<GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={17} tileUrl="/tiles/{z}/{x}/{y}.png" attribution="© Test tiles" />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        center={C}
+        zoom={17}
+        tileUrl="/tiles/{z}/{x}/{y}.png"
+        attribution="© Test tiles"
+      />,
+    )
     const images = [...document.querySelectorAll("image")]
     expect(images.length).toBeGreaterThan(1)
     const [x, y] = projectGeo(C)
@@ -240,14 +280,24 @@ describe("GeoMap", () => {
   })
 
   it("loaded tiles are ready and say nothing", () => {
-    render(<GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={17} tileUrl={(t) => `/t/${t.z}/${t.x}/${t.y}`} />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        center={C}
+        zoom={17}
+        tileUrl={(t) => `/t/${t.z}/${t.x}/${t.y}`}
+      />,
+    )
     for (const i of document.querySelectorAll("image")) fireEvent.load(i)
     expect(region().dataset.tiles).toBe("ready")
     expect(screen.queryByText(/could not be loaded/)).toBeNull()
   })
 
   it("past the server's deepest level, its tiles are drawn larger", () => {
-    render(<GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={21} tileUrl="/{z}/{x}/{y}" tileMaxZoom={19} />)
+    render(
+      <GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={21} tileUrl="/{z}/{x}/{y}" tileMaxZoom={19} />,
+    )
     const img = document.querySelector("image")!
     expect(img.getAttribute("href")!.startsWith("/19/")).toBe(true)
     expect(Number(img.getAttribute("width"))).toBe(1025)
@@ -260,7 +310,8 @@ describe("GeoMap", () => {
     const allowed = document.querySelector('[data-fence="allowed"]')!
     expect(allowed.querySelector("polygon[fill^='url(']")).toBeNull()
     expect(allowed.querySelector("polygon[stroke-dasharray]")).not.toBeNull()
-    for (const p of document.querySelectorAll("[data-fence] polygon")) expect(p.getAttribute("class") ?? "").not.toMatch(/danger|warning|stop/)
+    for (const p of document.querySelectorAll("[data-fence] polygon"))
+      expect(p.getAttribute("class") ?? "").not.toMatch(/danger|warning|stop/)
     // An unnamed fence takes its kind's word.
     expect(screen.getByText("Keep out")).toBeTruthy()
     expect(screen.getByText("Substation")).toBeTruthy()
@@ -314,7 +365,9 @@ describe("GeoMap", () => {
     act(() => void vi.advanceTimersByTime(0))
     expect(said()).toBe("Patrol-1: No fix")
     // Two more changes within the window: said together, once the window has passed.
-    const back = lose.map((r) => (r.id === "p1" ? { ...r, fix: "rtk-float" as const } : r.id === "p4" ? { ...r, fix: "gps" as const } : r))
+    const back = lose.map((r) =>
+      r.id === "p1" ? { ...r, fix: "rtk-float" as const } : r.id === "p4" ? { ...r, fix: "gps" as const } : r,
+    )
     rerender(<GeoMap label="Map of Solar farm" robots={back} announceEveryMs={3000} />)
     act(() => void vi.advanceTimersByTime(1000))
     expect(said()).toBe("Patrol-1: No fix")
@@ -338,14 +391,26 @@ describe("goal mode", () => {
     return { clientX: parseFloat(m.style.left) + (x - cx) * s, clientY: parseFloat(m.style.top) + (y - cy) * s }
   }
   const geoAt = (clientX: number, clientY: number) => unprojectGeo(cx + (clientX - 320) / s, cy + (clientY - 174) / s)
-  const press = (p: { clientX: number; clientY: number }) => fireEvent.pointerDown(region(), { pointerId: 1, button: 0, pointerType: "mouse", ...p })
-  const release = (p: { clientX: number; clientY: number }) => fireEvent.pointerUp(region(), { pointerId: 1, button: 0, pointerType: "mouse", ...p })
+  const press = (p: { clientX: number; clientY: number }) =>
+    fireEvent.pointerDown(region(), { pointerId: 1, button: 0, pointerType: "mouse", ...p })
+  const release = (p: { clientX: number; clientY: number }) =>
+    fireEvent.pointerUp(region(), { pointerId: 1, button: 0, pointerType: "mouse", ...p })
   const card = () => document.querySelector("[data-slot=geo-map-confirm]")
   const key = (k: string, more: object = {}) => fireEvent.keyDown(region(), { key: k, ...more })
 
   it("a click places a goal and asks before sending it; Send sends it", () => {
     const onGoal = vi.fn()
-    render(<GeoMap label="Map of Solar farm" robots={robots} fences={fences} center={C} zoom={18} mode="goal" onGoal={onGoal} />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        fences={fences}
+        center={C}
+        zoom={18}
+        mode="goal"
+        onGoal={onGoal}
+      />,
+    )
     expect(document.querySelector("[data-slot=geo-map-mode]")!.textContent).toContain("Click to place the goal")
     const p = screenOf(at(-50, -50))
     press(p)
@@ -383,7 +448,17 @@ describe("goal mode", () => {
 
   it("a goal in a keep-out or outside the work area cannot be sent, and says why beside Send", () => {
     const onGoal = vi.fn()
-    render(<GeoMap label="Map of Solar farm" robots={robots} fences={fences} center={C} zoom={18} mode="goal" onGoal={onGoal} />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        fences={fences}
+        center={C}
+        zoom={18}
+        mode="goal"
+        onGoal={onGoal}
+      />,
+    )
     const send = () => within(card() as HTMLElement).getByRole("button", { name: "Send goal" }) as HTMLButtonElement
     const reason = () => document.querySelector("[data-slot=geo-map-confirm-warning]")?.textContent ?? null
     const p = onMap(at(150, 70))
@@ -392,7 +467,9 @@ describe("goal mode", () => {
     expect(reason()).toBe("Inside Substation, a keep-out area")
     expect(send().disabled).toBe(true)
     // The reason is the button's description, and it is said.
-    expect(document.getElementById(send().getAttribute("aria-describedby")!)!.textContent).toBe("Inside Substation, a keep-out area")
+    expect(document.getElementById(send().getAttribute("aria-describedby")!)!.textContent).toBe(
+      "Inside Substation, a keep-out area",
+    )
     expect(said()).toContain("Inside Substation, a keep-out area")
     // Enter does not send it either.
     key("Enter")
@@ -417,13 +494,26 @@ describe("goal mode", () => {
 
   it("with confirmGoal={false} a click in a keep-out sends nothing and says why", () => {
     const onGoal = vi.fn()
-    render(<GeoMap label="Map of Solar farm" robots={robots} fences={fences} center={C} zoom={18} mode="goal" onGoal={onGoal} confirmGoal={false} />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        fences={fences}
+        center={C}
+        zoom={18}
+        mode="goal"
+        onGoal={onGoal}
+        confirmGoal={false}
+      />,
+    )
     const p = onMap(at(150, 70))
     press(p)
     release(p)
     expect(onGoal).not.toHaveBeenCalled()
     expect(card()).toBeNull()
-    expect(document.querySelector("[data-slot=geo-map-blocked]")!.textContent).toBe("Inside Substation, a keep-out area")
+    expect(document.querySelector("[data-slot=geo-map-blocked]")!.textContent).toBe(
+      "Inside Substation, a keep-out area",
+    )
     expect(said()).toContain("Inside Substation, a keep-out area")
     // An allowed place sends at once, and the notice goes.
     const q = onMap(at(-50, -50))
@@ -435,7 +525,17 @@ describe("goal mode", () => {
 
   it("with confirmGoal={false} a release sends it, as robot-map does", () => {
     const onGoal = vi.fn()
-    render(<GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={18} mode="goal" onGoal={onGoal} confirmGoal={false} />)
+    render(
+      <GeoMap
+        label="Map of Solar farm"
+        robots={robots}
+        center={C}
+        zoom={18}
+        mode="goal"
+        onGoal={onGoal}
+        confirmGoal={false}
+      />,
+    )
     const p = screenOf(at(10, 10))
     press(p)
     fireEvent.pointerMove(region(), { pointerId: 1, clientX: p.clientX + 40, clientY: p.clientY })
@@ -449,7 +549,9 @@ describe("goal mode", () => {
     render(<GeoMap label="Map of Solar farm" robots={robots} center={C} zoom={18} mode="goal" onGoal={onGoal} />)
     fireEvent.focus(region())
     expect(document.querySelector("[data-cursor]")).not.toBeNull()
-    expect(document.querySelector("[data-slot=geo-map-cursor]")!.textContent).toBe(`${C.lat.toFixed(6)}° N, ${C.lon.toFixed(6)}° E`)
+    expect(document.querySelector("[data-slot=geo-map-cursor]")!.textContent).toBe(
+      `${C.lat.toFixed(6)}° N, ${C.lon.toFixed(6)}° E`,
+    )
     // 8 px a press, 40 with Shift.
     key("ArrowRight")
     key("ArrowUp", { shiftKey: true })
@@ -500,7 +602,14 @@ describe("GeoMapList", () => {
   })
 
   it("says a robot is outside the work area, in a locale's numbers", () => {
-    render(<GeoMapList label="Robots" robots={[{ id: "x", name: "X", ...at(400, 0), status: "normal" }]} fences={fences} locale="de" />)
+    render(
+      <GeoMapList
+        label="Robots"
+        robots={[{ id: "x", name: "X", ...at(400, 0), status: "normal" }]}
+        fences={fences}
+        locale="de"
+      />,
+    )
     const row = screen.getByRole("button")
     expect(row.textContent).toContain("Outside the work area")
     expect(row.textContent).toMatch(/24,\d{6}° N/)

@@ -26,7 +26,11 @@ import {
 // shows up here as a broken interaction rather than in a product.
 
 type Robot = { id: string; name: string; km: number }
-const robots: Robot[] = Array.from({ length: 12 }, (_, i) => ({ id: `r${i}`, name: `Robot ${String.fromCharCode(76 - i)}`, km: 100 + i * 10 }))
+const robots: Robot[] = Array.from({ length: 12 }, (_, i) => ({
+  id: `r${i}`,
+  name: `Robot ${String.fromCharCode(76 - i)}`,
+  km: 100 + i * 10,
+}))
 const six = robots.slice(0, 6)
 
 // The table a product builds: the grid's features plus the row models it wants, at module scope so they stay stable.
@@ -40,8 +44,18 @@ type Features = typeof features
 type Col = DataGridColumnDef<Robot, Features>
 
 const columns: Col[] = [
-  { accessorKey: "name", header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />, size: 200, meta: { label: "Robot" } },
-  { accessorKey: "km", header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />, size: 120, meta: { align: "right", label: "Odometer" } },
+  {
+    accessorKey: "name",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />,
+    size: 200,
+    meta: { label: "Robot" },
+  },
+  {
+    accessorKey: "km",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />,
+    size: 120,
+    meta: { align: "right", label: "Odometer" },
+  },
 ]
 const selectable = [selectColumn<Robot, Features>(), ...columns]
 const expandable = [expandColumn<Robot, Features>(), ...columns]
@@ -85,7 +99,10 @@ const flush = () =>
     await new Promise((r) => setTimeout(r, 10))
   })
 const headers = () => [...document.querySelectorAll("thead th")] as HTMLElement[]
-const bodyRows = () => within(screen.getByRole("region", { name: "Robots" })).getAllByRole("row").slice(1)
+const bodyRows = () =>
+  within(screen.getByRole("region", { name: "Robots" }))
+    .getAllByRole("row")
+    .slice(1)
 const names = () => bodyRows().map((r) => r.querySelector("td")?.textContent)
 const openMenu = async (name: string) => {
   fireEvent.pointerDown(screen.getByRole("button", { name }), { button: 0, pointerType: "mouse" })
@@ -190,7 +207,13 @@ describe("DataGrid", () => {
   it("pins a column to the start edge from its menu, and unpins it", async () => {
     // Pinning is a class that holds where the grid is 448 px wide or more (@md): on a phone every column scrolls.
     const sticky = (el: Element) => el.className.split(" ").includes("@md:sticky")
-    render(<Grid options={{ initialState: { pagination: { pageIndex: 0, pageSize: 5 }, columnPinning: { start: ["name"], end: [] } } }} />)
+    render(
+      <Grid
+        options={{
+          initialState: { pagination: { pageIndex: 0, pageSize: 5 }, columnPinning: { start: ["name"], end: [] } },
+        }}
+      />,
+    )
     const header = screen.getAllByRole("columnheader")[0]
     expect(sticky(header)).toBe(true)
     expect(sticky(bodyRows()[0].querySelector("td")!)).toBe(true)
@@ -213,7 +236,10 @@ describe("DataGrid", () => {
     expect(name.style.width).toBe("200px")
     expect(km.style.width).toBe("120px")
     // Named after the column in words (meta.label), not the header's render function.
-    expect(screen.getAllByRole("separator").map((s) => s.getAttribute("aria-label"))).toEqual(["Resize Robot", "Resize Odometer"])
+    expect(screen.getAllByRole("separator").map((s) => s.getAttribute("aria-label"))).toEqual([
+      "Resize Robot",
+      "Resize Odometer",
+    ])
   })
 
   it("resizes a column by dragging its handle, and double-click resets it", async () => {

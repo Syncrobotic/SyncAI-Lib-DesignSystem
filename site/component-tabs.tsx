@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils"
 export type ComponentTab = { href: string; label: string }
 
 /** A component page's address without its tab: /docs/components/x/properties → /docs/components/x. */
-export const componentBase = (path: string) => path.replace(/^(\/docs\/components\/[^/]+)\/(properties|accessibility)$/, "$1")
+export const componentBase = (path: string) =>
+  path.replace(/^(\/docs\/components\/[^/]+)\/(properties|accessibility)$/, "$1")
 
 // Where the underline was on the last component page. Switching tab remounts the tabs (the docs template does), so the
 // underline starts from here and travels, instead of appearing under the new tab.
@@ -18,7 +19,9 @@ let last: { base: string; x: number; w: number } | null = null
 
 /** The tab a path is on: the longest tab href it starts with, so /x/properties is not taken for /x. */
 function current(path: string, tabs: ComponentTab[]) {
-  return [...tabs].sort((a, b) => b.href.length - a.href.length).find((t) => path === t.href || path.startsWith(`${t.href}/`))?.href
+  return [...tabs]
+    .sort((a, b) => b.href.length - a.href.length)
+    .find((t) => path === t.href || path.startsWith(`${t.href}/`))?.href
 }
 
 /**
@@ -65,7 +68,11 @@ export function ComponentTabs({ tabs }: { tabs: ComponentTab[] }) {
     <nav aria-label="Page sections" className="pb-6">
       {/* The row scrolls sideways on a phone, so it clips anything drawn outside it: each tab draws its focus ring inside
           itself (-outline-offset-2), with 4 px of room either side of its label. */}
-      <div ref={list} className="scroll-row relative flex gap-2 overflow-x-auto overflow-y-hidden border-b border-border" data-underline={line ? "" : undefined}>
+      <div
+        ref={list}
+        className="relative scroll-row flex gap-2 overflow-x-auto overflow-y-hidden border-b border-border"
+        data-underline={line ? "" : undefined}
+      >
         {tabs.map((t) => {
           const on = t.href === active
           return (
@@ -75,7 +82,7 @@ export function ComponentTabs({ tabs }: { tabs: ComponentTab[] }) {
               scroll={false}
               aria-current={on ? "page" : undefined}
               className={cn(
-                "-mb-px inline-flex h-(--h-md) items-center rounded-t-2xs border-b-2 border-transparent px-1 text-sm focus-visible:-outline-offset-2 whitespace-nowrap text-muted-foreground",
+                "-mb-px inline-flex h-(--h-md) items-center rounded-t-2xs border-b-2 border-transparent px-1 text-sm whitespace-nowrap text-muted-foreground focus-visible:-outline-offset-2",
                 "transition-colors duration-(--motion-base) ease-(--ease-standard) hover:text-foreground",
                 on && "font-medium text-foreground",
                 // Until the underline is measured, the current tab draws its own; then the travelling one does.
@@ -89,7 +96,10 @@ export function ComponentTabs({ tabs }: { tabs: ComponentTab[] }) {
         {line && (
           <span
             aria-hidden="true"
-            className={cn("pointer-events-none absolute bottom-0 left-0 h-0.5 bg-foreground", placed && "transition-[translate,width] duration-(--motion-base) ease-(--ease-standard)")}
+            className={cn(
+              "pointer-events-none absolute bottom-0 left-0 h-0.5 bg-foreground",
+              placed && "transition-[translate,width] duration-(--motion-base) ease-(--ease-standard)",
+            )}
             style={{ translate: `${line.x}px 0`, width: line.w }}
           />
         )}
@@ -107,10 +117,20 @@ const subscribeNothing = () => () => {}
  */
 export function ComponentPanel({ children }: { children: React.ReactNode }) {
   const path = usePathname()
-  const hydrated = React.useSyncExternalStore(subscribeNothing, () => true, () => false)
+  const hydrated = React.useSyncExternalStore(
+    subscribeNothing,
+    () => true,
+    () => false,
+  )
   return (
     // A tab that opens on a heading does not add the heading's top space under the tabs.
-    <m.div key={path} initial={hydrated ? "hidden" : false} animate="shown" variants={patterns.appear} className="[&>h2:first-child]:pt-0">
+    <m.div
+      key={path}
+      initial={hydrated ? "hidden" : false}
+      animate="shown"
+      variants={patterns.appear}
+      className="[&>h2:first-child]:pt-0"
+    >
       {children}
     </m.div>
   )

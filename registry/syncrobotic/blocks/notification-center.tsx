@@ -1,4 +1,4 @@
-// @syncrobotic/notification-center v0.55.0 · update: npx shadcn add @syncrobotic/notification-center --overwrite
+// @syncrobotic/notification-center v0.64.0 · update: npx shadcn add @syncrobotic/notification-center --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,12 @@ import type { ListPage } from "@/registry/syncrobotic/lib/list-query"
 import { Bone } from "@/registry/syncrobotic/shell/skeleton"
 import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { LoadMore, type LoadMoreLabels } from "@/registry/syncrobotic/ui/load-more"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
@@ -93,12 +98,12 @@ export const sampleNotifications: FleetNotification[] = [
   },
 ]
 
-
 /** Unread in a list in hand. A panel shows the server's count instead: a page is not every notification. */
 export const unreadCount = (items: FleetNotification[]) => items.filter((n) => !n.read).length
 
 /** Day key in the given time zone, e.g. "2026-11-20", so "today" means the reader's today. */
-const dayKey = (d: Date, timeZone?: string) => new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d)
+const dayKey = (d: Date, timeZone?: string) =>
+  new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d)
 
 /**
  * Notifications grouped by day, newest first: "Today", "Yesterday", then the weekday and date. Exported for tests and
@@ -107,7 +112,12 @@ const dayKey = (d: Date, timeZone?: string) => new Intl.DateTimeFormat("en-CA", 
 export function groupByDay(
   items: FleetNotification[],
   now: Date,
-  { locale = "en-GB", timeZone, today: todayLabel = "Today", yesterday: yesterdayLabel = "Yesterday" }: { locale?: string; timeZone?: string; today?: string; yesterday?: string } = {},
+  {
+    locale = "en-GB",
+    timeZone,
+    today: todayLabel = "Today",
+    yesterday: yesterdayLabel = "Yesterday",
+  }: { locale?: string; timeZone?: string; today?: string; yesterday?: string } = {},
 ) {
   const today = dayKey(now, timeZone)
   const yesterday = dayKey(new Date(now.getTime() - 86_400_000), timeZone)
@@ -118,7 +128,11 @@ export function groupByDay(
     const key = dayKey(d, timeZone)
     let group = groups.find((g) => g.key === key)
     if (!group) {
-      group = { key, label: key === today ? todayLabel : key === yesterday ? yesterdayLabel : dateLabel.format(d), items: [] }
+      group = {
+        key,
+        label: key === today ? todayLabel : key === yesterday ? yesterdayLabel : dateLabel.format(d),
+        items: [],
+      }
       groups.push(group)
     }
     group.items.push(n)
@@ -176,7 +190,11 @@ export const defaultNotificationCenterLabels: NotificationCenterLabels = {
   settings: "Notification settings",
   failed: "That did not reach the server. Try again.",
   errors: {},
-  data: { loading: "Loading notifications", error: "Notifications did not load", errorBody: "Your robots are not affected, and alarms still reach you." },
+  data: {
+    loading: "Loading notifications",
+    error: "Notifications did not load",
+    errorBody: "Your robots are not affected, and alarms still reach you.",
+  },
 }
 
 export type NotificationPanelContentProps = {
@@ -279,7 +297,14 @@ export function NotificationPanelContent({
     if (!all.length) return
     const row = (e.target as HTMLElement).closest("li")
     const at = all.findIndex((x) => row?.contains(x))
-    const next = e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : e.key === "ArrowDown" ? Math.min(at + 1, all.length - 1) : Math.max(at - 1, 0)
+    const next =
+      e.key === "Home"
+        ? 0
+        : e.key === "End"
+          ? all.length - 1
+          : e.key === "ArrowDown"
+            ? Math.min(at + 1, all.length - 1)
+            : Math.max(at - 1, 0)
     e.preventDefault()
     all[at === -1 && e.key === "ArrowUp" ? all.length - 1 : next]?.focus()
   }
@@ -298,7 +323,11 @@ export function NotificationPanelContent({
         )}
       </div>
       {ready && onFilterChange && (page.total > 0 || filter === "unread") && (
-        <SegmentedControl value={filter} onValueChange={(v) => v && onFilterChange(v as NotificationFilter)} aria-label={l.show}>
+        <SegmentedControl
+          value={filter}
+          onValueChange={(v) => v && onFilterChange(v as NotificationFilter)}
+          aria-label={l.show}
+        >
           <SegmentedControlItem value="all">{l.all}</SegmentedControlItem>
           <SegmentedControlItem value="unread">
             {l.unread} {unread > 0 && <span className="tabular-nums">{unread}</span>}
@@ -331,10 +360,18 @@ export function NotificationPanelContent({
         }
       >
         {groups.length === 0 ? (
-          <EmptyState icon={Bell} title={filter === "unread" ? l.caughtUp : l.empty} description={filter === "unread" ? l.caughtUpBody : l.emptyBody} />
+          <EmptyState
+            icon={Bell}
+            title={filter === "unread" ? l.caughtUp : l.empty}
+            description={filter === "unread" ? l.caughtUpBody : l.emptyBody}
+          />
         ) : (
           // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- arrow keys bubbled from the notification links move between them; the links are the Tab stops
-          <div ref={list} onKeyDown={onKeyDown} className="-mx-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-1">
+          <div
+            ref={list}
+            onKeyDown={onKeyDown}
+            className="-mx-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-1"
+          >
             {groups.map((g) => (
               <section key={g.key} aria-labelledby={`notif-day-${g.key}`} className="flex flex-col gap-1">
                 <h3 id={`notif-day-${g.key}`} className="px-2 text-xs font-medium text-muted-foreground">
@@ -351,22 +388,40 @@ export function NotificationPanelContent({
                           if (!n.read) send(() => onMarkRead([n.id]), "")
                           onNavigate?.()
                         }}
-                        className="press flex min-w-0 flex-1 gap-3 rounded-sm px-2 py-2 -outline-offset-2 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent"
+                        className="flex min-w-0 flex-1 press gap-3 rounded-sm px-2 py-2 -outline-offset-2 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent"
                       >
                         {/* Unread is a dot and weight, never colour alone; the words say it to a screen reader. */}
-                        <span aria-hidden="true" className={cn("mt-2 size-2 shrink-0 rounded-full", n.read ? "bg-transparent" : "bg-foreground")} />
+                        <span
+                          aria-hidden="true"
+                          className={cn(
+                            "mt-2 size-2 shrink-0 rounded-full",
+                            n.read ? "bg-transparent" : "bg-foreground",
+                          )}
+                        />
                         <span className="flex min-w-0 flex-col gap-1">
-                          <span className={cn("text-sm text-pretty", n.read ? "text-muted-foreground" : "font-medium text-foreground")}>
+                          <span
+                            className={cn(
+                              "text-sm text-pretty",
+                              n.read ? "text-muted-foreground" : "font-medium text-foreground",
+                            )}
+                          >
                             {!n.read && <span className="sr-only">{l.unreadPrefix}</span>}
                             {n.title}
                           </span>
                           <span className="text-xs text-muted-foreground">
-                            {[n.robot, n.site].filter(Boolean).join(" · ")} · <time dateTime={n.at}>{time.format(new Date(n.at))}</time>
+                            {[n.robot, n.site].filter(Boolean).join(" · ")} ·{" "}
+                            <time dateTime={n.at}>{time.format(new Date(n.at))}</time>
                           </span>
                         </span>
                       </Link>
                       {!n.read && (
-                        <Button variant="ghost" size="icon-sm" aria-label={l.markRead(n.title)} onClick={() => markOne(n)} className="mt-1 pointer-coarse:size-(--h-md)">
+                        <Button
+                          variant="ghost"
+                          size="icon-sm"
+                          aria-label={l.markRead(n.title)}
+                          onClick={() => markOne(n)}
+                          className="mt-1 pointer-coarse:size-(--h-md)"
+                        >
                           <Check aria-hidden="true" />
                         </Button>
                       )}
@@ -465,7 +520,12 @@ export type NotificationCenterContentProps = Omit<NotificationPanelContentProps,
 }
 
 /** The bell and its overlay from your data: the bell's count is the server's `unread`. Pass it as AppShell `actions`. */
-export function NotificationCenterContent({ defaultOpen, focusOnOpen = true, onOpenChange, ...panel }: NotificationCenterContentProps) {
+export function NotificationCenterContent({
+  defaultOpen,
+  focusOnOpen = true,
+  onOpenChange,
+  ...panel
+}: NotificationCenterContentProps) {
   const l = { ...defaultNotificationCenterLabels, ...panel.labels }
   const [open, setOpen] = React.useState(!!defaultOpen)
   // Only the opening on load (a preview) may keep the page's focus; once someone opens it, focus goes into the list.
@@ -492,7 +552,7 @@ export function NotificationCenterContent({ defaultOpen, focusOnOpen = true, onO
       data-slot="notification-center-trigger"
       type="button"
       aria-label={l.bell(unread)}
-      className="press relative flex size-(--h-md) items-center justify-center rounded-sm transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent"
+      className="relative flex size-(--h-md) press items-center justify-center rounded-sm transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent"
     >
       <Bell aria-hidden="true" className="size-5" />
       {/* Neutral: unread notifications are worth knowing later, not alarms (those keep the danger count). */}
@@ -500,12 +560,19 @@ export function NotificationCenterContent({ defaultOpen, focusOnOpen = true, onO
     </button>
   )
 
-  const body = (heading?: React.ReactNode) => <NotificationPanelContent {...panel} heading={heading} onNavigate={() => change(false)} />
+  const body = (heading?: React.ReactNode) => (
+    <NotificationPanelContent {...panel} heading={heading} onNavigate={() => change(false)} />
+  )
 
   return wide ? (
     <Popover open={open} onOpenChange={change}>
       <PopoverTrigger asChild>{bell}</PopoverTrigger>
-      <PopoverContent align="end" aria-label={l.title} onOpenAutoFocus={onOpenAutoFocus} className="flex max-h-(--radix-popover-content-available-height) w-96 flex-col p-4">
+      <PopoverContent
+        align="end"
+        aria-label={l.title}
+        onOpenAutoFocus={onOpenAutoFocus}
+        className="flex max-h-(--radix-popover-content-available-height) w-96 flex-col p-4"
+      >
         <div className="flex max-h-128 min-h-0 flex-col">{body()}</div>
       </PopoverContent>
     </Popover>
@@ -538,7 +605,13 @@ type NotificationCenterProps = Omit<PanelProps, "notifications" | "onMarkRead" |
  * AlarmList and the island, never only here. This one keeps a whole list in hand (the sample by default); for a
  * server-paged list, use NotificationCenterContent.
  */
-export function NotificationCenter({ notifications: given, onMarkRead, now, status = "ready", ...rest }: NotificationCenterProps) {
+export function NotificationCenter({
+  notifications: given,
+  onMarkRead,
+  now,
+  status = "ready",
+  ...rest
+}: NotificationCenterProps) {
   const [items, setItems] = React.useState(given ?? sampleNotifications)
   // A new list from the product replaces the local one (which marks rows read at once), during the render that brings
   // it rather than in an effect that renders twice.

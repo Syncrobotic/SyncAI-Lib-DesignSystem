@@ -1,4 +1,4 @@
-// @syncrobotic/offline-licence v0.61.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
+// @syncrobotic/offline-licence v0.64.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,21 +7,52 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { formatAbsolute, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
-import { AllOrSomeField, type AllOrSomeFieldLabels, type AllOrSomeOption } from "@/registry/syncrobotic/ui/all-or-some-field"
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AllOrSomeField,
+  type AllOrSomeFieldLabels,
+  type AllOrSomeOption,
+} from "@/registry/syncrobotic/ui/all-or-some-field"
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { CodeBlock } from "@/registry/syncrobotic/ui/code-block"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DesiredState, type DesiredStateLabels } from "@/registry/syncrobotic/ui/desired-state"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 
 // A device's module licences, signed here and carried to it: issue, renew and revoke, the signed file as a download or
 // a QR code that says downloading is not applying.
@@ -114,7 +145,8 @@ export const defaultOfflineLicenceLabels: OfflineLicenceLabels = {
   handoffTitle: (device) => `Carry this file to ${device}`,
   handoffBody: "Download it, or show the QR code to the device's camera, then import it on the device.",
   notApplied: "Downloading is not applying",
-  notAppliedBody: "The device keeps what it runs now until someone imports this file on it. This page cannot see that happen.",
+  notAppliedBody:
+    "The device keeps what it runs now until someone imports this file on it. This page cannot see that happen.",
   file: "File",
   qr: "QR code",
   download: "Download file",
@@ -235,8 +267,11 @@ export function OfflineLicenceContent({
   const [view, setView] = React.useState<"file" | "qr">("file")
   const [revoking, setRevoking] = React.useState<IssuedLicence | null>(null)
   const date = (d: DateInput) => formatAbsolute(d, { locale, timeZone, precision: "date" })
-  const name = (m: readonly string[] | null) => (m === null ? l.allModules : m.map((v) => modules.find((o) => o.value === v)?.label ?? v).join(", "))
-  const options = modules.map((m) => (entitled === null || entitled.includes(m.value) ? m : { ...m, disabled: true, reason: l.notEntitled }))
+  const name = (m: readonly string[] | null) =>
+    m === null ? l.allModules : m.map((v) => modules.find((o) => o.value === v)?.label ?? v).join(", ")
+  const options = modules.map((m) =>
+    entitled === null || entitled.includes(m.value) ? m : { ...m, disabled: true, reason: l.notEntitled },
+  )
 
   const run = async (fn: () => Promise<LicenceFile | void>) => {
     setBusy(true)
@@ -257,7 +292,13 @@ export function OfflineLicenceContent({
     }
   }
   const sign = () =>
-    onIssue && run(() => onIssue({ modules: picked, expiresAt: expiry === "null" ? null : new Date(at + Number(expiry) * 86_400_000).toISOString() }))
+    onIssue &&
+    run(() =>
+      onIssue({
+        modules: picked,
+        expiresAt: expiry === "null" ? null : new Date(at + Number(expiry) * 86_400_000).toISOString(),
+      }),
+    )
   const qr = file && renderQr ? renderQr(file.blob) : null
 
   const issueButton = onIssue && !creating && !file && (mayWrite || denied === "disabled") && (
@@ -271,8 +312,18 @@ export function OfflineLicenceContent({
   const Heading = headingLevel === 2 ? "h2" : "h3"
 
   return (
-    <section aria-labelledby={`offline-licence-${device.id}`} data-slot="offline-licence" className="flex flex-col gap-4">
-      <SectionHeader id={`offline-licence-${device.id}`} as={Heading} title={l.title} description={l.description} actions={state === "ready" || state === "stale" ? issueButton : undefined} />
+    <section
+      aria-labelledby={`offline-licence-${device.id}`}
+      data-slot="offline-licence"
+      className="flex flex-col gap-4"
+    >
+      <SectionHeader
+        id={`offline-licence-${device.id}`}
+        as={Heading}
+        title={l.title}
+        description={l.description}
+        actions={state === "ready" || state === "stale" ? issueButton : undefined}
+      />
 
       {order && (
         <DesiredState
@@ -339,7 +390,11 @@ export function OfflineLicenceContent({
       )}
 
       {file && (
-        <div role="status" data-slot="offline-licence-handoff" className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border">
+        <div
+          role="status"
+          data-slot="offline-licence-handoff"
+          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+        >
           <div className="flex flex-col gap-1">
             <span className="text-sm font-medium">{l.handoffTitle(device.name)}</span>
             <span className="text-sm text-muted-foreground">{l.handoffBody}</span>
@@ -350,13 +405,21 @@ export function OfflineLicenceContent({
             <AlertDescription>{l.notAppliedBody}</AlertDescription>
           </Alert>
           {qr && (
-            <SegmentedControl value={view} onValueChange={(v) => v && setView(v as "file" | "qr")} aria-label={l.handoffTitle(device.name)} className="sm:w-auto sm:self-start">
+            <SegmentedControl
+              value={view}
+              onValueChange={(v) => v && setView(v as "file" | "qr")}
+              aria-label={l.handoffTitle(device.name)}
+              className="sm:w-auto sm:self-start"
+            >
               <SegmentedControlItem value="file">{l.file}</SegmentedControlItem>
               <SegmentedControlItem value="qr">{l.qr}</SegmentedControlItem>
             </SegmentedControl>
           )}
           {view === "qr" && qr ? (
-            <div data-slot="offline-licence-qr" className="flex justify-center rounded-md bg-background p-4 ring-1 ring-border">
+            <div
+              data-slot="offline-licence-qr"
+              className="flex justify-center rounded-md bg-background p-4 ring-1 ring-border"
+            >
               {qr}
             </div>
           ) : (
@@ -409,15 +472,23 @@ export function OfflineLicenceContent({
                   <TableRow key={x.id}>
                     <TableCell className="whitespace-normal">
                       {name(x.modules)}
-                      <span className="block text-xs text-muted-foreground sm:hidden">{x.expiresAt ? `${l.expires} ${date(x.expiresAt)}` : l.noExpiry}</span>
+                      <span className="block text-xs text-muted-foreground sm:hidden">
+                        {x.expiresAt ? `${l.expires} ${date(x.expiresAt)}` : l.noExpiry}
+                      </span>
                     </TableCell>
                     <TableCell className="hidden tabular-nums md:table-cell">{date(x.issuedAt)}</TableCell>
-                    <TableCell className="hidden tabular-nums sm:table-cell">{x.expiresAt ? date(x.expiresAt) : l.noExpiry}</TableCell>
+                    <TableCell className="hidden tabular-nums sm:table-cell">
+                      {x.expiresAt ? date(x.expiresAt) : l.noExpiry}
+                    </TableCell>
                     <TableCell className="whitespace-normal">
                       {/* The server's books, grey in every state: whether the device has it is the order's to say. */}
-                      <InlineStatus status={x.state === "active" ? "normal" : "offline"}>{l.states[x.state]}</InlineStatus>
+                      <InlineStatus status={x.state === "active" ? "normal" : "offline"}>
+                        {l.states[x.state]}
+                      </InlineStatus>
                       {x.state === "active" && x.delivery && (
-                        <span className="block text-xs text-muted-foreground">{x.delivery === "downloaded" ? l.downloaded : l.notDownloaded}</span>
+                        <span className="block text-xs text-muted-foreground">
+                          {x.delivery === "downloaded" ? l.downloaded : l.notDownloaded}
+                        </span>
                       )}
                     </TableCell>
                     <TableActionsCell>
@@ -426,14 +497,26 @@ export function OfflineLicenceContent({
                           <DropdownMenuMoreTrigger aria-label={l.more(name(x.modules))} size="icon-sm" />
                           <DropdownMenuContent align="end">
                             {onRenew && (
-                              <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied} className={mayWrite ? undefined : "text-disabled"}>
-                                <DropdownMenuItem onSelect={() => void run(() => onRenew(x))}>{l.renew}</DropdownMenuItem>
+                              <PermissionGate
+                                allowed={mayWrite}
+                                mode="disabled"
+                                reason={l.denied}
+                                className={mayWrite ? undefined : "text-disabled"}
+                              >
+                                <DropdownMenuItem onSelect={() => void run(() => onRenew(x))}>
+                                  {l.renew}
+                                </DropdownMenuItem>
                               </PermissionGate>
                             )}
                             {onRevoke && x.state === "active" && (
                               <>
                                 <DropdownMenuSeparator />
-                                <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied} className={mayWrite ? undefined : "text-disabled"}>
+                                <PermissionGate
+                                  allowed={mayWrite}
+                                  mode="disabled"
+                                  reason={l.denied}
+                                  className={mayWrite ? undefined : "text-disabled"}
+                                >
                                   <DropdownMenuItem destructive onSelect={() => setRevoking(x)}>
                                     {l.revoke}
                                   </DropdownMenuItem>
@@ -465,7 +548,11 @@ export function OfflineLicenceContent({
           )}
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>{l.keep}</AlertDialogCancel>
-            <Button variant="destructive" loading={busy} onClick={() => revoking && onRevoke && void run(() => onRevoke(revoking))}>
+            <Button
+              variant="destructive"
+              loading={busy}
+              onClick={() => revoking && onRevoke && void run(() => onRevoke(revoking))}
+            >
               {l.revokeConfirm}
             </Button>
           </AlertDialogFooter>
@@ -489,6 +576,13 @@ export const sampleLicenceModules: AllOrSomeOption[] = [
 ]
 
 export const sampleOfflineLicences: IssuedLicence[] = [
-  { id: "lic_2", modules: ["vision", "search"], issuedAt: sampleAt - 3 * DAY, expiresAt: sampleAt + 362 * DAY, state: "active", delivery: "downloaded" },
+  {
+    id: "lic_2",
+    modules: ["vision", "search"],
+    issuedAt: sampleAt - 3 * DAY,
+    expiresAt: sampleAt + 362 * DAY,
+    state: "active",
+    delivery: "downloaded",
+  },
   { id: "lic_1", modules: ["vision"], issuedAt: sampleAt - 200 * DAY, expiresAt: sampleAt - 3 * DAY, state: "expired" },
 ]

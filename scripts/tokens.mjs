@@ -27,7 +27,9 @@ function block(selector) {
       break
     }
   }
-  return Object.fromEntries([...css.slice(start, end).matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], unbrand(m[2].trim())]))
+  return Object.fromEntries(
+    [...css.slice(start, end).matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], unbrand(m[2].trim())]),
+  )
 }
 
 const light = block(":root")
@@ -82,7 +84,9 @@ function colorSet(values) {
  */
 const pick = (src, prefix) => Object.entries(src).filter(([k]) => k.startsWith(prefix))
 const core = {
-  radius: Object.fromEntries(pick(theme, "radius-").map(([k, v]) => [k.slice(7), { $type: "dimension", $value: px(v) }])),
+  radius: Object.fromEntries(
+    pick(theme, "radius-").map(([k, v]) => [k.slice(7), { $type: "dimension", $value: px(v) }]),
+  ),
   spacing: {
     ...Object.fromEntries([1, 2, 3, 4, 6, 8].map((n) => [n, { $type: "dimension", $value: `${n * 4}px` }])),
     section: { $type: "dimension", $value: px(light["space-section"]) },
@@ -94,8 +98,12 @@ const core = {
     gap: { $type: "dimension", $value: px(light["tray-gap"]) },
   },
   font: {
-    family: { sans: { $type: "fontFamily", $value: theme["font-sans"].split(",").map((s) => s.trim().replace(/^"|"$/g, "")) } },
-    weight: Object.fromEntries(pick(theme, "font-weight-").map(([k, v]) => [k.slice(12), { $type: "fontWeight", $value: Number(v) }])),
+    family: {
+      sans: { $type: "fontFamily", $value: theme["font-sans"].split(",").map((s) => s.trim().replace(/^"|"$/g, "")) },
+    },
+    weight: Object.fromEntries(
+      pick(theme, "font-weight-").map(([k, v]) => [k.slice(12), { $type: "fontWeight", $value: Number(v) }]),
+    ),
     size: Object.fromEntries(
       pick(theme, "text-")
         .filter(([k]) => !k.includes("--"))
@@ -108,8 +116,15 @@ const core = {
     ),
   },
   motion: {
-    duration: Object.fromEntries(pick(light, "motion-").map(([k, v]) => [k.slice(7), { $type: "duration", $value: v }])),
-    easing: { standard: { $type: "cubicBezier", $value: /** @type {RegExpMatchArray} */ (theme["ease-standard"].match(/[\d.]+/g)).map(Number) } },
+    duration: Object.fromEntries(
+      pick(light, "motion-").map(([k, v]) => [k.slice(7), { $type: "duration", $value: v }]),
+    ),
+    easing: {
+      standard: {
+        $type: "cubicBezier",
+        $value: /** @type {RegExpMatchArray} */ (theme["ease-standard"].match(/[\d.]+/g)).map(Number),
+      },
+    },
   },
 }
 
@@ -124,7 +139,12 @@ const files = {
 let stale = 0
 mkdirSync(OUT, { recursive: true })
 for (const [name, data] of Object.entries(files)) {
-  const text = JSON.stringify({ $description: "SYNCROBOTIC design tokens. Generated from syncrobotic-theme.css; do not edit.", ...data }, null, 2) + "\n"
+  const text =
+    JSON.stringify(
+      { $description: "SYNCROBOTIC design tokens. Generated from syncrobotic-theme.css; do not edit.", ...data },
+      null,
+      2,
+    ) + "\n"
   const path = `${OUT}/${name}`
   let current = ""
   try {

@@ -1,4 +1,4 @@
-// @syncrobotic/card-site v0.53.0 · update: npx shadcn add @syncrobotic/card-site --overwrite
+// @syncrobotic/card-site v0.64.0 · update: npx shadcn add @syncrobotic/card-site --overwrite
 import { ChevronRight, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
@@ -54,14 +54,18 @@ export function CardSite({ sites = sampleSites, className }: { sites?: Site[]; c
     <ul className={cn("grid gap-4 sm:grid-cols-2 md:grid-cols-3", className)}>
       {sites.map((s) => (
         <li key={s.name} className="flex">
-          <Card className="press relative flex-1 gap-4 hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
+          <Card className="relative flex-1 press gap-4 hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
             <div className="flex items-start justify-between gap-3">
               <div className="flex min-w-0 flex-col gap-1">
                 <StatusEyebrow status={s.state.tone}>{s.state.label}</StatusEyebrow>
                 <h3 className="truncate text-base font-bold">
                   {/* The whole card is the link's target; the name is its text. */}
                   {/* focus-ring: the whole card draws the ring (has-[a:focus-visible] on Card), since the link covers it. */}
-                  <a data-slot="card-site-link" href={s.href} className="outline-none after:absolute after:inset-0 after:rounded-[inherit]">
+                  <a
+                    data-slot="card-site-link"
+                    href={s.href}
+                    className="outline-none after:absolute after:inset-0 after:rounded-[inherit]"
+                  >
                     {s.name}
                   </a>
                 </h3>

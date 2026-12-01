@@ -1,4 +1,4 @@
-// @syncrobotic/grounded-text v0.53.0 · update: npx shadcn add @syncrobotic/grounded-text --overwrite
+// @syncrobotic/grounded-text v0.64.0 · update: npx shadcn add @syncrobotic/grounded-text --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,7 +41,11 @@ export type GroundedTextLabels = {
 
 const defaultLabels: GroundedTextLabels = {
   marks: ({ points, boxes, shapes }) => {
-    const parts = [boxes && plural(boxes, "box", "boxes"), points && plural(points, "point", "points"), shapes && plural(shapes, "shape", "shapes")].filter(Boolean)
+    const parts = [
+      boxes && plural(boxes, "box", "boxes"),
+      points && plural(points, "point", "points"),
+      shapes && plural(shapes, "shape", "shapes"),
+    ].filter(Boolean)
     return `${parts.join(" and ")} on the image`
   },
   linked: (words) => `In the text: ${words.join("; ")}`,
@@ -89,7 +93,13 @@ export function fromGrounding(
       add({ type: "point", x: x * sx, y: y * sy })
     }
     for (const [x1, y1, x2, y2] of g.boxes ?? []) {
-      add({ type: "box", x: Math.min(x1, x2) * sx, y: Math.min(y1, y2) * sy, width: Math.abs(x2 - x1) * sx, height: Math.abs(y2 - y1) * sy })
+      add({
+        type: "box",
+        x: Math.min(x1, x2) * sx,
+        y: Math.min(y1, y2) * sy,
+        width: Math.abs(x2 - x1) * sx,
+        height: Math.abs(y2 - y1) * sy,
+      })
     }
     return { start, end, marks }
   })
@@ -100,7 +110,12 @@ type Run = { from: number; to: number; span?: number; marks: string[] }
 /** The text cut into plain runs and spans, in order. Spans are clamped to the text; one that overlaps the one before starts where it ends. */
 function runs(text: string, spans: readonly GroundedSpan[], ids: Set<string>): Run[] {
   const order = spans
-    .map((s, i) => ({ i, start: Math.max(0, Math.min(text.length, s.start)), end: Math.max(0, Math.min(text.length, s.end)), marks: s.marks.filter((m) => ids.has(m)) }))
+    .map((s, i) => ({
+      i,
+      start: Math.max(0, Math.min(text.length, s.start)),
+      end: Math.max(0, Math.min(text.length, s.end)),
+      marks: s.marks.filter((m) => ids.has(m)),
+    }))
     .sort((a, b) => a.start - b.start || a.i - b.i)
   const out: Run[] = []
   let at = 0
@@ -117,7 +132,11 @@ function runs(text: string, spans: readonly GroundedSpan[], ids: Set<string>): R
 }
 
 /** What is shown: the span under the pointer or keyboard first, then the mark under them on the picture, then what is pinned. */
-const shownOf = (activeSpan: number | null, activeMark: string | null, pinned: GroundedPin | null): GroundedPin | null =>
+const shownOf = (
+  activeSpan: number | null,
+  activeMark: string | null,
+  pinned: GroundedPin | null,
+): GroundedPin | null =>
   activeSpan !== null ? { span: activeSpan } : activeMark !== null ? { mark: activeMark } : pinned
 
 const samePin = (a: GroundedPin | null, b: GroundedPin | null) =>
@@ -180,7 +199,12 @@ export function groundedImageProps({
   activeSpan?: number | null
   activeMark?: string | null
   labels?: Partial<GroundedTextLabels>
-}): { annotations: Annotation[]; highlighted: string[]; selectedId: string | null; onSelectedChange: (id: string | null) => void } {
+}): {
+  annotations: Annotation[]
+  highlighted: string[]
+  selectedId: string | null
+  onSelectedChange: (id: string | null) => void
+} {
   const labels = { ...defaultLabels, ...labelsProp }
   const linked = runs(text, spans, new Set(annotations.map((a) => a.id))).filter((r) => r.span !== undefined)
   const words = (r: Run) => text.slice(r.from, r.to).replace(/\s+/g, " ").trim()
@@ -190,7 +214,11 @@ export function groundedImageProps({
       const from = linked.filter((r) => r.marks.includes(a.id)).map(words)
       return from.length ? { ...a, description: labels.linked(from) } : a
     }),
-    highlighted: !shown ? [] : "mark" in shown ? [shown.mark] : (linked.find((r) => r.span === shown.span)?.marks ?? []),
+    highlighted: !shown
+      ? []
+      : "mark" in shown
+        ? [shown.mark]
+        : (linked.find((r) => r.span === shown.span)?.marks ?? []),
     selectedId: pinned && "mark" in pinned ? pinned.mark : null,
     onSelectedChange: (id) => {
       if (id !== null) onPinnedChange(samePin(pinned, { mark: id }) ? null : { mark: id })
@@ -337,11 +365,11 @@ export function GroundedTextBody({
               // ink when lit. The text keeps its reading leading on touch too (inline targets in a sentence are exempt from the
               // 44 px rule, WCAG 2.5.8); its padding reaches into the gap between lines, without moving them, so a tap still lands.
               className={cn(
-                "cursor-pointer rounded-2xs underline decoration-muted-foreground decoration-dotted decoration-1 underline-offset-4 box-decoration-clone",
+                "cursor-pointer rounded-2xs box-decoration-clone underline decoration-muted-foreground decoration-dotted decoration-1 underline-offset-4",
                 "transition-[background-color,text-decoration-color] duration-(--motion-fast) ease-(--ease-standard)",
                 "hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring any-pointer-coarse:py-1",
-                "aria-pressed:decoration-solid aria-pressed:decoration-2 aria-pressed:decoration-annotate-selected",
-                lit && "bg-accent decoration-solid decoration-2 decoration-annotate-selected",
+                "aria-pressed:decoration-annotate-selected aria-pressed:decoration-solid aria-pressed:decoration-2",
+                lit && "bg-accent decoration-annotate-selected decoration-solid decoration-2",
               )}
             >
               {t}
@@ -421,7 +449,16 @@ export function GroundedText({
     if (pinnedProp === undefined) setOwnPin(pin)
     onPinnedChange?.(pin)
   }
-  const linked = groundedImageProps({ text, spans, annotations, pinned, onPinnedChange: setPin, activeSpan, activeMark, labels })
+  const linked = groundedImageProps({
+    text,
+    spans,
+    annotations,
+    pinned,
+    onPinnedChange: setPin,
+    activeSpan,
+    activeMark,
+    labels,
+  })
 
   // Beside the picture from @2xl (42 rem): two columns of about 324 px at the threshold, 348 px at a 720 px canvas, a phone's
   // reading width each; at @xl (36 rem) the text would be 276 px.

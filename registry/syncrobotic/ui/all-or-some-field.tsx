@@ -1,4 +1,4 @@
-// @syncrobotic/all-or-some-field v0.57.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
+// @syncrobotic/all-or-some-field v0.64.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,13 @@ import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
 
 /** One thing in the checklist. `reason` says why a disabled one cannot be picked. */
-export type AllOrSomeOption = { value: string; label?: React.ReactNode; description?: React.ReactNode; disabled?: boolean; reason?: string }
+export type AllOrSomeOption = {
+  value: string
+  label?: React.ReactNode
+  description?: React.ReactNode
+  disabled?: boolean
+  reason?: string
+}
 
 export type AllOrSomeFieldLabels = {
   all: string
@@ -46,7 +52,18 @@ export type AllOrSomeFieldProps = {
  * "All, including future ones" or "only these" with a checklist, for an entitlement such as licensed modules. `null`
  * is all; ticking every box today is a list, which stops matching the moment something new ships.
  */
-export function AllOrSomeField({ options, value, onValueChange, legend, hint, error, allDisabledReason, disabled, labels, className }: AllOrSomeFieldProps) {
+export function AllOrSomeField({
+  options,
+  value,
+  onValueChange,
+  legend,
+  hint,
+  error,
+  allDisabledReason,
+  disabled,
+  labels,
+  className,
+}: AllOrSomeFieldProps) {
   const l = { ...defaultAllOrSomeFieldLabels, ...labels }
   const all = value === null
   // The checklist a person ticked survives a trip to "all" and back.
@@ -60,7 +77,12 @@ export function AllOrSomeField({ options, value, onValueChange, legend, hint, er
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={cn("gap-2", className)}>
       <div data-slot="all-or-some-field" className="flex flex-col gap-2">
-        <RadioGroup value={all ? "all" : "some"} disabled={disabled} onValueChange={(v) => onValueChange(v === "all" ? null : kept)} className="gap-0">
+        <RadioGroup
+          value={all ? "all" : "some"}
+          disabled={disabled}
+          onValueChange={(v) => onValueChange(v === "all" ? null : kept)}
+          className="gap-0"
+        >
           <ChoiceField
             label={l.all}
             description={allDisabledReason && !all ? allDisabledReason : l.allHint}
@@ -75,7 +97,13 @@ export function AllOrSomeField({ options, value, onValueChange, legend, hint, er
                 key={o.value}
                 label={o.label ?? <span className="font-mono">{o.value}</span>}
                 description={o.disabled && o.reason ? o.reason : o.description}
-                control={<Checkbox disabled={disabled || o.disabled} checked={picked.includes(o.value)} onCheckedChange={(c) => toggle(o.value, c === true)} />}
+                control={
+                  <Checkbox
+                    disabled={disabled || o.disabled}
+                    checked={picked.includes(o.value)}
+                    onCheckedChange={(c) => toggle(o.value, c === true)}
+                  />
+                }
               />
             ))}
             {picked.length === 0 && <p className="pt-1 text-xs text-muted-foreground">{l.none}</p>}

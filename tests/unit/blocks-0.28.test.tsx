@@ -91,7 +91,6 @@ describe("settings page", () => {
     // One section is always the current one (which depends on the scroll; the test page has no layout).
     expect(current).toHaveLength(1)
     expect(current[0]!.getAttribute("aria-current")).toBe("location")
-
   })
 })
 
@@ -119,8 +118,16 @@ describe("mission schedule", () => {
     const lane = screen.getAllByRole("list", { name: "Patrol dog 1715 missions" }).at(-1)!
     const items = within(lane).getAllByRole("listitem")
     // Read as one string; the visible word stays beside the bar's fill. The one the now-line crosses (22:00–00:00) is running.
-    expect(items.map((li) => li.querySelector(".sr-only")?.textContent)).toEqual(["Car park, Done, 18:30–20:30", "Car park, Running, 22:00–00:00", "Car park, Planned, 03:00–05:00"])
-    expect(items.map((li) => li.querySelector('[aria-hidden="true"]')?.textContent)).toEqual(["Car parkDone18:30–20:30", "Car parkRunning22:00–00:00", "Car parkPlanned03:00–05:00"])
+    expect(items.map((li) => li.querySelector(".sr-only")?.textContent)).toEqual([
+      "Car park, Done, 18:30–20:30",
+      "Car park, Running, 22:00–00:00",
+      "Car park, Planned, 03:00–05:00",
+    ])
+    expect(items.map((li) => li.querySelector('[aria-hidden="true"]')?.textContent)).toEqual([
+      "Car parkDone18:30–20:30",
+      "Car parkRunning22:00–00:00",
+      "Car parkPlanned03:00–05:00",
+    ])
     const key = screen.getByRole("list", { name: "Key" })
     expect(key.textContent).not.toMatch(/Amber|Blue|Muted|Outlined/)
   })

@@ -20,7 +20,10 @@ export const PromptComposerDefault: S = {
 /** Files in a tray of chips above the text, with a model select in the toolbar beside the attach button. */
 export const PromptComposerWithFiles: S = {
   render: function Render() {
-    const [files] = React.useState(() => [file("dock-camera-14-02.jpg", "image/jpeg", 412), file("patrol-routes-tonight.pdf", "application/pdf", 96)])
+    const [files] = React.useState(() => [
+      file("dock-camera-14-02.jpg", "image/jpeg", 412),
+      file("patrol-routes-tonight.pdf", "application/pdf", 96),
+    ])
     return (
       <PromptComposer
         onSubmit={noop}
@@ -63,7 +66,14 @@ export const PromptComposerOverLimit: S = {
 
 /** Nothing can be sent: the reason in words under the box. */
 export const PromptComposerDisabled: S = {
-  render: () => <PromptComposer onSubmit={noop} disabled disabledReason="The assistant is offline: no connection since 14:02. Your draft is kept." defaultValue="Which robots are free?" />,
+  render: () => (
+    <PromptComposer
+      onSubmit={noop}
+      disabled
+      disabledReason="The assistant is offline: no connection since 14:02. Your draft is kept."
+      defaultValue="Which robots are free?"
+    />
+  ),
 }
 
 /** Try it: Send starts a pretend answer for 3 s, Stop ends it early. Type with Zhuyin or Pinyin: Enter only picks characters. */
@@ -89,7 +99,9 @@ export const PromptComposerTry: S = {
             setStreaming(false)
           }}
         />
-        <p className="text-sm text-muted-foreground">{sent.length ? `Sent: ${sent[sent.length - 1]}` : "Nothing sent yet."}</p>
+        <p className="text-sm text-muted-foreground">
+          {sent.length ? `Sent: ${sent[sent.length - 1]}` : "Nothing sent yet."}
+        </p>
       </div>
     )
   },
@@ -97,5 +109,14 @@ export const PromptComposerTry: S = {
 
 /** Every word through `labels`, the counts in the locale. */
 export const PromptComposerZhTw: S = {
-  render: () => <PromptComposer onSubmit={noop} allowFiles maxLength={4000} defaultValue="今晚哪些機器人可以支援卸貨區？" labels={promptComposerLabels} locale={zhTW} />,
+  render: () => (
+    <PromptComposer
+      onSubmit={noop}
+      allowFiles
+      maxLength={4000}
+      defaultValue="今晚哪些機器人可以支援卸貨區？"
+      labels={promptComposerLabels}
+      locale={zhTW}
+    />
+  ),
 }

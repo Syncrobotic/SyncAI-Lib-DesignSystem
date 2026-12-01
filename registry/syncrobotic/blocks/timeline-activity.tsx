@@ -1,4 +1,4 @@
-// @syncrobotic/timeline-activity v0.53.0 · update: npx shadcn add @syncrobotic/timeline-activity --overwrite
+// @syncrobotic/timeline-activity v0.64.0 · update: npx shadcn add @syncrobotic/timeline-activity --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,15 +12,48 @@ const days = [
   {
     day: "Today",
     events: [
-      { time: "21:46", at: "2026-11-17T21:46", icon: TriangleAlert, title: "Stopped at door C3", body: "Door closed. Waiting for an operator.", warn: true },
-      { time: "21:41", at: "2026-11-17T21:41", icon: MapPin, title: "Checkpoint 2 of 6", body: "Loading bay A, 1 person seen, badge checked." },
-      { time: "21:33", at: "2026-11-17T21:33", icon: Play, title: "Started Loading bay sweep", body: "Started by Mei Lin." },
-      { time: "19:02", at: "2026-11-17T19:02", icon: BatteryCharging, title: "Charged to 100 %", body: "At Dock 1, 48 minutes." },
+      {
+        time: "21:46",
+        at: "2026-11-17T21:46",
+        icon: TriangleAlert,
+        title: "Stopped at door C3",
+        body: "Door closed. Waiting for an operator.",
+        warn: true,
+      },
+      {
+        time: "21:41",
+        at: "2026-11-17T21:41",
+        icon: MapPin,
+        title: "Checkpoint 2 of 6",
+        body: "Loading bay A, 1 person seen, badge checked.",
+      },
+      {
+        time: "21:33",
+        at: "2026-11-17T21:33",
+        icon: Play,
+        title: "Started Loading bay sweep",
+        body: "Started by Mei Lin.",
+      },
+      {
+        time: "19:02",
+        at: "2026-11-17T19:02",
+        icon: BatteryCharging,
+        title: "Charged to 100 %",
+        body: "At Dock 1, 48 minutes.",
+      },
     ],
   },
   {
     day: "Yesterday",
-    events: [{ time: "23:58", at: "2026-11-16T23:58", icon: Flag, title: "Finished Night patrol", body: "12 of 12 checkpoints, nothing to report." }],
+    events: [
+      {
+        time: "23:58",
+        at: "2026-11-16T23:58",
+        icon: Flag,
+        title: "Finished Night patrol",
+        body: "12 of 12 checkpoints, nothing to report.",
+      },
+    ],
   },
 ]
 

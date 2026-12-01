@@ -1,4 +1,4 @@
-// @syncrobotic/settings-billing v0.62.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
+// @syncrobotic/settings-billing v0.64.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
 "use client"
 
 import * as React from "react"
@@ -23,7 +23,12 @@ import {
 } from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
@@ -48,7 +53,13 @@ export type Invoice = {
 }
 
 /** Something the plan includes a fixed number of: robots, seats. Past `included`, each one is billed extra. */
-export type Allowance = { label: string; used: number; included: number; unit: string; /** What one more costs. */ overage?: number }
+export type Allowance = {
+  label: string
+  used: number
+  included: number
+  unit: string
+  /** What one more costs. */ overage?: number
+}
 
 /** Something metered over the billing period: robot-hours, storage. `included` gives it a Meter. */
 export type Usage = { label: string; used: number; included?: number; unit: string }
@@ -134,7 +145,8 @@ export const defaultSettingsBillingLabels: SettingsBillingLabels = {
   cancelPlan: "Cancel plan",
   keepPlan: (plan) => `Keep ${plan}`,
   cancelTitle: (plan) => `Cancel ${plan}?`,
-  cancelBody: (endsOn) => `Your plan stays active until ${endsOn}. After that, what it includes stops, and so does access for your team.`,
+  cancelBody: (endsOn) =>
+    `Your plan stays active until ${endsOn}. After that, what it includes stops, and so does access for your team.`,
   cancelKeep: "Keep plan",
   cancelled: (date) => `Plan cancelled. It ends on ${date}.`,
   kept: (plan) => `${plan} kept. It renews as before.`,
@@ -158,16 +170,25 @@ export const defaultSettingsBillingLabels: SettingsBillingLabels = {
   denied: "You need the billing:write permission. An organisation admin can grant it.",
   failed: "That did not work. Nothing was changed; try again.",
   errors: {},
-  data: { loading: "Loading plan and invoices", error: "Billing did not load", errorBody: "Your plan is not affected. Try again, or come back in a few minutes." },
+  data: {
+    loading: "Loading plan and invoices",
+    error: "Billing did not load",
+    errorBody: "Your plan is not affected. Try again, or come back in a few minutes.",
+  },
 }
 
 /** Money in the account's currency, by Intl: "US$1,490.00", "NT$45,000.00". */
-export const formatMoney = (amount: number, currency: string, locale = "en-GB") => formatNumber(amount, { locale, style: "currency", currency })
+export const formatMoney = (amount: number, currency: string, locale = "en-GB") =>
+  formatNumber(amount, { locale, style: "currency", currency })
 
 // Dates are calendar days, not instants: formatted in UTC so "1 Dec" is 1 Dec for every reader, server and browser alike.
-const formatDate = (iso: string, locale: string) => new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(iso))
+const formatDate = (iso: string, locale: string) =>
+  new Intl.DateTimeFormat(locale, { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(
+    new Date(iso),
+  )
 // Two whole dates, not Intl's formatRange: its spacing differs between Node and browsers, which breaks hydration.
-const formatRange = (start: string, end: string, locale: string) => `${formatDate(start, locale)} – ${formatDate(end, locale)}`
+const formatRange = (start: string, end: string, locale: string) =>
+  `${formatDate(start, locale)} – ${formatDate(end, locale)}`
 
 /**
  * The word and the shape of an invoice's status, an InlineStatus. Paid and due are calm states: grey shapes, the date in
@@ -180,7 +201,11 @@ export const invoiceStatus = {
 } as const satisfies Record<Invoice["status"], { label: string; status: Status }>
 
 /** The status as it reads in the table: "Paid", "Due 1 Dec 2026", "Overdue since 1 Dec 2026". */
-export function invoiceStatusText(invoice: Invoice, locale = "en-GB", labels: Pick<SettingsBillingLabels, "status" | "due" | "overdueSince"> = defaultSettingsBillingLabels) {
+export function invoiceStatusText(
+  invoice: Invoice,
+  locale = "en-GB",
+  labels: Pick<SettingsBillingLabels, "status" | "due" | "overdueSince"> = defaultSettingsBillingLabels,
+) {
   const due = invoice.dueDate && formatDate(invoice.dueDate, locale)
   if (invoice.status === "paid" || !due) return labels.status[invoice.status]
   return invoice.status === "due" ? labels.due(due) : labels.overdueSince(due)
@@ -205,7 +230,15 @@ function Subsection({
   const id = React.useId()
   return (
     <section aria-labelledby={id} className="flex flex-col gap-3">
-      <SectionHeader id={id} as="h3" variant={variant} title={title} count={count} locale={locale} actions={aside && <span className="text-sm text-muted-foreground">{aside}</span>} />
+      <SectionHeader
+        id={id}
+        as="h3"
+        variant={variant}
+        title={title}
+        count={count}
+        locale={locale}
+        actions={aside && <span className="text-sm text-muted-foreground">{aside}</span>}
+      />
       {children}
     </section>
   )
@@ -330,7 +363,15 @@ export function SettingsBillingContent({
     return (
       <section aria-labelledby="billing-title" className="flex flex-col gap-4">
         {header}
-        <DataState state={shown} error={error} onRetry={onRetry} skeleton={skeleton} labels={l.data} size="panel" className={shown === "loading" ? undefined : "rounded-lg bg-card ring-1 ring-border"} />
+        <DataState
+          state={shown}
+          error={error}
+          onRetry={onRetry}
+          skeleton={skeleton}
+          labels={l.data}
+          size="panel"
+          className={shown === "loading" ? undefined : "rounded-lg bg-card ring-1 ring-border"}
+        />
       </section>
     )
 
@@ -370,7 +411,10 @@ export function SettingsBillingContent({
             </AlertDialogHeader>
             <AlertDialogFooter>
               <AlertDialogCancel>{l.cancelKeep}</AlertDialogCancel>
-              <AlertDialogAction destructive onClick={() => void run(onCancelPlan, l.cancelled(formatDate(plan.renewsOn, locale)))}>
+              <AlertDialogAction
+                destructive
+                onClick={() => void run(onCancelPlan, l.cancelled(formatDate(plan.renewsOn, locale)))}
+              >
                 {l.cancelPlan}
               </AlertDialogAction>
             </AlertDialogFooter>
@@ -398,7 +442,9 @@ export function SettingsBillingContent({
           {overdue && overdue.count > 0 && (
             <Alert tone="warning">
               <TriangleAlert aria-hidden="true" />
-              <AlertTitle>{overdue.count === 1 && overdue.number ? l.overdueOne(overdue.number) : l.overdueMany(overdue.count)}</AlertTitle>
+              <AlertTitle>
+                {overdue.count === 1 && overdue.number ? l.overdueOne(overdue.number) : l.overdueMany(overdue.count)}
+              </AlertTitle>
               <AlertDescription>{l.overdueBody}</AlertDescription>
             </Alert>
           )}
@@ -409,7 +455,9 @@ export function SettingsBillingContent({
                 <span className="text-sm text-muted-foreground">{l.currentPlan}</span>
                 <span className="text-2xl font-bold">{plan.name}</span>
                 <span className="text-sm tabular-nums">{l.price(money(plan.price), plan.interval)}</span>
-                <span className="text-sm text-muted-foreground">{plan.endsOn ? l.ends(formatDate(plan.endsOn, locale)) : l.renews(formatDate(plan.renewsOn, locale))}</span>
+                <span className="text-sm text-muted-foreground">
+                  {plan.endsOn ? l.ends(formatDate(plan.endsOn, locale)) : l.renews(formatDate(plan.renewsOn, locale))}
+                </span>
               </div>
               <div className="flex flex-wrap gap-2">{planActions}</div>
             </div>
@@ -420,8 +468,19 @@ export function SettingsBillingContent({
                   {allowances.map((a) => (
                     <div key={a.label} className="flex flex-col gap-2">
                       {/* Grey until 90 % is used: only a limit that is near needs anyone's attention. */}
-                      <Meter label={a.label} value={a.used} max={a.included} low={Math.ceil(a.included * 0.9)} higherIsWorse unit={l.of(a.included)} />
-                      {a.overage !== undefined && <span className="text-xs text-muted-foreground">{l.overage(a.included, money(a.overage), plan.interval)}</span>}
+                      <Meter
+                        label={a.label}
+                        value={a.used}
+                        max={a.included}
+                        low={Math.ceil(a.included * 0.9)}
+                        higherIsWorse
+                        unit={l.of(a.included)}
+                      />
+                      {a.overage !== undefined && (
+                        <span className="text-xs text-muted-foreground">
+                          {l.overage(a.included, money(a.overage), plan.interval)}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -435,7 +494,15 @@ export function SettingsBillingContent({
                 <div className="grid gap-4 sm:grid-cols-2">
                   {usage.map((u) =>
                     u.included !== undefined ? (
-                      <Meter key={u.label} label={u.label} value={u.used} max={u.included} low={u.included * 0.9} higherIsWorse unit={l.ofUnit(u.included, u.unit)} />
+                      <Meter
+                        key={u.label}
+                        label={u.label}
+                        value={u.used}
+                        max={u.included}
+                        low={u.included * 0.9}
+                        higherIsWorse
+                        unit={l.ofUnit(u.included, u.unit)}
+                      />
                     ) : (
                       <div key={u.label} className="flex items-baseline justify-between gap-4 text-sm">
                         <span className="text-muted-foreground">{u.label}</span>
@@ -452,10 +519,19 @@ export function SettingsBillingContent({
 
           {paymentMethod}
 
-          <Subsection title={l.invoices} variant="page" count={invoices.total > 0 ? invoices.total : undefined} locale={locale}>
+          <Subsection
+            title={l.invoices}
+            variant="page"
+            count={invoices.total > 0 ? invoices.total : undefined}
+            locale={locale}
+          >
             {invoices.total === 0 ? (
               <Card>
-                <EmptyState icon={FileText} title={l.noInvoices} description={l.noInvoicesBody(formatDate(period.end, locale))} />
+                <EmptyState
+                  icon={FileText}
+                  title={l.noInvoices}
+                  description={l.noInvoicesBody(formatDate(period.end, locale))}
+                />
               </Card>
             ) : (
               // One list of columns: the date is the row's title, the number and amount the line under it, the status its
@@ -465,16 +541,33 @@ export function SettingsBillingContent({
                 rows={invoices.items}
                 rowKey={(i) => i.id}
                 columns={[
-                  { id: "date", header: l.invoiceColumns.date, cell: (i) => <span className="tabular-nums">{formatDate(i.date, locale)}</span>, phoneCell: (i) => formatDate(i.date, locale) },
-                  { id: "number", header: l.invoiceColumns.number, cell: (i) => <span className="font-mono">{i.number}</span> },
-                  { id: "amount", header: l.invoiceColumns.amount, align: "end", cell: (i) => <span className="font-medium tabular-nums">{money(i.amount)}</span>, phoneCell: (i) => money(i.amount) },
+                  {
+                    id: "date",
+                    header: l.invoiceColumns.date,
+                    cell: (i) => <span className="tabular-nums">{formatDate(i.date, locale)}</span>,
+                    phoneCell: (i) => formatDate(i.date, locale),
+                  },
+                  {
+                    id: "number",
+                    header: l.invoiceColumns.number,
+                    cell: (i) => <span className="font-mono">{i.number}</span>,
+                  },
+                  {
+                    id: "amount",
+                    header: l.invoiceColumns.amount,
+                    align: "end",
+                    cell: (i) => <span className="font-medium tabular-nums">{money(i.amount)}</span>,
+                    phoneCell: (i) => money(i.amount),
+                  },
                   {
                     id: "status",
                     header: l.invoiceColumns.status,
                     phone: "trailing",
                     cell: (i) => (
                       <span data-status={i.status} className="contents">
-                        <InlineStatus status={invoiceStatus[i.status].status}>{invoiceStatusText(i, locale, l)}</InlineStatus>
+                        <InlineStatus status={invoiceStatus[i.status].status}>
+                          {invoiceStatusText(i, locale, l)}
+                        </InlineStatus>
                       </span>
                     ),
                   },
@@ -521,10 +614,42 @@ export const sampleBilling: BillingAccount = {
   ],
   payment: { brand: "Visa", last4: "4242", expires: "08/2028" },
   invoices: [
-    { id: "i5", number: "INV-2026-0147", date: "2026-11-01", dueDate: "2026-12-01", amount: 1595, status: "due", pdfHref: "#invoices/INV-2026-0147.pdf" },
-    { id: "i4", number: "INV-2026-0131", date: "2026-10-01", dueDate: "2026-11-01", amount: 1490, status: "overdue", pdfHref: "#invoices/INV-2026-0131.pdf" },
-    { id: "i3", number: "INV-2026-0118", date: "2026-09-01", dueDate: "2026-10-01", amount: 1490, status: "paid", pdfHref: "#invoices/INV-2026-0118.pdf" },
-    { id: "i2", number: "INV-2026-0102", date: "2026-08-01", dueDate: "2026-09-01", amount: 1385, status: "paid", pdfHref: "#invoices/INV-2026-0102.pdf" },
+    {
+      id: "i5",
+      number: "INV-2026-0147",
+      date: "2026-11-01",
+      dueDate: "2026-12-01",
+      amount: 1595,
+      status: "due",
+      pdfHref: "#invoices/INV-2026-0147.pdf",
+    },
+    {
+      id: "i4",
+      number: "INV-2026-0131",
+      date: "2026-10-01",
+      dueDate: "2026-11-01",
+      amount: 1490,
+      status: "overdue",
+      pdfHref: "#invoices/INV-2026-0131.pdf",
+    },
+    {
+      id: "i3",
+      number: "INV-2026-0118",
+      date: "2026-09-01",
+      dueDate: "2026-10-01",
+      amount: 1490,
+      status: "paid",
+      pdfHref: "#invoices/INV-2026-0118.pdf",
+    },
+    {
+      id: "i2",
+      number: "INV-2026-0102",
+      date: "2026-08-01",
+      dueDate: "2026-09-01",
+      amount: 1385,
+      status: "paid",
+      pdfHref: "#invoices/INV-2026-0102.pdf",
+    },
   ],
 }
 
@@ -558,13 +683,17 @@ function SamplePaymentMethod({ payment, onUpdate }: { payment?: BillingAccount["
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="text-sm text-muted-foreground">No card on file. Invoices are sent to your billing email.</span>
+            <span className="text-sm text-muted-foreground">
+              No card on file. Invoices are sent to your billing email.
+            </span>
             <Button variant="secondary" size="sm" onClick={onUpdate}>
               Add card
             </Button>
           </div>
         )}
-        <p className="text-xs text-muted-foreground">Cards are added and changed on your payment provider&apos;s page. Card numbers never pass through the console.</p>
+        <p className="text-xs text-muted-foreground">
+          Cards are added and changed on your payment provider&apos;s page. Card numbers never pass through the console.
+        </p>
       </Subsection>
     </Card>
   )
@@ -635,8 +764,13 @@ export function SettingsBilling({
       labels={{
         cancelBody: (date) =>
           `Your plan stays active until ${date}. After that, robots keep running on site, but missions, reports and video stop syncing to the cloud, and ${seats ?? "all"} people lose access to the console.`,
-        overdueBody: "Robots keep working on site. Settle it to keep reports and video syncing to the cloud; the PDF has the payment details.",
-        data: { loading: "Loading plan and invoices", error: "Billing did not load", errorBody: "Your robots and plan are not affected. Try again, or come back in a few minutes." },
+        overdueBody:
+          "Robots keep working on site. Settle it to keep reports and video syncing to the cloud; the PDF has the payment details.",
+        data: {
+          loading: "Loading plan and invoices",
+          error: "Billing did not load",
+          errorBody: "Your robots and plan are not affected. Try again, or come back in a few minutes.",
+        },
       }}
     />
   )

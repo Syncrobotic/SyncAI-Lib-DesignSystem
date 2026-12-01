@@ -65,10 +65,15 @@ export function PropsTable({ name }: { name: string }) {
             {part.props.length > 0 && (
               <dl className="flex flex-col rounded-md bg-card ring-1 ring-border">
                 {part.props.map((p) => (
-                  <div key={p.name} className="grid gap-x-6 gap-y-1 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]">
+                  <div
+                    key={p.name}
+                    className="grid gap-x-6 gap-y-1 border-b border-border px-4 py-3 last:border-0 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]"
+                  >
                     <dt className="flex flex-wrap items-baseline gap-x-2 font-mono text-sm font-medium">
                       {p.name}
-                      {p.required && <span className="font-sans text-xs font-normal text-muted-foreground">required</span>}
+                      {p.required && (
+                        <span className="font-sans text-xs font-normal text-muted-foreground">required</span>
+                      )}
                     </dt>
                     <dd className="flex min-w-0 flex-col gap-1 text-sm">
                       <code className="font-mono text-xs wrap-anywhere text-muted-foreground">

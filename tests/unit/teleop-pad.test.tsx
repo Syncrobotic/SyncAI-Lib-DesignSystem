@@ -16,7 +16,8 @@ function setup(props: Partial<React.ComponentProps<typeof TeleopPad>> = {}) {
   return { onCommand, onStop, pad, ...utils }
 }
 const T = 84
-const press = (pad: HTMLElement) => fireEvent.pointerDown(pad, { pointerId: 1, pointerType: "touch", clientX: 100, clientY: 100 })
+const press = (pad: HTMLElement) =>
+  fireEvent.pointerDown(pad, { pointerId: 1, pointerType: "touch", clientX: 100, clientY: 100 })
 const move = (pad: HTMLElement, dx: number, dy: number) =>
   fireEvent.pointerMove(pad, { pointerId: 1, pointerType: "touch", clientX: 100 + dx, clientY: 100 + dy })
 const last = (f: ReturnType<typeof vi.fn>) => f.mock.calls.at(-1)?.[0]

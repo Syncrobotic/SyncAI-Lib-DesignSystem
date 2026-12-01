@@ -1,11 +1,18 @@
-// @syncrobotic/step-up-dialog v0.55.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
+// @syncrobotic/step-up-dialog v0.64.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
 "use client"
 
 import * as React from "react"
 import { CircleAlert } from "lucide-react"
 import { errorCodeOf, type StepUpProof } from "@/registry/syncrobotic/hooks/use-step-up"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/registry/syncrobotic/ui/dialog"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputOTP, InputOTPGroup, InputOTPSlot, REGEXP_ONLY_DIGITS } from "@/registry/syncrobotic/ui/input-otp"
@@ -83,7 +90,11 @@ export function StepUpDialog({
   methods?: readonly StepUpProof["method"][]
   labels?: Partial<StepUpDialogLabels>
 }) {
-  const l = { ...defaultStepUpDialogLabels, ...labels, errors: { ...defaultStepUpDialogLabels.errors, ...labels?.errors } }
+  const l = {
+    ...defaultStepUpDialogLabels,
+    ...labels,
+    errors: { ...defaultStepUpDialogLabels.errors, ...labels?.errors },
+  }
   const [method, setMethod] = React.useState(methods[0] ?? "totp")
   const [value, setValue] = React.useState("")
   const [error, setError] = React.useState("")

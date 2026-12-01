@@ -5,5 +5,7 @@ import { blockCards } from "@/site/blocks"
 export const dynamic = "force-static"
 
 export function GET() {
-  return Response.json(blockCards().map(({ name, width, height, fit, view }) => ({ name, width, height, fit, view: view ?? null })))
+  return Response.json(
+    blockCards().map(({ name, width, height, fit, view }) => ({ name, width, height, fit, view: view ?? null })),
+  )
 }

@@ -1,10 +1,17 @@
-// @syncrobotic/top-bar-shell v0.53.0 · update: npx shadcn add @syncrobotic/top-bar-shell --overwrite
+// @syncrobotic/top-bar-shell v0.64.0 · update: npx shadcn add @syncrobotic/top-bar-shell --overwrite
 "use client"
 
 import * as React from "react"
 import { Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ShellSearch, SkipLink, sampleUserMenu, type AppSearch, type AppUser, type AppUserMenuItem } from "@/registry/syncrobotic/blocks/app-shell"
+import {
+  ShellSearch,
+  SkipLink,
+  sampleUserMenu,
+  type AppSearch,
+  type AppUser,
+  type AppUserMenuItem,
+} from "@/registry/syncrobotic/blocks/app-shell"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import {
   DropdownMenu,
@@ -29,7 +36,12 @@ export type TopBarShellLabels = {
   skip: string
 }
 
-export const defaultTopBarShellLabels: TopBarShellLabels = { nav: "Main", openNav: "Open navigation", accountMenu: "account menu", skip: "Skip to content" }
+export const defaultTopBarShellLabels: TopBarShellLabels = {
+  nav: "Main",
+  openNav: "Open navigation",
+  accountMenu: "account menu",
+  skip: "Skip to content",
+}
 
 /**
  * The page's scroll-padding-top: the bar's bottom edge once it floats (--shell-top: its row and the 8 px it moves down)
@@ -137,7 +149,7 @@ export function TopBarShell({
   }, [])
 
   const nav = (vertical?: boolean) => (
-    <nav aria-label={l.nav}className={cn("flex gap-1 text-sm", vertical ? "flex-col" : "items-center")}>
+    <nav aria-label={l.nav} className={cn("flex gap-1 text-sm", vertical ? "flex-col" : "items-center")}>
       {links.map((l) => {
         const active = l.href === current
         return (
@@ -147,9 +159,11 @@ export function TopBarShell({
             href={l.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "press flex items-center rounded-sm px-3 transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+              "flex press items-center rounded-sm px-3 transition-colors duration-(--motion-fast) ease-(--ease-standard)",
               vertical ? "h-(--h-md)" : "h-(--h-sm)",
-              active ? "bg-accent font-medium text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+              active
+                ? "bg-accent font-medium text-foreground"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             {l.label}
@@ -192,7 +206,7 @@ export function TopBarShell({
             // last button's mark on the content's two edges. On scroll it gathers: its edges come in to the content column.
             scrolled
               ? "mx-0 translate-y-2 bg-card ring-border"
-              : "-mx-4 translate-y-0 bg-transparent ring-transparent md:-ml-(--shell-reach-start) md:-mr-(--shell-reach-end)",
+              : "-mx-4 translate-y-0 bg-transparent ring-transparent md:-mr-(--shell-reach-end) md:-ml-(--shell-reach-start)",
           )}
         >
           <Sheet open={drawer} onOpenChange={setDrawer}>
@@ -201,7 +215,7 @@ export function TopBarShell({
                 type="button"
                 data-slot="top-bar-menu"
                 aria-label={l.openNav}
-                className="press -ml-3 flex size-(--h-md) items-center justify-center rounded-sm hover:bg-accent md:hidden"
+                className="-ml-3 flex size-(--h-md) press items-center justify-center rounded-sm hover:bg-accent md:hidden"
               >
                 <Menu aria-hidden="true" className="size-5" />
               </button>
@@ -212,7 +226,11 @@ export function TopBarShell({
             </SheetContent>
           </Sheet>
           {/* The brand is a link home: a full-height target (44, 48 in gloves), not the 28 px of the logo. */}
-          <Link href={home} data-slot="top-bar-brand" className="flex min-h-(--h-md) shrink-0 items-center gap-2 rounded-xs md:ml-(--shell-start-inset)">
+          <Link
+            href={home}
+            data-slot="top-bar-brand"
+            className="flex min-h-(--h-md) shrink-0 items-center gap-2 rounded-xs md:ml-(--shell-start-inset)"
+          >
             {logo}
             <span className="text-sm font-bold">{product}</span>
           </Link>
@@ -223,7 +241,10 @@ export function TopBarShell({
             {user && (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" className="press flex size-(--h-md) items-center justify-center rounded-sm hover:bg-accent">
+                  <button
+                    type="button"
+                    className="flex size-(--h-md) press items-center justify-center rounded-sm hover:bg-accent"
+                  >
                     <Avatar aria-hidden="true">
                       <AvatarFallback>{user.initials}</AvatarFallback>
                     </Avatar>
@@ -234,7 +255,9 @@ export function TopBarShell({
                 <DropdownMenuContent align="end" className="min-w-56">
                   <DropdownMenuLabel className="flex flex-col">
                     <span className="truncate">{user.name}</span>
-                    {user.email && <span className="truncate text-xs font-normal text-muted-foreground">{user.email}</span>}
+                    {user.email && (
+                      <span className="truncate text-xs font-normal text-muted-foreground">{user.email}</span>
+                    )}
                   </DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   {userMenu.map((item) => (
@@ -261,7 +284,9 @@ export function TopBarShell({
           </div>
         </div>
       </header>
-      <main id={mainId} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">{children}</main>
+      <main id={mainId} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-6 py-8">
+        {children}
+      </main>
       {footer && (
         <footer className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-6 py-6 text-xs text-muted-foreground">
           {footer}

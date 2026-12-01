@@ -12,8 +12,16 @@ type S = StoryObj
 export const StatusInlineInRows: S = {
   render: () => (
     <ListGroup>
-      <ListRow title="Patrol dog 7F3A" meta="North gate" trailing={<InlineStatus status="active">Patrolling</InlineStatus>} />
-      <ListRow title="Courier 2B19" meta="Hall B" trailing={<InlineStatus status="warning">Low battery</InlineStatus>} />
+      <ListRow
+        title="Patrol dog 7F3A"
+        meta="North gate"
+        trailing={<InlineStatus status="active">Patrolling</InlineStatus>}
+      />
+      <ListRow
+        title="Courier 2B19"
+        meta="Hall B"
+        trailing={<InlineStatus status="warning">Low battery</InlineStatus>}
+      />
       <ListRow title="Courier 4D21" meta="Floor 3" trailing={<InlineStatus status="danger">Stopped</InlineStatus>} />
     </ListGroup>
   ),
@@ -35,8 +43,18 @@ export const GroupedList: S = {
   render: () => (
     <ListGroup>
       <ListRow title="Network" meta="Good signal" trailing="SyncAI-Office" chevron onClick={fn()} />
-      <ListRow title="Licence" meta="Pro · expires 11/19" trailing={<InlineStatus status="warning">5 days left</InlineStatus>} chevron onClick={fn()} />
-      <ListRow title="Night shift · Pixel 8" meta="Operator" trailing={<InlineStatus status="normal">Online</InlineStatus>} />
+      <ListRow
+        title="Licence"
+        meta="Pro · expires 11/19"
+        trailing={<InlineStatus status="warning">5 days left</InlineStatus>}
+        chevron
+        onClick={fn()}
+      />
+      <ListRow
+        title="Night shift · Pixel 8"
+        meta="Operator"
+        trailing={<InlineStatus status="normal">Online</InlineStatus>}
+      />
     </ListGroup>
   ),
 }
@@ -46,7 +64,11 @@ export const LoadingSkeleton: S = {
       <LoadingLine>Fetching events from 4 dogs…</LoadingLine>
       <ListGroup>
         {[0, 1, 2].map((i) => (
-          <div key={i} className="flex min-h-(--h-row) items-center gap-3 border-b border-border py-2 last:border-b-0" style={{ opacity: i === 2 ? 0.5 : 1 }}>
+          <div
+            key={i}
+            className="flex min-h-(--h-row) items-center gap-3 border-b border-border py-2 last:border-b-0"
+            style={{ opacity: i === 2 ? 0.5 : 1 }}
+          >
             <Bone className="size-10 rounded-xs" />
             <div className="flex flex-1 flex-col gap-2">
               <Bone className="h-4 w-3/5" />

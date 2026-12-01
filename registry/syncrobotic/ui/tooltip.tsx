@@ -1,11 +1,14 @@
-// @syncrobotic/tooltip v0.53.0 · update: npx shadcn add @syncrobotic/tooltip --overwrite
+// @syncrobotic/tooltip v0.64.0 · update: npx shadcn add @syncrobotic/tooltip --overwrite
 "use client"
 
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
-export function TooltipProvider({ delayDuration = 300, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
+export function TooltipProvider({
+  delayDuration = 300,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider delayDuration={delayDuration} {...props} />
 }
 
@@ -36,7 +39,12 @@ function escapeToDialog(e: KeyboardEvent) {
   if (dialog.dispatchEvent(new Event("cancel", { cancelable: true }))) dialog.close()
 }
 
-export function TooltipContent({ className, sideOffset = 8, onEscapeKeyDown, ...props }: React.ComponentProps<typeof TooltipPrimitive.Content>) {
+export function TooltipContent({
+  className,
+  sideOffset = 8,
+  onEscapeKeyDown,
+  ...props
+}: React.ComponentProps<typeof TooltipPrimitive.Content>) {
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
@@ -47,7 +55,7 @@ export function TooltipContent({ className, sideOffset = 8, onEscapeKeyDown, ...
           if (!e.defaultPrevented) escapeToDialog(e)
         }}
         className={cn(
-          "z-50 rounded-xs bg-primary px-2 py-1 text-xs font-medium text-primary-foreground data-[state=delayed-open]:animate-appear data-[state=instant-open]:animate-appear data-[state=closed]:animate-disappear",
+          "z-50 rounded-xs bg-primary px-2 py-1 text-xs font-medium text-primary-foreground data-[state=closed]:animate-disappear data-[state=delayed-open]:animate-appear data-[state=instant-open]:animate-appear",
           className,
         )}
         {...props}

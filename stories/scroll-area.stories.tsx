@@ -81,7 +81,9 @@ export const ScrollAreaFadeEdges: S = {
         {Array.from({ length: 8 }, (_, i) => (
           <section key={i} className="flex flex-col gap-1">
             <h3 className="font-bold">Firmware 4.{8 - i}.0</h3>
-            <p className="text-muted-foreground">Smoother stairs, faster relocalisation after a door, and lower idle draw on the lidar.</p>
+            <p className="text-muted-foreground">
+              Smoother stairs, faster relocalisation after a door, and lower idle draw on the lidar.
+            </p>
           </section>
         ))}
       </div>
@@ -92,7 +94,12 @@ export const ScrollAreaFadeEdges: S = {
 /** A strip of camera tiles that scrolls sideways; the last tile is cut to show there is more. */
 export const ScrollAreaCameraStrip: S = {
   render: () => (
-    <ScrollArea orientation="horizontal" fade className="w-full max-w-md rounded-md ring-1 ring-border" aria-label="Cameras">
+    <ScrollArea
+      orientation="horizontal"
+      fade
+      className="w-full max-w-md rounded-md ring-1 ring-border"
+      aria-label="Cameras"
+    >
       <div className="flex gap-3 p-3">
         {["North gate", "Hall B", "Dock 2", "Parking", "Perimeter E", "Lift lobby", "Roof"].map((c) => (
           <div key={c} className="flex w-40 shrink-0 flex-col gap-2">
@@ -136,7 +143,14 @@ export const ScrollAreaThread: S = {
           ["Desk", "Thanks. Skip the roof tonight."],
           ["7F3A", "Roof removed from route."],
         ].map(([who, msg], i) => (
-          <li key={i} className={who === "Desk" ? "self-end rounded-md bg-muted px-3 py-2" : "self-start rounded-md px-3 py-2 ring-1 ring-border"}>
+          <li
+            key={i}
+            className={
+              who === "Desk"
+                ? "self-end rounded-md bg-muted px-3 py-2"
+                : "self-start rounded-md px-3 py-2 ring-1 ring-border"
+            }
+          >
             <span className="block text-xs text-muted-foreground">{who}</span>
             {msg}
           </li>

@@ -75,7 +75,11 @@ const none: Robot[] = []
 
 // The grid's features plus client-side sorting and paging; the expandable story adds the expanded row model. Each set is
 // built once, at module scope, because the table's features must keep their identity like its data and columns.
-const features = tableFeatures({ ...dataGridFeatures, sortedRowModel: createSortedRowModel(), paginatedRowModel: createPaginatedRowModel() })
+const features = tableFeatures({
+  ...dataGridFeatures,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+})
 type Features = typeof features
 type Col = DataGridColumnDef<Robot, Features>
 const expanding = tableFeatures({ ...features, expandedRowModel: createExpandedRowModel() })
@@ -94,12 +98,19 @@ const columns: Col[] = [
   {
     accessorKey: "status",
     header: ({ column }) => <DataGridColumnHeader column={column} title="Status" />,
-    cell: ({ row }) => <InlineStatus status={status[row.original.status].tone}>{status[row.original.status].label}</InlineStatus>,
+    cell: ({ row }) => (
+      <InlineStatus status={status[row.original.status].tone}>{status[row.original.status].label}</InlineStatus>
+    ),
     size: 170,
     meta: { label: "Status" },
   },
   // Status right after the name, so it stays in view when a narrow screen shows only the first columns.
-  { accessorKey: "site", header: ({ column }) => <DataGridColumnHeader column={column} title="Site" />, size: 140, meta: { label: "Site" } },
+  {
+    accessorKey: "site",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Site" />,
+    size: 140,
+    meta: { label: "Site" },
+  },
   {
     accessorKey: "battery",
     header: ({ column }) => <DataGridColumnHeader column={column} title="Battery" />,
@@ -119,7 +130,9 @@ const columns: Col[] = [
 const firstThree = columns.slice(0, 3)
 const expandableColumns = [expandColumn<Robot, Features>(), ...firstThree]
 const selectableColumns = [
-  selectColumn<Robot, Features>({ reason: (r) => (r.status === "offline" ? "offline robots cannot be selected" : undefined) }),
+  selectColumn<Robot, Features>({
+    reason: (r) => (r.status === "offline" ? "offline robots cannot be selected" : undefined),
+  }),
   ...columns,
 ]
 const totalsColumns: Col[] = [
@@ -137,7 +150,12 @@ const totalsColumns: Col[] = [
 
 // The features are a parameter so a story can drop paging or add expanding; the columns are typed for the default set,
 // whose APIs every other set here contains.
-function useGrid(data: Robot[], cols: Col[], extra: Partial<TableOptions<Features, Robot>> = {}, set: Features = features) {
+function useGrid(
+  data: Robot[],
+  cols: Col[],
+  extra: Partial<TableOptions<Features, Robot>> = {},
+  set: Features = features,
+) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   // Table 9 keeps its state in a store and useTable hands back a new table object on every change. No selector: the
   // grid redraws when that table changes, and the React Compiler can memoize around it (no incompatible-library escape).
@@ -180,7 +198,9 @@ export const DataGridSelection: S = {
         </DataGridSelectionSummary>
         <DataGridTable aria-label="Robots" />
         {/* The reason a box is grey, said on the page as well as in each box's name. */}
-        <p className="text-xs text-muted-foreground">Offline robots cannot be selected: they would not receive the command.</p>
+        <p className="text-xs text-muted-foreground">
+          Offline robots cannot be selected: they would not receive the command.
+        </p>
         <DataGridPagination />
       </DataGrid>
     )
@@ -234,7 +254,9 @@ export const DataGridBorderless: S = {
 
 export const DataGridColumnVisibilityMenu: S = {
   render: function D() {
-    const table = useGrid(robots, columns, { initialState: { pagination: { pageSize: 6, pageIndex: 0 }, columnVisibility: { km: false } } })
+    const table = useGrid(robots, columns, {
+      initialState: { pagination: { pageSize: 6, pageIndex: 0 }, columnVisibility: { km: false } },
+    })
     return (
       <DataGrid table={table}>
         <div className="flex items-center justify-between gap-2">
@@ -250,24 +272,29 @@ export const DataGridColumnVisibilityMenu: S = {
 
 export const DataGridExpandableRows: S = {
   render: function D() {
-    const table = useGrid(six, expandableColumns, {
-      getRowCanExpand: () => true,
-      initialState: { expanded: { [robots[0].id]: true } },
-      meta: {
-        renderSubRow: (row: { original: Robot }) => (
-          // bare: the expanded row is already a surface, so the list draws no card of its own inside it.
-          <DescriptionList
-            columns={3}
-            variant="bare"
-            items={[
-              { label: "Battery", value: `${row.original.battery} %` },
-              { label: "Odometer", value: `${row.original.km} km` },
-              { label: "Tasks today", value: row.original.tasks },
-            ]}
-          />
-        ),
+    const table = useGrid(
+      six,
+      expandableColumns,
+      {
+        getRowCanExpand: () => true,
+        initialState: { expanded: { [robots[0].id]: true } },
+        meta: {
+          renderSubRow: (row: { original: Robot }) => (
+            // bare: the expanded row is already a surface, so the list draws no card of its own inside it.
+            <DescriptionList
+              columns={3}
+              variant="bare"
+              items={[
+                { label: "Battery", value: `${row.original.battery} %` },
+                { label: "Odometer", value: `${row.original.km} km` },
+                { label: "Tasks today", value: row.original.tasks },
+              ]}
+            />
+          ),
+        },
       },
-    }, expanding)
+      expanding,
+    )
     return (
       <DataGrid table={table}>
         <DataGridTable aria-label="Robots" />
@@ -290,8 +317,8 @@ export const DataGridPinnedAndResizable: S = {
       <DataGrid table={table}>
         <DataGridTable aria-label="Robots" />
         <p className="text-xs text-muted-foreground">
-          Robot stays pinned while the rest scrolls (on a phone every column scrolls). Drag a column edge, or Tab to it and press ← or →, to resize; double-click
-          or Enter resets it. The column menu has the same.
+          Robot stays pinned while the rest scrolls (on a phone every column scrolls). Drag a column edge, or Tab to it
+          and press ← or →, to resize; double-click or Enter resets it. The column menu has the same.
         </p>
       </DataGrid>
     )
@@ -325,7 +352,9 @@ export const DataGridVirtualRows: S = {
 export const DataGridTotalsFooter: S = {
   render: function D() {
     // Robot stays pinned; where the grid scrolls, the totals are written out in one row that stays in view.
-    const table = useGrid(six, totalsColumns, { initialState: { pagination: { pageSize: 8, pageIndex: 0 }, columnPinning: { start: ["name"], end: [] } } })
+    const table = useGrid(six, totalsColumns, {
+      initialState: { pagination: { pageSize: 8, pageIndex: 0 }, columnPinning: { start: ["name"], end: [] } },
+    })
     return (
       <DataGrid table={table}>
         <DataGridTable aria-label="Robot mileage" />
@@ -359,14 +388,24 @@ export const DataGridEmpty: S = {
 export const DataGridToolbar: S = {
   render: function D() {
     const [q, setQ] = React.useState("")
-    const data = React.useMemo(() => robots.filter((r) => `${r.name} ${r.site}`.toLowerCase().includes(q.toLowerCase())), [q])
+    const data = React.useMemo(
+      () => robots.filter((r) => `${r.name} ${r.site}`.toLowerCase().includes(q.toLowerCase())),
+      [q],
+    )
     const table = useGrid(data, columns, { initialState: { pagination: { pageSize: 6, pageIndex: 0 } } })
     return (
       <DataGrid table={table}>
         {/* The search takes the whole first row on a phone, the buttons the row under it. One height across the toolbar:
             the field's (--h-md), so the buttons are the default size, not sm. */}
         <div className="flex flex-wrap items-center gap-2">
-          <SearchField label="Filter robots" placeholder="Filter robots" hotkey={null} value={q} onValueChange={setQ} className="basis-full sm:basis-0 sm:flex-1" />
+          <SearchField
+            label="Filter robots"
+            placeholder="Filter robots"
+            hotkey={null}
+            value={q}
+            onValueChange={setQ}
+            className="basis-full sm:flex-1 sm:basis-0"
+          />
           <DataGridColumnVisibility />
           <Button variant="outline" className="px-3">
             <Download aria-hidden="true" className="size-4" /> Export
@@ -388,9 +427,18 @@ const fleetFields: FilterField[] = [
     label: "Status",
     type: "option",
     multiple: true,
-    options: kinds.map((k) => ({ value: k, label: status[k].label, count: fleet.filter((r) => r.status === k).length })),
+    options: kinds.map((k) => ({
+      value: k,
+      label: status[k].label,
+      count: fleet.filter((r) => r.status === k).length,
+    })),
   },
-  { key: "site", label: "Site", type: "option", options: sites.map((s) => ({ value: s, label: s, count: fleet.filter((r) => r.site === s).length })) },
+  {
+    key: "site",
+    label: "Site",
+    type: "option",
+    options: sites.map((s) => ({ value: s, label: s, count: fleet.filter((r) => r.site === s).length })),
+  },
   { key: "battery", label: "Battery", type: "number", unit: "%", min: 0, max: 100, step: 5 },
   { key: "km", label: "Odometer", type: "number", unit: "km", min: 0, step: 10 },
 ]

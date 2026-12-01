@@ -16,7 +16,15 @@ const tz = "Asia/Taipei"
  * Sample check-ins for lm-hsinchu-01, one beat a minute, oldest first. `silent` and `patchy` are bucket indexes; `levels`
  * marks stretches where the device reported a problem. Deterministic, so screenshots never move.
  */
-function sample(count: number, bucketMs: number, { silent = [] as number[], patchy = [] as number[], levels = {} as Record<number, Pick<HeartbeatBucket, "level" | "note">> } = {}) {
+function sample(
+  count: number,
+  bucketMs: number,
+  {
+    silent = [] as number[],
+    patchy = [] as number[],
+    levels = {} as Record<number, Pick<HeartbeatBucket, "level" | "note">>,
+  } = {},
+) {
   const expected = Math.round(bucketMs / min)
   const start = NOW - count * bucketMs
   return Array.from({ length: count }, (_, i): HeartbeatBucket => ({
@@ -39,7 +47,11 @@ const windows = {
   },
   "7d": {
     bucketMs: 3 * 60 * min,
-    buckets: sample(56, 3 * 60 * min, { silent: [12, 13, 40], patchy: [11, 41], levels: { 30: { level: "danger", note: "GPU 1 not responding" } } }),
+    buckets: sample(56, 3 * 60 * min, {
+      silent: [12, 13, 40],
+      patchy: [11, 41],
+      levels: { 30: { level: "danger", note: "GPU 1 not responding" } },
+    }),
   },
 }
 type Window = keyof typeof windows
@@ -90,7 +102,11 @@ export const HeartbeatStripTable: S = {
     <Card className="w-full max-w-3xl">
       <CardDataHeader title="Check-ins · last 2 hours" />
       <HeartbeatStrip
-        buckets={sample(8, 15 * min, { silent: [3], patchy: [4], levels: { 6: { level: "warning", note: "Degraded: 1 of 2 GPUs" } } })}
+        buckets={sample(8, 15 * min, {
+          silent: [3],
+          patchy: [4],
+          levels: { 6: { level: "warning", note: "Degraded: 1 of 2 GPUs" } },
+        })}
         bucketMs={15 * min}
         events={[{ at: NOW - 60 * min + 5 * min, label: "Restarted" }]}
         defaultView="table"
@@ -105,7 +121,14 @@ export const HeartbeatStripZhTw: S = {
   render: () => (
     <Card className="w-full max-w-3xl">
       <CardDataHeader title="心跳 · lm-hsinchu-01" />
-      <HeartbeatStrip buckets={windows["24h"].buckets} bucketMs={30 * min} events={events} locale="zh-TW" timeZone={tz} labels={heartbeatStripLabels} />
+      <HeartbeatStrip
+        buckets={windows["24h"].buckets}
+        bucketMs={30 * min}
+        events={events}
+        locale="zh-TW"
+        timeZone={tz}
+        labels={heartbeatStripLabels}
+      />
     </Card>
   ),
 }

@@ -1,4 +1,4 @@
-// @syncrobotic/agent-trace v0.63.0 · update: npx shadcn add @syncrobotic/agent-trace --overwrite
+// @syncrobotic/agent-trace v0.64.0 · update: npx shadcn add @syncrobotic/agent-trace --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,10 +8,23 @@ import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Code } from "@/registry/syncrobotic/ui/code"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
-import { Trace, TraceCode, TraceDetail, TraceHeader, TraceItem, type TraceLabels, type TraceStatus } from "@/registry/syncrobotic/ui/trace"
+import {
+  Trace,
+  TraceCode,
+  TraceDetail,
+  TraceHeader,
+  TraceItem,
+  type TraceLabels,
+  type TraceStatus,
+} from "@/registry/syncrobotic/ui/trace"
 
 // One agent run step by step as a waterfall: tools called, inputs and outputs, a warning and what the agent did about
 // it.
@@ -104,7 +117,19 @@ export type AgentTraceContentProps = {
  * it. Slow steps stand out; steps open to their input and output as they were. The run never hides a failure behind a
  * final answer. Steps come from your run's events; Stop and Run again are promises.
  */
-export function AgentTraceContent({ run, state = "ready", error, onRetry, onStop, onRunAgain, can, permissions, locale, timeZone, labels }: AgentTraceContentProps) {
+export function AgentTraceContent({
+  run,
+  state = "ready",
+  error,
+  onRetry,
+  onStop,
+  onRunAgain,
+  can,
+  permissions,
+  locale,
+  timeZone,
+  labels,
+}: AgentTraceContentProps) {
   const l = { ...defaultAgentTraceLabels, ...labels }
   const mayRun = can ? can(permissions?.run ?? "agents:run") : true
   const [busy, setBusy] = React.useState<"stop" | "again" | null>(null)
@@ -144,8 +169,17 @@ export function AgentTraceContent({ run, state = "ready", error, onRetry, onStop
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         {run && (
           <div className="grid gap-6 lg:grid-cols-[1fr_18rem]">
-            <section aria-label={l.steps} className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
-              <TraceHeader title={run.goal} status={run.status} duration={run.durationMs} counts={counts} labels={l.trace} />
+            <section
+              aria-label={l.steps}
+              className="flex min-w-0 flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border"
+            >
+              <TraceHeader
+                title={run.goal}
+                status={run.status}
+                duration={run.durationMs}
+                counts={counts}
+                labels={l.trace}
+              />
               <Trace total={run.durationMs} labels={l.trace}>
                 {run.steps.map((s) => (
                   <TraceItem
@@ -173,18 +207,34 @@ export function AgentTraceContent({ run, state = "ready", error, onRetry, onStop
                 items={[
                   { label: l.run, value: <Code>{run.id}</Code> },
                   { label: l.agent, value: run.agent },
-                  { label: l.trigger, value: l.startedBy(run.trigger, run.startedAt ? formatAbsolute(run.startedAt, { locale, timeZone }) : "") },
+                  {
+                    label: l.trigger,
+                    value: l.startedBy(
+                      run.trigger,
+                      run.startedAt ? formatAbsolute(run.startedAt, { locale, timeZone }) : "",
+                    ),
+                  },
                   ...(run.facts ?? []),
                 ]}
               />
               {running && onStop ? (
-                <Button variant="secondary" className="self-start" loading={busy === "stop"} onClick={() => void act("stop", onStop)}>
+                <Button
+                  variant="secondary"
+                  className="self-start"
+                  loading={busy === "stop"}
+                  onClick={() => void act("stop", onStop)}
+                >
                   <Square aria-hidden="true" />
                   {l.stop}
                 </Button>
               ) : !running && onRunAgain ? (
                 <PermissionGate allowed={mayRun} mode="disabled" reason={l.denied}>
-                  <Button variant="secondary" className="self-start" loading={busy === "again"} onClick={() => void act("again", onRunAgain)}>
+                  <Button
+                    variant="secondary"
+                    className="self-start"
+                    loading={busy === "again"}
+                    onClick={() => void act("again", onRunAgain)}
+                  >
                     <RotateCw aria-hidden="true" />
                     {l.runAgain}
                   </Button>
@@ -208,8 +258,24 @@ export const sampleAgentTraceRun: AgentTraceRun = {
   durationMs: 22500,
   steps: [
     { id: "schedule", title: "Read the schedule", tool: "schedule.get", status: "done", startMs: 0, durationMs: 600 },
-    { id: "robots", title: "Read robot states", tool: "robots.list", status: "done", startMs: 600, durationMs: 900, description: "14 robots, 12 available" },
-    { id: "incidents", title: "Read open incidents", tool: "incidents.list", status: "done", startMs: 1500, durationMs: 700, description: "1 open: door C3" },
+    {
+      id: "robots",
+      title: "Read robot states",
+      tool: "robots.list",
+      status: "done",
+      startMs: 600,
+      durationMs: 900,
+      description: "14 robots, 12 available",
+    },
+    {
+      id: "incidents",
+      title: "Read open incidents",
+      tool: "incidents.list",
+      status: "done",
+      startMs: 1500,
+      durationMs: 700,
+      description: "1 open: door C3",
+    },
     {
       id: "think",
       title: "Think: assign routes",
@@ -243,7 +309,15 @@ export const sampleAgentTraceRun: AgentTraceRun = {
         },
       ],
     },
-    { id: "shorten", title: "Shorten the loading bay round", tool: "model", status: "done", startMs: 16100, durationMs: 3600, description: "Skips bay C after 03:00; ends at 31 %" },
+    {
+      id: "shorten",
+      title: "Shorten the loading bay round",
+      tool: "model",
+      status: "done",
+      startMs: 16100,
+      durationMs: 3600,
+      description: "Skips bay C after 03:00; ends at 31 %",
+    },
     { id: "draft", title: "Write the plan", tool: "schedule.draft", status: "done", startMs: 19700, durationMs: 1800 },
     { id: "ask", title: "Ask for approval", tool: "approvals.create", status: "done", startMs: 21500, durationMs: 600 },
     { id: "approved", title: "Approved by Kai Chen", status: "done", startMs: 22100, durationMs: 400 },

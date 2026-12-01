@@ -6,13 +6,33 @@ import jsxA11y from "eslint-plugin-jsx-a11y"
 import { fixupPluginRules } from "@eslint/compat"
 
 export default tseslint.config(
-  { ignores: [".claude", "node_modules", ".next", "public", "storybook-static", "test-results", "playwright-report", "coverage", "next-env.d.ts"] },
+  {
+    ignores: [
+      ".claude",
+      "node_modules",
+      ".next",
+      "public",
+      "storybook-static",
+      "test-results",
+      "playwright-report",
+      "coverage",
+      "next-env.d.ts",
+    ],
+  },
   ...tseslint.configs.recommended,
   reactHooks.configs.flat.recommended,
   {
     rules: {
       // A leading underscore marks a value that is left out on purpose (a skipped tuple slot, a rest-sibling).
-      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_", ignoreRestSiblings: true }],
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+          destructuredArrayIgnorePattern: "^_",
+          ignoreRestSiblings: true,
+        },
+      ],
     },
   },
   // The registry, with types: a promise is never dropped, nor handed to an event that ignores what it returns. A rejected
@@ -38,7 +58,10 @@ export default tseslint.config(
       "jsx-a11y/no-redundant-roles": ["error", { nav: ["navigation"], ul: ["list"], ol: ["list"] }],
       // The kit's Checkbox, Switch and RadioGroupItem render a native <button> (Radix), which a wrapping <label> names; a
       // label's text may sit in a title-and-description pair of spans, one level deeper than the rule looks by default.
-      "jsx-a11y/label-has-associated-control": ["error", { controlComponents: ["Checkbox", "Switch", "RadioGroupItem"], depth: 3 }],
+      "jsx-a11y/label-has-associated-control": [
+        "error",
+        { controlComponents: ["Checkbox", "Switch", "RadioGroupItem"], depth: 3 },
+      ],
     },
   },
   // Tests render fixtures (a bare `<a {...props} />` stand-in for a router link, a click-capturing wrapper div), not

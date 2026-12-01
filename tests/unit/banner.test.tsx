@@ -38,7 +38,8 @@ describe("Banner", () => {
   })
 
   // jsdom has no TransitionEvent, so the property that finished is set by hand.
-  const transitionEnd = (propertyName: string) => Object.assign(new Event("transitionend", { bubbles: true }), { propertyName })
+  const transitionEnd = (propertyName: string) =>
+    Object.assign(new Event("transitionend", { bubbles: true }), { propertyName })
 
   it("calls onDismiss from a named close button, and fades and closes its height once open is false", () => {
     function Dismissible({ onDismiss }: { onDismiss: () => void }) {

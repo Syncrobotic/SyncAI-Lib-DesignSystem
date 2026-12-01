@@ -11,7 +11,10 @@ const load = () => (cached ??= fetch("/search-index.json").then((r) => r.json() 
 
 const loadDialog = () => import("./site-search-dialog")
 // Not drawn until the search first opens; until its chunk arrives (prefetched on hover or focus) nothing shows.
-const SiteSearchDialog = dynamic(() => loadDialog().then((m) => m.SiteSearchDialog), { ssr: false, loading: () => null })
+const SiteSearchDialog = dynamic(() => loadDialog().then((m) => m.SiteSearchDialog), {
+  ssr: false,
+  loading: () => null,
+})
 
 /**
  * Search across the site: ⌘K, Ctrl+K or / (outside a text box). Pages, foundation sections, components, blocks and the
@@ -26,10 +29,13 @@ export function SiteSearch() {
 
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
+      const typing =
+        e.target instanceof HTMLElement &&
+        (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))
       // `/` gives way to an example that answers it itself: a SearchField on the page takes `/` as its own shortcut, and
       // a component that handled the key (the log viewer's search) has already prevented it. ⌘K and Ctrl+K still open.
-      const slash = e.key === "/" && !typing && !e.defaultPrevented && !document.querySelector("[data-slot=search-field]")
+      const slash =
+        e.key === "/" && !typing && !e.defaultPrevented && !document.querySelector("[data-slot=search-field]")
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || slash) {
         e.preventDefault()
         setOpen((o) => !o)
@@ -52,7 +58,7 @@ export function SiteSearch() {
         // The name starts with the word on the button (WCAG 2.5.3); the key cap is a hint, not part of the name.
         aria-label="Search the docs"
         aria-keyshortcuts="Meta+K Control+K"
-        className="press flex size-(--h-md) items-center justify-center gap-2 rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground md:h-(--h-sm) md:w-auto md:justify-start md:bg-secondary md:pr-2 md:pl-3 md:text-sm"
+        className="flex size-(--h-md) press items-center justify-center gap-2 rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground md:h-(--h-sm) md:w-auto md:justify-start md:bg-secondary md:pr-2 md:pl-3 md:text-sm"
       >
         <Search aria-hidden="true" className="size-4" />
         <span className="hidden md:inline">Search</span>

@@ -7,10 +7,23 @@ import { AgentTraceContent, sampleAgentTraceRun } from "@/registry/syncrobotic/b
 import { AgentApprovalContent, sampleAgentProposal } from "@/registry/syncrobotic/blocks/agent-approval"
 import { AgentChatContent, type AgentChatTurn } from "@/registry/syncrobotic/blocks/agent-chat"
 import { AgentRunGateContent, sampleAgentRun, type AgentRun } from "@/registry/syncrobotic/blocks/agent-run-gate"
-import { AgentRunOutcomeContent, sampleAgentRunRobots, sampleAgentRunSummary } from "@/registry/syncrobotic/blocks/agent-run-outcome"
-import { AgentToolPermissionsContent, sampleToolAgents, sampleToolCalls, sampleToolPolicies } from "@/registry/syncrobotic/blocks/agent-tool-permissions"
+import {
+  AgentRunOutcomeContent,
+  sampleAgentRunRobots,
+  sampleAgentRunSummary,
+} from "@/registry/syncrobotic/blocks/agent-run-outcome"
+import {
+  AgentToolPermissionsContent,
+  sampleToolAgents,
+  sampleToolCalls,
+  sampleToolPolicies,
+} from "@/registry/syncrobotic/blocks/agent-tool-permissions"
 import { AppShellMobileTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
-import { AppShellControl, sampleControlRobots, sampleControlTabs } from "@/registry/syncrobotic/blocks/app-shell-control"
+import {
+  AppShellControl,
+  sampleControlRobots,
+  sampleControlTabs,
+} from "@/registry/syncrobotic/blocks/app-shell-control"
 import * as zh from "@/registry/syncrobotic/lib/labels-zh-tw"
 
 afterEach(cleanup)
@@ -52,7 +65,15 @@ describe("agent-runs", () => {
 
   it("Review needs agents:approve: disabled with the reason, never sent", async () => {
     const onReview = vi.fn()
-    render(<AgentRunsContent page={{ items: sampleAgentRuns, total: 5 }} query={query} onQueryChange={() => {}} onReview={onReview} can={none} />)
+    render(
+      <AgentRunsContent
+        page={{ items: sampleAgentRuns, total: 5 }}
+        query={query}
+        onQueryChange={() => {}}
+        onReview={onReview}
+        can={none}
+      />,
+    )
     const review = screen.getAllByRole("button", { name: "Review Reroute around door C3" })[0]!
     isDisabledWithReason(review, /agents:approve/)
     await press(review)
@@ -80,7 +101,16 @@ describe("agent-runs", () => {
   })
 
   it("an error state words its code; zh-TW labels translate it", () => {
-    render(<AgentRunsContent page={{ items: [], total: 0 }} query={query} onQueryChange={() => {}} state="error" error={{ code: "RATE_LIMITED" }} labels={zh.agentRunsLabels} />)
+    render(
+      <AgentRunsContent
+        page={{ items: [], total: 0 }}
+        query={query}
+        onQueryChange={() => {}}
+        state="error"
+        error={{ code: "RATE_LIMITED" }}
+        labels={zh.agentRunsLabels}
+      />,
+    )
     expect(screen.getByText(zh.dataStateLabels.errors.RATE_LIMITED!)).toBeTruthy()
     expect(screen.getByText("錯誤代碼：RATE_LIMITED")).toBeTruthy()
   })
@@ -89,7 +119,13 @@ describe("agent-runs", () => {
 describe("agent-trace", () => {
   it("draws the run it is given, with Stop while it runs", async () => {
     const onStop = vi.fn(async () => {})
-    render(<AgentTraceContent run={{ ...sampleAgentTraceRun, status: "running" }} onStop={onStop} onRunAgain={async () => {}} />)
+    render(
+      <AgentTraceContent
+        run={{ ...sampleAgentTraceRun, status: "running" }}
+        onStop={onStop}
+        onRunAgain={async () => {}}
+      />,
+    )
     expect(screen.getByText("Check battery for each route")).toBeTruthy()
     expect(screen.queryByRole("button", { name: "Run again" })).toBeNull()
     await press(screen.getByRole("button", { name: "Stop the run" }))
@@ -115,7 +151,9 @@ describe("agent-approval", () => {
   const now = Date.parse("2026-11-26T21:58:00Z")
 
   it("says when it expires from the clock it is given, and expires rather than applying itself", () => {
-    const { rerender } = render(<AgentApprovalContent proposal={sampleAgentProposal} now={now} onApprove={async () => {}} />)
+    const { rerender } = render(
+      <AgentApprovalContent proposal={sampleAgentProposal} now={now} onApprove={async () => {}} />,
+    )
     expect(screen.getByText("Needs your approval · expires in 25 minutes")).toBeTruthy()
     rerender(<AgentApprovalContent proposal={sampleAgentProposal} now={now + 30 * 60_000} onApprove={async () => {}} />)
     expect(screen.queryByRole("button", { name: "Approve and send to robots" })).toBeNull()
@@ -123,14 +161,29 @@ describe("agent-approval", () => {
   })
 
   it("Approve and Send back need agents:approve, disabled with the reason", () => {
-    render(<AgentApprovalContent proposal={sampleAgentProposal} now={now} onApprove={async () => {}} onReject={async () => {}} can={none} />)
+    render(
+      <AgentApprovalContent
+        proposal={sampleAgentProposal}
+        now={now}
+        onApprove={async () => {}}
+        onReject={async () => {}}
+        can={none}
+      />,
+    )
     isDisabledWithReason(screen.getByRole("button", { name: "Approve and send to robots" }), /agents:approve/)
     isDisabledWithReason(screen.getByRole("button", { name: "Send back" }), /agents:approve/)
   })
 
   it("Send back asks for a reason and sends it; a refusal keeps the form and says its code's copy", async () => {
     const onReject = vi.fn().mockRejectedValueOnce(refuse("PROPOSAL_DECIDED")).mockResolvedValueOnce(undefined)
-    render(<AgentApprovalContent proposal={sampleAgentProposal} now={now} onReject={onReject} labels={{ errors: { PROPOSAL_DECIDED: "Someone already decided." } }} />)
+    render(
+      <AgentApprovalContent
+        proposal={sampleAgentProposal}
+        now={now}
+        onReject={onReject}
+        labels={{ errors: { PROPOSAL_DECIDED: "Someone already decided." } }}
+      />,
+    )
     await press(screen.getByRole("button", { name: "Send back" }))
     await act(async () => void fireEvent.submit(screen.getByRole("textbox").closest("form")!))
     expect(onReject).not.toHaveBeenCalled()
@@ -142,7 +195,12 @@ describe("agent-approval", () => {
   })
 
   it("a decided proposal shows what happened, from its data", () => {
-    render(<AgentApprovalContent proposal={{ ...sampleAgentProposal, status: "approved", decidedBy: "Kai Chen", outcome: "Sent." }} now={now} />)
+    render(
+      <AgentApprovalContent
+        proposal={{ ...sampleAgentProposal, status: "approved", decidedBy: "Kai Chen", outcome: "Sent." }}
+        now={now}
+      />,
+    )
     expect(screen.getByText("Approved by Kai Chen")).toBeTruthy()
     expect(outcome().textContent).toBe("Sent.")
   })
@@ -171,7 +229,13 @@ describe("agent-chat", () => {
 
   it("sends through onSend; a refusal puts the text back and says its code's copy", async () => {
     const onSend = vi.fn().mockRejectedValueOnce(refuse("RATE_LIMITED"))
-    render(<AgentChatContent turns={[]} onSend={onSend} labels={{ errors: { RATE_LIMITED: "Too many questions. Wait a minute." } }} />)
+    render(
+      <AgentChatContent
+        turns={[]}
+        onSend={onSend}
+        labels={{ errors: { RATE_LIMITED: "Too many questions. Wait a minute." } }}
+      />,
+    )
     const box = screen.getByRole("textbox", { name: "Message the assistant" }) as HTMLTextAreaElement
     fireEvent.change(box, { target: { value: "Summarise tonight" } })
     await act(async () => void fireEvent.keyDown(box, { key: "Enter" }))
@@ -198,7 +262,11 @@ describe("agent-run-gate", () => {
     ...sampleAgentRun,
     steps: sampleAgentRun.steps.map((s) =>
       s.approval
-        ? { ...s, status: decision === "deny" ? "skipped" : "running", approval: { ...s.approval, decision: { decision, reason: "Not tonight." } } }
+        ? {
+            ...s,
+            status: decision === "deny" ? "skipped" : "running",
+            approval: { ...s.approval, decision: { decision, reason: "Not tonight." } },
+          }
         : ["confirm", "schedule"].includes(s.id) && decision === "deny"
           ? { ...s, status: "skipped" }
           : s,
@@ -222,12 +290,23 @@ describe("agent-run-gate", () => {
 
   it("without agents:approve the three are disabled with the reason", () => {
     render(<AgentRunGateContent run={sampleAgentRun} now={now} onDecide={async () => {}} can={none} />)
-    for (const name of ["Approve and send to robots", "Revise", "Deny"]) isDisabledWithReason(screen.getByRole("button", { name }), /agents:approve/)
+    for (const name of ["Approve and send to robots", "Revise", "Deny"])
+      isDisabledWithReason(screen.getByRole("button", { name }), /agents:approve/)
   })
 
   it("a refusal says its code's copy; a cancelled step-up says nothing", async () => {
-    const onDecide = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(refuse("GATE_EXPIRED"))
-    render(<AgentRunGateContent run={sampleAgentRun} now={now} onDecide={onDecide} labels={{ errors: { GATE_EXPIRED: "It expired." } }} />)
+    const onDecide = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(refuse("GATE_EXPIRED"))
+    render(
+      <AgentRunGateContent
+        run={sampleAgentRun}
+        now={now}
+        onDecide={onDecide}
+        labels={{ errors: { GATE_EXPIRED: "It expired." } }}
+      />,
+    )
     await press(screen.getByRole("button", { name: "Approve and send to robots" }))
     expect(screen.queryByText("That did not work")).toBeNull()
     await press(screen.getByRole("button", { name: "Approve and send to robots" }))
@@ -253,7 +332,13 @@ describe("agent-run-outcome", () => {
   })
 
   it("Retry failed needs agents:run, disabled with the reason; confirmed, it calls onRetryFailed once", async () => {
-    const props = { run: sampleAgentRunSummary, page: { items: sampleAgentRunRobots, total: 11 }, query, onQueryChange: () => {}, counts: { failed: 2 } }
+    const props = {
+      run: sampleAgentRunSummary,
+      page: { items: sampleAgentRunRobots, total: 11 },
+      query,
+      onQueryChange: () => {},
+      counts: { failed: 2 },
+    }
     render(<AgentRunOutcomeContent {...props} onRetryFailed={async () => {}} can={none} />)
     isDisabledWithReason(screen.getByRole("button", { name: "Retry 2 failed" }), /agents:run/)
     cleanup()
@@ -267,7 +352,14 @@ describe("agent-run-outcome", () => {
 
 describe("agent-tool-permissions", () => {
   it("without agents:manage every policy is disabled and Save says why", () => {
-    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={async () => {}} can={none} />)
+    render(
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={sampleToolPolicies}
+        onSave={async () => {}}
+        can={none}
+      />,
+    )
     const group = screen.getByRole("radiogroup", { name: "Read schedule, Route planner" })
     for (const r of within(group).getAllByRole("radio")) expect((r as HTMLButtonElement).disabled).toBe(true)
     expect(document.getElementById(group.getAttribute("aria-describedby")!)!.textContent).toMatch(/agents:manage/)
@@ -275,9 +367,23 @@ describe("agent-tool-permissions", () => {
   })
 
   it("a refused save keeps the changes and says its code's copy; a cancelled step-up says nothing", async () => {
-    const onSave = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(refuse("POLICY_LOCKED"))
-    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} onSave={onSave} labels={{ errors: { POLICY_LOCKED: "Locked by your organisation." } }} />)
-    await press(within(screen.getByRole("radiogroup", { name: "Read schedule, Route planner" })).getByRole("radio", { name: "Blocked" }))
+    const onSave = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(refuse("POLICY_LOCKED"))
+    render(
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={sampleToolPolicies}
+        onSave={onSave}
+        labels={{ errors: { POLICY_LOCKED: "Locked by your organisation." } }}
+      />,
+    )
+    await press(
+      within(screen.getByRole("radiogroup", { name: "Read schedule, Route planner" })).getByRole("radio", {
+        name: "Blocked",
+      }),
+    )
     await press(screen.getByRole("button", { name: "Save changes" }))
     expect(screen.queryByText("That did not save")).toBeNull()
     expect(screen.getByText("1 unsaved change")).toBeTruthy()
@@ -287,7 +393,16 @@ describe("agent-tool-permissions", () => {
   })
 
   it("the audit shows its page and the server's total", () => {
-    render(<AgentToolPermissionsContent agents={sampleToolAgents} policies={sampleToolPolicies} calls={{ items: sampleToolCalls.slice(0, 2), total: 120 }} callsQuery={query} onCallsQueryChange={() => {}} timeZone="UTC" />)
+    render(
+      <AgentToolPermissionsContent
+        agents={sampleToolAgents}
+        policies={sampleToolPolicies}
+        calls={{ items: sampleToolCalls.slice(0, 2), total: 120 }}
+        callsQuery={query}
+        onCallsQueryChange={() => {}}
+        timeZone="UTC"
+      />,
+    )
     expect(screen.getByText("120 calls")).toBeTruthy()
     expect(screen.getAllByText("Nov 26, 2026, 21:58").length).toBeGreaterThan(0)
   })
@@ -302,7 +417,14 @@ describe("app-shell-mobile-tabs", () => {
   it("the active tab, its badges, search and the user come from props", () => {
     const onTabChange = vi.fn()
     render(
-      <AppShellMobileTabs product="Fleet" tabs={tabs} active="events" onTabChange={onTabChange} user={{ name: "Ada", initials: "A" }} onUserClick={() => {}}>
+      <AppShellMobileTabs
+        product="Fleet"
+        tabs={tabs}
+        active="events"
+        onTabChange={onTabChange}
+        user={{ name: "Ada", initials: "A" }}
+        onUserClick={() => {}}
+      >
         page
       </AppShellMobileTabs>,
     )
@@ -328,7 +450,14 @@ describe("app-shell-control", () => {
     fireEvent.pointerDown(screen.getByRole("button", { name: /Emergency stop/ }))
     expect(onStop).toHaveBeenCalled()
     rerender(
-      <AppShellControl robots={sampleControlRobots} tabs={sampleControlTabs} onStop={onStop} stop="stopped" onRelease={() => {}} can={none}>
+      <AppShellControl
+        robots={sampleControlRobots}
+        tabs={sampleControlTabs}
+        onStop={onStop}
+        stop="stopped"
+        onRelease={() => {}}
+        can={none}
+      >
         page
       </AppShellControl>,
     )
@@ -339,7 +468,11 @@ describe("app-shell-control", () => {
 
   it("holds no sample robots, notifications or page", () => {
     render(
-      <AppShellControl robots={[{ id: "A1", name: "Robot A1", status: "normal", state: "Docked" }]} tabs={[{ key: "today", label: "Today", icon: Bot }]} onStop={() => {}}>
+      <AppShellControl
+        robots={[{ id: "A1", name: "Robot A1", status: "normal", state: "Docked" }]}
+        tabs={[{ key: "today", label: "Today", icon: Bot }]}
+        onStop={() => {}}
+      >
         mine
       </AppShellControl>,
     )
