@@ -15,14 +15,14 @@ type Area = Pick<Scope, "key" | "label" | "href" | "match">
 // Below this width the header shows the drawer's button, so the areas are worth asking for once the page is idle.
 const narrow = "(max-width: 1023.98px)"
 import { quietNextPage } from "./page-transition"
-import { Logo } from "./logo"
 
 /**
  * Phones and tablets (below 1024 px): a menu button in the header opens the navigation from the left, as on most docs sites. It
  * holds the four areas and the pages of the one you are in, opens with its list scrolled to the page you are on, and
  * closes when you go somewhere. On every page, the home page included. Focus starts on Close, which is always in view.
+ * `logo` is the site's Logo, drawn by the server header: imported here, its paths would ship in every page's scripts.
  */
-export function NavDrawer({ scopes }: { scopes: Area[] }) {
+export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactNode }) {
   const [open, setOpen] = React.useState(false)
   const path = usePathname()
   const [last, setLast] = React.useState(path)
@@ -116,7 +116,7 @@ export function NavDrawer({ scopes }: { scopes: Area[] }) {
           {/* The brand where the site's header has it; it is also the way home. */}
           <div className="flex items-center justify-between gap-2 pl-3">
             <Link href="/" aria-label="Design System home" className="flex h-(--h-md) items-center">
-              <Logo />
+              {logo}
             </Link>
             <SheetTitle className="sr-only">Navigation</SheetTitle>
             <SheetDescription className="sr-only">The areas of the design system and the pages of the one you are in.</SheetDescription>
