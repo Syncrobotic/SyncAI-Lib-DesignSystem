@@ -1,4 +1,4 @@
-// @syncrobotic/users-roles-demo v0.64.0 · update: npx shadcn add @syncrobotic/users-roles-demo --overwrite
+// @syncrobotic/users-roles-demo v0.64.1 · update: npx shadcn add @syncrobotic/users-roles-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -40,7 +40,7 @@ export function UsersRoles() {
   const [users, setUsers] = React.useState(sampleMembers)
   return (
     <AppShell product="Fleet console" nav={sampleNav} current="#users" title="Users" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <UsersRolesContent
           members={{ items: users, total: users.length }}
           roles={sampleRoles}

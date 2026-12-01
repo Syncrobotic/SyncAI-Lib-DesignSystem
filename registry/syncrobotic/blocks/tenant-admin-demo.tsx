@@ -1,4 +1,4 @@
-// @syncrobotic/tenant-admin-demo v0.64.0 · update: npx shadcn add @syncrobotic/tenant-admin-demo --overwrite
+// @syncrobotic/tenant-admin-demo v0.64.1 · update: npx shadcn add @syncrobotic/tenant-admin-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -53,7 +53,7 @@ export function TenantAdmin() {
   )
   return (
     <AppShell product="Platform admin" nav={adminNav} current="#projects" title="Projects" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <TenantAdminContent
           projects={{ items: rows, total: rows.length }}
           query={query}
