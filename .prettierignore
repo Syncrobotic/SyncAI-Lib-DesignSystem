@@ -1,0 +1,16 @@
+.next
+node_modules
+coverage
+public
+storybook-static
+test-results
+playwright-report
+tests/__screenshots__
+package-lock.json
+registry.json
+registry/versions.lock.json
+scripts/js-budget.json
+CHANGELOG.md
+.claude
+README.md
+site/props.json

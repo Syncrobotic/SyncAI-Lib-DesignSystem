@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -201,8 +206,13 @@
         }
       ],
       "meta": {
-        "version": "0.54.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.54.0",
             "date": "2026-11-27",
@@ -285,8 +295,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -319,8 +334,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -341,8 +361,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -393,8 +418,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -453,8 +483,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -481,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -634,8 +674,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -899,8 +944,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -922,8 +972,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -986,8 +1041,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1022,8 +1082,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -1057,8 +1122,13 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -1134,8 +1204,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1216,8 +1291,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1286,8 +1366,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1343,8 +1428,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1405,8 +1495,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1466,8 +1561,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1585,8 +1685,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1693,8 +1798,13 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -1768,8 +1878,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1838,8 +1953,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1877,8 +1997,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1966,8 +2091,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2016,8 +2146,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2083,9 +2218,14 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "status": "stable",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -2185,8 +2325,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2256,8 +2401,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -2327,8 +2477,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2498,8 +2653,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.59.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.59.0",
             "date": "2026-11-29",
@@ -2557,8 +2717,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2616,8 +2781,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2670,8 +2840,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2739,8 +2914,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2796,8 +2976,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2880,8 +3065,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2946,8 +3136,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3053,8 +3248,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3113,8 +3313,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3172,8 +3377,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3206,8 +3416,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3264,8 +3479,13 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -3312,8 +3532,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -3371,8 +3596,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3449,8 +3679,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3504,8 +3739,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -3562,8 +3802,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3625,8 +3870,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3750,8 +4000,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -3837,8 +4092,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -3890,8 +4150,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.63.1",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.1",
             "date": "2026-11-30",
@@ -3931,8 +4196,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -3961,8 +4231,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -3991,8 +4266,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -4024,8 +4304,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -4055,8 +4340,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -4085,9 +4375,14 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -4118,9 +4413,14 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -4147,9 +4447,14 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -4173,8 +4478,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4270,8 +4580,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -4325,8 +4640,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -4404,8 +4724,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4478,8 +4803,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4526,8 +4856,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4618,8 +4953,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4682,8 +5022,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4752,8 +5097,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4818,8 +5168,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -4859,8 +5214,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -4939,8 +5299,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.63.2",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.2",
             "date": "2026-12-01",
@@ -5027,9 +5392,14 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -5060,8 +5430,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5148,8 +5523,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5258,8 +5638,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5312,8 +5697,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5372,8 +5762,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5427,8 +5822,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.55.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -5455,8 +5855,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5529,8 +5934,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5584,8 +5994,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5627,8 +6042,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -5689,8 +6109,13 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -5791,8 +6216,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.56.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -5853,8 +6283,13 @@
         }
       ],
       "meta": {
-        "version": "0.54.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.54.0",
             "date": "2026-11-27",
@@ -5964,8 +6399,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6009,8 +6449,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6070,8 +6515,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6127,8 +6577,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6167,8 +6622,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6206,8 +6666,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6245,8 +6710,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6299,8 +6769,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6413,8 +6888,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6467,8 +6947,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6529,8 +7014,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6608,8 +7098,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6724,8 +7219,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6780,8 +7280,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6828,8 +7333,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6893,8 +7403,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -6943,8 +7458,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7002,8 +7522,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -7097,8 +7622,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7175,8 +7705,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.54.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.54.0",
             "date": "2026-11-27",
@@ -7244,8 +7779,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7308,8 +7848,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7367,8 +7912,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7456,8 +8006,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7532,8 +8087,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7565,8 +8125,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7616,8 +8181,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -7731,8 +8301,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -7783,8 +8358,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7834,8 +8414,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7890,8 +8475,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -7953,8 +8543,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8043,8 +8638,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8094,8 +8694,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8179,8 +8784,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8259,8 +8869,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8350,8 +8965,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8442,8 +9062,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8578,8 +9203,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -8656,8 +9286,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8708,8 +9343,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8751,8 +9391,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8794,8 +9439,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8847,8 +9497,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -8894,8 +9549,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.1",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.1",
             "date": "2026-11-29",
@@ -8969,8 +9629,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.1",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.1",
             "date": "2026-11-29",
@@ -9033,8 +9698,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -9095,8 +9765,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9154,8 +9829,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9189,8 +9869,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -9271,8 +9956,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9338,8 +10028,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -9409,8 +10104,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9483,8 +10183,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -9559,8 +10264,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9651,8 +10361,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -9703,10 +10418,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -9790,10 +10510,15 @@
         }
       ],
       "meta": {
-        "version": "0.56.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.56.0",
             "date": "2026-11-27",
@@ -9907,10 +10632,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10053,10 +10783,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10187,10 +10922,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10269,10 +11009,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10357,10 +11102,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10443,10 +11193,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10495,10 +11250,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10632,10 +11392,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10678,10 +11443,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10781,10 +11551,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10828,10 +11603,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10937,10 +11717,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -10976,10 +11761,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11107,10 +11897,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11216,10 +12011,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -11278,10 +12078,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11394,10 +12199,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11463,10 +12273,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11499,10 +12314,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11572,10 +12392,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11619,10 +12444,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11693,10 +12523,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -11727,10 +12562,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -11790,10 +12630,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -11885,8 +12730,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -12046,10 +12896,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12094,10 +12949,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12156,10 +13016,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12228,10 +13093,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12285,10 +13155,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12347,10 +13222,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12414,10 +13294,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12471,10 +13356,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12528,10 +13418,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12585,10 +13480,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12640,10 +13540,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12704,10 +13609,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12758,10 +13668,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12864,10 +13779,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12918,10 +13838,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -12975,10 +13900,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13027,10 +13957,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13087,10 +14022,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13160,10 +14100,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13238,10 +14183,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13291,10 +14241,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -13390,10 +14345,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -13435,10 +14395,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13487,10 +14452,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13541,10 +14511,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -13688,10 +14663,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -13756,10 +14736,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -13830,10 +14815,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -13901,10 +14891,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -13983,10 +14978,15 @@
         }
       ],
       "meta": {
-        "version": "0.57.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.57.0",
             "date": "2026-11-27",
@@ -14066,10 +15066,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -14145,10 +15150,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -14210,10 +15220,15 @@
         }
       ],
       "meta": {
-        "version": "0.62.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.62.0",
             "date": "2026-11-30",
@@ -14286,10 +15301,15 @@
         }
       ],
       "meta": {
-        "version": "0.55.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.55.0",
             "date": "2026-11-27",
@@ -14359,10 +15379,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14404,10 +15429,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14472,10 +15502,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14536,10 +15571,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14627,10 +15667,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14689,10 +15734,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14732,10 +15782,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14791,10 +15846,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14853,10 +15913,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -14921,10 +15986,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15004,10 +16074,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15049,10 +16124,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15123,10 +16203,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15165,10 +16250,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15239,10 +16329,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15288,10 +16383,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15325,10 +16425,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15378,10 +16483,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15416,10 +16526,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15462,10 +16577,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15498,10 +16618,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15532,10 +16657,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15616,10 +16746,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15654,10 +16789,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15702,10 +16842,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15738,10 +16883,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15787,10 +16937,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15825,10 +16980,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15869,10 +17029,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15905,10 +17070,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -15950,10 +17120,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16033,10 +17208,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16075,10 +17255,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16139,10 +17324,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16181,10 +17371,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16250,10 +17445,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16293,10 +17493,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16366,10 +17571,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16410,10 +17620,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16484,10 +17699,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16521,10 +17741,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16594,10 +17819,15 @@
         }
       ],
       "meta": {
-        "version": "0.61.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.61.0",
             "date": "2026-11-30",
@@ -16638,10 +17868,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16712,10 +17947,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16755,10 +17995,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16823,10 +18068,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16868,10 +18118,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16946,10 +18201,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -16995,10 +18255,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17061,10 +18326,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17112,10 +18382,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17177,10 +18452,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17228,10 +18508,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17292,10 +18577,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17331,8 +18621,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -17373,8 +18668,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.64.0",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -17434,10 +18734,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
@@ -17493,10 +18798,15 @@
         }
       ],
       "meta": {
-        "version": "0.63.0",
+        "version": "0.64.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.64.0",
+            "date": "2026-12-01",
+            "note": "Formatted with Prettier (class order sorted); the code is unchanged."
+          },
           {
             "version": "0.63.0",
             "date": "2026-11-30",
