@@ -2,6 +2,17 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.63.2 · 2026-12-01
+
+### Fixed
+- **`sidebar`:** the script that restores the rail from the cookie escapes the cookie name, so a name with `</script>` or a line separator cannot end the script early.
+- **MCP (`/mcp`):** a request body is capped at 64 KB (413), a batch at 20 calls, a search query at 200 characters; tool arguments are checked against their schema (-32602), and a malformed call in a batch fails alone. Limits and a suggested firewall rule: /docs/ai#mcp-limits.
+- **Site:** inline JSON-LD escapes line separators; the site has error and global-error pages; about 10 KB less JavaScript on every page (the search dialog loads when search first opens).
+
+### Changed
+- **CI:** a pull request into dev lists the pictures its changed stories move against dev's baselines; visual-baseline opens a pull request with new baselines instead of pushing; first-load JavaScript per route has a gzip budget; coverage is reported (no threshold); the unit tests run nightly in shuffled order and production is smoke-checked hourly, each opening an issue on failure.
+- **README:** manual screen-reader passes are pending; the matrix is in place.
+
 ## 0.63.1 · 2026-11-30
 
 ### Fixed

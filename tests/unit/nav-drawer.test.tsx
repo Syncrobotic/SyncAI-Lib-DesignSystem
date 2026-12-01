@@ -35,7 +35,7 @@ describe("NavDrawer areas", () => {
   it("shows the area's front page until its pages arrive, then asks /nav.json once", async () => {
     let answer!: (r: Response) => void
     fetchNav.mockImplementationOnce(() => new Promise<Response>((r) => (answer = r)))
-    render(<NavDrawer scopes={scopes} />)
+    render(<NavDrawer scopes={scopes} logo={null} />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open navigation" })))
     expect(fetchNav).toHaveBeenCalledWith("/nav.json")
     expect(screen.getByRole("link", { name: "Components" }).getAttribute("href")).toBe("/docs/components")
@@ -55,7 +55,7 @@ describe("NavDrawer", () => {
   })
 
   it("keeps brand, Close and the area tabs out of the scrolling list, and focuses Close", async () => {
-    render(<NavDrawer scopes={scopes} />)
+    render(<NavDrawer scopes={scopes} logo={null} />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open navigation" })))
     const dialog = screen.getByRole("dialog")
     const list = dialog.querySelector<HTMLElement>("[data-scroll]")!
@@ -68,7 +68,7 @@ describe("NavDrawer", () => {
   })
 
   it("draws the header's edge only once the list has scrolled", async () => {
-    render(<NavDrawer scopes={scopes} />)
+    render(<NavDrawer scopes={scopes} logo={null} />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open navigation" })))
     const list = screen.getByRole("dialog").querySelector<HTMLElement>("[data-scroll]")!
     const tabs = screen.getByRole("tablist", { name: "Areas" })
@@ -85,7 +85,7 @@ describe("NavDrawer", () => {
   })
 
   it("switches area with a tab, without leaving the page", async () => {
-    render(<NavDrawer scopes={scopes} />)
+    render(<NavDrawer scopes={scopes} logo={null} />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Open navigation" })))
     expect(screen.getByRole("tab", { name: "Components" }).getAttribute("aria-selected")).toBe("true")
     const docs = screen.getByRole("tab", { name: "Docs" })

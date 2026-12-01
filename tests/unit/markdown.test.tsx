@@ -448,88 +448,107 @@ describe("safety", () => {
   })
 })
 
-// Budgets are in this process's CPU time, not the wall clock: the suite runs files in parallel, so on a busy machine the
-// wall clock also counts the wait for a core. A test's own limit is raised for the same reason; the budgets hold it.
+// Times are this process's CPU time, not the wall clock: the suite runs files in parallel, so on a busy machine the
+// wall clock also counts the wait for a core. A test's own limit is raised for the same reason.
 const cpuMs = () => {
   const { user, system } = process.cpuUsage()
   return (user + system) / 1000
 }
-const slow = { timeout: 30_000 }
+const slow = { timeout: 60_000 }
 
-// Each input is about 100 KB built to make a naive parser backtrack or recurse; a linear one reads each in a few ms.
-// The budget is wide for slow CI machines and still far under what quadratic work on these inputs takes (seconds).
-describe("hostile input (time budget)", slow, () => {
-  const N = 20_000
-  const budget = 1500
-  const cases: [string, string][] = [
-    ["stars", "*".repeat(N * 5)],
-    ["star-word pairs", "*a ".repeat(N)],
-    ["unclosed strong openers", "**a ".repeat(N)],
-    ["mixed delimiters", "*_~~".repeat(N)],
-    ["openers then closers", "*a ".repeat(N / 2) + "a* ".repeat(N / 2)],
-    ["backtick runs of growing length", Array.from({ length: 300 }, (_, i) => "`".repeat(i + 1) + " x ").join("")],
-    ["single backticks", "`a ".repeat(N)],
-    ["brackets", "[".repeat(N * 5)],
-    ["unclosed link destinations", "[a](".repeat(N)],
-    ["unclosed link destinations without spaces", "[a](b".repeat(N)],
-    ["link titles", '[a](b "'.repeat(N)],
-    ["citations", "[1, 2, ".repeat(N)],
-    ["angle brackets", "<".repeat(N * 5)],
-    ["bare URL starts", "https://".repeat(N)],
-    ["entities", "&amp".repeat(N)],
-    ["escapes", "\\".repeat(N * 5)],
-    ["deeply nested lists", Array.from({ length: 1000 }, (_, i) => " ".repeat(i * 2) + "- x").join("\n")],
-    ["deeply nested quotes", ">".repeat(N * 5) + " x"],
-    ["nested list markers on one line", "- ".repeat(N)],
-    ["many headings", "# h\n".repeat(N)],
-    ["pipes", "|".repeat(N * 5) + "\n" + "|-".repeat(N)],
-    ["wide table", "|a".repeat(5000) + "\n" + "|-".repeat(5000) + "\n" + "|1".repeat(5000)],
-    ["fences", "```\n".repeat(N)],
-    ["long line of spaces", " ".repeat(N * 5) + "#"],
-    ["heading with closing hashes", "# " + "# ".repeat(N * 2) + "x"],
-    ["link destinations with one far paren", "[a](b".repeat(N) + ")"],
-    ["angle brackets with one far close", "<a".repeat(N * 2) + ">"],
-    ["an unclosed title", '[a](b "' + "x".repeat(N * 5) + ")"],
-    ["entities without a semicolon", "&#".repeat(N * 2) + ";"],
-  ]
-
-  it.each(cases)("%s", (_, input) => {
-    const start = cpuMs()
-    parseMarkdown(input)
-    parseMarkdown(input, { streaming: true })
-    markdownToText(input, { cite: true })
-    const ms = cpuMs() - start
-    expect(ms).toBeLessThan(budget)
-  })
-
-  it.each(cases)("%s: inline alone", (_, input) => {
-    const start = cpuMs()
-    parseInline(input, { cite: true })
-    parseInline(input, { open: true, cite: true })
-    expect(cpuMs() - start).toBeLessThan(budget)
-  })
-
-  it("grows linearly: four times the input takes about four times as long, not sixteen", () => {
-    const unit = "*a **b [c](d `e <f &g; ~~h ".repeat(500) + "\n- i\n  - j\n> k\n| l | m |\n|---|---|\n| n | o |\n\n"
-    const once = (text: string) => {
-      const t0 = cpuMs()
-      parseMarkdown(text)
-      parseInline(text, { open: true, cite: true })
-      return cpuMs() - t0
-    }
-    once(unit) // warm up
-    // The two sizes take turns and each keeps its best of seven, so a garbage collection or a busy machine (the whole
-    // suite runs in parallel) that lands on one run of the larger size does not decide the ratio. Linear is about 4,
-    // quadratic about 16: 10 tells them apart.
-    const small = unit.repeat(5)
-    const large = unit.repeat(20)
+// How much longer run(4) takes than run(1), with no absolute budget: a slow or busy machine slows both sizes alike.
+// The sizes take turns and each keeps its best of five; a ratio over the limit is measured again (three rounds at most),
+// so a garbage collection or a busy core does not decide it, while real quadratic work fails every round.
+// Four times the input: linear work is about 4 (up to 7 where allocation makes collections grow), quadratic about 16.
+const GROWTH_LIMIT = 10
+const growth = (run: (scale: number) => void) => {
+  run(1)
+  run(4)
+  let best = Infinity
+  for (let round = 0; round < 3 && best >= GROWTH_LIMIT; round++) {
     let one = Infinity
     let four = Infinity
-    for (let k = 0; k < 7; k++) {
-      one = Math.min(one, once(small))
-      four = Math.min(four, once(large))
+    for (let k = 0; k < 5; k++) {
+      let t = cpuMs()
+      run(1)
+      one = Math.min(one, cpuMs() - t)
+      t = cpuMs()
+      run(4)
+      four = Math.min(four, cpuMs() - t)
     }
-    expect(four / one).toBeLessThan(10)
+    best = Math.min(best, four / Math.max(one, 0.01))
+  }
+  return best
+}
+
+// Each input at scale 4 is about 100 KB built to make a naive parser backtrack or recurse; at scale 1, a quarter of it.
+describe("hostile input (growth)", slow, () => {
+  const N = 5_000
+  const cases: [string, (n: number) => string][] = [
+    ["stars", (n) => "*".repeat(n * 5)],
+    ["star-word pairs", (n) => "*a ".repeat(n)],
+    ["unclosed strong openers", (n) => "**a ".repeat(n)],
+    ["mixed delimiters", (n) => "*_~~".repeat(n)],
+    ["openers then closers", (n) => "*a ".repeat(n / 2) + "a* ".repeat(n / 2)],
+    // Run lengths grow with the run count, so the count grows as the square root of the input.
+    ["backtick runs of growing length", (n) => Array.from({ length: Math.round(Math.sqrt(n * 4.5)) }, (_, i) => "`".repeat(i + 1) + " x ").join("")],
+    ["single backticks", (n) => "`a ".repeat(n)],
+    ["brackets", (n) => "[".repeat(n * 5)],
+    ["unclosed link destinations", (n) => "[a](".repeat(n)],
+    ["unclosed link destinations without spaces", (n) => "[a](b".repeat(n)],
+    ["link titles", (n) => '[a](b "'.repeat(n)],
+    ["citations", (n) => "[1, 2, ".repeat(n)],
+    ["angle brackets", (n) => "<".repeat(n * 5)],
+    ["bare URL starts", (n) => "https://".repeat(n)],
+    ["entities", (n) => "&amp".repeat(n)],
+    ["escapes", (n) => "\\".repeat(n * 5)],
+    ["deeply nested lists", (n) => Array.from({ length: Math.round(Math.sqrt(n * 50)) }, (_, i) => " ".repeat(i * 2) + "- x").join("\n")],
+    ["deeply nested quotes", (n) => ">".repeat(n * 5) + " x"],
+    ["nested list markers on one line", (n) => "- ".repeat(n)],
+    ["many headings", (n) => "# h\n".repeat(n)],
+    ["pipes", (n) => "|".repeat(n * 5) + "\n" + "|-".repeat(n)],
+    ["wide table", (n) => "|a".repeat(n / 4) + "\n" + "|-".repeat(n / 4) + "\n" + "|1".repeat(n / 4)],
+    ["fences", (n) => "```\n".repeat(n)],
+    ["long line of spaces", (n) => " ".repeat(n * 5) + "#"],
+    ["heading with closing hashes", (n) => "# " + "# ".repeat(n * 2) + "x"],
+    ["link destinations with one far paren", (n) => "[a](b".repeat(n) + ")"],
+    ["angle brackets with one far close", (n) => "<a".repeat(n * 2) + ">"],
+    ["an unclosed title", (n) => '[a](b "' + "x".repeat(n * 5) + ")"],
+    ["entities without a semicolon", (n) => "&#".repeat(n * 2) + ";"],
+  ]
+  const inputs = (make: (n: number) => string) => {
+    const sized = { 1: make(N), 4: make(N * 4) }
+    return (scale: number) => sized[scale as 1 | 4]
+  }
+
+  it.each(cases)("%s", (_, make) => {
+    const input = inputs(make)
+    const ratio = growth((scale) => {
+      parseMarkdown(input(scale))
+      parseMarkdown(input(scale), { streaming: true })
+      markdownToText(input(scale), { cite: true })
+    })
+    expect(ratio).toBeLessThan(GROWTH_LIMIT)
+  })
+
+  it.each(cases)("%s: inline alone", (_, make) => {
+    const input = inputs(make)
+    const ratio = growth((scale) => {
+      parseInline(input(scale), { cite: true })
+      parseInline(input(scale), { open: true, cite: true })
+    })
+    expect(ratio).toBeLessThan(GROWTH_LIMIT)
+  })
+
+  it("grows linearly on mixed content", () => {
+    const unit = "*a **b [c](d `e <f &g; ~~h ".repeat(500) + "\n- i\n  - j\n> k\n| l | m |\n|---|---|\n| n | o |\n\n"
+    const sized = { 1: unit.repeat(5), 4: unit.repeat(20) }
+    const ratio = growth((scale) => {
+      const text = sized[scale as 1 | 4]
+      parseMarkdown(text)
+      parseInline(text, { open: true, cite: true })
+    })
+    expect(ratio).toBeLessThan(GROWTH_LIMIT)
   })
 
   it("renders deeply nested input without overflowing the stack", () => {
@@ -585,11 +604,11 @@ describe("streaming performance", slow, () => {
     for (const s of steps) parseMarkdown(s, { streaming: true })
     const full = cpuMs() - t1
     console.info(`markdown parse, 20 KB in 200 chunks: incremental ${incremental.toFixed(1)} ms, full re-parse ${full.toFixed(1)} ms`)
-    expect(incremental).toBeLessThan(full)
-    expect(incremental).toBeLessThan(500)
+    // Relative, not a budget: about 30 times faster here, and four times holds on any machine.
+    expect(incremental).toBeLessThan(full / 4)
   })
 
-  it("renders 200 growing chunks of 20 KB within budget", () => {
+  it("renders 200 growing chunks of 20 KB at a cost per update that grows no faster than the text", () => {
     const { rerender, container } = render(<Markdown text="" streaming />)
     const times: number[] = []
     for (const s of steps) {
@@ -604,6 +623,10 @@ describe("streaming performance", slow, () => {
     const max = sorted[199]!
     console.info(`markdown render, 20 KB in 200 chunks (jsdom): total ${total.toFixed(0)} ms, median ${p50.toFixed(2)} ms, max ${max.toFixed(1)} ms per update`)
     expect(container.querySelectorAll("h3").length).toBeGreaterThan(20)
-    expect(total).toBeLessThan(10_000)
+    // An update at 18 to 20 KB against one at 4 to 6 KB, each the median of 20: four times the text. About 1 here (the
+    // finished blocks are kept), linear work in the text about 4, quadratic about 16.
+    const median = (from: number) => [...times.slice(from, from + 20)].sort((a, b) => a - b)[10]!
+    const ratio = median(180) / Math.max(median(40), 0.01)
+    expect(ratio).toBeLessThan(GROWTH_LIMIT)
   })
 })

@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { Bell, Bot } from "lucide-react"
+import { renderToString } from "react-dom/server"
 import {
   Sidebar,
   SidebarContent,
@@ -133,6 +134,15 @@ describe("sidebar", () => {
     render(<Frame isMobile={false} cookieName={null} />)
     fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }))
     expect(document.cookie).not.toContain("=false")
+  })
+
+  it("escapes the cookie name in its boot script", () => {
+    const html = renderToString(<Frame isMobile={false} cookieName={"x</script><script>alert(1)</script>\u2028"} />)
+    const script = html.slice(html.indexOf("<script>"))
+    expect(script.match(/<\/script>/gi)).toHaveLength(1)
+    expect(script).not.toContain("alert(1)</")
+    expect(script).toContain("\\u003c/script>")
+    expect(script).not.toContain("\u2028")
   })
 
   it("names the rail's icons in tooltips, only while collapsed", async () => {
