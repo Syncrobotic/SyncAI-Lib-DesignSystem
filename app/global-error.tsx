@@ -1,13 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { GeistSans } from "geist/font/sans"
 import { RotateCw } from "lucide-react"
 import { StatusPage } from "@/registry/syncrobotic/blocks/status-pages"
 import { applyStoredTheme, themeScript } from "@/site/theme-toggle"
 import "./globals.css"
 
-// Replaces the root layout when it throws, so it brings its own <html>, <body>, font, styles and theme
+// Replaces the root layout when it throws, so it brings its own <html>, <body>, styles and theme;
+// text falls to Geist's fitted fallback face, since importing the font here would preload it on every page
 // (the recipe in site/snippets/global-error.tsx).
 export default function GlobalError({ error, retry }: { error: unknown; retry: () => void }) {
   const digest = error instanceof Error && "digest" in error && typeof error.digest === "string" ? error.digest : undefined
@@ -16,7 +16,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   }, [error])
   React.useLayoutEffect(applyStoredTheme, [])
   return (
-    <html lang="en" className={GeistSans.variable} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <title>Something went wrong</title>

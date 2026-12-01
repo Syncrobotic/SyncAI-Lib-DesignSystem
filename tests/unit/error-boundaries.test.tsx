@@ -4,9 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import RouteError from "../../app/error"
 import GlobalError from "../../app/global-error"
 
-// next/font runs only under Next's compiler.
-vi.mock("geist/font/sans", () => ({ GeistSans: { variable: "font-geist" } }))
-
 afterEach(() => {
   cleanup()
   vi.restoreAllMocks()
@@ -27,7 +24,7 @@ describe("error boundaries", () => {
 
   it("app/global-error.tsx renders its own html and body", () => {
     const html = renderToString(<GlobalError error={new Error("boom")} retry={() => {}} />)
-    expect(html).toMatch(/^<html lang="en" class="font-geist">/)
+    expect(html).toMatch(/^<html lang="en">/)
     expect(html).toContain("<body")
     expect(html).toContain("Something went wrong")
     expect(html).toContain('href="/"')
