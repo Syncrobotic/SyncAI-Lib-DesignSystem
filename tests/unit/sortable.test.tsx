@@ -5,7 +5,15 @@ import { Sortable, SortableHandle, SortableItem, type SortableLabels } from "@/r
 
 afterEach(cleanup)
 
-function Route({ layout, labels, onChange }: { layout?: "list" | "grid"; labels?: Partial<SortableLabels>; onChange?: (next: string[]) => void }) {
+function Route({
+  layout,
+  labels,
+  onChange,
+}: {
+  layout?: "list" | "grid"
+  labels?: Partial<SortableLabels>
+  onChange?: (next: string[]) => void
+}) {
   const [stops, setStops] = React.useState(["a", "b", "c"])
   return (
     <Sortable
@@ -39,25 +47,28 @@ function tap(el: HTMLElement, pointerType: "mouse" | "touch") {
 const order = () => screen.getAllByText(/^Stop [A-C]$/).map((el) => el.textContent)
 
 describe("Sortable with a single pointer (WCAG 2.5.7)", () => {
-  it.each(["mouse", "touch"] as const)("a %s tap on a handle opens Move up and Move down, and moves the item one place", async (pointerType) => {
-    const onChange = vi.fn()
-    render(<Route onChange={onChange} />)
-    const handle = screen.getByRole("button", { name: "Move b" })
-    await act(async () => tap(handle, pointerType))
-    expect(await screen.findByRole("menuitem", { name: "Move up" })).toBeTruthy()
-    await act(async () => {
-      fireEvent.click(screen.getByRole("menuitem", { name: "Move down" }))
-      // The menu hands focus back once it has gone, a task later.
-      await new Promise((r) => setTimeout(r, 0))
-    })
-    expect(onChange).toHaveBeenCalledWith(["a", "c", "b"])
-    expect(order()).toEqual(["Stop A", "Stop C", "Stop B"])
-    // Said as a drag's move is, and the menu is gone.
-    expect(document.body.textContent).toContain("Stop B moved to position 3 of 3.")
-    expect(screen.queryByRole("menu")).toBeNull()
-    // Focus is back on the handle, which moved with its item.
-    await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Move b" })))
-  })
+  it.each(["mouse", "touch"] as const)(
+    "a %s tap on a handle opens Move up and Move down, and moves the item one place",
+    async (pointerType) => {
+      const onChange = vi.fn()
+      render(<Route onChange={onChange} />)
+      const handle = screen.getByRole("button", { name: "Move b" })
+      await act(async () => tap(handle, pointerType))
+      expect(await screen.findByRole("menuitem", { name: "Move up" })).toBeTruthy()
+      await act(async () => {
+        fireEvent.click(screen.getByRole("menuitem", { name: "Move down" }))
+        // The menu hands focus back once it has gone, a task later.
+        await new Promise((r) => setTimeout(r, 0))
+      })
+      expect(onChange).toHaveBeenCalledWith(["a", "c", "b"])
+      expect(order()).toEqual(["Stop A", "Stop C", "Stop B"])
+      // Said as a drag's move is, and the menu is gone.
+      expect(document.body.textContent).toContain("Stop B moved to position 3 of 3.")
+      expect(screen.queryByRole("menu")).toBeNull()
+      // Focus is back on the handle, which moved with its item.
+      await waitFor(() => expect(document.activeElement).toBe(screen.getByRole("button", { name: "Move b" })))
+    },
+  )
 
   it("cannot move the first item up or the last down", async () => {
     render(<Route />)

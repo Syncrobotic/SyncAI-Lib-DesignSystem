@@ -1,4 +1,4 @@
-// @syncrobotic/joint-state v0.53.0 · update: npx shadcn add @syncrobotic/joint-state --overwrite
+// @syncrobotic/joint-state v0.64.0 · update: npx shadcn add @syncrobotic/joint-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -124,12 +124,18 @@ export function toDisplayUnit(value: number, unit: JointUnit = "rad"): number {
  * Where `position` sits against `lower` and `upper` (all in the joint's own unit). `margin` is a fraction of the range:
  * 0.05 flags the outer 5 % at each end as near.
  */
-export function classifyJointLimit(position: number, lower: number | undefined, upper: number | undefined, margin = 0.05): JointLimitState {
+export function classifyJointLimit(
+  position: number,
+  lower: number | undefined,
+  upper: number | undefined,
+  margin = 0.05,
+): JointLimitState {
   // An infinite limit (how some URDF tools write a continuous joint) is no limit on that side, and the margin is a share of
   // a range that needs both, so the joint has no level rather than a range of Infinity that puts the marker nowhere.
   if (lower !== undefined && !Number.isFinite(lower)) lower = undefined
   if (upper !== undefined && !Number.isFinite(upper)) upper = undefined
-  if (lower === undefined || upper === undefined || !(upper > lower) || !Number.isFinite(position)) return { level: "none" }
+  if (lower === undefined || upper === undefined || !(upper > lower) || !Number.isFinite(position))
+    return { level: "none" }
   const range = upper - lower
   // A joint on its hard stop reads a hair either side of the limit; within 0.1 % of the range it counts as on it.
   const tolerance = range * 0.001
@@ -157,7 +163,8 @@ function formatJointNumber(value: number, digits: number, locale: string) {
  * What counts as a new update without a stamp: the values themselves, not the array. A parent that builds `joints` afresh
  * on every render (a `.map` in its body) would otherwise look like an update every render and never go stale.
  */
-const valuesKey = (joints: JointStateJoint[]) => joints.map((j) => `${j.name}:${j.position}:${j.velocity}:${j.effort}`).join("|")
+const valuesKey = (joints: JointStateJoint[]) =>
+  joints.map((j) => `${j.name}:${j.position}:${j.velocity}:${j.effort}`).join("|")
 
 export type JointStateProps = {
   /** The joints, in the order to list them (usually the URDF's chain order). Leave it empty while there are none. */
@@ -235,7 +242,10 @@ export function JointState({
     // The wait counts from when this browser received the update, never from the robot's stamp: the two clocks are rarely
     // in step, and a robot a few seconds ahead would otherwise never look stale, one behind always would.
     const received = Date.now()
-    const timer = setTimeout(() => setStaleOf({ update, at: typeof update === "number" ? update : received }), staleAfterMs)
+    const timer = setTimeout(
+      () => setStaleOf({ update, at: typeof update === "number" ? update : received }),
+      staleAfterMs,
+    )
     return () => clearTimeout(timer)
   }, [watching, update, staleAfterMs])
   const stale = watching && staleOf !== null && staleOf.update === update
@@ -297,7 +307,10 @@ export function JointState({
       ) : (
         <div>
           {/* Column headings for the eye on a wide panel; each value carries its own name for screen readers and narrow panels. */}
-          <div aria-hidden="true" className={cn(grid, "hidden border-b border-border pb-1 text-xs text-muted-foreground @xl:grid")}>
+          <div
+            aria-hidden="true"
+            className={cn(grid, "hidden border-b border-border pb-1 text-xs text-muted-foreground @xl:grid")}
+          >
             <span>{l.joint}</span>
             <span />
             <span className="text-right">{l.position}</span>
@@ -373,7 +386,9 @@ function JointRow({
 
   const velocity =
     joint.velocity !== undefined && Number.isFinite(joint.velocity)
-      ? (unit === "m" ? l.millimetresPerSecond : l.degreesPerSecond)(formatJointNumber(toDisplayUnit(joint.velocity, unit), 1, locale))
+      ? (unit === "m" ? l.millimetresPerSecond : l.degreesPerSecond)(
+          formatJointNumber(toDisplayUnit(joint.velocity, unit), 1, locale),
+        )
       : null
   const effort =
     joint.effort !== undefined && Number.isFinite(joint.effort)
@@ -393,7 +408,11 @@ function JointRow({
         <p className="font-medium wrap-anywhere">{joint.name}</p>
         {words && (
           <p className={cn("flex items-center gap-2 text-xs font-medium", serious ? "text-danger" : "text-warning")}>
-            {serious ? <OctagonAlert aria-hidden="true" className="size-4 shrink-0" /> : <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />}
+            {serious ? (
+              <OctagonAlert aria-hidden="true" className="size-4 shrink-0" />
+            ) : (
+              <TriangleAlert aria-hidden="true" className="size-4 shrink-0" />
+            )}
             {words}
           </p>
         )}
@@ -424,7 +443,13 @@ function JointRow({
                 data-slot="joint-state-marker"
                 className={cn(
                   "absolute inset-y-0 w-0.5 -translate-x-1/2",
-                  stale ? "bg-muted-foreground" : serious ? "bg-danger" : limit.level === "near" ? "bg-warning" : "bg-foreground",
+                  stale
+                    ? "bg-muted-foreground"
+                    : serious
+                      ? "bg-danger"
+                      : limit.level === "near"
+                        ? "bg-warning"
+                        : "bg-foreground",
                 )}
                 style={{ left: `${pct}%` }}
               />

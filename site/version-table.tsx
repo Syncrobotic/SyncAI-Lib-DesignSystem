@@ -15,7 +15,7 @@ export function VersionTable({ rows }: { rows: VersionRow[] }) {
     <TokenTable
       head={["Item", "Version", "Latest change"]}
       // Each row's look is set here once, not on every row: the name a mono link, the version mono, the change muted.
-      className="[&_td>a]:font-mono [&_td>a]:underline [&_td>a]:decoration-muted-foreground [&_td>a]:underline-offset-4 [&_td>a]:hover:decoration-foreground [&_td:nth-child(2)_span_span]:font-mono [&_td:nth-child(2)_span_span]:tabular-nums [&_td:last-child]:text-muted-foreground"
+      className="[&_td:last-child]:text-muted-foreground [&_td:nth-child(2)_span_span]:font-mono [&_td:nth-child(2)_span_span]:tabular-nums [&_td>a]:font-mono [&_td>a]:underline [&_td>a]:decoration-muted-foreground [&_td>a]:underline-offset-4 [&_td>a]:hover:decoration-foreground"
       rows={rows.map(([name, href, version, change]) => [
         href ? (
           <Link key="n" href={href}>

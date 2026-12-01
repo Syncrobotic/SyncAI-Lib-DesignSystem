@@ -31,7 +31,8 @@ const facetsOf = (rows: Recording[]): Facet[] =>
     options: values[key].map((v) => ({ value: v, label: v, count: rows.filter((r) => r[key] === v).length })),
   }))
 
-const filter = (rows: Recording[], picks: FacetValue) => rows.filter((r) => keys.every((k) => !picks[k]?.length || picks[k].includes(r[k])))
+const filter = (rows: Recording[], picks: FacetValue) =>
+  rows.filter((r) => keys.every((k) => !picks[k]?.length || picks[k].includes(r[k])))
 
 /**
  * Beside a list: the column from 1024 px, pinned while the list scrolls (here the box scrolls, as app-shell's page
@@ -81,7 +82,14 @@ export const FacetsShowAll: S = {
 
 /** On phones: the button says how many options are on and opens the same list in a bottom sheet. */
 export const FacetsOnPhones: S = {
-  render: () => <FacetsDrawer facets={facetsOf(recordings)} max={4} defaultValue={{ sensor: ["LiDAR", "Radar"] }} className="lg:inline-flex" />,
+  render: () => (
+    <FacetsDrawer
+      facets={facetsOf(recordings)}
+      max={4}
+      defaultValue={{ sensor: ["LiDAR", "Radar"] }}
+      className="lg:inline-flex"
+    />
+  ),
 }
 
 /** The words from the zh-TW pack, counts grouped by the locale. */
@@ -89,7 +97,13 @@ export const FacetsZhTw: S = {
   render: () => (
     <div className="w-full max-w-xs">
       <FacetList
-        facets={[{ key: "sensor", label: "感測器", options: sensors.map((s, i) => ({ value: s, label: s, count: 1200 * (7 - i) })) }]}
+        facets={[
+          {
+            key: "sensor",
+            label: "感測器",
+            options: sensors.map((s, i) => ({ value: s, label: s, count: 1200 * (7 - i) })),
+          },
+        ]}
         max={4}
         locale="zh-TW"
         labels={facetsLabels}
@@ -100,5 +114,13 @@ export const FacetsZhTw: S = {
 
 /** The drawer open, for the visual tests. */
 export const FacetsDrawerOpen: S = {
-  render: () => <FacetsDrawer facets={facetsOf(recordings)} max={4} defaultOpen defaultValue={{ site: ["Hsinchu lab"] }} className="lg:inline-flex" />,
+  render: () => (
+    <FacetsDrawer
+      facets={facetsOf(recordings)}
+      max={4}
+      defaultOpen
+      defaultValue={{ site: ["Hsinchu lab"] }}
+      className="lg:inline-flex"
+    />
+  ),
 }

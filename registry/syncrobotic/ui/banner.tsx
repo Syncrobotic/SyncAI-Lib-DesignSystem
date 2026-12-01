@@ -1,4 +1,4 @@
-// @syncrobotic/banner v0.58.0 · update: npx shadcn add @syncrobotic/banner --overwrite
+// @syncrobotic/banner v0.64.0 · update: npx shadcn add @syncrobotic/banner --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,11 +6,14 @@ import { CircleAlert, Info, TriangleAlert, X } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 
-const tabbable = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const tabbable =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 // Where focus goes when the banner holding it closes: the first Tab stop after it that takes focus, else the last before it.
 function moveFocusOn(banner: HTMLElement) {
-  const stops = [...document.querySelectorAll<HTMLElement>(tabbable)].filter((el) => !banner.contains(el) && !el.closest("[inert], [aria-hidden=true], [hidden]"))
+  const stops = [...document.querySelectorAll<HTMLElement>(tabbable)].filter(
+    (el) => !banner.contains(el) && !el.closest("[inert], [aria-hidden=true], [hidden]"),
+  )
   const after = stops.filter((el) => banner.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
   const before = stops.filter((el) => banner.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING).reverse()
   // One that is not drawn (display: none) refuses focus; try the next.
@@ -56,7 +59,18 @@ export type BannerProps = Omit<React.ComponentProps<"div">, "title"> & {
  * no connection), with tones, one action and optional dismiss. Not about one record; it stays while its condition
  * holds. role="status" for neutral, info and warning; role="alert" only for danger.
  */
-export function Banner({ tone = "neutral", icon, title, action, onDismiss, dismissLabel = "Dismiss", open = true, className, children, ...props }: BannerProps) {
+export function Banner({
+  tone = "neutral",
+  icon,
+  title,
+  action,
+  onDismiss,
+  dismissLabel = "Dismiss",
+  open = true,
+  className,
+  children,
+  ...props
+}: BannerProps) {
   const { mounted, leaving, done } = usePresence(open)
   const close = React.useRef<HTMLButtonElement>(null)
   // Once it is closed (after the app has drawn whatever replaces it), focus left on its close button moves on.
@@ -100,12 +114,13 @@ export function Banner({ tone = "neutral", icon, title, action, onDismiss, dismi
           {action && <div className="flex shrink-0 items-center">{action}</div>}
         </div>
         {onDismiss && (
-          <button data-slot="banner-close"
+          <button
+            data-slot="banner-close"
             ref={close}
             type="button"
             aria-label={dismissLabel}
             onClick={onDismiss}
-            className="press -mr-3 flex size-(--h-md) shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="-mr-3 flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             <X aria-hidden="true" className="size-5" />
           </button>

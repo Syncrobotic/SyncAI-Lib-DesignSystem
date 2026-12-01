@@ -1,4 +1,4 @@
-// @syncrobotic/trace v0.53.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.64.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"
@@ -69,7 +69,13 @@ export function Trace({
   const density = size ? (size === "sm" ? "dense" : "default") : undefined
   // Nested traces (sub-steps) inherit density and the run length.
   return (
-    <TraceCtx.Provider value={{ density: density ?? parent.density, total: total ?? parent.total, labels: { ...parent.labels, ...labels } }}>
+    <TraceCtx.Provider
+      value={{
+        density: density ?? parent.density,
+        total: total ?? parent.total,
+        labels: { ...parent.labels, ...labels },
+      }}
+    >
       <ol data-slot="trace" className={cn("flex flex-col", className)} {...props} />
     </TraceCtx.Provider>
   )
@@ -130,10 +136,16 @@ export function TraceItem({
   const expandable = React.Children.count(children) > 0
   const bar = !!total && start !== undefined && duration !== undefined
   // Dense only tightens the padding: a row you can open is still a full touch target.
-  const row = cn("flex w-full min-w-0 items-start gap-2 text-left text-sm", expandable || density !== "dense" ? "min-h-(--h-md)" : "min-h-8", density === "dense" ? "py-1" : "py-2")
+  const row = cn(
+    "flex w-full min-w-0 items-start gap-2 text-left text-sm",
+    expandable || density !== "dense" ? "min-h-(--h-md)" : "min-h-8",
+    density === "dense" ? "py-1" : "py-2",
+  )
   const head = (
     <>
-      <span className={cn("relative z-10 flex shrink-0 items-center bg-background", density === "dense" ? "h-6" : "h-5")}>
+      <span
+        className={cn("relative z-10 flex shrink-0 items-center bg-background", density === "dense" ? "h-6" : "h-5")}
+      >
         {/* The kind-of-step icon stands in for the done check only: a spinner, a warning or a failure always shows. */}
         {icon && status === "done" ? (
           <span aria-hidden="true" className="grid size-5 place-items-center text-muted-foreground [&_svg]:size-4">
@@ -157,19 +169,34 @@ export function TraceItem({
           {meta && <span className="truncate font-mono text-xs text-muted-foreground">{meta}</span>}
           <span className="sr-only"> {l[status]}</span>
         </span>
-        {description && <span className={cn("text-xs", status === "error" ? "text-danger" : "text-muted-foreground")}>{description}</span>}
+        {description && (
+          <span className={cn("text-xs", status === "error" ? "text-danger" : "text-muted-foreground")}>
+            {description}
+          </span>
+        )}
       </span>
       {bar && (
-        <span aria-hidden="true" className="relative mt-2 hidden h-1.5 w-1/3 shrink-0 overflow-hidden rounded-full bg-track sm:block">
+        <span
+          aria-hidden="true"
+          className="relative mt-2 hidden h-1.5 w-1/3 shrink-0 overflow-hidden rounded-full bg-track sm:block"
+        >
           <span
-            className={cn("absolute inset-y-0 rounded-full", status === "error" ? "bg-danger" : status === "warning" ? "bg-warning" : "bg-foreground/60")}
+            className={cn(
+              "absolute inset-y-0 rounded-full",
+              status === "error" ? "bg-danger" : status === "warning" ? "bg-warning" : "bg-foreground/60",
+            )}
             style={{ left: `${(start! / total!) * 100}%`, width: `${Math.max((duration! / total!) * 100, 1)}%` }}
           />
         </span>
       )}
       {(duration !== undefined || time) && (
         // In a waterfall the times take a fixed column, so every bar's track starts and ends at the same x.
-        <span className={cn("flex shrink-0 flex-col items-end gap-1 pt-px text-xs text-muted-foreground tabular-nums", bar && "min-w-14")}>
+        <span
+          className={cn(
+            "flex shrink-0 flex-col items-end gap-1 pt-px text-xs text-muted-foreground tabular-nums",
+            bar && "min-w-14",
+          )}
+        >
           {duration !== undefined && <span>{l.duration(duration)}</span>}
           {time && <span>{time}</span>}
         </span>
@@ -194,7 +221,12 @@ export function TraceItem({
         className="absolute top-0 bottom-0 left-2.5 w-px bg-border group-first/item:top-3 group-last/item:bottom-auto group-last/item:h-3"
       />
       {expandable ? (
-        <CollapsiblePrimitive.Root defaultOpen={defaultOpen} open={open} onOpenChange={onOpenChange} className="group/trace">
+        <CollapsiblePrimitive.Root
+          defaultOpen={defaultOpen}
+          open={open}
+          onOpenChange={onOpenChange}
+          className="group/trace"
+        >
           <CollapsiblePrimitive.Trigger
             className={cn(
               row,
@@ -220,7 +252,15 @@ export function TraceItem({
 }
 
 /** A labelled block inside an open step: input, output, an error, notes. */
-export function TraceDetail({ label, className, children }: { label: React.ReactNode; className?: string; children: React.ReactNode }) {
+export function TraceDetail({
+  label,
+  className,
+  children,
+}: {
+  label: React.ReactNode
+  className?: string
+  children: React.ReactNode
+}) {
   return (
     <div data-slot="trace-detail" className={cn("flex flex-col gap-1", className)}>
       <span className="text-xs font-medium text-muted-foreground">{label}</span>
@@ -230,7 +270,15 @@ export function TraceDetail({ label, className, children }: { label: React.React
 }
 
 /** Machine output as it was: JSON, a command, a log. Scrolls instead of wrapping. */
-export function TraceCode({ className, children, tone }: { className?: string; children: React.ReactNode; tone?: "danger" }) {
+export function TraceCode({
+  className,
+  children,
+  tone,
+}: {
+  className?: string
+  children: React.ReactNode
+  tone?: "danger"
+}) {
   return (
     <pre
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
@@ -267,18 +315,30 @@ export function TraceHeader({
 }) {
   const l = { ...React.useContext(TraceCtx).labels, ...labels }
   return (
-    <div data-slot="trace-header" className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-3", className)}>
+    <div
+      data-slot="trace-header"
+      className={cn("flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-3", className)}
+    >
       <TraceStatusIcon status={status} />
       {/* A title inside a surface: 14 px medium. */}
       <span className="text-sm font-medium">
         {title}
         <span className="sr-only"> {l[status]}</span>
       </span>
-      {duration !== undefined && <span className="text-sm text-muted-foreground tabular-nums">{l.duration(duration)}</span>}
+      {duration !== undefined && (
+        <span className="text-sm text-muted-foreground tabular-nums">{l.duration(duration)}</span>
+      )}
       {counts && (
         <span className="flex gap-3 text-xs text-muted-foreground tabular-nums">
           {(Object.keys(counts) as TraceStatus[]).map((k) => (
-            <span key={k} className={cn("flex items-center gap-1", k === "error" && "text-danger", k === "warning" && "text-warning")}>
+            <span
+              key={k}
+              className={cn(
+                "flex items-center gap-1",
+                k === "error" && "text-danger",
+                k === "warning" && "text-warning",
+              )}
+            >
               {l.count(counts[k] ?? 0, l[k])}
             </span>
           ))}

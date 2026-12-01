@@ -1,4 +1,4 @@
-// @syncrobotic/settings-notifications v0.62.0 · update: npx shadcn add @syncrobotic/settings-notifications --overwrite
+// @syncrobotic/settings-notifications v0.64.0 · update: npx shadcn add @syncrobotic/settings-notifications --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,7 +6,12 @@ import { Lock } from "lucide-react"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
@@ -197,7 +202,12 @@ export function SettingsNotificationsContent({
                         disabled={locked || readOnly}
                         onCheckedChange={(v) => change(e, c, v === true)}
                       />
-                      {locked && <Lock aria-hidden="true" className="absolute top-1/2 left-full ml-1 hidden size-4 -translate-y-1/2 text-muted-foreground sm:block" />}
+                      {locked && (
+                        <Lock
+                          aria-hidden="true"
+                          className="absolute top-1/2 left-full ml-1 hidden size-4 -translate-y-1/2 text-muted-foreground sm:block"
+                        />
+                      )}
                     </span>
                   </TableCell>
                 )
@@ -259,7 +269,10 @@ export function SettingsNotificationsContent({
       </section>
 
       {quietHours && ready && (
-        <section aria-labelledby={`${id}-quiet`} className="flex items-start justify-between gap-6 rounded-md bg-card p-4 ring-1 ring-border">
+        <section
+          aria-labelledby={`${id}-quiet`}
+          className="flex items-start justify-between gap-6 rounded-md bg-card p-4 ring-1 ring-border"
+        >
           <div className="flex flex-col gap-1">
             <h2 id={`${id}-quiet`} className="text-sm font-medium">
               {l.quietTitle(quietHours.from, quietHours.to)}
@@ -276,7 +289,11 @@ export function SettingsNotificationsContent({
             onCheckedChange={(v) => {
               if (!onQuietHoursChange) return
               setQuietPending(v)
-              void run(() => onQuietHoursChange(v), l.quietSaved(v), () => setQuietPending(undefined))
+              void run(
+                () => onQuietHoursChange(v),
+                l.quietSaved(v),
+                () => setQuietPending(undefined),
+              )
             }}
           />
         </section>
@@ -319,7 +336,9 @@ export function SettingsNotifications() {
       channels={sampleChannels}
       events={sampleEvents}
       preferences={preferences}
-      onChange={async ({ event, channel, enabled }) => setPreferences((p) => ({ ...p, [event]: { ...p[event], [channel]: enabled } }))}
+      onChange={async ({ event, channel, enabled }) =>
+        setPreferences((p) => ({ ...p, [event]: { ...p[event], [channel]: enabled } }))
+      }
       quietHours={{ enabled: quiet, from: "22:00", to: "07:00" }}
       onQuietHoursChange={async (v) => setQuiet(v)}
       labels={{

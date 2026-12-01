@@ -29,7 +29,7 @@ function RunHistory() {
           <button
             type="button"
             aria-current={i === 0 ? "true" : undefined}
-            className="press flex min-h-(--h-md) w-full items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-sm hover:bg-accent aria-[current]:bg-accent aria-[current]:font-medium"
+            className="flex min-h-(--h-md) w-full press items-center justify-between gap-2 rounded-sm px-2 py-1 text-left text-sm hover:bg-accent aria-[current]:bg-accent aria-[current]:font-medium"
           >
             <span className="flex min-w-0 flex-col">
               <span className="truncate">{r.name}</span>
@@ -73,7 +73,13 @@ export function ActionRailWorkspaceDemo() {
           ),
         },
         { id: "share", label: "Share run", icon: Share2, onSelect: () => {} },
-        { id: "theme", label: dark ? "Switch to light theme" : "Switch to dark theme", icon: dark ? Sun : Moon, iconOnly: true, onSelect: () => setDark((d) => !d) },
+        {
+          id: "theme",
+          label: dark ? "Switch to light theme" : "Switch to dark theme",
+          icon: dark ? Sun : Moon,
+          iconOnly: true,
+          onSelect: () => setDark((d) => !d),
+        },
       ]}
       actions={
         <Sheet>
@@ -89,7 +95,11 @@ export function ActionRailWorkspaceDemo() {
           </SheetContent>
         </Sheet>
       }
-      leading={{ title: "History", actions: <span className="text-xs text-muted-foreground tabular-nums">{runs.length} runs</span>, children: <RunHistory /> }}
+      leading={{
+        title: "History",
+        actions: <span className="text-xs text-muted-foreground tabular-nums">{runs.length} runs</span>,
+        children: <RunHistory />,
+      }}
       panel={{
         title: "Controls",
         children: (
@@ -104,11 +114,13 @@ export function ActionRailWorkspaceDemo() {
             </Field>
             <div className="flex flex-col gap-2">
               <p className="text-xs text-muted-foreground">Sample prompts</p>
-              {["Which shelf spaces are empty?", "Read the price labels", "Is anything blocking the aisle?"].map((p) => (
-                <Button key={p} variant="outline" size="md" className="justify-start">
-                  {p}
-                </Button>
-              ))}
+              {["Which shelf spaces are empty?", "Read the price labels", "Is anything blocking the aisle?"].map(
+                (p) => (
+                  <Button key={p} variant="outline" size="md" className="justify-start">
+                    {p}
+                  </Button>
+                ),
+              )}
             </div>
           </div>
         ),
@@ -124,7 +136,11 @@ export function ActionRailWorkspaceDemo() {
         <span className="text-xs text-muted-foreground">camera-07.jpg</span>
       </ActionRailColumnHeader>
       <div className="flex flex-col gap-4">
-        <img src={placeholderPhoto(7, "camera-07")} alt="Aisle 7, middle shelf" className="aspect-[4/3] w-full max-w-3xl rounded-sm object-cover" />
+        <img
+          src={placeholderPhoto(7, "camera-07")}
+          alt="Aisle 7, middle shelf"
+          className="aspect-[4/3] w-full max-w-3xl rounded-sm object-cover"
+        />
         <section aria-labelledby="results" className="flex flex-col gap-2">
           <h3 id="results" className="text-sm font-bold">
             Results

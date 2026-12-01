@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-outcome v0.63.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
+// @syncrobotic/agent-run-outcome v0.64.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,10 +10,25 @@ import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
 import type { Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Code } from "@/registry/syncrobotic/ui/code"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
@@ -100,7 +115,12 @@ export type AgentRunOutcomeLabels = {
 const robots = (n: number) => `${formatCount(n)} ${n === 1 ? "robot" : "robots"}`
 
 export const defaultAgentRunOutcomeLabels: AgentRunOutcomeLabels = {
-  state: { retrying: "Retrying", failed: (n) => `Ended, ${formatCount(n)} failed`, unverified: (n) => `Ended, ${formatCount(n)} not verified`, ended: "Ended" },
+  state: {
+    retrying: "Retrying",
+    failed: (n) => `Ended, ${formatCount(n)} failed`,
+    unverified: (n) => `Ended, ${formatCount(n)} not verified`,
+    ended: "Ended",
+  },
   ended: (time, by) => (by ? `Ended ${time}, approved by ${by}` : `Ended ${time}`),
   trace: "Open the run's steps",
   metrics: { succeeded: "Succeeded", failed: "Failed", unverified: "Not verified", skipped: "Skipped" },
@@ -117,8 +137,15 @@ export const defaultAgentRunOutcomeLabels: AgentRunOutcomeLabels = {
   robots: "Robots",
   table: "Robots in this run",
   columns: { robot: "Robot", result: "Result", detail: "Detail", time: "Time" },
-  results: { succeeded: "Succeeded", failed: "Failed", unverified: "Not verified", skipped: "Skipped", retrying: "Retrying" },
-  retryHint: (failed) => `Retry sends the command again to the ${formatCount(failed)} failed only. Robots not verified are left out: the command may have arrived.`,
+  results: {
+    succeeded: "Succeeded",
+    failed: "Failed",
+    unverified: "Not verified",
+    skipped: "Skipped",
+    retrying: "Retrying",
+  },
+  retryHint: (failed) =>
+    `Retry sends the command again to the ${formatCount(failed)} failed only. Robots not verified are left out: the command may have arrived.`,
   nothingToRetry: "Nothing failed, so there is nothing to retry.",
   retry: (failed) => (failed ? `Retry ${formatCount(failed)} failed` : "Retry failed"),
   confirmTitle: (failed) => `Send the command again to ${robots(failed)}?`,
@@ -139,7 +166,13 @@ export const defaultAgentRunOutcomeLabels: AgentRunOutcomeLabels = {
 
 // Each result is a shape and a word; colour only for what needs someone: a failure (danger) and a result nobody has
 // confirmed (warning). Success and skipped are calm.
-const tone: Record<AgentRunResult, Status> = { succeeded: "normal", failed: "danger", unverified: "warning", skipped: "offline", retrying: "active" }
+const tone: Record<AgentRunResult, Status> = {
+  succeeded: "normal",
+  failed: "danger",
+  unverified: "warning",
+  skipped: "offline",
+  retrying: "active",
+}
 
 export type AgentRunOutcomeContentProps = {
   /** The run's facts; omit while it loads. */
@@ -235,10 +268,21 @@ export function AgentRunOutcomeContent({
     }
   }
 
-  const timeOf = (r: AgentRunRobotOutcome) => (r.at ? formatAbsolute(r.at, { locale, timeZone, precision: "time" }) : (r.time ?? "—"))
+  const timeOf = (r: AgentRunRobotOutcome) =>
+    r.at ? formatAbsolute(r.at, { locale, timeZone, precision: "time" }) : (r.time ?? "—")
   const columns: ResponsiveTableColumn<AgentRunRobotOutcome>[] = [
-    { id: "robot", header: l.columns.robot, cell: (r) => <span className="font-medium whitespace-nowrap">{r.robot}</span>, phoneCell: (r) => r.robot },
-    { id: "result", header: l.columns.result, cell: (r) => <InlineStatus status={tone[r.result]}>{l.results[r.result]}</InlineStatus>, phone: "trailing" },
+    {
+      id: "robot",
+      header: l.columns.robot,
+      cell: (r) => <span className="font-medium whitespace-nowrap">{r.robot}</span>,
+      phoneCell: (r) => r.robot,
+    },
+    {
+      id: "result",
+      header: l.columns.result,
+      cell: (r) => <InlineStatus status={tone[r.result]}>{l.results[r.result]}</InlineStatus>,
+      phone: "trailing",
+    },
     {
       id: "detail",
       header: l.columns.detail,
@@ -247,7 +291,14 @@ export function AgentRunOutcomeContent({
       wrap: true,
       className: "text-muted-foreground",
     },
-    { id: "time", header: l.columns.time, cell: timeOf, align: "end", phone: "hidden", className: "text-muted-foreground tabular-nums" },
+    {
+      id: "time",
+      header: l.columns.time,
+      cell: timeOf,
+      align: "end",
+      phone: "hidden",
+      className: "text-muted-foreground tabular-nums",
+    },
   ]
 
   const [stateTone, stateWord]: [Status, string] = retrying
@@ -259,7 +310,11 @@ export function AgentRunOutcomeContent({
         : ["normal", l.state.ended]
   const Title = `h${headingLevel}` as "h2" | "h3"
   const listed = page.items.filter((r) => r.result === "failed")
-  const ended = run ? (run.endedAt ? l.ended(formatAbsolute(run.endedAt, { locale, timeZone, precision: "time" }), run.approvedBy) : run.ended) : undefined
+  const ended = run
+    ? run.endedAt
+      ? l.ended(formatAbsolute(run.endedAt, { locale, timeZone, precision: "time" }), run.approvedBy)
+      : run.ended
+    : undefined
   const loaded = state !== "loading" && state !== "error" && state !== "forbidden"
 
   return (
@@ -288,7 +343,12 @@ export function AgentRunOutcomeContent({
           )}
 
           <MetricGrid>
-            <MetricCard label={l.metrics.succeeded} value={formatCount(n("succeeded"), { locale })} unit={l.of(total)} caption={l.captions.succeeded} />
+            <MetricCard
+              label={l.metrics.succeeded}
+              value={formatCount(n("succeeded"), { locale })}
+              unit={l.of(total)}
+              caption={l.captions.succeeded}
+            />
             <MetricCard
               label={l.metrics.failed}
               value={formatCount(failed + retrying, { locale })}
@@ -301,7 +361,11 @@ export function AgentRunOutcomeContent({
               caption={unverified ? l.captions.unverified : l.captions.allReplied}
               tone={unverified ? "warning" : undefined}
             />
-            <MetricCard label={l.metrics.skipped} value={formatCount(n("skipped"), { locale })} caption={l.captions.skipped} />
+            <MetricCard
+              label={l.metrics.skipped}
+              value={formatCount(n("skipped"), { locale })}
+              caption={l.captions.skipped}
+            />
           </MetricGrid>
 
           {failure && (
@@ -344,10 +408,13 @@ export function AgentRunOutcomeContent({
                       <ul className="flex flex-col gap-1 text-sm">
                         {listed.map((r) => (
                           <li key={r.robot}>
-                            <span className="font-medium">{r.robot}</span> <span className="text-muted-foreground">· {r.detail}</span>
+                            <span className="font-medium">{r.robot}</span>{" "}
+                            <span className="text-muted-foreground">· {r.detail}</span>
                           </li>
                         ))}
-                        {failed > listed.length && <li className="text-muted-foreground">{l.more(failed - listed.length)}</li>}
+                        {failed > listed.length && (
+                          <li className="text-muted-foreground">{l.more(failed - listed.length)}</li>
+                        )}
                       </ul>
                       <AlertDialogFooter>
                         <AlertDialogCancel>{l.notNow}</AlertDialogCancel>
@@ -369,7 +436,13 @@ export function AgentRunOutcomeContent({
               empty={<EmptyState size="inline" icon={Sparkles} title={l.empty} description={l.emptyBody} />}
             />
             {loaded && page.total > query.limit && (
-              <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+              <Pagination
+                page={query.page - 1}
+                pageSize={query.limit}
+                total={page.total}
+                onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+                locale={locale}
+              />
             )}
           </section>
         </div>
@@ -391,9 +464,24 @@ export const sampleAgentRunSummary: AgentRunSummary = {
 
 /** The sample run's robots, failures first. */
 export const sampleAgentRunRobots: AgentRunRobotOutcome[] = [
-  { robot: "AMR 07", result: "failed", detail: "Path to Dock 4 blocked: a pallet in aisle 6", at: "2026-11-26T22:41:00Z" },
-  { robot: "Patrol dog 9E37", result: "failed", detail: "Refused the route: 9 % battery is under the route's reserve", at: "2026-11-26T22:40:00Z" },
-  { robot: "AMR 12", result: "unverified", detail: "Command sent 22:40; no reply in 5 min. Last seen in aisle 3 at 22:39", at: "2026-11-26T22:40:00Z" },
+  {
+    robot: "AMR 07",
+    result: "failed",
+    detail: "Path to Dock 4 blocked: a pallet in aisle 6",
+    at: "2026-11-26T22:41:00Z",
+  },
+  {
+    robot: "Patrol dog 9E37",
+    result: "failed",
+    detail: "Refused the route: 9 % battery is under the route's reserve",
+    at: "2026-11-26T22:40:00Z",
+  },
+  {
+    robot: "AMR 12",
+    result: "unverified",
+    detail: "Command sent 22:40; no reply in 5 min. Last seen in aisle 3 at 22:39",
+    at: "2026-11-26T22:40:00Z",
+  },
   { robot: "Patrol dog 7F3A", result: "succeeded", detail: "Docked at Dock 2", at: "2026-11-26T22:43:00Z" },
   { robot: "Patrol dog 1715", result: "succeeded", detail: "Docked at Dock 2", at: "2026-11-26T22:44:00Z" },
   { robot: "Patrol dog DAA6", result: "succeeded", detail: "Docked at Dock 3", at: "2026-11-26T22:42:00Z" },
@@ -405,12 +493,20 @@ export const sampleAgentRunRobots: AgentRunRobotOutcome[] = [
 ]
 
 /** The sample run, its facts and its robots together, as the demo takes it. */
-export const sampleAgentRunOutcome: AgentRunSummary & { robots: AgentRunRobotOutcome[] } = { ...sampleAgentRunSummary, robots: sampleAgentRunRobots }
+export const sampleAgentRunOutcome: AgentRunSummary & { robots: AgentRunRobotOutcome[] } = {
+  ...sampleAgentRunSummary,
+  robots: sampleAgentRunRobots,
+}
 
 /** The sample's retry: the pallet was moved, so AMR 07 docks; 9E37 still has too little charge. */
 export async function sampleAgentRunRetry(robot: AgentRunRobotOutcome): Promise<AgentRunRobotOutcome> {
   await new Promise((r) => setTimeout(r, 1500))
   return robot.robot === "Patrol dog 9E37"
-    ? { ...robot, result: "failed", detail: "Refused again: 9 % battery. Charge it first, then retry", at: "2026-11-26T22:52:00Z" }
+    ? {
+        ...robot,
+        result: "failed",
+        detail: "Refused again: 9 % battery. Charge it first, then retry",
+        at: "2026-11-26T22:52:00Z",
+      }
     : { ...robot, result: "succeeded", detail: "Docked at Dock 4 on retry", at: "2026-11-26T22:52:00Z" }
 }

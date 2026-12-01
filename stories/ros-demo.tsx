@@ -13,15 +13,21 @@ import { Arm, Drive, RosConnectionLine, SiteMap } from "./ros-example"
 // browser (ros-mock.ts) instead of ws://robot.local:9090, plus a service call and a button that cuts the link.
 
 function Extras({ onDrop }: { onDrop: () => void }) {
-  const dock = useRosService<Record<string, never>, { success: boolean; message: string }>("/dock", "std_srvs/Trigger", { timeoutMs: 5000 })
+  const dock = useRosService<Record<string, never>, { success: boolean; message: string }>(
+    "/dock",
+    "std_srvs/Trigger",
+    { timeoutMs: 5000 },
+  )
   const [answer, setAnswer] = React.useState<string | null>(null)
   const [busy, setBusy] = React.useState(false)
   const send = () => {
     setBusy(true)
-    dock({}).then(
-      (r) => setAnswer(r.message),
-      (e: unknown) => setAnswer(e instanceof Error ? e.message : "Docking failed"),
-    ).finally(() => setBusy(false))
+    dock({})
+      .then(
+        (r) => setAnswer(r.message),
+        (e: unknown) => setAnswer(e instanceof Error ? e.message : "Docking failed"),
+      )
+      .finally(() => setBusy(false))
   }
   return (
     <div className="flex flex-col gap-2">
@@ -45,9 +51,19 @@ function Extras({ onDrop }: { onDrop: () => void }) {
 export function RosConsoleDemo({ className }: { className?: string }) {
   const [{ ros, bridge }] = React.useState<{ ros: RosConnection; bridge: MockRosbridge }>(() => {
     // The screenshot run (and anyone who asked for reduced motion) gets an arm that holds still and no connect delay.
-    const still = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const still =
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const mock = createMockRosbridge({ still, connectDelayMs: still ? 0 : 400 })
-    return { bridge: mock, ros: createRosConnection({ url: "ws://robot.local:9090", WebSocket: mock.WebSocket, heartbeat: { intervalMs: 3000 } }) }
+    return {
+      bridge: mock,
+      ros: createRosConnection({
+        url: "ws://robot.local:9090",
+        WebSocket: mock.WebSocket,
+        heartbeat: { intervalMs: 3000 },
+      }),
+    }
   })
   React.useEffect(() => {
     ros.connect()

@@ -1,4 +1,4 @@
-// @syncrobotic/sheet v0.53.0 · update: npx shadcn add @syncrobotic/sheet --overwrite
+// @syncrobotic/sheet v0.64.0 · update: npx shadcn add @syncrobotic/sheet --overwrite
 "use client"
 
 import * as React from "react"
@@ -45,7 +45,7 @@ export function SheetContent({
 }: React.ComponentProps<typeof SheetPrimitive.Content> & { side?: keyof typeof sides }) {
   return (
     <SheetPrimitive.Portal>
-      <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=open]:animate-fade-in data-[state=closed]:animate-disappear data-[state=closed]:[animation-duration:var(--motion-sheet)]" />
+      <SheetPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=closed]:animate-disappear data-[state=closed]:[animation-duration:var(--motion-sheet)] data-[state=open]:animate-fade-in" />
       <SheetPrimitive.Content
         data-slot="sheet-content"
         data-side={side}
@@ -57,7 +57,13 @@ export function SheetContent({
         {...props}
       >
         {(side === "bottom" || side === "end") && (
-          <span aria-hidden="true" className={cn("mx-auto -mt-2 block h-1 w-10 shrink-0 rounded-full bg-border", side === "end" && "sm:hidden")} />
+          <span
+            aria-hidden="true"
+            className={cn(
+              "mx-auto -mt-2 block h-1 w-10 shrink-0 rounded-full bg-border",
+              side === "end" && "sm:hidden",
+            )}
+          />
         )}
         {children}
       </SheetPrimitive.Content>
@@ -76,7 +82,15 @@ export function SheetHeader({ className, ...props }: React.ComponentProps<"div">
 export function SheetFooter({ className, ...props }: React.ComponentProps<"div">) {
   // It pins to the scroller's edge, where -mb-6 puts it in the flow, not 24 px up at its padding: pinned there it would
   // cover the last field and its focus ring even when everything fits.
-  return <div className={cn("sticky -bottom-6 z-10 -mx-6 mt-auto -mb-6 flex flex-col gap-2 bg-popover px-6 pt-2 pb-6", className)} {...props} />
+  return (
+    <div
+      className={cn(
+        "sticky -bottom-6 z-10 -mx-6 mt-auto -mb-6 flex flex-col gap-2 bg-popover px-6 pt-2 pb-6",
+        className,
+      )}
+      {...props}
+    />
+  )
 }
 
 export function SheetTitle({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Title>) {

@@ -1,7 +1,11 @@
 import * as React from "react"
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
-import { ImageGrid, type ImageGridHandle, type ImageGridItem } from "@/registry/syncrobotic/ui/image-grid?react-compiler"
+import {
+  ImageGrid,
+  type ImageGridHandle,
+  type ImageGridItem,
+} from "@/registry/syncrobotic/ui/image-grid?react-compiler"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file and image-grid imported with
 // ?react-compiler, so this checks the ref's restoreFocus() still reads the tile that opened a picture last, not the one a
@@ -9,7 +13,12 @@ import { ImageGrid, type ImageGridHandle, type ImageGridItem } from "@/registry/
 
 afterEach(cleanup)
 
-const items: ImageGridItem[] = ["a", "b", "c"].map((id, i) => ({ id, src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`, alt: `Frame ${i + 1}`, name: `${id}.jpg` }))
+const items: ImageGridItem[] = ["a", "b", "c"].map((id, i) => ({
+  id,
+  src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`,
+  alt: `Frame ${i + 1}`,
+  name: `${id}.jpg`,
+}))
 
 describe("image-grid, compiled", () => {
   it("restoreFocus() returns to the tile that opened a picture last", () => {

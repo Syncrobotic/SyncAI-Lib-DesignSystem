@@ -64,7 +64,9 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-6xl gap-section-sm px-4 pt-section-sm lg:grid-cols-[1fr_2fr]">
         <div className="flex flex-col gap-4">
           <BrandMark className="h-8 self-start" />
-          <p className="max-w-xs text-sm text-muted-foreground">Interfaces for the people who run robots. Written down once, installed as source.</p>
+          <p className="max-w-xs text-sm text-muted-foreground">
+            Interfaces for the people who run robots. Written down once, installed as source.
+          </p>
           <a
             href={`${site.repo}/releases/tag/v${pkg.version}`}
             className="inline-flex h-(--h-sm) w-fit items-center gap-2 rounded-sm border border-border px-3 font-mono text-xs text-muted-foreground transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:text-foreground"
@@ -99,7 +101,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto mt-section-sm max-w-6xl px-4">
         <div className="flex flex-col gap-2 border-t border-border py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} SYNCROBOTIC. Source-available; all rights reserved.</p>
+          <p>© {new Date().getFullYear()} SYNCROBOTIC. Source-available; all rights reserved.</p>
           <p className="font-mono">Taipei · Made for operators outdoors</p>
         </div>
       </div>

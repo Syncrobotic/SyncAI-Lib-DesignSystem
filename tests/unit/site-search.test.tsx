@@ -9,8 +9,20 @@ import { score } from "@/site/site-search-dialog"
 describe("site search ranking", () => {
   // "battery" put Number field and Switch (battery only among their uses) above the Meter, which is a battery level.
   it("a match in what the thing is outranks a match among its uses", () => {
-    const meter = { group: "Components" as const, title: "Meter", href: "/docs/components/meter", hint: "A level within a known range, like battery or storage.", text: "meter" }
-    const numberField = { group: "Components" as const, title: "Number field", href: "/docs/components/number-field", hint: "A number with a range and a step.", text: "Speed limits, battery thresholds" }
+    const meter = {
+      group: "Components" as const,
+      title: "Meter",
+      href: "/docs/components/meter",
+      hint: "A level within a known range, like battery or storage.",
+      text: "meter",
+    }
+    const numberField = {
+      group: "Components" as const,
+      title: "Number field",
+      href: "/docs/components/number-field",
+      hint: "A number with a range and a step.",
+      text: "Speed limits, battery thresholds",
+    }
     expect(score(meter, "battery")).toBeGreaterThan(score(numberField, "battery"))
   })
 })

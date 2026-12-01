@@ -64,7 +64,9 @@ describe("HistogramBattery", () => {
   it("says the median and the low count in words, and offers the same bins as a table", () => {
     render(<HistogramBattery />)
     const figure = screen.getByRole("figure")
-    expect(figure.getAttribute("aria-label")).toMatch(/^Dockings by battery level in 5 % steps, median \d+(\.\d+)? %, \d+ below 15 %$/)
+    expect(figure.getAttribute("aria-label")).toMatch(
+      /^Dockings by battery level in 5 % steps, median \d+(\.\d+)? %, \d+ below 15 %$/,
+    )
     expect(screen.getByText(/docked below 15 %/)).toBeTruthy()
 
     fireEvent.click(screen.getByRole("radio", { name: "Table" }))

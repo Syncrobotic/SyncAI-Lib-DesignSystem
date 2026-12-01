@@ -1,11 +1,16 @@
-// @syncrobotic/device-enrolment-demo v0.61.0 · update: npx shadcn add @syncrobotic/device-enrolment-demo --overwrite
+// @syncrobotic/device-enrolment-demo v0.64.0 · update: npx shadcn add @syncrobotic/device-enrolment-demo --overwrite
 "use client"
 
 import * as React from "react"
 import { Server } from "lucide-react"
 import type { ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { AppShell, sampleUser, type AppNavGroup } from "@/registry/syncrobotic/blocks/app-shell"
-import { DeviceEnrolmentContent, type EnrolmentFilter, type EnrolmentRequest, sampleEnrolmentRequests } from "@/registry/syncrobotic/blocks/device-enrolment"
+import {
+  DeviceEnrolmentContent,
+  type EnrolmentFilter,
+  type EnrolmentRequest,
+  sampleEnrolmentRequests,
+} from "@/registry/syncrobotic/blocks/device-enrolment"
 
 // DeviceEnrolmentContent on sample data in a sample app shell: the device-enrolment demo, to see it working or to start
 // a prototype.
@@ -17,9 +22,7 @@ const sampleNowAt = Date.parse("2026-11-21T14:00:00Z")
 /** A device console's navigation, for the sample shell. */
 export const deviceNav: AppNavGroup[] = [
   {
-    items: [
-      { label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] },
-    ],
+    items: [{ label: "Devices", href: "#devices", icon: Server, items: [{ label: "Enrolment", href: "#enrolment" }] }],
   },
 ]
 
@@ -42,7 +45,11 @@ export function DeviceEnrolment() {
         onQueryChange={setQuery}
         filter={filter}
         onFilterChange={setFilter}
-        counts={{ all: items.length, pending: items.filter((r) => r.state === "pending").length, "awaiting-claim": items.filter((r) => r.state === "awaiting-claim").length }}
+        counts={{
+          all: items.length,
+          pending: items.filter((r) => r.state === "pending").length,
+          "awaiting-claim": items.filter((r) => r.state === "awaiting-claim").length,
+        }}
         defaultSelectedId="r1"
         slug="acme-factory-tpe"
         onRegisterOffline={() => {}}

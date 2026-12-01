@@ -1,8 +1,20 @@
 import * as React from "react"
 import { act, cleanup, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { createRosConnection, isZeroTwist, zeroTwist, type RosConnection, type RosTwist } from "@/registry/syncrobotic/lib/ros"
-import { RosProvider, useRosPublisher, useRosService, useRosStatus, useRosTopic } from "@/registry/syncrobotic/hooks/use-ros"
+import {
+  createRosConnection,
+  isZeroTwist,
+  zeroTwist,
+  type RosConnection,
+  type RosTwist,
+} from "@/registry/syncrobotic/lib/ros"
+import {
+  RosProvider,
+  useRosPublisher,
+  useRosService,
+  useRosStatus,
+  useRosTopic,
+} from "@/registry/syncrobotic/hooks/use-ros"
 import { fakeRosbridge } from "./fake-rosbridge"
 
 // The hooks over a fake rosbridge: what they render, what goes on the wire, and what is left behind after unmount.
@@ -238,7 +250,9 @@ describe("useRosService", () => {
     act(() => bridge.last.open())
     let call!: (r: { data: boolean }) => Promise<{ success: boolean }>
     function Dock() {
-      const dock = useRosService<{ data: boolean }, { success: boolean }>("/dock", "std_srvs/SetBool", { timeoutMs: 3000 })
+      const dock = useRosService<{ data: boolean }, { success: boolean }>("/dock", "std_srvs/SetBool", {
+        timeoutMs: 3000,
+      })
       React.useEffect(() => {
         call = dock
       }, [dock])

@@ -5,21 +5,58 @@ import { pageMeta } from "@/site/config"
 import { Pager, TokenTable } from "@/site/doc"
 import { H2, Inline, PageTitle, textLink } from "@/site/prose"
 
-const description = "Upgrading to SYNCROBOTIC 0.63: the AI agent blocks and the two phone shells render from your data, with no sample defaults."
+const description =
+  "Upgrading to SYNCROBOTIC 0.63: the AI agent blocks and the two phone shells render from your data, with no sample defaults."
 
 export const metadata: Metadata = pageMeta({ title: "0.63 migration", description, path: "/docs/upgrading/0-63" })
 
 // Old to new, per block. Every export keeps its name; the demos (`AgentRuns`, `AgentChat`…) still run on sample data.
 const changes: [string, string, string][] = [
-  ["agent-runs", "`AgentRunsContent` showed its own sample runs.", "Pass `page`, `query`, `onQueryChange`, and `counts`; `onReview` is a promise. `Run.started` may be `startedAt` (ISO)."],
-  ["agent-trace", "`AgentTraceContent` showed one sample run.", "Pass `run` (`AgentTraceRun`); `onStop` and `onRunAgain` are promises."],
-  ["agent-approval", "`AgentApprovalContent` showed one sample proposal and decided it itself.", "Pass `proposal` (`AgentProposal`, ISO `expiresAt`); `onApprove` and `onReject(reason)` are promises; pass the decided proposal back."],
-  ["agent-chat", "`defaultTurns`, `respond` and a sample `userName` ran a scripted conversation.", "Pass `turns`; `onSend`, `onStop` and `onRegenerate` are yours: update the answer's `text` and `phase` as your stream arrives."],
-  ["agent-run-gate", "`script` played the run after a decision; `expiresAt` was a written clock time.", "Pass the `run` from your events with each gate's `decision`; `onDecide` is a promise. `expiresAt` is ISO (a written time with `expiresInMin` still works)."],
-  ["agent-run-outcome", "`run.robots` and a per-robot `retry`; `ended` and `time` written out.", "Pass `page`, `query`, `onQueryChange` and `counts`; `onRetryFailed()` retries them all. `endedAt`, `approvedBy` and each robot's `at` are ISO."],
-  ["agent-tool-permissions", "`defaultPolicies`, a password field before loosening, `calls` as an array.", "Pass `agents`, saved `policies`, `onSave` (a promise through your step-up), and the audit as `calls: { items, total }` with `callsQuery` and `agentFilter`."],
-  ["app-shell-mobile-tabs", "Sample tabs, a sample robot list and an always-on Search.", "Pass `product`, `tabs` and `children`; `active` with `onTabChange`; Search shows with `onSearch`; `user` is optional."],
-  ["app-shell-control", "Sample robots, notifications and page; the stop and release simulated inside.", "Pass `robots`, `tabs`, `onStop` and `children`; `stop`, `onRelease`, `notifications` and `unread` come from your robot and server; each tab carries its `badge`."],
+  [
+    "agent-runs",
+    "`AgentRunsContent` showed its own sample runs.",
+    "Pass `page`, `query`, `onQueryChange`, and `counts`; `onReview` is a promise. `Run.started` may be `startedAt` (ISO).",
+  ],
+  [
+    "agent-trace",
+    "`AgentTraceContent` showed one sample run.",
+    "Pass `run` (`AgentTraceRun`); `onStop` and `onRunAgain` are promises.",
+  ],
+  [
+    "agent-approval",
+    "`AgentApprovalContent` showed one sample proposal and decided it itself.",
+    "Pass `proposal` (`AgentProposal`, ISO `expiresAt`); `onApprove` and `onReject(reason)` are promises; pass the decided proposal back.",
+  ],
+  [
+    "agent-chat",
+    "`defaultTurns`, `respond` and a sample `userName` ran a scripted conversation.",
+    "Pass `turns`; `onSend`, `onStop` and `onRegenerate` are yours: update the answer's `text` and `phase` as your stream arrives.",
+  ],
+  [
+    "agent-run-gate",
+    "`script` played the run after a decision; `expiresAt` was a written clock time.",
+    "Pass the `run` from your events with each gate's `decision`; `onDecide` is a promise. `expiresAt` is ISO (a written time with `expiresInMin` still works).",
+  ],
+  [
+    "agent-run-outcome",
+    "`run.robots` and a per-robot `retry`; `ended` and `time` written out.",
+    "Pass `page`, `query`, `onQueryChange` and `counts`; `onRetryFailed()` retries them all. `endedAt`, `approvedBy` and each robot's `at` are ISO.",
+  ],
+  [
+    "agent-tool-permissions",
+    "`defaultPolicies`, a password field before loosening, `calls` as an array.",
+    "Pass `agents`, saved `policies`, `onSave` (a promise through your step-up), and the audit as `calls: { items, total }` with `callsQuery` and `agentFilter`.",
+  ],
+  [
+    "app-shell-mobile-tabs",
+    "Sample tabs, a sample robot list and an always-on Search.",
+    "Pass `product`, `tabs` and `children`; `active` with `onTabChange`; Search shows with `onSearch`; `user` is optional.",
+  ],
+  [
+    "app-shell-control",
+    "Sample robots, notifications and page; the stop and release simulated inside.",
+    "Pass `robots`, `tabs`, `onStop` and `children`; `stop`, `onRelease`, `notifications` and `unread` come from your robot and server; each tab carries its `badge`.",
+  ],
 ]
 
 const chat = `// Before 0.63: the block ran a script

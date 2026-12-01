@@ -18,6 +18,9 @@ describe("block thumbnails", () => {
   it("has every card's picture and nothing else (npm run build && npm run thumbs -- --blocks)", () => {
     const want = new Set(cards.flatMap((c) => files(c.name)))
     const have = new Set(existsSync(OUT) ? readdirSync(OUT) : [])
-    expect({ missing: [...want].filter((f) => !have.has(f)), extra: [...have].filter((f) => !want.has(f)) }).toEqual({ missing: [], extra: [] })
+    expect({ missing: [...want].filter((f) => !have.has(f)), extra: [...have].filter((f) => !want.has(f)) }).toEqual({
+      missing: [],
+      extra: [],
+    })
   })
 })

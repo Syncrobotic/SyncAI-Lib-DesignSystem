@@ -1,4 +1,4 @@
-// @syncrobotic/facets v0.58.0 · update: npx shadcn add @syncrobotic/facets --overwrite
+// @syncrobotic/facets v0.64.0 · update: npx shadcn add @syncrobotic/facets --overwrite
 "use client"
 
 import * as React from "react"
@@ -72,7 +72,11 @@ type FacetsBase = {
   labels?: Partial<FacetsLabels>
 }
 
-function useFacetValue({ value, defaultValue, onValueChange }: Pick<FacetsBase, "value" | "defaultValue" | "onValueChange">) {
+function useFacetValue({
+  value,
+  defaultValue,
+  onValueChange,
+}: Pick<FacetsBase, "value" | "defaultValue" | "onValueChange">) {
   const [own, setOwn] = React.useState<FacetValue>(defaultValue ?? {})
   const current = value ?? own
   const set = (next: FacetValue) => {
@@ -150,7 +154,9 @@ function FacetGroup({
               <ChoiceField
                 label={o.label}
                 trailing={o.count === undefined ? undefined : num(o.count)}
-                control={<Checkbox checked={picks.includes(o.value)} onCheckedChange={(c) => onPick(o.value, c === true)} />}
+                control={
+                  <Checkbox checked={picks.includes(o.value)} onCheckedChange={(c) => onPick(o.value, c === true)} />
+                }
               />
             </div>
           )
@@ -205,7 +211,9 @@ export function FacetList({
             key={f.key}
             facet={f}
             picks={picks}
-            onPick={(v, on) => setValue({ ...value, [f.key]: on ? [...picks.filter((p) => p !== v), v] : picks.filter((p) => p !== v) })}
+            onPick={(v, on) =>
+              setValue({ ...value, [f.key]: on ? [...picks.filter((p) => p !== v), v] : picks.filter((p) => p !== v) })
+            }
             max={max}
             num={num}
             labels={l}

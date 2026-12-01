@@ -1,11 +1,18 @@
-// @syncrobotic/action-rail-shell v0.53.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.64.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
 import { ArrowLeft, Ellipsis, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuMoreTrigger, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuMoreTrigger,
+  DropdownMenuTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 
 /** One action in the rail. Give `href` to navigate (through `linkAs`) or `onSelect` to act. */
 export type RailAction = {
@@ -119,11 +126,20 @@ type ActionRailShellProps = {
 }
 
 const typing = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest("input, textarea, select, [contenteditable='true'], [contenteditable=''], [role=textbox], [role=combobox], [role=spinbutton]")
+  t instanceof Element &&
+  !!t.closest(
+    "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role=textbox], [role=combobox], [role=spinbutton]",
+  )
 // Widgets that use ← themselves (tabs, radio groups, sliders, menus, grids, a carousel's tiles) keep it.
 const ownsArrows = (t: EventTarget | null) =>
-  t instanceof Element && !!t.closest("[role=tablist], [role=radiogroup], [role=slider], [role=listbox], [role=menu], [role=menubar], [role=grid], [role=tree], [role=toolbar]")
-const overlayOpen = () => !!document.querySelector("[role=dialog][data-state=open], [role=alertdialog][data-state=open], [role=menu][data-state=open], [role=listbox][data-state=open]")
+  t instanceof Element &&
+  !!t.closest(
+    "[role=tablist], [role=radiogroup], [role=slider], [role=listbox], [role=menu], [role=menubar], [role=grid], [role=tree], [role=toolbar]",
+  )
+const overlayOpen = () =>
+  !!document.querySelector(
+    "[role=dialog][data-state=open], [role=alertdialog][data-state=open], [role=menu][data-state=open], [role=listbox][data-state=open]",
+  )
 
 /** The title keeps at least this much room (or its whole width, if less) before header items stop folding and it truncates. */
 const TITLE_MIN_REM = 10
@@ -133,7 +149,17 @@ const px = (v: string) => parseFloat(v) || 0
  * A column's head row: --h-row tall with a hairline, so the hairlines of every column run on in one line. The side
  * columns draw theirs; put this first in `main` to give it the same row.
  */
-export function ActionRailColumnHeader({ title, id, children, className }: { title: string; id?: string; children?: React.ReactNode; className?: string }) {
+export function ActionRailColumnHeader({
+  title,
+  id,
+  children,
+  className,
+}: {
+  title: string
+  id?: string
+  children?: React.ReactNode
+  className?: string
+}) {
   return (
     <div
       data-slot="action-rail-column-header"
@@ -216,7 +242,9 @@ export function ActionRailShell({
       setBarHeight(el.offsetHeight)
       if (root)
         root.style.scrollPaddingBottom =
-          getComputedStyle(el).position === "fixed" ? `calc(${el.offsetHeight}px + 1rem + env(safe-area-inset-bottom))` : before
+          getComputedStyle(el).position === "fixed"
+            ? `calc(${el.offsetHeight}px + 1rem + env(safe-area-inset-bottom))`
+            : before
     })
     ro.observe(el)
     return () => {
@@ -254,11 +282,15 @@ export function ActionRailShell({
       let others = 0
       for (const child of Array.from(bar.children) as HTMLElement[]) {
         const slot = child.dataset.slot
-        if (slot === "action-rail-title" || slot === "action-rail-header-items" || slot === "action-rail-header-more") continue
+        if (slot === "action-rail-title" || slot === "action-rail-header-items" || slot === "action-rail-header-more")
+          continue
         if (child.offsetWidth > 0) others += child.offsetWidth + gap
       }
       const room = bar.clientWidth - px(style.paddingLeft) - px(style.paddingRight) - titleMin - others - gap
-      const need = (n: number) => items.slice(0, n).reduce((sum, el, i) => sum + (m.widths.get(el.dataset.item ?? "") ?? 0) + (i > 0 ? itemGap : 0), 0)
+      const need = (n: number) =>
+        items
+          .slice(0, n)
+          .reduce((sum, el, i) => sum + (m.widths.get(el.dataset.item ?? "") ?? 0) + (i > 0 ? itemGap : 0), 0)
       let count = items.length
       if (need(count) > room) {
         // Fold: the ⋯ button takes its place (until it has been measured, a square as tall as the bar).
@@ -342,7 +374,12 @@ export function ActionRailShell({
         )
     }
     return (
-      <div key={item.id} data-item={item.id} data-slot="action-rail-header-item" className={cn("flex shrink-0 items-center", i >= shown && "hidden")}>
+      <div
+        key={item.id}
+        data-item={item.id}
+        data-slot="action-rail-header-item"
+        className={cn("flex shrink-0 items-center", i >= shown && "hidden")}
+      >
         {inner ?? <span className="text-sm whitespace-nowrap text-muted-foreground">{item.label}</span>}
       </div>
     )
@@ -354,7 +391,10 @@ export function ActionRailShell({
       <ActionRailColumnHeader id={id} title={c.title}>
         {c.actions}
       </ActionRailColumnHeader>
-      <div data-slot="action-rail-column-body" className="p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain">
+      <div
+        data-slot="action-rail-column-body"
+        className="p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
+      >
         {c.children}
       </div>
     </>
@@ -391,13 +431,23 @@ export function ActionRailShell({
         {secondary.length > 0 && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" aria-label={moreLabel ?? l.moreActions} className="size-(--h-lg) lg:hidden">
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label={moreLabel ?? l.moreActions}
+                className="size-(--h-lg) lg:hidden"
+              >
                 <Ellipsis aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start">
               {secondary.map((a, i) => (
-                <DropdownMenuItem key={a.id ?? `secondary-${i}`} asChild={!!a.href && !a.disabled} disabled={a.disabled} onSelect={a.onSelect}>
+                <DropdownMenuItem
+                  key={a.id ?? `secondary-${i}`}
+                  asChild={!!a.href && !a.disabled}
+                  disabled={a.disabled}
+                  onSelect={a.onSelect}
+                >
                   {a.href && !a.disabled ? (
                     <Link href={a.href}>
                       {a.icon && <a.icon aria-hidden="true" />}
@@ -423,7 +473,9 @@ export function ActionRailShell({
       )}
 
       {secondary.length > 0 && (
-        <div className="flex flex-col gap-1 border-t border-border pt-3 max-lg:hidden">{secondary.map((a, i) => actionButton(a, false, a.id ?? `secondary-${i}`))}</div>
+        <div className="flex flex-col gap-1 border-t border-border pt-3 max-lg:hidden">
+          {secondary.map((a, i) => actionButton(a, false, a.id ?? `secondary-${i}`))}
+        </div>
       )}
     </RailTag>
   )
@@ -455,35 +507,55 @@ export function ActionRailShell({
       >
         {l.skip}
       </a>
-      <header ref={header} className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border">
+      <header
+        ref={header}
+        className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
+      >
         {onBack && (
-          <button data-slot="action-rail-back"
+          <button
+            data-slot="action-rail-back"
             type="button"
             aria-label={back}
             aria-keyshortcuts="ArrowLeft Escape"
             title={`${back} (← or Esc)`}
             onClick={onBack}
-            className="press -ml-3 flex size-(--h-md) shrink-0 items-center justify-center rounded-sm hover:bg-accent"
+            className="-ml-3 flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm hover:bg-accent"
           >
             <ArrowLeft aria-hidden="true" className="size-5" />
           </button>
         )}
         {breadcrumb && <div className="hidden min-w-0 shrink items-center gap-1 md:flex">{breadcrumb}</div>}
-        <h1 data-slot="action-rail-title" className={cn("min-w-0 truncate text-base font-bold", headerItems.length > 0 && "flex-1")}>
+        <h1
+          data-slot="action-rail-title"
+          className={cn("min-w-0 truncate text-base font-bold", headerItems.length > 0 && "flex-1")}
+        >
           <span>{title}</span>
         </h1>
         {headerItems.length > 0 && (
-          <div data-slot="action-rail-header-items" className={cn("flex shrink-0 items-center gap-2", shown === 0 && "hidden")}>
+          <div
+            data-slot="action-rail-header-items"
+            className={cn("flex shrink-0 items-center gap-2", shown === 0 && "hidden")}
+          >
             {headerItems.map(headerItem)}
           </div>
         )}
         {folded.length > 0 && (
           <DropdownMenu>
-            <DropdownMenuMoreTrigger data-slot="action-rail-header-more" aria-label={l.headerMore} title={l.headerMore} className="shrink-0" />
+            <DropdownMenuMoreTrigger
+              data-slot="action-rail-header-more"
+              aria-label={l.headerMore}
+              title={l.headerMore}
+              className="shrink-0"
+            />
             <DropdownMenuContent align="end" className="min-w-56">
               {folded.map((item) =>
                 item.href || item.onSelect ? (
-                  <DropdownMenuItem key={item.id} asChild={!!item.href && !item.disabled} disabled={item.disabled} onSelect={item.onSelect}>
+                  <DropdownMenuItem
+                    key={item.id}
+                    asChild={!!item.href && !item.disabled}
+                    disabled={item.disabled}
+                    onSelect={item.onSelect}
+                  >
                     {item.href && !item.disabled ? (
                       <Link href={item.href}>
                         {item.icon && <item.icon aria-hidden="true" />}
@@ -498,7 +570,10 @@ export function ActionRailShell({
                   </DropdownMenuItem>
                 ) : (
                   // A fact, not an action (the engine in use): read in the menu, never a stop for the arrow keys.
-                  <DropdownMenuLabel key={item.id} className="flex items-center gap-2 font-normal text-muted-foreground">
+                  <DropdownMenuLabel
+                    key={item.id}
+                    className="flex items-center gap-2 font-normal text-muted-foreground"
+                  >
                     {item.icon && <item.icon aria-hidden="true" className="size-4" />}
                     {item.label}
                   </DropdownMenuLabel>
@@ -507,22 +582,45 @@ export function ActionRailShell({
             </DropdownMenuContent>
           </DropdownMenu>
         )}
-        {actions && <div className={cn("flex shrink-0 items-center gap-2", headerItems.length === 0 && "ml-auto")}>{actions}</div>}
+        {actions && (
+          <div className={cn("flex shrink-0 items-center gap-2", headerItems.length === 0 && "ml-auto")}>{actions}</div>
+        )}
       </header>
 
-      <div className={cn("flex flex-1 items-start gap-2", workspace && "max-lg:flex-col max-lg:items-stretch lg:min-h-0 lg:items-stretch")}>
+      <div
+        className={cn(
+          "flex flex-1 items-start gap-2",
+          workspace && "max-lg:flex-col max-lg:items-stretch lg:min-h-0 lg:items-stretch",
+        )}
+      >
         {leading && (
-          <aside data-slot="action-rail-leading" aria-labelledby={leadingId} className="hidden w-72 shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex">
+          <aside
+            data-slot="action-rail-leading"
+            aria-labelledby={leadingId}
+            className="hidden w-72 shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex"
+          >
             {column(leading, leadingId)}
           </aside>
         )}
 
-        <main id={mainId} tabIndex={-1} data-slot="action-rail-main" className={cn("min-w-0 flex-1 self-stretch rounded-md bg-card p-4 ring-1 ring-border", workspace && "lg:overflow-y-auto lg:overscroll-contain")}>
+        <main
+          id={mainId}
+          tabIndex={-1}
+          data-slot="action-rail-main"
+          className={cn(
+            "min-w-0 flex-1 self-stretch rounded-md bg-card p-4 ring-1 ring-border",
+            workspace && "lg:overflow-y-auto lg:overscroll-contain",
+          )}
+        >
           {children}
         </main>
 
         {panel ? (
-          <aside data-slot="action-rail-panel" aria-labelledby={panelId} className="flex flex-col rounded-md bg-card ring-1 ring-border lg:w-90 lg:shrink-0">
+          <aside
+            data-slot="action-rail-panel"
+            aria-labelledby={panelId}
+            className="flex flex-col rounded-md bg-card ring-1 ring-border lg:w-90 lg:shrink-0"
+          >
             {column(panel, panelId)}
             {railElement}
           </aside>

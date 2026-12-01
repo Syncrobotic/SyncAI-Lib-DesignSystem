@@ -1,7 +1,12 @@
 import * as React from "react"
 import { act, cleanup, render } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { AttitudeIndicator, Gauge, type AttitudeHandle, type GaugeHandle } from "@/registry/syncrobotic/ui/attitude?react-compiler"
+import {
+  AttitudeIndicator,
+  Gauge,
+  type AttitudeHandle,
+  type GaugeHandle,
+} from "@/registry/syncrobotic/ui/attitude?react-compiler"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's own component) and the
 // instruments imported with ?react-compiler, so these check that once compiled they still connect a source once, keep one
@@ -9,7 +14,16 @@ import { AttitudeIndicator, Gauge, type AttitudeHandle, type GaugeHandle } from 
 
 beforeEach(() => {
   vi.useFakeTimers({
-    toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "requestAnimationFrame", "cancelAnimationFrame", "performance", "Date"],
+    toFake: [
+      "setTimeout",
+      "clearTimeout",
+      "setInterval",
+      "clearInterval",
+      "requestAnimationFrame",
+      "cancelAnimationFrame",
+      "performance",
+      "Date",
+    ],
   })
 })
 afterEach(() => {

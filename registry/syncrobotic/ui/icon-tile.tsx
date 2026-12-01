@@ -1,4 +1,4 @@
-// @syncrobotic/icon-tile v0.58.0 · update: npx shadcn add @syncrobotic/icon-tile --overwrite
+// @syncrobotic/icon-tile v0.64.0 · update: npx shadcn add @syncrobotic/icon-tile --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -75,6 +75,14 @@ export function IconTileDot({
   tone?: "success" | "warning" | "danger" | "neutral"
   label: string
 }) {
-  const fill = { success: "bg-foreground", warning: "bg-warning", danger: "bg-danger", neutral: "bg-muted-foreground" }[tone]
-  return <span role="img" aria-label={label} className={cn("absolute -top-1 -right-1 size-3 rounded-full ring-2 ring-background", fill, className)} />
+  const fill = { success: "bg-foreground", warning: "bg-warning", danger: "bg-danger", neutral: "bg-muted-foreground" }[
+    tone
+  ]
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      className={cn("absolute -top-1 -right-1 size-3 rounded-full ring-2 ring-background", fill, className)}
+    />
+  )
 }

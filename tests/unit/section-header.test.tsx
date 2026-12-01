@@ -56,7 +56,12 @@ describe("SectionHeader", () => {
   it("puts the id on the heading, the description under it and the actions beside it", () => {
     render(
       <section aria-labelledby="fleet">
-        <SectionHeader id="fleet" title="Fleet" description="Every robot on site." actions={<button type="button">Add robot</button>} />
+        <SectionHeader
+          id="fleet"
+          title="Fleet"
+          description="Every robot on site."
+          actions={<button type="button">Add robot</button>}
+        />
       </section>,
     )
     expect(screen.getByRole("region", { name: "Fleet" })).toBeTruthy()

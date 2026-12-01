@@ -1,4 +1,4 @@
-// @syncrobotic/robot-status-card v0.53.0 · update: npx shadcn add @syncrobotic/robot-status-card --overwrite
+// @syncrobotic/robot-status-card v0.64.0 · update: npx shadcn add @syncrobotic/robot-status-card --overwrite
 import { Battery, BatteryCharging, MapPin, Navigation, Wifi, WifiOff } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
@@ -72,8 +72,7 @@ export function RobotStatusCard({
             value: (
               <span className="flex flex-wrap items-center gap-2">
                 <BatteryIcon aria-hidden="true" className="size-4" />
-                {robot.battery} %
-                {low && <InlineStatus status="warning">Low</InlineStatus>}
+                {robot.battery} %{low && <InlineStatus status="warning">Low</InlineStatus>}
               </span>
             ),
           },
@@ -81,7 +80,11 @@ export function RobotStatusCard({
             label: "Connection",
             value: (
               <span className={cn("flex items-center gap-2", !robot.online && "text-muted-foreground")}>
-                {robot.online ? <Wifi aria-hidden="true" className="size-4" /> : <WifiOff aria-hidden="true" className="size-4" />}
+                {robot.online ? (
+                  <Wifi aria-hidden="true" className="size-4" />
+                ) : (
+                  <WifiOff aria-hidden="true" className="size-4" />
+                )}
                 {robot.online ? (robot.signal ?? "Online") : "Offline"}
               </span>
             ),

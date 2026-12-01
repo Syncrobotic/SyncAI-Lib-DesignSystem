@@ -5,7 +5,9 @@ const prefetch = vi.fn()
 vi.mock("next/navigation", () => ({ useRouter: () => ({ prefetch }), usePathname: () => "/docs/components" }))
 // next/link as a plain anchor that keeps its prefetch prop, so the test can read it.
 vi.mock("next/link", () => ({
-  default: ({ prefetch: p, ...props }: React.ComponentProps<"a"> & { prefetch?: boolean | null }) => <a data-prefetch={String(p)} {...props} />,
+  default: ({ prefetch: p, ...props }: React.ComponentProps<"a"> & { prefetch?: boolean | null }) => (
+    <a data-prefetch={String(p)} {...props} />
+  ),
 }))
 
 import ComponentsIndex from "../../app/(site)/(docs)/docs/components/page"
@@ -35,7 +37,11 @@ describe("/docs/components loading", () => {
 
   it("gives every picture its size and a sizes list for the card's width", () => {
     const bad = imgs.filter(
-      (i) => i.getAttribute("width") !== "400" || i.getAttribute("height") !== "250" || !/ 800w$/.test(i.getAttribute("srcset") ?? "") || !/calc\(100vw - 2rem\)$/.test(i.getAttribute("sizes") ?? ""),
+      (i) =>
+        i.getAttribute("width") !== "400" ||
+        i.getAttribute("height") !== "250" ||
+        !/ 800w$/.test(i.getAttribute("srcset") ?? "") ||
+        !/calc\(100vw - 2rem\)$/.test(i.getAttribute("sizes") ?? ""),
     )
     expect(bad.map((i) => i.getAttribute("src"))).toEqual([])
   })
@@ -44,6 +50,9 @@ describe("/docs/components loading", () => {
     expect(cards.filter((a) => a.dataset.prefetch !== "false").map((a) => a.getAttribute("href"))).toEqual([])
     fireEvent.pointerEnter(cards[3])
     fireEvent.focus(cards[4])
-    expect(prefetch.mock.calls.map(([href]) => href)).toEqual([cards[3].getAttribute("href"), cards[4].getAttribute("href")])
+    expect(prefetch.mock.calls.map(([href]) => href)).toEqual([
+      cards[3].getAttribute("href"),
+      cards[4].getAttribute("href"),
+    ])
   })
 })

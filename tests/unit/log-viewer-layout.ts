@@ -7,7 +7,8 @@ import { vi } from "vitest"
 export function layOut() {
   const grid = (el: Element) => el.getAttribute("role") === "treegrid"
   const line = (el: Element) => el.getAttribute("role") === "row" && el.hasAttribute("data-index")
-  const spacerHeight = (el: Element) => parseFloat((el.querySelector(":scope > .relative") as HTMLElement | null)?.style.height ?? "0") || 0
+  const spacerHeight = (el: Element) =>
+    parseFloat((el.querySelector(":scope > .relative") as HTMLElement | null)?.style.height ?? "0") || 0
   const scrollHeight = (el: Element) => Math.max(360, spacerHeight(el))
   const tops = new WeakMap<Element, number>()
   const setTop = (el: HTMLElement, value: number) => {

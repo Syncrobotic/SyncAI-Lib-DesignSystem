@@ -1,4 +1,4 @@
-// @syncrobotic/dialog v0.53.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
+// @syncrobotic/dialog v0.64.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
 "use client"
 
 import * as React from "react"
@@ -22,7 +22,10 @@ export function DialogOverlay({ className, ...props }: React.ComponentProps<type
   return (
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
-      className={cn("fixed inset-0 z-50 bg-(--scrim) data-[state=open]:animate-fade-in data-[state=closed]:animate-disappear", className)}
+      className={cn(
+        "fixed inset-0 z-50 bg-(--scrim) data-[state=closed]:animate-disappear data-[state=open]:animate-fade-in",
+        className,
+      )}
       {...props}
     />
   )
@@ -59,7 +62,7 @@ export function DialogContent({
         className={cn(
           "fixed inset-x-4 top-1/2 z-50 mx-auto flex max-w-md -translate-y-1/2 flex-col gap-4",
           "rounded-lg bg-popover p-6 text-popover-foreground shadow-overlay ring-1 ring-border",
-          "data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+          "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           className,
         )}
         {...props}
@@ -68,7 +71,7 @@ export function DialogContent({
         {showClose && (
           <DialogPrimitive.Close
             aria-label={closeLabel ?? l.close}
-            className="press absolute top-2 right-2 flex size-(--h-md) items-center justify-center rounded-sm text-muted-foreground hover:bg-accent"
+            className="absolute top-2 right-2 flex size-(--h-md) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent"
           >
             <X aria-hidden="true" className="size-5" />
           </DialogPrimitive.Close>
@@ -83,7 +86,13 @@ export function DialogHeader({ className, ...props }: React.ComponentProps<"div"
 }
 
 export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="dialog-footer" className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />
+  return (
+    <div
+      data-slot="dialog-footer"
+      className={cn("flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)}
+      {...props}
+    />
+  )
 }
 
 export function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
@@ -91,5 +100,11 @@ export function DialogTitle({ className, ...props }: React.ComponentProps<typeof
 }
 
 export function DialogDescription({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Description>) {
-  return <DialogPrimitive.Description data-slot="dialog-description" className={cn("text-sm text-muted-foreground", className)} {...props} />
+  return (
+    <DialogPrimitive.Description
+      data-slot="dialog-description"
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
+  )
 }

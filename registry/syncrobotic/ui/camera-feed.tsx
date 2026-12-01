@@ -1,8 +1,19 @@
-// @syncrobotic/camera-feed v0.53.0 · update: npx shadcn add @syncrobotic/camera-feed --overwrite
+// @syncrobotic/camera-feed v0.64.0 · update: npx shadcn add @syncrobotic/camera-feed --overwrite
 "use client"
 
 import * as React from "react"
-import { Camera, Maximize, Minimize, Pause, Play, RotateCw, TriangleAlert, VideoOff, Volume2, VolumeX } from "lucide-react"
+import {
+  Camera,
+  Maximize,
+  Minimize,
+  Pause,
+  Play,
+  RotateCw,
+  TriangleAlert,
+  VideoOff,
+  Volume2,
+  VolumeX,
+} from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
@@ -102,7 +113,14 @@ export function CameraFeedStateLine({
 }) {
   const l = { ...defaultCameraFeedLabels, ...labels }
   return (
-    <p data-slot="camera-feed-state" className={cn("flex items-center gap-2", state === "stalled" ? "text-warning" : "text-muted-foreground", className)}>
+    <p
+      data-slot="camera-feed-state"
+      className={cn(
+        "flex items-center gap-2",
+        state === "stalled" ? "text-warning" : "text-muted-foreground",
+        className,
+      )}
+    >
       {state === "connecting" ? (
         <span aria-hidden="true" className="flex">
           <Spinner className="size-4 text-muted-foreground" delay={0} label={l.connectingLong} />
@@ -440,7 +458,11 @@ export function CameraFeed({
         </span>
       )}
 
-      <div data-slot="camera-feed-header" hidden={bare} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+      <div
+        data-slot="camera-feed-header"
+        hidden={bare}
+        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm"
+      >
         <p className="min-w-0">
           <span className="font-medium">{label}</span>
           {source && <span className="text-muted-foreground"> · {source}</span>}
@@ -500,7 +522,8 @@ export function CameraFeed({
               <ViewportPanel as="p" className="flex items-center gap-2 text-center">
                 <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
                 <span>
-                  <span className="font-medium">{l.stalled}</span> · <span className="tabular-nums">{l.lastFrame(lastFrameTime)}</span>
+                  <span className="font-medium">{l.stalled}</span> ·{" "}
+                  <span className="tabular-nums">{l.lastFrame(lastFrameTime)}</span>
                 </span>
               </ViewportPanel>
             </ViewportOverlay>
@@ -521,7 +544,9 @@ export function CameraFeed({
                 <VideoOff aria-hidden="true" className="size-6 text-muted-foreground" />
                 <p className="text-sm text-pretty">
                   <span className="font-medium">{state === "offline" ? l.offline : l.noCamera}</span>
-                  {state === "offline" && offlineReason && <span className="block text-muted-foreground">{offlineReason}</span>}
+                  {state === "offline" && offlineReason && (
+                    <span className="block text-muted-foreground">{offlineReason}</span>
+                  )}
                 </p>
                 {state === "offline" && !bare && (onRetry || (videoError && src && !stream)) && (
                   <Button variant="outline" onClick={retry}>
@@ -542,7 +567,12 @@ export function CameraFeed({
                 shown ? "opacity-100" : "pointer-events-none opacity-0",
               )}
             >
-              <Button variant="ghost" size="icon" aria-label={paused ? l.resumeView : l.pauseView} onClick={togglePause}>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label={paused ? l.resumeView : l.pauseView}
+                onClick={togglePause}
+              >
                 {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
               </Button>
               {audio && (
@@ -557,7 +587,12 @@ export function CameraFeed({
                 </Button>
               )}
               {canFullscreen && (
-                <Button variant="ghost" size="icon" aria-label={fullscreen ? l.exitFullscreen : l.fullscreen} onClick={toggleFullscreen}>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={fullscreen ? l.exitFullscreen : l.fullscreen}
+                  onClick={toggleFullscreen}
+                >
                   {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
                 </Button>
               )}

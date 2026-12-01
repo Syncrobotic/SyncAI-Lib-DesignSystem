@@ -1,4 +1,4 @@
-// @syncrobotic/console-overview v0.61.0 · update: npx shadcn add @syncrobotic/console-overview --overwrite
+// @syncrobotic/console-overview v0.64.0 · update: npx shadcn add @syncrobotic/console-overview --overwrite
 "use client"
 
 import * as React from "react"
@@ -131,7 +131,14 @@ export function ConsoleOverviewContent({
       )}
       {stats && stats.length > 0 && <StatsCards stats={stats} />}
       <section aria-labelledby={`${id}-robots`} className="flex min-w-0 flex-col gap-4">
-        <SectionHeader id={`${id}-robots`} title={l.robots} count={fleet.state === undefined || fleet.state === "ready" ? (fleet.counts?.all ?? fleet.page.total) : undefined} locale={locale} />
+        <SectionHeader
+          id={`${id}-robots`}
+          title={l.robots}
+          count={
+            fleet.state === undefined || fleet.state === "ready" ? (fleet.counts?.all ?? fleet.page.total) : undefined
+          }
+          locale={locale}
+        />
         <FleetTableContent locale={locale} {...fleet} />
       </section>
       {/* The stop for every robot on the site sticks to the bottom of the scrolling page (full width on a phone, the
@@ -149,7 +156,13 @@ export function ConsoleOverviewContent({
               onRelease={stop.onRelease}
             />
           ) : (
-            <StopButton state={stop.state} tag={l.stopTag} onStop={stop.onStop} onStopAll={stop.onStopAll} labels={l.stop} />
+            <StopButton
+              state={stop.state}
+              tag={l.stopTag}
+              onStop={stop.onStop}
+              onStopAll={stop.onStopAll}
+              labels={l.stop}
+            />
           )}
         </div>
       )}
@@ -158,7 +171,32 @@ export function ConsoleOverviewContent({
 }
 
 export const sampleConsoleAlarms: AlarmData[] = [
-  { id: "a1", priority: "low", title: "Lidar cleaning due", source: "Patrol dog 2B10", time: "13:40:12", active: true, acknowledged: true, acknowledgedAt: "13:42" },
-  { id: "a2", priority: "high", title: "Battery 14 %, 12 min left", source: "Patrol dog 9C44", time: "14:01:05", active: true, acknowledged: false },
-  { id: "a3", priority: "critical", title: "Emergency stop · Warehouse", source: "Patrol dog 4D21", time: "14:02:31", active: true, acknowledged: false },
+  {
+    id: "a1",
+    priority: "low",
+    title: "Lidar cleaning due",
+    source: "Patrol dog 2B10",
+    time: "13:40:12",
+    active: true,
+    acknowledged: true,
+    acknowledgedAt: "13:42",
+  },
+  {
+    id: "a2",
+    priority: "high",
+    title: "Battery 14 %, 12 min left",
+    source: "Patrol dog 9C44",
+    time: "14:01:05",
+    active: true,
+    acknowledged: false,
+  },
+  {
+    id: "a3",
+    priority: "critical",
+    title: "Emergency stop · Warehouse",
+    source: "Patrol dog 4D21",
+    time: "14:02:31",
+    active: true,
+    acknowledged: false,
+  },
 ]

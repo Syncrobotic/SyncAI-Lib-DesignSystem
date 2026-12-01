@@ -106,7 +106,12 @@ describe("AgentChatSheet", () => {
 
   it("sits beside the page on a wide screen: no scrim, and working on the page leaves it open", async () => {
     vi.spyOn(window, "matchMedia").mockImplementation(
-      (q: string) => ({ matches: q.includes("64rem"), addEventListener: () => {}, removeEventListener: () => {} }) as unknown as MediaQueryList,
+      (q: string) =>
+        ({
+          matches: q.includes("64rem"),
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
     )
     render(<AgentChatSheet />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Ask the assistant" })))

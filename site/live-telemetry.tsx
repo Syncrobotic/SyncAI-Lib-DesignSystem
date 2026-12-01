@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { StreamingChart, type StreamingChartConfig, type StreamingChartHandle, type StreamingChartPush } from "@/registry/syncrobotic/ui/streaming-chart"
+import {
+  StreamingChart,
+  type StreamingChartConfig,
+  type StreamingChartHandle,
+  type StreamingChartPush,
+} from "@/registry/syncrobotic/ui/streaming-chart"
 import { EPOCH, noise, useLive } from "./live"
 
 // Telemetry for the home page: a patrol robot's two drive motors, one reading every 2 s (a slow radio link), in a one-minute

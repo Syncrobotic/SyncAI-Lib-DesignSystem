@@ -7,7 +7,12 @@ function block(selector: string) {
   const start = css.indexOf(`${selector} {`)
   const body = css.slice(start, css.indexOf("\n}", start))
   // A brand input (`var(--brand-primary, #09090b)`) reads as the kit's own value: the docs show the default theme.
-  return Object.fromEntries([...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim().replace(/^var\(--brand-[\w-]+,\s*(.+)\)$/, "$1")]))
+  return Object.fromEntries(
+    [...body.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [
+      m[1],
+      m[2].trim().replace(/^var\(--brand-[\w-]+,\s*(.+)\)$/, "$1"),
+    ]),
+  )
 }
 
 const light = block(":root")
@@ -25,7 +30,10 @@ export function color(name: string) {
     const ref = v.match(/^var\(--([\w-]+)\)$/)
     return ref ? resolve(map[ref[1]], map) : v
   }
-  return Object.fromEntries(Object.entries(modes).map(([m, map]) => [m, resolve(map[name], map)])) as Record<Mode, string>
+  return Object.fromEntries(Object.entries(modes).map(([m, map]) => [m, resolve(map[name], map)])) as Record<
+    Mode,
+    string
+  >
 }
 
 export const themeValue = (name: string) => theme[name] ?? light[name]

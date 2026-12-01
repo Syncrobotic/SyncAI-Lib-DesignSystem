@@ -10,12 +10,60 @@ const deg = (d: number) => (d * Math.PI) / 180
 
 // A UR10e-like 6-DOF arm: limits are ±360° on most joints and ±180° on the elbow, effort limits from its datasheet.
 const arm: JointStateJoint[] = [
-  { name: "shoulder_pan_joint", position: deg(42), lower: deg(-360), upper: deg(360), velocity: deg(12.5), effort: 41.2, effortLimit: 330 },
-  { name: "shoulder_lift_joint", position: deg(-87.3), lower: deg(-360), upper: deg(360), velocity: deg(-4), effort: 152.6, effortLimit: 330 },
-  { name: "elbow_joint", position: deg(91.4), lower: deg(-180), upper: deg(180), velocity: deg(3.2), effort: 63.8, effortLimit: 150 },
-  { name: "wrist_1_joint", position: deg(-94.1), lower: deg(-360), upper: deg(360), velocity: 0, effort: 9.1, effortLimit: 56 },
-  { name: "wrist_2_joint", position: deg(-90), lower: deg(-360), upper: deg(360), velocity: 0, effort: 3.4, effortLimit: 56 },
-  { name: "wrist_3_joint", position: deg(0.4), lower: deg(-360), upper: deg(360), velocity: deg(30), effort: 0.8, effortLimit: 56 },
+  {
+    name: "shoulder_pan_joint",
+    position: deg(42),
+    lower: deg(-360),
+    upper: deg(360),
+    velocity: deg(12.5),
+    effort: 41.2,
+    effortLimit: 330,
+  },
+  {
+    name: "shoulder_lift_joint",
+    position: deg(-87.3),
+    lower: deg(-360),
+    upper: deg(360),
+    velocity: deg(-4),
+    effort: 152.6,
+    effortLimit: 330,
+  },
+  {
+    name: "elbow_joint",
+    position: deg(91.4),
+    lower: deg(-180),
+    upper: deg(180),
+    velocity: deg(3.2),
+    effort: 63.8,
+    effortLimit: 150,
+  },
+  {
+    name: "wrist_1_joint",
+    position: deg(-94.1),
+    lower: deg(-360),
+    upper: deg(360),
+    velocity: 0,
+    effort: 9.1,
+    effortLimit: 56,
+  },
+  {
+    name: "wrist_2_joint",
+    position: deg(-90),
+    lower: deg(-360),
+    upper: deg(360),
+    velocity: 0,
+    effort: 3.4,
+    effortLimit: 56,
+  },
+  {
+    name: "wrist_3_joint",
+    position: deg(0.4),
+    lower: deg(-360),
+    upper: deg(360),
+    velocity: deg(30),
+    effort: 0.8,
+    effortLimit: 56,
+  },
 ]
 
 /**
@@ -42,7 +90,11 @@ export const JointStateDefault: S = {
 }
 
 const nearLimit: JointStateJoint[] = arm.map((j) =>
-  j.name === "elbow_joint" ? { ...j, position: deg(168.5), velocity: deg(6) } : j.name === "wrist_3_joint" ? { ...j, position: deg(-349) } : j,
+  j.name === "elbow_joint"
+    ? { ...j, position: deg(168.5), velocity: deg(6) }
+    : j.name === "wrist_3_joint"
+      ? { ...j, position: deg(-349) }
+      : j,
 )
 
 /** The elbow and the last wrist joint inside the 5 % margin: each says which limit, in words, beside a warning triangle. */
@@ -73,8 +125,25 @@ export const JointStateAtLimit: S = {
 // continuous joint (no limits) for the tool spindle.
 const gantry: JointStateJoint[] = [
   { name: "rail_x", unit: "m", position: 1.2405, lower: 0, upper: 3.2, velocity: 0.25, effort: 120, effortLimit: 800 },
-  { name: "lift_z", unit: "m", position: 0.3125, lower: 0, upper: 0.9, velocity: -0.02, effort: 310, effortLimit: 1200 },
-  { name: "wrist_yaw", position: deg(-35), lower: deg(-170), upper: deg(170), velocity: 0, effort: 2.4, effortLimit: 28 },
+  {
+    name: "lift_z",
+    unit: "m",
+    position: 0.3125,
+    lower: 0,
+    upper: 0.9,
+    velocity: -0.02,
+    effort: 310,
+    effortLimit: 1200,
+  },
+  {
+    name: "wrist_yaw",
+    position: deg(-35),
+    lower: deg(-170),
+    upper: deg(170),
+    velocity: 0,
+    effort: 2.4,
+    effortLimit: 28,
+  },
   { name: "gripper_finger", unit: "m", position: 0.0398, lower: 0, upper: 0.04, velocity: 0, effort: 38 },
   { name: "tool_spindle", position: deg(1250), velocity: deg(720) },
 ]
@@ -91,7 +160,12 @@ export const JointStateMixed: S = {
 export const JointStateStale: S = {
   render: () => (
     // The robot's stamp never moves, so after a second the panel is stale, and it reads 14:02:31 in any time zone.
-    <JointState label="Arm 2 · UR10e" joints={arm} updatedAt={new Date(2026, 10, 21, 14, 2, 31).getTime()} className="w-3xl max-w-full" />
+    <JointState
+      label="Arm 2 · UR10e"
+      joints={arm}
+      updatedAt={new Date(2026, 10, 21, 14, 2, 31).getTime()}
+      className="w-3xl max-w-full"
+    />
   ),
 }
 

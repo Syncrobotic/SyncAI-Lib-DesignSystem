@@ -1,4 +1,4 @@
-// @syncrobotic/settings-webhooks v0.55.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
+// @syncrobotic/settings-webhooks v0.64.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
 "use client"
 
 import * as React from "react"
@@ -24,14 +24,28 @@ import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { Code } from "@/registry/syncrobotic/ui/code"
 import { CodeBlock } from "@/registry/syncrobotic/ui/code-block"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 
 export type WebhookEventType = { key: string; label: string; hint: string }
 
@@ -163,7 +177,8 @@ export const defaultSettingsWebhooksLabels: SettingsWebhooksLabels = {
   copyNow: "Copy the signing secret now",
   copyNewNow: "Copy the new signing secret now",
   secretFor: "For",
-  copyBody: "Your server uses it to check that events come from us. You will not see it again; if you lose it, rotate it.",
+  copyBody:
+    "Your server uses it to check that events come from us. You will not see it again; if you lose it, rotate it.",
   secretTitle: "Signing secret",
   copySecret: "Copy the signing secret",
   done: "Done, I have copied it",
@@ -240,15 +255,25 @@ const delivered = (d: WebhookDelivery) => d.status !== null && d.status >= 200 &
 
 /** "Today, 14:02", "Yesterday, 22:40" or "18 Nov, 08:30", in the reader's time zone. */
 function useWhen(l: SettingsWebhooksLabels, now: number, locale?: string, timeZone?: string) {
-  const day = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d)
-  const time = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+  const day = (d: Date) =>
+    new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(d)
+  const time = new Intl.DateTimeFormat(locale ?? "en-GB", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
   const date = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, day: "numeric", month: "short" })
   const today = day(new Date(now))
   const yesterday = day(new Date(now - 86_400_000))
   return (iso: string) => {
     const d = new Date(iso)
     const k = day(d)
-    return k === today ? l.today(time.format(d)) : k === yesterday ? l.yesterday(time.format(d)) : `${date.format(d)}, ${time.format(d)}`
+    return k === today
+      ? l.today(time.format(d))
+      : k === yesterday
+        ? l.yesterday(time.format(d))
+        : `${date.format(d)}, ${time.format(d)}`
   }
 }
 
@@ -266,31 +291,60 @@ function validateUrl(value: string, taken: string[], l: SettingsWebhooksLabels) 
   return undefined
 }
 
-function EndpointStatus({ endpoint: e, l, when }: { endpoint: WebhookEndpoint; l: SettingsWebhooksLabels; when: (iso: string) => string }) {
+function EndpointStatus({
+  endpoint: e,
+  l,
+  when,
+}: {
+  endpoint: WebhookEndpoint
+  l: SettingsWebhooksLabels
+  when: (iso: string) => string
+}) {
   // Calm states are grey; only a failing endpoint needs someone, so only it gets colour: its shape and the word Failing.
   // Since when and the last error are the details, in grey.
   const detail =
     e.status === "failing"
-      ? [e.failingSince && l.since(when(e.failingSince)), e.lastError && l.lastError(e.lastError)].filter(Boolean).join(" · ")
+      ? [e.failingSince && l.since(when(e.failingSince)), e.lastError && l.lastError(e.lastError)]
+          .filter(Boolean)
+          .join(" · ")
       : e.status === "disabled"
         ? l.noEvents
         : undefined
   return (
     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <InlineStatus status={e.status === "failing" ? "danger" : e.status === "active" ? "normal" : "offline"}>{l.status[e.status]}</InlineStatus>
+      <InlineStatus status={e.status === "failing" ? "danger" : e.status === "active" ? "normal" : "offline"}>
+        {l.status[e.status]}
+      </InlineStatus>
       {detail && <span className="text-xs text-muted-foreground">{detail}</span>}
     </span>
   )
 }
 
-function DeliveryRow({ delivery: d, l, when }: { delivery: WebhookDelivery; l: SettingsWebhooksLabels; when: (iso: string) => string }) {
+function DeliveryRow({
+  delivery: d,
+  l,
+  when,
+}: {
+  delivery: WebhookDelivery
+  l: SettingsWebhooksLabels
+  when: (iso: string) => string
+}) {
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
   const ok = delivered(d)
   const summary = (
     <>
-      <span className={cn("flex items-center gap-2 text-sm whitespace-nowrap tabular-nums", ok ? "text-muted-foreground" : "text-danger")}>
-        {ok ? <CircleCheck aria-hidden="true" className="size-4 shrink-0" /> : <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
+      <span
+        className={cn(
+          "flex items-center gap-2 text-sm whitespace-nowrap tabular-nums",
+          ok ? "text-muted-foreground" : "text-danger",
+        )}
+      >
+        {ok ? (
+          <CircleCheck aria-hidden="true" className="size-4 shrink-0" />
+        ) : (
+          <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+        )}
         {d.status ?? l.noAnswer}
         {!ok && (
           <>
@@ -304,7 +358,8 @@ function DeliveryRow({ delivery: d, l, when }: { delivery: WebhookDelivery; l: S
           <Code>{d.event}</Code>
         </span>
         <span className="text-xs text-muted-foreground tabular-nums">
-          <time dateTime={d.at}>{when(d.at)}</time> · {d.status === null ? l.timedOut(d.durationMs / 1000) : l.ms(d.durationMs)}
+          <time dateTime={d.at}>{when(d.at)}</time> ·{" "}
+          {d.status === null ? l.timedOut(d.durationMs / 1000) : l.ms(d.durationMs)}
         </span>
       </span>
     </>
@@ -321,11 +376,21 @@ function DeliveryRow({ delivery: d, l, when }: { delivery: WebhookDelivery; l: S
     )
   return (
     <li className="border-b border-border last:border-b-0">
-      <button data-slot="settings-webhooks-delivery" type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen((o) => !o)} className={cn("press hover:bg-accent", grid)}>
+      <button
+        data-slot="settings-webhooks-delivery"
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className={cn("press hover:bg-accent", grid)}
+      >
         {summary}
         <ChevronDown
           aria-hidden="true"
-          className={cn("size-5 text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-standard)", open && "rotate-180")}
+          className={cn(
+            "size-5 text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-standard)",
+            open && "rotate-180",
+          )}
         />
         <span className="sr-only">{open ? l.hideResponse : l.showResponse}</span>
       </button>
@@ -392,7 +457,16 @@ function AddEndpoint({
         </SheetHeader>
         <form id="add-endpoint" noValidate onSubmit={(e) => void submit(e)} className="flex flex-col gap-4">
           <Field label={l.url} hint={l.urlHint} error={errors.url}>
-            <Input ref={urlRef} type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://" value={url} onChange={(e) => setUrl(e.target.value)} />
+            <Input
+              ref={urlRef}
+              type="url"
+              inputMode="url"
+              autoComplete="off"
+              spellCheck={false}
+              placeholder="https://"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+            />
           </Field>
           <FieldSet legend={l.events} error={errors.events}>
             {events.map((ev) => (
@@ -431,7 +505,17 @@ function AddEndpoint({
   )
 }
 
-function DeleteEndpoint({ endpoint, onDelete, l, allowed }: { endpoint: WebhookEndpoint; onDelete: () => void; l: SettingsWebhooksLabels; allowed: boolean }) {
+function DeleteEndpoint({
+  endpoint,
+  onDelete,
+  l,
+  allowed,
+}: {
+  endpoint: WebhookEndpoint
+  onDelete: () => void
+  l: SettingsWebhooksLabels
+  allowed: boolean
+}) {
   const name = host(endpoint.url)
   const [typed, setTyped] = React.useState("")
   return (
@@ -577,13 +661,20 @@ export function SettingsWebhooksContent({
     setSaid("")
     await run(async () => {
       const d = await onSendTest(e)
-      if (d) setSaid(delivered(d) ? l.testDelivered(d.durationMs) : l.testFailed(host(e.url), d.status === null ? l.noAnswer : String(d.status)))
+      if (d)
+        setSaid(
+          delivered(d)
+            ? l.testDelivered(d.durationMs)
+            : l.testFailed(host(e.url), d.status === null ? l.noAnswer : String(d.status)),
+        )
     })
     setTesting(false)
   }
 
   const addButton = (taken: string[]) =>
-    showWrites && <AddEndpoint allowed={mayWrite} taken={taken} events={events} defaultEvents={defaultEvents} onAdd={add} l={l} />
+    showWrites && (
+      <AddEndpoint allowed={mayWrite} taken={taken} events={events} defaultEvents={defaultEvents} onAdd={add} l={l} />
+    )
 
   return (
     <section aria-labelledby="webhooks-title" className="flex flex-col gap-4">
@@ -591,7 +682,9 @@ export function SettingsWebhooksContent({
         id="webhooks-title"
         title={l.title}
         description={l.description}
-        actions={state === "ready" && endpoints.items.length > 0 && !secret && addButton(endpoints.items.map((e) => e.url))}
+        actions={
+          state === "ready" && endpoints.items.length > 0 && !secret && addButton(endpoints.items.map((e) => e.url))
+        }
       />
 
       {/* Read out only: what changed is already on screen (a new delivery at the top, an endpoint gone). */}
@@ -642,7 +735,7 @@ export function SettingsWebhooksContent({
                           setSaid("")
                         }}
                         className={cn(
-                          "press flex w-full items-start gap-2 px-4 py-3 text-left hover:bg-accent in-[li:first-child]:rounded-t-md in-[li:last-child]:rounded-b-md",
+                          "flex w-full press items-start gap-2 px-4 py-3 text-left hover:bg-accent in-[li:first-child]:rounded-t-md in-[li:last-child]:rounded-b-md",
                           current && "bg-accent",
                         )}
                       >
@@ -678,7 +771,13 @@ export function SettingsWebhooksContent({
                   <div className="flex flex-wrap gap-2">
                     {onSendTest && (
                       <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                        <Button size="sm" variant="secondary" loading={testing} disabled={selected.status === "disabled"} onClick={() => void sendTest(selected)}>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          loading={testing}
+                          disabled={selected.status === "disabled"}
+                          onClick={() => void sendTest(selected)}
+                        >
                           <Send aria-hidden="true" />
                           {l.sendTest}
                         </Button>
@@ -686,7 +785,11 @@ export function SettingsWebhooksContent({
                     )}
                     {onSetEnabled && (
                       <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>
-                        <Button size="sm" variant="outline" onClick={() => void run(() => onSetEnabled(selected, selected.status === "disabled"))}>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() => void run(() => onSetEnabled(selected, selected.status === "disabled"))}
+                        >
                           {selected.status === "disabled" ? l.enable : l.disable}
                         </Button>
                       </PermissionGate>
@@ -737,8 +840,16 @@ export function SettingsWebhooksContent({
                     )}
                   </div>
                 )}
-                {selected.status === "disabled" && onSendTest && mayWrite && <p className="text-xs text-muted-foreground">{l.enableToTest}</p>}
-                <DataState state={deliveriesState === "empty" ? "ready" : deliveriesState} error={deliveriesError} onRetry={onDeliveriesRetry} size="inline" labels={l.data}>
+                {selected.status === "disabled" && onSendTest && mayWrite && (
+                  <p className="text-xs text-muted-foreground">{l.enableToTest}</p>
+                )}
+                <DataState
+                  state={deliveriesState === "empty" ? "ready" : deliveriesState}
+                  error={deliveriesError}
+                  onRetry={onDeliveriesRetry}
+                  size="inline"
+                  labels={l.data}
+                >
                   <Card className="gap-0 p-0">
                     {!deliveries || deliveries.items.length === 0 ? (
                       <EmptyState icon={Send} title={l.noDeliveries} description={l.noDeliveriesBody} />
@@ -751,15 +862,18 @@ export function SettingsWebhooksContent({
                     )}
                   </Card>
                 </DataState>
-                {deliveries && deliveriesQuery && onDeliveriesQueryChange && deliveries.total > deliveriesQuery.limit && (
-                  <Pagination
-                    page={deliveriesQuery.page - 1}
-                    pageSize={deliveriesQuery.limit}
-                    total={deliveries.total}
-                    onPageChange={(p) => onDeliveriesQueryChange({ ...deliveriesQuery, page: p + 1 })}
-                    locale={locale}
-                  />
-                )}
+                {deliveries &&
+                  deliveriesQuery &&
+                  onDeliveriesQueryChange &&
+                  deliveries.total > deliveriesQuery.limit && (
+                    <Pagination
+                      page={deliveriesQuery.page - 1}
+                      pageSize={deliveriesQuery.limit}
+                      total={deliveries.total}
+                      onPageChange={(p) => onDeliveriesQueryChange({ ...deliveriesQuery, page: p + 1 })}
+                      locale={locale}
+                    />
+                  )}
               </section>
             )}
           </>
@@ -822,7 +936,8 @@ export const sampleEndpoints: WebhookEndpoint[] = [
 ]
 
 // The sample's stand-in for the server. A real secret comes from your API once, in the create or rotate response.
-const fakeSecret = (seed: string) => `whsec_${(seed.length * 104729).toString(36)}${"Hq7Vt2KmXc9RbZ4pWn8Ls3Jd".slice(0, 24)}`
+const fakeSecret = (seed: string) =>
+  `whsec_${(seed.length * 104729).toString(36)}${"Hq7Vt2KmXc9RbZ4pWn8Ls3Jd".slice(0, 24)}`
 
 /**
  * Webhook endpoints with their events and state: adding one with its signing secret shown once, test events, recent
@@ -842,7 +957,8 @@ export function SettingsWebhooks({
   const [endpoints, setEndpoints] = React.useState(initial)
   const [selectedId, setSelectedId] = React.useState(initial[0]?.id)
   const selected = endpoints.find((e) => e.id === selectedId)
-  const update = (id: string, change: (e: WebhookEndpoint) => WebhookEndpoint) => setEndpoints((all) => all.map((e) => (e.id === id ? change(e) : e)))
+  const update = (id: string, change: (e: WebhookEndpoint) => WebhookEndpoint) =>
+    setEndpoints((all) => all.map((e) => (e.id === id ? change(e) : e)))
   const list = selected?.deliveries ?? []
 
   return (

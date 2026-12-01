@@ -61,7 +61,14 @@ describe("Calendar", () => {
 
   it("refuses a disabled day: the button is disabled, struck through, and a click selects nothing", () => {
     let picked: Date | undefined
-    render(<Calendar mode="single" month={november} disabled={{ before: new Date(2026, 10, 10) }} onSelect={(d) => (picked = d)} />)
+    render(
+      <Calendar
+        mode="single"
+        month={november}
+        disabled={{ before: new Date(2026, 10, 10) }}
+        onSelect={(d) => (picked = d)}
+      />,
+    )
     const off = day("9 November 2026")
     expect((off as HTMLButtonElement).disabled).toBe(true)
     expect(off.className).toContain("line-through")
@@ -142,7 +149,14 @@ describe("DatePicker and DateRangePicker", () => {
 
   it("keeps a disabled day out of reach", async () => {
     const picks: (Date | undefined)[] = []
-    render(<DatePicker aria-label="Service date" value={new Date(2026, 10, 12)} disabledDays={{ before: new Date(2026, 10, 10) }} onValueChange={(d) => picks.push(d)} />)
+    render(
+      <DatePicker
+        aria-label="Service date"
+        value={new Date(2026, 10, 12)}
+        disabledDays={{ before: new Date(2026, 10, 10) }}
+        onValueChange={(d) => picks.push(d)}
+      />,
+    )
     await act(async () => fireEvent.click(screen.getByRole("button", { name: /^Service date/ })))
     await act(async () => fireEvent.click(day("9 November 2026")))
     expect(picks).toEqual([])
@@ -155,15 +169,28 @@ describe("DatePicker and DateRangePicker", () => {
     }
     render(<Picker />)
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Shift 3 Nov 2026" })))
-    expect(screen.getAllByRole("grid").map((g) => g.getAttribute("aria-label"))).toEqual(["November 2026", "December 2026"])
+    expect(screen.getAllByRole("grid").map((g) => g.getAttribute("aria-label"))).toEqual([
+      "November 2026",
+      "December 2026",
+    ])
     await act(async () => fireEvent.click(day("2 December 2026")))
     expect(screen.getByRole("button", { name: "Shift 3 Nov 2026 – 2 Dec 2026" })).toBeTruthy()
   })
 
   it("writes the trigger with Intl in `locale` and the calendar in `calendarLocale`", async () => {
-    render(<DateRangePicker aria-label="班次" value={{ from: new Date(2026, 10, 3), to: new Date(2026, 10, 5) }} locale="zh-TW" calendarLocale={zhTW} />)
+    render(
+      <DateRangePicker
+        aria-label="班次"
+        value={{ from: new Date(2026, 10, 3), to: new Date(2026, 10, 5) }}
+        locale="zh-TW"
+        calendarLocale={zhTW}
+      />,
+    )
     // The words are Intl's own range in that language, so they are compared with what Intl writes on this machine.
-    const words = new Intl.DateTimeFormat("zh-TW", { day: "numeric", month: "short", year: "numeric" }).formatRange(new Date(2026, 10, 3), new Date(2026, 10, 5))
+    const words = new Intl.DateTimeFormat("zh-TW", { day: "numeric", month: "short", year: "numeric" }).formatRange(
+      new Date(2026, 10, 3),
+      new Date(2026, 10, 5),
+    )
     const trigger = screen.getByRole("button", { name: `班次 ${words}` })
     await act(async () => fireEvent.click(trigger))
     expect(screen.getAllByRole("grid")[0].getAttribute("aria-label")).toBe("2026年11月")

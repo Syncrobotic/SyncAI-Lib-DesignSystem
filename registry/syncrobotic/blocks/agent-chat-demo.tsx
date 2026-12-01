@@ -1,4 +1,4 @@
-// @syncrobotic/agent-chat-demo v0.63.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
+// @syncrobotic/agent-chat-demo v0.64.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,15 @@ import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/a
 import { FleetTable } from "@/registry/syncrobotic/blocks/fleet-table"
 import { prefersReducedMotion, useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/registry/syncrobotic/ui/sheet"
 import {
   AgentChatContent,
   type AgentChatContentProps,
@@ -38,11 +46,18 @@ export type SampleChatOptions = {
 }
 
 /** The sample's conversation: turns in state, and the script that streams each answer into them. */
-function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAgentChatRespond, userName = sampleUser.name, assistantName = "Fleet assistant" }: SampleChatOptions) {
+function useSampleChat({
+  defaultTurns = sampleAgentChatTurns,
+  respond = sampleAgentChatRespond,
+  userName = sampleUser.name,
+  assistantName = "Fleet assistant",
+}: SampleChatOptions) {
   const [turns, setTurns] = React.useState(defaultTurns)
   const nextId = React.useRef(0)
   // The answer arriving now: its turn, its timer and how long it has run, so Stop ends it where it is.
-  const live = React.useRef<{ id: string; timer: ReturnType<typeof setTimeout> | undefined; elapsed: number } | null>(null)
+  const live = React.useRef<{ id: string; timer: ReturnType<typeof setTimeout> | undefined; elapsed: number } | null>(
+    null,
+  )
   React.useEffect(
     () => () => {
       clearTimeout(live.current?.timer)
@@ -51,7 +66,8 @@ function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAg
     [],
   )
 
-  const update = (id: string, change: Partial<Answer>) => setTurns((ts) => ts.map((t) => (t.id === id && t.role === "assistant" ? { ...t, ...change } : t)))
+  const update = (id: string, change: Partial<Answer>) =>
+    setTurns((ts) => ts.map((t) => (t.id === id && t.role === "assistant" ? { ...t, ...change } : t)))
 
   const play = (id: string, reply: AgentChatReply) => {
     clearTimeout(live.current?.timer)
@@ -67,7 +83,12 @@ function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAg
       run.elapsed = run.elapsed === 0 ? FIRST_MS : run.elapsed + every
       const text = parts.slice(0, shown).join("")
       const done = shown >= parts.length
-      update(id, done ? { text, phase: "done", durationMs: run.elapsed, tokens: 380 + Math.round(text.length / 4) } : { text, phase: "streaming" })
+      update(
+        id,
+        done
+          ? { text, phase: "done", durationMs: run.elapsed, tokens: 380 + Math.round(text.length / 4) }
+          : { text, phase: "streaming" },
+      )
       if (done) live.current = null
       else run.timer = setTimeout(tick, every)
     }
@@ -86,11 +107,23 @@ function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAg
     const reply = respond(text)
     const dateTime = new Date().toISOString()
     const n = nextId.current++
-    const answer: Answer = { id: `a-${n}`, role: "assistant", name: assistantName, dateTime, text: "", phase: "streaming", sources: reply.sources, proposal: reply.proposal, model: "Large" }
+    const answer: Answer = {
+      id: `a-${n}`,
+      role: "assistant",
+      name: assistantName,
+      dateTime,
+      text: "",
+      phase: "streaming",
+      sources: reply.sources,
+      proposal: reply.proposal,
+      model: "Large",
+    }
     setTurns((ts) => [
       ...ts,
       { id: `q-${n}`, role: "user", name: userName, dateTime, text },
-      ...(reply.steps?.length ? [{ id: `t-${n}`, role: "tool" as const, name: "Fleet data", dateTime, steps: reply.steps }] : []),
+      ...(reply.steps?.length
+        ? [{ id: `t-${n}`, role: "tool" as const, name: "Fleet data", dateTime, steps: reply.steps }]
+        : []),
       answer,
     ])
     play(answer.id, reply)
@@ -98,10 +131,20 @@ function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAg
 
   const onRegenerate = (id: string) => {
     const i = turns.findIndex((t) => t.id === id)
-    const question = turns.slice(0, i).reverse().find((t) => t.role === "user")
+    const question = turns
+      .slice(0, i)
+      .reverse()
+      .find((t) => t.role === "user")
     if (!question || question.role !== "user") return
     const reply = respond(question.text)
-    update(id, { text: "", phase: "streaming", durationMs: undefined, tokens: undefined, sources: reply.sources, proposal: reply.proposal })
+    update(id, {
+      text: "",
+      phase: "streaming",
+      durationMs: undefined,
+      tokens: undefined,
+      sources: reply.sources,
+      proposal: reply.proposal,
+    })
     play(id, reply)
   }
 
@@ -111,9 +154,25 @@ function useSampleChat({ defaultTurns = sampleAgentChatTurns, respond = sampleAg
 type DemoProps = SampleChatOptions & Omit<AgentChatContentProps, "turns" | "className" | "headingLevel">
 
 /** The sample's conversation in AgentChatContent, its script running the stream. */
-function SampleChat({ defaultTurns, respond, userName, assistantName, headingLevel, className, ...props }: DemoProps & Pick<AgentChatContentProps, "headingLevel" | "className">) {
+function SampleChat({
+  defaultTurns,
+  respond,
+  userName,
+  assistantName,
+  headingLevel,
+  className,
+  ...props
+}: DemoProps & Pick<AgentChatContentProps, "headingLevel" | "className">) {
   const chat = useSampleChat({ defaultTurns, respond, userName, assistantName })
-  return <AgentChatContent {...chat} suggestions={sampleAgentChatSuggestions} {...props} headingLevel={headingLevel} className={className} />
+  return (
+    <AgentChatContent
+      {...chat}
+      suggestions={sampleAgentChatSuggestions}
+      {...props}
+      headingLevel={headingLevel}
+      className={className}
+    />
+  )
 }
 
 // ---------- The two frames ----------
@@ -141,7 +200,13 @@ export function AgentChat({ defaultTurns = sampleAgentChatTurns, ...props }: Dem
     >
       {/* Size containment: the conversation takes the content area's height and scrolls inside it, instead of growing the
           area (a scrolling <main>) to the length of the conversation. */}
-      <SampleChat key={session} {...props} defaultTurns={session === 0 ? defaultTurns : []} headingLevel={2} className="contain-size" />
+      <SampleChat
+        key={session}
+        {...props}
+        defaultTurns={session === 0 ? defaultTurns : []}
+        headingLevel={2}
+        className="contain-size"
+      />
     </AppShell>
   )
 }
@@ -203,18 +268,21 @@ export function AgentChatSheet({
         }}
         onOpenAutoFocus={(e) => {
           e.preventDefault()
-          if (focusOnOpen) content.current?.querySelector<HTMLTextAreaElement>("[data-slot=prompt-composer-input]")?.focus()
+          if (focusOnOpen)
+            content.current?.querySelector<HTMLTextAreaElement>("[data-slot=prompt-composer-input]")?.focus()
         }}
       >
         <SheetHeader className="flex-row items-start gap-2 border-b border-border py-2 pr-2 pl-4">
           <div className="flex min-w-0 flex-1 flex-col gap-1 py-2">
             <SheetTitle className="text-lg">Fleet assistant</SheetTitle>
-            <SheetDescription>Reads robots, the schedule and incidents. A person approves anything that moves a robot.</SheetDescription>
+            <SheetDescription>
+              Reads robots, the schedule and incidents. A person approves anything that moves a robot.
+            </SheetDescription>
           </div>
           {/* A visible way out, as in a dialog: 44 px, 8 px in from the corner. Esc closes it too, and the scrim where there is one. */}
           <SheetClose
             aria-label="Close"
-            className="press flex size-(--h-md) shrink-0 items-center justify-center rounded-md text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            className="flex size-(--h-md) shrink-0 press items-center justify-center rounded-md text-muted-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <X aria-hidden="true" className="size-5" />
           </SheetClose>

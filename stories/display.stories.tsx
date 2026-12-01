@@ -1,20 +1,58 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Battery, Bell, Bot, CalendarDays, CircleAlert, Cpu, Info, Lock, MapPinOff, Radar, RotateCw, SearchX, TriangleAlert, Wifi, WifiOff } from "lucide-react"
+import {
+  Battery,
+  Bell,
+  Bot,
+  CalendarDays,
+  CircleAlert,
+  Cpu,
+  Info,
+  Lock,
+  MapPinOff,
+  Radar,
+  RotateCw,
+  SearchX,
+  TriangleAlert,
+  Wifi,
+  WifiOff,
+} from "lucide-react"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarImage } from "@/registry/syncrobotic/ui/avatar"
 import { Badge, ResultBadge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardMedia, CardTitle } from "@/registry/syncrobotic/ui/card"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardMedia,
+  CardTitle,
+} from "@/registry/syncrobotic/ui/card"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger, DropdownMenuSeparator } from "@/registry/syncrobotic/ui/dropdown-menu"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
@@ -72,7 +110,6 @@ export const CardDefault: S = {
     </Card>
   ),
 }
-
 
 export const AlertTones: S = {
   render: () => (
@@ -243,7 +280,10 @@ export const CardWithList: S = {
           { n: "Dock B", m: "Free", t: "offline" as const, s: "Idle" },
           { n: "Dock C", m: "Power fault since 01:12", t: "danger" as const, s: "Fault" },
         ].map((d) => (
-          <div key={d.n} className="flex min-h-(--h-row) items-center justify-between border-b border-border last:border-b-0">
+          <div
+            key={d.n}
+            className="flex min-h-(--h-row) items-center justify-between border-b border-border last:border-b-0"
+          >
             <span className="flex flex-col">
               <span className="text-sm font-medium">{d.n}</span>
               <span className="text-xs text-muted-foreground">{d.m}</span>
@@ -264,14 +304,20 @@ export const CardWithMedia: S = {
         { id: "aisles", title: "Forklift aisles v3", meta: "12,480 images · T1", inset: false, seed: 1 },
         { id: "docks", title: "Dock cameras v2", meta: "8,200 images · T0", inset: true, seed: 4 },
       ].map((c) => (
-        <Card key={c.id} className="group/card press relative hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
+        <Card
+          key={c.id}
+          className="group/card relative press hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring"
+        >
           <CardMedia inset={c.inset}>
             <img src={placeholderPhoto(c.seed, c.title)} alt="" />
           </CardMedia>
           <CardHeader>
             <CardTitle>
               {/* focus-ring: the card draws the ring (has-[a:focus-visible]), since the link covers it. */}
-              <a href={`#datasets/${c.id}`} className="underline-offset-4 outline-none group-hover/card:underline after:absolute after:inset-0 after:rounded-[inherit]">
+              <a
+                href={`#datasets/${c.id}`}
+                className="underline-offset-4 outline-none group-hover/card:underline after:absolute after:inset-0 after:rounded-[inherit]"
+              >
                 {c.title}
               </a>
             </CardTitle>
@@ -286,10 +332,29 @@ export const CardWithMedia: S = {
 type Collection = { id: string; title: string; facts: string[]; tier: Tier; covers: number[]; reason?: string }
 
 const collections: Collection[] = [
-  { id: "aisles", title: "Warehouse aisles", facts: ["12,400 items", "Updated 3 d ago"], tier: "T1", covers: [1, 2, 3, 5] },
-  { id: "hall-b", title: "Hall B people", facts: ["3,912 items", "Updated today"], tier: "T2", covers: [], reason: "Restricted · faces" },
+  {
+    id: "aisles",
+    title: "Warehouse aisles",
+    facts: ["12,400 items", "Updated 3 d ago"],
+    tier: "T1",
+    covers: [1, 2, 3, 5],
+  },
+  {
+    id: "hall-b",
+    title: "Hall B people",
+    facts: ["3,912 items", "Updated today"],
+    tier: "T2",
+    covers: [],
+    reason: "Restricted · faces",
+  },
   { id: "docks", title: "Dock cameras v2", facts: ["8,200 items", "Updated 2 w ago"], tier: "T0", covers: [4] },
-  { id: "night", title: "Night patrol, Hall A and the loading yard", facts: ["1,104 items", "Updated 5 d ago"], tier: "T0", covers: [6, 7] },
+  {
+    id: "night",
+    title: "Night patrol, Hall A and the loading yard",
+    facts: ["1,104 items", "Updated 5 d ago"],
+    tier: "T0",
+    covers: [6, 7],
+  },
 ]
 
 /**
@@ -300,7 +365,7 @@ const collections: Collection[] = [
 function MediaCard({ c }: { c: Collection }) {
   const mosaic = c.covers.length > 1
   return (
-    <Card className="group/card press relative hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
+    <Card className="group/card relative press hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
       <CardMedia className={cn(mosaic && "grid grid-cols-2 gap-0.5")}>
         {c.reason ? (
           <Thumbnail restricted reason={c.reason} className="flex size-full rounded-none" />
@@ -311,7 +376,11 @@ function MediaCard({ c }: { c: Collection }) {
               key={seed}
               src={placeholderPhoto(seed, `${c.id}-${i + 1}`)}
               alt=""
-              className={cn("flex size-full rounded-none", mosaic && c.covers.length < 4 && i === 0 && "row-span-2", c.covers.length === 2 && "row-span-2")}
+              className={cn(
+                "flex size-full rounded-none",
+                mosaic && c.covers.length < 4 && i === 0 && "row-span-2",
+                c.covers.length === 2 && "row-span-2",
+              )}
             />
           ))
         )}
@@ -319,7 +388,10 @@ function MediaCard({ c }: { c: Collection }) {
       <CardHeader className="min-w-0">
         <CardTitle className="truncate">
           {/* focus-ring: the card draws the ring (has-[a:focus-visible]), since the link covers it. */}
-          <a href={`#collections/${c.id}`} className="underline-offset-4 outline-none group-hover/card:underline after:absolute after:inset-0 after:rounded-[inherit]">
+          <a
+            href={`#collections/${c.id}`}
+            className="underline-offset-4 outline-none group-hover/card:underline after:absolute after:inset-0 after:rounded-[inherit]"
+          >
             {c.title}
           </a>
         </CardTitle>
@@ -361,7 +433,6 @@ export const CardStat: S = {
     </div>
   ),
 }
-
 
 export const SeparatorInToolbar: S = {
   render: () => (
@@ -562,8 +633,14 @@ const fleet = [
 /** Sortable columns: the label is a button, the header announces its order, an arrow shows it. */
 export const TableSortable: S = {
   render: function Render() {
-    const [sort, setSort] = React.useState<{ key: "name" | "battery"; dir: "asc" | "desc" }>({ key: "name", dir: "asc" })
-    const rows = [...fleet].sort((a, b) => (sort.key === "name" ? a.name.localeCompare(b.name) : a.battery - b.battery) * (sort.dir === "asc" ? 1 : -1))
+    const [sort, setSort] = React.useState<{ key: "name" | "battery"; dir: "asc" | "desc" }>({
+      key: "name",
+      dir: "asc",
+    })
+    const rows = [...fleet].sort(
+      (a, b) =>
+        (sort.key === "name" ? a.name.localeCompare(b.name) : a.battery - b.battery) * (sort.dir === "asc" ? 1 : -1),
+    )
     const head = (key: "name" | "battery") => ({
       sort: sort.key === key ? sort.dir : (false as const),
       onSort: () => setSort({ key, dir: sort.key === key && sort.dir === "asc" ? "desc" : "asc" }),
@@ -716,15 +793,13 @@ export const BadgeInHeading: S = {
 // gloves), and the badge inside answers its hover and press.
 export const BadgeAsLink: S = {
   render: () => (
-    <a href="#tag-hall-b" className="group/badge press inline-flex min-h-(--h-sm) items-center rounded-xs">
+    <a href="#tag-hall-b" className="group/badge inline-flex min-h-(--h-sm) press items-center rounded-xs">
       <Badge tone="outline" className="group-hover/badge:bg-accent">
         Hall B
       </Badge>
     </a>
   ),
 }
-
-
 
 export const CardWithAction: S = {
   render: () => (
@@ -747,7 +822,7 @@ export const CardInteractive: S = {
   render: () => (
     <a
       href="#site-hall-b"
-      className="press group block rounded-md transition-colors duration-(--motion-fast) ease-(--ease-standard) [&>[data-slot=card]]:hover:ring-muted-foreground"
+      className="group block press rounded-md transition-colors duration-(--motion-fast) ease-(--ease-standard) [&>[data-slot=card]]:hover:ring-muted-foreground"
     >
       <Card>
         <CardHeader>
@@ -766,7 +841,11 @@ export const CardEmpty: S = {
         <CardTitle>Scheduled missions</CardTitle>
       </CardHeader>
       <CardContent>
-        <EmptyState icon={CalendarDays} title="Nothing scheduled" description="Missions you schedule for this site appear here." />
+        <EmptyState
+          icon={CalendarDays}
+          title="Nothing scheduled"
+          description="Missions you schedule for this site appear here."
+        />
       </CardContent>
     </Card>
   ),
@@ -876,7 +955,9 @@ export const MeterHigherIsWorse: S = {
 
 export const MeterStorage: S = {
   // Storage warns when 90 % full and is critical at 95 %; showMax writes the total beside what is used.
-  render: () => <Meter label="Recording storage" value={412} max={512} low={461} critical={486} higherIsWorse unit="GB" showMax />,
+  render: () => (
+    <Meter label="Recording storage" value={412} max={512} low={461} critical={486} higherIsWorse unit="GB" showMax />
+  ),
 }
 
 export const MeterGrid: S = {
@@ -906,8 +987,27 @@ export const MeterFormatted: S = {
   // Counts in the hundreds of thousands: locale writes the separators, format can shorten them.
   render: () => (
     <div className="flex flex-col gap-4">
-      <Meter label="Labelled images" value={412345} max={1000000} low={900000} higherIsWorse unit="items" showMax locale="en-US" />
-      <Meter label="Labelled images" value={412345} max={1000000} low={900000} higherIsWorse unit="items" showMax locale="en-US" format={{ notation: "compact" }} />
+      <Meter
+        label="Labelled images"
+        value={412345}
+        max={1000000}
+        low={900000}
+        higherIsWorse
+        unit="items"
+        showMax
+        locale="en-US"
+      />
+      <Meter
+        label="Labelled images"
+        value={412345}
+        max={1000000}
+        low={900000}
+        higherIsWorse
+        unit="items"
+        showMax
+        locale="en-US"
+        format={{ notation: "compact" }}
+      />
     </div>
   ),
 }
@@ -1101,7 +1201,12 @@ export const EmptyStateCompact: S = {
   render: () => (
     <div className={`${emptyWidth} rounded-md bg-card ring-1 ring-border`}>
       <div className="border-b border-border px-4 py-3 text-sm font-medium">Open alarms</div>
-      <EmptyState size="inline" icon={Bell} title="No open alarms" description="New alarms show up here as they happen." />
+      <EmptyState
+        size="inline"
+        icon={Bell}
+        title="No open alarms"
+        description="New alarms show up here as they happen."
+      />
     </div>
   ),
 }
@@ -1111,7 +1216,12 @@ export const EmptyStateOverlay: S = {
   render: () => (
     <div className={`${emptyWidth} relative h-64 overflow-hidden rounded-md bg-card ring-1 ring-border`}>
       <div className="pointer-events-none absolute inset-0 grid place-items-center p-4">
-        <EmptyState variant="overlay" icon={Radar} title="No scan yet" description="Points appear when the lidar sends its first scan." />
+        <EmptyState
+          variant="overlay"
+          icon={Radar}
+          title="No scan yet"
+          description="Points appear when the lidar sends its first scan."
+        />
       </div>
     </div>
   ),
@@ -1304,7 +1414,9 @@ export const TextDiffLongParagraph: S = {
 }
 
 export const TextDiffNoChange: S = {
-  render: () => <TextDiff before="Two people stand next to a charging dock." after="Two people stand next to a charging dock." />,
+  render: () => (
+    <TextDiff before="Two people stand next to a charging dock." after="Two people stand next to a charging dock." />
+  ),
 }
 
 export const TextDiffAllDifferent: S = {

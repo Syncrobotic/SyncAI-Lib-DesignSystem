@@ -119,7 +119,13 @@ function Gallery() {
     <div className="flex max-w-lg flex-col gap-4">
       <ul className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
         {all.slice(0, shown).map((r, i) => (
-          <li key={r} className={cn("flex h-(--h-md) items-center truncate rounded-sm bg-card px-3 whitespace-nowrap ring-1 ring-border", i >= 12 && "animate-appear")}>
+          <li
+            key={r}
+            className={cn(
+              "flex h-(--h-md) items-center truncate rounded-sm bg-card px-3 whitespace-nowrap ring-1 ring-border",
+              i >= 12 && "animate-appear",
+            )}
+          >
             {r}
           </li>
         ))}
@@ -133,12 +139,18 @@ function Gallery() {
 export const LoadMoreList: S = { render: () => <Gallery /> }
 
 /** While the next batch is fetched. */
-export const LoadMoreLoading: S = { render: () => <LoadMore shown={40} total={125} step={20} loading onMore={() => {}} /> }
+export const LoadMoreLoading: S = {
+  render: () => <LoadMore shown={40} total={125} step={20} loading onMore={() => {}} />,
+}
 
 /** The dataset's first four pictures, as a catalog card shows them. */
 function Mosaic({ prefix }: { prefix: string }) {
   return (
-    <span aria-label="Four sample images" role="img" className="grid aspect-4/3 w-full grid-cols-2 grid-rows-2 gap-px overflow-hidden rounded-sm bg-border">
+    <span
+      aria-label="Four sample images"
+      role="img"
+      className="grid aspect-4/3 w-full grid-cols-2 grid-rows-2 gap-px overflow-hidden rounded-sm bg-border"
+    >
       {[0, 1, 2, 3].map((i) => (
         <img key={i} src={placeholderPhoto(i + 2, `${prefix}-${i + 1}`)} alt="" className="size-full object-cover" />
       ))}

@@ -35,10 +35,12 @@ export function HeaderFrame({ children }: { children: React.ReactNode }) {
           // far from its edges; change either and the other end stays put. --end-shift moves the right-hand group to put
           // the icon there. At the top the bar reaches out by its padding and each inset, so both sit on the content's edges.
           "pointer-events-auto flex h-(--site-header) items-center gap-2 rounded-md ring-1 lg:gap-6 lg:px-3",
-          "[--end-mark:calc((var(--h-md)-1.25rem)/2)] [--start-inset:var(--end-mark)] [--end-inset:var(--end-mark)]",
-          "[--end-shift:calc(var(--end-inset)-var(--end-mark))] [--reach-start:calc(0.75rem+var(--start-inset))] [--reach-end:calc(0.75rem+var(--end-inset))]",
+          "[--end-inset:var(--end-mark)] [--end-mark:calc((var(--h-md)-1.25rem)/2)] [--start-inset:var(--end-mark)]",
+          "[--end-shift:calc(var(--end-inset)-var(--end-mark))] [--reach-end:calc(0.75rem+var(--end-inset))] [--reach-start:calc(0.75rem+var(--start-inset))]",
           "transition-[background-color,box-shadow,translate,margin] duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none",
-          scrolled ? "mx-0 translate-y-2 bg-card ring-border" : "-mx-3 translate-y-0 bg-transparent ring-transparent lg:-ml-(--reach-start) lg:-mr-(--reach-end)",
+          scrolled
+            ? "mx-0 translate-y-2 bg-card ring-border"
+            : "-mx-3 translate-y-0 bg-transparent ring-transparent lg:-mr-(--reach-end) lg:-ml-(--reach-start)",
         )}
       >
         {children}

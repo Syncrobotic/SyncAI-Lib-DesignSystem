@@ -37,7 +37,10 @@ const healthy = {
 const health = (props: Partial<React.ComponentProps<typeof PlatformHealthContent>> = {}) =>
   render(<PlatformHealthContent {...healthy} thresholds={samplePlatformThresholds} now={NOW} {...props} />)
 
-const coloured = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>("[data-slot='platform-health-status'], [data-slot='freshness-stamp']")].filter((e) => /text-(danger|warning)/.test(e.className))
+const coloured = (root: HTMLElement) =>
+  [...root.querySelectorAll<HTMLElement>("[data-slot='platform-health-status'], [data-slot='freshness-stamp']")].filter(
+    (e) => /text-(danger|warning)/.test(e.className),
+  )
 
 describe("PlatformHealthContent", () => {
   it("draws a healthy platform in grey: no status is coloured", () => {
@@ -58,7 +61,17 @@ describe("PlatformHealthContent", () => {
     })
     const marks = coloured(container).map((e) => e.textContent)
     // A worker down, failed jobs, a stuck queue, a failed and an overdue run, failed email, storage nearly full, a replica behind.
-    for (const text of ["Down", "3 failed", "Stuck: oldest waiting 22 min", "Failed", "Overdue", "2", "Nearly full", "replica-2: 18 sec behind"]) expect(marks).toContain(text)
+    for (const text of [
+      "Down",
+      "3 failed",
+      "Stuck: oldest waiting 22 min",
+      "Failed",
+      "Overdue",
+      "2",
+      "Nearly full",
+      "replica-2: 18 sec behind",
+    ])
+      expect(marks).toContain(text)
     // Paused is someone's choice; a table waiting for its migration is expected.
     const paused = screen.getAllByText("Paused")[0]!.closest<HTMLElement>("[data-slot='platform-health-status']")!
     expect(paused.className).toContain("text-muted-foreground")
@@ -76,10 +89,16 @@ describe("PlatformHealthContent", () => {
     const w = { id: "w", name: "w", alive: true, lastHeartbeatAt: ago(60_000) }
     expect(workerStatus(w, { laggingAfterMs: 30_000, staleAfterMs: 120_000 }, NOW)).toBe("late")
     expect(workerStatus(w, { laggingAfterMs: 30_000, staleAfterMs: 50_000 }, NOW)).toBe("down")
-    expect(workerStatus({ ...w, alive: false, lastHeartbeatAt: ago(1_000) }, { laggingAfterMs: 30_000 }, NOW)).toBe("down")
+    expect(workerStatus({ ...w, alive: false, lastHeartbeatAt: ago(1_000) }, { laggingAfterMs: 30_000 }, NOW)).toBe(
+      "down",
+    )
     // Overdue is the server's verdict, never worked out from the schedule's words.
-    expect(jobStatus({ name: "j", schedule: "Every minute", lastRunAt: ago(86_400_000), lastResult: "succeeded" })).toBe("ok")
-    expect(jobStatus({ name: "j", schedule: "Every minute", lastRunAt: ago(1_000), lastResult: "succeeded", overdue: true })).toBe("overdue")
+    expect(
+      jobStatus({ name: "j", schedule: "Every minute", lastRunAt: ago(86_400_000), lastResult: "succeeded" }),
+    ).toBe("ok")
+    expect(
+      jobStatus({ name: "j", schedule: "Every minute", lastRunAt: ago(1_000), lastResult: "succeeded", overdue: true }),
+    ).toBe("overdue")
     expect(jobStatus({ name: "j", schedule: "Daily", lastRunAt: null })).toBe("never")
   })
 
@@ -94,7 +113,10 @@ describe("PlatformHealthContent", () => {
 
   it("loads each section on its own: a failure shows its code there and the rest stays readable", () => {
     const onRetry = vi.fn()
-    health({ states: { queues: { state: "error", error: { code: "QUEUE_UNREACHABLE" } }, database: { state: "loading" } }, onRetry })
+    health({
+      states: { queues: { state: "error", error: { code: "QUEUE_UNREACHABLE" } }, database: { state: "loading" } },
+      onRetry,
+    })
     const queues = sectionOf("queues")
     expect(within(queues).getByText(/QUEUE_UNREACHABLE/)).toBeTruthy()
     expect(within(queues).queryByRole("table")).toBeNull()
@@ -107,7 +129,12 @@ describe("PlatformHealthContent", () => {
 
   it("disables the queue's actions for a viewer without the permission, with the reason", async () => {
     const onRetryFailed = vi.fn(() => Promise.resolve())
-    health({ queues: samplePlatformQueues, onRetryFailed, onPauseQueue: () => Promise.resolve(), can: permissionsFrom(["system:read"]) })
+    health({
+      queues: samplePlatformQueues,
+      onRetryFailed,
+      onPauseQueue: () => Promise.resolve(),
+      can: permissionsFrom(["system:read"]),
+    })
     fireEvent.keyDown(screen.getByRole("button", { name: "Actions for dispatch-webhook" }), { key: "Enter" })
     const retry = await screen.findByRole("menuitem", { name: "Retry failed jobs" })
     expect(retry.getAttribute("aria-disabled")).toBe("true")
@@ -118,7 +145,11 @@ describe("PlatformHealthContent", () => {
 
   it("retries failed jobs through the promise, and says what happened", async () => {
     const onRetryFailed = vi.fn().mockRejectedValueOnce(apiError("QUEUE_LOCKED")).mockResolvedValueOnce(undefined)
-    health({ queues: samplePlatformQueues, onRetryFailed, labels: { errors: { QUEUE_LOCKED: "Another retry is running." } } })
+    health({
+      queues: samplePlatformQueues,
+      onRetryFailed,
+      labels: { errors: { QUEUE_LOCKED: "Another retry is running." } },
+    })
     fireEvent.keyDown(screen.getByRole("button", { name: "Actions for dispatch-webhook" }), { key: "Enter" })
     fireEvent.click(await screen.findByRole("menuitem", { name: "Retry failed jobs" }))
     await flush()

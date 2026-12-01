@@ -14,7 +14,9 @@ const scopes: ScopeOption[] = [
   { value: "members:write", label: "Manage people" },
 ]
 
-function Scopes(props: Partial<React.ComponentProps<typeof ScopePicker>> & { onChange?: (v: string[] | null) => void }) {
+function Scopes(
+  props: Partial<React.ComponentProps<typeof ScopePicker>> & { onChange?: (v: string[] | null) => void },
+) {
   const [value, setValue] = React.useState<string[] | null>((props.value as string[] | null | undefined) ?? [])
   return (
     <ScopePicker
@@ -68,7 +70,15 @@ describe("ScopePicker", () => {
   })
 })
 
-function Quota({ initial, onChange, used }: { initial: number | null; onChange?: (v: number | null) => void; used?: number }) {
+function Quota({
+  initial,
+  onChange,
+  used,
+}: {
+  initial: number | null
+  onChange?: (v: number | null) => void
+  used?: number
+}) {
   const [value, setValue] = React.useState(initial)
   return (
     <QuotaField
@@ -112,7 +122,9 @@ describe("QuotaField", () => {
 
   it("a limit below what is in use warns that nothing is removed", () => {
     render(<Quota initial={5} used={7} />)
-    expect(screen.getByText("7 in use, above the limit of 5. Nothing is removed; the next one is refused.")).toBeTruthy()
+    expect(
+      screen.getByText("7 in use, above the limit of 5. Nothing is removed; the next one is refused."),
+    ).toBeTruthy()
   })
 })
 
@@ -162,7 +174,15 @@ describe("ProjectSwitcher", () => {
 
   it("names the current project, lists recent first, and switches through the callback", () => {
     const onSelect = vi.fn()
-    render(<ProjectSwitcher projects={projects} current={projects[0]} recent={[projects[2]!]} onSelect={onSelect} onCreate={() => {}} />)
+    render(
+      <ProjectSwitcher
+        projects={projects}
+        current={projects[0]}
+        recent={[projects[2]!]}
+        onSelect={onSelect}
+        onCreate={() => {}}
+      />,
+    )
     const trigger = screen.getByRole("button", { name: "Taipei DC Project" })
     fireEvent.click(trigger)
     const list = screen.getByRole("listbox")
@@ -175,7 +195,15 @@ describe("ProjectSwitcher", () => {
 
   it("with a server search, shows the projects as given and sends the text out", () => {
     const onSearchChange = vi.fn()
-    render(<ProjectSwitcher projects={[projects[1]!]} current={projects[0]} onSelect={() => {}} search="zz" onSearchChange={onSearchChange} />)
+    render(
+      <ProjectSwitcher
+        projects={[projects[1]!]}
+        current={projects[0]}
+        onSelect={() => {}}
+        search="zz"
+        onSearchChange={onSearchChange}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: /Taipei DC/ }))
     // "zz" matches nothing locally; the server said Hsinchu lab, so it stays.
     expect(screen.getByText("Hsinchu lab")).toBeTruthy()

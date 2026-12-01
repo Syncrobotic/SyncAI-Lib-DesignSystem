@@ -14,7 +14,12 @@ import ts from "typescript"
 /** @typedef {{ start: number; end: number; text: string }} Edit */
 
 /** @type {Options} */
-export const DEFAULTS = { ui: "@/components/ui", components: "@/components", linkFrom: "@/i18n/routing", utils: "@/lib/utils" }
+export const DEFAULTS = {
+  ui: "@/components/ui",
+  components: "@/components",
+  linkFrom: "@/i18n/routing",
+  utils: "@/lib/utils",
+}
 
 const GUIDE = "/docs/migrating-from-local-components"
 
@@ -22,7 +27,11 @@ const GUIDE = "/docs/migrating-from-local-components"
 const MOVES = {
   "@/components/common/page-header": { item: "page-header", dir: "ui", names: { PageHeader: "PageHeader" } },
   "@/components/common/metric-card": { item: "metric-card", dir: "ui", names: { MetricCard: "MetricCard" } },
-  "@/components/common/section-header": { item: "section-header", dir: "ui", names: { SectionHeader: "SectionHeader", SubsectionHeader: "SectionHeader", Section: "SectionHeader" } },
+  "@/components/common/section-header": {
+    item: "section-header",
+    dir: "ui",
+    names: { SectionHeader: "SectionHeader", SubsectionHeader: "SectionHeader", Section: "SectionHeader" },
+  },
   "@/components/common/empty-state": { item: "empty-state", dir: "ui", names: { EmptyState: "EmptyState" } },
   "@/components/ui/status-dot": { item: "status-glyph", dir: "components", names: { StatusDot: "StatusGlyph" } },
 }
@@ -35,7 +44,13 @@ const MANUAL = {
 }
 
 /** StatusDot's statuses as StatusGlyph's (the Colour foundation's decision record). */
-export const DOT_TO_GLYPH = { online: "normal", pending: "warning", error: "danger", info: "active", offline: "offline" }
+export const DOT_TO_GLYPH = {
+  online: "normal",
+  pending: "warning",
+  error: "danger",
+  info: "active",
+  offline: "offline",
+}
 
 /**
  * Per component: props renamed, props dropped (no equivalent, nothing to keep), props it keeps and lists (no
@@ -116,13 +131,20 @@ const attrExpr = (a) => {
  */
 export function transform(source, fileName = "file.tsx", options = {}) {
   const o = { ...DEFAULTS, ...options }
-  const sf = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, fileName.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.TSX)
+  const sf = ts.createSourceFile(
+    fileName,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    fileName.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.TSX,
+  )
   /** @type {Edit[]} */
   const edits = []
   /** @type {Note[]} */
   const notes = []
   /** @param {ts.Node} at @param {string} message @param {Note["kind"]} [kind] */
-  const note = (at, message, kind = "todo") => notes.push({ line: sf.getLineAndCharacterOfPosition(at.getStart()).line + 1, kind, message })
+  const note = (at, message, kind = "todo") =>
+    notes.push({ line: sf.getLineAndCharacterOfPosition(at.getStart()).line + 1, kind, message })
   /** @param {number} start @param {number} end @param {string} text */
   const edit = (start, end, text) => edits.push({ start, end, text })
 
@@ -173,12 +195,13 @@ export function transform(source, fileName = "file.tsx", options = {}) {
     const semi = st.getText().trimEnd().endsWith(";") ? ";" : ""
     const lines = [
       kept.length ? `import { ${kept.join(", ")} } from "${target}"${semi}` : "",
-      left.length ? `import ${st.importClause?.isTypeOnly ? "type " : ""}{ ${left.join(", ")} } from "${from}"${semi}` : "",
+      left.length
+        ? `import ${st.importClause?.isTypeOnly ? "type " : ""}{ ${left.join(", ")} } from "${from}"${semi}`
+        : "",
     ]
     edit(st.getStart(), st.end, lines.filter(Boolean).join("\n"))
   }
   if (!local.size) return { code: source, notes, changed: false }
-
 
   // ---------- JSX ----------
   /** @param {ts.Node} node */
@@ -200,7 +223,8 @@ export function transform(source, fileName = "file.tsx", options = {}) {
   function jsx(node, opening, portal, tag) {
     const attrs = opening.attributes.properties
     const by = new Map(attrs.filter(ts.isJsxAttribute).map((a) => [a.name.getText(), a]))
-    if (attrs.some(ts.isJsxSpreadAttribute)) note(opening, `${portal}: spread props are not checked: compare them with the kit's props by hand`)
+    if (attrs.some(ts.isJsxSpreadAttribute))
+      note(opening, `${portal}: spread props are not checked: compare them with the kit's props by hand`)
     const spec = PROPS[portal] ?? {}
     /** @param {ts.JsxAttribute} a */
     const remove = (a) => {
@@ -226,17 +250,38 @@ export function transform(source, fileName = "file.tsx", options = {}) {
 
     // A renamed component (StatusDot → StatusGlyph, SubsectionHeader → SectionHeader) is renamed where it is written.
     if (tag !== opening.tagName.getText() && portal !== "Section") {
-      edit(opening.tagName.getStart(), opening.tagName.end, portal === "SubsectionHeader" ? `${tag} variant="surface"` : tag)
+      edit(
+        opening.tagName.getStart(),
+        opening.tagName.end,
+        portal === "SubsectionHeader" ? `${tag} variant="surface"` : tag,
+      )
       if (ts.isJsxElement(node)) edit(node.closingElement.tagName.getStart(), node.closingElement.tagName.end, tag)
     } else if (portal === "SubsectionHeader") edit(opening.tagName.end, opening.tagName.end, ' variant="surface"')
 
     if (portal === "StatusDot") {
       const status = by.get("status")
       const init = status?.initializer
-      const literals = !init ? null : ts.isStringLiteral(init) ? [init] : ts.isJsxExpression(init) && init.expression ? statusLiterals(init.expression) : null
-      if (literals) for (const l of literals) edit(l.getStart(), l.end, `"${DOT_TO_GLYPH[/** @type {keyof typeof DOT_TO_GLYPH} */ (l.text)]}"`)
-      else if (status) note(status, `StatusGlyph: map this status yourself: ${Object.entries(DOT_TO_GLYPH).map(([k, v]) => `${k} → ${v}`).join(", ")}`)
-      note(opening, "StatusGlyph is hidden from screen readers: say the status in words beside it (InlineStatus draws both)")
+      const literals = !init
+        ? null
+        : ts.isStringLiteral(init)
+          ? [init]
+          : ts.isJsxExpression(init) && init.expression
+            ? statusLiterals(init.expression)
+            : null
+      if (literals)
+        for (const l of literals)
+          edit(l.getStart(), l.end, `"${DOT_TO_GLYPH[/** @type {keyof typeof DOT_TO_GLYPH} */ (l.text)]}"`)
+      else if (status)
+        note(
+          status,
+          `StatusGlyph: map this status yourself: ${Object.entries(DOT_TO_GLYPH)
+            .map(([k, v]) => `${k} → ${v}`)
+            .join(", ")}`,
+        )
+      note(
+        opening,
+        "StatusGlyph is hidden from screen readers: say the status in words beside it (InlineStatus draws both)",
+      )
     }
 
     if (portal === "MetricCard") {
@@ -252,12 +297,19 @@ export function transform(source, fileName = "file.tsx", options = {}) {
       const [label, href, onAction] = [by.get("actionLabel"), by.get("actionHref"), by.get("onAction")]
       if (label && (href || onAction)) {
         for (const a of [label, href, onAction]) if (a) edit(a.getFullStart(), a.end, "")
-        const action = href ? `<Button asChild><Link href={${attrExpr(href)}}>{${attrExpr(label)}}</Link></Button>` : `<Button onClick={${attrExpr(/** @type {ts.JsxAttribute} */ (onAction))}}>{${attrExpr(label)}}</Button>`
+        const action = href
+          ? `<Button asChild><Link href={${attrExpr(href)}}>{${attrExpr(label)}}</Link></Button>`
+          : `<Button onClick={${attrExpr(/** @type {ts.JsxAttribute} */ (onAction))}}>{${attrExpr(label)}}</Button>`
         append(`action={${action}}`)
         require_(`${o.ui}/button`, "Button")
         if (href) require_(o.linkFrom, "Link")
-      } else if (label) note(label, "EmptyState: `actionLabel` without `actionHref` or `onAction` renders nothing; pass `action` yourself")
-      if (!by.has("icon")) note(opening, "EmptyState: the Portal drew a Box icon by default; the kit draws none unless you pass `icon`")
+      } else if (label)
+        note(
+          label,
+          "EmptyState: `actionLabel` without `actionHref` or `onAction` renders nothing; pass `action` yourself",
+        )
+      if (!by.has("icon"))
+        note(opening, "EmptyState: the Portal drew a Box icon by default; the kit draws none unless you pass `icon`")
     }
 
     if (portal === "Section") section(node, opening, by, tag)
@@ -313,7 +365,12 @@ export function transform(source, fileName = "file.tsx", options = {}) {
     if (st && bindings && ts.isNamedImports(bindings) && !(from in MOVES)) {
       const last = bindings.elements[bindings.elements.length - 1]
       edit(last.end, last.end, `, ${add.join(", ")}`)
-    } else edit(lastImport?.end ?? 0, lastImport?.end ?? 0, `\nimport { ${add.join(", ")} } from "${from}"${lastImport?.getText().trimEnd().endsWith(";") ? ";" : ""}`)
+    } else
+      edit(
+        lastImport?.end ?? 0,
+        lastImport?.end ?? 0,
+        `\nimport { ${add.join(", ")} } from "${from}"${lastImport?.getText().trimEnd().endsWith(";") ? ";" : ""}`,
+      )
   }
 
   let code = apply(source, edits)
@@ -344,13 +401,21 @@ function apply(source, edits) {
  */
 function pruneImports(code, fileName, names) {
   if (!names.size) return code
-  const sf = ts.createSourceFile(fileName, code, ts.ScriptTarget.Latest, true, fileName.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.TSX)
+  const sf = ts.createSourceFile(
+    fileName,
+    code,
+    ts.ScriptTarget.Latest,
+    true,
+    fileName.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.TSX,
+  )
   /** @type {Edit[]} */
   const edits = []
   for (const st of sf.statements) {
     const bindings = ts.isImportDeclaration(st) ? st.importClause?.namedBindings : undefined
     if (!ts.isImportDeclaration(st) || !bindings || !ts.isNamedImports(bindings) || st.importClause?.name) continue
-    const unused = bindings.elements.filter((e) => names.has(e.name.text) && (code.match(new RegExp(`\\b${e.name.text}\\b`, "g")) ?? []).length === 1)
+    const unused = bindings.elements.filter(
+      (e) => names.has(e.name.text) && (code.match(new RegExp(`\\b${e.name.text}\\b`, "g")) ?? []).length === 1,
+    )
     if (!unused.length) continue
     const keep = bindings.elements.filter((e) => !unused.includes(e)).map((e) => e.getText())
     if (keep.length) edits.push({ start: bindings.getStart(), end: bindings.end, text: `{ ${keep.join(", ")} }` })
@@ -371,7 +436,9 @@ export function diff(a, b) {
   const n = x.length
   const m = y.length
   const lcs = Array.from({ length: n + 1 }, () => new Uint32Array(m + 1))
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) lcs[i][j] = x[i] === y[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--)
+      lcs[i][j] = x[i] === y[j] ? lcs[i + 1][j + 1] + 1 : Math.max(lcs[i + 1][j], lcs[i][j + 1])
   /** @type {{ kind: " " | "-" | "+"; text: string; line: number }[]} */
   const ops = []
   let [i, j] = [0, 0]
@@ -414,14 +481,17 @@ function main() {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === "--write") write = true
-    else if (a in flags) options[/** @type {keyof Options} */ (flags[/** @type {keyof typeof flags} */ (a)])] = argv[++i]
+    else if (a in flags)
+      options[/** @type {keyof Options} */ (flags[/** @type {keyof typeof flags} */ (a)])] = argv[++i]
     else if (a.startsWith("-")) {
       console.error(`Unknown option ${a}`)
       process.exit(2)
     } else paths.push(a)
   }
   if (!paths.length) {
-    console.error("Usage: node scripts/codemods/portal-to-kit.mjs <dir|file …> [--write] [--ui <alias>] [--components <alias>] [--link-from <module>]")
+    console.error(
+      "Usage: node scripts/codemods/portal-to-kit.mjs <dir|file …> [--write] [--ui <alias>] [--components <alias>] [--link-from <module>]",
+    )
     process.exit(2)
   }
   let changed = 0
@@ -440,7 +510,9 @@ function main() {
     todo += notes.filter((n) => n.kind === "todo").length
     dropped += notes.filter((n) => n.kind === "dropped").length
   }
-  console.log(`\n${changed} file(s) ${write ? "changed" : "would change"}; ${dropped} prop(s) dropped; ${todo} to finish by hand.${write ? "" : " Run with --write to apply."}`)
+  console.log(
+    `\n${changed} file(s) ${write ? "changed" : "would change"}; ${dropped} prop(s) dropped; ${todo} to finish by hand.${write ? "" : " Run with --write to apply."}`,
+  )
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main()

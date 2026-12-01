@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-work-order v0.61.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
+// @syncrobotic/maintenance-work-order v0.64.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,10 +10,19 @@ import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
-import { FreshnessStamp, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
@@ -192,7 +201,9 @@ export function MaintenanceWorkOrderContent({
         <div data-slot="maintenance-work-order" className="grid gap-6 lg:grid-cols-[1fr_20rem]">
           <div className="flex min-w-0 flex-col gap-6">
             <div className="flex flex-col gap-1">
-              <StatusEyebrow status={signed ? "normal" : "offline"}>{signed ? l.backInService : l.outOfService}</StatusEyebrow>
+              <StatusEyebrow status={signed ? "normal" : "offline"}>
+                {signed ? l.backInService : l.outOfService}
+              </StatusEyebrow>
               <h2 className="flex items-center gap-2 text-base font-bold">
                 <Wrench aria-hidden="true" className="size-5" />
                 {order.title}
@@ -201,24 +212,28 @@ export function MaintenanceWorkOrderContent({
 
             {/* Without the write permission: one line says so, and the checklist is read as it stands. */}
             <PermissionGate allowed={mayWrite} mode="read-only" reason={l.denied}>
-            <div className="rounded-md bg-card p-4 ring-1 ring-border">
-              <FieldSet legend={l.steps} hint={l.stepsDone(steps.length - left, steps.length)}>
-                {steps.map((step, i) => (
-                  <ChoiceField
-                    key={step.id}
-                    className="border-b border-border last:border-b-0"
-                    label={<span className={step.done ? "text-muted-foreground line-through" : undefined}>{`${i + 1}. ${step.text}`}</span>}
-                    control={
-                      <Checkbox
-                        checked={step.done}
-                        disabled={signed || !mayWrite || !onStepChange || step.id in pending}
-                        onCheckedChange={(v) => void tick(step, v === true)}
-                      />
-                    }
-                  />
-                ))}
-              </FieldSet>
-            </div>
+              <div className="rounded-md bg-card p-4 ring-1 ring-border">
+                <FieldSet legend={l.steps} hint={l.stepsDone(steps.length - left, steps.length)}>
+                  {steps.map((step, i) => (
+                    <ChoiceField
+                      key={step.id}
+                      className="border-b border-border last:border-b-0"
+                      label={
+                        <span
+                          className={step.done ? "text-muted-foreground line-through" : undefined}
+                        >{`${i + 1}. ${step.text}`}</span>
+                      }
+                      control={
+                        <Checkbox
+                          checked={step.done}
+                          disabled={signed || !mayWrite || !onStepChange || step.id in pending}
+                          onCheckedChange={(v) => void tick(step, v === true)}
+                        />
+                      }
+                    />
+                  ))}
+                </FieldSet>
+              </div>
             </PermissionGate>
 
             <section aria-labelledby={`${id}-parts`} className="flex flex-col gap-3">
@@ -232,14 +247,30 @@ export function MaintenanceWorkOrderContent({
                 rowKey={(p) => p.code}
                 columns={[
                   { id: "part", header: l.columns.part, cell: (p) => p.part },
-                  { id: "code", header: l.columns.code, cell: (p) => <span className="font-mono text-xs">{p.code}</span> },
-                  { id: "qty", header: l.columns.qty, cell: (p) => n(p.qty), align: "end", phone: "trailing", className: "tabular-nums" },
+                  {
+                    id: "code",
+                    header: l.columns.code,
+                    cell: (p) => <span className="font-mono text-xs">{p.code}</span>,
+                  },
+                  {
+                    id: "qty",
+                    header: l.columns.qty,
+                    cell: (p) => n(p.qty),
+                    align: "end",
+                    phone: "trailing",
+                    className: "tabular-nums",
+                  },
                 ]}
               />
             </section>
 
             <Field label={l.notes} hint={l.notesHint}>
-              <Textarea rows={3} defaultValue={order.notes} readOnly={signed || !mayWrite || !onNotesChange} onChange={(e) => onNotesChange?.(e.target.value)} />
+              <Textarea
+                rows={3}
+                defaultValue={order.notes}
+                readOnly={signed || !mayWrite || !onNotesChange}
+                onChange={(e) => onNotesChange?.(e.target.value)}
+              />
             </Field>
 
             <div className="flex flex-col gap-2 border-t border-border pt-4">
@@ -267,7 +298,10 @@ export function MaintenanceWorkOrderContent({
             <DescriptionList
               columns={1}
               items={[
-                { label: l.opened, value: l.openedValue(formatAbsolute(order.openedAt, { locale, timeZone }), order.openedBy) },
+                {
+                  label: l.opened,
+                  value: l.openedValue(formatAbsolute(order.openedAt, { locale, timeZone }), order.openedBy),
+                },
                 ...(order.assignee ? [{ label: l.assignee, value: order.assignee }] : []),
                 ...(order.hours !== undefined && order.every !== undefined
                   ? [
@@ -278,9 +312,20 @@ export function MaintenanceWorkOrderContent({
                           <span className="flex flex-col gap-1">
                             <span className="flex flex-wrap items-center gap-x-2">
                               {l.hoursOf(n(order.hours), n(order.every))}
-                              {over !== undefined && over > 0 && <InlineStatus status="warning">{l.overdueBy(n(over))}</InlineStatus>}
+                              {over !== undefined && over > 0 && (
+                                <InlineStatus status="warning">{l.overdueBy(n(over))}</InlineStatus>
+                              )}
                             </span>
-                            {thresholds && <FreshnessStamp lastAt={order.reportedAt} thresholds={thresholds} locale={locale} timeZone={timeZone} hideWhenLive labels={l.freshness} />}
+                            {thresholds && (
+                              <FreshnessStamp
+                                lastAt={order.reportedAt}
+                                thresholds={thresholds}
+                                locale={locale}
+                                timeZone={timeZone}
+                                hideWhenLive
+                                labels={l.freshness}
+                              />
+                            )}
                           </span>
                         ),
                       },

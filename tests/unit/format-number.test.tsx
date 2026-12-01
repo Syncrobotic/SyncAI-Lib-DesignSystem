@@ -94,17 +94,37 @@ describe("SSR-stable numbers", () => {
 
   const germanRuntime = () => {
     const original = Number.prototype.toLocaleString
-    vi.spyOn(Number.prototype, "toLocaleString").mockImplementation(function (this: number, locale?: Intl.LocalesArgument, options?: Intl.NumberFormatOptions) {
+    vi.spyOn(Number.prototype, "toLocaleString").mockImplementation(function (
+      this: number,
+      locale?: Intl.LocalesArgument,
+      options?: Intl.NumberFormatOptions,
+    ) {
       return original.call(this, locale ?? "de", options)
     })
   }
 
   it.each([
     ["Pagination", () => <Pagination page={0} pageSize={10} total={12345} />, ["1–10 of 12,345"]],
-    ["LoadMore", () => <LoadMore shown={20} total={12345} step={20} onMore={() => {}} />, ["Showing 20 of 12,345", "Show 20 more (12,325 left)"]],
-    ["Meter", () => <Meter value={412345} max={1000000} showMax unit="items" label="Storage" />, ["412,345", "1,000,000"]],
-    ["BarList", () => <BarList label="Items by class" items={[{ key: "a", label: "Pallet", value: 48210 }]} />, ["48,210"]],
-    ["FacetList", () => <FacetList facets={[{ key: "t", label: "Tier", options: [{ value: "T0", label: "T0", count: 48210 }] }]} />, ["48,210"]],
+    [
+      "LoadMore",
+      () => <LoadMore shown={20} total={12345} step={20} onMore={() => {}} />,
+      ["Showing 20 of 12,345", "Show 20 more (12,325 left)"],
+    ],
+    [
+      "Meter",
+      () => <Meter value={412345} max={1000000} showMax unit="items" label="Storage" />,
+      ["412,345", "1,000,000"],
+    ],
+    [
+      "BarList",
+      () => <BarList label="Items by class" items={[{ key: "a", label: "Pallet", value: 48210 }]} />,
+      ["48,210"],
+    ],
+    [
+      "FacetList",
+      () => <FacetList facets={[{ key: "t", label: "Tier", options: [{ value: "T0", label: "T0", count: 48210 }] }]} />,
+      ["48,210"],
+    ],
     ["ChipGroup", () => <ChipGroup label="Zone" items={[{ value: "a", label: "Aisle", count: 12345 }]} />, ["12,345"]],
     ["ShareBar", () => <ShareBar label="Images" segments={[{ key: "t", label: "Train", value: 12345 }]} />, ["12,345"]],
   ])("%s writes grouped English digits on the server whatever the runtime's language", (_, node, expected) => {

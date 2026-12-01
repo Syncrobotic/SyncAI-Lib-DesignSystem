@@ -1,4 +1,4 @@
-// @syncrobotic/status-tracker-uptime v0.53.0 · update: npx shadcn add @syncrobotic/status-tracker-uptime --overwrite
+// @syncrobotic/status-tracker-uptime v0.64.0 · update: npx shadcn add @syncrobotic/status-tracker-uptime --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,13 +10,24 @@ type Day = "up" | "degraded" | "down" | "none"
 // Normal days stay neutral; only degraded and down are coloured. "none" is a day with no data (not yet deployed): an empty
 // outlined cell, not a lighter grey, so it never reads as a calm day. Every mark is opaque and at least 3:1 on the card
 // (--input is the field-edge grey, held to 3:1 by tests/unit/rules.test.ts).
-const cell: Record<Day, string> = { up: "bg-input", degraded: "bg-warning", down: "bg-danger", none: "bg-transparent ring-1 ring-input ring-inset" }
+const cell: Record<Day, string> = {
+  up: "bg-input",
+  degraded: "bg-warning",
+  down: "bg-danger",
+  none: "bg-transparent ring-1 ring-input ring-inset",
+}
 const word: Record<Day, string> = { up: "Up", degraded: "Degraded", down: "Down", none: "No data" }
 
 // Sample data: the last 30 days per robot, oldest first.
 const pattern = (seed: number): Day[] =>
   Array.from({ length: 30 }, (_, i) =>
-    (i * 7 + seed * 13) % 29 === 0 ? "down" : (i * 5 + seed * 3) % 17 === 0 ? "degraded" : seed === 3 && i < 6 ? "none" : "up",
+    (i * 7 + seed * 13) % 29 === 0
+      ? "down"
+      : (i * 5 + seed * 3) % 17 === 0
+        ? "degraded"
+        : seed === 3 && i < 6
+          ? "none"
+          : "up",
   )
 const robots = ["7F3A", "DAA6", "9E37", "1715"].map((id, s) => ({ id, days: pattern(s) }))
 
@@ -39,7 +50,12 @@ function Strip({ label, days }: { label: string; days: Day[] }) {
       aria-label={label}
       className="flex h-6 gap-0.5"
       onKeyDown={(e) => {
-        const keys: Record<string, number> = { ArrowRight: active + 1, ArrowLeft: active - 1, Home: 0, End: days.length - 1 }
+        const keys: Record<string, number> = {
+          ArrowRight: active + 1,
+          ArrowLeft: active - 1,
+          Home: 0,
+          End: days.length - 1,
+        }
         const to = keys[e.key]
         if (to === undefined) return
         e.preventDefault()
@@ -59,7 +75,10 @@ function Strip({ label, days }: { label: string; days: Day[] }) {
                 aria-label={text}
                 tabIndex={i === active ? 0 : -1}
                 onFocus={() => setActive(i)}
-                className={cn("flex-1 rounded-xs transition-opacity duration-(--motion-fast) ease-(--ease-standard) hover:opacity-70", cell[d])}
+                className={cn(
+                  "flex-1 rounded-xs transition-opacity duration-(--motion-fast) ease-(--ease-standard) hover:opacity-70",
+                  cell[d],
+                )}
               />
             </TooltipTrigger>
             <TooltipContent>{text}</TooltipContent>

@@ -6,9 +6,27 @@ import { color } from "@/site/theme-tokens"
 export const metadata: Metadata = metaFor("elevation")
 
 const layers = [
-  { n: "0", name: "Surface", recipe: "bg-card ring-1 ring-border", use: "Cards, list groups, tables. Sits in the page.", shadow: "none" },
-  { n: "1", name: "Float", recipe: "bg-float shadow-float ring-1 ring-edge backdrop-blur-xl", use: "Island and dock over the map. Translucent so the map stays visible.", shadow: "shadow-float" },
-  { n: "2", name: "Overlay", recipe: "bg-popover shadow-overlay ring-1 ring-border + bg-scrim behind", use: "Dialogs, sheets, menus. Blocks or covers the page.", shadow: "shadow-overlay" },
+  {
+    n: "0",
+    name: "Surface",
+    recipe: "bg-card ring-1 ring-border",
+    use: "Cards, list groups, tables. Sits in the page.",
+    shadow: "none",
+  },
+  {
+    n: "1",
+    name: "Float",
+    recipe: "bg-float shadow-float ring-1 ring-edge backdrop-blur-xl",
+    use: "Island and dock over the map. Translucent so the map stays visible.",
+    shadow: "shadow-float",
+  },
+  {
+    n: "2",
+    name: "Overlay",
+    recipe: "bg-popover shadow-overlay ring-1 ring-border + bg-scrim behind",
+    use: "Dialogs, sheets, menus. Blocks or covers the page.",
+    shadow: "shadow-overlay",
+  },
 ]
 
 export default function ElevationPage() {
@@ -19,7 +37,11 @@ export default function ElevationPage() {
         lead="Three layers, no more. Depth tells the operator what is page, what floats over the live view, and what interrupts it."
       />
 
-      <Section id="layers" title="Layers" lead="In dark mode shadows are weak, so every raised layer also gets a hairline edge.">
+      <Section
+        id="layers"
+        title="Layers"
+        lead="In dark mode shadows are weak, so every raised layer also gets a hairline edge."
+      >
         <Specimen className="flex justify-center bg-map">
           <div className="relative h-72 w-full max-w-lg">
             <div className="absolute inset-x-0 top-0 flex h-40 flex-col rounded-md bg-card p-4 ring-1 ring-border">

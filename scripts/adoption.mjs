@@ -126,7 +126,11 @@ export function changesBetween({ sections, item, name, from, to }) {
  * @type {Record<string, { to: string; in: string; how: string }>}
  */
 export const RENAMED = {
-  "format-count": { to: "format-number", in: "0.40", how: "the same exports; change the imports from lib/format-count to lib/format-number" },
+  "format-count": {
+    to: "format-number",
+    in: "0.40",
+    how: "the same exports; change the imports from lib/format-count to lib/format-number",
+  },
   "sparkline-metric-tiles": { to: "stats-cards", in: "0.40", how: "render <StatsCards stats={…} columns={3} />" },
 }
 
@@ -181,8 +185,14 @@ export function report(found, registry, sections) {
         minorsBehind: d?.minors ?? 0,
         patchesBehind: d?.patches ?? 0,
         // An item in the registry has a version, so `d` and `latest` are set wherever they are read below.
-        state: renamed ? `renamed in ${renamed.in}: install ${renamed.to}` : !item ? "not in registry" : describeDistance(/** @type {Distance} */ (d)),
-        changes: d?.behind ? changesBetween({ sections, item, name: g.name, from: installed, to: /** @type {string} */ (latest) }) : [],
+        state: renamed
+          ? `renamed in ${renamed.in}: install ${renamed.to}`
+          : !item
+            ? "not in registry"
+            : describeDistance(/** @type {Distance} */ (d)),
+        changes: d?.behind
+          ? changesBetween({ sections, item, name: g.name, from: installed, to: /** @type {string} */ (latest) })
+          : [],
         files: g.files.sort(),
       }
     })
@@ -238,12 +248,37 @@ export const GUIDE = "https://design-system.syncrobotic.me/docs/migrating-from-l
  */
 export const LOOKALIKES = [
   { item: "page-header", anchor: "page-header", names: ["PageHeader"], files: ["page-header"] },
-  { item: "metric-card", anchor: "metric-card", names: ["MetricCard", "StatCard", "KpiCard"], files: ["metric-card", "stat-card", "kpi-card"] },
-  { item: "section-header", anchor: "section-header", names: ["SectionHeader", "SubsectionHeader", "Section"], files: ["section-header"] },
-  { item: "description-list", anchor: "detail-field", names: ["DetailField", "InfoItem", "InfoRow"], files: ["detail-field", "info-row"] },
+  {
+    item: "metric-card",
+    anchor: "metric-card",
+    names: ["MetricCard", "StatCard", "KpiCard"],
+    files: ["metric-card", "stat-card", "kpi-card"],
+  },
+  {
+    item: "section-header",
+    anchor: "section-header",
+    names: ["SectionHeader", "SubsectionHeader", "Section"],
+    files: ["section-header"],
+  },
+  {
+    item: "description-list",
+    anchor: "detail-field",
+    names: ["DetailField", "InfoItem", "InfoRow"],
+    files: ["detail-field", "info-row"],
+  },
   { item: "empty-state", anchor: "empty-state", names: ["EmptyState"], files: ["empty-state"] },
-  { item: "status-glyph", anchor: "status-dot", names: ["StatusDot", "StatusIndicator"], files: ["status-dot", "status-indicator"] },
-  { item: "alert-dialog", anchor: "confirm-dialog", names: ["ConfirmDialog", "DeleteConfirmDialog", "InlineConfirmDialog"], files: ["confirm-dialog"] },
+  {
+    item: "status-glyph",
+    anchor: "status-dot",
+    names: ["StatusDot", "StatusIndicator"],
+    files: ["status-dot", "status-indicator"],
+  },
+  {
+    item: "alert-dialog",
+    anchor: "confirm-dialog",
+    names: ["ConfirmDialog", "DeleteConfirmDialog", "InlineConfirmDialog"],
+    files: ["confirm-dialog"],
+  },
   { item: "date-selector", anchor: "date-range-field", names: ["DateRangeField"], files: ["date-range-field"] },
 ]
 
@@ -263,7 +298,11 @@ export function findLookalikes(text, file) {
   const out = []
   for (const l of LOOKALIKES) {
     const guide = `${GUIDE}#${l.anchor}`
-    const exported = l.names.filter((n) => new RegExp(`export\\s+(?:default\\s+)?(?:function|const|class)\\s+${n}\\b|export\\s*\\{[^}]*\\b${n}\\b[^}]*\\}`).test(text))
+    const exported = l.names.filter((n) =>
+      new RegExp(
+        `export\\s+(?:default\\s+)?(?:function|const|class)\\s+${n}\\b|export\\s*\\{[^}]*\\b${n}\\b[^}]*\\}`,
+      ).test(text),
+    )
     for (const name of exported) out.push({ file, name, item: l.item, guide })
     if (!exported.length && l.files.includes(base)) out.push({ file, name: base, item: l.item, guide })
   }
@@ -289,7 +328,8 @@ export function scanLookalikes(dir) {
       const p = join(d, e.name)
       if (e.isDirectory()) {
         if (!SKIP.has(e.name)) walk(p)
-      } else if (e.isFile() && /\.[cm]?[jt]sx?$/.test(e.name)) found.push(...findLookalikes(readFileSync(p, "utf8"), relative(dir, p)))
+      } else if (e.isFile() && /\.[cm]?[jt]sx?$/.test(e.name))
+        found.push(...findLookalikes(readFileSync(p, "utf8"), relative(dir, p)))
     }
   }
   walk(dir)
@@ -298,7 +338,19 @@ export function scanLookalikes(dir) {
 
 // ---------- Reading codebases ----------
 
-const SKIP = new Set(["node_modules", ".git", ".next", ".turbo", ".vercel", "dist", "build", "out", "coverage", "storybook-static", ".cache"])
+const SKIP = new Set([
+  "node_modules",
+  ".git",
+  ".next",
+  ".turbo",
+  ".vercel",
+  "dist",
+  "build",
+  "out",
+  "coverage",
+  "storybook-static",
+  ".cache",
+])
 const SOURCE = /\.(tsx?|jsx?|mjs|cjs|css|scss)$/
 
 /** @param {string} file */
@@ -346,7 +398,13 @@ export function scanDir(dir) {
 function gh(args) {
   const r = spawnSync("gh", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
   // A failed spawn is a system error, which carries the errno code (ENOENT when gh is not installed).
-  if (r.error) return { ok: false, missing: /** @type {NodeJS.ErrnoException} */ (r.error).code === "ENOENT", out: "", err: String(r.error.message) }
+  if (r.error)
+    return {
+      ok: false,
+      missing: /** @type {NodeJS.ErrnoException} */ (r.error).code === "ENOENT",
+      out: "",
+      err: String(r.error.message),
+    }
   return { ok: r.status === 0, missing: false, out: r.stdout, err: r.stderr }
 }
 
@@ -367,11 +425,17 @@ export function scanGithub(org, log = console.error) {
     return null
   }
   const search = gh([
-    "api", "-X", "GET", "search/code",
-    "-f", `q="@syncrobotic/" org:${org}`,
-    "-f", "per_page=100",
+    "api",
+    "-X",
+    "GET",
+    "search/code",
+    "-f",
+    `q="@syncrobotic/" org:${org}`,
+    "-f",
+    "per_page=100",
     "--paginate",
-    "--jq", '.items[] | [.repository.full_name, .path, .sha] | @tsv',
+    "--jq",
+    ".items[] | [.repository.full_name, .path, .sha] | @tsv",
   ])
   if (!search.ok) {
     log(`--github ${org}: code search failed: ${search.err.trim().split("\n")[0]}`)
@@ -398,7 +462,16 @@ export function scanGithub(org, log = console.error) {
 /** @param {string[][]} rows */
 function table(rows) {
   const widths = rows[0].map((_, c) => Math.max(...rows.map((r) => r[c].length)))
-  return rows.map((r) => "  " + r.map((cell, c) => cell.padEnd(widths[c])).join("  ").trimEnd()).join("\n")
+  return rows
+    .map(
+      (r) =>
+        "  " +
+        r
+          .map((cell, c) => cell.padEnd(widths[c]))
+          .join("  ")
+          .trimEnd(),
+    )
+    .join("\n")
 }
 
 /**
@@ -413,7 +486,10 @@ const clip = (s, n = 180) => (s.length > n ? s.slice(0, n - 1) + "…" : s)
  */
 function lookalikeLines(found) {
   if (!found.length) return []
-  const rows = [["File", "Defines", "Kit item", "Guide"], ...found.map((l) => [l.file, l.name, l.item, `#${l.guide.split("#")[1]}`])]
+  const rows = [
+    ["File", "Defines", "Kit item", "Guide"],
+    ...found.map((l) => [l.file, l.name, l.item, `#${l.guide.split("#")[1]}`]),
+  ]
   return ["", `  Look-alikes of kit items, to move (${GUIDE}):`, table(rows)]
 }
 
@@ -430,7 +506,10 @@ export function formatText(repos, summary) {
       out.push("  No @syncrobotic items found.", ...lookalikeLines(r.lookalikes ?? []), "")
       continue
     }
-    out.push(`  ${plural(r.counts.items, "item")}, ${r.counts.behind} behind, ${r.counts.beta} beta${r.counts.renamed ? `, ${r.counts.renamed} renamed` : ""}${r.counts.unknown ? `, ${r.counts.unknown} not in the registry` : ""}`, "")
+    out.push(
+      `  ${plural(r.counts.items, "item")}, ${r.counts.behind} behind, ${r.counts.beta} beta${r.counts.renamed ? `, ${r.counts.renamed} renamed` : ""}${r.counts.unknown ? `, ${r.counts.unknown} not in the registry` : ""}`,
+      "",
+    )
     const rows = [["", "Item", "Installed", "Latest", "Behind", "Status"]]
     for (const i of r.items)
       rows.push([
@@ -464,7 +543,9 @@ export function formatText(repos, summary) {
     out.push("")
   }
   out.push("Summary")
-  out.push(`  ${plural(summary.repos, "repo")} scanned, ${summary.reposUsingKit} using the kit; ${plural(summary.items, "distinct item")}, ${plural(summary.installs, "install")}, ${summary.behind} behind${summary.lookalikes ? `; ${plural(summary.lookalikes, "look-alike")} to move` : ""}.`)
+  out.push(
+    `  ${plural(summary.repos, "repo")} scanned, ${summary.reposUsingKit} using the kit; ${plural(summary.items, "distinct item")}, ${plural(summary.installs, "install")}, ${summary.behind} behind${summary.lookalikes ? `; ${plural(summary.lookalikes, "look-alike")} to move` : ""}.`,
+  )
   if (summary.byItem.length) {
     const rows = [["Item", "Repos", "Behind", "Latest", "Status"]]
     for (const u of summary.byItem) rows.push([u.name, String(u.repos), String(u.behind), u.latest ?? "—", u.status])
@@ -532,12 +613,22 @@ function main() {
       process.exit(2)
     }
     // The kit's own checkout has its docs site's components, which are not look-alikes.
-    sources.push({ repo: basename(abs), source: abs, found: scanDir(abs), lookalikes: resolve(abs) === resolve(ROOT) ? [] : scanLookalikes(abs) })
+    sources.push({
+      repo: basename(abs),
+      source: abs,
+      found: scanDir(abs),
+      lookalikes: resolve(abs) === resolve(ROOT) ? [] : scanLookalikes(abs),
+    })
   }
   for (const org of opts.orgs) sources.push(...(scanGithub(org) ?? []))
 
   // Look-alikes are read from local directories only: GitHub's code search finds files that mention the kit.
-  const repos = sources.map((s) => ({ repo: s.repo, source: s.source, ...report(s.found, registry, sections), lookalikes: s.lookalikes ?? [] }))
+  const repos = sources.map((s) => ({
+    repo: s.repo,
+    source: s.source,
+    ...report(s.found, registry, sections),
+    lookalikes: s.lookalikes ?? [],
+  }))
   const summary = summarize(repos)
   if (opts.json) console.log(JSON.stringify({ repos, summary }, null, 2))
   else process.stdout.write(formatText(repos, summary))

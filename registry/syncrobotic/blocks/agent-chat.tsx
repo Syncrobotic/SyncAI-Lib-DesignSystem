@@ -1,4 +1,4 @@
-// @syncrobotic/agent-chat v0.63.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
+// @syncrobotic/agent-chat v0.64.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,7 +10,12 @@ import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Citations, CitationSources, citationMarker, type CitationSource } from "@/registry/syncrobotic/ui/citations"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Message, MessageMeta } from "@/registry/syncrobotic/ui/message"
 import { MessageActions, type MessageFeedback } from "@/registry/syncrobotic/ui/message-actions"
@@ -30,7 +35,13 @@ import { Trace, TraceItem, type TraceStatus } from "@/registry/syncrobotic/ui/tr
 */
 
 /** One tool call the assistant made, as a Trace step. */
-export type AgentChatStep = { title: string; tool: string; status?: TraceStatus; durationMs?: number; description?: string }
+export type AgentChatStep = {
+  title: string
+  tool: string
+  status?: TraceStatus
+  durationMs?: number
+  description?: string
+}
 
 /** A proposal the assistant drafted instead of acting: it links to where a person approves it. */
 export type AgentChatProposal = { title: string; detail: string; href: string; action: string }
@@ -56,7 +67,12 @@ export type AgentChatTurn =
     }
 
 /** What the assistant answers to a prompt: the tool calls it makes first, then its answer and the sources it cites. */
-export type AgentChatReply = { steps?: AgentChatStep[]; text: string; sources?: CitationSource[]; proposal?: AgentChatProposal }
+export type AgentChatReply = {
+  steps?: AgentChatStep[]
+  text: string
+  sources?: CitationSource[]
+  proposal?: AgentChatProposal
+}
 
 // ---------- Sample data: one evening at warehouse B ----------
 
@@ -72,7 +88,12 @@ const incident: CitationSource = { title: "Incident IN-2041: door C3 closed", lo
 const coverSteps: AgentChatStep[] = [
   { title: "Read robot states", tool: "robots.list", durationMs: 900, description: "14 robots, 12 available" },
   { title: "Read open incidents", tool: "incidents.list", durationMs: 700, description: "1 open: door C3" },
-  { title: "Forecast battery for each route", tool: "robots.forecast", durationMs: 4100, description: "1715 ends at 31 %, 7F3A at 44 %" },
+  {
+    title: "Forecast battery for each route",
+    tool: "robots.forecast",
+    durationMs: 4100,
+    description: "1715 ends at 31 %, 7F3A at 44 %",
+  },
 ]
 
 const coverAnswer = `**Patrol dog 1715** can. It finishes its car park round at 23:40 and ends the night at 31 % battery, above the 25 % reserve [1][2][3].
@@ -97,7 +118,11 @@ const proposal: AgentChatProposal = {
 const sampleUserName = "Mei Lin"
 
 /** The questions a new conversation offers to start from. */
-export const sampleAgentChatSuggestions = ["Who can cover the loading bay tonight?", "Summarise tonight's alarms", "Which robots need a battery check?"]
+export const sampleAgentChatSuggestions = [
+  "Who can cover the loading bay tonight?",
+  "Summarise tonight's alarms",
+  "Which robots need a battery check?",
+]
 
 /** A conversation already under way, settled: the assistant's rules, a question, its tool calls, a cited answer and a proposal. */
 export const sampleAgentChatTurns: AgentChatTurn[] = [
@@ -108,7 +133,14 @@ export const sampleAgentChatTurns: AgentChatTurn[] = [
     dateTime: "2026-11-26T21:47",
     text: "The assistant reads robot states, the schedule and open incidents. It drafts changes; a person approves anything that moves a robot.",
   },
-  { id: "q1", role: "user", name: sampleUserName, time: "21:48", dateTime: "2026-11-26T21:48", text: "Patrol dog 9E37 is stuck at door C3. Who can cover the loading bay tonight?" },
+  {
+    id: "q1",
+    role: "user",
+    name: sampleUserName,
+    time: "21:48",
+    dateTime: "2026-11-26T21:48",
+    text: "Patrol dog 9E37 is stuck at door C3. Who can cover the loading bay tonight?",
+  },
   { id: "t1", role: "tool", name: "Fleet data", time: "21:48", dateTime: "2026-11-26T21:48", steps: coverSteps },
   {
     id: "a1",
@@ -123,7 +155,14 @@ export const sampleAgentChatTurns: AgentChatTurn[] = [
     durationMs: 3100,
     tokens: 1204,
   },
-  { id: "q2", role: "user", name: sampleUserName, time: "21:50", dateTime: "2026-11-26T21:50", text: "Send 1715 to the loading bay after its car park round." },
+  {
+    id: "q2",
+    role: "user",
+    name: sampleUserName,
+    time: "21:50",
+    dateTime: "2026-11-26T21:50",
+    text: "Send 1715 to the loading bay after its car park round.",
+  },
   {
     id: "a2",
     role: "assistant",
@@ -143,16 +182,21 @@ export const sampleAgentChatTurns: AgentChatTurn[] = [
 /** The sample's answers, by question. Replace with your model: this is what makes the block run without one. */
 export function sampleAgentChatRespond(prompt: string): AgentChatReply {
   const p = prompt.toLowerCase()
-  if (p.includes("loading bay") || p.includes("cover")) return { steps: coverSteps, text: coverAnswer, sources: [robotStates, forecast, patrolRules, incident] }
+  if (p.includes("loading bay") || p.includes("cover"))
+    return { steps: coverSteps, text: coverAnswer, sources: [robotStates, forecast, patrolRules, incident] }
   if (p.includes("alarm"))
     return {
-      steps: [{ title: "Read tonight's alarms", tool: "alarms.list", durationMs: 600, description: "2 alarms since 18:00" }],
+      steps: [
+        { title: "Read tonight's alarms", tool: "alarms.list", durationMs: 600, description: "2 alarms since 18:00" },
+      ],
       text: "Two alarms tonight, both at warehouse B:\n\n1. **Patrol dog 9E37** stopped at door C3 at 21:46 and is waiting there [1].\n2. **Patrol dog DAA6** has a battery health check due, so it stays on the dock [2].\n\nNeither needs a robot moved now.",
       sources: [incident, robotStates],
     }
   if (p.includes("battery"))
     return {
-      steps: [{ title: "Read robot states", tool: "robots.list", durationMs: 900, description: "14 robots, 12 available" }],
+      steps: [
+        { title: "Read robot states", tool: "robots.list", durationMs: 900, description: "14 robots, 12 available" },
+      ],
       text: "**Patrol dog 9E37** is at 14 %, under the 15 % warning, and waiting at door C3 [1]. **Patrol dog DAA6** is due its battery health check and stays docked [1].\n\nEvery other robot ends tonight above the 25 % reserve [2].",
       sources: [robotStates, forecast],
     }
@@ -187,7 +231,8 @@ export const defaultAgentChatLabels: AgentChatLabels = {
   composer: "Message the assistant",
   placeholder: "Ask about your fleet",
   empty: "Ask about your fleet",
-  emptyBody: "The assistant reads robot states, the schedule and open incidents. A person approves anything that moves a robot.",
+  emptyBody:
+    "The assistant reads robot states, the schedule and open incidents. A person approves anything that moves a robot.",
   suggestions: "Suggested questions",
   needsApproval: "Needs approval",
   reasons: { facts: "Wrong facts", request: "Did not follow the request", other: "Something else" },
@@ -277,7 +322,8 @@ export function AgentChatContent({
   const streaming = turns.some((t) => t.role === "assistant" && (t.phase === "streaming" || t.phase === "queued"))
   const lastAnswer = [...turns].reverse().find((t) => t.role === "assistant")?.id
   const reasons = (["facts", "request", "other"] as const).map((value) => ({ value, label: l.reasons[value] }))
-  const timeOf = (t: AgentChatTurn) => t.time ?? (t.dateTime ? formatAbsolute(t.dateTime, { locale, timeZone, precision: "time" }) : undefined)
+  const timeOf = (t: AgentChatTurn) =>
+    t.time ?? (t.dateTime ? formatAbsolute(t.dateTime, { locale, timeZone, precision: "time" }) : undefined)
 
   const send = (text: string): boolean => {
     if (streaming || !onSend || !maySend) return false
@@ -340,12 +386,20 @@ export function AgentChatContent({
               key={t.id}
               turn={t}
               time={timeOf(t)}
-              name={t.role === "user" ? (t.name ?? userName) : t.role === "assistant" ? (t.name ?? assistantName) : undefined}
+              name={
+                t.role === "user"
+                  ? (t.name ?? userName)
+                  : t.role === "assistant"
+                    ? (t.name ?? assistantName)
+                    : undefined
+              }
               latest={t.id === lastAnswer}
               headingLevel={headingLevel}
               feedback={feedback[t.id] ?? null}
               onFeedback={(v) => setFeedback(t.id, v)}
-              onRegenerate={onRegenerate && t.id === lastAnswer && !streaming ? () => void onRegenerate(t.id) : undefined}
+              onRegenerate={
+                onRegenerate && t.id === lastAnswer && !streaming ? () => void onRegenerate(t.id) : undefined
+              }
               reasons={reasons}
               needsApproval={l.needsApproval}
             />
@@ -426,7 +480,14 @@ function TurnView({
       <Message role="tool" name={turn.name} time={time} dateTime={turn.dateTime}>
         <Trace size="sm">
           {turn.steps.map((s) => (
-            <TraceItem key={s.tool + s.title} status={s.status ?? "done"} title={s.title} meta={s.tool} duration={s.durationMs} description={s.description} />
+            <TraceItem
+              key={s.tool + s.title}
+              status={s.status ?? "done"}
+              title={s.title}
+              meta={s.tool}
+              duration={s.durationMs}
+              description={s.description}
+            />
           ))}
         </Trace>
       </Message>
@@ -435,7 +496,13 @@ function TurnView({
   const arriving = turn.phase === "streaming" || turn.phase === "queued"
   const settled = turn.phase === "done"
   const answer = (
-    <StreamingText text={turn.text} format="markdown" markdownProps={markdownAt[headingLevel]} phase={turn.phase} durationMs={turn.durationMs} />
+    <StreamingText
+      text={turn.text}
+      format="markdown"
+      markdownProps={markdownAt[headingLevel]}
+      phase={turn.phase}
+      durationMs={turn.durationMs}
+    />
   )
   return (
     <Message
@@ -456,7 +523,9 @@ function TurnView({
           />
         ) : undefined
       }
-      footer={settled ? <MessageMeta model={turn.model} durationMs={turn.durationMs} tokens={turn.tokens} /> : undefined}
+      footer={
+        settled ? <MessageMeta model={turn.model} durationMs={turn.durationMs} tokens={turn.tokens} /> : undefined
+      }
     >
       {turn.sources?.length ? (
         <Citations sources={turn.sources}>
@@ -474,7 +543,10 @@ function TurnView({
 /** The assistant's draft, pointed to rather than acted on: a person approves it where approvals live. */
 function ProposalLink({ proposal: p, needsApproval }: { proposal: AgentChatProposal; needsApproval: string }) {
   return (
-    <div data-slot="agent-chat-proposal" className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md p-4 ring-1 ring-border">
+    <div
+      data-slot="agent-chat-proposal"
+      className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-md p-4 ring-1 ring-border"
+    >
       <div className="flex min-w-0 flex-1 basis-56 flex-col gap-1">
         <InlineStatus status="warning">{needsApproval}</InlineStatus>
         <span className="text-sm font-medium">{p.title}</span>

@@ -3,7 +3,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 import { ChartNoAxesColumn } from "lucide-react"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { ChartContainer, ChartLegend, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartLegend,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 
 const meta: Meta = { title: "Charts" }
@@ -14,13 +22,28 @@ type S = StoryObj
  * Every chart with axes has a table view (the Chart / Table switch): exact values, and a way in for anyone who cannot
  * tell two hues apart. The title sits beside the switch; `table` is what the Table side shows.
  */
-function Switchable({ title, table, children, className }: { title: React.ReactNode; table: React.ReactNode; children: React.ReactNode; className?: string }) {
+function Switchable({
+  title,
+  table,
+  children,
+  className,
+}: {
+  title: React.ReactNode
+  table: React.ReactNode
+  children: React.ReactNode
+  className?: string
+}) {
   const [view, setView] = React.useState("chart")
   return (
     <div className={className ?? "flex w-full max-w-3xl flex-col gap-3"}>
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium">{title}</p>
-        <SegmentedControl value={view} onValueChange={(v) => v && setView(v)} aria-label="Show as" className="w-auto shrink-0">
+        <SegmentedControl
+          value={view}
+          onValueChange={(v) => v && setView(v)}
+          aria-label="Show as"
+          className="w-auto shrink-0"
+        >
           <SegmentedControlItem value="chart">Chart</SegmentedControlItem>
           <SegmentedControlItem value="table">Table</SegmentedControlItem>
         </SegmentedControl>
@@ -31,8 +54,15 @@ function Switchable({ title, table, children, className }: { title: React.ReactN
 }
 
 const hours = ["06:00", "08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"]
-const speed = hours.map((t, i) => ({ t, north: [1.1, 1.4, 1.6, 1.2, 1.5, 1.7, 1.3, 1.0][i], south: [0.8, 1.0, 1.3, 1.4, 1.1, 1.2, 1.5, 1.2][i] }))
-const speedConfig = { north: { label: "North site", color: 1, unit: "m/s" }, south: { label: "South site", color: 2, unit: "m/s" } } satisfies ChartConfig
+const speed = hours.map((t, i) => ({
+  t,
+  north: [1.1, 1.4, 1.6, 1.2, 1.5, 1.7, 1.3, 1.0][i],
+  south: [0.8, 1.0, 1.3, 1.4, 1.1, 1.2, 1.5, 1.2][i],
+}))
+const speedConfig = {
+  north: { label: "North site", color: 1, unit: "m/s" },
+  south: { label: "South site", color: 2, unit: "m/s" },
+} satisfies ChartConfig
 
 /** Two series over time: legend on top, crosshair tooltip, and the same numbers as a table. */
 function SpeedChart() {
@@ -95,7 +125,15 @@ function BatteryChart() {
           <XAxis dataKey="t" {...chartAxis} interval="preserveStartEnd" minTickGap={12} />
           <YAxis {...chartAxis} domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} width={40} />
           <ChartTooltip />
-          <Area dataKey="battery" type="linear" stroke="var(--color-battery)" strokeWidth={2} fill="var(--color-battery)" fillOpacity={0.12} {...chartMotion} />
+          <Area
+            dataKey="battery"
+            type="linear"
+            stroke="var(--color-battery)"
+            strokeWidth={2}
+            fill="var(--color-battery)"
+            fillOpacity={0.12}
+            {...chartMotion}
+          />
         </AreaChart>
       </ChartContainer>
     </Switchable>
@@ -103,8 +141,15 @@ function BatteryChart() {
 }
 export const ChartArea: S = { render: () => <BatteryChart /> }
 
-const missions = ["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => ({ d, done: [18, 22, 19, 24, 21][i], aborted: [2, 1, 4, 1, 3][i] }))
-const missionConfig = { done: { label: "Completed", color: 1 }, aborted: { label: "Aborted", color: 3 } } satisfies ChartConfig
+const missions = ["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => ({
+  d,
+  done: [18, 22, 19, 24, 21][i],
+  aborted: [2, 1, 4, 1, 3][i],
+}))
+const missionConfig = {
+  done: { label: "Completed", color: 1 },
+  aborted: { label: "Aborted", color: 3 },
+} satisfies ChartConfig
 
 /**
  * Grouped bars: 4 px rounded ends on the data side, a 2 px gap between neighbours, a band behind the hovered day. Filled
@@ -112,7 +157,10 @@ const missionConfig = { done: { label: "Completed", color: 1 }, aborted: { label
  */
 function MissionChart() {
   return (
-    <Switchable title="Missions this week" table={<ChartTable data={missions} x="d" xLabel="Day" config={missionConfig} />}>
+    <Switchable
+      title="Missions this week"
+      table={<ChartTable data={missions} x="d" xLabel="Day" config={missionConfig} />}
+    >
       <ChartContainer config={missionConfig} label="Completed and aborted missions per day this week">
         <BarChart data={missions} barGap={2} margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} />
@@ -164,8 +212,24 @@ export const ChartStackedBar: S = {
           <YAxis {...chartAxis} width={40} />
           <ChartTooltip />
           <ChartLegend />
-          <Bar dataKey="patrol" stackId="h" fill="var(--color-patrol)" stroke="var(--card)" strokeWidth={2} maxBarSize={32} {...chartMotion} />
-          <Bar dataKey="charging" stackId="h" fill="var(--color-charging)" stroke="var(--card)" strokeWidth={2} maxBarSize={32} {...chartMotion} />
+          <Bar
+            dataKey="patrol"
+            stackId="h"
+            fill="var(--color-patrol)"
+            stroke="var(--card)"
+            strokeWidth={2}
+            maxBarSize={32}
+            {...chartMotion}
+          />
+          <Bar
+            dataKey="charging"
+            stackId="h"
+            fill="var(--color-charging)"
+            stroke="var(--card)"
+            strokeWidth={2}
+            maxBarSize={32}
+            {...chartMotion}
+          />
           <Bar
             dataKey="idle"
             stackId="h"
@@ -194,7 +258,10 @@ const incidentConfig = { n: { label: "Stops", color: 1 } } satisfies ChartConfig
 /** Ranked categories with long names: horizontal bars, sorted, one series so no legend. */
 export const ChartHorizontalBar: S = {
   render: () => (
-    <Switchable title="Why robots stopped · last 30 days" table={<ChartTable data={incidents} x="cause" xLabel="Cause" config={incidentConfig} />}>
+    <Switchable
+      title="Why robots stopped · last 30 days"
+      table={<ChartTable data={incidents} x="cause" xLabel="Cause" config={incidentConfig} />}
+    >
       <ChartContainer config={incidentConfig} label="Number of robot stops by cause, last 30 days" className="h-56">
         <BarChart data={incidents} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
           <CartesianGrid horizontal={false} />
@@ -222,7 +289,11 @@ export const ChartThreshold: S = {
       }
       table={<ChartTable data={temp} x="t" xLabel="Time" config={tempConfig} />}
     >
-      <ChartContainer config={tempConfig} label="Motor temperature of 7F3A by hour, with the 60 °C limit" className="h-48">
+      <ChartContainer
+        config={tempConfig}
+        label="Motor temperature of 7F3A by hour, with the 60 °C limit"
+        className="h-48"
+      >
         <LineChart data={temp} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} />
           <XAxis dataKey="t" {...chartAxis} interval="preserveStartEnd" minTickGap={12} />
@@ -262,7 +333,15 @@ export const ChartStepLine: S = {
           <XAxis dataKey="t" {...chartAxis} interval="preserveStartEnd" minTickGap={12} />
           <YAxis {...chartAxis} allowDecimals={false} domain={[0, 6]} width={40} />
           <ChartTooltip />
-          <Area dataKey="robots" type="stepAfter" stroke="var(--color-robots)" strokeWidth={2} fill="var(--color-robots)" fillOpacity={0.12} {...chartMotion} />
+          <Area
+            dataKey="robots"
+            type="stepAfter"
+            stroke="var(--color-robots)"
+            strokeWidth={2}
+            fill="var(--color-robots)"
+            fillOpacity={0.12}
+            {...chartMotion}
+          />
         </AreaChart>
       </ChartContainer>
     </Switchable>
@@ -274,13 +353,20 @@ const fleetBattery = ["7F3A", "DAA6", "9E37"].map((id, r) => ({
   data: hours.map((t, i) => ({ t, battery: Math.max(8, [96, 80, 70][r] - i * [9, 6, 11][r] + (i > 5 ? 40 : 0)) })),
 }))
 
-const fleetTable = hours.map((t, i) => Object.fromEntries([["t", t], ...fleetBattery.map((r) => [r.id, r.data[i].battery])]))
-const fleetConfig = Object.fromEntries(fleetBattery.map((r) => [r.id, { label: r.id, color: 1, unit: "%" }])) as ChartConfig
+const fleetTable = hours.map((t, i) =>
+  Object.fromEntries([["t", t], ...fleetBattery.map((r) => [r.id, r.data[i].battery])]),
+)
+const fleetConfig = Object.fromEntries(
+  fleetBattery.map((r) => [r.id, { label: r.id, color: 1, unit: "%" }]),
+) as ChartConfig
 
 /** One chart per robot on the same scale: compare shapes without a crowded legend. One switch, one table for the set. */
 export const ChartSmallMultiples: S = {
   render: () => (
-    <Switchable title="Battery by robot" table={<ChartTable data={fleetTable} x="t" xLabel="Time" config={fleetConfig} />}>
+    <Switchable
+      title="Battery by robot"
+      table={<ChartTable data={fleetTable} x="t" xLabel="Time" config={fleetConfig} />}
+    >
       <div className="grid w-full gap-4 sm:grid-cols-3">
         {fleetBattery.map((r) => (
           <div key={r.id} className="flex flex-col gap-2">
@@ -316,7 +402,11 @@ export const ChartNoData: S = {
     <div className="flex w-full max-w-3xl flex-col gap-3">
       <p className="text-sm font-medium">Missions this week</p>
       <div className="grid h-64 place-items-center rounded-md ring-1 ring-border">
-        <EmptyState icon={ChartNoAxesColumn} title="No missions yet this week" description="Charts fill in after the first mission ends." />
+        <EmptyState
+          icon={ChartNoAxesColumn}
+          title="No missions yet this week"
+          description="Charts fill in after the first mission ends."
+        />
       </div>
     </div>
   ),
@@ -327,12 +417,18 @@ const weekCompare = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i)
   now: [21, 24, 19, 26, 23, 14, 12][i],
   before: [18, 20, 21, 19, 22, 13, 11][i],
 }))
-const compareConfig = { now: { label: "This week", color: 1 }, before: { label: "Last week", color: 5 } } satisfies ChartConfig
+const compareConfig = {
+  now: { label: "This week", color: 1 },
+  before: { label: "Last week", color: 5 },
+} satisfies ChartConfig
 
 /** This period against the last: the earlier one dashed, so it reads as a reference. */
 export const ChartPreviousPeriod: S = {
   render: () => (
-    <Switchable title="Missions per day" table={<ChartTable data={weekCompare} x="d" xLabel="Day" config={compareConfig} />}>
+    <Switchable
+      title="Missions per day"
+      table={<ChartTable data={weekCompare} x="d" xLabel="Day" config={compareConfig} />}
+    >
       <ChartContainer config={compareConfig} label="Missions per day, this week against last week">
         <LineChart data={weekCompare} margin={{ top: 0, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} />
@@ -340,7 +436,14 @@ export const ChartPreviousPeriod: S = {
           <YAxis {...chartAxis} allowDecimals={false} width={40} />
           <ChartTooltip />
           <ChartLegend />
-          <Line dataKey="before" stroke="var(--color-before)" strokeWidth={2} strokeDasharray="4 4" dot={false} {...chartMotion} />
+          <Line
+            dataKey="before"
+            stroke="var(--color-before)"
+            strokeWidth={2}
+            strokeDasharray="4 4"
+            dot={false}
+            {...chartMotion}
+          />
           <Line
             dataKey="now"
             stroke="var(--color-now)"
@@ -355,7 +458,12 @@ export const ChartPreviousPeriod: S = {
   ),
 }
 
-const states = hours.map((t, i) => ({ t, patrol: [2, 4, 5, 5, 4, 5, 3, 2][i], charging: [3, 1, 1, 1, 2, 1, 2, 3][i], idle: [1, 1, 0, 0, 0, 0, 1, 1][i] }))
+const states = hours.map((t, i) => ({
+  t,
+  patrol: [2, 4, 5, 5, 4, 5, 3, 2][i],
+  charging: [3, 1, 1, 1, 2, 1, 2, 3][i],
+  idle: [1, 1, 0, 0, 0, 0, 1, 1][i],
+}))
 const statesConfig = {
   patrol: { label: "Patrolling", color: 1 },
   charging: { label: "Charging", color: 3 },
@@ -380,7 +488,15 @@ export const ChartStackedArea: S = {
           <YAxis {...chartAxis} allowDecimals={false} domain={[0, 6]} width={40} />
           <ChartTooltip />
           <ChartLegend />
-          <Area dataKey="patrol" stackId="s" type="stepAfter" stroke="var(--color-patrol)" fill="var(--color-patrol)" fillOpacity={0.5} {...chartMotion} />
+          <Area
+            dataKey="patrol"
+            stackId="s"
+            type="stepAfter"
+            stroke="var(--color-patrol)"
+            fill="var(--color-patrol)"
+            fillOpacity={0.5}
+            {...chartMotion}
+          />
           <Area
             dataKey="charging"
             stackId="s"
@@ -390,7 +506,15 @@ export const ChartStackedArea: S = {
             fillOpacity={0.5}
             {...chartMotion}
           />
-          <Area dataKey="idle" stackId="s" type="stepAfter" stroke="var(--color-idle)" fill="var(--color-idle)" fillOpacity={0.5} {...chartMotion} />
+          <Area
+            dataKey="idle"
+            stackId="s"
+            type="stepAfter"
+            stroke="var(--color-idle)"
+            fill="var(--color-idle)"
+            fillOpacity={0.5}
+            {...chartMotion}
+          />
         </AreaChart>
       </ChartContainer>
     </Switchable>

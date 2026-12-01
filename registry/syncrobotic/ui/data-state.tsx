@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.63.1 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.64.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -46,11 +46,19 @@ export const defaultDataStateLabels: DataStateLabels = {
   code: (code) => `Code: ${code}`,
   forbidden: "You do not have access to this",
   forbiddenBody: "Your permissions do not include it. An admin of this project can change them.",
-  stale: (updatedAt) => (updatedAt ? `Showing data from ${updatedAt}. It may be out of date.` : "This may be out of date: the last update did not arrive."),
+  stale: (updatedAt) =>
+    updatedAt
+      ? `Showing data from ${updatedAt}. It may be out of date.`
+      : "This may be out of date: the last update did not arrive.",
   retry: "Try again",
 }
 
-type Message = { icon?: React.ElementType; title?: React.ReactNode; description?: React.ReactNode; action?: React.ReactNode }
+type Message = {
+  icon?: React.ElementType
+  title?: React.ReactNode
+  description?: React.ReactNode
+  action?: React.ReactNode
+}
 
 /**
  * One contract for what a data region shows while it loads, when it is empty, failed, forbidden, out of date or ready.
@@ -122,7 +130,13 @@ export function DataState({
   if (state === "loading")
     body = (
       // The default bones sit inset in the region; a skeleton of your own lays itself out, edge to edge.
-      <div className={cn("flex flex-col", size === "panel" ? "gap-4" : "gap-3", !skeleton && (size === "panel" ? "p-4" : "p-3"))}>
+      <div
+        className={cn(
+          "flex flex-col",
+          size === "panel" ? "gap-4" : "gap-3",
+          !skeleton && (size === "panel" ? "p-4" : "p-3"),
+        )}
+      >
         <LoadingLine>{l.loading}</LoadingLine>
         {skeleton ?? (
           <div aria-hidden="true" className="flex flex-col gap-3">
@@ -149,7 +163,15 @@ export function DataState({
       />
     )
   else if (state === "empty")
-    body = <EmptyState size={size} icon={empty?.icon} title={empty?.title ?? l.empty} description={empty?.description} action={empty?.action} />
+    body = (
+      <EmptyState
+        size={size}
+        icon={empty?.icon}
+        title={empty?.title ?? l.empty}
+        description={empty?.description}
+        action={empty?.action}
+      />
+    )
   else if (state === "forbidden")
     body = (
       <EmptyState
@@ -163,7 +185,10 @@ export function DataState({
   else if (state === "stale")
     body = (
       <>
-        <div data-slot="data-state-stale" className="flex flex-wrap items-center gap-2 rounded-md bg-warning-subtle px-3 py-2 text-sm">
+        <div
+          data-slot="data-state-stale"
+          className="flex flex-wrap items-center gap-2 rounded-md bg-warning-subtle px-3 py-2 text-sm"
+        >
           <TriangleAlert aria-hidden="true" className="size-4 shrink-0 text-warning" />
           <span className="min-w-0 flex-1 text-pretty">{l.stale(updatedAt)}</span>
           {onRetry && (
@@ -179,7 +204,12 @@ export function DataState({
   else body = children
 
   return (
-    <div data-slot="data-state" data-state={state} aria-busy={state === "loading" || retrying || undefined} className={cn("relative flex min-w-0 flex-col gap-3", className)}>
+    <div
+      data-slot="data-state"
+      data-state={state}
+      aria-busy={state === "loading" || retrying || undefined}
+      className={cn("relative flex min-w-0 flex-col gap-3", className)}
+    >
       {/* The region is `relative`, so this sr-only line stays inside it: positioned from the page, it stretched a scrolling
           shell's document by the region's depth. */}
       <p role="status" className="sr-only">

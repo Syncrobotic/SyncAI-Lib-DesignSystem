@@ -1,4 +1,4 @@
-// @syncrobotic/toggle-group v0.53.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
+// @syncrobotic/toggle-group v0.64.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,8 +41,14 @@ export function ToggleGroup({
         // whole rounded fill, never a square block.
         joined && variant === "ghost" && "gap-1",
         // Two selected neighbours keep a line between them, so they read as two choices, not one wide block.
-        joined && variant === "outline" && orientation === "horizontal" && "[&>[data-state=on]+[data-state=on]]:border-l [&>[data-state=on]+[data-state=on]]:border-background",
-        joined && variant === "outline" && orientation === "vertical" && "[&>[data-state=on]+[data-state=on]]:border-t [&>[data-state=on]+[data-state=on]]:border-background",
+        joined &&
+          variant === "outline" &&
+          orientation === "horizontal" &&
+          "[&>[data-state=on]+[data-state=on]]:border-l [&>[data-state=on]+[data-state=on]]:border-background",
+        joined &&
+          variant === "outline" &&
+          orientation === "vertical" &&
+          "[&>[data-state=on]+[data-state=on]]:border-t [&>[data-state=on]+[data-state=on]]:border-background",
         joined &&
           variant === "outline" &&
           (orientation === "horizontal"
@@ -52,7 +58,11 @@ export function ToggleGroup({
       )}
       {...props}
     >
-      <Ctx.Provider value={{ variant, size, joined, orientation: orientation === "vertical" ? "vertical" : "horizontal" }}>{children}</Ctx.Provider>
+      <Ctx.Provider
+        value={{ variant, size, joined, orientation: orientation === "vertical" ? "vertical" : "horizontal" }}
+      >
+        {children}
+      </Ctx.Provider>
     </ToggleGroupPrimitive.Root>
   )
 }
@@ -63,7 +73,7 @@ export function ToggleGroupItem({ className, ...props }: React.ComponentProps<ty
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={cn(
-        "press inline-flex shrink-0 items-center justify-center gap-2 rounded-sm px-3 text-sm font-medium whitespace-nowrap focus-visible:relative focus-visible:z-10",
+        "inline-flex shrink-0 press items-center justify-center gap-2 rounded-sm px-3 text-sm font-medium whitespace-nowrap focus-visible:relative focus-visible:z-10",
         "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
         variant === "outline" && "ring-1 ring-border ring-inset",
         "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:ring-primary data-[state=on]:hover:bg-primary",

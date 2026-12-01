@@ -7,7 +7,9 @@ import { execFileSync } from "node:child_process"
 import { readFileSync } from "node:fs"
 
 const base = process.argv[2] ?? "origin/dev"
-const changed = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" }).split("\n").filter(Boolean)
+const changed = execFileSync("git", ["diff", "--name-only", `${base}...HEAD`], { encoding: "utf8" })
+  .split("\n")
+  .filter(Boolean)
 
 if (changed.some((f) => /^(site\/a11y\.|scripts\/a11y)/.test(f))) {
   process.stdout.write("all")
@@ -31,4 +33,8 @@ for (const f of changed) {
   const story = /^stories\/(.+)\.stories\.tsx$/.exec(f)?.[1]
   if (story) for (const n of byStories.get(story) ?? [story]) names.add(n)
 }
-process.stdout.write([...names].filter((n) => measured.has(n) || reg.items.some((i) => i.name === n && i.type === "registry:ui")).join(","))
+process.stdout.write(
+  [...names]
+    .filter((n) => measured.has(n) || reg.items.some((i) => i.name === n && i.type === "registry:ui"))
+    .join(","),
+)

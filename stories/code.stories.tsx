@@ -10,7 +10,8 @@ type S = StoryObj
 export const CodeInText: S = {
   render: () => (
     <p className="max-w-md text-base">
-      Set <Code>max_items</Code> in <Code>config/export.yaml</Code> to cap each batch, then run <Code>dvc pull</Code> again.
+      Set <Code>max_items</Code> in <Code>config/export.yaml</Code> to cap each batch, then run <Code>dvc pull</Code>{" "}
+      again.
     </p>
   ),
 }
@@ -33,7 +34,8 @@ export const CodeSizes: S = {
 export const CodeLongPath: S = {
   render: () => (
     <p className="max-w-xs text-sm">
-      Pictures are under <Code>s3://datacore-prod/collections/warehouse-forklifts/v3/images/hall-b/2026-10/</Code> until the release.
+      Pictures are under <Code>s3://datacore-prod/collections/warehouse-forklifts/v3/images/hall-b/2026-10/</Code> until
+      the release.
     </p>
   ),
 }

@@ -1,4 +1,4 @@
-// @syncrobotic/robot-model v0.53.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
+// @syncrobotic/robot-model v0.64.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
 "use client"
 
 import * as React from "react"
@@ -37,7 +37,12 @@ export type RobotModelJointInfo = {
  * The model as plain data: its name, the joints that move on their own (URDF order) and every link. `mimics` are joints
  * that follow another (`<mimic>`): not counted, but they can be highlighted by name.
  */
-export type RobotModelInfo = { name: string; joints: RobotModelJointInfo[]; links: string[]; mimics?: RobotModelJointInfo[] }
+export type RobotModelInfo = {
+  name: string
+  joints: RobotModelJointInfo[]
+  links: string[]
+  mimics?: RobotModelJointInfo[]
+}
 
 /**
  * A joint's value as ROS sends it: one number (radians, or metres when prismatic), or the components in URDF order:
@@ -146,14 +151,14 @@ const POSE_AXES = {
 } as const satisfies Record<"planar" | "floating", readonly (readonly [string, boolean])[]>
 
 export const defaultRobotModelLabels: RobotModelLabels = {
-  keys:
-    "Drag to turn the view, right-drag to move it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.",
+  keys: "Drag to turn the view, right-drag to move it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.",
   robot: "Robot",
   jointCount: (n) => (n === 1 ? "1 joint" : `${n} joints`),
   summary: (robot, n) => `${robot}, 3D view, ${n === 1 ? "1 joint" : `${n} joints`}`,
   highlighted: (items) => `Highlighted: ${items.join("; ")}`,
   // A planar or floating joint given as one number is its x, a distance.
-  jointValue: (value, type) => (type === "prismatic" || type === "planar" || type === "floating" ? millimetres(value) : degrees(value)),
+  jointValue: (value, type) =>
+    type === "prismatic" || type === "planar" || type === "floating" ? millimetres(value) : degrees(value),
   poseValue: (values, type) =>
     POSE_AXES[type]
       .flatMap(([axis, angle], i) => {
@@ -162,7 +167,9 @@ export const defaultRobotModelLabels: RobotModelLabels = {
       })
       .join(", "),
   jointDetail: (value, lower, upper) =>
-    [value && `at ${value}`, lower !== undefined && upper !== undefined && `limits ${lower} to ${upper}`].filter(Boolean).join(", "),
+    [value && `at ${value}`, lower !== undefined && upper !== undefined && `limits ${lower} to ${upper}`]
+      .filter(Boolean)
+      .join(", "),
   link: "link",
   loading: "Loading robot model…",
   loadingMeshes: (loaded, total) => `Loading meshes, ${loaded} of ${total}`,
@@ -194,7 +201,10 @@ const mergeLabels = (given?: Partial<RobotModelLabels>): RobotModelLabels => ({
 })
 
 /** A ROS `sensor_msgs/JointState` (its `name` and `position` arrays) as the `joints` record the view takes. */
-export function jointStateToRecord(msg: { name: readonly string[]; position: readonly number[] }): Record<string, number> {
+export function jointStateToRecord(msg: {
+  name: readonly string[]
+  position: readonly number[]
+}): Record<string, number> {
   const out: Record<string, number> = {}
   msg.name.forEach((name, i) => {
     const p = msg.position[i]
@@ -237,7 +247,8 @@ export const urlBase = (url: string) => url.slice(0, url.lastIndexOf("/") + 1)
 export function parseUrdf(text: string, options: ParseUrdfOptions = {}): URDFRobot {
   const l = { ...defaultRobotModelLabels, ...options.labels }
   const doc = new DOMParser().parseFromString(text, "text/xml")
-  if (doc.getElementsByTagName("parsererror").length > 0 || doc.documentElement?.nodeName !== "robot") throw new UrdfError(l.invalidUrdf)
+  if (doc.getElementsByTagName("parsererror").length > 0 || doc.documentElement?.nodeName !== "robot")
+    throw new UrdfError(l.invalidUrdf)
   const base = withSlash(options.meshBaseUrl ?? "")
   const loader = new URDFLoader()
   loader.parseCollision = false
@@ -276,12 +287,22 @@ export function parseUrdf(text: string, options: ParseUrdfOptions = {}): URDFRob
     if (format === "stl")
       void import("three/examples/jsm/loaders/STLLoader.js").then(({ STLLoader }) => {
         if (signal?.aborted) return
-        new STLLoader(manager).load(path, (geometry) => end(new THREE.Mesh(geometry, material ?? new THREE.MeshPhongMaterial())), undefined, fail)
+        new STLLoader(manager).load(
+          path,
+          (geometry) => end(new THREE.Mesh(geometry, material ?? new THREE.MeshPhongMaterial())),
+          undefined,
+          fail,
+        )
       }, fail)
     else
       void import("three/examples/jsm/loaders/ColladaLoader.js").then(({ ColladaLoader }) => {
         if (signal?.aborted) return
-        new ColladaLoader(manager).load(path, (dae) => (dae ? end(dae.scene) : end(null, l.unsupportedMesh)), undefined, fail)
+        new ColladaLoader(manager).load(
+          path,
+          (dae) => (dae ? end(dae.scene) : end(null, l.unsupportedMesh)),
+          undefined,
+          fail,
+        )
       }, fail)
   }
   // The text, not the checked document: urdf-loader tells a Document by instanceof, which fails across DOM implementations.
@@ -299,7 +320,8 @@ function reasonOf(err: unknown): string {
 }
 
 // The joint a mimic joint follows, by name, or undefined for a joint that moves on its own.
-const mimicOf = (j: URDFJoint): URDFMimicJoint | undefined => ((j as Partial<URDFMimicJoint>).mimicJoint ? (j as URDFMimicJoint) : undefined)
+const mimicOf = (j: URDFJoint): URDFMimicJoint | undefined =>
+  (j as Partial<URDFMimicJoint>).mimicJoint ? (j as URDFMimicJoint) : undefined
 
 /**
  * The model as plain data: its name, the joints that move on their own (fixed ones are not counted), the mimic joints
@@ -308,7 +330,8 @@ const mimicOf = (j: URDFJoint): URDFMimicJoint | undefined => ((j as Partial<URD
 export function describeRobot(robot: URDFRobot): RobotModelInfo {
   const plain = (j: URDFJoint): RobotModelJointInfo => {
     const limited = j.jointType === "revolute" || j.jointType === "prismatic"
-    const child = j.children.find((c) => (c as { isURDFLink?: boolean }).isURDFLink) as { urdfName?: string } | undefined
+    const child = j.children.find((c) => (c as { isURDFLink?: boolean }).isURDFLink) as
+      { urdfName?: string } | undefined
     const m = mimicOf(j)
     return {
       name: j.urdfName,
@@ -329,16 +352,28 @@ export function describeRobot(robot: URDFRobot): RobotModelInfo {
 }
 
 /** A joint of the model by name, whether it moves on its own or mimics another. */
-const findJoint = (info: RobotModelInfo, name: string) => info.joints.find((j) => j.name === name) ?? info.mimics?.find((j) => j.name === name)
+const findJoint = (info: RobotModelInfo, name: string) =>
+  info.joints.find((j) => j.name === name) ?? info.mimics?.find((j) => j.name === name)
 
 // How many components each joint type's value has; urdf-loader reads a missing component as undefined, not as "keep".
-const ARITY: Record<RobotModelJointType, number> = { revolute: 1, continuous: 1, prismatic: 1, fixed: 1, planar: 3, floating: 6 }
+const ARITY: Record<RobotModelJointType, number> = {
+  revolute: 1,
+  continuous: 1,
+  prismatic: 1,
+  fixed: 1,
+  planar: 3,
+  floating: 6,
+}
 
 /**
  * A joint's value as the view shows it. A mimic joint follows the joint it mimics whenever that joint has a value (as
  * the 3D view moves it), and reads its own entry in `joints` only when it does not.
  */
-export function jointValueOf(name: string, info: RobotModelInfo, joints: Record<string, RobotModelJointValue> | undefined): RobotModelJointValue | undefined {
+export function jointValueOf(
+  name: string,
+  info: RobotModelInfo,
+  joints: Record<string, RobotModelJointValue> | undefined,
+): RobotModelJointValue | undefined {
   const seen = new Set<string>()
   const read = (n: string): RobotModelJointValue | undefined => {
     const m = findJoint(info, n)?.mimic
@@ -346,7 +381,10 @@ export function jointValueOf(name: string, info: RobotModelInfo, joints: Record<
     if (m && !seen.has(n)) {
       seen.add(n)
       const driver = read(m.joint)
-      if (driver !== undefined) return typeof driver === "number" ? driver * m.multiplier + m.offset : driver.map((v) => v * m.multiplier + m.offset)
+      if (driver !== undefined)
+        return typeof driver === "number"
+          ? driver * m.multiplier + m.offset
+          : driver.map((v) => v * m.multiplier + m.offset)
     }
     return joints?.[n]
   }
@@ -354,7 +392,11 @@ export function jointValueOf(name: string, info: RobotModelInfo, joints: Record<
 }
 
 /** A joint's value in words with the unit for its type and the right number of components, or undefined when it has none. */
-export function jointValueWords(value: RobotModelJointValue | undefined, type: RobotModelJointType, labels: Pick<RobotModelLabels, "jointValue" | "poseValue">): string | undefined {
+export function jointValueWords(
+  value: RobotModelJointValue | undefined,
+  type: RobotModelJointType,
+  labels: Pick<RobotModelLabels, "jointValue" | "poseValue">,
+): string | undefined {
   if (value === undefined) return undefined
   const list = typeof value === "number" ? [value] : value
   if (!list.some((v) => Number.isFinite(v))) return undefined
@@ -411,7 +453,12 @@ export function highlightedLinks(info: RobotModelInfo, names: readonly string[] 
 }
 
 /** What follows a highlighted name in words ("at 156°, limits −160° to 160°"), or undefined for a name the model does not have. */
-function highlightDetail(name: string, info: RobotModelInfo, joints: Record<string, RobotModelJointValue> | undefined, labels: RobotModelLabels): string | undefined {
+function highlightDetail(
+  name: string,
+  info: RobotModelInfo,
+  joints: Record<string, RobotModelJointValue> | undefined,
+  labels: RobotModelLabels,
+): string | undefined {
   const joint = findJoint(info, name)
   if (joint) {
     const words = (v: RobotModelJointValue | undefined) => jointValueWords(v, joint.type, labels)
@@ -422,13 +469,24 @@ function highlightDetail(name: string, info: RobotModelInfo, joints: Record<stri
 }
 
 /** One highlighted joint or link in words, for the callout and the summary. Names the model does not have are left out. */
-export function describeHighlight(name: string, info: RobotModelInfo, joints: Record<string, RobotModelJointValue> | undefined, labels: RobotModelLabels): string | undefined {
+export function describeHighlight(
+  name: string,
+  info: RobotModelInfo,
+  joints: Record<string, RobotModelJointValue> | undefined,
+  labels: RobotModelLabels,
+): string | undefined {
   const detail = highlightDetail(name, info, joints, labels)
   return detail === undefined ? undefined : detail ? `${name} ${detail}` : name
 }
 
 /** What the view is read as: the robot, that it is a 3D view, how many joints move, and anything highlighted. */
-export function robotModelSummary(info: RobotModelInfo, joints: Record<string, RobotModelJointValue> | undefined, highlight: readonly string[] | undefined, labels: RobotModelLabels, name?: string): string {
+export function robotModelSummary(
+  info: RobotModelInfo,
+  joints: Record<string, RobotModelJointValue> | undefined,
+  highlight: readonly string[] | undefined,
+  labels: RobotModelLabels,
+  name?: string,
+): string {
   const robot = name || info.name || labels.robot
   const items = (highlight ?? []).flatMap((h) => describeHighlight(h, info, joints, labels) ?? [])
   const parts = [labels.summary(robot, info.joints.length)]
@@ -442,11 +500,13 @@ export function robotModelSummary(info: RobotModelInfo, joints: Record<string, R
  */
 function jointValuesKey(joints: Record<string, RobotModelJointValue> | undefined) {
   if (!joints) return ""
-  return Object.keys(joints)
-    .sort()
-    // An array joins its components with commas, so [1, 2] and 1.2 never read alike.
-    .map((name) => `${name}\u0000${String(joints[name])}`)
-    .join("\u0000")
+  return (
+    Object.keys(joints)
+      .sort()
+      // An array joins its components with commas, so [1, 2] and 1.2 never read alike.
+      .map((name) => `${name}\u0000${String(joints[name])}`)
+      .join("\u0000")
+  )
 }
 
 /** How long a lost graphics context has to come back before the view says it could not be restored. */
@@ -469,7 +529,12 @@ const DRAG_TURN = 0.008
 export type RobotModelBounds = { center: [number, number, number]; radius: number; floor: number }
 
 /** The view that fits a bounding sphere, from the given angles, in a frame of the given width over height. */
-export function fitView(bounds: RobotModelBounds, aspect: number, yaw = DEFAULT_YAW, pitch = DEFAULT_PITCH): RobotModelView {
+export function fitView(
+  bounds: RobotModelBounds,
+  aspect: number,
+  yaw = DEFAULT_YAW,
+  pitch = DEFAULT_PITCH,
+): RobotModelView {
   // The narrower of the two fields of view decides: a portrait frame fits by its width.
   const half = Math.min(HALF_FOV, Math.atan(Math.tan(HALF_FOV) * (aspect > 0 ? aspect : 1)))
   const distance = clamp((Math.max(bounds.radius, 0.01) / Math.sin(half)) * 1.05, MIN_DISTANCE, MAX_DISTANCE)
@@ -477,10 +542,17 @@ export function fitView(bounds: RobotModelBounds, aspect: number, yaw = DEFAULT_
 }
 
 /** The view turned by the given angles; the pitch stops short of straight down and just below the floor. */
-export const orbitView = (v: RobotModelView, dYaw: number, dPitch: number): RobotModelView => ({ ...v, yaw: v.yaw + dYaw, pitch: clamp(v.pitch + dPitch, MIN_PITCH, MAX_PITCH) })
+export const orbitView = (v: RobotModelView, dYaw: number, dPitch: number): RobotModelView => ({
+  ...v,
+  yaw: v.yaw + dYaw,
+  pitch: clamp(v.pitch + dPitch, MIN_PITCH, MAX_PITCH),
+})
 
 /** The view zoomed by a factor (2 is twice as close). */
-export const zoomView = (v: RobotModelView, factor: number): RobotModelView => ({ ...v, distance: clamp(v.distance / factor, MIN_DISTANCE, MAX_DISTANCE) })
+export const zoomView = (v: RobotModelView, factor: number): RobotModelView => ({
+  ...v,
+  distance: clamp(v.distance / factor, MIN_DISTANCE, MAX_DISTANCE),
+})
 
 type Vec = [number, number, number]
 /** The camera's own axes: `out` from the target towards the camera, `right` and `up` on screen. */
@@ -488,7 +560,11 @@ function basis(v: Pick<RobotModelView, "yaw" | "pitch">) {
   const cp = Math.cos(v.pitch)
   const out: Vec = [cp * Math.sin(v.yaw), Math.sin(v.pitch), cp * Math.cos(v.yaw)]
   const right: Vec = [Math.cos(v.yaw), 0, -Math.sin(v.yaw)]
-  const up: Vec = [out[1] * right[2] - out[2] * right[1], out[2] * right[0] - out[0] * right[2], out[0] * right[1] - out[1] * right[0]]
+  const up: Vec = [
+    out[1] * right[2] - out[2] * right[1],
+    out[2] * right[0] - out[0] * right[2],
+    out[0] * right[1] - out[1] * right[0],
+  ]
   return { out, right, up }
 }
 
@@ -497,7 +573,14 @@ export function panView(v: RobotModelView, dx: number, dy: number, height: numbe
   const perPx = (2 * v.distance * Math.tan(HALF_FOV)) / Math.max(1, height)
   const { right, up } = basis(v)
   const t = v.target
-  return { ...v, target: [t[0] - (right[0] * dx - up[0] * dy) * perPx, t[1] - (right[1] * dx - up[1] * dy) * perPx, t[2] - (right[2] * dx - up[2] * dy) * perPx] }
+  return {
+    ...v,
+    target: [
+      t[0] - (right[0] * dx - up[0] * dy) * perPx,
+      t[1] - (right[1] * dx - up[1] * dy) * perPx,
+      t[2] - (right[2] * dx - up[2] * dy) * perPx,
+    ],
+  }
 }
 
 /** The camera's position for a view, in the scene's frame. */
@@ -510,7 +593,12 @@ export function cameraPosition(v: RobotModelView): Vec {
  * What a key does to the view while it has focus: a new view, "reset", "fit", or null when the key is not the view's.
  * Arrows turn (Shift with them moves), plus and minus zoom, 0 resets and F fits.
  */
-export function viewForKey(key: string, shift: boolean, v: RobotModelView, frame: { width: number; height: number }): RobotModelView | "reset" | "fit" | null {
+export function viewForKey(
+  key: string,
+  shift: boolean,
+  v: RobotModelView,
+  frame: { width: number; height: number },
+): RobotModelView | "reset" | "fit" | null {
   const step = Math.min(frame.width, frame.height) * 0.1
   switch (key) {
     case "ArrowLeft":
@@ -543,9 +631,15 @@ export function viewForKey(key: string, shift: boolean, v: RobotModelView, frame
  */
 export function axesOnScreen(v: Pick<RobotModelView, "yaw" | "pitch">, up: "z" | "y") {
   const { out, right, up: u } = basis(v)
-  const scene: Record<"x" | "y" | "z", Vec> = up === "z" ? { x: [1, 0, 0], y: [0, 0, -1], z: [0, 1, 0] } : { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }
+  const scene: Record<"x" | "y" | "z", Vec> =
+    up === "z" ? { x: [1, 0, 0], y: [0, 0, -1], z: [0, 1, 0] } : { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }
   const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
-  return (["x", "y", "z"] as const).map((axis) => ({ axis, x: dot(scene[axis], right), y: -dot(scene[axis], u), toward: dot(scene[axis], out) > 0 }))
+  return (["x", "y", "z"] as const).map((axis) => ({
+    axis,
+    x: dot(scene[axis], right),
+    y: -dot(scene[axis], u),
+    toward: dot(scene[axis], out) > 0,
+  }))
 }
 
 // WebGL support, asked once per page: a throwaway canvas gets a context, which is then released at once.
@@ -621,7 +715,11 @@ function measure(root: THREE.Object3D): RobotModelBounds {
   const box = new THREE.Box3().setFromObject(root)
   if (box.isEmpty()) return { center: [0, 0, 0], radius: 0.5, floor: 0 }
   const sphere = box.getBoundingSphere(new THREE.Sphere())
-  return { center: [sphere.center.x, sphere.center.y, sphere.center.z], radius: sphere.radius, floor: Math.min(0, box.min.y) }
+  return {
+    center: [sphere.center.x, sphere.center.y, sphere.center.z],
+    radius: sphere.radius,
+    floor: Math.min(0, box.min.y),
+  }
 }
 
 /** A round grid step for a model of this size: 1, 2 or 5 times a power of ten, about a fifth of its radius. */
@@ -632,7 +730,11 @@ function gridStep(radius: number) {
   return (m < 1.5 ? 1 : m < 3.5 ? 2 : 5) * p
 }
 
-type Materials = { even: THREE.MeshStandardMaterial; odd: THREE.MeshStandardMaterial; highlight: THREE.MeshStandardMaterial }
+type Materials = {
+  even: THREE.MeshStandardMaterial
+  odd: THREE.MeshStandardMaterial
+  highlight: THREE.MeshStandardMaterial
+}
 type Stage = {
   renderer: THREE.WebGLRenderer
   scene: THREE.Scene
@@ -741,7 +843,12 @@ export function RobotModel({
   const [load, setLoad] = React.useState<Load & { source: string }>({ phase: "loading", source })
   if (load.source !== source) setLoad({ phase: "loading", source })
 
-  const [view, setView] = React.useState<RobotModelView>({ yaw: DEFAULT_YAW, pitch: DEFAULT_PITCH, distance: 2, target: [0, 0, 0] })
+  const [view, setView] = React.useState<RobotModelView>({
+    yaw: DEFAULT_YAW,
+    pitch: DEFAULT_PITCH,
+    distance: 2,
+    target: [0, 0, 0],
+  })
 
   // The load callbacks apply the latest joints when the model arrives; they read them from a ref updated after each commit.
   const jointsRef = React.useRef(joints)
@@ -835,7 +942,9 @@ export function RobotModel({
     let painted = ""
     const themeKey = () => {
       const css = getComputedStyle(box)
-      return ["--muted-foreground", "--map-point", stage.highlight, "--border"].map((n) => css.getPropertyValue(n)).join("\u0000")
+      return ["--muted-foreground", "--map-point", stage.highlight, "--border"]
+        .map((n) => css.getPropertyValue(n))
+        .join("\u0000")
     }
     const repaintIfChanged = () => {
       if (themeKey() !== painted) stage.paint()
@@ -941,7 +1050,13 @@ export function RobotModel({
         const box = viewportRef.current
         const aspect = box && box.clientHeight ? box.clientWidth / box.clientHeight : 1
         const info = describeRobot(robot)
-        setLoad((prev) => ({ phase: "ready", info, bounds, version: (prev.phase === "ready" ? prev.version : 0) + 1, source }))
+        setLoad((prev) => ({
+          phase: "ready",
+          info,
+          bounds,
+          version: (prev.phase === "ready" ? prev.version : 0) + 1,
+          source,
+        }))
         setView(fitView(bounds, aspect))
       }
       try {
@@ -961,7 +1076,8 @@ export function RobotModel({
               failed = true
               return fail(path, error)
             }
-            if (parsed && total > 1) setLoad((prev) => (prev.phase === "loading" ? { ...prev, meshes: { loaded, total } } : prev))
+            if (parsed && total > 1)
+              setLoad((prev) => (prev.phase === "loading" ? { ...prev, meshes: { loaded, total } } : prev))
             finish()
           },
         })
@@ -969,7 +1085,8 @@ export function RobotModel({
         return fail(urdfUrl ?? "URDF", reasonOf(e))
       }
       parsed = true
-      if (total > 1 && loaded < total) setLoad((prev) => (prev.phase === "loading" ? { ...prev, meshes: { loaded, total } } : prev))
+      if (total > 1 && loaded < total)
+        setLoad((prev) => (prev.phase === "loading" ? { ...prev, meshes: { loaded, total } } : prev))
       finish()
     }
     void run()
@@ -1023,7 +1140,12 @@ export function RobotModel({
       const mesh = o as THREE.Mesh
       if (!mesh.isMesh) return
       const owner = ownerLink(mesh)
-      const next = owner && lit.has(owner.name) ? stage.materials.highlight : owner && owner.depth % 2 ? stage.materials.odd : stage.materials.even
+      const next =
+        owner && lit.has(owner.name)
+          ? stage.materials.highlight
+          : owner && owner.depth % 2
+            ? stage.materials.odd
+            : stage.materials.even
       if (mesh.material === next) return
       for (const m of ([] as THREE.Material[]).concat(mesh.material ?? [])) if (!m.userData.shared) m.dispose()
       mesh.material = next
@@ -1168,18 +1290,25 @@ export function RobotModel({
   }
 
   const header = (
-    <div data-slot="robot-model-header" className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+    <div
+      data-slot="robot-model-header"
+      className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm"
+    >
       <p className="min-w-0">
         <span className="font-medium">{name}</span>
         {info && <span className="text-muted-foreground"> · {l.jointCount(info.joints.length)}</span>}
       </p>
       {(state === "loading" || isStale) && (
-        <p data-slot="robot-model-state" className={cn("flex items-center gap-2", isStale ? "text-warning" : "text-muted-foreground")}>
+        <p
+          data-slot="robot-model-state"
+          className={cn("flex items-center gap-2", isStale ? "text-warning" : "text-muted-foreground")}
+        >
           {isStale ? (
             <>
               <TriangleAlert aria-hidden="true" className="size-4" />
               <span>
-                <span className="font-medium">{l.stale}</span> · <span className="tabular-nums">{l.lastUpdate(lastUpdate)}</span>
+                <span className="font-medium">{l.stale}</span> ·{" "}
+                <span className="tabular-nums">{l.lastUpdate(lastUpdate)}</span>
               </span>
             </>
           ) : (
@@ -1187,7 +1316,11 @@ export function RobotModel({
               <span aria-hidden="true" className="flex">
                 <Spinner className="size-4 text-muted-foreground" delay={0} label={l.loading} />
               </span>
-              <span>{load.phase === "loading" && load.meshes ? l.loadingMeshes(load.meshes.loaded, load.meshes.total) : l.loading}</span>
+              <span>
+                {load.phase === "loading" && load.meshes
+                  ? l.loadingMeshes(load.meshes.loaded, load.meshes.total)
+                  : l.loading}
+              </span>
             </>
           )}
         </p>
@@ -1220,7 +1353,8 @@ export function RobotModel({
           <p className="flex items-start gap-2 text-sm">
             <Box aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
             <span>
-              <span className="font-medium">{l.noWebgl}</span> <span className="text-muted-foreground">{l.noWebglDetail}</span>
+              <span className="font-medium">{l.noWebgl}</span>{" "}
+              <span className="text-muted-foreground">{l.noWebglDetail}</span>
             </span>
           </p>
           {info && info.joints.length > 0 && (
@@ -1234,9 +1368,17 @@ export function RobotModel({
                   const lit =
                     highlighted.has(j.name) ||
                     (!!j.child && highlighted.has(j.child)) ||
-                    !!info.mimics?.some((m) => m.mimic?.joint === j.name && (highlighted.has(m.name) || (!!m.child && highlighted.has(m.child))))
+                    !!info.mimics?.some(
+                      (m) =>
+                        m.mimic?.joint === j.name &&
+                        (highlighted.has(m.name) || (!!m.child && highlighted.has(m.child))),
+                    )
                   return (
-                    <div key={j.name} data-highlighted={lit ? "" : undefined} className="flex items-center justify-between gap-4 py-2">
+                    <div
+                      key={j.name}
+                      data-highlighted={lit ? "" : undefined}
+                      className="flex items-center justify-between gap-4 py-2"
+                    >
                       <dt className="flex min-w-0 items-center gap-2 font-mono text-xs">
                         {lit && <HighlightIcon aria-hidden="true" className={cn("size-4 shrink-0", highlightText)} />}
                         <span className="truncate">{j.name}</span>
@@ -1245,7 +1387,9 @@ export function RobotModel({
                         {v === undefined ? <span className="text-muted-foreground">{l.noValue}</span> : v}
                         {/* The value is already in the row; under it, only the limits it is near. */}
                         {lit && j.lower !== undefined && j.upper !== undefined && (
-                          <span className={cn("block text-xs", highlightText)}>{l.jointDetail(undefined, l.jointValue(j.lower, j.type), l.jointValue(j.upper, j.type))}</span>
+                          <span className={cn("block text-xs", highlightText)}>
+                            {l.jointDetail(undefined, l.jointValue(j.lower, j.type), l.jointValue(j.upper, j.type))}
+                          </span>
                         )}
                       </dd>
                     </div>
@@ -1297,7 +1441,12 @@ export function RobotModel({
               "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
             )}
           >
-            <canvas key={canvasKey} ref={canvasRef} aria-hidden="true" className={cn("block size-full", !ready && "invisible")} />
+            <canvas
+              key={canvasKey}
+              ref={canvasRef}
+              aria-hidden="true"
+              className={cn("block size-full", !ready && "invisible")}
+            />
           </div>
         )}
 
@@ -1308,10 +1457,24 @@ export function RobotModel({
         )}
 
         {ready && axes.length > 0 && (
-          <div aria-hidden="true" data-slot="robot-model-axes" className="pointer-events-none absolute top-4 right-4 size-24 text-muted-foreground">
+          <div
+            aria-hidden="true"
+            data-slot="robot-model-axes"
+            className="pointer-events-none absolute top-4 right-4 size-24 text-muted-foreground"
+          >
             <svg viewBox="-48 -48 96 96" className="absolute inset-0 size-full">
               {axes.map((a) => (
-                <line key={a.axis} x1="0" y1="0" x2={a.x * 22} y2={a.y * 22} stroke="currentColor" strokeWidth={a.axis === (up === "z" ? "z" : "y") ? 2 : 1.5} strokeLinecap="round" strokeDasharray={a.toward ? undefined : "3 3"} />
+                <line
+                  key={a.axis}
+                  x1="0"
+                  y1="0"
+                  x2={a.x * 22}
+                  y2={a.y * 22}
+                  stroke="currentColor"
+                  strokeWidth={a.axis === (up === "z" ? "z" : "y") ? 2 : 1.5}
+                  strokeLinecap="round"
+                  strokeDasharray={a.toward ? undefined : "3 3"}
+                />
               ))}
             </svg>
             {axes.map((a) => (
@@ -1319,7 +1482,11 @@ export function RobotModel({
                 key={a.axis}
                 data-axis={a.axis}
                 // Just past the line's end, on the side it points to, so the word never covers its own line.
-                style={{ left: `calc(50% + ${a.x * 24}px)`, top: `calc(50% + ${a.y * 24}px)`, translate: `${(a.x - 1) * 50}% ${(a.y - 1) * 50}%` }}
+                style={{
+                  left: `calc(50% + ${a.x * 24}px)`,
+                  top: `calc(50% + ${a.y * 24}px)`,
+                  translate: `${(a.x - 1) * 50}% ${(a.y - 1) * 50}%`,
+                }}
                 className="absolute rounded-2xs bg-map px-1 text-xs whitespace-nowrap"
               >
                 {axisWord(a.axis)}
@@ -1348,10 +1515,24 @@ export function RobotModel({
           // one stop, and 0 and F do the same from the keyboard.
           <ViewportOverlay position="bottom-left">
             <ButtonGroup className="pointer-events-auto rounded-sm shadow-float">
-              <Button variant="secondary" size="icon" tabIndex={-1} aria-label={l.resetView} title={l.resetView} onClick={resetView}>
+              <Button
+                variant="secondary"
+                size="icon"
+                tabIndex={-1}
+                aria-label={l.resetView}
+                title={l.resetView}
+                onClick={resetView}
+              >
                 <Rotate3d aria-hidden="true" />
               </Button>
-              <Button variant="secondary" size="icon" tabIndex={-1} aria-label={l.fitView} title={l.fitView} onClick={fitNow}>
+              <Button
+                variant="secondary"
+                size="icon"
+                tabIndex={-1}
+                aria-label={l.fitView}
+                title={l.fitView}
+                onClick={fitNow}
+              >
                 <Crosshair aria-hidden="true" />
               </Button>
             </ButtonGroup>
@@ -1363,14 +1544,21 @@ export function RobotModel({
             <Bone className="size-full rounded-none" />
             <ViewportOverlay position="center">
               <ViewportPanel as="p" className="text-center">
-                {load.phase === "loading" && load.meshes ? l.loadingMeshes(load.meshes.loaded, load.meshes.total) : l.loading}
+                {load.phase === "loading" && load.meshes
+                  ? l.loadingMeshes(load.meshes.loaded, load.meshes.total)
+                  : l.loading}
               </ViewportPanel>
             </ViewportOverlay>
           </div>
         )}
 
         {load.phase === "error" &&
-          message(CircleAlert, l.error, <span className="font-mono text-xs">{l.errorDetail(load.path, load.reason)}</span>, retryButton)}
+          message(
+            CircleAlert,
+            l.error,
+            <span className="font-mono text-xs">{l.errorDetail(load.path, load.reason)}</span>,
+            retryButton,
+          )}
 
         {contextFailed && load.phase !== "error" && message(CircleAlert, l.contextFailed, undefined, retryButton)}
 

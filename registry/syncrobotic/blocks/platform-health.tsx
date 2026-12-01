@@ -1,4 +1,4 @@
-// @syncrobotic/platform-health v0.61.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
+// @syncrobotic/platform-health v0.64.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,18 +8,49 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { formatDuration, formatRelative, toTime, type DateInput } from "@/registry/syncrobotic/lib/relative-time"
 import { StatusGlyph, glyphText, type GlyphStatus } from "@/registry/syncrobotic/shell/status-glyph"
-import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuMoreTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuMoreTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { FreshnessStamp, freshnessOf, type FreshnessStampLabels, type FreshnessThresholds } from "@/registry/syncrobotic/ui/freshness-stamp"
+import {
+  FreshnessStamp,
+  freshnessOf,
+  type FreshnessStampLabels,
+  type FreshnessThresholds,
+} from "@/registry/syncrobotic/ui/freshness-stamp"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
-import { Table, TableActionsCell, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
+import {
+  Table,
+  TableActionsCell,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/registry/syncrobotic/ui/table"
 
 // The platform's own health: workers and heartbeats, job queues, scheduled jobs, email delivery and the database, with
 // retry and pause for a queue.
@@ -70,7 +101,15 @@ export type PlatformDatabase = {
   /** Each replica's lag behind the primary in ms; null when it does not answer. */
   replicas?: readonly { name: string; lagMs: number | null }[] | null
   /** Tables split by time range. `partitioned: false` is waiting for its migration, which is expected, not a fault. */
-  partitions?: readonly { table: string; count: number; sizeBytes?: number | null; newest?: string | null; partitioned?: boolean }[] | null
+  partitions?:
+    | readonly {
+        table: string
+        count: number
+        sizeBytes?: number | null
+        newest?: string | null
+        partitioned?: boolean
+      }[]
+    | null
 }
 
 /** The server's limits, never numbers of the interface's own. Without one, that value is shown without a verdict. */
@@ -260,14 +299,22 @@ export const defaultPlatformHealthLabels: PlatformHealthLabels = {
 }
 
 /** A worker's state: down (the server's verdict, or a stale heartbeat), late (lagging), or alive. */
-export function workerStatus(w: PlatformWorker, thresholds: FreshnessThresholds, now: number): "alive" | "late" | "down" {
+export function workerStatus(
+  w: PlatformWorker,
+  thresholds: FreshnessThresholds,
+  now: number,
+): "alive" | "late" | "down" {
   if (!w.alive) return "down"
   const f = freshnessOf(w.lastHeartbeatAt, thresholds, { now })
   return f === "stale" || f === "never" ? "down" : f === "lagging" ? "late" : "alive"
 }
 
 /** A queue's state: failed jobs and a stuck oldest job need someone; paused is someone's choice (its jobs wait), so it is grey. */
-export function queueStatus(q: PlatformQueue, stuckAfterMs: number | undefined, now: number): "failed" | "stuck" | "paused" | "healthy" {
+export function queueStatus(
+  q: PlatformQueue,
+  stuckAfterMs: number | undefined,
+  now: number,
+): "failed" | "stuck" | "paused" | "healthy" {
   if (q.failed > 0) return "failed"
   if (q.paused) return "paused"
   const oldest = toTime(q.oldestJobAt)
@@ -286,7 +333,10 @@ export function jobStatus(j: PlatformScheduledJob): "failed" | "overdue" | "runn
 // Calm states are grey; colour, with its shape, is for what needs someone.
 function Mark({ status, calm = false, children }: { status: GlyphStatus; calm?: boolean; children: React.ReactNode }) {
   return (
-    <span data-slot="platform-health-status" className={cn("inline-flex items-center gap-2 text-sm", calm ? "text-muted-foreground" : glyphText[status])}>
+    <span
+      data-slot="platform-health-status"
+      className={cn("inline-flex items-center gap-2 text-sm", calm ? "text-muted-foreground" : glyphText[status])}
+    >
       <StatusGlyph status={status} className={calm ? "text-muted-foreground" : undefined} />
       {children}
     </span>
@@ -294,7 +344,10 @@ function Mark({ status, calm = false, children }: { status: GlyphStatus; calm?: 
 }
 
 // Replication lag is usually under a second, which formatDuration would round to 0.
-const lag = (ms: number, locale?: string) => (ms < 1000 ? formatNumber(ms, { locale, style: "unit", unit: "millisecond", unitDisplay: "short" }) : formatDuration(ms, { locale }))
+const lag = (ms: number, locale?: string) =>
+  ms < 1000
+    ? formatNumber(ms, { locale, style: "unit", unit: "millisecond", unitDisplay: "short" })
+    : formatDuration(ms, { locale })
 
 const bytes = (n: number, locale?: string) => {
   const units = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte", "petabyte"]
@@ -304,7 +357,13 @@ const bytes = (n: number, locale?: string) => {
     v /= 1000
     i += 1
   }
-  return formatNumber(v, { locale, style: "unit", unit: units[i], unitDisplay: "short", maximumFractionDigits: v < 10 && i > 0 ? 1 : 0 })
+  return formatNumber(v, {
+    locale,
+    style: "unit",
+    unit: units[i],
+    unitDisplay: "short",
+    maximumFractionDigits: v < 10 && i > 0 ? 1 : 0,
+  })
 }
 
 export type PlatformHealthContentProps = {
@@ -392,18 +451,33 @@ export function PlatformHealthContent({
 
   // The summary reads the lists the server sent; until the clock is read, worker ages are left out.
   const at = now ?? 0
-  const workerStates = workers.map((w) => (now === null ? (w.alive ? "alive" : "down") : workerStatus(w, thresholds.heartbeat, at)))
+  const workerStates = workers.map((w) =>
+    now === null ? (w.alive ? "alive" : "down") : workerStatus(w, thresholds.heartbeat, at),
+  )
   const down = workerStates.filter((s) => s === "down").length
   const depth = queues.reduce((sum, q) => sum + q.depth, 0)
   const failedJobs = queues.reduce((sum, q) => sum + q.failed, 0)
   const attention = jobs.filter((j) => ["failed", "overdue"].includes(jobStatus(j))).length
-  const metric = (s: PlatformHealthSection) => ({ loading: stateOf(s).state === "loading", unavailable: ready(s) || stateOf(s).state === "loading" ? undefined : l.notReported })
+  const metric = (s: PlatformHealthSection) => ({
+    loading: stateOf(s).state === "loading",
+    unavailable: ready(s) || stateOf(s).state === "loading" ? undefined : l.notReported,
+  })
 
   const section = (id: PlatformHealthSection, title: string, body: string, children: React.ReactNode) => (
-    <section aria-labelledby={`platform-health-${id}`} data-slot={`platform-health-${id}`} className="flex flex-col gap-3">
+    <section
+      aria-labelledby={`platform-health-${id}`}
+      data-slot={`platform-health-${id}`}
+      className="flex flex-col gap-3"
+    >
       <SectionHeader id={`platform-health-${id}`} as={heading} title={title} description={body} />
       <Card className="gap-0">
-        <DataState state={stateOf(id).state} error={stateOf(id).error} onRetry={onRetry ? () => onRetry(id) : undefined} labels={l.data} size="inline">
+        <DataState
+          state={stateOf(id).state}
+          error={stateOf(id).error}
+          onRetry={onRetry ? () => onRetry(id) : undefined}
+          labels={l.data}
+          size="inline"
+        >
           {children}
         </DataState>
       </Card>
@@ -425,11 +499,17 @@ export function PlatformHealthContent({
       onRetryFailed &&
       gate(
         !mayWrite ? l.denied : q.failed === 0 ? l.retryNone : undefined,
-        <DropdownMenuItem onSelect={() => void run(`${q.name}:retry`, () => onRetryFailed(q), l.retried(q.name))}>{l.retryFailed}</DropdownMenuItem>,
+        <DropdownMenuItem onSelect={() => void run(`${q.name}:retry`, () => onRetryFailed(q), l.retried(q.name))}>
+          {l.retryFailed}
+        </DropdownMenuItem>,
       )
     return (
       <DropdownMenu>
-        <DropdownMenuMoreTrigger aria-label={l.queueActions(q.name)} size="icon-sm" disabled={busy !== null && busy.startsWith(`${q.name}:`)} />
+        <DropdownMenuMoreTrigger
+          aria-label={l.queueActions(q.name)}
+          size="icon-sm"
+          disabled={busy !== null && busy.startsWith(`${q.name}:`)}
+        />
         <DropdownMenuContent align="end">
           {/* With nothing to retry, Pause comes first: the menu opens on an action that works. */}
           {q.failed > 0 && retry}
@@ -437,7 +517,11 @@ export function PlatformHealthContent({
             gate(
               !mayWrite ? l.denied : undefined,
               <DropdownMenuItem
-                onSelect={() => (q.paused ? void run(`${q.name}:pause`, () => onPauseQueue(q, false), l.resumed(q.name)) : setPausing(q))}
+                onSelect={() =>
+                  q.paused
+                    ? void run(`${q.name}:pause`, () => onPauseQueue(q, false), l.resumed(q.name))
+                    : setPausing(q)
+                }
               >
                 {q.paused ? l.resume : l.pause}
               </DropdownMenuItem>,
@@ -453,17 +537,40 @@ export function PlatformHealthContent({
     const oldest = toTime(q.oldestJobAt)
     if (s === "failed") return <Mark status="warning">{l.failedCount(q.failed, n(q.failed))}</Mark>
     if (s === "stuck") return <Mark status="warning">{l.stuck(formatDuration(at - (oldest ?? at), { locale }))}</Mark>
-    if (s === "paused") return <Mark status="offline" calm>{l.paused}</Mark>
-    return <Mark status="normal" calm>{l.healthy}</Mark>
+    if (s === "paused")
+      return (
+        <Mark status="offline" calm>
+          {l.paused}
+        </Mark>
+      )
+    return (
+      <Mark status="normal" calm>
+        {l.healthy}
+      </Mark>
+    )
   }
 
   const jobMark = (j: PlatformScheduledJob) => {
     const s = jobStatus(j)
     if (s === "failed") return <Mark status="danger">{l.results.failed}</Mark>
     if (s === "overdue") return <Mark status="warning">{l.overdue}</Mark>
-    if (s === "running") return <Mark status="active" calm>{l.results.running}</Mark>
-    if (s === "never") return <Mark status="none" calm>{l.neverRun}</Mark>
-    return <Mark status="normal" calm>{l.results.succeeded}</Mark>
+    if (s === "running")
+      return (
+        <Mark status="active" calm>
+          {l.results.running}
+        </Mark>
+      )
+    if (s === "never")
+      return (
+        <Mark status="none" calm>
+          {l.neverRun}
+        </Mark>
+      )
+    return (
+      <Mark status="normal" calm>
+        {l.results.succeeded}
+      </Mark>
+    )
   }
 
   const relative = (t: DateInput | null | undefined) =>
@@ -471,7 +578,8 @@ export function PlatformHealthContent({
 
   const storage = database?.storage
   const storageShare = storage?.capacityBytes ? storage.usedBytes / storage.capacityBytes : null
-  const storageHigh = storageShare !== null && thresholds.storageAfter !== undefined && storageShare >= thresholds.storageAfter
+  const storageHigh =
+    storageShare !== null && thresholds.storageAfter !== undefined && storageShare >= thresholds.storageAfter
   const replicas = database?.replicas ?? []
 
   return (
@@ -482,21 +590,33 @@ export function PlatformHealthContent({
             label={l.workers}
             {...metric("workers")}
             value={ready("workers") ? l.workersAlive(n(workers.length - down), n(workers.length)) : undefined}
-            caption={ready("workers") ? (workers.length === 0 ? l.noneReporting : down > 0 ? l.workersDown(down, n(down)) : l.allAlive) : undefined}
+            caption={
+              ready("workers")
+                ? workers.length === 0
+                  ? l.noneReporting
+                  : down > 0
+                    ? l.workersDown(down, n(down))
+                    : l.allAlive
+                : undefined
+            }
             tone={ready("workers") && (down > 0 || workers.length === 0) ? "danger" : undefined}
           />
           <MetricCard
             label={l.queued}
             {...metric("queues")}
             value={ready("queues") ? n(depth) : undefined}
-            caption={ready("queues") ? (failedJobs > 0 ? l.failedCount(failedJobs, n(failedJobs)) : l.noneFailed) : undefined}
+            caption={
+              ready("queues") ? (failedJobs > 0 ? l.failedCount(failedJobs, n(failedJobs)) : l.noneFailed) : undefined
+            }
             tone={ready("queues") && failedJobs > 0 ? "warning" : undefined}
           />
           <MetricCard
             label={l.jobs}
             {...metric("jobs")}
             value={ready("jobs") ? n(jobs.length) : undefined}
-            caption={ready("jobs") ? (attention > 0 ? l.overdueCount(attention, n(attention)) : l.allOnTime) : undefined}
+            caption={
+              ready("jobs") ? (attention > 0 ? l.overdueCount(attention, n(attention)) : l.allOnTime) : undefined
+            }
             tone={ready("jobs") && attention > 0 ? "warning" : undefined}
           />
           <MetricCard
@@ -504,14 +624,23 @@ export function PlatformHealthContent({
             {...metric("email")}
             value={ready("email") && email ? n(email.sent) : undefined}
             unavailable={ready("email") && !email ? l.notReported : metric("email").unavailable}
-            caption={ready("email") && email ? (email.failed > 0 ? l.emailFailedCount(email.failed, n(email.failed)) : windowText) : undefined}
+            caption={
+              ready("email") && email
+                ? email.failed > 0
+                  ? l.emailFailedCount(email.failed, n(email.failed))
+                  : windowText
+                : undefined
+            }
             tone={ready("email") && email && email.failed > 0 ? "warning" : undefined}
           />
         </MetricGrid>
       </section>
 
       {notice && (
-        <p role={notice.error ? "alert" : "status"} className={cn("text-sm", notice.error ? "text-danger" : "text-muted-foreground")}>
+        <p
+          role={notice.error ? "alert" : "status"}
+          className={cn("text-sm", notice.error ? "text-danger" : "text-muted-foreground")}
+        >
           {notice.text}
         </p>
       )}
@@ -564,9 +693,19 @@ export function PlatformHealthContent({
                     )}
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
-                    <FreshnessStamp lastAt={w.lastHeartbeatAt} thresholds={thresholds.heartbeat} offline={!w.alive} now={now ?? undefined} locale={locale} timeZone={timeZone} labels={freshness} />
+                    <FreshnessStamp
+                      lastAt={w.lastHeartbeatAt}
+                      thresholds={thresholds.heartbeat}
+                      offline={!w.alive}
+                      now={now ?? undefined}
+                      locale={locale}
+                      timeZone={timeZone}
+                      labels={freshness}
+                    />
                   </TableCell>
-                  <TableCell className="hidden tabular-nums md:table-cell">{relative(w.startedAt) ?? <span className="text-muted-foreground">{l.notReported}</span>}</TableCell>
+                  <TableCell className="hidden tabular-nums md:table-cell">
+                    {relative(w.startedAt) ?? <span className="text-muted-foreground">{l.notReported}</span>}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
@@ -605,7 +744,9 @@ export function PlatformHealthContent({
                       <span className="mt-1 block lg:hidden">{queueMark(q)}</span>
                     </TableCell>
                     <TableCell className="text-right tabular-nums">{n(q.depth)}</TableCell>
-                    <TableCell className="hidden tabular-nums sm:table-cell">{oldest === null || now === null ? "—" : formatDuration(now - oldest, { locale })}</TableCell>
+                    <TableCell className="hidden tabular-nums sm:table-cell">
+                      {oldest === null || now === null ? "—" : formatDuration(now - oldest, { locale })}
+                    </TableCell>
                     <TableCell className="hidden text-right tabular-nums md:table-cell">{n(q.failed)}</TableCell>
                     <TableCell className="hidden lg:table-cell">{queueMark(q)}</TableCell>
                     <TableActionsCell>{queueMenu(q)}</TableActionsCell>
@@ -641,8 +782,12 @@ export function PlatformHealthContent({
                   </TableCell>
                   <TableCell className="whitespace-normal">
                     {jobMark(j)}
-                    {relative(j.lastRunAt) && <span className="block text-xs text-muted-foreground tabular-nums">{relative(j.lastRunAt)}</span>}
-                    {j.lastResult === "failed" && j.lastError && <span className="block text-xs text-muted-foreground">{j.lastError}</span>}
+                    {relative(j.lastRunAt) && (
+                      <span className="block text-xs text-muted-foreground tabular-nums">{relative(j.lastRunAt)}</span>
+                    )}
+                    {j.lastResult === "failed" && j.lastError && (
+                      <span className="block text-xs text-muted-foreground">{j.lastError}</span>
+                    )}
                   </TableCell>
                   <TableCell className="hidden tabular-nums md:table-cell">{relative(j.nextRunAt) ?? "—"}</TableCell>
                 </TableRow>
@@ -689,7 +834,11 @@ export function PlatformHealthContent({
                     label: l.storage,
                     value: storage ? (
                       <span className="flex flex-col gap-1">
-                        <span>{storage.capacityBytes ? l.storageOf(bytes(storage.usedBytes, locale), bytes(storage.capacityBytes, locale)) : bytes(storage.usedBytes, locale)}</span>
+                        <span>
+                          {storage.capacityBytes
+                            ? l.storageOf(bytes(storage.usedBytes, locale), bytes(storage.capacityBytes, locale))
+                            : bytes(storage.usedBytes, locale)}
+                        </span>
                         {storageHigh && <Mark status="warning">{l.storageHigh}</Mark>}
                       </span>
                     ) : null,
@@ -706,7 +855,8 @@ export function PlatformHealthContent({
                               <Mark key={r.name} status="danger">
                                 {l.replicaDown(r.name)}
                               </Mark>
-                            ) : thresholds.replicationLagAfterMs !== undefined && r.lagMs >= thresholds.replicationLagAfterMs ? (
+                            ) : thresholds.replicationLagAfterMs !== undefined &&
+                              r.lagMs >= thresholds.replicationLagAfterMs ? (
                               <Mark key={r.name} status="warning">
                                 {l.replicaLag(r.name, lag(r.lagMs, locale))}
                               </Mark>
@@ -737,11 +887,17 @@ export function PlatformHealthContent({
                           {p.partitioned === false ? (
                             <span className="block text-xs text-muted-foreground">{l.notPartitioned}</span>
                           ) : (
-                            p.newest && <span className="block font-mono text-xs text-muted-foreground wrap-anywhere">{`${l.newest}: ${p.newest}`}</span>
+                            p.newest && (
+                              <span className="block font-mono text-xs wrap-anywhere text-muted-foreground">{`${l.newest}: ${p.newest}`}</span>
+                            )
                           )}
                         </TableCell>
-                        <TableCell className="text-right tabular-nums">{p.partitioned === false ? "—" : n(p.count)}</TableCell>
-                        <TableCell className="hidden text-right tabular-nums sm:table-cell">{p.sizeBytes != null ? bytes(p.sizeBytes, locale) : "—"}</TableCell>
+                        <TableCell className="text-right tabular-nums">
+                          {p.partitioned === false ? "—" : n(p.count)}
+                        </TableCell>
+                        <TableCell className="hidden text-right tabular-nums sm:table-cell">
+                          {p.sizeBytes != null ? bytes(p.sizeBytes, locale) : "—"}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -767,7 +923,10 @@ export function PlatformHealthContent({
               loading={busy !== null}
               onClick={() => {
                 const q = pausing
-                if (q && onPauseQueue) void run(`${q.name}:pause`, () => onPauseQueue(q, true), l.pausedNow(q.name)).then((ok) => ok && setPausing(null))
+                if (q && onPauseQueue)
+                  void run(`${q.name}:pause`, () => onPauseQueue(q, true), l.pausedNow(q.name)).then(
+                    (ok) => ok && setPausing(null),
+                  )
               }}
             >
               {l.pauseConfirm}
@@ -794,9 +953,30 @@ export const samplePlatformThresholds: PlatformHealthThresholds = {
 }
 
 export const samplePlatformWorkers: PlatformWorker[] = [
-  { id: "w1", name: "worker-1", alive: true, lastHeartbeatAt: ago(8_000), startedAt: ago(26 * HOUR), detail: "pid 4321 on api-1" },
-  { id: "w2", name: "worker-2", alive: true, lastHeartbeatAt: ago(12_000), startedAt: ago(26 * HOUR), detail: "pid 4388 on api-2" },
-  { id: "w3", name: "worker-3", alive: false, lastHeartbeatAt: ago(14 * MIN), startedAt: ago(3 * HOUR), detail: "pid 5102 on api-3" },
+  {
+    id: "w1",
+    name: "worker-1",
+    alive: true,
+    lastHeartbeatAt: ago(8_000),
+    startedAt: ago(26 * HOUR),
+    detail: "pid 4321 on api-1",
+  },
+  {
+    id: "w2",
+    name: "worker-2",
+    alive: true,
+    lastHeartbeatAt: ago(12_000),
+    startedAt: ago(26 * HOUR),
+    detail: "pid 4388 on api-2",
+  },
+  {
+    id: "w3",
+    name: "worker-3",
+    alive: false,
+    lastHeartbeatAt: ago(14 * MIN),
+    startedAt: ago(3 * HOUR),
+    detail: "pid 5102 on api-3",
+  },
 ]
 
 export const samplePlatformQueues: PlatformQueue[] = [
@@ -807,9 +987,29 @@ export const samplePlatformQueues: PlatformQueue[] = [
 ]
 
 export const samplePlatformJobs: PlatformScheduledJob[] = [
-  { name: "webhook-outbox-drain", schedule: "Every 5 seconds", lastRunAt: ago(4_000), nextRunAt: ago(-1_000), lastResult: "succeeded" },
-  { name: "partition-maintenance", schedule: "Daily at 03:00", lastRunAt: ago(27 * HOUR), nextRunAt: ago(-21 * HOUR), lastResult: "failed", lastError: "Lock timeout on audit_logs" },
-  { name: "session-cleanup", schedule: "Every hour", lastRunAt: ago(3 * HOUR), nextRunAt: ago(2 * HOUR), lastResult: "succeeded", overdue: true },
+  {
+    name: "webhook-outbox-drain",
+    schedule: "Every 5 seconds",
+    lastRunAt: ago(4_000),
+    nextRunAt: ago(-1_000),
+    lastResult: "succeeded",
+  },
+  {
+    name: "partition-maintenance",
+    schedule: "Daily at 03:00",
+    lastRunAt: ago(27 * HOUR),
+    nextRunAt: ago(-21 * HOUR),
+    lastResult: "failed",
+    lastError: "Lock timeout on audit_logs",
+  },
+  {
+    name: "session-cleanup",
+    schedule: "Every hour",
+    lastRunAt: ago(3 * HOUR),
+    nextRunAt: ago(2 * HOUR),
+    lastResult: "succeeded",
+    overdue: true,
+  },
   { name: "licence-expiry-notice", schedule: "Monthly on the 1st", lastRunAt: null, nextRunAt: "2026-12-01T00:00:00Z" },
 ]
 

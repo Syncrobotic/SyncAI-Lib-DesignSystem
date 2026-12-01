@@ -1,4 +1,4 @@
-// @syncrobotic/sortable v0.58.1 · update: npx shadcn add @syncrobotic/sortable --overwrite
+// @syncrobotic/sortable v0.64.0 · update: npx shadcn add @syncrobotic/sortable --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,11 +15,23 @@ import {
   type DragEndEvent,
   type UniqueIdentifier,
 } from "@dnd-kit/core"
-import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable"
+import {
+  arrayMove,
+  rectSortingStrategy,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { GripVertical } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 
 type ItemCtx = {
   id: UniqueIdentifier
@@ -149,10 +161,16 @@ export function Sortable<T>({
   const activeItem = active !== null ? value.find((v) => getId(v) === active) : undefined
   // The overlay is position: fixed. Rendered in place, any transformed ancestor (an entrance animation, a sheet) becomes
   // its containing block and it drifts away from the pointer, so it lives on <body>.
-  const mounted = React.useSyncExternalStore(noop, () => true, () => false)
+  const mounted = React.useSyncExternalStore(
+    noop,
+    () => true,
+    () => false,
+  )
   const overlay = (
     <DragOverlay dropAnimation={{ duration: 200, easing: "cubic-bezier(0.2, 0, 0, 1)" }}>
-      {activeItem !== undefined && renderOverlay ? <div className="rounded-sm shadow-float">{renderOverlay(activeItem)}</div> : null}
+      {activeItem !== undefined && renderOverlay ? (
+        <div className="rounded-sm shadow-float">{renderOverlay(activeItem)}</div>
+      ) : null}
     </DragOverlay>
   )
   return (
@@ -176,7 +194,8 @@ export function Sortable<T>({
             lastOver.current = over.id
             return l.moved(nameOf(active.id), ids.indexOf(over.id) + 1, ids.length)
           },
-          onDragEnd: ({ active, over }) => (over ? l.droppedAt(nameOf(active.id), ids.indexOf(over.id) + 1, ids.length) : l.dropped(nameOf(active.id))),
+          onDragEnd: ({ active, over }) =>
+            over ? l.droppedAt(nameOf(active.id), ids.indexOf(over.id) + 1, ids.length) : l.dropped(nameOf(active.id)),
           onDragCancel: ({ active }) => l.cancelled(nameOf(active.id)),
         },
         screenReaderInstructions: { draggable: l.instructions },
@@ -185,7 +204,13 @@ export function Sortable<T>({
       <SortableListContext.Provider value={{ ids, layout, labels: l, move, freshInput, takeDrag }}>
         <OverlayContext.Provider value={!!renderOverlay}>
           <SortableContext items={ids} strategy={layout === "grid" ? rectSortingStrategy : verticalListSortingStrategy}>
-            <ul data-slot="sortable" className={cn(layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2", className)}>
+            <ul
+              data-slot="sortable"
+              className={cn(
+                layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2",
+                className,
+              )}
+            >
               {children}
             </ul>
           </SortableContext>
@@ -201,7 +226,15 @@ export function Sortable<T>({
 }
 
 /** One reorderable entry. Put a SortableHandle inside it; the rest of the row stays clickable. */
-export function SortableItem({ id, className, children }: { id: UniqueIdentifier; className?: string; children: React.ReactNode }) {
+export function SortableItem({
+  id,
+  className,
+  children,
+}: {
+  id: UniqueIdentifier
+  className?: string
+  children: React.ReactNode
+}) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, newIndex } = useSortable({ id })
   const overlay = React.useContext(OverlayContext)
   return (
@@ -210,15 +243,22 @@ export function SortableItem({ id, className, children }: { id: UniqueIdentifier
       data-slot="sortable-item"
       data-dragging={isDragging || undefined}
       // The item under the pointer moves with it, untransitioned; the others glide aside.
-      style={{ transform: CSS.Translate.toString(transform), transition: isDragging && !overlay ? undefined : transition }}
+      style={{
+        transform: CSS.Translate.toString(transform),
+        transition: isDragging && !overlay ? undefined : transition,
+      }}
       className={cn(
         "relative data-[dragging]:z-10",
         // With an overlay the item stays behind as a faded placeholder; without one it is what you drag, so it lifts.
-        overlay ? "data-[dragging]:opacity-40" : "data-[dragging]:rounded-sm data-[dragging]:bg-card data-[dragging]:shadow-float",
+        overlay
+          ? "data-[dragging]:opacity-40"
+          : "data-[dragging]:rounded-sm data-[dragging]:bg-card data-[dragging]:shadow-float",
         className,
       )}
     >
-      <SortableItemContext.Provider value={{ id, attributes, listeners, isDragging, position: newIndex + 1 }}>{children}</SortableItemContext.Provider>
+      <SortableItemContext.Provider value={{ id, attributes, listeners, isDragging, position: newIndex + 1 }}>
+        {children}
+      </SortableItemContext.Provider>
     </li>
   )
 }
@@ -246,14 +286,15 @@ export function SortableHandle({ label, className }: { label: string; className?
   const list = React.useContext(SortableListContext)
   const [open, setOpen] = React.useState(false)
   const handle = (
-    <button data-slot="sortable-handle"
+    <button
+      data-slot="sortable-handle"
       type="button"
       aria-label={label}
       {...ctx?.attributes}
       {...ctx?.listeners}
       className={cn(
         // scroll-my-2: focused at the edge of a scrolling list, it is scrolled in with room for its focus ring.
-        "press flex size-(--h-sm) shrink-0 scroll-my-2 cursor-grab touch-none items-center justify-center rounded-2xs text-muted-foreground hover:bg-accent hover:text-foreground active:cursor-grabbing",
+        "flex size-(--h-sm) shrink-0 press cursor-grab touch-none scroll-my-2 items-center justify-center rounded-2xs text-muted-foreground hover:bg-accent hover:text-foreground active:cursor-grabbing",
         className,
       )}
       onPointerDown={(e) => {

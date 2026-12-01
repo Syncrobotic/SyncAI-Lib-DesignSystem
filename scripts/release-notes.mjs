@@ -10,4 +10,9 @@ if (start === -1) {
   process.exit(1)
 }
 const end = lines.findIndex((l, i) => i > start && l.startsWith("## "))
-console.log(lines.slice(start + 1, end === -1 ? undefined : end).join("\n").trim())
+console.log(
+  lines
+    .slice(start + 1, end === -1 ? undefined : end)
+    .join("\n")
+    .trim(),
+)

@@ -1,4 +1,4 @@
-// @syncrobotic/wizard-import v0.53.0 · update: npx shadcn add @syncrobotic/wizard-import --overwrite
+// @syncrobotic/wizard-import v0.64.0 · update: npx shadcn add @syncrobotic/wizard-import --overwrite
 "use client"
 
 import * as React from "react"
@@ -44,7 +44,11 @@ export function WizardImport({ onImport }: { onImport?: (count: number) => void 
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 p-6">
-      <PageHeader title="Import checkpoints" description="Add checkpoints to the route Perimeter from a CSV file." className="pb-0" />
+      <PageHeader
+        title="Import checkpoints"
+        description="Add checkpoints to the route Perimeter from a CSV file."
+        className="pb-0"
+      />
       <Stepper value={imported !== null ? 4 : step} onValueChange={setStep} navigable="done" orientation="vertical">
         <StepperItem title="Choose a file" description={file ?? "CSV, one checkpoint per row"}>
           <div className="flex flex-col gap-3">
@@ -104,7 +108,10 @@ export function WizardImport({ onImport }: { onImport?: (count: number) => void 
             </Button>
           </div>
         </StepperItem>
-        <StepperItem title="Check and import" description={imported !== null ? `${imported} imported` : file ? `${rows.length} rows` : undefined}>
+        <StepperItem
+          title="Check and import"
+          description={imported !== null ? `${imported} imported` : file ? `${rows.length} rows` : undefined}
+        >
           <div className="flex flex-col gap-3">
             <p className="text-sm">{good} rows are ready.</p>
             {/* The problem is the warning shape and its words, never words in the warning colour. */}

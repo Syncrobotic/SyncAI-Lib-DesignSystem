@@ -75,9 +75,20 @@ describe("Tree, list mode", () => {
 
   it("says an open branch is empty instead of opening to nothing, in both modes", () => {
     const items = [{ id: "archive", label: "Archived", children: [] }]
-    const { rerender } = render(<Tree label="Collections" items={items} empty="Nothing in it yet." defaultExpanded={["archive"]} />)
+    const { rerender } = render(
+      <Tree label="Collections" items={items} empty="Nothing in it yet." defaultExpanded={["archive"]} />,
+    )
     expect(screen.getByText("Nothing in it yet.")).toBeTruthy()
-    rerender(<Tree key="select" mode="select" label="Collections" items={items} empty="Nothing in it yet." defaultExpanded={["archive"]} />)
+    rerender(
+      <Tree
+        key="select"
+        mode="select"
+        label="Collections"
+        items={items}
+        empty="Nothing in it yet."
+        defaultExpanded={["archive"]}
+      />,
+    )
     expect(screen.getByText("Nothing in it yet.")).toBeTruthy()
     expect(screen.getByRole("treeitem", { name: "Archived" })).toBeTruthy()
   })

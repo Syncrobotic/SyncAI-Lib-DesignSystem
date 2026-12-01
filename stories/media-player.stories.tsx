@@ -25,7 +25,14 @@ const markers: MediaMarker[] = [
 /** An incident's clip: the events on the timeline and listed under it, captions available, the length known before loading. */
 export const MediaPlayerIncident: S = {
   render: () => (
-    <MediaPlayer label="Patrol dog 7F3A, front camera, today 14:02" src={clip} poster={poster} duration={60} markers={markers} tracks={captions} />
+    <MediaPlayer
+      label="Patrol dog 7F3A, front camera, today 14:02"
+      src={clip}
+      poster={poster}
+      duration={60}
+      markers={markers}
+      tracks={captions}
+    />
   ),
 }
 
@@ -39,13 +46,22 @@ const windows: MediaMarker[] = [
 /** A marker with an `end` is a window: a bracket from start to end above the track, apart from the played fill. A press goes to its start; hover shows its range. */
 export const MediaPlayerRanges: S = {
   render: () => (
-    <MediaPlayer label="Patrol dog 7F3A, front camera, today 14:02" src={clip} poster={poster} duration={60} markers={windows} />
+    <MediaPlayer
+      label="Patrol dog 7F3A, front camera, today 14:02"
+      src={clip}
+      poster={poster}
+      duration={60}
+      markers={windows}
+    />
   ),
 }
 
 const grid = [
   { label: "Patrol dog 7F3A, front camera, today 14:02", markers: windows },
-  { label: "Patrol dog 7F3A, rear camera, today 14:02", markers: [{ time: 42, end: 50, label: "Stopped at obstacle" }] },
+  {
+    label: "Patrol dog 7F3A, rear camera, today 14:02",
+    markers: [{ time: 42, end: 50, label: "Stopped at obstacle" }],
+  },
   { label: "Forklift 2, front camera, today 13:47", markers: markers.slice(0, 2) },
 ]
 
@@ -54,7 +70,16 @@ export const MediaPlayerGrid: S = {
   render: () => (
     <div className="grid w-full grid-cols-[repeat(auto-fill,minmax(16rem,1fr))] gap-4">
       {grid.map((c) => (
-        <MediaPlayer key={c.label} label={c.label} src={clip} poster={poster} duration={60} preload="none" markers={c.markers} markerList="collapsed" />
+        <MediaPlayer
+          key={c.label}
+          label={c.label}
+          src={clip}
+          poster={poster}
+          duration={60}
+          preload="none"
+          markers={c.markers}
+          markerList="collapsed"
+        />
       ))}
     </div>
   ),
@@ -62,17 +87,35 @@ export const MediaPlayerGrid: S = {
 
 /** Opened at the event: an incident links to the moment it fired, not to the start of the recording. */
 export const MediaPlayerAtEvent: S = {
-  render: () => <MediaPlayer label="Patrol dog 7F3A, front camera, today 14:02" src={clip} poster={poster} duration={60} startAt={40} />,
+  render: () => (
+    <MediaPlayer
+      label="Patrol dog 7F3A, front camera, today 14:02"
+      src={clip}
+      poster={poster}
+      duration={60}
+      startAt={40}
+    />
+  ),
 }
 
 /** In a list of clips nothing is fetched until Play; the length comes from the clip's record. */
 export const MediaPlayerPlain: S = {
-  render: () => <MediaPlayer label="Forklift 2, rear camera, yesterday 09:15" src={clip} poster={poster} duration={60} preload="none" />,
+  render: () => (
+    <MediaPlayer
+      label="Forklift 2, rear camera, yesterday 09:15"
+      src={clip}
+      poster={poster}
+      duration={60}
+      preload="none"
+    />
+  ),
 }
 
 /** While the clip's link is fetched: the poster and a spinner, no controls to press yet. */
 export const MediaPlayerLoading: S = {
-  render: () => <MediaPlayer label="Patrol dog 7F3A, front camera, today 14:02" poster={poster} duration={60} loading />,
+  render: () => (
+    <MediaPlayer label="Patrol dog 7F3A, front camera, today 14:02" poster={poster} duration={60} loading />
+  ),
 }
 
 /** Known before loading that it cannot play: why, and a retry only because fetching a new link can help. */
@@ -89,5 +132,10 @@ export const MediaPlayerUnavailable: S = {
 
 /** Not uploaded yet: nothing to retry, so no button. The reason says when it will be there. */
 export const MediaPlayerNotUploaded: S = {
-  render: () => <MediaPlayer label="Delivery bot 3, front camera, today 16:40" unavailable="the robot uploads it when it next docks." />,
+  render: () => (
+    <MediaPlayer
+      label="Delivery bot 3, front camera, today 16:40"
+      unavailable="the robot uploads it when it next docks."
+    />
+  ),
 }

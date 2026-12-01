@@ -1,4 +1,4 @@
-// @syncrobotic/media-player v0.58.0 · update: npx shadcn add @syncrobotic/media-player --overwrite
+// @syncrobotic/media-player v0.64.0 · update: npx shadcn add @syncrobotic/media-player --overwrite
 "use client"
 
 import * as React from "react"
@@ -17,7 +17,13 @@ import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-m
 export type MediaMarker = { time: number; end?: number; label: string; id?: string }
 
 /** A WebVTT file of captions or subtitles. One is shown at a time: the one marked `default`, else the first. */
-export type MediaTrack = { src: string; srcLang: string; label: string; kind?: "captions" | "subtitles"; default?: boolean }
+export type MediaTrack = {
+  src: string
+  srcLang: string
+  label: string
+  kind?: "captions" | "subtitles"
+  default?: boolean
+}
 
 export type MediaPlayerLabels = {
   /** Read after the player's name: the keys it answers to. */
@@ -369,7 +375,8 @@ export function MediaPlayer({
 
   // A marker's time as written: "0:42", or "12:04–12:31" for a window. A window that ends where it starts is a moment.
   const spans = (m: MediaMarker) => m.end !== undefined && m.end > m.time
-  const when = (m: MediaMarker) => (spans(m) ? l.range(formatMediaTime(m.time), formatMediaTime(m.end!)) : formatMediaTime(m.time))
+  const when = (m: MediaMarker) =>
+    spans(m) ? l.range(formatMediaTime(m.time), formatMediaTime(m.end!)) : formatMediaTime(m.time)
   const nameOf = (m: MediaMarker) => l.marker(when(m), m.label)
   const at = (t: number) => Math.min(1, Math.max(0, t / duration))
   // Without a list under the player, the marks are the only way to the markers, so they take the keyboard and a name.
@@ -475,7 +482,14 @@ export function MediaPlayer({
             onRateChange={(e) => setRate(e.currentTarget.playbackRate)}
           >
             {tracks.map((t, i) => (
-              <track key={t.src} src={t.src} srcLang={t.srcLang} label={t.label} kind={t.kind ?? "captions"} default={i === trackIndex} />
+              <track
+                key={t.src}
+                src={t.src}
+                srcLang={t.srcLang}
+                label={t.label}
+                kind={t.kind ?? "captions"}
+                default={i === trackIndex}
+              />
             ))}
           </video>
 
@@ -491,7 +505,10 @@ export function MediaPlayer({
           {failed && (
             <div className="absolute inset-0 grid place-items-center bg-scrim p-4">
               {/* Its own opaque surface, as the camera feed's notices: secondary text on the scrim over a bright frame fell to 3.2:1. */}
-              <div role={errorCode !== null ? "alert" : undefined} className="flex max-w-sm flex-col items-center gap-3 rounded-md bg-background p-4 text-center">
+              <div
+                role={errorCode !== null ? "alert" : undefined}
+                className="flex max-w-sm flex-col items-center gap-3 rounded-md bg-background p-4 text-center"
+              >
                 <CircleAlert aria-hidden="true" className="size-6" />
                 <p className="text-sm text-pretty">
                   <span className="font-medium">{l.unavailable}:</span>{" "}
@@ -510,7 +527,9 @@ export function MediaPlayer({
           {ready && (
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-center">
               {captionsOn && cue && (
-                <p className="mx-4 mb-2 whitespace-pre-line rounded-xs bg-scrim px-2 py-1 text-center text-sm text-pretty">{cue}</p>
+                <p className="mx-4 mb-2 rounded-xs bg-scrim px-2 py-1 text-center text-sm text-pretty whitespace-pre-line">
+                  {cue}
+                </p>
               )}
               <div
                 data-slot="media-player-controls"
@@ -551,12 +570,12 @@ export function MediaPlayer({
                           key={markerKey(m)}
                           type="button"
                           className={cn(
-                            "group/mark press absolute top-0 flex h-6 items-start pt-1",
+                            "group/mark absolute top-0 flex h-6 press items-start pt-1",
                             "after:absolute after:top-1/2 after:left-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']",
                             spans(m)
                               ? "after:h-6 after:w-full after:min-w-6 any-pointer-coarse:after:h-(--h-md) any-pointer-coarse:after:min-w-(--h-md)"
-                              // A moment inside a window is drawn over it.
-                              : "z-10 w-6 -translate-x-1/2 justify-center any-pointer-coarse:after:size-(--h-md)",
+                              : // A moment inside a window is drawn over it.
+                                "z-10 w-6 -translate-x-1/2 justify-center any-pointer-coarse:after:size-(--h-md)",
                           )}
                           tabIndex={marksReachable ? undefined : -1}
                           aria-hidden={marksReachable ? undefined : true}
@@ -577,7 +596,7 @@ export function MediaPlayer({
                           <span
                             aria-hidden="true"
                             className={cn(
-                              "pointer-events-none absolute bottom-full mb-1 hidden whitespace-nowrap rounded-xs bg-scrim px-2 py-1 font-sans text-xs",
+                              "pointer-events-none absolute bottom-full mb-1 hidden rounded-xs bg-scrim px-2 py-1 font-sans text-xs whitespace-nowrap",
                               "group-hover/mark:block group-focus-visible/mark:block",
                               at(m.time) < 0.5 ? "left-0" : "right-0",
                             )}
@@ -597,16 +616,34 @@ export function MediaPlayer({
                     {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
                   </Button>
                   <span className="flex-1" />
-                  <Button variant="ghost" size="icon" aria-label={l.speed(rate)} onClick={cycleRate} className="text-xs tabular-nums">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label={l.speed(rate)}
+                    onClick={cycleRate}
+                    className="text-xs tabular-nums"
+                  >
                     {rate}×
                   </Button>
                   {tracks.length > 0 && (
-                    <Button variant="ghost" size="icon" aria-label={l.captions} aria-pressed={captionsOn} onClick={() => setCaptionsOn((c) => !c)} className="aria-pressed:bg-primary aria-pressed:text-primary-foreground">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={l.captions}
+                      aria-pressed={captionsOn}
+                      onClick={() => setCaptionsOn((c) => !c)}
+                      className="aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+                    >
                       <Captions aria-hidden="true" />
                     </Button>
                   )}
                   {canFullscreen && (
-                    <Button variant="ghost" size="icon" aria-label={fullscreen ? l.exitFullscreen : l.fullscreen} onClick={toggleFullscreen}>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={fullscreen ? l.exitFullscreen : l.fullscreen}
+                      onClick={toggleFullscreen}
+                    >
                       {fullscreen ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}
                     </Button>
                   )}
@@ -628,7 +665,9 @@ export function MediaPlayer({
       {/* Folded, every clip in a grid is the same height: the picture and one row. */}
       {markers.length > 0 && markerList === "collapsed" && (
         <Collapsible>
-          <CollapsibleTrigger className="px-2 text-muted-foreground">{l.markerCount(markers.length)}</CollapsibleTrigger>
+          <CollapsibleTrigger className="px-2 text-muted-foreground">
+            {l.markerCount(markers.length)}
+          </CollapsibleTrigger>
           <CollapsibleContent className="pt-1">{markerItems}</CollapsibleContent>
         </Collapsible>
       )}

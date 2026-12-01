@@ -27,8 +27,16 @@ export const SectionHeaderPage: S = {
         }
       />
       <ListGroup>
-        <ListRow title="Patrol dog 7F3A" meta="North gate" trailing={<InlineStatus status="active">Patrolling</InlineStatus>} />
-        <ListRow title="Courier 2B19" meta="Hall B" trailing={<InlineStatus status="warning">Low battery</InlineStatus>} />
+        <ListRow
+          title="Patrol dog 7F3A"
+          meta="North gate"
+          trailing={<InlineStatus status="active">Patrolling</InlineStatus>}
+        />
+        <ListRow
+          title="Courier 2B19"
+          meta="Hall B"
+          trailing={<InlineStatus status="warning">Low battery</InlineStatus>}
+        />
       </ListGroup>
     </section>
   ),
@@ -49,7 +57,9 @@ export const SectionHeaderSurface: S = {
             </Button>
           }
         />
-        <p className="text-sm text-muted-foreground">Two lidars, three cameras and an IMU, last calibrated on 14 Nov.</p>
+        <p className="text-sm text-muted-foreground">
+          Two lidars, three cameras and an IMU, last calibrated on 14 Nov.
+        </p>
       </div>
       <div className="flex flex-col gap-2">
         <SectionHeader variant="surface" title="Recent events" description="The last 24 hours, newest first." />
@@ -63,7 +73,12 @@ export const SectionHeaderSurface: S = {
 export const SectionHeaderLevels: S = {
   render: () => (
     <section aria-labelledby="site-title" className="flex flex-col gap-4">
-      <SectionHeader id="site-title" title="Hall B" count={135287} description="Images captured on this site since March." />
+      <SectionHeader
+        id="site-title"
+        title="Hall B"
+        count={135287}
+        description="Images captured on this site since March."
+      />
       <Card>
         <SectionHeader variant="surface" title="Night shift" count={48210} />
         <SectionHeader variant="surface" title="Day shift" count={87077} />

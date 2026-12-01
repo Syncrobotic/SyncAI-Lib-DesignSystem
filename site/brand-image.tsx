@@ -25,7 +25,10 @@ export async function brandFonts() {
   const { readFile } = await import("node:fs/promises")
   const { join } = await import("node:path")
   const dir = join(/*turbopackIgnore: true*/ process.cwd(), "node_modules/geist/dist/fonts/geist-sans")
-  const [regular, bold] = await Promise.all([readFile(join(dir, "Geist-Regular.ttf")), readFile(join(dir, "Geist-Bold.ttf"))])
+  const [regular, bold] = await Promise.all([
+    readFile(join(dir, "Geist-Regular.ttf")),
+    readFile(join(dir, "Geist-Bold.ttf")),
+  ])
   return [
     { name: "Geist", data: regular, weight: 400 as const, style: "normal" as const },
     { name: "Geist", data: bold, weight: 700 as const, style: "normal" as const },

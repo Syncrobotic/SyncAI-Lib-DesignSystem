@@ -18,7 +18,9 @@ describe("form example (MissionForm)", () => {
     await submit()
     await waitFor(() => expect(name.getAttribute("aria-invalid")).toBe("true"))
     // The error replaces the hint, and the control is described by it.
-    expect(document.getElementById(name.getAttribute("aria-describedby")!)!.textContent).toContain("At least 3 characters")
+    expect(document.getElementById(name.getAttribute("aria-describedby")!)!.textContent).toContain(
+      "At least 3 characters",
+    )
     expect(screen.queryByText("Shown in the schedule and on the island.")).toBeNull()
     expect(screen.getByText("Pick the robot that runs it")).toBeTruthy()
   })
@@ -73,7 +75,9 @@ describe("form example (MissionForm)", () => {
     await submit()
     const notes = screen.getByLabelText("Notes")
     await waitFor(() => expect(notes.getAttribute("aria-invalid")).toBe("true"))
-    expect(document.getElementById(notes.getAttribute("aria-describedby")!)!.textContent).toContain("200 characters at most")
+    expect(document.getElementById(notes.getAttribute("aria-describedby")!)!.textContent).toContain(
+      "200 characters at most",
+    )
     // Only the field in error is marked; the valid ones say nothing.
     expect(screen.getByLabelText("Mission name").getAttribute("aria-invalid")).toBeNull()
   })
@@ -88,7 +92,9 @@ describe("form example (MissionForm)", () => {
 
   it("saves the schema's output: the name trimmed, the other values as entered", async () => {
     const saved: MissionValues[] = []
-    render(<MissionForm defaultValues={{ ...filled, name: "  Night patrol  " }} onSave={async (v) => void saved.push(v)} />)
+    render(
+      <MissionForm defaultValues={{ ...filled, name: "  Night patrol  " }} onSave={async (v) => void saved.push(v)} />,
+    )
     await submit()
     await waitFor(() => expect(saved).toHaveLength(1))
     expect(saved[0]).toEqual({ ...filled, name: "Night patrol" })

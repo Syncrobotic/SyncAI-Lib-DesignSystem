@@ -1,4 +1,4 @@
-// @syncrobotic/dataset-detail v0.61.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
+// @syncrobotic/dataset-detail v0.64.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -23,7 +23,10 @@ type Sample = { id: string; split: "train" | "val" | "test"; boxes: Box[] }
 const samples: Sample[] = Array.from({ length: 8 }, (_, i) => ({
   id: `frame-${String(1024 + i * 37).padStart(6, "0")}`,
   split: i % 5 === 4 ? "test" : i % 4 === 3 ? "val" : "train",
-  boxes: [{ x: 12 + ((i * 11) % 40), y: 30, w: 14, h: 38, label: "person" }, ...(i % 2 ? [{ x: 60, y: 44, w: 26, h: 22, label: "car" }] : [])],
+  boxes: [
+    { x: 12 + ((i * 11) % 40), y: 30, w: 14, h: 38, label: "person" },
+    ...(i % 2 ? [{ x: 60, y: 44, w: 26, h: 22, label: "car" }] : []),
+  ],
 }))
 
 const splits = [
@@ -91,7 +94,11 @@ function Frame({ s, boxes, labels }: { s: Sample; boxes: boolean; labels: boolea
 export type DatasetDetailProps = { name?: string; reference?: string; tier?: Tier }
 
 /** One dataset without a frame: put it in your own shell (top-bar-shell, app-shell). */
-export function DatasetDetailContent({ name = "Night parking lot people", reference = "people/night-parking@v3", tier = "T0" }: DatasetDetailProps) {
+export function DatasetDetailContent({
+  name = "Night parking lot people",
+  reference = "people/night-parking@v3",
+  tier = "T0",
+}: DatasetDetailProps) {
   const [boxes, setBoxes] = React.useState(true)
   const [labels, setLabels] = React.useState(true)
 
@@ -141,7 +148,9 @@ export function DatasetDetailContent({ name = "Night parking lot people", refere
           <Alert tone="warning">
             <TriangleAlert aria-hidden="true" />
             <AlertTitle>1 open issue</AlertTitle>
-            <AlertDescription>Consent for site B is not recorded. Items from site B are held back until it is.</AlertDescription>
+            <AlertDescription>
+              Consent for site B is not recorded. Items from site B are held back until it is.
+            </AlertDescription>
           </Alert>
           <DescriptionList
             columns={4}
@@ -158,7 +167,11 @@ export function DatasetDetailContent({ name = "Night parking lot people", refere
             </h3>
             {/* Each split is its own segment, 2 px apart, in three steps of grey that stay apart from one another and from
                 the card; none of them is the empty track. */}
-            <div className="flex h-2 gap-0.5 overflow-hidden rounded-xs" role="img" aria-label="train 80 %, val 10 %, test 10 %">
+            <div
+              className="flex h-2 gap-0.5 overflow-hidden rounded-xs"
+              role="img"
+              aria-label="train 80 %, val 10 %, test 10 %"
+            >
               <span className="bg-foreground" style={{ width: "80%" }} />
               <span className="bg-muted-foreground" style={{ width: "10%" }} />
               <span className="bg-input" style={{ width: "10%" }} />
@@ -197,8 +210,12 @@ export function DatasetDetailContent({ name = "Night parking lot people", refere
                 {i > 0 && <Separator />}
                 <div className="flex min-h-(--h-row) items-center gap-3 px-4">
                   <span className="w-24 shrink-0 text-xs text-muted-foreground">{l.kind}</span>
-                  <span className={l.kind === "This dataset" ? "font-mono text-sm font-bold" : "font-mono text-sm"}>{l.ref}</span>
-                  {i < lineage.length - 1 && <ArrowRight aria-hidden="true" className="ml-auto size-4 text-muted-foreground" />}
+                  <span className={l.kind === "This dataset" ? "font-mono text-sm font-bold" : "font-mono text-sm"}>
+                    {l.ref}
+                  </span>
+                  {i < lineage.length - 1 && (
+                    <ArrowRight aria-hidden="true" className="ml-auto size-4 text-muted-foreground" />
+                  )}
                 </div>
               </li>
             ))}
@@ -212,7 +229,9 @@ export function DatasetDetailContent({ name = "Night parking lot people", refere
                 {i > 0 && <Separator />}
                 <div className="flex min-h-(--h-row) items-center justify-between gap-3 px-4 text-sm">
                   {r.check}
-                  <InlineStatus status={r.state === "passed" ? "normal" : "warning"}>{r.state === "passed" ? "Passed" : "Open"}</InlineStatus>
+                  <InlineStatus status={r.state === "passed" ? "normal" : "warning"}>
+                    {r.state === "passed" ? "Passed" : "Open"}
+                  </InlineStatus>
                 </div>
               </li>
             ))}

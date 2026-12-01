@@ -2,6 +2,18 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.64.0 · 2026-12-01
+
+Every item's source is formatted with Prettier; nothing it does changes.
+
+### Changed
+- **All items:** formatted with Prettier (120 columns, no semicolons), Tailwind classes in the order its official plugin sorts them, so a project formatting the same way gets no diff from an update. 262 items take 0.64.0 for that alone; re-install only if you want the new layout.
+- **Repo:** `npm run format` and `npm run format:check` (in CI); the formatting commit is listed in `.git-blame-ignore-revs`.
+
+### Fixed
+- **API reference:** two props that had no description show their JSDoc; defaults read on one line without stray spaces.
+- **Tests:** graph layout and word diff are held to growth ratios instead of time budgets, like markdown.
+
 ## 0.63.2 · 2026-12-01
 
 ### Fixed

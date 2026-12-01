@@ -24,7 +24,15 @@ const levels: LogLevel[] = ["debug", "info", "warn", "error", "fatal"]
 const make = (n: number, from = 0): LogLine[] =>
   Array.from({ length: n }, (_, k) => {
     const i = from + k
-    return { id: i, time: t0 + i * 100, level: levels[i % 5]!, source: i % 2 ? "/planner" : "/amcl", message: `line ${i}`, file: "node.cpp", line: 10 + i }
+    return {
+      id: i,
+      time: t0 + i * 100,
+      level: levels[i % 5]!,
+      source: i % 2 ? "/planner" : "/amcl",
+      message: `line ${i}`,
+      file: "node.cpp",
+      line: 10 + i,
+    }
   })
 
 let restore: () => void
@@ -38,7 +46,10 @@ afterEach(() => {
 })
 
 const grid = () => screen.getByRole("treegrid")
-const shownLines = () => within(grid()).queryAllByRole("row").filter((r) => r.hasAttribute("data-seq"))
+const shownLines = () =>
+  within(grid())
+    .queryAllByRole("row")
+    .filter((r) => r.hasAttribute("data-seq"))
 const footer = () => screen.getByText(/^(Following new lines|Paused)$/).parentElement!
 
 describe("createLogBuffer", () => {
@@ -112,9 +123,17 @@ describe("filter and search", () => {
   })
 
   it("copies a line as ISO time, level, source, message and where it was written", () => {
-    expect(formatLogLine({ time: t0 + 482, level: "error", source: "/planner", message: "No plan", file: "planner.cpp", line: 212, function: "plan" })).toBe(
-      "[2026-11-21T14:02:00.482Z] [ERROR] [/planner] No plan (planner.cpp:212 in plan)",
-    )
+    expect(
+      formatLogLine({
+        time: t0 + 482,
+        level: "error",
+        source: "/planner",
+        message: "No plan",
+        file: "planner.cpp",
+        line: 212,
+        function: "plan",
+      }),
+    ).toBe("[2026-11-21T14:02:00.482Z] [ERROR] [/planner] No plan (planner.cpp:212 in plan)")
   })
 })
 

@@ -1,4 +1,4 @@
-// @syncrobotic/bar-list v0.58.0 · update: npx shadcn add @syncrobotic/bar-list --overwrite
+// @syncrobotic/bar-list v0.64.0 · update: npx shadcn add @syncrobotic/bar-list --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
@@ -79,7 +79,14 @@ export function BarList({
           const row = (
             <>
               <span className="flex items-baseline justify-between gap-3 text-sm">
-                <span title={item.label} className={cn("min-w-0 truncate", item.href && "underline decoration-muted-foreground underline-offset-4 group-hover:decoration-foreground")}>
+                <span
+                  title={item.label}
+                  className={cn(
+                    "min-w-0 truncate",
+                    item.href &&
+                      "underline decoration-muted-foreground underline-offset-4 group-hover:decoration-foreground",
+                  )}
+                >
                   {item.label}
                 </span>
                 <span className="shrink-0 font-medium tabular-nums">{num(item.value)}</span>
@@ -89,7 +96,10 @@ export function BarList({
               <span aria-hidden="true" className="block h-2">
                 <span
                   data-slot="bar-list-bar"
-                  className={cn("block h-full rounded-2xs bg-chart-1 transition-[width] duration-(--motion-base) ease-(--ease-standard)", pct > 0 && "min-w-1")}
+                  className={cn(
+                    "block h-full rounded-2xs bg-chart-1 transition-[width] duration-(--motion-base) ease-(--ease-standard)",
+                    pct > 0 && "min-w-1",
+                  )}
                   style={{ width: `${pct}%` }}
                 />
               </span>

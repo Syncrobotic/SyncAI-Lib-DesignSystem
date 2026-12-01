@@ -1,7 +1,12 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { createLogBuffer, LogViewer, type LogLine, type LogViewerHandle } from "@/registry/syncrobotic/ui/log-viewer?react-compiler"
+import {
+  createLogBuffer,
+  LogViewer,
+  type LogLine,
+  type LogViewerHandle,
+} from "@/registry/syncrobotic/ui/log-viewer?react-compiler"
 import { layOut } from "./log-viewer-layout"
 
 // Products build with the React Compiler. vitest.config.ts compiles this file (a product's own components) and
@@ -11,7 +16,12 @@ import { layOut } from "./log-viewer-layout"
 
 const t0 = Date.UTC(2026, 10, 21, 14, 2, 0)
 const make = (n: number, from = 0): LogLine[] =>
-  Array.from({ length: n }, (_, k) => ({ time: t0 + (from + k) * 100, level: (from + k) % 7 === 0 ? "error" : "info", source: "/planner", message: `line ${from + k}` }))
+  Array.from({ length: n }, (_, k) => ({
+    time: t0 + (from + k) * 100,
+    level: (from + k) % 7 === 0 ? "error" : "info",
+    source: "/planner",
+    message: `line ${from + k}`,
+  }))
 
 let restore: () => void
 beforeEach(() => {
@@ -24,7 +34,10 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const lines = () => within(screen.getByRole("treegrid")).queryAllByRole("row").filter((r) => r.hasAttribute("data-seq"))
+const lines = () =>
+  within(screen.getByRole("treegrid"))
+    .queryAllByRole("row")
+    .filter((r) => r.hasAttribute("data-seq"))
 
 describe("log-viewer, compiled", { timeout: 20_000 }, () => {
   it("draws new lines appended through the handle, following the newest", () => {

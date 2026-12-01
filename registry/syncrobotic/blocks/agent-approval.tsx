@@ -1,4 +1,4 @@
-// @syncrobotic/agent-approval v0.63.0 · update: npx shadcn add @syncrobotic/agent-approval --overwrite
+// @syncrobotic/agent-approval v0.64.0 · update: npx shadcn add @syncrobotic/agent-approval --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,12 @@ import { formatRelative, toTime } from "@/registry/syncrobotic/lib/relative-time
 import { StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
@@ -183,7 +188,9 @@ export function AgentApprovalContent({
         ? l.rejected(p.decidedBy)
         : status === "expired"
           ? l.expired
-          : l.waiting(now === null || expiresAt === null ? "" : formatRelative(expiresAt, { now, locale, minUnit: "minute" }))
+          : l.waiting(
+              now === null || expiresAt === null ? "" : formatRelative(expiresAt, { now, locale, minUnit: "minute" }),
+            )
 
   return (
     <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
@@ -191,7 +198,9 @@ export function AgentApprovalContent({
         <div data-slot="agent-approval" className="flex max-w-5xl flex-col gap-6">
           <div className="flex flex-col gap-1">
             {/* Colour only while it needs someone; decided or expired it is calm, and expired is grey. */}
-            <StatusEyebrow status={status === "open" ? "warning" : status === "expired" ? "offline" : "normal"}>{eyebrow}</StatusEyebrow>
+            <StatusEyebrow status={status === "open" ? "warning" : status === "expired" ? "offline" : "normal"}>
+              {eyebrow}
+            </StatusEyebrow>
             <h2 className="text-base font-bold">{p.title}</h2>
             <p className="flex items-center gap-2 text-sm text-muted-foreground">
               <Sparkles aria-hidden="true" className="size-4 shrink-0" />
@@ -225,7 +234,9 @@ export function AgentApprovalContent({
                         <dd>{c.after}</dd>
                       </dl>
                     </TableCell>
-                    <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">{c.before}</TableCell>
+                    <TableCell className="hidden whitespace-normal text-muted-foreground sm:table-cell">
+                      {c.before}
+                    </TableCell>
                     <TableCell className="hidden whitespace-normal sm:table-cell">{c.after}</TableCell>
                   </TableRow>
                 ))}
@@ -240,7 +251,11 @@ export function AgentApprovalContent({
                 ["unknowns", l.unknowns, p.unknowns],
               ] as const
             ).map(([key, title, lines]) => (
-              <section key={key} aria-labelledby={`${id}-${key}`} className="flex flex-col gap-2 rounded-md bg-card p-4 ring-1 ring-border">
+              <section
+                key={key}
+                aria-labelledby={`${id}-${key}`}
+                className="flex flex-col gap-2 rounded-md bg-card p-4 ring-1 ring-border"
+              >
                 <h3 id={`${id}-${key}`} className="text-sm font-medium">
                   {title}
                 </h3>
@@ -274,7 +289,11 @@ export function AgentApprovalContent({
               className="flex items-center gap-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               <Check aria-hidden="true" className="size-4 shrink-0" />
-              {status === "approved" ? (p.outcome ?? l.approvedOutcome) : status === "rejected" ? (p.outcome ?? l.rejectedOutcome(p.agent)) : l.expiredOutcome}
+              {status === "approved"
+                ? (p.outcome ?? l.approvedOutcome)
+                : status === "rejected"
+                  ? (p.outcome ?? l.rejectedOutcome(p.agent))
+                  : l.expiredOutcome}
             </p>
           ) : rejecting && onReject ? (
             <form
@@ -342,14 +361,21 @@ export const sampleAgentProposal: AgentProposal = {
   source: "incident IN-2041",
   changes: [
     { robot: "Patrol dog 9E37", before: "Loading bay sweep, waiting at door C3", after: "Return to Dock 1 and charge" },
-    { robot: "Patrol dog 1715", before: "Car park until 23:00, then dock", after: "Car park, then Loading bay A–B (skips C) until 01:30" },
+    {
+      robot: "Patrol dog 1715",
+      before: "Car park until 23:00, then dock",
+      after: "Car park, then Loading bay A–B (skips C) until 01:30",
+    },
   ],
   why: [
     "Door C3 is expected closed for at least 30 more minutes (incident update, 21:58).",
     "9E37 is at 14 % and cannot finish the sweep after the door opens.",
     "1715 ends its car park round at 23:00 with 58 %, enough for bays A and B.",
   ],
-  unknowns: ["Whether bay C has deliveries tonight. It is left unpatrolled until 9E37 returns.", "Battery forecast is from the last 7 nights; cold nights use more."],
+  unknowns: [
+    "Whether bay C has deliveries tonight. It is left unpatrolled until 9E37 returns.",
+    "Battery forecast is from the last 7 nights; cold nights use more.",
+  ],
   expiresAt: "2026-11-26T22:23:00Z",
   status: "open",
 }

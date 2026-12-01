@@ -65,7 +65,8 @@ function site(): World {
       const z = [0.15, 1.2, 2.25][Math.floor(rand() * 3)]! + rand() * 0.8
       add(face, y, z, 70)
     }
-    for (let post = 6; post <= 22; post += 2.7) for (let k = 0; k < 60; k++) add(x + (rand() < 0.5 ? 0 : 2), post, rand() * 3.2, rand() < 0.15 ? 230 : 95)
+    for (let post = 6; post <= 22; post += 2.7)
+      for (let k = 0; k < 60; k++) add(x + (rand() < 0.5 ? 0 : 2), post, rand() * 3.2, rand() < 0.15 ? 230 : 95)
   }
   world = { xyz: new Float32Array(xyz), intensity: new Float32Array(inten) }
   return world
@@ -91,10 +92,12 @@ function scanFrom(robot: { x: number; y: number; heading?: number }, others: { x
     xyz.push(dx * fx + dy * fy, dx * lx + dy * ly, z)
     inten.push(i)
   }
-  for (let k = 0; k < w.intensity.length; k++) take(w.xyz[k * 3]!, w.xyz[k * 3 + 1]!, w.xyz[k * 3 + 2]!, w.intensity[k]!)
+  for (let k = 0; k < w.intensity.length; k++)
+    take(w.xyz[k * 3]!, w.xyz[k * 3 + 1]!, w.xyz[k * 3 + 2]!, w.intensity[k]!)
   // The other robots: a 0.9 × 0.6 m body, 0.7 m tall, on their reflective side panels.
   const rand = seeded(3)
-  for (const o of others) for (let k = 0; k < 160; k++) take(o.x + (rand() - 0.5) * 0.9, o.y + (rand() - 0.5) * 0.6, rand() * 0.7, 200)
+  for (const o of others)
+    for (let k = 0; k < 160; k++) take(o.x + (rand() - 0.5) * 0.9, o.y + (rand() - 0.5) * 0.6, rand() * 0.7, 200)
   return { points: new Float32Array(xyz), intensity: new Float32Array(inten) }
 }
 
@@ -118,9 +121,24 @@ function along(points: RobotMapPoint[], d: number, loop = true) {
   return { x: b[0], y: b[1], heading: ((Math.atan2(b[0] - a[0], a[1] - b[1]) * 180) / Math.PI + 360) % 360 }
 }
 
-const aisle: RobotMapPoint[] = [[10, 25], [42, 25], [42, 3], [10, 3]]
-const bay: RobotMapPoint[] = [[14, 32], [56, 32], [56, 34], [14, 34]]
-const home: RobotMapPoint[] = [[30, 25], [8, 25], [8, 9], [3, 9]]
+const aisle: RobotMapPoint[] = [
+  [10, 25],
+  [42, 25],
+  [42, 3],
+  [10, 3],
+]
+const bay: RobotMapPoint[] = [
+  [14, 32],
+  [56, 32],
+  [56, 34],
+  [14, 34],
+]
+const home: RobotMapPoint[] = [
+  [30, 25],
+  [8, 25],
+  [8, 9],
+  [3, 9],
+]
 const SPEED = 1.6 // metres a step (0.8 m/s)
 
 type Row = RobotMapRobot & { battery: number; place: string }
@@ -135,8 +153,24 @@ function fleetAt(step: number): { robots: Row[] } {
   const p7 = along(aisle, 40 + step * SPEED)
   const p1 = along(bay, 30 + step * SPEED)
   const robots: Row[] = [
-    { id: "7F3A", name: "7F3A", ...p7, status: "active", statusLabel: "Patrolling", battery: 72 - (step % 200) * 0.05, place: "Aisles" },
-    { id: "1A08", name: "1A08", ...p1, status: "active", statusLabel: "Patrolling", battery: 55 - (step % 200) * 0.05, place: "Loading bay" },
+    {
+      id: "7F3A",
+      name: "7F3A",
+      ...p7,
+      status: "active",
+      statusLabel: "Patrolling",
+      battery: 72 - (step % 200) * 0.05,
+      place: "Aisles",
+    },
+    {
+      id: "1A08",
+      name: "1A08",
+      ...p1,
+      status: "active",
+      statusLabel: "Patrolling",
+      battery: 55 - (step % 200) * 0.05,
+      place: "Loading bay",
+    },
     {
       id: "9C44",
       name: "9C44",
@@ -146,7 +180,17 @@ function fleetAt(step: number): { robots: Row[] } {
       battery: homeBattery,
       place: docked ? "Dock 2" : "Aisles",
     },
-    { id: "2B10", name: "2B10", x: 3, y: 5.5, heading: 90, status: "normal", statusLabel: "Docked", battery: 100, place: "Dock 1" },
+    {
+      id: "2B10",
+      name: "2B10",
+      x: 3,
+      y: 5.5,
+      heading: 90,
+      status: "normal",
+      statusLabel: "Docked",
+      battery: 100,
+      place: "Dock 1",
+    },
   ]
   return { robots }
 }
@@ -160,14 +204,20 @@ export default function LiveFleet() {
   const { ref, still } = useLive<HTMLDivElement>(EVERY, () => setStep((s) => s + 1))
   const { robots } = fleetAt(still ? STILL_AT : step)
   const low = robots.find((r) => r.id === "9C44")!
-  const scan = scanFrom(low, robots.filter((r) => r.id !== low.id))
+  const scan = scanFrom(
+    low,
+    robots.filter((r) => r.id !== low.id),
+  )
   // The view takes the box's own proportions, so it fills it at every width.
   const box = React.useRef<HTMLDivElement>(null)
   const [ratio, setRatio] = React.useState(16 / 9)
   React.useEffect(() => {
     const el = box.current
     if (!el) return
-    const ro = new ResizeObserver(([e]) => e && e.contentRect.height > 0 && setRatio(e.contentRect.width / Math.max(1, e.contentRect.height - FOOTER)))
+    const ro = new ResizeObserver(
+      ([e]) =>
+        e && e.contentRect.height > 0 && setRatio(e.contentRect.width / Math.max(1, e.contentRect.height - FOOTER)),
+    )
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
@@ -187,7 +237,10 @@ export default function LiveFleet() {
       </div>
       <ul role="list" className="flex flex-col rounded-md bg-card ring-1 ring-border">
         {robots.map((r) => (
-          <li key={r.id} className="flex h-20 flex-col justify-center gap-2 border-b border-border px-4 last:border-b-0">
+          <li
+            key={r.id}
+            className="flex h-20 flex-col justify-center gap-2 border-b border-border px-4 last:border-b-0"
+          >
             <div className="flex items-baseline justify-between gap-3">
               <span className="font-medium">Patrol dog {r.name}</span>
               <span className="truncate text-sm text-muted-foreground">{r.place}</span>

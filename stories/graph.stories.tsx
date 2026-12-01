@@ -16,15 +16,36 @@ const subscribePhone = (notify: () => void) => {
 }
 
 /** A graph with its text view, as a chart has its table: a Graph / List switch above it. A phone starts on the list. */
-function WithList({ title, nodes, edges, label, defaultSelectedId }: { title: string; nodes: GraphNode[]; edges: GraphEdge[]; label: string; defaultSelectedId?: string }) {
-  const phone = React.useSyncExternalStore(subscribePhone, () => window.matchMedia(phoneQuery).matches, () => false)
+function WithList({
+  title,
+  nodes,
+  edges,
+  label,
+  defaultSelectedId,
+}: {
+  title: string
+  nodes: GraphNode[]
+  edges: GraphEdge[]
+  label: string
+  defaultSelectedId?: string
+}) {
+  const phone = React.useSyncExternalStore(
+    subscribePhone,
+    () => window.matchMedia(phoneQuery).matches,
+    () => false,
+  )
   const [picked, setView] = React.useState<string | null>(null)
   const view = picked ?? (phone ? "list" : "graph")
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
         <p className="text-sm font-medium">{title}</p>
-        <SegmentedControl value={view} onValueChange={(v) => v && setView(v)} aria-label="Show as" className="w-auto shrink-0">
+        <SegmentedControl
+          value={view}
+          onValueChange={(v) => v && setView(v)}
+          aria-label="Show as"
+          className="w-auto shrink-0"
+        >
           <SegmentedControlItem value="graph">Graph</SegmentedControlItem>
           <SegmentedControlItem value="list">List</SegmentedControlItem>
         </SegmentedControl>
@@ -60,11 +81,20 @@ const lineageEdges: GraphEdge[] = [
 ]
 
 export const GraphLineage: S = {
-  render: () => <WithList title="Lineage of Dataset v3" label="Lineage of Dataset v3" nodes={lineageNodes} edges={lineageEdges} />,
+  render: () => (
+    <WithList title="Lineage of Dataset v3" label="Lineage of Dataset v3" nodes={lineageNodes} edges={lineageEdges} />
+  ),
 }
 
 // A tag per node for a category, not a state: the access tier, and a deprecated source.
-const badges: Record<string, string> = { "hall-b": "T1", "night-a": "Deprecated", synthetic: "T0", boxes: "T1", masks: "T1", dataset: "T1" }
+const badges: Record<string, string> = {
+  "hall-b": "T1",
+  "night-a": "Deprecated",
+  synthetic: "T0",
+  boxes: "T1",
+  masks: "T1",
+  dataset: "T1",
+}
 
 /** `badge`: a neutral outline tag after the name, for a category such as the access tier; read after the name. */
 export const GraphBadges: S = {
@@ -80,7 +110,9 @@ export const GraphBadges: S = {
 
 /** A node selected: its inputs and outputs, all the way up and down, in the ink colour; the rest steps back. */
 export const GraphSelected: S = {
-  render: () => <Graph label="Lineage of Dataset v3" nodes={lineageNodes} edges={lineageEdges} defaultSelectedId="masks" />,
+  render: () => (
+    <Graph label="Lineage of Dataset v3" nodes={lineageNodes} edges={lineageEdges} defaultSelectedId="masks" />
+  ),
 }
 
 // A training run: what went in and what came out. The run itself is busy (a filled circle, still grey).
@@ -103,7 +135,14 @@ const trainingEdges: GraphEdge[] = [
 ]
 
 export const GraphTrainingPipeline: S = {
-  render: () => <WithList title="Training run 412" label="Inputs and outputs of training run 412" nodes={trainingNodes} edges={trainingEdges} />,
+  render: () => (
+    <WithList
+      title="Training run 412"
+      label="Inputs and outputs of training run 412"
+      nodes={trainingNodes}
+      edges={trainingEdges}
+    />
+  ),
 }
 
 // A mission's steps, top to bottom: two robots scan in parallel, then the scans are merged.
@@ -129,7 +168,12 @@ const missionEdges: GraphEdge[] = [
 export const GraphTopToBottom: S = {
   render: () => (
     <div className="w-full max-w-lg">
-      <Graph orientation="vertical" label="Steps of mission Stock count, Aisle 12" nodes={missionNodes} edges={missionEdges} />
+      <Graph
+        orientation="vertical"
+        label="Steps of mission Stock count, Aisle 12"
+        nodes={missionNodes}
+        edges={missionEdges}
+      />
     </div>
   ),
 }
@@ -154,11 +198,26 @@ const failedEdges: GraphEdge[] = [
 ]
 
 export const GraphNodeInError: S = {
-  render: () => <WithList title="Build of Dataset v4" label="Steps of the Dataset v4 build" nodes={failedNodes} edges={failedEdges} defaultSelectedId="qa" />,
+  render: () => (
+    <WithList
+      title="Build of Dataset v4"
+      label="Steps of the Dataset v4 build"
+      nodes={failedNodes}
+      edges={failedEdges}
+      defaultSelectedId="qa"
+    />
+  ),
 }
 
 export const GraphEmpty: S = {
-  render: () => <Graph label="Lineage of Dataset v5" nodes={[]} edges={[]} empty="No lineage recorded yet. It appears once Dataset v5 is built from a label set." />,
+  render: () => (
+    <Graph
+      label="Lineage of Dataset v5"
+      nodes={[]}
+      edges={[]}
+      empty="No lineage recorded yet. It appears once Dataset v5 is built from a label set."
+    />
+  ),
 }
 
 export const GraphLoading: S = {
@@ -168,7 +227,11 @@ export const GraphLoading: S = {
 // About forty nodes: captures from six places, cleaned, labelled, built into datasets, trained, evaluated and released.
 const sites = ["Hall A day", "Hall A night", "Hall B", "Dock 3", "Yard", "Synthetic"]
 const largeNodes: GraphNode[] = [
-  ...sites.map((s, i) => ({ id: `raw-${i}`, label: `${s} captures`, meta: `${[12, 3, 14, 8, 5, 30][i]},${["400", "150", "020", "200", "610", "000"][i]} frames` })),
+  ...sites.map((s, i) => ({
+    id: `raw-${i}`,
+    label: `${s} captures`,
+    meta: `${[12, 3, 14, 8, 5, 30][i]},${["400", "150", "020", "200", "610", "000"][i]} frames`,
+  })),
   ...sites.map((s, i) => ({ id: `clean-${i}`, label: `Cleaned: ${s}`, meta: `${[4, 2, 6, 3, 7, 0][i]}% removed` })),
   { id: "lab-boxes", label: "Box labels v7", meta: "48,210 boxes" },
   { id: "lab-masks", label: "Pallet-edge masks v2", meta: "9,812 masks" },
@@ -191,7 +254,13 @@ const largeNodes: GraphNode[] = [
   { id: "eval-occ", label: "Eval set: occlusion" },
   { id: "eval-people", label: "Eval set: people near forklifts" },
   { id: "ev-pick", label: "Evaluation: picking v3.2", meta: "mAP 0.81" },
-  { id: "ev-safety", label: "Evaluation: people v2.0", status: "warning", statusLabel: "Below target", meta: "Recall 0.88" },
+  {
+    id: "ev-safety",
+    label: "Evaluation: people v2.0",
+    status: "warning",
+    statusLabel: "Below target",
+    meta: "Recall 0.88",
+  },
   { id: "rel-3-2", label: "Release 3.2", meta: "14 Nov" },
   { id: "rel-3-3", label: "Release 3.3", status: "offline", statusLabel: "Blocked" },
 ]
@@ -237,5 +306,12 @@ const largeEdges: GraphEdge[] = [
 
 /** The size this layout is for: about forty nodes. Past sixty, use a dedicated graph library with panning. */
 export const GraphLarge: S = {
-  render: () => <WithList title="Picking and safety models, end to end" label="Lineage of the picking and safety models" nodes={largeNodes} edges={largeEdges} />,
+  render: () => (
+    <WithList
+      title="Picking and safety models, end to end"
+      label="Lineage of the picking and safety models"
+      nodes={largeNodes}
+      edges={largeEdges}
+    />
+  ),
 }

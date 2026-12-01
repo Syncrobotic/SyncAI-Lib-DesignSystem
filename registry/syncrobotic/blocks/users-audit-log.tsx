@@ -1,4 +1,4 @@
-// @syncrobotic/users-audit-log v0.61.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
+// @syncrobotic/users-audit-log v0.64.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,12 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
@@ -140,10 +145,21 @@ export function UsersAuditLogContent({
   const mayRead = can ? can(permissions?.read ?? "audit-logs:read") : true
   const mayExport = can ? can(permissions?.export ?? permissions?.read ?? "audit-logs:read") : true
   const shown = mayRead ? state : "forbidden"
-  const [search, setSearch] = useSearchText(query.search, (s) => onQueryChange({ ...query, search: s, page: 1 }), searchDelay)
+  const [search, setSearch] = useSearchText(
+    query.search,
+    (s) => onQueryChange({ ...query, search: s, page: 1 }),
+    searchDelay,
+  )
   const [exporting, setExporting] = React.useState(false)
   const [exportError, setExportError] = React.useState<string | null>(null)
-  const time = new Intl.DateTimeFormat(locale ?? "en-GB", { timeZone, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+  const time = new Intl.DateTimeFormat(locale ?? "en-GB", {
+    timeZone,
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  })
   const filter = (patch: AuditFilters) => {
     onFiltersChange?.({ ...filters, ...patch })
     if (query.page !== 1) onQueryChange({ ...query, page: 1 })
@@ -170,10 +186,19 @@ export function UsersAuditLogContent({
             <InputGroupAddon>
               <Search aria-hidden="true" />
             </InputGroupAddon>
-            <Input type="search" aria-label={l.search} placeholder={l.search} value={search} onChange={(e) => setSearch(e.target.value)} />
+            <Input
+              type="search"
+              aria-label={l.search}
+              placeholder={l.search}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </InputGroup>
           {actors && (
-            <Select value={filters.actor ?? "all"} onValueChange={(v) => filter({ actor: v === "all" ? undefined : v })}>
+            <Select
+              value={filters.actor ?? "all"}
+              onValueChange={(v) => filter({ actor: v === "all" ? undefined : v })}
+            >
               <SelectTrigger aria-label={l.actor} className="flex-1 sm:w-40 sm:flex-none">
                 <SelectValue />
               </SelectTrigger>
@@ -203,7 +228,9 @@ export function UsersAuditLogContent({
             </Select>
           )}
           <span role="status" className="text-sm text-muted-foreground tabular-nums max-sm:w-full sm:ml-auto">
-            {shown === "ready" || shown === "stale" ? l.count(entries.total, formatCount(entries.total, { locale })) : ""}
+            {shown === "ready" || shown === "stale"
+              ? l.count(entries.total, formatCount(entries.total, { locale }))
+              : ""}
           </span>
           {onExport && (
             <PermissionGate allowed={mayExport} mode="disabled" reason={l.exportDenied}>
@@ -236,7 +263,13 @@ export function UsersAuditLogContent({
               className: "whitespace-nowrap text-muted-foreground tabular-nums",
             },
             { id: "who", header: l.columns.actor, cell: (r) => r.actor },
-            { id: "action", header: l.columns.action, phone: "title", cell: (r) => <span className="font-medium">{r.action}</span>, phoneCell: (r) => r.action },
+            {
+              id: "action",
+              header: l.columns.action,
+              phone: "title",
+              cell: (r) => <span className="font-medium">{r.action}</span>,
+              phoneCell: (r) => r.action,
+            },
             { id: "target", header: l.columns.target, cell: (r) => r.target },
             {
               id: "change",
@@ -245,7 +278,13 @@ export function UsersAuditLogContent({
               phoneCell: (r) => (r.from ? <Change from={r.from} to={r.to} word={l.to} /> : undefined),
               className: "hidden text-muted-foreground lg:table-cell",
             },
-            { id: "ip", header: l.columns.ip, phone: "hidden", cell: (r) => r.ip ?? l.none, className: "hidden font-mono text-xs text-muted-foreground lg:table-cell" },
+            {
+              id: "ip",
+              header: l.columns.ip,
+              phone: "hidden",
+              cell: (r) => r.ip ?? l.none,
+              className: "hidden font-mono text-xs text-muted-foreground lg:table-cell",
+            },
           ]}
           empty={
             query.search || filters.actor || filters.kind ? (
@@ -257,7 +296,13 @@ export function UsersAuditLogContent({
         />
       </DataState>
       {(shown === "ready" || shown === "stale") && entries.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={entries.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={entries.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
     </div>
   )

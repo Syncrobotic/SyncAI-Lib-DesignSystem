@@ -1,4 +1,4 @@
-// @syncrobotic/rollout-plan-demo v0.61.0 · update: npx shadcn add @syncrobotic/rollout-plan-demo --overwrite
+// @syncrobotic/rollout-plan-demo v0.64.0 · update: npx shadcn add @syncrobotic/rollout-plan-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -20,7 +20,10 @@ export function RolloutPlan() {
         <RolloutPlanContent
           value={plan}
           onValueChange={setPlan}
-          versions={[{ value: "2.4.1", label: "2.4.1 (latest)", notes: "Release notes: lidar drift fix, faster docking." }, { value: "2.4.0" }]}
+          versions={[
+            { value: "2.4.1", label: "2.4.1 (latest)", notes: "Release notes: lidar drift fix, faster docking." },
+            { value: "2.4.0" },
+          ]}
           windows={[
             { value: "night", label: "Nights, 01:00–05:00" },
             { value: "any", label: "Any time they are docked" },

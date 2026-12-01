@@ -26,12 +26,36 @@ const fail = (file, line, msg) => {
   bad++
 }
 
+// The opening tag from `<` to its own `>`, however many lines its props take: a `>` inside {…}, a string or a comment does not end it.
+/** @param {string} src @param {number} at */
+const openingTag = (src, at) => {
+  let depth = 0
+  /** @type {string | null} */
+  let quote = null
+  for (let i = at + 1; i < src.length; i++) {
+    const c = src[i]
+    if (quote) {
+      if (c === quote && src[i - 1] !== "\\") quote = null
+    } else if (c === "/" && src[i + 1] === "/") i = src.indexOf("\n", i)
+    else if (c === "/" && src[i + 1] === "*") i = src.indexOf("*/", i) + 1
+    else if (c === '"' || c === "'" || c === "`") quote = c
+    else if (c === "{") depth++
+    else if (c === "}") depth--
+    else if (c === ">" && depth === 0) return src.slice(at, i + 1)
+  }
+  return src.slice(at)
+}
+
 for (const file of ROOTS.flatMap(walk)) {
   const src = readFileSync(file, "utf8")
   const lines = src.split("\n")
-  // Class helpers defined in the file (const base = "press …", const zone = (z) => cn("press …"), const sides = { … animate-… })
+  // Class helpers defined in the file (const base = "press …", const zone = (z) => cn("press …"), const sides = { … animate-… },
+  // const segment = cn(\n "press …",\n))
   /** @param {string} word */
-  const helpers = (word) => [...src.matchAll(/(?:const|let)\s+(\w+)\s*=\s*(\{\n[\s\S]*?\n\}|[^\n]*)/g)].filter((m) => m[2].includes(word)).map((m) => m[1])
+  const helpers = (word) =>
+    [...src.matchAll(/(?:const|let)\s+(\w+)\s*=\s*(\{\n[\s\S]*?\n\}|\w*\(\n[\s\S]*?\n\)|[^\n]*)/g)]
+      .filter((m) => m[2].includes(word))
+      .map((m) => m[1])
   const pressHelpers = helpers("press")
   const animHelpers = helpers("animate-")
   /**
@@ -54,13 +78,15 @@ for (const file of ROOTS.flatMap(walk)) {
   }
 
   // 2. Buttons press
-  lines.forEach((l, i) => {
-    if (!/<button\b/.test(l)) return
-    const block = lines.slice(i, i + 10).join("\n")
-    const tag = block.slice(0, block.indexOf(">", block.indexOf("className")) + 1 || undefined)
-    if (/\bpress\b|hover:underline|role="tab"/.test(tag) || uses(tag, pressHelpers)) return
-    fail(file, i + 1, "button without press feedback: add the `press` utility (or use <Button>)")
-  })
+  for (const m of src.matchAll(/<button\b/g)) {
+    const tag = openingTag(src, m.index)
+    if (/\bpress\b|hover:underline|role="tab"/.test(tag) || uses(tag, pressHelpers)) continue
+    fail(
+      file,
+      src.slice(0, m.index).split("\n").length,
+      "button without press feedback: add the `press` utility (or use <Button>)",
+    )
+  }
 
   // 3. Timing from tokens only
   lines.forEach((l, i) => {
@@ -72,26 +98,46 @@ for (const file of ROOTS.flatMap(walk)) {
       fail(file, i + 1, `${m[0]}: use duration-(--motion-fast|base|sheet) and ease-(--ease-standard)`)
     // 4. A duration token always travels with a curve token (standard, or exit for leaving); without it Tailwind's default applies.
     for (const m of l.matchAll(/["`][^"`\n]*duration-\(--motion-\w+\)[^"`\n]*["`]/g))
-      if (!/ease-\(--ease-(standard|exit)\)/.test(m[0])) fail(file, i + 1, "duration-(--motion-*) without ease-(--ease-standard) or, for an exit, ease-(--ease-exit) on the same element")
+      if (!/ease-\(--ease-(standard|exit)\)/.test(m[0]))
+        fail(
+          file,
+          i + 1,
+          "duration-(--motion-*) without ease-(--ease-standard) or, for an exit, ease-(--ease-exit) on the same element",
+        )
     // 5. Loops only while waiting: the Spinner (animate-spin), the skeleton's breath and the caret; all stop under reduced motion (theme).
     if (!file.endsWith("spinner.tsx"))
-      for (const m of l.matchAll(/(?<![\w-])animate-(spin|pulse|ping|bounce)\b/g)) fail(file, i + 1, `${m[0]}: loops are only for waiting; use <Spinner /> (or Skeleton for a shape)`)
+      for (const m of l.matchAll(/(?<![\w-])animate-(spin|pulse|ping|bounce)\b/g))
+        fail(file, i + 1, `${m[0]}: loops are only for waiting; use <Spinner /> (or Skeleton for a shape)`)
     // 6. Icons are 16, 20 or 24 px with a 2 px stroke.
     for (const m of l.matchAll(/(?:\[&_svg\]:|<[A-Z]\w+ [^>]*className="[^"]*)size-(2\.5|3\.5|3)\b/g))
       fail(file, i + 1, `icon size-${m[1]}: use size-4, size-5 or size-6`)
     // 7. A row holding an icon and a label spaces them 8 px apart (gap-2); 4 is only for text to text and the 24 px tag.
-    if (/\b(items-center|items-start)\b/.test(l) && /(?<![\w-])gap-(?:x-)?(?:1|1\.5|0\.5|3)\b/.test(l) && !/h-\(--h-tag\)[^"]*text-xs|icon-gap-ok/.test(l)) {
+    if (
+      /\b(items-center|items-start)\b/.test(l) &&
+      /(?<![\w-])gap-(?:x-)?(?:1|1\.5|0\.5|3)\b/.test(l) &&
+      !/h-\(--h-tag\)[^"]*text-xs|icon-gap-ok/.test(l)
+    ) {
       const body = lines
         .slice(i + 1, i + 7)
         .join("\n")
         .split(/\n\s*<\/(?:div|span|p|button|dd|a)>/)[0]
-      const icon = body.match(/<(?:[A-Z]\w+) aria-(?:hidden|label)=[^\n]*|<StatusGlyph\b[^\n]*|<Spinner\b[^\n]*|\{item\.icon && [^\n]*|<Icon\b[^\n]*/)
+      const icon = body.match(
+        /<(?:[A-Z]\w+) aria-(?:hidden|label)=[^\n]*|<StatusGlyph\b[^\n]*|<Spinner\b[^\n]*|\{item\.icon && [^\n]*|<Icon\b[^\n]*/,
+      )
       // Not a label row: the icon sits inside a nested button or box, or is pushed to the far end (ml-auto).
       const nested = icon && /<(?:Button|button|div|li|ul)\b/.test(body.slice(0, icon.index))
       if (icon && !nested && !/ml-auto/.test(icon[0]) && !/flex-col/.test(l))
-        fail(file, i + 1, "icon next to a label: gap-2 (8 px); add `icon-gap-ok` in a comment only for a deliberate exception")
+        fail(
+          file,
+          i + 1,
+          "icon next to a label: gap-2 (8 px); add `icon-gap-ok` in a comment only for a deliberate exception",
+        )
     }
-    if (/strokeWidth=\{?["']?(?:1\.5|2\.5|3)\b/.test(l) && /lucide|<[A-Z]\w+ /.test(l) && !/<(circle|path|svg|rect|line)\b/.test(l))
+    if (
+      /strokeWidth=\{?["']?(?:1\.5|2\.5|3)\b/.test(l) &&
+      /lucide|<[A-Z]\w+ /.test(l) &&
+      !/<(circle|path|svg|rect|line)\b/.test(l)
+    )
       fail(file, i + 1, "icon strokeWidth: 2 px like every icon")
   })
 }

@@ -16,10 +16,20 @@ export async function CodeBlock({
   // The registry does this for plain text; shiki's HTML gets the same marks here.
   const html =
     lang === "bash" || lang === "text"
-      ? highlighted.replace(/>([^<]+)</g, (_, text: string) => `>${text.replace(/[^\s/]+\/?|\//g, (w) => `<span class="whitespace-nowrap">${w}</span>${w.endsWith("/") ? "<wbr>" : ""}`)}<`)
+      ? highlighted.replace(
+          />([^<]+)</g,
+          (_, text: string) =>
+            `>${text.replace(/[^\s/]+\/?|\//g, (w) => `<span class="whitespace-nowrap">${w}</span>${w.endsWith("/") ? "<wbr>" : ""}`)}<`,
+        )
       : highlighted
   return (
-    <Frame code={code} title={title} language={lang} wrap={lang === "bash" || lang === "text" ? "words" : "none"} labels={{ code: lang === "text" ? "Text" : `${lang} code` }}>
+    <Frame
+      code={code}
+      title={title}
+      language={lang}
+      wrap={lang === "bash" || lang === "text" ? "words" : "none"}
+      labels={{ code: lang === "text" ? "Text" : `${lang} code` }}
+    >
       <div className="code" dangerouslySetInnerHTML={{ __html: html }} />
     </Frame>
   )

@@ -1,4 +1,4 @@
-// @syncrobotic/heatmap-zones v0.53.0 · update: npx shadcn add @syncrobotic/heatmap-zones --overwrite
+// @syncrobotic/heatmap-zones v0.64.0 · update: npx shadcn add @syncrobotic/heatmap-zones --overwrite
 "use client"
 
 import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
@@ -20,7 +20,8 @@ const max = 90
 // number written on a cell keeps 4.5:1 in light and dark; 36 % in high contrast, where the number keeps 4.5:1 against the
 // darker accent too. The step from none to a little is a change of hue, not only of lightness.
 // No data (null) is not none: the theme's no-data hatch (3:1 outline and lines), in place of the number.
-const shade = (v: number) => `color-mix(in oklab, var(--chart-1) calc(var(--heat-max) * ${(v / max).toFixed(3)}), var(--track))`
+const shade = (v: number) =>
+  `color-mix(in oklab, var(--chart-1) calc(var(--heat-max) * ${(v / max).toFixed(3)}), var(--track))`
 
 /**
  * Zones by time slots with the value written in every cell, so the colour only groups. Here: where the robots spend
@@ -58,11 +59,14 @@ export function HeatmapZones() {
               {minutes.map((v, si) => (
                 <TableCell key={si} className="p-0.5">
                   {v === null ? (
-                    <span className="no-data flex h-8 rounded-xs">
+                    <span className="flex h-8 rounded-xs no-data">
                       <span className="sr-only">No data</span>
                     </span>
                   ) : (
-                    <span className="flex h-8 items-center justify-center rounded-xs text-xs text-foreground tabular-nums" style={{ background: shade(v) }}>
+                    <span
+                      className="flex h-8 items-center justify-center rounded-xs text-xs text-foreground tabular-nums"
+                      style={{ background: shade(v) }}
+                    >
                       {v}
                     </span>
                   )}
@@ -79,7 +83,7 @@ export function HeatmapZones() {
           <span key={f} aria-hidden="true" className="h-3 w-5 rounded-xs" style={{ background: shade(f * max) }} />
         ))}
         More
-        <span aria-hidden="true" className="no-data ml-2 h-3 w-5 rounded-xs" />
+        <span aria-hidden="true" className="ml-2 h-3 w-5 rounded-xs no-data" />
         No data
       </span>
     </Card>

@@ -116,7 +116,16 @@ export const PointCloudByIntensity: S = {
   render: function Render() {
     const stamp = useLiveStamp()
     const { points, intensity } = warehouse()
-    return <PointCloud label="Front lidar, Forklift 2" points={points} intensity={intensity} receivedAt={stamp} colorBy="intensity" robot />
+    return (
+      <PointCloud
+        label="Front lidar, Forklift 2"
+        points={points}
+        intensity={intensity}
+        receivedAt={stamp}
+        colorBy="intensity"
+        robot
+      />
+    )
   },
 }
 
@@ -135,14 +144,30 @@ export const PointCloudEmpty: S = {
 
 /** The cloud could not be loaded: what failed, and Load again because trying again can help. */
 export const PointCloudError: S = {
-  render: () => <PointCloud label="Front lidar, Forklift 2" points={new Float32Array(0)} error="The scan file could not be read: it ended early." onRetry={() => {}} />,
+  render: () => (
+    <PointCloud
+      label="Front lidar, Forklift 2"
+      points={new Float32Array(0)}
+      error="The scan file could not be read: it ended early."
+      onRetry={() => {}}
+    />
+  ),
 }
 
 /** No new cloud for longer than staleAfterMs: the last one stays, dimmed, with when it arrived. Never a silent freeze. */
 export const PointCloudStale: S = {
   render: () => {
     const { points } = warehouse()
-    return <PointCloud label="Front lidar, Forklift 2" points={points} colorBy="height" robot staleAfterMs={2000} receivedAt={LAST_SCAN} />
+    return (
+      <PointCloud
+        label="Front lidar, Forklift 2"
+        points={points}
+        colorBy="height"
+        robot
+        staleAfterMs={2000}
+        receivedAt={LAST_SCAN}
+      />
+    )
   },
 }
 

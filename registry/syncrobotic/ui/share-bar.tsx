@@ -1,4 +1,4 @@
-// @syncrobotic/share-bar v0.58.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
+// @syncrobotic/share-bar v0.64.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
@@ -63,7 +63,8 @@ export function ShareBar({
   className?: string
 }) {
   const fmt = (n: number) => formatNumber(n, { locale })
-  const share = (n: number) => formatNumber(n, { locale, minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
+  const share = (n: number) =>
+    formatNumber(n, { locale, minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
   // In a link's name: whole numbers as they are ("42 %"), others to one decimal.
   const said = (n: number) => formatNumber(n, { locale, maximumFractionDigits: 1, useGrouping: false })
   const total = totalProp ?? segments.reduce((n, s) => n + s.value, 0)
@@ -75,10 +76,19 @@ export function ShareBar({
       role="img"
       aria-label={`${label}: ${shown.map((s) => `${s.label} ${fmt(s.value)}`).join(", ")}`}
       data-slot="share-bar"
-      className={cn("flex w-full gap-0.5 overflow-hidden rounded-full", size === "sm" ? "h-2" : "h-2.5", !legend && className)}
+      className={cn(
+        "flex w-full gap-0.5 overflow-hidden rounded-full",
+        size === "sm" ? "h-2" : "h-2.5",
+        !legend && className,
+      )}
     >
       {shown.map((s) => (
-        <span key={s.key} title={`${s.label}: ${fmt(s.value)} (${share(pct(s.value))} %)`} className={cn("h-full", tones[s.tone])} style={{ width: `${pct(s.value)}%` }} />
+        <span
+          key={s.key}
+          title={`${s.label}: ${fmt(s.value)} (${share(pct(s.value))} %)`}
+          className={cn("h-full", tones[s.tone])}
+          style={{ width: `${pct(s.value)}%` }}
+        />
       ))}
       {/* The part of the whole not shown is the track; the 2 px gaps between parts show the surface, so Other never merges
           with its neighbour or with the track. */}
@@ -104,7 +114,8 @@ export function ShareBar({
               {s.href ? (
                 // The whole entry is the target, 36 px tall with a mouse and 44 on touch (--h-sm); the share is read after
                 // what it shows, so the name starts with the words on screen.
-                <Link data-slot="share-bar-link"
+                <Link
+                  data-slot="share-bar-link"
                   href={s.href}
                   className="inline-flex min-h-(--h-sm) items-center gap-2 rounded-2xs text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
@@ -148,7 +159,10 @@ export function ShareLegend({
   className?: string
 }) {
   return (
-    <ul data-slot="share-legend" className={cn("flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground", className)}>
+    <ul
+      data-slot="share-legend"
+      className={cn("flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground", className)}
+    >
       {segments.map((s, i) => (
         <li key={s.key} className="inline-flex items-center gap-2 tabular-nums">
           <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", tones[toneOf(s, i)])} />

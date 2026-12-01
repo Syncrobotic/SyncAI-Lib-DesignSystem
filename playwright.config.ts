@@ -15,6 +15,10 @@ export default defineConfig({
     // Only for machines whose browser does not match this Playwright version.
     launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {},
   },
-  webServer: { command: "npx http-server storybook-static -p 6007 -s", url: "http://127.0.0.1:6007", reuseExistingServer: true },
+  webServer: {
+    command: "npx http-server storybook-static -p 6007 -s",
+    url: "http://127.0.0.1:6007",
+    reuseExistingServer: true,
+  },
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002 } },
 })

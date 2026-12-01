@@ -1,4 +1,4 @@
-// @syncrobotic/event-log v0.61.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
+// @syncrobotic/event-log v0.64.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,7 +10,12 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { alarmPriority, type AlarmPriority } from "@/registry/syncrobotic/ui/alarm"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
@@ -150,7 +155,11 @@ export function EventLogContent({
 }: EventLogContentProps) {
   const l = { ...defaultEventLogLabels, ...labels }
   const mayExport = can ? can(permissions?.export ?? "events:export") : true
-  const [search, setSearch] = useSearchText(query.search, (s) => onQueryChange({ ...query, search: s, page: 1 }), searchDelay)
+  const [search, setSearch] = useSearchText(
+    query.search,
+    (s) => onQueryChange({ ...query, search: s, page: 1 }),
+    searchDelay,
+  )
   const [busy, setBusy] = React.useState(false)
   const [failure, setFailure] = React.useState<string | null>(null)
   const when = (e: LogEvent) => (e.at ? formatAbsolute(e.at, { locale, timeZone, precision: "second" }) : e.time)
@@ -182,14 +191,22 @@ export function EventLogContent({
   return (
     <div data-slot="event-log" className="flex flex-col gap-4">
       <div className={state === "forbidden" ? "hidden" : "flex flex-col gap-3 lg:flex-row lg:items-center"}>
-        <SegmentedControl value={filters.range} onValueChange={(v) => v && setFilters({ ...filters, range: v as EventRange })} aria-label={l.range} className="lg:w-auto">
+        <SegmentedControl
+          value={filters.range}
+          onValueChange={(v) => v && setFilters({ ...filters, range: v as EventRange })}
+          aria-label={l.range}
+          className="lg:w-auto"
+        >
           {ranges.map((r) => (
             <SegmentedControlItem key={r} value={r}>
               {l.ranges[r]}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
-        <Select value={filters.level ?? "all"} onValueChange={(v) => setFilters({ ...filters, level: v === "all" ? undefined : (v as EventLevel) })}>
+        <Select
+          value={filters.level ?? "all"}
+          onValueChange={(v) => setFilters({ ...filters, level: v === "all" ? undefined : (v as EventLevel) })}
+        >
           <SelectTrigger aria-label={l.level} className="lg:w-44">
             <SelectValue />
           </SelectTrigger>
@@ -206,7 +223,13 @@ export function EventLogContent({
           <InputGroupAddon>
             <Search aria-hidden="true" />
           </InputGroupAddon>
-          <Input type="search" aria-label={l.search} placeholder={l.searchPlaceholder} value={search} onChange={(e) => setSearch(e.target.value)} />
+          <Input
+            type="search"
+            aria-label={l.search}
+            placeholder={l.searchPlaceholder}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
         </InputGroup>
         {onExport && (
           <PermissionGate allowed={mayExport} mode="disabled" reason={l.denied}>
@@ -226,7 +249,9 @@ export function EventLogContent({
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <div className="flex flex-col gap-2">
-          <p className="text-sm text-muted-foreground tabular-nums">{l.count(page.total, formatCount(page.total, { locale }))}</p>
+          <p className="text-sm text-muted-foreground tabular-nums">
+            {l.count(page.total, formatCount(page.total, { locale }))}
+          </p>
           {/* The table stays when nothing matches: its header keeps the columns in place and one spanning cell says why. */}
           <Table aria-label={l.table}>
             <TableHeader>
@@ -282,7 +307,12 @@ export function EventLogContent({
                   <TableCell className="py-2 max-md:whitespace-normal">
                     {/* focus-ring: the row draws the ring (has-[button:focus-visible] on TableRow), since the button covers it. No press:
                         a scale would make the button the box its overlay fills, and shrink the target mid-tap. */}
-                    <button data-slot="event-log-open" type="button" onClick={() => onSelectedChange?.(e.id)} className="text-left text-sm underline-offset-4 outline-none after:absolute after:inset-0 hover:underline">
+                    <button
+                      data-slot="event-log-open"
+                      type="button"
+                      onClick={() => onSelectedChange?.(e.id)}
+                      className="text-left text-sm underline-offset-4 outline-none after:absolute after:inset-0 hover:underline"
+                    >
                       {e.message}
                     </button>
                     <span className="block font-mono text-xs text-muted-foreground md:hidden">{e.source}</span>
@@ -298,7 +328,13 @@ export function EventLogContent({
       </DataState>
 
       {state !== "loading" && state !== "error" && state !== "forbidden" && page.total > query.limit && (
-        <Pagination page={query.page - 1} pageSize={query.limit} total={page.total} onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })} locale={locale} />
+        <Pagination
+          page={query.page - 1}
+          pageSize={query.limit}
+          total={page.total}
+          onPageChange={(p) => onQueryChange({ ...query, page: p + 1 })}
+          locale={locale}
+        />
       )}
 
       <Sheet open={!!open} onOpenChange={(o) => !o && onSelectedChange?.(null)}>
@@ -331,10 +367,58 @@ export const sampleEvents: LogEvent[] = [
     message: "Emergency stop from operator app",
     detail: "Triggered by Pixel 8 (night shift). Robot stopped within 0.4 s. Waiting for release.",
   },
-  { id: "e2", time: "14:01:05", age: "1h", priority: "high", source: "9C44", message: "Battery below 15 %", detail: "14 % at 14:01. Estimated 12 min left. Return-to-dock suggested." },
-  { id: "e3", time: "13:58:12", age: "1h", priority: "info", source: "7F3A", message: "Route Perimeter B started", detail: "6 waypoints, 1.2 km. ETA 14:31." },
-  { id: "e4", time: "13:40:44", age: "1h", priority: "low", source: "2B10", message: "Lidar cleaning due", detail: "Last cleaned 14 days ago. Schedule at next dock." },
-  { id: "e5", time: "11:20:09", age: "24h", priority: "high", source: "6E77", message: "Connection lost", detail: "No heartbeat for 60 s. Last position Dock B." },
-  { id: "e6", time: "09:02:50", age: "24h", priority: "info", source: "8F15", message: "Firmware 2.5.0 installed", detail: "Installed while docked. Self-check passed." },
-  { id: "e7", time: "Mon 18:12", age: "7d", priority: "low", source: "3C62", message: "Map out of date · Loading bay", detail: "Obstacle layout changed. Re-map recommended." },
+  {
+    id: "e2",
+    time: "14:01:05",
+    age: "1h",
+    priority: "high",
+    source: "9C44",
+    message: "Battery below 15 %",
+    detail: "14 % at 14:01. Estimated 12 min left. Return-to-dock suggested.",
+  },
+  {
+    id: "e3",
+    time: "13:58:12",
+    age: "1h",
+    priority: "info",
+    source: "7F3A",
+    message: "Route Perimeter B started",
+    detail: "6 waypoints, 1.2 km. ETA 14:31.",
+  },
+  {
+    id: "e4",
+    time: "13:40:44",
+    age: "1h",
+    priority: "low",
+    source: "2B10",
+    message: "Lidar cleaning due",
+    detail: "Last cleaned 14 days ago. Schedule at next dock.",
+  },
+  {
+    id: "e5",
+    time: "11:20:09",
+    age: "24h",
+    priority: "high",
+    source: "6E77",
+    message: "Connection lost",
+    detail: "No heartbeat for 60 s. Last position Dock B.",
+  },
+  {
+    id: "e6",
+    time: "09:02:50",
+    age: "24h",
+    priority: "info",
+    source: "8F15",
+    message: "Firmware 2.5.0 installed",
+    detail: "Installed while docked. Self-check passed.",
+  },
+  {
+    id: "e7",
+    time: "Mon 18:12",
+    age: "7d",
+    priority: "low",
+    source: "3C62",
+    message: "Map out of date · Loading bay",
+    detail: "Obstacle layout changed. Re-map recommended.",
+  },
 ]

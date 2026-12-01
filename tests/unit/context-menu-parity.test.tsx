@@ -1,6 +1,14 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { ContextMenu, ContextMenuCheckboxItem, ContextMenuContent, ContextMenuItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuTrigger } from "@/registry/syncrobotic/ui/context-menu"
+import {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
+} from "@/registry/syncrobotic/ui/context-menu"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -27,7 +35,13 @@ describe("ContextMenu and DropdownMenu", () => {
     const snapshot = () => {
       const menu = document.querySelector("[role=menu]")!
       const of = (role: string) => [...menu.querySelectorAll(`[role=${role}]`)].map(cls)
-      return { menu: cls(menu), item: of("menuitem"), checkbox: of("menuitemcheckbox"), separator: of("separator"), label: cls(screen.getByText("Robot 7F3A")) }
+      return {
+        menu: cls(menu),
+        item: of("menuitem"),
+        checkbox: of("menuitemcheckbox"),
+        separator: of("separator"),
+        label: cls(screen.getByText("Robot 7F3A")),
+      }
     }
     fireEvent.pointerDown(document.body)
     render(

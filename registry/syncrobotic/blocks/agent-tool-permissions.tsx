@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions v0.63.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.64.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,11 +10,25 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { formatAbsolute } from "@/registry/syncrobotic/lib/relative-time"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Code } from "@/registry/syncrobotic/ui/code"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
@@ -70,14 +84,40 @@ export type ToolCall = {
 }
 
 const tool = {
-  robotState: { id: "read-robot-state", name: "Read robot state", description: "Position, battery, mission and faults of any robot." },
+  robotState: {
+    id: "read-robot-state",
+    name: "Read robot state",
+    description: "Position, battery, mission and faults of any robot.",
+  },
   schedule: { id: "read-schedule", name: "Read schedule", description: "Missions planned for the next 7 days." },
-  camera: { id: "read-camera-frame", name: "Read camera frame", description: "One still from a robot's camera, not the live feed." },
+  camera: {
+    id: "read-camera-frame",
+    name: "Read camera frame",
+    description: "One still from a robot's camera, not the live feed.",
+  },
   alarms: { id: "read-alarms", name: "Read alarms", description: "Open and recent alarms, with who handled them." },
-  draft: { id: "draft-schedule-change", name: "Draft schedule change", description: "A proposal people review; it changes nothing until approved." },
-  report: { id: "draft-incident-report", name: "Draft incident report", description: "A summary saved as a draft for the shift lead." },
-  send: { id: "send-robot", name: "Send robot to a place", description: "Drives a robot to a named place on the map.", movesRobot: true },
-  pause: { id: "pause-robot", name: "Pause a robot", description: "Holds a robot where it is until someone resumes it.", movesRobot: true },
+  draft: {
+    id: "draft-schedule-change",
+    name: "Draft schedule change",
+    description: "A proposal people review; it changes nothing until approved.",
+  },
+  report: {
+    id: "draft-incident-report",
+    name: "Draft incident report",
+    description: "A summary saved as a draft for the shift lead.",
+  },
+  send: {
+    id: "send-robot",
+    name: "Send robot to a place",
+    description: "Drives a robot to a named place on the map.",
+    movesRobot: true,
+  },
+  pause: {
+    id: "pause-robot",
+    name: "Pause a robot",
+    description: "Holds a robot where it is until someone resumes it.",
+    movesRobot: true,
+  },
 } satisfies Record<string, AgentTool>
 
 // Sample data: three agents and the tools each can call.
@@ -103,7 +143,13 @@ export const sampleToolAgents: ToolAgent[] = [
 ]
 
 export const sampleToolPolicies: ToolPolicies = {
-  "route-planner": { "read-robot-state": "auto", "read-schedule": "auto", "draft-schedule-change": "auto", "send-robot": "ask", "pause-robot": "ask" },
+  "route-planner": {
+    "read-robot-state": "auto",
+    "read-schedule": "auto",
+    "draft-schedule-change": "auto",
+    "send-robot": "ask",
+    "pause-robot": "ask",
+  },
   "fleet-assistant": {
     "read-robot-state": "auto",
     "read-schedule": "auto",
@@ -112,20 +158,91 @@ export const sampleToolPolicies: ToolPolicies = {
     "send-robot": "blocked",
     "pause-robot": "blocked",
   },
-  "incident-writer": { "read-robot-state": "auto", "read-alarms": "auto", "read-camera-frame": "blocked", "draft-incident-report": "auto" },
+  "incident-writer": {
+    "read-robot-state": "auto",
+    "read-alarms": "auto",
+    "read-camera-frame": "blocked",
+    "draft-incident-report": "auto",
+  },
 }
 
 // Newest first. The incident writer has made no calls yet, so choosing it shows the empty state.
 export const sampleToolCalls: ToolCall[] = [
-  { id: "c9", at: "2026-11-26T21:58", agentId: "route-planner", toolId: "send-robot", args: "robot=9E37 to=dock-2", result: "approved", by: "Kai Chen" },
-  { id: "c8", at: "2026-11-26T21:57", agentId: "route-planner", toolId: "draft-schedule-change", args: "route=perimeter avoid=C3", result: "auto" },
-  { id: "c7", at: "2026-11-26T21:55", agentId: "fleet-assistant", toolId: "pause-robot", args: "robot=7F3A", result: "blocked" },
-  { id: "c6", at: "2026-11-26T21:54", agentId: "fleet-assistant", toolId: "read-camera-frame", args: "robot=7F3A camera=front", result: "denied", by: "Ana Ruiz" },
-  { id: "c5", at: "2026-11-26T21:52", agentId: "fleet-assistant", toolId: "read-robot-state", args: "robot=7F3A", result: "auto" },
-  { id: "c4", at: "2026-11-26T21:40", agentId: "route-planner", toolId: "pause-robot", args: "robot=2C10 reason=door-C3", result: "approved", by: "Mei Lin" },
-  { id: "c3", at: "2026-11-26T21:39", agentId: "route-planner", toolId: "read-schedule", args: "site=north days=1", result: "auto" },
-  { id: "c2", at: "2026-11-26T21:12", agentId: "fleet-assistant", toolId: "send-robot", args: "robot=2C10 to=loading-bay", result: "blocked" },
-  { id: "c1", at: "2026-11-26T20:05", agentId: "fleet-assistant", toolId: "read-schedule", args: "site=north days=7", result: "auto" },
+  {
+    id: "c9",
+    at: "2026-11-26T21:58",
+    agentId: "route-planner",
+    toolId: "send-robot",
+    args: "robot=9E37 to=dock-2",
+    result: "approved",
+    by: "Kai Chen",
+  },
+  {
+    id: "c8",
+    at: "2026-11-26T21:57",
+    agentId: "route-planner",
+    toolId: "draft-schedule-change",
+    args: "route=perimeter avoid=C3",
+    result: "auto",
+  },
+  {
+    id: "c7",
+    at: "2026-11-26T21:55",
+    agentId: "fleet-assistant",
+    toolId: "pause-robot",
+    args: "robot=7F3A",
+    result: "blocked",
+  },
+  {
+    id: "c6",
+    at: "2026-11-26T21:54",
+    agentId: "fleet-assistant",
+    toolId: "read-camera-frame",
+    args: "robot=7F3A camera=front",
+    result: "denied",
+    by: "Ana Ruiz",
+  },
+  {
+    id: "c5",
+    at: "2026-11-26T21:52",
+    agentId: "fleet-assistant",
+    toolId: "read-robot-state",
+    args: "robot=7F3A",
+    result: "auto",
+  },
+  {
+    id: "c4",
+    at: "2026-11-26T21:40",
+    agentId: "route-planner",
+    toolId: "pause-robot",
+    args: "robot=2C10 reason=door-C3",
+    result: "approved",
+    by: "Mei Lin",
+  },
+  {
+    id: "c3",
+    at: "2026-11-26T21:39",
+    agentId: "route-planner",
+    toolId: "read-schedule",
+    args: "site=north days=1",
+    result: "auto",
+  },
+  {
+    id: "c2",
+    at: "2026-11-26T21:12",
+    agentId: "fleet-assistant",
+    toolId: "send-robot",
+    args: "robot=2C10 to=loading-bay",
+    result: "blocked",
+  },
+  {
+    id: "c1",
+    at: "2026-11-26T20:05",
+    agentId: "fleet-assistant",
+    toolId: "read-schedule",
+    args: "site=north days=7",
+    result: "auto",
+  },
 ]
 
 export type AgentToolPermissionsLabels = {
@@ -170,7 +287,8 @@ export type AgentToolPermissionsLabels = {
 
 export const defaultAgentToolPermissionsLabels: AgentToolPermissionsLabels = {
   access: "Tool access",
-  accessBody: "Auto: the agent calls the tool on its own. Ask: a person approves each call. Blocked: the agent cannot call it.",
+  accessBody:
+    "Auto: the agent calls the tool on its own. Ask: a person approves each call. Blocked: the agent cannot call it.",
   policy: { auto: "Auto", ask: "Ask", blocked: "Blocked" },
   locked: "Changes what a robot does, so a person approves every call. Auto is not available.",
   changedFrom: (from) => `Changed from ${from}, not saved yet`,
@@ -259,9 +377,13 @@ function ToolRow({
   onChange: (v: ToolPolicy) => void
 }) {
   const id = React.useId()
-  const describedBy = [t.movesRobot ? `${id}-locked` : "", allowed ? "" : deniedId].filter(Boolean).join(" ") || undefined
+  const describedBy =
+    [t.movesRobot ? `${id}-locked` : "", allowed ? "" : deniedId].filter(Boolean).join(" ") || undefined
   return (
-    <li data-slot="agent-tool-row" className="flex flex-col gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <li
+      data-slot="agent-tool-row"
+      className="flex flex-col gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+    >
       <div className="flex min-w-0 flex-col gap-1">
         <span id={`${id}-name`} className="text-sm font-medium">
           {t.name}
@@ -401,7 +523,11 @@ export function AgentToolPermissionsContent({
   const filterName = agentById.get(agentFilter)?.name
   const when = (c: ToolCall) => c.time ?? formatAbsolute(c.at, { locale, timeZone })
   const resultWord = (c: ToolCall) =>
-    c.result === "approved" ? l.results.approved(c.by) : c.result === "denied" ? l.results.denied(c.by) : l.results[c.result]
+    c.result === "approved"
+      ? l.results.approved(c.by)
+      : c.result === "denied"
+        ? l.results.denied(c.by)
+        : l.results[c.result]
 
   // One list of columns: the tool is the row's title on a phone, the result in a word its trailing state, the agent and
   // the time the line under it; the arguments and who decided stay in the table.
@@ -413,7 +539,13 @@ export function AgentToolPermissionsContent({
       className: "whitespace-nowrap text-muted-foreground tabular-nums",
     },
     { id: "agent", header: l.columns.agent, cell: agentName, className: "whitespace-nowrap" },
-    { id: "tool", header: l.columns.tool, phone: "title", cell: (c) => <span className="font-medium">{toolName(c)}</span>, phoneCell: toolName },
+    {
+      id: "tool",
+      header: l.columns.tool,
+      phone: "title",
+      cell: (c) => <span className="font-medium">{toolName(c)}</span>,
+      phoneCell: toolName,
+    },
     {
       id: "args",
       header: l.columns.args,
@@ -533,7 +665,12 @@ export function AgentToolPermissionsContent({
               </span>
             )}
           </div>
-          <DataState state={callsState === "empty" ? "ready" : callsState} error={callsError} onRetry={onCallsRetry} labels={l.data}>
+          <DataState
+            state={callsState === "empty" ? "ready" : callsState}
+            error={callsError}
+            onRetry={onCallsRetry}
+            labels={l.data}
+          >
             <ResponsiveTable
               label={l.calls}
               rows={calls.items}

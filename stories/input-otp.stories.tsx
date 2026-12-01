@@ -2,7 +2,14 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Field } from "@/registry/syncrobotic/ui/field"
-import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "@/registry/syncrobotic/ui/input-otp"
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+  REGEXP_ONLY_DIGITS,
+  REGEXP_ONLY_DIGITS_AND_CHARS,
+} from "@/registry/syncrobotic/ui/input-otp"
 
 const meta: Meta = { title: "Inputs/Input OTP" }
 export default meta
@@ -65,7 +72,11 @@ export const InputOTPPairingCode: S = {
 export const InputOTPPin: S = {
   render: () => (
     <Field label="Release PIN">
-      <InputOTP maxLength={4} pattern={REGEXP_ONLY_DIGITS} containerClassName="[&_[data-slot=input-otp-slot]]:text-transparent">
+      <InputOTP
+        maxLength={4}
+        pattern={REGEXP_ONLY_DIGITS}
+        containerClassName="[&_[data-slot=input-otp-slot]]:text-transparent"
+      >
         <InputOTPGroup>
           {[0, 1, 2, 3].map((i) => (
             <InputOTPSlot key={i} index={i} />

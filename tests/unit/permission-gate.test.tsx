@@ -53,7 +53,12 @@ describe("PermissionGate", () => {
     const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault())
     render(
       <form onSubmit={onSubmit}>
-        <PermissionGate can={can} permission="devices:delete" mode="disabled" reason="Only a project admin can remove devices.">
+        <PermissionGate
+          can={can}
+          permission="devices:delete"
+          mode="disabled"
+          reason="Only a project admin can remove devices."
+        >
           <Button type="submit" onClick={onClick}>
             Remove device
           </Button>
@@ -81,9 +86,17 @@ describe("PermissionGate", () => {
         <input aria-label="Name" defaultValue="Hsinchu plant" />
       </PermissionGate>,
     )
-    expect(screen.getByText(/View only: you can see this but not change it\. A project admin can change them\./)).toBeTruthy()
-    expect((screen.getByRole("textbox", { name: "Name" }).closest("fieldset") as HTMLFieldSetElement).disabled).toBe(true)
-    rerender(<PermissionGate allowed={false} mode="read-only">{({ readOnly }) => (readOnly ? <p>Hsinchu plant</p> : <input aria-label="Name" />)}</PermissionGate>)
+    expect(
+      screen.getByText(/View only: you can see this but not change it\. A project admin can change them\./),
+    ).toBeTruthy()
+    expect((screen.getByRole("textbox", { name: "Name" }).closest("fieldset") as HTMLFieldSetElement).disabled).toBe(
+      true,
+    )
+    rerender(
+      <PermissionGate allowed={false} mode="read-only">
+        {({ readOnly }) => (readOnly ? <p>Hsinchu plant</p> : <input aria-label="Name" />)}
+      </PermissionGate>,
+    )
     expect(screen.getByText("Hsinchu plant")).toBeTruthy()
     expect(screen.queryByRole("textbox")).toBeNull()
     expect(document.querySelector("fieldset")).toBeNull()

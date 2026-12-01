@@ -40,8 +40,15 @@ describe("icon set", () => {
   it("draws the kit's own icons on Lucide's grid: 2 px round strokes inside 24 px", async () => {
     const kit = await import("@/registry/syncrobotic/ui/robot-icons")
     const src = readFileSync("registry/syncrobotic/ui/robot-icons.tsx", "utf8")
-    const nums = [...src.matchAll(/(?:d|cx|cy|x|y|width|height|r|rx): "([^"]+)"/g)].flatMap((m) => m[1].match(/-?\d*\.?\d+/g)!.map(Number))
+    const nums = [...src.matchAll(/(?:d|cx|cy|x|y|width|height|r|rx): "([^"]+)"/g)].flatMap((m) =>
+      m[1].match(/-?\d*\.?\d+/g)!.map(Number),
+    )
     expect(nums.every((n) => n >= -22 && n <= 24)).toBe(true)
-    expect(Object.keys(kit).sort()).toEqual(all.filter((i) => i.from).map((i) => i.name).sort())
+    expect(Object.keys(kit).sort()).toEqual(
+      all
+        .filter((i) => i.from)
+        .map((i) => i.name)
+        .sort(),
+    )
   })
 })

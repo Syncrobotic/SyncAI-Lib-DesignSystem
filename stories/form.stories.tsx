@@ -27,7 +27,10 @@ export const FormCreate: S = { render: () => <MissionForm onSave={() => wait(600
 const robotName = z.object({ name: z.string().trim().min(1, "Give the robot a name") })
 
 function RenameRobot() {
-  const form = useForm<z.infer<typeof robotName>>({ resolver: zodResolver(robotName), defaultValues: { name: "Patrol dog 7F3A" } })
+  const form = useForm<z.infer<typeof robotName>>({
+    resolver: zodResolver(robotName),
+    defaultValues: { name: "Patrol dog 7F3A" },
+  })
   const serverError = form.formState.errors.root?.server?.message
   return (
     <form
@@ -36,7 +39,10 @@ function RenameRobot() {
         await wait(500)
         // A refusal that belongs to one field goes on that field; one that does not goes on the form.
         if (/2b10/i.test(name)) form.setError("name", { message: "Another robot is already called “Patrol dog 2B10”" })
-        else form.setError("root.server", { message: "Could not save: the fleet server did not answer. Your change is kept; try again." })
+        else
+          form.setError("root.server", {
+            message: "Could not save: the fleet server did not answer. Your change is kept; try again.",
+          })
       })}
       className="flex w-md max-w-full flex-col gap-6"
     >
@@ -50,7 +56,11 @@ function RenameRobot() {
         name="name"
         control={form.control}
         render={({ field, fieldState }) => (
-          <Field label="Robot name" hint="Try “Patrol dog 2B10” for a name that is taken." error={fieldState.error?.message}>
+          <Field
+            label="Robot name"
+            hint="Try “Patrol dog 2B10” for a name that is taken."
+            error={fieldState.error?.message}
+          >
             <Input {...field} />
           </Field>
         )}
@@ -97,7 +107,9 @@ function AlertChannels() {
                     // The first choice takes field.ref, so a failed submit lands on the group.
                     ref={i === 0 ? field.ref : undefined}
                     checked={field.value.includes(value)}
-                    onCheckedChange={(on) => field.onChange(on ? [...field.value, value] : field.value.filter((v) => v !== value))}
+                    onCheckedChange={(on) =>
+                      field.onChange(on ? [...field.value, value] : field.value.filter((v) => v !== value))
+                    }
                   />
                 }
               />
@@ -113,7 +125,9 @@ function AlertChannels() {
             <ChoiceField
               label="No texts from 22:00 to 07:00"
               description="Stops still come through."
-              control={<Checkbox ref={field.ref} checked={field.value} onCheckedChange={(on) => field.onChange(on === true)} />}
+              control={
+                <Checkbox ref={field.ref} checked={field.value} onCheckedChange={(on) => field.onChange(on === true)} />
+              }
             />
           </FieldSet>
         )}
@@ -131,7 +145,10 @@ export const FormChoices: S = { render: () => <AlertChannels /> }
 
 const site = z.object({
   name: z.string().trim().min(2, "At least 2 characters"),
-  speed: z.number({ error: "Enter a speed, in metres per second." }).min(0.2, "At least 0.2 m/s.").max(1.5, "At most 1.5 m/s indoors."),
+  speed: z
+    .number({ error: "Enter a speed, in metres per second." })
+    .min(0.2, "At least 0.2 m/s.")
+    .max(1.5, "At most 1.5 m/s indoors."),
 })
 type Site = z.infer<typeof site>
 
@@ -139,7 +156,11 @@ function EditSite() {
   const saved: Site = { name: "Taoyuan plant", speed: 0.8 }
   const form = useForm<Site>({ resolver: zodResolver(site), defaultValues: saved })
   return (
-    <form noValidate onSubmit={form.handleSubmit(async (v) => (await wait(500), form.reset(v)))} className="flex w-md max-w-full flex-col gap-6">
+    <form
+      noValidate
+      onSubmit={form.handleSubmit(async (v) => (await wait(500), form.reset(v)))}
+      className="flex w-md max-w-full flex-col gap-6"
+    >
       <Controller
         name="name"
         control={form.control}

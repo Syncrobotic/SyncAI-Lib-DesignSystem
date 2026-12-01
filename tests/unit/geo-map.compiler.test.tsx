@@ -24,7 +24,19 @@ describe("compiled", () => {
         { id: "a", name: "A", lat: C.lat, lon: C.lon + east, status: "active", fix: "rtk-fixed" },
         { id: "b", name: "B", lat: C.lat + 0.001, lon: C.lon, status: "normal", fix: "gps", accuracy: 3 },
       ]
-      return <GeoMap label="Farm" robots={robots} fences={[{ id: "f", kind: "allowed", points: [C, { lat: C.lat + 0.002, lon: C.lon }, { lat: C.lat, lon: C.lon + 0.002 }] }]} />
+      return (
+        <GeoMap
+          label="Farm"
+          robots={robots}
+          fences={[
+            {
+              id: "f",
+              kind: "allowed",
+              points: [C, { lat: C.lat + 0.002, lon: C.lon }, { lat: C.lat, lon: C.lon + 0.002 }],
+            },
+          ]}
+        />
+      )
     }
     const { rerender } = render(<Fleet east={0} />)
     fireEvent.keyDown(region(), { key: "+" })
@@ -45,7 +57,16 @@ describe("compiled", () => {
       const robots: GeoMapRobot[] = [{ id: "a", name: "A", ...C, status: "active" }]
       return (
         <>
-          <GeoMap label="Farm" robots={robots} selectedId={sel} onSelect={setSel} center={C} zoom={18} mode="goal" onGoal={onGoal} />
+          <GeoMap
+            label="Farm"
+            robots={robots}
+            selectedId={sel}
+            onSelect={setSel}
+            center={C}
+            zoom={18}
+            mode="goal"
+            onGoal={onGoal}
+          />
           <GeoMapList label="Robots" robots={robots} selectedId={sel} onSelect={setSel} />
         </>
       )

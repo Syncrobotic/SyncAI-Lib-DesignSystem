@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.53.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.64.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -108,7 +108,11 @@ function lines(shape: AnnotationShape) {
   return ""
 }
 const dots = (shape: AnnotationShape): [number, number][] =>
-  shape.type === "point" ? [[shape.x, shape.y]] : shape.type === "keypoints" ? shape.points.filter((p): p is [number, number] => p !== null) : []
+  shape.type === "point"
+    ? [[shape.x, shape.y]]
+    : shape.type === "keypoints"
+      ? shape.points.filter((p): p is [number, number] => p !== null)
+      : []
 const corners = (shape: AnnotationShape): [number, number][] =>
   shape.type === "box"
     ? [
@@ -130,7 +134,17 @@ const ns = { vectorEffect: "non-scaling-stroke", fill: "none" } as const
  * One annotation as drawn: each line twice (the halo, 2 px wider, under the ink), then its dots, then handles if selected.
  * Highlighted is the selected ink at 3 px that keeps its kind's line style and has no handles; dimmed fades it.
  */
-function Mark({ a, selected, highlighted = false, dimmed = false }: { a: Annotation; selected: boolean; highlighted?: boolean; dimmed?: boolean }) {
+function Mark({
+  a,
+  selected,
+  highlighted = false,
+  dimmed = false,
+}: {
+  a: Annotation
+  selected: boolean
+  highlighted?: boolean
+  dimmed?: boolean
+}) {
   const s = style[a.kind]
   const d = lines(a.shape)
   const pts = dots(a.shape)
@@ -146,10 +160,23 @@ function Mark({ a, selected, highlighted = false, dimmed = false }: { a: Annotat
   const ring = !selected ? a.kind === "truth" : point
   const faded = !lit && (dimmed || a.kind === "previous")
   return (
-    <g data-id={a.id} data-kind={a.kind} data-selected={selected || undefined} data-highlighted={(highlighted && !selected) || undefined} style={faded ? fade : undefined}>
+    <g
+      data-id={a.id}
+      data-kind={a.kind}
+      data-selected={selected || undefined}
+      data-highlighted={(highlighted && !selected) || undefined}
+      style={faded ? fade : undefined}
+    >
       {d && (
         <>
-          <path d={d} {...ns} className="stroke-annotate-halo" strokeWidth={width + 2} strokeDasharray={dash} strokeLinecap={cap} />
+          <path
+            d={d}
+            {...ns}
+            className="stroke-annotate-halo"
+            strokeWidth={width + 2}
+            strokeDasharray={dash}
+            strokeLinecap={cap}
+          />
           <path d={d} {...ns} className={ink} strokeWidth={width} strokeDasharray={dash} strokeLinecap={cap} />
         </>
       )}
@@ -157,15 +184,41 @@ function Mark({ a, selected, highlighted = false, dimmed = false }: { a: Annotat
         <>
           <path d={nub(pts)} {...ns} className="stroke-annotate-halo" strokeWidth={size + 3} strokeLinecap="round" />
           <path d={nub(pts)} {...ns} className={ink} strokeWidth={size} strokeLinecap="round" />
-          {ring && <path d={nub(pts)} {...ns} className="stroke-annotate-halo" strokeWidth={size - (lit ? 6 : 4)} strokeLinecap="round" />}
+          {ring && (
+            <path
+              d={nub(pts)}
+              {...ns}
+              className="stroke-annotate-halo"
+              strokeWidth={size - (lit ? 6 : 4)}
+              strokeLinecap="round"
+            />
+          )}
         </>
       )}
       {selected && corners(a.shape).length > 0 && (
         // Square handles: a halo, the selected ink, a halo centre (12, 10, 6 px), so they read on any photo.
         <>
-          <path d={nub(corners(a.shape))} {...ns} className="stroke-annotate-halo" strokeWidth={12} strokeLinecap="square" />
-          <path d={nub(corners(a.shape))} {...ns} className="stroke-annotate-selected" strokeWidth={10} strokeLinecap="square" />
-          <path d={nub(corners(a.shape))} {...ns} className="stroke-annotate-halo" strokeWidth={6} strokeLinecap="square" />
+          <path
+            d={nub(corners(a.shape))}
+            {...ns}
+            className="stroke-annotate-halo"
+            strokeWidth={12}
+            strokeLinecap="square"
+          />
+          <path
+            d={nub(corners(a.shape))}
+            {...ns}
+            className="stroke-annotate-selected"
+            strokeWidth={10}
+            strokeLinecap="square"
+          />
+          <path
+            d={nub(corners(a.shape))}
+            {...ns}
+            className="stroke-annotate-halo"
+            strokeWidth={6}
+            strokeLinecap="square"
+          />
         </>
       )}
     </g>
@@ -264,7 +317,11 @@ export function AnnotatedImage({
   const tabStop = (active && ids.includes(active) ? active : null) ?? selected ?? ids[0]
   const kindWord = (k: AnnotationKind) => labels[k]
   const spoken = (a: Annotation) =>
-    labels.annotation({ label: a.label, kind: kindWord(a.kind), score: a.score === undefined ? undefined : labels.score(a.score) })
+    labels.annotation({
+      label: a.label,
+      kind: kindWord(a.kind),
+      score: a.score === undefined ? undefined : labels.score(a.score),
+    })
   const summary = [
     `${labels.count(annotations.length)}${annotations.length ? `: ${ordered.map((o) => spoken(o.a)).join("; ")}` : ""}`,
     overlays.length ? labels.layers(overlays.map((o) => o.label)) : "",
@@ -288,7 +345,10 @@ export function AnnotatedImage({
   if (failed) {
     return (
       <div data-slot="annotated-image" className={cn("flex w-full flex-col gap-3", className)}>
-        <div style={ratio} className="flex w-full flex-col items-center justify-center gap-2 rounded-xs bg-muted p-4 text-center text-sm text-muted-foreground">
+        <div
+          style={ratio}
+          className="flex w-full flex-col items-center justify-center gap-2 rounded-xs bg-muted p-4 text-center text-sm text-muted-foreground"
+        >
           <ImageOff aria-hidden="true" className="size-6" />
           <p>
             <span className="sr-only">{label}: </span>
@@ -340,7 +400,9 @@ export function AnnotatedImage({
   const painted = kinds.flatMap((k) => ordered.filter((o) => o.a.kind === k && o.a.id !== selected && !lit.has(o.a.id)))
   const raised = kinds.flatMap((k) => ordered.filter((o) => o.a.kind === k && o.a.id !== selected && lit.has(o.a.id)))
   const selectedMark = ordered.find((o) => o.a.id === selected)
-  const tagged = ordered.filter((o) => showLabels === "all" || (showLabels === "selected" && (o.a.id === selected || lit.has(o.a.id))))
+  const tagged = ordered.filter(
+    (o) => showLabels === "all" || (showLabels === "selected" && (o.a.id === selected || lit.has(o.a.id))),
+  )
   const focusedBox = focused ? ordered.find((o) => o.a.id === focused)?.box : undefined
   const present = kinds.filter((k) => annotations.some((a) => a.kind === k))
 
@@ -370,10 +432,23 @@ export function AnnotatedImage({
             />
           ))}
         {overlays.map((o) => (
-          <img key={o.src} src={o.src} alt="" loading="lazy" draggable={false} style={{ opacity: o.opacity ?? 0.5 }} className="pointer-events-none absolute inset-0 size-full" />
+          <img
+            key={o.src}
+            src={o.src}
+            alt=""
+            loading="lazy"
+            draggable={false}
+            style={{ opacity: o.opacity ?? 0.5 }}
+            className="pointer-events-none absolute inset-0 size-full"
+          />
         ))}
 
-        <svg aria-hidden="true" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none" className="pointer-events-none absolute inset-0 size-full overflow-visible">
+        <svg
+          aria-hidden="true"
+          viewBox={`0 0 ${width} ${height}`}
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 size-full overflow-visible"
+        >
           {painted.map((o) => (
             <Mark key={o.a.id} a={o.a} selected={false} dimmed={dimming} />
           ))}
@@ -394,7 +469,7 @@ export function AnnotatedImage({
               width: `calc(${pct(focusedBox.r - focusedBox.l, width)}% + 1.5rem)`,
               height: `calc(${pct(focusedBox.b - focusedBox.t, height)}% + 1.5rem)`,
             }}
-            className="pointer-events-none absolute rounded-2xs border-2 border-ring ring-2 ring-annotate-halo inset-ring-2 inset-ring-annotate-halo"
+            className="pointer-events-none absolute rounded-2xs border-2 border-ring ring-2 inset-ring-2 ring-annotate-halo inset-ring-annotate-halo"
           />
         )}
 
@@ -517,7 +592,14 @@ export function AnnotatedImage({
         )}
         {selectable && annotations.some((a) => a.description) && (
           <div hidden>
-            {ordered.map(({ a }, i) => a.description && <span key={a.id} id={`${describedBy}-${i}`}>{a.description}</span>)}
+            {ordered.map(
+              ({ a }, i) =>
+                a.description && (
+                  <span key={a.id} id={`${describedBy}-${i}`}>
+                    {a.description}
+                  </span>
+                ),
+            )}
           </div>
         )}
       </div>
@@ -542,7 +624,11 @@ export function AnnotationLegend({
 }) {
   const labels = { ...defaultLabels, ...labelsProp }
   return (
-    <ul data-slot="annotation-legend" aria-label={labels.legend} className={cn("flex flex-wrap gap-x-4 gap-y-2 text-sm", className)}>
+    <ul
+      data-slot="annotation-legend"
+      aria-label={labels.legend}
+      className={cn("flex flex-wrap gap-x-4 gap-y-2 text-sm", className)}
+    >
       {kinds
         .filter((k) => shown.includes(k))
         .map((k) => {
@@ -551,7 +637,11 @@ export function AnnotationLegend({
           return (
             <li key={k} className="flex items-center gap-2">
               {/* The line on a halo-coloured plate, as it is drawn on the picture. */}
-              <svg viewBox="0 0 32 16" aria-hidden="true" className="h-4 w-8 shrink-0 rounded-2xs bg-annotate-halo ring-1 ring-border">
+              <svg
+                viewBox="0 0 32 16"
+                aria-hidden="true"
+                className="h-4 w-8 shrink-0 rounded-2xs bg-annotate-halo ring-1 ring-border"
+              >
                 <g style={k === "previous" ? fade : undefined}>
                   <line {...line} className={s.ink} strokeWidth={2} />
                 </g>

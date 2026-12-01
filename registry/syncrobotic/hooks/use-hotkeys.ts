@@ -1,4 +1,4 @@
-// @syncrobotic/use-hotkeys v0.58.0 · update: npx shadcn add @syncrobotic/use-hotkeys --overwrite
+// @syncrobotic/use-hotkeys v0.64.0 · update: npx shadcn add @syncrobotic/use-hotkeys --overwrite
 "use client"
 
 import * as React from "react"
@@ -34,7 +34,18 @@ export type UseHotkeysOptions = {
 
 type Combo = { key: string; mod: boolean; ctrl: boolean; meta: boolean; alt: boolean; shift: boolean }
 
-const ALIASES: Record<string, string> = { esc: "escape", space: " ", spacebar: " ", return: "enter", del: "delete", up: "arrowup", down: "arrowdown", left: "arrowleft", right: "arrowright", plus: "+" }
+const ALIASES: Record<string, string> = {
+  esc: "escape",
+  space: " ",
+  spacebar: " ",
+  return: "enter",
+  del: "delete",
+  up: "arrowup",
+  down: "arrowdown",
+  left: "arrowleft",
+  right: "arrowright",
+  plus: "+",
+}
 
 /** "mod+shift+z" → its parts. A trailing "+" is the plus key ("mod++"). */
 export function parseCombo(combo: string): Combo {
@@ -56,7 +67,8 @@ export function parseCombo(combo: string): Combo {
   }
 }
 
-export const isMac = () => typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
+export const isMac = () =>
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
 
 /** Whether a key event is this combo. */
 export function matchesCombo(event: KeyboardEvent, combo: string | Combo, mac = isMac()) {
@@ -85,7 +97,8 @@ export function isTyping(event: KeyboardEvent) {
   if (el.isContentEditable) return true
   const tag = el.tagName
   if (tag === "TEXTAREA" || tag === "SELECT") return true
-  if (tag === "INPUT") return !/^(checkbox|radio|button|submit|reset|image|file|color|range)$/.test((el as HTMLInputElement).type)
+  if (tag === "INPUT")
+    return !/^(checkbox|radio|button|submit|reset|image|file|color|range)$/.test((el as HTMLInputElement).type)
   const role = el.getAttribute("role")
   return role === "textbox" || role === "combobox" || role === "searchbox"
 }

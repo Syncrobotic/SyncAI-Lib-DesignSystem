@@ -9,7 +9,17 @@ import { duration, patterns, t } from "./motion"
 
 const ms = (s: number) => `${Math.round(s * 1000)} ms`
 
-function Card({ title, token, children, action }: { title: string; token: string; children: React.ReactNode; action: React.ReactNode }) {
+function Card({
+  title,
+  token,
+  children,
+  action,
+}: {
+  title: string
+  token: string
+  children: React.ReactNode
+  action: React.ReactNode
+}) {
   return (
     <div className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
       <div className="specimen flex h-40 items-center justify-center p-4">{children}</div>
@@ -45,7 +55,14 @@ export function MotionPatterns() {
       >
         <AnimatePresence initial={false}>
           {notice && (
-            <m.div key="n" initial="hidden" animate="shown" exit="hidden" variants={patterns.appear} className="flex items-center gap-2 rounded-lg bg-float px-4 py-3 text-sm shadow-float ring-1 ring-edge">
+            <m.div
+              key="n"
+              initial="hidden"
+              animate="shown"
+              exit="hidden"
+              variants={patterns.appear}
+              className="flex items-center gap-2 rounded-lg bg-float px-4 py-3 text-sm shadow-float ring-1 ring-edge"
+            >
               <Bell aria-hidden className="size-4 text-muted-foreground" /> Patrol route saved
             </m.div>
           )}
@@ -65,7 +82,14 @@ export function MotionPatterns() {
           <div className="px-4 py-2 text-sm font-medium">Sensors</div>
           <AnimatePresence initial={false}>
             {sheet && (
-              <m.div key="s" initial="hidden" animate="shown" exit="hidden" variants={patterns.sheet} className="overflow-hidden">
+              <m.div
+                key="s"
+                initial="hidden"
+                animate="shown"
+                exit="hidden"
+                variants={patterns.sheet}
+                className="overflow-hidden"
+              >
                 <div className="flex flex-col gap-1 border-t border-border px-4 py-2 text-xs text-muted-foreground">
                   <span>Lidar · normal</span>
                   <span>Camera · normal</span>
@@ -77,8 +101,15 @@ export function MotionPatterns() {
         </div>
       </Card>
 
-      <Card title="Press" token={`.press · ${ms(duration.fast)} · scale 0.97`} action={<span className="text-xs text-muted-foreground">Hold the button</span>}>
-        <button type="button" className="press h-(--h-md) rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground">
+      <Card
+        title="Press"
+        token={`.press · ${ms(duration.fast)} · scale 0.97`}
+        action={<span className="text-xs text-muted-foreground">Hold the button</span>}
+      >
+        <button
+          type="button"
+          className="h-(--h-md) press rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground"
+        >
           Start patrol
         </button>
       </Card>
@@ -94,8 +125,19 @@ export function MotionPatterns() {
       >
         <span className="flex size-(--h-md) items-center justify-center rounded-sm bg-background ring-1 ring-border">
           <AnimatePresence mode="popLayout" initial={false}>
-            <m.span key={copied ? "c" : "n"} initial="hidden" animate="shown" exit="hidden" variants={patterns.swap} className="flex">
-              {copied ? <Check aria-label="Copied" className="size-5 text-success" /> : <Copy aria-label="Copy" className="size-5" />}
+            <m.span
+              key={copied ? "c" : "n"}
+              initial="hidden"
+              animate="shown"
+              exit="hidden"
+              variants={patterns.swap}
+              className="flex"
+            >
+              {copied ? (
+                <Check aria-label="Copied" className="size-5 text-success" />
+              ) : (
+                <Copy aria-label="Copy" className="size-5" />
+              )}
             </m.span>
           </AnimatePresence>
         </span>
@@ -114,9 +156,19 @@ export function MotionPatterns() {
                 type="button"
                 aria-pressed={view === v}
                 onClick={() => setView(v)}
-                className={cn("press relative h-(--h-sm) rounded-xs px-4 text-sm", view === v ? "font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground")}
+                className={cn(
+                  "relative h-(--h-sm) press rounded-xs px-4 text-sm",
+                  view === v ? "font-medium text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
               >
-                {view === v && <m.span layoutId="pattern-move-marker" transition={t.base} aria-hidden className="absolute inset-0 rounded-xs bg-primary" />}
+                {view === v && (
+                  <m.span
+                    layoutId="pattern-move-marker"
+                    transition={t.base}
+                    aria-hidden
+                    className="absolute inset-0 rounded-xs bg-primary"
+                  />
+                )}
                 <span className="relative">{v}</span>
               </button>
             ))}

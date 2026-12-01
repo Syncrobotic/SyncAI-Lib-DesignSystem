@@ -1,4 +1,4 @@
-// @syncrobotic/sparkline-robot-list v0.53.0 · update: npx shadcn add @syncrobotic/sparkline-robot-list --overwrite
+// @syncrobotic/sparkline-robot-list v0.64.0 · update: npx shadcn add @syncrobotic/sparkline-robot-list --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -10,10 +10,24 @@ import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
 function Sparkline({ values, className }: { values: number[]; className?: string }) {
   const min = Math.min(...values)
   const max = Math.max(...values)
-  const pts = values.map((v, i) => `${(i / (values.length - 1)) * 100},${max === min ? 50 : 100 - ((v - min) / (max - min)) * 100}`).join(" ")
+  const pts = values
+    .map((v, i) => `${(i / (values.length - 1)) * 100},${max === min ? 50 : 100 - ((v - min) / (max - min)) * 100}`)
+    .join(" ")
   return (
-    <svg aria-hidden="true" viewBox="-2 -6 104 112" preserveAspectRatio="none" className={cn("h-8 w-24 text-muted-foreground", className)}>
-      <polyline points={pts} fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+    <svg
+      aria-hidden="true"
+      viewBox="-2 -6 104 112"
+      preserveAspectRatio="none"
+      className={cn("h-8 w-24 text-muted-foreground", className)}
+    >
+      <polyline
+        points={pts}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
+        strokeLinejoin="round"
+      />
     </svg>
   )
 }
@@ -33,7 +47,11 @@ const row = "flex min-h-(--h-row) items-center gap-3 border-b border-border px-4
 export function SparklineRobotList() {
   return (
     <Card className="gap-0 p-0">
-      <CardDataHeader title="Battery, last 12 hours" actions={<span className="text-xs text-muted-foreground">Now</span>} className="border-b border-border px-4 py-3" />
+      <CardDataHeader
+        title="Battery, last 12 hours"
+        actions={<span className="text-xs text-muted-foreground">Now</span>}
+        className="border-b border-border px-4 py-3"
+      />
       <ul>
         {rows.map((r) => {
           // A robot with no readings yet has no level now, and is not called low.
@@ -47,7 +65,12 @@ export function SparklineRobotList() {
               </span>
               <Sparkline values={r.battery} />
               {/* Low is the warning shape before the number, never the number's colour; the word is read. */}
-              <span className={cn("flex w-16 items-center justify-end gap-2 text-sm text-foreground tabular-nums", low && "font-medium")}>
+              <span
+                className={cn(
+                  "flex w-16 items-center justify-end gap-2 text-sm text-foreground tabular-nums",
+                  low && "font-medium",
+                )}
+              >
                 {low && <StatusGlyph status="warning" />}
                 {now} %<span className="sr-only">{low ? ", low" : ""}</span>
               </span>

@@ -1,29 +1,21 @@
 {
   "use-long-press": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": true
   },
   "use-slide-release": {
-    "roles": [
-      "slider"
-    ],
+    "roles": ["slider"],
     "tabStops": 1,
     "live": true
   },
   "use-presence": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "use-debounce": {
-    "roles": [
-      "textbox"
-    ],
+    "roles": ["textbox"],
     "tabStops": 1,
     "live": true
   },
@@ -44,44 +36,22 @@
     "live": true
   },
   "use-step-up": {
-    "roles": [
-      "button",
-      "log"
-    ],
+    "roles": ["button", "log"],
     "tabStops": 1,
     "live": true
   },
   "use-ros": {
-    "roles": [
-      "application",
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "region",
-      "status"
-    ],
+    "roles": ["application", "button", "group", "list", "listitem", "region", "status"],
     "tabStops": 8,
     "live": true
   },
   "use-hotkeys": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 2,
     "live": true
   },
   "status-glyph": {
-    "roles": [
-      "cell",
-      "columnheader",
-      "list",
-      "listitem",
-      "region",
-      "row",
-      "rowgroup",
-      "table"
-    ],
+    "roles": ["cell", "columnheader", "list", "listitem", "region", "row", "rowgroup", "table"],
     "tabStops": 1,
     "live": false
   },
@@ -96,10 +66,7 @@
     "live": false
   },
   "stop-button": {
-    "roles": [
-      "button",
-      "figure"
-    ],
+    "roles": ["button", "figure"],
     "tabStops": 4,
     "live": false
   },
@@ -109,139 +76,82 @@
     "live": false
   },
   "teleop-pad": {
-    "roles": [
-      "application",
-      "status"
-    ],
+    "roles": ["application", "status"],
     "tabStops": 1,
     "live": true
   },
   "dock": {
-    "roles": [
-      "button",
-      "figure",
-      "navigation",
-      "slider"
-    ],
+    "roles": ["button", "figure", "navigation", "slider"],
     "tabStops": 15,
     "live": false
   },
   "island": {
-    "roles": [
-      "button",
-      "img",
-      "list",
-      "listitem",
-      "meter",
-      "region",
-      "status"
-    ],
+    "roles": ["button", "img", "list", "listitem", "meter", "region", "status"],
     "tabStops": 8,
     "live": true
   },
   "list": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 2,
     "live": false
   },
   "skeleton": {
-    "roles": [
-      "status"
-    ],
+    "roles": ["status"],
     "tabStops": 0,
     "live": true
   },
   "button": {
-    "roles": [
-      "button",
-      "link",
-      "status"
-    ],
+    "roles": ["button", "link", "status"],
     "tabStops": 6,
     "live": true
   },
   "geo-map": {
-    "roles": [
-      "alert",
-      "application",
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "status"
-    ],
+    "roles": ["alert", "application", "button", "group", "list", "listitem", "status"],
     "tabStops": 9,
     "live": true
   },
   "spinner": {
-    "roles": [
-      "button",
-      "status"
-    ],
+    "roles": ["button", "status"],
     "tabStops": 0,
     "live": true
   },
   "segmented-control": {
-    "roles": [
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["radio", "radiogroup"],
     "tabStops": 2,
     "live": false
   },
   "toggle": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 3,
     "live": false
   },
   "copy-button": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 3,
     "live": true
   },
   "code-block": {
-    "roles": [
-      "button",
-      "group"
-    ],
+    "roles": ["button", "group"],
     "tabStops": 2,
     "live": true
   },
   "input": {
-    "roles": [
-      "searchbox",
-      "textbox"
-    ],
+    "roles": ["searchbox", "textbox"],
     "tabStops": 2,
     "live": false
   },
   "input-group": {
-    "roles": [
-      "button",
-      "searchbox",
-      "textbox"
-    ],
+    "roles": ["button", "searchbox", "textbox"],
     "tabStops": 2,
     "live": false
   },
   "number-field": {
-    "roles": [
-      "button",
-      "spinbutton"
-    ],
+    "roles": ["button", "spinbutton"],
     "tabStops": 4,
     "live": false
   },
   "textarea": {
-    "roles": [
-      "textbox"
-    ],
+    "roles": ["textbox"],
     "tabStops": 1,
     "live": false
   },
@@ -251,70 +161,42 @@
     "live": false
   },
   "field": {
-    "roles": [
-      "combobox",
-      "textbox"
-    ],
+    "roles": ["combobox", "textbox"],
     "tabStops": 2,
     "live": false
   },
   "form": {
-    "roles": [
-      "button",
-      "checkbox",
-      "combobox",
-      "group",
-      "radio",
-      "radiogroup",
-      "spinbutton",
-      "textbox"
-    ],
+    "roles": ["button", "checkbox", "combobox", "group", "radio", "radiogroup", "spinbutton", "textbox"],
     "tabStops": 6,
     "live": false
   },
   "checkbox": {
-    "roles": [
-      "checkbox"
-    ],
+    "roles": ["checkbox"],
     "tabStops": 4,
     "live": false
   },
   "radio-group": {
-    "roles": [
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["radio", "radiogroup"],
     "tabStops": 1,
     "live": false
   },
   "switch": {
-    "roles": [
-      "switch"
-    ],
+    "roles": ["switch"],
     "tabStops": 3,
     "live": false
   },
   "choice-field": {
-    "roles": [
-      "checkbox",
-      "group",
-      "radio",
-      "switch"
-    ],
+    "roles": ["checkbox", "group", "radio", "switch"],
     "tabStops": 3,
     "live": false
   },
   "select": {
-    "roles": [
-      "combobox"
-    ],
+    "roles": ["combobox"],
     "tabStops": 1,
     "live": false
   },
   "slider": {
-    "roles": [
-      "slider"
-    ],
+    "roles": ["slider"],
     "tabStops": 3,
     "live": false
   },
@@ -329,19 +211,12 @@
     "live": false
   },
   "card": {
-    "roles": [
-      "button",
-      "heading",
-      "img",
-      "link"
-    ],
+    "roles": ["button", "heading", "img", "link"],
     "tabStops": 4,
     "live": false
   },
   "avatar": {
-    "roles": [
-      "img"
-    ],
+    "roles": ["img"],
     "tabStops": 0,
     "live": false
   },
@@ -351,110 +226,67 @@
     "live": false
   },
   "progress": {
-    "roles": [
-      "progressbar"
-    ],
+    "roles": ["progressbar"],
     "tabStops": 0,
     "live": false
   },
   "description-list": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": true
   },
   "text-diff": {
-    "roles": [
-      "region"
-    ],
+    "roles": ["region"],
     "tabStops": 0,
     "live": false
   },
   "meter": {
-    "roles": [
-      "meter"
-    ],
+    "roles": ["meter"],
     "tabStops": 0,
     "live": false
   },
   "metric-card": {
-    "roles": [
-      "link"
-    ],
+    "roles": ["link"],
     "tabStops": 2,
     "live": false
   },
   "banner": {
-    "roles": [
-      "alert",
-      "button",
-      "link",
-      "status"
-    ],
+    "roles": ["alert", "button", "link", "status"],
     "tabStops": 3,
     "live": true
   },
   "alert": {
-    "roles": [
-      "alert",
-      "button",
-      "status"
-    ],
+    "roles": ["alert", "button", "status"],
     "tabStops": 1,
     "live": true
   },
   "alarm": {
-    "roles": [
-      "alert",
-      "button",
-      "group",
-      "heading",
-      "list",
-      "listitem",
-      "region",
-      "status"
-    ],
+    "roles": ["alert", "button", "group", "heading", "list", "listitem", "region", "status"],
     "tabStops": 16,
     "live": true
   },
   "toast": {
-    "roles": [
-      "button",
-      "list",
-      "listitem"
-    ],
+    "roles": ["button", "list", "listitem"],
     "tabStops": 3,
     "live": false
   },
   "empty-state": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 2,
     "live": false
   },
   "data-state": {
-    "roles": [
-      "button",
-      "status"
-    ],
+    "roles": ["button", "status"],
     "tabStops": 1,
     "live": true
   },
   "permission-gate": {
-    "roles": [
-      "button",
-      "group",
-      "textbox"
-    ],
+    "roles": ["button", "group", "textbox"],
     "tabStops": 2,
     "live": false
   },
   "freshness-stamp": {
-    "roles": [
-      "img"
-    ],
+    "roles": ["img"],
     "tabStops": 0,
     "live": false
   },
@@ -476,11 +308,7 @@
     "live": true
   },
   "desired-state": {
-    "roles": [
-      "button",
-      "heading",
-      "region"
-    ],
+    "roles": ["button", "heading", "region"],
     "tabStops": 1,
     "live": false
   },
@@ -503,192 +331,92 @@
     "live": false
   },
   "scope-picker": {
-    "roles": [
-      "checkbox",
-      "group",
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["checkbox", "group", "radio", "radiogroup"],
     "tabStops": 9,
     "live": true
   },
   "quota-field": {
-    "roles": [
-      "button",
-      "switch"
-    ],
+    "roles": ["button", "switch"],
     "tabStops": 2,
     "live": false
   },
   "all-or-some-field": {
-    "roles": [
-      "checkbox",
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["checkbox", "radio", "radiogroup"],
     "tabStops": 5,
     "live": false
   },
   "table": {
-    "roles": [
-      "button",
-      "cell",
-      "columnheader",
-      "region",
-      "row",
-      "rowgroup",
-      "table"
-    ],
+    "roles": ["button", "cell", "columnheader", "region", "row", "rowgroup", "table"],
     "tabStops": 3,
     "live": false
   },
   "responsive-table": {
-    "roles": [
-      "button",
-      "cell",
-      "columnheader",
-      "list",
-      "listitem",
-      "meter",
-      "region",
-      "row",
-      "rowgroup",
-      "table"
-    ],
+    "roles": ["button", "cell", "columnheader", "list", "listitem", "meter", "region", "row", "rowgroup", "table"],
     "tabStops": 5,
     "live": false
   },
   "chart": {
-    "roles": [
-      "application",
-      "figure",
-      "list",
-      "listitem"
-    ],
+    "roles": ["application", "figure", "list", "listitem"],
     "tabStops": 3,
     "live": false
   },
   "streaming-chart": {
-    "roles": [
-      "button",
-      "figure",
-      "list",
-      "listitem",
-      "radio",
-      "radiogroup",
-      "status"
-    ],
+    "roles": ["button", "figure", "list", "listitem", "radio", "radiogroup", "status"],
     "tabStops": 6,
     "live": true
   },
   "attitude": {
-    "roles": [
-      "group",
-      "img",
-      "meter",
-      "status"
-    ],
+    "roles": ["group", "img", "meter", "status"],
     "tabStops": 0,
     "live": true
   },
   "tabs": {
-    "roles": [
-      "tab",
-      "tablist",
-      "tabpanel"
-    ],
+    "roles": ["tab", "tablist", "tabpanel"],
     "tabStops": 2,
     "live": false
   },
   "pagination": {
-    "roles": [
-      "button",
-      "link",
-      "navigation"
-    ],
+    "roles": ["button", "link", "navigation"],
     "tabStops": 7,
     "live": true
   },
   "breadcrumb": {
-    "roles": [
-      "button",
-      "link",
-      "list",
-      "listitem",
-      "navigation"
-    ],
+    "roles": ["button", "link", "list", "listitem", "navigation"],
     "tabStops": 3,
     "live": false
   },
   "accordion": {
-    "roles": [
-      "button",
-      "heading",
-      "region"
-    ],
+    "roles": ["button", "heading", "region"],
     "tabStops": 3,
     "live": false
   },
   "collapsible": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "tree": {
-    "roles": [
-      "button",
-      "group",
-      "link",
-      "list",
-      "listitem",
-      "tree",
-      "treeitem"
-    ],
+    "roles": ["button", "group", "link", "list", "listitem", "tree", "treeitem"],
     "tabStops": 10,
     "live": false
   },
   "sidebar": {
-    "roles": [
-      "button",
-      "heading",
-      "link",
-      "list",
-      "listitem",
-      "navigation",
-      "separator"
-    ],
+    "roles": ["button", "heading", "link", "list", "listitem", "navigation", "separator"],
     "tabStops": 14,
     "live": false
   },
   "project-switcher": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "graph": {
-    "roles": [
-      "button",
-      "group",
-      "link",
-      "status"
-    ],
+    "roles": ["button", "group", "link", "status"],
     "tabStops": 1,
     "live": true
   },
   "robot-map": {
-    "roles": [
-      "alert",
-      "application",
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "status"
-    ],
+    "roles": ["alert", "application", "button", "group", "list", "listitem", "status"],
     "tabStops": 7,
     "live": true
   },
@@ -709,16 +437,12 @@
     "live": true
   },
   "dialog": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "alert-dialog": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
@@ -728,77 +452,47 @@
     "live": false
   },
   "sheet": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "popover": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "hover-card": {
-    "roles": [
-      "link"
-    ],
+    "roles": ["link"],
     "tabStops": 3,
     "live": false
   },
   "tooltip": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 3,
     "live": false
   },
   "dropdown-menu": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "context-menu": {
-    "roles": [
-      "button",
-      "link",
-      "listitem"
-    ],
+    "roles": ["button", "link", "listitem"],
     "tabStops": 6,
     "live": false
   },
   "command": {
-    "roles": [
-      "combobox",
-      "group",
-      "listbox",
-      "option",
-      "status"
-    ],
+    "roles": ["combobox", "group", "listbox", "option", "status"],
     "tabStops": 1,
     "live": true
   },
   "item": {
-    "roles": [
-      "button",
-      "link",
-      "list",
-      "listitem",
-      "progressbar",
-      "separator"
-    ],
+    "roles": ["button", "link", "list", "listitem", "progressbar", "separator"],
     "tabStops": 4,
     "live": false
   },
   "icon-tile": {
-    "roles": [
-      "img",
-      "link"
-    ],
+    "roles": ["img", "link"],
     "tabStops": 1,
     "live": false
   },
@@ -813,97 +507,47 @@
     "live": false
   },
   "button-group": {
-    "roles": [
-      "button",
-      "group",
-      "searchbox",
-      "separator"
-    ],
+    "roles": ["button", "group", "searchbox", "separator"],
     "tabStops": 5,
     "live": true
   },
   "scroll-area": {
-    "roles": [
-      "cell",
-      "columnheader",
-      "figure",
-      "heading",
-      "list",
-      "listitem",
-      "row",
-      "rowgroup",
-      "table"
-    ],
+    "roles": ["cell", "columnheader", "figure", "heading", "list", "listitem", "row", "rowgroup", "table"],
     "tabStops": 1,
     "live": false
   },
   "toggle-group": {
-    "roles": [
-      "button",
-      "radio",
-      "radiogroup",
-      "toolbar"
-    ],
+    "roles": ["button", "radio", "radiogroup", "toolbar"],
     "tabStops": 1,
     "live": false
   },
   "page-header": {
-    "roles": [
-      "button",
-      "heading",
-      "link",
-      "list",
-      "listitem",
-      "navigation"
-    ],
+    "roles": ["button", "heading", "link", "list", "listitem", "navigation"],
     "tabStops": 3,
     "live": false
   },
   "section-header": {
-    "roles": [
-      "button",
-      "heading"
-    ],
+    "roles": ["button", "heading"],
     "tabStops": 1,
     "live": false
   },
   "chip-group": {
-    "roles": [
-      "button",
-      "link",
-      "list",
-      "listitem",
-      "navigation",
-      "radio",
-      "radiogroup",
-      "toolbar"
-    ],
+    "roles": ["button", "link", "list", "listitem", "navigation", "radio", "radiogroup", "toolbar"],
     "tabStops": 3,
     "live": false
   },
   "share-bar": {
-    "roles": [
-      "link",
-      "list",
-      "listitem"
-    ],
+    "roles": ["link", "list", "listitem"],
     "tabStops": 3,
     "live": false
   },
   "bar-list": {
-    "roles": [
-      "link",
-      "list",
-      "listitem"
-    ],
+    "roles": ["link", "list", "listitem"],
     "tabStops": 6,
     "live": false
   },
   "load-more": {
-    "roles": [
-      "button",
-      "status"
-    ],
+    "roles": ["button", "status"],
     "tabStops": 1,
     "live": true
   },
@@ -913,214 +557,107 @@
     "live": false
   },
   "thumbnail": {
-    "roles": [
-      "img"
-    ],
+    "roles": ["img"],
     "tabStops": 0,
     "live": false
   },
   "image-grid": {
-    "roles": [
-      "button",
-      "img",
-      "list",
-      "listitem",
-      "radio",
-      "radiogroup",
-      "status"
-    ],
+    "roles": ["button", "img", "list", "listitem", "radio", "radiogroup", "status"],
     "tabStops": 24,
     "live": true
   },
   "annotated-image": {
-    "roles": [
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "status"
-    ],
+    "roles": ["button", "group", "list", "listitem", "status"],
     "tabStops": 1,
     "live": true
   },
   "grounded-text": {
-    "roles": [
-      "button",
-      "group",
-      "list",
-      "listitem"
-    ],
+    "roles": ["button", "group", "list", "listitem"],
     "tabStops": 15,
     "live": false
   },
   "media-player": {
-    "roles": [
-      "button",
-      "list",
-      "listitem",
-      "region",
-      "slider",
-      "status"
-    ],
+    "roles": ["button", "list", "listitem", "region", "slider", "status"],
     "tabStops": 21,
     "live": true
   },
   "camera-feed": {
-    "roles": [
-      "button",
-      "region",
-      "status"
-    ],
+    "roles": ["button", "region", "status"],
     "tabStops": 4,
     "live": true
   },
   "camera-wall": {
-    "roles": [
-      "button",
-      "list",
-      "listitem",
-      "navigation",
-      "radio",
-      "radiogroup",
-      "region",
-      "status"
-    ],
+    "roles": ["button", "list", "listitem", "navigation", "radio", "radiogroup", "region", "status"],
     "tabStops": 5,
     "live": true
   },
   "joint-state": {
-    "roles": [
-      "list",
-      "listitem",
-      "region",
-      "status"
-    ],
+    "roles": ["list", "listitem", "region", "status"],
     "tabStops": 0,
     "live": true
   },
   "diagnostics": {
-    "roles": [
-      "button",
-      "list",
-      "listitem",
-      "radio",
-      "radiogroup",
-      "region",
-      "search",
-      "searchbox",
-      "status"
-    ],
+    "roles": ["button", "list", "listitem", "radio", "radiogroup", "region", "search", "searchbox", "status"],
     "tabStops": 23,
     "live": true
   },
   "point-cloud": {
-    "roles": [
-      "alert",
-      "button",
-      "group",
-      "img",
-      "status"
-    ],
+    "roles": ["alert", "button", "group", "img", "status"],
     "tabStops": 3,
     "live": true
   },
   "robot-model": {
-    "roles": [
-      "button",
-      "group",
-      "heading",
-      "img",
-      "region",
-      "status"
-    ],
+    "roles": ["button", "group", "heading", "img", "region", "status"],
     "tabStops": 1,
     "live": true
   },
   "viewport-overlay": {
-    "roles": [
-      "button",
-      "group"
-    ],
+    "roles": ["button", "group"],
     "tabStops": 3,
     "live": false
   },
   "filter-form": {
-    "roles": [
-      "checkbox",
-      "combobox",
-      "search",
-      "searchbox"
-    ],
+    "roles": ["checkbox", "combobox", "search", "searchbox"],
     "tabStops": 2,
     "live": false
   },
   "filters": {
-    "roles": [
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "radio",
-      "radiogroup",
-      "status"
-    ],
+    "roles": ["button", "group", "list", "listitem", "radio", "radiogroup", "status"],
     "tabStops": 29,
     "live": true
   },
   "facets": {
-    "roles": [
-      "button",
-      "checkbox",
-      "group"
-    ],
+    "roles": ["button", "checkbox", "group"],
     "tabStops": 13,
     "live": false
   },
   "search-field": {
-    "roles": [
-      "search",
-      "searchbox"
-    ],
+    "roles": ["search", "searchbox"],
     "tabStops": 1,
     "live": false
   },
   "theme-toggle": {
-    "roles": [
-      "button",
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["button", "radio", "radiogroup"],
     "tabStops": 1,
     "live": false
   },
   "route-progress": {
-    "roles": [
-      "progressbar"
-    ],
+    "roles": ["progressbar"],
     "tabStops": 0,
     "live": false
   },
   "autocomplete": {
-    "roles": [
-      "button",
-      "combobox"
-    ],
+    "roles": ["button", "combobox"],
     "tabStops": 2,
     "live": false
   },
   "input-otp": {
-    "roles": [
-      "separator",
-      "textbox"
-    ],
+    "roles": ["separator", "textbox"],
     "tabStops": 1,
     "live": false
   },
   "phone-input": {
-    "roles": [
-      "combobox",
-      "textbox"
-    ],
+    "roles": ["combobox", "textbox"],
     "tabStops": 2,
     "live": false
   },
@@ -1141,17 +678,12 @@
     "live": true
   },
   "date-selector": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 2,
     "live": false
   },
   "time-picker": {
-    "roles": [
-      "button",
-      "textbox"
-    ],
+    "roles": ["button", "textbox"],
     "tabStops": 2,
     "live": false
   },
@@ -1178,16 +710,7 @@
     "live": true
   },
   "log-viewer": {
-    "roles": [
-      "button",
-      "columnheader",
-      "gridcell",
-      "region",
-      "row",
-      "searchbox",
-      "status",
-      "treegrid"
-    ],
+    "roles": ["button", "columnheader", "gridcell", "region", "row", "searchbox", "status", "treegrid"],
     "tabStops": 7,
     "live": true
   },
@@ -1209,82 +732,42 @@
     "live": true
   },
   "message": {
-    "roles": [
-      "article",
-      "button",
-      "list",
-      "listitem",
-      "status"
-    ],
+    "roles": ["article", "button", "list", "listitem", "status"],
     "tabStops": 1,
     "live": true
   },
   "message-actions": {
-    "roles": [
-      "button",
-      "group",
-      "radio",
-      "radiogroup"
-    ],
+    "roles": ["button", "group", "radio", "radiogroup"],
     "tabStops": 6,
     "live": true
   },
   "prompt-composer": {
-    "roles": [
-      "button",
-      "combobox",
-      "list",
-      "listitem",
-      "status",
-      "textbox"
-    ],
+    "roles": ["button", "combobox", "list", "listitem", "status", "textbox"],
     "tabStops": 6,
     "live": true
   },
   "message-scroller": {
-    "roles": [
-      "article",
-      "button",
-      "group",
-      "list",
-      "listitem",
-      "log",
-      "status"
-    ],
+    "roles": ["article", "button", "group", "list", "listitem", "log", "status"],
     "tabStops": 9,
     "live": true
   },
   "sortable": {
-    "roles": [
-      "button",
-      "figure",
-      "list",
-      "listitem",
-      "switch"
-    ],
+    "roles": ["button", "figure", "list", "listitem", "switch"],
     "tabStops": 14,
     "live": false
   },
   "resizable": {
-    "roles": [
-      "separator"
-    ],
+    "roles": ["separator"],
     "tabStops": 2,
     "live": false
   },
   "file-upload": {
-    "roles": [
-      "button"
-    ],
+    "roles": ["button"],
     "tabStops": 1,
     "live": false
   },
   "attachment": {
-    "roles": [
-      "button",
-      "figure",
-      "progressbar"
-    ],
+    "roles": ["button", "figure", "progressbar"],
     "tabStops": 6,
     "live": false
   },
@@ -1294,65 +777,32 @@
     "live": false
   },
   "stepper": {
-    "roles": [
-      "button",
-      "list",
-      "listitem",
-      "progressbar"
-    ],
+    "roles": ["button", "list", "listitem", "progressbar"],
     "tabStops": 3,
     "live": false
   },
   "timeline": {
-    "roles": [
-      "list",
-      "listitem"
-    ],
+    "roles": ["list", "listitem"],
     "tabStops": 1,
     "live": false
   },
   "scrollspy": {
-    "roles": [
-      "link",
-      "list",
-      "listitem",
-      "navigation"
-    ],
+    "roles": ["link", "list", "listitem", "navigation"],
     "tabStops": 8,
     "live": false
   },
   "navigation-menu": {
-    "roles": [
-      "button",
-      "link",
-      "list",
-      "listitem",
-      "navigation"
-    ],
+    "roles": ["button", "link", "list", "listitem", "navigation"],
     "tabStops": 11,
     "live": false
   },
   "questionnaire": {
-    "roles": [
-      "button",
-      "checkbox",
-      "group",
-      "list",
-      "listitem",
-      "progressbar",
-      "radio",
-      "radiogroup",
-      "textbox"
-    ],
+    "roles": ["button", "checkbox", "group", "list", "listitem", "progressbar", "radio", "radiogroup", "textbox"],
     "tabStops": 7,
     "live": false
   },
   "trace": {
-    "roles": [
-      "button",
-      "list",
-      "listitem"
-    ],
+    "roles": ["button", "list", "listitem"],
     "tabStops": 4,
     "live": true
   },
@@ -1381,13 +831,7 @@
     "live": true
   },
   "citations": {
-    "roles": [
-      "heading",
-      "link",
-      "list",
-      "listitem",
-      "region"
-    ],
+    "roles": ["heading", "link", "list", "listitem", "region"],
     "tabStops": 8,
     "live": false
   }

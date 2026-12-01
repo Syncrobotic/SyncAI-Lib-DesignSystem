@@ -14,11 +14,16 @@ import type { LucideNode } from "@/site/lucide-node"
 export function GET() {
   const dir = join(process.cwd(), "node_modules/lucide-react/dist/esm/icons")
   const out: [string, LucideNode][] = []
-  for (const file of readdirSync(dir).filter((f) => f.endsWith(".mjs")).sort()) {
+  for (const file of readdirSync(dir)
+    .filter((f) => f.endsWith(".mjs"))
+    .sort()) {
     const m = readFileSync(join(dir, file), "utf8").match(/const __iconData = (\{[\s\S]*?\n\});/)
     if (!m) continue
     // The object is a plain literal of names, numbers, tags and string attributes; it is JSON once its bare keys are quoted.
-    const data = JSON.parse(m[1].replace(/([{,]\s*)([A-Za-z][\w-]*):/g, '$1"$2":')) as { name: string; node: [string, Record<string, string>][] }
+    const data = JSON.parse(m[1].replace(/([{,]\s*)([A-Za-z][\w-]*):/g, '$1"$2":')) as {
+      name: string
+      node: [string, Record<string, string>][]
+    }
     out.push([pascal(data.name), data.node.map(([tag, { key: _key, ...attrs }]) => [tag, attrs])])
   }
   return Response.json(out, { headers: { "cache-control": "public, max-age=86400" } })

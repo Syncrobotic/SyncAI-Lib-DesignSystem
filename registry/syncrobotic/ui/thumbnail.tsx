@@ -1,4 +1,4 @@
-// @syncrobotic/thumbnail v0.58.0 · update: npx shadcn add @syncrobotic/thumbnail --overwrite
+// @syncrobotic/thumbnail v0.64.0 · update: npx shadcn add @syncrobotic/thumbnail --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,11 +41,23 @@ type ThumbnailProps = {
  * One small square picture for a row, list or card at sm, md or lg: lazy and object-cover, with ImageGrid's fallback
  * when it fails and a restricted placeholder that fetches nothing. Never focusable: make the row the target.
  */
-export function Thumbnail({ src, alt = "", size = "sm", restricted = false, reason, labels: labelsProp, className }: ThumbnailProps) {
+export function Thumbnail({
+  src,
+  alt = "",
+  size = "sm",
+  restricted = false,
+  reason,
+  labels: labelsProp,
+  className,
+}: ThumbnailProps) {
   const labels = { ...defaultThumbnailLabels, ...labelsProp }
   // The source that failed, not a flag: a new src gets its own try.
   const [failed, setFailed] = React.useState<string | null>(null)
-  const box = cn("inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xs bg-muted align-middle text-muted-foreground", sizes[size], className)
+  const box = cn(
+    "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xs bg-muted align-middle text-muted-foreground",
+    sizes[size],
+    className,
+  )
 
   if (restricted) {
     const name = reason ?? labels.restricted
@@ -53,7 +65,13 @@ export function Thumbnail({ src, alt = "", size = "sm", restricted = false, reas
       <Tooltip>
         <TooltipTrigger asChild>
           {/* RestrictedPreview's placeholder at thumbnail size: the muted tile, a dashed edge and the eye-off mark. */}
-          <span role="img" aria-label={name} data-slot="thumbnail" data-restricted="" className={cn(box, "border border-dashed border-border")}>
+          <span
+            role="img"
+            aria-label={name}
+            data-slot="thumbnail"
+            data-restricted=""
+            className={cn(box, "border border-dashed border-border")}
+          >
             <EyeOff aria-hidden="true" className="size-4" />
           </span>
         </TooltipTrigger>

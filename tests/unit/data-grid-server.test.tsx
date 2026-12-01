@@ -1,21 +1,59 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react"
-import { createPaginatedRowModel, createSortedRowModel, tableFeatures, useTable, type PaginationState, type SortingState } from "@tanstack/react-table"
+import {
+  createPaginatedRowModel,
+  createSortedRowModel,
+  tableFeatures,
+  useTable,
+  type PaginationState,
+  type SortingState,
+} from "@tanstack/react-table"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
-import { DataGrid, DataGridColumnHeader, DataGridPagination, DataGridTable, dataGridFeatures, type DataGridColumnDef } from "@/registry/syncrobotic/ui/data-grid"
+import {
+  DataGrid,
+  DataGridColumnHeader,
+  DataGridPagination,
+  DataGridTable,
+  dataGridFeatures,
+  type DataGridColumnDef,
+} from "@/registry/syncrobotic/ui/data-grid"
 
 // DataGrid over a server that pages and sorts (the list-query contract): the table holds one page, its count comes from
 // the server's `total` through `rowCount`, and paging or sorting goes out as a new query instead of reordering rows here.
 
 type Robot = { id: string; name: string; km: number }
-const features = tableFeatures({ ...dataGridFeatures, sortedRowModel: createSortedRowModel(), paginatedRowModel: createPaginatedRowModel() })
+const features = tableFeatures({
+  ...dataGridFeatures,
+  sortedRowModel: createSortedRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
+})
 const columns: DataGridColumnDef<Robot, typeof features>[] = [
-  { accessorKey: "name", header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />, meta: { label: "Robot" } },
-  { accessorKey: "km", header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />, meta: { align: "right", label: "Odometer" } },
+  {
+    accessorKey: "name",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Robot" />,
+    meta: { label: "Robot" },
+  },
+  {
+    accessorKey: "km",
+    header: ({ column }) => <DataGridColumnHeader column={column} title="Odometer" />,
+    meta: { align: "right", label: "Odometer" },
+  },
 ]
-const onePage: Robot[] = ["Robot Q", "Robot B", "Robot M", "Robot A", "Robot Z"].map((name, i) => ({ id: `r${i}`, name, km: 100 + i }))
+const onePage: Robot[] = ["Robot Q", "Robot B", "Robot M", "Robot A", "Robot Z"].map((name, i) => ({
+  id: `r${i}`,
+  name,
+  km: 100 + i,
+}))
 
-function ServerGrid({ page, query, onQueryChange }: { page: ListPage<Robot>; query: ListQuery; onQueryChange: (q: ListQuery) => void }) {
+function ServerGrid({
+  page,
+  query,
+  onQueryChange,
+}: {
+  page: ListPage<Robot>
+  query: ListQuery
+  onQueryChange: (q: ListQuery) => void
+}) {
   const pagination: PaginationState = { pageIndex: query.page - 1, pageSize: query.limit }
   const sorting: SortingState = query.sortBy ? [{ id: query.sortBy, desc: query.order === "desc" }] : []
   const table = useTable({
@@ -83,7 +121,9 @@ describe("DataGrid over a server's pages", () => {
   })
 
   it("marks the sort the server applied from the query", () => {
-    render(<ServerGrid page={page} query={{ page: 1, limit: 5, sortBy: "km", order: "desc" }} onQueryChange={() => {}} />)
+    render(
+      <ServerGrid page={page} query={{ page: 1, limit: 5, sortBy: "km", order: "desc" }} onQueryChange={() => {}} />,
+    )
     expect(screen.getAllByRole("columnheader")[1]!.getAttribute("aria-sort")).toBe("descending")
   })
 })

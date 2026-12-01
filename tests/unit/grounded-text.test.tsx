@@ -3,7 +3,14 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { groundedTextLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { AnnotatedImage, type Annotation } from "@/registry/syncrobotic/ui/annotated-image"
-import { fromGrounding, GroundedText, GroundedTextBody, groundedImageProps, type GroundedPin, type GroundedSpan } from "@/registry/syncrobotic/ui/grounded-text"
+import {
+  fromGrounding,
+  GroundedText,
+  GroundedTextBody,
+  groundedImageProps,
+  type GroundedPin,
+  type GroundedSpan,
+} from "@/registry/syncrobotic/ui/grounded-text"
 
 afterEach(cleanup)
 
@@ -22,8 +29,16 @@ const props = { text, spans, annotations, src, width: 640, height: 480, label: "
 
 const span = (name: string) => screen.getByRole("button", { name })
 const marks = () => [...document.querySelectorAll<SVGGElement>("svg[aria-hidden] g[data-kind]")]
-const lit = () => marks().filter((g) => g.dataset.highlighted !== undefined || g.dataset.selected !== undefined).map((g) => g.dataset.id).sort()
-const faded = () => marks().filter((g) => g.style.opacity === "var(--annotate-fade)").map((g) => g.dataset.id).sort()
+const lit = () =>
+  marks()
+    .filter((g) => g.dataset.highlighted !== undefined || g.dataset.selected !== undefined)
+    .map((g) => g.dataset.id)
+    .sort()
+const faded = () =>
+  marks()
+    .filter((g) => g.style.opacity === "var(--annotate-fade)")
+    .map((g) => g.dataset.id)
+    .sort()
 
 describe("GroundedText", () => {
   it("renders the text with its spans as buttons named by their words and described by their marks", () => {
@@ -34,7 +49,9 @@ describe("GroundedText", () => {
     expect(zebras.getAttribute("tabindex")).toBe("0")
     expect(zebras.getAttribute("aria-pressed")).toBe("false")
     expect(document.getElementById(zebras.getAttribute("aria-describedby")!)!.textContent).toBe("2 points on the image")
-    expect(document.getElementById(span("a tree").getAttribute("aria-describedby")!)!.textContent).toBe("1 box on the image")
+    expect(document.getElementById(span("a tree").getAttribute("aria-describedby")!)!.textContent).toBe(
+      "1 box on the image",
+    )
   })
 
   it("describes each mark by the words that point at it", () => {
@@ -116,7 +133,12 @@ describe("GroundedText", () => {
         ]}
       />,
     )
-    expect(screen.getAllByRole("button").filter((b) => b.tagName === "SPAN").map((b) => b.textContent)).toEqual(["2 zebras", " and a", " tree."])
+    expect(
+      screen
+        .getAllByRole("button")
+        .filter((b) => b.tagName === "SPAN")
+        .map((b) => b.textContent),
+    ).toEqual(["2 zebras", " and a", " tree."])
     expect(container.querySelector("[data-slot=grounded-text-text]")!.textContent).toBe(text)
   })
 
@@ -158,18 +180,29 @@ describe("fromGrounding", () => {
   })
 
   it("keeps pixels when there is no scale", () => {
-    const { annotations: a } = fromGrounding("a", [{ start: 0, end: 1, points: [[10, 20]] }], { width: 640, height: 480, kind: "truth" })
+    const { annotations: a } = fromGrounding("a", [{ start: 0, end: 1, points: [[10, 20]] }], {
+      width: 640,
+      height: 480,
+      kind: "truth",
+    })
     expect(a[0]).toMatchObject({ kind: "truth", shape: { type: "point", x: 10, y: 20 } })
   })
 })
-
 
 function TwoPanels({ onSpan }: { onSpan?: (span: number | null) => void }) {
   const [pinned, setPinned] = React.useState<GroundedPin | null>(null)
   const [span, setSpan] = React.useState<number | null>(null)
   const [mark, setMark] = React.useState<string | null>(null)
   const picture = React.useRef<HTMLDivElement>(null)
-  const image = groundedImageProps({ text, spans, annotations, pinned, onPinnedChange: setPinned, activeSpan: span, activeMark: mark })
+  const image = groundedImageProps({
+    text,
+    spans,
+    annotations,
+    pinned,
+    onPinnedChange: setPinned,
+    activeSpan: span,
+    activeMark: mark,
+  })
   return (
     <>
       <div ref={picture} data-testid="picture" style={{ overflowY: "auto" }}>
@@ -193,7 +226,18 @@ function TwoPanels({ onSpan }: { onSpan?: (span: number | null) => void }) {
 }
 
 describe("GroundedTextBody", () => {
-  const rect = (top: number, bottom: number) => ({ top, bottom, left: 0, right: 100, width: 100, height: bottom - top, x: 0, y: top, toJSON: () => ({}) }) as DOMRect
+  const rect = (top: number, bottom: number) =>
+    ({
+      top,
+      bottom,
+      left: 0,
+      right: 100,
+      width: 100,
+      height: bottom - top,
+      x: 0,
+      y: top,
+      toJSON: () => ({}),
+    }) as DOMRect
   const matchMedia = window.matchMedia
   const scrollBy = window.scrollBy
   afterEach(() => {
@@ -213,7 +257,9 @@ describe("GroundedTextBody", () => {
     expect(container.querySelector("svg")).toBeNull()
     expect(container.querySelector("[data-slot=grounded-text-text]")!.textContent).toBe(text)
     expect(span("2 zebras").dataset.slot).toBe("grounded-text-span")
-    expect(document.getElementById(span("2 zebras").getAttribute("aria-describedby")!)!.textContent).toBe("2 points on the image")
+    expect(document.getElementById(span("2 zebras").getAttribute("aria-describedby")!)!.textContent).toBe(
+      "2 points on the image",
+    )
   })
 
   it("drives an annotated-image in another panel: hover reports the span and lights its marks; a mark lights its span", () => {
@@ -244,7 +290,15 @@ describe("GroundedTextBody", () => {
     Object.defineProperty(panel, "scrollHeight", { value: 900 })
     Object.defineProperty(panel, "clientHeight", { value: 300 })
     panel.scrollBy = vi.fn()
-    layout((el) => (el === panel ? rect(100, 400) : el.matches("g[data-id=tree]") ? rect(150, 250) : el.matches("g[data-id]") ? rect(-60, -50) : undefined))
+    layout((el) =>
+      el === panel
+        ? rect(100, 400)
+        : el.matches("g[data-id=tree]")
+          ? rect(150, 250)
+          : el.matches("g[data-id]")
+            ? rect(-60, -50)
+            : undefined,
+    )
     window.matchMedia = vi.fn().mockReturnValue({ matches: false })
     fireEvent.pointerEnter(span("2 zebras"), { pointerType: "mouse" })
     fireEvent.pointerLeave(span("2 zebras"), { pointerType: "mouse" })
@@ -265,7 +319,9 @@ describe("GroundedTextBody", () => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: true })
     Object.defineProperty(window, "innerHeight", { value: 800, configurable: true })
     render(<GroundedText {...props} />)
-    layout((el) => (el.matches("g[data-id]") ? rect(-500, -490) : el.textContent === "2 zebras" ? rect(600, 620) : undefined))
+    layout((el) =>
+      el.matches("g[data-id]") ? rect(-500, -490) : el.textContent === "2 zebras" ? rect(600, 620) : undefined,
+    )
     fireEvent.click(span("2 zebras"))
     expect(window.scrollBy).toHaveBeenCalledWith({ top: -180, behavior: "auto" })
   })

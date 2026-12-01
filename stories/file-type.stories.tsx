@@ -5,7 +5,22 @@ const meta: Meta = { title: "Display/File type" }
 export default meta
 type S = StoryObj
 
-const robotFormats = ["mcap", "bag", "db3", "pgm", "pcd", "yaml", "urdf", "onnx", "stl", "mp4", "jpg", "pdf", "csv", "zip"]
+const robotFormats = [
+  "mcap",
+  "bag",
+  "db3",
+  "pgm",
+  "pcd",
+  "yaml",
+  "urdf",
+  "onnx",
+  "stl",
+  "mp4",
+  "jpg",
+  "pdf",
+  "csv",
+  "zip",
+]
 
 export const FileTypeRobotFormats: S = {
   render: () => (
@@ -73,7 +88,10 @@ export const FileTypeBrowser: S = {
         ["patrol-north.geojson", "", "48 KB"],
         ["detector-v4.onnx", "", "96 MB"],
       ].map(([n, kind, size]) => (
-        <li key={n} className="flex min-h-(--h-md) items-center gap-3 border-b border-border py-1 text-sm last:border-b-0">
+        <li
+          key={n}
+          className="flex min-h-(--h-md) items-center gap-3 border-b border-border py-1 text-sm last:border-b-0"
+        >
           <FileTypeIcon name={kind === "folder" ? "other" : n} size="sm" />
           <span className="flex-1 truncate font-mono">{n}</span>
           <span className="text-xs text-muted-foreground tabular-nums">{size}</span>

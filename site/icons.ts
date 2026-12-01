@@ -178,7 +178,14 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react"
-import { ChargingDock, DiamondAlert, EStopPressed, MobileRobot, RobotArm, SafetyZone } from "@/registry/syncrobotic/ui/robot-icons"
+import {
+  ChargingDock,
+  DiamondAlert,
+  EStopPressed,
+  MobileRobot,
+  RobotArm,
+  SafetyZone,
+} from "@/registry/syncrobotic/ui/robot-icons"
 
 /**
  * The icon set: every Lucide icon the kit uses, and the few it draws itself (`from`), each with the one thing it means,
@@ -186,7 +193,12 @@ import { ChargingDock, DiamondAlert, EStopPressed, MobileRobot, RobotArm, Safety
  * that is not in it, so a new icon, or a second icon for a meaning that already has one, is a deliberate change to this
  * file. Drives /icons.
  */
-export type IconEntry = { name: string; Icon: LucideIcon; means: string; /** Where it imports from, when not lucide-react. */ from?: string }
+export type IconEntry = {
+  name: string
+  Icon: LucideIcon
+  means: string
+  /** Where it imports from, when not lucide-react. */ from?: string
+}
 export type IconGroup = { title: string; icons: IconEntry[] }
 
 // lucide-react 1.x renamed these icons and keeps the old names as aliases of the same component, so their displayName is
@@ -470,10 +482,21 @@ export const iconCount = iconGroups.reduce((n, g) => n + g.icons.length, 0)
 export const kitIconCount = iconGroups.reduce((n, g) => n + g.icons.filter((i) => i.from).length, 0)
 
 /** Old category addresses and the category that holds most of what they held, so a shared link still narrows the grid. */
-export const iconCategoryAliases: Record<string, string> = { "drawn-for-the-kit": "robots-and-sites", "time-and-appearance": "views-and-layout" }
+export const iconCategoryAliases: Record<string, string> = {
+  "drawn-for-the-kit": "robots-and-sites",
+  "time-and-appearance": "views-and-layout",
+}
 
 /** A group's address on /icons (?category=robots-and-sites): its title in lower case, words joined by hyphens. */
-export const categorySlug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+export const categorySlug = (title: string) =>
+  title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
 
 /** The groups as the categories of /icons, in the page's order (the robots first), each with how many icons it holds. */
-export const iconCategories = iconGroups.map((g) => ({ slug: categorySlug(g.title), title: g.title, count: g.icons.length }))
+export const iconCategories = iconGroups.map((g) => ({
+  slug: categorySlug(g.title),
+  title: g.title,
+  count: g.icons.length,
+}))

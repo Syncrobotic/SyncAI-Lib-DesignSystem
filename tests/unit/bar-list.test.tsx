@@ -40,7 +40,9 @@ describe("BarList", () => {
   })
 
   it("rows with href are links through linkAs, a target of --h-sm (44 px on touch) with the ring inside", () => {
-    const Router = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>((props, ref) => <a ref={ref} data-router="" {...props} />)
+    const Router = React.forwardRef<HTMLAnchorElement, React.ComponentProps<"a">>((props, ref) => (
+      <a ref={ref} data-router="" {...props} />
+    ))
     render(<BarList label="Items by class" items={items} linkAs={Router} locale="en-US" />)
     const link = screen.getByRole("link", { name: "person 400,000" })
     expect(link.getAttribute("href")).toBe("/classes/person")
@@ -59,7 +61,10 @@ describe("BarList", () => {
   })
 
   it("shows max rows, then says how many more through labels, keeping the scale of all the items", () => {
-    const many = [{ key: "big", label: "big", value: 1000 }, ...Array.from({ length: 1205 }, (_, i) => ({ key: `k${i}`, label: `k${i}`, value: 500 }))]
+    const many = [
+      { key: "big", label: "big", value: 1000 },
+      ...Array.from({ length: 1205 }, (_, i) => ({ key: `k${i}`, label: `k${i}`, value: 500 })),
+    ]
     const { rerender } = render(<BarList label="L" items={many} max={2} locale="en-US" />)
     expect(screen.getAllByRole("listitem")).toHaveLength(2)
     expect(screen.getByText("1,204 more")).toBeTruthy()

@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import * as React from "react"
 import { createRosConnection, stampToMs, type RosConnection, type RosJointState } from "@/registry/syncrobotic/lib/ros"
-import { StreamingChart, type StreamingChartConfig, type StreamingChartPush, type StreamingChartSample } from "@/registry/syncrobotic/ui/streaming-chart"
+import {
+  StreamingChart,
+  type StreamingChartConfig,
+  type StreamingChartPush,
+  type StreamingChartSample,
+} from "@/registry/syncrobotic/ui/streaming-chart"
 import { createMockRosbridge } from "./ros-mock"
 
 const meta: Meta = { title: "Charts/Streaming chart" }
@@ -23,7 +28,13 @@ const noise = (i: number) => {
 }
 
 /** Plays `make(i)` at `hz`, after `historyS` seconds of history; returns the function that stops it. */
-function play(push: StreamingChartPush, make: (i: number) => StreamingChartSample, hz: number, historyS: number, live = true) {
+function play(
+  push: StreamingChartPush,
+  make: (i: number) => StreamingChartSample,
+  hz: number,
+  historyS: number,
+  live = true,
+) {
   const dt = 1000 / hz
   let i = -Math.round(historyS * hz)
   const tick = (upTo: number) => {
@@ -161,13 +172,28 @@ const subscribeSilent = (push: StreamingChartPush) => play(push, motorReading, 5
 export const StreamingChartStale: S = {
   render: () => (
     // 500 ms so the story reaches Stale within the screenshot's second; keep about three missed readings in an app.
-    <StreamingChart config={motors} label="Drive and lift motor currents, Patrol dog 7F3A" subscribe={subscribeSilent} limits={motorLimits} domain={[0, 20]} staleAfterMs={500} className="w-full" />
+    <StreamingChart
+      config={motors}
+      label="Drive and lift motor currents, Patrol dog 7F3A"
+      subscribe={subscribeSilent}
+      limits={motorLimits}
+      domain={[0, 20]}
+      staleAfterMs={500}
+      className="w-full"
+    />
   ),
 }
 
 /** Connected, nothing has arrived yet. */
 export const StreamingChartWaiting: S = {
-  render: () => <StreamingChart config={motors} label="Drive and lift motor currents, Patrol dog 7F3A" domain={[0, 20]} className="w-full" />,
+  render: () => (
+    <StreamingChart
+      config={motors}
+      label="Drive and lift motor currents, Patrol dog 7F3A"
+      domain={[0, 20]}
+      className="w-full"
+    />
+  ),
 }
 
 const arm = {
@@ -185,7 +211,10 @@ export const StreamingChartFromROS: S = {
   render: function Render() {
     const [ros] = React.useState<RosConnection>(() => {
       // The screenshot run (and anyone who asked for reduced motion) gets an arm that holds still.
-      const still = typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      const still =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
       const bridge = createMockRosbridge({ still, connectDelayMs: still ? 0 : 400 })
       return createRosConnection({ url: "ws://robot.local:9090", WebSocket: bridge.WebSocket })
     })
@@ -197,10 +226,25 @@ export const StreamingChartFromROS: S = {
       (push: StreamingChartPush) =>
         ros.subscribe<RosJointState>("/joint_states", "sensor_msgs/JointState", (m) => {
           const at = (name: string) => m.position[m.name.indexOf(name)]
-          push({ shoulder: deg(at("shoulder_lift_joint")), elbow: deg(at("elbow_joint")), wrist: deg(at("wrist_1_joint")) }, stampToMs(m.header?.stamp))
+          push(
+            {
+              shoulder: deg(at("shoulder_lift_joint")),
+              elbow: deg(at("elbow_joint")),
+              wrist: deg(at("wrist_1_joint")),
+            },
+            stampToMs(m.header?.stamp),
+          )
         }),
       [ros],
     )
-    return <StreamingChart config={arm} label="Arm joint positions, AMR-07" subscribe={subscribe} domain={[-150, 120]} className="w-full" />
+    return (
+      <StreamingChart
+        config={arm}
+        label="Arm joint positions, AMR-07"
+        subscribe={subscribe}
+        domain={[-150, 120]}
+        className="w-full"
+      />
+    )
   },
 }

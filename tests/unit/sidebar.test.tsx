@@ -28,7 +28,8 @@ import { AppShell, sampleNav, sampleUser } from "@/registry/syncrobotic/blocks/a
 const clearCookie = (name = "sidebar_state") => (document.cookie = `${name}=; path=/; max-age=0`)
 beforeEach(() => {
   // The width cookies too: a width a drag stored would start the next test wider than it expects.
-  for (const name of ["sidebar_state", "sidebar_state_width", "console_sidebar", "console_sidebar_width"]) clearCookie(name)
+  for (const name of ["sidebar_state", "sidebar_state_width", "console_sidebar", "console_sidebar_width"])
+    clearCookie(name)
   // Ctrl, not ⌘: the shortcut reads the platform.
   vi.spyOn(navigator, "platform", "get").mockReturnValue("Linux x86_64")
 })
@@ -163,7 +164,9 @@ describe("sidebar", () => {
     expect(dot.getAttribute("aria-hidden")).toBe("true")
     expect(dot.hasAttribute("data-sidebar-keep")).toBe(true)
     // Sub-pages hide on the rail (the section is the way in); their list is still in the markup for the open column.
-    expect(document.querySelector("[data-slot=sidebar-menu-sub]")!.className).toContain("group-data-[collapsible=icon]/sidebar:hidden")
+    expect(document.querySelector("[data-slot=sidebar-menu-sub]")!.className).toContain(
+      "group-data-[collapsible=icon]/sidebar:hidden",
+    )
   })
 
   it("toggles with Ctrl+B anywhere on the page, but not while typing", () => {
@@ -195,7 +198,12 @@ describe("sidebar", () => {
     // A phone-sized screen, read the way the provider reads it.
     vi.spyOn(window, "matchMedia").mockImplementation(
       (query: string) =>
-        ({ matches: query === "(max-width: 767px)", media: query, addEventListener: () => {}, removeEventListener: () => {} }) as unknown as MediaQueryList,
+        ({
+          matches: query === "(max-width: 767px)",
+          media: query,
+          addEventListener: () => {},
+          removeEventListener: () => {},
+        }) as unknown as MediaQueryList,
     )
     render(<Frame />)
     expect(aside()).toBeNull()
@@ -286,7 +294,8 @@ describe("app shell on the sidebar", () => {
       </AppShell>,
     )
     const rail = screen.getByRole("separator", { name: "Resize sidebar" })
-    const wrapper = () => document.querySelector<HTMLElement>("[data-slot=sidebar-wrapper]")!.style.getPropertyValue("--sidebar-width")
+    const wrapper = () =>
+      document.querySelector<HTMLElement>("[data-slot=sidebar-wrapper]")!.style.getPropertyValue("--sidebar-width")
     fireEvent.keyDown(rail, { key: "Enter" })
     expect(aside().dataset.state).toBe("expanded")
     fireEvent.pointerDown(rail, { button: 0, clientX: 240, pointerId: 1 })
@@ -345,7 +354,9 @@ describe("app shell on the sidebar", () => {
       </AppShell>,
     )
     expect(aside().dataset.state).toBe("expanded")
-    expect(document.querySelector<HTMLElement>("[data-slot=sidebar-wrapper]")!.style.getPropertyValue("--sidebar-width")).toBe("296px")
+    expect(
+      document.querySelector<HTMLElement>("[data-slot=sidebar-wrapper]")!.style.getPropertyValue("--sidebar-width"),
+    ).toBe("296px")
     cleanup()
     render(
       <AppShell product="Fleet console" nav={sampleNav} current="#robots" title="Robots" sidebarOpen={false}>
@@ -392,7 +403,19 @@ describe("app shell on the sidebar", () => {
   })
 
   it("shows a section's pages under it while one of them is current", () => {
-    const nav = [{ items: [{ ...sampleNav[0]!.items[1]!, items: [{ label: "Fleet", href: "#robots/fleet" }, { label: "Maintenance", href: "#robots/maintenance", tag: "New" }] }] }]
+    const nav = [
+      {
+        items: [
+          {
+            ...sampleNav[0]!.items[1]!,
+            items: [
+              { label: "Fleet", href: "#robots/fleet" },
+              { label: "Maintenance", href: "#robots/maintenance", tag: "New" },
+            ],
+          },
+        ],
+      },
+    ]
     const { rerender } = render(
       <AppShell product="Fleet console" nav={nav} current="#overview" title="Overview">
         page

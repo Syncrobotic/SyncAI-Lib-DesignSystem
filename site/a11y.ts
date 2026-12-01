@@ -58,7 +58,10 @@ const tagRoles: [RegExp, string[]][] = [
   [/<button\b|["']button["']|<Button\b|Trigger\b|<CopyButton\b/, ["button"]],
   // asChild: the part renders the product's own element, a link in the examples (<Button asChild><a …>).
   [/<a\b|["']a["']|href=|linkAs|<Link\b|\basChild\b/, ["link"]],
-  [/<input\b|["']input["']|<Input\b/, ["textbox", "searchbox", "checkbox", "radio", "spinbutton", "slider", "combobox"]],
+  [
+    /<input\b|["']input["']|<Input\b/,
+    ["textbox", "searchbox", "checkbox", "radio", "spinbutton", "slider", "combobox"],
+  ],
   [/<textarea\b/, ["textbox"]],
   [/<table\b|<Table\b/, ["table", "row", "rowgroup", "cell", "columnheader", "rowheader"]],
   [/<ul\b|<ol\b/, ["list"]],
@@ -127,7 +130,9 @@ function sources(name: string, seen = new Set<string>()): string[] {
   seen.add(name)
   const item = getItem(name)
   if (!item) return []
-  const deps = (("registryDependencies" in item && item.registryDependencies) || []).map((d) => d.replace("@syncrobotic/", ""))
+  const deps = (("registryDependencies" in item && item.registryDependencies) || []).map((d) =>
+    d.replace("@syncrobotic/", ""),
+  )
   return [...item.files.map((f) => readSource(f.path)), ...deps.flatMap((d) => sources(d, seen))]
 }
 
@@ -135,25 +140,46 @@ function sources(name: string, seen = new Set<string>()): string[] {
  * The primitives a source uses: `import { Dialog as DialogPrimitive } from "radix-ui"`, `import { ToggleGroup } from
  * "radix-ui"` and `import { Command as CommandPrimitive } from "cmdk"`.
  */
-const primitivesIn = (src: string) =>
-  [
-    ...new Set([
-      ...[...src.matchAll(/\b(\w+) as \w+Primitive\b/g)].map((m) => m[1]),
-      ...[...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*"radix-ui"/g)].flatMap((m) =>
-        m[1]
-          .split(",")
-          .map((n) => n.trim().split(/\s+as\s+/)[0])
-          .filter(Boolean),
-      ),
-    ]),
-  ]
+const primitivesIn = (src: string) => [
+  ...new Set([
+    ...[...src.matchAll(/\b(\w+) as \w+Primitive\b/g)].map((m) => m[1]),
+    ...[...src.matchAll(/import\s*\{([^}]*)\}\s*from\s*"radix-ui"/g)].flatMap((m) =>
+      m[1]
+        .split(",")
+        .map((n) => n.trim().split(/\s+as\s+/)[0])
+        .filter(Boolean),
+    ),
+  ]),
+]
 
 /** Primitives whose roles only show once opened, so they count even when every example was closed. */
-const opens = new Set(["AlertDialog", "Command", "ContextMenu", "Dialog", "DropdownMenu", "Popover", "Select", "Toast", "Tooltip"])
+const opens = new Set([
+  "AlertDialog",
+  "Command",
+  "ContextMenu",
+  "Dialog",
+  "DropdownMenu",
+  "Popover",
+  "Select",
+  "Toast",
+  "Tooltip",
+])
 
 /** Roles an npm package renders for the component (a third-party widget the kit styles). */
 const packageRoles: Record<string, string[]> = {
-  "react-day-picker": ["grid", "gridcell", "row", "rowgroup", "columnheader", "rowheader", "navigation", "button", "combobox", "option", "status"],
+  "react-day-picker": [
+    "grid",
+    "gridcell",
+    "row",
+    "rowgroup",
+    "columnheader",
+    "rowheader",
+    "navigation",
+    "button",
+    "combobox",
+    "option",
+    "status",
+  ],
   "input-otp": ["textbox"],
   "react-resizable-panels": ["separator"],
   recharts: ["application"],
@@ -175,7 +201,9 @@ function packages(name: string, seen = new Set<string>()): string[] {
   seen.add(name)
   const item = getItem(name)
   if (!item) return []
-  const deps = (("registryDependencies" in item && item.registryDependencies) || []).map((d) => d.replace("@syncrobotic/", ""))
+  const deps = (("registryDependencies" in item && item.registryDependencies) || []).map((d) =>
+    d.replace("@syncrobotic/", ""),
+  )
   const own = (("dependencies" in item && item.dependencies) || []).map((d) => d.replace(/(.)@.*$/, "$1"))
   return [...own, ...deps.flatMap((d) => packages(d, seen))]
 }
@@ -185,27 +213,137 @@ type Measured = { roles: string[]; tabStops: number; live: boolean }
 /** Marks hidden from screen readers (aria-hidden) that repeat a word written beside them. */
 const decorative = new Set(["status-glyph"])
 
-export type ContrastRow = { label: string; applies: string; need: string; light: number; dark: number; pass: boolean; wcag: [string, string][] }
+export type ContrastRow = {
+  label: string
+  applies: string
+  need: string
+  light: number
+  dark: number
+  pass: boolean
+  wcag: [string, string][]
+}
 
-const SC_TEXT: [string, string] = ["1.4.3 Contrast (Minimum)", "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"]
-const SC_NONTEXT: [string, string] = ["1.4.11 Non-text Contrast", "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"]
+const SC_TEXT: [string, string] = [
+  "1.4.3 Contrast (Minimum)",
+  "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+]
+const SC_NONTEXT: [string, string] = [
+  "1.4.11 Non-text Contrast",
+  "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+]
 
 /** Colour pairs the component uses, found by the token classes in its own files. */
-const contrastRules: { test: RegExp; label: string; applies: string; fg: string; bg: string[]; need: number | null; wcag: [string, string][] }[] = [
-  { test: /./, label: "Text", applies: "Labels, values, body", fg: "foreground", bg: ["background", "card"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /text-muted-foreground/, label: "Secondary text", applies: "Hints, meta, captions", fg: "muted-foreground", bg: ["background", "card"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /bg-primary\b/, label: "Primary fill", applies: "Text on the primary action", fg: "primary-foreground", bg: ["primary"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /text-danger\b/, label: "Danger text", applies: "Errors, worse-than-before figures", fg: "danger", bg: ["background", "card"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /text-warning\b/, label: "Warning text", applies: "Needs-attention words and shapes", fg: "warning", bg: ["background", "card"], need: 4.5, wcag: [SC_TEXT] },
+const contrastRules: {
+  test: RegExp
+  label: string
+  applies: string
+  fg: string
+  bg: string[]
+  need: number | null
+  wcag: [string, string][]
+}[] = [
+  {
+    test: /./,
+    label: "Text",
+    applies: "Labels, values, body",
+    fg: "foreground",
+    bg: ["background", "card"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /text-muted-foreground/,
+    label: "Secondary text",
+    applies: "Hints, meta, captions",
+    fg: "muted-foreground",
+    bg: ["background", "card"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /bg-primary\b/,
+    label: "Primary fill",
+    applies: "Text on the primary action",
+    fg: "primary-foreground",
+    bg: ["primary"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /text-danger\b/,
+    label: "Danger text",
+    applies: "Errors, worse-than-before figures",
+    fg: "danger",
+    bg: ["background", "card"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /text-warning\b/,
+    label: "Warning text",
+    applies: "Needs-attention words and shapes",
+    fg: "warning",
+    bg: ["background", "card"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
   // Tracks are quiet on purpose (1.5:1, the Colour foundation); the bar on them is what has to read.
-  { test: /bg-track\b/, label: "Track", applies: "The empty part of a bar, ring or slider", fg: "track", bg: ["background", "card"], need: null, wcag: [SC_NONTEXT] },
-  { test: /(border|ring)-input\b/, label: "Control edge", applies: "The outline that shows where to type or press", fg: "input", bg: ["background", "card"], need: 3, wcag: [SC_NONTEXT] },
+  {
+    test: /bg-track\b/,
+    label: "Track",
+    applies: "The empty part of a bar, ring or slider",
+    fg: "track",
+    bg: ["background", "card"],
+    need: null,
+    wcag: [SC_NONTEXT],
+  },
+  {
+    test: /(border|ring)-input\b/,
+    label: "Control edge",
+    applies: "The outline that shows where to type or press",
+    fg: "input",
+    bg: ["background", "card"],
+    need: 3,
+    wcag: [SC_NONTEXT],
+  },
   // The theme draws every :focus-visible outline (2 px, --ring), so this row is added for anything that takes focus.
-  { test: /$^/, label: "Keyboard focus ring", applies: "Focus visible, on every control in it", fg: "ring", bg: ["background", "card"], need: 3, wcag: [SC_NONTEXT] },
+  {
+    test: /$^/,
+    label: "Keyboard focus ring",
+    applies: "Focus visible, on every control in it",
+    fg: "ring",
+    bg: ["background", "card"],
+    need: 3,
+    wcag: [SC_NONTEXT],
+  },
   // The stop's label is 18 px bold: normal text under WCAG, so 4.5:1 (high contrast holds it to 7:1).
-  { test: /bg-stop\b/, label: "Stop label", applies: "White label on the red stop", fg: "white", bg: ["stop"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /bg-stop-deep\b/, label: "Label on the deep red", applies: "White label on the hold fill, slide to release and a stop delivered over Bluetooth", fg: "white", bg: ["stop-deep"], need: 4.5, wcag: [SC_TEXT] },
-  { test: /text-disabled|disabled:/, label: "Disabled", applies: "Disabled controls (the kit still keeps 3:1)", fg: "disabled", bg: ["background", "card"], need: null, wcag: [SC_TEXT, SC_NONTEXT] },
+  {
+    test: /bg-stop\b/,
+    label: "Stop label",
+    applies: "White label on the red stop",
+    fg: "white",
+    bg: ["stop"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /bg-stop-deep\b/,
+    label: "Label on the deep red",
+    applies: "White label on the hold fill, slide to release and a stop delivered over Bluetooth",
+    fg: "white",
+    bg: ["stop-deep"],
+    need: 4.5,
+    wcag: [SC_TEXT],
+  },
+  {
+    test: /text-disabled|disabled:/,
+    label: "Disabled",
+    applies: "Disabled controls (the kit still keeps 3:1)",
+    fg: "disabled",
+    bg: ["background", "card"],
+    need: null,
+    wcag: [SC_TEXT, SC_NONTEXT],
+  },
 ]
 
 function worst(fg: string, bgs: string[], mode: Mode) {
@@ -230,7 +368,10 @@ export type A11y = {
 export function a11yOf(name: string): A11y | null {
   const item = getItem(name)
   if (!item || item.group === "Hooks and libraries") return null
-  const own = [...item.files.map((f) => readSource(f.path)), ...(slotted[name] ?? []).flatMap((n) => getItem(n)?.files.map((f) => readSource(f.path)) ?? [])].join("\n")
+  const own = [
+    ...item.files.map((f) => readSource(f.path)),
+    ...(slotted[name] ?? []).flatMap((n) => getItem(n)?.files.map((f) => readSource(f.path)) ?? []),
+  ].join("\n")
   const all = sources(name).join("\n")
   const m = (measured as Record<string, Measured>)[name] ?? { roles: [], tabStops: 0, live: false }
 
@@ -250,15 +391,20 @@ export function a11yOf(name: string): A11y | null {
   const tabStops = decorative.has(name) ? 0 : m.tabStops
   // Roles of a primitive that only shows when opened (a dialog, a menu) are part of it even if the examples were closed.
   const closed = ownPrimitives.filter((p) => opens.has(p)).flatMap((p) => primitiveRoles[p] ?? [])
-  const roles = [...new Set([...m.roles.filter((r) => possible.has(r)), ...closed.filter((r) => r !== "button")])].sort()
+  const roles = [
+    ...new Set([...m.roles.filter((r) => possible.has(r)), ...closed.filter((r) => r !== "button")]),
+  ].sort()
 
   const patterns = new Map<string, string>()
   // A toggle group is a toolbar only when it renders one; a single-choice one (a segmented control) is a radio group,
   // which its roles name below.
   const shows = (p: string) => p !== "ToggleGroup" || roles.includes("toolbar")
-  for (const p of ownPrimitives) if (primitivePattern[p] && shows(p)) patterns.set(primitivePattern[p][0], `${APG}/${primitivePattern[p][1]}/`)
+  for (const p of ownPrimitives)
+    if (primitivePattern[p] && shows(p)) patterns.set(primitivePattern[p][0], `${APG}/${primitivePattern[p][1]}/`)
   const roleNote = roleNotes[name]
-  for (const r of roles) if (r !== roleNote?.role && rolePattern[r] && ![...patterns.keys()].some((k) => k.startsWith(rolePattern[r][0]))) patterns.set(rolePattern[r][0], `${APG}/${rolePattern[r][1]}/`)
+  for (const r of roles)
+    if (r !== roleNote?.role && rolePattern[r] && ![...patterns.keys()].some((k) => k.startsWith(rolePattern[r][0])))
+      patterns.set(rolePattern[r][0], `${APG}/${rolePattern[r][1]}/`)
   // A component that is a button or a link also contains one: name the main pattern first and drop generic ones when a
   // composite pattern is already there.
   if (patterns.size > 1) for (const g of ["Button", "Link", "Landmarks"]) patterns.delete(g)
@@ -281,7 +427,9 @@ export function a11yOf(name: string): A11y | null {
     })
 
   // A bar on its track (meter, progress): each fill the component draws, against the track, the worst of them shown.
-  const fills = /bg-track\b/.test(own) ? [...new Set([...own.matchAll(/\bbg-(muted-foreground|foreground|warning|danger|info)\b/g)].map((x) => x[1]!))] : []
+  const fills = /bg-track\b/.test(own)
+    ? [...new Set([...own.matchAll(/\bbg-(muted-foreground|foreground|warning|danger|info)\b/g)].map((x) => x[1]!))]
+    : []
   if (fills.length) {
     const light = Math.min(...fills.map((f) => contrast(f, "track", "light") ?? NaN))
     const dark = Math.min(...fills.map((f) => contrast(f, "track", "dark") ?? NaN))
@@ -332,8 +480,20 @@ export function a11yMarkdown(name: string): string[] {
   if (a.patterns.length) out.push(`- WAI-ARIA patterns: ${a.patterns.map((p) => `[${p.title}](${p.href})`).join(", ")}`)
   if (a.patternNote) out.push(`- ${a.patternNote}`)
   if (a.live) out.push("- Announces changes through a live region.")
-  if (!a.keyboard?.length) out.push(a.tabStops ? `- Keyboard: no keys of its own; Tab reaches each control.` : "- Keyboard: nothing in it takes focus.")
+  if (!a.keyboard?.length)
+    out.push(
+      a.tabStops
+        ? `- Keyboard: no keys of its own; Tab reaches each control.`
+        : "- Keyboard: nothing in it takes focus.",
+    )
   if (a.contrast.length)
-    out.push("", "| Contrast | Applies to | Needs | Light | Dark |", "| --- | --- | --- | --- | --- |", ...a.contrast.map((c) => `| ${c.label} | ${c.applies} | ${c.need} | ${c.light.toFixed(1)}:1 | ${c.dark.toFixed(1)}:1 |`))
+    out.push(
+      "",
+      "| Contrast | Applies to | Needs | Light | Dark |",
+      "| --- | --- | --- | --- | --- |",
+      ...a.contrast.map(
+        (c) => `| ${c.label} | ${c.applies} | ${c.need} | ${c.light.toFixed(1)}:1 | ${c.dark.toFixed(1)}:1 |`,
+      ),
+    )
   return out
 }

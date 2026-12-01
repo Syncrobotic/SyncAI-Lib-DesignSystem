@@ -1,4 +1,4 @@
-// @syncrobotic/text-diff v0.58.0 · update: npx shadcn add @syncrobotic/text-diff --overwrite
+// @syncrobotic/text-diff v0.64.0 · update: npx shadcn add @syncrobotic/text-diff --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { plural } from "@/registry/syncrobotic/lib/format-number"
@@ -75,7 +75,10 @@ export function diffWords(before: string, after: string): DiffPart[] {
       const row = at(lcs, i)
       const below = at(lcs, i + 1)
       for (let j = m - 1; j >= 0; j--)
-        row[j] = at(a, start + i).word === at(b, start + j).word ? at(below, j + 1) + 1 : Math.max(at(below, j), at(row, j + 1))
+        row[j] =
+          at(a, start + i).word === at(b, start + j).word
+            ? at(below, j + 1) + 1
+            : Math.max(at(below, j), at(row, j + 1))
     }
     let i = 0
     let j = 0
@@ -149,14 +152,18 @@ const defaultLabels: TextDiffLabels = {
   removed: "removed:",
   end: "(end)",
   // A real minus sign (U+2212), so +3 and −1 line up.
-  summary: (added, removed) => [added ? `+${plural(added, "word", "words")}` : "", removed ? `−${plural(removed, "word", "words")}` : ""].filter(Boolean).join(", "),
+  summary: (added, removed) =>
+    [added ? `+${plural(added, "word", "words")}` : "", removed ? `−${plural(removed, "word", "words")}` : ""]
+      .filter(Boolean)
+      .join(", "),
   none: "No changes",
   empty: "Empty",
 }
 
 // Inserted: shape first (a grey block with an underline), so it reads without colour. Removed: struck through in
 // secondary text. A removal is not an error: no danger, and no green or blue either.
-const ins = "rounded-2xs bg-muted text-foreground underline decoration-foreground underline-offset-4 box-decoration-clone"
+const ins =
+  "rounded-2xs bg-muted text-foreground underline decoration-foreground underline-offset-4 box-decoration-clone"
 const del = "text-muted-foreground line-through decoration-muted-foreground"
 
 function Mark({ part, labels }: { part: DiffPart; labels: TextDiffLabels }) {
@@ -186,7 +193,12 @@ const cjk = new RegExp(`[${CJK}]`)
 function Run({ parts, labels }: { parts: DiffPart[]; labels: TextDiffLabels }) {
   return parts.map((p, i) => {
     const prev = parts[i - 1]?.text ?? ""
-    const gap = prev !== "" && !/\s$/.test(prev) && !/^\s/.test(p.text) && !cjk.test(prev.slice(-1)) && !cjk.test(p.text.charAt(0))
+    const gap =
+      prev !== "" &&
+      !/\s$/.test(prev) &&
+      !/^\s/.test(p.text) &&
+      !cjk.test(prev.slice(-1)) &&
+      !cjk.test(p.text.charAt(0))
     return (
       <React.Fragment key={i}>
         {gap && " "}
@@ -231,7 +243,12 @@ export function TextDiff({
   const text = "whitespace-pre-wrap break-words"
 
   return (
-    <div data-slot="text-diff" data-mode={mode} className={cn("@container flex flex-col gap-2 text-base", className)} {...props}>
+    <div
+      data-slot="text-diff"
+      data-mode={mode}
+      className={cn("@container flex flex-col gap-2 text-base", className)}
+      {...props}
+    >
       {showSummary && (
         <p data-slot="text-diff-summary" className="text-xs text-muted-foreground tabular-nums">
           {added || removed ? labels.summary(added, removed) : labels.none}

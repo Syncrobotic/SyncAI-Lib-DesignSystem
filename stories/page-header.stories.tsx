@@ -11,7 +11,13 @@ export default meta
 type S = StoryObj
 
 export const PageHeaderBasic: S = {
-  render: () => <PageHeader as="h2" title="Catalog" description="Every dataset the team can use, with its licence tier and what it is for." />,
+  render: () => (
+    <PageHeader
+      as="h2"
+      title="Catalog"
+      description="Every dataset the team can use, with its licence tier and what it is for."
+    />
+  ),
 }
 
 export const PageHeaderWithMeta: S = {
@@ -71,9 +77,7 @@ export const PageHeaderMetaLinks: S = {
       meta={
         <>
           <MetaPill>12,480 images</MetaPill>
-          <MetaPill href="#compliance">
-            2 compliance items open
-          </MetaPill>
+          <MetaPill href="#compliance">2 compliance items open</MetaPill>
           <MetaPill href="#releases">Used by 3 releases</MetaPill>
         </>
       }

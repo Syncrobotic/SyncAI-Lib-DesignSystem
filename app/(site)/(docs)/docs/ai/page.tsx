@@ -38,7 +38,11 @@ export default function AiPage() {
       </p>
       <CodeBlock code={`claude mcp add --transport http syncrobotic ${site.url}/mcp`} lang="bash" title="Claude Code" />
       <div className="pt-3">
-        <CodeBlock code={JSON.stringify({ mcpServers: { syncrobotic: { url: `${site.url}/mcp` } } }, null, 2)} lang="json" title="Other clients (mcp.json)" />
+        <CodeBlock
+          code={JSON.stringify({ mcpServers: { syncrobotic: { url: `${site.url}/mcp` } } }, null, 2)}
+          lang="json"
+          title="Other clients (mcp.json)"
+        />
       </div>
 
       <H2 id="mcp-limits">MCP limits</H2>

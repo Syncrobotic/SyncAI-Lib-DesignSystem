@@ -15,7 +15,8 @@ describe("Code", () => {
     const code = screen.getByText("max_items")
     expect(code.tagName).toBe("CODE")
     expect(code.getAttribute("data-slot")).toBe("code")
-    for (const c of ["rounded-2xs", "bg-muted", "px-1", "font-mono", "wrap-anywhere", "box-decoration-clone"]) expect(code.className).toContain(c)
+    for (const c of ["rounded-2xs", "bg-muted", "px-1", "font-mono", "wrap-anywhere", "box-decoration-clone"])
+      expect(code.className).toContain(c)
   })
   it("has no size of its own, so it takes the size of the text around it, and no vertical padding, so the line height stays", () => {
     render(<Code>a</Code>)

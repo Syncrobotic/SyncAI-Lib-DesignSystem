@@ -1,10 +1,16 @@
-// @syncrobotic/theme-toggle v0.53.0 · update: npx shadcn add @syncrobotic/theme-toggle --overwrite
+// @syncrobotic/theme-toggle v0.64.0 · update: npx shadcn add @syncrobotic/theme-toggle --overwrite
 "use client"
 
 import { Monitor, Moon, Sun } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from "@/registry/syncrobotic/ui/dropdown-menu"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
 
 export type ThemeChoice = "light" | "system" | "dark"
 
@@ -49,13 +55,22 @@ export function ThemeToggle({
           aria-label={label}
           data-choice={value}
           className={cn(
-            "group press relative inline-flex size-(--h-md) items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+            "group relative inline-flex size-(--h-md) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
             className,
           )}
         >
-          <Sun aria-hidden="true" className={`${swap} scale-100 rotate-0 opacity-100 dark:scale-60 dark:-rotate-90 dark:opacity-0 ${notSystem}`} />
-          <Moon aria-hidden="true" className={`${swap} scale-60 rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100 ${notSystem}`} />
-          <Monitor aria-hidden="true" className={`${swap} scale-60 opacity-0 group-data-[choice=system]:scale-100 group-data-[choice=system]:opacity-100`} />
+          <Sun
+            aria-hidden="true"
+            className={`${swap} scale-100 rotate-0 opacity-100 dark:scale-60 dark:-rotate-90 dark:opacity-0 ${notSystem}`}
+          />
+          <Moon
+            aria-hidden="true"
+            className={`${swap} scale-60 rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100 ${notSystem}`}
+          />
+          <Monitor
+            aria-hidden="true"
+            className={`${swap} scale-60 opacity-0 group-data-[choice=system]:scale-100 group-data-[choice=system]:opacity-100`}
+          />
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align}>
           <DropdownMenuRadioGroup value={value ?? ""} onValueChange={(v) => onValueChange(v as ThemeChoice)}>
@@ -83,7 +98,13 @@ export function ThemeToggle({
       {(Object.keys(icons) as ThemeChoice[]).map((k) => {
         const Icon = icons[k]
         return (
-          <SegmentedControlItem key={k} value={k} aria-label={labels[k]} title={labels[k]} className="w-(--h-sm) flex-none px-0">
+          <SegmentedControlItem
+            key={k}
+            value={k}
+            aria-label={labels[k]}
+            title={labels[k]}
+            className="w-(--h-sm) flex-none px-0"
+          >
             <Icon aria-hidden="true" />
           </SegmentedControlItem>
         )

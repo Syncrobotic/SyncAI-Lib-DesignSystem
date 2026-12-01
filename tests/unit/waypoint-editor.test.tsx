@@ -4,7 +4,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { waypointEditorLabels } from "@/registry/syncrobotic/lib/labels-zh-tw"
 import type { RobotMapZone } from "@/registry/syncrobotic/ui/robot-map"
 import { Toaster, toast } from "@/registry/syncrobotic/ui/toast"
-import { legLength, routeDistance, routeDuration, validateWaypoints, WaypointEditor, type Waypoint, type WaypointEditorMap } from "@/registry/syncrobotic/ui/waypoint-editor"
+import {
+  legLength,
+  routeDistance,
+  routeDuration,
+  validateWaypoints,
+  WaypointEditor,
+  type Waypoint,
+  type WaypointEditorMap,
+} from "@/registry/syncrobotic/ui/waypoint-editor"
 
 beforeEach(() => vi.useFakeTimers())
 afterEach(() => {
@@ -38,8 +46,18 @@ const zones: RobotMapZone[] = [
   },
 ]
 const map: WaypointEditorMap = { label: "North site", width: 60, height: 36, zones }
-const wp = (id: string, name: string, x: number, y: number, more: Partial<Waypoint> = {}): Waypoint => ({ id, name, at: { kind: "plan", x, y }, action: { type: "none" }, ...more })
-const route: Waypoint[] = [wp("a", "Dock exit", 8, 9), wp("b", "Aisle 1", 11, 4, { action: { type: "wait", seconds: 10 } }), wp("c", "Bay door", 41, 25, { dwell: 20 })]
+const wp = (id: string, name: string, x: number, y: number, more: Partial<Waypoint> = {}): Waypoint => ({
+  id,
+  name,
+  at: { kind: "plan", x, y },
+  action: { type: "none" },
+  ...more,
+})
+const route: Waypoint[] = [
+  wp("a", "Dock exit", 8, 9),
+  wp("b", "Aisle 1", 11, 4, { action: { type: "wait", seconds: 10 } }),
+  wp("c", "Bay door", 41, 25, { dwell: 20 }),
+]
 
 const rows = () => [...document.querySelectorAll<HTMLElement>("[data-slot=waypoint-row]")]
 const row = (name: string) => rows().find((r) => r.textContent?.includes(name))!
@@ -70,7 +88,12 @@ describe("measuring and checking", () => {
 
   it("estimates time from the speed, the waits and the dwells", () => {
     // 5 m at 0.5 m/s, a 10 s wait and a 20 s dwell.
-    expect(routeDuration([wp("a", "A", 0, 0, { action: { type: "wait", seconds: 10 } }), wp("b", "B", 3, 4, { dwell: 20 })], 0.5)).toBe(40)
+    expect(
+      routeDuration(
+        [wp("a", "A", 0, 0, { action: { type: "wait", seconds: 10 } }), wp("b", "B", 3, 4, { dwell: 20 })],
+        0.5,
+      ),
+    ).toBe(40)
   })
 
   it("finds missing names, keep-out zones, the map's edges and waypoints too close to the one before", () => {
@@ -151,7 +174,9 @@ describe("WaypointEditor", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Name" }), { target: { value: "" } })
     expect(status()).toBe("Unsaved changes · Fix 1 problem to save")
     expect((saveButton() as HTMLButtonElement).disabled).toBe(true)
-    expect(saveButton().getAttribute("aria-describedby")).toBe(document.querySelector("[data-slot=waypoint-editor-status]")!.id)
+    expect(saveButton().getAttribute("aria-describedby")).toBe(
+      document.querySelector("[data-slot=waypoint-editor-status]")!.id,
+    )
     expect(rows()[1]!.querySelector("[data-slot=waypoint-problems]")!.textContent).toBe("Name missing")
     expect(handle(1).hasAttribute("data-problem")).toBe(true)
     // The count is said once typing has rested.
@@ -223,8 +248,14 @@ describe("WaypointEditor", () => {
 
   it("gives every row a handle named after its waypoint, and the row its keys", () => {
     render(<App />)
-    expect(screen.getAllByRole("button", { name: /^Move / }).map((b) => b.getAttribute("aria-label"))).toEqual(["Move Dock exit", "Move Aisle 1", "Move Bay door"])
-    expect(document.getElementById(row("Dock exit").getAttribute("aria-describedby")!)!.textContent).toBe("Enter opens its details, Delete removes it.")
+    expect(screen.getAllByRole("button", { name: /^Move / }).map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Move Dock exit",
+      "Move Aisle 1",
+      "Move Bay door",
+    ])
+    expect(document.getElementById(row("Dock exit").getAttribute("aria-describedby")!)!.textContent).toBe(
+      "Enter opens its details, Delete removes it.",
+    )
   })
 
   it("Cancel goes back to the saved route, with Undo", () => {
@@ -275,7 +306,9 @@ describe("WaypointEditor", () => {
 
   it("an empty route says how to start, and cannot be saved", () => {
     render(<App defaultDraft={[]} />)
-    expect(document.querySelector("[data-slot=waypoint-editor-empty]")!.textContent).toContain("Click the map or Add waypoint")
+    expect(document.querySelector("[data-slot=waypoint-editor-empty]")!.textContent).toContain(
+      "Click the map or Add waypoint",
+    )
     expect(status()).toBe("Unsaved changes · Add a waypoint to save")
   })
 

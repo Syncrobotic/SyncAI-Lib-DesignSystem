@@ -1,4 +1,4 @@
-// @syncrobotic/tree v0.58.0 · update: npx shadcn add @syncrobotic/tree --overwrite
+// @syncrobotic/tree v0.64.0 · update: npx shadcn add @syncrobotic/tree --overwrite
 "use client"
 
 import * as React from "react"
@@ -88,10 +88,14 @@ trackInputModality()
 const group = "ms-[calc(var(--h-sm)/2)] border-s border-border ps-2"
 const row = "flex h-(--h-sm) min-w-0 items-center gap-2 rounded-xs text-sm"
 const chevron = (open: boolean) =>
-  cn("size-4 shrink-0 text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none", !open && "-rotate-90")
+  cn(
+    "size-4 shrink-0 text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none",
+    !open && "-rotate-90",
+  )
 // Radix leaves its height variable unset when the content measures 0 (an empty folder), so a nested branch would inherit
 // its parent's height and open that far before snapping shut. 0 here is the fallback; Radix's own inline value wins.
-const content = "overflow-hidden [--radix-collapsible-content-height:0px] data-[state=open]:animate-expand data-[state=closed]:animate-collapse"
+const content =
+  "overflow-hidden [--radix-collapsible-content-height:0px] data-[state=open]:animate-expand data-[state=closed]:animate-collapse"
 
 // An open branch with nothing in it says so, on the guide line where its children would be, instead of opening to nothing.
 function EmptyBranch({ children }: { children: React.ReactNode }) {
@@ -119,7 +123,7 @@ function Label({ node, id }: { node: TreeNode; id?: string }) {
 function Meta({ node, id }: { node: TreeNode; id?: string }) {
   if (node.meta === undefined || node.meta === null) return null
   return (
-    <span id={id} className="flex shrink-0 items-center whitespace-nowrap text-xs text-muted-foreground tabular-nums">
+    <span id={id} className="flex shrink-0 items-center text-xs whitespace-nowrap text-muted-foreground tabular-nums">
       {node.meta}
     </span>
   )
@@ -147,7 +151,9 @@ export function Tree({
   className,
 }: TreeProps) {
   const labels = { ...defaultLabels, ...given }
-  const [expandedState, setExpandedState] = React.useState<string[]>(() => (expandAll ? branchIds(items) : (defaultExpanded ?? [])))
+  const [expandedState, setExpandedState] = React.useState<string[]>(() =>
+    expandAll ? branchIds(items) : (defaultExpanded ?? []),
+  )
   const expanded = expandedProp ?? expandedState
   const open = new Set(expanded)
   const setOpen = (id: string, value: boolean) => {
@@ -222,13 +228,19 @@ export function Tree({
       }
       const isOpen = open.has(n.id)
       return (
-        <CollapsiblePrimitive.Root key={n.id} asChild open={isOpen} onOpenChange={(v) => setOpen(n.id, v)} disabled={n.disabled}>
+        <CollapsiblePrimitive.Root
+          key={n.id}
+          asChild
+          open={isOpen}
+          onOpenChange={(v) => setOpen(n.id, v)}
+          disabled={n.disabled}
+        >
           <li>
             <div className="flex">
               <CollapsiblePrimitive.Trigger
                 aria-label={branch ? labels.toggle(text) : labels.details(text)}
                 className={cn(
-                  "press grid size-(--h-sm) shrink-0 place-items-center rounded-xs hover:bg-accent",
+                  "grid size-(--h-sm) shrink-0 press place-items-center rounded-xs hover:bg-accent",
                   "transition-colors duration-(--motion-fast) ease-(--ease-standard) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                   "disabled:pointer-events-none disabled:[&>svg]:text-disabled",
                 )}
@@ -243,7 +255,12 @@ export function Tree({
                   {n.content}
                 </div>
               )}
-              {branch && (n.children!.length ? <ul className={group}>{renderList(n.children!)}</ul> : <EmptyBranch>{empty}</EmptyBranch>)}
+              {branch &&
+                (n.children!.length ? (
+                  <ul className={group}>{renderList(n.children!)}</ul>
+                ) : (
+                  <EmptyBranch>{empty}</EmptyBranch>
+                ))}
             </CollapsiblePrimitive.Content>
           </li>
         </CollapsiblePrimitive.Root>
@@ -436,7 +453,7 @@ function SelectTree({
             onClick={() => select(n)}
             className={cn(
               row,
-              "cursor-pointer select-none pe-2 transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+              "cursor-pointer pe-2 transition-colors duration-(--motion-fast) ease-(--ease-standard) select-none",
               // Selected: the kit's current look, a muted fill and weight. Hover is the lighter accent, so the two never look alike.
               isSelected ? "bg-muted font-medium text-foreground" : "hover:bg-accent",
               n.disabled && "pointer-events-none text-disabled [&_svg]:text-disabled",

@@ -13,18 +13,35 @@ const exe = process.env.PW_CHROMIUM_PATH
 const reg = JSON.parse(readFileSync("registry.json", "utf8"))
 // The data-slot names each component's own files declare: what "the component" is on a page.
 const slotsOf = Object.fromEntries(
-  reg.items.map((i) => [i.name, [...new Set((i.files ?? []).flatMap((f) => [...readFileSync(f.path, "utf8").matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1])))]]),
+  reg.items.map((i) => [
+    i.name,
+    [
+      ...new Set(
+        (i.files ?? []).flatMap((f) =>
+          [...readFileSync(f.path, "utf8").matchAll(/data-slot="([\w-]+)"/g)].map((m) => m[1]),
+        ),
+      ),
+    ],
+  ]),
 )
 // ONLY=a,b,c measures just those (the quick check on a pull request into dev; scripts/a11y-affected.mjs picks them).
 const only = process.env.ONLY ? new Set(process.env.ONLY.split(",").filter(Boolean)) : null
 const names = reg.items
-  .filter((i) => i.type !== "registry:block" && i.type !== "registry:lib" && i.type !== "registry:style" && i.type !== "registry:theme")
+  .filter(
+    (i) =>
+      i.type !== "registry:block" &&
+      i.type !== "registry:lib" &&
+      i.type !== "registry:style" &&
+      i.type !== "registry:theme",
+  )
   .map((i) => i.name)
   .filter((n) => !only || only.has(n))
 
 // Roles worth naming. Structure every page has (generic, paragraph, text) says nothing about the component.
 const MEANINGFUL = new Set(
-  "alert alertdialog application article button cell checkbox columnheader combobox dialog figure form grid gridcell group heading img link list listbox listitem log menu menubar menuitem menuitemcheckbox menuitemradio meter navigation option progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status switch tab table tablist tabpanel textbox timer toolbar tooltip tree treegrid treeitem".split(" "),
+  "alert alertdialog application article button cell checkbox columnheader combobox dialog figure form grid gridcell group heading img link list listbox listitem log menu menubar menuitem menuitemcheckbox menuitemradio meter navigation option progressbar radio radiogroup region row rowgroup rowheader scrollbar search searchbox separator slider spinbutton status switch tab table tablist tabpanel textbox timer toolbar tooltip tree treegrid treeitem".split(
+    " ",
+  ),
 )
 
 ;(async () => {
@@ -69,12 +86,18 @@ const MEANINGFUL = new Set(
         for (const m of snap.matchAll(/^\s*- (\w+)/gm)) if (MEANINGFUL.has(m[1])) roles.add(m[1])
         const facts = await t.evaluate((el) => {
           /** @param {HTMLElement} e */
-          const visible = (e) => !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) && getComputedStyle(e).visibility !== "hidden"
+          const visible = (e) =>
+            !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length) &&
+            getComputedStyle(e).visibility !== "hidden"
           const sel = 'a[href], button, input, select, textarea, [tabindex], [contenteditable="true"]'
           // Every candidate is read as a form control: the fields it lacks (disabled, type, checked) read as undefined.
           const tabbable = /** @type {HTMLInputElement[]} */ ([el, ...el.querySelectorAll(sel)]).filter(
             (e) =>
-              e.matches(sel) && !e.disabled && e.tabIndex >= 0 && !e.closest("[inert]") && visible(e) &&
+              e.matches(sel) &&
+              !e.disabled &&
+              e.tabIndex >= 0 &&
+              !e.closest("[inert]") &&
+              visible(e) &&
               // A radio group is one stop: unchecked radios are skipped when one is checked.
               !(e.type === "radio" && !e.checked && el.querySelector(`input[type=radio][name="${e.name}"]:checked`)),
           )

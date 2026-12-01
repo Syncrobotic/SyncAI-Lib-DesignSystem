@@ -18,9 +18,15 @@ export const RobotModelDefault: S = {
   },
 }
 
-const reduced = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+const reduced = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
 const subscribeMotion = (onChange: () => void) => {
-  const q = typeof window !== "undefined" && typeof window.matchMedia === "function" ? window.matchMedia("(prefers-reduced-motion: reduce)") : null
+  const q =
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null
   q?.addEventListener?.("change", onChange)
   return () => q?.removeEventListener?.("change", onChange)
 }
@@ -56,7 +62,14 @@ export const RobotModelAnimated: S = {
 export const RobotModelHighlightedJoint: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <RobotModel updatedAt={stamp} urdf={demoArmUrdf} joints={{ ...demoArmPose, wrist_2: 2.71 }} highlight={["wrist_2"]} />
+    return (
+      <RobotModel
+        updatedAt={stamp}
+        urdf={demoArmUrdf}
+        joints={{ ...demoArmPose, wrist_2: 2.71 }}
+        highlight={["wrist_2"]}
+      />
+    )
   },
 }
 
@@ -91,7 +104,15 @@ export const RobotModelStale: S = {
 export const RobotModelTextFallback: S = {
   render: function Render() {
     const stamp = useLiveStamp()
-    return <RobotModel updatedAt={stamp} urdf={demoArmUrdf} joints={{ ...demoArmPose, wrist_2: 2.71 }} highlight={["wrist_2"]} webgl={false} />
+    return (
+      <RobotModel
+        updatedAt={stamp}
+        urdf={demoArmUrdf}
+        joints={{ ...demoArmPose, wrist_2: 2.71 }}
+        highlight={["wrist_2"]}
+        webgl={false}
+      />
+    )
   },
 }
 

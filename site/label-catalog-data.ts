@@ -25,10 +25,21 @@ export function labelGroups(): LabelGroup[] {
       if (same) same.names.push(part.name)
       else groups.push({ names: [part.name], keys })
     }
-    return groups.map((g) => ({ item, names: g.names, page: !!getItem(item), keys: g.keys.map((k): [string, string, string] => [k.name, k.default ?? k.type, k.description]) }))
+    return groups.map((g) => ({
+      item,
+      names: g.names,
+      page: !!getItem(item),
+      keys: g.keys.map((k): [string, string, string] => [k.name, k.default ?? k.type, k.description]),
+    }))
   })
 }
 
 /** The components that format with `locale` (or a calendar's `calendarLocale`), and how. */
 export const localeProps = () =>
-  parts.flatMap(([item, list]) => list.flatMap((part) => part.props.filter((p) => p.name === "locale" || p.name === "calendarLocale").map((p) => ({ item, part: part.name, prop: p }))))
+  parts.flatMap(([item, list]) =>
+    list.flatMap((part) =>
+      part.props
+        .filter((p) => p.name === "locale" || p.name === "calendarLocale")
+        .map((p) => ({ item, part: part.name, prop: p })),
+    ),
+  )

@@ -3,7 +3,9 @@
 // which deployment this is. Only production is indexed; previews (dev, stage, pull requests) stay out of search results.
 
 // Local builds and previews point their canonical URLs at production.
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://design-system.syncrobotic.me"
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://design-system.syncrobotic.me"
 
 export const site = {
   name: "SYNCROBOTIC Design System",
@@ -12,7 +14,8 @@ export const site = {
   description:
     "A robotics UI kit for React: emergency stop, teleoperation, robot map, camera feed, LiDAR point cloud, URDF robot model and alarms, with design tokens, a high-contrast mode, colour-blind-safe charts and ready-made screens, shipped as a shadcn/ui registry for Tailwind CSS v4.",
   /** Short line under the name on social cards. */
-  tagline: "A robotics UI kit for React. One design language for every SYNCROBOTIC product: tokens, components, charts and ready-made screens for Tailwind CSS v4.",
+  tagline:
+    "A robotics UI kit for React. One design language for every SYNCROBOTIC product: tokens, components, charts and ready-made screens for Tailwind CSS v4.",
   logo: "/brand/syncrobotic-mark.svg",
   url: host,
   /** Shown in install instructions. */
@@ -92,14 +95,32 @@ export function snippet(text: string) {
  * Next.js replaces a parent's openGraph object instead of merging it, so every page goes through here. `image` is the
  * page's own social card (app/og: components and blocks); without one, the site's.
  */
-export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image?: string }) {
+export function pageMeta({
+  title,
+  description,
+  path,
+  image,
+}: {
+  title: string
+  description: string
+  path: string
+  image?: string
+}) {
   const d = snippet(description)
   const images = [{ url: image ?? "/opengraph-image", width: 1200, height: 630, alt: title }]
   return {
     title,
     description: d,
     alternates: { canonical: path },
-    openGraph: { type: "website" as const, locale: "en_US", siteName: site.name, title, description: d, url: path, images },
+    openGraph: {
+      type: "website" as const,
+      locale: "en_US",
+      siteName: site.name,
+      title,
+      description: d,
+      url: path,
+      images,
+    },
     twitter: { card: "summary_large_image" as const, title, description: d, images: [image ?? "/twitter-image"] },
   }
 }

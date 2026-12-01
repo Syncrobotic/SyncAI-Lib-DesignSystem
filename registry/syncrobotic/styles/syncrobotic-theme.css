@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.57.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.64.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -99,12 +99,12 @@
   --annotate-fade: 0.6; /* opacity of the previous version's marks; 1 in high contrast, where nothing is translucent */
 
   /* Heights */
-  --h-tag: 1.5rem;    /* 24 tag, not interactive */
-  --h-sm: 2.25rem;    /* 36 compact control: only where nothing is a touch screen. On touch it is 44, see below. */
-  --h-md: 2.75rem;    /* 44 default, minimum height of anything interactive */
-  --h-lg: 3rem;       /* 48 page primary action, dock tabs */
-  --h-row: 3.5rem;    /* 56 list row */
-  --h-stop: 3.5rem;   /* 56 emergency stop only */
+  --h-tag: 1.5rem; /* 24 tag, not interactive */
+  --h-sm: 2.25rem; /* 36 compact control: only where nothing is a touch screen. On touch it is 44, see below. */
+  --h-md: 2.75rem; /* 44 default, minimum height of anything interactive */
+  --h-lg: 3rem; /* 48 page primary action, dock tabs */
+  --h-row: 3.5rem; /* 56 list row */
+  --h-stop: 3.5rem; /* 56 emergency stop only */
   --h-thumb: calc(var(--h-stop) - 0.5rem); /* slide-to-release thumb: the stop less its 4 px inset, in every density */
 
   /* Tray: shared by the dynamic island and the dock. Outer radius 24 = inner radius 16 + padding 8 */
@@ -112,8 +112,8 @@
   --tray-gap: 0.5rem;
 
   /* Layout: vertical rhythm between sections of a marketing page. Product UI uses the 4–32 scale */
-  --space-section: 6rem;     /* 96 */
-  --space-section-sm: 4rem;  /* 64, phones */
+  --space-section: 6rem; /* 96 */
+  --space-section-sm: 4rem; /* 64, phones */
 
   /* Motion: only for state changes */
   --motion-fast: 120ms;
@@ -415,23 +415,23 @@
   /* Type scale: nine steps, every line height a multiple of 4. Inputs use base (16) so iOS does not zoom.
      Tailwind's own sizes are cleared first, so a size off this scale (text-6xl) produces nothing and lint reports it. */
   --text-*: initial;
-  --text-xs: 0.75rem;      /* caption 12/16 */
+  --text-xs: 0.75rem; /* caption 12/16 */
   --text-xs--line-height: 1rem;
-  --text-sm: 0.875rem;     /* label 14/20 */
+  --text-sm: 0.875rem; /* label 14/20 */
   --text-sm--line-height: 1.25rem;
-  --text-base: 1rem;       /* body 16/24 */
+  --text-base: 1rem; /* body 16/24 */
   --text-base--line-height: 1.5rem;
-  --text-lg: 1.125rem;     /* heading 18/24 */
+  --text-lg: 1.125rem; /* heading 18/24 */
   --text-lg--line-height: 1.5rem;
-  --text-xl: 1.25rem;      /* title 20/28 */
+  --text-xl: 1.25rem; /* title 20/28 */
   --text-xl--line-height: 1.75rem;
-  --text-2xl: 1.5rem;      /* figure 24/32: a number that leads a card */
+  --text-2xl: 1.5rem; /* figure 24/32: a number that leads a card */
   --text-2xl--line-height: 2rem;
-  --text-3xl: 1.75rem;     /* display 28/36 */
+  --text-3xl: 1.75rem; /* display 28/36 */
   --text-3xl--line-height: 2.25rem;
-  --text-4xl: 2.25rem;     /* hero on phones 36/40, marketing pages only */
+  --text-4xl: 2.25rem; /* hero on phones 36/40, marketing pages only */
   --text-4xl--line-height: 2.5rem;
-  --text-5xl: 3rem;        /* hero 48/52, marketing pages only */
+  --text-5xl: 3rem; /* hero 48/52, marketing pages only */
   --text-5xl--line-height: 3.25rem;
 
   /* Font weights: three only */
@@ -459,48 +459,103 @@
   --animate-expand: expand var(--motion-base) var(--ease-standard);
   --animate-collapse: collapse var(--motion-base) var(--ease-exit);
   @keyframes appear {
-    from { opacity: 0; transform: translateY(0.5rem); }
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
   }
   @keyframes disappear {
-    to { opacity: 0; }
+    to {
+      opacity: 0;
+    }
   }
   @keyframes fade-in {
-    from { opacity: 0; }
+    from {
+      opacity: 0;
+    }
   }
   /* Sheets float 8 px from the edge (plus the home indicator at the bottom), so they travel that much further to leave. */
-  @keyframes sheet-in-bottom { from { transform: translateY(calc(100% + 0.5rem + env(safe-area-inset-bottom))); } }
-  @keyframes sheet-out-bottom { to { transform: translateY(calc(100% + 0.5rem + env(safe-area-inset-bottom))); } }
-  @keyframes sheet-in-right { from { transform: translateX(calc(100% + 0.5rem)); } }
-  @keyframes sheet-out-right { to { transform: translateX(calc(100% + 0.5rem)); } }
-  @keyframes sheet-in-left { from { transform: translateX(calc(-100% - 0.5rem)); } }
-  @keyframes sheet-out-left { to { transform: translateX(calc(-100% - 0.5rem)); } }
+  @keyframes sheet-in-bottom {
+    from {
+      transform: translateY(calc(100% + 0.5rem + env(safe-area-inset-bottom)));
+    }
+  }
+  @keyframes sheet-out-bottom {
+    to {
+      transform: translateY(calc(100% + 0.5rem + env(safe-area-inset-bottom)));
+    }
+  }
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(calc(100% + 0.5rem));
+    }
+  }
+  @keyframes sheet-out-right {
+    to {
+      transform: translateX(calc(100% + 0.5rem));
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(calc(-100% - 0.5rem));
+    }
+  }
+  @keyframes sheet-out-left {
+    to {
+      transform: translateX(calc(-100% - 0.5rem));
+    }
+  }
   /* Accordion and Collapsible content: Radix measures the open height into one of these variables. */
   @keyframes expand {
-    from { height: 0; opacity: 0; }
-    to { height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height)); }
+    from {
+      height: 0;
+      opacity: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height));
+    }
   }
   @keyframes collapse {
-    from { height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height)); }
-    to { height: 0; opacity: 0; }
+    from {
+      height: var(--radix-accordion-content-height, var(--radix-collapsible-content-height));
+    }
+    to {
+      height: 0;
+      opacity: 0;
+    }
   }
 
   /* Skeleton: the whole group breathes over 1.2 s, no diagonal shimmer */
   /* A page load in flight: the bar creeps towards the end and never reaches it until the page is in (RouteProgress). */
   --animate-route-progress: route-progress 8s var(--ease-standard) forwards;
   @keyframes route-progress {
-    from { scale: 0.1 1; }
-    to { scale: 0.9 1; }
+    from {
+      scale: 0.1 1;
+    }
+    to {
+      scale: 0.9 1;
+    }
   }
   --animate-breath: breath 1.2s var(--ease-standard) infinite;
   @keyframes breath {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
   }
   /* The caret in a one-time-code box blinks like a native caret: on and off, no fade. */
   --animate-caret-blink: caret-blink 1s steps(1) infinite;
   @keyframes caret-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
   }
 }
 
@@ -569,7 +624,9 @@
    (compact density, the island, the dock and phone layouts included). */
 /* any-pointer: a touch laptop with a trackpad has a coarse pointer too, and its fingers still need 44. */
 @media (any-pointer: coarse) {
-  :root { --h-sm: var(--h-md); }
+  :root {
+    --h-sm: var(--h-md);
+  }
 }
 
 /* A fieldset is min-content wide by default, so fields inside it cannot shrink and push past a phone's edge. */
@@ -600,7 +657,9 @@
   textarea:autofill,
   select:-webkit-autofill,
   select:autofill {
-    transition: background-color 600000s step-end 0s, color 600000s step-end 0s !important;
+    transition:
+      background-color 600000s step-end 0s,
+      color 600000s step-end 0s !important;
     -webkit-text-fill-color: var(--foreground);
     caret-color: var(--foreground);
     /* Firefox tints a filled field with a filter instead. */
@@ -617,7 +676,8 @@
     height: 1.25rem;
     cursor: pointer;
     background-color: var(--muted-foreground);
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / 1rem no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+      center / 1rem no-repeat;
   }
   /* An input group with a button in it brings its own clear (or another action in that spot): one cross, not two. */
   [data-slot="input-group"]:has([data-slot="input-group-button"]) input[type="search"]::-webkit-search-cancel-button {
@@ -630,11 +690,11 @@
 
 /* Glove: work gloves need 48–56 px. Every interactive height steps up, the stop included. */
 [data-density="glove"] {
-  --h-sm: 3rem;    /* 48 */
-  --h-md: 3rem;    /* 48 */
-  --h-lg: 3.5rem;  /* 56 */
-  --h-row: 4rem;   /* 64 */
-  --h-stop: 4rem;  /* 64 */
+  --h-sm: 3rem; /* 48 */
+  --h-md: 3rem; /* 48 */
+  --h-lg: 3.5rem; /* 56 */
+  --h-row: 4rem; /* 64 */
+  --h-stop: 4rem; /* 64 */
 }
 
 /* Compact: a control-room console with a mouse: 36 px controls, 40 px rows. Only with a fine pointer; on a touch
@@ -642,21 +702,35 @@
 @media (pointer: fine) and (not (any-pointer: coarse)) {
   [data-density="compact"] {
     --h-md: 2.25rem; /* 36 */
-    --h-lg: 2.5rem;  /* 40 */
+    --h-lg: 2.5rem; /* 40 */
     --h-row: 2.5rem; /* 40 */
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-breath { animation: none; }
-  .animate-route-progress { animation: none; }
-  .animate-caret-blink { animation: none; }
+  .animate-breath {
+    animation: none;
+  }
+  .animate-route-progress {
+    animation: none;
+  }
+  .animate-caret-blink {
+    animation: none;
+  }
   /* Loops are only for waiting (Spinner, skeleton breath, caret); without motion the spinner stands still and the label
      says it is working. */
-  .animate-spin { animation: none; }
-  .press:active { scale: none; }
+  .animate-spin {
+    animation: none;
+  }
+  .press:active {
+    scale: none;
+  }
   /* State still changes; it does not travel. */
-  @keyframes appear { from { opacity: 0; } }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
   :root {
     --motion-fast: 0.01ms;
     --motion-base: 0.01ms;

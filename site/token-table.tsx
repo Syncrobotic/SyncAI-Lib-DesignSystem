@@ -10,8 +10,18 @@ import { cn } from "@/lib/utils"
  * table's --c1… variables, drawn by CSS and silent to screen readers, which hear the table's own headers. On the phone a
  * cell after the first is a box beside its name, so an element in it is wrapped inline in a text-sm box.
  */
-export function TokenTable({ head, rows, className }: { head: string[]; rows: React.ReactNode[][]; /** Styles for the cells, set once (`[&_td:nth-child(2)]:font-mono`) instead of on every row. */ className?: string }) {
-  const names = Object.fromEntries(head.slice(1).map((h, j) => [`--c${j + 1}`, JSON.stringify(h)])) as React.CSSProperties
+export function TokenTable({
+  head,
+  rows,
+  className,
+}: {
+  head: string[]
+  rows: React.ReactNode[][]
+  /** Styles for the cells, set once (`[&_td:nth-child(2)]:font-mono`) instead of on every row. */ className?: string
+}) {
+  const names = Object.fromEntries(
+    head.slice(1).map((h, j) => [`--c${j + 1}`, JSON.stringify(h)]),
+  ) as React.CSSProperties
   return (
     <div className={cn("token-table", className)}>
       <table style={names}>

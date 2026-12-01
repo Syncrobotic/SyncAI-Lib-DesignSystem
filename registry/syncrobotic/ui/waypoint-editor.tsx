@@ -1,4 +1,4 @@
-// @syncrobotic/waypoint-editor v0.53.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
+// @syncrobotic/waypoint-editor v0.64.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,15 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
-import { RobotMap, pointInPolygon, type RobotMapLabels, type RobotMapPoint, type RobotMapProps, type RobotMapWaypointEdit, type RobotMapZone } from "@/registry/syncrobotic/ui/robot-map"
+import {
+  RobotMap,
+  pointInPolygon,
+  type RobotMapLabels,
+  type RobotMapPoint,
+  type RobotMapProps,
+  type RobotMapWaypointEdit,
+  type RobotMapZone,
+} from "@/registry/syncrobotic/ui/robot-map"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Sortable, SortableHandle, SortableItem, SortablePosition } from "@/registry/syncrobotic/ui/sortable"
@@ -23,7 +31,12 @@ import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 export type WaypointCoordinate = { kind: "plan"; x: number; y: number } | { kind: "geo"; lat: number; lon: number }
 
 /** What the robot does on arriving: nothing, wait a number of seconds, dock, take a photo, or an action of the app's own. */
-export type WaypointAction = { type: "none" } | { type: "wait"; seconds: number } | { type: "dock" } | { type: "photo" } | { type: "custom"; name: string }
+export type WaypointAction =
+  | { type: "none" }
+  | { type: "wait"; seconds: number }
+  | { type: "dock" }
+  | { type: "photo" }
+  | { type: "custom"; name: string }
 export type WaypointActionType = WaypointAction["type"]
 
 export type Waypoint = {
@@ -125,7 +138,8 @@ export type WaypointEditorLabels = {
   details: string
 }
 
-const num = (n: number, locale: string | undefined, digits = 1) => formatNumber(n, { locale, minimumFractionDigits: digits, maximumFractionDigits: digits })
+const num = (n: number, locale: string | undefined, digits = 1) =>
+  formatNumber(n, { locale, minimumFractionDigits: digits, maximumFractionDigits: digits })
 
 export const defaultWaypointEditorLabels: WaypointEditorLabels = {
   name: "Route",
@@ -160,7 +174,15 @@ export const defaultWaypointEditorLabels: WaypointEditorLabels = {
   geoPosition: (lat, lon, locale) => `${num(lat, locale, 6)}, ${num(lon, locale, 6)}`,
   headingShort: (deg, locale) => `facing ${formatCount(Math.round(deg), { locale })}°`,
   actionShort: (a, locale) =>
-    a.type === "wait" ? `Wait ${formatNumber(a.seconds, { locale })} s` : a.type === "dock" ? "Dock" : a.type === "photo" ? "Photo" : a.type === "custom" ? a.name || "Custom action" : "",
+    a.type === "wait"
+      ? `Wait ${formatNumber(a.seconds, { locale })} s`
+      : a.type === "dock"
+        ? "Dock"
+        : a.type === "photo"
+          ? "Photo"
+          : a.type === "custom"
+            ? a.name || "Custom action"
+            : "",
   dwellShort: (s, locale) => `stay ${formatNumber(s, { locale })} s`,
   problem: (p, min, locale) =>
     p.kind === "noName"
@@ -183,7 +205,9 @@ export const defaultWaypointEditorLabels: WaypointEditorLabels = {
     if (t < 60) return `about ${formatCount(t, { locale })} s`
     const h = Math.floor(t / 3600)
     const m = Math.floor((t % 3600) / 60)
-    return h ? `about ${formatCount(h, { locale })} h ${formatCount(m, { locale })} min` : `about ${formatCount(m, { locale })} min ${formatCount(t % 60, { locale })} s`
+    return h
+      ? `about ${formatCount(h, { locale })} h ${formatCount(m, { locale })} min`
+      : `about ${formatCount(m, { locale })} min ${formatCount(t % 60, { locale })} s`
   },
   unsaved: "Unsaved changes",
   saved: "No unsaved changes",
@@ -195,7 +219,8 @@ export const defaultWaypointEditorLabels: WaypointEditorLabels = {
   saveFailed: "The route could not be saved. Try again.",
   savedNotice: "Route saved",
   discarded: "Changes discarded",
-  problems: (n, locale) => (n === 0 ? "No problems left" : n === 1 ? "1 problem" : `${formatCount(n, { locale })} problems`),
+  problems: (n, locale) =>
+    n === 0 ? "No problems left" : n === 1 ? "1 problem" : `${formatCount(n, { locale })} problems`,
   added: (name, n) => `${name} added as waypoint ${n}`,
   duplicated: (name, n) => `${name} added as waypoint ${n}`,
   readOnly: "View only: you cannot change this route.",
@@ -206,7 +231,8 @@ export const defaultWaypointEditorLabels: WaypointEditorLabels = {
 // Measuring and checking a route: pure, exported for the app's own summaries and for a server that checks again.
 // ---------------------------------------------------------------------------------------------------------------------
 
-const finite = (c: WaypointCoordinate) => (c.kind === "plan" ? Number.isFinite(c.x) && Number.isFinite(c.y) : Number.isFinite(c.lat) && Number.isFinite(c.lon))
+const finite = (c: WaypointCoordinate) =>
+  c.kind === "plan" ? Number.isFinite(c.x) && Number.isFinite(c.y) : Number.isFinite(c.lat) && Number.isFinite(c.lon)
 
 /**
  * Metres between two places: straight on the plan, great-circle (haversine, mean Earth radius) between two geo points.
@@ -235,7 +261,8 @@ export function routeDistance(waypoints: readonly Pick<Waypoint, "at">[]): numbe
 }
 
 /** Seconds the robot spends at a waypoint: the wait action's seconds and the dwell. */
-const stay = (w: Pick<Waypoint, "action" | "dwell">) => (w.action.type === "wait" ? Math.max(0, w.action.seconds || 0) : 0) + Math.max(0, w.dwell ?? 0)
+const stay = (w: Pick<Waypoint, "action" | "dwell">) =>
+  (w.action.type === "wait" ? Math.max(0, w.action.seconds || 0) : 0) + Math.max(0, w.dwell ?? 0)
 
 /** Seconds to drive the route at `speed` (m/s) and stay at each waypoint. Docking and photos take what the app says in `dwell`. */
 export function routeDuration(waypoints: readonly Pick<Waypoint, "at" | "action" | "dwell">[], speed: number): number {
@@ -270,9 +297,15 @@ export function validateWaypoints(waypoints: readonly Waypoint[], rules: Waypoin
     }
     if (w.at.kind === "plan") {
       const { x, y } = w.at
-      if ((width !== undefined && (x < 0 || x > width)) || (height !== undefined && (y < 0 || y > height))) out.push({ ...base, kind: "outside" })
+      if ((width !== undefined && (x < 0 || x > width)) || (height !== undefined && (y < 0 || y > height)))
+        out.push({ ...base, kind: "outside" })
       const zone = keepOut.find((z) => pointInPolygon([x, y], z.points))
-      if (zone) out.push({ ...base, kind: "keepOut", ...(zone.label ?? unnamedZone ? { zone: zone.label ?? unnamedZone } : {}) })
+      if (zone)
+        out.push({
+          ...base,
+          kind: "keepOut",
+          ...((zone.label ?? unnamedZone) ? { zone: zone.label ?? unnamedZone } : {}),
+        })
     }
     const prev = waypoints[index - 1]
     if (prev && finite(prev.at)) {
@@ -284,7 +317,8 @@ export function validateWaypoints(waypoints: readonly Waypoint[], rules: Waypoin
 }
 
 /** Whether two routes are the same, field by field. */
-const sameRoute = (a: readonly Waypoint[], b: readonly Waypoint[]) => a === b || (a.length === b.length && a.every((w, i) => JSON.stringify(w) === JSON.stringify(b[i])))
+const sameRoute = (a: readonly Waypoint[], b: readonly Waypoint[]) =>
+  a === b || (a.length === b.length && a.every((w, i) => JSON.stringify(w) === JSON.stringify(b[i])))
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The draft: the route being edited and the selected waypoint, in one reducer, so an edit and the selection that follows
@@ -306,7 +340,10 @@ const planOnly = (draft: readonly Waypoint[]) => draft.filter((w) => w.at.kind =
 function reduce(state: State, action: Action): State {
   switch (action.type) {
     case "replace":
-      return { draft: action.draft, selected: action.draft.some((w) => w.id === state.selected) ? state.selected : null }
+      return {
+        draft: action.draft,
+        selected: action.draft.some((w) => w.id === state.selected) ? state.selected : null,
+      }
     case "update":
       return { ...state, draft: state.draft.map((w) => (w.id === action.id ? { ...w, ...action.patch } : w)) }
     case "insert": {
@@ -315,15 +352,24 @@ function reduce(state: State, action: Action): State {
       return { draft, selected: action.waypoint.id }
     }
     case "remove":
-      return { draft: state.draft.filter((w) => w.id !== action.id), selected: state.selected === action.id ? null : state.selected }
+      return {
+        draft: state.draft.filter((w) => w.id !== action.id),
+        selected: state.selected === action.id ? null : state.selected,
+      }
     case "movePlan": {
       const target = planOnly(state.draft)[action.index]
       if (!target) return state
       const [x, y] = action.point
-      return { ...state, draft: state.draft.map((w) => (w.id === target.id ? { ...w, at: { kind: "plan", x, y } } : w)) }
+      return {
+        ...state,
+        draft: state.draft.map((w) => (w.id === target.id ? { ...w, at: { kind: "plan", x, y } } : w)),
+      }
     }
     case "selectPlan":
-      return { ...state, selected: action.index === null ? null : (planOnly(state.draft)[action.index]?.id ?? state.selected) }
+      return {
+        ...state,
+        selected: action.index === null ? null : (planOnly(state.draft)[action.index]?.id ?? state.selected),
+      }
     case "select":
       return { ...state, selected: action.id }
   }
@@ -420,8 +466,15 @@ export function WaypointEditor({
   locale,
   className,
 }: WaypointEditorProps) {
-  const labels = { ...defaultWaypointEditorLabels, ...given, actions: { ...defaultWaypointEditorLabels.actions, ...given?.actions } }
-  const [state, dispatch] = React.useReducer(reduce, { draft: defaultDraft ?? value, selected: defaultSelected ?? null })
+  const labels = {
+    ...defaultWaypointEditorLabels,
+    ...given,
+    actions: { ...defaultWaypointEditorLabels.actions, ...given?.actions },
+  }
+  const [state, dispatch] = React.useReducer(reduce, {
+    draft: defaultDraft ?? value,
+    selected: defaultSelected ?? null,
+  })
   const { draft, selected } = state
   // The route the draft is measured against: `value`, or the draft as it was last saved, until a new `value` arrives.
   const [base, setBase] = React.useState(value)
@@ -446,11 +499,25 @@ export function WaypointEditor({
 
   const width = map?.width ?? (map?.grid ? map.grid.width * map.grid.resolution : undefined)
   const height = map?.height ?? (map?.grid ? map.grid.height * map.grid.resolution : undefined)
-  const problems = validateWaypoints(draft, { width, height, zones: map?.zones, minSpacing, unnamedZone: map?.labels?.zoneKind?.restricted ?? "a no-entry zone" })
+  const problems = validateWaypoints(draft, {
+    width,
+    height,
+    zones: map?.zones,
+    minSpacing,
+    unnamedZone: map?.labels?.zoneKind?.restricted ?? "a no-entry zone",
+  })
   const problemsOf = (id: string) => problems.filter((p) => p.id === id)
   const distance = routeDistance(draft)
   const duration = speed ? routeDuration(draft, speed) : undefined
-  const reason = readOnly ? null : !dirty ? labels.noChanges : draft.length === 0 ? labels.needsWaypoint : problems.length ? labels.blocked(problems.length, locale) : null
+  const reason = readOnly
+    ? null
+    : !dirty
+      ? labels.noChanges
+      : draft.length === 0
+        ? labels.needsWaypoint
+        : problems.length
+          ? labels.blocked(problems.length, locale)
+          : null
 
   const onDirty = React.useEffectEvent((d: boolean) => onDirtyChange?.(d))
   React.useEffect(() => {
@@ -475,13 +542,17 @@ export function WaypointEditor({
       root.current.querySelector<HTMLElement>('[data-slot="waypoint-editor-add"]')?.focus()
       return
     }
-    const row = [...root.current.querySelectorAll<HTMLElement>("[data-waypoint-id]")].find((el) => el.dataset.waypointId === f.id)
+    const row = [...root.current.querySelectorAll<HTMLElement>("[data-waypoint-id]")].find(
+      (el) => el.dataset.waypointId === f.id,
+    )
     row?.querySelector<HTMLElement>(f.part === "name" ? 'input[name="name"]' : '[data-slot="waypoint-row"]')?.focus()
   })
   // A waypoint selected on the map comes into view in the list.
   React.useEffect(() => {
     if (!selected || !root.current) return
-    const row = [...root.current.querySelectorAll<HTMLElement>("[data-waypoint-id]")].find((el) => el.dataset.waypointId === selected)
+    const row = [...root.current.querySelectorAll<HTMLElement>("[data-waypoint-id]")].find(
+      (el) => el.dataset.waypointId === selected,
+    )
     row?.scrollIntoView?.({ block: "nearest" })
   }, [selected])
 
@@ -493,7 +564,8 @@ export function WaypointEditor({
   const placeFor = (at: number): WaypointCoordinate => {
     const prev = draft[at - 1]?.at
     const next = draft[at]?.at
-    if (prev?.kind === "plan" && next?.kind === "plan") return { kind: "plan", x: (prev.x + next.x) / 2, y: (prev.y + next.y) / 2 }
+    if (prev?.kind === "plan" && next?.kind === "plan")
+      return { kind: "plan", x: (prev.x + next.x) / 2, y: (prev.y + next.y) / 2 }
     if (prev?.kind === "geo") return { kind: "geo", lat: prev.lat, lon: prev.lon + 0.0001 }
     if (prev?.kind === "plan") {
       const step = Math.max(1, 2 * minSpacing)
@@ -515,14 +587,23 @@ export function WaypointEditor({
     dispatch({ type: "remove", id: w.id })
     const after = draft[at + 1] ?? draft[at - 1]
     focusNext.current = after ? { id: after.id, part: "row" } : "add"
-    toast({ title: labels.removed(w.name || labels.defaultName(at + 1)), action: { label: labels.undo, onClick: () => dispatch({ type: "insert", index: at, waypoint: w }) } })
+    toast({
+      title: labels.removed(w.name || labels.defaultName(at + 1)),
+      action: { label: labels.undo, onClick: () => dispatch({ type: "insert", index: at, waypoint: w }) },
+    })
   }
   const duplicate = (w: Waypoint) => {
     const at = draft.findIndex((d) => d.id === w.id)
     // Beside the original, not on it, which would be too close to save.
     const step = Math.max(1, 2 * minSpacing)
     const place: WaypointCoordinate =
-      w.at.kind === "plan" ? { kind: "plan", x: width !== undefined && w.at.x + step > width ? Math.max(0, w.at.x - step) : w.at.x + step, y: w.at.y } : { ...w.at, lon: w.at.lon + 0.0001 }
+      w.at.kind === "plan"
+        ? {
+            kind: "plan",
+            x: width !== undefined && w.at.x + step > width ? Math.max(0, w.at.x - step) : w.at.x + step,
+            y: w.at.y,
+          }
+        : { ...w.at, lon: w.at.lon + 0.0001 }
     const copy: Waypoint = { ...w, id: newId(), name: labels.copyName(w.name), at: place }
     dispatch({ type: "insert", index: at + 1, waypoint: copy })
     focusNext.current = { id: copy.id, part: "row" }
@@ -533,7 +614,16 @@ export function WaypointEditor({
     else if (edit.type === "add") {
       const [x, y] = edit.point
       // The map adds at the end of its points, which is the end of the route.
-      dispatch({ type: "insert", index: draft.length, waypoint: { id: newId(), name: labels.defaultName(draft.length + 1), at: { kind: "plan", x, y }, action: { type: "none" } } })
+      dispatch({
+        type: "insert",
+        index: draft.length,
+        waypoint: {
+          id: newId(),
+          name: labels.defaultName(draft.length + 1),
+          at: { kind: "plan", x, y },
+          action: { type: "none" },
+        },
+      })
     } else {
       const w = plan[edit.index]
       if (w) removeOne(w)
@@ -561,7 +651,10 @@ export function WaypointEditor({
     if (dirty) {
       const before = draft
       dispatch({ type: "replace", draft: base })
-      toast({ title: labels.discarded, action: { label: labels.undo, onClick: () => dispatch({ type: "replace", draft: before }) } })
+      toast({
+        title: labels.discarded,
+        action: { label: labels.undo, onClick: () => dispatch({ type: "replace", draft: before }) },
+      })
     }
     setSaveFailed(false)
     onCancel?.()
@@ -593,7 +686,12 @@ export function WaypointEditor({
   const selectedWaypoint = index >= 0 ? draft[index] : undefined
 
   return (
-    <div ref={root} data-slot="waypoint-editor" data-dirty={dirty || undefined} className={cn("@container flex w-full min-w-0 flex-col gap-4", className)}>
+    <div
+      ref={root}
+      data-slot="waypoint-editor"
+      data-dirty={dirty || undefined}
+      className={cn("@container flex w-full min-w-0 flex-col gap-4", className)}
+    >
       <p data-slot="waypoint-editor-announce" aria-live="polite" className="sr-only">
         {said}
       </p>
@@ -602,13 +700,26 @@ export function WaypointEditor({
       </p>
       {map && (
         // One pane at a time on a narrow editor: the list first, the map a tab. Side by side from 768 px.
-        <SegmentedControl value={tab} onValueChange={(v) => setTab(v as "list" | "map")} aria-label={labels.showAs} className="@3xl:hidden">
+        <SegmentedControl
+          value={tab}
+          onValueChange={(v) => setTab(v as "list" | "map")}
+          aria-label={labels.showAs}
+          className="@3xl:hidden"
+        >
           <SegmentedControlItem value="list">{labels.listTab}</SegmentedControlItem>
           <SegmentedControlItem value="map">{labels.mapTab}</SegmentedControlItem>
         </SegmentedControl>
       )}
-      <div className={cn("grid min-w-0 gap-4", map && "@3xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]")}>
-        <section aria-label={labels.name} className={cn("flex min-w-0 flex-col gap-3", map && tab !== "list" && "hidden @3xl:flex")}>
+      <div
+        className={cn(
+          "grid min-w-0 gap-4",
+          map && "@3xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] @5xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]",
+        )}
+      >
+        <section
+          aria-label={labels.name}
+          className={cn("flex min-w-0 flex-col gap-3", map && tab !== "list" && "hidden @3xl:flex")}
+        >
           <div className="flex min-h-(--h-sm) flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-muted-foreground tabular-nums">{labels.count(draft.length, locale)}</p>
             {!readOnly && (
@@ -624,7 +735,12 @@ export function WaypointEditor({
               <EmptyState size="inline" icon={Waypoints} title={labels.empty} />
             </div>
           ) : (
-            <Sortable value={draft} onValueChange={(next) => dispatch({ type: "replace", draft: next })} getId={(w) => w.id} getLabel={(w) => w.name || labels.defaultName(draft.indexOf(w) + 1)}>
+            <Sortable
+              value={draft}
+              onValueChange={(next) => dispatch({ type: "replace", draft: next })}
+              getId={(w) => w.id}
+              getLabel={(w) => w.name || labels.defaultName(draft.indexOf(w) + 1)}
+            >
               {draft.map((w, i) => {
                 const isSelected = w.id === selected
                 const own = problemsOf(w.id)
@@ -636,7 +752,10 @@ export function WaypointEditor({
                       data-waypoint-id={w.id}
                       data-state={isSelected ? "selected" : undefined}
                       // Selected: a 2 px ink ring all round, as a graph node. Never a one-sided border: the corners bend it into a crescent.
-                      className={cn("flex flex-col rounded-sm bg-card ring-inset", isSelected ? "ring-2 ring-foreground" : "ring-1 ring-border")}
+                      className={cn(
+                        "flex flex-col rounded-sm bg-card ring-inset",
+                        isSelected ? "ring-2 ring-foreground" : "ring-1 ring-border",
+                      )}
                     >
                       <div className="flex min-h-(--h-row) items-center gap-1 pr-1 pl-1">
                         {!readOnly && <SortableHandle label={labels.move(name)} />}
@@ -647,7 +766,7 @@ export function WaypointEditor({
                           aria-controls={isSelected ? detailsId : undefined}
                           aria-describedby={readOnly ? undefined : keysId}
                           className={cn(
-                            "press flex min-h-(--h-md) min-w-0 flex-1 items-start gap-3 rounded-xs px-2 py-2 text-left hover:bg-accent",
+                            "flex min-h-(--h-md) min-w-0 flex-1 press items-start gap-3 rounded-xs px-2 py-2 text-left hover:bg-accent",
                             "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                             readOnly && "pl-3",
                           )}
@@ -660,11 +779,22 @@ export function WaypointEditor({
                             }
                           }}
                         >
-                          <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-xs bg-muted font-mono text-xs font-medium tabular-nums">
+                          <span
+                            aria-hidden="true"
+                            className="flex size-6 shrink-0 items-center justify-center rounded-xs bg-muted font-mono text-xs font-medium tabular-nums"
+                          >
                             <SortablePosition />
                           </span>
                           <span className="flex min-w-0 flex-1 flex-col gap-1">
-                            <span className={cn("truncate text-sm", isSelected ? "font-bold" : "font-medium", !w.name && "text-muted-foreground")}>{name}</span>
+                            <span
+                              className={cn(
+                                "truncate text-sm",
+                                isSelected ? "font-bold" : "font-medium",
+                                !w.name && "text-muted-foreground",
+                              )}
+                            >
+                              {name}
+                            </span>
                             <span className="text-xs text-muted-foreground tabular-nums">
                               {summary(w).map((part, k) => (
                                 <React.Fragment key={k}>
@@ -674,9 +804,18 @@ export function WaypointEditor({
                               ))}
                             </span>
                             {own.length > 0 && (
-                              <span data-slot="waypoint-problems" className="flex items-start gap-2 text-xs text-warning">
+                              <span
+                                data-slot="waypoint-problems"
+                                className="flex items-start gap-2 text-xs text-warning"
+                              >
                                 <svg aria-hidden="true" viewBox="0 0 12 12" className="mt-px size-3 shrink-0">
-                                  <path d="M6 2.2 10.2 9.6H1.8Z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+                                  <path
+                                    d="M6 2.2 10.2 9.6H1.8Z"
+                                    fill="currentColor"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinejoin="round"
+                                  />
                                 </svg>
                                 <span>{own.map((p) => labels.problem(p, minSpacing, locale)).join(" · ")}</span>
                               </span>
@@ -685,11 +824,24 @@ export function WaypointEditor({
                         </button>
                       </div>
                       {isSelected && (
-                        <div id={detailsId} role="group" aria-label={name} className="animate-appear flex flex-col gap-4 border-t border-border px-3 pt-3 pb-4">
+                        <div
+                          id={detailsId}
+                          role="group"
+                          aria-label={name}
+                          className="flex animate-appear flex-col gap-4 border-t border-border px-3 pt-3 pb-4"
+                        >
                           {readOnly ? (
                             <ReadOnlyDetails w={w} labels={labels} locale={locale} />
                           ) : (
-                            <Details w={w} own={own} labels={labels} update={update} width={width} height={height} locale={locale} />
+                            <Details
+                              w={w}
+                              own={own}
+                              labels={labels}
+                              update={update}
+                              width={width}
+                              height={height}
+                              locale={locale}
+                            />
                           )}
                           {!readOnly && (
                             <div className="flex flex-wrap gap-2">
@@ -714,7 +866,12 @@ export function WaypointEditor({
         </section>
         {map && (
           // Side by side, the map stays in view while a long list scrolls past it.
-          <div className={cn("flex min-w-0 flex-col gap-3 @3xl:sticky @3xl:top-2 @3xl:self-start", tab !== "map" && "hidden @3xl:flex")}>
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-3 @3xl:sticky @3xl:top-2 @3xl:self-start",
+              tab !== "map" && "hidden @3xl:flex",
+            )}
+          >
             {mapView}
             {/* Narrow, the list is a tab away: the selected waypoint in one line, and a way to its details. */}
             {selectedWaypoint && (
@@ -743,7 +900,12 @@ export function WaypointEditor({
 
       <div
         data-slot="waypoint-editor-summary"
-        className={cn("flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-md px-4 py-3", readOnly ? "bg-card ring-1 ring-border" : "sticky bottom-2 z-10 bg-float shadow-float ring-1 ring-edge backdrop-blur-xl")}
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-md px-4 py-3",
+          readOnly
+            ? "bg-card ring-1 ring-border"
+            : "sticky bottom-2 z-10 bg-float shadow-float ring-1 ring-edge backdrop-blur-xl",
+        )}
       >
         <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
           <div className="flex flex-col">
@@ -759,9 +921,22 @@ export function WaypointEditor({
         </dl>
         {!readOnly && (
           <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2">
-            <p id={reasonId} data-slot="waypoint-editor-status" className={cn("flex items-center gap-2 text-sm", saveFailed ? "text-danger" : dirty ? "font-medium" : "text-muted-foreground")}>
+            <p
+              id={reasonId}
+              data-slot="waypoint-editor-status"
+              className={cn(
+                "flex items-center gap-2 text-sm",
+                saveFailed ? "text-danger" : dirty ? "font-medium" : "text-muted-foreground",
+              )}
+            >
               {saveFailed && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
-              {saveFailed ? labels.saveFailed : dirty ? (reason && reason !== labels.noChanges ? `${labels.unsaved} · ${reason}` : labels.unsaved) : labels.saved}
+              {saveFailed
+                ? labels.saveFailed
+                : dirty
+                  ? reason && reason !== labels.noChanges
+                    ? `${labels.unsaved} · ${reason}`
+                    : labels.unsaved
+                  : labels.saved}
             </p>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" disabled={(!dirty && !onCancel) || saving} onClick={cancel}>
@@ -801,11 +976,20 @@ function Details({
   const a = w.action
   const setAction = (type: WaypointActionType) =>
     update(w.id, {
-      action: type === "wait" ? { type, seconds: a.type === "wait" ? a.seconds : 30 } : type === "custom" ? { type, name: a.type === "custom" ? a.name : "" } : { type },
+      action:
+        type === "wait"
+          ? { type, seconds: a.type === "wait" ? a.seconds : 30 }
+          : type === "custom"
+            ? { type, name: a.type === "custom" ? a.name : "" }
+            : { type },
     })
   return (
     <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-      <Field label={labels.fieldName} error={nameProblem && labels.problem(nameProblem, 0, locale)} className="col-span-2">
+      <Field
+        label={labels.fieldName}
+        error={nameProblem && labels.problem(nameProblem, 0, locale)}
+        className="col-span-2"
+      >
         <Input name="name" value={w.name} autoComplete="off" onChange={(e) => update(w.id, { name: e.target.value })} />
       </Field>
       {w.at.kind === "plan" ? (
@@ -836,10 +1020,26 @@ function Details({
       ) : (
         <>
           <Field label={labels.lat}>
-            <NumberField value={w.at.lat} min={-90} max={90} step={0.000001} unit="°" onValueChange={(v) => v !== null && w.at.kind === "geo" && update(w.id, { at: { ...w.at, lat: v } })} className="w-full" />
+            <NumberField
+              value={w.at.lat}
+              min={-90}
+              max={90}
+              step={0.000001}
+              unit="°"
+              onValueChange={(v) => v !== null && w.at.kind === "geo" && update(w.id, { at: { ...w.at, lat: v } })}
+              className="w-full"
+            />
           </Field>
           <Field label={labels.lon}>
-            <NumberField value={w.at.lon} min={-180} max={180} step={0.000001} unit="°" onValueChange={(v) => v !== null && w.at.kind === "geo" && update(w.id, { at: { ...w.at, lon: v } })} className="w-full" />
+            <NumberField
+              value={w.at.lon}
+              min={-180}
+              max={180}
+              step={0.000001}
+              unit="°"
+              onValueChange={(v) => v !== null && w.at.kind === "geo" && update(w.id, { at: { ...w.at, lon: v } })}
+              className="w-full"
+            />
           </Field>
         </>
       )}
@@ -871,25 +1071,56 @@ function Details({
       </Field>
       {a.type === "wait" && (
         <Field label={labels.waitFor}>
-          <NumberField value={a.seconds} min={0} step={1} largeStep={30} unit="s" onValueChange={(v) => update(w.id, { action: { type: "wait", seconds: v ?? 0 } })} className="w-full" />
+          <NumberField
+            value={a.seconds}
+            min={0}
+            step={1}
+            largeStep={30}
+            unit="s"
+            onValueChange={(v) => update(w.id, { action: { type: "wait", seconds: v ?? 0 } })}
+            className="w-full"
+          />
         </Field>
       )}
       {a.type === "custom" && (
         <Field label={labels.customName} error={actionProblem && labels.problem(actionProblem, 0, locale)}>
-          <Input value={a.name} autoComplete="off" onChange={(e) => update(w.id, { action: { type: "custom", name: e.target.value } })} />
+          <Input
+            value={a.name}
+            autoComplete="off"
+            onChange={(e) => update(w.id, { action: { type: "custom", name: e.target.value } })}
+          />
         </Field>
       )}
       <Field label={labels.dwell} hint={labels.dwellHint} className="col-span-2">
-        <NumberField value={w.dwell ?? 0} min={0} step={1} largeStep={30} unit="s" onValueChange={(v) => update(w.id, { dwell: v ?? 0 })} className="w-full" />
+        <NumberField
+          value={w.dwell ?? 0}
+          min={0}
+          step={1}
+          largeStep={30}
+          unit="s"
+          onValueChange={(v) => update(w.id, { dwell: v ?? 0 })}
+          className="w-full"
+        />
       </Field>
     </div>
   )
 }
 
 /** The same facts for a viewer, as text. */
-function ReadOnlyDetails({ w, labels, locale }: { w: Waypoint; labels: WaypointEditorLabels; locale: string | undefined }) {
+function ReadOnlyDetails({
+  w,
+  labels,
+  locale,
+}: {
+  w: Waypoint
+  labels: WaypointEditorLabels
+  locale: string | undefined
+}) {
   const rows: [string, string][] = [
-    [w.at.kind === "plan" ? `${labels.x}, ${labels.y}` : `${labels.lat}, ${labels.lon}`, w.at.kind === "plan" ? labels.position(w.at.x, w.at.y, locale) : labels.geoPosition(w.at.lat, w.at.lon, locale)],
+    [
+      w.at.kind === "plan" ? `${labels.x}, ${labels.y}` : `${labels.lat}, ${labels.lon}`,
+      w.at.kind === "plan" ? labels.position(w.at.x, w.at.y, locale) : labels.geoPosition(w.at.lat, w.at.lon, locale),
+    ],
     [labels.heading, w.heading === undefined ? "—" : `${formatCount(Math.round(w.heading), { locale })}°`],
     [labels.action, w.action.type === "none" ? labels.actions.none : labels.actionShort(w.action, locale)],
     [labels.dwell, `${formatNumber(w.dwell ?? 0, { locale })} s`],

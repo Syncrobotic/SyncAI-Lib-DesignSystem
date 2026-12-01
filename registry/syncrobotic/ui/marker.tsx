@@ -1,4 +1,4 @@
-// @syncrobotic/marker v0.58.0 · update: npx shadcn add @syncrobotic/marker --overwrite
+// @syncrobotic/marker v0.64.0 · update: npx shadcn add @syncrobotic/marker --overwrite
 import * as React from "react"
 import { type Status, StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
 import { cn } from "@/lib/utils"
@@ -82,7 +82,9 @@ export function MarkerRow({
       {/* The title stays in the text colour: status colour is for the glyph only. */}
       <span className="shrink-0 font-medium">
         {title}
-        {(status === "danger" || status === "warning") && <span className="sr-only"> {status === "danger" ? "failed" : "warning"}</span>}
+        {(status === "danger" || status === "warning") && (
+          <span className="sr-only"> {status === "danger" ? "failed" : "warning"}</span>
+        )}
       </span>
       {detail && <span className="min-w-0 truncate font-mono text-xs text-muted-foreground">{detail}</span>}
       {children}

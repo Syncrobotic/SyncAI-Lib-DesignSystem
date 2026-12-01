@@ -1,4 +1,4 @@
-// @syncrobotic/streaming-chart v0.53.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
+// @syncrobotic/streaming-chart v0.64.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -125,7 +125,12 @@ export const defaultStreamingChartLabels: StreamingChartLabels = {
   resume: "Resume",
   jumpToLive: "Jump to live",
   window: "Time window",
-  windowOption: (ms) => (ms < 60_000 ? `${Math.round(ms / 1000)} s` : ms < 3_600_000 ? `${Math.round(ms / 60_000)} min` : `${Math.round(ms / 3_600_000)} h`),
+  windowOption: (ms) =>
+    ms < 60_000
+      ? `${Math.round(ms / 1000)} s`
+      : ms < 3_600_000
+        ? `${Math.round(ms / 60_000)} min`
+        : `${Math.round(ms / 3_600_000)} h`,
   view: "Show as",
   viewOptions: "View options",
   chart: "Chart",
@@ -230,8 +235,13 @@ export function streamingTimeStep(windowMs: number, maxTicks = 6): number {
 }
 
 /** Round bounds and ticks for a value range: steps of 1, 2, 2.5 or 5 × 10ⁿ, about `count` intervals. */
-export function streamingNiceScale(min: number, max: number, count = 4): { min: number; max: number; step: number; ticks: number[] } {
-  if (!Number.isFinite(min) || !Number.isFinite(max)) return { min: 0, max: 1, step: 0.25, ticks: [0, 0.25, 0.5, 0.75, 1] }
+export function streamingNiceScale(
+  min: number,
+  max: number,
+  count = 4,
+): { min: number; max: number; step: number; ticks: number[] } {
+  if (!Number.isFinite(min) || !Number.isFinite(max))
+    return { min: 0, max: 1, step: 0.25, ticks: [0, 0.25, 0.5, 0.75, 1] }
   if (max < min) [min, max] = [max, min]
   if (max === min) {
     const spread = Math.abs(max) > 0 ? Math.abs(max) * 0.1 : 1
@@ -275,7 +285,16 @@ const LEGEND_EVERY_MS = 250
 const REDUCED_EVERY_MS = 1000
 const DEFAULT_CAPACITY = 36_000
 
-type Palette = { series: Record<number, string>; text: string; grid: string; limit: string; band: string; card: string; cursor: string; font: string }
+type Palette = {
+  series: Record<number, string>
+  text: string
+  grid: string
+  limit: string
+  band: string
+  card: string
+  cursor: string
+  font: string
+}
 type Series = { key: string; slot: number; dash: number[] | undefined; buffer: StreamBuffer }
 type Settings = {
   config: StreamingChartConfig
@@ -542,7 +561,9 @@ class StreamingEngine {
   /** Writes when the paused view ends into the status line and its words for screen readers. */
   writeFrozenTime() {
     const { locale, labels: l } = this.settings
-    const text = this.paused ? l.formatTime(new Date(this.viewEnd), locale === undefined ? undefined : resolveLocale(locale)) : ""
+    const text = this.paused
+      ? l.formatTime(new Date(this.viewEnd), locale === undefined ? undefined : resolveLocale(locale))
+      : ""
     this.root?.querySelectorAll<HTMLElement>("[data-slot=streaming-chart-frozen-time]").forEach((el) => {
       if (el.textContent !== text) el.textContent = text
     })
@@ -667,7 +688,12 @@ class StreamingEngine {
       const c = config[s.key]
       if (!c) continue
       const v = values[s.key]
-      const text = v == null ? l.noValue : c.unit ? l.withUnit(formatStreamingValue(v, c.digits ?? 1, locale), c.unit) : formatStreamingValue(v, c.digits ?? 1, locale)
+      const text =
+        v == null
+          ? l.noValue
+          : c.unit
+            ? l.withUnit(formatStreamingValue(v, c.digits ?? 1, locale), c.unit)
+            : formatStreamingValue(v, c.digits ?? 1, locale)
       const past = v == null ? undefined : limits.find((lim) => pastLimit(v, lim))
       const el = this.root?.querySelector<HTMLElement>(`[data-slot=streaming-chart-legend] > [data-key="${s.key}"]`)
       if (el) {
@@ -684,7 +710,8 @@ class StreamingEngine {
       }
       readings.push(l.reading(c.label, text))
       // A series that has just gone past a limit is said at once, live data only.
-      if (past && !this.over.has(s.key) && !this.paused) crossed.push(`${l.reading(c.label, text)}, ${(past.over ?? "above") === "above" ? l.overLimit : l.underLimit}`)
+      if (past && !this.over.has(s.key) && !this.paused)
+        crossed.push(`${l.reading(c.label, text)}, ${(past.over ?? "above") === "above" ? l.overLimit : l.underLimit}`)
       if (past) this.over.add(s.key)
       else this.over.delete(s.key)
     }
@@ -694,7 +721,12 @@ class StreamingEngine {
     if (crossed.length) {
       a.textContent = crossed.join(". ")
       this.lastAnnounce = t
-    } else if (!this.paused && this.root?.contains(document.activeElement) && t - this.lastAnnounce >= announceEveryMs && readings.length) {
+    } else if (
+      !this.paused &&
+      this.root?.contains(document.activeElement) &&
+      t - this.lastAnnounce >= announceEveryMs &&
+      readings.length
+    ) {
       // The current values, every few seconds, only while someone is on the chart: a page of live charts stays quiet.
       a.textContent = readings.join(", ")
       this.lastAnnounce = t
@@ -760,7 +792,8 @@ class StreamingEngine {
     const yMax = domain ? domain[1] : scale.max
     const ticks = scale.ticks.filter((v) => v >= yMin - 1e-9 && v <= yMax + 1e-9)
     const unit = Object.values(config).find((c) => c.unit)?.unit
-    const tickDigits = Math.max(0, -Math.floor(Math.log10(scale.step) + 1e-9)) + (scale.step % 1 && (scale.step * 10) % 1 ? 1 : 0)
+    const tickDigits =
+      Math.max(0, -Math.floor(Math.log10(scale.step) + 1e-9)) + (scale.step % 1 && (scale.step * 10) % 1 ? 1 : 0)
     const tickText = ticks.map((v) => formatStreamingValue(v, tickDigits, locale))
     let gutter = 0
     for (const s of tickText) gutter = Math.max(gutter, ctx.measureText(s).width)
@@ -804,14 +837,19 @@ class StreamingEngine {
     const step = streamingTimeStep(windowMs, Math.max(1, Math.floor(pw / 72)))
     ctx.textBaseline = "alphabetic"
     // The right end says Now while live, and the frozen time while paused.
-    const edgeText = this.paused ? l.formatTime(new Date(end), locale === undefined ? undefined : resolveLocale(locale)) : l.now
+    const edgeText = this.paused
+      ? l.formatTime(new Date(end), locale === undefined ? undefined : resolveLocale(locale))
+      : l.now
     const edgeWidth = ctx.measureText(edgeText).width
     ctx.textAlign = "right"
     ctx.fillText(edgeText, plotRight, h - 6)
     for (let k = 1; k * step <= windowMs + 1; k++) {
       const tx = plotRight - (k * step * pw) / windowMs
       const s = (k * step) / 1000
-      const text = step < 60_000 ? l.secondsAgo(formatStreamingValue(s, 0, locale)) : l.minutesAgo(formatStreamingValue(s / 60, 0, locale))
+      const text =
+        step < 60_000
+          ? l.secondsAgo(formatStreamingValue(s, 0, locale))
+          : l.minutesAgo(formatStreamingValue(s / 60, 0, locale))
       const tw = ctx.measureText(text).width
       // Kept clear of the right end's label; the oldest tick sits inside the plot's left edge.
       if (tx + tw / 2 > plotRight - edgeWidth - 8) continue
@@ -833,7 +871,13 @@ class StreamingEngine {
       ctx.stroke()
       ctx.fillStyle = p.limit
       ctx.textAlign = "right"
-      const text = lim.label ?? l.limit(unit ? l.withUnit(formatStreamingValue(lim.value, tickDigits, locale), unit) : formatStreamingValue(lim.value, tickDigits, locale))
+      const text =
+        lim.label ??
+        l.limit(
+          unit
+            ? l.withUnit(formatStreamingValue(lim.value, tickDigits, locale), unit)
+            : formatStreamingValue(lim.value, tickDigits, locale),
+        )
       ctx.fillText(text, plotRight - 4, ly - 4)
     }
     ctx.setLineDash([])
@@ -1011,7 +1055,9 @@ class StreamingEngine {
         texts[s.key] = l.noValue
         continue
       }
-      texts[s.key] = c.unit ? l.withUnit(formatStreamingValue(v, c.digits ?? 1, locale), c.unit) : formatStreamingValue(v, c.digits ?? 1, locale)
+      texts[s.key] = c.unit
+        ? l.withUnit(formatStreamingValue(v, c.digits ?? 1, locale), c.unit)
+        : formatStreamingValue(v, c.digits ?? 1, locale)
       ctx.beginPath()
       ctx.arc(x(b.time(i)), y(v), 4, 0, Math.PI * 2)
       ctx.fillStyle = p.series[s.slot] ?? p.text
@@ -1142,7 +1188,11 @@ export function StreamingChart({
   const descId = React.useId()
 
   const [engine] = React.useState(
-    () => new StreamingEngine({ config, windowMs, domain, limits, band, staleAfterMs, announceEveryMs, locale, labels: l }, capacity),
+    () =>
+      new StreamingEngine(
+        { config, windowMs, domain, limits, band, staleAfterMs, announceEveryMs, locale, labels: l },
+        capacity,
+      ),
   )
 
   // The settings reach the engine after each render; it redraws on its next frame. Renders are rare: never per reading.
@@ -1251,7 +1301,8 @@ export function StreamingChart({
       setPaused(false)
     }
   }
-  const hover = (e: React.PointerEvent<HTMLElement>) => engine.setHover(e.clientX - e.currentTarget.getBoundingClientRect().left)
+  const hover = (e: React.PointerEvent<HTMLElement>) =>
+    engine.setHover(e.clientX - e.currentTarget.getBoundingClientRect().left)
 
   const timeLocale = locale === undefined ? undefined : resolveLocale(locale)
   const state: StreamingChartState = paused ? "paused" : dataState
@@ -1259,7 +1310,12 @@ export function StreamingChart({
   const staleText = `${l.stale} · ${Number.isFinite(staleAt) ? l.lastSample(l.formatTime(new Date(staleAt), timeLocale)) : ""}`
 
   return (
-    <div ref={rootRef} data-slot="streaming-chart" data-state={state} className={cn("@container flex min-w-0 flex-col gap-3 text-sm", className)}>
+    <div
+      ref={rootRef}
+      data-slot="streaming-chart"
+      data-state={state}
+      className={cn("@container flex min-w-0 flex-col gap-3 text-sm", className)}
+    >
       {/* Spoken when the data stops or the view is paused, and emptied while live, so a running chart says nothing here.
           The time the paused view ends is written by the engine into its span, as the view moves. */}
       <span role="status" className="sr-only">
@@ -1282,16 +1338,28 @@ export function StreamingChart({
         <p
           data-slot="streaming-chart-status"
           aria-hidden="true"
-          className={cn("flex min-h-(--h-sm) min-w-0 items-center gap-2", state === "stale" ? "text-warning" : "text-muted-foreground")}
+          className={cn(
+            "flex min-h-(--h-sm) min-w-0 items-center gap-2",
+            state === "stale" ? "text-warning" : "text-muted-foreground",
+          )}
         >
           {state === "paused" ? (
             <Pause aria-hidden="true" className="size-4" />
           ) : state === "stale" ? (
             <TriangleAlert aria-hidden="true" className="size-4" />
           ) : (
-            <StatusGlyph status={state === "live" ? "active" : "offline"} className={state === "live" ? "text-foreground" : undefined} />
+            <StatusGlyph
+              status={state === "live" ? "active" : "offline"}
+              className={state === "live" ? "text-foreground" : undefined}
+            />
           )}
-          <span className={cn("tabular-nums", state === "live" && "font-medium text-foreground", state === "stale" && "font-medium")}>
+          <span
+            className={cn(
+              "tabular-nums",
+              state === "live" && "font-medium text-foreground",
+              state === "stale" && "font-medium",
+            )}
+          >
             {state === "paused" ? (
               <>
                 {l.paused} · <span data-slot="streaming-chart-frozen-time" />
@@ -1328,7 +1396,12 @@ export function StreamingChart({
               className="hidden @xl:inline-flex"
             />
             <DropdownMenu>
-              <DropdownMenuMoreTrigger size="icon-sm" aria-label={l.viewOptions} data-slot="streaming-chart-more" className="@xl:hidden" />
+              <DropdownMenuMoreTrigger
+                size="icon-sm"
+                aria-label={l.viewOptions}
+                data-slot="streaming-chart-more"
+                className="@xl:hidden"
+              />
               <DropdownMenuContent align="end">
                 {windows.length > 1 && (
                   <>
@@ -1365,11 +1438,22 @@ export function StreamingChart({
           return (
             <li key={key} data-key={key} className="flex items-center gap-2">
               <svg aria-hidden="true" viewBox="0 0 20 12" className="h-3 w-5 shrink-0">
-                <line x1="0" y1="6" x2="20" y2="6" stroke={`var(--chart-${c.color})`} strokeWidth="2" strokeDasharray={DASH_TEXT[i]} />
+                <line
+                  x1="0"
+                  y1="6"
+                  x2="20"
+                  y2="6"
+                  stroke={`var(--chart-${c.color})`}
+                  strokeWidth="2"
+                  strokeDasharray={DASH_TEXT[i]}
+                />
               </svg>
               <span className="text-muted-foreground">{c.label}</span>
               <span data-slot="streaming-chart-value" className="font-mono font-medium tabular-nums" />
-              <span data-slot="streaming-chart-over" className="hidden items-center gap-2 text-xs font-medium text-warning data-over:flex">
+              <span
+                data-slot="streaming-chart-over"
+                className="hidden items-center gap-2 text-xs font-medium text-warning data-over:flex"
+              >
                 <TriangleAlert aria-hidden="true" className="size-4" />
                 <span data-slot="streaming-chart-over-word" />
               </span>
@@ -1392,7 +1476,10 @@ export function StreamingChart({
           onPointerDown={hover}
           onPointerLeave={() => engine.setHover(null)}
           onPointerCancel={() => engine.setHover(null)}
-          className={cn("relative h-64 w-full touch-pan-y rounded-xs outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring", plotClassName)}
+          className={cn(
+            "relative h-64 w-full touch-pan-y rounded-xs outline-offset-2 focus-visible:outline-2 focus-visible:outline-ring",
+            plotClassName,
+          )}
         >
           <span id={descId} className="sr-only">
             {l.keys}
@@ -1412,7 +1499,15 @@ export function StreamingChart({
                 return (
                   <li key={key} className="flex items-center gap-2">
                     <svg aria-hidden="true" viewBox="0 0 20 12" className="h-3 w-5 shrink-0">
-                      <line x1="0" y1="6" x2="20" y2="6" stroke={`var(--chart-${c.color})`} strokeWidth="2" strokeDasharray={DASH_TEXT[i]} />
+                      <line
+                        x1="0"
+                        y1="6"
+                        x2="20"
+                        y2="6"
+                        stroke={`var(--chart-${c.color})`}
+                        strokeWidth="2"
+                        strokeDasharray={DASH_TEXT[i]}
+                      />
                     </svg>
                     <span className="flex-1 text-muted-foreground">{c.label}</span>
                     <span data-key={key} className="font-mono font-medium tabular-nums" />

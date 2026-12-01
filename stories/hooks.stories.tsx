@@ -40,16 +40,24 @@ export const TrayTwoRows: S = {
 export const UseLongPressHoldToConfirm: S = {
   render: function Demo() {
     const [done, setDone] = React.useState(0)
-    const { progress, handlers } = useLongPress({ onLongPress: () => setDone((n) => n + 1), duration: 1500, showAfter: 200 })
+    const { progress, handlers } = useLongPress({
+      onLongPress: () => setDone((n) => n + 1),
+      duration: 1500,
+      showAfter: 200,
+    })
     return (
       <div className="flex w-fit flex-col items-center gap-3">
         <button
           type="button"
           {...handlers}
-          className="press relative h-(--h-md) touch-none overflow-hidden rounded-sm px-4 text-sm font-medium ring-1 ring-border ring-inset select-none hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="relative h-(--h-md) press touch-none overflow-hidden rounded-sm px-4 text-sm font-medium ring-1 ring-border select-none ring-inset hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {/* The fill is the track colour: it shows on the card and on the hover fill (--accent) the held button has. */}
-          <span aria-hidden="true" className="absolute inset-y-0 left-0 bg-track" style={{ width: `${progress * 100}%` }} />
+          <span
+            aria-hidden="true"
+            className="absolute inset-y-0 left-0 bg-track"
+            style={{ width: `${progress * 100}%` }}
+          />
           <span className="relative">Hold to clear the log</span>
         </button>
         <p className="text-sm text-muted-foreground tabular-nums" aria-live="polite">
@@ -87,7 +95,9 @@ export const UseSlideReleaseTrack: S = {
           {...trackHandlers}
           className="relative flex h-(--h-stop) items-center justify-center overflow-hidden rounded-md bg-muted text-sm font-medium select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
-          <span style={{ opacity: released ? 1 : Math.max(0, 1 - position * 1.6) }}>{released ? "Unlocked" : "Slide to unlock"}</span>
+          <span style={{ opacity: released ? 1 : Math.max(0, 1 - position * 1.6) }}>
+            {released ? "Unlocked" : "Slide to unlock"}
+          </span>
           <div
             ref={thumbRef}
             {...thumbHandlers}

@@ -1,4 +1,4 @@
-// @syncrobotic/alert-dialog v0.53.0 · update: npx shadcn add @syncrobotic/alert-dialog --overwrite
+// @syncrobotic/alert-dialog v0.64.0 · update: npx shadcn add @syncrobotic/alert-dialog --overwrite
 "use client"
 
 import * as React from "react"
@@ -18,13 +18,13 @@ export function AlertDialogTrigger(props: React.ComponentProps<typeof AlertDialo
 export function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
     <AlertDialogPrimitive.Portal>
-      <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=open]:animate-fade-in data-[state=closed]:animate-disappear" />
+      <AlertDialogPrimitive.Overlay className="fixed inset-0 z-50 bg-(--scrim) data-[state=closed]:animate-disappear data-[state=open]:animate-fade-in" />
       <AlertDialogPrimitive.Content
         data-slot="alert-dialog-content"
         className={cn(
           "fixed inset-x-4 top-1/2 z-50 mx-auto flex max-w-md -translate-y-1/2 flex-col gap-4",
           "rounded-lg bg-popover p-6 text-popover-foreground shadow-overlay ring-1 ring-border",
-          "data-[state=open]:animate-appear data-[state=closed]:animate-disappear",
+          "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
           className,
         )}
         {...props}
@@ -45,13 +45,25 @@ export function AlertDialogTitle({ className, ...props }: React.ComponentProps<t
   return <AlertDialogPrimitive.Title className={cn("text-lg font-bold", className)} {...props} />
 }
 
-export function AlertDialogDescription({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
+export function AlertDialogDescription({
+  className,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
   return <AlertDialogPrimitive.Description className={cn("text-sm text-muted-foreground", className)} {...props} />
 }
 
 /** `destructive` gives the danger outline; the confirm is never solid red. */
-export function AlertDialogAction({ className, destructive, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { destructive?: boolean }) {
-  return <AlertDialogPrimitive.Action className={cn(buttonVariants({ variant: destructive ? "destructive" : "primary" }), className)} {...props} />
+export function AlertDialogAction({
+  className,
+  destructive,
+  ...props
+}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { destructive?: boolean }) {
+  return (
+    <AlertDialogPrimitive.Action
+      className={cn(buttonVariants({ variant: destructive ? "destructive" : "primary" }), className)}
+      {...props}
+    />
+  )
 }
 
 export function AlertDialogCancel({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel>) {

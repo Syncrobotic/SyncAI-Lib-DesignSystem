@@ -1,4 +1,4 @@
-// @syncrobotic/filters v0.58.0 · update: npx shadcn add @syncrobotic/filters --overwrite
+// @syncrobotic/filters v0.64.0 · update: npx shadcn add @syncrobotic/filters --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,14 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { usePresence, usePresenceList } from "@/registry/syncrobotic/hooks/use-presence"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { ChipGroup } from "@/registry/syncrobotic/ui/chip-group"
-import { Command, CommandCheck, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/registry/syncrobotic/ui/command"
+import {
+  Command,
+  CommandCheck,
+  CommandEmpty,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/registry/syncrobotic/ui/command"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
@@ -45,7 +52,11 @@ type FieldBase = {
 /** What a rule can be about. The type decides its operators and how its value is entered. */
 export type FilterField =
   | (FieldBase & { type: "text"; placeholder?: string })
-  | (FieldBase & { type: "option"; options: FilterOption[]; /** Several values at once: "is any of" / "is none of". */ multiple?: boolean })
+  | (FieldBase & {
+      type: "option"
+      options: FilterOption[]
+      /** Several values at once: "is any of" / "is none of". */ multiple?: boolean
+    })
   | (FieldBase & { type: "number"; unit?: string; min?: number; max?: number; step?: number })
   | (FieldBase & { type: "date"; /** date-fns pattern for the chip. */ displayFormat?: string })
   | (FieldBase & { type: "boolean" })
@@ -147,7 +158,8 @@ function toDay(raw: unknown): string | null {
   return null
 }
 
-const read = (row: object, field: FilterField) => (field.accessor ? field.accessor(row) : (row as Record<string, unknown>)[field.key])
+const read = (row: object, field: FilterField) =>
+  field.accessor ? field.accessor(row) : (row as Record<string, unknown>)[field.key]
 
 /** Whether one row passes one rule. Text compares without case; ranges include both ends; days compare by calendar day. */
 export function matchRule(rule: FilterRule, row: object, field: FilterField): boolean {
@@ -216,7 +228,8 @@ export function toSearchParams(rules: FilterRule[], { prefix = "" }: { prefix?: 
     const v = r.value
     const boolean = r.operator === "is_true" || r.operator === "is_false"
     if (!boolean && (v === null || v === "" || (Array.isArray(v) && v.length === 0))) continue
-    const text = boolean || v === null ? "" : Array.isArray(v) ? v.map((x) => encodeURIComponent(String(x))).join(",") : String(v)
+    const text =
+      boolean || v === null ? "" : Array.isArray(v) ? v.map((x) => encodeURIComponent(String(x))).join(",") : String(v)
     params.append(prefix + r.field, text === "" ? r.operator : `${r.operator}:${text}`)
   }
   return params
@@ -237,7 +250,9 @@ const entriesOf = (params: ParamsLike): [string, string][] =>
     ? [...params.entries()]
     : typeof params === "string"
       ? [...new URLSearchParams(params).entries()]
-      : Object.entries(params).flatMap(([k, v]) => (v === undefined ? [] : [v].flat().map((x): [string, string] => [k, x])))
+      : Object.entries(params).flatMap(([k, v]) =>
+          v === undefined ? [] : [v].flat().map((x): [string, string] => [k, x]),
+        )
 
 const decode = (s: string) => {
   try {
@@ -266,7 +281,9 @@ function parseValue(field: FilterField, operator: FilterOperator, text: string):
     case "number":
       return Number.isFinite(num(text)) ? num(text) : undefined
     case "numbers":
-      return list.length === 2 && list.every((p) => Number.isFinite(num(p))) ? [num(list[0]!), num(list[1]!)] : undefined
+      return list.length === 2 && list.every((p) => Number.isFinite(num(p)))
+        ? [num(list[0]!), num(list[1]!)]
+        : undefined
     case "day":
       return DAY.test(text) ? text : undefined
     case "days":
@@ -278,7 +295,11 @@ function parseValue(field: FilterField, operator: FilterOperator, text: string):
  * Rules back from URL parameters, in order. Unknown fields, operators and values are skipped, so a hand-edited or stale
  * link never breaks the page. Ids are the field and its count: `status-0`.
  */
-export function fromSearchParams(params: ParamsLike, fields: FilterField[], { prefix = "" }: { prefix?: string } = {}): FilterRule[] {
+export function fromSearchParams(
+  params: ParamsLike,
+  fields: FilterField[],
+  { prefix = "" }: { prefix?: string } = {},
+): FilterRule[] {
   const rules: FilterRule[] = []
   const seen = new Map<string, number>()
   for (const [k, raw] of entriesOf(params)) {
@@ -359,7 +380,11 @@ const fromDay = (d: string) => {
 }
 
 /** The value as the chip shows it: "Offline", "20 – 80 %", "3 Nov 2026". */
-export function describeValue(rule: FilterRule, field: FilterField, labels: Pick<FilterLabels, "more"> = defaultFilterLabels): string {
+export function describeValue(
+  rule: FilterRule,
+  field: FilterField,
+  labels: Pick<FilterLabels, "more"> = defaultFilterLabels,
+): string {
   const v = rule.value
   if (v === null || field.type === "boolean") return ""
   switch (field.type) {
@@ -376,7 +401,8 @@ export function describeValue(rule: FilterRule, field: FilterField, labels: Pick
       if (!Array.isArray(v)) return f(String(v))
       const [a, b] = [String(v[0]), String(v[1])]
       // A range within one year says the year once: "1 Feb – 31 Oct 2026".
-      if (!field.displayFormat && DAY.test(a) && DAY.test(b) && a.slice(0, 4) === b.slice(0, 4)) return `${formatDate(fromDay(a), "d MMM")} – ${f(b)}`
+      if (!field.displayFormat && DAY.test(a) && DAY.test(b) && a.slice(0, 4) === b.slice(0, 4))
+        return `${formatDate(fromDay(a), "d MMM")} – ${f(b)}`
       return `${f(a)} – ${f(b)}`
     }
   }
@@ -412,7 +438,8 @@ function ValueText({ rule, field, text }: { rule: FilterRule; field: FilterField
   return <span className="truncate">{text}</span>
 }
 
-const segment = cn("press inline-flex h-full min-w-(--h-sm) items-center justify-center gap-2 px-3 text-sm whitespace-nowrap hover:bg-accent",
+const segment = cn(
+  "inline-flex h-full min-w-(--h-sm) press items-center justify-center gap-2 px-3 text-sm whitespace-nowrap hover:bg-accent",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   "data-[state=open]:bg-accent [&_svg]:size-4 [&_svg]:shrink-0",
 )
@@ -440,7 +467,11 @@ export function Filters({
   locale?: string
   className?: string
 }) {
-  const labels: FilterLabels = { ...defaultFilterLabels, ...given, operators: { ...defaultFilterLabels.operators, ...given?.operators } }
+  const labels: FilterLabels = {
+    ...defaultFilterLabels,
+    ...given,
+    operators: { ...defaultFilterLabels.operators, ...given?.operators },
+  }
   const [inner, setInner] = React.useState<FilterRule[]>(defaultValue ?? [])
   const rules = value ?? inner
   const set = (next: FilterRule[]) => {
@@ -518,7 +549,12 @@ export function Filters({
   return (
     // min-w-0: in a toolbar row the bar may be narrower than its longest chip, so a long chip shrinks (its value
     // truncates) and its × stays on screen instead of the row running off a phone.
-    <div role="group" aria-label={labels.label} data-slot="filters" className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
+    <div
+      role="group"
+      aria-label={labels.label}
+      data-slot="filters"
+      className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
+    >
       {rendered.length > 0 && (
         <ul aria-label={labels.matchAll} className="contents">
           {rendered.map(({ item: r, leaving }, i) => {
@@ -536,14 +572,18 @@ export function Filters({
             // Another part of the open chip switches the picker to that step in place; the part already open closes it.
             // The handler is written on each button rather than returned by part(), which runs during render, so the
             // React Compiler can tell that the refs open() writes are only touched on a click.
-            const toggle = (step: Step, el: HTMLElement) => (isOpen && editing?.step === step ? setEditing(null) : open(r.id, step, el))
+            const toggle = (step: Step, el: HTMLElement) =>
+              isOpen && editing?.step === step ? setEditing(null) : open(r.id, step, el)
             return (
               <li
                 key={r.id}
                 data-slot="filters-rule"
                 inert={leaving || undefined}
                 onAnimationEnd={(e) => leaving && e.target === e.currentTarget && done(r.id)}
-                className={cn("flex max-w-full min-w-0 items-center gap-2", leaving ? "animate-disappear" : !initial.has(r.id) && "animate-appear")}
+                className={cn(
+                  "flex max-w-full min-w-0 items-center gap-2",
+                  leaving ? "animate-disappear" : !initial.has(r.id) && "animate-appear",
+                )}
               >
                 {i > 0 && (
                   <span aria-hidden="true" className="text-xs text-muted-foreground">
@@ -559,20 +599,41 @@ export function Filters({
                       data-rule={r.id}
                       className="flex h-(--h-sm) max-w-full min-w-0 items-stretch overflow-hidden rounded-xs bg-card ring-1 ring-border ring-inset [&>*+*]:border-l [&>*+*]:border-border"
                     >
-                      <button data-slot="filters-field" {...part("field")} onClick={(e) => toggle("field", e.currentTarget)} aria-label={labels.editField(field.label)} className={cn(segment, "shrink-0")}>
+                      <button
+                        data-slot="filters-field"
+                        {...part("field")}
+                        onClick={(e) => toggle("field", e.currentTarget)}
+                        aria-label={labels.editField(field.label)}
+                        className={cn(segment, "shrink-0")}
+                      >
                         {field.icon}
                         {field.label}
                       </button>
-                      <button data-slot="filters-operator" {...part("operator")} onClick={(e) => toggle("operator", e.currentTarget)} aria-label={labels.editOperator(op)} className={cn(segment, "shrink-0 text-muted-foreground")}>
+                      <button
+                        data-slot="filters-operator"
+                        {...part("operator")}
+                        onClick={(e) => toggle("operator", e.currentTarget)}
+                        aria-label={labels.editOperator(op)}
+                        className={cn(segment, "shrink-0 text-muted-foreground")}
+                      >
                         {op}
                       </button>
                       {val && (
-                        <button data-slot="filters-value" {...part("value")} onClick={(e) => toggle("value", e.currentTarget)} aria-label={labels.editValue(val)} className={cn(segment, "font-medium")}>
-                          {field.type === "option" && !field.multiple && field.options.find((o) => o.value === r.value)?.icon}
+                        <button
+                          data-slot="filters-value"
+                          {...part("value")}
+                          onClick={(e) => toggle("value", e.currentTarget)}
+                          aria-label={labels.editValue(val)}
+                          className={cn(segment, "font-medium")}
+                        >
+                          {field.type === "option" &&
+                            !field.multiple &&
+                            field.options.find((o) => o.value === r.value)?.icon}
                           <ValueText rule={r} field={field} text={val} />
                         </button>
                       )}
-                      <button data-slot="filters-remove"
+                      <button
+                        data-slot="filters-remove"
                         type="button"
                         ref={(el) => {
                           if (el) removeRefs.current.set(r.id, el)
@@ -580,7 +641,10 @@ export function Filters({
                         }}
                         aria-label={labels.remove(desc)}
                         onClick={() => remove(r.id)}
-                        className={cn(segment, "w-(--h-sm) shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground")}
+                        className={cn(
+                          segment,
+                          "w-(--h-sm) shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground",
+                        )}
                       >
                         <X aria-hidden="true" className="size-4" />
                       </button>
@@ -666,7 +730,8 @@ function Picker({
   const field = fields.find((f) => f.key === draft.field)
   const opLabel = draft.operator ? labels.operators[draft.operator] : ""
   const back = () => (steps.length > 1 ? setSteps(steps.slice(0, -1)) : onCancel())
-  const finish = (operator: FilterOperator, value: FilterValue) => onCommit({ id: rule?.id ?? newId(), field: field!.key, operator, value })
+  const finish = (operator: FilterOperator, value: FilterValue) =>
+    onCommit({ id: rule?.id ?? newId(), field: field!.key, operator, value })
 
   const pickField = (f: FilterField) => {
     // The same field keeps its operator and value; another starts over.
@@ -711,22 +776,28 @@ function Picker({
         }
       }}
       // Never taller or wider than the room beside the trigger: on a phone the calendar and its Apply button scroll.
-      className={cn("max-h-(--radix-popover-content-available-height) max-w-(--radix-popover-content-available-width) overflow-x-hidden overflow-y-auto overscroll-contain p-0", step === "value" && field?.type === "date" ? "w-auto" : "w-72")}
+      className={cn(
+        "max-h-(--radix-popover-content-available-height) max-w-(--radix-popover-content-available-width) overflow-x-hidden overflow-y-auto overscroll-contain p-0",
+        step === "value" && field?.type === "date" ? "w-auto" : "w-72",
+      )}
     >
       <p role="status" className="sr-only">
         {title}
       </p>
       {step !== "field" && field && (
         <div className="flex items-center gap-2 border-b border-border p-1 pr-3">
-          <button data-slot="filters-back"
+          <button
+            data-slot="filters-back"
             type="button"
             aria-label={labels.back}
             onClick={back}
-            className="press flex size-(--h-sm) shrink-0 items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="flex size-(--h-sm) shrink-0 press items-center justify-center rounded-xs text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             <ChevronLeft aria-hidden="true" className="size-4" />
           </button>
-          <span className="min-w-0 truncate text-sm font-medium">{step === "operator" ? field.label : `${field.label} ${opLabel}`}</span>
+          <span className="min-w-0 truncate text-sm font-medium">
+            {step === "operator" ? field.label : `${field.label} ${opLabel}`}
+          </span>
         </div>
       )}
       {step === "field" && (
@@ -738,7 +809,8 @@ function Picker({
             {fields.map((f) => (
               <CommandItem key={f.key} value={f.key} keywords={[f.label]} onSelect={() => pickField(f)}>
                 {/* When some fields have an icon, the others keep its space so every name starts on one line. */}
-                {f.icon ?? (fields.some((x) => x.icon !== undefined) && <span aria-hidden="true" className="size-4 shrink-0" />)}
+                {f.icon ??
+                  (fields.some((x) => x.icon !== undefined) && <span aria-hidden="true" className="size-4 shrink-0" />)}
                 <span className="truncate">{f.label}</span>
               </CommandItem>
             ))}
@@ -760,7 +832,15 @@ function Picker({
         </Command>
       )}
       {step === "value" && field && draft.operator && (
-        <ValueStep field={field} operator={draft.operator} value={draft.value} title={title} labels={labels} locale={locale} onApply={(v) => finish(draft.operator!, v)} />
+        <ValueStep
+          field={field}
+          operator={draft.operator}
+          value={draft.value}
+          title={title}
+          labels={labels}
+          locale={locale}
+          onApply={(v) => finish(draft.operator!, v)}
+        />
       )}
     </PopoverContent>
   )
@@ -791,7 +871,9 @@ function ValueStep({
   )
   const [num, setNum] = React.useState<number | null>(typeof value === "number" ? value : null)
   const [days, setDays] = React.useState<{ from?: Date; to?: Date } | undefined>(
-    Array.isArray(value) && value.length === 2 && DAY.test(String(value[0])) ? { from: fromDay(String(value[0])), to: fromDay(String(value[1])) } : undefined,
+    Array.isArray(value) && value.length === 2 && DAY.test(String(value[0]))
+      ? { from: fromDay(String(value[0])), to: fromDay(String(value[1])) }
+      : undefined,
   )
   if (field.type === "text")
     return (
@@ -802,8 +884,14 @@ function ValueStep({
           if (text.trim()) onApply(text.trim())
         }}
       >
-        {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the value step opens on a press; the text is the next thing to type */}
-        <Input autoFocus aria-label={title} placeholder={field.placeholder} value={text} onChange={(e) => setText(e.target.value)} />
+        <Input
+          // eslint-disable-next-line jsx-a11y/no-autofocus -- the value step opens on a press; the text is the next thing to type
+          autoFocus
+          aria-label={title}
+          placeholder={field.placeholder}
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+        />
         <Button type="submit" size="sm" disabled={!text.trim()}>
           {labels.apply}
         </Button>
@@ -828,12 +916,20 @@ function ValueStep({
                   value={o.value}
                   keywords={[o.label]}
                   aria-checked={multiple ? on : undefined}
-                  onSelect={() => (multiple ? setPicked(on ? picked.filter((p) => p !== o.value) : [...picked, o.value]) : onApply(o.value))}
+                  onSelect={() =>
+                    multiple
+                      ? setPicked(on ? picked.filter((p) => p !== o.value) : [...picked, o.value])
+                      : onApply(o.value)
+                  }
                 >
                   {multiple && <CommandCheck checked={on} />}
                   {o.icon}
                   <span className="truncate">{o.label}</span>
-                  {o.count !== undefined && <span className="ml-auto text-xs text-muted-foreground tabular-nums">{formatCount(o.count, { locale })}</span>}
+                  {o.count !== undefined && (
+                    <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                      {formatCount(o.count, { locale })}
+                    </span>
+                  )}
                 </CommandItem>
               )
             })}
@@ -924,10 +1020,20 @@ function ValueStep({
       return (
         <div role="group" aria-label={title} className="flex flex-col gap-3 p-3">
           <React.Suspense fallback={calendarLoading}>
-            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the value step opens on a press; focus goes into the calendar */}
-            <Calendar mode="range" selected={days?.from ? { from: days.from, to: days.to } : undefined} onSelect={(r) => setDays(r ?? undefined)} defaultMonth={days?.from} autoFocus />
+            <Calendar
+              mode="range"
+              selected={days?.from ? { from: days.from, to: days.to } : undefined}
+              onSelect={(r) => setDays(r ?? undefined)}
+              defaultMonth={days?.from}
+              // eslint-disable-next-line jsx-a11y/no-autofocus -- the value step opens on a press; focus goes into the calendar
+              autoFocus
+            />
           </React.Suspense>
-          <Button size="sm" disabled={!days?.from || !days.to} onClick={() => days?.from && days.to && onApply([iso(days.from), iso(days.to)])}>
+          <Button
+            size="sm"
+            disabled={!days?.from || !days.to}
+            onClick={() => days?.from && days.to && onApply([iso(days.from), iso(days.to)])}
+          >
             {labels.apply}
           </Button>
         </div>
@@ -1055,7 +1161,9 @@ export function FilterViews({
     if (!base) return
     choose(base)
     // Reset leaves with "Modified"; focus goes to the chip it chose, never to the page.
-    const chip = [...(rootRef.current?.querySelectorAll<HTMLElement>("[data-view]") ?? [])].find((el) => el.dataset.view === base.id)
+    const chip = [...(rootRef.current?.querySelectorAll<HTMLElement>("[data-view]") ?? [])].find(
+      (el) => el.dataset.view === base.id,
+    )
     chip?.focus()
   }
 
@@ -1085,7 +1193,13 @@ export function FilterViews({
           <span aria-hidden="true" className="text-sm text-muted-foreground">
             {labels.modified}
           </span>
-          <Button data-slot="filter-views-reset" variant="ghost" size="sm" aria-label={labels.resetTo(shownBase.label)} onClick={reset}>
+          <Button
+            data-slot="filter-views-reset"
+            variant="ghost"
+            size="sm"
+            aria-label={labels.resetTo(shownBase.label)}
+            onClick={reset}
+          >
             <Undo2 aria-hidden="true" />
             {labels.reset}
           </Button>

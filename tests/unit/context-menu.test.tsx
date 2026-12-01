@@ -55,7 +55,12 @@ describe("ContextMenu", () => {
     expect(screen.queryByRole("menu")).toBeNull()
     await open()
     expect(screen.getByRole("menu")).toBeTruthy()
-    expect(screen.getAllByRole("menuitem").map((i) => i.textContent)).toEqual(["Open", "Assign mission…", "Pause", "Remove from fleet"])
+    expect(screen.getAllByRole("menuitem").map((i) => i.textContent)).toEqual([
+      "Open",
+      "Assign mission…",
+      "Pause",
+      "Remove from fleet",
+    ])
     expect(screen.getByRole("menuitem", { name: "Remove from fleet" }).className).toContain("text-danger")
     expect(screen.getByRole("separator")).toBeTruthy()
   })

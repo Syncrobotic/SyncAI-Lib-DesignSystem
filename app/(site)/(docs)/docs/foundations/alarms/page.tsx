@@ -15,16 +15,60 @@ export const metadata: Metadata = metaFor("alarms")
 
 // Which surface a message belongs on, from most to least urgent.
 const surfaces = [
-  { what: "Emergency stop", when: "The robot has been stopped, or must be.", lasts: "Until released with Slide to release.", component: "stop-button, island" },
-  { what: "Alarm", when: "An abnormal condition an operator must act on.", lasts: "Until it clears and is acknowledged.", component: "alarm" },
-  { what: "Alert", when: "A condition on this page, true for a while.", lasts: "While the condition holds. No acknowledge.", component: "alert" },
-  { what: "Toast / island notice", when: "The result of what the user just did, or a minor event.", lasts: "4 s · 8 s with Undo · failures until dismissed.", component: "toast, island" },
+  {
+    what: "Emergency stop",
+    when: "The robot has been stopped, or must be.",
+    lasts: "Until released with Slide to release.",
+    component: "stop-button, island",
+  },
+  {
+    what: "Alarm",
+    when: "An abnormal condition an operator must act on.",
+    lasts: "Until it clears and is acknowledged.",
+    component: "alarm",
+  },
+  {
+    what: "Alert",
+    when: "A condition on this page, true for a while.",
+    lasts: "While the condition holds. No acknowledge.",
+    component: "alert",
+  },
+  {
+    what: "Toast / island notice",
+    when: "The result of what the user just did, or a minor event.",
+    lasts: "4 s · 8 s with Undo · failures until dismissed.",
+    component: "toast, island",
+  },
 ]
 
 const priorities = [
-  { p: "Critical", icon: OctagonAlert, cls: "text-danger", act: "Now", sound: "Every 10 s until acknowledged", share: "≤ 5 %", example: "Collision risk, person in a restricted zone, robot fell" },
-  { p: "High", icon: TriangleAlert, cls: "text-warning", act: "Within minutes", sound: "Plays once", share: "≈ 15 %", example: "Battery below 15 %, localisation lost, stuck for 30 s" },
-  { p: "Low", icon: DiamondAlert, cls: "text-neutral", act: "When convenient", sound: "Silent", share: "≈ 80 %", example: "Cleaning due, firmware update ready, map out of date" },
+  {
+    p: "Critical",
+    icon: OctagonAlert,
+    cls: "text-danger",
+    act: "Now",
+    sound: "Every 10 s until acknowledged",
+    share: "≤ 5 %",
+    example: "Collision risk, person in a restricted zone, robot fell",
+  },
+  {
+    p: "High",
+    icon: TriangleAlert,
+    cls: "text-warning",
+    act: "Within minutes",
+    sound: "Plays once",
+    share: "≈ 15 %",
+    example: "Battery below 15 %, localisation lost, stuck for 30 s",
+  },
+  {
+    p: "Low",
+    icon: DiamondAlert,
+    cls: "text-neutral",
+    act: "When convenient",
+    sound: "Silent",
+    share: "≈ 80 %",
+    example: "Cleaning due, firmware update ready, map out of date",
+  },
 ]
 
 export default function AlarmsPage() {
@@ -35,7 +79,11 @@ export default function AlarmsPage() {
         lead="An operator watching twenty robots can act on only a few things at once. Alarms decide which, and how loudly. The rules follow ISA-18.2 and IEC 62682, the standards for industrial alarm management."
       />
 
-      <Section id="surfaces" title="Which surface" lead="Ask two questions: must someone act, and is it about the robot or about this page?">
+      <Section
+        id="surfaces"
+        title="Which surface"
+        lead="Ask two questions: must someone act, and is it about the robot or about this page?"
+      >
         <TokenTable
           head={["Surface", "Use when", "Lasts", "Component"]}
           rows={surfaces.map((s) => [
@@ -51,7 +99,11 @@ export default function AlarmsPage() {
         />
       </Section>
 
-      <Section id="priority" title="Three priorities" lead="Each has its own shape, colour and word, so priority reads without colour vision. Solid red stays reserved for the emergency stop.">
+      <Section
+        id="priority"
+        title="Three priorities"
+        lead="Each has its own shape, colour and word, so priority reads without colour vision. Solid red stays reserved for the emergency stop."
+      >
         <TokenTable
           head={["Priority", "Act", "Sound and haptics", "Share of alarms", "Examples"]}
           rows={priorities.map((x) => [
@@ -69,22 +121,43 @@ export default function AlarmsPage() {
           ])}
         />
         <p className="text-sm text-muted-foreground">
-          The shares are the ISA-18.2 guide. If a third of your alarms are critical, the priorities have stopped meaning anything: review them.
+          The shares are the ISA-18.2 guide. If a third of your alarms are critical, the priorities have stopped meaning
+          anything: review them.
         </p>
       </Section>
 
-      <Section id="lifecycle" title="Lifecycle" lead="Acknowledging and clearing are different events. An alarm leaves the list only when both have happened.">
+      <Section
+        id="lifecycle"
+        title="Lifecycle"
+        lead="Acknowledging and clearing are different events. An alarm leaves the list only when both have happened."
+      >
         <Specimen>
           <AlarmLifecycle />
         </Specimen>
         <TokenTable
           head={["State", "Who sets it", "In the list"]}
           rows={[
-            ["Shelved", "An operator, for a set time (not critical alarms)", "Out of the live list into “Shelved”, silent, with Unshelve. Returns when the time is up."],
-            ["Suppressed by design", "The app's logic: the condition does not apply now, e.g. a docked robot is not moving", "Counted under the list"],
+            [
+              "Shelved",
+              "An operator, for a set time (not critical alarms)",
+              "Out of the live list into “Shelved”, silent, with Unshelve. Returns when the time is up.",
+            ],
+            [
+              "Suppressed by design",
+              "The app's logic: the condition does not apply now, e.g. a docked robot is not moving",
+              "Counted under the list",
+            ],
             ["Out of service", "An authorised person, for maintenance", "Counted under the list"],
-            ["Flood", "The list: over 10 alarms per operator raised in 10 minutes (ISA-18.2). A design fault to fix at the source, not a load to carry", "Named in a banner; critical and high stay in view, low alarms fold into one row; screen readers hear one count"],
-            ["Not known", "The app: the alarms are still loading, or could not be loaded or updated", "Placeholder rows while loading, never “No active alarms”. On a failure, a danger-tint banner says the list may be out of date (or that alarms may be missing), when it last updated, and offers Try again; alarms already loaded stay"],
+            [
+              "Flood",
+              "The list: over 10 alarms per operator raised in 10 minutes (ISA-18.2). A design fault to fix at the source, not a load to carry",
+              "Named in a banner; critical and high stay in view, low alarms fold into one row; screen readers hear one count",
+            ],
+            [
+              "Not known",
+              "The app: the alarms are still loading, or could not be loaded or updated",
+              "Placeholder rows while loading, never “No active alarms”. On a failure, a danger-tint banner says the list may be out of date (or that alarms may be missing), when it last updated, and offers Try again; alarms already loaded stay",
+            ],
           ]}
         />
       </Section>
@@ -130,7 +203,14 @@ export default function AlarmsPage() {
           good={{
             visual: (
               <div className="w-72">
-                <Alarm priority="critical" title="Collision risk · Hall B" source="Patrol dog 7F3A" time="14:02" active acknowledged={false} />
+                <Alarm
+                  priority="critical"
+                  title="Collision risk · Hall B"
+                  source="Patrol dog 7F3A"
+                  time="14:02"
+                  active
+                  acknowledged={false}
+                />
               </div>
             ),
             text: "Priority as shape, colour and word; where it happened in the title.",
@@ -150,7 +230,11 @@ export default function AlarmsPage() {
         />
       </Section>
 
-      <Section id="toast" title="Toast" lead="Feedback on what the user just did. Same timings as the island's notices in the control app.">
+      <Section
+        id="toast"
+        title="Toast"
+        lead="Feedback on what the user just did. Same timings as the island's notices in the control app."
+      >
         <Stage file="feedback" name="ToastTones" />
       </Section>
 

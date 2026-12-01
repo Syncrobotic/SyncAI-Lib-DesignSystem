@@ -1,13 +1,28 @@
-// @syncrobotic/settings-page v0.61.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
+// @syncrobotic/settings-page v0.64.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
 "use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use-step-up"
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/registry/syncrobotic/ui/alert-dialog"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { DataState, type DataStateError, type DataStateKind, type DataStateLabels } from "@/registry/syncrobotic/ui/data-state"
+import {
+  DataState,
+  type DataStateError,
+  type DataStateKind,
+  type DataStateLabels,
+} from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { ChoiceField } from "@/registry/syncrobotic/ui/choice-field"
@@ -89,7 +104,17 @@ export const defaultSettingsPageLabels: SettingsPageLabels = {
   errors: {},
 }
 
-function Section({ id, title, description, children }: { id: string; title: string; description: string; children: React.ReactNode }) {
+function Section({
+  id,
+  title,
+  description,
+  children,
+}: {
+  id: string
+  title: string
+  description: string
+  children: React.ReactNode
+}) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="grid scroll-mt-6 gap-4 md:grid-cols-[14rem_1fr]">
       <SectionHeader id={`${id}-title`} title={title} description={description} className="self-start" />
@@ -209,7 +234,13 @@ export function SettingsPageContent({
             with none chosen. */}
         <Scrollspy items={sections} root={scrollRoot ?? own} offset={48} title={l.sectionsNav} variant="pills" />
 
-        <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data} className="gap-8">
+        <DataState
+          state={state === "empty" ? "ready" : state}
+          error={error}
+          onRetry={onRetry}
+          labels={l.data}
+          className="gap-8"
+        >
           <Section id="general" title={l.general} description={l.generalBody}>
             <PermissionGate allowed={mayWrite} mode="read-only" reason={l.readOnly}>
               <div className="flex flex-col gap-4">
@@ -300,7 +331,7 @@ export function SettingsPageContent({
           aria-hidden={saveBar.leaving || undefined}
           onAnimationEnd={(e) => e.target === e.currentTarget && saveBar.done()}
           className={cn(
-            "sticky bottom-0 -mx-6 -mb-6 mt-8 border-t border-edge bg-float shadow-float backdrop-blur-xl",
+            "sticky bottom-0 -mx-6 mt-8 -mb-6 border-t border-edge bg-float shadow-float backdrop-blur-xl",
             saveBar.leaving ? "animate-disappear" : "animate-appear",
           )}
         >

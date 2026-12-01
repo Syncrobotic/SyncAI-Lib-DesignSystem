@@ -3,7 +3,24 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { afterAll, describe, expect, it } from "vitest"
-import { GUIDE, LOOKALIKES, RENAMED, changesBetween, compareVersions, describeDistance, distance, findLookalikes, formatText, parseChangelog, parseHeader, report, scanDir, scanLookalikes, statusOf, summarize } from "../../scripts/adoption.mjs"
+import {
+  GUIDE,
+  LOOKALIKES,
+  RENAMED,
+  changesBetween,
+  compareVersions,
+  describeDistance,
+  distance,
+  findLookalikes,
+  formatText,
+  parseChangelog,
+  parseHeader,
+  report,
+  scanDir,
+  scanLookalikes,
+  statusOf,
+  summarize,
+} from "../../scripts/adoption.mjs"
 
 const changelog = parseChangelog(`# Changelog
 
@@ -30,17 +47,39 @@ const changelog = parseChangelog(`# Changelog
 
 const registry = {
   items: [
-    { name: "tree", type: "registry:ui", meta: { status: "beta", version: "0.18.0", changelog: [{ version: "0.18.0", date: "", note: "Tree note" }] } },
-    { name: "button", type: "registry:ui", meta: { version: "0.17.0", changelog: [{ version: "0.17.0", date: "", note: "Button note" }, { version: "0.16.5", date: "", note: "Button patch" }] } },
+    {
+      name: "tree",
+      type: "registry:ui",
+      meta: { status: "beta", version: "0.18.0", changelog: [{ version: "0.18.0", date: "", note: "Tree note" }] },
+    },
+    {
+      name: "button",
+      type: "registry:ui",
+      meta: {
+        version: "0.17.0",
+        changelog: [
+          { version: "0.17.0", date: "", note: "Button note" },
+          { version: "0.16.5", date: "", note: "Button patch" },
+        ],
+      },
+    },
     { name: "fleet-table", type: "registry:block", meta: { version: "0.10.0", changelog: [] } },
   ],
 }
 
 describe("adoption scanner", () => {
   it("reads the header of an installed file, in TS and CSS, and nothing else", () => {
-    expect(parseHeader("// @syncrobotic/tree v0.18.0 · update: npx shadcn add @syncrobotic/tree --overwrite\n\"use client\"")).toEqual({ name: "tree", version: "0.18.0" })
-    expect(parseHeader("/* @syncrobotic/syncrobotic-theme v0.17.3 · update: … */\n:root {}")).toEqual({ name: "syncrobotic-theme", version: "0.17.3" })
-    expect(parseHeader('"use client"\n// @syncrobotic/dock v0.9.0 · update: …')).toEqual({ name: "dock", version: "0.9.0" })
+    expect(
+      parseHeader('// @syncrobotic/tree v0.18.0 · update: npx shadcn add @syncrobotic/tree --overwrite\n"use client"'),
+    ).toEqual({ name: "tree", version: "0.18.0" })
+    expect(parseHeader("/* @syncrobotic/syncrobotic-theme v0.17.3 · update: … */\n:root {}")).toEqual({
+      name: "syncrobotic-theme",
+      version: "0.17.3",
+    })
+    expect(parseHeader('"use client"\n// @syncrobotic/dock v0.9.0 · update: …')).toEqual({
+      name: "dock",
+      version: "0.9.0",
+    })
     expect(parseHeader('import x from "@syncrobotic/tree"\n')).toBeNull()
     expect(parseHeader("// @syncrobotic/<name> vX.Y.Z · update: …")).toBeNull()
   })
@@ -58,16 +97,19 @@ describe("adoption scanner", () => {
 
   it("lists the changelog lines after the installed version, up to the latest, oldest first", () => {
     const tree = registry.items[0]
-    expect(changesBetween({ sections: changelog, item: tree, name: "tree", from: "0.16.0", to: "0.18.0" }).map((c) => c.version + " " + c.text)).toEqual([
-      "0.17.0 `tree` keeps its guide line. `button` too.",
-      "0.18.0 **`tree`** (beta): a hierarchy.",
-    ])
+    expect(
+      changesBetween({ sections: changelog, item: tree, name: "tree", from: "0.16.0", to: "0.18.0" }).map(
+        (c) => c.version + " " + c.text,
+      ),
+    ).toEqual(["0.17.0 `tree` keeps its guide line. `button` too.", "0.18.0 **`tree`** (beta): a hierarchy."])
     // A version CHANGELOG.md does not name the item in falls back to the item's own note.
     const button = registry.items[1]
-    expect(changesBetween({ sections: changelog, item: button, name: "button", from: "0.16.0", to: "0.17.0" })).toEqual([
-      { version: "0.16.5", text: "Button patch", source: "registry.json" },
-      { version: "0.17.0", text: "`tree` keeps its guide line. `button` too.", source: "CHANGELOG.md" },
-    ])
+    expect(changesBetween({ sections: changelog, item: button, name: "button", from: "0.16.0", to: "0.17.0" })).toEqual(
+      [
+        { version: "0.16.5", text: "Button patch", source: "registry.json" },
+        { version: "0.17.0", text: "`tree` keeps its guide line. `button` too.", source: "CHANGELOG.md" },
+      ],
+    )
   })
 
   it("reports each item once, at its oldest installed version, with status", () => {
@@ -82,15 +124,29 @@ describe("adoption scanner", () => {
       changelog,
     )
     const tree = r.items.find((i) => i.name === "tree")!
-    expect(tree).toMatchObject({ installed: "0.17.0", versions: ["0.17.0", "0.18.0"], latest: "0.18.0", behind: true, minorsBehind: 1, status: "beta" })
+    expect(tree).toMatchObject({
+      installed: "0.17.0",
+      versions: ["0.17.0", "0.18.0"],
+      latest: "0.18.0",
+      behind: true,
+      minorsBehind: 1,
+      status: "beta",
+    })
     expect(tree.changes.map((c) => c.version)).toEqual(["0.18.0"])
     expect(r.items[0].name).toBe("tree") // behind first
     expect(r.items.find((i) => i.name === "fleet-table")).toMatchObject({ status: "block", state: "current" })
-    expect(r.items.find((i) => i.name === "gone")).toMatchObject({ status: "unknown", latest: null, state: "not in registry" })
+    expect(r.items.find((i) => i.name === "gone")).toMatchObject({
+      status: "unknown",
+      latest: null,
+      state: "not in registry",
+    })
     expect(r.counts).toEqual({ items: 3, behind: 1, current: 1, beta: 1, unknown: 1, renamed: 0 })
     expect(statusOf(registry.items[1])).toBe("stable")
 
-    const s = summarize([{ ...r, repo: "a" }, { ...report([], registry, changelog), repo: "b" }])
+    const s = summarize([
+      { ...r, repo: "a" },
+      { ...report([], registry, changelog), repo: "b" },
+    ])
     expect(s).toMatchObject({ repos: 2, reposUsingKit: 1, items: 3, installs: 3, behind: 1 })
   })
 
@@ -103,8 +159,16 @@ describe("adoption scanner", () => {
       registry,
       changelog,
     )
-    expect(r.items.find((i) => i.name === "format-count")).toMatchObject({ status: "renamed", renamedTo: "format-number", state: "renamed in 0.40: install format-number" })
-    expect(r.items.find((i) => i.name === "sparkline-metric-tiles")).toMatchObject({ status: "renamed", renamedTo: "stats-cards", state: "renamed in 0.40: install stats-cards" })
+    expect(r.items.find((i) => i.name === "format-count")).toMatchObject({
+      status: "renamed",
+      renamedTo: "format-number",
+      state: "renamed in 0.40: install format-number",
+    })
+    expect(r.items.find((i) => i.name === "sparkline-metric-tiles")).toMatchObject({
+      status: "renamed",
+      renamedTo: "stats-cards",
+      state: "renamed in 0.40: install stats-cards",
+    })
     expect(r.counts).toMatchObject({ unknown: 0, renamed: 2 })
     const text = formatText([{ ...r, repo: "app", source: "." }], summarize([{ ...r, repo: "app" }]))
     expect(text).toContain("2 renamed")
@@ -114,7 +178,9 @@ describe("adoption scanner", () => {
   })
 
   it("knows only renames the registry agrees with: the old name is gone, the new one is there", () => {
-    const names = new Set((JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string }[] }).items.map((i) => i.name))
+    const names = new Set(
+      (JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string }[] }).items.map((i) => i.name),
+    )
     for (const [from, { to }] of Object.entries(RENAMED)) {
       expect(names.has(from)).toBe(false)
       expect(names.has(to)).toBe(true)
@@ -146,21 +212,36 @@ describe("adoption scanner", () => {
   })
 
   it("finds a product's own look-alikes of kit items, by export and by file name", () => {
-    expect(findLookalikes("export function PageHeader() {}\nexport function Section() {}\n", "src/common/page-header.tsx")).toEqual([
+    expect(
+      findLookalikes("export function PageHeader() {}\nexport function Section() {}\n", "src/common/page-header.tsx"),
+    ).toEqual([
       { file: "src/common/page-header.tsx", name: "PageHeader", item: "page-header", guide: `${GUIDE}#page-header` },
       { file: "src/common/page-header.tsx", name: "Section", item: "section-header", guide: `${GUIDE}#section-header` },
     ])
-    expect(findLookalikes("const Dot = () => null\nexport { Dot as StatusDot }\n", "src/x.tsx").map((l) => l.item)).toEqual(["status-glyph"])
+    expect(
+      findLookalikes("const Dot = () => null\nexport { Dot as StatusDot }\n", "src/x.tsx").map((l) => l.item),
+    ).toEqual(["status-glyph"])
     // Named for one, exporting under another name: the file is still listed.
-    expect(findLookalikes("export const Stat = () => null\n", "src/metric-card.tsx")).toMatchObject([{ name: "metric-card", item: "metric-card" }])
+    expect(findLookalikes("export const Stat = () => null\n", "src/metric-card.tsx")).toMatchObject([
+      { name: "metric-card", item: "metric-card" },
+    ])
     // A kit file, a test and a story are not look-alikes; nor is a name that only contains one.
-    expect(findLookalikes("// @syncrobotic/page-header v0.53.0 · update: …\nexport function PageHeader() {}\n", "components/ui/page-header.tsx")).toEqual([])
+    expect(
+      findLookalikes(
+        "// @syncrobotic/page-header v0.53.0 · update: …\nexport function PageHeader() {}\n",
+        "components/ui/page-header.tsx",
+      ),
+    ).toEqual([])
     expect(findLookalikes("export function PageHeader() {}\n", "src/page-header.test.tsx")).toEqual([])
-    expect(findLookalikes("export function PageHeaderSkeleton() {}\nexport const Sections = 1\n", "src/x.tsx")).toEqual([])
+    expect(findLookalikes("export function PageHeaderSkeleton() {}\nexport const Sections = 1\n", "src/x.tsx")).toEqual(
+      [],
+    )
   })
 
   it("points every look-alike at a kit item the registry has", () => {
-    const names = new Set((JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string }[] }).items.map((i) => i.name))
+    const names = new Set(
+      (JSON.parse(readFileSync("registry.json", "utf8")) as { items: { name: string }[] }).items.map((i) => i.name),
+    )
     for (const l of LOOKALIKES) expect(names.has(l.item), l.item).toBe(true)
   })
 

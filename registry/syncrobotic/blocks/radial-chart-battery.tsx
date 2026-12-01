@@ -1,4 +1,4 @@
-// @syncrobotic/radial-chart-battery v0.53.0 · update: npx shadcn add @syncrobotic/radial-chart-battery --overwrite
+// @syncrobotic/radial-chart-battery v0.64.0 · update: npx shadcn add @syncrobotic/radial-chart-battery --overwrite
 "use client"
 
 import * as React from "react"
@@ -26,7 +26,14 @@ function Ring({
   return (
     <span className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       <svg aria-hidden="true" width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" strokeWidth={stroke} className="stroke-track in-data-[contrast=more]:stroke-input" />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          strokeWidth={stroke}
+          className="stroke-track in-data-[contrast=more]:stroke-input"
+        />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -63,7 +70,13 @@ export function RadialChartBattery() {
       <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {robots.map((r) => (
           <li key={r.id} className="flex flex-col items-center gap-2">
-            <span role="meter" aria-label={`Battery of ${r.id}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={r.battery}>
+            <span
+              role="meter"
+              aria-label={`Battery of ${r.id}`}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={r.battery}
+            >
               <Ring value={r.battery} className={tone(r.battery)}>
                 <span className="text-lg font-bold tabular-nums">{r.battery} %</span>
               </Ring>

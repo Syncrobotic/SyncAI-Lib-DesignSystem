@@ -21,7 +21,11 @@ const drag = (thumb: HTMLElement, fraction: number) => {
 }
 
 describe("SlideToRelease", () => {
-  beforeEach(() => vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "requestAnimationFrame", "cancelAnimationFrame", "performance"] }))
+  beforeEach(() =>
+    vi.useFakeTimers({
+      toFake: ["setTimeout", "clearTimeout", "requestAnimationFrame", "cancelAnimationFrame", "performance"],
+    }),
+  )
   afterEach(() => {
     cleanup()
     vi.useRealTimers()

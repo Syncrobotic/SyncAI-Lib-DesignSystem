@@ -1,4 +1,4 @@
-// @syncrobotic/feedback v0.54.0 · update: npx shadcn add @syncrobotic/feedback --overwrite
+// @syncrobotic/feedback v0.64.0 · update: npx shadcn add @syncrobotic/feedback --overwrite
 
 /*
   Vibration patterns per safety moment (stop sent, confirmed, unconfirmed, release, drive start and stop, new critical
@@ -48,7 +48,10 @@ export function configureFeedback(next: Partial<typeof settings>) {
 let audio: AudioContext | undefined
 
 function beep(t: (typeof tones)[keyof typeof tones]) {
-  const Ctx = typeof window !== "undefined" ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext) : undefined
+  const Ctx =
+    typeof window !== "undefined"
+      ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)
+      : undefined
   if (!Ctx) return
   audio ??= new Ctx()
   if (audio.state === "suspended") void audio.resume().catch(() => {})

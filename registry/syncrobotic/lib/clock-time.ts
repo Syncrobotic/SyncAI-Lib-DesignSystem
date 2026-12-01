@@ -1,4 +1,4 @@
-// @syncrobotic/clock-time v0.53.0 · update: npx shadcn add @syncrobotic/clock-time --overwrite
+// @syncrobotic/clock-time v0.64.0 · update: npx shadcn add @syncrobotic/clock-time --overwrite
 import { pad } from "@/registry/syncrobotic/lib/math"
 
 /**
@@ -8,6 +8,13 @@ import { pad } from "@/registry/syncrobotic/lib/math"
  * effect, timer or message set), or pass `timeZone`.
  */
 export function formatClockTime(date: Date, locale?: string, timeZone?: string) {
-  if (locale || timeZone) return date.toLocaleTimeString(locale || "en", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone })
+  if (locale || timeZone)
+    return date.toLocaleTimeString(locale || "en", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23",
+      timeZone,
+    })
   return [date.getHours(), date.getMinutes(), date.getSeconds()].map((n) => pad(n)).join(":")
 }

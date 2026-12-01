@@ -1,4 +1,4 @@
-// @syncrobotic/pagination v0.53.0 · update: npx shadcn add @syncrobotic/pagination --overwrite
+// @syncrobotic/pagination v0.64.0 · update: npx shadcn add @syncrobotic/pagination --overwrite
 "use client"
 
 import * as React from "react"
@@ -109,13 +109,22 @@ export function Pagination({
     <nav
       aria-label={l.nav}
       data-slot="pagination"
-      className={cn("@container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-muted-foreground", className)}
+      className={cn(
+        "@container flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-muted-foreground",
+        className,
+      )}
     >
       <span aria-live="polite" className="whitespace-nowrap tabular-nums">
         {total === 0 ? l.empty : l.range(from, to, total, locale)}
       </span>
-      <div className="flex shrink-0 items-center gap-1" /* icon-gap-ok: 4 px between page buttons, not an icon and its label */>
-        {go(page - 1, { variant: "outline", size: "icon-sm", "aria-label": l.previous, disabled: page <= 0 }, <ChevronLeft aria-hidden="true" />)}
+      <div
+        className="flex shrink-0 items-center gap-1" /* icon-gap-ok: 4 px between page buttons, not an icon and its label */
+      >
+        {go(
+          page - 1,
+          { variant: "outline", size: "icon-sm", "aria-label": l.previous, disabled: page <= 0 },
+          <ChevronLeft aria-hidden="true" />,
+        )}
         {pages &&
           pageList(page, count).map((n, i) =>
             n === null ? (
@@ -131,14 +140,21 @@ export function Pagination({
                     size: "icon-sm",
                     "aria-label": l.page(n + 1),
                     "aria-current": n === page ? "page" : undefined,
-                    className: cn("tabular-nums", n === page ? "font-medium text-foreground" : "hidden @xl:inline-flex"),
+                    className: cn(
+                      "tabular-nums",
+                      n === page ? "font-medium text-foreground" : "hidden @xl:inline-flex",
+                    ),
                   },
                   formatCount(n + 1, { locale }),
                 )}
               </React.Fragment>
             ),
           )}
-        {go(page + 1, { variant: "outline", size: "icon-sm", "aria-label": l.next, disabled: page >= count - 1 }, <ChevronRight aria-hidden="true" />)}
+        {go(
+          page + 1,
+          { variant: "outline", size: "icon-sm", "aria-label": l.next, disabled: page >= count - 1 },
+          <ChevronRight aria-hidden="true" />,
+        )}
       </div>
     </nav>
   )

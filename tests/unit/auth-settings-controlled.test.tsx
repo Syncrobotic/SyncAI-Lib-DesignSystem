@@ -4,7 +4,12 @@ import { SignInContent } from "@/registry/syncrobotic/blocks/sign-in"
 import { AuthPasskeyContent } from "@/registry/syncrobotic/blocks/auth-passkey"
 import { AuthInviteContent, sampleInvitation } from "@/registry/syncrobotic/blocks/auth-invite"
 import { AuthTwoFactorContent } from "@/registry/syncrobotic/blocks/auth-2fa"
-import { SettingsNotificationsContent, sampleChannels, sampleEvents, samplePreferences } from "@/registry/syncrobotic/blocks/settings-notifications"
+import {
+  SettingsNotificationsContent,
+  sampleChannels,
+  sampleEvents,
+  samplePreferences,
+} from "@/registry/syncrobotic/blocks/settings-notifications"
 import { SettingsBillingContent, sampleBilling } from "@/registry/syncrobotic/blocks/settings-billing"
 import { StepUpCancelledError } from "@/registry/syncrobotic/hooks/use-step-up"
 import { permissionsFrom } from "@/registry/syncrobotic/ui/permission-gate"
@@ -102,7 +107,14 @@ describe("AuthPasskeyContent", () => {
   it("offers a passkey after a code sign-in, and signs in on either answer", async () => {
     const onRegister = vi.fn(() => Promise.resolve())
     const onSignedIn = vi.fn()
-    render(<AuthPasskeyContent onPasskey={vi.fn()} onCode={() => Promise.resolve(true)} onRegister={onRegister} onSignedIn={onSignedIn} />)
+    render(
+      <AuthPasskeyContent
+        onPasskey={vi.fn()}
+        onCode={() => Promise.resolve(true)}
+        onRegister={onRegister}
+        onSignedIn={onSignedIn}
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "Use a code from an authenticator app" }))
     fireEvent.change(document.querySelector("input")!, { target: { value: "123456" } })
     fireEvent.click(screen.getByRole("button", { name: "Sign in with code" }))
@@ -121,7 +133,10 @@ describe("AuthInviteContent", () => {
   const now = new Date("2026-11-20T10:00:00Z")
 
   it("words a refusal by its code; a cancelled step-up says nothing", async () => {
-    const onAccept = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("INVITATION_EMAIL_MISMATCH"))
+    const onAccept = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("INVITATION_EMAIL_MISMATCH"))
     render(<AuthInviteContent invitation={sampleInvitation} askName={false} now={now} onAccept={onAccept} />)
     fireEvent.click(screen.getByRole("button", { name: "Accept and join" }))
     await flush()
@@ -146,9 +161,19 @@ describe("AuthInviteContent", () => {
   })
 
   it("writes the expiry through Intl and cannot be accepted once expired", () => {
-    const { rerender } = render(<AuthInviteContent invitation={sampleInvitation} now={now} timeZone="UTC" onAccept={vi.fn()} />)
+    const { rerender } = render(
+      <AuthInviteContent invitation={sampleInvitation} now={now} timeZone="UTC" onAccept={vi.fn()} />,
+    )
     expect(screen.getByText("This invitation expires on 24 November.")).toBeTruthy()
-    rerender(<AuthInviteContent invitation={sampleInvitation} now={new Date("2026-12-01T00:00:00Z")} timeZone="UTC" onAccept={vi.fn()} onDecline={vi.fn()} />)
+    rerender(
+      <AuthInviteContent
+        invitation={sampleInvitation}
+        now={new Date("2026-12-01T00:00:00Z")}
+        timeZone="UTC"
+        onAccept={vi.fn()}
+        onDecline={vi.fn()}
+      />,
+    )
     expect(screen.queryByRole("button", { name: "Accept and join" })).toBeNull()
     expect(screen.getByText(/expired on 24 November/)).toBeTruthy()
   })
@@ -168,7 +193,9 @@ describe("AuthTwoFactorContent", () => {
   it("sends rememberBrowser, on by default when asked", async () => {
     const onVerify = vi.fn(() => Promise.resolve())
     render(<AuthTwoFactorContent onVerify={onVerify} defaultRemember />)
-    expect(screen.getByRole("checkbox", { name: /Remember this browser for 30 days/ }).getAttribute("data-state")).toBe("checked")
+    expect(screen.getByRole("checkbox", { name: /Remember this browser for 30 days/ }).getAttribute("data-state")).toBe(
+      "checked",
+    )
     fireEvent.change(code(), { target: { value: "123456" } })
     submit()
     await flush()
@@ -177,7 +204,10 @@ describe("AuthTwoFactorContent", () => {
   })
 
   it("words a refusal by its code on the field, focused; a cancelled step-up says nothing", async () => {
-    const onVerify = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("RATE_LIMITED"))
+    const onVerify = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("RATE_LIMITED"))
     render(<AuthTwoFactorContent onVerify={onVerify} />)
     fireEvent.change(code(), { target: { value: "123456" } })
     submit()
@@ -197,7 +227,13 @@ describe("AuthTwoFactorContent", () => {
 
   it("checks a recovery code against recoveryPattern", async () => {
     const onVerify = vi.fn(() => Promise.resolve())
-    render(<AuthTwoFactorContent onVerify={onVerify} defaultMethod="recovery" recoveryPattern={/^[A-Z0-9]{5}-[A-Z0-9]{5}$/} />)
+    render(
+      <AuthTwoFactorContent
+        onVerify={onVerify}
+        defaultMethod="recovery"
+        recoveryPattern={/^[A-Z0-9]{5}-[A-Z0-9]{5}$/}
+      />,
+    )
     fireEvent.change(screen.getByLabelText("Recovery code"), { target: { value: "abcde-12345" } })
     submit()
     await flush()
@@ -229,7 +265,14 @@ describe("SettingsNotificationsContent", () => {
 
   it("a cancelled step-up puts the box back and says nothing", async () => {
     const onChange = vi.fn().mockRejectedValue(new StepUpCancelledError())
-    render(<SettingsNotificationsContent channels={sampleChannels} events={sampleEvents} preferences={samplePreferences} onChange={onChange} />)
+    render(
+      <SettingsNotificationsContent
+        channels={sampleChannels}
+        events={sampleEvents}
+        preferences={samplePreferences}
+        onChange={onChange}
+      />,
+    )
     fireEvent.click(box("Weekly report, Email"))
     await flush()
     expect(screen.queryByRole("alert")).toBeNull()
@@ -267,7 +310,14 @@ describe("SettingsBillingContent", () => {
 
   it("counts and pages invoices from total, and takes the overdue count from the server", () => {
     const onInvoicesQueryChange = vi.fn()
-    render(<SettingsBillingContent {...base} invoicesQuery={{ page: 1, limit: 2 }} onInvoicesQueryChange={onInvoicesQueryChange} overdue={{ count: 3 }} />)
+    render(
+      <SettingsBillingContent
+        {...base}
+        invoicesQuery={{ page: 1, limit: 2 }}
+        onInvoicesQueryChange={onInvoicesQueryChange}
+        overdue={{ count: 3 }}
+      />,
+    )
     expect(screen.getByRole("heading", { name: /Invoices/ }).textContent).toContain("27")
     expect(screen.getByText("3 invoices are overdue")).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
@@ -283,15 +333,31 @@ describe("SettingsBillingContent", () => {
   })
 
   it("disables plan actions with the reason without billing:write", () => {
-    render(<SettingsBillingContent {...base} can={permissionsFrom(["billing:read"])} onCancelPlan={vi.fn()} onManageBilling={vi.fn()} />)
+    render(
+      <SettingsBillingContent
+        {...base}
+        can={permissionsFrom(["billing:read"])}
+        onCancelPlan={vi.fn()}
+        onManageBilling={vi.fn()}
+      />,
+    )
     expect(screen.getByRole("button", { name: "Cancel plan" }).getAttribute("aria-disabled")).toBe("true")
     expect(screen.getByRole("button", { name: /Manage billing/ }).getAttribute("aria-disabled")).toBe("true")
     expect(screen.getAllByText(/billing:write/).length).toBeGreaterThan(0)
   })
 
   it("a cancelled step-up cancels nothing and says nothing; a refusal is worded by code", async () => {
-    const onCancelPlan = vi.fn().mockRejectedValueOnce(new StepUpCancelledError()).mockRejectedValueOnce(apiError("PLAN_LOCKED"))
-    render(<SettingsBillingContent {...base} onCancelPlan={onCancelPlan} labels={{ errors: { PLAN_LOCKED: "This plan is under contract." } }} />)
+    const onCancelPlan = vi
+      .fn()
+      .mockRejectedValueOnce(new StepUpCancelledError())
+      .mockRejectedValueOnce(apiError("PLAN_LOCKED"))
+    render(
+      <SettingsBillingContent
+        {...base}
+        onCancelPlan={onCancelPlan}
+        labels={{ errors: { PLAN_LOCKED: "This plan is under contract." } }}
+      />,
+    )
     const confirm = async () => {
       fireEvent.click(screen.getByRole("button", { name: "Cancel plan" }))
       fireEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Cancel plan" }))
@@ -305,7 +371,15 @@ describe("SettingsBillingContent", () => {
   })
 
   it("words a failed load by its code", () => {
-    render(<SettingsBillingContent account={null} invoices={{ items: [], total: 0 }} currency="USD" state="error" error={{ code: "RATE_LIMITED" }} />)
+    render(
+      <SettingsBillingContent
+        account={null}
+        invoices={{ items: [], total: 0 }}
+        currency="USD"
+        state="error"
+        error={{ code: "RATE_LIMITED" }}
+      />,
+    )
     expect(screen.getByText(/Too many requests in a short time/)).toBeTruthy()
   })
 })

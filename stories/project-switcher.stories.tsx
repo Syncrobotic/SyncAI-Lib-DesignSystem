@@ -19,7 +19,15 @@ function Switcher(props: Partial<React.ComponentProps<typeof ProjectSwitcher>>) 
   const [current, setCurrent] = React.useState(projects[0]!)
   return (
     <div className="w-full max-w-64">
-      <ProjectSwitcher projects={projects} current={current} recent={[projects[2]!, projects[1]!]} onSelect={setCurrent} onCreate={() => {}} onViewAll={() => {}} {...props} />
+      <ProjectSwitcher
+        projects={projects}
+        current={current}
+        recent={[projects[2]!, projects[1]!]}
+        onSelect={setCurrent}
+        onCreate={() => {}}
+        onViewAll={() => {}}
+        {...props}
+      />
     </div>
   )
 }

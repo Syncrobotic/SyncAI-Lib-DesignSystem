@@ -1,6 +1,11 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { messageActionsLabels, messageLabels, streamingTextLabels, locale as zhTW } from "@/registry/syncrobotic/lib/labels-zh-tw"
+import {
+  messageActionsLabels,
+  messageLabels,
+  streamingTextLabels,
+  locale as zhTW,
+} from "@/registry/syncrobotic/lib/labels-zh-tw"
 import { Message, MessageMeta } from "@/registry/syncrobotic/ui/message"
 import { MessageActions, type MessageFeedback } from "@/registry/syncrobotic/ui/message-actions"
 import { StreamingText } from "@/registry/syncrobotic/ui/streaming-text"
@@ -32,7 +37,15 @@ export const MessageActionsUnderAnAnswer: S = {
         role="assistant"
         name="Fleet assistant"
         time="14:02"
-        actions={<MessageActions copyText={answer} onRegenerate={noop} feedback={feedback} onFeedbackChange={setFeedback} quiet={false} />}
+        actions={
+          <MessageActions
+            copyText={answer}
+            onRegenerate={noop}
+            feedback={feedback}
+            onFeedbackChange={setFeedback}
+            quiet={false}
+          />
+        }
         footer={<MessageMeta model="Large" durationMs={2400} tokens={1204} />}
       >
         <StreamingText text={answer} phase="done" durationMs={2400} announce="status" />
@@ -99,7 +112,12 @@ export const MessageActionsVersions: S = {
 /** Copy only, for an answer that cannot be rated: each part shows only when it has what it needs. */
 export const MessageActionsCopyOnly: S = {
   render: () => (
-    <Message role="tool" name="robots.forecast" time="14:02" actions={<MessageActions copyText='{"1715": 0.31, "9E37": 0.44}' quiet={false} />}>
+    <Message
+      role="tool"
+      name="robots.forecast"
+      time="14:02"
+      actions={<MessageActions copyText='{"1715": 0.31, "9E37": 0.44}' quiet={false} />}
+    >
       <p className="text-sm">1715 ends at 31 %, 9E37 at 44 %.</p>
     </Message>
   ),
@@ -127,7 +145,13 @@ export const MessageActionsZhTw: S = {
         />
       }
     >
-      <StreamingText text="兩台可以。巡邏犬 1715 在 23:40 後有空。" phase="done" labels={streamingTextLabels} locale={zhTW} announce="status" />
+      <StreamingText
+        text="兩台可以。巡邏犬 1715 在 23:40 後有空。"
+        phase="done"
+        labels={streamingTextLabels}
+        locale={zhTW}
+        announce="status"
+      />
     </Message>
   ),
 }

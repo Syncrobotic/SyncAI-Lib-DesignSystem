@@ -170,7 +170,9 @@ describe("SegmentedControl", () => {
     const left = vi.spyOn(HTMLElement.prototype, "offsetLeft", "get").mockImplementation(function (this: HTMLElement) {
       return box.get(this.textContent ?? "")?.[0] ?? 0
     })
-    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (this: HTMLElement) {
+    const width = vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockImplementation(function (
+      this: HTMLElement,
+    ) {
       return box.get(this.textContent ?? "")?.[1] ?? 0
     })
     try {

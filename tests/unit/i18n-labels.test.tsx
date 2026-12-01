@@ -10,7 +10,13 @@ import { Calendar } from "@/registry/syncrobotic/ui/calendar"
 import { ChipGroup } from "@/registry/syncrobotic/ui/chip-group"
 import { CommandDialog, CommandList } from "@/registry/syncrobotic/ui/command"
 import { CopyButton } from "@/registry/syncrobotic/ui/copy-button"
-import { DataGrid, DataGridTable, dataGridFeatures, selectColumn, type DataGridColumnDef } from "@/registry/syncrobotic/ui/data-grid"
+import {
+  DataGrid,
+  DataGridTable,
+  dataGridFeatures,
+  selectColumn,
+  type DataGridColumnDef,
+} from "@/registry/syncrobotic/ui/data-grid"
 import { DatePicker } from "@/registry/syncrobotic/ui/date-selector"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
 import { Filters, type FilterField } from "@/registry/syncrobotic/ui/filters"
@@ -79,7 +85,12 @@ describe("labels reach the DOM", () => {
 
   it("TopBarShell names its navigation, menu button and account button through labels (#293)", () => {
     const shell = (labels?: Partial<TopBarShellLabels>) => (
-      <TopBarShell product="Fleet" links={[{ label: "Robots", href: "#robots" }]} user={{ name: "Ada Lovelace", initials: "AL" }} labels={labels}>
+      <TopBarShell
+        product="Fleet"
+        links={[{ label: "Robots", href: "#robots" }]}
+        user={{ name: "Ada Lovelace", initials: "AL" }}
+        labels={labels}
+      >
         <p>Content</p>
       </TopBarShell>
     )
@@ -99,7 +110,9 @@ describe("labels reach the DOM", () => {
   })
 
   it("Autocomplete", () => {
-    render(<Autocomplete aria-label="機器人" options={[]} labels={{ placeholder: "搜尋機器人", showAll: "顯示全部" }} />)
+    render(
+      <Autocomplete aria-label="機器人" options={[]} labels={{ placeholder: "搜尋機器人", showAll: "顯示全部" }} />,
+    )
     expect(screen.getByPlaceholderText("搜尋機器人")).toBeTruthy()
     expect(screen.getByRole("button", { name: "顯示全部" })).toBeTruthy()
   })
@@ -182,7 +195,14 @@ describe("labels reach the DOM", () => {
   })
 
   it("Attachment", () => {
-    render(<Attachment name="report.pdf" status="error" onRemove={() => {}} labels={{ uploadFailed: "上傳失敗", remove: (n) => `移除 ${n}` }} />)
+    render(
+      <Attachment
+        name="report.pdf"
+        status="error"
+        onRemove={() => {}}
+        labels={{ uploadFailed: "上傳失敗", remove: (n) => `移除 ${n}` }}
+      />,
+    )
     expect(screen.getByText("上傳失敗")).toBeTruthy()
     expect(screen.getByRole("button", { name: "移除 report.pdf" })).toBeTruthy()
   })
@@ -216,7 +236,12 @@ describe("labels reach the DOM", () => {
   it("Trace and TraceHeader", () => {
     render(
       <>
-        <TraceHeader title="任務" status="done" counts={{ done: 3 }} labels={{ done: "完成", count: (n, s) => `${n} 個${s}` }} />
+        <TraceHeader
+          title="任務"
+          status="done"
+          counts={{ done: 3 }}
+          labels={{ done: "完成", count: (n, s) => `${n} 個${s}` }}
+        />
         <Trace labels={{ running: "執行中", duration: (ms) => `${ms} 毫秒` }}>
           <TraceItem status="running" title="導航" duration={840} />
         </Trace>
@@ -235,14 +260,31 @@ describe("labels reach the DOM", () => {
   })
 
   it("Filters counts in the locale", async () => {
-    const fields: FilterField[] = [{ key: "site", label: "Site", type: "option", options: [{ value: "north", label: "North", count: 12345 }] }]
-    render(<Filters fields={fields} defaultValue={[{ id: "site", field: "site", operator: "is", value: "north" }]} locale="de" />)
+    const fields: FilterField[] = [
+      { key: "site", label: "Site", type: "option", options: [{ value: "north", label: "North", count: 12345 }] },
+    ]
+    render(
+      <Filters
+        fields={fields}
+        defaultValue={[{ id: "site", field: "site", operator: "is", value: "north" }]}
+        locale="de"
+      />,
+    )
     fireEvent.click(screen.getByRole("button", { name: "North, change value" }))
     expect(await screen.findByText("12.345")).toBeTruthy()
   })
 
   it("LoadMore, with numbers in the locale", () => {
-    render(<LoadMore shown={20} total={12345} step={20} onMore={() => {}} locale="de" labels={{ more: (n, left, locale) => `再顯示 ${n} 筆（剩 ${left.toLocaleString(locale)} 筆）` }} />)
+    render(
+      <LoadMore
+        shown={20}
+        total={12345}
+        step={20}
+        onMore={() => {}}
+        locale="de"
+        labels={{ more: (n, left, locale) => `再顯示 ${n} 筆（剩 ${left.toLocaleString(locale)} 筆）` }}
+      />,
+    )
     expect(screen.getByText("Showing 20 of 12.345")).toBeTruthy()
     expect(screen.getByRole("button", { name: "再顯示 20 筆（剩 12.325 筆）" })).toBeTruthy()
   })

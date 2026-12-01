@@ -17,7 +17,9 @@ export const RouteProgressSlowPage: S = {
           <Button variant="secondary" onClick={() => setActive((a) => !a)}>
             {active ? "Page arrived" : "Open a slow page"}
           </Button>
-          <p className="text-sm text-muted-foreground">The bar appears after 300 ms and only while the page is on its way.</p>
+          <p className="text-sm text-muted-foreground">
+            The bar appears after 300 ms and only while the page is on its way.
+          </p>
         </div>
       )
     }

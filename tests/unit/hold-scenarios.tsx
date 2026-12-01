@@ -17,7 +17,12 @@ const run = (ms: number) => act(() => void vi.advanceTimersByTime(ms))
 export function longPressScenarios(useLongPress: typeof UseLongPress) {
   function Stop({ onPress, onLongPress }: { onPress: () => void; onLongPress: () => void }) {
     const [renders, setRenders] = React.useState(0)
-    const { progress, holding, handlers } = useLongPress({ onPress: () => onPress(), onLongPress: () => onLongPress(), duration: 2000, showAfter: 500 })
+    const { progress, holding, handlers } = useLongPress({
+      onPress: () => onPress(),
+      onLongPress: () => onLongPress(),
+      duration: 2000,
+      showAfter: 500,
+    })
     return (
       <>
         <button type="button" {...handlers} data-progress={progress.toFixed(2)} data-holding={holding ? "" : undefined}>
@@ -119,7 +124,10 @@ export function slideReleaseScenarios(useSlideRelease: typeof UseSlideRelease) {
   // jsdom-like environments lay nothing out: the track is 300 wide, the thumb 60 with a 4 px inset, so it travels 232 px.
   function Slide({ onRelease, disabled }: { onRelease: () => void; disabled?: boolean }) {
     const [, setRenders] = React.useState(0)
-    const { trackRef, thumbRef, position, dragging, released, reset, thumbHandlers, trackHandlers } = useSlideRelease({ onRelease: () => onRelease(), disabled })
+    const { trackRef, thumbRef, position, dragging, released, reset, thumbHandlers, trackHandlers } = useSlideRelease({
+      onRelease: () => onRelease(),
+      disabled,
+    })
     return (
       <>
         <div
@@ -256,4 +264,3 @@ export function slideReleaseScenarios(useSlideRelease: typeof UseSlideRelease) {
     expect(onRelease).not.toHaveBeenCalled()
   })
 }
-

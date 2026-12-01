@@ -37,20 +37,32 @@ export default function SpacingPage() {
         </Specimen>
       </Section>
 
-      <Section id="nesting" title="Inside out" lead="Padding grows as containers grow. The tray uses 8 inside and 8 between, so its parts read as one object.">
+      <Section
+        id="nesting"
+        title="Inside out"
+        lead="Padding grows as containers grow. The tray uses 8 inside and 8 between, so its parts read as one object."
+      >
         <Specimen className="flex flex-col items-center gap-3">
           <div className="relative flex w-full max-w-80 flex-col gap-2 rounded-xl bg-float p-2 shadow-float ring-1 ring-edge">
-            <div className="flex h-(--h-stop) items-center justify-center rounded-md bg-stop text-lg font-bold text-white">Emergency stop</div>
+            <div className="flex h-(--h-stop) items-center justify-center rounded-md bg-stop text-lg font-bold text-white">
+              Emergency stop
+            </div>
             <div className="flex gap-2">
               <div className="flex h-(--h-lg) flex-1 items-center justify-center rounded-md bg-muted text-sm">Now</div>
-              <div className="flex h-(--h-lg) flex-1 items-center justify-center rounded-md text-sm text-muted-foreground">Events</div>
+              <div className="flex h-(--h-lg) flex-1 items-center justify-center rounded-md text-sm text-muted-foreground">
+                Events
+              </div>
             </div>
           </div>
           <span className="font-mono text-xs text-muted-foreground">padding 8 · gap 8 · radius 24 = 16 + 8</span>
         </Specimen>
       </Section>
 
-      <Section id="heights" title="Component heights" lead="Heights are tokens too. Anything interactive is at least 44 px on touch; 36 (--h-sm) with a mouse only. 56 is reserved for list rows and the emergency stop.">
+      <Section
+        id="heights"
+        title="Component heights"
+        lead="Heights are tokens too. Anything interactive is at least 44 px on touch; 36 (--h-sm) with a mouse only. 56 is reserved for list rows and the emergency stop."
+      >
         <Specimen className="flex flex-wrap items-end gap-4">
           {heights.map((h) => (
             <div key={h} className="flex flex-col items-center gap-2">
@@ -74,13 +86,18 @@ export default function SpacingPage() {
           ])}
         />
         <p className="mt-4 max-w-prose text-sm text-muted-foreground">
-          A toolbar is one height. Beside a field (a search, a select), every control is the field&apos;s <Code>--h-md</Code>: outline buttons at the default
-          size and <Code>size=&quot;icon&quot;</Code> for an icon, never <Code>sm</Code>. <Code>--h-sm</Code> is for a row without a field, such as the filter
-          chips, and is 44 px on touch anyway.
+          A toolbar is one height. Beside a field (a search, a select), every control is the field&apos;s{" "}
+          <Code>--h-md</Code>: outline buttons at the default size and <Code>size=&quot;icon&quot;</Code> for an icon,
+          never <Code>sm</Code>. <Code>--h-sm</Code> is for a row without a field, such as the filter chips, and is 44
+          px on touch anyway.
         </p>
       </Section>
 
-      <Section id="sections" title="Page sections" lead="Marketing pages need more air between sections than product UI. Two layout tokens cover that; never use them inside components.">
+      <Section
+        id="sections"
+        title="Page sections"
+        lead="Marketing pages need more air between sections than product UI. Two layout tokens cover that; never use them inside components."
+      >
         <TokenTable
           head={["Token", "Utility", "px", "Use"]}
           rows={["space-section", "space-section-sm"].map((t) => [

@@ -106,10 +106,21 @@ const paths: RobotMapPath[] = [
 ]
 
 /** A map with its text view, as a chart has its table: a Map / List switch above it. */
-function WithList({ title, defaultSelected = null, ...props }: { title: string; defaultSelected?: string | null } & Partial<React.ComponentProps<typeof RobotMap>>) {
+function WithList({
+  title,
+  defaultSelected = null,
+  ...props
+}: { title: string; defaultSelected?: string | null } & Partial<React.ComponentProps<typeof RobotMap>>) {
   const [view, setView] = React.useState("map")
   const [selected, setSelected] = React.useState<string | null>(defaultSelected)
-  const shared = { label: `Map of ${title}`, robots, zones, selectedId: selected, onSelect: (id: string | null) => setSelected(id), ...props }
+  const shared = {
+    label: `Map of ${title}`,
+    robots,
+    zones,
+    selectedId: selected,
+    onSelect: (id: string | null) => setSelected(id),
+    ...props,
+  }
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
@@ -124,7 +135,11 @@ function WithList({ title, defaultSelected = null, ...props }: { title: string; 
           className="shrink-0"
         />
       </div>
-      {view === "map" ? <RobotMap {...site} floorplan={<NorthSiteFloor />} paths={paths} {...shared} /> : <RobotMapList {...shared} />}
+      {view === "map" ? (
+        <RobotMap {...site} floorplan={<NorthSiteFloor />} paths={paths} {...shared} />
+      ) : (
+        <RobotMapList {...shared} />
+      )}
     </div>
   )
 }
@@ -153,7 +168,13 @@ function SideBySide() {
         selectedId={selected}
         onSelect={setSelected}
       />
-      <RobotMapList label="Robots on North site" robots={robots} zones={zones} selectedId={selected} onSelect={setSelected} />
+      <RobotMapList
+        label="Robots on North site"
+        robots={robots}
+        zones={zones}
+        selectedId={selected}
+        onSelect={setSelected}
+      />
     </div>
   )
 }
@@ -184,7 +205,12 @@ export const RobotMapLoading: S = {
 export const RobotMapError: S = {
   render: () => (
     <div className="flex w-full flex-col gap-4">
-      <RobotMap label="Map of North site" {...site} error="The map of North site could not be loaded. The fleet server did not answer." onRetry={() => {}} />
+      <RobotMap
+        label="Map of North site"
+        {...site}
+        error="The map of North site could not be loaded. The fleet server did not answer."
+        onRetry={() => {}}
+      />
       <RobotMapList label="Robots on North site" error="Robot positions could not be loaded." onRetry={() => {}} />
     </div>
   ),
@@ -212,9 +238,11 @@ const solid: [number, number, number, number][] = [
 ]
 /** How far a point is from the nearest wall or rack, in metres (0 inside one). */
 const clearance = (x: number, y: number) =>
-  Math.min(...solid.map(([rx, ry, rw, rh]) => Math.hypot(Math.max(rx - x, 0, x - rx - rw), Math.max(ry - y, 0, y - ry - rh))))
+  Math.min(
+    ...solid.map(([rx, ry, rw, rh]) => Math.hypot(Math.max(rx - x, 0, x - rx - rw), Math.max(ry - y, 0, y - ry - rh))),
+  )
 /** A small seeded generator, so the speckle along the walls is the same on every render and screenshot. */
-const seeded = (seed: number) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32)
+const seeded = (seed: number) => () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32
 
 /** Each cell from its centre on the plan; row 0 is the bottom row, as in nav_msgs/OccupancyGrid. */
 function makeGrid(resolution: number, cell: (x: number, y: number, rnd: () => number) => number): RobotMapGrid {
@@ -223,7 +251,8 @@ function makeGrid(resolution: number, cell: (x: number, y: number, rnd: () => nu
   const data = new Int8Array(width * height)
   const rnd = seeded(7)
   for (let row = 0; row < height; row++)
-    for (let col = 0; col < width; col++) data[row * width + col] = cell((col + 0.5) * resolution, site.height - (row + 0.5) * resolution, rnd)
+    for (let col = 0; col < width; col++)
+      data[row * width + col] = cell((col + 0.5) * resolution, site.height - (row + 0.5) * resolution, rnd)
   return { width, height, resolution, origin: ORIGIN, data }
 }
 
@@ -252,7 +281,15 @@ const warehouseCostmap = () =>
 
 const frame = { width: site.width, height: site.height, origin: ORIGIN }
 /** Robots as they arrive from ROS (map frame, yaw in radians), converted for the map. */
-const fromRos = (id: string, name: string, x: number, y: number, yaw: number, status: RobotMapRobot["status"], statusLabel?: string): RobotMapRobot => {
+const fromRos = (
+  id: string,
+  name: string,
+  x: number,
+  y: number,
+  yaw: number,
+  status: RobotMapRobot["status"],
+  statusLabel?: string,
+): RobotMapRobot => {
   const p = rosToPlan(frame, { x, y, yaw })
   return { id, name, x: p.x, y: p.y, heading: p.heading, status, statusLabel }
 }
@@ -266,7 +303,13 @@ const gridRobots: RobotMapRobot[] = [
 function GridSite({ withCostmap = false }: { withCostmap?: boolean }) {
   const [view, setView] = React.useState("map")
   const [selected, setSelected] = React.useState<string | null>(null)
-  const shared = { label: "Map of North site", robots: gridRobots, zones, selectedId: selected, onSelect: (id: string | null) => setSelected(id) }
+  const shared = {
+    label: "Map of North site",
+    robots: gridRobots,
+    zones,
+    selectedId: selected,
+    onSelect: (id: string | null) => setSelected(id),
+  }
   return (
     <div className="flex w-full flex-col gap-3">
       <div className="flex items-center justify-between gap-4">
@@ -282,7 +325,12 @@ function GridSite({ withCostmap = false }: { withCostmap?: boolean }) {
         />
       </div>
       {view === "map" ? (
-        <RobotMap grid={warehouseGrid()} costmap={withCostmap ? warehouseCostmap() : undefined} paths={withCostmap ? paths : undefined} {...shared} />
+        <RobotMap
+          grid={warehouseGrid()}
+          costmap={withCostmap ? warehouseCostmap() : undefined}
+          paths={withCostmap ? paths : undefined}
+          {...shared}
+        />
       ) : (
         <RobotMapList {...shared} />
       )}
@@ -319,7 +367,7 @@ function cast(x: number, y: number, dx: number, dy: number) {
 function lidar(robot: RobotMapRobot): RobotMapScan {
   const rnd = seeded(robot.id.length * 31 + Math.round(robot.x))
   const angleMin = (-3 * Math.PI) / 4
-  const angleIncrement = ((3 * Math.PI) / 2) / 1080
+  const angleIncrement = (3 * Math.PI) / 2 / 1080
   // AMR-11's localisation has drifted 3°: its scan lands beside the walls it sees, which is what scans on a map are for.
   const drift = robot.id === "amr-11" ? (3 * Math.PI) / 180 : 0
   const yaw = ((90 - (robot.heading ?? 0)) * Math.PI) / 180 + drift
@@ -343,7 +391,14 @@ const robotScans = () => (scans ??= gridRobots.map(lidar))
 export const RobotMapLaserScans: S = {
   render: () => (
     <div className="flex w-full flex-col gap-3">
-      <RobotMap label="Map of North site with laser scans" grid={warehouseGrid()} zones={zones} robots={gridRobots} scans={robotScans()} scanColor="chart-1" />
+      <RobotMap
+        label="Map of North site with laser scans"
+        grid={warehouseGrid()}
+        zones={zones}
+        robots={gridRobots}
+        scans={robotScans()}
+        scanColor="chart-1"
+      />
       <RobotMapList label="Robots on North site" robots={gridRobots} zones={zones} />
     </div>
   ),
@@ -360,9 +415,20 @@ function GoalMode() {
   const [goal, setGoal] = React.useState<RobotMapPose | null>({ x: 52, y: 31, heading: 90 })
   return (
     <div className="flex w-full flex-col gap-3">
-      <RobotMap label="Map of North site: set a goal for AMR-07" {...site} floorplan={<NorthSiteFloor />} zones={zones} robots={robots} mode="goal" goal={goal} onGoal={setGoal} />
+      <RobotMap
+        label="Map of North site: set a goal for AMR-07"
+        {...site}
+        floorplan={<NorthSiteFloor />}
+        zones={zones}
+        robots={robots}
+        mode="goal"
+        goal={goal}
+        onGoal={setGoal}
+      />
       <p className="text-sm text-muted-foreground tabular-nums">
-        {goal ? `Goal for AMR-07: ${fmt(goal.x)}, ${fmt(goal.y)} m${goal.heading === undefined ? ", any heading" : `, facing ${goal.heading}°`}` : "No goal set."}
+        {goal
+          ? `Goal for AMR-07: ${fmt(goal.x)}, ${fmt(goal.y)} m${goal.heading === undefined ? ", any heading" : `, facing ${goal.heading}°`}`
+          : "No goal set."}
       </p>
     </div>
   )
@@ -399,8 +465,15 @@ function WaypointsMode() {
         snap={0.5}
       />
       <div className="flex items-center justify-between gap-4">
-        <p className="text-sm text-muted-foreground">{sent ? `AMR-07 is driving ${points.length} waypoints.` : `${points.length} waypoints, not sent.`}</p>
-        <Button size="sm" variant={sent ? "secondary" : "primary"} disabled={sent || points.length === 0} onClick={() => setSent(true)}>
+        <p className="text-sm text-muted-foreground">
+          {sent ? `AMR-07 is driving ${points.length} waypoints.` : `${points.length} waypoints, not sent.`}
+        </p>
+        <Button
+          size="sm"
+          variant={sent ? "secondary" : "primary"}
+          disabled={sent || points.length === 0}
+          onClick={() => setSent(true)}
+        >
           Send to AMR-07
         </Button>
       </div>
@@ -427,10 +500,17 @@ function ZoneDrawing({ editable = false }: { editable?: boolean }) {
         mode="zone"
         editableZones={editable}
         onZonesChange={setList}
-        onZoneDraw={(points) => setList((l) => [...l, { id: `zone-${l.length + 1}`, kind: "slow", label: `Slow zone ${l.length - zones.length + 1}`, points }])}
+        onZoneDraw={(points) =>
+          setList((l) => [
+            ...l,
+            { id: `zone-${l.length + 1}`, kind: "slow", label: `Slow zone ${l.length - zones.length + 1}`, points },
+          ])
+        }
         snap={0.5}
       />
-      <p className="text-sm text-muted-foreground">{drawn ? `${drawn} new zone${drawn === 1 ? "" : "s"} drawn.` : `${list.length} zones on this site.`}</p>
+      <p className="text-sm text-muted-foreground">
+        {drawn ? `${drawn} new zone${drawn === 1 ? "" : "s"} drawn.` : `${list.length} zones on this site.`}
+      </p>
     </div>
   )
 }

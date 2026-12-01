@@ -42,7 +42,8 @@ export function breakingByItem(sections, names) {
       if (line.startsWith("### ")) inBreaking = /^### Breaking\b/.test(line)
       if (!inBreaking) continue
       for (const [, token] of line.matchAll(/(?:`|\*\*)([a-z0-9][a-z0-9-]*):?(?:`|\*\*)/g))
-        if (names.has(token) && !out.get(token)?.includes(s.version)) out.set(token, [...(out.get(token) ?? []), s.version])
+        if (names.has(token) && !out.get(token)?.includes(s.version))
+          out.set(token, [...(out.get(token) ?? []), s.version])
     }
   }
   return out
@@ -60,7 +61,8 @@ export function deprecationProblem(changelog) {
   let deprecated = false
   for (const c of oldestFirst.slice(stableAt + 1)) {
     if (c.note.startsWith("Deprecated")) deprecated = true
-    else if (c.note.startsWith("Breaking") && !deprecated) return `${c.version} breaks it with no Deprecated note in an earlier release`
+    else if (c.note.startsWith("Breaking") && !deprecated)
+      return `${c.version} breaks it with no Deprecated note in an earlier release`
   }
   return null
 }
@@ -81,7 +83,13 @@ function documented(file, name, key, fields) {
   const check = (obj, id) => {
     /** @param {string} f */
     const has = (f) =>
-      obj.properties.some((p) => ts.isPropertyAssignment(p) && p.name.getText(sf) === f && ts.isArrayLiteralExpression(p.initializer) && p.initializer.elements.length > 0)
+      obj.properties.some(
+        (p) =>
+          ts.isPropertyAssignment(p) &&
+          p.name.getText(sf) === f &&
+          ts.isArrayLiteralExpression(p.initializer) &&
+          p.initializer.elements.length > 0,
+      )
     if (fields.every(has)) out.add(id)
   }
   /** @param {ts.Node} node */
@@ -90,7 +98,8 @@ function documented(file, name, key, fields) {
       const init = node.initializer
       if (ts.isObjectLiteralExpression(init))
         for (const p of init.properties)
-          if (ts.isPropertyAssignment(p) && ts.isObjectLiteralExpression(p.initializer)) check(p.initializer, ts.isStringLiteral(p.name) ? p.name.text : p.name.getText(sf))
+          if (ts.isPropertyAssignment(p) && ts.isObjectLiteralExpression(p.initializer))
+            check(p.initializer, ts.isStringLiteral(p.name) ? p.name.text : p.name.getText(sf))
       if (ts.isArrayLiteralExpression(init))
         for (const e of init.elements)
           if (ts.isObjectLiteralExpression(e)) {
@@ -136,7 +145,9 @@ function testImports() {
   for (const f of readdirSync("tests/unit")) {
     if (!/\.test\.tsx?$/.test(f) || NOT_EXERCISE.test(f)) continue
     const src = readFileSync(`tests/unit/${f}`, "utf8")
-    for (const [, names, spec] of src.matchAll(/^import\s+(?:type\s+)?([\s\S]*?)\s+from\s+["']@\/(registry\/syncrobotic\/[^"']+)["']/gm))
+    for (const [, names, spec] of src.matchAll(
+      /^import\s+(?:type\s+)?([\s\S]*?)\s+from\s+["']@\/(registry\/syncrobotic\/[^"']+)["']/gm,
+    ))
       out.set(spec, [...(out.get(spec) ?? []), { test: f, names: names.match(/\b[A-Za-z_]\w*\b/g) ?? [] }])
   }
   return out
@@ -172,14 +183,21 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
 
     // Settled: shipped through the whole window, and no release in it (or after it, unreleased) broke it.
     const recent = (broke.get(item.name) ?? []).filter((v) => compareVersions(v, windowStart) >= 0)
-    const marked = changelog.filter((c) => compareVersions(c.version, windowStart) >= 0 && c.note.startsWith("Breaking")).map((c) => c.version)
-    if (compareVersions(first, windowStart) > 0) checks.settled = `first released in ${first}, inside the last ${WINDOW} releases`
-    else if (recent.length || marked.length) checks.settled = `breaking change in ${[...new Set([...recent, ...marked])].join(", ")}`
+    const marked = changelog
+      .filter((c) => compareVersions(c.version, windowStart) >= 0 && c.note.startsWith("Breaking"))
+      .map((c) => c.version)
+    if (compareVersions(first, windowStart) > 0)
+      checks.settled = `first released in ${first}, inside the last ${WINDOW} releases`
+    else if (recent.length || marked.length)
+      checks.settled = `breaking change in ${[...new Set([...recent, ...marked])].join(", ")}`
     else checks.settled = true
 
     const importers = item.files.flatMap((f) => imports.get(f.path.replace(/\.tsx?$/, "")) ?? [])
     if (OWN_PAGE.has(item.type)) checks.tested = true
-    else if (block && !example) checks.tested = importers.some((t) => t.names.some((n) => n.endsWith("Content"))) ? true : "no unit test renders its Content export from props"
+    else if (block && !example)
+      checks.tested = importers.some((t) => t.names.some((n) => n.endsWith("Content")))
+        ? true
+        : "no unit test renders its Content export from props"
     else checks.tested = importers.length ? true : "no unit test imports it"
 
     checks.measured = !MEASURED.has(item.type) || a11y[item.name] ? true : "no data in site/a11y.json"
@@ -187,25 +205,34 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
     if (OWN_PAGE.has(item.type)) checks.documented = true
     else if (block) {
       const type = placement.get(item.name)
-      checks.documented = type && typeDocs.has(type) ? true : `its block type ${type ?? "(none)"} has no use and instead`
+      checks.documented =
+        type && typeDocs.has(type) ? true : `its block type ${type ?? "(none)"} has no use and instead`
     } else checks.documented = docs.has(item.name) ? true : "no use and instead in site/overview.ts"
 
-    const deps = (item.registryDependencies ?? []).map((d) => d.replace("@syncrobotic/", "")).filter((d) => statusOf.get(d) === "beta")
+    const deps = (item.registryDependencies ?? [])
+      .map((d) => d.replace("@syncrobotic/", ""))
+      .filter((d) => statusOf.get(d) === "beta")
     checks.dependencies = deps.length ? `depends on beta ${deps.join(", ")}` : true
 
-    if (block && !example) checks.controlled = item.meta?.wiring === "controlled" ? true : "demo data: not wired from props"
+    if (block && !example)
+      checks.controlled = item.meta?.wiring === "controlled" ? true : "demo data: not wired from props"
     if (DOMAIN_GROUPS.has(groupOf.get(item.name) ?? "") || DOMAIN_ITEMS.has(item.name))
       checks.proven = usedBy.has(item.name) ? true : "a robot or model part no product has installed"
 
     checks["deprecated first"] = (status === "stable" && deprecationProblem(changelog)) || true
 
-    const hardFailures = status === "stable" ? HARD.filter((h) => checks[h] !== true).map((h) => `${h}: ${checks[h]}`) : []
+    const hardFailures =
+      status === "stable" ? HARD.filter((h) => checks[h] !== true).map((h) => `${h}: ${checks[h]}`) : []
     return { name: item.name, type: item.type, status, first, checks, candidate: false, hardFailures, deps }
   })
 
   // A beta dependency that is itself a candidate goes stable in the same release: settle that to a fixed point.
-  const ready = new Set(rows.filter((r) => Object.entries(r.checks).every(([k, v]) => v === true || k === "dependencies")).map((r) => r.name))
-  for (let changed = true; changed; ) {
+  const ready = new Set(
+    rows
+      .filter((r) => Object.entries(r.checks).every(([k, v]) => v === true || k === "dependencies"))
+      .map((r) => r.name),
+  )
+  for (let changed = true; changed;) {
     changed = false
     for (const r of rows)
       if (ready.has(r.name) && r.deps.some((d) => !ready.has(d))) {
@@ -222,28 +249,42 @@ function main() {
   const products = argv.flatMap((a, i) => (argv[i - 1] === "--product" ? [resolve(a)] : []))
   /** @type {Map<string, string[]>} */
   const usedBy = new Map()
-  for (const dir of products) for (const f of scanDir(dir)) usedBy.set(f.name, [...new Set([...(usedBy.get(f.name) ?? []), basename(dir)])])
+  for (const dir of products)
+    for (const f of scanDir(dir)) usedBy.set(f.name, [...new Set([...(usedBy.get(f.name) ?? []), basename(dir)])])
 
   const rows = evaluate(undefined, usedBy)
   if (argv.includes("--json")) {
-    console.log(JSON.stringify(rows.map((r) => ({ ...r, usedBy: usedBy.get(r.name) ?? [] })), null, 2))
+    console.log(
+      JSON.stringify(
+        rows.map((r) => ({ ...r, usedBy: usedBy.get(r.name) ?? [] })),
+        null,
+        2,
+      ),
+    )
     return
   }
   /** @param {string} n */
   const used = (n) => (usedBy.has(n) ? `  (installed in ${usedBy.get(n)?.join(", ")})` : "")
   const candidates = new Set(rows.filter((r) => r.candidate).map((r) => r.name))
   const beta = rows.filter((r) => r.status === "beta")
-  console.log(`Criteria: settled (${WINDOW} releases, none breaking), tested, measured, documented, dependencies stable, controlled (blocks, not examples), proven (robot and model parts)\n`)
+  console.log(
+    `Criteria: settled (${WINDOW} releases, none breaking), tested, measured, documented, dependencies stable, controlled (blocks, not examples), proven (robot and model parts)\n`,
+  )
   console.log(`Candidates for stable (${candidates.size} of ${beta.length} beta):`)
   for (const r of beta.filter((r) => r.candidate)) console.log(`  ${r.name}${used(r.name)}`)
   console.log(`\nHeld back:`)
   for (const r of beta.filter((r) => !r.candidate)) {
-    const why = Object.entries(r.checks).filter(([k, v]) => v !== true && !(k === "dependencies" && r.deps.every((d) => candidates.has(d))))
-    console.log(`  ${r.name}${used(r.name)}: ${why.map(([k, v]) => `${k}: ${v}`).join("; ") || "a dependency is held back"}`)
+    const why = Object.entries(r.checks).filter(
+      ([k, v]) => v !== true && !(k === "dependencies" && r.deps.every((d) => candidates.has(d))),
+    )
+    console.log(
+      `  ${r.name}${used(r.name)}: ${why.map(([k, v]) => `${k}: ${v}`).join("; ") || "a dependency is held back"}`,
+    )
   }
   if (argv.includes("--all")) {
     console.log(`\nStable (${rows.length - beta.length}):`)
-    for (const r of rows.filter((r) => r.status === "stable")) console.log(`  ${r.name}${used(r.name)}${r.hardFailures.length ? `: ${r.hardFailures.join("; ")}` : ""}`)
+    for (const r of rows.filter((r) => r.status === "stable"))
+      console.log(`  ${r.name}${used(r.name)}${r.hardFailures.length ? `: ${r.hardFailures.join("; ")}` : ""}`)
   }
   const broken = rows.filter((r) => r.hardFailures.length)
   if (broken.length) {

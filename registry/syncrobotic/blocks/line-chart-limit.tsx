@@ -1,11 +1,18 @@
-// @syncrobotic/line-chart-limit v0.53.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
+// @syncrobotic/line-chart-limit v0.64.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
 "use client"
 
 import * as React from "react"
 import { CartesianGrid, Line, LineChart, ReferenceLine, XAxis, YAxis } from "recharts"
 import { TriangleAlert } from "lucide-react"
 import { Card, CardDataHeader, CardFigure } from "@/registry/syncrobotic/ui/card"
-import { ChartContainer, ChartTable, ChartTooltip, chartAxis, chartMotion, type ChartConfig } from "@/registry/syncrobotic/ui/chart"
+import {
+  ChartContainer,
+  ChartTable,
+  ChartTooltip,
+  chartAxis,
+  chartMotion,
+  type ChartConfig,
+} from "@/registry/syncrobotic/ui/chart"
 import { ChartViewSwitch } from "@/registry/syncrobotic/ui/segmented-control"
 
 const config = { temp: { label: "Motor", color: 1, unit: "°C" } } satisfies ChartConfig
@@ -38,32 +45,50 @@ export function LineChartLimit() {
     <Card>
       <CardDataHeader
         title="Motor temperature · Patrol dog 7F3A"
-        actions={
-          <ChartViewSwitch value={view} onValueChange={setView} />
-        }
+        actions={<ChartViewSwitch value={view} onValueChange={setView} />}
       >
         <CardFigure value={latest === undefined ? "—" : `${latest} °C`} note={`peak ${peak} °C at 13:00`} />
         {peak > limit && (
-          <p className={over ? "flex items-center gap-2 text-sm text-warning" : "flex items-center gap-2 text-sm text-muted-foreground"}>
+          <p
+            className={
+              over
+                ? "flex items-center gap-2 text-sm text-warning"
+                : "flex items-center gap-2 text-sm text-muted-foreground"
+            }
+          >
             <TriangleAlert aria-hidden="true" className="size-4" />
             {over ? "Over the limit now" : "Was over the limit for 1 h"}
           </p>
         )}
       </CardDataHeader>
       {view === "chart" ? (
-        <ChartContainer config={config} label={`Motor temperature of 7F3A every 30 minutes, with the ${limit} °C limit`} className="h-48">
+        <ChartContainer
+          config={config}
+          label={`Motor temperature of 7F3A every 30 minutes, with the ${limit} °C limit`}
+          className="h-48"
+        >
           {/* Right margin: the last tick sits on the plot's edge, and its centred label has to stay inside the card. */}
           <LineChart data={data} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
             <CartesianGrid vertical={false} />
             {/* A label every hour, evenly spaced, from the first reading to the last. */}
-            <XAxis dataKey="t" {...chartAxis} ticks={data.filter((d) => d.t.endsWith(":00")).map((d) => d.t)} interval={0} />
+            <XAxis
+              dataKey="t"
+              {...chartAxis}
+              ticks={data.filter((d) => d.t.endsWith(":00")).map((d) => d.t)}
+              interval={0}
+            />
             <YAxis {...chartAxis} domain={[30, 80]} ticks={[30, 40, 50, 60, 70, 80]} interval={0} width={40} />
             <ChartTooltip />
             <ReferenceLine
               y={limit}
               stroke="var(--muted-foreground)"
               strokeDasharray="4 4"
-              label={{ value: `Limit ${limit} °C`, position: "insideTopLeft", fill: "var(--muted-foreground)", fontSize: 12 }}
+              label={{
+                value: `Limit ${limit} °C`,
+                position: "insideTopLeft",
+                fill: "var(--muted-foreground)",
+                fontSize: 12,
+              }}
             />
             <Line
               dataKey="temp"
