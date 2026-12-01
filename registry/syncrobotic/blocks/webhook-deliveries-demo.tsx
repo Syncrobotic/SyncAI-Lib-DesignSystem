@@ -1,4 +1,4 @@
-// @syncrobotic/webhook-deliveries-demo v0.64.0 · update: npx shadcn add @syncrobotic/webhook-deliveries-demo --overwrite
+// @syncrobotic/webhook-deliveries-demo v0.64.1 · update: npx shadcn add @syncrobotic/webhook-deliveries-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -66,7 +66,7 @@ export function WebhookDeliveries() {
   const found = sampleDeliveries.find((d) => d.id === selected)
   return (
     <AppShell product="Device console" nav={nav} current="#deliveries" title="Webhook deliveries" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <WebhookDeliveriesContent
           deliveries={{ items: rows, total: rows.length }}
           counts={{ all: count(), failed: count("failed"), pending: count("pending"), succeeded: count("succeeded") }}

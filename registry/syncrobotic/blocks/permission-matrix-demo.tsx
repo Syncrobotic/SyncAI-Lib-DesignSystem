@@ -1,4 +1,4 @@
-// @syncrobotic/permission-matrix-demo v0.61.0 · update: npx shadcn add @syncrobotic/permission-matrix-demo --overwrite
+// @syncrobotic/permission-matrix-demo v0.64.1 · update: npx shadcn add @syncrobotic/permission-matrix-demo --overwrite
 "use client"
 
 import { Building2, ShieldCheck, Users } from "lucide-react"
@@ -26,7 +26,7 @@ const adminNav: AppNavGroup[] = [
 export function PermissionMatrix() {
   return (
     <AppShell product="Platform admin" nav={adminNav} current="#permissions" title="Permissions" user={sampleUser}>
-      <div className="flex max-w-5xl flex-col gap-4">
+      <div className="flex flex-col gap-4">
         <PermissionMatrixContent axes={samplePermissionAxes} />
       </div>
     </AppShell>
