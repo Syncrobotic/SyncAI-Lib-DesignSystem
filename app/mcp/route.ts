@@ -12,6 +12,10 @@ import { overviews } from "@/site/overview"
 // Connect: claude mcp add --transport http syncrobotic <site>/mcp
 
 const PROTOCOL = "2025-06-18"
+// Caps that keep one request cheap; the per-IP rate limit is a Vercel Firewall rule (see the AI docs page).
+const MAX_BODY = 64 * 1024
+const MAX_BATCH = 20
+const MAX_QUERY = 200
 // A -demo item is not listed on its own: get_item on it answers with its block (site/block-demos.ts).
 const blocks = registry.items.filter((i) => i.type === "registry:block" && !demoParent(i.name))
 // Installable names that are neither a component page nor a block.
@@ -38,7 +42,7 @@ const tools: Tool[] = [
     name: "search",
     description:
       "Find SYNCROBOTIC components and blocks for a need (e.g. 'battery level', 'confirm delete', 'robot list'). Returns name, kind, one-line description and when to use it.",
-    inputSchema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] },
+    inputSchema: { type: "object", properties: { query: { type: "string", maxLength: MAX_QUERY } }, required: ["query"] },
     run: ({ query }) => {
       const words = String(query ?? "")
         .toLowerCase()
@@ -108,11 +112,35 @@ const tools: Tool[] = [
 ]
 
 type Rpc = { jsonrpc: "2.0"; id?: string | number | null; method: string; params?: Record<string, unknown> }
+type Prop = { type: string; maxLength?: number; items?: { type: string } }
 
 const result = (id: Rpc["id"], value: unknown) => ({ jsonrpc: "2.0", id, result: value })
 const failure = (id: Rpc["id"], code: number, message: string) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } })
 
-function handle(msg: Rpc) {
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v)
+const typeOk = (v: unknown, type: string) => (type === "array" ? Array.isArray(v) : typeof v === type)
+
+/** The first way args break the tool's inputSchema (required, type, maxLength, item type), or null. */
+function invalidArgs(tool: Tool, args: unknown): string | null {
+  if (!isObject(args)) return "arguments must be an object"
+  const props = (tool.inputSchema.properties ?? {}) as Record<string, Prop>
+  for (const key of (tool.inputSchema.required ?? []) as string[]) if (!(key in args)) return `missing "${key}"`
+  for (const [key, v] of Object.entries(args)) {
+    const p = props[key]
+    if (!p) continue
+    if (!typeOk(v, p.type)) return `"${key}" must be ${p.type === "array" ? "an array" : `a ${p.type}`}`
+    if (p.maxLength !== undefined && typeof v === "string" && v.length > p.maxLength) return `"${key}" is over ${p.maxLength} characters`
+    if (p.items && Array.isArray(v) && !v.every((x) => typeOk(x, p.items!.type))) return `"${key}" must hold only ${p.items.type}s`
+  }
+  return null
+}
+
+function handle(msg: unknown) {
+  if (!isObject(msg) || typeof msg.method !== "string") return failure(null, -32600, "Invalid Request")
+  return dispatch(msg as Rpc)
+}
+
+function dispatch(msg: Rpc) {
   switch (msg.method) {
     case "initialize":
       return result(msg.id, {
@@ -129,8 +157,11 @@ function handle(msg: Rpc) {
     case "tools/call": {
       const tool = tools.find((t) => t.name === msg.params?.name)
       if (!tool) return failure(msg.id, -32602, `Unknown tool: ${String(msg.params?.name)}`)
+      const args = msg.params?.arguments ?? {}
+      const bad = invalidArgs(tool, args)
+      if (bad) return failure(msg.id, -32602, `Invalid params: ${bad}`)
       try {
-        const text = tool.run((msg.params?.arguments as Record<string, unknown>) ?? {})
+        const text = tool.run(args as Record<string, unknown>)
         return result(msg.id, { content: [{ type: "text", text }] })
       } catch (e) {
         return result(msg.id, { content: [{ type: "text", text: `Error: ${(e as Error).message}` }], isError: true })
@@ -141,13 +172,37 @@ function handle(msg: Rpc) {
   }
 }
 
+/** The body as text, or null once it passes MAX_BODY bytes (read no further than that). */
+async function readCapped(req: Request): Promise<string | null> {
+  if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY) return null
+  if (!req.body) return ""
+  const reader = req.body.getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > MAX_BODY) {
+      void reader.cancel()
+      return null
+    }
+    chunks.push(value)
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks))
+}
+
 export async function POST(req: Request) {
-  let body: Rpc | Rpc[]
+  const text = await readCapped(req)
+  if (text === null) return Response.json(failure(null, -32600, `Request body over ${MAX_BODY / 1024} KB`), { status: 413 })
+  let body: unknown
   try {
-    body = await req.json()
+    body = JSON.parse(text)
   } catch {
     return Response.json(failure(null, -32700, "Parse error"), { status: 400 })
   }
+  if (Array.isArray(body) && (body.length === 0 || body.length > MAX_BATCH))
+    return Response.json(failure(null, -32600, `Invalid Request: a batch holds 1 to ${MAX_BATCH} requests`), { status: 400 })
   const replies = (Array.isArray(body) ? body : [body]).map(handle).filter((r) => r !== null)
   // Notifications only (no id): accepted, nothing to say.
   if (!replies.length) return new Response(null, { status: 202 })
