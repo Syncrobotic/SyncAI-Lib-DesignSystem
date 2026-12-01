@@ -3,7 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }))
 
-import { score, SiteSearch } from "@/site/site-search"
+import { SiteSearch } from "@/site/site-search"
+import { score } from "@/site/site-search-dialog"
 
 describe("site search ranking", () => {
   // "battery" put Number field and Switch (battery only among their uses) above the Meter, which is a battery level.
@@ -21,15 +22,16 @@ describe("site search shortcut", () => {
     cleanup()
     document.querySelector("[data-slot=search-field]")?.remove()
   })
-  it("opens on / on an ordinary page", () => {
+  // The dialog is its own chunk, drawn once it has loaded.
+  it("opens on / on an ordinary page", async () => {
     render(<SiteSearch />)
     act(() => {
       fireEvent.keyDown(document.body, { key: "/" })
     })
-    expect(screen.queryByRole("dialog")).not.toBeNull()
+    expect(await screen.findByRole("dialog")).not.toBeNull()
   })
   // On the Search field's page, / is the example's own shortcut: the site's search took it first.
-  it("leaves / to a search field example on the page, and still opens on Ctrl+K", () => {
+  it("leaves / to a search field example on the page, and still opens on Ctrl+K", async () => {
     const example = document.createElement("div")
     example.setAttribute("data-slot", "search-field")
     document.body.append(example)
@@ -37,10 +39,12 @@ describe("site search shortcut", () => {
     act(() => {
       fireEvent.keyDown(document.body, { key: "/" })
     })
+    // Long enough for the dialog's chunk to arrive, had the key opened it.
+    await act(() => new Promise((r) => setTimeout(r, 100)))
     expect(screen.queryByRole("dialog")).toBeNull()
     act(() => {
       fireEvent.keyDown(document.body, { key: "k", ctrlKey: true })
     })
-    expect(screen.queryByRole("dialog")).not.toBeNull()
+    expect(await screen.findByRole("dialog")).not.toBeNull()
   })
 })

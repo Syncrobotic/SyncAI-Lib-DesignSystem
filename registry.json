@@ -4939,8 +4939,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.53.0",
+        "version": "0.63.2",
         "changelog": [
+          {
+            "version": "0.63.2",
+            "date": "2026-12-01",
+            "note": "The script that restores the rail from the cookie escapes the cookie name, so a name with </script> or a line separator cannot end the script early."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",

@@ -1,0 +1,70 @@
+name: nightly
+# The unit tests in a random order, files and tests within them, each night: a test that passes only after another (shared
+# module state, a mock or timer left behind) fails here. The seed is in the log, the run's summary and the issue, so the
+# same order runs again locally: npx vitest run --sequence.shuffle --sequence.seed=<seed>
+# Actions → nightly → Run workflow repeats a seed, or draws a new one when left empty.
+on:
+  schedule:
+    - cron: "23 18 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Seed to repeat (empty: a new one)"
+        required: false
+
+# Read only for the job that runs `npm ci`; only the job that files the issue may write, and it installs nothing.
+permissions:
+  contents: read
+
+jobs:
+  shuffle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      seed: ${{ steps.seed.outputs.seed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: seed
+        env: { SEED: "${{ inputs.seed }}" }
+        run: |
+          seed="${SEED:-$(( RANDOM * 32768 + RANDOM ))}"
+          echo "seed=$seed" >> "$GITHUB_OUTPUT"
+          echo "Shuffle seed: $seed (npx vitest run --sequence.shuffle --sequence.seed=$seed)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npx vitest run --sequence.shuffle --sequence.seed=${{ steps.seed.outputs.seed }}
+
+  report:
+    needs: shuffle
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      # One open issue at a time: a later failure adds its seed there as a comment.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TITLE: "nightly: unit tests fail in shuffled order"
+          SEED: ${{ needs.shuffle.outputs.seed }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          body="The unit tests failed in a shuffled order: $RUN
+
+          Seed: \`$SEED\`. Run the same order locally:
+
+          \`\`\`
+          npx vitest run --sequence.shuffle --sequence.seed=$SEED
+          \`\`\`"
+          open=$(gh api "repos/$REPO/issues?state=open&per_page=100" --paginate --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')
+          open="${open%%$'\n'*}"
+          if [ -n "$open" ]; then
+            gh api "repos/$REPO/issues/$open/comments" -f body="$body" > /dev/null
+            echo "Commented on #$open"
+          else
+            gh api "repos/$REPO/issues" -f title="$TITLE" -f body="$body" --jq '"Opened #\(.number)"'
+          fi

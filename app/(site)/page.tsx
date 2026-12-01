@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react"
 import { items } from "@/site/catalog"
 import { CodeBlock } from "@/site/code-block"
 import { site } from "@/site/config"
+import { inlineJson } from "@/site/inline-json"
 import { Appear, AppearItem, Reveal } from "@/site/appear"
 import { fast } from "@/site/foundation-previews"
 import { foundations } from "@/site/foundations"
@@ -128,7 +129,7 @@ export default function HomePage() {
     <>
     {/* Outside HomeTransition, a client component: React does not run a <script> rendered on the client and says so in
         the console. Here it is server HTML only. "<" is escaped, as in DocJsonLd, so no string in it can close the script. */}
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: inlineJson(jsonLd) }} />
     <HomeTransition>
     <main id="content" className="pb-section">
 
