@@ -1,4 +1,5 @@
 import { site, snippet } from "@/site/config"
+import { inlineJson } from "@/site/inline-json"
 
 export type Crumb = { name: string; path: string }
 
@@ -25,7 +26,6 @@ export function DocJsonLd({ trail, description }: { trail: Crumb[]; description?
       isPartOf: { "@type": "WebSite", "@id": `${site.url}/#site`, name: site.name, url: site.url },
       publisher: { "@type": "Organization", name: "SYNCROBOTIC", url: site.url, sameAs: [site.linkedin, "https://github.com/Syncrobotic"] },
     })
-  // `<` escaped, so no text in the data can close the script element.
-  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")
+  const json = inlineJson({ "@context": "https://schema.org", "@graph": graph })
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />
 }
