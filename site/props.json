@@ -4561,6 +4561,12 @@
    "name": "DialogContent",
    "props": [
     {
+     "name": "size",
+     "type": "\"default\" | \"wide\" | \"media\"",
+     "default": "\"default\"",
+     "description": "How wide it may grow: `default` 448 px, for a short decision; `wide` 672 px, for a form with a table or two columns; `media` up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. Each keeps 16 px from the screen's edges."
+    },
+    {
      "name": "closeLabel",
      "type": "string",
      "description": "Same as `labels.close`, and wins over it."
@@ -10172,6 +10178,11 @@
      "description": "One intensity per point, in the same order."
     },
     {
+     "name": "classes",
+     "type": "Uint8Array<ArrayBufferLike>",
+     "description": "One class per point, in the same order (`pointCloudClass`: 0 none, 1 danger, 2 a tracked person, 3 warning). A classed point is drawn in its class's colour and larger, with a legend over the view and its count in the summary."
+    },
+    {
      "name": "colorBy",
      "type": "\"height\" | \"intensity\" | \"none\"",
      "description": "What the colour shows. Defaults to intensity when `intensity` is given, else height; intensity without the array falls back to height."
@@ -10202,7 +10213,12 @@
     {
      "name": "robot",
      "type": "boolean | { length: number; width: number; }",
-     "description": "The robot's footprint at the origin, facing +x: `true` for 0.9 × 0.6 m, or its own length and width in metres."
+     "description": "The robot's footprint: `true` for 0.9 × 0.6 m, or its own length and width in metres. At the origin facing +x, or at `robotPose`. Drawn by default when `robotPose` is given."
+    },
+    {
+     "name": "robotPose",
+     "type": "{ x: number; y: number; yaw: number }",
+     "description": "The points are in the map's frame and the robot moves through them: where it is, in metres, and its yaw in radians counter-clockwise from +x (REP 103; `quaternionToYaw` from `ros` for a message's orientation). The footprint is drawn there and the camera stays where it is. Without it the points are in the robot's own frame, at the origin."
     },
     {
      "name": "loading",
@@ -10269,7 +10285,31 @@
        "name": "robotAtOrigin",
        "type": "string",
        "default": "\"The robot is at the origin, facing x\"",
-       "description": "Read with the summary when `robot` is drawn."
+       "description": "Read with the summary when `robot` is drawn at the origin."
+      },
+      {
+       "name": "robotAt",
+       "type": "(pose: PointCloudRobotPose) => string",
+       "default": "(p) => `The robot is at x ${fixed1(p.x)} m, y ${fixed1(p.y)} m, turned ${yawDegrees(p.yaw)}° from x`",
+       "description": "Read with the summary when `robotPose` places the robot on the map: where it is and which way it faces."
+      },
+      {
+       "name": "classes",
+       "type": "Record<\"warning\" | \"danger\" | \"person\", string>",
+       "default": "{ danger: \"Danger\", person: \"Tracked person\", warning: \"Warning\" }",
+       "description": "Each class's name, in the legend and in the summary."
+      },
+      {
+       "name": "classCount",
+       "type": "(name: string, n: number) => string",
+       "default": "(name, n) => `${name}: ${n === 1 ? \"1 point\" : `${formatCount(n)} points`}`",
+       "description": "One class's count in the summary: \"Danger: 3 points\"."
+      },
+      {
+       "name": "legend",
+       "type": "string",
+       "default": "\"Legend\"",
+       "description": "The legend's name for screen readers."
       },
       {
        "name": "frameTime",

@@ -1,4 +1,4 @@
-// @syncrobotic/point-cloud v0.64.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
+// @syncrobotic/point-cloud v0.66.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
 "use client"
 
 import * as React from "react"
@@ -30,6 +30,16 @@ export type PointCloudBounds = { min: [number, number, number]; max: [number, nu
  */
 export type PointCloudCamera = { target: [number, number, number]; yaw: number; pitch: number; distance: number }
 
+/** A point's class, one per point in `classes`: none, danger (a hazard a detector found), a tracked person, or warning. */
+export const pointCloudClass = { none: 0, danger: 1, person: 2, warning: 3 } as const
+export type PointCloudClass = (typeof pointCloudClass)[keyof typeof pointCloudClass]
+/** The classes that are drawn, in the order the shader, the palette and the legend keep them. */
+const CLASS_NAMES = ["danger", "person", "warning"] as const
+export type PointCloudClassName = (typeof CLASS_NAMES)[number]
+
+/** Where the robot is on the map, in metres, and its yaw in radians counter-clockwise from +x (REP 103). */
+export type PointCloudRobotPose = { x: number; y: number; yaw: number }
+
 export type PointCloudLabels = {
   /**
    * What the view is, read after `label` as its name: "Front lidar, 3D point cloud". The name stays the same while scans
@@ -42,8 +52,16 @@ export type PointCloudLabels = {
   count: (n: number) => string
   /** The extent, read by screen readers and shown nowhere else: "x −4.0 to 12.0 m forward, …". */
   bounds: (b: PointCloudBounds) => string
-  /** Read with the summary when `robot` is drawn. */
+  /** Read with the summary when `robot` is drawn at the origin. */
   robotAtOrigin: string
+  /** Read with the summary when `robotPose` places the robot on the map: where it is and which way it faces. */
+  robotAt: (pose: PointCloudRobotPose) => string
+  /** Each class's name, in the legend and in the summary. */
+  classes: Record<PointCloudClassName, string>
+  /** One class's count in the summary: "Danger: 3 points". */
+  classCount: (name: string, n: number) => string
+  /** The legend's name for screen readers. */
+  legend: string
   /** How long the last frame took, from the start of drawing until the GPU finished it, in the footer. */
   frameTime: (ms: number) => string
   loading: string
@@ -76,6 +94,8 @@ export type PointCloudLabels = {
 }
 
 const fixed1 = (n: number) => (Object.is(Math.round(n * 10), -0) ? 0 : n).toFixed(1)
+/** A yaw in radians as whole degrees from 0 to 359, counter-clockwise from +x. */
+const yawDegrees = (yaw: number) => ((Math.round((yaw * 180) / Math.PI) % 360) + 360) % 360
 
 export const defaultPointCloudLabels: PointCloudLabels = {
   viewName: "3D point cloud",
@@ -84,6 +104,10 @@ export const defaultPointCloudLabels: PointCloudLabels = {
   bounds: (b) =>
     `x ${fixed1(b.min[0])} to ${fixed1(b.max[0])} m forward, y ${fixed1(b.min[1])} to ${fixed1(b.max[1])} m left, z ${fixed1(b.min[2])} to ${fixed1(b.max[2])} m up`,
   robotAtOrigin: "The robot is at the origin, facing x",
+  robotAt: (p) => `The robot is at x ${fixed1(p.x)} m, y ${fixed1(p.y)} m, turned ${yawDegrees(p.yaw)}° from x`,
+  classes: { danger: "Danger", person: "Tracked person", warning: "Warning" },
+  classCount: (name, n) => `${name}: ${n === 1 ? "1 point" : `${formatCount(n)} points`}`,
+  legend: "Legend",
   frameTime: (ms) => `Frame ${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`,
   loading: "Loading the point cloud",
   empty: "No points",
@@ -137,6 +161,8 @@ const RAMP_STOPS = 16
  * the card; a point never stands for none, so the lowest one must still be seen against the view.
  */
 const RAMP_FLOOR = 20
+/** A classed point is drawn this much larger than the others, so it is found among them at any zoom. */
+const CLASS_POINT_SCALE = 1.6
 
 /** The most often the point-count description changes in one state, so a screen reader does not hear it at scan rate. */
 const SUMMARY_EVERY_MS = 5000
@@ -318,7 +344,8 @@ export function pointCloudRampPosition(value: number, range: [number, number] | 
 }
 
 /**
- * The vertex buffer: x, y, z and ramp position per finite point, interleaved, for one draw call. With `into` large
+ * The vertex buffer: x, y, z and colour position per finite point, interleaved, for one draw call: the ramp position
+ * from 0 to 1, or 1 + its class for a point with one, which the shader colours by class instead. With `into` large
  * enough it packs into it (no megabytes per scan); the result is then a view of `into`, overwritten by the next pack.
  */
 export function packPointCloud(
@@ -327,6 +354,7 @@ export function packPointCloud(
   intensity?: Float32Array,
   range?: [number, number] | null,
   into?: Float32Array,
+  classes?: Uint8Array,
 ) {
   const n = Math.floor(points.length / 3)
   const out = into && into.length >= n * 4 ? into : new Float32Array(n * 4)
@@ -341,18 +369,43 @@ export function packPointCloud(
     out[o] = x
     out[o + 1] = y
     out[o + 2] = z
-    out[o + 3] = colorBy === "none" ? 0 : pointCloudRampPosition(v, range ?? null)
+    const cls = classes?.[i] ?? 0
+    out[o + 3] =
+      cls > 0 && cls <= CLASS_NAMES.length ? 1 + cls : colorBy === "none" ? 0 : pointCloudRampPosition(v, range ?? null)
     count++
   }
   return { data: count * 4 === out.length ? out : out.subarray(0, count * 4), count }
 }
 
-/** The ground grid on z = 0: a round step that gives at most about 24 lines a side, past the cloud and the origin by one step. */
-export function pointCloudGrid(bounds: PointCloudBounds | null) {
-  const x0 = Math.min(bounds?.min[0] ?? -5, 0)
-  const x1 = Math.max(bounds?.max[0] ?? 5, 0)
-  const y0 = Math.min(bounds?.min[1] ?? -5, 0)
-  const y1 = Math.max(bounds?.max[1] ?? 5, 0)
+/** How many finite points carry each drawn class (danger, person, warning), for the summary; a class past the last is none. */
+export function pointCloudClassCounts(points: Float32Array, classes: Uint8Array): Record<PointCloudClassName, number> {
+  const counts = [0, 0, 0]
+  const n = Math.min(Math.floor(points.length / 3), classes.length)
+  for (let i = 0; i < n; i++) {
+    const cls = classes[i]!
+    if (cls === 0 || cls > CLASS_NAMES.length) continue
+    if (
+      !Number.isFinite(points[i * 3]!) ||
+      !Number.isFinite(points[i * 3 + 1]!) ||
+      !Number.isFinite(points[i * 3 + 2]!)
+    )
+      continue
+    counts[cls - 1]!++
+  }
+  return { danger: counts[0]!, person: counts[1]!, warning: counts[2]! }
+}
+
+/**
+ * The ground grid on z = 0: a round step that gives at most about 24 lines a side, past the cloud, the origin and the
+ * robot (when `robotPose` places it away from the origin) by one step.
+ */
+export function pointCloudGrid(bounds: PointCloudBounds | null, robotPose?: PointCloudRobotPose | null) {
+  const rx = robotPose?.x ?? 0
+  const ry = robotPose?.y ?? 0
+  const x0 = Math.min(bounds?.min[0] ?? -5, 0, rx)
+  const x1 = Math.max(bounds?.max[0] ?? 5, 0, rx)
+  const y0 = Math.min(bounds?.min[1] ?? -5, 0, ry)
+  const y1 = Math.max(bounds?.max[1] ?? 5, 0, ry)
   const extent = Math.max(x1 - x0, y1 - y0, 1)
   const step = NICE.find((n) => extent / n <= 24) ?? NICE[NICE.length - 1]!
   const ax = Math.floor(x0 / step) * step - step
@@ -365,8 +418,14 @@ export function pointCloudGrid(bounds: PointCloudBounds | null) {
   return { step, lines: new Float32Array(lines) }
 }
 
-/** The robot's footprint at the origin, as line segments: its outline and a chevron pointing forward (+x). */
-function robotLines({ length, width }: { length: number; width: number }) {
+/**
+ * The robot's footprint as line segments, x, y, z per end: its outline and a chevron pointing forward. At the origin
+ * facing +x, or turned by `robotPose.yaw` and moved to its x, y when the points are in the map's frame.
+ */
+export function pointCloudRobotLines(
+  { length, width }: { length: number; width: number },
+  robotPose?: PointCloudRobotPose | null,
+) {
   const l = length / 2
   const w = width / 2
   const z = 0.02
@@ -374,10 +433,21 @@ function robotLines({ length, width }: { length: number; width: number }) {
   const back = tip - Math.min(l, w) * 0.7
   const side = w * 0.6
   // prettier-ignore
-  return new Float32Array([
-    -l, -w, z, l, -w, z,  l, -w, z, l, w, z,  l, w, z, -l, w, z,  -l, w, z, -l, -w, z,
-    back, side, z, tip, 0, z,  tip, 0, z, back, -side, z,
-  ])
+  const local = [
+    -l, -w, l, -w,  l, -w, l, w,  l, w, -l, w,  -l, w, -l, -w,
+    back, side, tip, 0,  tip, 0, back, -side,
+  ]
+  const c = Math.cos(robotPose?.yaw ?? 0)
+  const s = Math.sin(robotPose?.yaw ?? 0)
+  const out = new Float32Array((local.length / 2) * 3)
+  for (let i = 0; i < local.length / 2; i++) {
+    const x = local[i * 2]!
+    const y = local[i * 2 + 1]!
+    out[i * 3] = (robotPose?.x ?? 0) + x * c - y * s
+    out[i * 3 + 1] = (robotPose?.y ?? 0) + x * s + y * c
+    out[i * 3 + 2] = z
+  }
+  return out
 }
 
 // Small column-major matrices, the layout WebGL reads.
@@ -462,17 +532,24 @@ export function pointCloudGizmoLayout(c: PointCloudCamera, words: string[], arm:
 // ---------------------------------------------------------------------------------------------------------------------
 
 type Rgba = [number, number, number, number]
-type Palette = { background: Rgba; grid: Rgba; robot: Rgba; ramp: Float32Array }
+type Palette = { background: Rgba; grid: Rgba; robot: Rgba; ramp: Float32Array; classes: Float32Array }
 
 const POINTS_VS = `#version 300 es
 layout(location = 0) in vec4 a_point;
 uniform mat4 u_mvp;
 uniform float u_size;
 uniform vec3 u_ramp[${RAMP_STOPS}];
+uniform vec3 u_class[${CLASS_NAMES.length}];
 out vec3 v_color;
 void main() {
   gl_Position = u_mvp * vec4(a_point.xyz, 1.0);
   gl_PointSize = u_size;
+  // A classed point (w is 1 + its class) takes its class's colour and is drawn larger; the rest follow the ramp.
+  if (a_point.w > 1.5) {
+    v_color = u_class[int(a_point.w + 0.5) - 2];
+    gl_PointSize = u_size * ${CLASS_POINT_SCALE};
+    return;
+  }
   float t = clamp(a_point.w, 0.0, 1.0) * float(${RAMP_STOPS - 1});
   int i = int(floor(t));
   int j = min(i + 1, ${RAMP_STOPS - 1});
@@ -532,6 +609,7 @@ type Resources = {
     mvp: WebGLUniformLocation | null
     size: WebGLUniformLocation | null
     ramp: WebGLUniformLocation | null
+    classes: WebGLUniformLocation | null
     round: WebGLUniformLocation | null
   }
   lines: {
@@ -573,6 +651,7 @@ function createResources(gl: WebGL2RenderingContext): Resources | null {
       mvp: gl.getUniformLocation(pp, "u_mvp"),
       size: gl.getUniformLocation(pp, "u_size"),
       ramp: gl.getUniformLocation(pp, "u_ramp"),
+      classes: gl.getUniformLocation(pp, "u_class"),
       round: gl.getUniformLocation(pp, "u_round"),
     },
     lines: {
@@ -596,12 +675,9 @@ function freeResources(r: Resources) {
   gl.deleteProgram(r.lines.program)
 }
 
-type Scene = {
-  packed: { data: Float32Array; count: number }
-  grid: Float32Array | null
-  robot: Float32Array | null
-  bounds: PointCloudBounds | null
-}
+type Cloud = { packed: { data: Float32Array; count: number }; bounds: PointCloudBounds | null }
+/** The grid and the robot's footprint: uploaded apart from the cloud, since a pose at odometry rate moves only these. */
+type Lines = { grid: Float32Array | null; robot: Float32Array | null }
 
 class Renderer {
   camera: PointCloudCamera = fitPointCloudCamera(null, 16 / 9)
@@ -610,7 +686,8 @@ class Renderer {
   pointSize = 2
   palette: Palette | null = null
   private res: Resources | null = null
-  private scene: Scene | null = null
+  private cloud: Cloud | null = null
+  private lines: Lines | null = null
   private gridCount = 0
   private robotCount = 0
   private frame = 0
@@ -636,7 +713,8 @@ class Renderer {
     if (!gl) return false
     this.res = createResources(gl)
     if (!this.res) return false
-    if (this.scene) this.upload(this.scene)
+    if (this.cloud) this.uploadCloud(this.cloud)
+    if (this.lines) this.uploadLines(this.lines)
     this.requestDraw()
     return true
   }
@@ -685,37 +763,50 @@ class Renderer {
   }
 
   /** Uploads a new cloud once; the camera is fitted to the first one that has points. */
-  setScene(scene: Scene) {
-    this.scene = scene
-    if (!this.fitted && scene.bounds) {
-      this.camera = fitPointCloudCamera(scene.bounds, this.aspect)
+  setCloud(cloud: Cloud) {
+    this.cloud = cloud
+    if (!this.fitted && cloud.bounds) {
+      this.camera = fitPointCloudCamera(cloud.bounds, this.aspect)
       this.fitted = true
     }
-    if (this.res) this.upload(scene)
+    if (this.res) this.uploadCloud(cloud)
     this.requestDraw()
   }
 
-  private upload(scene: Scene) {
+  /** Uploads the grid and the robot's footprint; the camera stays where it is, so a moving robot never pulls the view. */
+  setLines(lines: Lines) {
+    this.lines = lines
+    if (this.res) this.uploadLines(lines)
+    this.requestDraw()
+  }
+
+  private uploadCloud(cloud: Cloud) {
     const r = this.res!
     const { gl } = r
     gl.bindBuffer(gl.ARRAY_BUFFER, r.points.buffer)
     // A live cloud replaces the points many times a second: the buffer is marked dynamic, and a scan that fits in it is
     // written over the last one instead of the driver allocating a new buffer for each.
-    const data = scene.packed.data
+    const data = cloud.packed.data
     if (data.byteLength > r.points.capacity) {
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW)
       r.points.capacity = data.byteLength
     } else if (data.byteLength) gl.bufferSubData(gl.ARRAY_BUFFER, 0, data)
-    const grid = scene.grid ?? new Float32Array(0)
-    const robot = scene.robot ?? new Float32Array(0)
-    const lines = new Float32Array(grid.length + robot.length)
-    lines.set(grid)
-    lines.set(robot, grid.length)
+    gl.bindBuffer(gl.ARRAY_BUFFER, null)
+  }
+
+  private uploadLines({ grid, robot }: Lines) {
+    const r = this.res!
+    const { gl } = r
+    const g = grid ?? new Float32Array(0)
+    const b = robot ?? new Float32Array(0)
+    const lines = new Float32Array(g.length + b.length)
+    lines.set(g)
+    lines.set(b, g.length)
     gl.bindBuffer(gl.ARRAY_BUFFER, r.lines.buffer)
     gl.bufferData(gl.ARRAY_BUFFER, lines, gl.STATIC_DRAW)
     gl.bindBuffer(gl.ARRAY_BUFFER, null)
-    this.gridCount = grid.length / 3
-    this.robotCount = robot.length / 3
+    this.gridCount = g.length / 3
+    this.robotCount = b.length / 3
   }
 
   setCamera(c: PointCloudCamera) {
@@ -794,8 +885,8 @@ class Renderer {
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
 
     const c = this.camera
-    const radius = this.scene?.bounds
-      ? Math.hypot(...this.scene.bounds.max.map((v, i) => v - this.scene!.bounds!.min[i]!))
+    const radius = this.cloud?.bounds
+      ? Math.hypot(...this.cloud.bounds.max.map((v, i) => v - this.cloud!.bounds!.min[i]!))
       : 10
     const near = Math.max(0.01, c.distance / 1000)
     const far = c.distance + radius * 4 + 100
@@ -818,7 +909,7 @@ class Renderer {
       gl.depthMask(true)
     }
 
-    const count = this.scene?.packed.count ?? 0
+    const count = this.cloud?.packed.count ?? 0
     if (count) {
       gl.disable(gl.BLEND)
       gl.useProgram(r.points.program)
@@ -828,6 +919,7 @@ class Renderer {
       // Round points from 3 device pixels up; below that a square is a dot anyway, and discarding costs fill rate.
       gl.uniform1f(r.points.round, size >= 3 ? 1 : 0)
       gl.uniform3fv(r.points.ramp, p.ramp)
+      gl.uniform3fv(r.points.classes, p.classes)
       gl.bindVertexArray(r.points.vao)
       gl.drawArrays(gl.POINTS, 0, count)
     }
@@ -876,6 +968,8 @@ class Renderer {
 /**
  * The CSS colours the view draws with: the theme's tokens, or under forced colours system colours (points CanvasText on
  * Canvas, grid GrayText, robot Highlight), where the tokens may all resolve to one colour and the points would vanish.
+ * A Windows theme keeps only link, highlight and disabled text apart from its text, so those are the classes there;
+ * the legend's swatches read the same sources.
  */
 export function pointCloudPaletteSources(colorBy: PointCloudColorBy, forced = false) {
   if (forced)
@@ -884,13 +978,21 @@ export function pointCloudPaletteSources(colorBy: PointCloudColorBy, forced = fa
       grid: "GrayText",
       robot: "Highlight",
       ramp: Array<string>(RAMP_STOPS).fill("CanvasText"),
+      classes: ["LinkText", "Highlight", "GrayText"],
     }
   const ramp = Array.from({ length: RAMP_STOPS }, (_, i) => {
     if (colorBy === "none") return "var(--map-point)"
     const pct = RAMP_FLOOR + ((100 - RAMP_FLOOR) * i) / (RAMP_STOPS - 1)
     return `color-mix(in oklab, var(--chart-1) ${pct.toFixed(2)}%, var(--track))`
   })
-  return { background: "var(--map)", grid: "var(--edge)", robot: "var(--foreground)", ramp }
+  return {
+    background: "var(--map)",
+    grid: "var(--edge)",
+    robot: "var(--foreground)",
+    ramp,
+    // Danger and warning are the status colours; a tracked person is the detection ink annotated-image draws with.
+    classes: ["var(--danger)", "var(--annotate-predicted)", "var(--warning)"],
+  }
 }
 
 /** Reads the theme's colours as numbers, through a 1 × 1 canvas, so any colour syntax the theme uses (hex, oklch, color-mix) works. */
@@ -921,11 +1023,14 @@ function readPalette(el: HTMLElement, colorBy: PointCloudColorBy, forced: boolea
     seen.set(css, c)
     ramp.set(c.slice(0, 3), i * 3)
   })
+  const classes = new Float32Array(CLASS_NAMES.length * 3)
+  sources.classes.forEach((css, i) => classes.set(read(css).slice(0, 3), i * 3))
   const palette: Palette = {
     background: read(sources.background),
     grid: read(sources.grid),
     robot: read(sources.robot),
     ramp,
+    classes,
   }
   probe.remove()
   return paint ? palette : null
@@ -966,6 +1071,11 @@ export type PointCloudProps = {
   points: Float32Array
   /** One intensity per point, in the same order. */
   intensity?: Float32Array
+  /**
+   * One class per point, in the same order (`pointCloudClass`: 0 none, 1 danger, 2 a tracked person, 3 warning). A
+   * classed point is drawn in its class's colour and larger, with a legend over the view and its count in the summary.
+   */
+  classes?: Uint8Array
   /** What the colour shows. Defaults to intensity when `intensity` is given, else height; intensity without the array falls back to height. */
   colorBy?: PointCloudColorBy
   /** Fixes the colour scale's ends (metres for height), so colours mean the same from one scan to the next. Defaults to the cloud's own range. */
@@ -976,8 +1086,17 @@ export type PointCloudProps = {
   grid?: boolean
   /** The gizmo that says which way x, y and z point, in words. */
   axes?: boolean
-  /** The robot's footprint at the origin, facing +x: `true` for 0.9 × 0.6 m, or its own length and width in metres. */
+  /**
+   * The robot's footprint: `true` for 0.9 × 0.6 m, or its own length and width in metres. At the origin facing +x, or
+   * at `robotPose`. Drawn by default when `robotPose` is given.
+   */
   robot?: boolean | { length: number; width: number }
+  /**
+   * The points are in the map's frame and the robot moves through them: where it is, in metres, and its yaw in radians
+   * counter-clockwise from +x (REP 103; `quaternionToYaw` from `ros` for a message's orientation). The footprint is
+   * drawn there and the camera stays where it is. Without it the points are in the robot's own frame, at the origin.
+   */
+  robotPose?: PointCloudRobotPose
   /** Bones in the view while the first cloud loads. */
   loading?: boolean
   /** The cloud could not be loaded: `true` for the default words, or your own message. */
@@ -1001,19 +1120,21 @@ export type PointCloudProps = {
 
 /**
  * A LiDAR or depth point cloud (a decoded PointCloud2) in raw WebGL2, coloured by height or intensity with a scale,
- * with a ground grid, orbit, pan and zoom, and loading to no-WebGL states. The robot is at the origin. It draws only
- * when something changes, so half a million points stay smooth.
+ * with a ground grid, orbit, pan and zoom, and loading to no-WebGL states. The robot is at the origin, or at `robotPose`
+ * on a fixed map. It draws only when something changes, so half a million points stay smooth.
  */
 export function PointCloud({
   label,
   points,
   intensity,
+  classes,
   colorBy: colorByProp,
   colorRange,
   pointSize = 2,
   grid = true,
   axes = true,
   robot,
+  robotPose,
   loading,
   error,
   onRetry,
@@ -1050,9 +1171,19 @@ export function PointCloud({
       ),
     [points, colorBy, intensity, rangeLo, rangeHi],
   )
-  const footprint = robot === true ? { length: 0.9, width: 0.6 } : robot || null
+  const footprint = robot === true || (robot == null && robotPose) ? { length: 0.9, width: 0.6 } : robot || null
   const robotLength = footprint?.length
   const robotWidth = footprint?.width
+  // The pose is followed by its three numbers, as the range is: an inline `robotPose={{ … }}` is a new object each render.
+  const poseX = robotPose?.x
+  const poseY = robotPose?.y
+  const poseYaw = robotPose?.yaw
+  const pose = React.useMemo(
+    () =>
+      poseX !== undefined && poseY !== undefined && poseYaw !== undefined ? { x: poseX, y: poseY, yaw: poseYaw } : null,
+    [poseX, poseY, poseYaw],
+  )
+  const classCounts = React.useMemo(() => (classes ? pointCloudClassCounts(points, classes) : null), [points, classes])
 
   const [status] = React.useState(createStatusStore)
   const gl = React.useSyncExternalStore(status.subscribe, status.get, serverStatus)
@@ -1117,7 +1248,9 @@ export function PointCloud({
     }
   }, [status])
 
-  // The theme's colours, read again when the theme or contrast changes, since WebGL cannot use CSS variables.
+  // The theme's colours, read again when the theme or contrast changes, since WebGL cannot use CSS variables. Whether
+  // colours are forced is kept, so the legend's swatches show the system colours the points are drawn in.
+  const [forcedColors, setForcedColors] = React.useState(false)
   React.useEffect(() => {
     const root = rootRef.current
     if (!root || gl !== "ready") return
@@ -1125,6 +1258,7 @@ export function PointCloud({
       const r = renderer.current
       if (!r) return
       const forced = window.matchMedia?.("(forced-colors: active)")?.matches ?? false
+      setForcedColors(forced)
       r.palette = readPalette(root, colorBy, forced)
       r.requestDraw()
     }
@@ -1133,7 +1267,7 @@ export function PointCloud({
   }, [gl, colorBy])
 
   // A new cloud (or a new way to colour it) is packed and uploaded once; nothing is uploaded while the camera moves. The
-  // packing reuses one array while the clouds fit in it: the renderer keeps only the latest scene, so overwriting the
+  // packing reuses one array while the clouds fit in it: the renderer keeps only the latest cloud, so overwriting the
   // last one loses nothing.
   const scratch = React.useRef<Float32Array | null>(null)
   React.useEffect(() => {
@@ -1141,13 +1275,18 @@ export function PointCloud({
     if (!r) return
     const need = Math.floor(points.length / 3) * 4
     if (!scratch.current || scratch.current.length < need) scratch.current = new Float32Array(need)
-    r.setScene({
-      packed: packPointCloud(points, colorBy, intensity, range, scratch.current),
-      grid: grid ? pointCloudGrid(bounds).lines : null,
-      robot: robotLength && robotWidth ? robotLines({ length: robotLength, width: robotWidth }) : null,
-      bounds,
+    r.setCloud({ packed: packPointCloud(points, colorBy, intensity, range, scratch.current, classes), bounds })
+  }, [points, intensity, classes, colorBy, range, bounds])
+
+  // The grid and the footprint are a few hundred numbers: a robot moving through a fixed map changes only these.
+  React.useEffect(() => {
+    const r = renderer.current
+    if (!r) return
+    r.setLines({
+      grid: grid ? pointCloudGrid(bounds, pose).lines : null,
+      robot: robotLength && robotWidth ? pointCloudRobotLines({ length: robotLength, width: robotWidth }, pose) : null,
     })
-  }, [points, intensity, colorBy, range, grid, bounds, robotLength, robotWidth])
+  }, [grid, bounds, robotLength, robotWidth, pose])
 
   React.useEffect(() => {
     const r = renderer.current
@@ -1276,6 +1415,7 @@ export function PointCloud({
   }, [axes, interactive])
 
   const count = bounds?.count ?? 0
+  const swatches = pointCloudPaletteSources(colorBy, forcedColors).classes
   const lastScan = stale && staleOn ? `${l.stale}, ${l.lastScan(l.formatTime(new Date(staleOn.at)))}` : ""
   // What a screen reader hears for the view: its state, or the cloud in numbers (also when the browser cannot draw it).
   const summary = (
@@ -1289,7 +1429,8 @@ export function PointCloud({
               state === "no-webgl" ? l.noWebGL : "",
               l.count(count),
               bounds ? l.bounds(bounds) : "",
-              footprint ? l.robotAtOrigin : "",
+              ...(classCounts ? CLASS_NAMES.map((name) => l.classCount(l.classes[name], classCounts[name])) : []),
+              footprint ? (pose ? l.robotAt(pose) : l.robotAtOrigin) : "",
               lastScan,
             ]
   )
@@ -1416,15 +1557,35 @@ export function PointCloud({
           </ViewportOverlay>
         )}
 
-        {stale && staleOn && (
+        {((stale && staleOn) || (classes && state === "ready")) && (
           <ViewportOverlay position="top-left">
-            <ViewportPanel as="p" data-slot="point-cloud-stale" className="flex items-center gap-2">
-              <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
-              <span>
-                <span className="font-medium">{l.stale}</span> ·{" "}
-                <span className="tabular-nums">{l.lastScan(l.formatTime(new Date(staleOn.at)))}</span>
-              </span>
-            </ViewportPanel>
+            {stale && staleOn && (
+              <ViewportPanel as="p" data-slot="point-cloud-stale" className="flex items-center gap-2">
+                <TriangleAlert aria-hidden="true" className="size-4 text-warning" />
+                <span>
+                  <span className="font-medium">{l.stale}</span> ·{" "}
+                  <span className="tabular-nums">{l.lastScan(l.formatTime(new Date(staleOn.at)))}</span>
+                </span>
+              </ViewportPanel>
+            )}
+            {classes && state === "ready" && (
+              // The classes by name: colour alone never says which is which. Each swatch is the colour its points are
+              // drawn in, kept under forced colours too, where a background would otherwise be painted over.
+              <ViewportPanel as="div" data-slot="point-cloud-legend" className="px-2 py-1 text-xs">
+                <ul aria-label={l.legend} className="flex flex-col gap-1">
+                  {CLASS_NAMES.map((name, i) => (
+                    <li key={name} className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="size-3 shrink-0 rounded-2xs"
+                        style={{ background: swatches[i], forcedColorAdjust: "none" }}
+                      />
+                      {l.classes[name]}
+                    </li>
+                  ))}
+                </ul>
+              </ViewportPanel>
+            )}
           </ViewportOverlay>
         )}
 
