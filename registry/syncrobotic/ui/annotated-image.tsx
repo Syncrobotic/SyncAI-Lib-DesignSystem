@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.67.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.68.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -494,6 +494,8 @@ type AnnotatedImageProps = {
    * component's own unless `selectedId` is given. Previous-version marks select but do not change.
    */
   onAnnotationsChange?: (next: Annotation[], change: AnnotationChange) => void
+  /** Editing without `selectedId`: the mark selected at first. */
+  defaultSelectedId?: string | null
   /** What a press does while editing (default "select"): the app's toolbar sets it. A draw tool draws on every press. */
   tool?: AnnotationTool
   /** Called with "select" when Esc is pressed in a draw tool with nothing being drawn. */
@@ -505,9 +507,10 @@ type AnnotatedImageProps = {
 }
 
 /**
- * Boxes, points, polygons and poses over a picture in its pixel space (predicted solid, ground truth dashed, previous
- * dotted), with class words, a legend, keyboard selection and load states. Marks share the picture's pixel space, so
- * they line up at any size; the class is a word, never a colour. With `onSelectedChange` each annotation is a button.
+ * Boxes, points, polygons, quads and poses over a picture in its pixel space (predicted solid, ground truth dashed,
+ * previous dotted), with class words, a legend, selection, editing and load states. Marks share the picture's pixel
+ * space, so they line up at any size; the class is a word, never a colour. With `onSelectedChange` each annotation is a
+ * button; with `onAnnotationsChange` each can be changed, and the `tool` draws new ones.
  */
 export function AnnotatedImage({
   src,
@@ -527,6 +530,7 @@ export function AnnotatedImage({
   onLoadError,
   zoom,
   onAnnotationsChange,
+  defaultSelectedId = null,
   tool = "select",
   onToolChange,
   newAnnotation,
@@ -549,7 +553,7 @@ export function AnnotatedImage({
   const nodes = React.useRef(new Map<string, SVGGElement>())
   const editing = !!onAnnotationsChange
   const selectable = !!onSelectedChange || editing
-  const [ownSelected, setOwnSelected] = React.useState<string | null>(null)
+  const [ownSelected, setOwnSelected] = React.useState<string | null>(defaultSelectedId)
   const selectedId = selectedIdProp !== undefined ? selectedIdProp : editing ? ownSelected : null
   const choose = (id: string | null) => {
     if (editing && selectedIdProp === undefined) setOwnSelected(id)

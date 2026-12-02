@@ -135,6 +135,12 @@ describe("AnnotatedImage editing", () => {
     expect(document.querySelector("[data-handle]")).toBeNull()
   })
 
+  it("defaultSelectedId selects a mark at first, with its handles", () => {
+    render(<Editor defaultSelectedId="fork" />)
+    expect(mark("forklift, ground truth").getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelectorAll("[data-handle]")).toHaveLength(8)
+  })
+
   it("a drag on a mark selects and moves it, and calls onAnnotationsChange once, when it ends", () => {
     render(<Editor />)
     const person = mark("person, predicted, 0.92")
