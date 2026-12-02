@@ -7421,7 +7421,6 @@
         "@syncrobotic/skeleton",
         "@syncrobotic/button",
         "@syncrobotic/button-group",
-        "@syncrobotic/viewport-overlay",
         "@syncrobotic/math"
       ],
       "files": [
