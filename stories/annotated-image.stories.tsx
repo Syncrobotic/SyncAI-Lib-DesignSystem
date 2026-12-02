@@ -288,7 +288,7 @@ const tools: { value: AnnotationTool; label: string }[] = [
 ]
 const hints: Record<AnnotationTool, string> = {
   select:
-    "Drag a mark or its handles. Arrows move the selected mark, Shift and the arrows resize a box, Delete removes it.",
+    "Drag a mark or its handles. Arrows move the selected mark, Shift and the arrows resize a box, [ and ] pick a point of a polygon or quad, Delete removes.",
   box: "Drag, or click two opposite corners.",
   polygon: "Click each point; Enter or the first point closes it, Esc cancels.",
   quad: "Click the four corners.",
@@ -371,5 +371,3 @@ function Edit({
  * changed mark turns dashed, as a person's labels are.
  */
 export const AnnotatedImageEdit: S = { render: () => <Edit selected="p-forklift" /> }
-
-/** In Traditional Chinese: the class words, the legend and what is read out all come from `labels` and the data. */

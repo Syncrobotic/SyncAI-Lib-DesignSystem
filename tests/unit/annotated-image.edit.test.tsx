@@ -435,6 +435,81 @@ describe("AnnotatedImage editing", () => {
     expect(mark("forklift, ground truth").getAttribute("aria-pressed")).toBe("false")
   })
 
+  it("[ and ] hold a polygon's points one by one, wrapping round; the arrows move it, Delete removes it, Esc lets go", () => {
+    render(<Editor selectedId="zone" />)
+    const zone = mark(/^walkway/)
+    fireEvent.keyDown(zone, { key: "]" })
+    expect(said()).toBe("Point 1 of 4")
+    fireEvent.keyDown(zone, { key: "[" })
+    expect(said()).toBe("Point 4 of 4")
+    fireEvent.keyDown(zone, { key: "]" })
+    expect(said()).toBe("Point 1 of 4")
+    fireEvent.keyDown(zone, { key: "]" })
+    fireEvent.keyDown(zone, { key: "ArrowRight", altKey: true })
+    expect(last()[1]).toEqual({ type: "vertex", action: "move", index: 1, id: "zone", source: "keyboard" })
+    expect(shapeOf("zone")).toMatchObject({
+      points: [
+        [10, 10],
+        [120, 10],
+        [110, 110],
+        [10, 110],
+      ],
+    })
+    fireEvent.keyDown(zone, { key: "Delete" })
+    expect(last()[1]).toEqual({ type: "vertex", action: "delete", index: 1, id: "zone", source: "keyboard" })
+    expect(shapeOf("zone")).toMatchObject({
+      points: [
+        [10, 10],
+        [110, 110],
+        [10, 110],
+      ],
+    })
+    // At three points it stays; Esc lets go, and the arrows move the whole shape again.
+    fireEvent.keyDown(zone, { key: "[" })
+    const count = changes.length
+    fireEvent.keyDown(zone, { key: "Delete" })
+    expect(changes).toHaveLength(count)
+    fireEvent.keyDown(zone, { key: "Escape" })
+    expect(zone.getAttribute("aria-pressed")).toBe("true")
+    fireEvent.keyDown(zone, { key: "ArrowDown" })
+    expect(last()[1]).toEqual({ type: "move", id: "zone", source: "keyboard" })
+  })
+
+  it("a quad keeps its four points: [ ] and the arrows move one, Delete removes none", () => {
+    const plate: Annotation = {
+      id: "plate",
+      kind: "predicted",
+      label: "plate",
+      shape: {
+        type: "quad",
+        points: [
+          [100, 400],
+          [200, 410],
+          [205, 450],
+          [95, 440],
+        ],
+      },
+    }
+    render(<Editor annotations={[plate]} selectedId="plate" />)
+    const quad = mark(/^plate/)
+    fireEvent.keyDown(quad, { key: "[" })
+    expect(said()).toBe("Point 4 of 4")
+    fireEvent.keyDown(quad, { key: "ArrowUp" })
+    expect(shapeOf("plate")).toMatchObject({
+      points: [
+        [100, 400],
+        [200, 410],
+        [205, 450],
+        [95, 439],
+      ],
+    })
+    const count = changes.length
+    fireEvent.keyDown(quad, { key: "Delete" })
+    fireEvent.keyDown(quad, { key: "Backspace" })
+    expect(changes).toHaveLength(count)
+    expect(screen.getByRole("button", { name: /^plate/ })).toBeTruthy()
+  })
+
   it("a mark a person changed is dashed and read as edited, also when only shown", () => {
     const edited: Annotation = { ...start[1]!, edited: true }
     const { container } = render(

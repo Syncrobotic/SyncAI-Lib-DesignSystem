@@ -1157,6 +1157,7 @@ const entries: Record<string, Entry> = {
       "Edit (`onAnnotationsChange`) only where a person corrects or labels marks: a review queue, a labelling task. A page that reports or compares models shows them, and a picture whose marks only open details selects them.",
       "Keep the list in the app: apply `next` from `onAnnotationsChange` and keep the old one for undo. Each call is one finished drag, click or key, so each is one undo step; the component never undoes.",
       "Put the tools (`tool`: select, box, polygon, quad) and the class picker in your own toolbar beside the picture, as pressed toggle buttons with their words; pass the class as `newAnnotation.label`. Esc with nothing drawn asks for the select tool through `onToolChange`.",
+      "Every edit has keys: arrows move the selected mark, Shift resizes a box, `[` and `]` hold a polygon's or quad's points one by one so the arrows move that point. Name the keys in your hint text too.",
       "Never take away two-click drawing: a box is two clicks on opposite corners as well as a drag, a polygon and a quad are clicks. Say so in the tool's hint, for people who cannot drag.",
       "Turn on `zoom` with editing for small marks (a licence plate): a drag on the empty picture pans in the select tool, Space with a drag pans in a draw tool.",
     ],

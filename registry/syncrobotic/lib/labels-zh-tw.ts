@@ -602,7 +602,8 @@ export const annotatedImageLabels = {
   actualSize: "實際像素 1:1",
   zoomLevel: (percent: number) => `${percent}%`,
   zoomKeys: "加號和減號縮放，0 顯示整張圖片，1 顯示實際像素，方向鍵移動圖片。",
-  editKeys: "選取後，方向鍵移動標註，Shift 加方向鍵調整框的大小；加按 Alt 一次 10 像素。Delete 刪除標註。",
+  editKeys:
+    "選取後，方向鍵移動標註，Shift 加方向鍵調整框的大小；加按 Alt 一次 10 像素。Delete 刪除標註。多邊形上按 [ 和 ] 逐一選取頂點，再用方向鍵移動，Esc 放開。",
   edited: "已修改",
   unlabelled: "未分類",
   added: (name: string) => `已新增${name}`,
@@ -613,6 +614,7 @@ export const annotatedImageLabels = {
   vertexAdded: ({ name, points }: { name: string; points: number }) => `${name}新增一個點，共 ${points} 個點`,
   vertexMoved: ({ name, x, y }: { name: string; x: number; y: number }) => `${name}的點移到 ${x}, ${y}`,
   vertexRemoved: ({ name, points }: { name: string; points: number }) => `${name}刪除一個點，共 ${points} 個點`,
+  pointHeld: ({ index, points }: { index: number; points: number }) => `第 ${index} 點，共 ${points} 點`,
   drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad"; points: number }) =>
     tool === "box"
       ? "已放下第一個角，請點選對角。"

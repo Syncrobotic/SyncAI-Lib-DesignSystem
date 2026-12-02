@@ -41,7 +41,7 @@
   },
   "labels-zh-tw": {
     "version": "0.68.0",
-    "hash": "4b4defdbaab291db"
+    "hash": "e16c446ef9af1e2e"
   },
   "ros": {
     "version": "0.64.0",
@@ -477,7 +477,7 @@
   },
   "annotated-image": {
     "version": "0.68.0",
-    "hash": "122285b1b0da7045"
+    "hash": "cb55fca9d9cb437a"
   },
   "grounded-text": {
     "version": "0.64.0",

@@ -101,6 +101,8 @@ export type AnnotatedImageLabels = {
   vertexAdded: (a: { name: string; points: number }) => string
   vertexMoved: (a: { name: string; x: number; y: number }) => string
   vertexRemoved: (a: { name: string; points: number }) => string
+  /** A point held from the keyboard (`[` and `]`): "Point 2 of 5". */
+  pointHeld: (a: { index: number; points: number }) => string
   /** While drawing, after each point: what comes next. */
   drawing: (a: { tool: "box" | "polygon" | "quad"; points: number }) => string
   /** A drawing left with Esc. */
@@ -125,7 +127,7 @@ const defaultLabels: AnnotatedImageLabels = {
   zoomLevel: (percent) => `${percent} %`,
   zoomKeys: "Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.",
   editKeys:
-    "Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it.",
+    "Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it. On a polygon, [ and ] hold one point after another, the arrows then move it and Esc lets it go.",
   edited: "edited",
   unlabelled: "Unlabelled",
   added: (name) => `${name} added`,
@@ -135,6 +137,7 @@ const defaultLabels: AnnotatedImageLabels = {
   vertexAdded: ({ name, points }) => `Point added to ${name}, ${points} points`,
   vertexMoved: ({ name, x, y }) => `Point of ${name} moved to ${x}, ${y}`,
   vertexRemoved: ({ name, points }) => `Point removed from ${name}, ${points} points`,
+  pointHeld: ({ index, points }) => `Point ${index} of ${points}`,
   drawing: ({ tool, points }) =>
     tool === "box"
       ? "First corner placed. Click the opposite corner."
@@ -1072,6 +1075,15 @@ export function AnnotatedImage({
           labels.moved({ name, x: Math.round(b.l), y: Math.round(b.t) }),
         )
       }
+      return true
+    }
+    // [ and ] step through the points, backwards and forwards, wrapping round: the keyboard's way to one point.
+    if ((e.key === "[" || e.key === "]") && (a.shape.type === "polygon" || a.shape.type === "quad")) {
+      const n = a.shape.points.length
+      if (!n) return true
+      const index = e.key === "]" ? (held === null ? 0 : (held + 1) % n) : held === null ? n - 1 : (held - 1 + n) % n
+      setVertex({ id: a.id, index })
+      setTold(labels.pointHeld({ index: index + 1, points: n }))
       return true
     }
     if (e.key === "Delete" || e.key === "Backspace") {

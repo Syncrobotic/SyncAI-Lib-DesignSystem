@@ -874,7 +874,7 @@
       {
        "name": "editKeys",
        "type": "string",
-       "default": "\"Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it.\"",
+       "default": "\"Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it. On a polygon, [and] hold one point after another, the arrows then move it and Esc lets it go.\"",
        "description": "Editing: the keys, read after each mark's name."
       },
       {
@@ -930,6 +930,12 @@
        "type": "(a: { name: string; points: number; }) => string",
        "default": "({ name, points }) => `Point removed from ${name}, ${points} points`",
        "description": ""
+      },
+      {
+       "name": "pointHeld",
+       "type": "(a: { index: number; points: number; }) => string",
+       "default": "({ index, points }) => `Point ${index} of ${points}`",
+       "description": "A point held from the keyboard (`[` and `]`): \"Point 2 of 5\"."
       },
       {
        "name": "drawing",
