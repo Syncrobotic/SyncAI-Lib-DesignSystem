@@ -11044,7 +11044,8 @@
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/button",
-        "@syncrobotic/dropdown-menu"
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/kbd"
       ],
       "files": [
         {
@@ -11053,10 +11054,15 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.68.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.68.0",
+            "date": "2026-12-02",
+            "note": "A rail action takes `shortcut` (\"Enter\", \"S\", \"mod+z\"): its keys at the end of the button with a mouse or trackpad, and aria-keyshortcuts. The app binds the key."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
