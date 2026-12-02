@@ -65,6 +65,30 @@ describe("ActionRailShell", () => {
     expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/")
   })
 
+  it("shows a rail action's keys only with a fine pointer, keeps its name, and gives assistive tech aria-keyshortcuts", () => {
+    render(
+      <ActionRailShell
+        title="Batch 12"
+        step={{ title: "Review", description: "Check the boxes." }}
+        primary={{ label: "Accept", shortcut: "Enter" }}
+        secondary={[{ label: "Skip", shortcut: "s" }, { label: "Undo", shortcut: "mod+z" }, { label: "Export" }]}
+      >
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    const accept = screen.getByRole("button", { name: "Accept" })
+    expect(accept.getAttribute("aria-keyshortcuts")).toBe("Enter")
+    const keys = accept.querySelector<HTMLElement>("[data-slot=action-rail-shortcut]")!
+    expect(keys.getAttribute("aria-hidden")).toBe("true")
+    expect(keys.className.split(" ")).toEqual(expect.arrayContaining(["hidden", "any-pointer-fine:inline-flex"]))
+    expect(screen.getByRole("button", { name: "Skip" }).getAttribute("aria-keyshortcuts")).toBe("S")
+    // jsdom's navigator.platform is not a Mac, so mod is Ctrl.
+    const undo = screen.getByRole("button", { name: "Undo" })
+    expect(undo.getAttribute("aria-keyshortcuts")).toBe("Control+Z")
+    expect([...undo.querySelectorAll("kbd kbd")].map((k) => k.textContent)).toEqual(["Ctrl", "Z"])
+    expect(screen.getByRole("button", { name: "Export" }).hasAttribute("aria-keyshortcuts")).toBe(false)
+  })
+
   it("goes back on ← and Esc and with the back button", () => {
     const back = shell()
     fireEvent.keyDown(document.body, { key: "Escape" })
