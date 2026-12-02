@@ -41,11 +41,17 @@ export const defaultDialogLabels: DialogLabels = { close: "Close" }
 /** How wide a dialog may grow. */
 export type DialogSize = "default" | "wide" | "media"
 
-// 16 px from every edge, as inset-x-4 keeps it from the sides: the height is capped from the spacing token, not a length.
+// Media fits the screen rather than scrolling: as wide as a 16:9 picture can be with the dialog's own rows (padding,
+// title and description, the feed's header: 160 px) and 16 px above and below still on screen, at most 1280 px and the
+// screen's width less 32 px. Every length is from the spacing token. Past that (a phone held sideways) it scrolls.
 const dialogSizes: Record<DialogSize, string> = {
   default: "max-w-md",
   wide: "max-w-2xl",
-  media: "max-h-[calc(100dvh-var(--spacing)*8)] max-w-7xl overflow-y-auto overscroll-contain",
+  media: cn(
+    "w-[min(calc(100%-var(--spacing)*8),calc((100dvh-var(--spacing)*48)*16/9+var(--spacing)*12))] max-w-7xl",
+    "min-w-[min(calc(100%-var(--spacing)*8),var(--spacing)*80)]",
+    "max-h-[calc(100dvh-var(--spacing)*8)] overflow-y-auto overscroll-contain",
+  ),
 }
 
 /**
@@ -63,8 +69,8 @@ export function DialogContent({
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
   /**
    * How wide it may grow: `default` 448 px, for a short decision; `wide` 672 px, for a form with a table or two columns;
-   * `media` 1280 px, for a camera, a picture or a map to see large. Each keeps 16 px from the screen's edges, and `media`
-   * scrolls when the screen is too short for it.
+   * `media` up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture
+   * and its title fit without scrolling. Each keeps 16 px from the screen's edges.
    */
   size?: DialogSize
   /** Same as `labels.close`, and wins over it. */

@@ -52,18 +52,23 @@ describe("DialogContent size", () => {
     expect(dialog.getAttribute("data-size")).toBe("wide")
   })
 
-  it("for media is 1280 px wide, 16 px from every edge of the screen, and scrolls when the screen is too short", () => {
+  it("for media is up to 1280 px, narrower on a short screen so a 16:9 picture fits, and scrolls only past that", () => {
     const dialog = open("media")
     expect(dialog.getAttribute("data-size")).toBe("media")
     expect(classes(dialog)).toEqual(
       expect.arrayContaining([
         "max-w-7xl",
         "inset-x-4",
+        // The screen's width less 32 px, or the width a 16:9 picture takes with 192 px of rows and margins above and
+        // below it, whichever is less.
+        "w-[min(calc(100%-var(--spacing)*8),calc((100dvh-var(--spacing)*48)*16/9+var(--spacing)*12))]",
         "max-h-[calc(100dvh-var(--spacing)*8)]",
         "overflow-y-auto",
         "overscroll-contain",
       ]),
     )
+    // Every length is from the spacing token.
+    expect(dialog.className).not.toMatch(/\d(px|rem)/)
     expect(classes(dialog)).not.toContain("max-w-md")
   })
 

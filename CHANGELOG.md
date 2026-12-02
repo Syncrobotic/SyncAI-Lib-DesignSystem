@@ -5,7 +5,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
-- **`dialog` 0.65.0:** `DialogContent` takes `size` (`DialogSize`): `default` 448 px as before, `wide` 672 px, or `media` 1280 px, for one camera, picture or map seen large, such as a fire-detection console's camera with its detection boxes. Every size keeps 16 px from the screen's edges; `media` is capped at the screen's height less 32 px, from the spacing token, and scrolls beyond it. Focus handling is unchanged. Without `size` nothing changes.
+- **`dialog` 0.65.0:** `DialogContent` takes `size` (`DialogSize`): `default` 448 px as before, `wide` 672 px, or `media` up to 1280 px, for one camera, picture or map seen large, such as a robot's camera with its detections. Every size keeps 16 px from the screen's edges. `media` fits the screen: on a short one (a 1366 × 768 laptop) it narrows so a 16:9 picture and its title show whole, without scrolling; only past that (a phone held sideways) it scrolls. Every length comes from the spacing token. Focus handling is unchanged. Without `size` nothing changes.
 
 ## 0.64.1 · 2026-12-01
 
