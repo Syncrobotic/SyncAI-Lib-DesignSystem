@@ -8,6 +8,7 @@ Correcting a model's marks by hand: boxes, polygons and licence-plate quads are 
 
 ### Breaking
 - **`annotated-image` 0.68.0 (beta):** `AnnotationShape` gains a member, `{ type: "quad"; points: [four points] }`, for licence plates. A product with an exhaustive `switch (shape.type)` (or an `if` chain TypeScript checks with `never`) no longer compiles. Add a `case "quad"` that handles four points as a closed outline (as a polygon), or a `default`. Products that only pass shapes through change nothing.
+- Migration: /docs/upgrading/0-68.
 
 ### Added
 - **`action-rail-shell` 0.68.0:** a rail action takes `shortcut`: a key (`"Enter"`, `"S"`) or keys joined by `+` (`"mod+z"`, `mod` being ⌘ on a Mac and Ctrl elsewhere). Its keys show at the end of the button where there is a mouse or trackpad (`any-pointer-fine`), and the button gets `aria-keyshortcuts`; its name stays its label. The shell shows the key only: the app binds it, as before. (#520)

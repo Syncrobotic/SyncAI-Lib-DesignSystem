@@ -129,6 +129,12 @@ export default function UpgradingPage() {
             · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod
           </span>
         </li>
+        <li id="0-68">
+          <a href="/docs/upgrading/0-68" className={textLink}>
+            0.68: annotation shapes gain a quad
+          </a>
+          <span className="text-muted-foreground"> · a switch over every shape adds case "quad"</span>
+        </li>
         <li id="0-63">
           <a href="/docs/upgrading/0-63" className={textLink}>
             0.63: agent blocks and phone shells from your data
