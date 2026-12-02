@@ -44,7 +44,9 @@ import { MapWorkspace } from "@/registry/syncrobotic/blocks/map-workspace-demo"
 import { TopBarShell } from "@/registry/syncrobotic/blocks/top-bar-shell"
 import { AppShell, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
+import { ActionRailColumnHeader, ActionRailShell } from "@/registry/syncrobotic/blocks/action-rail-shell"
 import { ActionRailWorkspaceDemo } from "./action-rail-workspace-demo"
+import { placeholderPhoto } from "./placeholder-photos"
 
 // Whole screens for internal tools, full screen like a real page. The docs site frames them at desktop, tablet and phone widths.
 const meta: Meta = { title: "App shells", parameters: { layout: "fullscreen" } }
@@ -232,6 +234,45 @@ export const TopBarShellStickyTabs: S = {
 // The action-rail shell as a full-screen workspace (#343, #312): history | main | controls from 1280 px, the history in a
 // Sheet from the top bar below that, the fields after main and the rail as the bottom bar on phones (this frame).
 export const ActionRailWorkspace: S = { render: () => <ActionRailWorkspaceDemo /> }
+
+// A monitoring console: the cameras in the leading column, as large as the site map in main (`width: "fill"`, from
+// 1536 px; below that the column keeps 288 px so the map keeps its room).
+const cameras = ["Lobby", "Loading bay", "Aisle 3", "Stairwell B"]
+export const ActionRailLeadingFill: S = {
+  render: () => (
+    <ActionRailShell
+      title="HQ building, 1F"
+      leading={{
+        title: "Cameras",
+        width: "fill",
+        children: (
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {cameras.map((name, i) => (
+              <li key={name} className="flex flex-col gap-1">
+                <img
+                  src={placeholderPhoto(i + 3, name)}
+                  alt={`${name} camera`}
+                  className="aspect-video w-full rounded-sm object-cover"
+                />
+                <span className="text-xs text-muted-foreground">{name}</span>
+              </li>
+            ))}
+          </ul>
+        ),
+      }}
+      panel={{ title: "Incident", children: <p className="text-sm text-muted-foreground">No open incident.</p> }}
+      step={{ title: "Patrol the floor", description: "Dog-01 walks the route and reports what it sees." }}
+      primary={{ label: "Start patrol" }}
+    >
+      <ActionRailColumnHeader title="Site map" />
+      <img
+        src={placeholderPhoto(11, "Site map")}
+        alt="Site map of the first floor"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
 
 // A conversation with the fleet's assistant (agent-chat): settled turns, so the picture is the same on every run. Send a
 // question and the scripted answer streams in; Stop ends it as Stopped.

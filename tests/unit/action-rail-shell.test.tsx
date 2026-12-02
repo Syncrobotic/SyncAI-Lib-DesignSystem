@@ -119,6 +119,30 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     expect(document.querySelectorAll("[data-slot=action-rail-column-header]")).toHaveLength(2)
   })
 
+  it("keeps the leading column 288 px with no width, as before, and widens it only from 1536 px", () => {
+    const leading = () => document.querySelector<HTMLElement>("[data-slot=action-rail-leading]")!
+    workspace()
+    expect(leading().hasAttribute("data-width")).toBe(false)
+    expect(leading().className).toContain("w-72")
+    expect(leading().className).not.toMatch(/2xl:/)
+    cleanup()
+    workspace({ leading: { title: "Cameras", width: "wide", children: <p>Tiles</p> } })
+    expect(leading().getAttribute("data-width")).toBe("wide")
+    expect(leading().className.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:w-120", "shrink-0"]))
+    cleanup()
+    workspace({ leading: { title: "Cameras", width: "fill", children: <p>Tiles</p> } })
+    // An equal share with main, which is flex-1 too; it may shrink below its content like main.
+    expect(leading().className.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:flex-1", "2xl:min-w-0"]))
+  })
+
+  it("leaves the panel's width alone: only the leading column reads width", () => {
+    workspace({ panel: { title: "Controls", width: "fill", children: <p>Fields</p> } })
+    const panel = document.querySelector<HTMLElement>("[data-slot=action-rail-panel]")!
+    expect(panel.hasAttribute("data-width")).toBe(false)
+    expect(panel.className).toContain("lg:w-90")
+    expect(panel.className).not.toMatch(/flex-1/)
+  })
+
   it("keeps the rail its own complementary column without a panel", () => {
     workspace({ panel: undefined })
     expect(screen.getByRole("complementary", { name: "Run the model" })).toBeTruthy()

@@ -11009,10 +11009,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.65.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.65.0",
+            "date": "2026-12-02",
+            "note": "The leading column takes `width`: default 288 px, wide 480 px or fill (an equal share with main), for pictures such as camera tiles; from 1536 px only, so main keeps room for a map. Without it nothing changes."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12735,8 +12740,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.65.0",
         "changelog": [
+          {
+            "version": "0.65.0",
+            "date": "2026-12-02",
+            "note": "The design language gives the action rail's leading column its widths: wide and fill for pictures, from 1536 px only."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
