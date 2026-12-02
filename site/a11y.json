@@ -568,7 +568,7 @@
   },
   "annotated-image": {
     "roles": ["button", "group", "list", "listitem", "status"],
-    "tabStops": 1,
+    "tabStops": 4,
     "live": true
   },
   "grounded-text": {

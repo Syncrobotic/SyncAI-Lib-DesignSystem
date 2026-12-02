@@ -1152,6 +1152,8 @@ const entries: Record<string, Entry> = {
       "To point at marks from outside the picture (a hovered word, a table row), pass their ids as `highlighted`: they draw in the selected ink and the rest fade. `onActiveChange` says which mark the pointer or keyboard is on.",
       "The picture from `src` loads lazily. When it fails, the kit's failed state shows and `onLoadError` tells the app, to count failures or offer a retry; keep `src` rather than passing your own `image` for that.",
       "Three kinds only. A mark derived from another (a region inferred from a box) keeps its source's kind and says so in `description`.",
+      "Turn on `zoom` where a reviewer must read small details (a lit sign, a vest's colour): wheel, pinch, drag, buttons and keys, on the same picture, so nothing leaves the page. Leave it off in a grid of small tiles.",
+      "With `zoom` the picture is one Tab stop of its own before its annotations; the wheel zooms only once it has focus (or with Ctrl / ⌘), so a page of pictures still scrolls. Keep the bottom-left corner free of your own controls.",
     ],
   },
   "grounded-text": {

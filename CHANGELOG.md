@@ -2,6 +2,21 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.67.0 · 2026-12-02
+
+Pictures zoom in place for review, and two fixes found by DataCore.
+
+### Added
+- **`annotated-image` 0.67.0:** `zoom` (`true`, or `{ max }` in times the fitted size, default 8) zooms and pans the picture in place, on the same `<img>`: nothing is fetched again, downloaded or opened in a tab, for pictures that must not leave the page. The wheel (once the picture has focus, or with Ctrl / ⌘, which a trackpad pinch sends) and a pinch zoom around the pointer; a drag pans once zoomed in. The picture takes focus, with a visible ring and its keys described: `+` and `-` zoom, `0` fits, `1` shows 1:1 (one picture pixel to one CSS pixel, reachable past `max`), the arrows pan. Zoom in, zoom out, fit and 1:1 buttons sit bottom left over the picture, as on the kit's maps, 36 px with a mouse and 44 px on touch. Zoom stays between fitted and `max`, the picture always covers its frame, a new `src` starts fitted, and the level is read out politely once it settles ("200 %"). The marks grow with the picture while their lines keep their width on screen; an annotation reached by the keyboard while zoomed in is moved into view. Buttons and keys glide, and jump under reduced motion. Without `zoom` the markup is byte for byte as before. New labels `zoomIn`, `zoomOut`, `fit`, `actualSize`, `zoomLevel`, `zoomKeys`. Issue #518.
+- **`labels-zh-tw` 0.67.0:** the new annotated-image zoom labels.
+
+### Fixed
+- **`app-shell` 0.67.0:** the top bar search's scope button (`ShellSearch`, also in `top-bar-shell`) is the field's full height, 36 px with a mouse and 44 on touch; it was 28 px, under the target floor. Its hover fill is still drawn 4 px in. (#425)
+- **`responsive-table` 0.67.0:** the first measure no longer replaces the rows it rendered on the server: one tree in every mode, so a sort press or focus made during hydration is kept. (#417)
+
+### Changed
+- **CI:** `actions/cache` v6.1.0 and `actions/download-artifact` v8.0.2 (#440). The proposal issue template labels `enhancement`.
+
 ## 0.66.0 · 2026-12-02
 
 Wider rooms for pictures: the action rail's leading column and the dialog grow for cameras and maps, the rail's primary can carry danger, and the point cloud shows a detector's classes and a robot moving through a fixed map.

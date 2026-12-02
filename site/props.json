@@ -740,6 +740,11 @@
      "description": "Called once when the picture from `src` fails to load and the failed state shows, e.g. to count failures or offer a retry. Not called for a picture passed as `image`, which handles its own errors."
     },
     {
+     "name": "zoom",
+     "type": "boolean | { max?: number; }",
+     "description": "Zoom and pan in place, on the same picture: the wheel (once the picture has focus, or with Ctrl / ⌘) and a pinch zoom around the pointer, a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. Off by default."
+    },
+    {
      "name": "labels",
      "type": "Partial<AnnotatedImageLabels>",
      "description": "",
@@ -803,6 +808,42 @@
        "type": "string",
        "default": "\"The picture could not be loaded\"",
        "description": "Shown in place of the picture when it cannot load."
+      },
+      {
+       "name": "zoomIn",
+       "type": "string",
+       "default": "\"Zoom in\"",
+       "description": "The zoom buttons' names (with `zoom`). `actualSize` names the 1:1 button, so it keeps \"1:1\", the button's text."
+      },
+      {
+       "name": "zoomOut",
+       "type": "string",
+       "default": "\"Zoom out\"",
+       "description": ""
+      },
+      {
+       "name": "fit",
+       "type": "string",
+       "default": "\"Show the whole picture\"",
+       "description": ""
+      },
+      {
+       "name": "actualSize",
+       "type": "string",
+       "default": "\"Actual pixels, 1:1\"",
+       "description": ""
+      },
+      {
+       "name": "zoomLevel",
+       "type": "(percent: number) => string",
+       "default": "(percent) => `${percent} %`",
+       "description": "The zoom level read out once it settles, in percent of the picture's own pixels: \"200 %\"."
+      },
+      {
+       "name": "zoomKeys",
+       "type": "string",
+       "default": "\"Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.\"",
+       "description": "The keys, read after the picture's name once it can zoom."
       }
      ]
     }
@@ -13152,7 +13193,7 @@
    "props": [
     {
      "name": "side",
-     "type": "\"end\" | \"left\" | \"right\" | \"bottom\"",
+     "type": "\"end\" | \"bottom\" | \"left\" | \"right\"",
      "default": "\"bottom\"",
      "description": ""
     }
