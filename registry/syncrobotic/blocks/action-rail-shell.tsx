@@ -27,6 +27,12 @@ export type RailAction = {
   disabled?: boolean
   /** Why it is disabled, said under the button. Say it whenever `disabled` is set. */
   disabledReason?: string
+  /**
+   * The primary only: `danger` for a step whose consequence raises an alarm or cannot be taken back (confirm a fire and
+   * alert the site). A danger tint with a danger edge and words, never solid red, which is the emergency stop's alone.
+   * Name the consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a disabled primary.
+   */
+  tone?: "danger"
 }
 
 export type ActionRailStep = {
@@ -332,10 +338,18 @@ export function ActionRailShell({
         {a.label}
       </>
     )
+    // Danger is Button's destructive outline on the danger tint: it reads as the alarm it raises and stays apart from the
+    // solid red stop, which products keep in the same bottom corner. Disabled, it falls back to the disabled primary.
+    const danger = primaryAction && a.tone === "danger" && !a.disabled
     const props = {
-      variant: primaryAction ? ("primary" as const) : ("ghost" as const),
+      variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
       size: primaryAction ? ("lg" as const) : ("md" as const),
-      className: cn(primaryAction ? "w-full" : "w-full justify-start", className),
+      className: cn(
+        primaryAction ? "w-full" : "w-full justify-start",
+        danger && "bg-danger-subtle hover:bg-danger-subtle hover:ring-2",
+        className,
+      ),
+      "data-tone": danger ? "danger" : undefined,
     }
     if (a.href && !a.disabled)
       return (

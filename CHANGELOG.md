@@ -6,7 +6,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Added
 - **`action-rail-shell` 0.65.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For a monitoring console whose camera tiles in the leading column should be as large as the site map in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
-- **`agent-skill` 0.65.0:** the design language gives the leading column's widths.
+- **`action-rail-shell` 0.65.0:** `primary` takes `tone: "danger"` for a step whose consequence raises an alarm or cannot be taken back, such as a fire-detection console's Confirm fire and alert. It is Button's destructive outline on the danger tint (`bg-danger-subtle`), its words 5.9:1 or more on it in every theme (8.4:1 and 10.1:1 in high contrast, which asks for 7:1), thicker on hover rather than translucent; never solid red, which stays the emergency stop's alone, and which products keep in the same bottom corner as the rail. Disabled, it is the disabled primary with its reason. Without `tone` nothing changes.
+- **`agent-skill` 0.65.0:** the design language gives the leading column's widths and the rail's danger primary.
 
 ## 0.64.1 · 2026-12-01
 

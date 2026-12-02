@@ -665,7 +665,7 @@
   },
   "action-rail-shell": {
     "version": "0.65.0",
-    "hash": "86383ea79a204df1"
+    "hash": "6ff2ac7bfb89be51"
   },
   "console-overview": {
     "version": "0.64.0",
@@ -761,7 +761,7 @@
   },
   "agent-skill": {
     "version": "0.65.0",
-    "hash": "fa860f89d2071744"
+    "hash": "91e00cad2004f217"
   },
   "line-chart-telemetry": {
     "version": "0.64.0",

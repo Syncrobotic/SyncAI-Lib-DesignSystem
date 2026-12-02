@@ -89,6 +89,54 @@ describe("ActionRailShell keys (#334)", () => {
   })
 })
 
+describe("ActionRailShell danger primary", () => {
+  const rail = (primary: React.ComponentProps<typeof ActionRailShell>["primary"], secondary = [{ label: "Dismiss" }]) =>
+    render(
+      <ActionRailShell title="Lobby" step={{ title: "Suspected fire" }} primary={primary} secondary={secondary}>
+        <p>Camera</p>
+      </ActionRailShell>,
+    )
+  const button = (name: string) => screen.getByRole("button", { name })
+  const classes = (el: Element) => el.className.split(" ")
+
+  it("is the danger tint with a danger edge and words, never solid red", () => {
+    rail({ label: "Confirm fire and alert", tone: "danger" })
+    const b = button("Confirm fire and alert")
+    expect(b.getAttribute("data-tone")).toBe("danger")
+    expect(classes(b)).toEqual(expect.arrayContaining(["bg-danger-subtle", "text-danger", "ring-danger", "w-full"]))
+    expect(classes(b)).not.toContain("bg-danger")
+    expect(classes(b)).not.toContain("bg-stop")
+    expect(classes(b)).not.toContain("bg-primary")
+    // Hover thickens the edge rather than fading the fill: nothing translucent, as high contrast asks.
+    expect(b.className).not.toMatch(/\/\d/)
+  })
+
+  it("is the disabled primary when disabled, with its reason, and keeps the danger look while busy", () => {
+    rail({
+      label: "Confirm fire and alert",
+      tone: "danger",
+      disabled: true,
+      disabledReason: "No camera confirms it yet.",
+    })
+    const b = button("Confirm fire and alert")
+    expect(b.hasAttribute("data-tone")).toBe(false)
+    expect(b.className).not.toMatch(/danger/)
+    expect(classes(b)).toContain("bg-primary")
+    expect(b.getAttribute("aria-describedby")).toBeTruthy()
+    cleanup()
+    rail({ label: "Alerting the site", tone: "danger", loading: true })
+    expect(button("Alerting the site").getAttribute("data-tone")).toBe("danger")
+  })
+
+  it("changes nothing without tone, and only the primary reads it", () => {
+    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" } as never])
+    expect(button("Start patrol").hasAttribute("data-tone")).toBe(false)
+    expect(classes(button("Start patrol"))).toContain("bg-primary")
+    expect(button("Start patrol").className).not.toMatch(/danger/)
+    expect(button("Dismiss").className).not.toMatch(/danger/)
+  })
+})
+
 describe("ActionRailShell as a workspace (#343, #312)", () => {
   const workspace = (extra: Partial<React.ComponentProps<typeof ActionRailShell>> = {}) =>
     render(
