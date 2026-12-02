@@ -28,9 +28,10 @@ export type RailAction = {
   /** Why it is disabled, said under the button. Say it whenever `disabled` is set. */
   disabledReason?: string
   /**
-   * The primary only: `danger` for a step whose consequence raises an alarm or cannot be taken back (confirm a fire and
-   * alert the site). A danger tint with a danger edge and words, never solid red, which is the emergency stop's alone.
-   * Name the consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a disabled primary.
+   * The primary only: `danger` for a step whose consequence raises an alarm or cannot be taken back (sound a site
+   * alarm, call emergency services). A danger tint with a danger edge and words, never solid red, which is the emergency
+   * stop's alone. Name the consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a
+   * disabled primary.
    */
   tone?: "danger"
 }
