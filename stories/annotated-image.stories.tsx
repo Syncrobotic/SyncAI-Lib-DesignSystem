@@ -1,7 +1,15 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { AnnotatedImage, type Annotation } from "@/registry/syncrobotic/ui/annotated-image"
+import { Undo2 } from "lucide-react"
+import {
+  AnnotatedImage,
+  type Annotation,
+  type AnnotationChange,
+  type AnnotationTool,
+} from "@/registry/syncrobotic/ui/annotated-image"
+import { Button } from "@/registry/syncrobotic/ui/button"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
+import { ToggleGroup, ToggleGroupItem } from "@/registry/syncrobotic/ui/toggle-group"
 import { brokenPhoto, warehouseFrame } from "./placeholder-photos"
 
 const meta: Meta = { title: "Display/Annotated image" }
@@ -255,5 +263,113 @@ export const AnnotatedImageZoom: S = {
     <AnnotatedImage src={frame} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={review} zoom />
   ),
 }
+
+const plate: Annotation = {
+  id: "p-plate",
+  kind: "predicted",
+  label: "plate",
+  score: 0.77,
+  shape: {
+    type: "quad",
+    points: [
+      [440, 330],
+      [492, 334],
+      [491, 350],
+      [439, 346],
+    ],
+  },
+}
+const pre: Annotation[] = [...review.filter((a) => a.kind === "predicted" || a.id === "t-zone"), plate]
+const tools: { value: AnnotationTool; label: string }[] = [
+  { value: "select", label: "Select" },
+  { value: "box", label: "Box" },
+  { value: "polygon", label: "Polygon" },
+  { value: "quad", label: "Quad" },
+]
+const hints: Record<AnnotationTool, string> = {
+  select:
+    "Drag a mark or its handles. Arrows move the selected mark, Shift and the arrows resize a box, Delete removes it.",
+  box: "Drag, or click two opposite corners.",
+  polygon: "Click each point; Enter or the first point closes it, Esc cancels.",
+  quad: "Click the four corners.",
+}
+
+function Edit({
+  start = pre,
+  selected,
+  tool: first = "select",
+}: {
+  start?: Annotation[]
+  selected?: string
+  tool?: AnnotationTool
+}) {
+  const [marks, setMarks] = React.useState(start)
+  const [history, setHistory] = React.useState<{ marks: Annotation[]; change: AnnotationChange }[]>([])
+  const [tool, setTool] = React.useState<AnnotationTool>(first)
+  const [cls, setCls] = React.useState("person")
+  const undo = history[history.length - 1]
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <ToggleGroup
+          type="single"
+          size="sm"
+          value={tool}
+          onValueChange={(v) => v && setTool(v as AnnotationTool)}
+          aria-label="Tool"
+        >
+          {tools.map((t) => (
+            <ToggleGroupItem key={t.value} value={t.value}>
+              {t.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <ToggleGroup type="single" size="sm" value={cls} onValueChange={(v) => v && setCls(v)} aria-label="Class">
+          {["person", "forklift", "plate"].map((c) => (
+            <ToggleGroupItem key={c} value={c}>
+              {c}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        <Button
+          variant="outline"
+          size="sm"
+          disabled={!undo}
+          onClick={() => {
+            if (!undo) return
+            setMarks(undo.marks)
+            setHistory(history.slice(0, -1))
+          }}
+        >
+          <Undo2 aria-hidden="true" /> Undo
+        </Button>
+      </div>
+      <p className="text-sm text-muted-foreground">{hints[tool]}</p>
+      <AnnotatedImage
+        src={frame}
+        width={W}
+        height={H}
+        label="Camera 2, aisle 3, 14:08"
+        annotations={marks}
+        defaultSelectedId={selected}
+        onAnnotationsChange={(next, change) => {
+          setHistory([...history, { marks, change }])
+          setMarks(next)
+        }}
+        tool={tool}
+        onToolChange={setTool}
+        newAnnotation={{ label: cls }}
+        zoom
+      />
+    </div>
+  )
+}
+
+/**
+ * Correcting a model: `onAnnotationsChange` makes the marks editable and hands back each finished change, so the page
+ * keeps the list and its undo. The tools and the class are the page's own toolbar. A box is a drag or two clicks; a
+ * changed mark turns dashed, as a person's labels are.
+ */
+export const AnnotatedImageEdit: S = { render: () => <Edit selected="p-forklift" /> }
 
 /** In Traditional Chinese: the class words, the legend and what is read out all come from `labels` and the data. */
