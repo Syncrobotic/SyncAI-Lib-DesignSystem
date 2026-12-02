@@ -602,7 +602,7 @@
     "live": true
   },
   "point-cloud": {
-    "roles": ["alert", "button", "group", "img", "status"],
+    "roles": ["alert", "button", "group", "img", "list", "listitem", "status"],
     "tabStops": 3,
     "live": true
   },

@@ -126,6 +126,54 @@ describe("ActionRailShell keys (#334)", () => {
   })
 })
 
+describe("ActionRailShell danger primary", () => {
+  const rail = (primary: React.ComponentProps<typeof ActionRailShell>["primary"], secondary = [{ label: "Dismiss" }]) =>
+    render(
+      <ActionRailShell title="Lobby" step={{ title: "Suspected fire" }} primary={primary} secondary={secondary}>
+        <p>Camera</p>
+      </ActionRailShell>,
+    )
+  const button = (name: string) => screen.getByRole("button", { name })
+  const classes = (el: Element) => el.className.split(" ")
+
+  it("is the danger tint with a danger edge and words, never solid red", () => {
+    rail({ label: "Confirm fire and alert", tone: "danger" })
+    const b = button("Confirm fire and alert")
+    expect(b.getAttribute("data-tone")).toBe("danger")
+    expect(classes(b)).toEqual(expect.arrayContaining(["bg-danger-subtle", "text-danger", "ring-danger", "w-full"]))
+    expect(classes(b)).not.toContain("bg-danger")
+    expect(classes(b)).not.toContain("bg-stop")
+    expect(classes(b)).not.toContain("bg-primary")
+    // Hover thickens the edge rather than fading the fill: nothing translucent, as high contrast asks.
+    expect(b.className).not.toMatch(/\/\d/)
+  })
+
+  it("is the disabled primary when disabled, with its reason, and keeps the danger look while busy", () => {
+    rail({
+      label: "Confirm fire and alert",
+      tone: "danger",
+      disabled: true,
+      disabledReason: "No camera confirms it yet.",
+    })
+    const b = button("Confirm fire and alert")
+    expect(b.hasAttribute("data-tone")).toBe(false)
+    expect(b.className).not.toMatch(/danger/)
+    expect(classes(b)).toContain("bg-primary")
+    expect(b.getAttribute("aria-describedby")).toBeTruthy()
+    cleanup()
+    rail({ label: "Alerting the site", tone: "danger", loading: true })
+    expect(button("Alerting the site").getAttribute("data-tone")).toBe("danger")
+  })
+
+  it("changes nothing without tone, and only the primary reads it", () => {
+    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" } as never])
+    expect(button("Start patrol").hasAttribute("data-tone")).toBe(false)
+    expect(classes(button("Start patrol"))).toContain("bg-primary")
+    expect(button("Start patrol").className).not.toMatch(/danger/)
+    expect(button("Dismiss").className).not.toMatch(/danger/)
+  })
+})
+
 describe("ActionRailShell as a workspace (#343, #312)", () => {
   const workspace = (extra: Partial<React.ComponentProps<typeof ActionRailShell>> = {}) =>
     render(
@@ -154,6 +202,30 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     expect(controls.contains(screen.getByRole("textbox", { name: "Prompt" }))).toBe(true)
     // The head rows are one part, so the columns' hairlines line up.
     expect(document.querySelectorAll("[data-slot=action-rail-column-header]")).toHaveLength(2)
+  })
+
+  it("keeps the leading column 288 px with no width, as before, and widens it only from 1536 px", () => {
+    const leading = () => document.querySelector<HTMLElement>("[data-slot=action-rail-leading]")!
+    workspace()
+    expect(leading().hasAttribute("data-width")).toBe(false)
+    expect(leading().className).toContain("w-72")
+    expect(leading().className).not.toMatch(/2xl:/)
+    cleanup()
+    workspace({ leading: { title: "Cameras", width: "wide", children: <p>Tiles</p> } })
+    expect(leading().getAttribute("data-width")).toBe("wide")
+    expect(leading().className.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:w-120", "shrink-0"]))
+    cleanup()
+    workspace({ leading: { title: "Cameras", width: "fill", children: <p>Tiles</p> } })
+    // An equal share with main, which is flex-1 too; it may shrink below its content like main.
+    expect(leading().className.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:flex-1", "2xl:min-w-0"]))
+  })
+
+  it("leaves the panel's width alone: only the leading column reads width", () => {
+    workspace({ panel: { title: "Controls", width: "fill", children: <p>Fields</p> } })
+    const panel = document.querySelector<HTMLElement>("[data-slot=action-rail-panel]")!
+    expect(panel.hasAttribute("data-width")).toBe(false)
+    expect(panel.className).toContain("lg:w-90")
+    expect(panel.className).not.toMatch(/flex-1/)
   })
 
   it("keeps the rail its own complementary column without a panel", () => {

@@ -10,11 +10,14 @@ import {
   panPointCloudCamera,
   pointCloudBounds,
   pointCloudCameraForKey,
+  pointCloudClass,
+  pointCloudClassCounts,
   pointCloudColorRange,
   pointCloudGizmo,
   pointCloudGizmoLayout,
   pointCloudGrid,
   pointCloudRampPosition,
+  pointCloudRobotLines,
   zoomPointCloudCamera,
   pointCloudPaletteSources,
   pointCloudWheelZoom,
@@ -199,6 +202,96 @@ describe("colour", () => {
     expect(count).toBe(3)
     expect([...data]).toEqual([0, 0, -1, 0, 0, 0, 3, 1, 0, 0, 1, 0.5])
     expect([...packPointCloud(pts, "none").data].filter((_, i) => i % 4 === 3)).toEqual([0, 0, 0])
+  })
+})
+
+describe("classes", () => {
+  const pts = cloud(0, 0, -1, 0, 0, 3, NaN, 0, 0, 0, 0, 1, 2, 2, 2)
+  const { none, danger, person, warning } = pointCloudClass
+
+  it("packs 1 + the class as the colour position, and leaves an unclassed point on the ramp", () => {
+    const classes = new Uint8Array([none, danger, person, warning, none])
+    const { data, count } = packPointCloud(pts, "height", undefined, [-1, 3], undefined, classes)
+    expect(count).toBe(4)
+    expect([...data].filter((_, i) => i % 4 === 3)).toEqual([0, 2, 4, 0.75])
+    // With colorBy none an unclassed point is 0 and a classed one still its class.
+    expect(
+      [...packPointCloud(pts, "none", undefined, null, undefined, classes).data].filter((_, i) => i % 4 === 3),
+    ).toEqual([0, 2, 4, 0])
+  })
+
+  it("treats a class past the last drawn one, and a missing one, as none", () => {
+    const { data } = packPointCloud(pts, "height", undefined, [-1, 3], undefined, new Uint8Array([9, 1]))
+    expect([...data].filter((_, i) => i % 4 === 3)).toEqual([0, 2, 0.5, 0.75])
+  })
+
+  it("counts the finite points of each class, for the summary", () => {
+    const classes = new Uint8Array([danger, danger, person, warning, 7])
+    expect(pointCloudClassCounts(pts, classes)).toEqual({ danger: 2, person: 0, warning: 1 })
+    // A classes array shorter than the cloud counts what it covers.
+    expect(pointCloudClassCounts(pts, new Uint8Array([warning]))).toEqual({ danger: 0, person: 0, warning: 1 })
+  })
+
+  it("has a colour per class, from the status and annotation tokens, and three system colours under forced colours", () => {
+    expect(pointCloudPaletteSources("height").classes).toEqual([
+      "var(--danger)",
+      "var(--annotate-predicted)",
+      "var(--warning)",
+    ])
+    const forced = pointCloudPaletteSources("height", true)
+    expect(forced.classes).toEqual(["LinkText", "Highlight", "GrayText"])
+    // None of them is the points' colour.
+    expect(new Set([...forced.classes, ...forced.ramp]).size).toBe(4)
+  })
+})
+
+describe("pointCloudRobotLines", () => {
+  const footprint = { length: 2, width: 1 }
+  /** The segment ends as [x, y] pairs. */
+  const ends = (lines: Float32Array) =>
+    Array.from({ length: lines.length / 3 }, (_, i) => [lines[i * 3]!, lines[i * 3 + 1]!])
+
+  it("draws the outline round the origin with the chevron's tip forward, as before", () => {
+    const e = ends(pointCloudRobotLines(footprint))
+    expect(e.slice(0, 8)).toEqual([
+      [-1, -0.5],
+      [1, -0.5],
+      [1, -0.5],
+      [1, 0.5],
+      [1, 0.5],
+      [-1, 0.5],
+      [-1, 0.5],
+      [-1, -0.5],
+    ])
+    // The chevron's tip is on the centre line, ahead of its two tails.
+    const tip = e[9]!
+    expect(tip[1]).toBe(0)
+    expect(tip[0]).toBeGreaterThan(e[8]![0]!)
+    expect(e[11]![0]).toBe(e[8]![0])
+    expect(pointCloudRobotLines(footprint, null)).toEqual(pointCloudRobotLines(footprint))
+  })
+
+  it("moves the outline to the pose and turns it by its yaw, counter-clockwise from +x", () => {
+    const e = ends(pointCloudRobotLines(footprint, { x: 10, y: 5, yaw: Math.PI / 2 }))
+    // Facing +y: the front right corner (1, −0.5) in the robot's frame lands at (10.5, 6).
+    close(e[1]![0]!, 10.5)
+    close(e[1]![1]!, 6)
+    const tip = e[9]!
+    close(tip[0]!, 10)
+    expect(tip[1]).toBeGreaterThan(5)
+    // The centre of the outline is the pose.
+    const corners = e.slice(0, 8)
+    close(corners.reduce((a, c) => a + c[0]!, 0) / 8, 10)
+    close(corners.reduce((a, c) => a + c[1]!, 0) / 8, 5)
+  })
+
+  it("keeps the grid under a robot away from the cloud", () => {
+    const b = { min: [0, 0, 0] as [number, number, number], max: [4, 4, 1] as [number, number, number], count: 1 }
+    const xs = [...pointCloudGrid(b, { x: 30, y: -12, yaw: 0 }).lines].filter((_, i) => i % 3 === 0)
+    const ys = [...pointCloudGrid(b, { x: 30, y: -12, yaw: 0 }).lines].filter((_, i) => i % 3 === 1)
+    expect(Math.max(...xs)).toBeGreaterThanOrEqual(30)
+    expect(Math.min(...ys)).toBeLessThanOrEqual(-12)
+    expect(pointCloudGrid(b, null)).toEqual(pointCloudGrid(b))
   })
 })
 
@@ -389,6 +482,43 @@ describe("PointCloud with WebGL2", () => {
     expect(footer).toContain("1.0 m")
   })
 
+  it("with classes, shows a legend in words and tells screen readers each class's count", () => {
+    vi.useFakeTimers()
+    const classes = new Uint8Array([pointCloudClass.danger, pointCloudClass.person])
+    const { container, rerender } = render(<PointCloud label="Front lidar" points={pts} classes={classes} />)
+    const legend = screen.getByRole("list", { name: defaultPointCloudLabels.legend })
+    expect(container.querySelector("[data-slot=point-cloud-legend]")).toContain(legend)
+    expect([...legend.querySelectorAll("li")].map((li) => li.textContent)).toEqual([
+      "Danger",
+      "Tracked person",
+      "Warning",
+    ])
+    const text = description(screen.getByRole("img"))
+    expect(text).toContain("Danger: 1 point")
+    expect(text).toContain("Tracked person: 1 point")
+    expect(text).toContain("Warning: 0 points")
+    rerender(<PointCloud label="Front lidar" points={pts} />)
+    expect(screen.queryByRole("list")).toBeNull()
+    // The description follows at most every 5 s, as a live cloud's count does.
+    act(() => void vi.advanceTimersByTime(5000))
+    expect(description(screen.getByRole("img"))).not.toContain("Danger")
+  })
+
+  it("says where the robot is and which way it faces when robotPose places it on the map", () => {
+    vi.useFakeTimers()
+    const { rerender } = render(
+      <PointCloud label="Front lidar" points={pts} robotPose={{ x: 3, y: -1.5, yaw: Math.PI }} />,
+    )
+    expect(description(screen.getByRole("img"))).toContain("The robot is at x 3.0 m, y -1.5 m, turned 180° from x")
+    rerender(<PointCloud label="Front lidar" points={pts} robot />)
+    act(() => void vi.advanceTimersByTime(5000))
+    expect(description(screen.getByRole("img"))).toContain(defaultPointCloudLabels.robotAtOrigin)
+    // robot={false} keeps the footprint off even with a pose.
+    rerender(<PointCloud label="Front lidar" points={pts} robot={false} robotPose={{ x: 3, y: -1.5, yaw: 0 }} />)
+    act(() => void vi.advanceTimersByTime(5000))
+    expect(description(screen.getByRole("img"))).not.toContain("The robot is")
+  })
+
   it("colours by intensity when it is given, and falls back to height when it is asked for without the array", () => {
     const { container, rerender } = render(
       <PointCloud label="Front lidar" points={pts} intensity={new Float32Array([5, 80])} />,
@@ -470,6 +600,24 @@ describe("PointCloud: what a live view costs", () => {
     // A different range is a different colouring: that one is uploaded.
     rerender(<PointCloud label="Front lidar" points={pts} colorRange={[0, 4]} />)
     expect(gl.count("bufferData") + gl.count("bufferSubData")).toBeGreaterThan(uploads)
+  })
+
+  it("keeps the camera where it is when robotPose changes, and uploads only the lines", () => {
+    const gl = recordingGl()
+    const { rerender } = render(<PointCloud label="Front lidar" points={pts} robotPose={{ x: 1, y: 1, yaw: 0 }} />)
+    nextFrame()
+    const mvp = () => gl.calls.filter((c) => c.name === "uniformMatrix4fv").at(-1)!.args[2] as Float32Array
+    const before = [...mvp()]
+    const uploads = gl.count("bufferData", "DYNAMIC_DRAW") + gl.count("bufferSubData")
+    gl.reset()
+    rerender(<PointCloud label="Front lidar" points={pts} robotPose={{ x: 6, y: -2, yaw: 1 }} />)
+    nextFrame()
+    expect(gl.count("drawArrays")).toBeGreaterThan(0)
+    expect([...mvp()]).toEqual(before)
+    // The points were not packed again: only the lines' buffer was written.
+    expect(gl.count("bufferData", "DYNAMIC_DRAW") + gl.count("bufferSubData")).toBe(0)
+    expect(gl.count("bufferData", "STATIC_DRAW")).toBe(1)
+    expect(uploads).toBeGreaterThan(0)
   })
 
   it("keeps the points in a dynamic buffer and writes a scan of the same size into it, without a new buffer", () => {
