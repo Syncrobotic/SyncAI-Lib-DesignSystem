@@ -354,14 +354,16 @@ describe("AnnotatedImage zoom", () => {
   )
 
   it("is off by default: the markup is byte for byte what it was before zoom (0.64.0), with zoom={false} too", () => {
-    // Hashes of 0.64.0's markup (useId values masked). A change here changes every page that does not ask for zoom.
+    // Hashes of 0.64.0's markup (useId values masked). A change here changes every page that does not ask for zoom, or
+    // for editing: `tool` and `newAnnotation` without `onAnnotationsChange` change nothing either.
     const plain = { src, width: 640, height: 480, label: "Camera 2", annotations: marked }
     const before = {
       plain: "fe8389028a847309f3513309a819f1f4c8fed5e53e6f7d68fbdbc67fe55c9c2f",
       selectable: "09fc95699fb987b6f9b09e6d30e88db35cfcf0af6af6f52f9307f480adfe62bc",
     }
     for (const zoom of [undefined, false]) {
-      const a = render(<AnnotatedImage {...plain} overlays={[{ src, label: "Depth" }]} zoom={zoom} />)
+      const edit = zoom === false ? ({ tool: "polygon", newAnnotation: { label: "plate" } } as const) : {}
+      const a = render(<AnnotatedImage {...plain} {...edit} overlays={[{ src, label: "Depth" }]} zoom={zoom} />)
       expect(hash(a.container.innerHTML)).toBe(before.plain)
       expect(a.container.querySelectorAll("[tabindex], button")).toHaveLength(0)
       cleanup()
@@ -373,6 +375,7 @@ describe("AnnotatedImage zoom", () => {
           onSelectedChange={() => {}}
           showLabels="selected"
           zoom={zoom}
+          {...edit}
         />,
       )
       expect(hash(b.container.innerHTML)).toBe(before.selectable)
@@ -394,6 +397,11 @@ describe("AnnotatedImage zoom", () => {
       "Actual pixels, 1:1",
     ])
     expect(screen.getByRole("button", { name: "Actual pixels, 1:1" }).textContent).toBe("1:1")
+    // Under the picture, beside the legend, so they never cover a mark or its word.
+    const zoomIn = screen.getByRole("button", { name: "Zoom in" })
+    expect(img.parentElement!.contains(zoomIn)).toBe(false)
+    const row = zoomIn.closest("[data-slot=annotated-image-toolbar]")!
+    expect(row.querySelector("[data-slot=annotation-legend]")).not.toBeNull()
     // Fitted: nothing to zoom out of, and the stage is the frame.
     expect(screen.getByRole("button", { name: "Zoom out" }).hasAttribute("disabled")).toBe(true)
     expect(stage().style.width).toBe("100%")

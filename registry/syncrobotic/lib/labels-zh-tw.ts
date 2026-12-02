@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.67.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.68.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -581,8 +581,17 @@ export const annotatedImageLabels = {
   previous: "上一版",
   legend: "線條樣式",
   count: (n: number) => (n === 0 ? "沒有標註" : `${n} 個標註`),
-  annotation: ({ label, kind, score }: { label: string; kind: string; score?: string | undefined }) =>
-    [label, kind, score].filter(Boolean).join("，"),
+  annotation: ({
+    label,
+    kind,
+    score,
+    edited,
+  }: {
+    label: string
+    kind: string
+    score?: string | undefined
+    edited?: string | undefined
+  }) => [label, kind, edited, score].filter(Boolean).join("，"),
   score: (n: number) => n.toFixed(2),
   layers: (names: string[]) => `圖層：${list(names)}`,
   loading: "正在載入圖片",
@@ -593,6 +602,26 @@ export const annotatedImageLabels = {
   actualSize: "實際像素 1:1",
   zoomLevel: (percent: number) => `${percent}%`,
   zoomKeys: "加號和減號縮放，0 顯示整張圖片，1 顯示實際像素，方向鍵移動圖片。",
+  editKeys:
+    "選取後，方向鍵移動標註，Shift 加方向鍵調整框的大小；加按 Alt 一次 10 像素。Delete 刪除標註。多邊形上按 [ 和 ] 逐一選取頂點，再用方向鍵移動，Esc 放開。",
+  edited: "已修改",
+  unlabelled: "未分類",
+  added: (name: string) => `已新增${name}`,
+  moved: ({ name, x, y }: { name: string; x: number; y: number }) => `${name}移到 ${x}, ${y}`,
+  resized: ({ name, width, height }: { name: string; width: number; height: number }) =>
+    `${name}大小改為 ${width} × ${height}`,
+  removed: (name: string) => `已刪除${name}`,
+  vertexAdded: ({ name, points }: { name: string; points: number }) => `${name}新增一個點，共 ${points} 個點`,
+  vertexMoved: ({ name, x, y }: { name: string; x: number; y: number }) => `${name}的點移到 ${x}, ${y}`,
+  vertexRemoved: ({ name, points }: { name: string; points: number }) => `${name}刪除一個點，共 ${points} 個點`,
+  pointHeld: ({ index, points }: { index: number; points: number }) => `第 ${index} 點，共 ${points} 點`,
+  drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad"; points: number }) =>
+    tool === "box"
+      ? "已放下第一個角，請點選對角。"
+      : tool === "quad"
+        ? `第 ${points} 點，共 4 點`
+        : `${points} 個點。按 Enter 或點選第一個點完成，按 Esc 取消。`,
+  cancelled: "已取消繪製",
 }
 
 export const annotationLegendLabels = {

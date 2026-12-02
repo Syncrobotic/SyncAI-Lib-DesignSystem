@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.67.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.68.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils"
 import { Bone } from "@/registry/syncrobotic/shell/skeleton"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { ButtonGroup } from "@/registry/syncrobotic/ui/button-group"
-import { ViewportOverlay } from "@/registry/syncrobotic/ui/viewport-overlay"
 import { clamp } from "@/registry/syncrobotic/lib/math"
 
 /** Where an annotation came from: a model, a person, or the last version of the same labels. */
@@ -18,6 +17,8 @@ export type AnnotationShape =
   | { type: "box"; x: number; y: number; width: number; height: number }
   | { type: "point"; x: number; y: number }
   | { type: "polygon"; points: [number, number][] }
+  /** Exactly four corners in order, e.g. a licence plate seen at an angle. */
+  | { type: "quad"; points: [[number, number], [number, number], [number, number], [number, number]] }
   /** A pose: `null` for a keypoint that is not visible; `skeleton` joins two keypoints by their index. */
   | { type: "keypoints"; points: ([number, number] | null)[]; skeleton?: [number, number][] }
 
@@ -31,7 +32,20 @@ export type Annotation = {
   shape: AnnotationShape
   /** Read after the annotation's name on its button, e.g. where it is in a text beside the picture ("In the text: 8 zebras"). */
   description?: string
+  /** A person changed it: drawn dashed, as a person's labels are, and read as edited. Editing sets it on what it changes. */
+  edited?: boolean
 }
+
+/** What a press on the picture does while editing: select and change marks, or draw a box, a polygon or a quad. */
+export type AnnotationTool = "select" | "box" | "polygon" | "quad"
+
+/**
+ * What one edit did, passed with the new list to `onAnnotationsChange`: one call per finished drag, click or key, so the
+ * app can keep each as an undo step. `index` is the point's place in the shape after an add, before a delete.
+ */
+export type AnnotationChange =
+  | { type: "add" | "move" | "resize" | "delete"; id: string; source: "pointer" | "keyboard" }
+  | { type: "vertex"; action: "add" | "move" | "delete"; index: number; id: string; source: "pointer" | "keyboard" }
 
 /** A raster layer drawn between the picture and the marks: a depth map, a segmentation mask. */
 export type AnnotationOverlay = {
@@ -51,8 +65,11 @@ export type AnnotatedImageLabels = {
   legend: string
   /** "3 annotations". */
   count: (n: number) => string
-  /** One annotation as it is read out: "person, predicted, 0.92". `kind` is the legend word; `score` is already written. */
-  annotation: (a: { label: string; kind: string; score?: string }) => string
+  /**
+   * One annotation as it is read out: "person, predicted, 0.92". `kind` is the legend word; `score` is already written;
+   * `edited` is the `edited` word when a person changed it.
+   */
+  annotation: (a: { label: string; kind: string; score?: string; edited?: string }) => string
   /** A score as it is written, on the picture and read out. */
   score: (n: number) => string
   /** "Layers: depth", read after the annotations when there are overlays. */
@@ -70,6 +87,26 @@ export type AnnotatedImageLabels = {
   zoomLevel: (percent: number) => string
   /** The keys, read after the picture's name once it can zoom. */
   zoomKeys: string
+  /** Editing: the keys, read after each mark's name. */
+  editKeys: string
+  /** Read after the kind of a mark a person changed. */
+  edited: string
+  /** The class word of a drawn mark when `newAnnotation` gives none. */
+  unlabelled: string
+  /** Read out politely after each edit. `name` is the class word; positions and sizes are the picture's pixels. */
+  added: (name: string) => string
+  moved: (a: { name: string; x: number; y: number }) => string
+  resized: (a: { name: string; width: number; height: number }) => string
+  removed: (name: string) => string
+  vertexAdded: (a: { name: string; points: number }) => string
+  vertexMoved: (a: { name: string; x: number; y: number }) => string
+  vertexRemoved: (a: { name: string; points: number }) => string
+  /** A point held from the keyboard (`[` and `]`): "Point 2 of 5". */
+  pointHeld: (a: { index: number; points: number }) => string
+  /** While drawing, after each point: what comes next. */
+  drawing: (a: { tool: "box" | "polygon" | "quad"; points: number }) => string
+  /** A drawing left with Esc. */
+  cancelled: string
 }
 
 const defaultLabels: AnnotatedImageLabels = {
@@ -78,7 +115,7 @@ const defaultLabels: AnnotatedImageLabels = {
   previous: "Previous version",
   legend: "Line styles",
   count: (n) => (n === 0 ? "No annotations" : n === 1 ? "1 annotation" : `${n} annotations`),
-  annotation: ({ label, kind, score }) => [label, kind.toLowerCase(), score].filter(Boolean).join(", "),
+  annotation: ({ label, kind, score, edited }) => [label, kind.toLowerCase(), edited, score].filter(Boolean).join(", "),
   score: (n) => n.toFixed(2),
   layers: (names) => `Layers: ${names.join(", ")}`,
   loading: "Loading picture",
@@ -89,6 +126,25 @@ const defaultLabels: AnnotatedImageLabels = {
   actualSize: "Actual pixels, 1:1",
   zoomLevel: (percent) => `${percent} %`,
   zoomKeys: "Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.",
+  editKeys:
+    "Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it. On a polygon, [ and ] hold one point after another, the arrows then move it and Esc lets it go.",
+  edited: "edited",
+  unlabelled: "Unlabelled",
+  added: (name) => `${name} added`,
+  moved: ({ name, x, y }) => `${name} moved to ${x}, ${y}`,
+  resized: ({ name, width, height }) => `${name} resized to ${width} by ${height}`,
+  removed: (name) => `${name} removed`,
+  vertexAdded: ({ name, points }) => `Point added to ${name}, ${points} points`,
+  vertexMoved: ({ name, x, y }) => `Point of ${name} moved to ${x}, ${y}`,
+  vertexRemoved: ({ name, points }) => `Point removed from ${name}, ${points} points`,
+  pointHeld: ({ index, points }) => `Point ${index} of ${points}`,
+  drawing: ({ tool, points }) =>
+    tool === "box"
+      ? "First corner placed. Click the opposite corner."
+      : tool === "quad"
+        ? `Point ${points} of 4`
+        : `${points === 1 ? "1 point" : `${points} points`}. Enter or the first point closes it, Esc cancels.`,
+  cancelled: "Drawing cancelled",
 }
 
 const kinds: AnnotationKind[] = ["predicted", "truth", "previous"]
@@ -123,7 +179,8 @@ function bounds(shape: AnnotationShape): Box {
 /** The lines of a shape as one path: a box or polygon outline, or a skeleton's bones. Points have none. */
 function lines(shape: AnnotationShape) {
   if (shape.type === "box") return `M${shape.x} ${shape.y}h${shape.width}v${shape.height}h${-shape.width}Z`
-  if (shape.type === "polygon") return shape.points.length ? `M${shape.points.map((p) => p.join(" ")).join("L")}Z` : ""
+  if (shape.type === "polygon" || shape.type === "quad")
+    return shape.points.length ? `M${shape.points.map((p) => p.join(" ")).join("L")}Z` : ""
   if (shape.type === "keypoints")
     return (shape.skeleton ?? [])
       .map(([a, b]) => [shape.points[a], shape.points[b]])
@@ -146,7 +203,7 @@ const corners = (shape: AnnotationShape): [number, number][] =>
         [shape.x, shape.y + shape.height],
         [shape.x + shape.width, shape.y + shape.height],
       ]
-    : shape.type === "polygon"
+    : shape.type === "polygon" || shape.type === "quad"
       ? shape.points
       : []
 
@@ -155,20 +212,134 @@ const corners = (shape: AnnotationShape): [number, number][] =>
 const nub = (pts: [number, number][]) => pts.map(([x, y]) => `M${x} ${y}h0`).join("")
 const ns = { vectorEffect: "non-scaling-stroke", fill: "none" } as const
 
+// Editing. Every change is computed in the picture's pixels, clamped to the picture, to two decimals.
+type Pt = [number, number]
+type Edge = "n" | "e" | "s" | "w" | "nw" | "ne" | "se" | "sw"
+type Grab = { op: "edge"; edge: Edge } | { op: "vertex" | "insert"; index: number }
+type Grip = { key: string; at: Pt; grab: Grab; cursor: string }
+const r2 = (v: number) => Math.round(v * 100) / 100
+const canEdit = (a: Annotation) => a.kind !== "previous"
+const boxFrom = (a: Pt, b: Pt): AnnotationShape => ({
+  type: "box",
+  x: r2(Math.min(a[0], b[0])),
+  y: r2(Math.min(a[1], b[1])),
+  width: r2(Math.abs(a[0] - b[0])),
+  height: r2(Math.abs(a[1] - b[1])),
+})
+
+/** The shape moved by dx, dy, as far as the picture allows. */
+function translate(shape: AnnotationShape, dx: number, dy: number, w: number, h: number): AnnotationShape {
+  const b = bounds(shape)
+  const x = clamp(dx, -b.l, w - b.r)
+  const y = clamp(dy, -b.t, h - b.b)
+  const m = (p: Pt): Pt => [r2(p[0] + x), r2(p[1] + y)]
+  if (shape.type === "box" || shape.type === "point") return { ...shape, x: r2(shape.x + x), y: r2(shape.y + y) }
+  if (shape.type === "polygon") return { ...shape, points: shape.points.map(m) }
+  if (shape.type === "quad")
+    return { ...shape, points: [m(shape.points[0]), m(shape.points[1]), m(shape.points[2]), m(shape.points[3])] }
+  return { ...shape, points: shape.points.map((p) => p && m(p)) }
+}
+
+/** A box with the edges a handle holds moved to `p`; dragged past the opposite edge, it turns over. */
+function resizeBox(shape: AnnotationShape, edge: Edge, p: Pt): AnnotationShape {
+  let { l, t, r, b } = bounds(shape)
+  if (edge.includes("w")) l = p[0]
+  if (edge.includes("e")) r = p[0]
+  if (edge.includes("n")) t = p[1]
+  if (edge.includes("s")) b = p[1]
+  return boxFrom([l, t], [r, b])
+}
+
+/** A polygon or quad with point `i` at `p`, or (insert) a new point `i` at `p`, or (remove) without point `i`. */
+function withPoint(shape: AnnotationShape, i: number, p: Pt | null, insert = false): AnnotationShape {
+  if (shape.type === "quad") {
+    const points = [...shape.points] as typeof shape.points
+    if (p) points[i] = p
+    return { ...shape, points }
+  }
+  if (shape.type !== "polygon") return shape
+  const points = [...shape.points]
+  if (!p) points.splice(i, 1)
+  else points.splice(i, insert ? 0 : 1, p)
+  return { ...shape, points }
+}
+
+/** The handles of a mark being edited: a box's corners and edges; a polygon's points and, between them, points to add. */
+function grips(shape: AnnotationShape): Grip[] {
+  if (shape.type === "box") {
+    const { l, t, r, b } = bounds(shape)
+    const [cx, cy] = [(l + r) / 2, (t + b) / 2]
+    const edge = (key: Edge, at: Pt, cursor: string): Grip => ({ key, at, grab: { op: "edge", edge: key }, cursor })
+    // Edges first, so a corner wins where they overlap on a small box.
+    return [
+      edge("n", [cx, t], "cursor-ns-resize"),
+      edge("s", [cx, b], "cursor-ns-resize"),
+      edge("e", [r, cy], "cursor-ew-resize"),
+      edge("w", [l, cy], "cursor-ew-resize"),
+      edge("nw", [l, t], "cursor-nwse-resize"),
+      edge("se", [r, b], "cursor-nwse-resize"),
+      edge("ne", [r, t], "cursor-nesw-resize"),
+      edge("sw", [l, b], "cursor-nesw-resize"),
+    ]
+  }
+  if (shape.type !== "polygon" && shape.type !== "quad") return []
+  const pts: Pt[] = shape.points
+  const vertices = pts.map((at, index): Grip => ({
+    key: `v${index}`,
+    at,
+    grab: { op: "vertex", index },
+    cursor: "cursor-move",
+  }))
+  if (shape.type === "quad") return vertices
+  const between = pts.map((p, i): Grip => {
+    const q = pts[(i + 1) % pts.length] ?? p
+    return {
+      key: `i${i}`,
+      at: [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2],
+      grab: { op: "insert", index: i + 1 },
+      cursor: "cursor-copy",
+    }
+  })
+  return [...between, ...vertices]
+}
+
+/** A drawing in progress: the points placed so far and, with a mouse, where the next one would go. */
+type Draft = { tool: Exclude<AnnotationTool, "select">; points: Pt[]; cursor?: Pt }
+type Drag = {
+  pointerId: number
+  sx: number
+  sy: number
+  rect: DOMRect
+  from: Pt
+  moved: boolean
+} & (
+  | { op: "draw"; anchor: Pt }
+  | { op: "move"; id: string; shape: AnnotationShape }
+  | { op: "edge"; id: string; shape: AnnotationShape; edge: Edge }
+  | { op: "vertex"; id: string; shape: AnnotationShape; index: number; inserted: boolean }
+)
+let drawn = 0
+const newId = () => globalThis.crypto?.randomUUID?.() ?? `annotation-${Date.now().toString(36)}-${++drawn}`
+
 /**
  * One annotation as drawn: each line twice (the halo, 2 px wider, under the ink), then its dots, then handles if selected.
- * Highlighted is the selected ink at 3 px that keeps its kind's line style and has no handles; dimmed fades it.
+ * Highlighted is the selected ink at 3 px that keeps its kind's line style and has no handles; dimmed fades it. Being
+ * edited, it has every handle (`grips`), the held point solid. Memoised: a drag redraws the edited mark only.
  */
-function Mark({
+const Mark = React.memo(function Mark({
   a,
   selected,
   highlighted = false,
   dimmed = false,
+  edit = false,
+  vertex,
 }: {
   a: Annotation
   selected: boolean
   highlighted?: boolean
   dimmed?: boolean
+  edit?: boolean
+  vertex?: number
 }) {
   const s = style[a.kind]
   const d = lines(a.shape)
@@ -176,8 +347,14 @@ function Mark({
   const lit = selected || highlighted
   const width = lit ? 3 : 2
   const ink = lit ? "stroke-annotate-selected" : s.ink
-  const dash = selected ? undefined : s.dash
-  const cap = selected ? undefined : s.cap
+  // A person's change is dashed, as a person's labels are.
+  const changed = a.edited && a.kind !== "previous"
+  const dash = selected ? undefined : changed ? style.truth.dash : s.dash
+  const cap = selected || changed ? undefined : s.cap
+  const all = edit ? grips(a.shape) : []
+  const squares = edit ? all.filter((g) => g.grab.op !== "insert").map((g) => g.at) : corners(a.shape)
+  const centres = squares.filter((_, i) => !(edit && a.shape.type !== "box" && i === vertex))
+  const adds = all.filter((g) => g.grab.op === "insert").map((g) => g.at)
   const point = a.shape.type === "point"
   // Dot sizes (diameters): a point is 10, a keypoint 8; the previous version smaller; selected and highlighted 12. Ground
   // truth is a ring: the ink, then the halo inside it.
@@ -220,31 +397,51 @@ function Mark({
           )}
         </>
       )}
-      {selected && corners(a.shape).length > 0 && (
+      {selected && adds.length > 0 && (
+        // Round and smaller: a point to add, not one that is there.
+        <>
+          <path d={nub(adds)} {...ns} className="stroke-annotate-halo" strokeWidth={10} strokeLinecap="round" />
+          <path d={nub(adds)} {...ns} className="stroke-annotate-selected" strokeWidth={8} strokeLinecap="round" />
+          <path d={nub(adds)} {...ns} className="stroke-annotate-halo" strokeWidth={4} strokeLinecap="round" />
+        </>
+      )}
+      {selected && squares.length > 0 && (
         // Square handles: a halo, the selected ink, a halo centre (12, 10, 6 px), so they read on any photo.
         <>
-          <path
-            d={nub(corners(a.shape))}
-            {...ns}
-            className="stroke-annotate-halo"
-            strokeWidth={12}
-            strokeLinecap="square"
-          />
-          <path
-            d={nub(corners(a.shape))}
-            {...ns}
-            className="stroke-annotate-selected"
-            strokeWidth={10}
-            strokeLinecap="square"
-          />
-          <path
-            d={nub(corners(a.shape))}
-            {...ns}
-            className="stroke-annotate-halo"
-            strokeWidth={6}
-            strokeLinecap="square"
-          />
+          <path d={nub(squares)} {...ns} className="stroke-annotate-halo" strokeWidth={12} strokeLinecap="square" />
+          <path d={nub(squares)} {...ns} className="stroke-annotate-selected" strokeWidth={10} strokeLinecap="square" />
+          {centres.length > 0 && (
+            <path d={nub(centres)} {...ns} className="stroke-annotate-halo" strokeWidth={6} strokeLinecap="square" />
+          )}
         </>
+      )}
+    </g>
+  )
+})
+
+/** A drawing in progress, in the selected ink, dashed as a person's mark is: the points so far and the line to the pointer. */
+function DraftMark({ draft }: { draft: Draft }) {
+  const [first] = draft.points
+  const to = draft.cursor
+  let d = ""
+  if (draft.tool === "box") {
+    const b = to && boxFrom(first!, to)
+    d = b ? lines(b) : ""
+  } else d = `M${[...draft.points, ...(to ? [to] : [])].map((p) => p.join(" ")).join("L")}`
+  const closes = draft.tool === "polygon" && draft.points.length >= 3
+  return (
+    <g data-slot="annotated-image-draft">
+      {d && (
+        <>
+          <path d={d} {...ns} className="stroke-annotate-halo" strokeWidth={4} strokeDasharray={style.truth.dash} />
+          <path d={d} {...ns} className="stroke-annotate-selected" strokeWidth={2} strokeDasharray={style.truth.dash} />
+        </>
+      )}
+      <path d={nub(draft.points)} {...ns} className="stroke-annotate-halo" strokeWidth={10} strokeLinecap="square" />
+      <path d={nub(draft.points)} {...ns} className="stroke-annotate-selected" strokeWidth={8} strokeLinecap="square" />
+      {/* The first point is larger once a click on it closes the polygon. */}
+      {closes && (
+        <path d={nub([first!])} {...ns} className="stroke-annotate-selected" strokeWidth={12} strokeLinecap="square" />
       )}
     </g>
   )
@@ -294,14 +491,29 @@ type AnnotatedImageProps = {
    * it zooms (default 8); 1:1 is always reachable. Off by default.
    */
   zoom?: boolean | { max?: number }
+  /**
+   * Makes the marks editable: called once per finished drag, click or key with the whole new list and what changed. The
+   * app keeps the list, and so its undo. Changed and drawn marks come back with `edited: true`. Selection is the
+   * component's own unless `selectedId` is given. Previous-version marks select but do not change.
+   */
+  onAnnotationsChange?: (next: Annotation[], change: AnnotationChange) => void
+  /** Editing without `selectedId`: the mark selected at first. */
+  defaultSelectedId?: string | null
+  /** What a press does while editing (default "select"): the app's toolbar sets it. A draw tool draws on every press. */
+  tool?: AnnotationTool
+  /** Called with "select" when Esc is pressed in a draw tool with nothing being drawn. */
+  onToolChange?: (tool: AnnotationTool) => void
+  /** What a drawn mark gets: its class word (default `labels.unlabelled`), kind (default ground truth) and a new id. */
+  newAnnotation?: { label?: string; kind?: AnnotationKind; id?: () => string }
   labels?: Partial<AnnotatedImageLabels>
   className?: string
 }
 
 /**
- * Boxes, points, polygons and poses over a picture in its pixel space (predicted solid, ground truth dashed, previous
- * dotted), with class words, a legend, keyboard selection and load states. Marks share the picture's pixel space, so
- * they line up at any size; the class is a word, never a colour. With `onSelectedChange` each annotation is a button.
+ * Boxes, points, polygons, quads and poses over a picture in its pixel space (predicted solid, ground truth dashed,
+ * previous dotted), with class words, a legend, selection, editing and load states. Marks share the picture's pixel
+ * space, so they line up at any size; the class is a word, never a colour. With `onSelectedChange` each annotation is a
+ * button; with `onAnnotationsChange` each can be changed, and the `tool` draws new ones.
  */
 export function AnnotatedImage({
   src,
@@ -309,8 +521,8 @@ export function AnnotatedImage({
   width,
   height,
   label,
-  annotations,
-  selectedId = null,
+  annotations: given,
+  selectedId: selectedIdProp,
   onSelectedChange,
   highlighted = [],
   onActiveChange,
@@ -320,6 +532,11 @@ export function AnnotatedImage({
   loading,
   onLoadError,
   zoom,
+  onAnnotationsChange,
+  defaultSelectedId = null,
+  tool = "select",
+  onToolChange,
+  newAnnotation,
   labels: labelsProp,
   className,
 }: AnnotatedImageProps) {
@@ -337,7 +554,284 @@ export function AnnotatedImage({
   const [hovered, setHovered] = React.useState<string | null>(null)
   const describedBy = React.useId()
   const nodes = React.useRef(new Map<string, SVGGElement>())
-  const selectable = !!onSelectedChange
+  const editing = !!onAnnotationsChange
+  const selectable = !!onSelectedChange || editing
+  const [ownSelected, setOwnSelected] = React.useState<string | null>(defaultSelectedId)
+  const selectedId = selectedIdProp !== undefined ? selectedIdProp : editing ? ownSelected : null
+  const choose = (id: string | null) => {
+    if (editing && selectedIdProp === undefined) setOwnSelected(id)
+    onSelectedChange?.(id)
+  }
+
+  // Editing. A drag shows its mark moving (`live`) and calls onAnnotationsChange once, when it ends.
+  const [live, setLive] = React.useState<{ id: string; shape: AnnotationShape } | null>(null)
+  const [draft, setDraft] = React.useState<Draft | null>(null)
+  const [draftTool, setDraftTool] = React.useState(tool)
+  if (draftTool !== tool) {
+    setDraftTool(tool)
+    setDraft(null)
+  }
+  const drafting = editing && draft?.tool === tool ? draft : null
+  const [vertex, setVertex] = React.useState<{ id: string; index: number } | null>(null)
+  const [told, setTold] = React.useState("")
+  const [spaceDown, setSpaceDown] = React.useState(false)
+  const drawing = editing && tool !== "select" && !spaceDown
+  const annotations = live ? given.map((a) => (a.id === live.id ? { ...a, shape: live.shape } : a)) : given
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const svgRef = React.useRef<SVGSVGElement>(null)
+  const drag = React.useRef<Drag | null>(null)
+  // The click that ends a press the editor took (a select, a drag, a point) must not also select or clear.
+  const swallow = React.useRef(false)
+  const pressed = React.useRef<Event | null>(null)
+  const over = React.useRef(false)
+  // Focus given to a mark by a press: no keyboard frame, and the picture does not move to it.
+  const quiet = React.useRef(false)
+  // Pointer moves are drawn once a frame: only the edited mark redraws, and nothing is measured on the way.
+  const raf = React.useRef(0)
+  const next = React.useRef<(() => void) | null>(null)
+  const onFrame = (fn: () => void) => {
+    next.current = fn
+    if (raf.current) return
+    raf.current = requestAnimationFrame(() => {
+      raf.current = 0
+      next.current?.()
+    })
+  }
+  const stopFrames = () => {
+    cancelAnimationFrame(raf.current)
+    raf.current = 0
+    next.current = null
+  }
+  React.useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  const nameOf = (id: string) => given.find((a) => a.id === id)?.label ?? ""
+  const commit = (list: Annotation[], change: AnnotationChange, words: string) => {
+    onAnnotationsChange?.(list, change)
+    setTold(words)
+  }
+  const reshape = (id: string, shape: AnnotationShape) =>
+    given.map((a) => (a.id === id ? { ...a, shape, edited: true } : a))
+  const add = (shape: AnnotationShape, source: AnnotationChange["source"]) => {
+    const a: Annotation = {
+      id: newAnnotation?.id?.() ?? newId(),
+      kind: newAnnotation?.kind ?? "truth",
+      label: newAnnotation?.label ?? labels.unlabelled,
+      shape,
+      edited: true,
+    }
+    setDraft(null)
+    commit([...given, a], { type: "add", id: a.id, source }, labels.added(a.label))
+    choose(a.id)
+  }
+  const placed = (d: Draft) => {
+    setDraft(d)
+    setTold(labels.drawing({ tool: d.tool, points: d.points.length }))
+  }
+  const cancelDraft = () => {
+    setDraft(null)
+    setTold(labels.cancelled)
+  }
+  /** Enter closes a polygon, Backspace takes back the last point, Esc cancels, or leaves a draw tool. True when used. */
+  const draftKey = (key: string) => {
+    if (drafting) {
+      if (key === "Escape") cancelDraft()
+      else if (key === "Enter" && drafting.tool === "polygon" && drafting.points.length >= 3)
+        add({ type: "polygon", points: drafting.points }, "keyboard")
+      else if (key === "Backspace" && drafting.points.length > 1 && drafting.tool !== "box")
+        placed({ ...drafting, points: drafting.points.slice(0, -1) })
+      else if (key === "Backspace") cancelDraft()
+      else return false
+      return true
+    }
+    if (key !== "Escape" || !editing || tool === "select" || !onToolChange) return false
+    onToolChange("select")
+    return true
+  }
+
+  const pointAt = (e: { clientX: number; clientY: number }, r: DOMRect): Pt => [
+    r2(clamp(((e.clientX - r.left) / r.width) * width, 0, width)),
+    r2(clamp(((e.clientY - r.top) / r.height) * height, 0, height)),
+  ]
+  /**
+   * A press the editor takes: in a draw tool every press; in the select tool one on a mark (`id`) or its handle (`grab`),
+   * which selects it and drags it. Any other press is left to the pan and the click.
+   */
+  const press = (e: React.PointerEvent, id?: string, grab?: Grab) => {
+    if (!editing || spaceDown || drag.current || pressed.current === e.nativeEvent) return
+    if (e.pointerType === "mouse" && e.button !== 0) return
+    const svg = svgRef.current
+    const rect = svg?.getBoundingClientRect()
+    const a = id ? given.find((x) => x.id === id) : undefined
+    if (!svg || !rect?.width || !rect.height || (!drawing && !a)) return
+    pressed.current = e.nativeEvent
+    swallow.current = true
+    // No focus moves and no text is selected: focus goes to the mark itself, below.
+    e.preventDefault()
+    try {
+      svg.setPointerCapture(e.pointerId)
+    } catch {}
+    const from = pointAt(e, rect)
+    const base = { pointerId: e.pointerId, sx: e.clientX, sy: e.clientY, rect, from, moved: false }
+    if (drawing) {
+      drag.current = { ...base, op: "draw", anchor: drafting?.tool === "box" ? drafting.points[0]! : from }
+      return
+    }
+    if (!a) return
+    setActive(a.id)
+    if (a.id !== selectedId) choose(a.id)
+    quiet.current = true
+    nodes.current.get(a.id)?.focus({ preventScroll: true })
+    quiet.current = false
+    if (!canEdit(a)) return
+    if (!grab || grab.op === "edge") {
+      setVertex(null)
+      drag.current = grab
+        ? { ...base, op: "edge", id: a.id, shape: a.shape, edge: grab.edge }
+        : { ...base, op: "move", id: a.id, shape: a.shape }
+      return
+    }
+    const inserted = grab.op === "insert"
+    const shape = inserted ? withPoint(a.shape, grab.index, from, true) : a.shape
+    if (inserted) setLive({ id: a.id, shape })
+    setVertex({ id: a.id, index: grab.index })
+    drag.current = { ...base, op: "vertex", id: a.id, shape, index: grab.index, inserted }
+  }
+  const shapeAt = (d: Drag, p: Pt) =>
+    d.op === "move"
+      ? translate(d.shape, p[0] - d.from[0], p[1] - d.from[1], width, height)
+      : d.op === "edge"
+        ? resizeBox(d.shape, d.edge, p)
+        : d.op === "vertex"
+          ? withPoint(d.shape, d.index, p)
+          : null
+  const onEditMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d) {
+      // A mouse over the picture shows where the next point would go.
+      if (!drafting || e.pointerType !== "mouse") return
+      const at = { clientX: e.clientX, clientY: e.clientY }
+      onFrame(() => {
+        const r = svgRef.current?.getBoundingClientRect()
+        if (r?.width && r.height) setDraft((x) => x && { ...x, cursor: pointAt(at, r) })
+      })
+      return
+    }
+    if (e.pointerId !== d.pointerId) return
+    if (!d.moved && Math.hypot(e.clientX - d.sx, e.clientY - d.sy) <= 4) return
+    d.moved = true
+    const p = pointAt(e, d.rect)
+    if (d.op === "draw") {
+      if (tool === "box") onFrame(() => setDraft({ tool: "box", points: [d.anchor], cursor: p }))
+      return
+    }
+    const shape = shapeAt(d, p)
+    if (shape) onFrame(() => setLive({ id: d.id, shape }))
+  }
+  const onEditUp = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d || e.pointerId !== d.pointerId) return
+    drag.current = null
+    stopFrames()
+    setLive(null)
+    const p = d.moved ? pointAt(e, d.rect) : d.from
+    if (d.op === "draw") return drawTo(d.anchor, p, d.moved, d.rect, e.pointerType === "touch")
+    const shape = shapeAt(d, p)
+    if (!shape || (!d.moved && !(d.op === "vertex" && d.inserted))) return
+    const name = nameOf(d.id)
+    const list = reshape(d.id, shape)
+    const source = "pointer"
+    const b = bounds(shape)
+    if (d.op === "vertex") {
+      const points = "points" in shape ? shape.points.length : 0
+      if (d.inserted)
+        commit(
+          list,
+          { type: "vertex", action: "add", index: d.index, id: d.id, source },
+          labels.vertexAdded({ name, points }),
+        )
+      else
+        commit(
+          list,
+          { type: "vertex", action: "move", index: d.index, id: d.id, source },
+          labels.vertexMoved({ name, x: Math.round(p[0]), y: Math.round(p[1]) }),
+        )
+    } else if (d.op === "move")
+      commit(list, { type: "move", id: d.id, source }, labels.moved({ name, x: Math.round(b.l), y: Math.round(b.t) }))
+    else
+      commit(
+        list,
+        { type: "resize", id: d.id, source },
+        labels.resized({ name, width: Math.round(b.r - b.l), height: Math.round(b.b - b.t) }),
+      )
+  }
+  /** A press in a draw tool ended at `p`: a box from a drag or a second click; a polygon's or a quad's next point. */
+  const drawTo = (anchor: Pt, p: Pt, moved: boolean, rect: DOMRect, touch: boolean) => {
+    if (tool === "box") {
+      if (!moved && drafting?.tool !== "box") return placed({ tool: "box", points: [p] })
+      const b = boxFrom(anchor, p)
+      if (b.type === "box" && b.width >= 1 && b.height >= 1) add(b, "pointer")
+      else if (moved) setDraft(null)
+      return
+    }
+    // A drag in the polygon and quad tools places nothing: a point is a click.
+    if (moved || tool === "select") return
+    const pts = drafting?.points ?? []
+    const [first] = pts
+    const reach = touch ? 22 : 12
+    if (tool === "polygon" && first && pts.length >= 3) {
+      const near = Math.hypot(((first[0] - p[0]) * rect.width) / width, ((first[1] - p[1]) * rect.height) / height)
+      if (near <= reach) return add({ type: "polygon", points: pts }, "pointer")
+    }
+    const points = [...pts, p]
+    if (tool === "quad" && points.length === 4)
+      return add({ type: "quad", points: [points[0]!, points[1]!, points[2]!, points[3]!] }, "pointer")
+    placed({ tool, points })
+  }
+  const cancelEdit = () => {
+    const d = drag.current
+    drag.current = null
+    stopFrames()
+    setLive(null)
+    if (d?.op === "draw" && d.moved) setDraft(null)
+  }
+
+  // Space held over the picture pans with a drag in any tool, as in drawing apps; not while a field or button has focus.
+  React.useEffect(() => {
+    if (!editing) return
+    const typing = (t: EventTarget | null) =>
+      t instanceof HTMLElement && t !== document.body && (t.tagName === "BUTTON" || !rootRef.current?.contains(t))
+    const down = (e: KeyboardEvent) => {
+      if (e.key !== " " || !over.current || typing(e.target)) return
+      e.preventDefault()
+      if (!e.repeat) setSpaceDown(true)
+    }
+    const up = (e: KeyboardEvent) => e.key === " " && setSpaceDown(false)
+    const blur = () => setSpaceDown(false)
+    window.addEventListener("keydown", down)
+    window.addEventListener("keyup", up)
+    window.addEventListener("blur", blur)
+    return () => {
+      window.removeEventListener("keydown", down)
+      window.removeEventListener("keyup", up)
+      window.removeEventListener("blur", blur)
+    }
+  }, [editing])
+
+  // While drawing, Enter, Esc and Backspace reach the drawing wherever focus is: a click on the picture focuses nothing.
+  React.useEffect(() => {
+    if (!drafting) return
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target
+      if (
+        e.defaultPrevented ||
+        (t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))
+      )
+        return
+      if (draftKey(e.key)) e.preventDefault()
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  })
   const ratio = { aspectRatio: `${width} / ${height}` }
 
   // Zoom. A new `src` starts fitted. Handlers read the view from a ref, kept in step after each commit.
@@ -439,6 +933,11 @@ export function AnnotatedImage({
     const el = e.currentTarget
     if (!prev) return
     const other = [...pointers.current.entries()].find(([id]) => id !== e.pointerId)?.[1]
+    // An edit drag owns its pointer; a second finger ends it and pinches instead.
+    if (drag.current) {
+      if (!other) return
+      cancelEdit()
+    }
     // Fitted, one pointer does nothing: a finger scrolls the page.
     if (!other && viewRef.current.k <= 1) return
     if (!dragged.current && !other && Math.hypot(e.clientX - prev.sx, e.clientY - prev.sy) <= 4) return
@@ -490,6 +989,7 @@ export function AnnotatedImage({
       label: a.label,
       kind: kindWord(a.kind),
       score: a.score === undefined ? undefined : labels.score(a.score),
+      ...(a.edited ? { edited: labels.edited } : {}),
     })
   const summary = [
     `${labels.count(annotations.length)}${annotations.length ? `: ${ordered.map((o) => spoken(o.a)).join("; ")}` : ""}`,
@@ -534,15 +1034,109 @@ export function AnnotatedImage({
     setActive(id)
     nodes.current.get(id)?.focus()
   }
+  /** Keys on the selected mark while editing: arrows move it, Shift resizes a box, Alt is 10 pixels, Delete removes. */
+  const editKey = (e: React.KeyboardEvent, a: Annotation) => {
+    const arrow = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as const)[
+      e.key as "ArrowLeft"
+    ]
+    const name = a.label
+    const held = vertex?.id === a.id && "points" in a.shape ? vertex.index : null
+    const source = "keyboard"
+    if (arrow && !e.ctrlKey && !e.metaKey) {
+      const step = e.altKey ? 10 : 1
+      const [dx, dy] = [arrow[0] * step, arrow[1] * step]
+      const s = a.shape
+      if (e.shiftKey) {
+        if (s.type !== "box") return true
+        const box = {
+          ...s,
+          width: r2(clamp(s.width + dx, 1, width - s.x)),
+          height: r2(clamp(s.height + dy, 1, height - s.y)),
+        }
+        commit(
+          reshape(a.id, box),
+          { type: "resize", id: a.id, source },
+          labels.resized({ name, width: Math.round(box.width), height: Math.round(box.height) }),
+        )
+      } else if (held !== null && (s.type === "polygon" || s.type === "quad") && s.points[held]) {
+        const [x, y] = s.points[held]!
+        const p: Pt = [r2(clamp(x + dx, 0, width)), r2(clamp(y + dy, 0, height))]
+        commit(
+          reshape(a.id, withPoint(s, held, p)),
+          { type: "vertex", action: "move", index: held, id: a.id, source },
+          labels.vertexMoved({ name, x: Math.round(p[0]), y: Math.round(p[1]) }),
+        )
+      } else {
+        const moved = translate(s, dx, dy, width, height)
+        const b = bounds(moved)
+        commit(
+          reshape(a.id, moved),
+          { type: "move", id: a.id, source },
+          labels.moved({ name, x: Math.round(b.l), y: Math.round(b.t) }),
+        )
+      }
+      return true
+    }
+    // [ and ] step through the points, backwards and forwards, wrapping round: the keyboard's way to one point.
+    if ((e.key === "[" || e.key === "]") && (a.shape.type === "polygon" || a.shape.type === "quad")) {
+      const n = a.shape.points.length
+      if (!n) return true
+      const index = e.key === "]" ? (held === null ? 0 : (held + 1) % n) : held === null ? n - 1 : (held - 1 + n) % n
+      setVertex({ id: a.id, index })
+      setTold(labels.pointHeld({ index: index + 1, points: n }))
+      return true
+    }
+    if (e.key === "Delete" || e.key === "Backspace") {
+      if (held !== null) {
+        // A polygon keeps three points and a quad its four: the point stays.
+        if (a.shape.type !== "polygon" || a.shape.points.length <= 3) return true
+        const points = a.shape.points.length - 1
+        setVertex(null)
+        commit(
+          reshape(a.id, withPoint(a.shape, held, null)),
+          { type: "vertex", action: "delete", index: held, id: a.id, source },
+          labels.vertexRemoved({ name, points }),
+        )
+        return true
+      }
+      const i = ids.indexOf(a.id)
+      const after = ids[i + 1] ?? ids[i - 1]
+      setVertex(null)
+      choose(null)
+      if (after) nodes.current.get(after)?.focus()
+      else if (zoomable) frameRef.current?.focus()
+      commit(
+        given.filter((x) => x.id !== a.id),
+        { type: "delete", id: a.id, source },
+        labels.removed(name),
+      )
+      return true
+    }
+    if (e.key === "Escape" && held !== null) {
+      setVertex(null)
+      return true
+    }
+    return false
+  }
   const onKey = (e: React.KeyboardEvent, id: string) => {
+    // While drawing, Enter, Esc and Backspace are the drawing's.
+    if (drafting && (e.key === "Enter" || e.key === "Escape" || e.key === "Backspace")) return
+    const a = editing && id === selected ? given.find((x) => x.id === id) : undefined
+    if (a && canEdit(a) && editKey(e, a)) {
+      e.preventDefault()
+      e.stopPropagation()
+      return
+    }
     const i = ids.indexOf(id)
     if (e.key === "ArrowRight" || e.key === "ArrowDown") move(id, i + 1)
     else if (e.key === "ArrowLeft" || e.key === "ArrowUp") move(id, i - 1)
     else if (e.key === "Home") move(id, 0)
     else if (e.key === "End") move(id, ids.length - 1)
-    else if (e.key === "Enter" || e.key === " ") onSelectedChange?.(id)
-    else if (e.key === "Escape" && selected !== null) onSelectedChange?.(null)
-    else return
+    else if (e.key === "Enter" || e.key === " ") choose(id)
+    else if (e.key === "Escape" && selected !== null) {
+      setVertex(null)
+      choose(null)
+    } else return
     e.preventDefault()
     // Esc that cleared a selection stops here, so it does not also close a dialog the picture sits in.
     if (e.key === "Escape") e.stopPropagation()
@@ -620,7 +1214,18 @@ export function AnnotatedImage({
         {raised.map((o) => (
           <Mark key={o.a.id} a={o.a} selected={false} highlighted />
         ))}
-        {selectedMark && <Mark a={selectedMark.a} selected />}
+        {selectedMark &&
+          (editing ? (
+            <Mark
+              a={selectedMark.a}
+              selected
+              edit={tool === "select" && canEdit(selectedMark.a) && !drafting}
+              vertex={vertex?.id === selected ? vertex.index : undefined}
+            />
+          ) : (
+            <Mark a={selectedMark.a} selected />
+          ))}
+        {drafting && <DraftMark draft={drafting} />}
       </svg>
 
       {focusedBox && (
@@ -676,13 +1281,46 @@ export function AnnotatedImage({
           role="none"
           viewBox={`0 0 ${width} ${height}`}
           preserveAspectRatio="none"
-          className="absolute inset-0 size-full"
+          ref={svgRef}
+          className={cn("absolute inset-0 size-full", drawing && "cursor-crosshair touch-none")}
           // A click on the picture itself, away from every shape, clears the selection.
-          onClick={(e) => e.target === e.currentTarget && selected !== null && onSelectedChange?.(null)}
+          onClick={(e) => {
+            if (e.target !== e.currentTarget || selected === null) return
+            setVertex(null)
+            choose(null)
+          }}
+          {...(editing && {
+            onPointerDownCapture: () => {
+              swallow.current = false
+            },
+            onPointerDown: (e: React.PointerEvent) => press(e),
+            onPointerMove: onEditMove,
+            onPointerUp: onEditUp,
+            onPointerCancel: cancelEdit,
+            // A click from the keyboard or a screen reader (detail 0) had no press to swallow.
+            onClickCapture: (e: React.MouseEvent) => {
+              if (!swallow.current || e.detail === 0) return
+              swallow.current = false
+              e.stopPropagation()
+            },
+          })}
         >
+          {/* Editing, the selected shape's inside drags it too. Under every mark, so a smaller mark inside stays a target. */}
+          {editing && !drawing && selectedMark && canEdit(selectedMark.a) && lines(selectedMark.a.shape) && (
+            <path
+              d={lines(selectedMark.a.shape)}
+              fill="transparent"
+              pointerEvents="fill"
+              className="cursor-move touch-none"
+              onPointerDown={(e) => press(e, selectedMark.a.id)}
+            />
+          )}
           {ordered.map(({ a, box }, i) => {
             const d = lines(a.shape)
             const pts = dots(a.shape)
+            const about = [a.description && `${describedBy}-${i}`, editing && canEdit(a) && `${describedBy}-edit`]
+              .filter(Boolean)
+              .join(" ")
             return (
               <g
                 key={a.id}
@@ -693,16 +1331,17 @@ export function AnnotatedImage({
                 role="button"
                 tabIndex={a.id === tabStop ? 0 : -1}
                 aria-label={spoken(a)}
-                aria-describedby={a.description ? `${describedBy}-${i}` : undefined}
+                aria-describedby={about || undefined}
                 aria-pressed={a.id === selected}
                 onClick={() => {
                   setActive(a.id)
-                  onSelectedChange?.(a.id)
+                  choose(a.id)
                 }}
+                onPointerDown={editing ? (e) => press(e, a.id) : undefined}
                 onKeyDown={(e) => onKey(e, a.id)}
                 onFocus={(e) => {
                   setActive(a.id)
-                  if (!keyboardFocus(e.currentTarget)) return
+                  if (quiet.current || !keyboardFocus(e.currentTarget)) return
                   reveal(box)
                   setFocused(a.id)
                   report(hovered, a.id)
@@ -723,7 +1362,20 @@ export function AnnotatedImage({
                 }}
                 // focus-ring: drawn as an HTML frame around the shape (focusedBox above), in the focus ink between two halo
                 // lines; the browser's own outline would be a thin line that disappears on a dark photo.
-                className="cursor-pointer outline-none"
+                className={
+                  !editing
+                    ? "cursor-pointer outline-none"
+                    : cn(
+                        "touch-none outline-none",
+                        spaceDown
+                          ? "cursor-grab"
+                          : drawing
+                            ? "cursor-crosshair"
+                            : a.id === selected && canEdit(a)
+                              ? "cursor-move"
+                              : "cursor-pointer",
+                      )
+                }
               >
                 {/* The hit area: the shape's line plus a margin (16 px wide, 24 on touch); a point is 36 px, 44 on touch. */}
                 {d && (
@@ -756,6 +1408,29 @@ export function AnnotatedImage({
           })}
         </svg>
       )}
+      {editing && !drawing && !drafting && selectedMark && canEdit(selectedMark.a) && (
+        // The handles' hit areas, in CSS pixels so they keep their size at any zoom: 24 px, 44 on touch. Not Tab stops: the
+        // keys resize. Drawn in the marks' layer (Mark), under these.
+        <div aria-hidden="true" data-slot="annotated-image-handles" className="pointer-events-none absolute inset-0">
+          {grips(selectedMark.a.shape).map((g) => (
+            <div
+              key={g.key}
+              data-handle={g.key}
+              style={{ left: percent(g.at[0] / width), top: percent(g.at[1] / height) }}
+              onPointerDown={(e) => press(e, selectedMark.a.id, g.grab)}
+              className={cn(
+                "pointer-events-auto absolute size-6 -translate-x-1/2 -translate-y-1/2 touch-none any-pointer-coarse:size-(--h-md)",
+                g.cursor,
+              )}
+            />
+          ))}
+        </div>
+      )}
+      {editing && (
+        <span hidden id={`${describedBy}-edit`}>
+          {labels.editKeys}
+        </span>
+      )}
       {selectable && annotations.some((a) => a.description) && (
         <div hidden>
           {ordered.map(
@@ -773,7 +1448,24 @@ export function AnnotatedImage({
   const name = selectable ? label : `${label}. ${summary}`
 
   return (
-    <div data-slot="annotated-image" className={cn("flex w-full flex-col gap-3", className)}>
+    <div
+      ref={rootRef}
+      data-slot="annotated-image"
+      className={cn("flex w-full flex-col gap-3", className)}
+      {...(editing && {
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (!draftKey(e.key)) return
+          e.preventDefault()
+          e.stopPropagation()
+        },
+        onPointerEnter: () => {
+          over.current = true
+        },
+        onPointerLeave: () => {
+          over.current = false
+        },
+      })}
+    >
       {!zoomable ? (
         <div
           role={selectable ? "group" : "img"}
@@ -838,47 +1530,57 @@ export function AnnotatedImage({
           <p data-slot="annotated-image-zoom-level" aria-live="polite" className="sr-only">
             {said}
           </p>
-          {/* Bottom left, as on the kit's maps: clear of the emergency stop, which products keep bottom right. */}
-          <ViewportOverlay position="bottom-left">
-            <ButtonGroup className="pointer-events-auto rounded-sm shadow-float">
-              <Button
-                variant="secondary"
-                size="icon-sm"
-                aria-label={labels.zoomIn}
-                title={labels.zoomIn}
-                disabled={view.k >= view.ceiling}
-                onClick={() => zoomBy(ZOOM_STEP)}
-              >
-                <ZoomIn aria-hidden="true" />
-              </Button>
-              <Button
-                variant="secondary"
-                size="icon-sm"
-                aria-label={labels.zoomOut}
-                title={labels.zoomOut}
-                disabled={view.k <= 1}
-                onClick={() => zoomBy(1 / ZOOM_STEP)}
-              >
-                <ZoomOut aria-hidden="true" />
-              </Button>
-              <Button variant="secondary" size="icon-sm" aria-label={labels.fit} title={labels.fit} onClick={showFit}>
-                <Crosshair aria-hidden="true" />
-              </Button>
-              <Button
-                variant="secondary"
-                size="icon-sm"
-                aria-label={labels.actualSize}
-                title={labels.actualSize}
-                onClick={showActual}
-                className="text-xs tabular-nums"
-              >
-                1:1
-              </Button>
-            </ButtonGroup>
-          </ViewportOverlay>
         </div>
       )}
-      {legend && present.length > 0 && <AnnotationLegend kinds={present} labels={labels} />}
+      {editing && (
+        <p data-slot="annotated-image-announce" aria-live="polite" className="sr-only">
+          {told}
+        </p>
+      )}
+      {!zoomable ? (
+        legend && present.length > 0 && <AnnotationLegend kinds={present} labels={labels} />
+      ) : (
+        // Under the picture, never over it, where the buttons would hide marks and their words: the legend left, the zoom
+        // right, and on a phone the zoom wraps under the legend as one group.
+        <div data-slot="annotated-image-toolbar" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          {legend && present.length > 0 && <AnnotationLegend kinds={present} labels={labels} />}
+          <ButtonGroup className="ml-auto">
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={labels.zoomIn}
+              title={labels.zoomIn}
+              disabled={view.k >= view.ceiling}
+              onClick={() => zoomBy(ZOOM_STEP)}
+            >
+              <ZoomIn aria-hidden="true" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={labels.zoomOut}
+              title={labels.zoomOut}
+              disabled={view.k <= 1}
+              onClick={() => zoomBy(1 / ZOOM_STEP)}
+            >
+              <ZoomOut aria-hidden="true" />
+            </Button>
+            <Button variant="outline" size="icon-sm" aria-label={labels.fit} title={labels.fit} onClick={showFit}>
+              <Crosshair aria-hidden="true" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              aria-label={labels.actualSize}
+              title={labels.actualSize}
+              onClick={showActual}
+              className="text-xs tabular-nums"
+            >
+              1:1
+            </Button>
+          </ButtonGroup>
+        </div>
+      )}
     </div>
   )
 }
