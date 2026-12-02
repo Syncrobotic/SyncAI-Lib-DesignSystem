@@ -28,6 +28,21 @@ describe("AppShell search", () => {
     expect(screen.queryByText("Patrol dog 2B10")).toBeNull()
     expect(screen.getByText("Patrol dog 7F3A")).toBeTruthy()
   })
+
+  // #425: the scope button in the field was 8 px shorter than the field (28 px with a mouse), under the target floor.
+  it("makes the field's scope button the field's full height, with its fill drawn inside", () => {
+    render(
+      <AppShell product="Fleet console" nav={sampleNav} title="Overview" search={sampleSearch}>
+        page
+      </AppShell>,
+    )
+    const scope = document.querySelector<HTMLElement>("[data-slot=shell-search-scope]")!
+    const cls = scope.className.split(" ")
+    expect(cls).toContain("self-stretch")
+    expect(cls).not.toContain("my-1")
+    expect(cls).toEqual(expect.arrayContaining(["before:inset-1", "hover:before:bg-accent"]))
+    expect(cls).not.toContain("hover:bg-accent")
+  })
 })
 
 describe("Command", () => {
