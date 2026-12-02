@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.65.0 · 2026-12-02
+
+### Added
+- **`action-rail-shell`:** `logo`, `product` and `home`. The product's mark comes first in the top bar, a link home named by `product` ("Home" without it), so a full-screen workspace keeps its product in view. Leave `logo` out inside an app shell that already shows one; without it nothing changes. Its description now says it is a task page, not a product's frame.
+- **labels-zh-tw:** `actionRailShellLabels.home` (首頁).
+
 ## 0.64.1 · 2026-12-01
 
 ### Fixed
