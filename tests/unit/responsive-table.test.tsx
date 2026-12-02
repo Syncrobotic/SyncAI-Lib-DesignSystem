@@ -126,6 +126,26 @@ describe("ResponsiveTable", () => {
     expect(screen.getByRole("list", { hidden: true }).parentElement!.className).toBe("@xl:hidden")
   })
 
+  // #417: the first measure replaced the server's rows with new ones, so a press or focus made during hydration was lost.
+  it("keeps the rows mounted, and focus on them, when its first measure picks the table", () => {
+    const { rerender } = render(
+      <ResponsiveTable label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} onRowClick={() => {}} />,
+    )
+    const table = screen.getByRole("table", { hidden: true })
+    const button = within(table).getByRole("button", { name: /Patrol dog 7F3A/, hidden: true })
+    button.focus()
+    width = 800
+    act(() => observers.forEach((o) => o()))
+    rerender(
+      <ResponsiveTable label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} onRowClick={() => {}} />,
+    )
+    expect(frame().dataset.layout).toBe("table")
+    expect(screen.getByRole("table")).toBe(table)
+    expect(button.isConnected).toBe(true)
+    expect(document.activeElement).toBe(button)
+    expect(screen.queryByRole("list")).toBeNull()
+  })
+
   it("takes a fixed layout without measuring", () => {
     width = 800
     const { rerender } = render(

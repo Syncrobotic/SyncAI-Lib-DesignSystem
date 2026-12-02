@@ -1,4 +1,4 @@
-// @syncrobotic/responsive-table v0.64.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.67.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -224,16 +224,21 @@ export function ResponsiveTable<T>({
       data-layout={mode ?? undefined}
       className={cn("@container w-full", className)}
     >
-      {mode === null ? (
-        <>
-          <div className="hidden @xl:block">{table}</div>
-          <div className="@xl:hidden">{list}</div>
-        </>
-      ) : mode === "table" ? (
-        table
-      ) : (
-        list
-      )}
+      {/* One tree in every mode: the measure only changes which wrapper shows and drops the layout that does not fit,
+          so the rows that fit stay mounted and a press or focus made during hydration is kept. Before it, the
+          container query picks. */}
+      <div
+        data-slot="responsive-table-table"
+        className={mode === null ? "hidden @xl:block" : mode === "table" ? undefined : "hidden"}
+      >
+        {mode !== "list" && table}
+      </div>
+      <div
+        data-slot="responsive-table-list"
+        className={mode === null ? "@xl:hidden" : mode === "list" ? undefined : "hidden"}
+      >
+        {mode !== "table" && list}
+      </div>
     </div>
   )
 }

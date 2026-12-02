@@ -308,8 +308,8 @@
     "hash": "9a2e4b7e0348902d"
   },
   "responsive-table": {
-    "version": "0.64.0",
-    "hash": "8e5555791a34a4a8"
+    "version": "0.67.0",
+    "hash": "1a6fdbf5e451c183"
   },
   "chart": {
     "version": "0.64.0",
@@ -656,8 +656,8 @@
     "hash": "00f420d04d4b1c8e"
   },
   "app-shell": {
-    "version": "0.64.0",
-    "hash": "8221bbea34fbcfc8"
+    "version": "0.67.0",
+    "hash": "a7e2f5a6e1d20bb4"
   },
   "top-bar-shell": {
     "version": "0.64.0",

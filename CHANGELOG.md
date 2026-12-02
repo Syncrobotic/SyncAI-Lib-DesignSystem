@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+- **`app-shell` 0.67.0:** the top bar search's scope button (`ShellSearch`, also in `top-bar-shell`) is the field's full height, 36 px with a mouse and 44 on touch; it was 28 px, under the target floor. Its hover fill is still drawn 4 px in. (#425)
+- **`responsive-table` 0.67.0:** the first measure no longer replaces the rows it rendered on the server: one tree in every mode, so a sort press or focus made during hydration is kept. (#417)
+
 ## 0.66.0 · 2026-12-02
 
 Wider rooms for pictures: the action rail's leading column and the dialog grow for cameras and maps, the rail's primary can carry danger, and the point cloud shows a detector's classes and a robot moving through a fixed map.

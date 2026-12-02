@@ -4590,8 +4590,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "Its first measure keeps the rows mounted: one tree in every mode, so a press or focus made during hydration is not lost (#417)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10803,10 +10808,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.67.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "The top bar search's scope button is the field's full height (36 px, 44 on touch), its hover fill drawn 4 px in as before; it was 28 px with a mouse, under the target floor (#425)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
