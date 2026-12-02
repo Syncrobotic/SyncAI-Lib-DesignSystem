@@ -144,6 +144,7 @@ export const overviews: Record<string, Overview> = {
     instead: [
       "Many pictures at once, without marks: `image-grid`.",
       "Drawing or editing boxes: a labelling tool; this one shows and selects, it does not edit.",
+      "Opening a picture large in a new tab or a download so a reviewer can see a detail: `zoom`, which keeps it in place.",
     ],
     notes: [
       "Annotation coordinates are image pixels, not percentages or CSS pixels; `width` and `height` are the picture's natural size.",
@@ -151,6 +152,7 @@ export const overviews: Record<string, Overview> = {
       "Placeholders and tests draw the picture in code (an SVG data URI); never an external URL.",
       "`highlighted` and `onActiveChange` link the marks to something outside the picture; `grounded-text` uses them for words.",
       "To know a picture failed, use `onLoadError` with `src`; never pass your own `<img>` as `image` just to get its onError, which loses the failed state.",
+      "`zoom` keys work on the focused picture (+, -, 0, 1, arrows); a screen-reader user in browse mode reaches the same through the four buttons, named from `labels`. The level is read out once it settles, as `labels.zoomLevel(percent)` of the picture's own pixels.",
     ],
   },
   "grounded-text": {

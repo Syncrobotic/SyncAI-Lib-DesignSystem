@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "The new annotated-image zoom labels: zoomIn, zoomOut, fit, actualSize, zoomLevel and zoomKeys."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
@@ -4590,8 +4595,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "Its first measure keeps the rows mounted: one tree in every mode, so a press or focus made during hydration is not lost (#417)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7408,7 +7418,11 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/skeleton"
+        "@syncrobotic/skeleton",
+        "@syncrobotic/button",
+        "@syncrobotic/button-group",
+        "@syncrobotic/viewport-overlay",
+        "@syncrobotic/math"
       ],
       "files": [
         {
@@ -7418,8 +7432,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "`zoom` (`true` or `{ max }`, default 8×): wheel, pinch and drag zoom and pan in place; buttons and keys (+, −, 0 fit, 1 for 1:1, arrows) on a focusable picture; the level read out. Strokes keep their width. Off by default, markup unchanged. Issue #518."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10803,10 +10822,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.67.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "The top bar search's scope button is the field's full height (36 px, 44 on touch), its hover fill drawn 4 px in as before; it was 28 px with a mouse, under the target floor (#425)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

@@ -1,6 +1,6 @@
 name: Proposal
 description: A new component, pattern, token or change to the design language
-labels: [proposal]
+labels: [enhancement]
 body:
   - type: textarea
     id: problem
