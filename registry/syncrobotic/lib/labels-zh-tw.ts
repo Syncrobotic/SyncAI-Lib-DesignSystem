@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.65.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.66.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -340,6 +340,11 @@ export const pointCloudLabels = {
   bounds: (b: { min: [number, number, number]; max: [number, number, number]; count: number }) =>
     `x ${fixed1(b.min[0])} 至 ${fixed1(b.max[0])} m（前方），y ${fixed1(b.min[1])} 至 ${fixed1(b.max[1])} m（左方），z ${fixed1(b.min[2])} 至 ${fixed1(b.max[2])} m（上方）`,
   robotAtOrigin: "機器人位於原點，面向 x 軸",
+  robotAt: (p: { x: number; y: number; yaw: number }) =>
+    `機器人位於 x ${fixed1(p.x)} m、y ${fixed1(p.y)} m，朝向與 x 軸夾 ${((Math.round((p.yaw * 180) / Math.PI) % 360) + 360) % 360}°`,
+  classes: { danger: "危險", person: "追蹤到的人", warning: "警告" },
+  classCount: (name: string, n: number) => `${name}：${formatCount(n, { locale: "zh-TW" })} 個點`,
+  legend: "圖例",
   frameTime: (ms: number) => `每幀 ${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`,
   loading: "正在載入點雲",
   empty: "沒有點",

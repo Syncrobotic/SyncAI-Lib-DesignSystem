@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.65.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.66.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -27,6 +27,13 @@ export type RailAction = {
   disabled?: boolean
   /** Why it is disabled, said under the button. Say it whenever `disabled` is set. */
   disabledReason?: string
+  /**
+   * The primary only: `danger` for a step whose consequence raises an alarm or cannot be taken back (sound a site
+   * alarm, call emergency services). A danger tint with a danger edge and words, never solid red, which is the emergency
+   * stop's alone. Name the consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a
+   * disabled primary.
+   */
+  tone?: "danger"
 }
 
 export type ActionRailStep = {
@@ -56,11 +63,28 @@ export type ActionRailHeaderItem = {
   disabled?: boolean
 }
 
+/** How wide the leading column is from 1536 px. */
+export type ActionRailColumnWidth = "default" | "wide" | "fill"
+
+// From 1536 px only: at 1280 px a wide or filled leading column leaves main 408 or 444 px, too narrow for a map with its
+// overlays and the stop's corner. At 1536 px main keeps 664 px beside a wide one, 572 px beside a filled one.
+const leadingWidths: Record<ActionRailColumnWidth, string> = {
+  default: "w-72",
+  wide: "w-72 2xl:w-120",
+  fill: "w-72 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
+}
+
 /** A side column of the workspace. Its title heads it, in a row as tall as every column's head, and names its landmark. */
 export type ActionRailColumn = {
   title: string
   /** Small controls at the right of the column's head row (an icon button, a count). */
   actions?: React.ReactNode
+  /**
+   * The leading column's width: `default` 288 px; `wide` 480 px, for pictures (camera tiles); `fill` an equal share with
+   * `main`, so a picture there is as large as the one in `main`. Below 1536 px every width is the default, so `main` keeps
+   * room for a map. Only `leading` reads it.
+   */
+  width?: ActionRailColumnWidth
   children: React.ReactNode
 }
 
@@ -110,9 +134,9 @@ type ActionRailShellProps = {
   /** Items before `actions`, in priority order. Those that do not fit fold into a ⋯ menu, last first, instead of wrapping. */
   headerItems?: ActionRailHeaderItem[]
   /**
-   * A column left of `main` (a run history), from 1280 px. Below that it is not shown: reach it from a top-bar button
-   * that opens a Sheet. `leading` or `panel` makes the page a workspace: from 1024 px it fills the screen, with no page
-   * column, and each column scrolls on its own.
+   * A column left of `main` (a run history), from 1280 px, 288 px wide unless its `width` says otherwise. Below 1280 px
+   * it is not shown: reach it from a top-bar button that opens a Sheet. `leading` or `panel` makes the page a workspace:
+   * from 1024 px it fills the screen, with no page column, and each column scrolls on its own.
    */
   leading?: ActionRailColumn
   /**
@@ -331,10 +355,18 @@ export function ActionRailShell({
         {a.label}
       </>
     )
+    // Danger is Button's destructive outline on the danger tint: it reads as the alarm it raises and stays apart from the
+    // solid red stop, which products keep in the same bottom corner. Disabled, it falls back to the disabled primary.
+    const danger = primaryAction && a.tone === "danger" && !a.disabled
     const props = {
-      variant: primaryAction ? ("primary" as const) : ("ghost" as const),
+      variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
       size: primaryAction ? ("lg" as const) : ("md" as const),
-      className: cn(primaryAction ? "w-full" : "w-full justify-start", className),
+      className: cn(
+        primaryAction ? "w-full" : "w-full justify-start",
+        danger && "bg-danger-subtle hover:bg-danger-subtle hover:ring-2",
+        className,
+      ),
+      "data-tone": danger ? "danger" : undefined,
     }
     if (a.href && !a.disabled)
       return (
@@ -628,7 +660,11 @@ export function ActionRailShell({
           <aside
             data-slot="action-rail-leading"
             aria-labelledby={leadingId}
-            className="hidden w-72 shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex"
+            data-width={leading.width}
+            className={cn(
+              "hidden shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex",
+              leadingWidths[leading.width ?? "default"],
+            )}
           >
             {column(leading, leadingId)}
           </aside>

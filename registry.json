@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.65.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "`pointCloudLabels`: the classes' names (危險, 追蹤到的人, 警告), each class's count, the legend's name and the robot's place on a map, for point-cloud 0.66.0."
+          },
           {
             "version": "0.65.0",
             "date": "2026-12-02",
@@ -5702,8 +5707,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "DialogContent takes `size`: default 448 px as before, wide 672 px, or media up to 1280 px for a camera, picture or map seen large, narrower on a short screen so a 16:9 picture fits whole. Without it nothing changes."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7917,8 +7927,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "New `classes` (danger, a tracked person, warning per point: its colour, larger, a legend, counts in the summary) and `robotPose` (points in the map's frame, the footprint at x, y, yaw; the camera stays). Without them nothing changes."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11014,10 +11029,15 @@
         }
       ],
       "meta": {
-        "version": "0.65.0",
+        "version": "0.66.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "The leading column takes `width` (default 288 px, wide 480 px, or fill: an equal share with main; from 1536 px only), and the primary takes `tone: \"danger\"`: the danger tint with a danger edge, never the stop's solid red. Without them nothing changes."
+          },
           {
             "version": "0.65.0",
             "date": "2026-12-02",
@@ -12745,8 +12765,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "The design language gives the action rail's leading column its widths (wide and fill for pictures, from 1536 px only) and its danger primary: a tint with a danger edge, never solid red."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
