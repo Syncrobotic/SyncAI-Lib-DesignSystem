@@ -30,7 +30,7 @@ export type PointCloudBounds = { min: [number, number, number]; max: [number, nu
  */
 export type PointCloudCamera = { target: [number, number, number]; yaw: number; pitch: number; distance: number }
 
-/** A point's class, one per point in `classes`: none, danger (a fire), a tracked person, or warning. */
+/** A point's class, one per point in `classes`: none, danger (a hazard a detector found), a tracked person, or warning. */
 export const pointCloudClass = { none: 0, danger: 1, person: 2, warning: 3 } as const
 export type PointCloudClass = (typeof pointCloudClass)[keyof typeof pointCloudClass]
 /** The classes that are drawn, in the order the shader, the palette and the legend keep them. */
