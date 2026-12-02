@@ -245,4 +245,15 @@ function Gallery() {
 /** A gallery that counts its failures: `onLoadError` is called once when a picture's failed state shows. Pictures load lazily. */
 export const AnnotatedImageLoadErrors: S = { render: () => <Gallery /> }
 
+/**
+ * Zoom in place, for details too small at the fitted size: the wheel once the picture has focus (or a trackpad pinch), a
+ * pinch, the buttons, or the keys (+ and −, 0 to fit, 1 for 1:1, arrows to move). The marks grow with the picture; their
+ * lines stay 2 px. The same picture element: nothing is fetched again, downloaded or opened in a tab.
+ */
+export const AnnotatedImageZoom: S = {
+  render: () => (
+    <AnnotatedImage src={frame} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={review} zoom />
+  ),
+}
+
 /** In Traditional Chinese: the class words, the legend and what is read out all come from `labels` and the data. */
