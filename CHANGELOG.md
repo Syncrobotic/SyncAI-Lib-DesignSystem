@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`action-rail-shell` 0.68.0:** a rail action takes `shortcut`: a key (`"Enter"`, `"S"`) or keys joined by `+` (`"mod+z"`, `mod` being ⌘ on a Mac and Ctrl elsewhere). Its keys show at the end of the button where there is a mouse or trackpad (`any-pointer-fine`), and the button gets `aria-keyshortcuts`; its name stays its label. The shell shows the key only: the app binds it, as before. (#520)
+
 ## 0.67.0 · 2026-12-02
 
 Pictures zoom in place for review, and two fixes found by DataCore.
