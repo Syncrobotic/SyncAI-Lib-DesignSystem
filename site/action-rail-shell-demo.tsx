@@ -5,6 +5,7 @@ import { Download, Pencil, SkipForward } from "lucide-react"
 import { ActionRailShell } from "@/registry/syncrobotic/blocks/action-rail-shell"
 import { ImageGrid, type ImageGridItem } from "@/registry/syncrobotic/ui/image-grid"
 import { placeholderPhoto } from "@/stories/placeholder-photos"
+import { LogoMark } from "./logo"
 
 const frames: ImageGridItem[] = Array.from({ length: 12 }, (_, i) => {
   const name = `batch-12-${String(i + 1).padStart(3, "0")}.jpg`
@@ -21,6 +22,9 @@ export function ActionRailShellDemo() {
   const [backs, setBacks] = React.useState(0)
   return (
     <ActionRailShell
+      logo={<LogoMark title="" className="size-7" />}
+      product="Data console"
+      home="#"
       title="Batch 12"
       onBack={() => setBacks((n) => n + 1)}
       step={{

@@ -48,6 +48,16 @@ export function ActionRailWorkspaceDemo() {
   const [dark, setDark] = React.useState(false)
   return (
     <ActionRailShell
+      logo={
+        <span
+          aria-hidden="true"
+          className="flex size-7 items-center justify-center rounded-xs bg-primary text-sm font-bold text-primary-foreground"
+        >
+          A
+        </span>
+      }
+      product="Agent playground"
+      home="#"
       title="Run 42 · Shelf audit, aisle 7"
       breadcrumb={<span className="text-sm text-muted-foreground">Playground /</span>}
       headerItems={[
