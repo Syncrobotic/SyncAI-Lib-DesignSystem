@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.67.0",
+        "version": "0.68.0",
         "changelog": [
+          {
+            "version": "0.68.0",
+            "date": "2026-12-02",
+            "note": "The annotated-image editing labels: editKeys, edited, unlabelled, added, moved, resized, removed, vertexAdded, vertexMoved, vertexRemoved, pointHeld, drawing and cancelled."
+          },
           {
             "version": "0.67.0",
             "date": "2026-12-02",
@@ -7412,7 +7417,7 @@
       "name": "annotated-image",
       "type": "registry:ui",
       "title": "Annotated image",
-      "description": "Boxes, points, polygons and poses over a picture in its pixel space (predicted solid, ground truth dashed, previous dotted), with class words, a legend, keyboard selection and load states.",
+      "description": "Boxes, points, polygons, quads and poses over a picture in its pixel space (predicted solid, ground truth dashed, previous dotted), with class words, a legend, selection, editing and load states.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -7421,7 +7426,6 @@
         "@syncrobotic/skeleton",
         "@syncrobotic/button",
         "@syncrobotic/button-group",
-        "@syncrobotic/viewport-overlay",
         "@syncrobotic/math"
       ],
       "files": [
@@ -7432,8 +7436,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.67.0",
+        "version": "0.68.0",
         "changelog": [
+          {
+            "version": "0.68.0",
+            "date": "2026-12-02",
+            "note": "Editing with `onAnnotationsChange`: move, resize, draw boxes (drag or two clicks), polygons and quads (`tool`); points by pointer or `[` `]` keys; one call per gesture. Edited marks dashed. Zoom controls under the picture. Breaking: new `quad` shape. #519"
+          },
           {
             "version": "0.67.0",
             "date": "2026-12-02",
@@ -11044,7 +11053,8 @@
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/button",
-        "@syncrobotic/dropdown-menu"
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/kbd"
       ],
       "files": [
         {
@@ -11053,10 +11063,15 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.68.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.68.0",
+            "date": "2026-12-02",
+            "note": "A rail action takes `shortcut` (\"Enter\", \"S\", \"mod+z\"): its keys at the end of the button with a mouse or trackpad, and aria-keyshortcuts. The app binds the key."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",

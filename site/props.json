@@ -692,7 +692,6 @@
     {
      "name": "selectedId",
      "type": "string | null",
-     "default": "null",
      "description": "The annotation drawn as selected: 3 px in the focus ink, with handles."
     },
     {
@@ -745,6 +744,33 @@
      "description": "Zoom and pan in place, on the same picture: the wheel (once the picture has focus, or with Ctrl / ⌘) and a pinch zoom around the pointer, a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. Off by default."
     },
     {
+     "name": "onAnnotationsChange",
+     "type": "(next: Annotation[], change: AnnotationChange) => void",
+     "description": "Makes the marks editable: called once per finished drag, click or key with the whole new list and what changed. The app keeps the list, and so its undo. Changed and drawn marks come back with `edited: true`. Selection is the component's own unless `selectedId` is given. Previous-version marks select but do not change."
+    },
+    {
+     "name": "defaultSelectedId",
+     "type": "string | null",
+     "default": "null",
+     "description": "Editing without `selectedId`: the mark selected at first."
+    },
+    {
+     "name": "tool",
+     "type": "\"select\" | \"box\" | \"polygon\" | \"quad\"",
+     "default": "\"select\"",
+     "description": "What a press does while editing (default \"select\"): the app's toolbar sets it. A draw tool draws on every press."
+    },
+    {
+     "name": "onToolChange",
+     "type": "(tool: AnnotationTool) => void",
+     "description": "Called with \"select\" when Esc is pressed in a draw tool with nothing being drawn."
+    },
+    {
+     "name": "newAnnotation",
+     "type": "{ label?: string; kind?: AnnotationKind; id?: () => string; }",
+     "description": "What a drawn mark gets: its class word (default `labels.unlabelled`), kind (default ground truth) and a new id."
+    },
+    {
      "name": "labels",
      "type": "Partial<AnnotatedImageLabels>",
      "description": "",
@@ -781,9 +807,9 @@
       },
       {
        "name": "annotation",
-       "type": "(a: { label: string; kind: string; score?: string; }) => string",
-       "default": "({ label, kind, score }) => [label, kind.toLowerCase(), score].filter(Boolean).join(\", \")",
-       "description": "One annotation as it is read out: \"person, predicted, 0.92\". `kind` is the legend word; `score` is already written."
+       "type": "(a: { label: string; kind: string; score?: string; edited?: string; }) => string",
+       "default": "({ label, kind, score, edited }) => [label, kind.toLowerCase(), edited, score].filter(Boolean).join(\", \")",
+       "description": "One annotation as it is read out: \"person, predicted, 0.92\". `kind` is the legend word; `score` is already written; `edited` is the `edited` word when a person changed it."
       },
       {
        "name": "score",
@@ -844,6 +870,84 @@
        "type": "string",
        "default": "\"Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.\"",
        "description": "The keys, read after the picture's name once it can zoom."
+      },
+      {
+       "name": "editKeys",
+       "type": "string",
+       "default": "\"Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it. On a polygon, [and] hold one point after another, the arrows then move it and Esc lets it go.\"",
+       "description": "Editing: the keys, read after each mark's name."
+      },
+      {
+       "name": "edited",
+       "type": "string",
+       "default": "\"edited\"",
+       "description": "Read after the kind of a mark a person changed."
+      },
+      {
+       "name": "unlabelled",
+       "type": "string",
+       "default": "\"Unlabelled\"",
+       "description": "The class word of a drawn mark when `newAnnotation` gives none."
+      },
+      {
+       "name": "added",
+       "type": "(name: string) => string",
+       "default": "(name) => `${name} added`",
+       "description": "Read out politely after each edit. `name` is the class word; positions and sizes are the picture's pixels."
+      },
+      {
+       "name": "moved",
+       "type": "(a: { name: string; x: number; y: number; }) => string",
+       "default": "({ name, x, y }) => `${name} moved to ${x}, ${y}`",
+       "description": ""
+      },
+      {
+       "name": "resized",
+       "type": "(a: { name: string; width: number; height: number; }) => string",
+       "default": "({ name, width, height }) => `${name} resized to ${width} by ${height}`",
+       "description": ""
+      },
+      {
+       "name": "removed",
+       "type": "(name: string) => string",
+       "default": "(name) => `${name} removed`",
+       "description": ""
+      },
+      {
+       "name": "vertexAdded",
+       "type": "(a: { name: string; points: number; }) => string",
+       "default": "({ name, points }) => `Point added to ${name}, ${points} points`",
+       "description": ""
+      },
+      {
+       "name": "vertexMoved",
+       "type": "(a: { name: string; x: number; y: number; }) => string",
+       "default": "({ name, x, y }) => `Point of ${name} moved to ${x}, ${y}`",
+       "description": ""
+      },
+      {
+       "name": "vertexRemoved",
+       "type": "(a: { name: string; points: number; }) => string",
+       "default": "({ name, points }) => `Point removed from ${name}, ${points} points`",
+       "description": ""
+      },
+      {
+       "name": "pointHeld",
+       "type": "(a: { index: number; points: number; }) => string",
+       "default": "({ index, points }) => `Point ${index} of ${points}`",
+       "description": "A point held from the keyboard (`[` and `]`): \"Point 2 of 5\"."
+      },
+      {
+       "name": "drawing",
+       "type": "(a: { tool: \"box\" | \"polygon\" | \"quad\"; points: number; }) => string",
+       "default": "({ tool, points }) => tool === \"box\" ? \"First corner placed. Click the opposite corner.\" : tool === \"quad\" ? `Point ${points} of 4` : `${points === 1 ? \"1 point\" : `${points} points`}. Enter or the first point closes it, Esc cancels.`",
+       "description": "While drawing, after each point: what comes next."
+      },
+      {
+       "name": "cancelled",
+       "type": "string",
+       "default": "\"Drawing cancelled\"",
+       "description": "A drawing left with Esc."
       }
      ]
     }
@@ -13193,7 +13297,7 @@
    "props": [
     {
      "name": "side",
-     "type": "\"end\" | \"bottom\" | \"left\" | \"right\"",
+     "type": "\"end\" | \"left\" | \"right\" | \"bottom\"",
      "default": "\"bottom\"",
      "description": ""
     }

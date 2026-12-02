@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.66.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.68.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -13,6 +13,7 @@ import {
   DropdownMenuMoreTrigger,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 
 /** One action in the rail. Give `href` to navigate (through `linkAs`) or `onSelect` to act. */
 export type RailAction = {
@@ -34,6 +35,36 @@ export type RailAction = {
    * disabled primary.
    */
   tone?: "danger"
+  /**
+   * The key that runs it, shown at the end of the button with a mouse or trackpad and given to assistive tech as
+   * `aria-keyshortcuts`: a key ("Enter", "S") or keys joined by "+" ("mod+z", "shift+enter"), `mod` being ⌘ on a Mac and
+   * Ctrl elsewhere. The shell shows it only; bind the key yourself.
+   */
+  shortcut?: string
+}
+
+// "mod+z" → the keys to draw (⌘ or Ctrl, then Z) and the aria-keyshortcuts value (Meta+Z or Control+Z).
+const keyNames: Record<string, [shown: string, aria: string]> = {
+  shift: ["Shift", "Shift"],
+  alt: ["Alt", "Alt"],
+  enter: ["Enter", "Enter"],
+  esc: ["Esc", "Escape"],
+  escape: ["Esc", "Escape"],
+  space: ["Space", "Space"],
+  backspace: ["Backspace", "Backspace"],
+  delete: ["Delete", "Delete"],
+  tab: ["Tab", "Tab"],
+}
+function railShortcut(shortcut: string, mod: string) {
+  const keys = shortcut.split("+").map((k) => {
+    const lower = k.trim().toLowerCase()
+    if (lower === "mod") return mod === "⌘" ? (["⌘", "Meta"] as const) : (["Ctrl", "Control"] as const)
+    const named = keyNames[lower]
+    if (named) return named
+    const key = k.trim().length === 1 ? k.trim().toUpperCase() : k.trim()
+    return [key, key] as const
+  })
+  return { shown: keys.map((k) => k[0]), aria: keys.map((k) => k[1]).join("+") }
 }
 
 export type ActionRailStep = {
@@ -347,17 +378,39 @@ export function ActionRailShell({
 
   // Keyed by `id` or by place, never by label: a primary that turns from Run to Stop stays the same element, so a keyboard
   // user who pressed it keeps focus on it.
+  const mod = useModKey()
   const actionButton = (a: RailAction, primaryAction: boolean, key: string, className?: string) => {
     const Icon = a.icon
+    const shortcut = a.shortcut ? railShortcut(a.shortcut, mod) : null
+    // Danger is Button's destructive outline on the danger tint: it reads as the alarm it raises and stays apart from the
+    // solid red stop, which products keep in the same bottom corner. Disabled, it falls back to the disabled primary.
+    const danger = primaryAction && a.tone === "danger" && !a.disabled
     const content = (
       <>
         {Icon && <Icon aria-hidden="true" />}
         {a.label}
+        {/* Only where keys are pressed (a fine pointer: a mouse or trackpad beside a keyboard). The button's name stays its
+            label; assistive tech reads the keys from aria-keyshortcuts. On the primary the keys take its ink. */}
+        {shortcut && (
+          <KbdGroup
+            aria-hidden="true"
+            data-slot="action-rail-shortcut"
+            className={cn("hidden any-pointer-fine:inline-flex", !primaryAction && "ml-auto")}
+          >
+            {shortcut.shown.map((k) => (
+              <Kbd
+                key={k}
+                className={cn(
+                  primaryAction && !danger && "bg-primary-foreground/15 text-current ring-primary-foreground/20",
+                )}
+              >
+                {k}
+              </Kbd>
+            ))}
+          </KbdGroup>
+        )}
       </>
     )
-    // Danger is Button's destructive outline on the danger tint: it reads as the alarm it raises and stays apart from the
-    // solid red stop, which products keep in the same bottom corner. Disabled, it falls back to the disabled primary.
-    const danger = primaryAction && a.tone === "danger" && !a.disabled
     const props = {
       variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
       size: primaryAction ? ("lg" as const) : ("md" as const),
@@ -367,6 +420,7 @@ export function ActionRailShell({
         className,
       ),
       "data-tone": danger ? "danger" : undefined,
+      "aria-keyshortcuts": shortcut?.aria,
     }
     if (a.href && !a.disabled)
       return (
