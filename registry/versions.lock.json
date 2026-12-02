@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.64.0",
-    "hash": "7c8af112867ddb24"
+    "version": "0.65.0",
+    "hash": "5fc992a11be3808a"
   },
   "ros": {
     "version": "0.64.0",
@@ -664,8 +664,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.65.0",
-    "hash": "86383ea79a204df1"
+    "version": "0.66.0",
+    "hash": "8a8ea8de16bca784"
   },
   "console-overview": {
     "version": "0.64.0",
@@ -760,7 +760,7 @@
     "hash": "6c69c90ca95725ad"
   },
   "agent-skill": {
-    "version": "0.65.0",
+    "version": "0.66.0",
     "hash": "fa860f89d2071744"
   },
   "line-chart-telemetry": {

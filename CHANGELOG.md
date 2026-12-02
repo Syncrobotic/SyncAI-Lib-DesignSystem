@@ -5,8 +5,14 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
-- **`action-rail-shell` 0.65.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For pictures beside the main view: camera tiles, thumbnails or a second map, as large as what is in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
-- **`agent-skill` 0.65.0:** the design language gives the leading column's widths.
+- **`action-rail-shell` 0.66.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For pictures beside the main view: camera tiles, thumbnails or a second map, as large as what is in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
+- **`agent-skill` 0.66.0:** the design language gives the leading column's widths.
+
+## 0.65.0 · 2026-12-02
+
+### Added
+- **`action-rail-shell`:** `logo`, `product` and `home`. The product's mark comes first in the top bar, a link home named by `product` ("Home" without it), so a full-screen workspace keeps its product in view. Leave `logo` out inside an app shell that already shows one; without it nothing changes. Its description now says it is a task page, not a product's frame.
+- **labels-zh-tw:** `actionRailShellLabels.home` (首頁).
 
 ## 0.64.1 · 2026-12-01
 
