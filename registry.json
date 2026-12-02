@@ -521,7 +521,7 @@
           {
             "version": "0.68.0",
             "date": "2026-12-02",
-            "note": "The annotated-image editing labels: editKeys, edited, unlabelled, added, moved, resized, removed, vertexAdded, vertexMoved, vertexRemoved, drawing and cancelled."
+            "note": "The annotated-image editing labels: editKeys, edited, unlabelled, added, moved, resized, removed, vertexAdded, vertexMoved, vertexRemoved, pointHeld, drawing and cancelled."
           },
           {
             "version": "0.67.0",
@@ -7441,7 +7441,7 @@
           {
             "version": "0.68.0",
             "date": "2026-12-02",
-            "note": "Editing with `onAnnotationsChange`: move, resize, draw boxes (drag or two clicks), polygons and quads (`tool`), drag, add and remove points, keys; one call per gesture with an `AnnotationChange`. Edited marks dashed. Zoom controls under the picture. #519"
+            "note": "Editing with `onAnnotationsChange`: move, resize, draw boxes (drag or two clicks), polygons and quads (`tool`); points by pointer or `[` `]` keys; one call per gesture. Edited marks dashed. Zoom controls under the picture. Breaking: new `quad` shape. #519"
           },
           {
             "version": "0.67.0",
