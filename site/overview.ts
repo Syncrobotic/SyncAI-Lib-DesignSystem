@@ -140,10 +140,11 @@ export const overviews: Record<string, Overview> = {
       "Reviewing a model's detections against ground truth, frame by frame.",
       "Comparing two versions of a model or of a dataset's labels on the same picture.",
       "Showing what a camera saw when an event fired, with the object that fired it.",
+      "Correcting a model's boxes or labelling a picture by hand (boxes, polygons, licence-plate quads), with `onAnnotationsChange`.",
     ],
     instead: [
       "Many pictures at once, without marks: `image-grid`.",
-      "Drawing or editing boxes: a labelling tool; this one shows and selects, it does not edit.",
+      "Editing a route or waypoints on a map: `waypoint-editor`; this one edits marks on a picture.",
       "Opening a picture large in a new tab or a download so a reviewer can see a detail: `zoom`, which keeps it in place.",
     ],
     notes: [
@@ -153,6 +154,8 @@ export const overviews: Record<string, Overview> = {
       "`highlighted` and `onActiveChange` link the marks to something outside the picture; `grounded-text` uses them for words.",
       "To know a picture failed, use `onLoadError` with `src`; never pass your own `<img>` as `image` just to get its onError, which loses the failed state.",
       "`zoom` keys work on the focused picture (+, -, 0, 1, arrows); a screen-reader user in browse mode reaches the same through the four buttons, named from `labels`. The level is read out once it settles, as `labels.zoomLevel(percent)` of the picture's own pixels.",
+      "Editing is controlled: `onAnnotationsChange(next, change)` hands back the whole list once per gesture; `change` says what happened (`add`, `move`, `resize`, `delete`, `vertex`) for an undo stack or an audit log. Changed marks come back with `edited: true`; keep it, it draws them dashed.",
+      "Drawn marks get `newAnnotation`'s id, class and kind (ground truth by default); without an id the component makes a random one. Polygons need three points and quads exactly four; previous-version marks never change.",
     ],
   },
   "grounded-text": {
