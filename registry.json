@@ -5702,8 +5702,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "DialogContent takes `size`: default 448 px as before, wide 672 px, or media up to 1280 px for a camera, picture or map seen large, narrower on a short screen so a 16:9 picture fits whole. Without it nothing changes."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

@@ -1605,10 +1605,14 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   dialog: {
-    use: ["Rename, a short form, a choice with two or three outcomes."],
+    use: [
+      "Rename, a short form, a choice with two or three outcomes.",
+      'One camera, picture or map seen large over the page, with its actions (`size="media"`).',
+    ],
     instead: [
       "Confirming something that cannot be undone: `alert-dialog`.",
       "Longer content, or on phones: `sheet`.",
+      "Watching a camera with nothing else on screen: `camera-feed`'s own Full screen.",
       "A few facts or one small control tied to a button: `popover`.",
     ],
     notes: [
