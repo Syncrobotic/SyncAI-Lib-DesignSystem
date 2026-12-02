@@ -66,6 +66,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { CameraFeed } from "@/registry/syncrobotic/ui/camera-feed"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
@@ -83,6 +84,7 @@ import {
   SheetTrigger,
 } from "@/registry/syncrobotic/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
+import { stillLabels, useDemoStream } from "./camera-demo"
 
 // Each overlay has a closed story (click to open; used on the docs site) and an *Open story for visual tests.
 const meta: Meta = { title: "Overlays", parameters: { layout: "fullscreen" } }
@@ -110,6 +112,58 @@ const RenameDialog = ({ open }: { open?: boolean }) => (
 )
 export const DialogDefault: S = { render: () => <RenameDialog /> }
 export const DialogOpen: S = { render: () => <RenameDialog open /> }
+
+/**
+ * A camera seen large (`size="media"`): up to 1280 px wide, 16 px from every edge on a phone, scrolling when the screen is
+ * too short. The title row holds the close button, so it never covers the picture; the detection is drawn on the feed.
+ */
+export const DialogMedia: S = {
+  render: function Render() {
+    const stream = useDemoStream()
+    return (
+      <Dialog defaultOpen>
+        <DialogTrigger asChild>
+          <Button variant="secondary">Open lobby camera</Button>
+        </DialogTrigger>
+        <DialogContent size="media">
+          <DialogHeader>
+            <DialogTitle>Lobby camera</DialogTitle>
+            <DialogDescription>Suspected fire in the middle of the lobby, seen by Dog-01.</DialogDescription>
+          </DialogHeader>
+          <CameraFeed
+            label="Front camera"
+            source="Dog-01"
+            stream={stream}
+            status={stream ? "live" : "connecting"}
+            latencyMs={180}
+            labels={stillLabels()}
+          >
+            <svg viewBox="0 0 640 360" className="size-full" aria-hidden="true">
+              <rect
+                x="250"
+                y="150"
+                width="140"
+                height="120"
+                fill="none"
+                stroke="var(--annotate-halo)"
+                strokeWidth="4"
+              />
+              <rect
+                x="250"
+                y="150"
+                width="140"
+                height="120"
+                fill="none"
+                stroke="var(--annotate-predicted)"
+                strokeWidth="2"
+              />
+            </svg>
+          </CameraFeed>
+        </DialogContent>
+      </Dialog>
+    )
+  },
+}
 
 const DeleteConfirm = ({ open }: { open?: boolean }) => (
   <AlertDialog defaultOpen={open}>

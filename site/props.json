@@ -4561,6 +4561,12 @@
    "name": "DialogContent",
    "props": [
     {
+     "name": "size",
+     "type": "\"default\" | \"wide\" | \"media\"",
+     "default": "\"default\"",
+     "description": "How wide it may grow: `default` 448 px, for a short decision; `wide` 672 px, for a form with a table or two columns; `media` 1280 px, for a camera, a picture or a map to see large. Each keeps 16 px from the screen's edges, and `media` scrolls when the screen is too short for it."
+    },
+    {
      "name": "closeLabel",
      "type": "string",
      "description": "Same as `labels.close`, and wins over it."

@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`dialog` 0.65.0:** `DialogContent` takes `size` (`DialogSize`): `default` 448 px as before, `wide` 672 px, or `media` 1280 px, for one camera, picture or map seen large, such as a fire-detection console's camera with its detection boxes. Every size keeps 16 px from the screen's edges; `media` is capped at the screen's height less 32 px, from the spacing token, and scrolls beyond it. Focus handling is unchanged. Without `size` nothing changes.
+
 ## 0.64.1 · 2026-12-01
 
 ### Fixed

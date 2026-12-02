@@ -1360,7 +1360,11 @@ const entries: Record<string, Entry> = {
   dialog: {
     group: "Overlays",
     examples: { file: "overlays", prefix: "Dialog" },
-    rules: ["A short decision. On phones prefer Sheet for anything longer."],
+    rules: [
+      "A short decision. On phones prefer Sheet for anything longer.",
+      '`size` is how wide it may grow: the default 448 px for a decision, `"wide"` (672 px) for a form with a table or two columns, `"media"` (1280 px) for one camera, picture or map to see large. Never set a width of your own.',
+      'A `"media"` dialog keeps its title row (`DialogHeader` with `DialogTitle`) above the picture, so the close button sits beside the title and never covers it, and the actions in a `DialogFooter` under it. It keeps 16 px from every edge and scrolls when the screen is too short; size the picture by its width (`camera-feed` keeps 16:9).',
+    ],
   },
   "alert-dialog": {
     group: "Overlays",
