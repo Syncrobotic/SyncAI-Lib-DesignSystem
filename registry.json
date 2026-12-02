@@ -516,12 +516,17 @@
         }
       ],
       "meta": {
-        "version": "0.65.0",
+        "version": "0.66.0",
         "changelog": [
+          {
+            "version": "0.66.0",
+            "date": "2026-12-02",
+            "note": "`pointCloudLabels`: the classes' names (危險, 追蹤到的人, 警告), each class's count, the legend's name and the robot's place on a map, for point-cloud 0.65.0."
+          },
           {
             "version": "0.65.0",
             "date": "2026-12-02",
-            "note": "`pointCloudLabels`: the classes' names (危險, 追蹤到的人, 警告), each class's count, the legend's name and the robot's place on a map, for point-cloud 0.65.0."
+            "note": "actionRailShellLabels gains `home` (首頁)."
           },
           {
             "version": "0.64.0",
@@ -7917,10 +7922,10 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.65.0",
+        "version": "0.66.0",
         "changelog": [
           {
-            "version": "0.65.0",
+            "version": "0.66.0",
             "date": "2026-12-02",
             "note": "New `classes` (danger, a tracked person, warning per point: its colour, larger, a legend, counts in the summary) and `robotPose` (points in the map's frame, the footprint at x, y, yaw; the camera stays). Without them nothing changes."
           },
@@ -11003,7 +11008,7 @@
       "name": "action-rail-shell",
       "type": "registry:block",
       "title": "Action-rail shell",
-      "description": "A page whose right column holds only the next step (title, what it does, one primary button, a few actions), a bottom bar on phones, or a full-screen workspace with `leading` and `panel`.",
+      "description": "A task page: the next step alone in a right column (one primary button, a few actions), a phone bottom bar, or a full-screen workspace. Not a product's frame; full screen, `logo` shows the product.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -11019,10 +11024,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.65.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.65.0",
+            "date": "2026-12-02",
+            "note": "`logo`, `product` and `home`: the product's mark first in the top bar, a link home, for a full-screen workspace. Without `logo` nothing changes."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

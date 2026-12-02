@@ -28,6 +28,43 @@ describe("ActionRailShell", () => {
     expect(screen.getByRole("button", { name: "Export labels" })).toBeTruthy()
   })
 
+  it("has no home link without a logo", () => {
+    shell()
+    expect(document.querySelector("[data-slot=action-rail-home]")).toBeNull()
+  })
+
+  it("puts the logo first in the bar as a link home, named by the product", () => {
+    render(
+      <ActionRailShell
+        title="Batch 12"
+        logo={<svg aria-hidden="true" />}
+        product="Data console"
+        home="/console"
+        step={{ title: "Review", description: "Check the boxes." }}
+        primary={{ label: "Start review" }}
+      >
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    const link = screen.getByRole("link", { name: "Data console" })
+    expect(link.getAttribute("href")).toBe("/console")
+    expect(link.closest("header")?.firstElementChild).toBe(link)
+  })
+
+  it("names the logo link Home without a product", () => {
+    render(
+      <ActionRailShell
+        title="Batch 12"
+        logo={<svg aria-hidden="true" />}
+        step={{ title: "Review", description: "Check the boxes." }}
+        primary={{ label: "Start review" }}
+      >
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("/")
+  })
+
   it("goes back on ← and Esc and with the back button", () => {
     const back = shell()
     fireEvent.keyDown(document.body, { key: "Escape" })
