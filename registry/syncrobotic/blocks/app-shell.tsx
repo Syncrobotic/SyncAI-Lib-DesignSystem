@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell v0.64.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
+// @syncrobotic/app-shell v0.67.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -513,7 +513,8 @@ export function ShellSearch({ search, linkAs: Link = "a" }: { search: AppSearch;
   const shortcut = mac ? "⌘K" : "Ctrl K"
   const groups = search.groups.filter((g) => scope === widest || g.scope === scope)
 
-  // In the field it fits inside it (4 px in); in the palette it is a compact control.
+  // In the field the button is the field's full height (36 px, 44 on touch: the target floor) and its hover fill is
+  // drawn 4 px in, so it still reads as inside the field; in the palette it is a compact control.
   const scopeMenu = (inField: boolean) => (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -522,8 +523,10 @@ export function ShellSearch({ search, linkAs: Link = "a" }: { search: AppSearch;
           data-slot="shell-search-scope"
           aria-label={l.scope(scopeLabel ?? "")}
           className={cn(
-            "mx-1 flex shrink-0 press items-center gap-2 rounded-xs px-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground",
-            inField ? "my-1 self-stretch" : "h-(--h-sm)",
+            "flex shrink-0 press items-center gap-2 text-sm text-muted-foreground hover:text-foreground",
+            inField
+              ? "relative isolate self-stretch rounded-r-sm px-3 before:absolute before:inset-1 before:-z-10 before:rounded-xs hover:before:bg-accent"
+              : "mx-1 h-(--h-sm) rounded-xs px-2 hover:bg-accent",
           )}
         >
           {scopeLabel}

@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.66.0",
-    "hash": "518250339e05aa38"
+    "version": "0.67.0",
+    "hash": "2df846784050567e"
   },
   "ros": {
     "version": "0.64.0",
@@ -308,8 +308,8 @@
     "hash": "9a2e4b7e0348902d"
   },
   "responsive-table": {
-    "version": "0.64.0",
-    "hash": "8e5555791a34a4a8"
+    "version": "0.67.0",
+    "hash": "1a6fdbf5e451c183"
   },
   "chart": {
     "version": "0.64.0",
@@ -476,8 +476,8 @@
     "hash": "2c762383125a750b"
   },
   "annotated-image": {
-    "version": "0.64.0",
-    "hash": "9e566cc6ab9e0ded"
+    "version": "0.67.0",
+    "hash": "43da5bca24f57992"
   },
   "grounded-text": {
     "version": "0.64.0",
@@ -656,8 +656,8 @@
     "hash": "00f420d04d4b1c8e"
   },
   "app-shell": {
-    "version": "0.64.0",
-    "hash": "8221bbea34fbcfc8"
+    "version": "0.67.0",
+    "hash": "a7e2f5a6e1d20bb4"
   },
   "top-bar-shell": {
     "version": "0.64.0",

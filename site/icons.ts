@@ -259,7 +259,7 @@ export const iconGroups: IconGroup[] = [
       e(MapPinOff, "No location to show"),
       e(LocateOff, "Lost its localisation"),
       e(Navigation, "Show the robot on the map"),
-      e(Crosshair, "Centre the map, or fit a 3D view to what it shows"),
+      e(Crosshair, "Centre the map, or fit a 3D view or a zoomed picture to its frame"),
       e(Route, "A route, a mission's path"),
       e(Waypoints, "Waypoints: a mission's stops"),
       e(RouteOff, "No route to the goal"),
