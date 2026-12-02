@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.64.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.65.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -67,6 +67,8 @@ export type ActionRailColumn = {
 export type ActionRailShellLabels = {
   /** The back button. */
   back: string
+  /** The logo link's name when no `product` is given. */
+  home: string
   /** Small words above the step's title. */
   stepLabel: string
   /** The phones' menu of the rail's small actions. */
@@ -79,6 +81,7 @@ export type ActionRailShellLabels = {
 
 export const defaultActionRailShellLabels: ActionRailShellLabels = {
   back: "Back",
+  home: "Home",
   stepLabel: "Next step",
   moreActions: "More actions",
   headerMore: "More",
@@ -88,6 +91,15 @@ export const defaultActionRailShellLabels: ActionRailShellLabels = {
 type ActionRailShellProps = {
   /** The page's title in the top bar. */
   title: string
+  /**
+   * The product's mark at 28 px, first in the top bar and a link home: a full-screen workspace keeps its product in view.
+   * Leave it out when the page sits inside an app shell that already shows one.
+   */
+  logo?: React.ReactNode
+  /** The product's name: what the logo link says. Default "Home". */
+  product?: string
+  /** Where the logo links to. Default "/". */
+  home?: string
   /** Levels above this page (a Breadcrumb's links), shown before the title from 768 px. */
   breadcrumb?: React.ReactNode
   /** Go up a level. Also called by ← and Esc, unless someone is typing or an overlay is open. */
@@ -178,12 +190,16 @@ export function ActionRailColumnHeader({
 }
 
 /**
- * A page whose right column holds only the next step (title, what it does, one primary button, a few actions), a bottom
- * bar on phones, or a full-screen workspace with `leading` and `panel`. From 1024 px the rail stays in view. With
- * `leading` or `panel` the columns scroll on their own. ← and Esc call `onBack`.
+ * A task page: the next step alone in a right column (one primary button, a few actions), a phone bottom bar, or a
+ * full-screen workspace. Not a product's frame; full screen, `logo` shows the product. Inside an app shell it is the
+ * page. From 1024 px the rail stays in view. With `leading` or `panel` the columns scroll on their own. ← and Esc call
+ * `onBack`.
  */
 export function ActionRailShell({
   title,
+  logo,
+  product,
+  home = "/",
   breadcrumb,
   onBack,
   backLabel,
@@ -511,6 +527,18 @@ export function ActionRailShell({
         ref={header}
         className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
       >
+        {logo && (
+          // The mark is 28 px; the link is the full 44 px (48 in gloves) target around it, its edge on the bar's padding.
+          <Link
+            href={home}
+            data-slot="action-rail-home"
+            aria-label={product ?? l.home}
+            title={product ?? l.home}
+            className="-ml-2 flex size-(--h-md) shrink-0 items-center justify-center rounded-sm hover:bg-accent"
+          >
+            {logo}
+          </Link>
+        )}
         {onBack && (
           <button
             data-slot="action-rail-back"
@@ -519,7 +547,10 @@ export function ActionRailShell({
             aria-keyshortcuts="ArrowLeft Escape"
             title={`${back} (← or Esc)`}
             onClick={onBack}
-            className="-ml-3 flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm hover:bg-accent"
+            className={cn(
+              "flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm hover:bg-accent",
+              !logo && "-ml-3",
+            )}
           >
             <ArrowLeft aria-hidden="true" className="size-5" />
           </button>

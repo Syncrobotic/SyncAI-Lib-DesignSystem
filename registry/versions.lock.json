@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.64.0",
-    "hash": "7c8af112867ddb24"
+    "version": "0.65.0",
+    "hash": "5fc992a11be3808a"
   },
   "ros": {
     "version": "0.64.0",
@@ -664,8 +664,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.64.0",
-    "hash": "41116422c0ba3989"
+    "version": "0.65.0",
+    "hash": "edc1be6f22255834"
   },
   "console-overview": {
     "version": "0.64.0",
