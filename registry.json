@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.65.0",
         "changelog": [
+          {
+            "version": "0.65.0",
+            "date": "2026-12-02",
+            "note": "actionRailShellLabels gains `home` (首頁)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10993,7 +10998,7 @@
       "name": "action-rail-shell",
       "type": "registry:block",
       "title": "Action-rail shell",
-      "description": "A page whose right column holds only the next step (title, what it does, one primary button, a few actions), a bottom bar on phones, or a full-screen workspace with `leading` and `panel`.",
+      "description": "A task page: the next step alone in a right column (one primary button, a few actions), a phone bottom bar, or a full-screen workspace. Not a product's frame; full screen, `logo` shows the product.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -11009,14 +11014,19 @@
         }
       ],
       "meta": {
-        "version": "0.65.0",
+        "version": "0.66.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
           {
-            "version": "0.65.0",
+            "version": "0.66.0",
             "date": "2026-12-02",
             "note": "The leading column takes `width` (default 288 px, wide 480 px, or fill: an equal share with main; from 1536 px only), and the primary takes `tone: \"danger\"`: the danger tint with a danger edge, never the stop's solid red. Without them nothing changes."
+          },
+          {
+            "version": "0.65.0",
+            "date": "2026-12-02",
+            "note": "`logo`, `product` and `home`: the product's mark first in the top bar, a link home, for a full-screen workspace. Without `logo` nothing changes."
           },
           {
             "version": "0.64.0",
@@ -12740,10 +12750,10 @@
         }
       ],
       "meta": {
-        "version": "0.65.0",
+        "version": "0.66.0",
         "changelog": [
           {
-            "version": "0.65.0",
+            "version": "0.66.0",
             "date": "2026-12-02",
             "note": "The design language gives the action rail's leading column its widths (wide and fill for pictures, from 1536 px only) and its danger primary: a tint with a danger edge, never solid red."
           },
