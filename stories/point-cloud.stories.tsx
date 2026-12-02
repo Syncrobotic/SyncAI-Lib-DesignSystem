@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { PointCloud } from "@/registry/syncrobotic/ui/point-cloud"
+import { PointCloud, pointCloudClass } from "@/registry/syncrobotic/ui/point-cloud"
 import { useLiveStamp } from "./live-stamp"
 
 const meta: Meta = { title: "Charts/Point cloud" }
@@ -81,6 +81,42 @@ function makeWarehouse(total = 100_000): Scan {
 
 let scan: Scan | null = null
 const warehouse = () => (scan ??= makeWarehouse())
+
+// The same aisle with a fire: a seeded column of points at the foot of the left rack, a class per point. The person in
+// the aisle is the tracked person, the fire's points danger, and the shelf face above the fire, where the heat is, warning.
+const FIRE: [number, number] = [11, -2.6]
+function makeFire(): Scan & { classes: Uint8Array } {
+  const base = warehouse()
+  const rand = seeded(11)
+  const extra = 1200
+  const n = base.points.length / 3
+  const points = new Float32Array((n + extra) * 3)
+  const intensity = new Float32Array(n + extra)
+  const classes = new Uint8Array(n + extra)
+  points.set(base.points)
+  intensity.set(base.intensity)
+  for (let i = 0; i < n; i++) {
+    const x = points[i * 3]!
+    const y = points[i * 3 + 1]!
+    const z = points[i * 3 + 2]!
+    if (Math.hypot(x - 6.5, y - 0.8) < 0.4) classes[i] = pointCloudClass.person
+    else if (Math.abs(x - FIRE[0]) < 1.2 && y < -2.9 && z > 0.9 && z < 2.6) classes[i] = pointCloudClass.warning
+  }
+  for (let k = 0; k < extra; k++) {
+    const i = n + k
+    const a = rand() * Math.PI * 2
+    const z = rand() ** 1.5 * 1.3
+    const r = 0.45 * (1 - z / 1.6) * Math.sqrt(rand())
+    points[i * 3] = FIRE[0] + r * Math.cos(a)
+    points[i * 3 + 1] = FIRE[1] + r * Math.sin(a)
+    points[i * 3 + 2] = z
+    intensity[i] = 180 + rand() * 60
+    classes[i] = pointCloudClass.danger
+  }
+  return { points, intensity, classes }
+}
+let fire: ReturnType<typeof makeFire> | null = null
+const fireScene = () => (fire ??= makeFire())
 
 // A cloud with nothing in it, kept as one object: re-stamped every 200 ms, it is the same cloud each time.
 const EMPTY = new Float32Array(0)
@@ -180,6 +216,47 @@ export const PointCloudNoWebGL: S = {
       <div data-demo-no-webgl="">
         <PointCloud label="Front lidar, Forklift 2" points={points} receivedAt={stamp} robot />
       </div>
+    )
+  },
+}
+
+/**
+ * Points with a class: a fire's points in danger, the person in the aisle as a tracked person, the shelf face over the
+ * fire in warning, each drawn larger on the grey of a map (colour by none, so the classes are the only colour). The
+ * legend names them, and screen readers hear each class's count.
+ */
+export const PointCloudClasses: S = {
+  render: function Render() {
+    const stamp = useLiveStamp()
+    const { points, classes } = fireScene()
+    return (
+      <PointCloud
+        label="Front lidar, Patrol dog 7F3A"
+        points={points}
+        classes={classes}
+        receivedAt={stamp}
+        colorBy="none"
+        robot
+      />
+    )
+  },
+}
+
+/**
+ * The map's frame: a saved scan of the aisle that stays put while the robot moves through it. `robotPose` places the
+ * footprint, in metres and radians (REP 103), and the camera stays where the person left it as the pose changes.
+ */
+export const PointCloudRobotPose: S = {
+  render: () => {
+    const { points } = warehouse()
+    return (
+      <PointCloud
+        label="Site map, Patrol dog 7F3A"
+        points={points}
+        colorBy="none"
+        robotPose={{ x: 4.5, y: -1.2, yaw: 0.35 }}
+        staleAfterMs={null}
+      />
     )
   },
 }

@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`point-cloud` 0.65.0:** points with a class (`classes`, a `Uint8Array` with one `pointCloudClass` per point: 1 danger, 2 a tracked person, 3 warning, 0 none) are drawn in that class's colour (the danger, annotate-predicted and warning tokens; LinkText, Highlight and GrayText under forced colours) and 1.6× larger, with a legend over the view naming each class and each class's count in the screen-reader summary. For a fire-detection console that marks a fire and the people near it on the site's cloud. New `pointCloudClassCounts`.
+- **`point-cloud` 0.65.0:** a robot moving through a fixed map: `robotPose` (`{ x, y, yaw }`, metres and radians counter-clockwise from +x, REP 103) places the footprint on points given in the map's frame; the footprint and the grid go in their own buffer, so a pose at odometry rate re-uploads neither the cloud nor moves the camera. Without `robotPose` the view is as before: the robot at the origin, facing x. New `pointCloudRobotLines` (exported) and labels `robotAt`, `classes`, `classCount`, `legend`.
+- **`labels-zh-tw` 0.65.0:** the new point-cloud labels.
+
 ## 0.64.1 · 2026-12-01
 
 ### Fixed

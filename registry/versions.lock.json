@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.64.0",
-    "hash": "7c8af112867ddb24"
+    "version": "0.65.0",
+    "hash": "cdce4d44e2a161b0"
   },
   "ros": {
     "version": "0.64.0",
@@ -504,8 +504,8 @@
     "hash": "bb311276105615df"
   },
   "point-cloud": {
-    "version": "0.64.0",
-    "hash": "b14a9e83f087e411"
+    "version": "0.65.0",
+    "hash": "a5a5b81edc97578c"
   },
   "robot-model": {
     "version": "0.64.0",
