@@ -5,7 +5,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
-- **`action-rail-shell` 0.65.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For a monitoring console whose camera tiles in the leading column should be as large as the site map in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
+- **`action-rail-shell` 0.65.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For pictures beside the main view: camera tiles, thumbnails or a second map, as large as what is in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
 - **`agent-skill` 0.65.0:** the design language gives the leading column's widths.
 
 ## 0.64.1 · 2026-12-01
