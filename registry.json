@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "The new annotated-image zoom labels: zoomIn, zoomOut, fit, actualSize, zoomLevel and zoomKeys."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
@@ -7413,7 +7418,11 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/skeleton"
+        "@syncrobotic/skeleton",
+        "@syncrobotic/button",
+        "@syncrobotic/button-group",
+        "@syncrobotic/viewport-overlay",
+        "@syncrobotic/math"
       ],
       "files": [
         {
@@ -7423,8 +7432,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.67.0",
         "changelog": [
+          {
+            "version": "0.67.0",
+            "date": "2026-12-02",
+            "note": "`zoom` (`true` or `{ max }`, default 8×): wheel, pinch and drag zoom and pan in place; buttons and keys (+, −, 0 fit, 1 for 1:1, arrows) on a focusable picture; the level read out. Strokes keep their width. Off by default, markup unchanged. Issue #518."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

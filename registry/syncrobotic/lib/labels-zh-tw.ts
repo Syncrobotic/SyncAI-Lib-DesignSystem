@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.66.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.67.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -587,6 +587,12 @@ export const annotatedImageLabels = {
   layers: (names: string[]) => `圖層：${list(names)}`,
   loading: "正在載入圖片",
   failed: "無法載入圖片",
+  zoomIn: "放大",
+  zoomOut: "縮小",
+  fit: "顯示整張圖片",
+  actualSize: "實際像素 1:1",
+  zoomLevel: (percent: number) => `${percent}%`,
+  zoomKeys: "加號和減號縮放，0 顯示整張圖片，1 顯示實際像素，方向鍵移動圖片。",
 }
 
 export const annotationLegendLabels = {

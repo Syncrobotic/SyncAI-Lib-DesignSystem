@@ -1,5 +1,6 @@
 import * as React from "react"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { createHash } from "node:crypto"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { AnnotatedImage, AnnotationLegend, type Annotation } from "@/registry/syncrobotic/ui/annotated-image"
 
@@ -290,5 +291,304 @@ describe("AnnotatedImage, linked from outside", () => {
     expect(active).toHaveBeenLastCalledWith("spill")
     fireEvent.pointerLeave(spill, { pointerType: "mouse" })
     expect(active).toHaveBeenLastCalledWith(null)
+  })
+})
+
+describe("AnnotatedImage zoom", () => {
+  // The frame is 320 × 240 on screen: the 640 × 480 picture fitted is half its size, so 1:1 is 2× the fitted size.
+  const frameBox = () =>
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue({
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: 320,
+      bottom: 240,
+      width: 320,
+      height: 240,
+      toJSON: () => ({}),
+    })
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.useRealTimers()
+  })
+
+  const marked: Annotation[] = [
+    ...annotations.map((a) => (a.id === "person" ? { ...a, description: "In the text: a person" } : a)),
+    {
+      id: "old",
+      kind: "previous",
+      label: "spill",
+      shape: {
+        type: "polygon",
+        points: [
+          [1, 2],
+          [30, 4],
+          [5, 60],
+        ],
+      },
+    },
+  ]
+  const hash = (html: string) =>
+    createHash("sha256")
+      .update(html.replace(/_r_[0-9a-z]+_/g, "ID"))
+      .digest("hex")
+  // jsdom's WheelEvent drops the mouse fields (position, Ctrl), so the test builds the event the browser would send.
+  const wheel = (el: Element, init: { deltaY: number; clientX: number; clientY: number; ctrlKey?: boolean }) => {
+    const e = Object.assign(new Event("wheel", { bubbles: true, cancelable: true }), {
+      deltaMode: 0,
+      ctrlKey: false,
+      metaKey: false,
+      ...init,
+    })
+    let passed = true
+    act(() => {
+      passed = el.dispatchEvent(e)
+    })
+    return passed
+  }
+  const stage = () => document.querySelector<HTMLElement>("[data-slot=annotated-image-stage]")!
+  const frame = () => document.querySelector<HTMLElement>("[data-slot=annotated-image-frame]")!
+  const zoomed = (props: Partial<React.ComponentProps<typeof AnnotatedImage>> = {}) => (
+    <AnnotatedImage src={src} width={640} height={480} label="Camera 2" annotations={annotations} zoom {...props} />
+  )
+
+  it("is off by default: the markup is byte for byte what it was before zoom (0.64.0), with zoom={false} too", () => {
+    // Hashes of 0.64.0's markup (useId values masked). A change here changes every page that does not ask for zoom.
+    const plain = { src, width: 640, height: 480, label: "Camera 2", annotations: marked }
+    const before = {
+      plain: "fe8389028a847309f3513309a819f1f4c8fed5e53e6f7d68fbdbc67fe55c9c2f",
+      selectable: "09fc95699fb987b6f9b09e6d30e88db35cfcf0af6af6f52f9307f480adfe62bc",
+    }
+    for (const zoom of [undefined, false]) {
+      const a = render(<AnnotatedImage {...plain} overlays={[{ src, label: "Depth" }]} zoom={zoom} />)
+      expect(hash(a.container.innerHTML)).toBe(before.plain)
+      expect(a.container.querySelectorAll("[tabindex], button")).toHaveLength(0)
+      cleanup()
+      const b = render(
+        <AnnotatedImage
+          {...plain}
+          selectedId="fork"
+          highlighted={["person"]}
+          onSelectedChange={() => {}}
+          showLabels="selected"
+          zoom={zoom}
+        />,
+      )
+      expect(hash(b.container.innerHTML)).toBe(before.selectable)
+      cleanup()
+    }
+  })
+
+  it("is a focusable picture with its name, the keys described, and four named buttons", () => {
+    render(zoomed())
+    const img = screen.getByRole("img", { name: /^Camera 2\. 3 annotations/ })
+    expect(img.tabIndex).toBe(0)
+    // Its focus ring is drawn over the picture, after it, since its own outline would sit under the zoomed stage.
+    expect(img.nextElementSibling!.className).toMatch(/peer-focus-visible:block/)
+    expect(document.getElementById(img.getAttribute("aria-describedby")!)!.textContent).toMatch(/^Plus and minus zoom/)
+    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual([
+      "Zoom in",
+      "Zoom out",
+      "Show the whole picture",
+      "Actual pixels, 1:1",
+    ])
+    expect(screen.getByRole("button", { name: "Actual pixels, 1:1" }).textContent).toBe("1:1")
+    // Fitted: nothing to zoom out of, and the stage is the frame.
+    expect(screen.getByRole("button", { name: "Zoom out" }).hasAttribute("disabled")).toBe(true)
+    expect(stage().style.width).toBe("100%")
+    expect(stage().style.left).toBe("0%")
+  })
+
+  it("buttons zoom in and out around the centre, fit, and show 1:1; zoom stops at `max`", () => {
+    frameBox()
+    render(zoomed({ zoom: { max: 3 } }))
+    const button = (name: string) => screen.getByRole("button", { name })
+    fireEvent.click(button("Zoom in"))
+    expect(stage().style.width).toBe("150%")
+    expect(stage().style.left).toBe("-25%")
+    fireEvent.click(button("Zoom in"))
+    fireEvent.click(button("Zoom in"))
+    expect(stage().style.width).toBe("300%")
+    expect(button("Zoom in").hasAttribute("disabled")).toBe(true)
+    fireEvent.click(button("Zoom out"))
+    expect(stage().style.width).toBe("200%")
+    fireEvent.click(button("Show the whole picture"))
+    expect(stage().style.width).toBe("100%")
+    // 1:1: one pixel of the 640 px picture to one CSS pixel of the 320 px frame.
+    fireEvent.click(button("Actual pixels, 1:1"))
+    expect(stage().style.width).toBe("200%")
+  })
+
+  it("1:1 is reachable past `max`, and never smaller than fitted", () => {
+    frameBox()
+    const { rerender } = render(zoomed({ zoom: { max: 1.5 } }))
+    fireEvent.click(screen.getByRole("button", { name: "Actual pixels, 1:1" }))
+    expect(stage().style.width).toBe("200%")
+    // A picture smaller than its frame: 1:1 would shrink it, so it stays fitted.
+    rerender(zoomed({ src: `${src}#small`, width: 160, height: 120 }))
+    fireEvent.click(screen.getByRole("button", { name: "Actual pixels, 1:1" }))
+    expect(stage().style.width).toBe("100%")
+  })
+
+  it("keys on the picture: + and - zoom, 1 shows 1:1, 0 fits, arrows pan only when zoomed and stop at the edge", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    // Fitted, the arrows are left to the page.
+    expect(fireEvent.keyDown(f, { key: "ArrowRight" })).toBe(true)
+    expect(fireEvent.keyDown(f, { key: "+" })).toBe(false)
+    expect(stage().style.width).toBe("150%")
+    fireEvent.keyDown(f, { key: "-" })
+    expect(stage().style.width).toBe("100%")
+    fireEvent.keyDown(f, { key: "=" })
+    fireEvent.keyDown(f, { key: "1" })
+    expect(stage().style.width).toBe("200%")
+    expect(stage().style.left).toBe("-50%")
+    expect(fireEvent.keyDown(f, { key: "ArrowRight" })).toBe(false)
+    // A fifth of the frame: 64 px.
+    expect(stage().style.left).toBe("-70%")
+    for (let i = 0; i < 5; i++) fireEvent.keyDown(f, { key: "ArrowRight" })
+    // The right edge of the picture stays on the frame's right edge.
+    expect(stage().style.left).toBe("-100%")
+    for (let i = 0; i < 9; i++) fireEvent.keyDown(f, { key: "ArrowUp" })
+    expect(stage().style.top).toBe("0%")
+    // With a modifier the keys are the browser's.
+    expect(fireEvent.keyDown(f, { key: "0", ctrlKey: true })).toBe(true)
+    fireEvent.keyDown(f, { key: "0" })
+    expect(stage().style.width).toBe("100%")
+    expect(stage().style.left).toBe("0%")
+  })
+
+  it("buttons and keys glide; the wheel and a drag follow the hand", () => {
+    frameBox()
+    render(zoomed())
+    fireEvent.keyDown(frame(), { key: "+" })
+    expect(stage().className).toMatch(/transition-\[width,height,left,top\].*motion-reduce:transition-none/)
+    wheel(frame(), { deltaY: -100, ctrlKey: true, clientX: 160, clientY: 120 })
+    expect(stage().className).not.toMatch(/transition/)
+  })
+
+  it("the wheel zooms around the pointer once the picture has focus or with Ctrl, and scrolls the page otherwise", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    expect(wheel(f, { deltaY: -100, clientX: 0, clientY: 0 })).toBe(true)
+    expect(stage().style.width).toBe("100%")
+    act(() => f.focus())
+    // Fitted, zooming out is the page's scroll.
+    expect(wheel(f, { deltaY: 100, clientX: 0, clientY: 0 })).toBe(true)
+    expect(wheel(f, { deltaY: -100, clientX: 0, clientY: 0 })).toBe(false)
+    // Around the top-left corner: the corner stays put.
+    expect(parseFloat(stage().style.width)).toBeCloseTo(Math.exp(0.2) * 100)
+    expect(parseFloat(stage().style.left)).toBeCloseTo(0)
+    expect(parseFloat(stage().style.top)).toBeCloseTo(0)
+    act(() => f.blur())
+    // The picture's point under the pointer stays under it.
+    const under = () => (100 - parseFloat(stage().style.left)) / parseFloat(stage().style.width)
+    const before = under()
+    wheel(f, { deltaY: -100, ctrlKey: true, clientX: 320, clientY: 240 })
+    expect(parseFloat(stage().style.width)).toBeCloseTo(Math.exp(0.4) * 100)
+    expect(under()).toBeCloseTo(before)
+  })
+
+  it("a drag pans a zoomed picture and its click does not select; a press that does not move still selects", () => {
+    frameBox()
+    const changed = vi.fn()
+    render(zoomed({ onSelectedChange: changed }))
+    const f = frame()
+    const person = screen.getByRole("button", { name: "person, predicted, 0.92" })
+    // Fitted, a drag is left to the page.
+    fireEvent.pointerDown(person, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
+    fireEvent.pointerMove(person, { pointerId: 1, clientX: 50, clientY: 100 })
+    fireEvent.pointerUp(person, { pointerId: 1, clientX: 50, clientY: 100 })
+    expect(stage().style.left).toBe("0%")
+    fireEvent.keyDown(f, { key: "1" })
+    expect(stage().style.left).toBe("-50%")
+    fireEvent.pointerDown(person, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
+    fireEvent.pointerMove(person, { pointerId: 1, clientX: 68, clientY: 100 })
+    fireEvent.pointerUp(person, { pointerId: 1, clientX: 68, clientY: 100 })
+    fireEvent.click(person)
+    // 32 px of a 320 px frame is 10 % of it.
+    expect(stage().style.left).toBe("-60%")
+    expect(changed).not.toHaveBeenCalled()
+    fireEvent.pointerDown(person, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
+    fireEvent.pointerMove(person, { pointerId: 1, clientX: 102, clientY: 100 })
+    fireEvent.pointerUp(person, { pointerId: 1, clientX: 102, clientY: 100 })
+    fireEvent.click(person)
+    expect(changed).toHaveBeenCalledWith("person")
+  })
+
+  it("two pointers pinch around their middle, fitted or not", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    fireEvent.pointerDown(f, { pointerId: 1, pointerType: "touch", clientX: 140, clientY: 120 })
+    fireEvent.pointerDown(f, { pointerId: 2, pointerType: "touch", clientX: 180, clientY: 120 })
+    fireEvent.pointerMove(f, { pointerId: 2, pointerType: "touch", clientX: 220, clientY: 120 })
+    // From 40 px apart to 80: twice the size, around the middle of the fingers.
+    expect(stage().style.width).toBe("200%")
+    expect(parseFloat(stage().style.left)).toBeCloseTo(-43.75)
+    fireEvent.pointerUp(f, { pointerId: 1, pointerType: "touch" })
+    fireEvent.pointerUp(f, { pointerId: 2, pointerType: "touch" })
+  })
+
+  it("the same <img>, no other request; the marks' strokes keep their width on screen", () => {
+    frameBox()
+    const { container } = render(zoomed({ selectedId: "fork" }))
+    const img = container.querySelector("img")!
+    const strokes = () =>
+      [...container.querySelectorAll("svg[aria-hidden] path")].map(
+        (p) => `${p.getAttribute("stroke-width")} ${p.getAttribute("vector-effect")}`,
+      )
+    const before = strokes()
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
+    expect(container.querySelector("img")).toBe(img)
+    expect(container.querySelectorAll("img")).toHaveLength(1)
+    expect(img.getAttribute("src")).toBe(src)
+    expect(container.querySelector("a")).toBeNull()
+    // The marks are drawn in the stage, which grows with the zoom; every stroke is non-scaling, at its own width.
+    expect(stage().contains(container.querySelector("svg[aria-hidden]"))).toBe(true)
+    expect(strokes()).toEqual(before)
+    expect(before.every((s) => s.endsWith("non-scaling-stroke"))).toBe(true)
+  })
+
+  it("starts fitted again when `src` changes", () => {
+    frameBox()
+    const { rerender } = render(zoomed())
+    fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
+    expect(stage().style.width).toBe("150%")
+    rerender(zoomed({ src: `${src}#next` }))
+    expect(stage().style.width).toBe("100%")
+    expect(screen.getByRole("button", { name: "Zoom out" }).hasAttribute("disabled")).toBe(true)
+  })
+
+  it("says the zoom level politely once it settles, in percent of the picture's own pixels", () => {
+    frameBox()
+    vi.useFakeTimers()
+    render(zoomed({ labels: { zoomLevel: (n) => `${n}%!` } }))
+    const live = document.querySelector("[data-slot=annotated-image-zoom-level]")!
+    expect(live.getAttribute("aria-live")).toBe("polite")
+    fireEvent.keyDown(frame(), { key: "+" })
+    fireEvent.keyDown(frame(), { key: "+" })
+    act(() => vi.advanceTimersByTime(400))
+    expect(live.textContent).toBe("")
+    fireEvent.keyDown(frame(), { key: "1" })
+    act(() => vi.advanceTimersByTime(500))
+    // Fitted, the 640 px picture is 320 px wide (50 %); 1:1 is 100 %. Only the level it settled on is said.
+    expect(live.textContent).toBe("100%!")
+  })
+
+  it("an annotation reached by the keyboard while zoomed in is moved into view", () => {
+    frameBox()
+    vi.spyOn(Element.prototype, "matches").mockReturnValue(true)
+    render(zoomed({ onSelectedChange: () => {} }))
+    fireEvent.keyDown(frame(), { key: "1" })
+    fireEvent.keyDown(frame(), { key: "0", ctrlKey: true })
+    expect(stage().style.left).toBe("-50%")
+    // The person's box is at 100–180 px of 640, left of the 1:1 view (the middle half).
+    act(() => screen.getByRole("button", { name: "person, predicted, 0.92" }).focus())
+    expect(stage().style.left).toBe("0%")
   })
 })
