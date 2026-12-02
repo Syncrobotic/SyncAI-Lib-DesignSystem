@@ -2,7 +2,9 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.66.0 · 2026-12-02
+
+Wider rooms for pictures: the action rail's leading column and the dialog grow for cameras and maps, the rail's primary can carry danger, and the point cloud shows a detector's classes and a robot moving through a fixed map.
 
 ### Added
 - **`action-rail-shell` 0.66.0:** the leading column takes `width` (`ActionRailColumnWidth`): `default` 288 px as before, `wide` 480 px, or `fill`, an equal share with main. For pictures beside the main view: camera tiles, thumbnails or a second map, as large as what is in main. Both wider widths apply from 1536 px only: at 1280 px they would leave main 408 or 444 px, too narrow for a map. `panel` keeps its 360 px. Without `width` nothing changes.
@@ -12,6 +14,9 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`point-cloud` 0.66.0:** points with a class (`classes`, a `Uint8Array` with one `pointCloudClass` per point: 1 danger, 2 a tracked person, 3 warning, 0 none) are drawn in that class's colour (the danger, annotate-predicted and warning tokens; LinkText, Highlight and GrayText under forced colours) and 1.6× larger, with a legend over the view naming each class and each class's count in the screen-reader summary. For a detector's results on the cloud: a hazard it found (a fire, a spill, a blocked exit), the people it tracks, and what is near the hazard. New `pointCloudClassCounts`.
 - **`point-cloud` 0.66.0:** a robot moving through a fixed map: `robotPose` (`{ x, y, yaw }`, metres and radians counter-clockwise from +x, REP 103) places the footprint on points given in the map's frame; the footprint and the grid go in their own buffer, so a pose at odometry rate re-uploads neither the cloud nor moves the camera. Without `robotPose` the view is as before: the robot at the origin, facing x. New `pointCloudRobotLines` (exported) and labels `robotAt`, `classes`, `classCount`, `legend`.
 - **`labels-zh-tw` 0.66.0:** the new point-cloud labels.
+
+### Security
+- **Dev tooling:** `cross-spawn` 7.1.2 in the lockfile for GHSA-ghv9-86vm-4v8m (command injection on Windows; reached only through eslint and the shadcn CLI). Nothing an item installs changes.
 
 ## 0.65.0 · 2026-12-02
 

@@ -521,7 +521,7 @@
           {
             "version": "0.66.0",
             "date": "2026-12-02",
-            "note": "`pointCloudLabels`: the classes' names (危險, 追蹤到的人, 警告), each class's count, the legend's name and the robot's place on a map, for point-cloud 0.65.0."
+            "note": "`pointCloudLabels`: the classes' names (危險, 追蹤到的人, 警告), each class's count, the legend's name and the robot's place on a map, for point-cloud 0.66.0."
           },
           {
             "version": "0.65.0",
