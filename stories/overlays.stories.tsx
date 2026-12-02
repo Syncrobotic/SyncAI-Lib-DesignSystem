@@ -113,57 +113,48 @@ const RenameDialog = ({ open }: { open?: boolean }) => (
 export const DialogDefault: S = { render: () => <RenameDialog /> }
 export const DialogOpen: S = { render: () => <RenameDialog open /> }
 
-/**
- * A camera seen large (`size="media"`): up to 1280 px wide, 16 px from every edge on a phone, scrolling when the screen is
- * too short. The title row holds the close button, so it never covers the picture; the detection is drawn on the feed.
- */
-export const DialogMedia: S = {
-  render: function Render() {
-    const stream = useDemoStream()
-    return (
-      <Dialog defaultOpen>
-        <DialogTrigger asChild>
-          <Button variant="secondary">Open lobby camera</Button>
-        </DialogTrigger>
-        <DialogContent size="media">
-          <DialogHeader>
-            <DialogTitle>Lobby camera</DialogTitle>
-            <DialogDescription>Suspected fire in the middle of the lobby, seen by Dog-01.</DialogDescription>
-          </DialogHeader>
-          <CameraFeed
-            label="Front camera"
-            source="Dog-01"
-            stream={stream}
-            status={stream ? "live" : "connecting"}
-            latencyMs={180}
-            labels={stillLabels()}
-          >
-            <svg viewBox="0 0 640 360" className="size-full" aria-hidden="true">
-              <rect
-                x="250"
-                y="150"
-                width="140"
-                height="120"
-                fill="none"
-                stroke="var(--annotate-halo)"
-                strokeWidth="4"
-              />
-              <rect
-                x="250"
-                y="150"
-                width="140"
-                height="120"
-                fill="none"
-                stroke="var(--annotate-predicted)"
-                strokeWidth="2"
-              />
-            </svg>
-          </CameraFeed>
-        </DialogContent>
-      </Dialog>
-    )
-  },
+// The camera inside the dialog: its drawn stream starts when the dialog opens and stops when it closes.
+function LobbyCamera() {
+  const stream = useDemoStream()
+  return (
+    <CameraFeed
+      label="Front camera"
+      source="Dog-01"
+      stream={stream}
+      status={stream ? "live" : "connecting"}
+      latencyMs={180}
+      labels={stillLabels()}
+    >
+      <svg viewBox="0 0 640 360" className="size-full" aria-hidden="true">
+        <rect x="250" y="150" width="140" height="120" fill="none" stroke="var(--annotate-halo)" strokeWidth="4" />
+        <rect x="250" y="150" width="140" height="120" fill="none" stroke="var(--annotate-predicted)" strokeWidth="2" />
+      </svg>
+    </CameraFeed>
+  )
 }
+
+/**
+ * A camera seen large (`size="media"`): up to 1280 px wide, narrower on a short screen so the picture fits whole, 16 px
+ * from every edge. The title row holds the close button, so it never covers the picture; the detection is on the feed.
+ */
+function MediaDialog({ open }: { open?: boolean }) {
+  return (
+    <Dialog defaultOpen={open}>
+      <DialogTrigger asChild>
+        <Button variant="secondary">Open lobby camera</Button>
+      </DialogTrigger>
+      <DialogContent size="media">
+        <DialogHeader>
+          <DialogTitle>Lobby camera</DialogTitle>
+          <DialogDescription>Smoke detected near the entrance, seen by Dog-01.</DialogDescription>
+        </DialogHeader>
+        <LobbyCamera />
+      </DialogContent>
+    </Dialog>
+  )
+}
+export const DialogMedia: S = { render: () => <MediaDialog /> }
+export const DialogMediaOpen: S = { render: () => <MediaDialog open /> }
 
 const DeleteConfirm = ({ open }: { open?: boolean }) => (
   <AlertDialog defaultOpen={open}>
