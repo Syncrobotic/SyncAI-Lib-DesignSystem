@@ -1541,6 +1541,8 @@ const entries: Record<string, Entry> = {
       "For a live cloud, fix `colorRange` so a colour means the same height from one scan to the next, and pass `receivedAt` from the message's stamp: a cloud not replaced within `staleAfterMs` (3 s by default) says Stale instead of passing for live. A cloud that is not live (a saved map, a scan from a file) takes `staleAfterMs={null}`.",
       'Give `label` the sensor and the robot ("Front lidar, Patrol dog 7F3A"); screen readers hear it as the view\'s name, with the point count and the extent in metres as its description.',
       "Keep `pointSize` at 2 px for dense clouds; 3–4 px for sparse ones. Up to about 500,000 points stay smooth to turn: thin larger clouds before passing them (a voxel grid in the app).",
+      "Points that need someone take a class (`classes`, one `pointCloudClass` per point: danger for a hazard a detector found, a tracked person, warning for what is near it): each is drawn in its colour and larger, named in a legend over the view and counted in the summary. With classes, colour by `none`: the tracked-person ink is the accent, and a height or intensity ramp in the same hue would hide it. Leave the rest at 0.",
+      "For a robot moving through a fixed map, pass the points in the map's frame and `robotPose` (metres, yaw in radians counter-clockwise from +x, REP 103: `poseOf(msg).position` and `quaternionToYaw(poseOf(msg).orientation)` from `ros`). The footprint follows the pose; the camera does not. Without it the points are the robot's own frame.",
       "Bottom left holds Reset view and Fit, so the emergency stop keeps the bottom right.",
     ],
   },
