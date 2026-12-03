@@ -1270,6 +1270,7 @@ export const actionRailShellLabels = {
   moreActions: "更多動作",
   headerMore: "更多",
   skip: "跳到主要內容",
+  renameTitle: "重新命名",
 }
 
 // status-pages: one object per page.

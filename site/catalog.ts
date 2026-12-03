@@ -61,6 +61,7 @@ export type StoryFile =
   | "filter-form"
   | "filters"
   | "search-field"
+  | "inline-edit"
   | "theme-toggle"
   | "route-progress"
   | "data-pieces"
@@ -686,6 +687,16 @@ const entries: Record<string, Entry> = {
       "Text is 16 px so iOS does not zoom on focus.",
       "Disabled is a grey field with readable text, not a faded one, and the hint says why it cannot be changed.",
       "An error is a state change: the edge turns danger and 2 px at --motion-fast, the message appears with an icon in the hint's place. Never shake; on submit, move focus to the first field in error.",
+    ],
+  },
+  "inline-edit": {
+    group: "Inputs",
+    examples: { file: "inline-edit", prefix: "InlineEdit" },
+    rules: [
+      "For one short name renamed where it is shown: a page title, a dataset or a robot's name. A form's fields stay Inputs with labels; never a page of these.",
+      "At rest it is the text itself: no edge and no icon, only the hover fill. Give it the type of the text it replaces through `className`, so the field opens at the same size and nothing moves.",
+      "An empty or unchanged value saves nothing. Check the name in `onChange`, and say why a rejected one was refused in a toast, keeping the old name.",
+      "`label` says what editing does (Rename dataset): it names the field and describes the text at rest.",
     ],
   },
   "input-group": {
@@ -1921,6 +1932,11 @@ const keyboard: Record<string, [string, string][]> = {
     ],
     ["`Esc`", "Close the drawer and return to its button"],
   ],
+  "inline-edit": [
+    ["`Enter` / `F2`", "On the text, edit it"],
+    ["`Enter`", "In the field, save"],
+    ["`Esc`", "In the field, put the text back"],
+  ],
   "search-field": [
     ["`/`", "Focus the search box from anywhere on the page, except while typing in a field"],
     ["`Enter`", "Open the results page with the query"],
@@ -2347,6 +2363,7 @@ const ordered = [
   ...["search-field", "filters", "filter-form", "chip-group", "facets"],
   ...[
     "input",
+    "inline-edit",
     "input-group",
     "number-field",
     "textarea",

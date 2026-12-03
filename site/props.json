@@ -7397,6 +7397,37 @@
    "inherits": []
   }
  ],
+ "inline-edit": [
+  {
+   "name": "InlineEdit",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The saved text. The component shows it and never keeps its own copy once editing ends."
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": true,
+     "description": "Called once on Enter or blur with the trimmed new text; not when it is empty or unchanged."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What editing does (\"Rename dataset\"): the field's name, and the button's description at rest."
+    },
+    {
+     "name": "maxLength",
+     "type": "number",
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
  "input": [
   {
    "name": "Input",
