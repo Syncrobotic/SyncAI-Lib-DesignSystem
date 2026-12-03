@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.69.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.70.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -708,6 +708,9 @@ export const imageGridLabels = {
   broken: "無法載入",
   reveal: "顯示圖片",
   viewLarger: (name: string) => `放大檢視 ${name}`,
+  pick: (name: string) => `選取 ${name}`,
+  picking: "正在選取圖片",
+  pickingDone: "已結束選取",
   previous: "上一張",
   next: "下一張",
   close: "關閉",

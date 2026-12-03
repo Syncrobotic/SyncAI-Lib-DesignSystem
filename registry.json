@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "`imageGridLabels.pick` (選取 {name}), `picking` (正在選取圖片) and `pickingDone` (已結束選取), for ImageGrid's `multiple-on-demand`."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -7410,8 +7415,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "`selection=\"multiple-on-demand\"`: a tile opens the picture until its corner check (\"Pick {name}\") is pressed; then tiles toggle (Shift for a range) until the last pick is cleared. New labels `pick`, `picking`, `pickingDone`. Other modes unchanged. Issue #535."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

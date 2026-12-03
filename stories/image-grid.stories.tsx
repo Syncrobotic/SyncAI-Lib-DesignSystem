@@ -151,6 +151,44 @@ function PickMany() {
 /** Pick many: the frames to send for labelling. Each tile is a toggle (aria-pressed). */
 export const ImageGridPickMany: S = { render: () => <PickMany /> }
 
+function PickOnDemand({ initial = [] }: { initial?: string[] }) {
+  const items = frames(12)
+  const [picked, setPicked] = React.useState<string[]>(initial)
+  return (
+    <div className="flex flex-col gap-3">
+      {/* The app's action bar, from the picked count; it shows only while picking. */}
+      <div className="flex h-(--h-md) items-center justify-between gap-2">
+        <p className="text-sm font-medium tabular-nums">
+          {picked.length > 0 ? `${picked.length} selected` : "12 pictures"}
+        </p>
+        {picked.length > 0 && (
+          <Button variant="ghost" size="sm" onClick={() => setPicked([])}>
+            Clear
+          </Button>
+        )}
+      </div>
+      <ImageGrid
+        label="Images in Forklift aisles v3"
+        items={items}
+        selection="multiple-on-demand"
+        selected={picked}
+        onSelectedChange={setPicked}
+      />
+    </div>
+  )
+}
+
+/**
+ * Pick on demand, as photo apps do: a tile opens the lightbox until its corner check is pressed. While anything is picked,
+ * a tile toggles its pick (Shift for a range) and the corner button opens it; clearing the last pick goes back to opening.
+ */
+export const ImageGridPickOnDemand: S = { render: () => <PickOnDemand /> }
+
+/** Pick on demand, two picked: the grid is picking, and the app's bar shows the count. */
+export const ImageGridPickOnDemandPicking: S = {
+  render: () => <PickOnDemand initial={["aisle-0002.jpg", "aisle-0005.jpg"]} />,
+}
+
 /** Just uploaded: one row that scrolls sideways and snaps to each picture. */
 export const ImageGridStripAfterUpload: S = {
   render: () => (

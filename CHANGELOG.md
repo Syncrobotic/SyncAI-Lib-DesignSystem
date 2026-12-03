@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`image-grid` 0.70.0:** `selection="multiple-on-demand"`, picking as photo apps do. With nothing picked, a tile opens the picture (`onOpen` or the lightbox) exactly as `"none"` does, and a corner check ("Pick {name}", a real button in the Tab order after its tile) shows on hover, on focus and always on touch (36 px with a mouse, 44 on touch). Pressing it picks the tile and starts picking: tiles become pressed toggles, Shift+click picks a range, and the corner button opens the picture, as `"multiple"`. Clearing the last pick goes back to opening. Entering and leaving are read out politely. Selection is the same `selected` / `defaultSelected` / `onSelectedChange` as `"multiple"`, so the app shows its action bar from `selected.length`. New labels `pick`, `picking`, `pickingDone`. `none`, `single` and `multiple` are unchanged. Issue #535.
+- **`labels-zh-tw` 0.70.0:** `imageGridLabels.pick` (選取 {name}), `picking` and `pickingDone`.
+
 ## 0.69.0 · 2026-12-03
 
 Interactions finish where the hand left them: a dismissed toast keeps moving, a dropped item settles from where it was let go, and a focused picture leaves the digit keys to the page. Tests and stories now cover every controlled block, and a title can be renamed in place.
