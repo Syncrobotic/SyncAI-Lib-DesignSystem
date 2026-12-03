@@ -1,4 +1,4 @@
-// @syncrobotic/sortable v0.64.0 · update: npx shadcn add @syncrobotic/sortable --overwrite
+// @syncrobotic/sortable v0.69.0 · update: npx shadcn add @syncrobotic/sortable --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,6 +12,7 @@ import {
   TouchSensor,
   useSensor,
   useSensors,
+  type Active,
   type DragEndEvent,
   type UniqueIdentifier,
 } from "@dnd-kit/core"
@@ -55,6 +56,9 @@ type ListCtx = {
 const SortableListContext = React.createContext<ListCtx | null>(null)
 // Whether a drag overlay follows the pointer; without one the item itself does.
 const OverlayContext = React.createContext(false)
+// Where the item dragged without an overlay was let go, so it settles into its place from there instead of jumping.
+type Drop = { id: UniqueIdentifier; left: number; top: number }
+const DropContext = React.createContext<((id: UniqueIdentifier) => Drop | null) | null>(null)
 const noop = () => () => {}
 
 export type SortableLabels = {
@@ -153,7 +157,20 @@ export function Sortable<T>({
     onValueChange(arrayMove(value, from, to))
     setSaid(l.moved(nameOf(id), to + 1, ids.length))
   }
+  const dropped = React.useRef<Drop | null>(null)
+  const keepDrop = (a: Active) => {
+    const at = a.rect.current.translated
+    dropped.current = at ? { id: a.id, left: at.left, top: at.top } : null
+  }
+  // Read once, by the item that was let go.
+  const takeDrop = (id: UniqueIdentifier) => {
+    const d = dropped.current
+    if (d?.id !== id) return null
+    dropped.current = null
+    return d
+  }
   const onDragEnd = (e: DragEndEvent) => {
+    keepDrop(e.active)
     setActive(null)
     if (!e.over || e.active.id === e.over.id) return
     onValueChange(arrayMove(value, ids.indexOf(e.active.id), ids.indexOf(e.over.id)))
@@ -182,7 +199,10 @@ export function Sortable<T>({
         setActive(e.active.id)
       }}
       onDragEnd={onDragEnd}
-      onDragCancel={() => setActive(null)}
+      onDragCancel={(e) => {
+        keepDrop(e.active)
+        setActive(null)
+      }}
       accessibility={{
         announcements: {
           onDragStart: ({ active }) => {
@@ -202,19 +222,24 @@ export function Sortable<T>({
       }}
     >
       <SortableListContext.Provider value={{ ids, layout, labels: l, move, freshInput, takeDrag }}>
-        <OverlayContext.Provider value={!!renderOverlay}>
-          <SortableContext items={ids} strategy={layout === "grid" ? rectSortingStrategy : verticalListSortingStrategy}>
-            <ul
-              data-slot="sortable"
-              className={cn(
-                layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2",
-                className,
-              )}
+        <DropContext.Provider value={takeDrop}>
+          <OverlayContext.Provider value={!!renderOverlay}>
+            <SortableContext
+              items={ids}
+              strategy={layout === "grid" ? rectSortingStrategy : verticalListSortingStrategy}
             >
-              {children}
-            </ul>
-          </SortableContext>
-        </OverlayContext.Provider>
+              <ul
+                data-slot="sortable"
+                className={cn(
+                  layout === "grid" ? "grid grid-cols-2 gap-2 sm:grid-cols-3" : "flex flex-col gap-2",
+                  className,
+                )}
+              >
+                {children}
+              </ul>
+            </SortableContext>
+          </OverlayContext.Provider>
+        </DropContext.Provider>
       </SortableListContext.Provider>
       {/* A move from a handle's menu, read as a drag's moves are. */}
       <div aria-live="polite" aria-atomic="true" className="sr-only">
@@ -237,9 +262,33 @@ export function SortableItem({
 }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging, newIndex } = useSortable({ id })
   const overlay = React.useContext(OverlayContext)
+  const takeDrop = React.useContext(DropContext)
+  const node = React.useRef<HTMLLIElement | null>(null)
+  // Dropped without an overlay, dnd-kit puts the item straight into its place. Start it where it was let go and ease it
+  // in, at the Move pattern's pace (instant under reduced motion, where the theme sets the tokens to 0).
+  React.useLayoutEffect(() => {
+    const el = node.current
+    if (isDragging || overlay || !el?.animate) return
+    const d = takeDrop?.(id)
+    if (!d) return
+    const now = el.getBoundingClientRect()
+    const dx = d.left - now.left
+    const dy = d.top - now.top
+    if (!dx && !dy) return
+    const cs = getComputedStyle(el)
+    const time = cs.getPropertyValue("--motion-base").trim()
+    const ms = time.endsWith("ms") ? parseFloat(time) : parseFloat(time) * 1000
+    el.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+      duration: ms || 0,
+      easing: cs.getPropertyValue("--ease-standard").trim() || undefined,
+    })
+  }, [isDragging, overlay, takeDrop, id])
   return (
     <li
-      ref={setNodeRef}
+      ref={(el) => {
+        node.current = el
+        setNodeRef(el)
+      }}
       data-slot="sortable-item"
       data-dragging={isDragging || undefined}
       // The item under the pointer moves with it, untransitioned; the others glide aside.

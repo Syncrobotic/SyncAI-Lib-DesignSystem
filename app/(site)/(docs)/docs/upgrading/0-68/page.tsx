@@ -45,7 +45,7 @@ export default function Migration068Page() {
       </div>
 
       <Pager
-        prev={{ href: "/docs/upgrading", title: "Versions and upgrades" }}
+        prev={{ href: "/docs/upgrading/0-69", title: "0.69 migration" }}
         next={{ href: "/docs/upgrading/0-63", title: "0.63 migration" }}
         trail={[
           { name: "Docs", path: "/docs" },

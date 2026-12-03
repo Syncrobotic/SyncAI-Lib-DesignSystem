@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "New `--animate-swipe-out` (swipe-out keyframes): an exit that carries on from a swipe's end, used by toast."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -521,7 +526,7 @@
           {
             "version": "0.69.0",
             "date": "2026-12-03",
-            "note": "`actionRailShellLabels.renameTitle` (重新命名)."
+            "note": "`actionRailShellLabels.renameTitle` (重新命名); annotatedImageLabels.zoomKeys names Shift+1 and Shift+0."
           },
           {
             "version": "0.68.0",
@@ -4052,8 +4057,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A swipe past the threshold keeps moving out from where the finger let go and fades on the way, instead of stopping dead and fading in place."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4697,8 +4707,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A `style` passed to ChartContainer (a height, say) adds to the series colours instead of replacing them; before, every series lost its colour."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7468,8 +7483,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Breaking (beta): fit and 1:1 are Shift+1 and Shift+0. Bare digits stay the page's, so a focused picture never takes a review screen's answer key (#530). The buttons are unchanged."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
@@ -9629,8 +9649,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Dropped without an overlay, the item eases into its place from where it was let go (mouse, touch or keyboard, or a cancel), instead of jumping there in one frame. Instant under reduced motion."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

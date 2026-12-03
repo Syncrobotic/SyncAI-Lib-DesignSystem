@@ -255,7 +255,7 @@ export const AnnotatedImageLoadErrors: S = { render: () => <Gallery /> }
 
 /**
  * Zoom in place, for details too small at the fitted size: the wheel once the picture has focus (or a trackpad pinch), a
- * pinch, the buttons, or the keys (+ and −, 0 to fit, 1 for 1:1, arrows to move). The marks grow with the picture; their
+ * pinch, the buttons, or the keys (+ and −, Shift+1 to fit, Shift+0 for 1:1, arrows to move). The marks grow with the picture; their
  * lines stay 2 px. The same picture element: nothing is fetched again, downloaded or opened in a tab.
  */
 export const AnnotatedImageZoom: S = {

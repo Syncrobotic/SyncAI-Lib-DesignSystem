@@ -46,6 +46,27 @@ import { AppShell, sampleUser } from "@/registry/syncrobotic/blocks/app-shell"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
 import { ActionRailColumnHeader, ActionRailShell } from "@/registry/syncrobotic/blocks/action-rail-shell"
 import { ActionRailWorkspaceDemo } from "./action-rail-workspace-demo"
+import { MissionSchedule } from "@/registry/syncrobotic/blocks/mission-schedule-demo"
+import { UsersInvitations } from "@/registry/syncrobotic/blocks/users-invitations-demo"
+import { UsersAuditLog } from "@/registry/syncrobotic/blocks/users-audit-log-demo"
+import { IncidentQueue } from "@/registry/syncrobotic/blocks/incident-queue-demo"
+import { IncidentDetail } from "@/registry/syncrobotic/blocks/incident-detail-demo"
+import { MaintenanceDue } from "@/registry/syncrobotic/blocks/maintenance-due-demo"
+import { MaintenanceWorkOrder } from "@/registry/syncrobotic/blocks/maintenance-work-order-demo"
+import { RolloutOverview } from "@/registry/syncrobotic/blocks/rollout-overview-demo"
+import { RolloutPlan } from "@/registry/syncrobotic/blocks/rollout-plan-demo"
+import { AgentRuns } from "@/registry/syncrobotic/blocks/agent-runs-demo"
+import { AgentTrace } from "@/registry/syncrobotic/blocks/agent-trace-demo"
+import { AgentApproval } from "@/registry/syncrobotic/blocks/agent-approval-demo"
+import { AuthPasskey } from "@/registry/syncrobotic/blocks/auth-passkey"
+import { AuthInvite } from "@/registry/syncrobotic/blocks/auth-invite"
+import { AuthTwoFactor } from "@/registry/syncrobotic/blocks/auth-2fa"
+import { AppShellMobileTabs, sampleTabs } from "@/registry/syncrobotic/blocks/app-shell-mobile-tabs"
+import {
+  AppShellControl,
+  sampleControlRobots,
+  sampleControlTabs,
+} from "@/registry/syncrobotic/blocks/app-shell-control"
 import * as React from "react"
 import { Siren } from "lucide-react"
 import {
@@ -406,5 +427,46 @@ export const AgentToolPermissionsInOwnFrame: S = {
         calls={{ items: [], total: 0 }}
       />
     </div>
+  ),
+}
+
+// Each controlled block on its demo's sample data, the clock fixed by the demo, so the picture is the same on every run.
+export const MissionScheduleScreen: S = { render: () => <MissionSchedule /> }
+export const UsersInvitationsScreen: S = { render: () => <UsersInvitations /> }
+export const UsersAuditLogScreen: S = { render: () => <UsersAuditLog /> }
+export const IncidentQueueScreen: S = { render: () => <IncidentQueue /> }
+export const IncidentDetailScreen: S = { render: () => <IncidentDetail /> }
+export const MaintenanceDueScreen: S = { render: () => <MaintenanceDue /> }
+export const MaintenanceWorkOrderScreen: S = { render: () => <MaintenanceWorkOrder /> }
+export const RolloutOverviewScreen: S = { render: () => <RolloutOverview /> }
+export const RolloutPlanScreen: S = { render: () => <RolloutPlan /> }
+export const AgentRunsScreen: S = { render: () => <AgentRuns /> }
+export const AgentTraceScreen: S = { render: () => <AgentTrace /> }
+export const AgentApprovalScreen: S = { render: () => <AgentApproval /> }
+export const AuthPasskeyScreen: S = { render: () => <AuthPasskey /> }
+export const AuthInviteScreen: S = { render: () => <AuthInvite /> }
+export const AuthTwoFactorScreen: S = { render: () => <AuthTwoFactor /> }
+
+// The phone shells, with a short page each: the fleet console's tabs, and the app that controls one robot.
+const page = <p className="py-6 text-sm text-muted-foreground">Patrol dog 7F3A is on round 4 of 6 at the North gate.</p>
+export const AppShellMobileTabsScreen: S = {
+  render: () => (
+    <AppShellMobileTabs
+      product="Fleet console"
+      tabs={sampleTabs}
+      defaultTab="robots"
+      onSearch={() => {}}
+      user={sampleUser}
+      onUserClick={() => {}}
+    >
+      {page}
+    </AppShellMobileTabs>
+  ),
+}
+export const AppShellControlScreen: S = {
+  render: () => (
+    <AppShellControl robots={sampleControlRobots} tabs={sampleControlTabs} updated="14:06:31" onStop={() => {}}>
+      {page}
+    </AppShellControl>
   ),
 }

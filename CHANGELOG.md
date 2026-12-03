@@ -2,12 +2,26 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.69.0 · 2026-12-03
+
+Interactions finish where the hand left them: a dismissed toast keeps moving, a dropped item settles from where it was let go, and a focused picture leaves the digit keys to the page. Tests and stories now cover every controlled block, and a title can be renamed in place.
+
+### Breaking
+- **`annotated-image` 0.69.0 (beta):** with `zoom`, fit is Shift+1 and 1:1 is Shift+0 (as in design tools); the bare digits 0 and 1 no longer zoom. A focused picture took 1 from a review screen that answers with digits, and Enter then saved the earlier answer as a person's decision (#530). The fit and 1:1 buttons are unchanged, and `zoomKeys` names the new keys. If your own help text says 0 or 1, change it.
+- Migration: /docs/upgrading/0-69.
 
 ### Added
 - **`inline-edit` 0.69.0 (new, beta):** `InlineEdit`, text renamed where it is shown. At rest it is the text itself, a button with no edge or field look (only the hover fill and the focus ring), named by the text and described by `label`; a click, Enter or F2 turns it into an Input of the same type and size (`className` sets both), focused with the text selected, which grows as it is typed. Enter or leaving the field saves, Esc puts the text back (stopped there, so a page's Esc waits). `onChange` gets the trimmed text once, never when it is empty or unchanged. Controlled by `value`. For Syncrobotic/SyncAI-App-Annotator#148.
 - **`action-rail-shell` 0.69.0:** `onTitleChange` makes the top bar's title an InlineEdit: it reads exactly as the plain title until it is edited, keeps its 16 px bold, still truncates, and still sets how much room the header items leave it before they fold. New label `renameTitle` ("Rename"), the field's name. `title` stays a string; without `onTitleChange` nothing changes.
-- **`labels-zh-tw` 0.69.0:** `actionRailShellLabels.renameTitle` (重新命名).
+- **`labels-zh-tw` 0.69.0:** `actionRailShellLabels.renameTitle` (重新命名); `annotatedImageLabels.zoomKeys` names Shift+1 and Shift+0.
+
+### Fixed
+- **`toast` 0.69.0:** a swipe that dismisses keeps moving out the way the finger went and fades on the way, instead of stopping where it was let go and fading in place. Reduced motion: it goes at once. Uses the theme's new `--animate-swipe-out` (`syncrobotic-theme` 0.69.0).
+- **`sortable` 0.69.0:** an item dropped without an overlay eases into its place from where it was let go, instead of jumping there in one frame (26 px on a phone in the waypoints example). Mouse, touch, keyboard and a cancelled drag alike; instant under reduced motion. With `renderOverlay`, the overlay's drop animation is unchanged.
+- **`chart` 0.69.0:** a `style` passed to `ChartContainer` (a height, say) no longer replaces the series colour variables, which left every series without its colour. Found while raising its tests.
+
+### Changed
+- **Tests and stories:** the 21 controlled blocks without a story have one (23 stories, dark and light, axe-checked), so visual regression now guards them; questionnaire, autocomplete, chart, scroll-area and phone-input are tested to 93–100 % of their lines and branches, and navigation-menu, tray, dock, skeleton, theme-change, file-type and agent-skill have tests of their own (2832 → 2916 tests).
 
 ## 0.68.0 · 2026-12-02
 

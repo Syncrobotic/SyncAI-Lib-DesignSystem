@@ -1,4 +1,4 @@
-// @syncrobotic/chart v0.64.0 · update: npx shadcn add @syncrobotic/chart --overwrite
+// @syncrobotic/chart v0.69.0 · update: npx shadcn add @syncrobotic/chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -104,6 +104,7 @@ export function ChartContainer({
   className,
   children,
   label,
+  style,
   ...props
 }: React.ComponentProps<"div"> & {
   config: ChartConfig
@@ -120,7 +121,8 @@ export function ChartContainer({
         data-slot="chart"
         role="figure"
         aria-label={label}
-        style={vars}
+        // The product's own style adds to the series colours, never replaces them.
+        style={{ ...vars, ...style }}
         className={cn(
           "h-64 w-full animate-fade-in text-xs",
           // Recessive frame: muted axis text, hairline grid, no axis lines; the data carries the contrast.

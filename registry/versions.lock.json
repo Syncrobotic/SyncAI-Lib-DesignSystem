@@ -1,7 +1,7 @@
 {
   "syncrobotic-theme": {
-    "version": "0.64.0",
-    "hash": "044b0f13f9782fbd"
+    "version": "0.69.0",
+    "hash": "90c54579e7dacd20"
   },
   "cn": {
     "version": "0.53.0",
@@ -41,7 +41,7 @@
   },
   "labels-zh-tw": {
     "version": "0.69.0",
-    "hash": "871fa7e1db90c2c7"
+    "hash": "b9154fd678198c57"
   },
   "ros": {
     "version": "0.64.0",
@@ -264,8 +264,8 @@
     "hash": "ebe07950a489ba1f"
   },
   "toast": {
-    "version": "0.64.0",
-    "hash": "c4b409fbb83e3a7c"
+    "version": "0.69.0",
+    "hash": "0c458662baf850bf"
   },
   "empty-state": {
     "version": "0.64.0",
@@ -316,8 +316,8 @@
     "hash": "1a6fdbf5e451c183"
   },
   "chart": {
-    "version": "0.64.0",
-    "hash": "d8dde54f1016935d"
+    "version": "0.69.0",
+    "hash": "28e179dc6343a79c"
   },
   "streaming-chart": {
     "version": "0.64.0",
@@ -480,8 +480,8 @@
     "hash": "2c762383125a750b"
   },
   "annotated-image": {
-    "version": "0.68.0",
-    "hash": "cb55fca9d9cb437a"
+    "version": "0.69.0",
+    "hash": "187879f26a917bb5"
   },
   "grounded-text": {
     "version": "0.64.0",
@@ -596,8 +596,8 @@
     "hash": "3fe1eadb5f23f276"
   },
   "sortable": {
-    "version": "0.64.0",
-    "hash": "b5be5c945febd930"
+    "version": "0.69.0",
+    "hash": "fe16113abc1157b1"
   },
   "resizable": {
     "version": "0.64.0",

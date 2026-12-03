@@ -601,7 +601,7 @@ export const annotatedImageLabels = {
   fit: "顯示整張圖片",
   actualSize: "實際像素 1:1",
   zoomLevel: (percent: number) => `${percent}%`,
-  zoomKeys: "加號和減號縮放，0 顯示整張圖片，1 顯示實際像素，方向鍵移動圖片。",
+  zoomKeys: "加號和減號縮放，Shift+1 顯示整張圖片，Shift+0 顯示實際像素，方向鍵移動圖片。",
   editKeys:
     "選取後，方向鍵移動標註，Shift 加方向鍵調整框的大小；加按 Alt 一次 10 像素。Delete 刪除標註。多邊形上按 [ 和 ] 逐一選取頂點，再用方向鍵移動，Esc 放開。",
   edited: "已修改",
