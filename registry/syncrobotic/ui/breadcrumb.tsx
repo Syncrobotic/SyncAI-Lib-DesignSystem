@@ -1,4 +1,4 @@
-// @syncrobotic/breadcrumb v0.64.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
+// @syncrobotic/breadcrumb v0.70.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -38,7 +38,9 @@ export function Breadcrumb({
               i === 0 && items.length > 1 && "w-1/3 min-w-auto shrink-100 basis-[content]",
               i > 0 &&
                 i < items.length - 1 &&
-                "min-w-auto shrink-1000 [&>[data-slot=breadcrumb-link]]:min-w-[3ch] [&>[data-slot=breadcrumb-page]]:min-w-[3ch]",
+                // min-w-0 (from the base), not auto: at auto a level could not go under its whole name, so a long trail
+                // overflowed the row instead of truncating its middle.
+                "shrink-1000 [&>[data-slot=breadcrumb-link]]:min-w-[3ch] [&>[data-slot=breadcrumb-page]]:min-w-[3ch]",
             )}
           >
             {i > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}

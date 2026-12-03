@@ -1148,6 +1148,7 @@ const entries: Record<string, Entry> = {
       "Use the strip for a short row, such as what was just uploaded; for a whole dataset, the grid.",
       "When the page has its own detail view (a Sheet with the picture's labels and file), pass `onOpen(item, index)`: it replaces the lightbox, and the keys, hidden and broken tiles stay the same. Open a dialog from it, and give it back focus when it closes: call `restoreFocus()` on the grid's `ref` in the dialog's `onCloseAutoFocus`, after `preventDefault()`.",
       "`renderTile(item, { onError })` draws a tile's picture your way (an AnnotatedImage, with no legend or words on a small tile); the grid keeps the button, its name (`alt`), shape, picking and the hidden tile. Call `onError` when your picture fails to show the failed state. No controls in a face: the tile is the button.",
+      'Where people mostly look but sometimes pick many (a dataset to triage), `selection="multiple-on-demand"`: a tile opens the picture until its corner check is pressed, then the grid picks (Shift for a range) until the last pick is cleared. The check is the one control a tile\'s face holds, since a tile cannot both open and pick; it stays in the Tab order and shows on hover, on focus and always on touch. Show your action bar from `selected.length`.',
     ],
   },
   "annotated-image": {
@@ -1167,9 +1168,9 @@ const entries: Record<string, Entry> = {
       "With `zoom` the picture is one Tab stop of its own before its annotations; the wheel zooms only once it has focus (or with Ctrl / ⌘), so a page of pictures still scrolls. Its buttons sit under the picture, beside the legend.",
       "Edit (`onAnnotationsChange`) only where a person corrects or labels marks: a review queue, a labelling task. A page that reports or compares models shows them, and a picture whose marks only open details selects them.",
       "Keep the list in the app: apply `next` from `onAnnotationsChange` and keep the old one for undo. Each call is one finished drag, click or key, so each is one undo step; the component never undoes.",
-      "Put the tools (`tool`: select, box, polygon, quad) and the class picker in your own toolbar beside the picture, as pressed toggle buttons with their words; pass the class as `newAnnotation.label`. Esc with nothing drawn asks for the select tool through `onToolChange`.",
+      "Put the tools (`tool`: select, box, polygon, quad, point) and the class picker in your own toolbar beside the picture, as pressed toggle buttons with their words; pass the class as `newAnnotation.label`. Esc with nothing drawn asks for the select tool through `onToolChange`.",
       "Every edit has keys: arrows move the selected mark, Shift resizes a box, `[` and `]` hold a polygon's or quad's points one by one so the arrows move that point. Name the keys in your hint text too.",
-      "Never take away two-click drawing: a box is two clicks on opposite corners as well as a drag, a polygon and a quad are clicks. Say so in the tool's hint, for people who cannot drag.",
+      "Never take away two-click drawing: a box is two clicks on opposite corners as well as a drag, a polygon and a quad are clicks, a point one click. Say so in the tool's hint, for people who cannot drag.",
       "Turn on `zoom` with editing for small marks (a licence plate): a drag on the empty picture pans in the select tool, Space with a drag pans in a draw tool.",
     ],
   },
@@ -2096,6 +2097,7 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   "image-grid": [
     ["`Enter` / `Space`", "Open the picture in the lightbox (or your own view, with onOpen), or pick it while picking"],
+    ["`Shift` + click", "Pick on demand, while picking: pick every picture from the last one pressed to this one"],
     ["`←` `→` / `↑` `↓`", "Pick one (a radio group, one Tab stop): move to the previous or next picture and pick it"],
     ["`Home` / `End`", "Pick one: the first or last picture"],
     ["`←` / `→`", "In the lightbox: previous or next picture"],

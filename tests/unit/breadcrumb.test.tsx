@@ -43,5 +43,8 @@ describe("Breadcrumb's first level (#307)", () => {
       </Breadcrumb>,
     )
     expect(levels()[1]).toContain("shrink-1000")
+    // #532: at min-w-auto a middle level could not go under its whole name, so a long trail overflowed on a phone.
+    expect(levels()[1]).toContain("min-w-0")
+    expect(levels()[1]).not.toContain("min-w-auto")
   })
 })

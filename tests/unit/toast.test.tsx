@@ -15,6 +15,15 @@ const index = (title: string) => li(title)?.getAttribute("data-index")
 const viewport = () => document.querySelector("[data-slot=toast-viewport]") as HTMLElement
 
 describe("toast", () => {
+  // #534: the region took Radix's default name, "Notifications (F8)", whatever label the Toaster was given.
+  it("names the notifications region with the Toaster's label", () => {
+    render(<Toaster label="Alerts ({hotkey})" />)
+    act(() => {
+      toast({ title: "Saved" })
+    })
+    expect(screen.getByRole("region", { name: /^Alerts \(F8\)/ })).toBeTruthy()
+  })
+
   it("uses the island's timings: 4 s, 8 s with an action, failures until dismissed", () => {
     expect(toastDuration({ title: "Saved" })).toBe(4000)
     expect(toastDuration({ title: "Deleted", action: { label: "Undo", onClick: () => {} } })).toBe(8000)

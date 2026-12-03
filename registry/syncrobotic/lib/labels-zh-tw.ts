@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.69.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.70.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -31,6 +31,12 @@ const mapAt = (x: number, y: number) => `${x.toFixed(1)}, ${y.toFixed(1)} m`
 const compass = (deg: number) => Math.round(((deg % 360) + 360) % 360)
 
 // ---------- Alarms ----------
+
+// Toaster: spread onto it, <Toaster {...toasterLabels} />. {hotkey} is replaced with the key that reaches the region.
+export const toasterLabels = {
+  label: "通知（{hotkey}）",
+  dismissLabel: "關閉",
+}
 
 export const alarmLabels = {
   critical: "緊急",
@@ -615,12 +621,14 @@ export const annotatedImageLabels = {
   vertexMoved: ({ name, x, y }: { name: string; x: number; y: number }) => `${name}的點移到 ${x}, ${y}`,
   vertexRemoved: ({ name, points }: { name: string; points: number }) => `${name}刪除一個點，共 ${points} 個點`,
   pointHeld: ({ index, points }: { index: number; points: number }) => `第 ${index} 點，共 ${points} 點`,
-  drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad"; points: number }) =>
+  drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad" | "point"; points: number }) =>
     tool === "box"
       ? "已放下第一個角，請點選對角。"
       : tool === "quad"
         ? `第 ${points} 點，共 4 點`
-        : `${points} 個點。按 Enter 或點選第一個點完成，按 Esc 取消。`,
+        : tool === "point"
+          ? "請點選要放點的位置。"
+          : `${points} 個點。按 Enter 或點選第一個點完成，按 Esc 取消。`,
   cancelled: "已取消繪製",
 }
 
@@ -708,6 +716,9 @@ export const imageGridLabels = {
   broken: "無法載入",
   reveal: "顯示圖片",
   viewLarger: (name: string) => `放大檢視 ${name}`,
+  pick: (name: string) => `選取 ${name}`,
+  picking: "正在選取圖片",
+  pickingDone: "已結束選取",
   previous: "上一張",
   next: "下一張",
   close: "關閉",
