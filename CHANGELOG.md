@@ -8,6 +8,9 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`annotated-image` 0.69.0 (beta):** with `zoom`, fit is Shift+1 and 1:1 is Shift+0 (as in design tools); the bare digits 0 and 1 no longer zoom. A focused picture took 1 from a review screen that answers with digits, and Enter then saved the earlier answer as a person's decision (#530). The fit and 1:1 buttons are unchanged, and `zoomKeys` names the new keys. If your own help text says 0 or 1, change it.
 - Migration: /docs/upgrading/0-69.
 
+### Fixed
+- **`toast` 0.69.0:** a swipe that dismisses keeps moving out the way the finger went and fades on the way, instead of stopping where it was let go and fading in place. Reduced motion: it goes at once. Uses the theme's new `--animate-swipe-out` (`syncrobotic-theme` 0.69.0).
+
 ## 0.68.0 · 2026-12-02
 
 Correcting a model's marks by hand: boxes, polygons and licence-plate quads are edited on the picture, from a pointer or the keyboard, and rail actions show their keys.

@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "New `--animate-swipe-out` (swipe-out keyframes): an exit that carries on from a swipe's end, used by toast."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4025,8 +4030,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A swipe past the threshold keeps moving out from where the finger let go and fades on the way, instead of stopping dead and fading in place."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

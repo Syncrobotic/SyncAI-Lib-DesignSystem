@@ -1,7 +1,7 @@
 {
   "syncrobotic-theme": {
-    "version": "0.64.0",
-    "hash": "044b0f13f9782fbd"
+    "version": "0.69.0",
+    "hash": "90c54579e7dacd20"
   },
   "cn": {
     "version": "0.53.0",
@@ -260,8 +260,8 @@
     "hash": "ebe07950a489ba1f"
   },
   "toast": {
-    "version": "0.64.0",
-    "hash": "c4b409fbb83e3a7c"
+    "version": "0.69.0",
+    "hash": "0c458662baf850bf"
   },
   "empty-state": {
     "version": "0.64.0",

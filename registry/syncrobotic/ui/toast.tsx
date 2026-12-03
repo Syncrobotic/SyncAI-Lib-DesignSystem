@@ -1,4 +1,4 @@
-// @syncrobotic/toast v0.64.0 · update: npx shadcn add @syncrobotic/toast --overwrite
+// @syncrobotic/toast v0.69.0 · update: npx shadcn add @syncrobotic/toast --overwrite
 "use client"
 
 import * as React from "react"
@@ -134,8 +134,9 @@ export function Toast({
         "relative rounded-md bg-float p-4 pr-(--h-md) text-sm shadow-float ring-1 ring-edge backdrop-blur-xl",
         tone === "danger" && "ring-danger",
         "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
-        // A swipe that goes far enough leaves from where the finger let go, instead of jumping back while it fades.
-        "ease-(--ease-standard) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-(--motion-base) data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:animate-disappear data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)",
+        // A swipe that goes far enough keeps moving out from where the finger let go, so the throw does not stop dead
+        // and fade in place. Both attributes, so it wins over the plain close's fade whatever order the CSS comes in.
+        "ease-(--ease-standard) data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform data-[swipe=cancel]:duration-(--motion-base) data-[swipe=end]:translate-x-(--radix-toast-swipe-end-x) data-[swipe=end]:data-[state=closed]:animate-swipe-out data-[swipe=move]:translate-x-(--radix-toast-swipe-move-x)",
         className,
       )}
       {...props}
