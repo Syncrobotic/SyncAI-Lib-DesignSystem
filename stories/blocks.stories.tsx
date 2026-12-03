@@ -10,6 +10,10 @@ import {
 import { RobotStatusCard } from "@/registry/syncrobotic/blocks/robot-status-card"
 import { SettingsBilling, sampleBilling, sampleBillingTwd } from "@/registry/syncrobotic/blocks/settings-billing"
 import { StatsCards } from "@/registry/syncrobotic/blocks/stats-cards"
+import { SettingsNotifications } from "@/registry/syncrobotic/blocks/settings-notifications"
+import { SettingsApiKeys } from "@/registry/syncrobotic/blocks/settings-api-keys"
+import { SettingsWebhooks } from "@/registry/syncrobotic/blocks/settings-webhooks"
+import { SettingsSessions } from "@/registry/syncrobotic/blocks/settings-sessions"
 
 // Blocks render at phone width here, like every story; the docs site shows them at all widths.
 const meta: Meta = { title: "Blocks" }
@@ -84,3 +88,11 @@ export const SettingsBillingNoInvoices: S = {
 }
 export const SettingsBillingLoading: S = { render: () => <SettingsBilling status="loading" /> }
 export const SettingsBillingError: S = { render: () => <SettingsBilling status="error" onRetry={() => {}} /> }
+
+// Settings sections on their sample data; each fixes its own clock and time zone.
+export const SettingsNotificationsDefault: S = { render: () => <SettingsNotifications /> }
+export const SettingsApiKeysDefault: S = { render: () => <SettingsApiKeys /> }
+export const SettingsWebhooksDefault: S = { render: () => <SettingsWebhooks /> }
+export const SettingsWebhooksError: S = { render: () => <SettingsWebhooks state="error" onRetry={() => {}} /> }
+export const SettingsSessionsDefault: S = { render: () => <SettingsSessions /> }
+export const SettingsSessionsError: S = { render: () => <SettingsSessions state="error" onRetry={() => {}} /> }
