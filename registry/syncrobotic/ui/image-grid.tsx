@@ -421,7 +421,8 @@ export function ImageGrid({
                   >
                     <span
                       aria-hidden="true"
-                      className="flex size-6 items-center justify-center rounded-2xs text-foreground ring-2 ring-card outline-1 outline-foreground ring-inset"
+                      // A card plate, as on the corner button that opens, so the check reads on any picture.
+                      className="flex size-6 items-center justify-center rounded-2xs bg-card text-foreground ring-1 ring-border"
                     >
                       <Check className="size-4" />
                     </span>
