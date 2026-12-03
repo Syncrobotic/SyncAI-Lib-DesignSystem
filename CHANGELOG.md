@@ -2,14 +2,17 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.70.0 · 2026-12-03
+
+Four requests from Annotator: a point tool for annotated-image, photo-app picking in image-grid, a translated notifications region and a breadcrumb that fits a phone.
 
 ### Breaking
 - **`annotated-image` 0.70.0 (beta):** `AnnotationTool` gains `"point"`. A `Record<AnnotationTool, …>` or an exhaustive `switch (tool)` in your toolbar stops compiling: add the point tool (its own button, bound to a key such as P) or a `default`.
 
 ### Added
 - **`annotated-image` 0.70.0 (beta):** a `point` tool (`AnnotationTool` gains `"point"`): one click or tap places a point mark with `newAnnotation`'s class at the pointer, clamped to the picture; it comes back as `{ type: "add" }`, is selected, and the tool stays. A drag in the point tool places nothing, and Space with a drag pans a zoomed picture. In the select tool a point drags, moves 1 px with the arrows (10 with Alt) and goes with Delete, as other marks do. The `drawing` label takes `tool: "point"`. For #531.
-- **`labels-zh-tw` 0.70.0:** `toasterLabels` (通知（{hotkey}）, 關閉): `<Toaster {...toasterLabels} />`; `annotatedImageLabels.drawing` takes `tool: "point"` (請點選要放點的位置).
+- **`image-grid` 0.70.0:** `selection="multiple-on-demand"`, picking as photo apps do. With nothing picked, a tile opens the picture (`onOpen` or the lightbox) exactly as `"none"` does, and a corner check ("Pick {name}", a real button in the Tab order after its tile) shows on hover, on focus and always on touch (36 px with a mouse, 44 on touch). Pressing it picks the tile and starts picking: tiles become pressed toggles, Shift+click picks a range, and the corner button opens the picture, as `"multiple"`. Clearing the last pick goes back to opening. Entering and leaving are read out politely. Selection is the same `selected` / `defaultSelected` / `onSelectedChange` as `"multiple"`, so the app shows its action bar from `selected.length`. New labels `pick`, `picking`, `pickingDone`. `none`, `single` and `multiple` are unchanged. Issue #535.
+- **`labels-zh-tw` 0.70.0:** `toasterLabels` (通知（{hotkey}）, 關閉): `<Toaster {...toasterLabels} />`; `annotatedImageLabels.drawing` takes `tool: "point"` (請點選要放點的位置); `imageGridLabels.pick` (選取 {name}), `picking` and `pickingDone`.
 
 ### Fixed
 - **`toast` 0.70.0:** `Toaster`'s `label` also names the notifications region. Radix names the region from its viewport, which kept the default "Notifications (F8)", so a translated Toaster was still announced in English. (#534)

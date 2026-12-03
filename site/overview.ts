@@ -301,6 +301,7 @@ export const overviews: Record<string, Overview> = {
     use: [
       "A dataset's images, the frames of a run, a camera's snapshots.",
       "Picking a cover picture, or the frames to send for labelling.",
+      "A gallery that opens pictures and lets people start picking from any tile (`multiple-on-demand`).",
       "What was just uploaded, as a strip under the upload field.",
       "A gallery whose tiles open the app's own detail Sheet (with `onOpen`).",
     ],
@@ -310,9 +311,9 @@ export const overviews: Record<string, Overview> = {
     ],
     notes: [
       "Placeholders and tests must not load external URLs; draw the picture in code (an SVG data URI).",
-      "Selection is `aria-pressed` on each tile; do not add a separate checkbox.",
+      "Selection is `aria-pressed` on each tile; do not add a separate checkbox. On demand, the grid draws its own corner check; never add a Select toggle beside it.",
       "For your own detail view use `onOpen`; never build a second grid beside the kit's. The tiles still say they open a dialog, so open one, and call `restoreFocus()` on the grid's `ref` in its `onCloseAutoFocus` (with `preventDefault()`): a Radix dialog opened without a trigger otherwise drops focus on the page.",
-      "For marks on the tiles use `renderTile` (an AnnotatedImage with `legend={false}` and `onLoadError={onError}`), never a hand-made grid; it holds no buttons of its own.",
+      "For marks on the tiles use `renderTile` (an AnnotatedImage with `legend={false}` and `onLoadError={onError}`), never a hand-made grid; it holds no buttons of its own (on demand, the grid adds the corner check above it).",
     ],
   },
   "load-more": {
