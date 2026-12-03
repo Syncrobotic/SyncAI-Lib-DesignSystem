@@ -286,6 +286,24 @@ export const ActionRailLeadingFill: S = {
   ),
 }
 
+// A title the viewer may rename (onTitleChange): plain at rest, a field on a click, Enter or F2.
+function EditableTitleRail() {
+  const [title, setTitle] = React.useState("Batch 12 · loading dock")
+  return (
+    <ActionRailShell
+      title={title}
+      onTitleChange={setTitle}
+      onBack={() => {}}
+      step={{ title: "Review 24 new labels", description: "Check each box before it is trained on." }}
+      primary={{ label: "Start review" }}
+      secondary={[{ label: "Export labels" }]}
+    >
+      <p className="text-sm text-muted-foreground">Click the title to rename the batch.</p>
+    </ActionRailShell>
+  )
+}
+export const ActionRailEditableTitle: S = { render: () => <EditableTitleRail /> }
+
 // A step whose consequence is an alarm: the primary in the danger tone (a tint with a danger edge and words, never the
 // stop's solid red), named for what it does, and confirmed in an AlertDialog before anything sounds.
 function ConfirmFireRail() {

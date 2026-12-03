@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.68.0",
-    "hash": "e16c446ef9af1e2e"
+    "version": "0.69.0",
+    "hash": "871fa7e1db90c2c7"
   },
   "ros": {
     "version": "0.64.0",
@@ -158,6 +158,10 @@
   "input": {
     "version": "0.53.0",
     "hash": "ff0c3318fa0f8051"
+  },
+  "inline-edit": {
+    "version": "0.69.0",
+    "hash": "de9c24a7a9dad7cf"
   },
   "input-group": {
     "version": "0.64.0",
@@ -664,8 +668,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.68.0",
-    "hash": "08144a0deae1c2bc"
+    "version": "0.69.0",
+    "hash": "da9b9fbc9a562ca6"
   },
   "console-overview": {
     "version": "0.64.0",

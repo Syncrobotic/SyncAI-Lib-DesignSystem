@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`inline-edit` 0.69.0 (new, beta):** `InlineEdit`, text renamed where it is shown. At rest it is the text itself, a button with no edge or field look (only the hover fill and the focus ring), named by the text and described by `label`; a click, Enter or F2 turns it into an Input of the same type and size (`className` sets both), focused with the text selected, which grows as it is typed. Enter or leaving the field saves, Esc puts the text back (stopped there, so a page's Esc waits). `onChange` gets the trimmed text once, never when it is empty or unchanged. Controlled by `value`. For Syncrobotic/SyncAI-App-Annotator#148.
+- **`action-rail-shell` 0.69.0:** `onTitleChange` makes the top bar's title an InlineEdit: it reads exactly as the plain title until it is edited, keeps its 16 px bold, still truncates, and still sets how much room the header items leave it before they fold. New label `renameTitle` ("Rename"), the field's name. `title` stays a string; without `onTitleChange` nothing changes.
+- **`labels-zh-tw` 0.69.0:** `actionRailShellLabels.renameTitle` (重新命名).
+
 ## 0.68.0 · 2026-12-02
 
 Correcting a model's marks by hand: boxes, polygons and licence-plate quads are edited on the picture, from a pointer or the keyboard, and rail actions show their keys.

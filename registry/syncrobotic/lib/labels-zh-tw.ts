@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.68.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.69.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -1270,6 +1270,7 @@ export const actionRailShellLabels = {
   moreActions: "更多動作",
   headerMore: "更多",
   skip: "跳到主要內容",
+  renameTitle: "重新命名",
 }
 
 // status-pages: one object per page.
