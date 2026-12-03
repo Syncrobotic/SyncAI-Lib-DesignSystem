@@ -419,13 +419,11 @@ export function ImageGrid({
                       "[@media(pointer:fine)_and_(not_(any-pointer:coarse))]:not-group-hover/tile:not-group-focus-within/tile:opacity-0",
                     )}
                   >
+                    {/* The unpicked mark's empty box, filled with the card so it reads on dark pictures; no check until picked. */}
                     <span
                       aria-hidden="true"
-                      // A card plate, as on the corner button that opens, so the check reads on any picture.
-                      className="flex size-6 items-center justify-center rounded-2xs bg-card text-foreground ring-1 ring-border"
-                    >
-                      <Check className="size-4" />
-                    </span>
+                      className="block size-6 rounded-2xs bg-card ring-2 ring-card outline-1 outline-foreground ring-inset"
+                    />
                   </button>
                 )}
               </RestrictedPreview>

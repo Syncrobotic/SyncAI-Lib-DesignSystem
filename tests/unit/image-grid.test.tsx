@@ -277,6 +277,11 @@ describe("ImageGrid", () => {
       ])
       expect(check.className).toContain("size-(--h-sm)")
       expect(check.className).toContain("motion-reduce:transition-none")
+      // Unpicked looks unpicked: an empty box, no check glyph (icon or text), on every tile.
+      for (const c of screen.getAllByRole("button", { name: /^Pick / })) {
+        expect(c.querySelector("svg, img")).toBeNull()
+        expect(c.textContent).toBe("")
+      }
     })
   })
 
