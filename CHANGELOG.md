@@ -2,6 +2,15 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`labels-zh-tw` 0.70.0:** `toasterLabels` (通知（{hotkey}）, 關閉): `<Toaster {...toasterLabels} />`.
+
+### Fixed
+- **`toast` 0.70.0:** `Toaster`'s `label` also names the notifications region. Radix names the region from its viewport, which kept the default "Notifications (F8)", so a translated Toaster was still announced in English. (#534)
+- **`breadcrumb` 0.70.0:** the middle levels give way when the row is short, down to 3ch of their name, as the rule says; they could not go under their whole name, so a four-level trail overflowed a 390 px phone by about 30 px. (#532)
+
 ## 0.69.0 · 2026-12-03
 
 Interactions finish where the hand left them: a dismissed toast keeps moving, a dropped item settles from where it was let go, and a focused picture leaves the digit keys to the page. Tests and stories now cover every controlled block, and a title can be renamed in place.

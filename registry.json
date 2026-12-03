@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "`toasterLabels` (通知（{hotkey}）, 關閉), spread onto Toaster."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -4057,8 +4062,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "Toaster's `label` names the notifications region too; it kept Radix's default, \"Notifications (F8)\", whatever label was given (#534)."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -5094,8 +5104,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "The middle levels truncate when the row is short (to 3ch of the name), so a long trail no longer overflows on a phone (#532)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
