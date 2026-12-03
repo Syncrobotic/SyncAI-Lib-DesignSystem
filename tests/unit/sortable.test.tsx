@@ -94,6 +94,37 @@ describe("Sortable with a single pointer (WCAG 2.5.7)", () => {
     expect(screen.getByRole("menuitem", { name: "下移" })).toBeTruthy()
   })
 
+  it("eases a dropped item into its place from where it was let go, instead of jumping", async () => {
+    // jsdom has no layout: each row is 40 px tall, placed by its order in the list (its transform left out, as layout does).
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const li = this.closest("li")
+      const top = li ? [...li.parentElement!.children].indexOf(li) * 40 : 0
+      return { x: 0, y: top, top, left: 0, right: 300, bottom: top + 40, width: 300, height: 40, toJSON: () => ({}) }
+    })
+    const animate = vi.fn()
+    HTMLElement.prototype.animate = animate as unknown as HTMLElement["animate"]
+    render(<Route />)
+    const handle = screen.getByRole("button", { name: "Move a" })
+    handle.focus()
+    await act(async () => {
+      fireEvent.keyDown(handle, { code: "Space", key: " " })
+      await new Promise((r) => setTimeout(r, 50))
+    })
+    await act(async () => {
+      fireEvent.keyDown(handle, { code: "ArrowDown", key: "ArrowDown" })
+      await new Promise((r) => setTimeout(r, 50))
+    })
+    // Let go away from its place: Escape returns it to its own slot, 40 px above where it was held.
+    await act(async () => {
+      fireEvent.keyDown(handle, { code: "Escape", key: "Escape" })
+      await new Promise((r) => setTimeout(r, 50))
+    })
+    expect(animate).toHaveBeenCalledTimes(1)
+    expect(animate.mock.calls[0][0]).toEqual([{ transform: "translate(0px, 40px)" }, { transform: "none" }])
+    vi.restoreAllMocks()
+    delete (HTMLElement.prototype as Partial<HTMLElement>).animate
+  })
+
   it("keeps the keyboard's drag: Space lifts, and no menu opens", async () => {
     render(<Route />)
     const handle = screen.getByRole("button", { name: "Move b" })

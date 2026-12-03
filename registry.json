@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "New `--animate-swipe-out` (swipe-out keyframes): an exit that carries on from a swipe's end, used by toast."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -516,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "`actionRailShellLabels.renameTitle` (重新命名); annotatedImageLabels.zoomKeys names Shift+1 and Shift+0."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
@@ -2331,6 +2341,33 @@
       }
     },
     {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that reads as plain text until it is edited in place: a click, Enter or F2 turns it into a field of the same size, Enter or leaving the field saves, Esc puts the text back.",
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/input"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.69.0",
+        "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "New: a name or title renamed where it is shown (a page title, a dataset name), controlled by `value` and `onChange`."
+          }
+        ],
+        "status": "beta"
+      }
+    },
+    {
       "name": "input-group",
       "type": "registry:ui",
       "title": "Input group",
@@ -4020,8 +4057,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A swipe past the threshold keeps moving out from where the finger let go and fades on the way, instead of stopping dead and fading in place."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4665,8 +4707,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A `style` passed to ChartContainer (a height, say) adds to the series colours instead of replacing them; before, every series lost its colour."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7436,8 +7483,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Breaking (beta): fit and 1:1 are Shift+1 and Shift+0. Bare digits stay the page's, so a focused picture never takes a review screen's answer key (#530). The buttons are unchanged."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
@@ -9597,8 +9649,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Dropped without an overlay, the item eases into its place from where it was let go (mouse, touch or keyboard, or a cancel), instead of jumping there in one frame. Instant under reduced motion."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11054,7 +11111,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
-        "@syncrobotic/kbd"
+        "@syncrobotic/kbd",
+        "@syncrobotic/inline-edit"
       ],
       "files": [
         {
@@ -11063,10 +11121,15 @@
         }
       ],
       "meta": {
-        "version": "0.68.0",
+        "version": "0.69.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "`onTitleChange` makes the top bar's title editable in place (InlineEdit): plain at rest, a field on a click, Enter or F2; Enter or blur saves, Esc cancels. New label `renameTitle`. Without it nothing changes."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",

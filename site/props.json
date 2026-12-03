@@ -868,7 +868,7 @@
       {
        "name": "zoomKeys",
        "type": "string",
-       "default": "\"Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.\"",
+       "default": "\"Plus and minus zoom, Shift+1 shows the whole picture, Shift+0 its actual pixels, and the arrows move it.\"",
        "description": "The keys, read after the picture's name once it can zoom."
       },
       {
@@ -7392,6 +7392,37 @@
        "description": "\"3 of 24\"."
       }
      ]
+    }
+   ],
+   "inherits": []
+  }
+ ],
+ "inline-edit": [
+  {
+   "name": "InlineEdit",
+   "props": [
+    {
+     "name": "value",
+     "type": "string",
+     "required": true,
+     "description": "The saved text. The component shows it and never keeps its own copy once editing ends."
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "required": true,
+     "description": "Called once on Enter or blur with the trimmed new text; not when it is empty or unchanged."
+    },
+    {
+     "name": "label",
+     "type": "string",
+     "required": true,
+     "description": "What editing does (\"Rename dataset\"): the field's name, and the button's description at rest."
+    },
+    {
+     "name": "maxLength",
+     "type": "number",
+     "description": ""
     }
    ],
    "inherits": []
