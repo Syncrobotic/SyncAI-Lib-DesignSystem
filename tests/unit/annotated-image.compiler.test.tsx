@@ -54,7 +54,7 @@ describe("annotated-image zoom, compiled", () => {
     render(<Viewer />)
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
     expect(stage().style.width).toBe("150%")
-    fireEvent.keyDown(screen.getByRole("img"), { key: "1" })
+    fireEvent.keyDown(screen.getByRole("img"), { key: ")", code: "Digit0", shiftKey: true })
     expect(stage().style.width).toBe("200%")
     fireEvent.keyDown(screen.getByRole("img"), { key: "ArrowLeft" })
     expect(stage().style.left).toBe("-30%")

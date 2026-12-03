@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.68.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.69.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -13,6 +13,7 @@ import {
   DropdownMenuMoreTrigger,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 
 /** One action in the rail. Give `href` to navigate (through `linkAs`) or `onSelect` to act. */
@@ -132,6 +133,8 @@ export type ActionRailShellLabels = {
   headerMore: string
   /** The skip link to `<main>`, the shell's first Tab stop. */
   skip: string
+  /** With `onTitleChange`: the title field's name, and the title's description at rest. */
+  renameTitle: string
 }
 
 export const defaultActionRailShellLabels: ActionRailShellLabels = {
@@ -141,11 +144,17 @@ export const defaultActionRailShellLabels: ActionRailShellLabels = {
   moreActions: "More actions",
   headerMore: "More",
   skip: "Skip to content",
+  renameTitle: "Rename",
 }
 
 type ActionRailShellProps = {
   /** The page's title in the top bar. */
   title: string
+  /**
+   * Makes the title editable in place (InlineEdit): it reads as the plain title until a click, Enter or F2 turns it into
+   * a field; Enter or leaving it saves (trimmed, not when empty or unchanged), Esc cancels. Pass the new `title` back.
+   */
+  onTitleChange?: (title: string) => void
   /**
    * The product's mark at 28 px, first in the top bar and a link home: a full-screen workspace keeps its product in view.
    * Leave it out when the page sits inside an app shell that already shows one.
@@ -252,6 +261,7 @@ export function ActionRailColumnHeader({
  */
 export function ActionRailShell({
   title,
+  onTitleChange,
   logo,
   product,
   home = "/",
@@ -347,7 +357,9 @@ export function ActionRailShell({
       const gap = px(style.columnGap)
       const itemGap = px(getComputedStyle(row).columnGap)
       const rem = px(getComputedStyle(document.documentElement).fontSize) || 16
-      const titleText = bar.querySelector<HTMLElement>("[data-slot=action-rail-title] > span")
+      const titleText = bar.querySelector<HTMLElement>(
+        "[data-slot=action-rail-title] > span:not([data-slot]), [data-slot=action-rail-title] [data-slot=inline-edit-text]",
+      )
       const titleMin = Math.min(titleText?.getBoundingClientRect().width ?? 0, TITLE_MIN_REM * rem)
       // Everything else in the bar (back, breadcrumb, actions), each with the gap before it.
       let others = 0
@@ -644,9 +656,19 @@ export function ActionRailShell({
         {breadcrumb && <div className="hidden min-w-0 shrink items-center gap-1 md:flex">{breadcrumb}</div>}
         <h1
           data-slot="action-rail-title"
-          className={cn("min-w-0 truncate text-base font-bold", headerItems.length > 0 && "flex-1")}
+          // Editable, the title truncates itself (clipping here would cut its fill and focus ring), and -ml-2 keeps its
+          // words where the plain title's are.
+          className={cn(
+            "min-w-0 text-base font-bold",
+            onTitleChange ? "-ml-2" : "truncate",
+            headerItems.length > 0 && "flex-1",
+          )}
         >
-          <span>{title}</span>
+          {onTitleChange ? (
+            <InlineEdit value={title} onChange={onTitleChange} label={l.renameTitle} className="text-base font-bold" />
+          ) : (
+            <span>{title}</span>
+          )}
         </h1>
         {headerItems.length > 0 && (
           <div

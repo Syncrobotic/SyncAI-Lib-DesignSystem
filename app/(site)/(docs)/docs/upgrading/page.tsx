@@ -129,6 +129,12 @@ export default function UpgradingPage() {
             · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod
           </span>
         </li>
+        <li id="0-69">
+          <a href="/docs/upgrading/0-69" className={textLink}>
+            0.69: the digit keys stay the page&apos;s
+          </a>
+          <span className="text-muted-foreground"> · annotated-image fits with Shift+1 and shows 1:1 with Shift+0</span>
+        </li>
         <li id="0-68">
           <a href="/docs/upgrading/0-68" className={textLink}>
             0.68: annotation shapes gain a quad

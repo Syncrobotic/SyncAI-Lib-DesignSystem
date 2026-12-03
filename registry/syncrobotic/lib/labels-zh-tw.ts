@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.68.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.69.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -601,7 +601,7 @@ export const annotatedImageLabels = {
   fit: "顯示整張圖片",
   actualSize: "實際像素 1:1",
   zoomLevel: (percent: number) => `${percent}%`,
-  zoomKeys: "加號和減號縮放，0 顯示整張圖片，1 顯示實際像素，方向鍵移動圖片。",
+  zoomKeys: "加號和減號縮放，Shift+1 顯示整張圖片，Shift+0 顯示實際像素，方向鍵移動圖片。",
   editKeys:
     "選取後，方向鍵移動標註，Shift 加方向鍵調整框的大小；加按 Alt 一次 10 像素。Delete 刪除標註。多邊形上按 [ 和 ] 逐一選取頂點，再用方向鍵移動，Esc 放開。",
   edited: "已修改",
@@ -1270,6 +1270,7 @@ export const actionRailShellLabels = {
   moreActions: "更多動作",
   headerMore: "更多",
   skip: "跳到主要內容",
+  renameTitle: "重新命名",
 }
 
 // status-pages: one object per page.

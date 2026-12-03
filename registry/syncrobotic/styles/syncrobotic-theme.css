@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.64.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.69.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -449,6 +449,8 @@
      component uses these, never its own timing. */
   --animate-appear: appear var(--motion-base) var(--ease-standard);
   --animate-disappear: disappear var(--motion-fast) var(--ease-exit) forwards;
+  /* A toast let go past the swipe threshold keeps going the way the finger went, from where it was let go. */
+  --animate-swipe-out: swipe-out var(--motion-fast) var(--ease-exit) forwards;
   --animate-fade-in: fade-in var(--motion-base) var(--ease-standard);
   --animate-sheet-in-bottom: sheet-in-bottom var(--motion-sheet) var(--ease-standard);
   --animate-sheet-out-bottom: sheet-out-bottom var(--motion-sheet) var(--ease-exit) forwards;
@@ -466,6 +468,15 @@
   }
   @keyframes disappear {
     to {
+      opacity: 0;
+    }
+  }
+  @keyframes swipe-out {
+    from {
+      translate: var(--radix-toast-swipe-end-x, 0) 0;
+    }
+    to {
+      translate: calc(100% + 1rem) 0;
       opacity: 0;
     }
   }
