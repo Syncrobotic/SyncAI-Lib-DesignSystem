@@ -101,6 +101,7 @@ const files = {
   "filter-form": () => import("@/stories/filter-form.stories"),
   filters: () => import("@/stories/filters.stories"),
   "search-field": () => import("@/stories/search-field.stories"),
+  "inline-edit": () => import("@/stories/inline-edit.stories"),
   "theme-toggle": () => import("@/stories/theme-toggle.stories"),
   "route-progress": () => import("@/stories/route-progress.stories"),
   hooks: () => import("@/stories/hooks.stories"),

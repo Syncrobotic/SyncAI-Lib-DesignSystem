@@ -140,6 +140,11 @@
     "tabStops": 2,
     "live": false
   },
+  "inline-edit": {
+    "roles": ["button"],
+    "tabStops": 1,
+    "live": false
+  },
   "input-group": {
     "roles": ["button", "searchbox", "textbox"],
     "tabStops": 2,

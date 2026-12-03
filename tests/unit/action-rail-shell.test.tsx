@@ -324,4 +324,39 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     expect(screen.getByRole("button", { name: "Up" })).toBeTruthy()
     expect(screen.getByText("下一步")).toBeTruthy()
   })
+
+  it("keeps a plain title without onTitleChange", () => {
+    shell()
+    const h1 = screen.getByRole("heading", { level: 1, name: "Batch 12" })
+    expect(h1.querySelector("button")).toBeNull()
+  })
+
+  it("with onTitleChange, the title is edited in place; Esc in its field cancels without going back", () => {
+    const onTitleChange = vi.fn()
+    const onBack = vi.fn()
+    render(
+      <ActionRailShell
+        title="Batch 12"
+        onTitleChange={onTitleChange}
+        onBack={onBack}
+        labels={{ renameTitle: "Rename batch" }}
+        step={{ title: "Review" }}
+        primary={{ label: "Start review" }}
+      >
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    const title = screen.getByRole("button", { name: "Batch 12" })
+    expect(title.closest("h1")).toBeTruthy()
+    fireEvent.keyDown(title, { key: "F2" })
+    const field = screen.getByRole("textbox", { name: "Rename batch" })
+    fireEvent.keyDown(field, { key: "Escape" })
+    expect(onBack).not.toHaveBeenCalled()
+    expect(onTitleChange).not.toHaveBeenCalled()
+
+    fireEvent.click(screen.getByRole("button", { name: "Batch 12" }))
+    fireEvent.change(screen.getByRole("textbox", { name: "Rename batch" }), { target: { value: "Batch 13" } })
+    fireEvent.keyDown(screen.getByRole("textbox", { name: "Rename batch" }), { key: "Enter" })
+    expect(onTitleChange).toHaveBeenCalledWith("Batch 13")
+  })
 })

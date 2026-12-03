@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "`actionRailShellLabels.renameTitle` (重新命名)."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
@@ -2328,6 +2333,33 @@
           }
         ],
         "status": "stable"
+      }
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Text that reads as plain text until it is edited in place: a click, Enter or F2 turns it into a field of the same size, Enter or leaving the field saves, Esc puts the text back.",
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/input"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/ui/inline-edit.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.69.0",
+        "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "New: a name or title renamed where it is shown (a page title, a dataset name), controlled by `value` and `onChange`."
+          }
+        ],
+        "status": "beta"
       }
     },
     {
@@ -11054,7 +11086,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
-        "@syncrobotic/kbd"
+        "@syncrobotic/kbd",
+        "@syncrobotic/inline-edit"
       ],
       "files": [
         {
@@ -11063,10 +11096,15 @@
         }
       ],
       "meta": {
-        "version": "0.68.0",
+        "version": "0.69.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "`onTitleChange` makes the top bar's title editable in place (InlineEdit): plain at rest, a field on a click, Enter or F2; Enter or blur saves, Esc cancels. New label `renameTitle`. Without it nothing changes."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",

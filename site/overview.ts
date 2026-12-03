@@ -1134,6 +1134,21 @@ export const overviews: Record<string, Overview> = {
       "Several lines: `textarea`.",
     ],
   },
+  "inline-edit": {
+    use: [
+      "A page's title the viewer may rename, in the top bar: `action-rail-shell` takes `onTitleChange`.",
+      "A dataset's, run's or robot's name in its page header or a card's title.",
+    ],
+    instead: [
+      "Several fields, or a name with rules people must read first: `dialog` with an `input` in a `field`.",
+      "A value that is not text (a number, a date, a choice): its own field.",
+    ],
+    notes: [
+      "It is controlled: pass the saved `value` back after `onChange`; on a failed save, keep the old value and say why.",
+      "Never wrap it in a label or a button: it is the button.",
+      "Its fill and field reach 8 px past the text on each side: put `-mx-2` on the heading that holds it, so the words line up with the text above and below.",
+    ],
+  },
   "input-group": {
     use: [
       "Search fields with an icon and a clear button.",
