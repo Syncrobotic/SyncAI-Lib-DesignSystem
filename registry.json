@@ -4680,8 +4680,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "A `style` passed to ChartContainer (a height, say) adds to the series colours instead of replacing them; before, every series lost its colour."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

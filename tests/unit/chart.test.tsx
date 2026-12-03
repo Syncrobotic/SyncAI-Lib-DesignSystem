@@ -65,14 +65,15 @@ describe("ChartContainer", () => {
     expect(figure.style.getPropertyValue("--color-other")).toBe("var(--chart-4)")
   })
 
-  it.skip("keeps the series colours when the product passes its own style", () => {
-    // Bug: {...props} is spread after style={vars}, so any `style` (a height, say) replaces every --color-<key>.
+  it("keeps the series colours when the product passes its own style", () => {
     render(
       <ChartContainer config={config} label="Speed" style={{ height: 120 }}>
         <Probe />
       </ChartContainer>,
     )
-    expect(screen.getByRole("figure").style.getPropertyValue("--color-speed")).toBe("var(--chart-1)")
+    const figure = screen.getByRole("figure")
+    expect(figure.style.getPropertyValue("--color-speed")).toBe("var(--chart-1)")
+    expect(figure.style.height).toBe("120px")
   })
 
   it("the legend follows the config order, with solid, dashed and dotted lines and square swatches for bars", () => {
