@@ -1,4 +1,4 @@
-// @syncrobotic/image-grid v0.64.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
+// @syncrobotic/image-grid v0.70.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
 "use client"
 
 import * as React from "react"
@@ -36,6 +36,11 @@ export type ImageGridLabels = {
   reveal: string
   /** The corner button that opens the lightbox while picking. */
   viewLarger: (name: string) => string
+  /** multiple-on-demand: the corner check that picks a picture and starts picking. */
+  pick: (name: string) => string
+  /** multiple-on-demand: read out when the first picture is picked, and when the last is cleared. */
+  picking: string
+  pickingDone: string
   previous: string
   next: string
   close: string
@@ -48,6 +53,9 @@ const defaultLabels: ImageGridLabels = {
   broken: "Could not load",
   reveal: "Show picture",
   viewLarger: (name) => `View ${name} larger`,
+  pick: (name) => `Pick ${name}`,
+  picking: "Picking pictures",
+  pickingDone: "Stopped picking",
   previous: "Previous",
   next: "Next",
   close: "Close",
@@ -92,8 +100,11 @@ type ImageGridProps = {
   loading?: boolean
   /** How many skeleton tiles; default 8 (grid) or 4 (strip). */
   loadingCount?: number
-  /** none: a tile opens the lightbox. single or multiple: a tile is picked, and a corner button opens the lightbox. */
-  selection?: "none" | "single" | "multiple"
+  /**
+   * none: a tile opens the lightbox. single or multiple: a tile is picked, and a corner button opens the lightbox.
+   * multiple-on-demand: as none until a corner check picks a tile, then as multiple (Shift for a range) until none is picked.
+   */
+  selection?: "none" | "single" | "multiple" | "multiple-on-demand"
   /** Picked ids (controlled). */
   selected?: string[]
   defaultSelected?: string[]
@@ -123,7 +134,7 @@ type ImageGridProps = {
 /**
  * Many pictures as a grid or scroll-snap strip: lazy tiles that keep their aspect, loading, hidden and broken states,
  * picking and a lightbox, or your own view (onOpen) and tile (renderTile). With `selection`, many are picked as toggles
- * and one as a radio group (one Tab stop, arrows, Home, End).
+ * and one as a radio group (one Tab stop, arrows, Home, End); on demand, a corner check starts picking.
  */
 export function ImageGrid({
   items,
@@ -153,34 +164,55 @@ export function ImageGrid({
   const [open, setOpen] = React.useState<number | null>(null)
   const last = React.useRef(0)
   const tiles = React.useRef(new Map<string, HTMLLIElement>())
-  const focusAfterReveal = React.useRef<string | null>(null)
+  const focusTile = React.useRef<string | null>(null)
   // The control that last opened a picture through onOpen: the tile, or the corner button while picking.
   const opener = React.useRef<{ id: string; index: number; zoom: boolean } | null>(null)
-  const picking = selection !== "none"
+  // The tile last picked or cleared, where a Shift press starts its range.
+  const anchor = React.useRef<string | null>(null)
+  // onOpen replaces the lightbox: the tiles still open a picture, the app decides how.
+  const opens = lightbox || !!onOpen
   const single = selection === "single"
+  const onDemand = selection === "multiple-on-demand"
+  // On demand, the grid picks while anything is picked; with nothing to open, a tile can only pick, so it always does.
+  const picking = onDemand ? selected.length > 0 || !opens : selection !== "none"
+  // Set during render, not in an effect, so leaving picking is read out only after it was entered.
+  const [pickedOnce, setPickedOnce] = React.useState(false)
+  if (onDemand && picking && !pickedOnce) setPickedOnce(true)
   const strip = layout === "strip"
 
   const markBroken = (id: string) => setBroken((s) => (s.has(id) ? s : new Set(s).add(id)))
   const reveal = (item: ImageGridItem, fromTile: boolean) => {
-    if (fromTile) focusAfterReveal.current = item.id
+    if (fromTile) focusTile.current = item.id
     setRevealed((s) => new Set(s).add(item.id))
     onReveal?.(item)
   }
-  // The reveal button gives way to the tile; keep focus where the person was, on the picture they asked for.
+  // The reveal button, or the corner check, gives way to the tile; keep focus on the picture the person was on.
   React.useEffect(() => {
-    const id = focusAfterReveal.current
+    const id = focusTile.current
     if (!id) return
-    focusAfterReveal.current = null
+    focusTile.current = null
     tiles.current.get(id)?.querySelector("button")?.focus()
-  }, [revealed])
+  }, [revealed, selected])
 
+  const commit = (next: string[]) => {
+    if (selectedProp === undefined) setSelectedState(next)
+    onSelectedChange?.(next)
+  }
   const toggle = (id: string) => {
     const on = selected.includes(id)
     // Pick one is a radio group: picking the picked tile again keeps it. Another tile moves the pick.
     if (single && on) return
-    const next = single ? [id] : on ? selected.filter((s) => s !== id) : [...selected, id]
-    if (selectedProp === undefined) setSelectedState(next)
-    onSelectedChange?.(next)
+    anchor.current = id
+    commit(single ? [id] : on ? selected.filter((s) => s !== id) : [...selected, id])
+  }
+  // Shift on demand: pick every shown tile from the anchor to this one, as photo apps do.
+  const pickRange = (id: string) => {
+    const from = items.findIndex((x) => x.id === anchor.current)
+    const to = items.findIndex((x) => x.id === id)
+    if (from < 0) return toggle(id)
+    const range = items.slice(Math.min(from, to), Math.max(from, to) + 1).filter(shown)
+    anchor.current = id
+    commit([...selected, ...range.map((x) => x.id).filter((x) => !selected.includes(x))])
   }
   // Pick one: one Tab stop, on the picked tile (or the first that shows), and the arrow keys move and pick, as radios do.
   const shown = (item: ImageGridItem) => !item.restricted || revealed.has(item.id)
@@ -204,8 +236,6 @@ export function ImageGrid({
     tiles.current.get(to)?.querySelector<HTMLElement>("[role=radio]")?.focus()
   }
 
-  // onOpen replaces the lightbox: the tiles still open a picture, the app decides how.
-  const opens = lightbox || !!onOpen
   const show = (i: number, zoom = false) => {
     if (onOpen) {
       const item = items[i]
@@ -262,6 +292,11 @@ export function ImageGrid({
 
   return (
     <div data-slot="image-grid">
+      {onDemand && (
+        <p aria-live="polite" className="sr-only">
+          {picking ? labels.picking : pickedOnce ? labels.pickingDone : ""}
+        </p>
+      )}
       <ul role={single ? "radiogroup" : undefined} aria-label={label} className={listClass}>
         {items.map((item, i) => {
           const isSelected = selected.includes(item.id)
@@ -308,7 +343,7 @@ export function ImageGrid({
                 else tiles.current.delete(item.id)
               }}
               role={single ? "none" : undefined}
-              className={itemClass}
+              className={cn(itemClass, "group/tile")}
             >
               <RestrictedPreview
                 restricted={hidden}
@@ -328,7 +363,9 @@ export function ImageGrid({
                     aria-haspopup={picking ? undefined : "dialog"}
                     tabIndex={single ? (item.id === tabStop ? 0 : -1) : undefined}
                     onKeyDown={single ? (e) => onRadioKey(e, item.id) : undefined}
-                    onClick={() => (picking ? toggle(item.id) : show(i))}
+                    onClick={(e) =>
+                      !picking ? show(i) : onDemand && e.shiftKey ? pickRange(item.id) : toggle(item.id)
+                    }
                     className="relative block w-full press rounded-sm"
                     // A face of your own may hold more words than the picture's; the tile is named by its alt either way.
                     aria-label={renderTile && !isBroken ? item.alt : undefined}
@@ -361,6 +398,32 @@ export function ImageGrid({
                     >
                       <ZoomIn aria-hidden="true" className="size-4" />
                     </span>
+                  </button>
+                )}
+                {onDemand && !picking && (
+                  <button
+                    type="button"
+                    data-slot="image-grid-pick"
+                    aria-label={labels.pick(item.name)}
+                    aria-pressed={false}
+                    onClick={() => {
+                      // The check leaves once picking starts; focus goes to the tile, now a pressed toggle.
+                      focusTile.current = item.id
+                      toggle(item.id)
+                    }}
+                    className={cn(
+                      // 36 px with a mouse, 44 on touch; the box sits where the picked mark will, 8 px in.
+                      "absolute top-0 left-0 flex size-(--h-sm) press items-start justify-start rounded-sm p-2",
+                      "transition-opacity duration-(--motion-fast) ease-(--ease-standard) motion-reduce:transition-none",
+                      // Out of sight only with a mouse and no touch screen, and only until the tile is hovered or focused.
+                      "[@media(pointer:fine)_and_(not_(any-pointer:coarse))]:not-group-hover/tile:not-group-focus-within/tile:opacity-0",
+                    )}
+                  >
+                    {/* The unpicked mark's empty box, filled with the card so it reads on dark pictures; no check until picked. */}
+                    <span
+                      aria-hidden="true"
+                      className="block size-6 rounded-2xs bg-card ring-2 ring-card outline-1 outline-foreground ring-inset"
+                    />
                   </button>
                 )}
               </RestrictedPreview>

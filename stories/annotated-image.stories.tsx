@@ -285,6 +285,7 @@ const tools: { value: AnnotationTool; label: string }[] = [
   { value: "box", label: "Box" },
   { value: "polygon", label: "Polygon" },
   { value: "quad", label: "Quad" },
+  { value: "point", label: "Point" },
 ]
 const hints: Record<AnnotationTool, string> = {
   select:
@@ -292,6 +293,7 @@ const hints: Record<AnnotationTool, string> = {
   box: "Drag, or click two opposite corners.",
   polygon: "Click each point; Enter or the first point closes it, Esc cancels.",
   quad: "Click the four corners.",
+  point: "Click where the point goes.",
 }
 
 function Edit({

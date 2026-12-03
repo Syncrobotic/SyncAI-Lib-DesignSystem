@@ -184,4 +184,118 @@ describe("ImageGrid", () => {
     expect(screen.queryByTestId("face-b")).toBeNull()
     expect(screen.getByRole("button", { name: "Could not load: b.jpg" })).toBeTruthy()
   })
+
+  describe("multiple-on-demand", () => {
+    const four: ImageGridItem[] = ["a", "b", "c", "d"].map((id, i) => ({
+      id,
+      src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`,
+      alt: `Frame ${i + 1}`,
+      name: `${id}.jpg`,
+    }))
+    const live = () => document.querySelector("[aria-live=polite]")!.textContent
+
+    it("opens a picture while nothing is picked, as none does; the corner check picks and starts picking", () => {
+      const onOpen = vi.fn()
+      const picked = vi.fn()
+      render(
+        <ImageGrid
+          label="Frames"
+          items={four}
+          selection="multiple-on-demand"
+          onOpen={onOpen}
+          onSelectedChange={picked}
+        />,
+      )
+      const tile = screen.getByRole("button", { name: "Frame 2" })
+      expect(tile.getAttribute("aria-haspopup")).toBe("dialog")
+      expect(tile.hasAttribute("aria-pressed")).toBe(false)
+      expect(screen.queryByRole("button", { name: /larger/ })).toBeNull()
+      fireEvent.click(tile)
+      expect(onOpen).toHaveBeenLastCalledWith(four[1], 1)
+      expect(picked).not.toHaveBeenCalled()
+      expect(live()).toBe("")
+
+      const check = screen.getByRole("button", { name: "Pick b.jpg" })
+      expect(check.getAttribute("aria-pressed")).toBe("false")
+      check.focus()
+      fireEvent.click(check)
+      expect(picked).toHaveBeenLastCalledWith(["b"])
+      // Picking: tiles are toggles, the checks give way to the corner buttons that open, and focus is on the picked tile.
+      expect(screen.queryByRole("button", { name: /^Pick / })).toBeNull()
+      expect(tile.getAttribute("aria-pressed")).toBe("true")
+      expect(tile.hasAttribute("aria-haspopup")).toBe(false)
+      expect(document.activeElement).toBe(tile)
+      expect(live()).toBe("Picking pictures")
+      fireEvent.click(screen.getByRole("button", { name: "View d.jpg larger" }))
+      expect(onOpen).toHaveBeenLastCalledWith(four[3], 3)
+    })
+
+    it("toggles while picking, picks a range with Shift, and stops picking when the last pick is cleared", () => {
+      const picked = vi.fn()
+      render(
+        <ImageGrid label="Frames" items={four} selection="multiple-on-demand" lightbox onSelectedChange={picked} />,
+      )
+      fireEvent.click(screen.getByRole("button", { name: "Pick a.jpg" }))
+      fireEvent.click(screen.getByRole("button", { name: "Frame 4" }), { shiftKey: true })
+      expect(picked).toHaveBeenLastCalledWith(["a", "b", "c", "d"])
+      for (const name of ["Frame 4", "Frame 3", "Frame 2"]) fireEvent.click(screen.getByRole("button", { name }))
+      expect(picked).toHaveBeenLastCalledWith(["a"])
+      expect(screen.queryByRole("dialog")).toBeNull()
+      fireEvent.click(screen.getByRole("button", { name: "Frame 1" }))
+      expect(picked).toHaveBeenLastCalledWith([])
+      expect(live()).toBe("Stopped picking")
+      // Back to opening: the tile opens the lightbox and the checks return.
+      expect(screen.getByRole("button", { name: "Frame 1" }).hasAttribute("aria-pressed")).toBe(false)
+      expect(screen.getAllByRole("button", { name: /^Pick / })).toHaveLength(4)
+      fireEvent.click(screen.getByRole("button", { name: "Frame 1" }))
+      expect(screen.getByRole("dialog").textContent).toContain("1 of 4")
+    })
+
+    it("is controlled through selected, like multiple", () => {
+      const { rerender } = render(
+        <ImageGrid label="Frames" items={four} selection="multiple-on-demand" selected={["c"]} />,
+      )
+      expect(screen.getByRole("button", { name: "Frame 3" }).getAttribute("aria-pressed")).toBe("true")
+      expect(screen.queryByRole("button", { name: /^Pick / })).toBeNull()
+      rerender(<ImageGrid label="Frames" items={four} selection="multiple-on-demand" selected={[]} />)
+      expect(screen.getAllByRole("button", { name: /^Pick / })).toHaveLength(4)
+    })
+
+    it("puts each check in the Tab order after its tile, hidden with a mouse only until hovered or focused", () => {
+      render(<ImageGrid label="Frames" items={four} selection="multiple-on-demand" />)
+      const buttons = screen.getAllByRole("button")
+      expect(buttons.slice(0, 2)).toEqual([
+        screen.getByRole("button", { name: "Frame 1" }),
+        screen.getByRole("button", { name: "Pick a.jpg" }),
+      ])
+      for (const b of buttons) expect(b.tabIndex).toBe(0)
+      const check = screen.getByRole("button", { name: "Pick a.jpg" })
+      // Opacity only behind a fine-pointer query: always shown on touch, and never display:none, so focus reaches it.
+      const hide = check.className.split(" ").filter((c) => c.includes("opacity-0"))
+      expect(hide).toEqual([
+        "[@media(pointer:fine)_and_(not_(any-pointer:coarse))]:not-group-hover/tile:not-group-focus-within/tile:opacity-0",
+      ])
+      expect(check.className).toContain("size-(--h-sm)")
+      expect(check.className).toContain("motion-reduce:transition-none")
+      // Unpicked looks unpicked: an empty box, no check glyph (icon or text), on every tile.
+      for (const c of screen.getAllByRole("button", { name: /^Pick / })) {
+        expect(c.querySelector("svg, img")).toBeNull()
+        expect(c.textContent).toBe("")
+      }
+    })
+  })
+
+  it("leaves the other modes as they were: no checks, no live region, no range", () => {
+    const many = vi.fn()
+    for (const selection of ["none", "single", "multiple"] as const) {
+      const { unmount } = render(<ImageGrid label="Frames" items={items} selection={selection} />)
+      expect(screen.queryByRole("button", { name: /^Pick / })).toBeNull()
+      expect(document.querySelector("[aria-live]")).toBeNull()
+      unmount()
+    }
+    render(<ImageGrid label="Frames" items={items} selection="multiple" onSelectedChange={many} />)
+    fireEvent.click(screen.getByRole("button", { name: "Frame 1" }))
+    fireEvent.click(screen.getByRole("button", { name: "Frame 3" }), { shiftKey: true })
+    expect(many).toHaveBeenLastCalledWith(["a", "c"])
+  })
 })

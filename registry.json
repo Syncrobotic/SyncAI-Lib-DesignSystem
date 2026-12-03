@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "`toasterLabels` (通知（{hotkey}）, 關閉) for Toaster; annotatedImageLabels.drawing takes `tool: \"point\"`; imageGridLabels.pick (選取 {name}), picking and pickingDone for multiple-on-demand."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -4057,8 +4062,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "Toaster's `label` names the notifications region too; it kept Radix's default, \"Notifications (F8)\", whatever label was given (#534)."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -5094,8 +5104,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "The middle levels truncate when the row is short (to 3ch of the name), so a long trail no longer overflows on a phone (#532)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7410,8 +7425,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "`selection=\"multiple-on-demand\"`: a tile opens the picture until its corner check (\"Pick {name}\") is pressed; then tiles toggle (Shift for a range) until the last pick is cleared. New labels `pick`, `picking`, `pickingDone`. Other modes unchanged. Issue #535."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7483,8 +7503,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "A `point` tool: one click or tap places a point mark with `newAnnotation`'s class, selected, and the tool stays. Points drag, nudge with the arrows and delete as other marks do; the `drawing` label takes `tool: \"point\"`."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",

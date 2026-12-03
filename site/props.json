@@ -756,7 +756,7 @@
     },
     {
      "name": "tool",
-     "type": "\"select\" | \"box\" | \"polygon\" | \"quad\"",
+     "type": "\"select\" | \"box\" | \"polygon\" | \"quad\" | \"point\"",
      "default": "\"select\"",
      "description": "What a press does while editing (default \"select\"): the app's toolbar sets it. A draw tool draws on every press."
     },
@@ -939,8 +939,8 @@
       },
       {
        "name": "drawing",
-       "type": "(a: { tool: \"box\" | \"polygon\" | \"quad\"; points: number; }) => string",
-       "default": "({ tool, points }) => tool === \"box\" ? \"First corner placed. Click the opposite corner.\" : tool === \"quad\" ? `Point ${points} of 4` : `${points === 1 ? \"1 point\" : `${points} points`}. Enter or the first point closes it, Esc cancels.`",
+       "type": "(a: { tool: \"box\" | \"polygon\" | \"quad\" | \"point\"; points: number; }) => string",
+       "default": "({ tool, points }) => tool === \"box\" ? \"First corner placed. Click the opposite corner.\" : tool === \"quad\" ? `Point ${points} of 4` : tool === \"point\" ? \"Click where the point goes.\" : `${points === 1 ? \"1 point\" : `${points} points`}. Enter or the first point closes it, Esc cancels.`",
        "description": "While drawing, after each point: what comes next."
       },
       {
@@ -7292,9 +7292,9 @@
     },
     {
      "name": "selection",
-     "type": "\"none\" | \"single\" | \"multiple\"",
+     "type": "\"none\" | \"single\" | \"multiple\" | \"multiple-on-demand\"",
      "default": "\"none\"",
-     "description": "none: a tile opens the lightbox. single or multiple: a tile is picked, and a corner button opens the lightbox."
+     "description": "none: a tile opens the lightbox. single or multiple: a tile is picked, and a corner button opens the lightbox. multiple-on-demand: as none until a corner check picks a tile, then as multiple (Shift for a range) until none is picked."
     },
     {
      "name": "selected",
@@ -7366,6 +7366,24 @@
        "type": "(name: string) => string",
        "default": "(name) => `View ${name} larger`",
        "description": "The corner button that opens the lightbox while picking."
+      },
+      {
+       "name": "pick",
+       "type": "(name: string) => string",
+       "default": "(name) => `Pick ${name}`",
+       "description": "multiple-on-demand: the corner check that picks a picture and starts picking."
+      },
+      {
+       "name": "picking",
+       "type": "string",
+       "default": "\"Picking pictures\"",
+       "description": "multiple-on-demand: read out when the first picture is picked, and when the last is cleared."
+      },
+      {
+       "name": "pickingDone",
+       "type": "string",
+       "default": "\"Stopped picking\"",
+       "description": ""
       },
       {
        "name": "previous",
