@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.69.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.70.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -36,8 +36,8 @@ export type Annotation = {
   edited?: boolean
 }
 
-/** What a press on the picture does while editing: select and change marks, or draw a box, a polygon or a quad. */
-export type AnnotationTool = "select" | "box" | "polygon" | "quad"
+/** What a press on the picture does while editing: select and change marks, or draw a box, a polygon, a quad or a point. */
+export type AnnotationTool = "select" | "box" | "polygon" | "quad" | "point"
 
 /**
  * What one edit did, passed with the new list to `onAnnotationsChange`: one call per finished drag, click or key, so the
@@ -104,7 +104,7 @@ export type AnnotatedImageLabels = {
   /** A point held from the keyboard (`[` and `]`): "Point 2 of 5". */
   pointHeld: (a: { index: number; points: number }) => string
   /** While drawing, after each point: what comes next. */
-  drawing: (a: { tool: "box" | "polygon" | "quad"; points: number }) => string
+  drawing: (a: { tool: "box" | "polygon" | "quad" | "point"; points: number }) => string
   /** A drawing left with Esc. */
   cancelled: string
 }
@@ -143,7 +143,9 @@ const defaultLabels: AnnotatedImageLabels = {
       ? "First corner placed. Click the opposite corner."
       : tool === "quad"
         ? `Point ${points} of 4`
-        : `${points === 1 ? "1 point" : `${points} points`}. Enter or the first point closes it, Esc cancels.`,
+        : tool === "point"
+          ? "Click where the point goes."
+          : `${points === 1 ? "1 point" : `${points} points`}. Enter or the first point closes it, Esc cancels.`,
   cancelled: "Drawing cancelled",
 }
 
@@ -764,7 +766,7 @@ export function AnnotatedImage({
         labels.resized({ name, width: Math.round(b.r - b.l), height: Math.round(b.b - b.t) }),
       )
   }
-  /** A press in a draw tool ended at `p`: a box from a drag or a second click; a polygon's or a quad's next point. */
+  /** A press in a draw tool ended at `p`: a box from a drag or a second click; a polygon's or a quad's next point; a point. */
   const drawTo = (anchor: Pt, p: Pt, moved: boolean, rect: DOMRect, touch: boolean) => {
     if (tool === "box") {
       if (!moved && drafting?.tool !== "box") return placed({ tool: "box", points: [p] })
@@ -773,8 +775,9 @@ export function AnnotatedImage({
       else if (moved) setDraft(null)
       return
     }
-    // A drag in the polygon and quad tools places nothing: a point is a click.
+    // A drag in the polygon, quad and point tools places nothing: a point is a click.
     if (moved || tool === "select") return
+    if (tool === "point") return add({ type: "point", x: p[0], y: p[1] }, "pointer")
     const pts = drafting?.points ?? []
     const [first] = pts
     const reach = touch ? 22 : 12

@@ -5,7 +5,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
-- **`labels-zh-tw` 0.70.0:** `toasterLabels` (通知（{hotkey}）, 關閉): `<Toaster {...toasterLabels} />`.
+- **`annotated-image` 0.70.0 (beta):** a `point` tool (`AnnotationTool` gains `"point"`): one click or tap places a point mark with `newAnnotation`'s class at the pointer, clamped to the picture; it comes back as `{ type: "add" }`, is selected, and the tool stays. A drag in the point tool places nothing, and Space with a drag pans a zoomed picture. In the select tool a point drags, moves 1 px with the arrows (10 with Alt) and goes with Delete, as other marks do. The `drawing` label takes `tool: "point"`. For #531.
+- **`labels-zh-tw` 0.70.0:** `toasterLabels` (通知（{hotkey}）, 關閉): `<Toaster {...toasterLabels} />`; `annotatedImageLabels.drawing` takes `tool: "point"` (請點選要放點的位置).
 
 ### Fixed
 - **`toast` 0.70.0:** `Toaster`'s `label` also names the notifications region. Radix names the region from its viewport, which kept the default "Notifications (F8)", so a translated Toaster was still announced in English. (#534)

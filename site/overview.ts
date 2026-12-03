@@ -140,7 +140,7 @@ export const overviews: Record<string, Overview> = {
       "Reviewing a model's detections against ground truth, frame by frame.",
       "Comparing two versions of a model or of a dataset's labels on the same picture.",
       "Showing what a camera saw when an event fired, with the object that fired it.",
-      "Correcting a model's boxes or labelling a picture by hand (boxes, polygons, licence-plate quads), with `onAnnotationsChange`.",
+      "Correcting a model's boxes or labelling a picture by hand (boxes, polygons, licence-plate quads, points), with `onAnnotationsChange`.",
     ],
     instead: [
       "Many pictures at once, without marks: `image-grid`.",

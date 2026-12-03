@@ -621,12 +621,14 @@ export const annotatedImageLabels = {
   vertexMoved: ({ name, x, y }: { name: string; x: number; y: number }) => `${name}的點移到 ${x}, ${y}`,
   vertexRemoved: ({ name, points }: { name: string; points: number }) => `${name}刪除一個點，共 ${points} 個點`,
   pointHeld: ({ index, points }: { index: number; points: number }) => `第 ${index} 點，共 ${points} 點`,
-  drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad"; points: number }) =>
+  drawing: ({ tool, points }: { tool: "box" | "polygon" | "quad" | "point"; points: number }) =>
     tool === "box"
       ? "已放下第一個角，請點選對角。"
       : tool === "quad"
         ? `第 ${points} 點，共 4 點`
-        : `${points} 個點。按 Enter 或點選第一個點完成，按 Esc 取消。`,
+        : tool === "point"
+          ? "請點選要放點的位置。"
+          : `${points} 個點。按 Enter 或點選第一個點完成，按 Esc 取消。`,
   cancelled: "已取消繪製",
 }
 

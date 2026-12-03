@@ -756,7 +756,7 @@
     },
     {
      "name": "tool",
-     "type": "\"select\" | \"box\" | \"polygon\" | \"quad\"",
+     "type": "\"select\" | \"box\" | \"polygon\" | \"quad\" | \"point\"",
      "default": "\"select\"",
      "description": "What a press does while editing (default \"select\"): the app's toolbar sets it. A draw tool draws on every press."
     },
@@ -939,8 +939,8 @@
       },
       {
        "name": "drawing",
-       "type": "(a: { tool: \"box\" | \"polygon\" | \"quad\"; points: number; }) => string",
-       "default": "({ tool, points }) => tool === \"box\" ? \"First corner placed. Click the opposite corner.\" : tool === \"quad\" ? `Point ${points} of 4` : `${points === 1 ? \"1 point\" : `${points} points`}. Enter or the first point closes it, Esc cancels.`",
+       "type": "(a: { tool: \"box\" | \"polygon\" | \"quad\" | \"point\"; points: number; }) => string",
+       "default": "({ tool, points }) => tool === \"box\" ? \"First corner placed. Click the opposite corner.\" : tool === \"quad\" ? `Point ${points} of 4` : tool === \"point\" ? \"Click where the point goes.\" : `${points === 1 ? \"1 point\" : `${points} points`}. Enter or the first point closes it, Esc cancels.`",
        "description": "While drawing, after each point: what comes next."
       },
       {
