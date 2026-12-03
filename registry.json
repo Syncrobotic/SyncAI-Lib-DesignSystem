@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "annotatedImageLabels.drawing takes `tool: \"point\"` (請點選要放點的位置)."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -7483,8 +7488,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.69.0",
+        "version": "0.70.0",
         "changelog": [
+          {
+            "version": "0.70.0",
+            "date": "2026-12-03",
+            "note": "A `point` tool: one click or tap places a point mark with `newAnnotation`'s class, selected, and the tool stays. Points drag, nudge with the arrows and delete as other marks do; the `drawing` label takes `tool: \"point\"`."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",

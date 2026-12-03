@@ -282,6 +282,64 @@ describe("AnnotatedImage editing", () => {
     })
   })
 
+  it("places a point with one click, at the pointer and clamped to the picture; selected, and the tool stays", () => {
+    let n = 0
+    render(<Editor tool="point" newAnnotation={{ label: "head", id: () => `pt${++n}` }} />)
+    tap(60.5, 90)
+    const [next, change] = last()
+    expect(change).toEqual({ type: "add", id: "pt1", source: "pointer" })
+    expect(next[next.length - 1]).toEqual({
+      id: "pt1",
+      kind: "truth",
+      label: "head",
+      shape: { type: "point", x: 60.5, y: 90 },
+      edited: true,
+    })
+    expect(said()).toBe("head added")
+    expect(mark("head, ground truth, edited").getAttribute("aria-pressed")).toBe("true")
+    expect(document.querySelector("[data-slot=annotated-image-draft]")).toBeNull()
+    // The tool stays: the next click places another, on a mark too; past the picture's edge it lands on the edge.
+    tap(120, 200, mark("person, predicted, 0.92"))
+    expect(shapeOf("pt2")).toEqual({ type: "point", x: 120, y: 200 })
+    tap(700, -20)
+    expect(shapeOf("pt3")).toEqual({ type: "point", x: 640, y: 0 })
+    // A drag places nothing: a point is a click.
+    drag(svg(), [10, 10], [60, 60])
+    expect(changes).toHaveLength(3)
+  })
+
+  it("a point in the select tool: drags, arrows move it (Alt 10), Delete removes it, Esc lets go", () => {
+    const head: Annotation = { id: "head", kind: "truth", label: "head", shape: { type: "point", x: 600, y: 300 } }
+    render(<Editor annotations={[...start, head]} />)
+    drag(mark("head, ground truth"), [600, 300], [610, 305], [620, 310])
+    expect(last()[1]).toEqual({ type: "move", id: "head", source: "pointer" })
+    expect(shapeOf("head")).toEqual({ type: "point", x: 620, y: 310 })
+    expect(said()).toBe("head moved to 620, 310")
+    const point = () => mark("head, ground truth, edited")
+    expect(point().getAttribute("aria-pressed")).toBe("true")
+    fireEvent.keyDown(point(), { key: "ArrowLeft" })
+    expect(last()[1]).toEqual({ type: "move", id: "head", source: "keyboard" })
+    expect(shapeOf("head")).toEqual({ type: "point", x: 619, y: 310 })
+    // Alt is 10 pixels, and the picture's edge stops it.
+    fireEvent.keyDown(point(), { key: "ArrowRight", altKey: true })
+    expect(shapeOf("head")).toEqual({ type: "point", x: 629, y: 310 })
+    fireEvent.keyDown(point(), { key: "ArrowRight", altKey: true })
+    fireEvent.keyDown(point(), { key: "ArrowRight", altKey: true })
+    fireEvent.keyDown(point(), { key: "ArrowDown", altKey: true })
+    expect(shapeOf("head")).toEqual({ type: "point", x: 640, y: 320 })
+    // Shift with the arrows resizes a box only: a point stays.
+    const count = changes.length
+    fireEvent.keyDown(point(), { key: "ArrowRight", shiftKey: true })
+    expect(changes).toHaveLength(count)
+    expect(fireEvent.keyDown(point(), { key: "Escape" })).toBe(false)
+    expect(point().getAttribute("aria-pressed")).toBe("false")
+    fireEvent.keyDown(point(), { key: "Enter" })
+    fireEvent.keyDown(point(), { key: "Delete" })
+    expect(last()[1]).toEqual({ type: "delete", id: "head", source: "keyboard" })
+    expect(last()[0].map((a) => a.id)).toEqual(["fork", "person", "zone", "old"])
+    expect(said()).toBe("head removed")
+  })
+
   it("draws a quad with four clicks, each corner then draggable", () => {
     render(<Editor tool="quad" />)
     tap(100, 400)
@@ -619,6 +677,23 @@ describe("AnnotatedImage editing, zoomed", () => {
     fireEvent.pointerUp(svg(), at(60, 100))
     fireEvent.keyUp(document.body, { key: " " })
     expect(changes).toHaveLength(count)
+    expect(stage().style.left).not.toBe(left)
+  })
+
+  it("in the point tool a click places in picture pixels, and Space with a drag pans", () => {
+    render(<Editor zoom={{ max: 2 }} tool="point" />)
+    zoomIn()
+    const left = stage().style.left
+    tap(40, 20)
+    expect(shapeOf("new")).toEqual({ type: "point", x: 180, y: 130 })
+    expect(stage().style.left).toBe(left)
+    fireEvent.pointerEnter(document.querySelector("[data-slot=annotated-image]")!)
+    fireEvent.keyDown(document.body, { key: " " })
+    fireEvent.pointerDown(svg(), at(100, 100))
+    fireEvent.pointerMove(svg(), at(60, 100))
+    fireEvent.pointerUp(svg(), at(60, 100))
+    fireEvent.keyUp(document.body, { key: " " })
+    expect(changes).toHaveLength(1)
     expect(stage().style.left).not.toBe(left)
   })
 
