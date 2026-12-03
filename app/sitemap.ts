@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/docs/upgrading", priority: 0.7 },
     { path: "/docs/upgrading/0-40", priority: 0.6 },
     { path: "/docs/upgrading/0-42", priority: 0.6 },
+    { path: "/docs/upgrading/0-69", priority: 0.6 },
     { path: "/docs/upgrading/0-68", priority: 0.6 },
     { path: "/docs/upgrading/0-63", priority: 0.6 },
     { path: "/docs/upgrading/0-62", priority: 0.6 },
