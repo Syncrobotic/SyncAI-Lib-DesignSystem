@@ -9617,8 +9617,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Dropped without an overlay, the item eases into its place from where it was let go (mouse, touch or keyboard, or a cancel), instead of jumping there in one frame. Instant under reduced motion."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

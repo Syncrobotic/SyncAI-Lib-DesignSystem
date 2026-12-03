@@ -10,6 +10,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Fixed
 - **`toast` 0.69.0:** a swipe that dismisses keeps moving out the way the finger went and fades on the way, instead of stopping where it was let go and fading in place. Reduced motion: it goes at once. Uses the theme's new `--animate-swipe-out` (`syncrobotic-theme` 0.69.0).
+- **`sortable` 0.69.0:** an item dropped without an overlay eases into its place from where it was let go, instead of jumping there in one frame (26 px on a phone in the waypoints example). Mouse, touch, keyboard and a cancelled drag alike; instant under reduced motion. With `renderOverlay`, the overlay's drop animation is unchanged.
 
 ## 0.68.0 · 2026-12-02
 
