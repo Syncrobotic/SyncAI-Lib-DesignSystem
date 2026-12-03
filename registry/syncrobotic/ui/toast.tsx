@@ -1,4 +1,4 @@
-// @syncrobotic/toast v0.69.0 · update: npx shadcn add @syncrobotic/toast --overwrite
+// @syncrobotic/toast v0.70.0 · update: npx shadcn add @syncrobotic/toast --overwrite
 "use client"
 
 import * as React from "react"
@@ -443,6 +443,8 @@ export function Toaster({
       ))}
       <ToastViewport
         ref={setRegion}
+        // The region's own name: Radix names it from the viewport, not the provider, so the label goes to both.
+        label={label}
         data-expanded={expanded}
         // The region covers the stack, spread or not, so the pointer does not fall through the gaps between toasts.
         style={{ height: `calc(${stackHeight}px + 1rem + max(1rem, env(safe-area-inset-bottom)))` }}
