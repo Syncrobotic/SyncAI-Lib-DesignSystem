@@ -408,6 +408,19 @@ describe("AnnotatedImage zoom", () => {
     expect(stage().style.left).toBe("0%")
   })
 
+  // #530: a review screen answers with digits; a focused picture took 1 for 1:1, and Enter saved the earlier answer.
+  it("leaves the bare digits to the page, so a focused picture never takes an answer key", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    const page = vi.fn()
+    window.addEventListener("keydown", page)
+    for (const key of ["0", "1", "2", "9"]) expect(fireEvent.keyDown(f, { key, code: `Digit${key}` })).toBe(true)
+    expect(page).toHaveBeenCalledTimes(4)
+    expect(stage().style.width).toBe("100%")
+    window.removeEventListener("keydown", page)
+  })
+
   it("buttons zoom in and out around the centre, fit, and show 1:1; zoom stops at `max`", () => {
     frameBox()
     render(zoomed({ zoom: { max: 3 } }))
@@ -439,7 +452,7 @@ describe("AnnotatedImage zoom", () => {
     expect(stage().style.width).toBe("100%")
   })
 
-  it("keys on the picture: + and - zoom, 1 shows 1:1, 0 fits, arrows pan only when zoomed and stop at the edge", () => {
+  it("keys on the picture: + and - zoom, Shift+0 shows 1:1, Shift+1 fits, arrows pan only when zoomed and stop at the edge", () => {
     frameBox()
     render(zoomed())
     const f = frame()
@@ -450,7 +463,7 @@ describe("AnnotatedImage zoom", () => {
     fireEvent.keyDown(f, { key: "-" })
     expect(stage().style.width).toBe("100%")
     fireEvent.keyDown(f, { key: "=" })
-    fireEvent.keyDown(f, { key: "1" })
+    fireEvent.keyDown(f, { key: ")", code: "Digit0", shiftKey: true })
     expect(stage().style.width).toBe("200%")
     expect(stage().style.left).toBe("-50%")
     expect(fireEvent.keyDown(f, { key: "ArrowRight" })).toBe(false)
@@ -463,7 +476,7 @@ describe("AnnotatedImage zoom", () => {
     expect(stage().style.top).toBe("0%")
     // With a modifier the keys are the browser's.
     expect(fireEvent.keyDown(f, { key: "0", ctrlKey: true })).toBe(true)
-    fireEvent.keyDown(f, { key: "0" })
+    fireEvent.keyDown(f, { key: "!", code: "Digit1", shiftKey: true })
     expect(stage().style.width).toBe("100%")
     expect(stage().style.left).toBe("0%")
   })
@@ -511,7 +524,7 @@ describe("AnnotatedImage zoom", () => {
     fireEvent.pointerMove(person, { pointerId: 1, clientX: 50, clientY: 100 })
     fireEvent.pointerUp(person, { pointerId: 1, clientX: 50, clientY: 100 })
     expect(stage().style.left).toBe("0%")
-    fireEvent.keyDown(f, { key: "1" })
+    fireEvent.keyDown(f, { key: ")", code: "Digit0", shiftKey: true })
     expect(stage().style.left).toBe("-50%")
     fireEvent.pointerDown(person, { pointerId: 1, button: 0, clientX: 100, clientY: 100 })
     fireEvent.pointerMove(person, { pointerId: 1, clientX: 68, clientY: 100 })
@@ -582,7 +595,7 @@ describe("AnnotatedImage zoom", () => {
     fireEvent.keyDown(frame(), { key: "+" })
     act(() => vi.advanceTimersByTime(400))
     expect(live.textContent).toBe("")
-    fireEvent.keyDown(frame(), { key: "1" })
+    fireEvent.keyDown(frame(), { key: ")", code: "Digit0", shiftKey: true })
     act(() => vi.advanceTimersByTime(500))
     // Fitted, the 640 px picture is 320 px wide (50 %); 1:1 is 100 %. Only the level it settled on is said.
     expect(live.textContent).toBe("100%!")
@@ -592,7 +605,7 @@ describe("AnnotatedImage zoom", () => {
     frameBox()
     vi.spyOn(Element.prototype, "matches").mockReturnValue(true)
     render(zoomed({ onSelectedChange: () => {} }))
-    fireEvent.keyDown(frame(), { key: "1" })
+    fireEvent.keyDown(frame(), { key: ")", code: "Digit0", shiftKey: true })
     fireEvent.keyDown(frame(), { key: "0", ctrlKey: true })
     expect(stage().style.left).toBe("-50%")
     // The person's box is at 100–180 px of 640, left of the 1:1 view (the middle half).

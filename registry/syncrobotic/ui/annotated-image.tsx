@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.68.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.69.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -125,7 +125,7 @@ const defaultLabels: AnnotatedImageLabels = {
   fit: "Show the whole picture",
   actualSize: "Actual pixels, 1:1",
   zoomLevel: (percent) => `${percent} %`,
-  zoomKeys: "Plus and minus zoom, 0 shows the whole picture, 1 its actual pixels, and the arrows move it.",
+  zoomKeys: "Plus and minus zoom, Shift+1 shows the whole picture, Shift+0 its actual pixels, and the arrows move it.",
   editKeys:
     "Selected, the arrows move it and Shift with the arrows resizes a box; add Alt for 10 pixels. Delete removes it. On a polygon, [ and ] hold one point after another, the arrows then move it and Esc lets it go.",
   edited: "edited",
@@ -964,10 +964,14 @@ export function AnnotatedImage({
     if (e.altKey || e.ctrlKey || e.metaKey) return
     // Arrows pan only from the frame itself, zoomed in: on an annotation they move between annotations.
     const pan = e.target === e.currentTarget && viewRef.current.k > 1
-    if (e.key === "+" || e.key === "=") zoomBy(ZOOM_STEP)
+    // Bare digits stay the page's: review screens answer with them, and a focused picture must not take one (it saved a
+    // wrong answer). Fit and 1:1 are Shift+1 and Shift+0, as in design tools; read from the key's place, since Shift turns
+    // the digit into another character.
+    const digit = e.shiftKey && (e.code === "Digit0" || e.code === "Digit1") ? e.code : null
+    if (digit === "Digit1") showFit()
+    else if (digit === "Digit0") showActual()
+    else if (e.key === "+" || e.key === "=") zoomBy(ZOOM_STEP)
     else if (e.key === "-" || e.key === "_") zoomBy(1 / ZOOM_STEP)
-    else if (e.key === "0") showFit()
-    else if (e.key === "1") showActual()
     else if (pan && e.key === "ArrowLeft") panBy(-0.2, 0)
     else if (pan && e.key === "ArrowRight") panBy(0.2, 0)
     else if (pan && e.key === "ArrowUp") panBy(0, -0.2)

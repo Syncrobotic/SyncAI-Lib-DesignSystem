@@ -516,8 +516,13 @@
         }
       ],
       "meta": {
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "annotatedImageLabels.zoomKeys names Shift+1 and Shift+0."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
@@ -7436,8 +7441,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.68.0",
+        "version": "0.69.0",
         "changelog": [
+          {
+            "version": "0.69.0",
+            "date": "2026-12-03",
+            "note": "Breaking (beta): fit and 1:1 are Shift+1 and Shift+0. Bare digits stay the page's, so a focused picture never takes a review screen's answer key (#530). The buttons are unchanged."
+          },
           {
             "version": "0.68.0",
             "date": "2026-12-02",
