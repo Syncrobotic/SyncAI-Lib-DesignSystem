@@ -11187,7 +11187,9 @@
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
         "@syncrobotic/kbd",
-        "@syncrobotic/inline-edit"
+        "@syncrobotic/inline-edit",
+        "@syncrobotic/resizable",
+        "@syncrobotic/use-reduced-motion"
       ],
       "files": [
         {
@@ -11196,10 +11198,15 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.72.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "A side column takes `resizable` ({ min, max, autoSaveId }, CSS sizes): the gap between it and main becomes a ResizableHandle (drag, arrow keys, wide touch target), the rail stays at the panel's foot and the width is kept per browser. Where columns stack or hide nothing changes. Issue #556."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",

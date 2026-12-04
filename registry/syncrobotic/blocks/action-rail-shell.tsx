@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.69.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.72.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,6 +15,8 @@ import {
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
+import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncrobotic/ui/resizable"
 
 /** One action in the rail. Give `href` to navigate (through `linkAs`) or `onSelect` to act. */
 export type RailAction = {
@@ -117,6 +119,13 @@ export type ActionRailColumn = {
    * room for a map. Only `leading` reads it.
    */
   width?: ActionRailColumnWidth
+  /**
+   * Lets people drag the line between it and `main` (or focus it and press ← →) where the column shows beside `main`.
+   * It starts at 288 px (`leading`, whose `width` is then not read) or 360 px (`panel`). `min` and `max` are CSS sizes
+   * ("240px", "20rem", "40%" of the row); default the starting width and "50%". `autoSaveId` keeps the width in this
+   * browser; one shell saves under the first it finds (panel, then leading). Where the column stacks or hides, nothing changes.
+   */
+  resizable?: { min?: string; max?: string; autoSaveId?: string }
   children: React.ReactNode
 }
 
@@ -294,6 +303,15 @@ export function ActionRailShell({
   const reasonId = React.useId()
   const leadingId = React.useId()
   const panelId = React.useId()
+  // Resizable columns share one panel group with `main`. Below 1024 px it is display: contents, so the page is laid out as
+  // without it; the leading column joins it only from 1280 px, where it shows, so the hidden column takes no share.
+  const lg = useMediaQuery("(min-width: 64rem)", true)
+  const xl = useMediaQuery("(min-width: 80rem)", true)
+  const leadingResizes = !!leading?.resizable
+  const panelResizes = !!panel?.resizable
+  const saveId = panel?.resizable?.autoSaveId ?? leading?.resizable?.autoSaveId
+  // The panels' ids name them in the saved layout and in the page, so they are stable and unique per shell.
+  const groupKey = saveId ?? autoId
 
   // ← and Esc go back. Not while typing, not with a modifier (Alt+← is the browser's own back), not when an overlay is
   // open (its Esc closes it) and not for ← inside a widget that moves with arrows.
@@ -594,6 +612,62 @@ export function ActionRailShell({
     </RailTag>
   )
 
+  const leadingElement = leading && (
+    <aside
+      data-slot="action-rail-leading"
+      aria-labelledby={leadingId}
+      data-width={leading.width}
+      className={cn(
+        "hidden shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex",
+        leadingResizes ? "min-w-0 flex-1" : leadingWidths[leading.width ?? "default"],
+      )}
+    >
+      {column(leading, leadingId)}
+    </aside>
+  )
+  const mainElement = (
+    <main
+      id={mainId}
+      tabIndex={-1}
+      data-slot="action-rail-main"
+      className={cn(
+        "min-w-0 flex-1 self-stretch rounded-md bg-card p-4 ring-1 ring-border",
+        workspace && "lg:overflow-y-auto lg:overscroll-contain",
+      )}
+    >
+      {children}
+    </main>
+  )
+  const panelElement = panel ? (
+    <aside
+      data-slot="action-rail-panel"
+      aria-labelledby={panelId}
+      className={cn(
+        "flex flex-col rounded-md bg-card ring-1 ring-border",
+        panelResizes ? "lg:min-w-0 lg:flex-1" : "lg:w-90 lg:shrink-0",
+      )}
+    >
+      {column(panel, panelId)}
+      {railElement}
+    </aside>
+  ) : (
+    railElement
+  )
+  // The line between `main` and a resizable column: the gap itself (8 px), its grip the cue that it drags.
+  const handle = (
+    <ResizableHandle
+      withHandle
+      className="w-2 bg-transparent hover:bg-transparent data-[separator=active]:bg-transparent data-[separator=hover]:bg-transparent max-lg:hidden"
+    />
+  )
+  const size = (c: ActionRailColumn, start: string) => ({
+    defaultSize: start,
+    minSize: c.resizable?.min ?? start,
+    maxSize: c.resizable?.max ?? "50%",
+    groupResizeBehavior: "preserve-pixel-size" as const,
+    className: "flex overflow-visible! max-lg:contents",
+  })
+
   return (
     <div
       data-slot="action-rail-shell"
@@ -732,44 +806,37 @@ export function ActionRailShell({
           workspace && "max-lg:flex-col max-lg:items-stretch lg:min-h-0 lg:items-stretch",
         )}
       >
-        {leading && (
-          <aside
-            data-slot="action-rail-leading"
-            aria-labelledby={leadingId}
-            data-width={leading.width}
-            className={cn(
-              "hidden shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex",
-              leadingWidths[leading.width ?? "default"],
+        {!leadingResizes && leadingElement}
+        {leadingResizes || panelResizes ? (
+          <ResizablePanelGroup
+            // Saved per set of columns shown, so a layout without the leading column never replaces one with it.
+            autoSaveId={lg && saveId ? `${saveId}${leadingResizes && !xl ? "-lg" : ""}` : undefined}
+            className="overflow-visible! max-lg:contents! max-lg:*:data-panel:contents! lg:min-w-0 lg:flex-1"
+          >
+            {leading && leadingResizes && xl && (
+              <>
+                <ResizablePanel id={`${groupKey}-leading`} {...size(leading, "18rem")}>
+                  {leadingElement}
+                </ResizablePanel>
+                {handle}
+              </>
             )}
-          >
-            {column(leading, leadingId)}
-          </aside>
-        )}
-
-        <main
-          id={mainId}
-          tabIndex={-1}
-          data-slot="action-rail-main"
-          className={cn(
-            "min-w-0 flex-1 self-stretch rounded-md bg-card p-4 ring-1 ring-border",
-            workspace && "lg:overflow-y-auto lg:overscroll-contain",
-          )}
-        >
-          {children}
-        </main>
-
-        {panel ? (
-          <aside
-            data-slot="action-rail-panel"
-            aria-labelledby={panelId}
-            className="flex flex-col rounded-md bg-card ring-1 ring-border lg:w-90 lg:shrink-0"
-          >
-            {column(panel, panelId)}
-            {railElement}
-          </aside>
+            <ResizablePanel id={`${groupKey}-main`} minSize="30%" className="flex overflow-visible! max-lg:contents">
+              {mainElement}
+            </ResizablePanel>
+            {panel && panelResizes && (
+              <>
+                {handle}
+                <ResizablePanel id={`${groupKey}-panel`} {...size(panel, "22.5rem")}>
+                  {panelElement}
+                </ResizablePanel>
+              </>
+            )}
+          </ResizablePanelGroup>
         ) : (
-          railElement
+          mainElement
         )}
+        {!panelResizes && panelElement}
       </div>
     </div>
   )
