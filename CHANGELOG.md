@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`action-rail-shell` 0.73.0 (beta):** `secondarySize="sm"` makes the secondary rows compact, 36 px with a mouse or trackpad and still 44 px on any touch screen, for a rail with several rows on a short screen. `hint` on a secondary row explains it: a tooltip on hover and focus, its description for assistive tech, and a second line under the label in the phone menu.
+
 ## 0.72.0 · 2026-12-04
 
 Requests from Annotator: a stepper that reaches both edges, a table that sits in a card with its first column kept, work states for the status glyph, a context menu that opens at a point with submenus, and a danger secondary action in the action rail.

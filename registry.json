@@ -11203,6 +11203,7 @@
         "@syncrobotic/dropdown-menu",
         "@syncrobotic/kbd",
         "@syncrobotic/inline-edit",
+        "@syncrobotic/tooltip",
         "@syncrobotic/resizable",
         "@syncrobotic/use-reduced-motion"
       ],
@@ -11213,10 +11214,15 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "`secondarySize=\"sm\"`: compact secondary rows, 36 px with a mouse and still 44 on touch (#565). `hint` on a secondary: a tooltip on hover and focus, its description for assistive tech, a second line in the phone menu (#566)."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
