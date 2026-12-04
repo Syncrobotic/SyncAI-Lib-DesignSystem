@@ -1,9 +1,9 @@
-// @syncrobotic/dropdown-menu v0.64.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
+// @syncrobotic/dropdown-menu v0.72.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
 "use client"
 
 import * as React from "react"
 import { DropdownMenu as MenuPrimitive } from "radix-ui"
-import { Check, Ellipsis } from "lucide-react"
+import { Check, ChevronRight, Ellipsis } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { getLastInput, trackInputModality } from "@/registry/syncrobotic/lib/input-modality"
@@ -64,10 +64,14 @@ export function DropdownMenuMoreTrigger({
 export const DropdownMenuGroup = MenuPrimitive.Group
 /** One of several, like a segmented control folded into a menu: a check beside the chosen item. */
 export const DropdownMenuRadioGroup = MenuPrimitive.RadioGroup
+export const DropdownMenuSub = MenuPrimitive.Sub
 
 // How the list was opened: keys or a pointer, the last one used anywhere on the page. Opened by a click, the list shows no
 // ring until a key moves in it; opened from the keyboard, the ring is there at once.
 trackInputModality()
+
+const panel =
+  "group/menu z-50 min-w-48 overflow-hidden rounded-md bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-border data-[state=closed]:animate-disappear data-[state=open]:animate-appear"
 
 /**
  * The list remembers whether the keyboard or the mouse moved last (data-nav): the highlighted item shows a ring only in
@@ -95,10 +99,7 @@ export function DropdownMenuContent({
           if (e.pointerType === "mouse") setNav("pointer")
           onPointerMove?.(e)
         }}
-        className={cn(
-          "group/menu z-50 min-w-48 overflow-hidden rounded-md bg-popover p-1 text-popover-foreground shadow-overlay ring-1 ring-border data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
-          className,
-        )}
+        className={cn(panel, className)}
         {...props}
       />
     </MenuPrimitive.Portal>
@@ -126,19 +127,26 @@ export function DropdownMenuItem({
   )
 }
 
+/** The tick, in a leading slot the width of an item's icon, so the shortcut column stays free on every row. */
+function Tick() {
+  return (
+    <span className="flex size-4 shrink-0 items-center">
+      <MenuPrimitive.ItemIndicator>
+        <Check aria-hidden="true" />
+      </MenuPrimitive.ItemIndicator>
+    </span>
+  )
+}
+
 export function DropdownMenuCheckboxItem({
   className,
   children,
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
   return (
-    <MenuPrimitive.CheckboxItem className={cn(item, "pr-8", className)} {...props}>
+    <MenuPrimitive.CheckboxItem data-slot="dropdown-menu-checkbox-item" className={cn(item, className)} {...props}>
+      <Tick />
       {children}
-      <span className="absolute right-3 flex items-center">
-        <MenuPrimitive.ItemIndicator>
-          <Check aria-hidden="true" />
-        </MenuPrimitive.ItemIndicator>
-      </span>
     </MenuPrimitive.CheckboxItem>
   )
 }
@@ -149,14 +157,56 @@ export function DropdownMenuRadioItem({
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
   return (
-    <MenuPrimitive.RadioItem className={cn(item, "pr-8", className)} {...props}>
+    <MenuPrimitive.RadioItem data-slot="dropdown-menu-radio-item" className={cn(item, className)} {...props}>
+      <Tick />
       {children}
-      <span className="absolute right-3 flex items-center">
-        <MenuPrimitive.ItemIndicator>
-          <Check aria-hidden="true" />
-        </MenuPrimitive.ItemIndicator>
-      </span>
     </MenuPrimitive.RadioItem>
+  )
+}
+
+/** Opens a submenu to the side (flipping at the viewport's edge): → or Enter opens it, ← closes it. It stays filled while open. */
+export function DropdownMenuSubTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.SubTrigger>) {
+  return (
+    <MenuPrimitive.SubTrigger
+      data-slot="dropdown-menu-sub-trigger"
+      className={cn(item, "data-[state=open]:bg-accent", className)}
+      {...props}
+    >
+      {children}
+      <ChevronRight aria-hidden="true" className="ml-auto text-muted-foreground" />
+    </MenuPrimitive.SubTrigger>
+  )
+}
+
+/** A submenu's panel. Keep submenus to one level and a few items: a long one is a dialog or a page. */
+export function DropdownMenuSubContent({
+  className,
+  onKeyDown,
+  onPointerMove,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.SubContent>) {
+  const [nav, setNav] = React.useState<"key" | "pointer">(getLastInput)
+  return (
+    <MenuPrimitive.Portal>
+      <MenuPrimitive.SubContent
+        data-slot="dropdown-menu-sub-content"
+        data-nav={nav}
+        onKeyDown={(e) => {
+          setNav("key")
+          onKeyDown?.(e)
+        }}
+        onPointerMove={(e) => {
+          if (e.pointerType === "mouse") setNav("pointer")
+          onPointerMove?.(e)
+        }}
+        className={cn(panel, className)}
+        {...props}
+      />
+    </MenuPrimitive.Portal>
   )
 }
 
@@ -168,6 +218,7 @@ export function DropdownMenuSeparator({ className, ...props }: React.ComponentPr
   return <MenuPrimitive.Separator className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
 }
 
+/** The keys, at the row's end: text ("⌘C") or Kbd caps. One column across item, checkbox and radio rows. */
 export function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
+  return <span className={cn("ml-auto flex items-center gap-1 text-xs text-muted-foreground", className)} {...props} />
 }

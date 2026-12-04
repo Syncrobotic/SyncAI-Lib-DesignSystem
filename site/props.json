@@ -3386,7 +3386,18 @@
  "context-menu": [
   {
    "name": "ContextMenu",
-   "props": [],
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "description": "Controlled: open at `anchor`. Leave it out for a menu opened by its ContextMenuTrigger."
+    },
+    {
+     "name": "anchor",
+     "type": "{ x: number; y: number } | DOMRect",
+     "description": "Where it opens while `open`. It may be left out once closed; the menu stays put while it fades."
+    }
+   ],
    "inherits": [
     "Radix ContextMenu.Root"
    ]
@@ -4914,6 +4925,13 @@
    ]
   },
   {
+   "name": "DropdownMenuSub",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.Sub"
+   ]
+  },
+  {
    "name": "DropdownMenuContent",
    "props": [],
    "inherits": [
@@ -4945,6 +4963,20 @@
    "props": [],
    "inherits": [
     "Radix DropdownMenu.RadioItem"
+   ]
+  },
+  {
+   "name": "DropdownMenuSubTrigger",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.SubTrigger"
+   ]
+  },
+  {
+   "name": "DropdownMenuSubContent",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.SubContent"
    ]
   },
   {

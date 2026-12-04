@@ -400,12 +400,12 @@
     "hash": "ff4bb31bc976018b"
   },
   "dropdown-menu": {
-    "version": "0.64.0",
-    "hash": "e39fd1e231f0e9a8"
+    "version": "0.72.0",
+    "hash": "151b7521de09520c"
   },
   "context-menu": {
-    "version": "0.64.0",
-    "hash": "61eabd27d029e9f2"
+    "version": "0.72.0",
+    "hash": "2554a9a156a8fdcb"
   },
   "command": {
     "version": "0.64.0",
