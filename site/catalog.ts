@@ -1148,7 +1148,8 @@ const entries: Record<string, Entry> = {
       "Use the strip for a short row, such as what was just uploaded; for a whole dataset, the grid.",
       "When the page has its own detail view (a Sheet with the picture's labels and file), pass `onOpen(item, index)`: it replaces the lightbox, and the keys, hidden and broken tiles stay the same. Open a dialog from it, and give it back focus when it closes: call `restoreFocus()` on the grid's `ref` in the dialog's `onCloseAutoFocus`, after `preventDefault()`.",
       "`renderTile(item, { onError })` draws a tile's picture your way (an AnnotatedImage, with no legend or words on a small tile); the grid keeps the button, its name (`alt`), shape, picking and the hidden tile. Call `onError` when your picture fails to show the failed state. No controls in a face: the tile is the button.",
-      'Where people mostly look but sometimes pick many (a dataset to triage), `selection="multiple-on-demand"`: a tile opens the picture until its corner check is pressed, then the grid picks (Shift for a range) until the last pick is cleared. The check is the one control a tile\'s face holds, since a tile cannot both open and pick; it stays in the Tab order and shows on hover, on focus and always on touch. Show your action bar from `selected.length`.',
+      'Where people mostly look but sometimes pick many (a dataset to triage), `selection="multiple-on-demand"`: a tile opens the picture until its corner check is pressed, then the grid picks (Shift for a range) until the last pick is cleared. The check is the one control a tile\'s face holds, since a tile cannot both open and pick; it shows on hover, on focus and always on touch, and from the keyboard Space on the tile does the same. Show your action bar from `selected.length`.',
+      "The grid is one Tab stop in every mode, however many pictures it holds: arrows, Home and End move between tiles, Enter opens and Space picks. The corner button and the corner check are for the pointer and touch, not Tab stops: Enter and Space on the tile do what they do.",
     ],
   },
   "annotated-image": {
@@ -2096,10 +2097,19 @@ const keyboard: Record<string, [string, string][]> = {
     ["`Esc`", "On a phone, close the sheet and return focus to the trigger"],
   ],
   "image-grid": [
-    ["`Enter` / `Space`", "Open the picture in the lightbox (or your own view, with onOpen), or pick it while picking"],
+    ["`Tab`", "Reach the pictures once (the last one you were on, or the picked one in pick one); Tab again leaves"],
+    ["`←` `→`", "Previous or next picture; pick one picks it too, as radios do"],
+    ["`↑` `↓`", "The picture above or below, in the grid (in a strip, previous or next)"],
+    ["`Home` / `End`", "First or last picture"],
+    [
+      "`Enter`",
+      "Open the picture in the lightbox (or your own view, with onOpen), also while picking, as the corner button does",
+    ],
+    [
+      "`Space`",
+      "Pick or clear the picture while picking; on demand with nothing picked, pick it and start picking, as its corner check does",
+    ],
     ["`Shift` + click", "Pick on demand, while picking: pick every picture from the last one pressed to this one"],
-    ["`←` `→` / `↑` `↓`", "Pick one (a radio group, one Tab stop): move to the previous or next picture and pick it"],
-    ["`Home` / `End`", "Pick one: the first or last picture"],
     ["`←` / `→`", "In the lightbox: previous or next picture"],
     ["`Esc`", "Close the lightbox and return focus to the picture's tile (your own dialog: `restoreFocus()`)"],
   ],

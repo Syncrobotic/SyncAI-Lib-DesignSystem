@@ -2,11 +2,17 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.71.0 · 2026-12-04
+
+Touch and keyboard: the 3D views turn with a two-finger twist, and an image grid of any size is one Tab stop.
 
 ### Added
 - **`point-cloud` 0.71.0, `robot-model` 0.71.0:** two fingers twisted turn the view about the vertical, as map apps do on an iPad: the cloud or model follows the fingers. The turn starts once the twist passes about 10°, so the small twist in every pinch does not wobble the view while it zooms, and from there it follows without a jump. Pinch to zoom and two-finger pan are unchanged; the spoken keys hint names the twist. `robot-model` exports `twistTurn`.
 - **`labels-zh-tw` 0.71.0:** the two keys hints mention the twist (兩指轉動可旋轉方向).
+
+### Changed
+- **`image-grid` 0.71.0:** the grid is one Tab stop in every selection mode, not one per tile (and per corner button), so a page of 1,000 pictures is one Tab press to cross. Tab enters on the tile last focused, or the first (in `single`, the picked one, as before). ← → move to the previous or next tile, ↑ ↓ to the tile above or below (previous or next in a strip), Home and End to the first and last; `single` still picks as it moves. Enter opens the picture (lightbox or `onOpen`), also while picking, where the corner button did; Space picks or clears while picking, and in `multiple-on-demand` with nothing picked it picks the tile and starts picking, as the corner check does. The corner button and the corner check stay for the pointer and touch but are no longer Tab stops. Focus returns to the same tile when the lightbox closes, and roles (`aria-pressed`, radios in `single`) are unchanged. If your page told people to Tab to a tile or to its corner check, say arrows and Space instead. Issue #546.
+
 
 ## 0.70.0 · 2026-12-03
 
