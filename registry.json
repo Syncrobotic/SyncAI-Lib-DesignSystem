@@ -4555,8 +4555,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`stickyFirstColumn`: the first column (header and cells) stays put, opaque, while the table scrolls sideways, with a hairline at its edge only once scrolled; the fade starts after it and a control focused past it scrolls clear of it. `scrollFadeMask` takes where the start fade begins (#549)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4657,8 +4662,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.67.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`bare` (no edge of its own on the table or the phone list, inside a surface) and `stickyFirstColumn` (Table's, in the table layout) (#549)."
+          },
           {
             "version": "0.67.0",
             "date": "2026-12-02",

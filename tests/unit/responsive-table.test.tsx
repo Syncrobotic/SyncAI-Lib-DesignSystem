@@ -259,4 +259,62 @@ describe("ResponsiveTable", () => {
     expect(screen.queryByRole("list")).toBeNull()
     expect(screen.queryByRole("table")).toBeNull()
   })
+  // #549: inside a panel neither layout draws an edge of its own, so frames never nest.
+  it("passes bare to the table and drops the list's edge the same way", () => {
+    width = 800
+    render(<ResponsiveTable bare label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />)
+    expect(document.querySelector<HTMLElement>("[data-slot=table-frame]")!.dataset.bare).toBe("true")
+    width = 360
+    act(() => observers.forEach((o) => o()))
+    const list = screen.getByRole("list", { name: "Robots" })
+    expect(list.dataset.bare).toBe("true")
+    expect(list.className).toContain("ring-0")
+  })
+
+  it("draws its edges without bare or stickyFirstColumn, as before", () => {
+    width = 800
+    render(<ResponsiveTable label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} />)
+    expect(document.querySelector<HTMLElement>("[data-slot=table-frame]")!.dataset.bare).toBeUndefined()
+    const table = screen.getByRole("table")
+    expect(table.dataset.stickyFirstColumn).toBeUndefined()
+    expect(table.className).not.toContain("sticky")
+    expect(screen.getByRole("region").style.maskImage).toBe("")
+    width = 360
+    act(() => observers.forEach((o) => o()))
+    expect(screen.getByRole("list").className).toContain("ring-1")
+  })
+
+  it("keeps the first column put, with a hairline only once scrolled and the fade starting after it", () => {
+    width = 800
+    const sortable = columns.map((c) => ({ ...c, onSort: () => {} }))
+    render(<ResponsiveTable stickyFirstColumn label="Robots" rows={robots} columns={sortable} rowKey={(r) => r.id} />)
+    const table = screen.getByRole("table")
+    const region = screen.getByRole("region")
+    expect(table.dataset.stickyFirstColumn).toBe("true")
+    expect(table.className).toContain("[&_tr>:first-child]:sticky")
+    expect(table.className).toContain("[&_tbody_tr>:first-child]:bg-card")
+    expect(table.className).toContain("[&_thead_tr>:first-child]:bg-muted")
+    // The sticky column's width (the mocked rect) is the fade's start and the Tab scroll's padding.
+    expect(region.style.getPropertyValue("--fade-start")).toBe("800px")
+    expect(region.className).toContain("scroll-ps-(--fade-start)")
+    expect(table.dataset.scrolled).toBeUndefined()
+
+    Object.defineProperty(region, "scrollWidth", { value: 2000, configurable: true })
+    Object.defineProperty(region, "clientWidth", { value: 600, configurable: true })
+    region.scrollLeft = 120
+    fireEvent.scroll(region)
+    expect(table.dataset.scrolled).toBe("true")
+    expect(region.style.maskImage).toContain("black var(--fade-start, 0px), transparent var(--fade-start, 0px)")
+    region.scrollLeft = 0
+    fireEvent.scroll(region)
+    expect(table.dataset.scrolled).toBeUndefined()
+
+    // A focused control past the first column is brought clear of it; one in the sticky column is left alone.
+    const scrollIntoView = vi.spyOn(Element.prototype, "scrollIntoView").mockImplementation(() => {})
+    fireEvent.focus(screen.getByRole("button", { name: /Missions/ }))
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest", inline: "nearest" })
+    scrollIntoView.mockClear()
+    fireEvent.focus(screen.getByRole("button", { name: /Robot/ }))
+    expect(scrollIntoView).not.toHaveBeenCalled()
+  })
 })

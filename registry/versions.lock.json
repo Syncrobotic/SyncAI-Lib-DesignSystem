@@ -308,12 +308,12 @@
     "hash": "897783c83fb438af"
   },
   "table": {
-    "version": "0.64.0",
-    "hash": "9a2e4b7e0348902d"
+    "version": "0.72.0",
+    "hash": "5b7a0522dcbaf054"
   },
   "responsive-table": {
-    "version": "0.67.0",
-    "hash": "1a6fdbf5e451c183"
+    "version": "0.72.0",
+    "hash": "1fb1bf24f871eb7e"
   },
   "chart": {
     "version": "0.69.0",

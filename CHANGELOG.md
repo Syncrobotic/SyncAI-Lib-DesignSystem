@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`table` 0.72.0:** `stickyFirstColumn`. The first column (header and cells) stays put while a wide table scrolls sideways, on the row's own opaque background in every theme, with a hairline at its edge only once the rows have moved under it. The edge fade starts after it, and a control focused past it (Tab, Shift+Tab) scrolls clear of it instead of hiding half under it. `scrollFadeMask` takes an optional start offset. Issue #549.
+- **`responsive-table` 0.72.0:** `bare`, passed to the table; the phone list drops its edge the same way, so a table in a card or panel never draws a frame inside a frame. `stickyFirstColumn`, passed to the table in the table layout. Without either prop nothing changes. Issue #549.
+
 ## 0.71.0 · 2026-12-04
 
 Touch and keyboard: the 3D views turn with a two-finger twist, and an image grid of any size is one Tab stop.

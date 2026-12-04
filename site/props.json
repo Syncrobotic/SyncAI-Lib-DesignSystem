@@ -11582,6 +11582,16 @@
      "description": "`auto` measures its own width; `table` or `list` fixes the layout (a side panel that is always narrow)."
     },
     {
+     "name": "bare",
+     "type": "boolean",
+     "description": "Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest."
+    },
+    {
+     "name": "stickyFirstColumn",
+     "type": "boolean",
+     "description": "The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns."
+    },
+    {
      "name": "labels",
      "type": "Partial<ResponsiveTableLabels>",
      "description": "The words it says, to translate them.",
@@ -15028,6 +15038,11 @@
      "name": "bare",
      "type": "boolean",
      "description": ""
+    },
+    {
+     "name": "stickyFirstColumn",
+     "type": "boolean",
+     "description": "The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the rows have moved under it; the fade starts after it."
     },
     {
      "name": "label",
