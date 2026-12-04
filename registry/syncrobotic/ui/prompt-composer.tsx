@@ -8,6 +8,7 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Attachment, type AttachmentLabels } from "@/registry/syncrobotic/ui/attachment"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { type FileRejection, matchesAccept } from "@/registry/syncrobotic/ui/file-upload"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 /*
   A <form> around a text box that grows up to `maxRows`. Enter sends, Shift+Enter adds a line; Enter that ends an input
@@ -400,38 +401,41 @@ export function PromptComposer({
         </div>
       </div>
 
-      {/* Always present, so a reason that appears is said once (role=status); it takes room only when it has words. */}
-      <div
-        data-slot="prompt-composer-hint"
-        className={cn(
-          "flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1 px-2 text-xs",
-          (reason || rejections.length > 0 || maxLength !== undefined) && "pt-2",
-        )}
-      >
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <p id={reasonId} role="status" className="text-muted-foreground">
-            {reason}
-          </p>
-          {rejections.map((r, i) => (
-            <p key={i} className="flex items-center gap-2 text-danger">
-              <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-              {l.rejected(r, locale)}
+      {/* Always present, so a reason that appears is said once (role=status); it takes room only when it has words. A
+          Reveal would hide that live region while shut, so the row's height moves instead. */}
+      <AnimatedHeight>
+        <div
+          data-slot="prompt-composer-hint"
+          className={cn(
+            "flex min-w-0 flex-wrap items-start gap-x-3 gap-y-1 px-2 text-xs",
+            (reason || rejections.length > 0 || maxLength !== undefined) && "pt-2",
+          )}
+        >
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p id={reasonId} role="status" className="text-muted-foreground">
+              {reason}
             </p>
-          ))}
+            {rejections.map((r, i) => (
+              <p key={i} className="flex items-center gap-2 text-danger">
+                <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+                {l.rejected(r, locale)}
+              </p>
+            ))}
+          </div>
+          {maxLength !== undefined && (
+            <p
+              id={countId}
+              className={cn(
+                "ml-auto flex items-center gap-2 tabular-nums",
+                tooLong ? "font-medium text-danger" : "text-muted-foreground",
+              )}
+            >
+              {tooLong && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
+              {tooLong ? l.overLimit(length - maxLength, maxLength, locale) : l.count(length, maxLength, locale)}
+            </p>
+          )}
         </div>
-        {maxLength !== undefined && (
-          <p
-            id={countId}
-            className={cn(
-              "ml-auto flex items-center gap-2 tabular-nums",
-              tooLong ? "font-medium text-danger" : "text-muted-foreground",
-            )}
-          >
-            {tooLong && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
-            {tooLong ? l.overLimit(length - maxLength, maxLength, locale) : l.count(length, maxLength, locale)}
-          </p>
-        )}
-      </div>
+      </AnimatedHeight>
     </form>
   )
 }

@@ -4485,7 +4485,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/code",
-        "@syncrobotic/radio-group"
+        "@syncrobotic/radio-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5963,7 +5964,8 @@
         "@syncrobotic/dialog",
         "@syncrobotic/field",
         "@syncrobotic/input",
-        "@syncrobotic/input-otp"
+        "@syncrobotic/input-otp",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9590,7 +9592,8 @@
         "@syncrobotic/button",
         "@syncrobotic/chip-group",
         "@syncrobotic/copy-button",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9638,7 +9641,8 @@
         "@syncrobotic/attachment",
         "@syncrobotic/button",
         "@syncrobotic/file-upload",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {

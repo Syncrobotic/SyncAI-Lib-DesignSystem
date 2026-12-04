@@ -8,6 +8,7 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { ChipGroup } from "@/registry/syncrobotic/ui/chip-group"
 import { CopyButton } from "@/registry/syncrobotic/ui/copy-button"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 /*
   What someone can do with a model's answer: copy, regenerate, rate, say what was wrong, switch versions (‹ 2 / 3 ›).
@@ -147,10 +148,7 @@ export function MessageActions({
   const hush = quiet && feedback === null
 
   return (
-    <div
-      data-slot="message-actions"
-      className={cn("flex min-w-0 flex-col gap-2", showReasons && "basis-full", className)}
-    >
+    <div data-slot="message-actions" className={cn("flex min-w-0 flex-col", showReasons && "basis-full", className)}>
       <div role="group" aria-label={l.group} className="flex flex-wrap items-center gap-1">
         {count > 1 && (
           <div role="group" aria-label={l.versions} data-slot="message-actions-versions" className="flex items-center">
@@ -233,22 +231,24 @@ export function MessageActions({
           )}
         </div>
       </div>
-      {showReasons && (
-        <div id={`${id}-reasons`} data-slot="message-actions-reasons" className="flex animate-appear flex-col gap-2">
-          <p id={`${id}-reasons-title`} className="text-sm text-muted-foreground">
-            {l.reasons}
-          </p>
-          <ChipGroup
-            label={l.reasons}
-            items={reasons!.map((r) => ({ value: r.value, label: r.label }))}
-            value={reason}
-            onValueChange={(v) => {
-              setOwnReason(v)
-              onReasonChange?.(v)
-            }}
-          />
-        </div>
-      )}
+      <Reveal open={showReasons}>
+        {showReasons && (
+          <div id={`${id}-reasons`} data-slot="message-actions-reasons" className="flex flex-col gap-2 pt-2">
+            <p id={`${id}-reasons-title`} className="text-sm text-muted-foreground">
+              {l.reasons}
+            </p>
+            <ChipGroup
+              label={l.reasons}
+              items={reasons!.map((r) => ({ value: r.value, label: r.label }))}
+              value={reason}
+              onValueChange={(v) => {
+                setOwnReason(v)
+                onReasonChange?.(v)
+              }}
+            />
+          </div>
+        )}
+      </Reveal>
     </div>
   )
 }
