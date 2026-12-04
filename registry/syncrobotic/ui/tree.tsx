@@ -92,10 +92,9 @@ const chevron = (open: boolean) =>
     "size-4 shrink-0 text-muted-foreground transition-transform duration-(--motion-base) ease-(--ease-standard) motion-reduce:transition-none",
     !open && "-rotate-90",
   )
-// Radix leaves its height variable unset when the content measures 0 (an empty folder), so a nested branch would inherit
-// its parent's height and open that far before snapping shut. 0 here is the fallback; Radix's own inline value wins.
+// Animates only once Radix has measured it: not on the server's HTML, and never on a parent's inherited height.
 const content =
-  "overflow-hidden [--radix-collapsible-content-height:0px] data-[state=open]:animate-expand data-[state=closed]:animate-collapse"
+  "overflow-hidden [&[style*='--radix-collapsible-content-height:']]:data-[state=open]:animate-expand [&[style*='--radix-collapsible-content-height:']]:data-[state=closed]:animate-collapse"
 
 // An open branch with nothing in it says so, on the guide line where its children would be, instead of opening to nothing.
 function EmptyBranch({ children }: { children: React.ReactNode }) {

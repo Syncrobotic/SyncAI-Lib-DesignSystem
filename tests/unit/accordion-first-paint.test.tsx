@@ -30,7 +30,7 @@ describe("AccordionContent first paint", () => {
     render(faq())
     const content = document.querySelector("[data-slot=accordion-content]")!
     expect(content.className).toContain(
-      "[&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand",
+      "[&[style*='--radix-collapsible-content-height:']]:data-[state=open]:animate-expand",
     )
     expect(content.className).not.toMatch(/(^|\s)data-\[state=open\]:animate-expand/)
     // Closing keeps its motion.
