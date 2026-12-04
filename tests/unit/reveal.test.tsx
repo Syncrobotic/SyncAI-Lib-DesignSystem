@@ -4,9 +4,7 @@ import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 afterEach(cleanup)
 
-const part = (msg: string | null) => (
-  <Reveal open={!!msg}>{msg && <p data-testid="msg">{msg}</p>}</Reveal>
-)
+const part = (msg: string | null) => <Reveal open={!!msg}>{msg && <p data-testid="msg">{msg}</p>}</Reveal>
 
 describe("Reveal", () => {
   it("keeps what it showed while it folds shut, and is inert and hidden from assistive tech", () => {
