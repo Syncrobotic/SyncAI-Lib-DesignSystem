@@ -14022,9 +14022,9 @@
    "props": [
     {
      "name": "status",
-     "type": "\"active\" | \"normal\" | \"warning\" | \"danger\" | \"offline\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger or offline (the default)."
+     "description": "active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done."
     },
     {
      "name": "children",
@@ -14040,9 +14040,9 @@
    "props": [
     {
      "name": "status",
-     "type": "\"active\" | \"normal\" | \"warning\" | \"danger\" | \"offline\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger or offline (the default)."
+     "description": "active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done."
     },
     {
      "name": "children",
@@ -14060,9 +14060,9 @@
    "props": [
     {
      "name": "status",
-     "type": "Status | \"none\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger, offline (the default) or none (not applicable, not started)."
+     "description": "active (busy), normal, warning, danger, offline (the default) or none (not applicable); for work, notStarted, waiting or done."
     }
    ],
    "inherits": []

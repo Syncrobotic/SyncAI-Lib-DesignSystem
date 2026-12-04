@@ -131,7 +131,7 @@ export default function IconographyPage() {
       <Section
         id="status"
         title="Status is a shape, not an icon"
-        lead="State uses the status glyph so it reads in colour and without it. Icons name things; glyphs say how they are."
+        lead="State uses the status glyph so it reads in colour and without it. Icons name things; glyphs say how they are. A fleet takes the first six; work in a workflow app (a labelling job, a review) takes the last three and the fleet's active, warning and danger."
       >
         <TokenTable
           head={["Glyph", "Status", "Means"]}
@@ -142,6 +142,10 @@ export default function IconographyPage() {
               ["warning", "Needs attention"],
               ["danger", "Stopped or failed"],
               ["offline", "Offline"],
+              ["none", "Not applicable, never reports"],
+              ["notStarted", "Work not started (a workflow app)"],
+              ["waiting", "Work waiting on a process"],
+              ["done", "Work done"],
             ] as const
           ).map(([t, m]) => [<StatusGlyph key="g" status={t} className="size-4" />, <Code key="t">{t}</Code>, m])}
         />

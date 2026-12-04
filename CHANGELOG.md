@@ -2,12 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.72.0 · 2026-12-04
+
+Three requests from Annotator: a stepper that reaches both edges, a table that sits in a card with its first column kept, and work states for the status glyph.
 
 ### Added
 - **`stepper` 0.72.0:** `align="edges"` (horizontal): the first step at the row's start and the last at its end, the others centred, labels aligned start, centre and end, and each connector from one dot's centre to the next. A stepper above a full-width table now starts and ends on its edges; measured 0 px off at 1440 and 390 px. With four steps or more the middle connectors are shorter, since every step keeps an equal column for its words. Default `center` is unchanged. (#548)
 - **`table` 0.72.0:** `stickyFirstColumn`. The first column (header and cells) stays put while a wide table scrolls sideways, on the row's own opaque background in every theme, with a hairline at its edge only once the rows have moved under it. The edge fade starts after it, and a control focused past it (Tab, Shift+Tab) scrolls clear of it instead of hiding half under it. `scrollFadeMask` takes an optional start offset. Issue #549.
 - **`responsive-table` 0.72.0:** `bare`, passed to the table; the phone list drops its edge the same way, so a table in a card or panel never draws a frame inside a frame. `stickyFirstColumn`, passed to the table in the table layout. Without either prop nothing changes. Issue #549.
+- **`status-glyph` 0.72.0, `status-eyebrow` 0.72.0:** work states for workflow apps (a labelling job, a review), so they need not fork the glyph: `WorkStatus` is `notStarted` (the grey dashed circle of `none`, never the slashed circle of offline, which reads as forbidden), `waiting` on a process (a blue clock) and `done` (a check in the text colour; a done item is calm, so never green). They are `GlyphStatus` values, and `InlineStatus` and `StatusEyebrow` now take any `GlyphStatus`; the word stays grey or the text colour, only the glyph takes the tone. Busy, blocked and failed work keep the fleet's `active`, `warning` and `danger`. `defaultWorkStatusLabels` has the words. The fleet states draw exactly as before and `Status` keeps its five values; only a `Record<GlyphStatus, …>` or an exhaustive `switch` on `GlyphStatus` in your code needs the three new keys. Issue #550.
+- **`labels-zh-tw` 0.72.0:** `workStatusLabels` (未開始, 等待中, 已完成).
 
 ## 0.71.0 · 2026-12-04
 

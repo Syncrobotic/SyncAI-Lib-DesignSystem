@@ -36,6 +36,7 @@ import type { QuestionnaireLabels } from "@/registry/syncrobotic/ui/questionnair
 import type { RobotMapLabels } from "@/registry/syncrobotic/ui/robot-map"
 import type { GeoMapLabels } from "@/registry/syncrobotic/ui/geo-map"
 import type { RobotModelLabels } from "@/registry/syncrobotic/ui/robot-model"
+import type { WorkStatusLabels } from "@/registry/syncrobotic/shell/status-glyph"
 import type { RouteProgressLabels } from "@/registry/syncrobotic/ui/route-progress"
 import type { SearchFieldLabels } from "@/registry/syncrobotic/ui/search-field"
 import type { SidebarLabels } from "@/registry/syncrobotic/ui/sidebar"
@@ -158,6 +159,7 @@ it("fits every component's labels type", () => {
   fits<IslandLabels>()(zh.islandLabels)
   fits<IslandRobotsLabels>()(zh.islandRobotsLabels)
   fits<IslandStatusLabels>()(zh.islandStatusLabels)
+  fits<WorkStatusLabels>()(zh.workStatusLabels)
   fits<IslandNotificationsLabels>()(zh.islandNotificationsLabels)
   fits<CameraFeedLabels>()(zh.cameraFeedLabels)
   fits<CameraWallLabels>()(zh.cameraWallLabels)
