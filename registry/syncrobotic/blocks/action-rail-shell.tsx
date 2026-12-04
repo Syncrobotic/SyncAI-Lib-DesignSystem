@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuMoreTrigger,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
@@ -597,24 +598,28 @@ export function ActionRailShell({
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start">
               {secondary.map((a, i) => (
-                <DropdownMenuItem
-                  key={a.id ?? `secondary-${i}`}
-                  asChild={!!a.href && !a.disabled}
-                  disabled={a.disabled}
-                  onSelect={a.onSelect}
-                >
-                  {a.href && !a.disabled ? (
-                    <Link href={a.href}>
-                      {a.icon && <a.icon aria-hidden="true" />}
-                      {a.label}
-                    </Link>
-                  ) : (
-                    <>
-                      {a.icon && <a.icon aria-hidden="true" />}
-                      {a.label}
-                    </>
-                  )}
-                </DropdownMenuItem>
+                <React.Fragment key={a.id ?? `secondary-${i}`}>
+                  {/* A danger action stays danger on a phone, after a separator. */}
+                  {a.tone === "danger" && i > 0 && <DropdownMenuSeparator />}
+                  <DropdownMenuItem
+                    asChild={!!a.href && !a.disabled}
+                    disabled={a.disabled}
+                    destructive={a.tone === "danger" && !a.disabled}
+                    onSelect={a.onSelect}
+                  >
+                    {a.href && !a.disabled ? (
+                      <Link href={a.href}>
+                        {a.icon && <a.icon aria-hidden="true" />}
+                        {a.label}
+                      </Link>
+                    ) : (
+                      <>
+                        {a.icon && <a.icon aria-hidden="true" />}
+                        {a.label}
+                      </>
+                    )}
+                  </DropdownMenuItem>
+                </React.Fragment>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>

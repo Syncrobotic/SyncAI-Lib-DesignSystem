@@ -12,6 +12,7 @@ import {
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
+  ContextMenuTrigger,
   type ContextMenuAnchor,
 } from "@/registry/syncrobotic/ui/context-menu"
 import {
@@ -82,6 +83,38 @@ describe("ContextMenu opened at an anchor", () => {
     expect(screen.getByRole("menuitem", { name: "Label as" }).getAttribute("aria-haspopup")).toBe("menu")
     const anchor = document.querySelector<HTMLElement>("[data-slot=context-menu-anchor]")!
     expect([anchor.style.left, anchor.style.top, anchor.style.width]).toEqual(["120px", "80px", "0px"])
+  })
+
+  it("focuses the first item when a key opened it, even if the root mounts with that key press", async () => {
+    fireEvent.keyDown(document, { key: "F10", shiftKey: true })
+    render(
+      <ContextMenu open anchor={{ x: 10, y: 10 }}>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy</ContextMenuItem>
+          <ContextMenuItem>Delete</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>,
+    )
+    await flush()
+    expect(document.activeElement).toBe(screen.getByRole("menuitem", { name: "Copy" }))
+  })
+
+  it("renders a ContextMenuTrigger under an anchored root as its child, opening nothing", async () => {
+    render(
+      <ContextMenu open={false} anchor={{ x: 10, y: 10 }}>
+        <ContextMenuTrigger asChild>
+          <button>Shape 1</button>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>,
+    )
+    const shape = screen.getByRole("button", { name: "Shape 1" })
+    expect(shape.getAttribute("data-slot")).toBe("context-menu-trigger")
+    fireEvent.contextMenu(shape)
+    await flush()
+    expect(screen.queryByRole("menu")).toBeNull()
   })
 
   it("takes a rect: the anchor covers it", async () => {

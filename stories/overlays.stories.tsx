@@ -378,15 +378,18 @@ export const TooltipOnToolbar: S = {
   ),
 }
 
+/** Shown open: ticks sit in a leading slot, every row's words share one column, and so do the shortcuts. */
 export const DropdownMenuWithCheckboxes: S = {
   render: () => (
-    <DropdownMenu modal={false}>
+    <DropdownMenu modal={false} defaultOpen>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Columns</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuLabel>Show columns</DropdownMenuLabel>
-        <DropdownMenuCheckboxItem checked>Status</DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem checked>
+          Status <DropdownMenuShortcut>⌘1</DropdownMenuShortcut>
+        </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem checked>Battery</DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem>Firmware</DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
@@ -398,10 +401,10 @@ export const DropdownMenuWithCheckboxes: S = {
   ),
 }
 
-/** A submenu opens to the side with → or the pointer, and flips to the other side near the viewport's edge. */
+/** A submenu opens to the side with → or the pointer, and flips to the other side near the viewport's edge. Shown open, its submenu closed. */
 export const DropdownMenuWithSubmenu: S = {
   render: () => (
-    <DropdownMenu modal={false}>
+    <DropdownMenu modal={false} defaultOpen>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Mission</Button>
       </DropdownMenuTrigger>

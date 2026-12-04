@@ -416,3 +416,46 @@ function ShortcutColumn() {
 
 /** Shortcuts as Kbd caps line up in one column on every row; ticks sit in the leading slot. */
 export const ContextMenuShortcutColumn: S = { render: () => <ShortcutColumn /> }
+
+/** The same menu shown open (anchored at a point), so its ticks, words and shortcut column are seen at rest. */
+function ShortcutColumnOpen() {
+  const [open, setOpen] = React.useState(true)
+  return (
+    <ContextMenu open={open} onOpenChange={setOpen} anchor={{ x: 40, y: 40 }}>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Undo
+          <ContextMenuShortcut>
+            <KbdGroup>
+              <Kbd>⌘</Kbd>
+              <Kbd>Z</Kbd>
+            </KbdGroup>
+          </ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuCheckboxItem checked>
+          Show grid
+          <ContextMenuShortcut>
+            <Kbd>G</Kbd>
+          </ContextMenuShortcut>
+        </ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuLabel>Tool</ContextMenuLabel>
+        <ContextMenuRadioGroup value="box">
+          <ContextMenuRadioItem value="box">
+            Box
+            <ContextMenuShortcut>
+              <Kbd>B</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuRadioItem>
+          <ContextMenuRadioItem value="polygon">
+            Polygon
+            <ContextMenuShortcut>
+              <Kbd>P</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+export const ContextMenuShortcutColumnOpen: S = { render: () => <ShortcutColumnOpen /> }
