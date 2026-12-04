@@ -1092,6 +1092,54 @@ export const StatusGlyphNone: S = {
   ),
 }
 
+/**
+ * Work states for a workflow app (a labelling job, a review) beside the fleet's: not started is the grey dashed circle,
+ * waiting on a process a blue clock, done a green check. Busy, blocked and failed work take the fleet's shapes.
+ */
+export const StatusGlyphWorkStates: S = {
+  render: () => (
+    <div className="flex flex-wrap gap-8">
+      {(
+        [
+          [
+            "Fleet",
+            [
+              ["active", "Busy"],
+              ["normal", "Normal"],
+              ["warning", "Needs attention"],
+              ["danger", "Stopped"],
+              ["offline", "Offline"],
+              ["none", "Does not report"],
+            ],
+          ],
+          [
+            "Work",
+            [
+              ["notStarted", "Not started"],
+              ["waiting", "Waiting"],
+              ["active", "In progress"],
+              ["warning", "Blocked"],
+              ["danger", "Failed"],
+              ["done", "Done"],
+            ],
+          ],
+        ] as const
+      ).map(([title, rows]) => (
+        <div key={title} className="flex flex-col gap-2">
+          <p className="text-xs text-muted-foreground">{title}</p>
+          <ul className="flex flex-col gap-2">
+            {rows.map(([s, l]) => (
+              <li key={s}>
+                <InlineStatus status={s}>{l}</InlineStatus>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
 export const StatusGlyphSizes: S = {
   render: () => (
     <div className="flex items-end gap-4">

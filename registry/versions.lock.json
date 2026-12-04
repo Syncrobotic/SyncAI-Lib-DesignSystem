@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.71.0",
-    "hash": "9d67435ddc14dc43"
+    "version": "0.72.0",
+    "hash": "a1c29832758c9e76"
   },
   "ros": {
     "version": "0.64.0",
@@ -88,12 +88,12 @@
     "hash": "4f886bbecc2a9407"
   },
   "status-glyph": {
-    "version": "0.64.0",
-    "hash": "712a25d7cc074f49"
+    "version": "0.72.0",
+    "hash": "e8ff0d86b7d05f7e"
   },
   "status-eyebrow": {
-    "version": "0.64.0",
-    "hash": "a2bf1431bdb08f67"
+    "version": "0.72.0",
+    "hash": "3e57c3dfd23f692f"
   },
   "tray": {
     "version": "0.53.0",
@@ -764,8 +764,8 @@
     "hash": "6c69c90ca95725ad"
   },
   "agent-skill": {
-    "version": "0.66.0",
-    "hash": "91e00cad2004f217"
+    "version": "0.72.0",
+    "hash": "4774fb5c5410411f"
   },
   "line-chart-telemetry": {
     "version": "0.64.0",

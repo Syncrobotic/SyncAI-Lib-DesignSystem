@@ -1034,6 +1034,7 @@ const entries: Record<string, Entry> = {
       "The glyph is hidden from screen readers: write the status in words beside it, or use `status-eyebrow`, which does.",
       "Pass `status`: active, normal, warning, danger or offline (the default). The old `tone` names (info, success, neutral) were removed in 0.40.",
       "`none` (a grey dashed circle) is a correct absence: not applicable, or not started. An air-gapped device that never checks in is `none`, not offline: offline means it reported, then stopped.",
+      "Two vocabularies, one glyph. A fleet (robots, devices) takes `Status` and `none`. Work in a workflow app (a labelling job, a review) takes `WorkStatus`: `notStarted` (grey dashed circle), `waiting` on a process (blue clock), `done` (green check), and the fleet's `active`, `warning` and `danger` for in progress, blocked and failed. Never offline for work not started: a slashed circle reads as forbidden.",
     ],
   },
   "freshness-stamp": {
@@ -1065,7 +1066,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "`InlineStatus` is the one way to write a state that changes (a robot's status, a job's state): its shape and its word, no box, in a row's trailing slot, a table cell, or beside a page title (PageHeader's `status`, at most one). Never a Badge or a MetaPill for a state.",
       "`StatusEyebrow` is the same state above a headline (a robot's page title: Patrolling, then Patrol dog 7F3A).",
-      "Pass `status`: active, normal, warning, danger or offline. Only warning and danger are coloured; shape plus word, always both.",
+      "Pass `status`: active, normal, warning, danger or offline; for work in a workflow app, notStarted, waiting or done (`defaultWorkStatusLabels` has the words). Only the glyph of waiting (blue) and done (green) is coloured, and the word of warning and danger; shape plus word, always both.",
       "`className` on InlineStatus sets its size where the line around it is smaller (`text-xs` in a 12 px meta line).",
     ],
   },

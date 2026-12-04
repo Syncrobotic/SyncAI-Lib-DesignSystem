@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.71.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Adds `workStatusLabels` for StatusGlyph's work states: 未開始, 等待中, 已完成."
+          },
           {
             "version": "0.71.0",
             "date": "2026-12-04",
@@ -1162,8 +1167,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Adds work states for workflow apps: `WorkStatus` in `GlyphStatus` (`notStarted`, the grey dashed circle; `waiting`, a blue clock; `done`, a green check) and `defaultWorkStatusLabels`; `glyphText` keeps their word calm. Fleet states draw as before. Issue #550."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -1244,8 +1254,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`InlineStatus` and `StatusEyebrow` take any `GlyphStatus`: `none` and the work states `notStarted`, `waiting` and `done`. The word stays grey or the text colour; only the glyph of waiting (blue) and done (green) is coloured. The fleet states render as before. Issue #550."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12912,8 +12927,13 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "The design language names the work states: a done item's check is green and work waiting on a process is a blue clock (`StatusGlyph` `done`, `waiting`), their words grey; a fleet state is never green."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
