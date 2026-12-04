@@ -1,4 +1,4 @@
-// @syncrobotic/responsive-table v0.67.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.72.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -70,6 +70,8 @@ export function ResponsiveTable<T>({
   rowActions,
   empty,
   layout = "auto",
+  bare,
+  stickyFirstColumn,
   labels,
   className,
 }: {
@@ -87,6 +89,10 @@ export function ResponsiveTable<T>({
   empty?: React.ReactNode
   /** `auto` measures its own width; `table` or `list` fixes the layout (a side panel that is always narrow). */
   layout?: "auto" | "table" | "list"
+  /** Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest. */
+  bare?: boolean
+  /** The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns. */
+  stickyFirstColumn?: boolean
   /** The words it says, to translate them. */
   labels?: Partial<ResponsiveTableLabels>
   className?: string
@@ -103,7 +109,7 @@ export function ResponsiveTable<T>({
   const phoneValue = (c: ResponsiveTableColumn<T>, row: T) => (c.phoneCell ?? c.cell)(row)
 
   const table = (
-    <Table aria-label={label}>
+    <Table aria-label={label} bare={bare} stickyFirstColumn={stickyFirstColumn}>
       <TableHeader>
         <TableRow>
           {columns.map((c) => (
@@ -167,10 +173,12 @@ export function ResponsiveTable<T>({
   const list =
     rows.length === 0 ? (
       empty ? (
-        <ListGroup className="py-4">{empty}</ListGroup>
+        <ListGroup data-bare={bare || undefined} className={cn("py-4", bare && "ring-0")}>
+          {empty}
+        </ListGroup>
       ) : null
     ) : (
-      <ListGroup role="list" aria-label={label}>
+      <ListGroup role="list" aria-label={label} data-bare={bare || undefined} className={cn(bare && "ring-0")}>
         {rows.map((row) => {
           const present = (m: { value: React.ReactNode }) => m.value !== null && m.value !== undefined && m.value !== ""
           const values = metaColumns.map((c) => ({ id: c.id, wrap: c.wrap, value: phoneValue(c, row) })).filter(present)

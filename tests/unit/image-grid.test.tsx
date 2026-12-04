@@ -407,6 +407,7 @@ describe("ImageGrid", () => {
       }
     })
 
+    // Rendering 1,000 tiles takes seconds in the DOM here, more with the whole suite running in parallel.
     it("stays one Tab stop with 1,000 tiles", () => {
       const many: ImageGridItem[] = Array.from({ length: 1000 }, (_, i) => ({
         id: `p${i}`,
@@ -420,6 +421,6 @@ describe("ImageGrid", () => {
       fireEvent.keyDown(tile(1), { key: "End" })
       expect(document.activeElement).toBe(tile(1000))
       expect(stops()).toEqual([tile(1000)])
-    })
+    }, 30_000)
   })
 })

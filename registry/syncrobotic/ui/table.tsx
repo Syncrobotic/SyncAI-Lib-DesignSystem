@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.64.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.72.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -36,15 +36,23 @@ export function useScrollEdges(ref: React.RefObject<HTMLElement | null>) {
  * The cue that a box scrolls sideways: content fades at each end that hides columns. A mask, so the background shows
  * through with no smear over the rows. Put it on the scrolling box; draw the edge on a box around it.
  */
-export function scrollFadeMask({ start, end }: { start: boolean; end: boolean }): React.CSSProperties | undefined {
+export function scrollFadeMask(
+  { start, end }: { start: boolean; end: boolean },
+  /** Where the start fade begins (a CSS length), so a sticky column before it stays solid. */
+  startAt?: string,
+): React.CSSProperties | undefined {
   if (!start && !end) return undefined
-  const image = `linear-gradient(to right, ${start ? "transparent, black 2rem" : "black, black"}, ${end ? "black calc(100% - 2rem), transparent" : "black"})`
+  const from = startAt
+    ? `black ${startAt}, transparent ${startAt}, black calc(${startAt} + 2rem)`
+    : "transparent, black 2rem"
+  const image = `linear-gradient(to right, ${start ? from : "black, black"}, ${end ? "black calc(100% - 2rem), transparent" : "black"})`
   return { maskImage: image, WebkitMaskImage: image }
 }
 
 /**
  * Dense data for dashboards; numbers are tabular, right-align numeric columns. Give phones their own layout first; a table
  * that still scrolls fades on the hidden side. `bare` inside a surface: only the hairlines between rows, so edges never nest.
+ * `stickyFirstColumn` keeps the row's name in view while a wide table scrolls sideways.
  */
 export type TableLabels = {
   /** Names the scrolling region when the table has no `label`, `aria-label` or caption. */
@@ -60,11 +68,17 @@ export const defaultTableLabels: TableLabels = { region: "Table" }
 export function Table({
   className,
   bare,
+  stickyFirstColumn,
   label,
   labels,
   ...props
 }: React.ComponentProps<"table"> & {
   bare?: boolean
+  /**
+   * The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the
+   * rows have moved under it; the fade starts after it.
+   */
+  stickyFirstColumn?: boolean
   /** Names the scrolling region (a Tab stop). Defaults to the table's `aria-label`, then its caption. */
   label?: string
   labels?: Partial<TableLabels>
@@ -83,6 +97,23 @@ export function Table({
     caption.id ||= captionId
     el.setAttribute("aria-labelledby", caption.id)
   })
+  // The sticky column's width, as --fade-start: the fade begins after it, and a cell focused by Tab scrolls clear of it
+  // (scroll-padding). Set on the node so a resize does not render the table again.
+  React.useLayoutEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const first = stickyFirstColumn && el.querySelector<HTMLElement>(":scope > table > * > tr > :first-child")
+    if (!first) {
+      el.style.removeProperty("--fade-start")
+      return
+    }
+    const update = () => el.style.setProperty("--fade-start", `${first.getBoundingClientRect().width}px`)
+    update()
+    if (typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(update)
+    ro.observe(first)
+    return () => ro.disconnect()
+  })
   return (
     // The frame draws the edge and the focus ring, so the fade on the scrolling box never eats either.
     <div
@@ -98,11 +129,40 @@ export function Table({
         tabIndex={0}
         role="region"
         aria-label={named ?? labels?.region ?? defaultTableLabels.region}
-        style={scrollFadeMask(edges)}
+        style={scrollFadeMask(edges, stickyFirstColumn ? "var(--fade-start, 0px)" : undefined)}
+        // Chrome leaves a focused control that is partly in view where it is, half under the sticky column, so bring it
+        // clear (scroll-padding keeps it after the column). Not a control in the sticky column, which is always in view.
+        onFocus={
+          stickyFirstColumn
+            ? (e) => {
+                if (e.target.closest("td, th")?.previousElementSibling)
+                  e.target.scrollIntoView?.({ block: "nearest", inline: "nearest" })
+              }
+            : undefined
+        }
         // focus-ring: the frame around it draws the ring (has-[…:focus-visible]), so the fade does not hide it.
-        className="relative w-full overflow-x-auto rounded-md outline-none"
+        className={cn(
+          "relative w-full overflow-x-auto rounded-md outline-none",
+          stickyFirstColumn && "scroll-ps-(--fade-start)",
+        )}
       >
-        <table data-slot="table" className={cn("w-full caption-bottom text-sm", className)} {...props} />
+        <table
+          data-slot="table"
+          data-sticky-first-column={stickyFirstColumn || undefined}
+          data-scrolled={(stickyFirstColumn && edges.start) || undefined}
+          className={cn(
+            "w-full caption-bottom text-sm",
+            // Opaque, on the row's own background, so the columns scroll behind it. The hairline is drawn by the cell
+            // (a collapsed border would stay with the table), and only once something is behind it.
+            stickyFirstColumn && [
+              "[&_tr>:first-child]:sticky [&_tr>:first-child]:start-0 [&_tr>:first-child]:z-1",
+              "[&_tbody_tr>:first-child]:bg-card [&_thead_tr>:first-child]:bg-muted [&_tr[data-state=selected]>:first-child]:bg-accent",
+              "data-scrolled:[&_tr>:first-child]:after:absolute data-scrolled:[&_tr>:first-child]:after:inset-y-0 data-scrolled:[&_tr>:first-child]:after:end-0 data-scrolled:[&_tr>:first-child]:after:w-px data-scrolled:[&_tr>:first-child]:after:bg-border",
+            ],
+            className,
+          )}
+          {...props}
+        />
       </div>
     </div>
   )

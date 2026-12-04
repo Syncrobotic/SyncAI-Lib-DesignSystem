@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.71.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Adds `workStatusLabels` for StatusGlyph's work states: 未開始, 等待中, 已完成."
+          },
           {
             "version": "0.71.0",
             "date": "2026-12-04",
@@ -1162,8 +1167,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Adds work states for workflow apps: `WorkStatus` in `GlyphStatus` (`notStarted`, the grey dashed circle; `waiting`, a blue clock; `done`, a check in the text colour) and `defaultWorkStatusLabels`; `glyphText` keeps their word calm. Fleet states draw as before. Issue #550."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -1244,8 +1254,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`InlineStatus` and `StatusEyebrow` take any `GlyphStatus`: `none` and the work states `notStarted`, `waiting` and `done`. The word stays grey or the text colour; only the glyph of waiting (blue) and done (green) is coloured. The fleet states render as before. Issue #550."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4555,8 +4570,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`stickyFirstColumn`: the first column (header and cells) stays put, opaque, while the table scrolls sideways, with a hairline at its edge only once scrolled; the fade starts after it and a control focused past it scrolls clear of it. `scrollFadeMask` takes where the start fade begins (#549)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4657,8 +4677,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.67.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`bare` (no edge of its own on the table or the phone list, inside a surface) and `stickyFirstColumn` (Table's, in the table layout) (#549)."
+          },
           {
             "version": "0.67.0",
             "date": "2026-12-02",
@@ -10019,8 +10044,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`align=\"edges\"`: the first step at the row's start and the last at its end, connectors from dot to dot, so a stepper lines up with a full-width table under it (#548)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

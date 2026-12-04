@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.71.0",
-    "hash": "9d67435ddc14dc43"
+    "version": "0.72.0",
+    "hash": "a1c29832758c9e76"
   },
   "ros": {
     "version": "0.64.0",
@@ -88,12 +88,12 @@
     "hash": "4f886bbecc2a9407"
   },
   "status-glyph": {
-    "version": "0.64.0",
-    "hash": "712a25d7cc074f49"
+    "version": "0.72.0",
+    "hash": "ef86383b0def32f2"
   },
   "status-eyebrow": {
-    "version": "0.64.0",
-    "hash": "a2bf1431bdb08f67"
+    "version": "0.72.0",
+    "hash": "3e57c3dfd23f692f"
   },
   "tray": {
     "version": "0.53.0",
@@ -308,12 +308,12 @@
     "hash": "897783c83fb438af"
   },
   "table": {
-    "version": "0.64.0",
-    "hash": "9a2e4b7e0348902d"
+    "version": "0.72.0",
+    "hash": "5b7a0522dcbaf054"
   },
   "responsive-table": {
-    "version": "0.67.0",
-    "hash": "1a6fdbf5e451c183"
+    "version": "0.72.0",
+    "hash": "1fb1bf24f871eb7e"
   },
   "chart": {
     "version": "0.69.0",
@@ -616,8 +616,8 @@
     "hash": "f3c362be9f0ae72b"
   },
   "stepper": {
-    "version": "0.64.0",
-    "hash": "547aa57ce7c99c8d"
+    "version": "0.72.0",
+    "hash": "841409ce4aa5092d"
   },
   "timeline": {
     "version": "0.64.0",

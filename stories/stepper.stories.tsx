@@ -24,6 +24,25 @@ export const StepperDefault: S = {
   ),
 }
 
+// align="edges": the first and last steps on the row's edges, lined up with a full-width table under it.
+export const StepperEdges: S = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <Stepper value={2} align="edges">
+        {setup.map((s) => (
+          <StepperItem key={s.title} title={s.title} description={s.description} />
+        ))}
+      </Stepper>
+      <Stepper value={3} align="edges" size="sm">
+        {setup.slice(0, 3).map((s) => (
+          <StepperItem key={s.title} title={s.title} />
+        ))}
+      </Stepper>
+      <div className="h-16 rounded-md bg-card ring-1 ring-border" />
+    </div>
+  ),
+}
+
 export const StepperInteractive: S = {
   render: function D() {
     const [step, setStep] = React.useState(1)

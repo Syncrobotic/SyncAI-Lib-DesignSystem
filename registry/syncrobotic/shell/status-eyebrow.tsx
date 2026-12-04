@@ -1,7 +1,7 @@
-// @syncrobotic/status-eyebrow v0.64.0 · update: npx shadcn add @syncrobotic/status-eyebrow --overwrite
+// @syncrobotic/status-eyebrow v0.72.0 · update: npx shadcn add @syncrobotic/status-eyebrow --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { StatusGlyph, statusText, type Status } from "@/registry/syncrobotic/shell/status-glyph"
+import { StatusGlyph, glyphText, type GlyphStatus } from "@/registry/syncrobotic/shell/status-glyph"
 
 /**
  * A changing state (a robot's status, a job's state) as a shape and a word with no box: InlineStatus in a row or cell,
@@ -12,14 +12,14 @@ export function StatusEyebrow({
   children,
   className,
 }: {
-  /** active (busy), normal, warning, danger or offline (the default). */
-  status?: Status
+  /** active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done. */
+  status?: GlyphStatus
   children: React.ReactNode
   className?: string
 }) {
   return (
     <span
-      className={cn("inline-flex h-(--h-tag) items-center gap-2 text-sm font-medium", statusText[status], className)}
+      className={cn("inline-flex h-(--h-tag) items-center gap-2 text-sm font-medium", glyphText[status], className)}
     >
       <StatusGlyph status={status} />
       {children}
@@ -37,15 +37,15 @@ export function InlineStatus({
   children,
   className,
 }: {
-  /** active (busy), normal, warning, danger or offline (the default). */
-  status?: Status
+  /** active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done. */
+  status?: GlyphStatus
   children: React.ReactNode
   className?: string
 }) {
   return (
     <span
       data-slot="inline-status"
-      className={cn("inline-flex shrink-0 items-center gap-2 text-sm whitespace-nowrap", statusText[status], className)}
+      className={cn("inline-flex shrink-0 items-center gap-2 text-sm whitespace-nowrap", glyphText[status], className)}
     >
       <StatusGlyph status={status} />
       {children}
