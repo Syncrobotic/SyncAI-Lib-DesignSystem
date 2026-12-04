@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.69.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.72.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -30,10 +30,10 @@ export type RailAction = {
   /** Why it is disabled, said under the button. Say it whenever `disabled` is set. */
   disabledReason?: string
   /**
-   * The primary only: `danger` for a step whose consequence raises an alarm or cannot be taken back (sound a site
-   * alarm, call emergency services). A danger tint with a danger edge and words, never solid red, which is the emergency
-   * stop's alone. Name the consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a
-   * disabled primary.
+   * `danger` for a step whose consequence raises an alarm or cannot be taken back (sound a site alarm, delete a job).
+   * The primary takes a danger tint with a danger edge and words, never solid red, which is the emergency stop's alone;
+   * a secondary takes danger words and the danger tint on hover and focus. Keep a danger secondary last. Name the
+   * consequence in `label`, and confirm it in an AlertDialog from `onSelect`. Disabled, it is a plain disabled button.
    */
   tone?: "danger"
   /**
@@ -397,6 +397,7 @@ export function ActionRailShell({
     // Danger is Button's destructive outline on the danger tint: it reads as the alarm it raises and stays apart from the
     // solid red stop, which products keep in the same bottom corner. Disabled, it falls back to the disabled primary.
     const danger = primaryAction && a.tone === "danger" && !a.disabled
+    const dangerSecondary = !primaryAction && a.tone === "danger" && !a.disabled
     const content = (
       <>
         {Icon && <Icon aria-hidden="true" />}
@@ -429,9 +430,10 @@ export function ActionRailShell({
       className: cn(
         primaryAction ? "w-full" : "w-full justify-start",
         danger && "bg-danger-subtle hover:bg-danger-subtle hover:ring-2",
+        dangerSecondary && "text-danger hover:bg-danger-subtle hover:text-danger focus-visible:bg-danger-subtle",
         className,
       ),
-      "data-tone": danger ? "danger" : undefined,
+      "data-tone": danger || dangerSecondary ? "danger" : undefined,
       "aria-keyshortcuts": shortcut?.aria,
     }
     if (a.href && !a.disabled)

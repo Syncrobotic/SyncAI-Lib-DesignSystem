@@ -11196,10 +11196,15 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.72.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`tone: \"danger\"` works on a secondary action too: danger words, and the danger tint on hover and focus, so a destructive secondary (delete a job) no longer looks like Help. Keep it last. Issue #555."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",

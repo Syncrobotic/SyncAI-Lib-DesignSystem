@@ -151,7 +151,10 @@ describe("ActionRailShell keys (#334)", () => {
 })
 
 describe("ActionRailShell danger primary", () => {
-  const rail = (primary: React.ComponentProps<typeof ActionRailShell>["primary"], secondary = [{ label: "Dismiss" }]) =>
+  const rail = (
+    primary: React.ComponentProps<typeof ActionRailShell>["primary"],
+    secondary: React.ComponentProps<typeof ActionRailShell>["secondary"] = [{ label: "Dismiss" }],
+  ) =>
     render(
       <ActionRailShell title="Lobby" step={{ title: "Suspected fire" }} primary={primary} secondary={secondary}>
         <p>Camera</p>
@@ -189,12 +192,32 @@ describe("ActionRailShell danger primary", () => {
     expect(button("Alerting the site").getAttribute("data-tone")).toBe("danger")
   })
 
-  it("changes nothing without tone, and only the primary reads it", () => {
-    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" } as never])
+  it("changes nothing without tone", () => {
+    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" }, { label: "Help" }])
     expect(button("Start patrol").hasAttribute("data-tone")).toBe(false)
     expect(classes(button("Start patrol"))).toContain("bg-primary")
     expect(button("Start patrol").className).not.toMatch(/danger/)
-    expect(button("Dismiss").className).not.toMatch(/danger/)
+    expect(button("Help").className).not.toMatch(/danger/)
+  })
+
+  it("gives a danger secondary danger words, and the danger tint on hover and focus, no edge", () => {
+    rail({ label: "Start patrol" }, [{ label: "Delete this job", tone: "danger" }])
+    const b = button("Delete this job")
+    expect(b.getAttribute("data-tone")).toBe("danger")
+    expect(classes(b)).toEqual(
+      expect.arrayContaining([
+        "text-danger",
+        "hover:bg-danger-subtle",
+        "hover:text-danger",
+        "focus-visible:bg-danger-subtle",
+      ]),
+    )
+    expect(classes(b)).not.toContain("ring-danger")
+    expect(classes(b)).not.toContain("hover:bg-accent")
+    expect(classes(b)).not.toContain("hover:text-accent-foreground")
+    cleanup()
+    rail({ label: "Start patrol" }, [{ label: "Delete this job", tone: "danger", disabled: true }])
+    expect(button("Delete this job").className).not.toMatch(/danger/)
   })
 })
 

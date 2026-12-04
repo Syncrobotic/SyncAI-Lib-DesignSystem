@@ -362,6 +362,24 @@ function ConfirmFireRail() {
 }
 export const ActionRailDangerPrimary: S = { render: () => <ConfirmFireRail /> }
 
+// A destructive secondary goes last, in danger words; the press opens a confirmation.
+export const ActionRailDangerSecondary: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      step={{ title: "Label the shelves", description: "42 of 120 pictures labelled." }}
+      primary={{ label: "Continue labelling" }}
+      secondary={[{ label: "Export labels" }, { label: "Help" }, { label: "Delete this job", tone: "danger" }]}
+    >
+      <img
+        src={placeholderPhoto(3, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
+
 // A conversation with the fleet's assistant (agent-chat): settled turns, so the picture is the same on every run. Send a
 // question and the scripted answer streams in; Stop ends it as Stopped.
 export const AgentChatScreen: S = { render: () => <AgentChat /> }
