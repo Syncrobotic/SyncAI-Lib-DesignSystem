@@ -112,6 +112,11 @@ export function DropdownMenuContent({
 const item =
   "relative flex h-(--h-md) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-sm outline-none transition-colors duration-(--motion-fast) ease-(--ease-standard) focus:bg-accent group-data-[nav=key]/menu:focus:outline-solid group-data-[nav=key]/menu:focus:outline-2 group-data-[nav=key]/menu:focus:-outline-offset-2 group-data-[nav=key]/menu:focus:outline-ring data-[disabled]:pointer-events-none data-[disabled]:text-disabled aria-disabled:text-disabled [&_svg]:size-4 [&_svg]:shrink-0"
 
+// In a panel with any tick row, the other rows start their words where the ticked rows do (as macOS menus do); a row
+// that leads with an icon keeps it in that slot. A submenu's panel decides by its own rows.
+const inset =
+  "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
+
 /** `destructive` items use danger text; keep them last, after a separator. */
 export function DropdownMenuItem({
   className,
@@ -121,7 +126,7 @@ export function DropdownMenuItem({
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)}
+      className={cn(item, inset, destructive && "text-danger focus:bg-danger-subtle", className)}
       {...props}
     />
   )
@@ -173,7 +178,7 @@ export function DropdownMenuSubTrigger({
   return (
     <MenuPrimitive.SubTrigger
       data-slot="dropdown-menu-sub-trigger"
-      className={cn(item, "data-[state=open]:bg-accent", className)}
+      className={cn(item, inset, "data-[state=open]:bg-accent", className)}
       {...props}
     >
       {children}
@@ -211,7 +216,7 @@ export function DropdownMenuSubContent({
 }
 
 export function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof MenuPrimitive.Label>) {
-  return <MenuPrimitive.Label className={cn("px-3 py-2 text-xs text-muted-foreground", className)} {...props} />
+  return <MenuPrimitive.Label className={cn("px-3 py-2 text-xs text-muted-foreground", inset, className)} {...props} />
 }
 
 export function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof MenuPrimitive.Separator>) {

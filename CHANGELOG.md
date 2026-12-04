@@ -16,7 +16,7 @@ Three requests from Annotator: a stepper that reaches both edges, a table that s
 - **`dropdown-menu` 0.72.0:** submenus: `DropdownMenuSub`, `DropdownMenuSubTrigger` (a chevron, the item's height, filled while open) and `DropdownMenuSubContent`, which opens to the side with → or the pointer and flips at the viewport's edge, as in the context menu. Issue #557.
 
 ### Changed
-- **`context-menu` 0.72.0, `dropdown-menu` 0.72.0:** the tick of checkbox and radio items moves from the row's end to a leading slot the width of an item's icon, so their words line up with items that have an icon and the shortcut (`…Shortcut`, text or `Kbd` caps) makes one right-aligned column on every row. Screenshots of these menus with ticks change. Issue #557.
+- **`context-menu` 0.72.0, `dropdown-menu` 0.72.0:** the tick of checkbox and radio items moves from the row's end to a leading slot the width of an item's icon, so their words line up with items that have an icon and the shortcut (`…Shortcut`, text or `Kbd` caps) makes one right-aligned column on every row. In a panel with any tick row, plain items, submenu triggers and labels start their words in the same column as the ticked rows (an item that leads with an icon keeps the icon in that slot); a panel without tick rows is unchanged. Screenshots of these menus with ticks change. Issue #557.
 
 ## 0.71.0 · 2026-12-04
 

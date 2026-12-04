@@ -211,6 +211,11 @@ export function ContextMenuSubContent(props: React.ComponentProps<typeof Context
 const item =
   "relative flex h-(--h-md) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-sm outline-none transition-colors duration-(--motion-fast) ease-(--ease-standard) focus:bg-accent group-data-[nav=key]/menu:focus:outline-solid group-data-[nav=key]/menu:focus:outline-2 group-data-[nav=key]/menu:focus:-outline-offset-2 group-data-[nav=key]/menu:focus:outline-ring data-[disabled]:pointer-events-none data-[disabled]:text-disabled aria-disabled:text-disabled [&_svg]:size-4 [&_svg]:shrink-0"
 
+// In a panel with any tick row, the other rows start their words where the ticked rows do (as macOS menus do); a row
+// that leads with an icon keeps it in that slot. A submenu's panel decides by its own rows.
+const inset =
+  "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
+
 /** `destructive` items use danger text; keep them last, after a separator. */
 export function ContextMenuItem({
   className,
@@ -221,7 +226,7 @@ export function ContextMenuItem({
   return (
     <P.Item
       data-slot="context-menu-item"
-      className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)}
+      className={cn(item, inset, destructive && "text-danger focus:bg-danger-subtle", className)}
       {...props}
     />
   )
@@ -278,7 +283,7 @@ export function ContextMenuSubTrigger({
   return (
     <P.SubTrigger
       data-slot="context-menu-sub-trigger"
-      className={cn(item, "data-[state=open]:bg-accent", className)}
+      className={cn(item, inset, "data-[state=open]:bg-accent", className)}
       {...props}
     >
       {children}
@@ -289,7 +294,7 @@ export function ContextMenuSubTrigger({
 
 export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextPrimitive.Label>) {
   const P = useParts()
-  return <P.Label className={cn("px-3 py-2 text-xs text-muted-foreground", className)} {...props} />
+  return <P.Label className={cn("px-3 py-2 text-xs text-muted-foreground", inset, className)} {...props} />
 }
 
 export function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof ContextPrimitive.Separator>) {

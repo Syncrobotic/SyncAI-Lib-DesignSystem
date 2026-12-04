@@ -19,6 +19,7 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -123,6 +124,29 @@ describe("Ticks and shortcuts", () => {
     expect(row.firstElementChild!.querySelector("svg")).toBeTruthy()
     expect(row.lastElementChild!.textContent).toBe("G")
     expect(row.className).not.toContain("pr-8")
+  })
+
+  it("insets plain rows, sub triggers and labels only in a panel with tick rows (the panel decides by CSS)", async () => {
+    const inset =
+      "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
+    render(
+      <DropdownMenu open modal={false}>
+        <DropdownMenuContent>
+          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuItem>Copy</DropdownMenuItem>
+          <DropdownMenuCheckboxItem checked>Grid</DropdownMenuCheckboxItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await flush()
+    expect(screen.getByRole("menu").className).toContain("group/menu")
+    expect(screen.getByRole("menuitem", { name: "Copy" }).className.split(" ")).toContain(inset)
+    expect(screen.getByRole("menuitem", { name: "Export" }).className.split(" ")).toContain(inset)
+    expect(screen.getByText("View").className.split(" ")).toContain(inset)
+    expect(screen.getByRole("menuitemcheckbox", { name: "Grid" }).className.split(" ")).not.toContain(inset)
   })
 })
 
