@@ -11681,6 +11681,36 @@
    "inherits": []
   }
  ],
+ "reveal": [
+  {
+   "name": "Reveal",
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": ""
+    }
+   ],
+   "inherits": []
+  },
+  {
+   "name": "AnimatedHeight",
+   "props": [
+    {
+     "name": "children",
+     "type": "ReactNode",
+     "description": ""
+    }
+   ],
+   "inherits": []
+  }
+ ],
  "robot-map": [
   {
    "name": "RobotMap",
