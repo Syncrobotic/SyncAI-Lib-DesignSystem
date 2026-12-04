@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+- **`image-grid` 0.71.0:** the grid is one Tab stop in every selection mode, not one per tile (and per corner button), so a page of 1,000 pictures is one Tab press to cross. Tab enters on the tile last focused, or the first (in `single`, the picked one, as before). ← → move to the previous or next tile, ↑ ↓ to the tile above or below (previous or next in a strip), Home and End to the first and last; `single` still picks as it moves. Enter opens the picture (lightbox or `onOpen`), also while picking, where the corner button did; Space picks or clears while picking, and in `multiple-on-demand` with nothing picked it picks the tile and starts picking, as the corner check does. The corner button and the corner check stay for the pointer and touch but are no longer Tab stops. Focus returns to the same tile when the lightbox closes, and roles (`aria-pressed`, radios in `single`) are unchanged. If your page told people to Tab to a tile or to its corner check, say arrows and Space instead. Issue #546.
+
 ## 0.70.0 · 2026-12-03
 
 Four requests from Annotator: a point tool for annotated-image, photo-app picking in image-grid, a translated notifications region and a breadcrumb that fits a phone.

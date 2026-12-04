@@ -7425,8 +7425,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.70.0",
+        "version": "0.71.0",
         "changelog": [
+          {
+            "version": "0.71.0",
+            "date": "2026-12-04",
+            "note": "One Tab stop in every selection mode, not one per tile: Tab enters on the tile last focused, arrows move (↑↓ by row), Home and End; Enter opens, Space picks while picking (on demand, Space starts picking). Corner buttons are no longer Tab stops. Issue #546."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",

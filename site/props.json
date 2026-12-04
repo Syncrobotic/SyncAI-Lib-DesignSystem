@@ -7371,7 +7371,7 @@
        "name": "pick",
        "type": "(name: string) => string",
        "default": "(name) => `Pick ${name}`",
-       "description": "multiple-on-demand: the corner check that picks a picture and starts picking."
+       "description": "multiple-on-demand: the corner check that picks a picture and starts picking (Space on the tile does the same)."
       },
       {
        "name": "picking",
