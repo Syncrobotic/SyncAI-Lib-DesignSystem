@@ -181,7 +181,7 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:shadow-selected",
+        "border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:selected-bar",
         className,
       )}
       {...props}

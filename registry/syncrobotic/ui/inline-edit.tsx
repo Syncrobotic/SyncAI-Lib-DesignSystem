@@ -66,7 +66,7 @@ export function InlineEdit({ value, onChange, label, maxLength, className }: Inl
         <span
           aria-hidden="true"
           data-slot="inline-edit-text"
-          className={cn("invisible col-start-1 row-start-1 overflow-hidden px-2 whitespace-pre", className)}
+          className={cn("invisible col-start-1 row-start-1 overflow-hidden px-2 py-1 whitespace-pre", className)}
         >
           {draft || label}
         </span>
@@ -92,7 +92,8 @@ export function InlineEdit({ value, onChange, label, maxLength, className }: Inl
               finish(false, true)
             }
           }}
-          className={cn("col-start-1 row-start-1 px-2", className)}
+          // The same box as the text at rest: the line's height plus 4 px above and below, so opening it moves nothing.
+          className={cn("col-start-1 row-start-1 h-auto px-2 py-1", className)}
         />
       </span>
     )
@@ -112,11 +113,16 @@ export function InlineEdit({ value, onChange, label, maxLength, className }: Inl
           start()
         }}
         className={cn(
-          "inline-block h-(--h-md) max-w-full press cursor-text truncate rounded-sm px-2 text-left leading-(--h-md) hover:bg-accent",
+          // The fill hugs the line (4 px above and below), so a 14 px title is not a 44 px slab; the 44 px target is an
+          // invisible strip centred on it. The text truncates, not the button, so the strip is not clipped.
+          "relative inline-flex max-w-full press cursor-text rounded-sm px-2 py-1 text-left hover:bg-accent",
+          "before:absolute before:inset-x-0 before:top-1/2 before:h-(--h-md) before:-translate-y-1/2 before:content-['']",
           className,
         )}
       >
-        <span data-slot="inline-edit-text">{value}</span>
+        <span data-slot="inline-edit-text" className="min-w-0 truncate">
+          {value}
+        </span>
       </button>
       <span id={hintId} hidden>
         {label}

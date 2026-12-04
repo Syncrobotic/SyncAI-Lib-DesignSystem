@@ -5,7 +5,7 @@ import * as React from "react"
 import { CircleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
-import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
+import { ChoiceField, FieldSet, Reveal } from "@/registry/syncrobotic/ui/choice-field"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 
@@ -109,9 +109,14 @@ export function QuotaField({
             ? l.zero
             : l.usedOf(n(used), n(value))
 
+  // The last usage line stays in the closing row while it folds away, so it leaves instead of vanishing.
+  const [last, setLast] = React.useState<{ usage: string | null; over: boolean }>({ usage: null, over: false })
+  if (usage && (last.usage !== usage || last.over !== over)) setLast({ usage, over })
+  const shown = usage ? { usage, over } : last
+
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={className}>
-      <div data-slot="quota-field" className="flex flex-col gap-2">
+      <div data-slot="quota-field" className="flex flex-col">
         <ChoiceField
           controlAt="end"
           label={l.unlimited}
@@ -120,10 +125,10 @@ export function QuotaField({
             <Switch disabled={disabled} checked={unlimited} onCheckedChange={(on) => onValueChange(on ? null : kept)} />
           }
         />
-        {!unlimited && (
+        <Reveal open={!unlimited}>
           <NumberField
             aria-label={`${legend}: ${l.limit}`}
-            value={value}
+            value={value ?? kept}
             min={min}
             max={max}
             step={step}
@@ -137,19 +142,21 @@ export function QuotaField({
               onValueChange(v)
             }}
           />
-        )}
-        {usage && (
-          <p
-            data-slot="quota-field-usage"
-            className={cn(
-              "flex items-start gap-2 text-xs tabular-nums",
-              over ? "text-warning" : "text-muted-foreground",
-            )}
-          >
-            {over && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
-            <span>{usage}</span>
-          </p>
-        )}
+        </Reveal>
+        <Reveal open={!!usage}>
+          {shown.usage && (
+            <p
+              data-slot="quota-field-usage"
+              className={cn(
+                "flex items-start gap-2 text-xs tabular-nums",
+                shown.over ? "text-warning" : "text-muted-foreground",
+              )}
+            >
+              {shown.over && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
+              <span>{shown.usage}</span>
+            </p>
+          )}
+        </Reveal>
       </div>
     </FieldSet>
   )

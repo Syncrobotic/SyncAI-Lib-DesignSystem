@@ -4,7 +4,7 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
-import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
+import { ChoiceField, FieldSet, Reveal } from "@/registry/syncrobotic/ui/choice-field"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
 
 /** One thing in the checklist. `reason` says why a disabled one cannot be picked. */
@@ -76,7 +76,7 @@ export function AllOrSomeField({
   }
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={cn("gap-2", className)}>
-      <div data-slot="all-or-some-field" className="flex flex-col gap-2">
+      <div data-slot="all-or-some-field" className="flex flex-col">
         <RadioGroup
           value={all ? "all" : "some"}
           disabled={disabled}
@@ -90,7 +90,7 @@ export function AllOrSomeField({
           />
           <ChoiceField label={l.some} description={l.someHint} control={<RadioGroupItem value="some" />} />
         </RadioGroup>
-        {!all && (
+        <Reveal open={!all}>
           <div data-slot="all-or-some-field-list" className="flex flex-col border-t border-border pt-2 pl-8">
             {options.map((o) => (
               <ChoiceField
@@ -106,9 +106,11 @@ export function AllOrSomeField({
                 }
               />
             ))}
-            {picked.length === 0 && <p className="pt-1 text-xs text-muted-foreground">{l.none}</p>}
+            <Reveal open={picked.length === 0} className="pt-1">
+              <p className="text-xs text-muted-foreground">{l.none}</p>
+            </Reveal>
           </div>
-        )}
+        </Reveal>
       </div>
     </FieldSet>
   )

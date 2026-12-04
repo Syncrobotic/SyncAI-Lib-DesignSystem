@@ -1387,7 +1387,7 @@ const LogRow = React.memo(function LogRow({
         "absolute top-0 left-0 grid w-full cursor-default grid-cols-[1rem_minmax(0,1fr)] items-start gap-x-2 gap-y-1 px-3 py-2",
         "@xl:grid-cols-[1rem_6.5rem_5rem_9rem_minmax(0,1fr)] @xl:gap-x-3",
         "min-h-(--h-sm) transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
-        selected && "bg-accent shadow-selected",
+        selected && "bg-accent selected-bar",
         active &&
           "group-focus-visible/grid:outline-2 group-focus-visible/grid:-outline-offset-2 group-focus-visible/grid:outline-ring",
       )}

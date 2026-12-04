@@ -615,6 +615,20 @@
 }
 
 /* Press: a control sinks slightly while held, so touch feels answered before the result arrives. */
+/* A selected row's ink bar: 2 px in --foreground on the first cell, held 4 px off the start edge and 6 px off the row's
+   top and bottom, so inside a rounded frame it never runs into a corner (the same inset as an alarm's priority bar).
+   A flat table (Table bare, DataGrid borderless) keeps the straight start edge, as a flat list does. */
+@utility selected-bar {
+  background-image: linear-gradient(var(--foreground), var(--foreground));
+  background-repeat: no-repeat;
+  background-size: calc(var(--spacing) * 0.5) calc(100% - var(--spacing) * 3);
+  background-position: var(--spacing) center;
+  :where([data-slot="table-frame"][data-bare], [data-slot="data-grid-frame"][data-flat]) & {
+    background-image: none;
+    box-shadow: var(--shadow-selected);
+  }
+}
+
 @utility press {
   transition-property: scale, color, background-color, box-shadow, opacity;
   transition-duration: var(--motion-fast);

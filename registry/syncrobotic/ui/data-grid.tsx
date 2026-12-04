@@ -442,6 +442,7 @@ export function DataGridTable({
     // the first ones), so the fade never eats the edge.
     <div
       data-slot="data-grid-frame"
+      data-flat={variant === "borderless" || undefined}
       className={cn(
         "@container relative w-full rounded-md has-[>[role=region]:focus-visible]:outline-2 has-[>[role=region]:focus-visible]:outline-offset-2 has-[>[role=region]:focus-visible]:outline-ring",
         variant !== "borderless" && "ring-1 ring-border",
@@ -546,7 +547,7 @@ export function DataGridTable({
                     // Selected: the accent fill and a bar in the ink colour on the first cell, as Table marks it, so a
                     // selected row never reads as a fill under the pointer. Pinned cells paint their own fill and take it too.
                     className={cn(
-                      "group/row transition-colors duration-(--motion-fast) ease-(--ease-standard) data-[state=selected]:bg-accent data-[state=selected]:*:first:shadow-selected",
+                      "group/row transition-colors duration-(--motion-fast) ease-(--ease-standard) data-[state=selected]:bg-accent data-[state=selected]:*:first:selected-bar",
                       variant === "striped" && "even:bg-muted/50",
                     )}
                   >

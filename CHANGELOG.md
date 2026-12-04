@@ -7,6 +7,11 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Added
 - **`action-rail-shell` 0.73.0 (beta):** `secondarySize="sm"` makes the secondary rows compact, 36 px with a mouse or trackpad and still 44 px on any touch screen, for a rail with several rows on a short screen. `hint` on a secondary row explains it: a tooltip on hover and focus, its description for assistive tech, and a second line under the label in the phone menu.
 
+### Changed
+- **`table`, `data-grid`, `log-viewer`:** a selected row's ink bar is held 4 px off the start edge and 6 px off the row's top and bottom (the theme's new `selected-bar` utility), so in a rounded frame the first and last rows no longer run a straight bar into the corner. A flat table (`Table bare`, `DataGrid variant="borderless"`) keeps the straight start edge. Needs the theme from this release.
+- **`inline-edit`:** the fill hugs the line, 4 px above and below the text (28 px for a 14 px title, was 44 px), and the field opens in the same box; the 44 px target stays, as an invisible strip centred on the text.
+- **`quota-field`, `all-or-some-field`:** the number under "limited", the checklist under "only these", the "none picked" line and the usage line fold open and shut instead of jumping the height. Shut, they stay mounted and inert, so the number and ticks are kept. `choice-field` exports the `Reveal` that does it.
+
 ## 0.72.0 · 2026-12-04
 
 Requests from Annotator: a stepper that reaches both edges, a table that sits in a card with its first column kept, work states for the status glyph, a context menu that opens at a point with submenus, and a danger secondary action in the action rail.
