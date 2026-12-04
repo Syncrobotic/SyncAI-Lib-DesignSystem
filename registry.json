@@ -10019,8 +10019,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "`align=\"edges\"`: the first step at the row's start and the last at its end, connectors from dot to dot, so a stepper lines up with a full-width table under it (#548)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

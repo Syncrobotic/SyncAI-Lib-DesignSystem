@@ -197,6 +197,7 @@ const entries: Record<string, Entry> = {
       "Only for a fixed sequence people go through once (commissioning, an import). Sections of a page are Tabs.",
       "The current step is the neutral primary, never blue: blue means a machine is working.",
       "An error step says why in its description.",
+      'Above a full-width table or panel, `align="edges"` puts the first step at the start and the last at the end, so the stepper lines up with it; connectors run from dot to dot, so with four steps or more the middle ones are shorter.',
       "Phones: StepperCompact, not a squeezed row of circles.",
     ],
   },

@@ -14244,6 +14244,12 @@
      "description": ""
     },
     {
+     "name": "align",
+     "type": "\"center\" | \"edges\"",
+     "default": "\"center\"",
+     "description": "Horizontal: `center` puts every step in the middle of its share of the row; `edges` puts the first step at the start and the last at the end, so the stepper lines up with a full-width table or panel under it."
+    },
+    {
      "name": "labels",
      "type": "Partial<StepperLabels>",
      "description": "The words it says, to translate them.",

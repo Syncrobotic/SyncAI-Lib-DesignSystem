@@ -2,6 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`stepper` 0.72.0:** `align="edges"` (horizontal): the first step at the row's start and the last at its end, the others centred, labels aligned start, centre and end, and each connector from one dot's centre to the next. A stepper above a full-width table now starts and ends on its edges; measured 0 px off at 1440 and 390 px. With four steps or more the middle connectors are shorter, since every step keeps an equal column for its words. Default `center` is unchanged. (#548)
+
 ## 0.71.0 · 2026-12-04
 
 Touch and keyboard: the 3D views turn with a two-finger twist, and an image grid of any size is one Tab stop.
