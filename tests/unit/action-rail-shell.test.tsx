@@ -275,6 +275,25 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     expect(panel.className).not.toMatch(/flex-1/)
   })
 
+  it("draws no panel group or handle without resizable", () => {
+    workspace()
+    expect(document.querySelector("[data-group], [role=separator]")).toBeNull()
+  })
+
+  it("with a resizable panel, puts main and the panel in a group split by one handle; the rest stays outside", () => {
+    workspace({ panel: { title: "Controls", resizable: { min: "20rem", autoSaveId: "t" }, children: <p>Fields</p> } })
+    const group = document.querySelector<HTMLElement>("[data-group]")!
+    const panel = document.querySelector<HTMLElement>("[data-slot=action-rail-panel]")!
+    expect(group.contains(screen.getByRole("main"))).toBe(true)
+    expect(group.contains(panel)).toBe(true)
+    expect(group.contains(document.querySelector("[data-slot=action-rail-leading]"))).toBe(false)
+    expect(panel.contains(screen.getByRole("region", { name: "Run the model" }))).toBe(true)
+    expect(group.querySelectorAll("[role=separator]")).toHaveLength(1)
+    // Below 1024 px the group and its panels lay out as if absent.
+    expect(group.className.split(" ")).toEqual(expect.arrayContaining(["max-lg:contents!"]))
+    expect(panel.className).not.toContain("lg:w-90")
+  })
+
   it("keeps the rail its own complementary column without a panel", () => {
     workspace({ panel: undefined })
     expect(screen.getByRole("complementary", { name: "Run the model" })).toBeTruthy()

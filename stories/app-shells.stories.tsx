@@ -268,6 +268,10 @@ export const TopBarShellStickyTabs: S = {
 // Sheet from the top bar below that, the fields after main and the rail as the bottom bar on phones (this frame).
 export const ActionRailWorkspace: S = { render: () => <ActionRailWorkspaceDemo /> }
 
+// The same workspace with resizable columns: drag the gap beside the history or the controls, or focus it and press ← →.
+// The controls' width is kept in this browser; below 1024 px the page is the same as without.
+export const ActionRailResizable: S = { render: () => <ActionRailWorkspaceDemo resizable /> }
+
 // A monitoring console: the cameras in the leading column, as large as the site map in main (`width: "fill"`, from
 // 1536 px; below that the column keeps 288 px so the map keeps its room).
 const cameras = ["Lobby", "Loading bay", "Aisle 3", "Stairwell B"]

@@ -11197,7 +11197,9 @@
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
         "@syncrobotic/kbd",
-        "@syncrobotic/inline-edit"
+        "@syncrobotic/inline-edit",
+        "@syncrobotic/resizable",
+        "@syncrobotic/use-reduced-motion"
       ],
       "files": [
         {
@@ -11213,7 +11215,7 @@
           {
             "version": "0.72.0",
             "date": "2026-12-04",
-            "note": "`tone: \"danger\"` works on a secondary action too: danger words, and the danger tint on hover and focus, so a destructive secondary (delete a job) no longer looks like Help. Keep it last. Issue #555."
+            "note": "A side column takes `resizable` ({ min, max, autoSaveId }): drag or arrow keys widen it, kept per browser; stacked layouts are unchanged (#556). `tone: \"danger\"` also styles a secondary action: danger words, danger tint on hover and focus (#555)."
           },
           {
             "version": "0.69.0",
