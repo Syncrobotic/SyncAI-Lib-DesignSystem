@@ -9,6 +9,7 @@ import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { Sheet, SheetContent, SheetFooter, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
 
 export type FacetOption = {
@@ -135,33 +136,35 @@ function FacetGroup({
 
   return (
     <FieldSet legend={facet.label}>
-      <div ref={listRef} id={`${id}-options`} className="flex flex-col">
-        {shown.map(({ o, i }) => {
-          const arriving = open && extra(o, i)
-          return (
-            <div
-              key={o.value}
-              data-slot="facets-option"
-              data-facet-index={i}
-              inert={(arriving && closing) || undefined}
-              className={arriving ? (closing ? "animate-disappear" : "animate-appear") : undefined}
-              onAnimationEnd={(e) => {
-                if (!closing || o.value !== lastExtra || e.target !== e.currentTarget) return
-                setOpen(false)
-                setClosing(false)
-              }}
-            >
-              <ChoiceField
-                label={o.label}
-                trailing={o.count === undefined ? undefined : num(o.count)}
-                control={
-                  <Checkbox checked={picks.includes(o.value)} onCheckedChange={(c) => onPick(o.value, c === true)} />
-                }
-              />
-            </div>
-          )
-        })}
-      </div>
+      <AnimatedHeight>
+        <div ref={listRef} id={`${id}-options`} className="flex flex-col">
+          {shown.map(({ o, i }) => {
+            const arriving = open && extra(o, i)
+            return (
+              <div
+                key={o.value}
+                data-slot="facets-option"
+                data-facet-index={i}
+                inert={(arriving && closing) || undefined}
+                className={arriving ? (closing ? "animate-disappear" : "animate-appear") : undefined}
+                onAnimationEnd={(e) => {
+                  if (!closing || o.value !== lastExtra || e.target !== e.currentTarget) return
+                  setOpen(false)
+                  setClosing(false)
+                }}
+              >
+                <ChoiceField
+                  label={o.label}
+                  trailing={o.count === undefined ? undefined : num(o.count)}
+                  control={
+                    <Checkbox checked={picks.includes(o.value)} onCheckedChange={(c) => onPick(o.value, c === true)} />
+                  }
+                />
+              </div>
+            )
+          })}
+        </div>
+      </AnimatedHeight>
       {folds && (
         // Under the checkboxes, its words on their column: the ghost button leans out by its own padding.
         <Button

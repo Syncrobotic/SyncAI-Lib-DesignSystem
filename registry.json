@@ -7102,7 +7102,8 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8503,7 +8504,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/sheet",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -10085,7 +10087,7 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/use-presence"
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -10404,7 +10406,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/radio-group",
-        "@syncrobotic/textarea"
+        "@syncrobotic/textarea",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {

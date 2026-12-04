@@ -7,6 +7,7 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 import { cn } from "@/lib/utils"
 
@@ -254,34 +255,36 @@ export function Questionnaire({
           />
         </div>
       </div>
-      <div
-        ref={headingRef}
-        tabIndex={-1}
-        key={index}
-        inert={next !== null || undefined}
-        onAnimationEnd={(e) => e.target === e.currentTarget && commit()}
-        // focus-ring: the step takes focus only so a screen reader reads it after Next; it is not a control.
-        className={cn("outline-none", next === null ? "animate-appear" : "animate-disappear")}
-      >
-        {onReview ? (
-          <ul aria-label={l.answers} className="flex flex-col">
-            {questions.map((x, i) => (
-              <li key={x.id} className="flex items-start gap-3 border-b border-border py-3 last:border-b-0">
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <span className="text-xs text-muted-foreground">{x.title}</span>
-                  <span className="text-sm">{formatAnswer(x, answers[x.id], l)}</span>
-                </div>
-                <Button type="button" size="sm" variant="ghost" onClick={() => move(i)}>
-                  {l.edit}
-                  <span className="sr-only">{l.editQuestion(i + 1)}</span>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          q && field(q)
-        )}
-      </div>
+      <AnimatedHeight>
+        <div
+          ref={headingRef}
+          tabIndex={-1}
+          key={index}
+          inert={next !== null || undefined}
+          onAnimationEnd={(e) => e.target === e.currentTarget && commit()}
+          // focus-ring: the step takes focus only so a screen reader reads it after Next; it is not a control.
+          className={cn("outline-none", next === null ? "animate-appear" : "animate-disappear")}
+        >
+          {onReview ? (
+            <ul aria-label={l.answers} className="flex flex-col">
+              {questions.map((x, i) => (
+                <li key={x.id} className="flex items-start gap-3 border-b border-border py-3 last:border-b-0">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <span className="text-xs text-muted-foreground">{x.title}</span>
+                    <span className="text-sm">{formatAnswer(x, answers[x.id], l)}</span>
+                  </div>
+                  <Button type="button" size="sm" variant="ghost" onClick={() => move(i)}>
+                    {l.edit}
+                    <span className="sr-only">{l.editQuestion(i + 1)}</span>
+                  </Button>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            q && field(q)
+          )}
+        </div>
+      </AnimatedHeight>
       <div className="flex items-center justify-between gap-2">
         <Button type="button" variant="ghost" disabled={index === 0} onClick={() => move(index - 1)}>
           {l.back}
