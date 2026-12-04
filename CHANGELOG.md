@@ -5,9 +5,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
-- **`status-glyph` 0.72.0, `status-eyebrow` 0.72.0:** work states for workflow apps (a labelling job, a review), so they need not fork the glyph: `WorkStatus` is `notStarted` (the grey dashed circle of `none`, never the slashed circle of offline, which reads as forbidden), `waiting` on a process (a blue clock) and `done` (a green check). They are `GlyphStatus` values, and `InlineStatus` and `StatusEyebrow` now take any `GlyphStatus`; the word stays grey or the text colour, only the glyph takes the tone. Busy, blocked and failed work keep the fleet's `active`, `warning` and `danger`. `defaultWorkStatusLabels` has the words. The fleet states draw exactly as before and `Status` keeps its five values; only a `Record<GlyphStatus, …>` or an exhaustive `switch` on `GlyphStatus` in your code needs the three new keys. Issue #550.
+- **`status-glyph` 0.72.0, `status-eyebrow` 0.72.0:** work states for workflow apps (a labelling job, a review), so they need not fork the glyph: `WorkStatus` is `notStarted` (the grey dashed circle of `none`, never the slashed circle of offline, which reads as forbidden), `waiting` on a process (a blue clock) and `done` (a check in the text colour; a done item is calm, so never green). They are `GlyphStatus` values, and `InlineStatus` and `StatusEyebrow` now take any `GlyphStatus`; the word stays grey or the text colour, only the glyph takes the tone. Busy, blocked and failed work keep the fleet's `active`, `warning` and `danger`. `defaultWorkStatusLabels` has the words. The fleet states draw exactly as before and `Status` keeps its five values; only a `Record<GlyphStatus, …>` or an exhaustive `switch` on `GlyphStatus` in your code needs the three new keys. Issue #550.
 - **`labels-zh-tw` 0.72.0:** `workStatusLabels` (未開始, 等待中, 已完成).
-- **`agent-skill` 0.72.0:** the design language names the work states: a done check is green and waiting is a blue clock, their words grey.
 
 ## 0.71.0 · 2026-12-04
 

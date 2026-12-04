@@ -89,7 +89,7 @@
   },
   "status-glyph": {
     "version": "0.72.0",
-    "hash": "e8ff0d86b7d05f7e"
+    "hash": "ef86383b0def32f2"
   },
   "status-eyebrow": {
     "version": "0.72.0",
@@ -764,8 +764,8 @@
     "hash": "6c69c90ca95725ad"
   },
   "agent-skill": {
-    "version": "0.72.0",
-    "hash": "4774fb5c5410411f"
+    "version": "0.66.0",
+    "hash": "91e00cad2004f217"
   },
   "line-chart-telemetry": {
     "version": "0.64.0",

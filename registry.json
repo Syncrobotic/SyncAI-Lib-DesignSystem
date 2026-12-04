@@ -1172,7 +1172,7 @@
           {
             "version": "0.72.0",
             "date": "2026-12-04",
-            "note": "Adds work states for workflow apps: `WorkStatus` in `GlyphStatus` (`notStarted`, the grey dashed circle; `waiting`, a blue clock; `done`, a green check) and `defaultWorkStatusLabels`; `glyphText` keeps their word calm. Fleet states draw as before. Issue #550."
+            "note": "Adds work states for workflow apps: `WorkStatus` in `GlyphStatus` (`notStarted`, the grey dashed circle; `waiting`, a blue clock; `done`, a check in the text colour) and `defaultWorkStatusLabels`; `glyphText` keeps their word calm. Fleet states draw as before. Issue #550."
           },
           {
             "version": "0.64.0",
@@ -12927,13 +12927,8 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.66.0",
         "changelog": [
-          {
-            "version": "0.72.0",
-            "date": "2026-12-04",
-            "note": "The design language names the work states: a done item's check is green and work waiting on a process is a blue clock (`StatusGlyph` `done`, `waiting`), their words grey; a fleet state is never green."
-          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",

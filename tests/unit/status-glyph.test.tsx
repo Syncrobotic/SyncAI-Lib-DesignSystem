@@ -52,9 +52,10 @@ describe("StatusGlyph", () => {
     expect(el.querySelector("path")?.getAttribute("d")).toBe("M6 3.75V6h2.25")
   })
 
-  it("draws done as a check in the success tone", () => {
+  it("draws done as a check in the text colour, never green", () => {
     const el = svg("done")
-    expect(el.classList.contains("text-success")).toBe(true)
+    expect(el.classList.contains("text-foreground")).toBe(true)
+    expect(el.classList.contains("text-success")).toBe(false)
     expect(el.querySelector("circle")).toBeNull()
     expect(el.querySelector("path")?.getAttribute("d")).toBe("M2 6.5 4.75 9.25 10 3")
   })

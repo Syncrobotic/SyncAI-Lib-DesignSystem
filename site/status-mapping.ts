@@ -43,11 +43,6 @@ export const toneToStatus: { tone: string; usedFor: string; kit: string }[] = [
     kit: "`waiting`: a clock in `--info`, its word grey",
   },
   {
-    tone: "`success` (lime)",
-    usedFor: "Work done",
-    kit: "`done`: a check in `--success`, its word grey",
-  },
-  {
     tone: "`brand` (primary)",
     usedFor: "A role, a plan, a fixed attribute",
     kit: 'Not a state: a `Badge` with `tone="outline"`',

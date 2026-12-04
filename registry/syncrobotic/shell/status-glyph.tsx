@@ -45,14 +45,14 @@ const color: Record<GlyphStatus, string> = {
   waiting: "text-foreground",
   done: "text-foreground",
 }
-// Only the glyph takes a work state's tone: blue for work waiting on a process, green for done.
-const glyphColor: Record<GlyphStatus, string> = { ...color, waiting: "text-info", done: "text-success" }
+// Only waiting's glyph takes a tone: blue, for work waiting on a process. Done is a calm state, so its check is not green.
+const glyphColor: Record<GlyphStatus, string> = { ...color, waiting: "text-info" }
 
 /**
  * Status as a shape, coloured only when abnormal: filled circle busy, hollow circle normal, triangle attention, square
  * stopped, slashed circle offline and dashed circle not applicable (both grey). `none` is nothing to report, and correctly
  * so (an air-gapped device that never checks in, a step not started). Work states for workflow apps: notStarted draws the
- * same dashed circle, waiting a blue clock, done a green check. It is hidden from screen readers: say the status in words
+ * same dashed circle, waiting a blue clock, done a check in the text colour. It is hidden from screen readers: say the status in words
  * beside it.
  */
 export function StatusGlyph({

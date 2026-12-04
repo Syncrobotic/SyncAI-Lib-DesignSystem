@@ -1094,7 +1094,7 @@ export const StatusGlyphNone: S = {
 
 /**
  * Work states for a workflow app (a labelling job, a review) beside the fleet's: not started is the grey dashed circle,
- * waiting on a process a blue clock, done a green check. Busy, blocked and failed work take the fleet's shapes.
+ * waiting on a process a blue clock, done a check in the text colour. Busy, blocked and failed work take the fleet's shapes.
  */
 export const StatusGlyphWorkStates: S = {
   render: () => (
