@@ -64,6 +64,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuMoreTrigger,
   DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { CameraFeed } from "@/registry/syncrobotic/ui/camera-feed"
@@ -390,6 +393,29 @@ export const DropdownMenuWithCheckboxes: S = {
         <DropdownMenuItem>
           Reset view <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
         </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+}
+
+/** A submenu opens to the side with → or the pointer, and flips to the other side near the viewport's edge. */
+export const DropdownMenuWithSubmenu: S = {
+  render: () => (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Mission</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuItem>Open</DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Assign to</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>Patrol dog 7F3A</DropdownMenuItem>
+            <DropdownMenuItem>Patrol dog 4D21</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem destructive>Cancel mission</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   ),

@@ -10,11 +10,14 @@ import {
   ContextMenuRadioGroup,
   ContextMenuRadioItem,
   ContextMenuSeparator,
+  ContextMenuShortcut,
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
+  type ContextMenuAnchor,
 } from "@/registry/syncrobotic/ui/context-menu"
+import { Kbd, KbdGroup } from "@/registry/syncrobotic/ui/kbd"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -260,3 +263,156 @@ function EventView() {
 
 /** Ticks (columns), one-of-several (group by) and a submenu (export). Each choice is also in the toolbar above the list. */
 export const ContextMenuWithOptions: S = { render: () => <EventView /> }
+
+type Shape = { id: string; label: string; x: number; y: number; w: number; h: number }
+const shapes: Shape[] = [
+  { id: "1", label: "Person 1", x: 24, y: 24, w: 120, h: 96 },
+  { id: "2", label: "Forklift 2", x: 200, y: 64, w: 150, h: 110 },
+]
+
+function AnnotationCanvas() {
+  const [menu, setMenu] = React.useState<{ shape: Shape; at: ContextMenuAnchor } | null>(null)
+  const [excluded, setExcluded] = React.useState<{ x: number; y: number }[]>([])
+  const [locked, setLocked] = React.useState(false)
+  const [kind, setKind] = React.useState("box")
+  const openFromKeys = (e: React.KeyboardEvent<HTMLButtonElement>, shape: Shape) => {
+    if (e.key !== "ContextMenu" && !(e.shiftKey && e.key === "F10")) return
+    e.preventDefault()
+    setMenu({ shape, at: e.currentTarget.getBoundingClientRect() })
+  }
+  return (
+    <div className="flex max-w-xl flex-col gap-3 text-sm">
+      <p className="text-muted-foreground">
+        Right-click a shape for its menu, at the pointer. Right-click the background to exclude that point: no menu.
+        Shift+F10 or the Menu key on a focused shape opens the menu below it.
+      </p>
+      <div
+        data-testid="canvas"
+        className="relative h-56 overflow-hidden rounded-md bg-muted ring-1 ring-border"
+        onContextMenu={(e) => {
+          e.preventDefault()
+          const r = e.currentTarget.getBoundingClientRect()
+          const shape = shapes.find((s) => (e.target as HTMLElement).dataset.shape === s.id)
+          if (shape) setMenu({ shape, at: { x: e.clientX, y: e.clientY } })
+          else setExcluded((p) => [...p, { x: e.clientX - r.left, y: e.clientY - r.top }])
+        }}
+      >
+        {shapes.map((s) => (
+          <button
+            key={s.id}
+            data-shape={s.id}
+            className="absolute rounded-sm bg-primary/10 text-xs ring-2 ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            style={{ left: s.x, top: s.y, width: s.w, height: s.h }}
+            onKeyDown={(e) => openFromKeys(e, s)}
+          >
+            {s.label}
+          </button>
+        ))}
+        {excluded.map((p, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className="absolute size-2 -translate-1/2 rounded-2xs bg-danger"
+            style={{ left: p.x, top: p.y }}
+          />
+        ))}
+      </div>
+      <p className="text-muted-foreground" aria-live="polite">
+        {excluded.length} points excluded.
+      </p>
+      <ContextMenu open={menu !== null} anchor={menu?.at} onOpenChange={(o) => !o && setMenu(null)}>
+        <ContextMenuContent>
+          <ContextMenuLabel>{menu?.shape.label}</ContextMenuLabel>
+          <ContextMenuItem>
+            Copy
+            <ContextMenuShortcut>
+              <KbdGroup>
+                <Kbd>⌘</Kbd>
+                <Kbd>C</Kbd>
+              </KbdGroup>
+            </ContextMenuShortcut>
+          </ContextMenuItem>
+          <ContextMenuCheckboxItem checked={locked} onCheckedChange={setLocked}>
+            Locked
+            <ContextMenuShortcut>
+              <Kbd>L</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuCheckboxItem>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>Shape</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuRadioGroup value={kind} onValueChange={setKind}>
+                <ContextMenuRadioItem value="box">Box</ContextMenuRadioItem>
+                <ContextMenuRadioItem value="polygon">Polygon</ContextMenuRadioItem>
+              </ContextMenuRadioGroup>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+          <ContextMenuSeparator />
+          <ContextMenuItem destructive>
+            <Trash2 aria-hidden="true" /> Delete
+            <ContextMenuShortcut>
+              <Kbd>Del</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+    </div>
+  )
+}
+
+/**
+ * `open` and `anchor`: the caller decides per event whether a menu opens, and where: at the pointer, or below a focused
+ * shape for Shift+F10 and the Menu key. Right-click on the background excludes a point and opens nothing.
+ */
+export const ContextMenuAtAPoint: S = { render: () => <AnnotationCanvas /> }
+
+function ShortcutColumn() {
+  const [grid, setGrid] = React.useState(true)
+  const [tool, setTool] = React.useState("box")
+  return (
+    <ContextMenu>
+      <ContextMenuTrigger asChild>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable so Shift+F10 or the Menu key can open the context menu */}
+        <div tabIndex={0} data-testid="area" className="max-w-xl rounded-md bg-card p-4 text-sm ring-1 ring-border">
+          Right-click here: one column of shortcuts across items, ticks and one-of-several.
+        </div>
+      </ContextMenuTrigger>
+      <ContextMenuContent>
+        <ContextMenuItem>
+          Undo
+          <ContextMenuShortcut>
+            <KbdGroup>
+              <Kbd>⌘</Kbd>
+              <Kbd>Z</Kbd>
+            </KbdGroup>
+          </ContextMenuShortcut>
+        </ContextMenuItem>
+        <ContextMenuCheckboxItem checked={grid} onCheckedChange={setGrid}>
+          Show grid
+          <ContextMenuShortcut>
+            <Kbd>G</Kbd>
+          </ContextMenuShortcut>
+        </ContextMenuCheckboxItem>
+        <ContextMenuSeparator />
+        <ContextMenuLabel>Tool</ContextMenuLabel>
+        <ContextMenuRadioGroup value={tool} onValueChange={setTool}>
+          <ContextMenuRadioItem value="box">
+            Box
+            <ContextMenuShortcut>
+              <Kbd>B</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuRadioItem>
+          <ContextMenuRadioItem value="polygon">
+            Polygon
+            <ContextMenuShortcut>
+              <Kbd>P</Kbd>
+            </ContextMenuShortcut>
+          </ContextMenuRadioItem>
+        </ContextMenuRadioGroup>
+      </ContextMenuContent>
+    </ContextMenu>
+  )
+}
+
+/** Shortcuts as Kbd caps line up in one column on every row; ticks sit in the leading slot. */
+export const ContextMenuShortcutColumn: S = { render: () => <ShortcutColumn /> }
