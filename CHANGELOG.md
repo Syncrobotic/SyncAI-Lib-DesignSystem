@@ -5,12 +5,22 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ## Unreleased
 
 ### Added
+- **`reveal` 0.73.0:** `Reveal` folds a part open and shut instead of mounting it at full height (an error, the list under a choice, a reason under a thumbs-down), keeps what it showed while it closes, and is inert while shut. `AnimatedHeight` moves a box's height to follow its content (show all, a wrapping row, a taller step). Focus rings show past a fold's edge.
 - **`action-rail-shell` 0.73.0 (beta):** `secondarySize="sm"` makes the secondary rows compact, 36 px with a mouse or trackpad and still 44 px on any touch screen, for a rail with several rows on a short screen. `hint` on a secondary row explains it: a tooltip on hover and focus, its description for assistive tech, and a second line under the label in the phone menu.
 
 ### Changed
+- **No height jumps, kit-wide.** What appears or leaves inside the page now folds, or animates its height, at the motion tokens (instant under reduced motion):
+  - `scope-picker`: the list under "Only these". `message-actions`: the reasons under a thumbs-down. `step-up-dialog`: the error under the code. `prompt-composer`: the hint row, which keeps its status region mounted so a reason is still announced once.
+  - `streaming-text`: the Reasoning panel opens through Collapsible; the toggle's words, chevron and ARIA are unchanged. `alarm`: AlarmList's shelved and low-priority groups use Collapsible instead of a raw `<details>`, with the kit's chevron after the words; a closed group's alarms are no longer in the page.
+  - `facets` (show all or fewer), `chip-group` (a row that folds after `max`; other rows keep their markup), `questionnaire` (pages of different heights): the height animates.
+  - `stepper`: a vertical step's content folds as the step changes, and a closed step no longer keeps the 12 px above its content; on narrow screens the current-step line animates its height.
+  - `accordion`, `tree`, `trace`: expand and collapse wait for Radix's measured height, as Collapsible does, so a branch open in the server's HTML no longer replays its expand on load.
+  - `choice-field`: a shut FieldSet note no longer leaves a 4 px gap.
+  - Blocks: inline errors fold open and shut, and Dismiss folds them shut with their words: agent-approval, agent-chat, agent-run-outcome, agent-runs, agent-tool-permissions (and its "changed from" line), agent-trace, auth-invite, auth-passkey, console-overview, device-detail, device-enrolment, event-log, fleet-table, incident-detail, incident-queue, list-detail, maintenance-due, maintenance-work-order, map-workspace, mission-schedule, offline-licence, project-members, rollout-overview, rollout-plan, settings-api-keys, settings-billing, settings-notifications, settings-sessions, settings-webhooks, sign-in, tenant-admin, users-audit-log, users-invitations, users-roles, webhook-deliveries. The offline-licence and API-key create forms and a webhook delivery's response fold too; wizard-commission, wizard-import and review-queue follow each step's height.
+  - Not changed: one-time secrets and the signed licence still leave at once, so they never linger in the page; log-viewer's row detail, whose virtualised list measures every row.
 - **`table`, `data-grid`, `log-viewer`:** a selected row's ink bar is held 4 px off the start edge and 6 px off the row's top and bottom (the theme's new `selected-bar` utility), so in a rounded frame the first and last rows no longer run a straight bar into the corner. A flat table (`Table bare`, `DataGrid variant="borderless"`) keeps the straight start edge. Needs the theme from this release.
 - **`inline-edit`:** the fill hugs the line, 4 px above and below the text (28 px for a 14 px title, was 44 px), and the field opens in the same box; the 44 px target stays, as an invisible strip centred on the text.
-- **`quota-field`, `all-or-some-field`:** the number under "limited", the checklist under "only these", the "none picked" line and the usage line fold open and shut instead of jumping the height. Shut, they stay mounted and inert, so the number and ticks are kept. `choice-field` exports the `Reveal` that does it.
+- **`quota-field`, `all-or-some-field`:** the number under "limited", the checklist under "only these", the "none picked" line and the usage line fold open and shut instead of jumping the height. Shut, they stay mounted and inert, so the number and ticks are kept. They use the new `reveal`.
 
 ## 0.72.0 · 2026-12-04
 
