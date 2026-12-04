@@ -37,7 +37,11 @@ export function Reveal({
         className,
       )}
     >
-      <div className="min-h-0 overflow-hidden">{open ? children : last}</div>
+      {/* Clip, not hidden: a 4 px margin lets focus rings show past the edge, and a clipped box never scrolls, so a field
+      focused while it unfolds stays in place. Shut, the margin shows nothing: the part is transparent. */}
+      <div className="min-h-0 overflow-clip [overflow-clip-margin:4px]">
+        {open ? children : last}
+      </div>
     </div>
   )
 }
