@@ -13,6 +13,7 @@ import {
   highlightedLinks,
   jointStateToRecord,
   orbitView,
+  twistTurn,
   panView,
   parseUrdf,
   robotModelSummary,
@@ -470,5 +471,18 @@ describe("RobotModel: loading edge cases", () => {
     await flush()
     expect(aborted).toEqual([])
     vi.unstubAllGlobals()
+  })
+})
+
+describe("twistTurn", () => {
+  it("ignores a pinch's wobble, then turns by what lies past about 10°, then follows each step", () => {
+    const g = { total: 0, on: false }
+    const deg = (n: number) => (n * Math.PI) / 180
+    expect(twistTurn(g, deg(6))).toBe(0)
+    // 6° + 12° = 18°: 8° past the start, not a jump of 18°.
+    expect(twistTurn(g, deg(12)) * (180 / Math.PI)).toBeCloseTo(18 - 0.17 * (180 / Math.PI), 6)
+    expect(twistTurn(g, deg(5))).toBeCloseTo(deg(5), 9)
+    // The other way works the same, from a fresh gesture.
+    expect(twistTurn({ total: 0, on: false }, deg(-20))).toBeLessThan(0)
   })
 })

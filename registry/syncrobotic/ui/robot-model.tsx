@@ -1,4 +1,4 @@
-// @syncrobotic/robot-model v0.64.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
+// @syncrobotic/robot-model v0.71.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
 "use client"
 
 import * as React from "react"
@@ -151,7 +151,7 @@ const POSE_AXES = {
 } as const satisfies Record<"planar" | "floating", readonly (readonly [string, boolean])[]>
 
 export const defaultRobotModelLabels: RobotModelLabels = {
-  keys: "Drag to turn the view, right-drag to move it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.",
+  keys: "Drag to turn the view, right-drag to move it, twist two fingers to turn it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.",
   robot: "Robot",
   jointCount: (n) => (n === 1 ? "1 joint" : `${n} joints`),
   summary: (robot, n) => `${robot}, 3D view, ${n === 1 ? "1 joint" : `${n} joints`}`,
@@ -524,6 +524,21 @@ const MAX_DISTANCE = 200
 const KEY_TURN = Math.PI / 12
 const KEY_ZOOM = 1.25
 const DRAG_TURN = 0.008
+// How far two fingers twist (radians, about 10°) before the model starts to turn with them.
+const TWIST_START = 0.17
+
+/**
+ * The turn for one step `d` (radians) of a two-finger twist, given the gesture so far: nothing until the twist passes
+ * about 10°, then what lies beyond it, then each step as it comes. `gesture` is updated in place; start a new one per
+ * gesture.
+ */
+export function twistTurn(gesture: { total: number; on: boolean }, d: number) {
+  gesture.total += d
+  if (gesture.on) return d
+  if (Math.abs(gesture.total) <= TWIST_START) return 0
+  gesture.on = true
+  return gesture.total - Math.sign(gesture.total) * TWIST_START
+}
 
 /** The model's bounding sphere in the scene's frame (y up). */
 export type RobotModelBounds = { center: [number, number, number]; radius: number; floor: number }
@@ -1208,6 +1223,9 @@ export function RobotModel({
 
   // One pointer turns the view (the right button, or Shift, moves it); two pinch to zoom and move together.
   const pointers = React.useRef(new Map<number, { x: number; y: number; pan: boolean }>())
+  // A two-finger twist turns the model about the vertical, as maps do, once it passes TWIST_START: a pinch always twists a
+  // little, and the view should not wobble while it zooms. From there it follows the fingers, without a jump.
+  const twist = React.useRef({ total: 0, on: false })
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!ready) return
     if (e.pointerType === "mouse" && e.button !== 0 && e.button !== 2) return
@@ -1227,7 +1245,15 @@ export function RobotModel({
       if (other) {
         const before = Math.hypot(prev.x - other.x, prev.y - other.y)
         const after = Math.hypot(e.clientX - other.x, e.clientY - other.y)
-        setView((v) => panView(zoomView(v, before > 0 ? after / before : 1), dx / 2, dy / 2, height))
+        // Screen y points down, so a clockwise twist is a positive turn; a larger yaw turns the model clockwise too.
+        const turned =
+          Math.atan2(e.clientY - other.y, e.clientX - other.x) - Math.atan2(prev.y - other.y, prev.x - other.x)
+        const d = Math.atan2(Math.sin(turned), Math.cos(turned))
+        const yaw = twistTurn(twist.current, d)
+        setView((v) => {
+          const moved = panView(zoomView(v, before > 0 ? after / before : 1), dx / 2, dy / 2, height)
+          return yaw ? orbitView(moved, yaw, 0) : moved
+        })
       }
     } else if (prev.pan) setView((v) => panView(v, dx, dy, height))
     else setView((v) => orbitView(v, -dx * DRAG_TURN, dy * DRAG_TURN))
@@ -1235,6 +1261,7 @@ export function RobotModel({
   }
   const onPointerEnd = (e: React.PointerEvent) => {
     pointers.current.delete(e.pointerId)
+    if (pointers.current.size < 2) twist.current = { total: 0, on: false }
   }
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (!ready || e.altKey || e.ctrlKey || e.metaKey) return

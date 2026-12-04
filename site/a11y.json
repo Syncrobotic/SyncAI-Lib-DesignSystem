@@ -568,7 +568,7 @@
   },
   "image-grid": {
     "roles": ["button", "img", "list", "listitem", "radio", "radiogroup", "status"],
-    "tabStops": 24,
+    "tabStops": 3,
     "live": true
   },
   "annotated-image": {
