@@ -18,6 +18,12 @@ import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncrobotic/ui/resizable"
 
+// The panel handle's type, through the kit's resizable, so the block lists no dependency of its own.
+type PanelImperativeHandle = React.ComponentProps<typeof ResizablePanel>["panelRef"] extends
+  React.Ref<infer T> | undefined
+  ? T
+  : never
+
 /** One action in the rail. Give `href` to navigate (through `linkAs`) or `onSelect` to act. */
 export type RailAction = {
   /** Keeps the button the same element while its label changes (Run → Stop), so focus stays on it. Default: its place. */
@@ -304,7 +310,7 @@ export function ActionRailShell({
   const leadingId = React.useId()
   const panelId = React.useId()
   // Resizable columns share one panel group with `main`. Below 1024 px it is display: contents, so the page is laid out as
-  // without it; the leading column joins it only from 1280 px, where it shows, so the hidden column takes no share.
+  // without it. Below 1280 px, where it is hidden, the leading column stays mounted but collapsed, so it takes no share.
   const lg = useMediaQuery("(min-width: 64rem)", true)
   const xl = useMediaQuery("(min-width: 80rem)", true)
   const leadingResizes = !!leading?.resizable
@@ -312,6 +318,21 @@ export function ActionRailShell({
   const saveId = panel?.resizable?.autoSaveId ?? leading?.resizable?.autoSaveId
   // The panels' ids name them in the saved layout and in the page, so they are stable and unique per shell.
   const groupKey = saveId ?? autoId
+  const leadingPanel = React.useRef<PanelImperativeHandle>(null)
+  const panelPanel = React.useRef<PanelImperativeHandle>(null)
+  const leadingWidth = React.useRef<number | null>(null)
+  // Collapsing and expanding the leading column keeps both columns' widths in pixels.
+  React.useEffect(() => {
+    const l = leadingPanel.current
+    if (!l) return
+    const p = panelPanel.current
+    const panelWidth = p?.getSize().inPixels
+    if (xl) {
+      if (l.isCollapsed()) l.expand()
+      if (leadingWidth.current) l.resize(leadingWidth.current)
+    } else if (!l.isCollapsed()) l.collapse()
+    if (p && panelWidth) p.resize(panelWidth)
+  }, [xl])
 
   // ← and Esc go back. Not while typing, not with a modifier (Alt+← is the browser's own back), not when an overlay is
   // open (its Esc closes it) and not for ← inside a widget that moves with arrows.
@@ -654,18 +675,24 @@ export function ActionRailShell({
     railElement
   )
   // The line between `main` and a resizable column: the gap itself (8 px), its grip the cue that it drags.
-  const handle = (
+  const handle = (className: string) => (
     <ResizableHandle
       withHandle
-      className="w-2 bg-transparent hover:bg-transparent data-[separator=active]:bg-transparent data-[separator=hover]:bg-transparent max-lg:hidden"
+      className={cn(
+        "w-2 bg-transparent hover:bg-transparent data-[separator=active]:bg-transparent data-[separator=hover]:bg-transparent",
+        className,
+      )}
     />
   )
+  // The library limits touch to one-axis panning on the group and panels; the page keeps pinch-zoom (the handle's own
+  // touch-action still stops the page panning under a drag).
+  const panelClass = "flex overflow-visible! touch-auto! max-lg:contents"
   const size = (c: ActionRailColumn, start: string) => ({
     defaultSize: start,
     minSize: c.resizable?.min ?? start,
     maxSize: c.resizable?.max ?? "50%",
     groupResizeBehavior: "preserve-pixel-size" as const,
-    className: "flex overflow-visible! max-lg:contents",
+    className: panelClass,
   })
 
   return (
@@ -811,23 +838,34 @@ export function ActionRailShell({
           <ResizablePanelGroup
             // Saved per set of columns shown, so a layout without the leading column never replaces one with it.
             autoSaveId={lg && saveId ? `${saveId}${leadingResizes && !xl ? "-lg" : ""}` : undefined}
-            className="overflow-visible! max-lg:contents! max-lg:*:data-panel:contents! lg:min-w-0 lg:flex-1"
+            className="touch-auto! overflow-visible! max-lg:contents! max-lg:*:data-panel:contents! lg:min-w-0 lg:flex-1"
           >
-            {leading && leadingResizes && xl && (
+            {leading && leadingResizes && (
               <>
-                <ResizablePanel id={`${groupKey}-leading`} {...size(leading, "18rem")}>
+                <ResizablePanel
+                  id={`${groupKey}-leading`}
+                  {...size(leading, "18rem")}
+                  panelRef={leadingPanel}
+                  // Its width while shown, not the one the narrowing window squeezed it to before it collapsed.
+                  onResize={(size) => {
+                    if (window.matchMedia("(min-width: 80rem)").matches) leadingWidth.current = size.inPixels
+                  }}
+                  // Collapsible only so it can hide below 1280 px; no drag goes far enough to collapse it.
+                  collapsible
+                  collapsedThreshold="100%"
+                >
                   {leadingElement}
                 </ResizablePanel>
-                {handle}
+                {handle("max-xl:hidden")}
               </>
             )}
-            <ResizablePanel id={`${groupKey}-main`} minSize="30%" className="flex overflow-visible! max-lg:contents">
+            <ResizablePanel id={`${groupKey}-main`} minSize="30%" className={panelClass}>
               {mainElement}
             </ResizablePanel>
             {panel && panelResizes && (
               <>
-                {handle}
-                <ResizablePanel id={`${groupKey}-panel`} {...size(panel, "22.5rem")}>
+                {handle("max-lg:hidden")}
+                <ResizablePanel id={`${groupKey}-panel`} {...size(panel, "22.5rem")} panelRef={panelPanel}>
                   {panelElement}
                 </ResizablePanel>
               </>
