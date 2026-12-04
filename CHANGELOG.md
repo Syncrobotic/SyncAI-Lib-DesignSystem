@@ -18,6 +18,8 @@ Requests from Annotator: a stepper that reaches both edges, a table that sits in
 - **`action-rail-shell` 0.72.0:** `resizable` on `leading` and `panel` (`{ min, max, autoSaveId }`, CSS sizes such as "240px", "30rem" or "40%"). The gap between `main` and the column becomes the kit's ResizableHandle: drag it, or focus it and press ← →, with the wide touch target. The rail stays pinned at the panel's foot, and `autoSaveId` keeps the width in this browser. A resizable column starts at its usual 288 or 360 px, which is also its default minimum, and may grow to half the row. Below 1024 px (1280 px for `leading`), where columns stack or hide, the page is the same as without. Without `resizable` nothing changes. Issue #556.
 
 ### Changed
+- **`resizable` 0.72.0:** on touch the handle's whole hit area is its own, so a drag that starts beside the line resizes instead of panning the page.
+- **`context-menu` 0.72.0:** opened from the keys at an anchor, the first item takes focus even when the root mounts with that key press; a `ContextMenuTrigger` under an anchored root renders its child and opens nothing.
 - **`context-menu` 0.72.0, `dropdown-menu` 0.72.0:** the tick of checkbox and radio items moves from the row's end to a leading slot the width of an item's icon, so their words line up with items that have an icon and the shortcut (`…Shortcut`, text or `Kbd` caps) makes one right-aligned column on every row. In a panel with any tick row, plain items, submenu triggers and labels start their words in the same column as the ticked rows (an item that leads with an icon keeps the icon in that slot); a panel without tick rows is unchanged. Screenshots of these menus with ticks change. Issue #557.
 
 ## 0.71.0 · 2026-12-04

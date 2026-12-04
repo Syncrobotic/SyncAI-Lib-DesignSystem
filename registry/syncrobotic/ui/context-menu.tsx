@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { ContextMenu as ContextPrimitive, DropdownMenu as DropdownPrimitive } from "radix-ui"
+import { ContextMenu as ContextPrimitive, DropdownMenu as DropdownPrimitive, Slot } from "radix-ui"
 import { Check, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getLastInput, trackInputModality } from "@/registry/syncrobotic/lib/input-modality"
@@ -76,9 +76,18 @@ export function ContextMenu({
     </DropdownPrimitive.Root>
   )
 }
-/** The area that opens the menu. Use `asChild` on the row or card it belongs to; it should be focusable for Shift+F10. */
-export function ContextMenuTrigger(props: React.ComponentProps<typeof ContextPrimitive.Trigger>) {
-  return <ContextPrimitive.Trigger data-slot="context-menu-trigger" {...props} />
+/**
+ * The area that opens the menu. Use `asChild` on the row or card it belongs to; it should be focusable for Shift+F10.
+ * Under an anchored root it opens nothing itself and renders its child as it is: the caller opens the menu.
+ */
+export function ContextMenuTrigger({ asChild, ...props }: React.ComponentProps<typeof ContextPrimitive.Trigger>) {
+  if (React.useContext(Anchored) !== null)
+    return asChild ? (
+      <Slot.Root data-slot="context-menu-trigger" {...props} />
+    ) : (
+      <span data-slot="context-menu-trigger" {...props} />
+    )
+  return <ContextPrimitive.Trigger data-slot="context-menu-trigger" asChild={asChild} {...props} />
 }
 export function ContextMenuGroup(props: React.ComponentProps<typeof ContextPrimitive.Group>) {
   const P = useParts()
@@ -129,6 +138,7 @@ function useNav(
  */
 function useFocusReturn(
   modal: boolean | null,
+  onOpenAutoFocus?: (e: Event) => void,
   onCloseAutoFocus?: (e: Event) => void,
   onInteractOutside?: React.ComponentProps<typeof ContextPrimitive.Content>["onInteractOutside"],
 ) {
@@ -138,11 +148,21 @@ function useFocusReturn(
   React.useLayoutEffect(() => {
     back.current = document.activeElement
   }, [])
-  if (modal === null) return { onCloseAutoFocus, onInteractOutside }
+  if (modal === null) return { onOpenAutoFocus, onCloseAutoFocus, onInteractOutside }
   return {
     "aria-labelledby": undefined,
     align: "start" as const,
     sideOffset: 2,
+    // From the keys, the first item takes focus, even when the root mounted with the key press that opened it, before
+    // Radix could hear the key.
+    onOpenAutoFocus: (e: Event) => {
+      onOpenAutoFocus?.(e)
+      if (e.defaultPrevented || getLastInput() !== "key") return
+      const first = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[role^=menuitem]:not([data-disabled])")
+      if (!first) return
+      e.preventDefault()
+      first.focus()
+    },
     onCloseAutoFocus: (e: Event) => {
       onCloseAutoFocus?.(e)
       if (e.defaultPrevented) return
@@ -161,13 +181,14 @@ function Panel({
   className,
   onKeyDown,
   onPointerMove,
+  onOpenAutoFocus,
   onCloseAutoFocus,
   onInteractOutside,
   ...props
-}: React.ComponentProps<typeof ContextPrimitive.Content>) {
+}: React.ComponentProps<typeof ContextPrimitive.Content> & { onOpenAutoFocus?: (e: Event) => void }) {
   const P = useParts()
   const nav = useNav(onKeyDown, onPointerMove)
-  const focus = useFocusReturn(React.useContext(Anchored), onCloseAutoFocus, onInteractOutside)
+  const focus = useFocusReturn(React.useContext(Anchored), onOpenAutoFocus, onCloseAutoFocus, onInteractOutside)
   return <P.Content data-slot="context-menu-content" {...nav} {...focus} className={cn(panel, className)} {...props} />
 }
 

@@ -117,6 +117,23 @@ describe("Resizable", () => {
     )
   })
 
+  it("on touch, makes the whole hit area the handle's own, across the line", async () => {
+    const { rerender } = render(<Two />)
+    await flush()
+    const strip = (h: Element) => h.className.split(" ").filter((c) => c.includes("before:"))
+    expect(strip(screen.getByRole("separator"))).toEqual(
+      expect.arrayContaining([
+        "any-pointer-coarse:before:absolute",
+        "aria-[orientation=vertical]:any-pointer-coarse:before:w-(--h-md)",
+      ]),
+    )
+    rerender(<Two direction="vertical" />)
+    await flush()
+    expect(strip(screen.getByRole("separator"))).toContain(
+      "aria-[orientation=horizontal]:any-pointer-coarse:before:h-(--h-md)",
+    )
+  })
+
   it("takes orientation, and direction as its version 3 name", async () => {
     render(<Two orientation="vertical" />)
     await flush()

@@ -9814,8 +9814,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "On touch the whole hit area (the control height) belongs to the handle, so a drag that starts beside the line resizes instead of being taken by the browser as a pan."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

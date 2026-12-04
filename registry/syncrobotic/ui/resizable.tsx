@@ -1,4 +1,4 @@
-// @syncrobotic/resizable v0.64.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
+// @syncrobotic/resizable v0.72.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
 "use client"
 
 import * as React from "react"
@@ -218,6 +218,10 @@ export function ResizableHandle({ withHandle, className, ...props }: SeparatorPr
         "hover:bg-muted-foreground data-[separator=active]:bg-ring data-[separator=hover]:bg-muted-foreground",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "aria-[orientation=horizontal]:h-px aria-[orientation=horizontal]:w-full",
+        // On touch, the whole hit area is the handle's own: beside the line the browser would take the press as a pan.
+        "any-pointer-coarse:before:absolute any-pointer-coarse:before:content-['']",
+        "aria-[orientation=vertical]:any-pointer-coarse:before:inset-y-0 aria-[orientation=vertical]:any-pointer-coarse:before:left-1/2 aria-[orientation=vertical]:any-pointer-coarse:before:w-(--h-md) aria-[orientation=vertical]:any-pointer-coarse:before:-translate-x-1/2",
+        "aria-[orientation=horizontal]:any-pointer-coarse:before:inset-x-0 aria-[orientation=horizontal]:any-pointer-coarse:before:top-1/2 aria-[orientation=horizontal]:any-pointer-coarse:before:h-(--h-md) aria-[orientation=horizontal]:any-pointer-coarse:before:-translate-y-1/2",
         className,
       )}
       {...props}

@@ -82,7 +82,7 @@ import {
 import { placeholderPhoto } from "./placeholder-photos"
 
 // Whole screens for internal tools, full screen like a real page. The docs site frames them at desktop, tablet and phone widths.
-const meta: Meta = { title: "App shells", parameters: { layout: "fullscreen" } }
+const meta: Meta = { title: "App shells", parameters: { layout: "fullscreen", frame: "page" } }
 export default meta
 type S = StoryObj
 
