@@ -3386,7 +3386,18 @@
  "context-menu": [
   {
    "name": "ContextMenu",
-   "props": [],
+   "props": [
+    {
+     "name": "open",
+     "type": "boolean",
+     "description": "Controlled: open at `anchor`. Leave it out for a menu opened by its ContextMenuTrigger."
+    },
+    {
+     "name": "anchor",
+     "type": "{ x: number; y: number } | DOMRect",
+     "description": "Where it opens while `open`. It may be left out once closed; the menu stays put while it fades."
+    }
+   ],
    "inherits": [
     "Radix ContextMenu.Root"
    ]
@@ -4914,6 +4925,13 @@
    ]
   },
   {
+   "name": "DropdownMenuSub",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.Sub"
+   ]
+  },
+  {
    "name": "DropdownMenuContent",
    "props": [],
    "inherits": [
@@ -4945,6 +4963,20 @@
    "props": [],
    "inherits": [
     "Radix DropdownMenu.RadioItem"
+   ]
+  },
+  {
+   "name": "DropdownMenuSubTrigger",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.SubTrigger"
+   ]
+  },
+  {
+   "name": "DropdownMenuSubContent",
+   "props": [],
+   "inherits": [
+    "Radix DropdownMenu.SubContent"
    ]
   },
   {
@@ -11582,6 +11614,16 @@
      "description": "`auto` measures its own width; `table` or `list` fixes the layout (a side panel that is always narrow)."
     },
     {
+     "name": "bare",
+     "type": "boolean",
+     "description": "Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest."
+    },
+    {
+     "name": "stickyFirstColumn",
+     "type": "boolean",
+     "description": "The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns."
+    },
+    {
      "name": "labels",
      "type": "Partial<ResponsiveTableLabels>",
      "description": "The words it says, to translate them.",
@@ -14012,9 +14054,9 @@
    "props": [
     {
      "name": "status",
-     "type": "\"active\" | \"normal\" | \"warning\" | \"danger\" | \"offline\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger or offline (the default)."
+     "description": "active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done."
     },
     {
      "name": "children",
@@ -14030,9 +14072,9 @@
    "props": [
     {
      "name": "status",
-     "type": "\"active\" | \"normal\" | \"warning\" | \"danger\" | \"offline\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger or offline (the default)."
+     "description": "active (busy), normal, warning, danger or offline (the default); for work, notStarted, waiting or done."
     },
     {
      "name": "children",
@@ -14050,9 +14092,9 @@
    "props": [
     {
      "name": "status",
-     "type": "Status | \"none\"",
+     "type": "Status | \"none\" | WorkStatus",
      "default": "\"offline\"",
-     "description": "active (busy), normal, warning, danger, offline (the default) or none (not applicable, not started)."
+     "description": "active (busy), normal, warning, danger, offline (the default) or none (not applicable); for work, notStarted, waiting or done."
     }
    ],
    "inherits": []
@@ -14242,6 +14284,12 @@
      "type": "\"sm\" | \"md\"",
      "default": "\"md\"",
      "description": ""
+    },
+    {
+     "name": "align",
+     "type": "\"center\" | \"edges\"",
+     "default": "\"center\"",
+     "description": "Horizontal: `center` puts every step in the middle of its share of the row; `edges` puts the first step at the start and the last at the end, so the stepper lines up with a full-width table or panel under it."
     },
     {
      "name": "labels",
@@ -15028,6 +15076,11 @@
      "name": "bare",
      "type": "boolean",
      "description": ""
+    },
+    {
+     "name": "stickyFirstColumn",
+     "type": "boolean",
+     "description": "The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the rows have moved under it; the fade starts after it."
     },
     {
      "name": "label",

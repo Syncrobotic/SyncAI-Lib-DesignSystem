@@ -1,4 +1,4 @@
-// @syncrobotic/stepper v0.64.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
+// @syncrobotic/stepper v0.72.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,6 +42,7 @@ type Ctx = {
   navigable: "none" | "done" | "all"
   errors: number[]
   size: "md" | "sm"
+  align: "center" | "edges"
   labels: StepperLabels
 }
 const StepperCtx = React.createContext<Ctx | null>(null)
@@ -80,6 +81,7 @@ export function Stepper({
   navigable = "none",
   errors = [],
   size = "md",
+  align = "center",
   labels,
   className,
   children,
@@ -93,6 +95,11 @@ export function Stepper({
   /** Steps that failed validation. */
   errors?: number[]
   size?: "md" | "sm"
+  /**
+   * Horizontal: `center` puts every step in the middle of its share of the row; `edges` puts the first step at the start
+   * and the last at the end, so the stepper lines up with a full-width table or panel under it.
+   */
+  align?: "center" | "edges"
   /** The words it says, to translate them. */
   labels?: Partial<StepperLabels>
 }) {
@@ -102,7 +109,7 @@ export function Stepper({
   const current = items[value - 1] as
     React.ReactElement<{ title?: React.ReactNode; description?: React.ReactNode }> | undefined
   return (
-    <StepperCtx.Provider value={{ value, onValueChange, orientation, navigable, errors, size, labels: l }}>
+    <StepperCtx.Provider value={{ value, onValueChange, orientation, navigable, errors, size, align, labels: l }}>
       <ol
         data-slot="stepper"
         data-orientation={orientation}
@@ -189,8 +196,11 @@ export function StepperItem({
   optional?: boolean | string
   disabled?: boolean
 }) {
-  const { orientation, onValueChange, navigable, size, value, labels: l } = useStepper()
+  const { orientation, onValueChange, navigable, size, align, value, labels: l } = useStepper()
   const { step, state, last, count } = React.useContext(StepCtx)
+  // `edges`: the first step at the row's start, the last at its end, the others centred (horizontal only).
+  const edge = orientation === "horizontal" && align === "edges" && count > 1
+  const at = edge && step === 1 ? "start" : edge && last ? "end" : "center"
   const canJump =
     !disabled && !!onValueChange && step !== value && (navigable === "all" || (navigable === "done" && step < value))
   const vertical = orientation === "vertical"
@@ -204,7 +214,12 @@ export function StepperItem({
           vertical
             ? "pt-1"
             : cn(
-                "max-w-full items-center px-1 text-center break-words hyphens-auto",
+                "max-w-full px-1 break-words hyphens-auto",
+                at === "start"
+                  ? "items-start pl-0 text-left"
+                  : at === "end"
+                    ? "items-end pr-0 text-right"
+                    : "items-center text-center",
                 roomFor(count) && cn("sr-only", roomFor(count)?.[0]),
               ),
         )}
@@ -235,11 +250,17 @@ export function StepperItem({
       aria-current={step === value ? "step" : undefined}
       // A list item takes no aria-disabled (ARIA 1.2); "unavailable" is said in the step's own words below.
       data-disabled={disabled || undefined}
-      className={cn("relative flex min-w-0 flex-col", !vertical && "flex-1 items-center", className)}
+      className={cn(
+        "relative flex min-w-0 flex-col",
+        !vertical && "flex-1",
+        !vertical && (at === "start" ? "items-start" : at === "end" ? "items-end" : "items-center"),
+        className,
+      )}
       {...props}
     >
       {/* Connector to the next step: solid once this step is done. Horizontal: from this dot's centre to the next one's
-          (every step is the same width), kept clear of both dots. */}
+          (every step is the same width), kept clear of both dots. With `edges` the first dot is at its column's start and
+          the last at its column's end, so the line starts and ends at those centres instead (r: 12 px small, 16 px). */}
       {!last && (
         <span
           aria-hidden="true"
@@ -250,13 +271,25 @@ export function StepperItem({
               ? size === "sm"
                 ? "top-8 bottom-1 left-3 w-px"
                 : "top-10 bottom-1 left-4 w-px"
-              : size === "sm"
-                ? "top-3 -right-1/2 left-1/2 mx-4 h-px"
-                : "top-4 -right-1/2 left-1/2 mx-6 h-px",
+              : cn(
+                  size === "sm" ? "top-3 mx-4 h-px" : "top-4 mx-6 h-px",
+                  at === "start" ? (size === "sm" ? "left-3" : "left-4") : "left-1/2",
+                  edge && step === count - 1
+                    ? size === "sm"
+                      ? "right-[calc(-100%+var(--spacing)*3)]"
+                      : "right-[calc(-100%+var(--spacing)*4)]"
+                    : "-right-1/2",
+                ),
           )}
         />
       )}
-      <div className={cn("flex", !vertical && "w-full justify-center")}>
+      <div
+        className={cn(
+          "flex",
+          !vertical && "w-full",
+          !vertical && (at === "start" ? "justify-start" : at === "end" ? "justify-end" : "justify-center"),
+        )}
+      >
         {canJump ? (
           <button
             data-slot="stepper-step"
@@ -266,7 +299,12 @@ export function StepperItem({
               // At least a finger's height, whatever the size and orientation.
               "flex min-h-(--h-md) min-w-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               "press hover:opacity-80",
-              vertical ? "items-start gap-3 text-left" : "max-w-full flex-col items-center gap-2",
+              vertical
+                ? "items-start gap-3 text-left"
+                : cn(
+                    "max-w-full flex-col gap-2",
+                    at === "start" ? "items-start" : at === "end" ? "items-end" : "items-center",
+                  ),
             )}
           >
             {label}
@@ -274,7 +312,15 @@ export function StepperItem({
           </button>
         ) : (
           <div
-            className={cn("flex min-w-0", vertical ? "items-start gap-3" : "max-w-full flex-col items-center gap-2")}
+            className={cn(
+              "flex min-w-0",
+              vertical
+                ? "items-start gap-3"
+                : cn(
+                    "max-w-full flex-col gap-2",
+                    at === "start" ? "items-start" : at === "end" ? "items-end" : "items-center",
+                  ),
+            )}
           >
             {label}
             <span className="sr-only"> {status}</span>

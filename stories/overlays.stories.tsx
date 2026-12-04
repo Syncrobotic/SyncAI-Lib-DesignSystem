@@ -64,6 +64,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuMoreTrigger,
   DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { CameraFeed } from "@/registry/syncrobotic/ui/camera-feed"
@@ -375,21 +378,47 @@ export const TooltipOnToolbar: S = {
   ),
 }
 
+/** Shown open: ticks sit in a leading slot, every row's words share one column, and so do the shortcuts. */
 export const DropdownMenuWithCheckboxes: S = {
   render: () => (
-    <DropdownMenu modal={false}>
+    <DropdownMenu modal={false} defaultOpen>
       <DropdownMenuTrigger asChild>
         <Button variant="outline">Columns</Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start">
         <DropdownMenuLabel>Show columns</DropdownMenuLabel>
-        <DropdownMenuCheckboxItem checked>Status</DropdownMenuCheckboxItem>
+        <DropdownMenuCheckboxItem checked>
+          Status <DropdownMenuShortcut>⌘1</DropdownMenuShortcut>
+        </DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem checked>Battery</DropdownMenuCheckboxItem>
         <DropdownMenuCheckboxItem>Firmware</DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem>
           Reset view <DropdownMenuShortcut>⌘R</DropdownMenuShortcut>
         </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
+}
+
+/** A submenu opens to the side with → or the pointer, and flips to the other side near the viewport's edge. Shown open, its submenu closed. */
+export const DropdownMenuWithSubmenu: S = {
+  render: () => (
+    <DropdownMenu modal={false} defaultOpen>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline">Mission</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start">
+        <DropdownMenuItem>Open</DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>Assign to</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>Patrol dog 7F3A</DropdownMenuItem>
+            <DropdownMenuItem>Patrol dog 4D21</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem destructive>Cancel mission</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   ),

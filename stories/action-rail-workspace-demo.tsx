@@ -43,8 +43,11 @@ function RunHistory() {
   )
 }
 
-/** The action-rail shell as a model playground: history, picture and results, controls with the rail at their foot. */
-export function ActionRailWorkspaceDemo() {
+/**
+ * The action-rail shell as a model playground: history, picture and results, controls with the rail at their foot.
+ * `resizable` lets the history and the controls be dragged wider, remembered in this browser.
+ */
+export function ActionRailWorkspaceDemo({ resizable = false }: { resizable?: boolean }) {
   const [dark, setDark] = React.useState(false)
   return (
     <ActionRailShell
@@ -109,9 +112,11 @@ export function ActionRailWorkspaceDemo() {
         title: "History",
         actions: <span className="text-xs text-muted-foreground tabular-nums">{runs.length} runs</span>,
         children: <RunHistory />,
+        resizable: resizable ? { max: "30%" } : undefined,
       }}
       panel={{
         title: "Controls",
+        resizable: resizable ? { max: "40rem", autoSaveId: "playground-columns" } : undefined,
         children: (
           <div className="flex flex-col gap-4">
             <SegmentedControl defaultValue="describe" aria-label="Skill">

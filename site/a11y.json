@@ -357,7 +357,7 @@
   },
   "responsive-table": {
     "roles": ["button", "cell", "columnheader", "list", "listitem", "meter", "region", "row", "rowgroup", "table"],
-    "tabStops": 5,
+    "tabStops": 11,
     "live": false
   },
   "chart": {
