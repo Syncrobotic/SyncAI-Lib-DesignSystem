@@ -521,8 +521,13 @@
         }
       ],
       "meta": {
-        "version": "0.70.0",
+        "version": "0.71.0",
         "changelog": [
+          {
+            "version": "0.71.0",
+            "date": "2026-12-04",
+            "note": "pointCloudLabels.keys and robotModelLabels.keys mention turning with two fingers (兩指轉動可旋轉方向)."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
@@ -7425,8 +7430,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.70.0",
+        "version": "0.71.0",
         "changelog": [
+          {
+            "version": "0.71.0",
+            "date": "2026-12-04",
+            "note": "One Tab stop in every selection mode, not one per tile: Tab enters on the tile last focused, arrows move (↑↓ by row), Home and End; Enter opens, Space picks while picking (on demand, Space starts picking). Corner buttons are no longer Tab stops. Issue #546."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
@@ -8032,8 +8042,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.66.0",
+        "version": "0.71.0",
         "changelog": [
+          {
+            "version": "0.71.0",
+            "date": "2026-12-04",
+            "note": "Two fingers twisted turn the cloud about z, as maps do, once past about 10° so a pinch does not wobble it; pinch and pan as before. The keys hint says so."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
@@ -8131,8 +8146,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.71.0",
         "changelog": [
+          {
+            "version": "0.71.0",
+            "date": "2026-12-04",
+            "note": "Two fingers twisted turn the view about the vertical once past about 10° (twistTurn), so a pinch does not wobble it; pinch and pan as before."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

@@ -1,5 +1,6 @@
 import * as React from "react"
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { ImageGrid, type ImageGridHandle, type ImageGridItem } from "@/registry/syncrobotic/ui/image-grid"
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/registry/syncrobotic/ui/sheet"
@@ -261,14 +262,15 @@ describe("ImageGrid", () => {
       expect(screen.getAllByRole("button", { name: /^Pick / })).toHaveLength(4)
     })
 
-    it("puts each check in the Tab order after its tile, hidden with a mouse only until hovered or focused", () => {
+    it("keeps each check after its tile but out of the Tab order, hidden with a mouse only until hovered or focused", () => {
       render(<ImageGrid label="Frames" items={four} selection="multiple-on-demand" />)
       const buttons = screen.getAllByRole("button")
       expect(buttons.slice(0, 2)).toEqual([
         screen.getByRole("button", { name: "Frame 1" }),
         screen.getByRole("button", { name: "Pick a.jpg" }),
       ])
-      for (const b of buttons) expect(b.tabIndex).toBe(0)
+      // One Tab stop: the first tile. The checks are for the pointer; Space on a tile picks.
+      expect(buttons.filter((b) => b.tabIndex === 0)).toEqual([screen.getByRole("button", { name: "Frame 1" })])
       const check = screen.getByRole("button", { name: "Pick a.jpg" })
       // Opacity only behind a fine-pointer query: always shown on touch, and never display:none, so focus reaches it.
       const hide = check.className.split(" ").filter((c) => c.includes("opacity-0"))
@@ -297,5 +299,127 @@ describe("ImageGrid", () => {
     fireEvent.click(screen.getByRole("button", { name: "Frame 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Frame 3" }), { shiftKey: true })
     expect(many).toHaveBeenLastCalledWith(["a", "c"])
+  })
+
+  describe("one Tab stop", () => {
+    const six: ImageGridItem[] = ["a", "b", "c", "d", "e", "f"].map((id, i) => ({
+      id,
+      src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${id}`,
+      alt: `Frame ${i + 1}`,
+      name: `${id}.jpg`,
+    }))
+    const stops = () => [...document.querySelectorAll<HTMLElement>("button")].filter((b) => b.tabIndex === 0)
+    const tile = (n: number) => screen.getByRole("button", { name: `Frame ${n}` })
+
+    it("is one Tab stop in every mode, on the tile last focused, else the first; no corner button is a Tab stop", () => {
+      for (const selection of ["none", "single", "multiple", "multiple-on-demand"] as const) {
+        const { unmount } = render(<ImageGrid label="Frames" items={six} selection={selection} />)
+        const at = (n: number) => screen.getByRole(selection === "single" ? "radio" : "button", { name: `Frame ${n}` })
+        expect(stops()).toEqual([at(1)])
+        if (selection !== "single") {
+          act(() => at(4).focus())
+          expect(stops()).toEqual([at(4)])
+        }
+        unmount()
+      }
+    })
+
+    it("moves with the arrows, Home and End, and ↑↓ by row", () => {
+      // Three columns: the layout puts tiles 1–3 in the first row and 4–6 in the second.
+      const top = vi.spyOn(HTMLElement.prototype, "offsetTop", "get").mockImplementation(function (this: HTMLElement) {
+        return this.tagName === "LI" ? Math.floor([...this.parentElement!.children].indexOf(this) / 3) * 100 : 0
+      })
+      render(<ImageGrid label="Frames" items={six} selection="multiple" />)
+      act(() => tile(1).focus())
+      fireEvent.keyDown(tile(1), { key: "ArrowRight" })
+      expect(document.activeElement).toBe(tile(2))
+      fireEvent.keyDown(tile(2), { key: "ArrowDown" })
+      expect(document.activeElement).toBe(tile(5))
+      fireEvent.keyDown(tile(5), { key: "ArrowDown" })
+      expect(document.activeElement).toBe(tile(5))
+      fireEvent.keyDown(tile(5), { key: "ArrowUp" })
+      expect(document.activeElement).toBe(tile(2))
+      fireEvent.keyDown(tile(2), { key: "End" })
+      expect(document.activeElement).toBe(tile(6))
+      fireEvent.keyDown(tile(6), { key: "Home" })
+      expect(document.activeElement).toBe(tile(1))
+      fireEvent.keyDown(tile(1), { key: "ArrowLeft" })
+      expect(document.activeElement).toBe(tile(6))
+      expect(stops()).toEqual([tile(6)])
+      top.mockRestore()
+    })
+
+    it("Enter opens and Space picks while picking; the corner button is not a Tab stop", async () => {
+      const user = userEvent.setup()
+      const onOpen = vi.fn()
+      const picked = vi.fn()
+      render(<ImageGrid label="Frames" items={six} selection="multiple" onOpen={onOpen} onSelectedChange={picked} />)
+      for (const zoom of screen.getAllByRole("button", { name: /larger/ })) expect(zoom.tabIndex).toBe(-1)
+      act(() => tile(3).focus())
+      await user.keyboard(" ")
+      expect(picked).toHaveBeenLastCalledWith(["c"])
+      await user.keyboard("{Enter}")
+      expect(onOpen).toHaveBeenLastCalledWith(six[2], 2)
+      expect(picked).toHaveBeenCalledTimes(1)
+    })
+
+    it("on demand, Space on a tile picks it and starts picking; Space again clears it", async () => {
+      const user = userEvent.setup()
+      const onOpen = vi.fn()
+      const picked = vi.fn()
+      render(
+        <ImageGrid
+          label="Frames"
+          items={six}
+          selection="multiple-on-demand"
+          onOpen={onOpen}
+          onSelectedChange={picked}
+        />,
+      )
+      for (const check of screen.getAllByRole("button", { name: /^Pick / })) expect(check.tabIndex).toBe(-1)
+      await user.tab()
+      expect(document.activeElement).toBe(tile(1))
+      await user.keyboard("{ArrowRight} ")
+      expect(picked).toHaveBeenLastCalledWith(["b"])
+      expect(picked).toHaveBeenCalledTimes(1)
+      expect(onOpen).not.toHaveBeenCalled()
+      expect(document.activeElement).toBe(tile(2))
+      expect(tile(2).getAttribute("aria-pressed")).toBe("true")
+      await user.keyboard("{ArrowRight} ")
+      expect(picked).toHaveBeenLastCalledWith(["b", "c"])
+      await user.keyboard("{Enter}")
+      expect(onOpen).toHaveBeenLastCalledWith(six[2], 2)
+    })
+
+    it("before picking, Enter opens; after the lightbox closes, focus and the Tab stop are on the same tile", async () => {
+      const user = userEvent.setup()
+      for (const selection of ["none", "single", "multiple", "multiple-on-demand"] as const) {
+        const { unmount } = render(<ImageGrid label="Frames" items={six} selection={selection} />)
+        const at = (n: number) => screen.getByRole(selection === "single" ? "radio" : "button", { name: `Frame ${n}` })
+        act(() => at(1).focus())
+        await user.keyboard("{ArrowRight}{ArrowRight}{Enter}")
+        expect(screen.getByRole("dialog").textContent).toContain("3 of 6")
+        await user.keyboard("{Escape}")
+        await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+        expect(document.activeElement).toBe(at(3))
+        expect(stops()).toEqual([at(3)])
+        unmount()
+      }
+    })
+
+    it("stays one Tab stop with 1,000 tiles", () => {
+      const many: ImageGridItem[] = Array.from({ length: 1000 }, (_, i) => ({
+        id: `p${i}`,
+        src: `data:image/gif;base64,R0lGODlhAQABAAAAACw=#${i}`,
+        alt: `Frame ${i + 1}`,
+        name: `p${i}.jpg`,
+      }))
+      render(<ImageGrid label="Frames" items={many} selection="multiple" />)
+      expect(stops()).toHaveLength(1)
+      act(() => tile(1).focus())
+      fireEvent.keyDown(tile(1), { key: "End" })
+      expect(document.activeElement).toBe(tile(1000))
+      expect(stops()).toEqual([tile(1000)])
+    })
   })
 })

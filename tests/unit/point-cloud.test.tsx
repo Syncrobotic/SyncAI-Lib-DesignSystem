@@ -704,6 +704,45 @@ describe("PointCloud: pointer, wheel and forced colours", () => {
     expect(gizmo(container)).not.toBe(before)
   })
 
+  it("turns the cloud with a two-finger twist past about 10°, the way the fingers go, and not with a pinch's wobble", () => {
+    recordingGl()
+    const { container } = render(<PointCloud label="Front lidar" points={pts} />)
+    nextFrame()
+    const img = screen.getByRole("img")
+    // The x axis's angle on screen (y down: positive is clockwise), from the gizmo's first arm.
+    const xAngle = () => {
+      const l = container.querySelector("[data-slot=point-cloud-axes] line")!
+      const n = (a: string) => Number(l.getAttribute(a))
+      return Math.atan2(n("y2") - n("y1"), n("x2") - n("x1"))
+    }
+    const at = (deg: number) => ({
+      clientX: 200 + 100 * Math.cos((deg * Math.PI) / 180),
+      clientY: 200 + 100 * Math.sin((deg * Math.PI) / 180),
+    })
+    const before = xAngle()
+    fireEvent.pointerDown(img, { pointerId: 1, pointerType: "touch", clientX: 200, clientY: 200 })
+    fireEvent.pointerDown(img, { pointerId: 2, pointerType: "touch", ...at(0) })
+    // 6° clockwise, the same distance apart: a pinch's wobble, not a twist.
+    fireEvent.pointerMove(img, { pointerId: 2, pointerType: "touch", ...at(6) })
+    nextFrame()
+    expect(xAngle()).toBeCloseTo(before, 6)
+    // On to 30°: past the start, the cloud turns clockwise by what lies beyond it (about 20° of yaw), not jumping. The
+    // axis is seen at a slant, so on screen 20° of yaw reads about 30°: bounds, not an exact angle.
+    fireEvent.pointerMove(img, { pointerId: 2, pointerType: "touch", ...at(18) })
+    fireEvent.pointerMove(img, { pointerId: 2, pointerType: "touch", ...at(30) })
+    nextFrame()
+    const turned = ((xAngle() - before) * 180) / Math.PI
+    expect(turned).toBeGreaterThan(12)
+    expect(turned).toBeLessThan(40)
+    // Lifting a finger ends the twist: the next pinch starts under the threshold again.
+    fireEvent.pointerUp(img, { pointerId: 2, pointerType: "touch" })
+    const after = xAngle()
+    fireEvent.pointerDown(img, { pointerId: 2, pointerType: "touch", ...at(0) })
+    fireEvent.pointerMove(img, { pointerId: 2, pointerType: "touch", ...at(6) })
+    nextFrame()
+    expect(xAngle()).toBeCloseTo(after, 6)
+  })
+
   it("keeps the middle button's press from starting the browser's autoscroll", () => {
     recordingGl()
     render(<PointCloud label="Front lidar" points={pts} />)
