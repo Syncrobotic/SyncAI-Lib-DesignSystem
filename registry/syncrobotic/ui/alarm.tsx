@@ -2,11 +2,12 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRight, CloudOff, OctagonAlert, TriangleAlert } from "lucide-react"
+import { CloudOff, OctagonAlert, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { usePresenceList } from "@/registry/syncrobotic/hooks/use-presence"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { feedback as signal } from "@/registry/syncrobotic/lib/feedback"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncrobotic/ui/collapsible"
 import { DiamondAlert } from "@/registry/syncrobotic/ui/robot-icons"
 
 /**
@@ -463,10 +464,7 @@ type AlarmListProps = {
   className?: string
 }
 
-const groupSummary =
-  "press flex min-h-(--h-md) cursor-pointer items-center gap-2 px-4 text-sm font-medium hover:bg-accent [&::-webkit-details-marker]:hidden"
-const groupChevron =
-  "size-4 shrink-0 transition-transform duration-(--motion-fast) ease-(--ease-standard) group-open:rotate-90"
+const groupSummary = "flex min-h-(--h-md) w-full rounded-none px-4 hover:bg-accent"
 
 /**
  * The alarm list: a header with counts and "Acknowledge all", the live alarms, then shelved, suppressed and out-of-service
@@ -681,36 +679,34 @@ export function AlarmList({
         )
       )}
       {folded.length > 0 && (
-        <details className="group border-t border-border" onToggle={(e) => setLowOpen(e.currentTarget.open)}>
-          <summary className={groupSummary}>
-            <ChevronRight aria-hidden="true" className={groupChevron} />
-            {l.lowGroup(folded.length)}
-          </summary>
-          <ul className="divide-y divide-border border-t border-border">{folded.map(row)}</ul>
-        </details>
+        <Collapsible open={lowOpen} onOpenChange={setLowOpen} className="border-t border-border">
+          <CollapsibleTrigger className={groupSummary}>{l.lowGroup(folded.length)}</CollapsibleTrigger>
+          <CollapsibleContent className="pt-0">
+            <ul className="divide-y divide-border border-t border-border">{folded.map(row)}</ul>
+          </CollapsibleContent>
+        </Collapsible>
       )}
       {/* Not live, never hidden silently: shelved alarms in their group, the others counted. */}
       {(shelved.length > 0 || hidden) && (
         <div className="border-t border-border bg-muted">
           {shelved.length > 0 && (
-            <details className="group">
-              <summary className={groupSummary}>
-                <ChevronRight aria-hidden="true" className={groupChevron} />
-                {l.shelvedGroup(shelved.length)}
-              </summary>
-              <ul className="divide-y divide-border border-y border-border bg-card">
-                {shelved.map((a) => (
-                  <li key={a.id}>
-                    <Alarm
-                      {...a}
-                      labels={labels}
-                      className="rounded-none bg-transparent ring-0"
-                      onUnshelve={onUnshelve ? () => onUnshelve(a.id) : undefined}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </details>
+            <Collapsible>
+              <CollapsibleTrigger className={groupSummary}>{l.shelvedGroup(shelved.length)}</CollapsibleTrigger>
+              <CollapsibleContent className="pt-0">
+                <ul className="divide-y divide-border border-y border-border bg-card">
+                  {shelved.map((a) => (
+                    <li key={a.id}>
+                      <Alarm
+                        {...a}
+                        labels={labels}
+                        className="rounded-none bg-transparent ring-0"
+                        onUnshelve={onUnshelve ? () => onUnshelve(a.id) : undefined}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </CollapsibleContent>
+            </Collapsible>
           )}
           {hidden && <p className="px-4 py-3 text-xs text-muted-foreground">{l.hidden(suppressed, outOfService)}</p>}
         </div>

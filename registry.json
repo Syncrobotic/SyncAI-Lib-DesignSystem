@@ -3970,7 +3970,8 @@
         "@syncrobotic/use-presence",
         "@syncrobotic/feedback",
         "@syncrobotic/robot-icons",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/collapsible"
       ],
       "files": [
         {
@@ -9487,7 +9488,8 @@
         "@syncrobotic/button",
         "@syncrobotic/spinner",
         "@syncrobotic/format-number",
-        "@syncrobotic/markdown"
+        "@syncrobotic/markdown",
+        "@syncrobotic/collapsible"
       ],
       "files": [
         {
