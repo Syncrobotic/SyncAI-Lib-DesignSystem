@@ -2979,6 +2979,33 @@
       }
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "A part that folds open and shut instead of appearing at full height, and a box whose height follows its content smoothly, so nothing on the page jumps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@syncrobotic/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/ui/reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.73.0",
+        "status": "beta",
+        "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "New: Reveal folds a part open and shut and keeps what it showed while it closes; AnimatedHeight moves a box's height to follow its content."
+          }
+        ]
+      }
+    },
+    {
       "name": "choice-field",
       "type": "registry:ui",
       "title": "Choice field",
@@ -4496,7 +4523,8 @@
         "@syncrobotic/format-number",
         "@syncrobotic/choice-field",
         "@syncrobotic/number-field",
-        "@syncrobotic/switch"
+        "@syncrobotic/switch",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4530,7 +4558,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
-        "@syncrobotic/radio-group"
+        "@syncrobotic/radio-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {

@@ -75,6 +75,7 @@ export type StoryFile =
   | "diagnostics"
   | "tree"
   | "collapsible"
+  | "reveal"
   | "sidebar"
   | "graph"
   | "robot-map"
@@ -1343,6 +1344,16 @@ const entries: Record<string, Entry> = {
       "Each trigger sits in an h3. Set `as` on AccordionTrigger to the level the page needs: h2 right under the h1, h4 inside a section under an h3.",
     ],
   },
+  reveal: {
+    group: "Navigation",
+    examples: { file: "reveal", prefix: "Reveal" },
+    rules: [
+      "Anything that appears inside the flow of a page or form folds open with Reveal, never mounts at full height: an error, the list under a choice, a reason under a thumbs-down. Nothing below it may jump.",
+      "Put the spacing above the part inside the children (`pt-2`), so a shut part takes no space; a gap on the parent would stay behind.",
+      "Content that changes height in place (show all, a wrapping row of chips, a step swapped for a taller one) goes in AnimatedHeight.",
+      "Neither is for overlays (dialog, popover, toast), which have their own motion, or for a region behind a trigger: that is Collapsible.",
+    ],
+  },
   collapsible: {
     group: "Navigation",
     examples: { file: "collapsible", prefix: "Collapsible" },
@@ -2394,6 +2405,7 @@ const ordered = [
     "radio-group",
     "switch",
     "choice-field",
+    "reveal",
     "select",
     "quota-field",
     "all-or-some-field",

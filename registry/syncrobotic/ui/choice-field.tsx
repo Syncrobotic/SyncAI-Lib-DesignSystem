@@ -44,7 +44,7 @@ export function FieldSet({
       <div
         className={cn(
           "grid transition-[grid-template-rows] duration-(--motion-base) ease-(--ease-standard)",
-          note ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          note ? "grid-rows-[1fr]" : "-mt-1 grid-rows-[0fr]",
         )}
       >
         <div className="overflow-hidden" aria-hidden={note ? undefined : true}>
@@ -106,29 +106,5 @@ export function ChoiceField({
       {trailing !== undefined && <span className="text-xs text-muted-foreground tabular-nums">{trailing}</span>}
       {controlAt === "end" && control}
     </label>
-  )
-}
-
-/**
- * A row inside a field that folds open and shut instead of appearing at full height: the part a choice reveals (a
- * number under "limited", a checklist under "only these"). It stays mounted and inert while shut, so what it holds keeps
- * its state, and the 8 px gap above it rides inside, so a shut row takes no space at all.
- */
-export function Reveal({ open, className, children }: { open: boolean; className?: string; children: React.ReactNode }) {
-  return (
-    <div
-      data-slot="reveal"
-      data-state={open ? "open" : "closed"}
-      inert={!open || undefined}
-      aria-hidden={open ? undefined : true}
-      className={cn(
-        "grid transition-[grid-template-rows,opacity] duration-(--motion-base) ease-(--ease-standard)",
-        open ? "grid-rows-[1fr]" : "grid-rows-[0fr] opacity-0",
-      )}
-    >
-      <div className="min-h-0 overflow-hidden">
-        <div className={cn("pt-2", className)}>{children}</div>
-      </div>
-    </div>
   )
 }

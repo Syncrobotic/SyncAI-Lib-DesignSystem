@@ -4,8 +4,9 @@
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
-import { ChoiceField, FieldSet, Reveal } from "@/registry/syncrobotic/ui/choice-field"
+import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 /** One thing in the checklist. `reason` says why a disabled one cannot be picked. */
 export type AllOrSomeOption = {
@@ -91,24 +92,26 @@ export function AllOrSomeField({
           <ChoiceField label={l.some} description={l.someHint} control={<RadioGroupItem value="some" />} />
         </RadioGroup>
         <Reveal open={!all}>
-          <div data-slot="all-or-some-field-list" className="flex flex-col border-t border-border pt-2 pl-8">
-            {options.map((o) => (
-              <ChoiceField
-                key={o.value}
-                label={o.label ?? <span className="font-mono">{o.value}</span>}
-                description={o.disabled && o.reason ? o.reason : o.description}
-                control={
-                  <Checkbox
-                    disabled={disabled || o.disabled}
-                    checked={picked.includes(o.value)}
-                    onCheckedChange={(c) => toggle(o.value, c === true)}
-                  />
-                }
-              />
-            ))}
-            <Reveal open={picked.length === 0} className="pt-1">
-              <p className="text-xs text-muted-foreground">{l.none}</p>
-            </Reveal>
+          <div className="pt-2">
+            <div data-slot="all-or-some-field-list" className="flex flex-col border-t border-border pt-2 pl-8">
+              {options.map((o) => (
+                <ChoiceField
+                  key={o.value}
+                  label={o.label ?? <span className="font-mono">{o.value}</span>}
+                  description={o.disabled && o.reason ? o.reason : o.description}
+                  control={
+                    <Checkbox
+                      disabled={disabled || o.disabled}
+                      checked={picked.includes(o.value)}
+                      onCheckedChange={(c) => toggle(o.value, c === true)}
+                    />
+                  }
+                />
+              ))}
+              <Reveal open={picked.length === 0}>
+                <p className="pt-3 text-xs text-muted-foreground">{l.none}</p>
+              </Reveal>
+            </div>
           </div>
         </Reveal>
       </div>
