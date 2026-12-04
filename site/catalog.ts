@@ -197,6 +197,7 @@ const entries: Record<string, Entry> = {
       "Only for a fixed sequence people go through once (commissioning, an import). Sections of a page are Tabs.",
       "The current step is the neutral primary, never blue: blue means a machine is working.",
       "An error step says why in its description.",
+      'Above a full-width table or panel, `align="edges"` puts the first step at the start and the last at the end, so the stepper lines up with it; connectors run from dot to dot, so with four steps or more the middle ones are shorter.',
       "Phones: StepperCompact, not a squeezed row of circles.",
     ],
   },
@@ -999,6 +1000,7 @@ const entries: Record<string, Entry> = {
       "`bare` inside something that is already a surface (a card, a sheet, a step's panel): no edge of its own, only the hairlines between rows, so edges never nest.",
       "A row's actions sit in its last cell, TableActionsCell: a ⋯ menu (DropdownMenuMoreTrigger with the row's name) or one or two icon buttons. Its header cell takes the same padding (`w-0 pr-2 pl-0 sm:px-4`) and a visually hidden “Actions”.",
       'No rows: one row whose cell spans every column and holds an inline EmptyState (`size="inline"`), never a bare line of grey text.',
+      "A wide table in a narrow column: `stickyFirstColumn` keeps the row's name in view while the rest scrolls behind it, with a hairline at its edge once scrolled and the fade starting after it. Keep that column short (a name, an ID).",
       "Rows that phones see too: `responsive-table`, which renders this table and a grouped list from one list of columns, never a second phone list written by hand.",
     ],
   },
@@ -1014,6 +1016,7 @@ const entries: Record<string, Entry> = {
       "The phone row's title wraps to two lines rather than being cut, and the trailing state moves under it before squeezing the title below 160 px.",
       "`onRowClick` makes the title cell a button in the table and the whole phone row a 56 px button with a chevron. `rowActions` is the ⋯ menu: TableActionsCell in the table, after the row's button on a phone.",
       'Numbers `align: "end"`, written in full (formatCount). No rows: `empty` with an inline EmptyState.',
+      "`bare` inside a surface (a card, a panel): neither the table nor the phone list draws an edge of its own, so frames never nest. `stickyFirstColumn` keeps the title column in view while the table scrolls sideways.",
       "Many columns to scan, sort and select on a desk: DataGrid. A list that is only ever on phones: ListGroup and ListRow.",
     ],
   },
@@ -1034,6 +1037,7 @@ const entries: Record<string, Entry> = {
       "The glyph is hidden from screen readers: write the status in words beside it, or use `status-eyebrow`, which does.",
       "Pass `status`: active, normal, warning, danger or offline (the default). The old `tone` names (info, success, neutral) were removed in 0.40.",
       "`none` (a grey dashed circle) is a correct absence: not applicable, or not started. An air-gapped device that never checks in is `none`, not offline: offline means it reported, then stopped.",
+      "Two vocabularies, one glyph. A fleet (robots, devices) takes `Status` and `none`. Work in a workflow app (a labelling job, a review) takes `WorkStatus`: `notStarted` (grey dashed circle), `waiting` on a process (blue clock), `done` (a check in the text colour, never green), and the fleet's `active`, `warning` and `danger` for in progress, blocked and failed. Never offline for work not started: a slashed circle reads as forbidden.",
     ],
   },
   "freshness-stamp": {
@@ -1065,7 +1069,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "`InlineStatus` is the one way to write a state that changes (a robot's status, a job's state): its shape and its word, no box, in a row's trailing slot, a table cell, or beside a page title (PageHeader's `status`, at most one). Never a Badge or a MetaPill for a state.",
       "`StatusEyebrow` is the same state above a headline (a robot's page title: Patrolling, then Patrol dog 7F3A).",
-      "Pass `status`: active, normal, warning, danger or offline. Only warning and danger are coloured; shape plus word, always both.",
+      "Pass `status`: active, normal, warning, danger or offline; for work in a workflow app, notStarted, waiting or done (`defaultWorkStatusLabels` has the words). Only the glyph of waiting (blue) is coloured, and the word of warning and danger; shape plus word, always both.",
       "`className` on InlineStatus sets its size where the line around it is smaller (`text-xs` in a 12 px meta line).",
     ],
   },
@@ -1608,6 +1612,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "overlays", prefix: "DropdownMenu" },
     rules: [
       "Destructive items go last, after a separator.",
+      "Submenus (DropdownMenuSub) one level deep and short; they open to the side and flip at the viewport's edge. Shortcuts in DropdownMenuShortcut, as text or Kbd caps, line up in one column; ticks sit before the words.",
       "The ⋯ that opens more actions is always DropdownMenuMoreTrigger: a ghost icon button, in rows, toolbars and card headers alike. Never an outline ⋯, never a hand-made one.",
       "Its name says whose actions they are. In a row, pass the row's name: “More actions for Patrol dog 7F3A”. In a toolbar or a card header, no name: “More actions”. A menu of view settings (wrap lines, relative time) is another meaning: the same button, named “View options”.",
       'Size it by the row it sits in: `size="icon-sm"` (36, 44 on touch) in a table row or a toolbar with no field; the default 44 beside a field. In a table it goes in TableActionsCell.',
@@ -1618,7 +1623,9 @@ const entries: Record<string, Entry> = {
     examples: { file: "context-menu", prefix: "ContextMenu" },
     rules: [
       "A shortcut, never the only way: every action in it is also on a visible control (a ⋯ button with the same DropdownMenu, a toolbar, the detail page). Nobody can see that a context menu exists, and many tablets have no right-click.",
-      "Touch: pressing and holding for 700 ms opens it (Radix does this). Keyboard: Shift+F10 or the Menu key on anything focused inside the trigger area; make the area focusable only if nothing in it is.",
+      "Touch: pressing and holding on the ContextMenuTrigger for 700 ms opens it at the finger (Radix does this; a move cancels it, so scrolling never opens it). Keyboard: Shift+F10 or the Menu key on anything focused inside the trigger area; make the area focusable only if nothing in it is.",
+      "When the caller decides per event, as on a canvas where right-click on the background excludes a point and opens nothing, pass `open`, `onOpenChange` and `anchor` (the pointer's `{ x, y }`, or a selected shape's `getBoundingClientRect()` for Shift+F10 and the Menu key) and leave out the trigger. Its long press is then yours to handle too. Focus moves to the first item when opened from the keyboard and returns to the shape on close.",
+      "Shortcuts go in ContextMenuShortcut at the row's end, as text or Kbd caps; ticks sit before the words, so the shortcuts make one column on every row.",
       "Same items, same order as the visible menu. Destructive items go last, after a separator, in danger text.",
       "Submenus one level deep and short; ticks for options that switch on and off, a radio group for one of several.",
       "Leave the browser's own menu on text people copy and on links: put the trigger on the row or card, not on a field.",
@@ -2283,11 +2290,12 @@ const keyboard: Record<string, [string, string][]> = {
   "dropdown-menu": [
     ["`Enter` / `Space` / `↓`", "Open the menu"],
     ["`↑` / `↓`", "Move between items"],
+    ["`→` / `←`", "Open or close a submenu"],
     ["`Enter`", "Run the item"],
     ["`Esc`", "Close and return focus"],
   ],
   "context-menu": [
-    ["`Shift`+`F10` / `Menu`", "Open the menu for the focused row or area"],
+    ["`Shift`+`F10` / `Menu`", "Open the menu for the focused row, area or shape, with focus on the first item"],
     ["`↑` / `↓`", "Move between items"],
     ["`→` / `←`", "Open or close a submenu"],
     ["`Enter` / `Space`", "Run the item, or tick it"],

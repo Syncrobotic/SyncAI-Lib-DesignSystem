@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.71.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.72.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -126,6 +126,9 @@ export const islandLabels = {
   statusPanel: "裝置狀態",
   notificationsPanel: "通知",
 }
+
+/** StatusGlyph's work states (`defaultWorkStatusLabels`), for InlineStatus in a workflow app. */
+export const workStatusLabels = { notStarted: "未開始", waiting: "等待中", done: "已完成" }
 
 export const islandRobotsLabels = {
   current: "目前",

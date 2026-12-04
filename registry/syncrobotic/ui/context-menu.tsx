@@ -1,25 +1,106 @@
-// @syncrobotic/context-menu v0.64.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
+// @syncrobotic/context-menu v0.72.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
 "use client"
 
 import * as React from "react"
-import { ContextMenu as MenuPrimitive } from "radix-ui"
+import { ContextMenu as ContextPrimitive, DropdownMenu as DropdownPrimitive, Slot } from "radix-ui"
 import { Check, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getLastInput, trackInputModality } from "@/registry/syncrobotic/lib/input-modality"
+
+/** A point in the viewport (a pointer's clientX and clientY), or a rect such as a selected shape's getBoundingClientRect(). */
+export type ContextMenuAnchor = { x: number; y: number } | DOMRect
+
+// The parts render Radix ContextMenu, or, under an anchored root, Radix DropdownMenu: the same menu parts and props.
+const parts: Pick<
+  typeof ContextPrimitive,
+  | "Group"
+  | "RadioGroup"
+  | "Sub"
+  | "Portal"
+  | "Content"
+  | "Item"
+  | "CheckboxItem"
+  | "RadioItem"
+  | "ItemIndicator"
+  | "SubTrigger"
+  | "SubContent"
+  | "Label"
+  | "Separator"
+> = ContextPrimitive
+const dropdownParts: typeof parts = DropdownPrimitive
+// null: opened by right-click; a boolean (modal): opened at an anchor.
+const Anchored = React.createContext<boolean | null>(null)
+const useParts = () => (React.useContext(Anchored) === null ? parts : dropdownParts)
 
 /**
  * Actions on an item by right-click or long press, styled exactly like the dropdown menu; a shortcut to actions that
  * are also on a visible control. Shift+F10 and the Menu key open it too. Nobody can see a context menu exists, so never
  * put an action only here.
+ * With `open`, the caller opens it at `anchor`, no trigger: at the pointer from your own contextmenu handler (or nothing
+ * for that event), or at a selected shape's rect on Shift+F10 or the Menu key. Focus returns to what had it on close.
  */
-export const ContextMenu = MenuPrimitive.Root
-/** The area that opens the menu. Use `asChild` on the row or card it belongs to; it should be focusable for Shift+F10. */
-export function ContextMenuTrigger(props: React.ComponentProps<typeof MenuPrimitive.Trigger>) {
-  return <MenuPrimitive.Trigger data-slot="context-menu-trigger" {...props} />
+export function ContextMenu({
+  open,
+  anchor,
+  onOpenChange,
+  modal = true,
+  dir,
+  children,
+}: React.ComponentProps<typeof ContextPrimitive.Root> & {
+  /** Controlled: open at `anchor`. Leave it out for a menu opened by its ContextMenuTrigger. */
+  open?: boolean
+  /** Where it opens while `open`. It may be left out once closed; the menu stays put while it fades. */
+  anchor?: ContextMenuAnchor
+}) {
+  const [at, setAt] = React.useState(anchor)
+  if (anchor && anchor !== at) setAt(anchor)
+  if (open === undefined)
+    return (
+      <ContextPrimitive.Root onOpenChange={onOpenChange} modal={modal} dir={dir}>
+        {children}
+      </ContextPrimitive.Root>
+    )
+  const r = at && "width" in at ? at : { x: at?.x ?? 0, y: at?.y ?? 0, width: 0, height: 0 }
+  return (
+    <DropdownPrimitive.Root open={open} onOpenChange={onOpenChange} modal={modal} dir={dir}>
+      <DropdownPrimitive.Trigger asChild>
+        {/* The menu's anchor: a box at the point or rect, never seen or focused. */}
+        <span
+          aria-hidden="true"
+          data-slot="context-menu-anchor"
+          className="pointer-events-none fixed"
+          style={{ left: r.x, top: r.y, width: r.width, height: r.height }}
+        />
+      </DropdownPrimitive.Trigger>
+      <Anchored.Provider value={modal}>{children}</Anchored.Provider>
+    </DropdownPrimitive.Root>
+  )
 }
-export const ContextMenuGroup = MenuPrimitive.Group
-export const ContextMenuRadioGroup = MenuPrimitive.RadioGroup
-export const ContextMenuSub = MenuPrimitive.Sub
+/**
+ * The area that opens the menu. Use `asChild` on the row or card it belongs to; it should be focusable for Shift+F10.
+ * Under an anchored root it opens nothing itself and renders its child as it is: the caller opens the menu.
+ */
+export function ContextMenuTrigger({ asChild, ...props }: React.ComponentProps<typeof ContextPrimitive.Trigger>) {
+  if (React.useContext(Anchored) !== null)
+    return asChild ? (
+      <Slot.Root data-slot="context-menu-trigger" {...props} />
+    ) : (
+      <span data-slot="context-menu-trigger" {...props} />
+    )
+  return <ContextPrimitive.Trigger data-slot="context-menu-trigger" asChild={asChild} {...props} />
+}
+export function ContextMenuGroup(props: React.ComponentProps<typeof ContextPrimitive.Group>) {
+  const P = useParts()
+  return <P.Group {...props} />
+}
+export function ContextMenuRadioGroup(props: React.ComponentProps<typeof ContextPrimitive.RadioGroup>) {
+  const P = useParts()
+  return <P.RadioGroup {...props} />
+}
+export function ContextMenuSub(props: React.ComponentProps<typeof ContextPrimitive.Sub>) {
+  const P = useParts()
+  return <P.Sub {...props} />
+}
 
 // How the menu was opened: keys or a pointer, the last one used anywhere on the page (the same as DropdownMenu). Opened by
 // a right-click, the list shows no ring until a key moves in it; opened with Shift+F10 or the Menu key, the ring is there at once.
@@ -51,9 +132,64 @@ function useNav(
   }
 }
 
-function Panel({ className, onKeyDown, onPointerMove, ...props }: React.ComponentProps<typeof MenuPrimitive.Content>) {
+/**
+ * Opened at an anchor, focus goes back on close to what had it before opening, not to the hidden anchor; after a press
+ * outside it stays where the press put it, as Radix does for a dropdown.
+ */
+function useFocusReturn(
+  modal: boolean | null,
+  onOpenAutoFocus?: (e: Event) => void,
+  onCloseAutoFocus?: (e: Event) => void,
+  onInteractOutside?: React.ComponentProps<typeof ContextPrimitive.Content>["onInteractOutside"],
+) {
+  const back = React.useRef<Element | null>(null)
+  const outside = React.useRef(false)
+  // A layout effect runs before Radix moves focus into the menu.
+  React.useLayoutEffect(() => {
+    back.current = document.activeElement
+  }, [])
+  if (modal === null) return { onOpenAutoFocus, onCloseAutoFocus, onInteractOutside }
+  return {
+    "aria-labelledby": undefined,
+    align: "start" as const,
+    sideOffset: 2,
+    // From the keys, the first item takes focus, even when the root mounted with the key press that opened it, before
+    // Radix could hear the key.
+    onOpenAutoFocus: (e: Event) => {
+      onOpenAutoFocus?.(e)
+      if (e.defaultPrevented || getLastInput() !== "key") return
+      const first = (e.currentTarget as HTMLElement).querySelector<HTMLElement>("[role^=menuitem]:not([data-disabled])")
+      if (!first) return
+      e.preventDefault()
+      first.focus()
+    },
+    onCloseAutoFocus: (e: Event) => {
+      onCloseAutoFocus?.(e)
+      if (e.defaultPrevented) return
+      e.preventDefault()
+      if (!outside.current && back.current instanceof HTMLElement) back.current.focus({ preventScroll: true })
+    },
+    onInteractOutside: (e: Parameters<NonNullable<typeof onInteractOutside>>[0]) => {
+      onInteractOutside?.(e)
+      const o = e.detail.originalEvent as PointerEvent
+      if (!modal || o.button === 2 || (o.button === 0 && o.ctrlKey)) outside.current = true
+    },
+  }
+}
+
+function Panel({
+  className,
+  onKeyDown,
+  onPointerMove,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
+  onInteractOutside,
+  ...props
+}: React.ComponentProps<typeof ContextPrimitive.Content> & { onOpenAutoFocus?: (e: Event) => void }) {
+  const P = useParts()
   const nav = useNav(onKeyDown, onPointerMove)
-  return <MenuPrimitive.Content data-slot="context-menu-content" {...nav} className={cn(panel, className)} {...props} />
+  const focus = useFocusReturn(React.useContext(Anchored), onOpenAutoFocus, onCloseAutoFocus, onInteractOutside)
+  return <P.Content data-slot="context-menu-content" {...nav} {...focus} className={cn(panel, className)} {...props} />
 }
 
 function SubPanel({
@@ -61,36 +197,32 @@ function SubPanel({
   onKeyDown,
   onPointerMove,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.SubContent>) {
+}: React.ComponentProps<typeof ContextPrimitive.SubContent>) {
+  const P = useParts()
   const nav = useNav(onKeyDown, onPointerMove)
-  return (
-    <MenuPrimitive.SubContent
-      data-slot="context-menu-sub-content"
-      {...nav}
-      className={cn(panel, className)}
-      {...props}
-    />
-  )
+  return <P.SubContent data-slot="context-menu-sub-content" {...nav} className={cn(panel, className)} {...props} />
 }
 
 /**
  * The list remembers whether the keyboard or the mouse moved last (data-nav): the highlighted item shows a ring only in
  * keyboard use, and keeps the calm fill under the pointer.
  */
-export function ContextMenuContent(props: React.ComponentProps<typeof MenuPrimitive.Content>) {
+export function ContextMenuContent(props: React.ComponentProps<typeof ContextPrimitive.Content>) {
+  const P = useParts()
   return (
-    <MenuPrimitive.Portal>
+    <P.Portal>
       <Panel {...props} />
-    </MenuPrimitive.Portal>
+    </P.Portal>
   )
 }
 
 /** A submenu's panel. Keep submenus to one level and a few items: a long one is a dialog or a page. */
-export function ContextMenuSubContent(props: React.ComponentProps<typeof MenuPrimitive.SubContent>) {
+export function ContextMenuSubContent(props: React.ComponentProps<typeof ContextPrimitive.SubContent>) {
+  const P = useParts()
   return (
-    <MenuPrimitive.Portal>
+    <P.Portal>
       <SubPanel {...props} />
-    </MenuPrimitive.Portal>
+    </P.Portal>
   )
 }
 
@@ -100,18 +232,36 @@ export function ContextMenuSubContent(props: React.ComponentProps<typeof MenuPri
 const item =
   "relative flex h-(--h-md) cursor-pointer select-none items-center gap-2 rounded-sm px-3 text-sm outline-none transition-colors duration-(--motion-fast) ease-(--ease-standard) focus:bg-accent group-data-[nav=key]/menu:focus:outline-solid group-data-[nav=key]/menu:focus:outline-2 group-data-[nav=key]/menu:focus:-outline-offset-2 group-data-[nav=key]/menu:focus:outline-ring data-[disabled]:pointer-events-none data-[disabled]:text-disabled aria-disabled:text-disabled [&_svg]:size-4 [&_svg]:shrink-0"
 
+// In a panel with any tick row, the other rows start their words where the ticked rows do (as macOS menus do); a row
+// that leads with an icon keeps it in that slot. A submenu's panel decides by its own rows.
+const inset =
+  "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
+
 /** `destructive` items use danger text; keep them last, after a separator. */
 export function ContextMenuItem({
   className,
   destructive,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
+}: React.ComponentProps<typeof ContextPrimitive.Item> & { destructive?: boolean }) {
+  const P = useParts()
   return (
-    <MenuPrimitive.Item
+    <P.Item
       data-slot="context-menu-item"
-      className={cn(item, destructive && "text-danger focus:bg-danger-subtle", className)}
+      className={cn(item, inset, destructive && "text-danger focus:bg-danger-subtle", className)}
       {...props}
     />
+  )
+}
+
+/** The tick, in a leading slot the width of an item's icon, so the shortcut column stays free on every row. */
+function Tick() {
+  const P = useParts()
+  return (
+    <span className="flex size-4 shrink-0 items-center">
+      <P.ItemIndicator>
+        <Check aria-hidden="true" />
+      </P.ItemIndicator>
+    </span>
   )
 }
 
@@ -119,20 +269,13 @@ export function ContextMenuCheckboxItem({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
+}: React.ComponentProps<typeof ContextPrimitive.CheckboxItem>) {
+  const P = useParts()
   return (
-    <MenuPrimitive.CheckboxItem
-      data-slot="context-menu-checkbox-item"
-      className={cn(item, "pr-8", className)}
-      {...props}
-    >
+    <P.CheckboxItem data-slot="context-menu-checkbox-item" className={cn(item, className)} {...props}>
+      <Tick />
       {children}
-      <span className="absolute right-3 flex items-center">
-        <MenuPrimitive.ItemIndicator>
-          <Check aria-hidden="true" />
-        </MenuPrimitive.ItemIndicator>
-      </span>
-    </MenuPrimitive.CheckboxItem>
+    </P.CheckboxItem>
   )
 }
 
@@ -141,16 +284,13 @@ export function ContextMenuRadioItem({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.RadioItem>) {
+}: React.ComponentProps<typeof ContextPrimitive.RadioItem>) {
+  const P = useParts()
   return (
-    <MenuPrimitive.RadioItem data-slot="context-menu-radio-item" className={cn(item, "pr-8", className)} {...props}>
+    <P.RadioItem data-slot="context-menu-radio-item" className={cn(item, className)} {...props}>
+      <Tick />
       {children}
-      <span className="absolute right-3 flex items-center">
-        <MenuPrimitive.ItemIndicator>
-          <Check aria-hidden="true" />
-        </MenuPrimitive.ItemIndicator>
-      </span>
-    </MenuPrimitive.RadioItem>
+    </P.RadioItem>
   )
 }
 
@@ -159,27 +299,31 @@ export function ContextMenuSubTrigger({
   className,
   children,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.SubTrigger>) {
+}: React.ComponentProps<typeof ContextPrimitive.SubTrigger>) {
+  const P = useParts()
   return (
-    <MenuPrimitive.SubTrigger
+    <P.SubTrigger
       data-slot="context-menu-sub-trigger"
-      className={cn(item, "data-[state=open]:bg-accent", className)}
+      className={cn(item, inset, "data-[state=open]:bg-accent", className)}
       {...props}
     >
       {children}
       <ChevronRight aria-hidden="true" className="ml-auto text-muted-foreground" />
-    </MenuPrimitive.SubTrigger>
+    </P.SubTrigger>
   )
 }
 
-export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof MenuPrimitive.Label>) {
-  return <MenuPrimitive.Label className={cn("px-3 py-2 text-xs text-muted-foreground", className)} {...props} />
+export function ContextMenuLabel({ className, ...props }: React.ComponentProps<typeof ContextPrimitive.Label>) {
+  const P = useParts()
+  return <P.Label className={cn("px-3 py-2 text-xs text-muted-foreground", inset, className)} {...props} />
 }
 
-export function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof MenuPrimitive.Separator>) {
-  return <MenuPrimitive.Separator className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
+export function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof ContextPrimitive.Separator>) {
+  const P = useParts()
+  return <P.Separator className={cn("-mx-1 my-1 h-px bg-border", className)} {...props} />
 }
 
+/** The keys, at the row's end: text ("⌘C") or Kbd caps. One column across item, checkbox and radio rows. */
 export function ContextMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
-  return <span className={cn("ml-auto text-xs text-muted-foreground", className)} {...props} />
+  return <span className={cn("ml-auto flex items-center gap-1 text-xs text-muted-foreground", className)} {...props} />
 }

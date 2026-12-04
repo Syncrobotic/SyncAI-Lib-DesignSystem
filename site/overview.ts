@@ -1482,11 +1482,15 @@ export const overviews: Record<string, Overview> = {
     instead: ["Many columns to compare: `table`.", "The same rows as a table on wide screens: `responsive-table`."],
   },
   "status-glyph": {
-    use: ["Next to a robot's name, in tables and on the map."],
+    use: [
+      "Next to a robot's name, in tables and on the map.",
+      "A job's or a review's state in a workflow app: its work states.",
+    ],
     instead: ["A state with its word: `status-eyebrow`.", "An alarm: `alarm`, which has its own shapes."],
     notes: [
       "Active and normal render in the foreground colour, not blue or green.",
       '`status="none"` takes `GlyphStatus`; `Status` keeps its five values, so a `Record<Status, string>` of words needs no new key.',
+      "Work states (`WorkStatus`: notStarted, waiting, done) are `GlyphStatus` values too, for a labelling job or a review; a fleet never uses them.",
     ],
   },
   "status-eyebrow": {

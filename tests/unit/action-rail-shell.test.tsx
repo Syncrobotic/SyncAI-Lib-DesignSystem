@@ -151,7 +151,10 @@ describe("ActionRailShell keys (#334)", () => {
 })
 
 describe("ActionRailShell danger primary", () => {
-  const rail = (primary: React.ComponentProps<typeof ActionRailShell>["primary"], secondary = [{ label: "Dismiss" }]) =>
+  const rail = (
+    primary: React.ComponentProps<typeof ActionRailShell>["primary"],
+    secondary: React.ComponentProps<typeof ActionRailShell>["secondary"] = [{ label: "Dismiss" }],
+  ) =>
     render(
       <ActionRailShell title="Lobby" step={{ title: "Suspected fire" }} primary={primary} secondary={secondary}>
         <p>Camera</p>
@@ -189,12 +192,42 @@ describe("ActionRailShell danger primary", () => {
     expect(button("Alerting the site").getAttribute("data-tone")).toBe("danger")
   })
 
-  it("changes nothing without tone, and only the primary reads it", () => {
-    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" } as never])
+  it("changes nothing without tone", () => {
+    rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" }, { label: "Help" }])
     expect(button("Start patrol").hasAttribute("data-tone")).toBe(false)
     expect(classes(button("Start patrol"))).toContain("bg-primary")
     expect(button("Start patrol").className).not.toMatch(/danger/)
-    expect(button("Dismiss").className).not.toMatch(/danger/)
+    expect(button("Help").className).not.toMatch(/danger/)
+  })
+
+  it("gives a danger secondary danger words, and the danger tint on hover and focus, no edge", () => {
+    rail({ label: "Start patrol" }, [{ label: "Delete this job", tone: "danger" }])
+    const b = button("Delete this job")
+    expect(b.getAttribute("data-tone")).toBe("danger")
+    expect(classes(b)).toEqual(
+      expect.arrayContaining([
+        "text-danger",
+        "hover:bg-danger-subtle",
+        "hover:text-danger",
+        "focus-visible:bg-danger-subtle",
+      ]),
+    )
+    expect(classes(b)).not.toContain("ring-danger")
+    expect(classes(b)).not.toContain("hover:bg-accent")
+    expect(classes(b)).not.toContain("hover:text-accent-foreground")
+    cleanup()
+    rail({ label: "Start patrol" }, [{ label: "Delete this job", tone: "danger", disabled: true }])
+    expect(button("Delete this job").className).not.toMatch(/danger/)
+  })
+
+  it("keeps a danger secondary danger in the phone menu, after a separator", () => {
+    rail({ label: "Start patrol" }, [{ label: "Help" }, { label: "Delete this job", tone: "danger" }])
+    const more = screen.getByRole("button", { name: /more/i })
+    fireEvent.pointerDown(more, { button: 0, ctrlKey: false, pointerType: "mouse" })
+    const item = screen.getByRole("menuitem", { name: "Delete this job" })
+    expect(item.className).toMatch(/text-danger/)
+    expect(screen.getByRole("menuitem", { name: "Help" }).className).not.toMatch(/danger/)
+    expect(screen.getAllByRole("separator")).toHaveLength(1)
   })
 })
 
@@ -250,6 +283,25 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     expect(panel.hasAttribute("data-width")).toBe(false)
     expect(panel.className).toContain("lg:w-90")
     expect(panel.className).not.toMatch(/flex-1/)
+  })
+
+  it("draws no panel group or handle without resizable", () => {
+    workspace()
+    expect(document.querySelector("[data-group], [role=separator]")).toBeNull()
+  })
+
+  it("with a resizable panel, puts main and the panel in a group split by one handle; the rest stays outside", () => {
+    workspace({ panel: { title: "Controls", resizable: { min: "20rem", autoSaveId: "t" }, children: <p>Fields</p> } })
+    const group = document.querySelector<HTMLElement>("[data-group]")!
+    const panel = document.querySelector<HTMLElement>("[data-slot=action-rail-panel]")!
+    expect(group.contains(screen.getByRole("main"))).toBe(true)
+    expect(group.contains(panel)).toBe(true)
+    expect(group.contains(document.querySelector("[data-slot=action-rail-leading]"))).toBe(false)
+    expect(panel.contains(screen.getByRole("region", { name: "Run the model" }))).toBe(true)
+    expect(group.querySelectorAll("[role=separator]")).toHaveLength(1)
+    // Below 1024 px the group and its panels lay out as if absent.
+    expect(group.className.split(" ")).toEqual(expect.arrayContaining(["max-lg:contents!"]))
+    expect(panel.className).not.toContain("lg:w-90")
   })
 
   it("keeps the rail its own complementary column without a panel", () => {

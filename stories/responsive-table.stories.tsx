@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
   DropdownMenuMoreTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { Card, CardContent, CardHeader, CardTitle } from "@/registry/syncrobotic/ui/card"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
@@ -193,5 +194,42 @@ export const ResponsiveTableEmpty: S = {
         />
       }
     />
+  ),
+}
+
+/** Inside a surface (a card): `bare`, so the table and the phone list draw no edge of their own inside the card's. */
+export const ResponsiveTableBare: S = {
+  render: () => (
+    <Card className="w-3xl max-w-full">
+      <CardHeader>
+        <CardTitle>Robots</CardTitle>
+      </CardHeader>
+      <CardContent>
+        <ResponsiveTable bare label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} onRowClick={fn()} />
+      </CardContent>
+    </Card>
+  ),
+}
+
+/**
+ * A wide table in a narrow column: `stickyFirstColumn` keeps each robot's name in view while the other columns scroll
+ * behind it, with a hairline at its edge once they have moved and the fade starting after it.
+ */
+export const ResponsiveTableStickyFirstColumn: S = {
+  render: () => (
+    <div className="max-w-xl">
+      <ResponsiveTable
+        stickyFirstColumn
+        layout="table"
+        label="Robots"
+        rows={robots}
+        // Sortable headers, so Tab crosses the columns and shows a focused one scrolling clear of the sticky name.
+        columns={[...columns, { id: "zone", header: "Zone", cell: (r: Robot) => `${r.site}, zone 4` }].map((c) =>
+          c.id === "status" ? c : { ...c, sort: c.id === "name" ? ("asc" as const) : false, onSort: fn() },
+        )}
+        rowKey={(r) => r.id}
+        onRowClick={fn()}
+      />
+    </div>
   ),
 }
