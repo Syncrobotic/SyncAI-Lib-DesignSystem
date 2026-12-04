@@ -400,12 +400,12 @@
     "hash": "ff4bb31bc976018b"
   },
   "dropdown-menu": {
-    "version": "0.64.0",
-    "hash": "e39fd1e231f0e9a8"
+    "version": "0.72.0",
+    "hash": "f3edf1bae29abace"
   },
   "context-menu": {
-    "version": "0.64.0",
-    "hash": "61eabd27d029e9f2"
+    "version": "0.72.0",
+    "hash": "8774a5ca5bec4c5a"
   },
   "command": {
     "version": "0.64.0",
@@ -668,8 +668,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.69.0",
-    "hash": "da9b9fbc9a562ca6"
+    "version": "0.72.0",
+    "hash": "65b7dcdf110a53f2"
   },
   "console-overview": {
     "version": "0.64.0",

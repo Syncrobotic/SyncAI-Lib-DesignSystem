@@ -1,0 +1,177 @@
+import * as React from "react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  type ContextMenuAnchor,
+} from "@/registry/syncrobotic/ui/context-menu"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+} from "@/registry/syncrobotic/ui/dropdown-menu"
+
+afterEach(cleanup)
+
+const flush = () =>
+  act(async () => {
+    await new Promise((r) => setTimeout(r, 10))
+  })
+
+function Canvas({ anchor, onOpenChange }: { anchor: ContextMenuAnchor; onOpenChange?: (o: boolean) => void }) {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <>
+      <button onClick={() => setOpen(true)}>Shape 3</button>
+      <ContextMenu
+        open={open}
+        anchor={anchor}
+        onOpenChange={(o) => {
+          setOpen(o)
+          onOpenChange?.(o)
+        }}
+      >
+        <ContextMenuContent>
+          <ContextMenuItem>
+            Copy <ContextMenuShortcut>⌘C</ContextMenuShortcut>
+          </ContextMenuItem>
+          <ContextMenuCheckboxItem checked>Locked</ContextMenuCheckboxItem>
+          <ContextMenuRadioGroup value="box">
+            <ContextMenuRadioItem value="box">Box</ContextMenuRadioItem>
+          </ContextMenuRadioGroup>
+          <ContextMenuSub>
+            <ContextMenuSubTrigger>Label as</ContextMenuSubTrigger>
+            <ContextMenuSubContent>
+              <ContextMenuItem>Person</ContextMenuItem>
+            </ContextMenuSubContent>
+          </ContextMenuSub>
+        </ContextMenuContent>
+      </ContextMenu>
+    </>
+  )
+}
+
+describe("ContextMenu opened at an anchor", () => {
+  it("opens only when the caller says, at the point, with the same parts", async () => {
+    render(<Canvas anchor={{ x: 120, y: 80 }} />)
+    expect(screen.queryByRole("menu")).toBeNull()
+    const shape = screen.getByRole("button", { name: "Shape 3" })
+    shape.focus()
+    fireEvent.click(shape)
+    await flush()
+    const menu = screen.getByRole("menu")
+    expect(menu.getAttribute("data-slot")).toBe("context-menu-content")
+    expect(menu.hasAttribute("aria-labelledby")).toBe(false)
+    expect(screen.getByRole("menuitemcheckbox", { name: "Locked" }).getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByRole("menuitemradio", { name: "Box" }).getAttribute("aria-checked")).toBe("true")
+    expect(screen.getByRole("menuitem", { name: "Label as" }).getAttribute("aria-haspopup")).toBe("menu")
+    const anchor = document.querySelector<HTMLElement>("[data-slot=context-menu-anchor]")!
+    expect([anchor.style.left, anchor.style.top, anchor.style.width]).toEqual(["120px", "80px", "0px"])
+  })
+
+  it("takes a rect: the anchor covers it", async () => {
+    render(<Canvas anchor={new DOMRect(10, 20, 30, 40)} />)
+    const a = document.querySelector<HTMLElement>("[data-slot=context-menu-anchor]")!
+    expect([a.style.left, a.style.top, a.style.width, a.style.height]).toEqual(["10px", "20px", "30px", "40px"])
+  })
+
+  it("Esc closes it and focus returns to what had it before opening", async () => {
+    const onOpenChange = vi.fn()
+    render(<Canvas anchor={{ x: 10, y: 10 }} onOpenChange={onOpenChange} />)
+    const shape = screen.getByRole("button", { name: "Shape 3" })
+    shape.focus()
+    fireEvent.click(shape)
+    await flush()
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" })
+    await flush()
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+    expect(screen.queryByRole("menu")).toBeNull()
+    expect(document.activeElement).toBe(shape)
+  })
+})
+
+describe("Ticks and shortcuts", () => {
+  it("puts the tick first and the shortcut last, in both menus", async () => {
+    render(
+      <DropdownMenu open modal={false}>
+        <DropdownMenuContent>
+          <DropdownMenuCheckboxItem checked>
+            Grid <DropdownMenuShortcut>G</DropdownMenuShortcut>
+          </DropdownMenuCheckboxItem>
+          <DropdownMenuItem>
+            Copy <DropdownMenuShortcut>⌘C</DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await flush()
+    const row = screen.getByRole("menuitemcheckbox", { name: /Grid/ })
+    expect(row.firstElementChild!.querySelector("svg")).toBeTruthy()
+    expect(row.lastElementChild!.textContent).toBe("G")
+    expect(row.className).not.toContain("pr-8")
+  })
+
+  it("insets plain rows, sub triggers and labels only in a panel with tick rows (the panel decides by CSS)", async () => {
+    const inset =
+      "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
+    render(
+      <DropdownMenu open modal={false}>
+        <DropdownMenuContent>
+          <DropdownMenuLabel>View</DropdownMenuLabel>
+          <DropdownMenuItem>Copy</DropdownMenuItem>
+          <DropdownMenuCheckboxItem checked>Grid</DropdownMenuCheckboxItem>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await flush()
+    expect(screen.getByRole("menu").className).toContain("group/menu")
+    expect(screen.getByRole("menuitem", { name: "Copy" }).className.split(" ")).toContain(inset)
+    expect(screen.getByRole("menuitem", { name: "Export" }).className.split(" ")).toContain(inset)
+    expect(screen.getByText("View").className.split(" ")).toContain(inset)
+    expect(screen.getByRole("menuitemcheckbox", { name: "Grid" }).className.split(" ")).not.toContain(inset)
+  })
+})
+
+describe("DropdownMenu submenus", () => {
+  it("has a sub trigger with a chevron that opens its panel with →", async () => {
+    render(
+      <DropdownMenu open modal={false}>
+        <DropdownMenuContent>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger>Export</DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              <DropdownMenuItem>CSV</DropdownMenuItem>
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
+        </DropdownMenuContent>
+      </DropdownMenu>,
+    )
+    await flush()
+    const sub = screen.getByRole("menuitem", { name: "Export" })
+    expect(sub.getAttribute("aria-haspopup")).toBe("menu")
+    expect(sub.querySelector("svg")).toBeTruthy()
+    sub.focus()
+    fireEvent.keyDown(sub, { key: "ArrowRight" })
+    await flush()
+    expect(screen.getByRole("menuitem", { name: "CSV" })).toBeTruthy()
+    expect(document.querySelector("[data-slot=dropdown-menu-sub-content]")).toBeTruthy()
+  })
+})

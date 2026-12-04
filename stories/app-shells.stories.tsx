@@ -268,6 +268,10 @@ export const TopBarShellStickyTabs: S = {
 // Sheet from the top bar below that, the fields after main and the rail as the bottom bar on phones (this frame).
 export const ActionRailWorkspace: S = { render: () => <ActionRailWorkspaceDemo /> }
 
+// The same workspace with resizable columns: drag the gap beside the history or the controls, or focus it and press ← →.
+// The controls' width is kept in this browser; below 1024 px the page is the same as without.
+export const ActionRailResizable: S = { render: () => <ActionRailWorkspaceDemo resizable /> }
+
 // A monitoring console: the cameras in the leading column, as large as the site map in main (`width: "fill"`, from
 // 1536 px; below that the column keeps 288 px so the map keeps its room).
 const cameras = ["Lobby", "Loading bay", "Aisle 3", "Stairwell B"]
@@ -361,6 +365,24 @@ function ConfirmFireRail() {
   )
 }
 export const ActionRailDangerPrimary: S = { render: () => <ConfirmFireRail /> }
+
+// A destructive secondary goes last, in danger words; the press opens a confirmation.
+export const ActionRailDangerSecondary: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      step={{ title: "Label the shelves", description: "42 of 120 pictures labelled." }}
+      primary={{ label: "Continue labelling" }}
+      secondary={[{ label: "Export labels" }, { label: "Help" }, { label: "Delete this job", tone: "danger" }]}
+    >
+      <img
+        src={placeholderPhoto(3, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
 
 // A conversation with the fleet's assistant (agent-chat): settled turns, so the picture is the same on every run. Send a
 // question and the scripted answer streams in; Stop ends it as Stopped.

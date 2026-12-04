@@ -1612,6 +1612,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "overlays", prefix: "DropdownMenu" },
     rules: [
       "Destructive items go last, after a separator.",
+      "Submenus (DropdownMenuSub) one level deep and short; they open to the side and flip at the viewport's edge. Shortcuts in DropdownMenuShortcut, as text or Kbd caps, line up in one column; ticks sit before the words.",
       "The ⋯ that opens more actions is always DropdownMenuMoreTrigger: a ghost icon button, in rows, toolbars and card headers alike. Never an outline ⋯, never a hand-made one.",
       "Its name says whose actions they are. In a row, pass the row's name: “More actions for Patrol dog 7F3A”. In a toolbar or a card header, no name: “More actions”. A menu of view settings (wrap lines, relative time) is another meaning: the same button, named “View options”.",
       'Size it by the row it sits in: `size="icon-sm"` (36, 44 on touch) in a table row or a toolbar with no field; the default 44 beside a field. In a table it goes in TableActionsCell.',
@@ -1622,7 +1623,9 @@ const entries: Record<string, Entry> = {
     examples: { file: "context-menu", prefix: "ContextMenu" },
     rules: [
       "A shortcut, never the only way: every action in it is also on a visible control (a ⋯ button with the same DropdownMenu, a toolbar, the detail page). Nobody can see that a context menu exists, and many tablets have no right-click.",
-      "Touch: pressing and holding for 700 ms opens it (Radix does this). Keyboard: Shift+F10 or the Menu key on anything focused inside the trigger area; make the area focusable only if nothing in it is.",
+      "Touch: pressing and holding on the ContextMenuTrigger for 700 ms opens it at the finger (Radix does this; a move cancels it, so scrolling never opens it). Keyboard: Shift+F10 or the Menu key on anything focused inside the trigger area; make the area focusable only if nothing in it is.",
+      "When the caller decides per event, as on a canvas where right-click on the background excludes a point and opens nothing, pass `open`, `onOpenChange` and `anchor` (the pointer's `{ x, y }`, or a selected shape's `getBoundingClientRect()` for Shift+F10 and the Menu key) and leave out the trigger. Its long press is then yours to handle too. Focus moves to the first item when opened from the keyboard and returns to the shape on close.",
+      "Shortcuts go in ContextMenuShortcut at the row's end, as text or Kbd caps; ticks sit before the words, so the shortcuts make one column on every row.",
       "Same items, same order as the visible menu. Destructive items go last, after a separator, in danger text.",
       "Submenus one level deep and short; ticks for options that switch on and off, a radio group for one of several.",
       "Leave the browser's own menu on text people copy and on links: put the trigger on the row or card, not on a field.",
@@ -2287,11 +2290,12 @@ const keyboard: Record<string, [string, string][]> = {
   "dropdown-menu": [
     ["`Enter` / `Space` / `↓`", "Open the menu"],
     ["`↑` / `↓`", "Move between items"],
+    ["`→` / `←`", "Open or close a submenu"],
     ["`Enter`", "Run the item"],
     ["`Esc`", "Close and return focus"],
   ],
   "context-menu": [
-    ["`Shift`+`F10` / `Menu`", "Open the menu for the focused row or area"],
+    ["`Shift`+`F10` / `Menu`", "Open the menu for the focused row, area or shape, with focus on the first item"],
     ["`↑` / `↓`", "Move between items"],
     ["`→` / `←`", "Open or close a submenu"],
     ["`Enter` / `Space`", "Run the item, or tick it"],

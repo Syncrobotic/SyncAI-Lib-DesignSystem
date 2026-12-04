@@ -6231,8 +6231,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Submenus: DropdownMenuSub, DropdownMenuSubTrigger (chevron), DropdownMenuSubContent, opening to the side and flipping at the edge. Ticks move before the words so the shortcut column, which takes Kbd caps, lines up on every row. Issue #557."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -6338,8 +6343,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.72.0",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "Opens at a point or rect when the caller says: `open`, `onOpenChange` and `anchor` ({x, y} or a DOMRect), no trigger; focus returns on close. Ticks move before the words so the shortcut column, which takes Kbd caps, lines up on every row. Issue #557."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11187,7 +11197,9 @@
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
         "@syncrobotic/kbd",
-        "@syncrobotic/inline-edit"
+        "@syncrobotic/inline-edit",
+        "@syncrobotic/resizable",
+        "@syncrobotic/use-reduced-motion"
       ],
       "files": [
         {
@@ -11196,10 +11208,15 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.72.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.72.0",
+            "date": "2026-12-04",
+            "note": "A side column takes `resizable` ({ min, max, autoSaveId }): drag or arrow keys widen it, kept per browser; stacked layouts are unchanged (#556). `tone: \"danger\"` also styles a secondary action: danger words, danger tint on hover and focus (#555)."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
