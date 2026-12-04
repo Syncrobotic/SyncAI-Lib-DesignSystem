@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.70.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.71.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -296,7 +296,7 @@ const POSE_AXES = {
 } as const
 
 export const robotModelLabels = {
-  keys: "拖曳可旋轉視角，按右鍵拖曳可移動視角；視圖取得焦點後，用滾輪或雙指縮放。方向鍵旋轉，Shift 加方向鍵移動，加號與減號縮放，0 重設視圖，F 讓機器人完整顯示。此視圖只顯示機器人，不會操控它。",
+  keys: "拖曳可旋轉視角，按右鍵拖曳可移動視角，兩指轉動可旋轉方向；視圖取得焦點後，用滾輪或雙指縮放。方向鍵旋轉，Shift 加方向鍵移動，加號與減號縮放，0 重設視圖，F 讓機器人完整顯示。此視圖只顯示機器人，不會操控它。",
   robot: "機器人",
   jointCount: (n: number) => `${n} 個關節`,
   summary: (robot: string, n: number) => `${robot}，3D 視圖，${n} 個關節`,
@@ -341,7 +341,7 @@ export const robotModelLabels = {
 
 export const pointCloudLabels = {
   viewName: "3D 點雲",
-  keys: "拖曳可旋轉，按右鍵拖曳或用兩指可平移；視圖取得焦點後，用滾輪或雙指縮放。方向鍵旋轉，Shift 加方向鍵平移，加號與減號縮放，0 重設視圖。",
+  keys: "拖曳可旋轉，按右鍵拖曳或用兩指可平移，兩指轉動可旋轉方向；視圖取得焦點後，用滾輪或雙指縮放。方向鍵旋轉，Shift 加方向鍵平移，加號與減號縮放，0 重設視圖。",
   count: (n: number) => `${formatCount(n, { locale: "zh-TW" })} 個點`,
   bounds: (b: { min: [number, number, number]; max: [number, number, number]; count: number }) =>
     `x ${fixed1(b.min[0])} 至 ${fixed1(b.max[0])} m（前方），y ${fixed1(b.min[1])} 至 ${fixed1(b.max[1])} m（左方），z ${fixed1(b.min[2])} 至 ${fixed1(b.max[2])} m（上方）`,

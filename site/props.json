@@ -7371,7 +7371,7 @@
        "name": "pick",
        "type": "(name: string) => string",
        "default": "(name) => `Pick ${name}`",
-       "description": "multiple-on-demand: the corner check that picks a picture and starts picking."
+       "description": "multiple-on-demand: the corner check that picks a picture and starts picking (Space on the tile does the same)."
       },
       {
        "name": "picking",
@@ -10460,7 +10460,7 @@
       {
        "name": "keys",
        "type": "string",
-       "default": "\"Drag to rotate, right-drag or two fingers to pan; the wheel or a pinch zooms once the view has focus. Arrow keys rotate, Shift with the arrows pans, plus and minus zoom, 0 resets the view.\"",
+       "default": "\"Drag to rotate, right-drag or two fingers to pan, twist two fingers to turn; the wheel or a pinch zooms once the view has focus. Arrow keys rotate, Shift with the arrows pans, plus and minus zoom, 0 resets the view.\"",
        "description": "Read after the summary when the view has focus: what the pointer and the keys do."
       },
       {
@@ -12541,7 +12541,7 @@
       {
        "name": "keys",
        "type": "string",
-       "default": "\"Drag to turn the view, right-drag to move it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.\"",
+       "default": "\"Drag to turn the view, right-drag to move it, twist two fingers to turn it, and the wheel or a pinch to zoom once the view has focus. Arrow keys turn, Shift with the arrows moves, plus and minus zoom, 0 resets the view and F fits the robot. The view only shows the robot; it does not move it.\"",
        "description": "Read after the summary when the view has focus: what the pointer and the keys do."
       },
       {

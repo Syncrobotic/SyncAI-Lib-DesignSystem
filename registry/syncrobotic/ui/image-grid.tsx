@@ -1,4 +1,4 @@
-// @syncrobotic/image-grid v0.70.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
+// @syncrobotic/image-grid v0.71.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
 "use client"
 
 import * as React from "react"
@@ -36,7 +36,7 @@ export type ImageGridLabels = {
   reveal: string
   /** The corner button that opens the lightbox while picking. */
   viewLarger: (name: string) => string
-  /** multiple-on-demand: the corner check that picks a picture and starts picking. */
+  /** multiple-on-demand: the corner check that picks a picture and starts picking (Space on the tile does the same). */
   pick: (name: string) => string
   /** multiple-on-demand: read out when the first picture is picked, and when the last is cleared. */
   picking: string
@@ -134,7 +134,8 @@ type ImageGridProps = {
 /**
  * Many pictures as a grid or scroll-snap strip: lazy tiles that keep their aspect, loading, hidden and broken states,
  * picking and a lightbox, or your own view (onOpen) and tile (renderTile). With `selection`, many are picked as toggles
- * and one as a radio group (one Tab stop, arrows, Home, End); on demand, a corner check starts picking.
+ * and one as a radio group; on demand, a corner check (or Space) starts picking. One Tab stop in every mode: arrows, Home,
+ * End move, ↑↓ by row; Enter opens, Space picks while picking.
  */
 export function ImageGrid({
   items,
@@ -169,6 +170,10 @@ export function ImageGrid({
   const opener = React.useRef<{ id: string; index: number; zoom: boolean } | null>(null)
   // The tile last picked or cleared, where a Shift press starts its range.
   const anchor = React.useRef<string | null>(null)
+  // The tile last focused: where Tab enters the grid again.
+  const [current, setCurrent] = React.useState<string | null>(null)
+  // Space that started picking on keydown: its keyup must not press the tile (now a toggle) again.
+  const spaceStarted = React.useRef(false)
   // onOpen replaces the lightbox: the tiles still open a picture, the app decides how.
   const opens = lightbox || !!onOpen
   const single = selection === "single"
@@ -214,26 +219,61 @@ export function ImageGrid({
     anchor.current = id
     commit([...selected, ...range.map((x) => x.id).filter((x) => !selected.includes(x))])
   }
-  // Pick one: one Tab stop, on the picked tile (or the first that shows), and the arrow keys move and pick, as radios do.
+  // One Tab stop in every mode: pick one keeps it on the picked tile; the others on the tile last focused; else the first.
   const shown = (item: ImageGridItem) => !item.restricted || revealed.has(item.id)
-  const tabStop = single ? (items.find((x) => selected.includes(x.id) && shown(x)) ?? items.find(shown))?.id : undefined
-  const onRadioKey = (e: React.KeyboardEvent, id: string) => {
+  const tabStop = (
+    (single
+      ? items.find((x) => selected.includes(x.id) && shown(x))
+      : items.find((x) => x.id === current && shown(x))) ?? items.find(shown)
+  )?.id
+  const list = React.useRef<HTMLUListElement>(null)
+  // The tiles in the first row: the grid's columns come from CSS (auto-fill), so measure them only when ↑↓ is pressed.
+  const columns = () => {
+    const kids = list.current?.children ?? []
+    let n = 1
+    while (n < kids.length && (kids[n] as HTMLElement).offsetTop === (kids[0] as HTMLElement).offsetTop) n++
+    return n
+  }
+  const onTileKey = (e: React.KeyboardEvent, i: number, id: string) => {
     const order = items.filter(shown).map((x) => x.id)
     const at = order.indexOf(id)
+    // ↑↓ by row; in one row (a strip), the previous or next tile, as radios do.
+    const row = (dir: 1 | -1) => {
+      const cols = columns()
+      if (cols >= items.length) return order[(at + dir + order.length) % order.length]
+      let j = i + dir * cols
+      while (items[j] && !shown(items[j]!)) j += dir
+      return items[j]?.id
+    }
     const to =
-      e.key === "ArrowRight" || e.key === "ArrowDown"
+      e.key === "ArrowRight"
         ? order[(at + 1) % order.length]
-        : e.key === "ArrowLeft" || e.key === "ArrowUp"
+        : e.key === "ArrowLeft"
           ? order[(at - 1 + order.length) % order.length]
-          : e.key === "Home"
-            ? order[0]
-            : e.key === "End"
-              ? order.at(-1)
-              : undefined
-    if (to === undefined) return
-    e.preventDefault()
-    if (!selected.includes(to)) toggle(to)
-    tiles.current.get(to)?.querySelector<HTMLElement>("[role=radio]")?.focus()
+          : e.key === "ArrowDown"
+            ? row(1)
+            : e.key === "ArrowUp"
+              ? row(-1)
+              : e.key === "Home"
+                ? order[0]
+                : e.key === "End"
+                  ? order.at(-1)
+                  : undefined
+    if (e.key.startsWith("Arrow") || e.key === "Home" || e.key === "End") e.preventDefault()
+    if (to !== undefined) {
+      // Pick one moves the pick with focus, as radios do.
+      if (single && !selected.includes(to)) toggle(to)
+      tiles.current.get(to)?.querySelector<HTMLElement>("[data-slot=image-grid-item]")?.focus()
+    } else if (e.key === "Enter" && picking && opens) {
+      // While picking, Enter opens, as the corner button does; Space picks.
+      e.preventDefault()
+      show(i)
+    } else if (e.key === " " && onDemand && !picking) {
+      // On demand, Space picks this tile and starts picking, as its corner check does.
+      e.preventDefault()
+      spaceStarted.current = true
+      toggle(id)
+    }
   }
 
   const show = (i: number, zoom = false) => {
@@ -297,7 +337,7 @@ export function ImageGrid({
           {picking ? labels.picking : pickedOnce ? labels.pickingDone : ""}
         </p>
       )}
-      <ul role={single ? "radiogroup" : undefined} aria-label={label} className={listClass}>
+      <ul ref={list} role={single ? "radiogroup" : undefined} aria-label={label} className={listClass}>
         {items.map((item, i) => {
           const isSelected = selected.includes(item.id)
           const isBroken = broken.has(item.id)
@@ -361,8 +401,15 @@ export function ImageGrid({
                     aria-checked={single ? isSelected : undefined}
                     aria-pressed={picking && !single ? isSelected : undefined}
                     aria-haspopup={picking ? undefined : "dialog"}
-                    tabIndex={single ? (item.id === tabStop ? 0 : -1) : undefined}
-                    onKeyDown={single ? (e) => onRadioKey(e, item.id) : undefined}
+                    tabIndex={item.id === tabStop ? 0 : -1}
+                    onFocus={() => setCurrent(item.id)}
+                    onKeyDown={(e) => onTileKey(e, i, item.id)}
+                    onKeyUp={(e) => {
+                      if (e.key === " " && spaceStarted.current) {
+                        spaceStarted.current = false
+                        e.preventDefault()
+                      }
+                    }}
                     onClick={(e) =>
                       !picking ? show(i) : onDemand && e.shiftKey ? pickRange(item.id) : toggle(item.id)
                     }
@@ -382,6 +429,8 @@ export function ImageGrid({
                     data-slot="image-grid-zoom"
                     aria-label={labels.viewLarger(item.name)}
                     aria-haspopup="dialog"
+                    // Not a Tab stop: Enter on the tile opens.
+                    tabIndex={-1}
                     onClick={() => show(i, true)}
                     className={cn(
                       "absolute top-0 right-0 flex size-(--h-md) press items-center justify-center rounded-sm text-foreground",
@@ -406,6 +455,8 @@ export function ImageGrid({
                     data-slot="image-grid-pick"
                     aria-label={labels.pick(item.name)}
                     aria-pressed={false}
+                    // Not a Tab stop: Space on the tile picks.
+                    tabIndex={-1}
                     onClick={() => {
                       // The check leaves once picking starts; focus goes to the tile, now a pressed toggle.
                       focusTile.current = item.id
