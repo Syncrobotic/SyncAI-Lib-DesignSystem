@@ -17,6 +17,7 @@ import {
 } from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 
@@ -268,18 +269,22 @@ export function AgentApprovalContent({
             ))}
           </div>
 
-          {failure && (
-            <Alert tone="danger">
-              <CircleAlert aria-hidden="true" />
-              <AlertTitle>{l.failed}</AlertTitle>
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                <span>{l.errors[failure] ?? l.failedBody}</span>
-                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-                  {l.dismiss}
-                </Button>
-              </AlertDescription>
-            </Alert>
-          )}
+          <Reveal open={!!failure} className="-mt-6">
+            {failure && (
+              <div className="pt-6">
+                <Alert tone="danger">
+                  <CircleAlert aria-hidden="true" />
+                  <AlertTitle>{l.failed}</AlertTitle>
+                  <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                    <span>{l.errors[failure] ?? l.failedBody}</span>
+                    <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                      {l.dismiss}
+                    </Button>
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
+          </Reveal>
 
           {decided ? (
             <p

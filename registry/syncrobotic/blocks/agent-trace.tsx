@@ -16,6 +16,7 @@ import {
 } from "@/registry/syncrobotic/ui/data-state"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import {
   Trace,
   TraceCode,
@@ -154,18 +155,22 @@ export function AgentTraceContent({
 
   return (
     <div data-slot="agent-trace" className="flex flex-col gap-4">
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{l.errors[failure] ?? l.failedBody}</span>
-            <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-              {l.dismiss}
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <span>{l.errors[failure] ?? l.failedBody}</span>
+                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                  {l.dismiss}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         {run && (
           <div className="grid gap-6 lg:grid-cols-[1fr_18rem]">

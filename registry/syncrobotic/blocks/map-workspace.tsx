@@ -26,6 +26,7 @@ import {
   type FreshnessThresholds,
 } from "@/registry/syncrobotic/ui/freshness-stamp"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import {
   RobotMap,
   RobotMapList,
@@ -329,11 +330,13 @@ export function MapWorkspaceContent({
               ) : (
                 <p className="text-sm text-muted-foreground">{l.pick}</p>
               )}
-              {failure && (
-                <p role="alert" className="text-sm text-danger">
-                  {failure}
-                </p>
-              )}
+              <Reveal open={!!failure} className="-mt-3">
+                {failure && (
+                  <p role="alert" className="pt-3 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
             </div>
           </Tray>
 

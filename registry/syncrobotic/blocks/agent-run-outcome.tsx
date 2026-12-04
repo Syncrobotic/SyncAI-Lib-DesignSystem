@@ -34,6 +34,7 @@ import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 // A fleet run's result robot by robot (succeeded, failed, skipped, not verified), with counts, the robots that need
@@ -368,18 +369,22 @@ export function AgentRunOutcomeContent({
             />
           </MetricGrid>
 
-          {failure && (
-            <Alert tone="danger">
-              <CircleAlert aria-hidden="true" />
-              <AlertTitle>{l.failed}</AlertTitle>
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                <span>{l.errors[failure] ?? l.failedBody}</span>
-                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-                  {l.dismiss}
-                </Button>
-              </AlertDescription>
-            </Alert>
-          )}
+          <Reveal open={!!failure} className="-mt-6">
+            {failure && (
+              <div className="pt-6">
+                <Alert tone="danger">
+                  <CircleAlert aria-hidden="true" />
+                  <AlertTitle>{l.failed}</AlertTitle>
+                  <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                    <span>{l.errors[failure] ?? l.failedBody}</span>
+                    <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                      {l.dismiss}
+                    </Button>
+                  </AlertDescription>
+                </Alert>
+              </div>
+            )}
+          </Reveal>
 
           <section aria-labelledby="outcome-robots" className="flex flex-col gap-3">
             <SectionHeader

@@ -10725,7 +10725,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11357,7 +11358,8 @@
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
         "@syncrobotic/section-header",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11505,7 +11507,8 @@
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/status-glyph"
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11698,7 +11701,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11858,7 +11862,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/viewport-overlay"
+        "@syncrobotic/viewport-overlay",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12266,7 +12271,8 @@
         "@syncrobotic/button",
         "@syncrobotic/dialog",
         "@syncrobotic/kbd",
-        "@syncrobotic/progress"
+        "@syncrobotic/progress",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12699,7 +12705,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12822,7 +12829,8 @@
         "@syncrobotic/input",
         "@syncrobotic/separator",
         "@syncrobotic/page-header",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -14928,7 +14936,8 @@
         "@syncrobotic/field",
         "@syncrobotic/page-header",
         "@syncrobotic/cn",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15001,7 +15010,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/cn",
         "@syncrobotic/use-step-up",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15156,7 +15166,8 @@
         "@syncrobotic/table",
         "@syncrobotic/section-header",
         "@syncrobotic/use-step-up",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15243,7 +15254,8 @@
         "@syncrobotic/permission-gate",
         "@syncrobotic/scope-picker",
         "@syncrobotic/section-header",
-        "@syncrobotic/select"
+        "@syncrobotic/select",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15331,7 +15343,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15415,7 +15428,8 @@
         "@syncrobotic/section-header",
         "@syncrobotic/use-step-up",
         "@syncrobotic/list-query",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15485,7 +15499,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16111,7 +16126,8 @@
         "@syncrobotic/spinner",
         "@syncrobotic/stepper",
         "@syncrobotic/icon-tile",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16178,7 +16194,8 @@
         "@syncrobotic/status-glyph",
         "@syncrobotic/code",
         "@syncrobotic/file-upload",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16251,7 +16268,8 @@
         "@syncrobotic/empty-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16389,7 +16407,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/dropdown-menu"
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16515,7 +16534,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/input-group"
+        "@syncrobotic/input-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16648,7 +16668,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/segmented-control"
+        "@syncrobotic/segmented-control",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16748,7 +16769,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/permission-gate",
         "@syncrobotic/section-header",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16842,7 +16864,8 @@
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
         "@syncrobotic/select",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17021,7 +17044,8 @@
         "@syncrobotic/select",
         "@syncrobotic/sheet",
         "@syncrobotic/table",
-        "@syncrobotic/toast"
+        "@syncrobotic/toast",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17122,7 +17146,8 @@
         "@syncrobotic/section-header",
         "@syncrobotic/segmented-control",
         "@syncrobotic/select",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17222,7 +17247,8 @@
         "@syncrobotic/permission-gate",
         "@syncrobotic/quota-field",
         "@syncrobotic/section-header",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17410,7 +17436,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17545,7 +17572,8 @@
         "@syncrobotic/status-glyph",
         "@syncrobotic/data-state",
         "@syncrobotic/load-more",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17661,7 +17689,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17783,7 +17812,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17910,7 +17940,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18031,7 +18062,8 @@
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18158,7 +18190,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18285,7 +18318,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/button",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18408,7 +18442,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18545,7 +18580,8 @@
         "@syncrobotic/use-step-up",
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18798,7 +18834,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -19024,7 +19061,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {

@@ -9,6 +9,7 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
 import { Kbd, KbdGroup } from "@/registry/syncrobotic/ui/kbd"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 /** One thing to judge: an image (by file name and a description for screen readers), a question, and the text it asks about. */
 export type ReviewItem = { id: string; file: string; alt: string; question: string; caption?: string }
@@ -224,50 +225,52 @@ export function ReviewQueue({
         />
       </div>
 
-      {done ? (
-        <div
-          key="done"
-          className="flex animate-appear flex-col items-center gap-3 rounded-md bg-card p-8 text-center ring-1 ring-border"
-        >
-          <CircleCheck aria-hidden="true" className="size-6 text-muted-foreground" />
-          <h3 className="text-base font-bold">All {total} reviewed</h3>
-          <p className="text-sm text-muted-foreground">
-            {choices
-              .map((c) => `${items.filter((it) => answers[it.id] === c.value).length} ${c.label.toLowerCase()}`)
-              .join(" · ")}
-          </p>
-        </div>
-      ) : (
-        // A new item rises in (the appear motion), so the eye sees the answer was taken and something new is here.
-        <article
-          key={item.id}
-          aria-label={`Item ${position + 1} of ${total}`}
-          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
-        >
+      <AnimatedHeight>
+        {done ? (
           <div
-            role="img"
-            aria-label={item.alt}
-            className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-sm bg-muted text-muted-foreground"
+            key="done"
+            className="flex animate-appear flex-col items-center gap-3 rounded-md bg-card p-8 text-center ring-1 ring-border"
           >
-            <FileImage aria-hidden="true" className="size-6" />
-            <span className="font-mono text-xs">{item.file}</span>
+            <CircleCheck aria-hidden="true" className="size-6 text-muted-foreground" />
+            <h3 className="text-base font-bold">All {total} reviewed</h3>
+            <p className="text-sm text-muted-foreground">
+              {choices
+                .map((c) => `${items.filter((it) => answers[it.id] === c.value).length} ${c.label.toLowerCase()}`)
+                .join(" · ")}
+            </p>
           </div>
-          <div className="flex flex-col gap-2">
-            <h3 className="text-base font-bold">{item.question}</h3>
-            {item.caption && (
-              <figure className="flex flex-col gap-1">
-                <figcaption className="text-xs text-muted-foreground">Model caption</figcaption>
-                <blockquote className="text-base">{item.caption}</blockquote>
-              </figure>
-            )}
-            {answers[item.id] && (
-              <p className="text-sm text-muted-foreground">
-                Answered {label(answers[item.id])}. Press a key to change it.
-              </p>
-            )}
-          </div>
-        </article>
-      )}
+        ) : (
+          // A new item rises in (the appear motion), so the eye sees the answer was taken and something new is here.
+          <article
+            key={item.id}
+            aria-label={`Item ${position + 1} of ${total}`}
+            className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
+          >
+            <div
+              role="img"
+              aria-label={item.alt}
+              className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-sm bg-muted text-muted-foreground"
+            >
+              <FileImage aria-hidden="true" className="size-6" />
+              <span className="font-mono text-xs">{item.file}</span>
+            </div>
+            <div className="flex flex-col gap-2">
+              <h3 className="text-base font-bold">{item.question}</h3>
+              {item.caption && (
+                <figure className="flex flex-col gap-1">
+                  <figcaption className="text-xs text-muted-foreground">Model caption</figcaption>
+                  <blockquote className="text-base">{item.caption}</blockquote>
+                </figure>
+              )}
+              {answers[item.id] && (
+                <p className="text-sm text-muted-foreground">
+                  Answered {label(answers[item.id])}. Press a key to change it.
+                </p>
+              )}
+            </div>
+          </article>
+        )}
+      </AnimatedHeight>
 
       {/* The key bar: every answer with its key; the key being pressed goes down. */}
       <div className="flex flex-col gap-2">

@@ -10,6 +10,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 import { Stepper, StepperItem } from "@/registry/syncrobotic/ui/stepper"
@@ -75,101 +76,103 @@ export function WizardCommission({
         <StepperItem title="Name" />
       </Stepper>
 
-      <Card className="gap-4">
-        {done ? (
-          <div role="status" className="flex animate-appear flex-col gap-4">
-            <IconTile variant="muted">
-              <Check aria-hidden="true" />
-            </IconTile>
-            <div className="flex flex-col gap-1">
-              <h2 className="text-base font-bold">{name.trim()} is in the fleet</h2>
-              <p className="text-sm text-muted-foreground">It waits at its dock until you give it a mission.</p>
-            </div>
-            <DescriptionList
-              columns={3}
-              items={[
-                { label: "Serial", value: serial.trim().toUpperCase() },
-                { label: "Site", value: site },
-                { label: "Dock", value: dock },
-              ]}
-            />
-          </div>
-        ) : (
-          <>
-            {step === 1 && (
-              <Field label="Serial number" hint="On the label under the robot's handle." error={errors.serial}>
-                <Input
-                  value={serial}
-                  onChange={(e) => setSerial(e.target.value)}
-                  autoComplete="off"
-                  spellCheck={false}
-                  placeholder="SR-0000"
-                />
-              </Field>
-            )}
-            {step === 2 && (
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field label="Site" error={errors.site}>
-                  <Select value={site} onValueChange={setSite}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choose a site" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Taipei HQ">Taipei HQ</SelectItem>
-                      <SelectItem value="Taoyuan plant">Taoyuan plant</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
-                <Field label="Home dock" error={errors.dock}>
-                  <Select value={dock} onValueChange={setDock}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choose a dock" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="Dock 1">Dock 1 (2 free)</SelectItem>
-                      <SelectItem value="Dock 2">Dock 2 (1 free)</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </Field>
+      <Card>
+        <AnimatedHeight className="flex flex-col gap-4">
+          {done ? (
+            <div role="status" className="flex animate-appear flex-col gap-4">
+              <IconTile variant="muted">
+                <Check aria-hidden="true" />
+              </IconTile>
+              <div className="flex flex-col gap-1">
+                <h2 className="text-base font-bold">{name.trim()} is in the fleet</h2>
+                <p className="text-sm text-muted-foreground">It waits at its dock until you give it a mission.</p>
               </div>
-            )}
-            {step === 3 && (
-              <ul aria-label={`Self-check of SR-${id}`} className="flex flex-col gap-3">
-                {checks.map((c, i) => {
-                  const state = i < passed ? "passed" : i === passed ? "running" : "waiting"
-                  return (
-                    <li key={c} className="flex items-center gap-2 text-sm">
-                      <span aria-hidden="true" className="grid size-5 place-items-center">
-                        {state === "passed" ? (
-                          <Check className="size-4" />
-                        ) : state === "running" ? (
-                          <Spinner className="size-4 text-muted-foreground" />
-                        ) : (
-                          <span className="size-2 rounded-full bg-border" />
-                        )}
-                      </span>
-                      <span className={state === "waiting" ? "text-muted-foreground" : ""}>{c}</span>{" "}
-                      <span className="sr-only">{state}</span>
-                    </li>
-                  )
-                })}
-              </ul>
-            )}
-            {step === 4 && (
-              <Field label="Name" hint={`For example Patrol dog ${id}.`} error={errors.name}>
-                <Input value={name} onChange={(e) => setName(e.target.value)} />
-              </Field>
-            )}
-            <div className="flex justify-between gap-2 border-t border-border pt-4">
-              <Button variant="ghost" disabled={step === 1} onClick={() => setStep((s) => s - 1)}>
-                Back
-              </Button>
-              <Button onClick={next} disabled={step === 3 && passed < checks.length}>
-                {step === 4 ? "Add to fleet" : step === 3 && passed < checks.length ? "Checking…" : "Next"}
-              </Button>
+              <DescriptionList
+                columns={3}
+                items={[
+                  { label: "Serial", value: serial.trim().toUpperCase() },
+                  { label: "Site", value: site },
+                  { label: "Dock", value: dock },
+                ]}
+              />
             </div>
-          </>
-        )}
+          ) : (
+            <>
+              {step === 1 && (
+                <Field label="Serial number" hint="On the label under the robot's handle." error={errors.serial}>
+                  <Input
+                    value={serial}
+                    onChange={(e) => setSerial(e.target.value)}
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder="SR-0000"
+                  />
+                </Field>
+              )}
+              {step === 2 && (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Site" error={errors.site}>
+                    <Select value={site} onValueChange={setSite}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose a site" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Taipei HQ">Taipei HQ</SelectItem>
+                        <SelectItem value="Taoyuan plant">Taoyuan plant</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                  <Field label="Home dock" error={errors.dock}>
+                    <Select value={dock} onValueChange={setDock}>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Choose a dock" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Dock 1">Dock 1 (2 free)</SelectItem>
+                        <SelectItem value="Dock 2">Dock 2 (1 free)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </Field>
+                </div>
+              )}
+              {step === 3 && (
+                <ul aria-label={`Self-check of SR-${id}`} className="flex flex-col gap-3">
+                  {checks.map((c, i) => {
+                    const state = i < passed ? "passed" : i === passed ? "running" : "waiting"
+                    return (
+                      <li key={c} className="flex items-center gap-2 text-sm">
+                        <span aria-hidden="true" className="grid size-5 place-items-center">
+                          {state === "passed" ? (
+                            <Check className="size-4" />
+                          ) : state === "running" ? (
+                            <Spinner className="size-4 text-muted-foreground" />
+                          ) : (
+                            <span className="size-2 rounded-full bg-border" />
+                          )}
+                        </span>
+                        <span className={state === "waiting" ? "text-muted-foreground" : ""}>{c}</span>{" "}
+                        <span className="sr-only">{state}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+              {step === 4 && (
+                <Field label="Name" hint={`For example Patrol dog ${id}.`} error={errors.name}>
+                  <Input value={name} onChange={(e) => setName(e.target.value)} />
+                </Field>
+              )}
+              <div className="flex justify-between gap-2 border-t border-border pt-4">
+                <Button variant="ghost" disabled={step === 1} onClick={() => setStep((s) => s - 1)}>
+                  Back
+                </Button>
+                <Button onClick={next} disabled={step === 3 && passed < checks.length}>
+                  {step === 4 ? "Add to fleet" : step === 3 && passed < checks.length ? "Checking…" : "Next"}
+                </Button>
+              </div>
+            </>
+          )}
+        </AnimatedHeight>
       </Card>
     </div>
   )

@@ -42,6 +42,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { QuotaField, type QuotaFieldLabels } from "@/registry/syncrobotic/ui/quota-field"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import {
   Table,
@@ -299,12 +300,14 @@ export function TenantAdminContent({
           )}
         </div>
 
-        {failure && !editing && (
-          <p role="alert" className="flex items-start gap-2 text-sm text-danger">
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-            {failure}
-          </p>
-        )}
+        <Reveal open={!!failure && !editing} className="-mt-4">
+          {failure && !editing && (
+            <p role="alert" className="flex items-start gap-2 pt-4 text-sm text-danger">
+              <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+              {failure}
+            </p>
+          )}
+        </Reveal>
 
         <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
           <Table aria-label={l.table}>
@@ -487,11 +490,13 @@ export function TenantAdminContent({
                   labels={l.field}
                 />
               )}
-              {failure && (
-                <p role="alert" className="text-sm text-danger">
-                  {failure}
-                </p>
-              )}
+              <Reveal open={!!failure} className="-mt-4">
+                {failure && (
+                  <p role="alert" className="pt-4 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
               <DialogFooter>
                 <Button variant="ghost" disabled={busy === "save"} onClick={() => setEditing(null)}>
                   {l.cancel}

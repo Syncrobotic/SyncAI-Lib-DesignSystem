@@ -25,6 +25,7 @@ import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 // Service coming due by hours run: a meter per robot that turns amber near its interval and red past it, overdue first.
 
@@ -232,11 +233,13 @@ export function MaintenanceDueContent({
           )}
         </div>
       )}
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <ResponsiveTable
           label={l.table}

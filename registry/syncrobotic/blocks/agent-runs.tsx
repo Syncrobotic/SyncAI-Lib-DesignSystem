@@ -22,6 +22,7 @@ import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 
 // What the AI agents did: each run's goal, trigger and state; one waiting for approval comes first with the only
@@ -255,18 +256,22 @@ export function AgentRunsContent({
         <span className="text-sm text-muted-foreground">{l.note}</span>
       </div>
 
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{l.errors[failure] ?? l.failedBody}</span>
-            <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-              {l.dismiss}
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <span>{l.errors[failure] ?? l.failedBody}</span>
+                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                  {l.dismiss}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <ResponsiveTable

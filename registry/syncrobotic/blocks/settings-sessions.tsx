@@ -27,6 +27,7 @@ import {
 } from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/registry/syncrobotic/ui/item"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 export type BrowserSession = {
@@ -216,11 +217,13 @@ export function SettingsSessionsContent({
       <p role="status" className="sr-only">
         {said}
       </p>
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-8">
+        {failure && (
+          <p role="alert" className="pt-8 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       <section aria-labelledby="sessions-title" className="flex flex-col gap-4">
         <SectionHeader

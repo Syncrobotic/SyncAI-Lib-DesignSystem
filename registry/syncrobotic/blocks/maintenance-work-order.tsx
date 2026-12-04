@@ -25,6 +25,7 @@ import {
 } from "@/registry/syncrobotic/ui/freshness-stamp"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 
 // A work order at the bench: steps as a checklist, parts used, notes, and sign-off that says why it is not ready yet.
@@ -286,11 +287,13 @@ export function MaintenanceWorkOrderContent({
                   {signed ? l.signedOff(order.signedOffBy!, order.robot) : left > 0 ? l.left(left) : l.ready}
                 </span>
               </div>
-              {failure && (
-                <p role="alert" className="text-sm text-danger">
-                  {failure}
-                </p>
-              )}
+              <Reveal open={!!failure} className="-mt-2">
+                {failure && (
+                  <p role="alert" className="pt-2 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
             </div>
           </div>
 

@@ -22,6 +22,7 @@ import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import {
@@ -341,11 +342,13 @@ export function WebhookDeliveriesContent({
         </div>
       </div>
 
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <div className="flex flex-col gap-2">
@@ -472,11 +475,13 @@ export function WebhookDeliveriesContent({
               </div>
             )}
           </DataState>
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          <Reveal open={!!failure} className="-mt-4">
+            {failure && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
           <SheetFooter>
             {open && onRedeliver && (mayWrite || denied === "disabled") && (
               <div className="flex flex-col gap-2">

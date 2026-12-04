@@ -40,6 +40,7 @@ import { Input } from "@/registry/syncrobotic/ui/input"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 
 // The queue of machines that enrolled themselves and the review of one: its claims beside the record, a name you give
@@ -690,18 +691,22 @@ function Review({
         </>
       )}
 
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{failure}</span>
-            <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-              {l.dismiss}
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <span>{failure}</span>
+                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                  {l.dismiss}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
 
       {(mayWrite || denied === "disabled") && (
         <div className="flex flex-wrap justify-end gap-2">

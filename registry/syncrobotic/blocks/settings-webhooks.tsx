@@ -35,6 +35,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import {
   Sheet,
@@ -394,11 +395,13 @@ function DeliveryRow({
         />
         <span className="sr-only">{open ? l.hideResponse : l.showResponse}</span>
       </button>
-      {open && (
-        <div id={id} className="animate-appear px-4 pb-4">
-          <CodeBlock code={d.response} title={l.response} wrap="words" copyLabel={l.copyResponse} />
-        </div>
-      )}
+      <Reveal open={open}>
+        {open && (
+          <div id={id} className="px-4 pb-4">
+            <CodeBlock code={d.response} title={l.response} wrap="words" copyLabel={l.copyResponse} />
+          </div>
+        )}
+      </Reveal>
     </li>
   )
 }
@@ -486,11 +489,13 @@ function AddEndpoint({
               />
             ))}
           </FieldSet>
-          {errors.form && (
-            <p role="alert" className="text-sm text-danger">
-              {errors.form}
-            </p>
-          )}
+          <Reveal open={!!errors.form} className="-mt-4">
+            {errors.form && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {errors.form}
+              </p>
+            )}
+          </Reveal>
         </form>
         <SheetFooter className="sm:flex-row-reverse">
           <Button type="submit" form="add-endpoint" loading={busy}>
@@ -692,11 +697,13 @@ export function SettingsWebhooksContent({
         {said}
       </p>
 
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       {secret && (
         <div role="status" className="flex animate-appear flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">

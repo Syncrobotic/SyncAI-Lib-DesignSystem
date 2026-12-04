@@ -34,6 +34,7 @@ import { Meter } from "@/registry/syncrobotic/ui/meter"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 export type InvoiceStatus = "paid" | "due" | "overdue"
@@ -431,11 +432,13 @@ export function SettingsBillingContent({
       <p role="status" className="sr-only">
         {said}
       </p>
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       <DataState state={shown} error={error} onRetry={onRetry} labels={l.data}>
         <div className="flex flex-col gap-4">

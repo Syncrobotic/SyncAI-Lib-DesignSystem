@@ -37,6 +37,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import {
   Table,
@@ -305,18 +306,22 @@ export function UsersRolesContent({
         </p>
         {state !== "forbidden" && inviteButton}
       </div>
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{failure}</span>
-            <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-              {l.dismiss}
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <span>{failure}</span>
+                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                  {l.dismiss}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <Table aria-label={l.table}>
           <TableHeader>

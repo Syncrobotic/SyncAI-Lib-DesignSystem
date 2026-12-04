@@ -8,6 +8,7 @@ import { errorCodeOf, isStepUpCancelled } from "@/registry/syncrobotic/hooks/use
 import { SlideToRelease } from "@/registry/syncrobotic/shell/slide-to-release"
 import { StopButton, type StopButtonLabels, type StopButtonState } from "@/registry/syncrobotic/shell/stop-button"
 import { AlarmList, type AlarmData } from "@/registry/syncrobotic/ui/alarm"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 // An operations console: what needs a person first, then the fleet's numbers and the robots, on one screen, with the
@@ -113,11 +114,13 @@ export function ConsoleOverviewContent({
       {(alarms.some((a) => a.active) || alarmsState !== "ready") && (
         <div className="flex flex-col gap-2">
           {onAcknowledge && !mayAcknowledge && <p className="text-sm text-muted-foreground">{l.acknowledgeDenied}</p>}
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          <Reveal open={!!failure} className="-mt-2">
+            {failure && (
+              <p role="alert" className="pt-2 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
           <AlarmList
             alarms={alarms}
             status={alarmsState}

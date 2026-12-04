@@ -19,6 +19,7 @@ import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { LoadMore } from "@/registry/syncrobotic/ui/load-more"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Stepper, StepperItem } from "@/registry/syncrobotic/ui/stepper"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
@@ -246,11 +247,13 @@ export function IncidentDetailContent({
                     </PermissionGate>
                   </div>
                 </div>
-                {failure && (
-                  <p role="alert" className="text-sm text-danger">
-                    {failure}
-                  </p>
-                )}
+                <Reveal open={!!failure} className="-mt-3">
+                  {failure && (
+                    <p role="alert" className="pt-3 text-sm text-danger">
+                      {failure}
+                    </p>
+                  )}
+                </Reveal>
               </form>
             )}
 

@@ -8,6 +8,7 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
 
 export type SignInLabels = {
@@ -219,11 +220,13 @@ export function SignInContent({
                 <Button size="lg" loading={busy === "sso"} onClick={() => void sso()}>
                   {l.sso}
                 </Button>
-                {ssoError && (
-                  <p role="alert" className="text-sm text-danger">
-                    {ssoError}
-                  </p>
-                )}
+                <Reveal open={!!ssoError} className="-mt-2">
+                  {ssoError && (
+                    <p role="alert" className="pt-2 text-sm text-danger">
+                      {ssoError}
+                    </p>
+                  )}
+                </Reveal>
               </div>
             )}
             {onSso && onEmail && (

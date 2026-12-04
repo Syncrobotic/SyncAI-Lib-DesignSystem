@@ -25,6 +25,7 @@ import {
 } from "@/registry/syncrobotic/ui/freshness-stamp"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 
 // A night's missions in lanes per robot: done muted, running blue, planned outlined, and a conflict explained in words.
@@ -242,13 +243,17 @@ export function MissionScheduleContent({
         </div>
       )}
 
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription>{l.errors[failure] ?? l.failedBody}</AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription>{l.errors[failure] ?? l.failedBody}</AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
 
       {!ready ? (
         <DataState state={state} error={error} onRetry={onRetry} labels={l.data} />

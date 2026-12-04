@@ -12,6 +12,7 @@ import {
   type DataStateKind,
   type DataStateLabels,
 } from "@/registry/syncrobotic/ui/data-state"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
@@ -230,11 +231,13 @@ export function SettingsNotificationsContent({
       </p>
       <section aria-labelledby={`${id}-title`} className="flex flex-col gap-3">
         <SectionHeader id={`${id}-title`} title={l.title} description={l.description} />
-        {failure && (
-          <p role="alert" className="text-sm text-danger">
-            {failure}
-          </p>
-        )}
+        <Reveal open={!!failure} className="-mt-3">
+          {failure && (
+            <p role="alert" className="pt-3 text-sm text-danger">
+              {failure}
+            </p>
+          )}
+        </Reveal>
         {readOnly && ready && (
           <p className="flex items-start gap-2 text-sm text-muted-foreground">
             <Lock aria-hidden="true" className="size-4 shrink-0" />
