@@ -1,4 +1,4 @@
-// @syncrobotic/point-cloud v0.66.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
+// @syncrobotic/point-cloud v0.71.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
 "use client"
 
 import * as React from "react"
@@ -99,7 +99,7 @@ const yawDegrees = (yaw: number) => ((Math.round((yaw * 180) / Math.PI) % 360) +
 
 export const defaultPointCloudLabels: PointCloudLabels = {
   viewName: "3D point cloud",
-  keys: "Drag to rotate, right-drag or two fingers to pan; the wheel or a pinch zooms once the view has focus. Arrow keys rotate, Shift with the arrows pans, plus and minus zoom, 0 resets the view.",
+  keys: "Drag to rotate, right-drag or two fingers to pan, twist two fingers to turn; the wheel or a pinch zooms once the view has focus. Arrow keys rotate, Shift with the arrows pans, plus and minus zoom, 0 resets the view.",
   count: (n) => (n === 1 ? "1 point" : `${formatCount(n)} points`),
   bounds: (b) =>
     `x ${fixed1(b.min[0])} to ${fixed1(b.max[0])} m forward, y ${fixed1(b.min[1])} to ${fixed1(b.max[1])} m left, z ${fixed1(b.min[2])} to ${fixed1(b.max[2])} m up`,
@@ -152,6 +152,8 @@ const KEY_PITCH = Math.PI / 18
 const KEY_ZOOM = 1.25
 /** Radians per pixel dragged. */
 const DRAG_TURN = 0.008
+// How far two fingers twist (radians, about 10°) before the cloud starts to turn with them.
+const TWIST_START = 0.17
 /** Steps for the ground grid, in metres. */
 const NICE = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]
 /** Colour stops sent to the shader, sampled from the theme's ramp. */
@@ -1360,6 +1362,9 @@ export function PointCloud({
   const pointerMap = React.useRef<Map<number, { x: number; y: number }> | null>(null)
   const held = () => (pointerMap.current ??= new Map())
   const panning = React.useRef(false)
+  // A two-finger twist turns the cloud about z, as maps do, once it passes TWIST_START: a pinch always twists a little,
+  // and the view should not wobble while it zooms. From there it follows the fingers, without a jump.
+  const twist = React.useRef({ total: 0, on: false })
   const onPointerDown = (e: React.PointerEvent) => {
     if (!interactive) return
     // The middle button would otherwise start the browser's autoscroll on Windows, which takes the drag away from the pan.
@@ -1381,9 +1386,22 @@ export function PointCloud({
       if (other) {
         const before = Math.hypot(prev.x - other.x, prev.y - other.y)
         const after = Math.hypot(p.x - other.x, p.y - other.y)
+        // Screen y points down, so a clockwise twist is a positive turn; a larger yaw turns the cloud clockwise too.
+        const turned = Math.atan2(p.y - other.y, p.x - other.x) - Math.atan2(prev.y - other.y, prev.x - other.x)
+        const d = Math.atan2(Math.sin(turned), Math.cos(turned))
+        const t = twist.current
+        t.total += d
+        let yaw = 0
+        if (t.on) yaw = d
+        else if (Math.abs(t.total) > TWIST_START) {
+          // Past the start: turn by what lies beyond it, so the cloud starts from where it is.
+          t.on = true
+          yaw = t.total - Math.sign(t.total) * TWIST_START
+        }
         // Each finger moves the midpoint by half its own move.
         const zoomed = zoomPointCloudCamera(r.camera, before > 0 ? after / before : 1)
-        r.setCamera(panPointCloudCamera(zoomed, (p.x - prev.x) / 2, (p.y - prev.y) / 2, r.viewHeight))
+        const moved = panPointCloudCamera(zoomed, (p.x - prev.x) / 2, (p.y - prev.y) / 2, r.viewHeight)
+        r.setCamera(yaw ? { ...moved, yaw: moved.yaw + yaw } : moved)
       }
     } else if (panning.current) r.setCamera(panPointCloudCamera(r.camera, p.x - prev.x, p.y - prev.y, r.viewHeight))
     else r.setCamera(orbitPointCloudCamera(r.camera, p.x - prev.x, p.y - prev.y))
@@ -1394,6 +1412,7 @@ export function PointCloud({
   const onPointerEnd = (e: React.PointerEvent) => {
     const pointers = held()
     pointers.delete(e.pointerId)
+    if (pointers.size < 2) twist.current = { total: 0, on: false }
     if (pointers.size === 0) panning.current = false
   }
 

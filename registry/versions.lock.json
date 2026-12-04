@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.70.0",
-    "hash": "f55d2f83206b85ad"
+    "version": "0.71.0",
+    "hash": "9d67435ddc14dc43"
   },
   "ros": {
     "version": "0.64.0",
@@ -508,12 +508,12 @@
     "hash": "bb311276105615df"
   },
   "point-cloud": {
-    "version": "0.66.0",
-    "hash": "c4468010b5cf08ff"
+    "version": "0.71.0",
+    "hash": "f844e145163a54e5"
   },
   "robot-model": {
-    "version": "0.64.0",
-    "hash": "2e0aeacc4fbbd60d"
+    "version": "0.71.0",
+    "hash": "ed4e76aef9f1537d"
   },
   "viewport-overlay": {
     "version": "0.64.0",

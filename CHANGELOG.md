@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+- **`point-cloud` 0.71.0, `robot-model` 0.71.0:** two fingers twisted turn the view about the vertical, as map apps do on an iPad: the cloud or model follows the fingers. The turn starts once the twist passes about 10°, so the small twist in every pinch does not wobble the view while it zooms, and from there it follows without a jump. Pinch to zoom and two-finger pan are unchanged; the spoken keys hint names the twist. `robot-model` exports `twistTurn`.
+- **`labels-zh-tw` 0.71.0:** the two keys hints mention the twist (兩指轉動可旋轉方向).
+
 ## 0.70.0 · 2026-12-03
 
 Four requests from Annotator: a point tool for annotated-image, photo-app picking in image-grid, a translated notifications region and a breadcrumb that fits a phone.
