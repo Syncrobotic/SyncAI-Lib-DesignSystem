@@ -219,6 +219,16 @@ describe("ActionRailShell danger primary", () => {
     rail({ label: "Start patrol" }, [{ label: "Delete this job", tone: "danger", disabled: true }])
     expect(button("Delete this job").className).not.toMatch(/danger/)
   })
+
+  it("keeps a danger secondary danger in the phone menu, after a separator", () => {
+    rail({ label: "Start patrol" }, [{ label: "Help" }, { label: "Delete this job", tone: "danger" }])
+    const more = screen.getByRole("button", { name: /more/i })
+    fireEvent.pointerDown(more, { button: 0, ctrlKey: false, pointerType: "mouse" })
+    const item = screen.getByRole("menuitem", { name: "Delete this job" })
+    expect(item.className).toMatch(/text-danger/)
+    expect(screen.getByRole("menuitem", { name: "Help" }).className).not.toMatch(/danger/)
+    expect(screen.getAllByRole("separator")).toHaveLength(1)
+  })
 })
 
 describe("ActionRailShell as a workspace (#343, #312)", () => {
