@@ -1,4 +1,4 @@
-// @syncrobotic/choice-field v0.64.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
+// @syncrobotic/choice-field v0.73.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
 "use client"
 
 import * as React from "react"

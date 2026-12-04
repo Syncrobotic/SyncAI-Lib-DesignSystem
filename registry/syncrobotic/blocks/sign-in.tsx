@@ -1,4 +1,4 @@
-// @syncrobotic/sign-in v0.64.0 · update: npx shadcn add @syncrobotic/sign-in --overwrite
+// @syncrobotic/sign-in v0.73.0 · update: npx shadcn add @syncrobotic/sign-in --overwrite
 "use client"
 
 import * as React from "react"

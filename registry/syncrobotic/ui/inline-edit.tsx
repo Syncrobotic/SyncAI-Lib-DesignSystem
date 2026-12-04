@@ -1,4 +1,4 @@
-// @syncrobotic/inline-edit v0.69.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
+// @syncrobotic/inline-edit v0.73.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
 "use client"
 
 import * as React from "react"

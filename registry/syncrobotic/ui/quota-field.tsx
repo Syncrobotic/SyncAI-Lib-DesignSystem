@@ -1,4 +1,4 @@
-// @syncrobotic/quota-field v0.64.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
+// @syncrobotic/quota-field v0.73.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
 "use client"
 
 import * as React from "react"

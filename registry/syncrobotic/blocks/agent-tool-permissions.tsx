@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions v0.64.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.73.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"

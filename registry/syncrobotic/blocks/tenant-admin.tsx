@@ -1,4 +1,4 @@
-// @syncrobotic/tenant-admin v0.64.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
+// @syncrobotic/tenant-admin v0.73.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
 "use client"
 
 import * as React from "react"

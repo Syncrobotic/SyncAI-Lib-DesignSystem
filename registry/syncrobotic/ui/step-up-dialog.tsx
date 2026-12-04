@@ -1,4 +1,4 @@
-// @syncrobotic/step-up-dialog v0.64.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
+// @syncrobotic/step-up-dialog v0.73.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
 "use client"
 
 import * as React from "react"

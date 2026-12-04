@@ -1,4 +1,4 @@
-// @syncrobotic/review-queue v0.64.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
+// @syncrobotic/review-queue v0.73.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
 "use client"
 
 import * as React from "react"

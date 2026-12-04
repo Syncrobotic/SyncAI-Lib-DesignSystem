@@ -1,4 +1,4 @@
-// @syncrobotic/offline-licence v0.64.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
+// @syncrobotic/offline-licence v0.73.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
 "use client"
 
 import * as React from "react"

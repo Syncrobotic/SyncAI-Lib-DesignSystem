@@ -1,4 +1,4 @@
-// @syncrobotic/settings-sessions v0.64.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
+// @syncrobotic/settings-sessions v0.73.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
 "use client"
 
 import * as React from "react"

@@ -1,4 +1,4 @@
-// @syncrobotic/prompt-composer v0.64.0 · update: npx shadcn add @syncrobotic/prompt-composer --overwrite
+// @syncrobotic/prompt-composer v0.73.0 · update: npx shadcn add @syncrobotic/prompt-composer --overwrite
 "use client"
 
 import * as React from "react"

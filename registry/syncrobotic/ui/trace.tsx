@@ -1,4 +1,4 @@
-// @syncrobotic/trace v0.64.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.73.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"

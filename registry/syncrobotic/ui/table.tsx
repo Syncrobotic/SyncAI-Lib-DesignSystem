@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.72.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.73.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"

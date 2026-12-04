@@ -1,4 +1,4 @@
-// @syncrobotic/project-members v0.64.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
+// @syncrobotic/project-members v0.73.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
 "use client"
 
 import * as React from "react"

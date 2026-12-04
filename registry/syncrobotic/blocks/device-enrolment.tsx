@@ -1,4 +1,4 @@
-// @syncrobotic/device-enrolment v0.64.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
+// @syncrobotic/device-enrolment v0.73.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
 "use client"
 
 import * as React from "react"

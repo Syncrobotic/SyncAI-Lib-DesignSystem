@@ -1,4 +1,4 @@
-// @syncrobotic/all-or-some-field v0.64.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
+// @syncrobotic/all-or-some-field v0.73.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
 "use client"
 
 import * as React from "react"

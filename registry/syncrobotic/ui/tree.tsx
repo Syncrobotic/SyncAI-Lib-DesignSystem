@@ -1,4 +1,4 @@
-// @syncrobotic/tree v0.64.0 · update: npx shadcn add @syncrobotic/tree --overwrite
+// @syncrobotic/tree v0.73.0 · update: npx shadcn add @syncrobotic/tree --overwrite
 "use client"
 
 import * as React from "react"
