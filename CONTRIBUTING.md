@@ -106,7 +106,7 @@ Every block sets `meta.status` (`"beta"` until a product has shipped it) and `me
 - A block that loads takes a data state (`state`: loading, ready, error, forbidden) with `onRetry`, and an error as `{ code, message }`. A block that writes takes what the viewer may do (`can`, or `readOnly`) and shows a disabled action with its reason.
 - Its words are props (`labels`), so a product can translate it.
 
-A shell or a page with nothing to load (a status page) is controlled when every element comes from props.
+A shell, a page with nothing to load (a status page), or one surface with no frame around it to split off (the document editor) is controlled when every element comes from props; its export is the content.
 
 ## Demos
 

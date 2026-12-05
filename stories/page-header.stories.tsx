@@ -111,3 +111,22 @@ export const PageHeaderWithStatus: S = {
     />
   ),
 }
+
+/** Under an app shell's top bar: a 16 px title, and an action that shares its centre line. */
+export const PageHeaderShellWithAction: S = {
+  render: () => (
+    <PageHeader
+      as="h2"
+      size="shell"
+      title="Warehouse scans, March"
+      status={<InlineStatus status="done">Ready</InlineStatus>}
+      badges={<Badge tone="outline">v3</Badge>}
+      description="Lidar sweeps of aisles 1 to 12, labelled for pallets and people."
+      actions={
+        <Button variant="outline">
+          <Download aria-hidden="true" /> How to get it
+        </Button>
+      }
+    />
+  ),
+}

@@ -255,6 +255,21 @@ describe("DataGrid", () => {
     expect(headers()[0].style.width).toBe("200px")
   })
 
+  it("onEnd: the edge follows the pointer while dragged and the column takes its width on release", async () => {
+    render(<Grid options={{ enableColumnResizing: true, columnResizeMode: "onEnd" }} />)
+    fireEvent.mouseDown(screen.getAllByRole("separator")[0], { clientX: 200 })
+    fireEvent.mouseMove(document, { clientX: 260 })
+    await flush()
+    expect((screen.getAllByRole("separator")[0].firstElementChild as HTMLElement).style.transform).toBe(
+      "translateX(60px)",
+    )
+    expect(headers()[0].style.width).toBe("200px")
+    fireEvent.mouseUp(document, { clientX: 260 })
+    await flush()
+    expect((screen.getAllByRole("separator")[0].firstElementChild as HTMLElement).style.transform).toBe("")
+    expect(headers()[0].style.width).toBe("260px")
+  })
+
   it("writes the totals in a footer", () => {
     render(<Grid data={six} cols={withTotals} />)
     // Two footer rows: the one under the columns, and the one-line summary shown instead when the grid scrolls sideways.

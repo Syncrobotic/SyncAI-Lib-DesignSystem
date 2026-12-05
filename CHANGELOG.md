@@ -2,6 +2,23 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.74.0 · 2026-12-05
+
+### Added
+- **`document-editor` 0.74.0 (beta, new block):** a document editor on Tiptap for notes, procedures and release notes. A toolbar that stays above the text (undo, redo, text style, bold, italic, underline, strikethrough, inline code, link, highlight, bulleted, numbered and check lists, quote, code block, divider, alignment, and a document menu), each button named, pressed while its style applies and showing its shortcut; Markdown typed at the start of a line formats it; `/` opens a menu of blocks; `@` mentions people from your `mentions` search; a footer with word and character counts, reading time, your save state (`status`) and a shortcuts list. Highlights come in five colours kept as ids (`data-color`), drawn from the theme's tokens in light and dark. The document menu switches between editing and viewing, copies the document as HTML or text, and clears it behind a confirm, with Undo in a toast. Links take a web address, an email or a phone number and refuse anything else. `onChange` gives JSON, HTML and text; `readOnly` keeps the toolbar disabled with `readOnlyReason`; `state` shows a skeleton, an error or no access. Needs `@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-list`, `@tiptap/extensions`, `@tiptap/extension-highlight`, `@tiptap/extension-text-align`, `@tiptap/extension-mention` and `@tiptap/suggestion` 3; zh-TW words in `documentEditorLabels`.
+- **`inline-edit` 0.74.0:** `multiline` for text of several lines (a guideline, a note): it wraps at rest, as tall as it is, and a click, Enter or F2 opens a textarea in the same box that grows as it is typed. Enter starts a new line; ⌘/Ctrl+Enter or leaving the field saves; Esc puts it back. `maxRows` caps how tall it grows before it scrolls, and an emptied text saves as empty. `placeholder`, for both forms, shows muted while the value is empty. Issue #578.
+- **`action-rail-shell` 0.74.0:** `header`, the rail's head row from 1024 px: as tall as a column's head (ActionRailColumnHeader) with the same hairline, so the rail's line and the content's run at one height; an empty title keeps the row. `stepTrailing` puts one icon button (help) at the end of the step's title, centred on it, without making the line taller. Issue #588 (it replaces #584's trailing slot, never released).
+
+### Changed
+- **`action-rail-shell` 0.74.0:** the step's title stays on one line at every width, cut with an ellipsis and shown whole in a tooltip on hover, so the primary sits at the same height on every page. Issue #588.
+
+### Fixed
+- **`page-header` 0.74.0:** with `size="shell"` and `actions`, from 640 px the actions stay beside the title (its column narrows instead of pushing them under it) and the title's line takes a button's height and centres on it, so a default or small button shares the title's centre line. On a phone they wrap under the title as before, adding nothing above it. Issue #577.
+- **`table` 0.74.0, `responsive-table` 0.74.0:** `bare` now draws no header band, body fill or rounding, only the hairlines between rows. New `flush`, with `bare` in a padded surface: the table and the phone list reach 16 px into its padding, so their text lines up with the surface's own while a selected row keeps its bar. A `p-0` card that is the table's frame takes `bare` alone. responsive-table needs table 0.74.0 and the 0.73.0 theme for the selected-row bar. Issue #583.
+- **`toast` 0.74.0:** screen readers no longer hear a literal `{hotkey}` before every toast: the label's placeholder is dropped from the announcement and kept in the region's name. Issue #585.
+- **`waypoint-editor` 0.74.0:** a waypoint selected on arrival (`defaultSelected` or `selected`) no longer scrolls the page to the editor when it mounts; only a selection made later brings its row into view.
+- **`data-grid` 0.74.0:** with `columnResizeMode: "onEnd"` (TanStack's default) a dragged column edge now follows the pointer until release instead of standing still; the docs examples resize on change, so the column follows the pointer.
+
 ## 0.73.0 · 2026-12-05
 
 ### Added

@@ -1,4 +1,4 @@
-// @syncrobotic/page-header v0.73.0 · update: npx shadcn add @syncrobotic/page-header --overwrite
+// @syncrobotic/page-header v0.74.0 · update: npx shadcn add @syncrobotic/page-header --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -46,14 +46,18 @@ export function PageHeader({
   className?: string
 }) {
   const heading = cn("font-bold text-balance", size === "shell" ? "text-base" : "text-3xl tracking-tight")
+  // A 16 px title line is shorter than a button. From sm the actions stay beside the title (the title's column narrows
+  // instead of pushing them under it), and the title's line takes a button's height and centres on it, as do the actions.
+  // On a phone they wrap under the title as before, and the line keeps its own height, so nothing is added above it.
+  const line = size === "shell" && actions ? "sm:min-h-(--h-md) sm:items-center" : undefined
   return (
     <header data-slot="page-header" className={cn("flex flex-col gap-3 pb-6", className)}>
       {breadcrumb}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex max-w-3xl min-w-0 flex-col gap-2">
+        <div className={cn("flex max-w-3xl min-w-0 flex-col gap-2", line && "sm:flex-1")}>
           {status || badges ? (
             // The status, then the badges, sit on the title's line after it, and wrap under it on a narrow screen.
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className={cn("flex flex-wrap items-center gap-x-3 gap-y-1", line)}>
               <Heading className={heading}>{title}</Heading>
               {status && (
                 <span data-slot="page-header-status" className="inline-flex">
@@ -67,11 +71,11 @@ export function PageHeader({
               )}
             </div>
           ) : (
-            <Heading className={heading}>{title}</Heading>
+            <Heading className={cn(heading, line && "sm:flex", line)}>{title}</Heading>
           )}
           {description && <p className="text-base text-pretty text-muted-foreground">{description}</p>}
         </div>
-        {actions && <div className="flex shrink-0 flex-wrap gap-2">{actions}</div>}
+        {actions && <div className={cn("flex shrink-0 flex-wrap gap-2", line)}>{actions}</div>}
       </div>
       {meta && (
         <div role="list" aria-label={metaLabel} className="flex flex-wrap items-center gap-2">

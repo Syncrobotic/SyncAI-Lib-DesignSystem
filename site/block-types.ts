@@ -227,6 +227,25 @@ export const blockTypes: BlockType[] = [
     ],
   },
   {
+    slug: "rich-text",
+    title: "Rich text",
+    group: "Patterns",
+    description: "Writing longer text with formatting: notes, procedures, release notes, a dataset's readme.",
+    use: ["A document someone writes and others read: a procedure, a handover note, release notes."],
+    instead: [
+      "A line or two of plain text: the Textarea component.",
+      "A message to an agent: the Prompt composer component.",
+      "Showing text that is already written: the Markdown component.",
+    ],
+    rules: [
+      "The toolbar stays above the text as it scrolls; each button is named, says its shortcut and is pressed while its style applies.",
+      "Markdown typed at the start of a line formats it; the footer lists those rules and the shortcuts.",
+      "A link is a web address, an email or a phone number, never a script.",
+      "Read-only keeps the toolbar, disabled, with the reason under it.",
+      "DocumentEditor keeps the document as you type: open it with `defaultContent`, save what `onChange` gives you (debounced), show the save in `status`.",
+    ],
+  },
+  {
     slug: "wizard",
     title: "Wizard",
     group: "Patterns",
@@ -692,6 +711,7 @@ export const placement: Record<string, { type: string; fit: "screen" | "content"
   "settings-webhooks": { type: "integrations", fit: "content" },
   "settings-sessions": { type: "settings", fit: "content" },
   "record-form": { type: "form", fit: "screen" },
+  "document-editor": { type: "rich-text", fit: "content" },
   "status-pages": { type: "states", fit: "content" },
   "marketing-hero": { type: "landing", fit: "content" },
   "dialog-confirm-destructive": { type: "confirm-destructive", fit: "screen" },

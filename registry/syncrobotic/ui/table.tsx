@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.73.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.74.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -51,7 +51,8 @@ export function scrollFadeMask(
 
 /**
  * Dense data for dashboards; numbers are tabular, right-align numeric columns. Give phones their own layout first; a table
- * that still scrolls fades on the hidden side. `bare` inside a surface: only the hairlines between rows, so edges never nest.
+ * that still scrolls fades on the hidden side. `bare` inside a surface: only the hairlines between rows, so edges never nest;
+ * add `flush` in a padded surface, so its text lines up with the surface's own.
  * `stickyFirstColumn` keeps the row's name in view while a wide table scrolls sideways.
  */
 export type TableLabels = {
@@ -68,12 +69,24 @@ export const defaultTableLabels: TableLabels = { region: "Table" }
 export function Table({
   className,
   bare,
+  flush,
   stickyFirstColumn,
   label,
   labels,
   ...props
 }: React.ComponentProps<"table"> & {
+  /**
+   * Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows.
+   * In a surface with no padding of its own (a `p-0` card that is the table's frame) the cells' padding keeps the text
+   * off its edge.
+   */
   bare?: boolean
+  /**
+   * With `bare`, in a surface with 16 px of padding or more: the table reaches 16 px into that padding on each side, so
+   * the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the
+   * surface's content.
+   */
+  flush?: boolean
   /**
    * The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the
    * rows have moved under it; the fade starts after it.
@@ -119,7 +132,10 @@ export function Table({
     <div
       data-slot="table-frame"
       data-bare={bare || undefined}
-      className="relative w-full rounded-md ring-1 ring-border has-[>[data-slot=table-container]:focus-visible]:outline-2 has-[>[data-slot=table-container]:focus-visible]:outline-offset-2 has-[>[data-slot=table-container]:focus-visible]:outline-ring data-bare:ring-0"
+      className={cn(
+        "relative rounded-md ring-1 ring-border has-[>[data-slot=table-container]:focus-visible]:outline-2 has-[>[data-slot=table-container]:focus-visible]:outline-offset-2 has-[>[data-slot=table-container]:focus-visible]:outline-ring",
+        bare ? cn("rounded-none ring-0", flush && "-mx-4") : "w-full",
+      )}
     >
       <div
         ref={scroller}
@@ -142,7 +158,8 @@ export function Table({
         }
         // focus-ring: the frame around it draws the ring (has-[…:focus-visible]), so the fade does not hide it.
         className={cn(
-          "relative w-full overflow-x-auto rounded-md outline-none",
+          "relative w-full overflow-x-auto outline-none",
+          !bare && "rounded-md",
           stickyFirstColumn && "scroll-ps-(--fade-start)",
         )}
       >
@@ -152,11 +169,14 @@ export function Table({
           data-scrolled={(stickyFirstColumn && edges.start) || undefined}
           className={cn(
             "w-full caption-bottom text-sm",
+            // Bare: the surface shows through the header and the rows; the header keeps its small muted words and hairline.
+            bare && "[&_tbody]:bg-transparent [&_thead]:bg-transparent",
             // Opaque, on the row's own background, so the columns scroll behind it. The hairline is drawn by the cell
             // (a collapsed border would stay with the table), and only once something is behind it.
             stickyFirstColumn && [
               "[&_tr>:first-child]:sticky [&_tr>:first-child]:start-0 [&_tr>:first-child]:z-1",
-              "[&_tbody_tr>:first-child]:bg-card [&_thead_tr>:first-child]:bg-muted [&_tr[data-state=selected]>:first-child]:bg-accent",
+              "[&_tbody_tr>:first-child]:bg-card [&_tr[data-state=selected]>:first-child]:bg-accent",
+              bare ? "[&_thead_tr>:first-child]:bg-card" : "[&_thead_tr>:first-child]:bg-muted",
               "data-scrolled:[&_tr>:first-child]:after:absolute data-scrolled:[&_tr>:first-child]:after:inset-y-0 data-scrolled:[&_tr>:first-child]:after:end-0 data-scrolled:[&_tr>:first-child]:after:w-px data-scrolled:[&_tr>:first-child]:after:bg-border",
             ],
             className,

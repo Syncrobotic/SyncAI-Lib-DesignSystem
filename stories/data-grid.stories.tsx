@@ -166,6 +166,8 @@ function useGrid(
     state: { sorting },
     onSortingChange: setSorting,
     getRowId: (r) => r.id,
+    // Columns follow the pointer while an edge is dragged; TanStack's default sizes them on release.
+    columnResizeMode: "onChange",
     initialState: { pagination: { pageSize: 8, pageIndex: 0 } },
     ...extra,
   })
