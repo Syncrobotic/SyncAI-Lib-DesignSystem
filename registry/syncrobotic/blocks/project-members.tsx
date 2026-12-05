@@ -370,7 +370,8 @@ export function ProjectMembersContent({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="px-2 sm:px-4">
+                  {/* The owner's hint wraps in the column's width; a nowrap cell would widen it and push the actions off a phone. */}
+                  <TableCell className="px-2 whitespace-normal sm:px-4">
                     {mayWrite && !locked ? (
                       <Select value={u.roleId} onValueChange={(v) => void run(() => onRoleChange(u, v))}>
                         <SelectTrigger aria-label={l.roleOf(who)} className="h-(--h-sm)">
