@@ -1,4 +1,4 @@
-// @syncrobotic/tenant-admin v0.64.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
+// @syncrobotic/tenant-admin v0.73.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,6 +42,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle }
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { QuotaField, type QuotaFieldLabels } from "@/registry/syncrobotic/ui/quota-field"
+import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import {
   Table,
@@ -299,12 +300,14 @@ export function TenantAdminContent({
           )}
         </div>
 
-        {failure && !editing && (
-          <p role="alert" className="flex items-start gap-2 text-sm text-danger">
-            <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-            {failure}
-          </p>
-        )}
+        <Reveal open={!!failure && !editing} className="-mt-4">
+          {failure && !editing && (
+            <p role="alert" className="flex items-start gap-2 pt-4 text-sm text-danger">
+              <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+              {failure}
+            </p>
+          )}
+        </Reveal>
 
         <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
           <Table aria-label={l.table}>
@@ -404,58 +407,67 @@ export function TenantAdminContent({
         )}
       </section>
 
-      {ready && deleted.length > 0 && (
-        <section aria-labelledby="tenant-admin-deleted" className="flex flex-col gap-3">
-          <SectionHeader
-            id="tenant-admin-deleted"
-            title={l.deleted}
-            description={l.deletedBody}
-            count={deleted.length}
-            locale={locale}
-          />
-          <Card className="gap-0 p-0">
-            <ItemGroup className="gap-0">
-              {deleted.map((p) => {
-                const closed = (toTime(p.restorableUntil) ?? 0) <= at
-                return (
-                  <Item
-                    key={p.id}
-                    role="listitem"
-                    className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0"
-                  >
-                    <ItemContent>
-                      <ItemTitle>{p.name}</ItemTitle>
-                      <ItemDescription className="line-clamp-none text-xs">
-                        {l.deletedBy(date(p.deletedAt), p.deletedBy)} ·{" "}
-                        <span data-slot="tenant-admin-restorable">{l.restorableUntil(date(p.restorableUntil))}</span>
-                      </ItemDescription>
-                    </ItemContent>
-                    {onRestore && (mayWrite || denied === "disabled") && (
-                      <ItemActions>
-                        <PermissionGate
-                          allowed={mayWrite && !closed}
-                          mode="disabled"
-                          reason={!mayWrite ? l.denied : l.closed}
+      {/* The list follows its height as projects are restored, and the section folds shut with the last one. */}
+      {ready && (
+        <Reveal open={deleted.length > 0} className="-mt-6">
+          {deleted.length > 0 && (
+            <section aria-labelledby="tenant-admin-deleted" className="flex flex-col gap-3 pt-6">
+              <SectionHeader
+                id="tenant-admin-deleted"
+                title={l.deleted}
+                description={l.deletedBody}
+                count={deleted.length}
+                locale={locale}
+              />
+              <Card className="gap-0 p-0">
+                <AnimatedHeight>
+                  <ItemGroup className="gap-0">
+                    {deleted.map((p) => {
+                      const closed = (toTime(p.restorableUntil) ?? 0) <= at
+                      return (
+                        <Item
+                          key={p.id}
+                          role="listitem"
+                          className="flex-wrap rounded-none border-b border-border px-4 last:border-b-0"
                         >
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            loading={busy === p.id}
-                            aria-label={l.restoreName(p.name)}
-                            onClick={() => void restore(p)}
-                          >
-                            <Undo2 aria-hidden="true" />
-                            {l.restore}
-                          </Button>
-                        </PermissionGate>
-                      </ItemActions>
-                    )}
-                  </Item>
-                )
-              })}
-            </ItemGroup>
-          </Card>
-        </section>
+                          <ItemContent>
+                            <ItemTitle>{p.name}</ItemTitle>
+                            <ItemDescription className="line-clamp-none text-xs">
+                              {l.deletedBy(date(p.deletedAt), p.deletedBy)} ·{" "}
+                              <span data-slot="tenant-admin-restorable">
+                                {l.restorableUntil(date(p.restorableUntil))}
+                              </span>
+                            </ItemDescription>
+                          </ItemContent>
+                          {onRestore && (mayWrite || denied === "disabled") && (
+                            <ItemActions>
+                              <PermissionGate
+                                allowed={mayWrite && !closed}
+                                mode="disabled"
+                                reason={!mayWrite ? l.denied : l.closed}
+                              >
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  loading={busy === p.id}
+                                  aria-label={l.restoreName(p.name)}
+                                  onClick={() => void restore(p)}
+                                >
+                                  <Undo2 aria-hidden="true" />
+                                  {l.restore}
+                                </Button>
+                              </PermissionGate>
+                            </ItemActions>
+                          )}
+                        </Item>
+                      )
+                    })}
+                  </ItemGroup>
+                </AnimatedHeight>
+              </Card>
+            </section>
+          )}
+        </Reveal>
       )}
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && busy !== "save" && setEditing(null)}>
@@ -487,11 +499,13 @@ export function TenantAdminContent({
                   labels={l.field}
                 />
               )}
-              {failure && (
-                <p role="alert" className="text-sm text-danger">
-                  {failure}
-                </p>
-              )}
+              <Reveal open={!!failure} className="-mt-4">
+                {failure && (
+                  <p role="alert" className="pt-4 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
               <DialogFooter>
                 <Button variant="ghost" disabled={busy === "save"} onClick={() => setEditing(null)}>
                   {l.cancel}

@@ -1,4 +1,4 @@
-// @syncrobotic/calendar v0.64.0 · update: npx shadcn add @syncrobotic/calendar --overwrite
+// @syncrobotic/calendar v0.73.0 · update: npx shadcn add @syncrobotic/calendar --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,6 +42,8 @@ export function Calendar({
       labels={{ ...(props.locale?.labels?.labelDayButton ? {} : { labelDayButton }), ...labels }}
       data-slot="calendar"
       showOutsideDays={outside}
+      // Every month six weeks tall, so paging from a five-week month to a six-week one never moves what is under it.
+      fixedWeeks
       weekStartsOn={weekStartsOn}
       className={cn("w-fit text-sm", className)}
       classNames={{

@@ -1,4 +1,4 @@
-// @syncrobotic/streaming-text v0.64.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
+// @syncrobotic/streaming-text v0.73.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,6 +6,7 @@ import { ChevronDown, ChevronRight, CircleAlert, CircleCheck, CircleStop } from 
 import { cn } from "@/lib/utils"
 import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { Button } from "@/registry/syncrobotic/ui/button"
+import { Collapsible, CollapsibleContent } from "@/registry/syncrobotic/ui/collapsible"
 import { Markdown, markdownToText, type MarkdownProps } from "@/registry/syncrobotic/ui/markdown"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
@@ -328,31 +329,28 @@ export function StreamingText({
       </div>
 
       {reasoning && (
-        <div data-slot="streaming-text-reasoning" className="flex flex-col items-start gap-2">
+        <Collapsible open={open} onOpenChange={setOpen} data-slot="streaming-text-reasoning" className="flex flex-col">
           <Button
             size="sm"
             variant="ghost"
             aria-expanded={open}
             aria-controls={`${id}-reasoning`}
             onClick={() => setOpen((o) => !o)}
-            className="-ml-3 text-muted-foreground"
+            className="-ml-3 self-start text-muted-foreground"
           >
             {open ? <ChevronDown aria-hidden="true" /> : <ChevronRight aria-hidden="true" />}
             {l.reasoningToggle}
           </Button>
-          {open && (
-            <div
-              id={`${id}-reasoning`}
-              className="flex w-full min-w-0 flex-col gap-2 border-l-2 border-border pl-3 text-sm text-muted-foreground"
-            >
+          <CollapsibleContent id={`${id}-reasoning`}>
+            <div className="flex w-full min-w-0 flex-col gap-2 border-l-2 border-border pl-3 text-sm text-muted-foreground">
               {paragraphs(reasoning).map((p, i) => (
                 <p key={i} className="break-words whitespace-pre-wrap">
                   {p}
                 </p>
               ))}
             </div>
-          )}
-        </div>
+          </CollapsibleContent>
+        </Collapsible>
       )}
 
       {!empty && (

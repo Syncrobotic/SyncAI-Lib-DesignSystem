@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.72.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.73.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncrobotic/ui/resizable"
@@ -38,6 +39,12 @@ export type RailAction = {
   disabled?: boolean
   /** Why it is disabled, said under the button. Say it whenever `disabled` is set. */
   disabledReason?: string
+  /**
+   * A secondary only: a sentence more about it (it asks before it acts), shown in a tooltip on hover and focus, read by
+   * assistive tech, and under the label in the phones' menu. Touch screens show no tooltip, so never put here what the
+   * operator must know before pressing: say that in the confirmation.
+   */
+  hint?: string
   /**
    * `danger` for a step whose consequence raises an alarm or cannot be taken back (sound a site alarm, delete a job).
    * The primary takes a danger tint with a danger edge and words, never solid red, which is the emergency stop's alone;
@@ -208,6 +215,11 @@ type ActionRailShellProps = {
   primary: RailAction
   /** A few related small actions. On phones they move into a menu beside the primary. */
   secondary?: RailAction[]
+  /**
+   * The secondary rows' height: `md` (44 px) or `sm`, 36 px with a mouse or trackpad for a rail with several rows on a
+   * short screen. On any touch screen `sm` is 44 px too.
+   */
+  secondarySize?: "sm" | "md"
   /** Name of the phones' menu button. Default "More actions". */
   moreLabel?: string
   /** Swap in your router's link (e.g. next/link). */
@@ -269,6 +281,17 @@ export function ActionRailColumnHeader({
   )
 }
 
+// A phone menu item's words: its label, and its hint under it, where no tooltip shows.
+function MenuWords({ label, hint }: { label: string; hint?: string }) {
+  if (!hint) return <>{label}</>
+  return (
+    <span className="flex flex-col">
+      {label}
+      <span className="text-xs text-muted-foreground">{hint}</span>
+    </span>
+  )
+}
+
 /**
  * A task page: the next step alone in a right column (one primary button, a few actions), a phone bottom bar, or a
  * full-screen workspace. Not a product's frame; full screen, `logo` shows the product. Inside an app shell it is the
@@ -292,6 +315,7 @@ export function ActionRailShell({
   stepLabel,
   primary,
   secondary = [],
+  secondarySize = "md",
   moreLabel,
   linkAs: Link = "a",
   labels,
@@ -466,7 +490,7 @@ export function ActionRailShell({
     )
     const props = {
       variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
-      size: primaryAction ? ("lg" as const) : ("md" as const),
+      size: primaryAction ? ("lg" as const) : secondarySize,
       className: cn(
         primaryAction ? "w-full" : "w-full justify-start",
         danger && "bg-danger-subtle hover:bg-danger-subtle hover:ring-2",
@@ -476,25 +500,46 @@ export function ActionRailShell({
       "data-tone": danger || dangerSecondary ? "danger" : undefined,
       "aria-keyshortcuts": shortcut?.aria,
     }
-    if (a.href && !a.disabled)
-      return (
-        <Button key={key} asChild {...props}>
+    const hint = !primaryAction && a.hint ? a.hint : undefined
+    const hintId = hint ? `${reasonId}-${key}` : undefined
+    const button =
+      a.href && !a.disabled ? (
+        <Button key={key} asChild {...props} aria-describedby={hintId}>
           <Link href={a.href} onClick={a.onSelect}>
             {content}
           </Link>
         </Button>
+      ) : (
+        <Button
+          key={key}
+          {...props}
+          onClick={a.onSelect}
+          disabled={a.disabled}
+          loading={a.loading}
+          aria-describedby={primaryAction && a.disabled && a.disabledReason ? reasonId : hintId}
+        >
+          {content}
+        </Button>
       )
+    if (!hint) return button
+    // The description is always on the button for assistive tech; the tooltip only shows it to a pointer or the keys.
+    // Its trigger is a wrapper, so Radix's own aria-describedby does not make a reader say the hint twice.
     return (
-      <Button
-        key={key}
-        {...props}
-        onClick={a.onSelect}
-        disabled={a.disabled}
-        loading={a.loading}
-        aria-describedby={primaryAction && a.disabled && a.disabledReason ? reasonId : undefined}
-      >
-        {content}
-      </Button>
+      <React.Fragment key={key}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <span data-slot="action-rail-hint" className="flex flex-col">
+              {button}
+            </span>
+          </TooltipTrigger>
+          <TooltipContent side="left" aria-hidden="true">
+            {hint}
+          </TooltipContent>
+        </Tooltip>
+        <span id={hintId} hidden>
+          {hint}
+        </span>
+      </React.Fragment>
     )
   }
 
@@ -606,16 +651,20 @@ export function ActionRailShell({
                     disabled={a.disabled}
                     destructive={a.tone === "danger" && !a.disabled}
                     onSelect={a.onSelect}
+                    // A hint is a second line here, where no tooltip shows: the label stays the item's name.
+                    aria-label={a.hint ? a.label : undefined}
+                    aria-description={a.hint}
+                    className={a.hint ? "h-auto min-h-(--h-md) py-2" : undefined}
                   >
                     {a.href && !a.disabled ? (
                       <Link href={a.href}>
                         {a.icon && <a.icon aria-hidden="true" />}
-                        {a.label}
+                        <MenuWords label={a.label} hint={a.hint} />
                       </Link>
                     ) : (
                       <>
                         {a.icon && <a.icon aria-hidden="true" />}
-                        {a.label}
+                        <MenuWords label={a.label} hint={a.hint} />
                       </>
                     )}
                   </DropdownMenuItem>

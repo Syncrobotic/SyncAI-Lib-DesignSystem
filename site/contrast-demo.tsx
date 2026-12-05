@@ -77,7 +77,7 @@ export function ContrastDemo() {
           <Badge tone="outline">Production</Badge>
           <Badge>Beta</Badge>
           <span className="inline-flex items-center gap-2 text-sm">
-            Alarms <CountBadge count={3} />
+            Alarms <CountBadge count={3} tone="danger" />
           </span>
         </div>
         <StopButton onStop={() => {}} />

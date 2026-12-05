@@ -1,4 +1,4 @@
-// @syncrobotic/settings-webhooks v0.64.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
+// @syncrobotic/settings-webhooks v0.73.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
 "use client"
 
 import * as React from "react"
@@ -35,6 +35,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import {
   Sheet,
@@ -394,11 +395,13 @@ function DeliveryRow({
         />
         <span className="sr-only">{open ? l.hideResponse : l.showResponse}</span>
       </button>
-      {open && (
-        <div id={id} className="animate-appear px-4 pb-4">
-          <CodeBlock code={d.response} title={l.response} wrap="words" copyLabel={l.copyResponse} />
-        </div>
-      )}
+      <Reveal open={open}>
+        {open && (
+          <div id={id} className="px-4 pb-4">
+            <CodeBlock code={d.response} title={l.response} wrap="words" copyLabel={l.copyResponse} />
+          </div>
+        )}
+      </Reveal>
     </li>
   )
 }
@@ -486,11 +489,13 @@ function AddEndpoint({
               />
             ))}
           </FieldSet>
-          {errors.form && (
-            <p role="alert" className="text-sm text-danger">
-              {errors.form}
-            </p>
-          )}
+          <Reveal open={!!errors.form} className="-mt-4">
+            {errors.form && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {errors.form}
+              </p>
+            )}
+          </Reveal>
         </form>
         <SheetFooter className="sm:flex-row-reverse">
           <Button type="submit" form="add-endpoint" loading={busy}>
@@ -692,11 +697,13 @@ export function SettingsWebhooksContent({
         {said}
       </p>
 
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       {secret && (
         <div role="status" className="flex animate-appear flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
@@ -736,7 +743,8 @@ export function SettingsWebhooksContent({
                         }}
                         className={cn(
                           "flex w-full press items-start gap-2 px-4 py-3 text-left hover:bg-accent in-[li:first-child]:rounded-t-md in-[li:last-child]:rounded-b-md",
-                          current && "bg-accent",
+                          // Selected, not hovered: the accent fill with its inset ink bar, as list-detail's rows.
+                          current && "bg-accent selected-bar",
                         )}
                       >
                         <Plug aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground" />
@@ -840,9 +848,16 @@ export function SettingsWebhooksContent({
                     )}
                   </div>
                 )}
-                {selected.status === "disabled" && onSendTest && mayWrite && (
-                  <p className="text-xs text-muted-foreground">{l.enableToTest}</p>
-                )}
+                {/* Keyed by endpoint: choosing another swaps the view at once; disabling this one folds the line open. */}
+                <Reveal
+                  key={selected.id}
+                  open={selected.status === "disabled" && !!onSendTest && mayWrite}
+                  className="-mt-3"
+                >
+                  {selected.status === "disabled" && onSendTest && mayWrite && (
+                    <p className="pt-3 text-xs text-muted-foreground">{l.enableToTest}</p>
+                  )}
+                </Reveal>
                 <DataState
                   state={deliveriesState === "empty" ? "ready" : deliveriesState}
                   error={deliveriesError}

@@ -41,8 +41,8 @@ describe("alarm lifecycle", () => {
     )
     expect(screen.getByText("No active alarms")).toBeTruthy()
     expect(screen.getByText("Shelved · 1")).toBeTruthy()
-    expect(screen.getByText(/Shelved until 15:30/)).toBeTruthy()
     fireEvent.click(screen.getByText("Shelved · 1")) // open the group
+    expect(screen.getByText(/Shelved until 15:30/)).toBeTruthy()
     fireEvent.click(screen.getByRole("button", { name: /^Unshelve\W+Alarm 1$/ }))
     expect(unshelve).toHaveBeenCalledWith("1")
     expect(screen.getByText("1 suppressed by design · 1 out of service")).toBeTruthy()

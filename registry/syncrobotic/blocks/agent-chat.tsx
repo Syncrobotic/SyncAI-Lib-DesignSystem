@@ -1,4 +1,4 @@
-// @syncrobotic/agent-chat v0.64.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
+// @syncrobotic/agent-chat v0.73.0 · update: npx shadcn add @syncrobotic/agent-chat --overwrite
 "use client"
 
 import * as React from "react"
@@ -21,6 +21,7 @@ import { Message, MessageMeta } from "@/registry/syncrobotic/ui/message"
 import { MessageActions, type MessageFeedback } from "@/registry/syncrobotic/ui/message-actions"
 import { MessageScroller } from "@/registry/syncrobotic/ui/message-scroller"
 import { PromptComposer } from "@/registry/syncrobotic/ui/prompt-composer"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { StreamingText, type StreamingTextPhase } from "@/registry/syncrobotic/ui/streaming-text"
 import { Trace, TraceItem, type TraceStatus } from "@/registry/syncrobotic/ui/trace"
 
@@ -411,18 +412,22 @@ export function AgentChatContent({
         </div>
       )}
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-2 px-4 pb-4">
-        {failure && (
-          <Alert tone="danger">
-            <CircleAlert aria-hidden="true" />
-            <AlertTitle>{l.failed}</AlertTitle>
-            <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-              <span>{l.errors[failure] ?? l.failedBody}</span>
-              <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-                {l.dismiss}
-              </Button>
-            </AlertDescription>
-          </Alert>
-        )}
+        <Reveal open={!!failure} className="-mt-2">
+          {failure && (
+            <div className="pt-2">
+              <Alert tone="danger">
+                <CircleAlert aria-hidden="true" />
+                <AlertTitle>{l.failed}</AlertTitle>
+                <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                  <span>{l.errors[failure] ?? l.failedBody}</span>
+                  <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                    {l.dismiss}
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            </div>
+          )}
+        </Reveal>
         {/* Without the permission the box stays in view, disabled, and says why. */}
         <PromptComposer
           value={draft}

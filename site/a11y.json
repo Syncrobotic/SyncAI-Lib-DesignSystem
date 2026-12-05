@@ -210,6 +210,11 @@
     "tabStops": 0,
     "live": false
   },
+  "reveal": {
+    "roles": ["list", "listitem"],
+    "tabStops": 0,
+    "live": false
+  },
   "tier-badge": {
     "roles": [],
     "tabStops": 0,
@@ -266,8 +271,8 @@
     "live": true
   },
   "alarm": {
-    "roles": ["alert", "button", "group", "heading", "list", "listitem", "region", "status"],
-    "tabStops": 16,
+    "roles": ["alert", "button", "heading", "list", "listitem", "region", "status"],
+    "tabStops": 4,
     "live": true
   },
   "toast": {

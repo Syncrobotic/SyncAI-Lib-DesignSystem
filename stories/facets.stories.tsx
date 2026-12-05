@@ -112,12 +112,13 @@ export const FacetsZhTw: S = {
   ),
 }
 
-/** The drawer open, for the visual tests. */
+/** The drawer open, for the visual tests. Three rows a group, so no row rests half under the pinned footer, where axe
+ * would count the footer's button as crowding its checkbox. */
 export const FacetsDrawerOpen: S = {
   render: () => (
     <FacetsDrawer
       facets={facetsOf(recordings)}
-      max={4}
+      max={3}
       defaultOpen
       defaultValue={{ site: ["Hsinchu lab"] }}
       className="lg:inline-flex"

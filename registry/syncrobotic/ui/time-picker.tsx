@@ -1,4 +1,4 @@
-// @syncrobotic/time-picker v0.64.0 · update: npx shadcn add @syncrobotic/time-picker --overwrite
+// @syncrobotic/time-picker v0.73.0 · update: npx shadcn add @syncrobotic/time-picker --overwrite
 "use client"
 
 import * as React from "react"
@@ -66,7 +66,7 @@ export function parseTime(text: string): Time | null {
 }
 
 const field =
-  "flex h-(--h-md) w-full min-w-0 items-center gap-2 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard) has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring aria-invalid:ring-2 aria-invalid:ring-danger"
+  "flex h-(--h-md) w-full min-w-0 items-center gap-2 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard) has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring aria-invalid:ring-2 aria-invalid:ring-danger on-surface:bg-muted on-surface:ring-0"
 
 /**
  * A time typed as text, for people who know the time they want. Accepts "930", "9:30", "21.30" or "9:30 pm" and shows

@@ -1,4 +1,4 @@
-// @syncrobotic/scope-picker v0.64.0 · update: npx shadcn add @syncrobotic/scope-picker --overwrite
+// @syncrobotic/scope-picker v0.73.0 · update: npx shadcn add @syncrobotic/scope-picker --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,6 +8,7 @@ import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { Code } from "@/registry/syncrobotic/ui/code"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 /** A permission a grant can hold: its string, and words for it. `resource` groups it; default the part before ":". */
 export type ScopeOption = { value: string; label?: string; description?: string; resource?: string }
@@ -177,7 +178,7 @@ export function ScopePicker({
 
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={cn("gap-2", className)}>
-      <div data-slot="scope-picker" className="flex flex-col gap-2">
+      <div data-slot="scope-picker" className="flex flex-col">
         {allowAll && (
           <RadioGroup
             value={all ? "all" : "some"}
@@ -193,7 +194,9 @@ export function ScopePicker({
             <ChoiceField label={l.some} description={l.someHint} control={<RadioGroupItem value="some" />} />
           </RadioGroup>
         )}
-        {!all && list}
+        <Reveal open={!all}>
+          <div className={allowAll ? "pt-2" : undefined}>{list}</div>
+        </Reveal>
       </div>
     </FieldSet>
   )

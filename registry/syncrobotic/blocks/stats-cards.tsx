@@ -1,4 +1,4 @@
-// @syncrobotic/stats-cards v0.64.0 · update: npx shadcn add @syncrobotic/stats-cards --overwrite
+// @syncrobotic/stats-cards v0.73.0 · update: npx shadcn add @syncrobotic/stats-cards --overwrite
 import { cn } from "@/lib/utils"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 
@@ -57,8 +57,8 @@ export const sampleStats: Stat[] = [
 /**
  * Four headline numbers with change and sparkline, where trend colour follows whether the change is good, not its
  * direction. One MetricCard each in a MetricGrid: value first, then the change, then context, and the sparkline when a
- * stat has a `series`. Two across on a phone; `columns={3}` for three, three across from 640 px and one per row on a
- * phone.
+ * stat has a `series`. Two across in a narrow column; `columns={3}` for three, three across from 36 rem and one per row
+ * below.
  */
 export function StatsCards({
   stats = sampleStats,
@@ -70,7 +70,7 @@ export function StatsCards({
   className?: string
 }) {
   return (
-    <MetricGrid className={cn(columns === 3 && "grid-cols-1 sm:grid-cols-3 xl:grid-cols-3", className)}>
+    <MetricGrid className={cn(columns === 3 && "grid-cols-1 @xl:grid-cols-3 @3xl:grid-cols-3", className)}>
       {stats.map((s) => (
         <MetricCard key={s.label} {...s} />
       ))}

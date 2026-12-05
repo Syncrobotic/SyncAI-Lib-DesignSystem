@@ -1,4 +1,4 @@
-// @syncrobotic/rollout-plan v0.64.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
+// @syncrobotic/rollout-plan v0.73.0 · update: npx shadcn add @syncrobotic/rollout-plan --overwrite
 "use client"
 
 import * as React from "react"
@@ -16,6 +16,7 @@ import {
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 
@@ -262,11 +263,13 @@ export function RolloutPlanContent({
               ))}
             </TableBody>
           </Table>
-          {bad && (
-            <p role="alert" className="text-sm text-danger">
-              {l.growing}
-            </p>
-          )}
+          <Reveal open={!!bad} className="-mt-3">
+            {bad && (
+              <p role="alert" className="pt-3 text-sm text-danger">
+                {l.growing}
+              </p>
+            )}
+          </Reveal>
         </section>
 
         <FieldSet legend={l.safety}>
@@ -302,11 +305,13 @@ export function RolloutPlanContent({
               autoPause: value.autoPause,
             })}
           </p>
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          <Reveal open={!!failure} className="-mt-3">
+            {failure && (
+              <p role="alert" className="pt-3 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
           <div className="flex gap-2">
             {onStart && (
               <PermissionGate allowed={mayWrite} mode="disabled" reason={l.denied}>

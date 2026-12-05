@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.72.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.73.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -181,7 +181,7 @@ export function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:shadow-selected",
+        "border-b border-border data-[state=selected]:bg-accent data-[state=selected]:*:first:selected-bar",
         className,
       )}
       {...props}

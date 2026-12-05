@@ -1,4 +1,4 @@
-// @syncrobotic/settings-api-keys v0.64.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
+// @syncrobotic/settings-api-keys v0.73.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,6 +41,7 @@ import {
 } from "@/registry/syncrobotic/ui/item"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { ScopePicker, type ScopeOption, type ScopePickerLabels } from "@/registry/syncrobotic/ui/scope-picker"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
@@ -275,60 +276,66 @@ export function SettingsApiKeysContent({
     <section aria-labelledby="keys-title" className="flex flex-col gap-4">
       <SectionHeader id="keys-title" title={l.title} description={l.description} actions={createButton} />
 
-      {creating && (
-        <form
-          noValidate
-          onSubmit={(e) => void create(e)}
-          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
-        >
-          <Field label={l.name} hint={l.nameHint} error={errors.name}>
-            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Create key; the name is the next thing to type */}
-            <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />
-          </Field>
-          {scopes.length > 0 && (
-            <ScopePicker
-              legend={l.scopes}
-              hint={l.scopesHint}
-              scopes={scopes}
-              allowedScopes={allowedScopes}
-              value={picked}
-              onValueChange={(v) => setPicked(v ?? [])}
-              locale={locale}
-              labels={{ outside: l.scopeAbove, ...l.scopePicker }}
-            />
-          )}
-          <Field
-            label={l.expiry}
-            hint={expiry === "null" ? undefined : l.expiresOn(date.format(new Date(expiresAt(expiry)!)))}
-          >
-            <Select value={expiry} onValueChange={setExpiry}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {expiryOptions.map((d) => (
-                  <SelectItem key={String(d)} value={String(d)}>
-                    {d === null ? l.never : l.days(d)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-          {errors.form && (
-            <p role="alert" className="text-sm text-danger">
-              {errors.form}
-            </p>
-          )}
-          <div className="flex gap-2">
-            <Button type="submit" loading={busy}>
-              {l.create}
-            </Button>
-            <Button type="button" variant="ghost" onClick={() => setCreating(false)}>
-              {l.cancel}
-            </Button>
+      <Reveal open={!!creating} className="-mt-4">
+        {creating && (
+          <div className="pt-4">
+            <form
+              noValidate
+              onSubmit={(e) => void create(e)}
+              className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border ring-inset"
+            >
+              <Field label={l.name} hint={l.nameHint} error={errors.name}>
+                {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Create key; the name is the next thing to type */}
+                <Input autoFocus value={name} onChange={(e) => setName(e.target.value)} />
+              </Field>
+              {scopes.length > 0 && (
+                <ScopePicker
+                  legend={l.scopes}
+                  hint={l.scopesHint}
+                  scopes={scopes}
+                  allowedScopes={allowedScopes}
+                  value={picked}
+                  onValueChange={(v) => setPicked(v ?? [])}
+                  locale={locale}
+                  labels={{ outside: l.scopeAbove, ...l.scopePicker }}
+                />
+              )}
+              <Field
+                label={l.expiry}
+                hint={expiry === "null" ? undefined : l.expiresOn(date.format(new Date(expiresAt(expiry)!)))}
+              >
+                <Select value={expiry} onValueChange={setExpiry}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {expiryOptions.map((d) => (
+                      <SelectItem key={String(d)} value={String(d)}>
+                        {d === null ? l.never : l.days(d)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Reveal open={!!errors.form} className="-mt-4">
+                {errors.form && (
+                  <p role="alert" className="pt-4 text-sm text-danger">
+                    {errors.form}
+                  </p>
+                )}
+              </Reveal>
+              <div className="flex gap-2">
+                <Button type="submit" loading={busy}>
+                  {l.create}
+                </Button>
+                <Button type="button" variant="ghost" onClick={() => setCreating(false)}>
+                  {l.cancel}
+                </Button>
+              </div>
+            </form>
           </div>
-        </form>
-      )}
+        )}
+      </Reveal>
 
       {secret && (
         <div role="status" className="flex animate-appear flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border">
@@ -343,11 +350,13 @@ export function SettingsApiKeysContent({
         </div>
       )}
 
-      {revokeError && (
-        <p role="alert" className="text-sm text-danger">
-          {revokeError}
-        </p>
-      )}
+      <Reveal open={!!revokeError} className="-mt-4">
+        {revokeError && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {revokeError}
+          </p>
+        )}
+      </Reveal>
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <Card className="gap-0 p-0">

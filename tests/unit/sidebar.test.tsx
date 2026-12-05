@@ -163,10 +163,11 @@ describe("sidebar", () => {
     const dot = alarms.querySelector("[data-slot=sidebar-menu-dot]")!
     expect(dot.getAttribute("aria-hidden")).toBe("true")
     expect(dot.hasAttribute("data-sidebar-keep")).toBe(true)
-    // Sub-pages hide on the rail (the section is the way in); their list is still in the markup for the open column.
-    expect(document.querySelector("[data-slot=sidebar-menu-sub]")!.className).toContain(
-      "group-data-[collapsible=icon]/sidebar:hidden",
-    )
+    // Sub-pages fold away on the rail (the section is the way in), out of sight and out of the Tab order; their list is
+    // still in the markup for the open column.
+    const fold = document.querySelector("[data-slot=sidebar-menu-sub]")!.closest("[data-slot=reveal]")!.className
+    expect(fold).toContain("group-data-[collapsible=icon]/sidebar:grid-rows-[0fr]")
+    expect(fold).toContain("group-data-[collapsible=icon]/sidebar:invisible")
   })
 
   it("toggles with Ctrl+B anywhere on the page, but not while typing", () => {

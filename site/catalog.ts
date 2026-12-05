@@ -75,6 +75,7 @@ export type StoryFile =
   | "diagnostics"
   | "tree"
   | "collapsible"
+  | "reveal"
   | "sidebar"
   | "graph"
   | "robot-map"
@@ -1343,6 +1344,16 @@ const entries: Record<string, Entry> = {
       "Each trigger sits in an h3. Set `as` on AccordionTrigger to the level the page needs: h2 right under the h1, h4 inside a section under an h3.",
     ],
   },
+  reveal: {
+    group: "Navigation",
+    examples: { file: "reveal", prefix: "Reveal" },
+    rules: [
+      "Anything that appears inside the flow of a page or form folds open with Reveal, never mounts at full height: an error, the list under a choice, a reason under a thumbs-down. Nothing below it may jump.",
+      "Put the spacing above the part inside the children (`pt-2`), so a shut part takes no space; a gap on the parent would stay behind.",
+      "Content that changes height in place (show all, a wrapping row of chips, a step swapped for a taller one) goes in AnimatedHeight.",
+      "Neither is for overlays (dialog, popover, toast), which have their own motion, or for a region behind a trigger: that is Collapsible.",
+    ],
+  },
   collapsible: {
     group: "Navigation",
     examples: { file: "collapsible", prefix: "Collapsible" },
@@ -1495,7 +1506,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "AttitudeIndicator for a robot that can tip or slide: a legged robot on rough ground, an AMR on a ramp, a tracked robot on a slope. Gauge for one value now with a known range that someone glances at (speed, a motor's temperature, a wheel's current); a level that stays (battery, storage) is a `meter`, a history is `streaming-chart`.",
       'Angles in degrees with REP 103\'s signs: positive roll is the right side down, positive pitch the nose down. `imuToAttitude(msg)` from `ros` gives them from a sensor_msgs/Imu; never flip pitch to nose-up-positive in the app, the words ("nose up", "nose down") already say it.',
-      "Set `limits` from the robot's datasheet: a tip-over warning (`roll.warning`, 25° on the patrol dog) and the angle it must not pass (`critical`). They are marked with the kit's status shapes (triangle, square) and stay grey until crossed; past one the value, the mark and the robot's symbol turn warning or danger and a word says so. Colour never alone.",
+      "Set `limits` from the robot's datasheet: a tip-over warning (`roll.warning`, 25° on the patrol dog) and the angle it must not pass (`critical`). They are marked with the kit's status shapes (triangle, square) and stay grey until crossed; past one the mark and the robot's symbol turn warning or danger and a word says so; the number stays in the text colour. Colour never alone.",
       "Gauge takes Meter's thresholds as they are: `low` warns, `critical` is danger, `higherIsWorse` for a value that heats up or fills up. The arc stays graphite while normal, like Meter's bar; the indigo accent is only the horizon line, the mark to read.",
       "Push a stream, never pass it as props: `ref.current.push({ roll, pitch, heading }, stamp)` or a `subscribe` that gets `push` once. The drawing follows every frame; the numbers are written four times a second, so they can be read, and at once when a limit is crossed.",
       "Stale is on by default (1 s for the attitude, 3 s for a gauge): a frozen instrument dims and says Stale with the last update's time. Pass the stamp as `updatedAt`, set `staleAfterMs` to about three missed messages for a slow topic (a battery at 0.2 Hz: 15 s), and `null` only for a value that is not live.",
@@ -2394,6 +2405,7 @@ const ordered = [
     "radio-group",
     "switch",
     "choice-field",
+    "reveal",
     "select",
     "quota-field",
     "all-or-some-field",

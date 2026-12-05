@@ -11,6 +11,7 @@ import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 const meta: Meta = { title: "Inputs/Form" }
 export default meta
@@ -46,12 +47,17 @@ function RenameRobot() {
       })}
       className="flex w-md max-w-full flex-col gap-6"
     >
-      {serverError && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{serverError}</AlertTitle>
-        </Alert>
-      )}
+      {/* It folds open and shut; first in the form, so the gap it brings is the one under it. */}
+      <Reveal open={!!serverError} className="-mb-6">
+        {serverError && (
+          <div className="pb-6">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{serverError}</AlertTitle>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
       <Controller
         name="name"
         control={form.control}

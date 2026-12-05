@@ -5,6 +5,7 @@ import { usePresenceList } from "@/registry/syncrobotic/hooks/use-presence"
 import { Attachment } from "@/registry/syncrobotic/ui/attachment"
 import { FileTypeIcon } from "@/registry/syncrobotic/ui/file-type"
 import { FileUpload, formatBytes, type FileRejection } from "@/registry/syncrobotic/ui/file-upload"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 const meta: Meta = { title: "Inputs/File upload" }
 export default meta
@@ -204,23 +205,26 @@ export const FileUploadWithProgress: S = {
       { name: "hall-b-map-v13.pgm", size: 3.4 * 1024 ** 2, progress: 64 },
     ])
     return (
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col">
         <FileUpload
           onFiles={(f) => setItems((p) => [...p, ...f.map((x) => ({ name: x.name, size: x.size, progress: 0 }))])}
           icon={Map}
           title="Drop maps here"
           hint=".pgm and .yaml"
         />
-        {items.map((it) => (
-          <Attachment
-            key={it.name}
-            name={it.name}
-            size={it.size}
-            status={it.progress < 100 ? "uploading" : "done"}
-            progress={it.progress}
-            onRemove={() => setItems((p) => p.filter((x) => x !== it))}
-          />
-        ))}
+        {/* A file added or removed grows or shrinks the list instead of pushing what is under it at once. */}
+        <AnimatedHeight className={items.length > 0 ? "flex flex-col gap-2 pt-2" : undefined}>
+          {items.map((it) => (
+            <Attachment
+              key={it.name}
+              name={it.name}
+              size={it.size}
+              status={it.progress < 100 ? "uploading" : "done"}
+              progress={it.progress}
+              onRemove={() => setItems((p) => p.filter((x) => x !== it))}
+            />
+          ))}
+        </AnimatedHeight>
       </div>
     )
   },

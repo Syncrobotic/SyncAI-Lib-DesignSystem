@@ -1,4 +1,4 @@
-// @syncrobotic/choice-field v0.64.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
+// @syncrobotic/choice-field v0.73.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -44,7 +44,7 @@ export function FieldSet({
       <div
         className={cn(
           "grid transition-[grid-template-rows] duration-(--motion-base) ease-(--ease-standard)",
-          note ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
+          note ? "grid-rows-[1fr]" : "-mt-1 grid-rows-[0fr]",
         )}
       >
         <div className="overflow-hidden" aria-hidden={note ? undefined : true}>

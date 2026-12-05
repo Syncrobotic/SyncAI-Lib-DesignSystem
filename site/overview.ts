@@ -1603,6 +1603,18 @@ export const overviews: Record<string, Overview> = {
       "One region behind one trigger, with no heading: `collapsible`.",
     ],
   },
+  reveal: {
+    use: [
+      "An inline error under a form or a block, folding open and shut.",
+      "The part a choice reveals: a number under Limited, a checklist under Only these.",
+      "AnimatedHeight: a list that shows all or fewer, a step swapped for a taller one.",
+    ],
+    instead: [
+      "A region behind its own trigger: `collapsible`.",
+      "A message about the whole page: `banner`.",
+      "Anything over the page: `dialog`, `popover` or `toast`.",
+    ],
+  },
   collapsible: {
     use: ['"More filters" under a filter bar.', '"How to use this" on a card.', "The rest of a long note."],
     instead: [

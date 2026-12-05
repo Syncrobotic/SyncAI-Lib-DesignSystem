@@ -1,4 +1,4 @@
-// @syncrobotic/auth-passkey v0.64.0 · update: npx shadcn add @syncrobotic/auth-passkey --overwrite
+// @syncrobotic/auth-passkey v0.73.0 · update: npx shadcn add @syncrobotic/auth-passkey --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,6 +9,7 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { InputOTP, InputOTPGroup, InputOTPSlot, REGEXP_ONLY_DIGITS } from "@/registry/syncrobotic/ui/input-otp"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
 
 export type AuthPasskeyLabels = {
@@ -205,11 +206,13 @@ export function AuthPasskeyContent({
               <span className="font-medium">{l.registerTitle}</span>
               <span className="text-sm text-muted-foreground">{l.registerBody}</span>
             </span>
-            {problem && (
-              <p role="alert" className="text-sm text-danger">
-                {problem}
-              </p>
-            )}
+            <Reveal open={!!problem} className="-mt-4">
+              {problem && (
+                <p role="alert" className="pt-4 text-sm text-danger">
+                  {problem}
+                </p>
+              )}
+            </Reveal>
             <Button onClick={() => void register()} loading={busy}>
               <Fingerprint aria-hidden="true" />
               {l.register}

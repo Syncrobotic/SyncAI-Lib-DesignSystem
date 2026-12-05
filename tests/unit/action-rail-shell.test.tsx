@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { ActionRailShell } from "@/registry/syncrobotic/blocks/action-rail-shell"
 
@@ -410,5 +410,62 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Rename batch" }), { target: { value: "Batch 13" } })
     fireEvent.keyDown(screen.getByRole("textbox", { name: "Rename batch" }), { key: "Enter" })
     expect(onTitleChange).toHaveBeenCalledWith("Batch 13")
+  })
+})
+
+describe("ActionRailShell secondary size and hints", () => {
+  const rail = (extra: Partial<React.ComponentProps<typeof ActionRailShell>> = {}) =>
+    render(
+      <ActionRailShell
+        title="Job 118"
+        step={{ title: "Label the shelves" }}
+        primary={{ label: "Next picture" }}
+        secondary={[
+          { label: "Skip" },
+          { label: "This one is unusable", hint: "Asks before it marks the picture unusable." },
+        ]}
+        {...extra}
+      >
+        <p>Picture</p>
+      </ActionRailShell>,
+    )
+  const rowsOf = () => screen.getAllByRole("button").filter((b) => /Skip|unusable/.test(b.textContent ?? ""))
+
+  it("keeps secondary rows at the control height by default and compact with secondarySize sm", () => {
+    rail()
+    for (const b of rowsOf()) expect(b.className).toContain("h-(--h-md)")
+    cleanup()
+    rail({ secondarySize: "sm" })
+    for (const b of rowsOf()) {
+      // --h-sm is 36 px with a mouse and 44 px on any touch screen (the theme).
+      expect(b.className).toContain("h-(--h-sm)")
+      expect(b.className).not.toContain("h-(--h-md)")
+    }
+    expect(screen.getByRole("button", { name: "Next picture" }).className).toContain("h-(--h-lg)")
+  })
+
+  it("describes a secondary row with its hint, always, and shows it as a tooltip on focus", async () => {
+    rail()
+    const row = screen.getByRole("button", { name: "This one is unusable" })
+    const described = () => document.getElementById(row.getAttribute("aria-describedby") ?? "")?.textContent
+    expect(described()).toBe("Asks before it marks the picture unusable.")
+    expect(screen.getByRole("button", { name: "Skip" }).hasAttribute("aria-describedby")).toBe(false)
+    fireEvent.focus(row)
+    await waitFor(() =>
+      expect(document.querySelector("[data-slot=tooltip-content]")?.textContent).toContain(
+        "Asks before it marks the picture unusable.",
+      ),
+    )
+    // Open, the tooltip does not take over the description, and is not read a second time.
+    expect(described()).toBe("Asks before it marks the picture unusable.")
+    expect(document.querySelector("[data-slot=tooltip-content]")!.getAttribute("aria-hidden")).toBe("true")
+  })
+
+  it("puts the hint under the label in the phones' menu, keeping the label as the item's name", () => {
+    rail()
+    fireEvent.pointerDown(screen.getByRole("button", { name: /more/i }), { button: 0, pointerType: "mouse" })
+    const item = screen.getByRole("menuitem", { name: "This one is unusable" })
+    expect(item.getAttribute("aria-description")).toBe("Asks before it marks the picture unusable.")
+    expect(item.textContent).toContain("Asks before it marks the picture unusable.")
   })
 })

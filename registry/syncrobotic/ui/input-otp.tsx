@@ -1,4 +1,4 @@
-// @syncrobotic/input-otp v0.64.0 · update: npx shadcn add @syncrobotic/input-otp --overwrite
+// @syncrobotic/input-otp v0.73.0 · update: npx shadcn add @syncrobotic/input-otp --overwrite
 "use client"
 
 import * as React from "react"
@@ -68,7 +68,7 @@ export function InputOTPSlot({ index, className, ...props }: React.ComponentProp
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex h-(--h-md) w-(--h-md) min-w-0 shrink items-center justify-center rounded-sm bg-card font-mono text-lg font-medium ring-1 ring-input ring-inset",
+        "relative flex h-(--h-md) w-(--h-md) min-w-0 shrink items-center justify-center rounded-sm bg-card font-mono text-lg font-medium ring-1 ring-input ring-inset on-surface:bg-muted on-surface:ring-0",
         "transition-shadow duration-(--motion-fast) ease-(--ease-standard) data-[active=true]:ring-2 data-[active=true]:ring-ring",
         "aria-invalid:ring-2 aria-invalid:ring-danger",
         className,

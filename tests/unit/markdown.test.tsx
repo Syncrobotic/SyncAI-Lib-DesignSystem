@@ -329,6 +329,14 @@ describe("Markdown", () => {
     expect(c.querySelector("[data-slot=table] td")?.textContent).toBe("1")
   })
 
+  it("draws a table's own edge on the page, and only its row hairlines when bare (inside a surface)", () => {
+    const text = "| A | B |\n|---|---|\n| 1 | 2 |"
+    const { container, rerender } = render(<Markdown text={text} />)
+    expect(container.querySelector("[data-slot=table-frame]")!.hasAttribute("data-bare")).toBe(false)
+    rerender(<Markdown text={text} bare />)
+    expect(container.querySelector("[data-slot=table-frame]")!.hasAttribute("data-bare")).toBe(true)
+  })
+
   it("starts headings at headingLevel and never skips a level", () => {
     const c = md("### Deep first\n\n##### Deeper\n\n# Top\n\n### Next", { headingLevel: 2 })
     expect([...c.querySelectorAll("h1,h2,h3,h4,h5,h6")].map((h) => `${h.tagName}:${h.textContent}`)).toEqual([

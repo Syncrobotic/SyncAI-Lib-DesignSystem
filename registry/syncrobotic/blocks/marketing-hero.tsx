@@ -1,4 +1,4 @@
-// @syncrobotic/marketing-hero v0.53.0 · update: npx shadcn add @syncrobotic/marketing-hero --overwrite
+// @syncrobotic/marketing-hero v0.73.0 · update: npx shadcn add @syncrobotic/marketing-hero --overwrite
 import * as React from "react"
 import { ArrowRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -32,11 +32,11 @@ export function MarketingHero({
   className?: string
 }) {
   return (
-    <section className={cn("py-(--space-section-sm) md:py-(--space-section)", className)}>
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 lg:grid-cols-2">
+    <section className={cn("@container py-(--space-section-sm) md:py-(--space-section)", className)}>
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 @4xl:grid-cols-2">
         <div className="flex flex-col items-start gap-6">
           <Badge tone="outline">{eyebrow}</Badge>
-          <h1 className="text-3xl font-bold tracking-tight md:text-5xl">{title}</h1>
+          <h1 className="text-3xl font-bold tracking-tight @3xl:text-5xl">{title}</h1>
           <p className="max-w-lg text-lg text-muted-foreground">{lead}</p>
           {/* Below 640 px the two stack at full width, one per line by design; beside each other they would wrap one
               alone onto a second line. */}
