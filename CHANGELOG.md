@@ -2,7 +2,7 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.73.0 · 2026-12-05
 
 ### Added
 - **`reveal` 0.73.0:** `Reveal` folds a part open and shut instead of mounting it at full height (an error, the list under a choice, a reason under a thumbs-down), keeps what it showed while it closes, and is inert while shut. `AnimatedHeight` moves a box's height to follow its content (show all, a wrapping row, a taller step). Focus rings show past a fold's edge.
