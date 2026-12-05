@@ -121,7 +121,10 @@ describe("IncidentQueueContent", () => {
     expect(screen.getByText("Someone took it first.")).toBeTruthy()
     fireEvent.click(screen.getAllByRole("button", { name: "Take IN-2043" })[0]!)
     await flush()
-    expect(screen.queryByText("Someone took it first.")).toBeNull()
+    // The alert folds shut keeping its words, out of reach.
+    expect(screen.getByText("Someone took it first.").closest("[data-slot=reveal]")?.getAttribute("data-state")).toBe(
+      "closed",
+    )
     expect(screen.queryByRole("alert")).toBeNull()
   })
 

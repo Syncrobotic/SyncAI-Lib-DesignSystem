@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions v0.64.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.73.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"
@@ -33,6 +33,7 @@ import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
@@ -396,11 +397,13 @@ function ToolRow({
             {l.locked}
           </span>
         )}
-        {value !== saved && (
-          <span data-slot="agent-tool-changed" className="text-xs text-foreground">
-            {l.changedFrom(l.policy[saved])}
-          </span>
-        )}
+        <Reveal open={value !== saved} className="-mt-1">
+          {value !== saved && (
+            <span data-slot="agent-tool-changed" className="block pt-1 text-xs text-foreground">
+              {l.changedFrom(l.policy[saved])}
+            </span>
+          )}
+        </Reveal>
       </div>
       <SegmentedControl
         aria-label={`${t.name}, ${agent.name}`}
@@ -594,18 +597,22 @@ export function AgentToolPermissionsContent({
                 </Button>
               </PermissionGate>
             </div>
-            {failure && (
-              <Alert tone="danger">
-                <CircleAlert aria-hidden="true" />
-                <AlertTitle>{l.failed}</AlertTitle>
-                <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-                  <span>{l.errors[failure] ?? l.failedBody}</span>
-                  <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-                    {l.dismiss}
-                  </Button>
-                </AlertDescription>
-              </Alert>
-            )}
+            <Reveal open={!!failure} className="-mt-4">
+              {failure && (
+                <div className="pt-4">
+                  <Alert tone="danger">
+                    <CircleAlert aria-hidden="true" />
+                    <AlertTitle>{l.failed}</AlertTitle>
+                    <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                      <span>{l.errors[failure] ?? l.failedBody}</span>
+                      <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                        {l.dismiss}
+                      </Button>
+                    </AlertDescription>
+                  </Alert>
+                </div>
+              )}
+            </Reveal>
             {agents.map((agent) => (
               <Card key={agent.id} className="gap-0 p-0">
                 <SectionHeader

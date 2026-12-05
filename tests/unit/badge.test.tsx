@@ -31,12 +31,13 @@ describe("Badge", () => {
 })
 
 describe("CountBadge and ResultBadge keep their own looks", () => {
-  it("draws a count that needs attention in danger on its tint, and a quiet one in grey", () => {
+  it("draws a count in grey by default, and one of problems in danger on its tint", () => {
     const { rerender } = render(<CountBadge count={3} />)
+    expect(screen.getByText("3").className).toContain("bg-muted")
+    expect(screen.getByText("3").className).not.toContain("text-danger")
+    rerender(<CountBadge count={3} tone="danger" />)
     expect(screen.getByText("3").className).toContain("bg-danger-subtle")
     expect(screen.getByText("3").className).toContain("text-danger")
-    rerender(<CountBadge count={3} tone="neutral" />)
-    expect(screen.getByText("3").className).toContain("bg-muted")
   })
 
   it("draws a failed result as a danger outline and a pass in grey", () => {

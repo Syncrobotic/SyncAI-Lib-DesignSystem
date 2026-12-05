@@ -54,7 +54,7 @@ export const CitationsAnswer: S = {
   render: () => (
     <div className="flex w-full flex-col gap-6 rounded-md bg-card p-4 ring-1 ring-border">
       <Citations sources={sources}>
-        <Markdown text={answer} cite={citationMarker} />
+        <Markdown text={answer} cite={citationMarker} bare />
         <CitationSources />
       </Citations>
     </div>

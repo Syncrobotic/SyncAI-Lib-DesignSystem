@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.69.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.73.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -615,6 +615,25 @@
 }
 
 /* Press: a control sinks slightly while held, so touch feels answered before the result arrives. */
+/* A field inside a surface (a card, a sheet, a panel or bar painted bg-card): one edge per surface, so it is filled,
+   not outlined. On the page, and on the inset app shell's content panel (data-page), it keeps its 3:1 edge. A part inside
+   a field (the country picker in a phone field) is not on a surface: the field's own bg-card is not a card. */
+@custom-variant on-surface (:where([data-slot="sheet-content"], .bg-card:not([data-page])) &:not(:where(.ring-input) *));
+
+/* A selected row's ink bar: 2 px in --foreground on the first cell, held 4 px off the start edge and 6 px off the row's
+   top and bottom, so inside a rounded frame it never runs into a corner (the same inset as an alarm's priority bar).
+   A flat table (Table bare, DataGrid borderless) keeps the straight start edge, as a flat list does. */
+@utility selected-bar {
+  background-image: linear-gradient(var(--foreground), var(--foreground));
+  background-repeat: no-repeat;
+  background-size: calc(var(--spacing) * 0.5) calc(100% - var(--spacing) * 3);
+  background-position: var(--spacing) center;
+  :where([data-slot="table-frame"][data-bare], [data-slot="data-grid-frame"][data-flat]) & {
+    background-image: none;
+    box-shadow: var(--shadow-selected);
+  }
+}
+
 @utility press {
   transition-property: scale, color, background-color, box-shadow, opacity;
   transition-duration: var(--motion-fast);

@@ -1,4 +1,4 @@
-// @syncrobotic/segmented-control v0.64.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
+// @syncrobotic/segmented-control v0.73.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
 "use client"
 
 import * as React from "react"
@@ -119,6 +119,8 @@ export function SegmentedControlItem({ className, ...props }: React.ComponentPro
         "relative inline-flex h-full flex-1 items-center justify-center gap-2 rounded-xs px-3 text-sm whitespace-nowrap text-muted-foreground",
         // The segment draws 36 px inside the 44 px track; its hit area reaches the track's edges, so a finger gets 44.
         "after:absolute after:inset-x-0 after:-inset-y-1 after:content-['']",
+        // An icon-only segment is 40 px wide; a finger gets 44.
+        "pointer-coarse:min-w-(--h-md)",
         // The label's colour changes with the thumb's travel (--motion-base), not ahead of it.
         "press duration-(--motion-base) ease-(--ease-standard) hover:text-foreground",
         "data-[state=on]:font-medium data-[state=on]:text-primary-foreground",

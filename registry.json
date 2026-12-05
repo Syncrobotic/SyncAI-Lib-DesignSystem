@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "New: selected-bar (a selected row's ink bar held off the edge and ends, so it never meets a rounded corner) and the on-surface variant (a field inside a card, sheet or bg-card panel is filled, not outlined)."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -1607,7 +1612,8 @@
         "@syncrobotic/badge",
         "@syncrobotic/use-presence",
         "@syncrobotic/avatar",
-        "@syncrobotic/meter"
+        "@syncrobotic/meter",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -1616,8 +1622,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Notices, panels and the alarm group fold in and out of the tray instead of jumping its height. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -1933,8 +1944,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The selected list row takes the accent fill and an inset ink bar instead of a muted fill with a straight edge, and long coordinates wrap instead of being cut off."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -2052,8 +2068,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "On a coarse pointer each segment is at least 44 px wide, so icon-only segments are full touch targets."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -2329,8 +2350,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined (one edge per surface); on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2381,8 +2407,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The fill hugs the line, 4 px above and below the text (28 px for a 14 px title, was 44 px), and the field opens in the same box; the 44 px target stays as an invisible strip."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -2407,8 +2438,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the group is filled, not outlined (one edge per surface); on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -2559,8 +2595,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined (one edge per surface); on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -2979,6 +3020,33 @@
       }
     },
     {
+      "name": "reveal",
+      "type": "registry:ui",
+      "title": "Reveal",
+      "description": "A part that folds open and shut instead of appearing at full height, and a box whose height follows its content smoothly, so nothing on the page jumps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@syncrobotic/cn"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/ui/reveal.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "version": "0.73.0",
+        "status": "stable",
+        "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "New: Reveal folds a part open and shut and keeps what it showed while it closes; AnimatedHeight moves a box's height to follow its content."
+          }
+        ]
+      }
+    },
+    {
       "name": "choice-field",
       "type": "registry:ui",
       "title": "Choice field",
@@ -2996,8 +3064,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A shut FieldSet note no longer leaves a 4 px gap under the options."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3058,8 +3131,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the trigger is filled, not outlined (one edge per surface); on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3218,8 +3296,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Behaviour change: CountBadge defaults to tone=\"neutral\". Pass tone=\"danger\" for counts of problems (alarms, failures); colour only on what needs someone."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3761,8 +3844,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "MetricGrid picks its columns from its own width (four from 48 rem) instead of the viewport, so a narrow panel no longer squeezes four cards. It adds one wrapper div; override columns with @ variants."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3943,7 +4031,9 @@
         "@syncrobotic/use-presence",
         "@syncrobotic/feedback",
         "@syncrobotic/robot-icons",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/collapsible",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -3952,8 +4042,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "AlarmList's shelved and low-priority groups use Collapsible instead of a raw <details>, with the kit's chevron after the words; a closed group's alarms leave the page. The alarm body follows its height when actions change."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4458,7 +4553,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/code",
-        "@syncrobotic/radio-group"
+        "@syncrobotic/radio-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4467,9 +4563,14 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The scope list under \"Only these\" folds open and shut instead of jumping, and is inert while shut. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4496,7 +4597,8 @@
         "@syncrobotic/format-number",
         "@syncrobotic/choice-field",
         "@syncrobotic/number-field",
-        "@syncrobotic/switch"
+        "@syncrobotic/switch",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4505,9 +4607,14 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The number under Limited and the usage line fold open and shut instead of jumping; shut, the number is kept. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4530,7 +4637,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
-        "@syncrobotic/radio-group"
+        "@syncrobotic/radio-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4539,9 +4647,14 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The checklist under \"Only these\" and the \"none picked\" line fold open and shut instead of jumping; shut, the ticks are kept. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4570,8 +4683,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A selected row's ink bar is held off the start edge and the row's ends, so it never runs into the frame's rounded corner; bare keeps the straight start edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -4826,7 +4944,8 @@
         "@syncrobotic/clock-time",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/theme-change",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4836,8 +4955,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The legend follows its height when pausing changes it, instead of jumping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4915,8 +5039,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Past a limit the number stays in the text colour; the mark, the robot's symbol and the word carry the tone. Text never takes a status colour except the status word."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4968,8 +5097,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "On a coarse pointer each trigger is at least 44 px wide, so a short label such as Logs is a full touch target."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5214,8 +5348,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Collapse, like expand, runs only once Radix has measured the item, the gate Collapsible uses."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5331,8 +5470,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Expand and collapse wait for Radix's measured height, so a branch open in the server's HTML no longer replays its expand on load."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5406,7 +5550,8 @@
         "@syncrobotic/sheet",
         "@syncrobotic/tooltip",
         "@syncrobotic/use-hotkeys",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5416,8 +5561,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Sub-menus fold away when the sidebar collapses to icons and fold back when it expands. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5640,8 +5790,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The selected list row takes the accent fill and an inset ink bar instead of a muted fill with a straight edge, and a long position wraps fact by fact instead of being cut off."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5745,7 +5900,8 @@
         "@syncrobotic/sortable",
         "@syncrobotic/toast",
         "@syncrobotic/empty-state",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5755,8 +5911,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "A selected waypoint's details fold open and shut instead of appearing at once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5934,7 +6095,8 @@
         "@syncrobotic/dialog",
         "@syncrobotic/field",
         "@syncrobotic/input",
-        "@syncrobotic/input-otp"
+        "@syncrobotic/input-otp",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5944,8 +6106,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The error under the code or password folds open and shut instead of pushing the buttons down at once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -6952,8 +7119,13 @@
         }
       ],
       "meta": {
-        "version": "0.58.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "New size=\"shell\": the title at 16 px bold under an app shell's top bar, so it is never larger than the bar's h1."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -7070,7 +7242,8 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -7079,8 +7252,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A row that folds after max animates its height on \"N more\" and less; rows that never fold keep their markup. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7870,8 +8048,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The alarm word over a tile's picture is in the scrim's light ink (10:1, was 3.94:1); the shape keeps the priority colour."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8067,7 +8250,8 @@
         "@syncrobotic/math",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/theme-change",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8077,8 +8261,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.71.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The footer follows its content's height instead of jumping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.71.0",
             "date": "2026-12-04",
@@ -8351,7 +8540,8 @@
         "@syncrobotic/input",
         "@syncrobotic/number-field",
         "@syncrobotic/popover",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8361,8 +8551,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Adding or removing chips and saved views grows or shrinks the bar smoothly instead of jumping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8471,7 +8666,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/sheet",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8481,8 +8677,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Show all and Show fewer animate the list's height; extra options still fade out before the list closes up. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8723,8 +8924,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8818,8 +9024,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8874,8 +9085,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Its country picker stays clear. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8964,8 +9180,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Every month shows six weeks, so the calendar keeps one height as you page. Pass fixedWeeks={false} to opt out."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9049,8 +9270,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9145,8 +9371,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9233,7 +9464,8 @@
         "@syncrobotic/pagination",
         "@syncrobotic/use-presence",
         "@syncrobotic/table",
-        "@syncrobotic/empty-state"
+        "@syncrobotic/empty-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9242,8 +9474,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A selected row's ink bar is held off the corners (borderless keeps the straight edge). The selection bar and expanded sub-rows fold open and shut instead of jumping. Needs the 0.73.0 theme and @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9383,8 +9620,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A selected line's ink bar is held off the start edge and the line's ends, so it never runs into the frame's rounded corner. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9456,7 +9698,8 @@
         "@syncrobotic/button",
         "@syncrobotic/spinner",
         "@syncrobotic/format-number",
-        "@syncrobotic/markdown"
+        "@syncrobotic/markdown",
+        "@syncrobotic/collapsible"
       ],
       "files": [
         {
@@ -9466,8 +9709,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The Reasoning panel opens and closes through Collapsible instead of appearing at full height; the toggle's words, chevron and ARIA are unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9561,7 +9809,8 @@
         "@syncrobotic/button",
         "@syncrobotic/chip-group",
         "@syncrobotic/copy-button",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9571,8 +9820,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The reasons under a thumbs-down fold open and shut instead of snapping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9609,7 +9863,8 @@
         "@syncrobotic/attachment",
         "@syncrobotic/button",
         "@syncrobotic/file-upload",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9619,8 +9874,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The hint row and the attachment list follow their height instead of jumping; the status region stays mounted, so a reason is still announced once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10050,7 +10310,7 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/use-presence"
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -10059,8 +10319,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "A vertical step's content folds as the step changes; a closed step drops the 12 px above its content. Narrow screens animate the current-step line, and steps that cannot be jumped to keep the row height. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -10369,7 +10634,8 @@
         "@syncrobotic/checkbox",
         "@syncrobotic/choice-field",
         "@syncrobotic/radio-group",
-        "@syncrobotic/textarea"
+        "@syncrobotic/textarea",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -10378,8 +10644,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Moving between pages of different heights animates the height instead of snapping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10459,8 +10730,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Expand and collapse wait for Radix's measured height, so a span open in the server's HTML no longer replays its expand on load."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10613,10 +10889,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Column overrides use container variants, to match MetricGrid."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10696,7 +10977,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -10705,10 +10987,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10915,10 +11202,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Two columns and the 48 px heading follow the block's own width, so the heading no longer clips in a narrow frame."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -10978,10 +11270,15 @@
         }
       ],
       "meta": {
-        "version": "0.67.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The inset content panel carries data-page: it is the page, so fields directly on it keep their edge while fields in cards on it are filled."
+          },
           {
             "version": "0.67.0",
             "date": "2026-12-02",
@@ -11203,6 +11500,7 @@
         "@syncrobotic/dropdown-menu",
         "@syncrobotic/kbd",
         "@syncrobotic/inline-edit",
+        "@syncrobotic/tooltip",
         "@syncrobotic/resizable",
         "@syncrobotic/use-reduced-motion"
       ],
@@ -11213,10 +11511,15 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "`secondarySize=\"sm\"`: compact secondary rows, 36 px with a mouse and still 44 on touch (#565). `hint` on a secondary: a tooltip on hover and focus, its description for assistive tech, a second line in the phone menu (#566)."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -11322,7 +11625,8 @@
         "@syncrobotic/stop-button",
         "@syncrobotic/slide-to-release",
         "@syncrobotic/section-header",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11331,10 +11635,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11470,7 +11779,8 @@
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/status-glyph"
+        "@syncrobotic/status-glyph",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11479,10 +11789,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11663,7 +11978,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11672,10 +11988,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11823,7 +12144,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/viewport-overlay"
+        "@syncrobotic/viewport-overlay",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -11832,10 +12154,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12126,10 +12453,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Its title uses PageHeader size=\"shell\", 16 px under the 16 px top bar, and its status and tier move from meta to status and badges."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12231,7 +12563,8 @@
         "@syncrobotic/button",
         "@syncrobotic/dialog",
         "@syncrobotic/kbd",
-        "@syncrobotic/progress"
+        "@syncrobotic/progress",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12240,10 +12573,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The swap between an item and \"All reviewed\" animates the height. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12664,7 +13002,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12673,10 +13012,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12787,7 +13131,8 @@
         "@syncrobotic/input",
         "@syncrobotic/separator",
         "@syncrobotic/page-header",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -12796,10 +13141,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12964,8 +13314,13 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "design-language: in-place content folds or follows its height, a view swap does not animate; fields inside a surface are filled."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
@@ -14634,10 +14989,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Column overrides use container variants, to match MetricGrid."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14893,7 +15253,8 @@
         "@syncrobotic/field",
         "@syncrobotic/page-header",
         "@syncrobotic/cn",
-        "@syncrobotic/use-step-up"
+        "@syncrobotic/use-step-up",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -14902,10 +15263,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14966,7 +15332,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/cn",
         "@syncrobotic/use-step-up",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -14975,10 +15342,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15121,7 +15493,8 @@
         "@syncrobotic/table",
         "@syncrobotic/section-header",
         "@syncrobotic/use-step-up",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15130,10 +15503,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut instead of jumping. The channel columns widen with the card's width, not the viewport, so event names no longer squeeze. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15208,7 +15586,8 @@
         "@syncrobotic/permission-gate",
         "@syncrobotic/scope-picker",
         "@syncrobotic/section-header",
-        "@syncrobotic/select"
+        "@syncrobotic/select",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15217,10 +15596,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The create form and its errors fold open and shut instead of jumping; the one-time key still leaves at once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15296,7 +15680,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15305,10 +15690,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors, a delivery's response and the enable-to-test notice fold open and shut; the selected endpoint takes the inset ink bar. The one-time secret still leaves at once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15380,7 +15770,8 @@
         "@syncrobotic/section-header",
         "@syncrobotic/use-step-up",
         "@syncrobotic/list-query",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15389,10 +15780,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut, and signing out a session or forgetting a browser shrinks the list smoothly. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15450,7 +15846,8 @@
         "@syncrobotic/list-query",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -15459,10 +15856,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16076,7 +16478,8 @@
         "@syncrobotic/spinner",
         "@syncrobotic/stepper",
         "@syncrobotic/icon-tile",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16085,10 +16488,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Steps of different heights animate the card's height instead of snapping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16143,7 +16551,8 @@
         "@syncrobotic/status-glyph",
         "@syncrobotic/code",
         "@syncrobotic/file-upload",
-        "@syncrobotic/page-header"
+        "@syncrobotic/page-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16152,10 +16561,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Steps of different heights animate the height, and the imported status folds in. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16216,7 +16630,8 @@
         "@syncrobotic/empty-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16225,10 +16640,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16354,7 +16774,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/dropdown-menu"
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16363,10 +16784,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16480,7 +16906,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/input-group"
+        "@syncrobotic/input-group",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16489,10 +16916,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16613,7 +17045,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
-        "@syncrobotic/segmented-control"
+        "@syncrobotic/segmented-control",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16622,10 +17055,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut instead of jumping, and the title uses PageHeader size=\"shell\" under the app shell's bar. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16713,7 +17151,8 @@
         "@syncrobotic/page-header",
         "@syncrobotic/permission-gate",
         "@syncrobotic/section-header",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16722,10 +17161,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The force-removal reason and its error fold open and shut with the focus ring whole, and the title uses PageHeader size=\"shell\" under the app shell's bar. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16807,7 +17251,8 @@
         "@syncrobotic/pagination",
         "@syncrobotic/permission-gate",
         "@syncrobotic/select",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16816,10 +17261,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut. The owner's role note wraps, so on a phone names show in full and the role select and its menu stay on screen. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16986,7 +17436,8 @@
         "@syncrobotic/select",
         "@syncrobotic/sheet",
         "@syncrobotic/table",
-        "@syncrobotic/toast"
+        "@syncrobotic/toast",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16995,10 +17446,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut. From 640 px an event name keeps its column whole (never device.o / ffline), and the open button is 44 px tall on touch. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17087,7 +17543,8 @@
         "@syncrobotic/section-header",
         "@syncrobotic/segmented-control",
         "@syncrobotic/select",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17096,10 +17553,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The create form and its errors fold open and shut instead of jumping; the signed file still leaves at once. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17187,7 +17649,8 @@
         "@syncrobotic/permission-gate",
         "@syncrobotic/quota-field",
         "@syncrobotic/section-header",
-        "@syncrobotic/table"
+        "@syncrobotic/table",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17196,10 +17659,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut; the deleted section folds away when it empties and its list follows its height as items are restored. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17375,7 +17843,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17384,10 +17853,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17510,7 +17984,8 @@
         "@syncrobotic/status-glyph",
         "@syncrobotic/data-state",
         "@syncrobotic/load-more",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17519,10 +17994,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17626,7 +18106,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17635,10 +18116,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17748,7 +18234,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17757,10 +18244,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut, and done steps stay in the foreground colour with no strike-through, as Stepper's checklist. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17875,7 +18367,8 @@
         "@syncrobotic/data-state",
         "@syncrobotic/freshness-stamp",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -17884,10 +18377,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17996,7 +18494,8 @@
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18005,10 +18504,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18123,7 +18627,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18132,10 +18637,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18250,7 +18760,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/button",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18259,10 +18770,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18373,7 +18889,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18382,10 +18899,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut, and switching between the actions, the reject form and the decision follows the height. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18510,7 +19032,8 @@
         "@syncrobotic/use-step-up",
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
-        "@syncrobotic/data-state"
+        "@syncrobotic/data-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18519,10 +19042,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18637,7 +19165,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18646,10 +19175,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The gate panel follows its height between choosing, the form and the outcome, instead of jumping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18763,7 +19297,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18772,10 +19307,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "Inline errors fold open and shut through reveal instead of jumping the height; Dismiss folds an error shut with its words. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18885,8 +19425,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "New bare prop: inside a card or panel its tables draw only their row hairlines, never an edge inside an edge."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18922,7 +19467,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/button",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18932,8 +19478,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "The Back button folds in and out instead of pushing the text below. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18989,7 +19540,8 @@
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
         "@syncrobotic/pagination",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -18998,10 +19550,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-04",
+            "note": "The \"changed from\" line and inline errors fold open and shut instead of jumping. Needs @syncrobotic/reveal."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

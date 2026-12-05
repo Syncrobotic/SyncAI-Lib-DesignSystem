@@ -197,7 +197,10 @@ describe("UsersRolesContent", () => {
     await pick()
     expect(screen.getByText("A project keeps one owner.")).toBeTruthy()
     await pick()
-    expect(screen.queryByText("A project keeps one owner.")).toBeNull()
+    // The alert folds shut keeping its words, out of reach.
+    expect(
+      screen.getByText("A project keeps one owner.").closest("[data-slot=reveal]")?.getAttribute("data-state"),
+    ).toBe("closed")
     expect(screen.queryByRole("alert")).toBeNull()
   })
 })

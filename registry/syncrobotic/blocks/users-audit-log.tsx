@@ -1,4 +1,4 @@
-// @syncrobotic/users-audit-log v0.64.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
+// @syncrobotic/users-audit-log v0.73.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
 "use client"
 
 import * as React from "react"
@@ -20,6 +20,7 @@ import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-gro
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 
 // Who did what, when and from where, narrowed by person and kind, with values before and after; exports what is shown.
@@ -242,11 +243,13 @@ export function UsersAuditLogContent({
           )}
         </div>
       )}
-      {exportError && (
-        <p role="alert" className="text-sm text-danger">
-          {exportError}
-        </p>
-      )}
+      <Reveal open={!!exportError} className="-mt-4">
+        {exportError && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {exportError}
+          </p>
+        )}
+      </Reveal>
       <DataState state={shown === "empty" ? "ready" : shown} error={error} onRetry={onRetry} labels={l.data}>
         {/* One list of columns: the action is the row's title, the time its trailing value, who, the target and the change
             the line under it on a phone; the address stays in the table. Nothing is coloured: an entry is a fact, not an alarm. */}

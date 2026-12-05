@@ -1,4 +1,4 @@
-// @syncrobotic/sidebar v0.64.0 · update: npx shadcn add @syncrobotic/sidebar --overwrite
+// @syncrobotic/sidebar v0.73.0 · update: npx shadcn add @syncrobotic/sidebar --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,6 +6,7 @@ import { Slot } from "radix-ui"
 import { ChevronDown, Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { CountBadge } from "@/registry/syncrobotic/ui/badge"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Sheet, SheetContent, SheetTitle } from "@/registry/syncrobotic/ui/sheet"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 import { isMac, parseCombo, useHotkeys } from "@/registry/syncrobotic/hooks/use-hotkeys"
@@ -1010,15 +1011,23 @@ export function SidebarMenuTag({ className, ...props }: React.ComponentProps<"sp
  * are hidden on the rail (the parent is the way in). Show them while their section is current.
  */
 export function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
+  // It folds shut as the sidebar narrows to the rail and open as it widens, while the labels fade. Shut by the sidebar's
+  // data-collapsible, not by state, so the boot script's choice holds before React runs; invisible once shut, so its
+  // links leave the Tab order as they did when hidden.
   return (
-    <ul
-      data-slot="sidebar-menu-sub"
+    <Reveal
+      open
       className={cn(
-        "ms-6 mt-1 flex min-w-0 flex-col gap-1 border-s border-border ps-2 group-data-[collapsible=icon]/sidebar:hidden",
-        className,
+        "transition-[grid-template-rows,opacity,visibility]",
+        "group-data-[collapsible=icon]/sidebar:invisible group-data-[collapsible=icon]/sidebar:grid-rows-[0fr] group-data-[collapsible=icon]/sidebar:opacity-0",
       )}
-      {...props}
-    />
+    >
+      <ul
+        data-slot="sidebar-menu-sub"
+        className={cn("ms-6 mt-1 flex min-w-0 flex-col gap-1 border-s border-border ps-2", className)}
+        {...props}
+      />
+    </Reveal>
   )
 }
 

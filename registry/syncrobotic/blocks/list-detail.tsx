@@ -1,4 +1,4 @@
-// @syncrobotic/list-detail v0.64.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
+// @syncrobotic/list-detail v0.73.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -34,6 +34,7 @@ import { Input } from "@/registry/syncrobotic/ui/input"
 import { InputGroup, InputGroupAddon } from "@/registry/syncrobotic/ui/input-group"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Separator } from "@/registry/syncrobotic/ui/separator"
 
 // Pick a robot from a filterable list and read and act on it in the detail beside it; on phones the detail replaces the
@@ -379,11 +380,13 @@ export function ListDetailContent({
                 </div>
               )}
             </div>
-            {failure && (
-              <p role="alert" className="text-sm text-danger">
-                {failure}
-              </p>
-            )}
+            <Reveal open={!!failure} className="-mt-6">
+              {failure && (
+                <p role="alert" className="pt-6 text-sm text-danger">
+                  {failure}
+                </p>
+              )}
+            </Reveal>
             {/* Two columns beside the list on a tablet (the third field takes the next row), three from 1024 px. */}
             <DescriptionList
               columns={2}

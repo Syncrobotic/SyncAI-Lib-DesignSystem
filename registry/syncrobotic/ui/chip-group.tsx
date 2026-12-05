@@ -1,10 +1,11 @@
-// @syncrobotic/chip-group v0.64.0 · update: npx shadcn add @syncrobotic/chip-group --overwrite
+// @syncrobotic/chip-group v0.73.0 · update: npx shadcn add @syncrobotic/chip-group --overwrite
 "use client"
 
 import * as React from "react"
 import { ToggleGroup } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 /**
  * Attributes for one chip's button or link (`data-*`, `title`, `aria-describedby`). The group's own (`href`, the chosen
@@ -162,6 +163,8 @@ export function ChipGroup({
         {expanded ? less : moreText(hidden)}
       </button>
     ) : null
+  // Only a row that folds gets the measuring box, so every other chip group keeps its markup.
+  const fold = (row: React.ReactNode) => (more ? <AnimatedHeight>{row}</AnimatedHeight> : row)
   const inner = (c: Chip) => (
     <>
       {c.label}
@@ -176,7 +179,7 @@ export function ChipGroup({
   )
 
   if (items.some((c) => c.href)) {
-    return (
+    return fold(
       <nav aria-label={label} data-slot="chip-group" className={className}>
         <ul className="flex flex-wrap items-center gap-2">
           {shown.map(({ c, i }) => (
@@ -197,7 +200,7 @@ export function ChipGroup({
           ))}
           {more && <li>{more}</li>}
         </ul>
-      </nav>
+      </nav>,
     )
   }
 
@@ -215,7 +218,7 @@ export function ChipGroup({
   const rootCls = cn("flex flex-wrap items-center gap-2", className)
   if (choice.type === "multiple") {
     const onChange = choice.onValueChange
-    return (
+    return fold(
       <ToggleGroup.Root
         type="multiple"
         data-slot="chip-group"
@@ -226,11 +229,11 @@ export function ChipGroup({
       >
         {chips}
         {more}
-      </ToggleGroup.Root>
+      </ToggleGroup.Root>,
     )
   }
   const onChange = choice.onValueChange
-  return (
+  return fold(
     <ToggleGroup.Root
       type="single"
       data-slot="chip-group"
@@ -241,6 +244,6 @@ export function ChipGroup({
     >
       {chips}
       {more}
-    </ToggleGroup.Root>
+    </ToggleGroup.Root>,
   )
 }

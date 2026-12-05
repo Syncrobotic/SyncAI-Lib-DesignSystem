@@ -607,12 +607,12 @@ export const DescriptionListTiles: S = {
   ),
 }
 
-/** Danger tint when the count needs attention, neutral otherwise; 99+ past the maximum. */
+/** Neutral by default; the danger tint for a count of problems (alarms, failures); 99+ past the maximum. */
 export const BadgeCount: S = {
   render: () => (
     <div className="flex flex-col gap-3 text-sm">
       <span className="flex items-center gap-2">
-        Alarms <CountBadge count={2} />
+        Alarms <CountBadge count={2} tone="danger" />
       </span>
       <span className="flex items-center gap-2">
         Unread messages <CountBadge count={7} tone="neutral" />

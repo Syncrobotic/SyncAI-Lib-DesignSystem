@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail v0.64.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.73.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -54,6 +54,7 @@ import { Input } from "@/registry/syncrobotic/ui/input"
 import { MetricCard, MetricGrid } from "@/registry/syncrobotic/ui/metric-card"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 
@@ -327,7 +328,7 @@ export type DeviceDetailContentProps = {
   can?: (permission: string) => boolean
   permissions?: { write?: string }
   denied?: "disabled" | "hidden"
-  /** 1 when this is the page's own header; 2 under a shell that holds the h1. */
+  /** 1 when this is the page's own header; 2 under a shell that holds the h1, the title then at the shell's 16 px. */
   headingLevel?: 1 | 2
   now?: number
   locale?: string
@@ -471,6 +472,7 @@ export function DeviceDetailContent({
   const header = (
     <PageHeader
       as={headingLevel === 1 ? "h1" : "h2"}
+      size={headingLevel === 1 ? "page" : "shell"}
       className="pb-0"
       title={device.name || l.title}
       status={<InlineStatus status={lifecycleStatus[device.lifecycle]}>{l.lifecycle[device.lifecycle]}</InlineStatus>}
@@ -763,16 +765,21 @@ export function DeviceDetailContent({
                     : l.cancelBody}
             </AlertDialogDescription>
           </AlertDialogHeader>
-          {confirm === "force" && (
-            <Field label={l.forceReason} hint={l.forceReasonHint(forceReasonMinLength)}>
-              <Input value={reason} autoComplete="off" maxLength={500} onChange={(e) => setReason(e.target.value)} />
-            </Field>
-          )}
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          {/* Inset by the focus ring's reach, so the fold does not clip it. */}
+          <Reveal open={confirm === "force"} className="-mx-1 -mt-4">
+            {confirm === "force" && (
+              <Field label={l.forceReason} hint={l.forceReasonHint(forceReasonMinLength)} className="px-1 pt-4">
+                <Input value={reason} autoComplete="off" maxLength={500} onChange={(e) => setReason(e.target.value)} />
+              </Field>
+            )}
+          </Reveal>
+          <Reveal open={!!failure} className="-mt-4">
+            {failure && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>{l.keep}</AlertDialogCancel>
             <Button

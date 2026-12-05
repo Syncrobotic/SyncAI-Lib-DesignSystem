@@ -1,4 +1,4 @@
-// @syncrobotic/markdown v0.64.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
+// @syncrobotic/markdown v0.73.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
 "use client"
 
 import * as React from "react"
@@ -1168,6 +1168,7 @@ type Context = {
   newTab: boolean
   labels: MarkdownLabels
   headingLevel: number
+  bare: boolean
 }
 
 const linkClass =
@@ -1362,7 +1363,7 @@ const BlockView = React.memo(
       }
       case "table":
         return (
-          <Table>
+          <Table bare={ctx.bare}>
             <TableHeader>
               <TableRow>
                 {block.head.map((cell, k) => (
@@ -1500,6 +1501,8 @@ export type MarkdownProps = {
   breaks?: boolean
   /** Open http(s) links in a new tab (true), said to screen readers; false keeps them in this one. */
   newTab?: boolean
+  /** The text sits inside a surface (a card, a panel): its tables draw only the hairlines between rows, never an edge in an edge. */
+  bare?: boolean
   labels?: Partial<MarkdownLabels>
   className?: string
 }
@@ -1518,6 +1521,7 @@ export function Markdown({
   imageOrigins,
   breaks = true,
   newTab = true,
+  bare = false,
   labels: labelsProp,
   className,
 }: MarkdownProps) {
@@ -1537,8 +1541,9 @@ export function Markdown({
       newTab,
       labels: { ...defaultMarkdownLabels, ...labelsProp },
       headingLevel,
+      bare,
     }),
-    [cite, origins, breaks, newTab, labelsProp, headingLevel],
+    [cite, origins, breaks, newTab, labelsProp, headingLevel, bare],
   )
   return (
     <div

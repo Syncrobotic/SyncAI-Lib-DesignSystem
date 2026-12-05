@@ -97,7 +97,10 @@ describe("agent-runs", () => {
     await press(screen.getByRole("button", { name: "Dismiss" }))
     await press(screen.getAllByRole("button", { name: "Review Reroute around door C3" })[0]!)
     expect(screen.queryByRole("alert")).toBeNull()
-    expect(screen.queryByText("That did not work")).toBeNull()
+    // The alert folds shut keeping its words, out of reach.
+    expect(screen.getByText("That did not work").closest("[data-slot=reveal]")?.getAttribute("data-state")).toBe(
+      "closed",
+    )
   })
 
   it("an error state words its code; zh-TW labels translate it", () => {
