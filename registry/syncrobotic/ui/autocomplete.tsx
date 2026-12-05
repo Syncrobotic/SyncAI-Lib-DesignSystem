@@ -149,7 +149,8 @@ export function Autocomplete({
           className={cn(
             "flex w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input transition-shadow duration-(--motion-fast) ease-(--ease-standard) ring-inset",
             "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
-            f?.invalid && "ring-2 ring-danger",
+            // Its invalid ring is a plain class, so the fill on a surface steps aside rather than out-rank it.
+            f?.invalid ? "ring-2 ring-danger" : "on-surface:bg-muted on-surface:ring-0",
             disabled && "bg-muted text-muted-foreground ring-border",
             size === "sm" ? "h-(--h-sm)" : "h-(--h-md)",
             className,

@@ -20,7 +20,7 @@ export type { DateRange }
 export type DatePreset<T> = { label: string; value: () => T }
 
 const trigger =
-  "press flex h-(--h-md) w-full min-w-0 items-center gap-2 rounded-sm bg-card px-3 text-left text-base ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard) data-invalid:ring-2 data-invalid:ring-danger disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border data-[empty=true]:text-muted-foreground"
+  "press flex h-(--h-md) w-full min-w-0 items-center gap-2 rounded-sm bg-card px-3 text-left text-base ring-1 ring-input ring-inset transition-shadow duration-(--motion-fast) ease-(--ease-standard) data-invalid:ring-2 data-invalid:ring-danger disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border data-[empty=true]:text-muted-foreground on-surface:bg-muted on-surface:ring-0"
 
 export type DatePickerLabels = {
   /** DatePicker's trigger when no day is picked. */

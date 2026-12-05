@@ -616,8 +616,9 @@
 
 /* Press: a control sinks slightly while held, so touch feels answered before the result arrives. */
 /* A field inside a surface (a card, a sheet, a panel or bar painted bg-card): one edge per surface, so it is filled,
-   not outlined. On the page, and on the inset app shell's content panel (data-page), it keeps its 3:1 edge. */
-@custom-variant on-surface (:where([data-slot="sheet-content"], .bg-card:not([data-page])) &);
+   not outlined. On the page, and on the inset app shell's content panel (data-page), it keeps its 3:1 edge. A part inside
+   a field (the country picker in a phone field) is not on a surface: the field's own bg-card is not a card. */
+@custom-variant on-surface (:where([data-slot="sheet-content"], .bg-card:not([data-page])) &:not(:where(.ring-input) *));
 
 /* A selected row's ink bar: 2 px in --foreground on the first cell, held 4 px off the start edge and 6 px off the row's
    top and bottom, so inside a rounded frame it never runs into a corner (the same inset as an alarm's priority bar).
