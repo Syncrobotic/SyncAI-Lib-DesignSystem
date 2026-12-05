@@ -219,11 +219,8 @@ export function MaintenanceWorkOrderContent({
                     <ChoiceField
                       key={step.id}
                       className="border-b border-border last:border-b-0"
-                      label={
-                        <span
-                          className={step.done ? "text-muted-foreground line-through" : undefined}
-                        >{`${i + 1}. ${step.text}`}</span>
-                      }
+                      // A done step stays in the foreground, as Stepper's checklist: the tick says done, the words stay readable.
+                      label={`${i + 1}. ${step.text}`}
                       control={
                         <Checkbox
                           checked={step.done}
