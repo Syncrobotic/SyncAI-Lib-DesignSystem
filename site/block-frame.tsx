@@ -159,7 +159,8 @@ function Tools({
     <>
       {/* On a phone only the phone view can be read (a desktop layout would be shown at a quarter), so the
           choice of width is not offered there; Open shows the block on its own page. */}
-      <div role="group" aria-label="Device width" className="hidden gap-1 rounded-sm bg-muted p-1 sm:inline-flex">
+      {/* At the card's top corner, 7 px in: radii step down (8, then 4) so the corners stay concentric. */}
+      <div role="group" aria-label="Device width" className="hidden gap-1 rounded-xs bg-muted p-1 sm:inline-flex">
         {(
           [
             ["desktop", Monitor],
@@ -175,7 +176,7 @@ function Tools({
             aria-pressed={vp === v}
             onClick={() => onPick(v)}
             className={cn(
-              "relative flex size-(--h-sm) press items-center justify-center rounded-xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+              "relative flex size-(--h-sm) press items-center justify-center rounded-2xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
               vp === v ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -184,10 +185,10 @@ function Tools({
                 <m.span
                   layoutId={`${name}-viewport-marker`}
                   aria-hidden
-                  className="absolute inset-0 rounded-xs bg-primary"
+                  className="absolute inset-0 rounded-2xs bg-primary"
                 />
               ) : (
-                <span aria-hidden className="absolute inset-0 rounded-xs bg-primary" />
+                <span aria-hidden className="absolute inset-0 rounded-2xs bg-primary" />
               ))}
             <Icon aria-hidden className="relative size-4" />
           </button>
