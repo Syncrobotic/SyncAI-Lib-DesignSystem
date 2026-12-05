@@ -11,6 +11,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Fixed
 - **`page-header` 0.74.0:** with `size="shell"` and `actions`, the 16 px title line takes a button's height and centres on it, and the actions centre on the same line, so a default or small button no longer sits below the title's centre. Issue #577.
 - **`table` 0.74.0, `responsive-table` 0.74.0:** `bare` now draws no header band, body fill or rounding, and the table and the phone list reach 16 px into the surface's padding, so their text lines up with the surface's own while a selected row keeps its bar. responsive-table needs table 0.74.0 and the 0.73.0 theme for the selected-row bar. Issue #583.
+- **`data-grid` 0.74.0:** with `columnResizeMode: "onEnd"` (TanStack's default) a dragged column edge now follows the pointer until release instead of standing still; the docs examples resize on change, so the column follows the pointer.
 
 ## 0.73.0 · 2026-12-05
 

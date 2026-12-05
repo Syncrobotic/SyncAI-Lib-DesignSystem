@@ -9495,8 +9495,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "With columnResizeMode \"onEnd\" (TanStack's default) a dragged column edge follows the pointer until release, instead of standing still; the docs examples now resize on change."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
