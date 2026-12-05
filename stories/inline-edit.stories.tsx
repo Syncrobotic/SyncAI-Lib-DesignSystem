@@ -33,3 +33,48 @@ function CardTitle() {
   )
 }
 export const InlineEditCardTitle: S = { render: () => <CardTitle /> }
+
+// A labelling guideline: several lines that read as text, and open in place as a field that grows with them.
+function Guideline() {
+  const [text, setText] = React.useState(
+    "Draw a box round every whole object you can name.\nLeave out anything cut by the frame's edge by more than half.",
+  )
+  return (
+    <div className="flex w-full max-w-md flex-col gap-2">
+      <h2 className="text-sm font-medium">Labelling guideline</h2>
+      <div className="-mx-2">
+        <InlineEdit
+          multiline
+          maxRows={8}
+          value={text}
+          onChange={setText}
+          label="Edit the guideline"
+          placeholder="Add a guideline for the labellers"
+          className="text-sm"
+        />
+      </div>
+      <p className="text-xs text-muted-foreground">
+        Enter starts a new line; ⌘ Enter or Ctrl Enter saves, Esc puts it back.
+      </p>
+    </div>
+  )
+}
+export const InlineEditMultiline: S = { render: () => <Guideline /> }
+
+// Empty: the placeholder, muted, until someone writes one.
+function EmptyGuideline() {
+  const [text, setText] = React.useState("")
+  return (
+    <div className="-mx-2 w-full max-w-md">
+      <InlineEdit
+        multiline
+        value={text}
+        onChange={setText}
+        label="Edit the guideline"
+        placeholder="Add a guideline for the labellers"
+        className="text-sm"
+      />
+    </div>
+  )
+}
+export const InlineEditMultilineEmpty: S = { render: () => <EmptyGuideline /> }
