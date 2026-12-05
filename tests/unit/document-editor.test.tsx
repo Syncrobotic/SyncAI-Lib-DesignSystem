@@ -1,10 +1,18 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import type { Editor } from "@tiptap/react"
 import { countWords, DocumentEditor, documentLinkHref } from "@/registry/syncrobotic/blocks/document-editor"
 
 afterEach(cleanup)
 
 const page = () => document.querySelector("[data-slot=document-editor-content]") as HTMLElement
+// Tiptap hangs the editor on its page; typing in jsdom goes through its commands.
+const editorOf = () => (page() as HTMLElement & { editor: Editor }).editor
+const openMenu = (name: string) => {
+  const trigger = screen.getByRole("button", { name })
+  fireEvent.pointerDown(trigger, { button: 0, ctrlKey: false, pointerType: "mouse" })
+  return trigger
+}
 
 describe("documentLinkHref", () => {
   it("keeps web, mail and phone links, adds https to a bare domain, refuses anything that could run script", () => {
@@ -85,8 +93,10 @@ describe("DocumentEditor", () => {
     expect(page().getAttribute("contenteditable")).toBe("false")
     expect((screen.getByRole("button", { name: "Bold" }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText("Only operators can edit.")).toBeTruthy()
-    // Every control is disabled, so the toolbar itself is the Tab stop that scrolls it.
-    expect(screen.getByRole("toolbar").tabIndex).toBe(0)
+    // The formatting is disabled; the document menu (copy, the mode) is the toolbar's Tab stop.
+    const menu = screen.getByRole("button", { name: "Document options" })
+    expect(menu.tabIndex).toBe(0)
+    expect((menu as HTMLButtonElement).disabled).toBe(false)
   })
 
   it("reports nothing on mount, nor when read-only changes: only a change to the document", async () => {
@@ -110,5 +120,121 @@ describe("DocumentEditor", () => {
     render(<DocumentEditor state="loading" />)
     expect(document.querySelector("[data-slot=document-editor-content]")).toBeNull()
     expect(document.querySelector("[data-slot=document-editor-skeleton]")).toBeTruthy()
+  })
+
+  it("/ opens a menu of blocks that narrows as you type, and Enter turns the line into the one picked", async () => {
+    render(<DocumentEditor defaultContent="<p></p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    act(() => {
+      editorOf().chain().focus().insertContent("/head").run()
+    })
+    const list = await screen.findByRole("listbox", { name: "Insert a block" })
+    expect([...list.querySelectorAll("[role=option]")].map((o) => o.textContent)).toEqual([
+      "Heading 1",
+      "Heading 2",
+      "Heading 3",
+    ])
+    // The page points at the active option, so a screen reader reads it.
+    await waitFor(() =>
+      expect(page().getAttribute("aria-activedescendant")).toBe(list.querySelector("[aria-selected=true]")!.id),
+    )
+    fireEvent.keyDown(page(), { key: "ArrowDown" })
+    await waitFor(() => expect(list.querySelector("[aria-selected=true]")?.textContent).toBe("Heading 2"))
+    fireEvent.keyDown(page(), { key: "Enter" })
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull())
+    // The empty line became a heading (the paragraph after it is the one a document always ends with).
+    expect(editorOf().getHTML()).toMatch(/^<h2><\/h2>/)
+    expect(page().hasAttribute("aria-activedescendant")).toBe(false)
+  })
+
+  it("@ lists the people your search returns and inserts the one picked as a mention", async () => {
+    const mentions = vi.fn(async (q: string) =>
+      [
+        { id: "mlin", label: "Mei Lin", description: "Shift lead" },
+        { id: "rcosta", label: "Rui Costa" },
+      ].filter((p) => p.label.toLowerCase().includes(q.toLowerCase())),
+    )
+    render(<DocumentEditor defaultContent="<p></p>" mentions={mentions} />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    act(() => {
+      editorOf().chain().focus().insertContent("@rui").run()
+    })
+    const list = await screen.findByRole("listbox", { name: "People" })
+    await waitFor(() => expect(list.querySelectorAll("[role=option]")).toHaveLength(1))
+    expect(mentions).toHaveBeenLastCalledWith("rui")
+    fireEvent.click(list.querySelector("[role=option]")!)
+    await waitFor(() => expect(page().querySelector("[data-type=mention]")?.textContent).toBe("@Rui Costa"))
+    expect(editorOf().getJSON().content![0]!.content![0]).toMatchObject({
+      type: "mention",
+      attrs: { id: "rcosta", label: "Rui Costa" },
+    })
+  })
+
+  it("without mentions, @ is just a character", async () => {
+    render(<DocumentEditor defaultContent="<p></p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    act(() => {
+      editorOf().chain().focus().insertContent("@rui").run()
+    })
+    await act(() => new Promise((r) => setTimeout(r, 20)))
+    expect(screen.queryByRole("listbox")).toBeNull()
+  })
+
+  it("highlights in a colour kept as an id, and reads pasted inline colours as the plain highlight", async () => {
+    render(
+      <DocumentEditor defaultContent='<p><mark data-color="warning">dock four</mark> and <mark style="background:red">five</mark></p>' />,
+    )
+    await waitFor(() => expect(page()).toBeTruthy())
+    expect(editorOf().getHTML()).toBe('<p><mark data-color="warning">dock four</mark> and <mark>five</mark></p>')
+    act(() => {
+      editorOf().chain().focus().selectAll().run()
+    })
+    openMenu("Highlight")
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Problem" }))
+    await waitFor(() => expect(editorOf().getHTML()).toContain('<mark data-color="danger">dock four and five</mark>'))
+    act(() => {
+      editorOf().chain().focus().selectAll().run()
+    })
+    openMenu("Highlight")
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Highlight" }))
+    await waitFor(() => expect(editorOf().getHTML()).toBe("<p><mark>dock four and five</mark></p>"))
+  })
+
+  it("aligns a paragraph from the alignment menu", async () => {
+    render(<DocumentEditor defaultContent="<p>Dock four</p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    act(() => {
+      editorOf().chain().focus().selectAll().run()
+    })
+    openMenu("Alignment: Align left")
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: /Center/ }))
+    await waitFor(() => expect(editorOf().getHTML()).toBe('<p style="text-align: center;">Dock four</p>'))
+    expect(screen.getByRole("button", { name: "Alignment: Center" })).toBeTruthy()
+  })
+
+  it("Viewing from the document menu locks the page and the formatting; Editing gives them back", async () => {
+    render(<DocumentEditor defaultContent="<p>Dock four</p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    openMenu("Document options")
+    fireEvent.click(await screen.findByRole("menuitemradio", { name: "Viewing" }))
+    await waitFor(() => expect(page().getAttribute("contenteditable")).toBe("false"))
+    expect((screen.getByRole("button", { name: "Bold" }) as HTMLButtonElement).disabled).toBe(true)
+    openMenu("Document options")
+    expect((await screen.findByRole("menuitem", { name: "Clear document" })).getAttribute("aria-disabled")).toBe("true")
+    fireEvent.click(screen.getByRole("menuitemradio", { name: "Editing" }))
+    await waitFor(() => expect(page().getAttribute("contenteditable")).toBe("true"))
+  })
+
+  it("clears the document only after the confirm, and offers Undo", async () => {
+    const onChange = vi.fn()
+    render(<DocumentEditor defaultContent="<p>Dock four</p>" onChange={onChange} />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    openMenu("Document options")
+    fireEvent.click(await screen.findByRole("menuitem", { name: "Clear document" }))
+    const dialog = await screen.findByRole("alertdialog", { name: "Clear the document?" })
+    expect(editorOf().getText()).toBe("Dock four")
+    fireEvent.click(dialog.querySelector("[data-slot=document-editor-clear]")!)
+    await waitFor(() => expect(editorOf().isEmpty).toBe(true))
+    expect(onChange).toHaveBeenCalled()
   })
 })

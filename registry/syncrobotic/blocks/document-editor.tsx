@@ -2,40 +2,79 @@
 "use client"
 
 import * as React from "react"
-import { EditorContent, useEditor, useEditorState, type Content, type Editor, type JSONContent } from "@tiptap/react"
+import {
+  EditorContent,
+  Extension,
+  useEditor,
+  useEditorState,
+  type Content,
+  type Editor,
+  type JSONContent,
+} from "@tiptap/react"
 import StarterKit from "@tiptap/starter-kit"
 import { TaskItem, TaskList } from "@tiptap/extension-list"
 import { CharacterCount, Placeholder } from "@tiptap/extensions"
+import Highlight from "@tiptap/extension-highlight"
+import TextAlign from "@tiptap/extension-text-align"
+import Mention from "@tiptap/extension-mention"
+import Suggestion, { type SuggestionOptions, type SuggestionProps } from "@tiptap/suggestion"
 import {
   Bold,
   ChevronDown,
   Code,
+  Copy,
+  Ellipsis,
+  Heading1,
+  Heading2,
+  Heading3,
+  Highlighter,
   Italic,
   Keyboard,
   Link as LinkIcon,
   List,
   ListChecks,
   ListOrdered,
+  Pilcrow,
   Quote,
   Redo2,
   SeparatorHorizontal,
   SquareCode,
   Strikethrough,
+  TextAlignCenter,
+  TextAlignEnd,
+  TextAlignJustify,
+  TextAlignStart,
+  Trash2,
   Underline,
   Undo2,
   type LucideIcon,
 } from "lucide-react"
+import { createPortal } from "react-dom"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { DataState, type DataStateError, type DataStateKind } from "@/registry/syncrobotic/ui/data-state"
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { toast } from "@/registry/syncrobotic/ui/toast"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
@@ -66,6 +105,33 @@ export type DocumentEditorLabels = {
   quote: string
   codeBlock: string
   divider: string
+  /** The highlight menu: its button, each colour's name (by what it marks, not its hue), and taking it off. */
+  highlight: string
+  highlights: Record<DocumentHighlight, string>
+  highlightNone: string
+  /** The alignment menu. */
+  align: string
+  aligns: Record<DocumentAlign, string>
+  /** The document menu at the end of the toolbar: edit or only view, copy it out, clear it. */
+  documentMenu: string
+  mode: string
+  editing: string
+  viewing: string
+  copyHtml: string
+  copyText: string
+  copied: string
+  clear: string
+  clearTitle: string
+  clearDescription: string
+  cancel: string
+  cleared: string
+  undoClear: string
+  /** The menu "/" opens: blocks to insert, and what it says when none match. */
+  slashMenu: string
+  slashEmpty: string
+  /** The menu "@" opens, from your `mentions`. */
+  mentionMenu: string
+  mentionEmpty: string
   /** The link popover. */
   linkAddress: string
   linkApply: string
@@ -86,6 +152,8 @@ export type DocumentEditorLabels = {
     taskList: string
     quote: string
     codeBlock: string
+    slash: string
+    mention: string
   }
 }
 
@@ -109,6 +177,28 @@ export const defaultDocumentEditorLabels: DocumentEditorLabels = {
   quote: "Quote",
   codeBlock: "Code block",
   divider: "Divider",
+  highlight: "Highlight",
+  highlights: { mark: "Highlight", neutral: "Grey", success: "Done", warning: "Caution", danger: "Problem" },
+  highlightNone: "No highlight",
+  align: "Alignment",
+  aligns: { left: "Align left", center: "Center", right: "Align right", justify: "Justify" },
+  documentMenu: "Document options",
+  mode: "Mode",
+  editing: "Editing",
+  viewing: "Viewing",
+  copyHtml: "Copy as HTML",
+  copyText: "Copy as text",
+  copied: "Copied",
+  clear: "Clear document",
+  clearTitle: "Clear the document?",
+  clearDescription: "Everything in it is removed. You can undo it right after.",
+  cancel: "Cancel",
+  cleared: "Document cleared",
+  undoClear: "Undo",
+  slashMenu: "Insert a block",
+  slashEmpty: "No block matches",
+  mentionMenu: "People",
+  mentionEmpty: "No one matches",
   linkAddress: "Address",
   linkApply: "Apply",
   linkRemove: "Remove link",
@@ -125,6 +215,8 @@ export const defaultDocumentEditorLabels: DocumentEditorLabels = {
     taskList: "[ ] and Space for a checklist",
     quote: "> and Space for a quote",
     codeBlock: "``` for a code block",
+    slash: "/ for a menu of blocks",
+    mention: "@ to mention someone",
   },
 }
 
@@ -160,8 +252,169 @@ export function documentLinkHref(input: string): string | null {
 
 const allowedLink = (url: string) => documentLinkHref(url) === url
 
+/** A highlight's colour, kept in the document as this id (data-color), never as a colour: the theme draws it. */
+export type DocumentHighlight = "mark" | "neutral" | "success" | "warning" | "danger"
+const highlightIds: DocumentHighlight[] = ["mark", "neutral", "success", "warning", "danger"]
+// The swatch in the menu and the mark on the page draw from the same tokens, in light and dark.
+const highlightClass: Record<DocumentHighlight, string> = {
+  mark: "bg-chart-1/20",
+  neutral: "bg-neutral-subtle",
+  success: "bg-success-subtle",
+  warning: "bg-warning-subtle",
+  danger: "bg-danger-subtle",
+}
+
+export type DocumentAlign = "left" | "center" | "right" | "justify"
+const alignIcon: Record<DocumentAlign, LucideIcon> = {
+  left: TextAlignStart,
+  center: TextAlignCenter,
+  right: TextAlignEnd,
+  justify: TextAlignJustify,
+}
+
+/** Someone "@" can mention: kept in the document as their id and the name shown. */
+export type DocumentEditorMention = { id: string; label: string; description?: string }
+
+// Highlight with the colour as an id: pasted inline colours fall back to the plain highlight.
+const ColorHighlight = Highlight.extend({
+  addAttributes() {
+    return {
+      color: {
+        default: null,
+        parseHTML: (el: HTMLElement) => {
+          const c = el.getAttribute("data-color") as DocumentHighlight | null
+          return c && highlightIds.includes(c) && c !== "mark" ? c : null
+        },
+        renderHTML: (a: { color?: string | null }) => (a.color ? { "data-color": a.color } : {}),
+      },
+    }
+  },
+}).configure({ multicolor: true })
+
+type MenuItem = { id: string; label: string; description?: string; icon?: LucideIcon }
+type Menu = {
+  kind: "slash" | "mention"
+  items: MenuItem[]
+  active: number
+  rect: DOMRect | null
+  pick: (item: MenuItem) => void
+}
+
+// The editor's extensions are made once, outside React; each editor finds its component's latest labels, people search
+// and menu here.
+type Bridge = {
+  wording: DocumentEditorLabels
+  mentions?: (query: string) => DocumentEditorMention[] | Promise<DocumentEditorMention[]>
+  show: (menu: Menu | null) => void
+}
+const bridges = new WeakMap<Editor, Bridge>()
+
+/** The menu a suggestion ("/", "@") opens: the editor's plugin drives it, React draws it. */
+function suggestionRender(kind: Menu["kind"]) {
+  return (): ReturnType<NonNullable<SuggestionOptions<MenuItem>["render"]>> => {
+    let menu: Menu | null = null
+    let show: Bridge["show"] | undefined
+    const set = (next: Menu | null) => {
+      menu = next
+      show?.(next)
+    }
+    const open = (p: SuggestionProps<MenuItem>, active: number) => {
+      show = bridges.get(p.editor)?.show
+      set({ kind, items: p.items, active, rect: p.clientRect?.() ?? null, pick: (item) => p.command(item) })
+    }
+    return {
+      onStart: (p) => open(p, 0),
+      // A new query is a new list: back to its first item.
+      onUpdate: (p) => open(p, 0),
+      onKeyDown: ({ event }) => {
+        if (!menu?.items.length) return false
+        const n = menu.items.length
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          set({ ...menu, active: (menu.active + (event.key === "ArrowDown" ? 1 : -1) + n) % n })
+          return true
+        }
+        if (event.key === "Enter" || event.key === "Tab") {
+          menu.pick(menu.items[menu.active]!)
+          return true
+        }
+        return false
+      },
+      onExit: () => set(null),
+    }
+  }
+}
+
+type Block = MenuItem & { run: (e: Editor) => void }
+
+const slashBlocks = (l: DocumentEditorLabels): Block[] => [
+  { id: "paragraph", label: l.paragraph, icon: Pilcrow, run: (e) => e.chain().focus().setParagraph().run() },
+  ...([1, 2, 3] as const).map((level) => ({
+    id: `heading${level}`,
+    label: l.heading(level),
+    icon: [Heading1, Heading2, Heading3][level - 1]!,
+    run: (e: Editor) => e.chain().focus().setHeading({ level }).run(),
+  })),
+  ...blockTools(l).map((t) => ({ id: t.id, label: t.label, icon: t.icon, run: t.run })),
+]
+
+/** "/" at the start of a word: the blocks whose names hold what follows it. */
+const SlashCommand = Extension.create<{
+  suggestion: Omit<SuggestionOptions<MenuItem>, "editor">
+}>({
+  name: "slashCommand",
+  addOptions: () => ({ suggestion: { char: "/" } }),
+  addProseMirrorPlugins() {
+    return [Suggestion({ editor: this.editor, ...this.options.suggestion })]
+  },
+})
+
+const slashCommand = SlashCommand.configure({
+  suggestion: {
+    char: "/",
+    allow: ({ editor: e }) => e.isEditable && !e.isActive("codeBlock"),
+    items: ({ query, editor: e }) => {
+      const labels = bridges.get(e)?.wording ?? defaultDocumentEditorLabels
+      const q = query.toLowerCase()
+      // By the start of a word of its name ("he" finds the headings, not "Checklist").
+      return slashBlocks(labels).filter((b) =>
+        [b.id, ...b.label.split(/\s+/)].some((w) => w.toLowerCase().startsWith(q)),
+      )
+    },
+    command: ({ editor: e, range, props }) => {
+      e.chain().focus().deleteRange(range).run()
+      ;(props as Block).run(e)
+    },
+    render: suggestionRender("slash"),
+  },
+})
+
+const mention = Mention.configure({
+  HTMLAttributes: { "data-slot": "document-editor-mention" },
+  suggestion: {
+    char: "@",
+    allow: ({ editor: e }) => e.isEditable && !!bridges.get(e)?.mentions && !e.isActive("codeBlock"),
+    items: async ({ query, editor: e }) =>
+      ((await bridges.get(e)?.mentions?.(query)) ?? []).map((p) => ({
+        id: p.id,
+        label: p.label,
+        description: p.description,
+      })),
+    command: ({ editor: e, range, props }) => {
+      const p = props as unknown as MenuItem
+      e.chain()
+        .focus()
+        .insertContentAt(range, [
+          { type: "mention", attrs: { id: p.id, label: p.label } },
+          { type: "text", text: " " },
+        ])
+        .run()
+    },
+    render: suggestionRender("mention") as never,
+  },
+})
+
 /**
- * A rich text editor for notes, procedures and release notes: a toolbar of styles, marks, lists, quote, code and links, Markdown as you type, and a footer with word counts and shortcuts. It keeps the document as you type: start it from `defaultContent` and save what `onChange` gives you (debounce
+ * A rich text editor for notes, procedures and release notes: styles, marks, highlights, lists, links and alignment, Markdown and / blocks as you type, @ mentions, and word counts. It keeps the document as you type: start it from `defaultContent` and save what `onChange` gives you (debounce
  * the save).
  */
 export function DocumentEditor({
@@ -173,6 +426,7 @@ export function DocumentEditor({
   placeholder = "Start writing…",
   readOnly,
   readOnlyReason,
+  mentions,
   state = "ready",
   error,
   onRetry,
@@ -195,6 +449,11 @@ export function DocumentEditor({
   readOnly?: boolean
   /** Why it cannot be changed ("Only the dataset's owners can edit its notes."). */
   readOnlyReason?: string
+  /**
+   * Who "@" can mention, for what follows the @ (it may be empty): your people search, sync or async. Without it, "@"
+   * is just a character.
+   */
+  mentions?: (query: string) => DocumentEditorMention[] | Promise<DocumentEditorMention[]>
   /** Loading the document: a skeleton; an error or no access in its place. */
   state?: Extract<DataStateKind, "loading" | "error" | "forbidden" | "ready">
   error?: DataStateError | null
@@ -206,6 +465,10 @@ export function DocumentEditor({
 }) {
   const l = { ...defaultDocumentEditorLabels, ...labels }
   const [linkOpen, setLinkOpen] = React.useState(false)
+  // Viewing: the reader's own choice from the document menu; readOnly: yours, which they cannot undo.
+  const [viewing, setViewing] = React.useState(false)
+  const locked = !!readOnly || viewing
+  const [menu, setMenu] = React.useState<Menu | null>(null)
   // The callback the editor calls is fixed when it is made; this keeps the latest one.
   const changed = React.useRef(onChange)
   React.useEffect(() => {
@@ -222,8 +485,12 @@ export function DocumentEditor({
       }),
       TaskList,
       TaskItem.configure({ nested: true }),
+      ColorHighlight,
+      TextAlign.configure({ types: ["heading", "paragraph"], alignments: ["left", "center", "right", "justify"] }),
       Placeholder.configure({ placeholder }),
       CharacterCount,
+      slashCommand,
+      mention,
     ],
     content: defaultContent,
     editorProps: {
@@ -249,8 +516,24 @@ export function DocumentEditor({
   })
   React.useEffect(() => {
     // Without emitting an update: changing what may be edited changes nothing in the document.
-    if (editor && !editor.isDestroyed && editor.isEditable === !!readOnly) editor.setEditable(!readOnly, false)
-  }, [editor, readOnly])
+    if (editor && !editor.isDestroyed && editor.isEditable === locked) editor.setEditable(!locked, false)
+  }, [editor, locked])
+  React.useEffect(() => {
+    if (editor) bridges.set(editor, { wording: { ...defaultDocumentEditorLabels, ...labels }, mentions, show: setMenu })
+  }, [editor, labels, mentions])
+  // The open menu's list and its active item, for a screen reader on the page (aria-activedescendant).
+  const listId = React.useId()
+  React.useEffect(() => {
+    const dom = editor && !editor.isDestroyed ? editor.view.dom : null
+    if (!dom) return
+    if (menu?.items.length) {
+      dom.setAttribute("aria-controls", listId)
+      dom.setAttribute("aria-activedescendant", `${listId}-${menu.active}`)
+    } else {
+      dom.removeAttribute("aria-controls")
+      dom.removeAttribute("aria-activedescendant")
+    }
+  }, [editor, menu, listId])
 
   return (
     <section
@@ -276,7 +559,16 @@ export function DocumentEditor({
       >
         {editor ? (
           <>
-            <Toolbar editor={editor} disabled={!!readOnly} linkOpen={linkOpen} onLinkOpen={setLinkOpen} l={l} />
+            <Toolbar
+              editor={editor}
+              disabled={locked}
+              readOnly={!!readOnly}
+              viewing={viewing}
+              onViewing={setViewing}
+              linkOpen={linkOpen}
+              onLinkOpen={setLinkOpen}
+              l={l}
+            />
             {readOnly && readOnlyReason && (
               <p
                 data-slot="document-editor-reason"
@@ -291,7 +583,8 @@ export function DocumentEditor({
             >
               <EditorContent editor={editor} />
             </div>
-            <Footer editor={editor} status={status} l={l} />
+            <Footer editor={editor} status={status} mentions={!!mentions} l={l} />
+            {menu && <SuggestionMenu menu={menu} id={listId} l={l} />}
           </>
         ) : (
           <EditorSkeleton />
@@ -311,6 +604,9 @@ const prose = cn(
   "[&_pre]:overflow-x-auto [&_pre]:rounded-sm [&_pre]:bg-muted [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-sm [&_pre_code]:bg-transparent [&_pre_code]:p-0",
   "[&_hr]:my-6 [&_hr]:border-border",
   "[&_a]:underline [&_a]:decoration-muted-foreground [&_a]:underline-offset-4",
+  // A highlight keeps the text's own colour; the id picks the tint (highlightClass).
+  "[&_mark]:rounded-2xs [&_mark]:bg-chart-1/20 [&_mark]:px-0.5 [&_mark]:text-foreground [&_mark[data-color=danger]]:bg-danger-subtle [&_mark[data-color=neutral]]:bg-neutral-subtle [&_mark[data-color=success]]:bg-success-subtle [&_mark[data-color=warning]]:bg-warning-subtle",
+  "[&_[data-type=mention]]:rounded-2xs [&_[data-type=mention]]:bg-muted [&_[data-type=mention]]:px-1 [&_[data-type=mention]]:font-medium",
   // A checklist: no bullets, the box beside its text, ticked items muted.
   "[&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:ps-0 [&_ul[data-type=taskList]>li]:flex [&_ul[data-type=taskList]>li]:items-start [&_ul[data-type=taskList]>li]:gap-2",
   "[&_li[data-checked=true]>div]:text-muted-foreground [&_li[data-checked=true]>div]:line-through [&_ul[data-type=taskList]>li>div]:min-w-0 [&_ul[data-type=taskList]>li>div]:flex-1",
@@ -513,12 +809,18 @@ const tools = (bar: HTMLElement | null) => [
 function Toolbar({
   editor,
   disabled,
+  readOnly,
+  viewing,
+  onViewing,
   linkOpen,
   onLinkOpen,
   l,
 }: {
   editor: Editor
   disabled: boolean
+  readOnly: boolean
+  viewing: boolean
+  onViewing: (viewing: boolean) => void
   linkOpen: boolean
   onLinkOpen: (open: boolean) => void
   l: DocumentEditorLabels
@@ -535,6 +837,12 @@ function Toolbar({
       on: Object.fromEntries([...marks, ...blocks].map((t) => [t.id, t.active?.(e) ?? false])),
       link: e.isActive("link"),
       href: (e.getAttributes("link").href as string | undefined) ?? "",
+      highlight: e.isActive("highlight")
+        ? (e.getAttributes("highlight").color as DocumentHighlight | null) || "mark"
+        : ("" as const),
+      align: ((["center", "right", "justify"] as const).find((a) => e.isActive({ textAlign: a })) ??
+        "left") as DocumentAlign,
+      empty: e.isEmpty,
     }),
   })
   const scroller = React.useRef<HTMLDivElement>(null)
@@ -557,8 +865,6 @@ function Toolbar({
       aria-label={l.toolbar}
       aria-orientation="horizontal"
       data-slot="document-editor-toolbar"
-      // Read-only, its controls are disabled: the toolbar itself takes focus, so a keyboard can still scroll it.
-      tabIndex={disabled ? 0 : undefined}
       onKeyDown={onToolbarKeyDown}
       onFocus={(e) => {
         const tool = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-slot=document-editor-tool]")
@@ -634,6 +940,7 @@ function Toolbar({
         disabled={disabled}
         l={l}
       />
+      <HighlightMenu editor={editor} value={s.highlight} disabled={disabled} l={l} />
       <Divider />
       {blocks.map((t) => (
         <ToolButton
@@ -644,7 +951,231 @@ function Toolbar({
           onClick={() => t.run(editor)}
         />
       ))}
+      <Divider />
+      <AlignMenu editor={editor} value={s.align} disabled={disabled} l={l} />
+      <DocumentMenu editor={editor} readOnly={readOnly} viewing={viewing} onViewing={onViewing} empty={s.empty} l={l} />
     </div>
+  )
+}
+
+function HighlightMenu({
+  editor,
+  value,
+  disabled,
+  l,
+}: {
+  editor: Editor
+  value: DocumentHighlight | ""
+  disabled: boolean
+  l: DocumentEditorLabels
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <ToolButton
+          tool={{ label: l.highlight, icon: Highlighter, keys: ["mod", "Shift", "H"] }}
+          pressed={!!value}
+          disabled={disabled}
+        />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" data-slot="document-editor-highlights">
+        <DropdownMenuRadioGroup
+          value={value}
+          onValueChange={(v) => {
+            // The plain highlight has no id: "" replaces another colour's.
+            editor
+              .chain()
+              .focus()
+              .setHighlight({ color: v === "mark" ? "" : v })
+              .run()
+          }}
+        >
+          {highlightIds.map((id) => (
+            <DropdownMenuRadioItem key={id} value={id}>
+              <span
+                aria-hidden="true"
+                className={cn("size-4 shrink-0 rounded-2xs ring-1 ring-border", highlightClass[id])}
+              />
+              {l.highlights[id]}
+            </DropdownMenuRadioItem>
+          ))}
+        </DropdownMenuRadioGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem disabled={!value} onSelect={() => editor.chain().focus().unsetHighlight().run()}>
+          {l.highlightNone}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+const alignKeys: Record<DocumentAlign, string> = { left: "L", center: "E", right: "R", justify: "J" }
+
+function AlignMenu({
+  editor,
+  value,
+  disabled,
+  l,
+}: {
+  editor: Editor
+  value: DocumentAlign
+  disabled: boolean
+  l: DocumentEditorLabels
+}) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <ToolButton tool={{ label: `${l.align}: ${l.aligns[value]}`, icon: alignIcon[value] }} disabled={disabled} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" data-slot="document-editor-aligns">
+        <DropdownMenuRadioGroup value={value} onValueChange={(v) => editor.chain().focus().setTextAlign(v).run()}>
+          {(Object.keys(alignIcon) as DocumentAlign[]).map((a) => {
+            const Icon = alignIcon[a]
+            return (
+              <DropdownMenuRadioItem key={a} value={a}>
+                <Icon aria-hidden="true" />
+                {l.aligns[a]}
+                <span className="ms-auto ps-4">
+                  <Keys keys={["mod", "Shift", alignKeys[a]]} />
+                </span>
+              </DropdownMenuRadioItem>
+            )
+          })}
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+/** Edit or only view, copy the document out, or clear it (behind a confirm, with Undo after). */
+function DocumentMenu({
+  editor,
+  readOnly,
+  viewing,
+  onViewing,
+  empty,
+  l,
+}: {
+  editor: Editor
+  readOnly: boolean
+  viewing: boolean
+  onViewing: (viewing: boolean) => void
+  empty: boolean
+  l: DocumentEditorLabels
+}) {
+  const [confirm, setConfirm] = React.useState(false)
+  const copy = (text: string) =>
+    navigator.clipboard.writeText(text).then(
+      () => toast({ title: l.copied }),
+      // Without clipboard access (an insecure page, a denied permission) there is nothing to copy to.
+      () => undefined,
+    )
+  const clear = () => {
+    editor.chain().focus().clearContent(true).run()
+    toast({ title: l.cleared, action: { label: l.undoClear, onClick: () => editor.chain().focus().undo().run() } })
+  }
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <ToolButton tool={{ label: l.documentMenu, icon: Ellipsis }} className="ms-auto" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" data-slot="document-editor-menu">
+          <DropdownMenuLabel>{l.mode}</DropdownMenuLabel>
+          <DropdownMenuRadioGroup
+            value={readOnly || viewing ? "viewing" : "editing"}
+            onValueChange={(v) => onViewing(v === "viewing")}
+          >
+            <DropdownMenuRadioItem value="editing" disabled={readOnly}>
+              {l.editing}
+            </DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="viewing" disabled={readOnly}>
+              {l.viewing}
+            </DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onSelect={() => void copy(editor.getHTML())}>
+            <Copy aria-hidden="true" />
+            {l.copyHtml}
+          </DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => void copy(editor.getText({ blockSeparator: "\n\n" }))}>
+            <Copy aria-hidden="true" />
+            {l.copyText}
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem destructive disabled={readOnly || viewing || empty} onSelect={() => setConfirm(true)}>
+            <Trash2 aria-hidden="true" />
+            {l.clear}
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <AlertDialog open={confirm} onOpenChange={setConfirm}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{l.clearTitle}</AlertDialogTitle>
+            <AlertDialogDescription>{l.clearDescription}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{l.cancel}</AlertDialogCancel>
+            <AlertDialogAction destructive onClick={clear} data-slot="document-editor-clear">
+              {l.clear}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+  )
+}
+
+/** The "/" or "@" menu, under the caret (over it near the bottom of the window). */
+function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEditorLabels }) {
+  const list = React.useRef<HTMLDivElement>(null)
+  React.useEffect(() => {
+    list.current?.querySelector(`#${CSS.escape(`${id}-${menu.active}`)}`)?.scrollIntoView({ block: "nearest" })
+  }, [id, menu.active])
+  if (!menu.rect) return null
+  // shortcut: placed once per keystroke from the caret, so scrolling the page with the menu open leaves it behind; a
+  // floating-ui anchor would follow, if that ever matters.
+  const below = menu.rect.bottom + 296 < window.innerHeight
+  return createPortal(
+    <div
+      ref={list}
+      id={id}
+      role="listbox"
+      aria-label={menu.kind === "slash" ? l.slashMenu : l.mentionMenu}
+      data-slot="document-editor-suggestions"
+      style={{
+        left: Math.max(8, Math.min(menu.rect.left, window.innerWidth - 264)),
+        top: below ? menu.rect.bottom + 4 : menu.rect.top - 4,
+      }}
+      className={cn(
+        "fixed z-50 flex max-h-72 w-64 flex-col overflow-y-auto rounded-md bg-popover p-1 text-sm text-popover-foreground shadow-float ring-1 ring-border",
+        !below && "-translate-y-full",
+      )}
+    >
+      {menu.items.length ? (
+        menu.items.map((item, i) => (
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus -- focus stays on the page (aria-activedescendant); its arrow keys and Enter pick the option
+          <div
+            key={item.id}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={i === menu.active}
+            // The editor keeps focus (and its caret) while the pointer picks.
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => menu.pick(item)}
+            className="flex min-h-(--h-sm) cursor-pointer items-center gap-2 rounded-sm px-2 py-1 aria-selected:bg-accent aria-selected:text-accent-foreground"
+          >
+            {item.icon && <item.icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />}
+            <span className="min-w-0 flex-1 truncate">{item.label}</span>
+            {item.description && <span className="truncate text-xs text-muted-foreground">{item.description}</span>}
+          </div>
+        ))
+      ) : (
+        <p className="px-2 py-2 text-muted-foreground">{menu.kind === "slash" ? l.slashEmpty : l.mentionEmpty}</p>
+      )}
+    </div>,
+    document.body,
   )
 }
 
@@ -741,7 +1272,17 @@ function LinkPopover({
   )
 }
 
-function Footer({ editor, status, l }: { editor: Editor; status?: React.ReactNode; l: DocumentEditorLabels }) {
+function Footer({
+  editor,
+  status,
+  mentions,
+  l,
+}: {
+  editor: Editor
+  status?: React.ReactNode
+  mentions: boolean
+  l: DocumentEditorLabels
+}) {
   const { words, minutes, characters } = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -784,12 +1325,18 @@ function Footer({ editor, status, l }: { editor: Editor; status?: React.ReactNod
               {l.link}
               <Keys keys={["mod", "K"]} />
             </li>
+            <li className="flex items-center justify-between gap-4">
+              {l.highlight}
+              <Keys keys={["mod", "Shift", "H"]} />
+            </li>
           </ul>
           <p className="mt-4 mb-2 font-medium">{l.markdownRules}</p>
           <ul className="flex flex-col gap-1 text-muted-foreground">
-            {Object.values(l.markdown).map((rule) => (
-              <li key={rule}>{rule}</li>
-            ))}
+            {Object.entries(l.markdown)
+              .filter(([k]) => mentions || k !== "mention")
+              .map(([, rule]) => (
+                <li key={rule}>{rule}</li>
+              ))}
           </ul>
         </PopoverContent>
       </Popover>

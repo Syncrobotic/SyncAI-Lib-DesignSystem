@@ -12993,17 +12993,22 @@
       "name": "document-editor",
       "type": "registry:block",
       "title": "Document editor",
-      "description": "A rich text editor for notes, procedures and release notes: a toolbar of styles, marks, lists, quote, code and links, Markdown as you type, and a footer with word counts and shortcuts.",
+      "description": "A rich text editor for notes, procedures and release notes: styles, marks, highlights, lists, links and alignment, Markdown and / blocks as you type, @ mentions, and word counts.",
       "dependencies": [
         "@tiptap/react@^3",
         "@tiptap/starter-kit@^3",
         "@tiptap/extension-list@^3",
         "@tiptap/extensions@^3",
+        "@tiptap/extension-highlight@^3",
+        "@tiptap/extension-text-align@^3",
+        "@tiptap/extension-mention@^3",
+        "@tiptap/suggestion@^3",
         "lucide-react@^1"
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/format-number",
+        "@syncrobotic/alert-dialog",
         "@syncrobotic/button",
         "@syncrobotic/data-state",
         "@syncrobotic/dropdown-menu",
@@ -13011,6 +13016,7 @@
         "@syncrobotic/kbd",
         "@syncrobotic/popover",
         "@syncrobotic/table",
+        "@syncrobotic/toast",
         "@syncrobotic/tooltip",
         "@syncrobotic/skeleton"
       ],
