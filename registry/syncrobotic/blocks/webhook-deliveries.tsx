@@ -387,14 +387,15 @@ export function WebhookDeliveriesContent({
               )}
               {deliveries.items.map((d) => (
                 <TableRow key={d.id} data-state={d.id === selectedId ? "selected" : undefined}>
-                  <TableCell className="w-full max-w-0 py-2 whitespace-normal sm:w-auto">
+                  <TableCell className="w-full max-w-0 py-2 whitespace-normal sm:w-auto sm:max-w-none">
                     <button
                       type="button"
                       data-slot="webhook-deliveries-open"
                       onClick={() => onSelectedChange?.(d.id)}
-                      className="flex max-w-full press flex-col items-start rounded-xs text-left hover:underline"
+                      className="flex min-h-(--h-sm) max-w-full press flex-col items-start justify-center rounded-xs text-left hover:underline"
                     >
-                      <span className="max-w-full font-mono text-sm wrap-anywhere">{d.event}</span>
+                      {/* A phone breaks a long name anywhere; from 640 px the column is as wide as the longest name, never "device.o / ffline". */}
+                      <span className="max-w-full font-mono text-sm wrap-anywhere sm:wrap-normal">{d.event}</span>
                       {/* The time names the row for screen readers at every width; from 640 px it is also its own column. */}
                       <span className="text-xs text-muted-foreground tabular-nums sm:sr-only">{when(d.at)}</span>
                     </button>
