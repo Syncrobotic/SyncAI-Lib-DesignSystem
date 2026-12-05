@@ -11,6 +11,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Fixed
 - **`page-header` 0.74.0:** with `size="shell"` and `actions`, from 640 px the actions stay beside the title (its column narrows instead of pushing them under it) and the title's line takes a button's height and centres on it, so a default or small button shares the title's centre line. On a phone they wrap under the title as before, adding nothing above it. Issue #577.
 - **`table` 0.74.0, `responsive-table` 0.74.0:** `bare` now draws no header band, body fill or rounding, only the hairlines between rows. New `flush`, with `bare` in a padded surface: the table and the phone list reach 16 px into its padding, so their text lines up with the surface's own while a selected row keeps its bar. A `p-0` card that is the table's frame takes `bare` alone. responsive-table needs table 0.74.0 and the 0.73.0 theme for the selected-row bar. Issue #583.
+- **`waypoint-editor` 0.74.0:** a waypoint selected on arrival (`defaultSelected` or `selected`) no longer scrolls the page to the editor when it mounts; only a selection made later brings its row into view.
 - **`data-grid` 0.74.0:** with `columnResizeMode: "onEnd"` (TanStack's default) a dragged column edge now follows the pointer until release instead of standing still; the docs examples resize on change, so the column follows the pointer.
 
 ## 0.73.0 · 2026-12-05

@@ -5927,8 +5927,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "The waypoint selected on arrival (defaultSelected or selected) no longer scrolls the page to the editor; only a selection made later brings its row into view."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",

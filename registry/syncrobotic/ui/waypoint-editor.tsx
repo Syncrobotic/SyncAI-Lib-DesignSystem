@@ -1,4 +1,4 @@
-// @syncrobotic/waypoint-editor v0.73.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
+// @syncrobotic/waypoint-editor v0.74.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -548,8 +548,12 @@ export function WaypointEditor({
     )
     row?.querySelector<HTMLElement>(f.part === "name" ? 'input[name="name"]' : '[data-slot="waypoint-row"]')?.focus()
   })
-  // A waypoint selected on the map comes into view in the list.
+  // A waypoint selected on the map comes into view in the list. Not the one selected on arrival: scrolling to it would move
+  // the page the editor sits in.
+  const shownSelected = React.useRef(selected)
   React.useEffect(() => {
+    if (selected === shownSelected.current) return
+    shownSelected.current = selected
     if (!selected || !root.current) return
     const row = [...root.current.querySelectorAll<HTMLElement>("[data-waypoint-id]")].find(
       (el) => el.dataset.waypointId === selected,
