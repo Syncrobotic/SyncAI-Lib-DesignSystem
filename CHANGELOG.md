@@ -2,7 +2,7 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.74.0 · 2026-12-05
 
 ### Added
 - **`document-editor` 0.74.0 (beta, new block):** a document editor on Tiptap for notes, procedures and release notes. A toolbar that stays above the text (undo, redo, text style, bold, italic, underline, strikethrough, inline code, link, highlight, bulleted, numbered and check lists, quote, code block, divider, alignment, and a document menu), each button named, pressed while its style applies and showing its shortcut; Markdown typed at the start of a line formats it; `/` opens a menu of blocks; `@` mentions people from your `mentions` search; a footer with word and character counts, reading time, your save state (`status`) and a shortcuts list. Highlights come in five colours kept as ids (`data-color`), drawn from the theme's tokens in light and dark. The document menu switches between editing and viewing, copies the document as HTML or text, and clears it behind a confirm, with Undo in a toast. Links take a web address, an email or a phone number and refuse anything else. `onChange` gives JSON, HTML and text; `readOnly` keeps the toolbar disabled with `readOnlyReason`; `state` shows a skeleton, an error or no access. Needs `@tiptap/react`, `@tiptap/pm`, `@tiptap/starter-kit`, `@tiptap/extension-list`, `@tiptap/extensions`, `@tiptap/extension-highlight`, `@tiptap/extension-text-align`, `@tiptap/extension-mention` and `@tiptap/suggestion` 3; zh-TW words in `documentEditorLabels`.
