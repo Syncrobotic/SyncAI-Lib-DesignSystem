@@ -1,7 +1,7 @@
 import registry from "../registry.json"
 
 // A block's demo installs apart from it, as <block>-demo: the content on sample data in the app shell. The docs fold it
-// into the block's own section (a second install command, its file in the Code tab), so it has no page, preview, card or
+// into the block's own section (a second install command, its file in the Code panel), so it has no page, preview, card or
 // index line of its own.
 
 const names = new Set(registry.items.map((i) => i.name))

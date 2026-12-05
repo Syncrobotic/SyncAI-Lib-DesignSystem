@@ -17,7 +17,12 @@ const frames: ImageGridItem[] = Array.from({ length: 12 }, (_, i) => {
   }
 })
 
-/** The action-rail shell for the blocks page: a batch of new frames, and the one next step, reviewing their labels. */
+const classes = ["Person", "Forklift", "Pallet", "Cone", "Spill"]
+
+/**
+ * The action-rail shell for the blocks page: a batch of new frames, and the one next step, reviewing their labels. The
+ * label guide beside them is `resizable`: drag the line or focus it and press ← →; the width is kept in this browser.
+ */
 export function ActionRailShellDemo() {
   const [backs, setBacks] = React.useState(0)
   const [ran, setRan] = React.useState<string | null>(null)
@@ -44,6 +49,25 @@ export function ActionRailShellDemo() {
         description: "Check the boxes the model drew on the new frames, then send the batch to training.",
       }}
       primary={{ label: "Start review", shortcut: "R", onSelect: () => setRan("Start review") }}
+      panel={{
+        title: "Label guide",
+        resizable: { max: "40rem", autoSaveId: "docs-action-rail-guide" },
+        children: (
+          <div className="flex flex-col gap-3 text-sm">
+            <p className="text-muted-foreground">
+              Draw a box round every whole object you can name. Leave out anything cut by the frame's edge by more than
+              half.
+            </p>
+            <ul className="flex flex-col">
+              {classes.map((c) => (
+                <li key={c} className="flex min-h-(--h-sm) items-center border-b border-border">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ),
+      }}
       secondary={[
         { label: "Edit the label set", icon: Pencil },
         { label: "Skip to training", icon: SkipForward },

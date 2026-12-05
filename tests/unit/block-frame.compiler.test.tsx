@@ -35,15 +35,21 @@ afterEach(() => {
 })
 
 const card = () =>
-  render(<BlockFrame name="bar-chart-missions" height={420} initial="desktop" code={<pre>listing</pre>} />)
+  render(
+    <BlockFrame
+      name="bar-chart-missions"
+      height={420}
+      initial="desktop"
+      code={<button data-control="code">Code</button>}
+    />,
+  )
 
 describe("BlockFrame", () => {
   it("is a still card until it nears the screen, with its controls named as the live ones", () => {
     card()
     expect(document.querySelector("iframe")).toBeNull()
-    expect(screen.getByRole("tablist", { name: "View" })).toBeTruthy()
-    expect(screen.getByRole("tab", { name: "Preview" }).getAttribute("aria-selected")).toBe("true")
-    expect(screen.getByRole("tab", { name: "Code" }).getAttribute("aria-selected")).toBe("false")
+    expect(screen.queryByRole("tablist")).toBeNull()
+    expect(screen.getByRole("button", { name: "Code" })).toBeTruthy()
     expect(screen.getByRole("button", { name: "desktop view, 1280 pixels" }).getAttribute("aria-pressed")).toBe("true")
     expect(screen.getByRole("link", { name: "Open ↗" }).getAttribute("href")).toBe("/preview/bar-chart-missions")
   })
@@ -57,14 +63,14 @@ describe("BlockFrame", () => {
     expect(screen.getByTitle("bar-chart-missions preview at 768 pixels")).toBeTruthy()
   })
 
-  it("a still tab used before it is near opens live on that tab, with the focus on it", () => {
+  it("the Code button keeps the focus when the card goes live under it", () => {
     card()
-    fireEvent.click(screen.getByRole("tab", { name: "Code" }))
-    const code = screen.getByRole("tab", { name: "Code" })
-    expect(code.getAttribute("aria-selected")).toBe("true")
-    expect(code.dataset.slot).toBe("tabs-trigger")
-    expect(document.activeElement).toBe(code)
-    expect(screen.getByText("listing")).toBeTruthy()
+    const still = screen.getByRole("button", { name: "Code" })
+    still.focus()
+    fireEvent.focus(still)
+    const live = screen.getByRole("button", { name: "Code" })
+    expect(document.querySelector("iframe")).toBeTruthy()
+    expect(document.activeElement).toBe(live)
   })
 
   it("a still device width used before it is near opens live at that width", () => {

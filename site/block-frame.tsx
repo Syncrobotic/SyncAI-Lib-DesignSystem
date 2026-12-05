@@ -1,13 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { Code, Eye, Monitor, Smartphone, Tablet } from "lucide-react"
+import { Monitor, Smartphone, Tablet } from "lucide-react"
 import { cn } from "@/lib/utils"
 import * as m from "motion/react-m"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/syncrobotic/ui/tabs"
 import { t } from "./motion"
-import { TabPanel } from "./tab-panel"
-import { loadCode } from "./lazy-code"
 
 const widths = { desktop: 1280, tablet: 768, mobile: 390 } as const
 type Viewport = keyof typeof widths
@@ -16,15 +13,14 @@ type FrameProps = {
   name: string
   height: number
   initial: "desktop" | "mobile"
+  /** The Code button (site/code-sheet.tsx): the code opens in a side panel, so the preview stays in view beside it. */
   code: React.ReactNode
-  /** The listings' addresses, fetched as the pointer or focus reaches the Code tab, so it opens filled. */
-  prefetch?: string[]
   /** content: the frame is as tall as the block at the chosen width, so nothing is cut off or left empty. screen: a fixed screen height, for app shells. */
   fit?: "content" | "screen"
 }
 
 /** How a card goes live: the width its preview has, and what the reader asked of the still card, if they used it. */
-type Start = { avail: number; tab?: "preview" | "code"; vp?: Viewport }
+type Start = { avail: number; vp?: Viewport }
 
 // The boxes the still card and the live one share, so the two are the same size and the swap moves nothing.
 const cardClass = "overflow-hidden rounded-md border border-border bg-card"
@@ -37,7 +33,7 @@ const captionClass = "hidden pt-2 text-center font-mono text-xs text-muted-foreg
 const narrow = 640
 
 /**
- * A block in one card: Preview / Code tabs. The preview is an iframe at the real device width (1280, 768 or 390) scaled
+ * A block in one card: the device widths, Code and Open in its bar, then the preview. The preview is an iframe at the real device width (1280, 768 or 390) scaled
  * to fit, so breakpoints behave as on that device; a phone view on a phone takes the width there is.
  * The card goes live within a screen of the viewport (site/when-near.tsx): hydrating a chart's twenty Patterns cards at
  * once costs seconds on a phone. Until then it is a still card of the same size, drawn by CSS alone, so nothing moves
@@ -96,21 +92,20 @@ function inner(el: HTMLElement | null) {
 }
 
 /**
- * The card before it is live: the same bar, tabs and device widths, as plain buttons, and an empty frame of the live
- * frame's size. Tabs read as tabs (Preview selected), the widths as toggles, so a screen reader says what the card holds.
+ * The card before it is live: the same bar, the device widths as plain toggles, and an empty frame of the live frame's
+ * size.
  */
 function StillFrame({
   name,
   height,
   initial,
-  prefetch = [],
+  code,
   stage,
   use,
 }: FrameProps & {
   stage: React.RefObject<HTMLDivElement | null>
   use: (ask: Omit<Start, "avail">, control: string) => void
 }) {
-  const trigger = "-mb-px inline-flex h-(--h-md) items-center gap-2 border-b-2 text-sm whitespace-nowrap [&_svg]:size-4"
   const box = {
     "--frame-w": `${widths[initial]}px`,
     "--frame-phone": `${widths.mobile}px`,
@@ -121,41 +116,9 @@ function StillFrame({
     <div className={cardClass}>
       <div className="flex flex-col gap-0">
         <div className={barClass}>
-          {/* TabsList and TabsTrigger as they render with Preview active, before the underline is measured. */}
-          <div
-            role="tablist"
-            aria-label="View"
-            aria-orientation="horizontal"
-            className="group/tabs relative flex shrink-0 gap-4 overflow-visible"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected="true"
-              data-state="active"
-              data-control="preview"
-              onClick={() => use({}, "preview")}
-              className={cn(trigger, "border-foreground font-medium text-foreground")}
-            >
-              <Eye aria-hidden="true" /> Preview
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              data-state="inactive"
-              data-control="code"
-              tabIndex={-1}
-              onClick={() => use({ tab: "code" }, "code")}
-              onPointerEnter={() => prefetch.forEach(loadCode)}
-              className={cn(trigger, "border-transparent text-muted-foreground hover:text-foreground")}
-            >
-              <Code aria-hidden="true" /> Code
-            </button>
-          </div>
-          <Tools name={name} vp={initial} onPick={(v) => use({ vp: v }, `vp-${v}`)} />
+          <Tools name={name} vp={initial} code={code} onPick={(v) => use({ vp: v }, `vp-${v}`)} />
         </div>
-        <div role="tabpanel" aria-label="Preview" className={cn("@container rounded-xs", stageClass)} ref={stage}>
+        <div className={cn("@container rounded-xs", stageClass)} ref={stage}>
           <div className="w-full">
             <div
               style={box}
@@ -178,23 +141,26 @@ function StillFrame({
   )
 }
 
-/** The device widths and the Open link, at the bar's end while the preview is shown. */
+/** The device widths at the bar's start; Code and Open at its end. */
 function Tools({
   name,
   vp,
+  code,
   onPick,
   live = false,
 }: {
   name: string
   vp: Viewport
+  code: React.ReactNode
   onPick: (v: Viewport) => void
   live?: boolean
 }) {
   return (
-    <div className="flex items-center gap-3 py-2">
+    <>
       {/* On a phone only the phone view can be read (a desktop layout would be shown at a quarter), so the
           choice of width is not offered there; Open shows the block on its own page. */}
-      <div role="group" aria-label="Device width" className="hidden gap-1 rounded-sm bg-muted p-1 sm:inline-flex">
+      {/* At the card's top corner, 7 px in: radii step down (8, then 4) so the corners stay concentric. */}
+      <div role="group" aria-label="Device width" className="hidden gap-1 rounded-xs bg-muted p-1 sm:inline-flex">
         {(
           [
             ["desktop", Monitor],
@@ -210,7 +176,7 @@ function Tools({
             aria-pressed={vp === v}
             onClick={() => onPick(v)}
             className={cn(
-              "relative flex size-(--h-sm) press items-center justify-center rounded-xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
+              "relative flex size-(--h-sm) press items-center justify-center rounded-2xs transition-colors duration-(--motion-fast) ease-(--ease-standard)",
               vp === v ? "text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -219,35 +185,37 @@ function Tools({
                 <m.span
                   layoutId={`${name}-viewport-marker`}
                   aria-hidden
-                  className="absolute inset-0 rounded-xs bg-primary"
+                  className="absolute inset-0 rounded-2xs bg-primary"
                 />
               ) : (
-                <span aria-hidden className="absolute inset-0 rounded-xs bg-primary" />
+                <span aria-hidden className="absolute inset-0 rounded-2xs bg-primary" />
               ))}
             <Icon aria-hidden className="relative size-4" />
           </button>
         ))}
       </div>
-      <a
-        href={`/preview/${name}`}
-        target="_blank"
-        rel="noreferrer"
-        data-control="open"
-        className="inline-flex min-h-(--h-sm) items-center px-2 text-sm text-muted-foreground hover:text-foreground"
-      >
-        Open ↗
-      </a>
-    </div>
+      <div className="ml-auto flex items-center gap-1 py-2">
+        {code}
+        <a
+          href={`/preview/${name}`}
+          target="_blank"
+          rel="noreferrer"
+          data-control="open"
+          className="inline-flex min-h-(--h-sm) items-center px-2 text-sm text-muted-foreground hover:text-foreground"
+        >
+          Open ↗
+        </a>
+      </div>
+    </>
   )
 }
 
-/** The live card: tabs, the device widths and the iframe. */
+/** The live card: the device widths, Code and Open, and the iframe. */
 function LiveFrame({
   name,
   height,
   initial,
   code,
-  prefetch = [],
   fit = "content",
   start,
   focusRef,
@@ -269,9 +237,6 @@ function LiveFrame({
   const [vp, setVp] = React.useState<Viewport>(
     start.vp ?? (start.avail > 0 && start.avail < narrow ? "mobile" : initial),
   )
-  const [tab, setTab] = React.useState<string>(start.tab ?? "preview")
-  // The preview the card went live with does not play the tab's arrival again; a tab the reader picks does.
-  const [switched, setSwitched] = React.useState(false)
   const [avail, setAvail] = React.useState(start.avail)
   const box = React.useRef<HTMLDivElement>(null)
   const frame = React.useRef<HTMLIFrameElement>(null)
@@ -300,7 +265,7 @@ function LiveFrame({
     })
     ro.observe(el)
     return () => ro.disconnect()
-  }, [tab])
+  }, [])
 
   // Keep the frame's dark/light in step with the page.
   React.useEffect(() => {
@@ -323,7 +288,7 @@ function LiveFrame({
     }
     // measure only reads refs and props that do not change for a mounted frame
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab])
+  }, [])
 
   // On a phone the phone view is drawn at the width there is, at 100 %: a 390 px layout scaled to fit would set its
   // text near 8 px. Wider views still scale down (a desktop layout cannot reflow into a phone).
@@ -333,68 +298,42 @@ function LiveFrame({
 
   return (
     <div ref={card} className={cardClass}>
-      <Tabs
-        value={tab}
-        onValueChange={(v) => {
-          setSwitched(true)
-          setTab(v)
-        }}
-        className="gap-0"
-      >
-        {/* One height whichever tab is open, so switching to Code does not shift the frame. */}
-        <div className={barClass}>
-          <TabsList aria-label="View" className="shrink-0 overflow-visible border-b-0">
-            <TabsTrigger value="preview" data-control="preview">
-              <Eye aria-hidden="true" /> Preview
-            </TabsTrigger>
-            <TabsTrigger
-              value="code"
-              data-control="code"
-              onPointerEnter={() => prefetch.forEach(loadCode)}
-              onFocus={() => prefetch.forEach(loadCode)}
-            >
-              <Code aria-hidden="true" /> Code
-            </TabsTrigger>
-          </TabsList>
-          {tab === "preview" && <Tools name={name} vp={vp} onPick={pick} live />}
+      <div className={barClass}>
+        <Tools name={name} vp={vp} code={code} onPick={pick} live />
+      </div>
+      {/* On a phone the block fills the card: no stage padding and no second frame inside the card's own border. */}
+      <div className={stageClass}>
+        <div ref={box} className="w-full">
+          {/* Changing the device width resizes the frame with the sheet duration; the iframe re-lays out at the new width. */}
+          <m.div
+            className={frameClass}
+            initial={false}
+            animate={{ width: width * scale, height: frameH * scale }}
+            transition={t.sheet}
+          >
+            <iframe
+              ref={frame}
+              src={`/preview/${name}`}
+              title={`${name} preview at ${width} pixels`}
+              // A frame runs the whole site's scripts on the page's main thread; a chart's page has a dozen. Only the ones near
+              // the screen load.
+              loading="lazy"
+              onLoad={(e) => {
+                e.currentTarget.contentDocument?.documentElement.classList.toggle(
+                  "dark",
+                  document.documentElement.classList.contains("dark"),
+                )
+                measure(e.currentTarget)
+              }}
+              className="origin-top-left bg-background"
+              style={{ width, height: frameH, transform: `scale(${scale})` }}
+            />
+          </m.div>
         </div>
-        {/* On a phone the block fills the card: no stage padding and no second frame inside the card's own border. */}
-        <TabsContent value="preview" className={cn(stageClass, !switched && "data-[state=active]:animate-none")}>
-          <div ref={box} className="w-full">
-            {/* Changing the device width resizes the frame with the sheet duration; the iframe re-lays out at the new width. */}
-            <m.div
-              className={frameClass}
-              initial={false}
-              animate={{ width: width * scale, height: frameH * scale }}
-              transition={t.sheet}
-            >
-              <iframe
-                ref={frame}
-                src={`/preview/${name}`}
-                title={`${name} preview at ${width} pixels`}
-                // A frame runs the whole site's scripts on the page's main thread; a chart's page has a dozen. Only the ones near
-                // the screen load.
-                loading="lazy"
-                onLoad={(e) => {
-                  e.currentTarget.contentDocument?.documentElement.classList.toggle(
-                    "dark",
-                    document.documentElement.classList.contains("dark"),
-                  )
-                  measure(e.currentTarget)
-                }}
-                className="origin-top-left bg-background"
-                style={{ width, height: frameH, transform: `scale(${scale})` }}
-              />
-            </m.div>
-          </div>
-          <p className={captionClass}>
-            {width}px{scale < 1 ? ` · shown at ${Math.round(scale * 100)}%` : ""}
-          </p>
-        </TabsContent>
-        <TabsContent value="code">
-          <TabPanel className="[&>div]:rounded-none [&>div]:border-0">{code}</TabPanel>
-        </TabsContent>
-      </Tabs>
+        <p className={captionClass}>
+          {width}px{scale < 1 ? ` · shown at ${Math.round(scale * 100)}%` : ""}
+        </p>
+      </div>
     </div>
   )
 }
