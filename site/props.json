@@ -7461,7 +7461,7 @@
      "name": "onChange",
      "type": "(value: string) => void",
      "required": true,
-     "description": "Called once on Enter or blur with the trimmed new text; not when it is empty or unchanged."
+     "description": "Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged, and not when it is empty unless `multiline` (a guideline may be cleared; a name may not)."
     },
     {
      "name": "label",
@@ -7473,6 +7473,22 @@
      "name": "maxLength",
      "type": "number",
      "description": ""
+    },
+    {
+     "name": "multiline",
+     "type": "boolean",
+     "default": "false",
+     "description": "Several lines of text (a guideline, a note): the text wraps at rest as tall as it is, and a click, Enter or F2 opens a textarea in the same box that grows as it is typed. Enter starts a new line; ⌘/Ctrl+Enter or leaving it saves."
+    },
+    {
+     "name": "maxRows",
+     "type": "number",
+     "description": "With `multiline`: the most lines the field grows to before it scrolls."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "description": "Shown muted when the value is empty, at rest and in the empty field."
     }
    ],
    "inherits": []

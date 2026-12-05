@@ -2398,7 +2398,8 @@
       "description": "Text that reads as plain text until it is edited in place: a click, Enter or F2 turns it into a field of the same size, Enter or leaving the field saves, Esc puts the text back.",
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/input"
+        "@syncrobotic/input",
+        "@syncrobotic/textarea"
       ],
       "files": [
         {
@@ -2407,8 +2408,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "multiline: several lines that wrap at rest and open as a textarea in the same box that grows as typed; Enter is a new line, ⌘/Ctrl+Enter or blur saves, Esc reverts; maxRows caps it. placeholder shows muted when empty (#578)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -7119,8 +7125,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "size=\"shell\" with actions: the 16 px title line takes a button's height and centres on it, and so do the actions, so a button shares the title's centre line (#577)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",

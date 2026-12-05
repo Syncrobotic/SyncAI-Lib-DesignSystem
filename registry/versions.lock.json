@@ -160,8 +160,8 @@
     "hash": "a0cc6a3878d5afe7"
   },
   "inline-edit": {
-    "version": "0.73.0",
-    "hash": "b22f5933af5c512b"
+    "version": "0.74.0",
+    "hash": "1b1085ea7973e7d8"
   },
   "input-group": {
     "version": "0.73.0",
@@ -448,8 +448,8 @@
     "hash": "ae0a737b4b018705"
   },
   "page-header": {
-    "version": "0.73.0",
-    "hash": "52c4a7566f8a73ee"
+    "version": "0.74.0",
+    "hash": "1f551b5467375f98"
   },
   "section-header": {
     "version": "0.64.0",

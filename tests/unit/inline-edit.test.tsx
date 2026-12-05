@@ -102,3 +102,51 @@ describe("InlineEdit", () => {
     expect(screen.getByRole("button", { name: "Rename batch" })).toBeTruthy()
   })
 })
+
+describe("InlineEdit multiline", () => {
+  function Area({ onChange, initial = "Line one\nLine two" }: { onChange: (v: string) => void; initial?: string }) {
+    const [value, setValue] = React.useState(initial)
+    return (
+      <InlineEdit
+        multiline
+        value={value}
+        label="Edit the guideline"
+        placeholder="Add a guideline"
+        onChange={(v) => {
+          onChange(v)
+          setValue(v)
+        }}
+      />
+    )
+  }
+  const area = () => screen.getByRole("textbox", { name: "Edit the guideline" })
+
+  it("keeps Enter for a new line and saves on Ctrl+Enter, newlines kept", () => {
+    const onChange = vi.fn()
+    const { container } = render(<Area onChange={onChange} />)
+    fireEvent.click(container.querySelector("[data-slot=inline-edit-trigger]")!)
+    expect(area().tagName).toBe("TEXTAREA")
+    fireEvent.change(area(), { target: { value: "Line one\nLine two\nLine three" } })
+    fireEvent.keyDown(area(), { key: "Enter" })
+    expect(onChange).not.toHaveBeenCalled()
+    fireEvent.keyDown(area(), { key: "Enter", ctrlKey: true })
+    expect(onChange).toHaveBeenCalledWith("Line one\nLine two\nLine three")
+    expect(container.querySelector("[data-slot=inline-edit-text]")!.textContent).toBe("Line one\nLine two\nLine three")
+  })
+
+  it("Esc puts the text back; an emptied guideline saves as empty and shows the placeholder", () => {
+    const onChange = vi.fn()
+    const { container } = render(<Area onChange={onChange} />)
+    const open = () => fireEvent.click(container.querySelector("[data-slot=inline-edit-trigger]")!)
+    open()
+    fireEvent.change(area(), { target: { value: "Changed" } })
+    fireEvent.keyDown(area(), { key: "Escape" })
+    expect(onChange).not.toHaveBeenCalled()
+    open()
+    fireEvent.change(area(), { target: { value: "   " } })
+    fireEvent.blur(area())
+    expect(onChange).toHaveBeenCalledWith("")
+    const trigger = screen.getByRole("button", { name: "Edit the guideline" })
+    expect(trigger.textContent).toBe("Add a guideline")
+  })
+})
