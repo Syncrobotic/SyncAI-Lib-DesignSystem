@@ -8,6 +8,7 @@ import { MetaPill } from "@/registry/syncrobotic/ui/page-header"
 import { promptFor } from "./ai-prompt"
 import { BlockFrame } from "./block-frame"
 import { wiringText, type BlockFlags } from "./block-types"
+import { CodeSheet } from "./code-sheet"
 import { LazyCode } from "./lazy-code"
 import { textLink } from "./prose"
 import { useNear } from "./when-near"
@@ -29,7 +30,7 @@ export type BlockSectionData = {
   height: number
   fit?: "content" | "screen"
   viewport: "desktop" | "mobile"
-  /** The Code tab's listings, fetched when it opens (site/code-data.ts). */
+  /** The Code panel's listings, fetched when it opens (site/code-data.ts). */
   listings: { src: string; title: string; lang: "tsx" | "ts" | "css"; lines: number }[]
   /** Its demo item, installed apart (site/block-demos.ts): a second install listing. */
   demo?: string
@@ -124,11 +125,19 @@ export function BlockSectionView({
             height={b.height}
             fit={b.fit}
             initial={b.viewport}
-            // The Code tab is fetched when it opens (site/code-data.ts): the page carries where it is, not the listing.
-            code={b.listings.map((l) => (
-              <LazyCode key={l.src} {...l} />
-            ))}
-            prefetch={b.listings.map((l) => l.src)}
+            // The code is fetched when the panel opens (site/code-data.ts): the page carries where it is, not the listing.
+            code={
+              <CodeSheet
+                control="code"
+                title={b.name}
+                install={install}
+                files={b.listings.map((l) => ({
+                  name: l.title.split("/").pop() ?? l.title,
+                  code: <LazyCode {...l} />,
+                }))}
+                prefetch={b.listings.map((l) => l.src)}
+              />
+            }
           />
         </>
       ) : (

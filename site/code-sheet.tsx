@@ -67,6 +67,7 @@ export function CodeSheet({
   href,
   prefetch = [],
   variant = "ghost",
+  control,
 }: {
   label?: string
   title: string
@@ -77,6 +78,8 @@ export function CodeSheet({
   /** The listings' addresses (site/lazy-code.tsx), loaded on hover and focus of the button. */
   prefetch?: string[]
   variant?: "ghost" | "outline"
+  /** data-control, so a card that redraws (site/block-frame.tsx) can hand the focus to its twin. */
+  control?: string
 }) {
   return (
     <Sheet>
@@ -84,6 +87,7 @@ export function CodeSheet({
         <Button
           variant={variant}
           size="sm"
+          data-control={control}
           onPointerEnter={() => prefetch.forEach(loadCode)}
           onFocus={() => prefetch.forEach(loadCode)}
         >
