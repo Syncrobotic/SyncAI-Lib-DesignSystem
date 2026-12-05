@@ -11647,6 +11647,11 @@
      "description": "Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest."
     },
     {
+     "name": "flush",
+     "type": "boolean",
+     "description": "With `bare`, in a surface with 16 px of padding or more: the table and the list reach into it, so their text lines up with the surface's (Table's `flush`)."
+    },
+    {
      "name": "stickyFirstColumn",
      "type": "boolean",
      "description": "The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns."
@@ -15133,7 +15138,12 @@
     {
      "name": "bare",
      "type": "boolean",
-     "description": "Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows. It reaches 16 px into the surface's padding on each side, so the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the surface's content. Give the surface 16 px of padding or more."
+     "description": "Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows. In a surface with no padding of its own (a `p-0` card that is the table's frame) the cells' padding keeps the text off its edge."
+    },
+    {
+     "name": "flush",
+     "type": "boolean",
+     "description": "With `bare`, in a surface with 16 px of padding or more: the table reaches 16 px into that padding on each side, so the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the surface's content."
     },
     {
      "name": "stickyFirstColumn",

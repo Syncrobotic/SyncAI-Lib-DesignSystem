@@ -56,9 +56,9 @@ const defaultLabels: ResponsiveTableLabels = { actions: "Actions" }
 /** The table needs this much of its own width (36rem, 576 px); narrower, the rows are a grouped list. */
 const TABLE_MIN_REM = 36
 
-// Bare, the phone list is the table's twin: no edge, rounding or fill, and it reaches 16 px into the surface's padding, so
-// its words line up with the surface's own.
-const bareList = "-mx-4 rounded-none bg-transparent ring-0"
+// Bare, the phone list is the table's twin: no edge, rounding or fill; flush, it reaches 16 px into the surface's padding
+// too, so its words line up with the surface's own.
+const bareList = "rounded-none bg-transparent ring-0"
 
 /**
  * The same rows as a Table where there is room and as a grouped list under 36rem of its own width, from one list of
@@ -75,6 +75,7 @@ export function ResponsiveTable<T>({
   empty,
   layout = "auto",
   bare,
+  flush,
   stickyFirstColumn,
   labels,
   className,
@@ -95,6 +96,8 @@ export function ResponsiveTable<T>({
   layout?: "auto" | "table" | "list"
   /** Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest. */
   bare?: boolean
+  /** With `bare`, in a surface with 16 px of padding or more: the table and the list reach into it, so their text lines up with the surface's (Table's `flush`). */
+  flush?: boolean
   /** The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns. */
   stickyFirstColumn?: boolean
   /** The words it says, to translate them. */
@@ -113,7 +116,7 @@ export function ResponsiveTable<T>({
   const phoneValue = (c: ResponsiveTableColumn<T>, row: T) => (c.phoneCell ?? c.cell)(row)
 
   const table = (
-    <Table aria-label={label} bare={bare} stickyFirstColumn={stickyFirstColumn}>
+    <Table aria-label={label} bare={bare} flush={flush} stickyFirstColumn={stickyFirstColumn}>
       <TableHeader>
         <TableRow>
           {columns.map((c) => (
@@ -177,12 +180,17 @@ export function ResponsiveTable<T>({
   const list =
     rows.length === 0 ? (
       empty ? (
-        <ListGroup data-bare={bare || undefined} className={cn("py-4", bare && bareList)}>
+        <ListGroup data-bare={bare || undefined} className={cn("py-4", bare && bareList, bare && flush && "-mx-4")}>
           {empty}
         </ListGroup>
       ) : null
     ) : (
-      <ListGroup role="list" aria-label={label} data-bare={bare || undefined} className={cn(bare && bareList)}>
+      <ListGroup
+        role="list"
+        aria-label={label}
+        data-bare={bare || undefined}
+        className={cn(bare && bareList, bare && flush && "-mx-4")}
+      >
         {rows.map((row) => {
           const present = (m: { value: React.ReactNode }) => m.value !== null && m.value !== undefined && m.value !== ""
           const values = metaColumns.map((c) => ({ id: c.id, wrap: c.wrap, value: phoneValue(c, row) })).filter(present)

@@ -4694,7 +4694,7 @@
           {
             "version": "0.74.0",
             "date": "2026-12-05",
-            "note": "`bare` draws no header band, body fill or rounding, and reaches 16 px into the surface's padding on each side, so the first and last columns' text lines up with the surface's content while a selected row keeps its bar (#583)."
+            "note": "`bare` draws no header band, body fill or rounding, only the hairlines between rows. New `flush`, with bare in a padded surface: the table reaches 16 px into its padding, so the first and last columns' text lines up with the surface's while a selected row keeps its bar (#583)."
           },
           {
             "version": "0.73.0",
@@ -4811,7 +4811,7 @@
           {
             "version": "0.74.0",
             "date": "2026-12-05",
-            "note": "`bare` phone list: no edge, rounding or fill, reaching 16 px into the surface's padding like the bare table (#583). Needs table 0.74.0 and, for the selected-row bar, the 0.73.0 theme."
+            "note": "`flush` (Table's) also moves the bare phone list 16 px into the surface's padding; the bare list draws no edge, rounding or fill (#583). Needs table 0.74.0 and, for the selected-row bar, the 0.73.0 theme."
           },
           {
             "version": "0.72.0",
@@ -7140,7 +7140,7 @@
           {
             "version": "0.74.0",
             "date": "2026-12-05",
-            "note": "size=\"shell\" with actions: the 16 px title line takes a button's height and centres on it, and so do the actions, so a button shares the title's centre line (#577)."
+            "note": "size=\"shell\" with actions, from sm: the actions stay beside the title and the title's line takes a button's height and centres on it, so a button shares the title's centre line; on a phone they wrap under it as before (#577)."
           },
           {
             "version": "0.73.0",

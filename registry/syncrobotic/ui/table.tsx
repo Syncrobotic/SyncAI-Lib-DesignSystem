@@ -51,8 +51,8 @@ export function scrollFadeMask(
 
 /**
  * Dense data for dashboards; numbers are tabular, right-align numeric columns. Give phones their own layout first; a table
- * that still scrolls fades on the hidden side. `bare` inside a surface: only the hairlines between rows, so edges never nest.
- * A bare table reaches 16 px into the surface's padding on each side, so its text lines up with the surface's own.
+ * that still scrolls fades on the hidden side. `bare` inside a surface: only the hairlines between rows, so edges never nest;
+ * add `flush` in a padded surface, so its text lines up with the surface's own.
  * `stickyFirstColumn` keeps the row's name in view while a wide table scrolls sideways.
  */
 export type TableLabels = {
@@ -69,6 +69,7 @@ export const defaultTableLabels: TableLabels = { region: "Table" }
 export function Table({
   className,
   bare,
+  flush,
   stickyFirstColumn,
   label,
   labels,
@@ -76,11 +77,16 @@ export function Table({
 }: React.ComponentProps<"table"> & {
   /**
    * Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows.
-   * It reaches 16 px into the surface's padding on each side, so the cells keep their padding (and a selected row its
-   * bar) while the first and last columns' text lines up with the surface's content. Give the surface 16 px of padding
-   * or more.
+   * In a surface with no padding of its own (a `p-0` card that is the table's frame) the cells' padding keeps the text
+   * off its edge.
    */
   bare?: boolean
+  /**
+   * With `bare`, in a surface with 16 px of padding or more: the table reaches 16 px into that padding on each side, so
+   * the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the
+   * surface's content.
+   */
+  flush?: boolean
   /**
    * The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the
    * rows have moved under it; the fade starts after it.
@@ -128,7 +134,7 @@ export function Table({
       data-bare={bare || undefined}
       className={cn(
         "relative rounded-md ring-1 ring-border has-[>[data-slot=table-container]:focus-visible]:outline-2 has-[>[data-slot=table-container]:focus-visible]:outline-offset-2 has-[>[data-slot=table-container]:focus-visible]:outline-ring",
-        bare ? "-mx-4 rounded-none ring-0" : "w-full",
+        bare ? cn("rounded-none ring-0", flush && "-mx-4") : "w-full",
       )}
     >
       <div
