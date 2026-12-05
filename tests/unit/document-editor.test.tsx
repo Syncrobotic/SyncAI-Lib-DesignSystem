@@ -77,6 +77,23 @@ describe("DocumentEditor", () => {
     expect(screen.getByText("Only operators can edit.")).toBeTruthy()
   })
 
+  it("reports nothing on mount, nor when read-only changes: only a change to the document", async () => {
+    const onChange = vi.fn()
+    const { rerender } = render(<DocumentEditor defaultContent="<p>Dock four</p>" onChange={onChange} />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    rerender(<DocumentEditor defaultContent="<p>Dock four</p>" onChange={onChange} readOnly />)
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(page().getAttribute("contenteditable")).toBe("false")
+    expect(onChange).not.toHaveBeenCalled()
+  })
+
+  it("puts the link button in the toolbar's arrow order", async () => {
+    render(<DocumentEditor defaultContent="<p>Dock four</p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    const link = screen.getByRole("button", { name: "Link" })
+    expect(link.getAttribute("data-slot")).toBe("document-editor-tool")
+  })
+
   it("loading shows a skeleton, not the page", () => {
     render(<DocumentEditor state="loading" />)
     expect(document.querySelector("[data-slot=document-editor-content]")).toBeNull()

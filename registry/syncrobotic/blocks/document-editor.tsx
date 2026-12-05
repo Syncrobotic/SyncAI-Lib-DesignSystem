@@ -233,7 +233,8 @@ export function DocumentEditor({
     onUpdate: ({ editor: e }) => changed.current?.({ json: e.getJSON(), html: e.getHTML(), text: e.getText() }),
   })
   React.useEffect(() => {
-    if (editor && !editor.isDestroyed) editor.setEditable(!readOnly)
+    // Without emitting an update: changing what may be edited changes nothing in the document.
+    if (editor && !editor.isDestroyed && editor.isEditable === !!readOnly) editor.setEditable(!readOnly, false)
   }, [editor, readOnly])
 
   return (
@@ -251,7 +252,13 @@ export function DocumentEditor({
           {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}
         </div>
       )}
-      <DataState state={state} error={error} onRetry={onRetry} skeleton={<EditorSkeleton />}>
+      <DataState
+        state={state}
+        error={error}
+        onRetry={onRetry}
+        skeleton={<EditorSkeleton />}
+        className="min-h-0 flex-1 gap-0"
+      >
         {editor ? (
           <>
             <Toolbar editor={editor} disabled={!!readOnly} linkOpen={linkOpen} onLinkOpen={setLinkOpen} l={l} />
@@ -290,9 +297,9 @@ const prose = cn(
   "[&_hr]:my-6 [&_hr]:border-border",
   "[&_a]:underline [&_a]:decoration-muted-foreground [&_a]:underline-offset-4",
   // A checklist: no bullets, the box beside its text, ticked items muted.
-  "[&_li[data-type=taskItem]]:flex [&_li[data-type=taskItem]]:items-start [&_li[data-type=taskItem]]:gap-2 [&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:ps-1",
-  "[&_li[data-type=taskItem]>div]:min-w-0 [&_li[data-type=taskItem]>div]:flex-1 [&_li[data-type=taskItem]>label]:flex [&_li[data-type=taskItem]>label]:h-lh [&_li[data-type=taskItem]>label]:items-center",
-  "[&_li[data-checked=true]>div]:text-muted-foreground [&_li[data-checked=true]>div]:line-through [&_li[data-type=taskItem]_input]:size-4 [&_li[data-type=taskItem]_input]:accent-foreground",
+  "[&_ul[data-type=taskList]]:list-none [&_ul[data-type=taskList]]:ps-1 [&_ul[data-type=taskList]>li]:flex [&_ul[data-type=taskList]>li]:items-start [&_ul[data-type=taskList]>li]:gap-2",
+  "[&_ul[data-type=taskList]>li>div]:min-w-0 [&_ul[data-type=taskList]>li>div]:flex-1 [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:h-lh [&_ul[data-type=taskList]>li>label]:items-center",
+  "[&_li[data-checked=true]>div]:text-muted-foreground [&_li[data-checked=true]>div]:line-through [&_ul[data-type=taskList]>li_input]:size-4 [&_ul[data-type=taskList]>li_input]:accent-foreground",
   // The placeholder, in an empty document's first line.
   "[&_.is-editor-empty:first-child]:before:pointer-events-none [&_.is-editor-empty:first-child]:before:float-left [&_.is-editor-empty:first-child]:before:h-0 [&_.is-editor-empty:first-child]:before:text-muted-foreground [&_.is-editor-empty:first-child]:before:content-[attr(data-placeholder)]",
 )
@@ -439,13 +446,14 @@ const ToolButton = React.forwardRef<
           type="button"
           variant="ghost"
           size="icon-sm"
-          data-slot="document-editor-tool"
           aria-label={tool.label}
           aria-pressed={pressed}
           aria-keyshortcuts={ariaKeys(tool.keys, mod)}
           // Pressed reads as a selected segment: inverted, as the kit's Toggle.
           className={cn("aria-pressed:bg-primary aria-pressed:text-primary-foreground", className)}
           {...props}
+          // After the props: a PopoverTrigger around it passes its own data-slot, and the roving Tab stop needs this one.
+          data-slot="document-editor-tool"
         >
           <tool.icon aria-hidden="true" />
         </Button>
