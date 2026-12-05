@@ -24,6 +24,20 @@ describe("toast", () => {
     expect(screen.getByRole("region", { name: /^Alerts \(F8\)/ })).toBeTruthy()
   })
 
+  // #585: the provider's label, the start of every toast's announcement, carried the literal {hotkey}.
+  it("announces each toast after the label without its {hotkey} placeholder", async () => {
+    render(<Toaster label="通知（{hotkey}）" />)
+    act(() => {
+      toast({ title: "Saved" })
+    })
+    // Radix writes the announcement a frame or two later.
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(document.body.textContent).toContain("通知")
+    expect(document.body.textContent).toContain("Saved")
+    expect(document.body.textContent).not.toContain("{hotkey}")
+    expect(screen.getByRole("region", { name: /^通知（F8）/ })).toBeTruthy()
+  })
+
   it("uses the island's timings: 4 s, 8 s with an action, failures until dismissed", () => {
     expect(toastDuration({ title: "Saved" })).toBe(4000)
     expect(toastDuration({ title: "Deleted", action: { label: "Undo", onClick: () => {} } })).toBe(8000)

@@ -1,4 +1,4 @@
-// @syncrobotic/toast v0.70.0 · update: npx shadcn add @syncrobotic/toast --overwrite
+// @syncrobotic/toast v0.74.0 · update: npx shadcn add @syncrobotic/toast --overwrite
 "use client"
 
 import * as React from "react"
@@ -427,7 +427,9 @@ export function Toaster({
 
   if (first !== me) return null
   return (
-    <ToastProvider label={label}>
+    // The provider's label opens each toast's announcement, and Radix fills {hotkey} in the viewport's only: drop the
+    // placeholder (and its brackets) here, so a screen reader hears "Notifications", not a literal "{hotkey}".
+    <ToastProvider label={label.replace(/\s*[(（]\{hotkey\}[)）]|\{hotkey\}/g, "").trim()}>
       {list.map((t) => (
         <StackedToast
           key={t.id}

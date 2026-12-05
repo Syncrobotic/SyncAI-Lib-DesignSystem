@@ -139,6 +139,20 @@ describe("WaypointEditor", () => {
     expect((saveButton() as HTMLButtonElement).disabled).toBe(true)
   })
 
+  it("brings a newly selected waypoint into view, but not the one selected on arrival (the page stays put)", () => {
+    const scroll = vi.fn()
+    const original = HTMLElement.prototype.scrollIntoView
+    HTMLElement.prototype.scrollIntoView = scroll
+    try {
+      render(<App defaultSelected="b" />)
+      expect(scroll).not.toHaveBeenCalled()
+      fireEvent.click(row("Bay door"))
+      expect(scroll).toHaveBeenCalled()
+    } finally {
+      HTMLElement.prototype.scrollIntoView = original
+    }
+  })
+
   it("a row and its point select each other", () => {
     render(<App />)
     fireEvent.click(row("Aisle 1"))

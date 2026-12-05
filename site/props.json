@@ -7461,7 +7461,7 @@
      "name": "onChange",
      "type": "(value: string) => void",
      "required": true,
-     "description": "Called once on Enter or blur with the trimmed new text; not when it is empty or unchanged."
+     "description": "Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged, and not when it is empty unless `multiline` (a guideline may be cleared; a name may not)."
     },
     {
      "name": "label",
@@ -7473,6 +7473,22 @@
      "name": "maxLength",
      "type": "number",
      "description": ""
+    },
+    {
+     "name": "multiline",
+     "type": "boolean",
+     "default": "false",
+     "description": "Several lines of text (a guideline, a note): the text wraps at rest as tall as it is, and a click, Enter or F2 opens a textarea in the same box that grows as it is typed. Enter starts a new line; ⌘/Ctrl+Enter or leaving it saves."
+    },
+    {
+     "name": "maxRows",
+     "type": "number",
+     "description": "With `multiline`: the most lines the field grows to before it scrolls."
+    },
+    {
+     "name": "placeholder",
+     "type": "string",
+     "description": "Shown muted when the value is empty, at rest and in the empty field."
     }
    ],
    "inherits": []
@@ -11631,6 +11647,11 @@
      "description": "Inside a surface (a card, a panel): the table and the list draw no edge of their own, so edges never nest."
     },
     {
+     "name": "flush",
+     "type": "boolean",
+     "description": "With `bare`, in a surface with 16 px of padding or more: the table and the list reach into it, so their text lines up with the surface's (Table's `flush`)."
+    },
+    {
      "name": "stickyFirstColumn",
      "type": "boolean",
      "description": "The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns."
@@ -15117,7 +15138,12 @@
     {
      "name": "bare",
      "type": "boolean",
-     "description": ""
+     "description": "Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows. In a surface with no padding of its own (a `p-0` card that is the table's frame) the cells' padding keeps the text off its edge."
+    },
+    {
+     "name": "flush",
+     "type": "boolean",
+     "description": "With `bare`, in a surface with 16 px of padding or more: the table reaches 16 px into that padding on each side, so the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the surface's content."
     },
     {
      "name": "stickyFirstColumn",

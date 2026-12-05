@@ -526,8 +526,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "Adds `documentEditorLabels` for the new document-editor block."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -2398,7 +2403,8 @@
       "description": "Text that reads as plain text until it is edited in place: a click, Enter or F2 turns it into a field of the same size, Enter or leaving the field saves, Esc puts the text back.",
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/input"
+        "@syncrobotic/input",
+        "@syncrobotic/textarea"
       ],
       "files": [
         {
@@ -2407,8 +2413,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "multiline: several lines that wrap at rest and open as a textarea in the same box that grows as typed; Enter is a new line, ⌘/Ctrl+Enter or blur saves, Esc reverts; maxRows caps it. placeholder shows muted when empty (#578)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -4177,8 +4188,13 @@
         }
       ],
       "meta": {
-        "version": "0.70.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "Screen readers no longer hear a literal {hotkey} before every toast: the provider's label drops the placeholder; the region's name keeps the key (#585)."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
@@ -4683,8 +4699,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`bare` draws no header band, body fill or rounding, only the hairlines between rows. New `flush`, with bare in a padded surface: the table reaches 16 px into its padding, so the first and last columns' text lines up with the surface's while a selected row keeps its bar (#583)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -4795,8 +4816,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.72.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`flush` (Table's) also moves the bare phone list 16 px into the surface's padding; the bare list draws no edge, rounding or fill (#583). Needs table 0.74.0 and, for the selected-row bar, the 0.73.0 theme."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -5911,8 +5937,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "The waypoint selected on arrival (defaultSelected or selected) no longer scrolls the page to the editor; only a selection made later brings its row into view."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -7119,8 +7150,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "size=\"shell\" with actions, from sm: the actions stay beside the title and the title's line takes a button's height and centres on it, so a button shares the title's centre line; on a phone they wrap under it as before (#577)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -9474,8 +9510,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "With columnResizeMode \"onEnd\" (TanStack's default) a dragged column edge follows the pointer until release, instead of standing still; the docs examples now resize on change."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -11511,10 +11552,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`header`: the rail's head row, as tall as a column's head with the same hairline, so the two line up. The step's title stays on one line (cut, whole in a tooltip), and `stepTrailing` puts a help button at its end without making it taller (#588)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -12939,6 +12985,56 @@
             "version": "0.6.0",
             "date": "2026-11-17",
             "note": "First release."
+          }
+        ]
+      }
+    },
+    {
+      "name": "document-editor",
+      "type": "registry:block",
+      "title": "Document editor",
+      "description": "A rich text editor for notes, procedures and release notes: styles, marks, highlights, lists, links and alignment, Markdown and / blocks as you type, @ mentions, and word counts.",
+      "dependencies": [
+        "@tiptap/react@^3",
+        "@tiptap/starter-kit@^3",
+        "@tiptap/extension-list@^3",
+        "@tiptap/extensions@^3",
+        "@tiptap/extension-highlight@^3",
+        "@tiptap/extension-text-align@^3",
+        "@tiptap/extension-mention@^3",
+        "@tiptap/suggestion@^3",
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/format-number",
+        "@syncrobotic/alert-dialog",
+        "@syncrobotic/button",
+        "@syncrobotic/data-state",
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/input",
+        "@syncrobotic/kbd",
+        "@syncrobotic/popover",
+        "@syncrobotic/table",
+        "@syncrobotic/toast",
+        "@syncrobotic/tooltip",
+        "@syncrobotic/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/document-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.74.0",
+        "status": "beta",
+        "wiring": "controlled",
+        "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "First release: DocumentEditor, on Tiptap. A toolbar (undo, text style, bold, italic, underline, strikethrough, code, link, lists, checklist, quote, code block, divider), Markdown as you type, word and character counts, a shortcuts list, read-only with a reason."
           }
         ]
       }

@@ -28,6 +28,37 @@ describe("ActionRailShell", () => {
     expect(screen.getByRole("button", { name: "Export labels" })).toBeTruthy()
   })
 
+  // #588: a head row as tall as a column's, the step's title on one line, and a help button at its end.
+  it("draws the rail's head row (even with no title), one-line step title, and the step's trailing button", () => {
+    const { rerender } = render(
+      <ActionRailShell
+        title="Batch 12"
+        header={{ title: "Labelling", actions: <button type="button">Filter</button> }}
+        step={{ title: "Review 12 new labels" }}
+        stepTrailing={<button type="button">How to review</button>}
+        primary={{ label: "Start review" }}
+      >
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    const rail = screen.getByRole("complementary", { name: "Review 12 new labels" })
+    const head = rail.querySelector("[data-slot=action-rail-column-header]")!
+    expect(head.textContent).toContain("Labelling")
+    expect(head.textContent).toContain("Filter")
+    expect(rail.querySelector("[data-slot=action-rail-step-title]")?.className).toContain("truncate")
+    expect(
+      rail
+        .querySelector("[data-slot=action-rail-step-trailing]")
+        ?.contains(screen.getByRole("button", { name: "How to review" })),
+    ).toBe(true)
+    rerender(
+      <ActionRailShell title="Batch 12" header={{}} step={{ title: "Review" }} primary={{ label: "Start review" }}>
+        <p>Frames</p>
+      </ActionRailShell>,
+    )
+    expect(document.querySelector("[data-slot=action-rail] [data-slot=action-rail-column-header]")).toBeTruthy()
+  })
+
   it("has no home link without a logo", () => {
     shell()
     expect(document.querySelector("[data-slot=action-rail-home]")).toBeNull()

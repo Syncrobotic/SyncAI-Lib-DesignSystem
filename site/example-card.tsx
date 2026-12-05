@@ -1,7 +1,7 @@
 import * as React from "react"
 import { CodeSheet } from "./code-sheet"
 
-/** One example: the live preview, with a footer naming it and a Code button that opens its JSX beside it. */
+/** One example: the live preview, under a bar naming it (where the blocks keep their tools) and a Code button that opens its JSX beside it. */
 export function ExampleCard({
   id,
   title,
@@ -33,11 +33,7 @@ export function ExampleCard({
       aria-labelledby={`${id}-title`}
       className="scroll-mt-20 overflow-hidden rounded-md border border-border bg-card"
     >
-      <div className="specimen flex min-h-32 items-center justify-center p-4 sm:min-h-48 sm:p-8">
-        {/* The Stage inside centres the example and sizes it to its content (site/examples.tsx). */}
-        <div className="w-full">{preview}</div>
-      </div>
-      <div className="flex items-center justify-between gap-4 border-t border-border py-1 pr-1 pl-4">
+      <div className="flex items-center justify-between gap-4 border-b border-border py-1 pr-1 pl-4">
         <Heading id={`${id}-title`} className="truncate text-sm text-muted-foreground">
           {title}
         </Heading>
@@ -47,6 +43,10 @@ export function ExampleCard({
           files={[{ name: file, code }]}
           prefetch={prefetch ? [prefetch] : undefined}
         />
+      </div>
+      <div className="specimen flex min-h-32 items-center justify-center p-4 sm:min-h-48 sm:p-8">
+        {/* The Stage inside centres the example and sizes it to its content (site/examples.tsx). */}
+        <div className="w-full">{preview}</div>
       </div>
     </section>
   )

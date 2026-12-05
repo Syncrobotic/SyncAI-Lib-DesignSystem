@@ -68,7 +68,8 @@ import {
   sampleControlTabs,
 } from "@/registry/syncrobotic/blocks/app-shell-control"
 import * as React from "react"
-import { Siren } from "lucide-react"
+import { Info, Siren } from "lucide-react"
+import { Button } from "@/registry/syncrobotic/ui/button"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -401,6 +402,35 @@ export const ActionRailDangerSecondary: S = {
     >
       <img
         src={placeholderPhoto(3, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
+
+// The rail's head row (`header`) lines up with the head row of `main`, and the help button sits at the end of the step's
+// title (`stepTrailing`). The step's title stays on one line: cut, with the whole title in a tooltip.
+export const ActionRailHeaderAndHelp: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      header={{ title: "Labelling" }}
+      step={{
+        title: "Label every pallet, forklift and person in this picture",
+        description: "Tick every class you can see.",
+      }}
+      stepTrailing={
+        <Button variant="ghost" size="icon" aria-label="How to label">
+          <Info />
+        </Button>
+      }
+      primary={{ label: "Next picture" }}
+      secondary={[{ label: "Skip" }, { label: "Undo the last picture" }]}
+    >
+      <ActionRailColumnHeader title="Picture 42 of 120" />
+      <img
+        src={placeholderPhoto(4, "Warehouse shelves")}
         alt="Warehouse shelves"
         className="aspect-video w-full rounded-sm object-cover"
       />

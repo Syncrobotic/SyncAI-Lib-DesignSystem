@@ -1,4 +1,4 @@
-// @syncrobotic/data-grid v0.73.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
+// @syncrobotic/data-grid v0.74.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
 "use client"
 "use no memo"
 
@@ -282,6 +282,13 @@ function ResizeHandle({
 }) {
   const size = column.getSize()
   const { min, max } = sizeLimits(column)
+  // columnResizeMode "onEnd" (TanStack's default) sizes the column on release; till then the line follows the pointer.
+  const { options, store } = column.table
+  const drag =
+    column.getIsResizing() && options.columnResizeMode !== "onChange"
+      ? Math.min(max - size, Math.max(min - size, store.state.columnResizing?.deltaOffset ?? 0)) *
+        (options.columnResizeDirection === "rtl" ? -1 : 1)
+      : 0
   const onKeyDown = (e: React.KeyboardEvent) => {
     const step = e.shiftKey ? RESIZE_STEP * 4 : RESIZE_STEP
     // Moving the edge right widens the column in a left-to-right page; in a right-to-left one the edge is on the left.
@@ -339,6 +346,7 @@ function ResizeHandle({
           "my-2 w-1 rounded-xs transition-colors duration-(--motion-fast) ease-(--ease-standard) group-hover/resize:bg-ring group-focus-visible/resize:bg-ring",
           column.getIsResizing() && "bg-ring",
         )}
+        style={drag ? { transform: `translateX(${drag}px)` } : undefined}
       />
     </span>
   )

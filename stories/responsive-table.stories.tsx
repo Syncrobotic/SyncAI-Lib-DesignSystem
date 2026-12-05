@@ -197,7 +197,10 @@ export const ResponsiveTableEmpty: S = {
   ),
 }
 
-/** Inside a surface (a card): `bare`, so the table and the phone list draw no edge of their own inside the card's. */
+/**
+ * Inside a padded surface (a card): `bare`, so the table and the phone list draw no edge of their own inside the card's,
+ * and `flush`, so their words line up with the card's title.
+ */
 export const ResponsiveTableBare: S = {
   render: () => (
     <Card className="w-3xl max-w-full">
@@ -205,7 +208,15 @@ export const ResponsiveTableBare: S = {
         <CardTitle>Robots</CardTitle>
       </CardHeader>
       <CardContent>
-        <ResponsiveTable bare label="Robots" rows={robots} columns={columns} rowKey={(r) => r.id} onRowClick={fn()} />
+        <ResponsiveTable
+          bare
+          flush
+          label="Robots"
+          rows={robots}
+          columns={columns}
+          rowKey={(r) => r.id}
+          onRowClick={fn()}
+        />
       </CardContent>
     </Card>
   ),
