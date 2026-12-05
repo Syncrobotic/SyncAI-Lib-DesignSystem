@@ -14,7 +14,7 @@ import { site } from "./config"
 const usesHref = (u: string) =>
   getItem(u) ? `/docs/components/${u}` : u === "robot-icons" ? "/icons" : placement[u] ? blockHref(u) : null
 
-/** The files of a block's demo item (site/block-demos.ts), shown in its Code tab after the block's own. */
+/** The files of a block's demo item (site/block-demos.ts), shown in its Code panel after the block's own. */
 const demoFiles = (name: string) => registry.items.find((i) => i.name === name)?.files ?? []
 
 /**
