@@ -1,10 +1,11 @@
-// @syncrobotic/step-up-dialog v0.64.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
+// @syncrobotic/step-up-dialog v0.73.0 · update: npx shadcn add @syncrobotic/step-up-dialog --overwrite
 "use client"
 
 import * as React from "react"
 import { CircleAlert } from "lucide-react"
 import { errorCodeOf, type StepUpProof } from "@/registry/syncrobotic/hooks/use-step-up"
 import { Button } from "@/registry/syncrobotic/ui/button"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import {
   Dialog,
   DialogContent,
@@ -201,50 +202,54 @@ export function StepUpDialog({
               if (complete) void submit(value)
             }}
           >
-            {method === "totp" ? (
-              <InputOTP
-                ref={field}
-                maxLength={6}
-                pattern={REGEXP_ONLY_DIGITS}
-                inputMode="numeric"
-                aria-label={l.code}
-                aria-invalid={invalid}
-                aria-describedby={describedBy}
-                value={value}
-                onChange={(v) => {
-                  setValue(v)
-                  if (v) setError("")
-                }}
-                onComplete={(v: string) => void submit(v)}
-              >
-                <InputOTPGroup>
-                  {[0, 1, 2, 3, 4, 5].map((i) => (
-                    <InputOTPSlot key={i} index={i} aria-invalid={invalid} />
-                  ))}
-                </InputOTPGroup>
-              </InputOTP>
-            ) : (
-              <Field label={l.password}>
-                <Input
+            <div className="flex flex-col">
+              {method === "totp" ? (
+                <InputOTP
                   ref={field}
-                  type="password"
-                  autoComplete="current-password"
+                  maxLength={6}
+                  pattern={REGEXP_ONLY_DIGITS}
+                  inputMode="numeric"
+                  aria-label={l.code}
                   aria-invalid={invalid}
                   aria-describedby={describedBy}
                   value={value}
-                  onChange={(e) => {
-                    setValue(e.target.value)
-                    setError("")
+                  onChange={(v) => {
+                    setValue(v)
+                    if (v) setError("")
                   }}
-                />
-              </Field>
-            )}
-            {error && (
-              <p id={errorId} role="alert" className="flex items-start gap-2 text-sm text-danger">
-                <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
-                <span>{error}</span>
-              </p>
-            )}
+                  onComplete={(v: string) => void submit(v)}
+                >
+                  <InputOTPGroup>
+                    {[0, 1, 2, 3, 4, 5].map((i) => (
+                      <InputOTPSlot key={i} index={i} aria-invalid={invalid} />
+                    ))}
+                  </InputOTPGroup>
+                </InputOTP>
+              ) : (
+                <Field label={l.password}>
+                  <Input
+                    ref={field}
+                    type="password"
+                    autoComplete="current-password"
+                    aria-invalid={invalid}
+                    aria-describedby={describedBy}
+                    value={value}
+                    onChange={(e) => {
+                      setValue(e.target.value)
+                      setError("")
+                    }}
+                  />
+                </Field>
+              )}
+              <Reveal open={!!error}>
+                {error && (
+                  <p id={errorId} role="alert" className="flex items-start gap-2 pt-4 text-sm text-danger">
+                    <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
+                    <span>{error}</span>
+                  </p>
+                )}
+              </Reveal>
+            </div>
             {other && (
               <Button type="button" variant="link" className="self-start px-0" onClick={() => switchTo(other)}>
                 {other === "password" ? l.usePassword : l.useCode}

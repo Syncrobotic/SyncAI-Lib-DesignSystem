@@ -1,4 +1,4 @@
-// @syncrobotic/quota-field v0.64.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
+// @syncrobotic/quota-field v0.73.0 · update: npx shadcn add @syncrobotic/quota-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 
 export type QuotaFieldLabels = {
@@ -111,7 +112,7 @@ export function QuotaField({
 
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={className}>
-      <div data-slot="quota-field" className="flex flex-col gap-2">
+      <div data-slot="quota-field" className="flex flex-col">
         <ChoiceField
           controlAt="end"
           label={l.unlimited}
@@ -120,36 +121,40 @@ export function QuotaField({
             <Switch disabled={disabled} checked={unlimited} onCheckedChange={(on) => onValueChange(on ? null : kept)} />
           }
         />
-        {!unlimited && (
-          <NumberField
-            aria-label={`${legend}: ${l.limit}`}
-            value={value}
-            min={min}
-            max={max}
-            step={step}
-            unit={unit}
-            disabled={disabled}
-            labels={{ decrease: l.decrease, increase: l.increase }}
-            onValueChange={(v) => {
-              // An emptied box is not unlimited: it keeps the last number until something is typed.
-              if (v === null) return
-              setKept(v)
-              onValueChange(v)
-            }}
-          />
-        )}
-        {usage && (
-          <p
-            data-slot="quota-field-usage"
-            className={cn(
-              "flex items-start gap-2 text-xs tabular-nums",
-              over ? "text-warning" : "text-muted-foreground",
-            )}
-          >
-            {over && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
-            <span>{usage}</span>
-          </p>
-        )}
+        <Reveal open={!unlimited}>
+          <div className="pt-2">
+            <NumberField
+              aria-label={`${legend}: ${l.limit}`}
+              value={value ?? kept}
+              min={min}
+              max={max}
+              step={step}
+              unit={unit}
+              disabled={disabled}
+              labels={{ decrease: l.decrease, increase: l.increase }}
+              onValueChange={(v) => {
+                // An emptied box is not unlimited: it keeps the last number until something is typed.
+                if (v === null) return
+                setKept(v)
+                onValueChange(v)
+              }}
+            />
+          </div>
+        </Reveal>
+        <Reveal open={!!usage}>
+          {usage && (
+            <p
+              data-slot="quota-field-usage"
+              className={cn(
+                "flex items-start gap-2 pt-2 text-xs tabular-nums",
+                over ? "text-warning" : "text-muted-foreground",
+              )}
+            >
+              {over && <CircleAlert aria-hidden="true" className="size-4 shrink-0" />}
+              <span>{usage}</span>
+            </p>
+          )}
+        </Reveal>
       </div>
     </FieldSet>
   )

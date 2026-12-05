@@ -1,4 +1,4 @@
-// @syncrobotic/auth-invite v0.64.0 · update: npx shadcn add @syncrobotic/auth-invite --overwrite
+// @syncrobotic/auth-invite v0.73.0 · update: npx shadcn add @syncrobotic/auth-invite --overwrite
 "use client"
 
 import * as React from "react"
@@ -17,6 +17,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { PageHeader } from "@/registry/syncrobotic/ui/page-header"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 export type Invitation = {
   from: { name: string; initials?: string }
@@ -262,11 +263,13 @@ export function AuthInviteContent({
                 ))}
               </ul>
             </div>
-            {failure && (
-              <p role="alert" className="text-sm text-danger">
-                {failure}
-              </p>
-            )}
+            <Reveal open={!!failure} className="-mt-6">
+              {failure && (
+                <p role="alert" className="pt-6 text-sm text-danger">
+                  {failure}
+                </p>
+              )}
+            </Reveal>
             <form ref={form} noValidate onSubmit={(e) => void accept(e)} className="flex flex-col gap-4">
               {askName && !expired && (
                 <Field label={l.name} hint={l.nameHint} error={fieldError}>

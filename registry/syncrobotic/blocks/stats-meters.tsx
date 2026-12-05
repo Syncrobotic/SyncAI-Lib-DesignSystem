@@ -1,4 +1,4 @@
-// @syncrobotic/stats-meters v0.64.0 · update: npx shadcn add @syncrobotic/stats-meters --overwrite
+// @syncrobotic/stats-meters v0.73.0 · update: npx shadcn add @syncrobotic/stats-meters --overwrite
 import { cn } from "@/lib/utils"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
@@ -51,8 +51,8 @@ export const sampleLevels: LevelStat[] = [
 /** Levels in a fixed range, one per card: a bar for how full, the number for exactly, colour only past a line. */
 export function StatsMeters({ stats = sampleLevels, className }: { stats?: LevelStat[]; className?: string }) {
   return (
-    // One per row on a phone, where a bar and its label need the width; two across from 640 px, four from 1280 px.
-    <MetricGrid className={cn("grid-cols-1 sm:grid-cols-2", className)}>
+    // One per row in a narrow column, where a bar and its label need the width; two across from 36 rem, four from 48 rem.
+    <MetricGrid className={cn("grid-cols-1 @xl:grid-cols-2", className)}>
       {stats.map((s) => (
         <Card key={s.label} className="gap-3">
           <Meter

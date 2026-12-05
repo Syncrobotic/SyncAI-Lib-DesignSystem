@@ -1,4 +1,4 @@
-// @syncrobotic/all-or-some-field v0.64.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
+// @syncrobotic/all-or-some-field v0.73.0 · update: npx shadcn add @syncrobotic/all-or-some-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import { Checkbox } from "@/registry/syncrobotic/ui/checkbox"
 import { ChoiceField, FieldSet } from "@/registry/syncrobotic/ui/choice-field"
 import { RadioGroup, RadioGroupItem } from "@/registry/syncrobotic/ui/radio-group"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 /** One thing in the checklist. `reason` says why a disabled one cannot be picked. */
 export type AllOrSomeOption = {
@@ -76,7 +77,7 @@ export function AllOrSomeField({
   }
   return (
     <FieldSet legend={legend} hint={hint} error={error} className={cn("gap-2", className)}>
-      <div data-slot="all-or-some-field" className="flex flex-col gap-2">
+      <div data-slot="all-or-some-field" className="flex flex-col">
         <RadioGroup
           value={all ? "all" : "some"}
           disabled={disabled}
@@ -90,25 +91,29 @@ export function AllOrSomeField({
           />
           <ChoiceField label={l.some} description={l.someHint} control={<RadioGroupItem value="some" />} />
         </RadioGroup>
-        {!all && (
-          <div data-slot="all-or-some-field-list" className="flex flex-col border-t border-border pt-2 pl-8">
-            {options.map((o) => (
-              <ChoiceField
-                key={o.value}
-                label={o.label ?? <span className="font-mono">{o.value}</span>}
-                description={o.disabled && o.reason ? o.reason : o.description}
-                control={
-                  <Checkbox
-                    disabled={disabled || o.disabled}
-                    checked={picked.includes(o.value)}
-                    onCheckedChange={(c) => toggle(o.value, c === true)}
-                  />
-                }
-              />
-            ))}
-            {picked.length === 0 && <p className="pt-1 text-xs text-muted-foreground">{l.none}</p>}
+        <Reveal open={!all}>
+          <div className="pt-2">
+            <div data-slot="all-or-some-field-list" className="flex flex-col border-t border-border pt-2 pl-8">
+              {options.map((o) => (
+                <ChoiceField
+                  key={o.value}
+                  label={o.label ?? <span className="font-mono">{o.value}</span>}
+                  description={o.disabled && o.reason ? o.reason : o.description}
+                  control={
+                    <Checkbox
+                      disabled={disabled || o.disabled}
+                      checked={picked.includes(o.value)}
+                      onCheckedChange={(c) => toggle(o.value, c === true)}
+                    />
+                  }
+                />
+              ))}
+              <Reveal open={picked.length === 0}>
+                <p className="pt-3 text-xs text-muted-foreground">{l.none}</p>
+              </Reveal>
+            </div>
           </div>
-        )}
+        </Reveal>
       </div>
     </FieldSet>
   )

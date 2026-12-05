@@ -52,7 +52,7 @@ export const MetricCardRow: S = {
 /** The trend says whether the change is good, not which way it went: fewer stops is good, more events is bad. Only bad takes colour. */
 export const MetricCardTrends: S = {
   render: () => (
-    <MetricGrid className="xl:grid-cols-3">
+    <MetricGrid className="@3xl:grid-cols-3">
       <MetricCard label="Unplanned stops" value="3" delta="−4" trend="good" caption="Against last week" />
       <MetricCard label="Events" value="24" delta="+6" trend="bad" caption="Against last week" />
       <MetricCard label="Missions done" value="968" delta="+0.2 %" trend="flat" caption="Against last week" />
@@ -63,7 +63,7 @@ export const MetricCardTrends: S = {
 /** A number that is itself a warning: `tone` puts the status shape and colour on the caption, which says why. The value stays foreground; the card is never tinted. */
 export const MetricCardTone: S = {
   render: () => (
-    <MetricGrid className="xl:grid-cols-3">
+    <MetricGrid className="@3xl:grid-cols-3">
       <MetricCard label="Datasets" value="128" caption="4 added this week" />
       <MetricCard label="Needs review" value="14" caption="3 blocking a release" tone="warning" />
       <MetricCard label="Failed exports" value="2" caption="Storage quota reached" tone="danger" />

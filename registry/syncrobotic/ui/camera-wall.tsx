@@ -1,4 +1,4 @@
-// @syncrobotic/camera-wall v0.64.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
+// @syncrobotic/camera-wall v0.73.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
 "use client"
 
 import * as React from "react"
@@ -732,13 +732,16 @@ function tileButton(root: HTMLElement, id: string) {
 function AlarmMarker({
   alarm,
   labels: l,
-  wrap = false,
+  onPicture = false,
   className,
 }: {
   alarm: NonNullable<CameraWallCamera["alarm"]>
   labels: CameraWallLabels
-  /** Wrap a long title onto more lines instead of cutting it (the marker on a tile's picture keeps to half its width). */
-  wrap?: boolean
+  /**
+   * Over a tile's picture: a long title wraps instead of being cut (the marker keeps to half the width), and the word is
+   * in the scrim's light ink, as status colours fall under 4.5:1 there; the shape keeps the colour.
+   */
+  onPicture?: boolean
   className?: string
 }) {
   const Icon = alarmIcon[alarm.priority]
@@ -746,11 +749,12 @@ function AlarmMarker({
     <p
       data-slot="camera-wall-alarm"
       data-priority={alarm.priority}
-      className={cn("flex min-w-0 gap-2 text-sm", wrap ? "items-start" : "items-center", className)}
+      className={cn("flex min-w-0 gap-2 text-sm", onPicture ? "items-start" : "items-center", className)}
     >
-      <Icon aria-hidden="true" className={cn("size-4 shrink-0", wrap && "mt-0.5", alarmText[alarm.priority])} />
-      <span className={wrap ? "min-w-0 break-words" : "truncate"}>
-        <span className={cn("font-medium", alarmText[alarm.priority])}>{l[alarm.priority]}</span> · {alarm.title}
+      <Icon aria-hidden="true" className={cn("size-4 shrink-0", onPicture && "mt-0.5", alarmText[alarm.priority])} />
+      <span className={onPicture ? "min-w-0 break-words" : "truncate"}>
+        <span className={cn("font-medium", !onPicture && alarmText[alarm.priority])}>{l[alarm.priority]}</span> ·{" "}
+        {alarm.title}
       </span>
     </p>
   )
@@ -870,7 +874,7 @@ function Tile({
             // in this corner (Paused sits top-left, the controls along the bottom, Stalled and Connecting in the middle).
             <div className="dark pointer-events-none absolute top-2 right-2 flex w-1/2 justify-end text-foreground">
               <ViewportPanel className="min-w-0 px-2 py-1">
-                <AlarmMarker alarm={camera.alarm} labels={l} wrap />
+                <AlarmMarker alarm={camera.alarm} labels={l} onPicture />
               </ViewportPanel>
             </div>
           )}

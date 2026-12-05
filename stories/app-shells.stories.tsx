@@ -366,6 +366,30 @@ function ConfirmFireRail() {
 }
 export const ActionRailDangerPrimary: S = { render: () => <ConfirmFireRail /> }
 
+// A rail with several rows on a short screen: compact rows (36 px with a mouse, 44 on touch), one with a hint.
+export const ActionRailCompactSecondary: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      step={{ title: "Label this picture", description: "Tick every class you can see." }}
+      primary={{ label: "Next picture" }}
+      secondarySize="sm"
+      secondary={[
+        { label: "Skip" },
+        { label: "Undo the last picture" },
+        { label: "This one is unusable", hint: "Asks before it marks the picture unusable." },
+        { label: "Help" },
+      ]}
+    >
+      <img
+        src={placeholderPhoto(4, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
+
 // A destructive secondary goes last, in danger words; the press opens a confirmation.
 export const ActionRailDangerSecondary: S = {
   render: () => (

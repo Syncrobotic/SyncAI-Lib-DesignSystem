@@ -1,4 +1,4 @@
-// @syncrobotic/project-members v0.64.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
+// @syncrobotic/project-members v0.73.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
 "use client"
 
 import * as React from "react"
@@ -35,6 +35,7 @@ import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import {
   Table,
@@ -302,18 +303,22 @@ export function ProjectMembersContent({
         </Alert>
       )}
 
-      {failure && (
-        <Alert tone="danger">
-          <CircleAlert aria-hidden="true" />
-          <AlertTitle>{l.failed}</AlertTitle>
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
-            <span>{failure}</span>
-            <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
-              {l.dismiss}
-            </Button>
-          </AlertDescription>
-        </Alert>
-      )}
+      <Reveal open={!!failure} className="-mt-4">
+        {failure && (
+          <div className="pt-4">
+            <Alert tone="danger">
+              <CircleAlert aria-hidden="true" />
+              <AlertTitle>{l.failed}</AlertTitle>
+              <AlertDescription className="flex flex-wrap items-center justify-between gap-2">
+                <span>{failure}</span>
+                <Button variant="ghost" size="sm" onClick={() => setFailure(null)}>
+                  {l.dismiss}
+                </Button>
+              </AlertDescription>
+            </Alert>
+          </div>
+        )}
+      </Reveal>
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <Table aria-label={l.table}>
@@ -365,7 +370,8 @@ export function ProjectMembersContent({
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="px-2 sm:px-4">
+                  {/* The owner's hint wraps in the column's width; a nowrap cell would widen it and push the actions off a phone. */}
+                  <TableCell className="px-2 whitespace-normal sm:px-4">
                     {mayWrite && !locked ? (
                       <Select value={u.roleId} onValueChange={(v) => void run(() => onRoleChange(u, v))}>
                         <SelectTrigger aria-label={l.roleOf(who)} className="h-(--h-sm)">
@@ -461,11 +467,13 @@ export function ProjectMembersContent({
               {l.transferSummary(name(candidates.find((m) => m.id === to)), roleById(former)?.name ?? "")}
             </p>
           )}
-          {dialogError && (
-            <p role="alert" className="text-sm text-danger">
-              {dialogError}
-            </p>
-          )}
+          <Reveal open={!!dialogError} className="-mt-4">
+            {dialogError && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {dialogError}
+              </p>
+            )}
+          </Reveal>
           <DialogFooter>
             <Button variant="ghost" disabled={busy} onClick={() => setOpen(false)}>
               {l.cancel}

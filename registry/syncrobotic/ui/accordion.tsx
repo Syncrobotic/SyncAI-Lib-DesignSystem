@@ -1,4 +1,4 @@
-// @syncrobotic/accordion v0.64.0 · update: npx shadcn add @syncrobotic/accordion --overwrite
+// @syncrobotic/accordion v0.73.0 · update: npx shadcn add @syncrobotic/accordion --overwrite
 "use client"
 
 import * as React from "react"
@@ -69,7 +69,7 @@ export function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-[state=closed]:animate-collapse [&[data-state=open][style*='--radix-collapsible-content-height:']]:animate-expand"
+      className="overflow-hidden text-sm [&[style*='--radix-collapsible-content-height:']]:data-[state=closed]:animate-collapse [&[style*='--radix-collapsible-content-height:']]:data-[state=open]:animate-expand"
       {...props}
     >
       <div className={cn("pb-4 text-muted-foreground", className)}>{children}</div>

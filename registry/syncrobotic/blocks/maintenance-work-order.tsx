@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-work-order v0.64.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
+// @syncrobotic/maintenance-work-order v0.73.0 · update: npx shadcn add @syncrobotic/maintenance-work-order --overwrite
 "use client"
 
 import * as React from "react"
@@ -25,6 +25,7 @@ import {
 } from "@/registry/syncrobotic/ui/freshness-stamp"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { ResponsiveTable } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 
 // A work order at the bench: steps as a checklist, parts used, notes, and sign-off that says why it is not ready yet.
@@ -218,11 +219,8 @@ export function MaintenanceWorkOrderContent({
                     <ChoiceField
                       key={step.id}
                       className="border-b border-border last:border-b-0"
-                      label={
-                        <span
-                          className={step.done ? "text-muted-foreground line-through" : undefined}
-                        >{`${i + 1}. ${step.text}`}</span>
-                      }
+                      // A done step stays in the foreground, as Stepper's checklist: the tick says done, the words stay readable.
+                      label={`${i + 1}. ${step.text}`}
                       control={
                         <Checkbox
                           checked={step.done}
@@ -286,11 +284,13 @@ export function MaintenanceWorkOrderContent({
                   {signed ? l.signedOff(order.signedOffBy!, order.robot) : left > 0 ? l.left(left) : l.ready}
                 </span>
               </div>
-              {failure && (
-                <p role="alert" className="text-sm text-danger">
-                  {failure}
-                </p>
-              )}
+              <Reveal open={!!failure} className="-mt-2">
+                {failure && (
+                  <p role="alert" className="pt-2 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
             </div>
           </div>
 

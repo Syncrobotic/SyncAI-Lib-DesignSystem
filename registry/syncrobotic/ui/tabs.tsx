@@ -1,4 +1,4 @@
-// @syncrobotic/tabs v0.64.0 · update: npx shadcn add @syncrobotic/tabs --overwrite
+// @syncrobotic/tabs v0.73.0 · update: npx shadcn add @syncrobotic/tabs --overwrite
 "use client"
 
 import * as React from "react"
@@ -162,7 +162,9 @@ export function TabsTrigger({ className, ...props }: React.ComponentProps<typeof
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "-mb-px inline-flex h-(--h-md) items-center gap-2 border-b-2 border-transparent text-sm whitespace-nowrap text-muted-foreground",
+        "-mb-px inline-flex h-(--h-md) items-center justify-center gap-2 border-b-2 border-transparent text-sm whitespace-nowrap text-muted-foreground",
+        // A short label ("Logs") is still a 44 px target for a finger.
+        "pointer-coarse:min-w-(--h-md)",
         "transition-colors duration-(--motion-base) ease-(--ease-standard) hover:text-foreground",
         "data-[state=active]:font-medium data-[state=active]:text-foreground",
         // Until the underline is measured, the active tab draws its own; then the travelling one does.

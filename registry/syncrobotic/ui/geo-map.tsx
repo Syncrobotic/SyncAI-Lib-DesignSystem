@@ -1,4 +1,4 @@
-// @syncrobotic/geo-map v0.64.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
+// @syncrobotic/geo-map v0.73.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -1676,9 +1676,10 @@ export function GeoMapList({
               data-robot-id={r.id}
               onClick={() => onSelect?.(r.id, r)}
               className={cn(
-                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 border-l-2 px-4 py-3 text-left",
+                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 px-4 py-3 text-left",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
-                isSelected ? "border-foreground bg-muted" : "border-transparent hover:bg-accent",
+                // Selected is a row's state: the accent fill and its inset ink bar, clear of the list's rounded corners.
+                isSelected ? "bg-accent selected-bar" : "hover:bg-accent",
               )}
             >
               <span className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
@@ -1710,8 +1711,11 @@ export function GeoMapList({
                   .filter(Boolean)
                   .map((part, i) => (
                     <React.Fragment key={i}>
-                      {i > 0 && " · "}
-                      <span className="whitespace-nowrap">{part}</span>
+                      {i > 0 && " "}
+                      <span className="inline-block max-w-full">
+                        {i > 0 && "· "}
+                        {part}
+                      </span>
                     </React.Fragment>
                   ))}
               </span>

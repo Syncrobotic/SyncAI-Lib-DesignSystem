@@ -1,4 +1,4 @@
-// @syncrobotic/point-cloud v0.71.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
+// @syncrobotic/point-cloud v0.73.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
 "use client"
 
 import * as React from "react"
@@ -14,6 +14,7 @@ import { formatClockTime } from "@/registry/syncrobotic/lib/clock-time"
 import { clamp, easeStandard } from "@/registry/syncrobotic/lib/math"
 import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { onThemeChange } from "@/registry/syncrobotic/lib/theme-change"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 /** What the points are coloured by: their height (z), the sensor's intensity, or nothing (one grey, as a map's scans). */
 export type PointCloudColorBy = "height" | "intensity" | "none"
@@ -1661,26 +1662,29 @@ export function PointCloud({
       </div>
 
       {state === "ready" && (
-        <div
-          data-slot="point-cloud-footer"
-          className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground"
-        >
-          <p className="flex items-center gap-2 tabular-nums">
-            <span>{l.count(count)}</span>
-            {gl === "ready" && count > 0 && (
-              // Empty until the camera first moves; the separator hides with it.
-              <span ref={frameTimeRef} className="before:mr-2 before:content-['·'] empty:hidden" />
-            )}
-          </p>
-          {range && count > 0 && (
-            <p data-slot="point-cloud-scale" className="flex items-center gap-2 tabular-nums">
-              <span>{colorBy === "intensity" ? l.scaleIntensity : l.scaleHeight}</span>
-              <span>{colorBy === "intensity" ? l.intensityValue(range[0]) : l.metres(range[0])}</span>
-              <span aria-hidden="true" className="h-2 w-16 rounded-2xs" style={{ background: scaleGradient }} />
-              <span>{colorBy === "intensity" ? l.intensityValue(range[1]) : l.metres(range[1])}</span>
+        // The frame time arriving can push the scale onto a second line on a phone; the footer follows its height.
+        <AnimatedHeight>
+          <div
+            data-slot="point-cloud-footer"
+            className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground"
+          >
+            <p className="flex items-center gap-2 tabular-nums">
+              <span>{l.count(count)}</span>
+              {gl === "ready" && count > 0 && (
+                // Empty until the camera first moves; the separator hides with it.
+                <span ref={frameTimeRef} className="before:mr-2 before:content-['·'] empty:hidden" />
+              )}
             </p>
-          )}
-        </div>
+            {range && count > 0 && (
+              <p data-slot="point-cloud-scale" className="flex items-center gap-2 tabular-nums">
+                <span>{colorBy === "intensity" ? l.scaleIntensity : l.scaleHeight}</span>
+                <span>{colorBy === "intensity" ? l.intensityValue(range[0]) : l.metres(range[0])}</span>
+                <span aria-hidden="true" className="h-2 w-16 rounded-2xs" style={{ background: scaleGradient }} />
+                <span>{colorBy === "intensity" ? l.intensityValue(range[1]) : l.metres(range[1])}</span>
+              </p>
+            )}
+          </div>
+        </AnimatedHeight>
       )}
     </div>
   )

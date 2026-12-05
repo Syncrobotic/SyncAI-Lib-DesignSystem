@@ -1,4 +1,4 @@
-// @syncrobotic/dataset-detail v0.64.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
+// @syncrobotic/dataset-detail v0.73.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -107,6 +107,7 @@ export function DatasetDetailContent({
       {/* The shell's top bar holds the page's h1, so the dataset's header is an h2, at the page title's size. */}
       <PageHeader
         as="h2"
+        size="shell"
         className="pb-0"
         breadcrumb={
           <Breadcrumb>
@@ -122,18 +123,9 @@ export function DatasetDetailContent({
             <CopyButton value={reference} label="Copy reference" />
           </span>
         }
-        // Its tier and whether it may be released, after the title: the badge for the fixed category, then the one status.
-        metaLabel="About this dataset"
-        meta={
-          <>
-            <span role="listitem" className="inline-flex">
-              <TierBadge tier={tier} />
-            </span>
-            <span role="listitem" className="inline-flex">
-              <InlineStatus status="normal">May enter product releases</InlineStatus>
-            </span>
-          </>
-        }
+        // Whether it may be released is its one status; its tier, a fixed category, is a badge.
+        status={<InlineStatus status="normal">May enter product releases</InlineStatus>}
+        badges={<TierBadge tier={tier} />}
       />
 
       <Tabs defaultValue="overview">

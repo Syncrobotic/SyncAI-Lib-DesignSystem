@@ -112,6 +112,7 @@ const files = {
   "streaming-chart": () => import("@/stories/streaming-chart.stories"),
   attitude: () => import("@/stories/attitude.stories"),
   "tier-badge": () => import("@/stories/tier-badge.stories"),
+  reveal: () => import("@/stories/reveal.stories"),
 } satisfies Record<StoryFile, () => Promise<unknown>>
 
 // One React.lazy per file, made once at module scope: the import starts the first time one of its stories renders.

@@ -198,8 +198,8 @@ describe("DataGrid", () => {
     const hide = screen.getByRole("button", { name: "Hide details" })
     expect(hide.getAttribute("aria-expanded")).toBe("true")
     fireEvent.click(hide)
-    // The detail leaves with an animation; its end unmounts it.
-    fireEvent.animationEnd(screen.getByText("Detail of Robot L").parentElement!)
+    // The detail folds shut; the end of the fold unmounts it.
+    fireEvent.transitionEnd(screen.getByText("Detail of Robot L").closest("[data-slot=reveal]")!)
     await flush()
     expect(screen.queryByText("Detail of Robot L")).toBeNull()
   })

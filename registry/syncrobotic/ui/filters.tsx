@@ -1,4 +1,4 @@
-// @syncrobotic/filters v0.64.0 · update: npx shadcn add @syncrobotic/filters --overwrite
+// @syncrobotic/filters v0.73.0 · update: npx shadcn add @syncrobotic/filters --overwrite
 "use client"
 
 import * as React from "react"
@@ -21,6 +21,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { NumberField } from "@/registry/syncrobotic/ui/number-field"
 import { Popover, PopoverAnchor, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 // The calendar (react-day-picker) loads when a date's value step first opens, so filters without a date never pay for it.
 const Calendar = React.lazy(() => import("@/registry/syncrobotic/ui/calendar").then((m) => ({ default: m.Calendar })))
@@ -547,151 +548,154 @@ export function Filters({
     )
 
   return (
-    // min-w-0: in a toolbar row the bar may be narrower than its longest chip, so a long chip shrinks (its value
-    // truncates) and its × stays on screen instead of the row running off a phone.
-    <div
-      role="group"
-      aria-label={labels.label}
-      data-slot="filters"
-      className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
-    >
-      {rendered.length > 0 && (
-        <ul aria-label={labels.matchAll} className="contents">
-          {rendered.map(({ item: r, leaving }, i) => {
-            const field = fieldOf(r.field)!
-            const op = labels.operators[r.operator]
-            const val = describeValue(r, field, labels)
-            const desc = [field.label, op, val].filter(Boolean).join(" ")
-            const isOpen = editing?.id === r.id
-            const part = (step: Step) => ({
-              type: "button" as const,
-              "aria-haspopup": "dialog" as const,
-              "aria-expanded": isOpen && editing?.step === step,
-              "data-state": isOpen && editing?.step === step ? "open" : "closed",
-            })
-            // Another part of the open chip switches the picker to that step in place; the part already open closes it.
-            // The handler is written on each button rather than returned by part(), which runs during render, so the
-            // React Compiler can tell that the refs open() writes are only touched on a click.
-            const toggle = (step: Step, el: HTMLElement) =>
-              isOpen && editing?.step === step ? setEditing(null) : open(r.id, step, el)
-            return (
-              <li
-                key={r.id}
-                data-slot="filters-rule"
-                inert={leaving || undefined}
-                onAnimationEnd={(e) => leaving && e.target === e.currentTarget && done(r.id)}
-                className={cn(
-                  "flex max-w-full min-w-0 items-center gap-2",
-                  leaving ? "animate-disappear" : !initial.has(r.id) && "animate-appear",
-                )}
-              >
-                {i > 0 && (
-                  <span aria-hidden="true" className="text-xs text-muted-foreground">
-                    {labels.and}
-                  </span>
-                )}
-                <Popover open={isOpen} onOpenChange={(o) => !o && setEditing(null)}>
-                  <PopoverAnchor asChild>
-                    <div
-                      role="group"
-                      aria-label={desc}
-                      data-slot="filters-chip"
-                      data-rule={r.id}
-                      className="flex h-(--h-sm) max-w-full min-w-0 items-stretch overflow-hidden rounded-xs bg-card ring-1 ring-border ring-inset [&>*+*]:border-l [&>*+*]:border-border"
-                    >
-                      <button
-                        data-slot="filters-field"
-                        {...part("field")}
-                        onClick={(e) => toggle("field", e.currentTarget)}
-                        aria-label={labels.editField(field.label)}
-                        className={cn(segment, "shrink-0")}
+    // The row follows its height as chips wrap onto lines and leave them (a saved view, Clear all), instead of jumping.
+    <AnimatedHeight>
+      {/* min-w-0: in a toolbar row the bar may be narrower than its longest chip, so a long chip shrinks (its value
+        truncates) and its × stays on screen instead of the row running off a phone. */}
+      <div
+        role="group"
+        aria-label={labels.label}
+        data-slot="filters"
+        className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
+      >
+        {rendered.length > 0 && (
+          <ul aria-label={labels.matchAll} className="contents">
+            {rendered.map(({ item: r, leaving }, i) => {
+              const field = fieldOf(r.field)!
+              const op = labels.operators[r.operator]
+              const val = describeValue(r, field, labels)
+              const desc = [field.label, op, val].filter(Boolean).join(" ")
+              const isOpen = editing?.id === r.id
+              const part = (step: Step) => ({
+                type: "button" as const,
+                "aria-haspopup": "dialog" as const,
+                "aria-expanded": isOpen && editing?.step === step,
+                "data-state": isOpen && editing?.step === step ? "open" : "closed",
+              })
+              // Another part of the open chip switches the picker to that step in place; the part already open closes it.
+              // The handler is written on each button rather than returned by part(), which runs during render, so the
+              // React Compiler can tell that the refs open() writes are only touched on a click.
+              const toggle = (step: Step, el: HTMLElement) =>
+                isOpen && editing?.step === step ? setEditing(null) : open(r.id, step, el)
+              return (
+                <li
+                  key={r.id}
+                  data-slot="filters-rule"
+                  inert={leaving || undefined}
+                  onAnimationEnd={(e) => leaving && e.target === e.currentTarget && done(r.id)}
+                  className={cn(
+                    "flex max-w-full min-w-0 items-center gap-2",
+                    leaving ? "animate-disappear" : !initial.has(r.id) && "animate-appear",
+                  )}
+                >
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-xs text-muted-foreground">
+                      {labels.and}
+                    </span>
+                  )}
+                  <Popover open={isOpen} onOpenChange={(o) => !o && setEditing(null)}>
+                    <PopoverAnchor asChild>
+                      <div
+                        role="group"
+                        aria-label={desc}
+                        data-slot="filters-chip"
+                        data-rule={r.id}
+                        className="flex h-(--h-sm) max-w-full min-w-0 items-stretch overflow-hidden rounded-xs bg-card ring-1 ring-border ring-inset [&>*+*]:border-l [&>*+*]:border-border"
                       >
-                        {field.icon}
-                        {field.label}
-                      </button>
-                      <button
-                        data-slot="filters-operator"
-                        {...part("operator")}
-                        onClick={(e) => toggle("operator", e.currentTarget)}
-                        aria-label={labels.editOperator(op)}
-                        className={cn(segment, "shrink-0 text-muted-foreground")}
-                      >
-                        {op}
-                      </button>
-                      {val && (
                         <button
-                          data-slot="filters-value"
-                          {...part("value")}
-                          onClick={(e) => toggle("value", e.currentTarget)}
-                          aria-label={labels.editValue(val)}
-                          className={cn(segment, "font-medium")}
+                          data-slot="filters-field"
+                          {...part("field")}
+                          onClick={(e) => toggle("field", e.currentTarget)}
+                          aria-label={labels.editField(field.label)}
+                          className={cn(segment, "shrink-0")}
                         >
-                          {field.type === "option" &&
-                            !field.multiple &&
-                            field.options.find((o) => o.value === r.value)?.icon}
-                          <ValueText rule={r} field={field} text={val} />
+                          {field.icon}
+                          {field.label}
                         </button>
-                      )}
-                      <button
-                        data-slot="filters-remove"
-                        type="button"
-                        ref={(el) => {
-                          if (el) removeRefs.current.set(r.id, el)
-                          else removeRefs.current.delete(r.id)
-                        }}
-                        aria-label={labels.remove(desc)}
-                        onClick={() => remove(r.id)}
-                        className={cn(
-                          segment,
-                          "w-(--h-sm) shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground",
+                        <button
+                          data-slot="filters-operator"
+                          {...part("operator")}
+                          onClick={(e) => toggle("operator", e.currentTarget)}
+                          aria-label={labels.editOperator(op)}
+                          className={cn(segment, "shrink-0 text-muted-foreground")}
+                        >
+                          {op}
+                        </button>
+                        {val && (
+                          <button
+                            data-slot="filters-value"
+                            {...part("value")}
+                            onClick={(e) => toggle("value", e.currentTarget)}
+                            aria-label={labels.editValue(val)}
+                            className={cn(segment, "font-medium")}
+                          >
+                            {field.type === "option" &&
+                              !field.multiple &&
+                              field.options.find((o) => o.value === r.value)?.icon}
+                            <ValueText rule={r} field={field} text={val} />
+                          </button>
                         )}
-                      >
-                        <X aria-hidden="true" className="size-4" />
-                      </button>
-                    </div>
-                  </PopoverAnchor>
-                  {picker(r)}
-                </Popover>
-              </li>
-            )
-          })}
-        </ul>
-      )}
-      {/* + Filter and Clear all wrap as one, so Clear all is never left alone on a line of its own. */}
-      <div className="flex items-center gap-2">
-        <Popover open={editing?.id === null} onOpenChange={(o) => !o && setEditing(null)}>
-          <PopoverAnchor asChild>
-            <Button
-              ref={addRef}
-              variant="outline"
-              size="sm"
-              aria-haspopup="dialog"
-              aria-expanded={editing?.id === null}
-              onClick={(e) => open(null, "field", e.currentTarget)}
-            >
-              <Plus aria-hidden="true" />
-              {labels.add}
-            </Button>
-          </PopoverAnchor>
-          {picker(null)}
-        </Popover>
-        {clear.mounted && (
-          <Button
-            variant="ghost"
-            size="sm"
-            inert={clear.leaving || undefined}
-            onAnimationEnd={(e) => e.target === e.currentTarget && clear.done()}
-            className={clear.leaving ? "animate-disappear" : "animate-appear"}
-            onClick={() => {
-              focusNext.current = ""
-              set([])
-            }}
-          >
-            {labels.clear}
-          </Button>
+                        <button
+                          data-slot="filters-remove"
+                          type="button"
+                          ref={(el) => {
+                            if (el) removeRefs.current.set(r.id, el)
+                            else removeRefs.current.delete(r.id)
+                          }}
+                          aria-label={labels.remove(desc)}
+                          onClick={() => remove(r.id)}
+                          className={cn(
+                            segment,
+                            "w-(--h-sm) shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          <X aria-hidden="true" className="size-4" />
+                        </button>
+                      </div>
+                    </PopoverAnchor>
+                    {picker(r)}
+                  </Popover>
+                </li>
+              )
+            })}
+          </ul>
         )}
+        {/* + Filter and Clear all wrap as one, so Clear all is never left alone on a line of its own. */}
+        <div className="flex items-center gap-2">
+          <Popover open={editing?.id === null} onOpenChange={(o) => !o && setEditing(null)}>
+            <PopoverAnchor asChild>
+              <Button
+                ref={addRef}
+                variant="outline"
+                size="sm"
+                aria-haspopup="dialog"
+                aria-expanded={editing?.id === null}
+                onClick={(e) => open(null, "field", e.currentTarget)}
+              >
+                <Plus aria-hidden="true" />
+                {labels.add}
+              </Button>
+            </PopoverAnchor>
+            {picker(null)}
+          </Popover>
+          {clear.mounted && (
+            <Button
+              variant="ghost"
+              size="sm"
+              inert={clear.leaving || undefined}
+              onAnimationEnd={(e) => e.target === e.currentTarget && clear.done()}
+              className={clear.leaving ? "animate-disappear" : "animate-appear"}
+              onClick={() => {
+                focusNext.current = ""
+                set([])
+              }}
+            >
+              {labels.clear}
+            </Button>
+          )}
+        </div>
       </div>
-    </div>
+    </AnimatedHeight>
   )
 }
 
@@ -1168,80 +1172,97 @@ export function FilterViews({
   }
 
   return (
-    <div ref={rootRef} data-slot="filter-views" className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}>
-      <ChipGroup
-        label={labels.label}
-        items={views.map((v) => ({ value: v.id, label: v.label, count: v.count, props: { "data-view": v.id } }))}
-        value={matched?.id}
-        allowNone={false}
-        locale={locale}
-        onValueChange={(id) => {
-          const view = views.find((v) => v.id === id)
-          if (view) choose(view)
-        }}
-      />
-      {/* Announced once when the rules part from the view; the words on screen are the same, hidden from the reader. */}
-      <span role="status" className="sr-only">
-        {base ? labels.modified : ""}
-      </span>
-      {modified.mounted && shownBase && (
-        <div
-          inert={modified.leaving || undefined}
-          onAnimationEnd={(e) => e.target === e.currentTarget && modified.done()}
-          className={cn("flex items-center gap-2", modified.leaving ? "animate-disappear" : "animate-appear")}
-        >
-          <span aria-hidden="true" className="text-sm text-muted-foreground">
-            {labels.modified}
-          </span>
-          <Button
-            data-slot="filter-views-reset"
-            variant="ghost"
-            size="sm"
-            aria-label={labels.resetTo(shownBase.label)}
-            onClick={reset}
-          >
-            <Undo2 aria-hidden="true" />
-            {labels.reset}
-          </Button>
-        </div>
-      )}
-      {onSave && (
-        <Popover
-          open={saving}
-          onOpenChange={(o) => {
-            setSaving(o)
-            if (!o) setName("")
+    // "Modified" and Reset can wrap onto a line of their own: the row follows its height.
+    <AnimatedHeight>
+      <div
+        ref={rootRef}
+        data-slot="filter-views"
+        className={cn("flex min-w-0 flex-wrap items-center gap-2", className)}
+      >
+        <ChipGroup
+          label={labels.label}
+          items={views.map((v) => ({ value: v.id, label: v.label, count: v.count, props: { "data-view": v.id } }))}
+          value={matched?.id}
+          allowNone={false}
+          locale={locale}
+          onValueChange={(id) => {
+            const view = views.find((v) => v.id === id)
+            if (view) choose(view)
           }}
-        >
-          <PopoverTrigger asChild>
-            <Button data-slot="filter-views-save" variant="ghost" size="sm">
-              <Save aria-hidden="true" />
-              {labels.save}
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent align="start" collisionPadding={16} aria-label={labels.save} data-slot="filter-views-dialog">
-            <form
-              className="flex flex-col gap-3"
-              onSubmit={(e) => {
-                e.preventDefault()
-                const label = name.trim()
-                if (!label) return
-                onSave(label, rules)
-                setSaving(false)
-                setName("")
-              }}
+        />
+        {/* Announced once when the rules part from the view; the words on screen are the same, hidden from the reader. */}
+        <span role="status" className="sr-only">
+          {base ? labels.modified : ""}
+        </span>
+        {modified.mounted && shownBase && (
+          <div
+            inert={modified.leaving || undefined}
+            onAnimationEnd={(e) => e.target === e.currentTarget && modified.done()}
+            className={cn("flex items-center gap-2", modified.leaving ? "animate-disappear" : "animate-appear")}
+          >
+            <span aria-hidden="true" className="text-sm text-muted-foreground">
+              {labels.modified}
+            </span>
+            <Button
+              data-slot="filter-views-reset"
+              variant="ghost"
+              size="sm"
+              aria-label={labels.resetTo(shownBase.label)}
+              onClick={reset}
             >
-              <Field label={labels.name}>
-                {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Save view; the name is the next thing to type */}
-                <Input data-slot="filter-views-name" autoFocus value={name} onChange={(e) => setName(e.target.value)} />
-              </Field>
-              <Button data-slot="filter-views-confirm" type="submit" size="sm" disabled={!name.trim()}>
-                {labels.confirm}
+              <Undo2 aria-hidden="true" />
+              {labels.reset}
+            </Button>
+          </div>
+        )}
+        {onSave && (
+          <Popover
+            open={saving}
+            onOpenChange={(o) => {
+              setSaving(o)
+              if (!o) setName("")
+            }}
+          >
+            <PopoverTrigger asChild>
+              <Button data-slot="filter-views-save" variant="ghost" size="sm">
+                <Save aria-hidden="true" />
+                {labels.save}
               </Button>
-            </form>
-          </PopoverContent>
-        </Popover>
-      )}
-    </div>
+            </PopoverTrigger>
+            <PopoverContent
+              align="start"
+              collisionPadding={16}
+              aria-label={labels.save}
+              data-slot="filter-views-dialog"
+            >
+              <form
+                className="flex flex-col gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  const label = name.trim()
+                  if (!label) return
+                  onSave(label, rules)
+                  setSaving(false)
+                  setName("")
+                }}
+              >
+                <Field label={labels.name}>
+                  <Input
+                    data-slot="filter-views-name"
+                    // eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Save view; the name is the next thing to type
+                    autoFocus
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </Field>
+                <Button data-slot="filter-views-confirm" type="submit" size="sm" disabled={!name.trim()}>
+                  {labels.confirm}
+                </Button>
+              </form>
+            </PopoverContent>
+          </Popover>
+        )}
+      </div>
+    </AnimatedHeight>
   )
 }

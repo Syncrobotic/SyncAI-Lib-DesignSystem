@@ -1,10 +1,10 @@
-// @syncrobotic/stepper v0.72.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
+// @syncrobotic/stepper v0.73.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
 "use client"
 
 import * as React from "react"
 import { Check, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
+import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 type StepState = "done" | "current" | "upcoming" | "error"
 
@@ -142,37 +142,35 @@ export function Stepper({
         })}
         {/* Narrow: the current step's words, once, under the row (the step itself keeps them for screen readers). */}
         {room && current && (
-          <li
-            aria-hidden="true"
-            data-slot="stepper-current"
-            className={cn("col-span-full mt-2 flex flex-col items-center gap-1 text-center", room[1])}
-          >
-            <span className="text-sm font-medium text-foreground">{current.props.title}</span>
-            {current.props.description && (
-              <span className="text-xs text-muted-foreground">{current.props.description}</span>
-            )}
-            {/* A failed step's cross says only that something is wrong: here it says which step and why. */}
-            {errors
-              .filter((step) => step !== value && items[step - 1])
-              .map((step) => {
-                const failed = items[step - 1] as React.ReactElement<{
-                  title?: React.ReactNode
-                  description?: React.ReactNode
-                }>
-                return (
-                  <span
-                    key={step}
-                    data-slot="stepper-error"
-                    className="flex items-center gap-2 text-xs text-muted-foreground"
-                  >
-                    <X aria-hidden="true" className="size-4 shrink-0 text-danger" />
-                    <span>
-                      <span className="font-medium text-foreground">{failed.props.title}</span> ·{" "}
-                      {failed.props.description ?? l.error}
+          <li aria-hidden="true" data-slot="stepper-current" className={cn("col-span-full mt-2", room[1])}>
+            <AnimatedHeight className="flex flex-col items-center gap-1 text-center">
+              <span className="text-sm font-medium text-foreground">{current.props.title}</span>
+              {current.props.description && (
+                <span className="text-xs text-muted-foreground">{current.props.description}</span>
+              )}
+              {/* A failed step's cross says only that something is wrong: here it says which step and why. */}
+              {errors
+                .filter((step) => step !== value && items[step - 1])
+                .map((step) => {
+                  const failed = items[step - 1] as React.ReactElement<{
+                    title?: React.ReactNode
+                    description?: React.ReactNode
+                  }>
+                  return (
+                    <span
+                      key={step}
+                      data-slot="stepper-error"
+                      className="flex items-center gap-2 text-xs text-muted-foreground"
+                    >
+                      <X aria-hidden="true" className="size-4 shrink-0 text-danger" />
+                      <span>
+                        <span className="font-medium text-foreground">{failed.props.title}</span> ·{" "}
+                        {failed.props.description ?? l.error}
+                      </span>
                     </span>
-                  </span>
-                )
-              })}
+                  )
+                })}
+            </AnimatedHeight>
           </li>
         )}
       </ol>
@@ -314,6 +312,8 @@ export function StepperItem({
           <div
             className={cn(
               "flex min-w-0",
+              // As tall as the button it becomes once it can be jumped to, so the row does not grow when a step is done.
+              onValueChange && "min-h-(--h-md)",
               vertical
                 ? "items-start gap-3"
                 : cn(
@@ -330,8 +330,10 @@ export function StepperItem({
       {vertical && children && (
         <div className="flex gap-3">
           <span aria-hidden="true" className={cn("shrink-0", size === "sm" ? "w-6" : "w-8")} />
-          <div className="min-w-0 flex-1 pt-3 pb-6">
-            <StepContent show={state === "current" || state === "error"}>{children}</StepContent>
+          <div className="min-w-0 flex-1 pb-6">
+            <Reveal open={state === "current" || state === "error"}>
+              <div className="pt-3">{children}</div>
+            </Reveal>
           </div>
         </div>
       )}
@@ -407,21 +409,6 @@ export function StepperCompact({
           style={{ width: `${pct}%` }}
         />
       </div>
-    </div>
-  )
-}
-
-// A vertical step's content: shown while the step is current (or failed), arriving and leaving with the step.
-function StepContent({ show, children }: { show: boolean; children: React.ReactNode }) {
-  const { mounted, leaving, done } = usePresence(show)
-  if (!mounted) return null
-  return (
-    <div
-      onAnimationEnd={(e) => e.target === e.currentTarget && done()}
-      inert={leaving || undefined}
-      className={leaving ? "animate-disappear" : "animate-appear"}
-    >
-      {children}
     </div>
   )
 }

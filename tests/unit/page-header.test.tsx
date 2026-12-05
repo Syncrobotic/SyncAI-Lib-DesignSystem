@@ -5,6 +5,18 @@ import { MetaPill, PageHeader } from "@/registry/syncrobotic/ui/page-header"
 
 afterEach(cleanup)
 
+describe("PageHeader size", () => {
+  it("is 28 px by default and 16 px bold under an app shell's top bar", () => {
+    const { rerender } = render(<PageHeader title="Datasets" />)
+    expect(screen.getByRole("heading").className).toContain("text-3xl")
+    rerender(<PageHeader as="h2" size="shell" title="Datasets" status={<span>Ready</span>} />)
+    const h = screen.getByRole("heading", { level: 2 })
+    expect(h.className).toContain("text-base")
+    expect(h.className).toContain("font-bold")
+    expect(h.className).not.toContain("text-3xl")
+  })
+})
+
 describe("MetaPill", () => {
   it("without href is a list item with no link, as before", () => {
     render(<PageHeader title="Catalog" meta={<MetaPill>2 open issues</MetaPill>} />)

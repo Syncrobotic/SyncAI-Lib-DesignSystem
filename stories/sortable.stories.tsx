@@ -1,6 +1,7 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Lock, MapPin, X } from "lucide-react"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { Sortable, SortableHandle, SortableItem, SortablePosition } from "@/registry/syncrobotic/ui/sortable"
 import { Switch } from "@/registry/syncrobotic/ui/switch"
 
@@ -196,27 +197,30 @@ export const SortableRemovable: S = {
   render: function R() {
     const [stops, setStops] = React.useState(route)
     return (
-      <Sortable value={stops} onValueChange={setStops} getId={(s) => s.id} getLabel={(s) => s.name}>
-        {stops.map((s) => (
-          <SortableItem key={s.id} id={s.id}>
-            <div className={row}>
-              <SortableHandle label={`Move ${s.name}`} />
-              <span className="w-6 text-xs text-muted-foreground tabular-nums">
-                <SortablePosition format={(n) => `${n}.`} />
-              </span>
-              <span className="flex-1 truncate text-sm">{s.name}</span>
-              <button
-                type="button"
-                aria-label={`Remove ${s.name}`}
-                onClick={() => setStops((p) => p.filter((x) => x.id !== s.id))}
-                className="flex size-(--h-sm) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-              >
-                <X aria-hidden="true" className="size-4" />
-              </button>
-            </div>
-          </SortableItem>
-        ))}
-      </Sortable>
+      // A step removed shrinks the list instead of pulling what is under it up at once.
+      <AnimatedHeight>
+        <Sortable value={stops} onValueChange={setStops} getId={(s) => s.id} getLabel={(s) => s.name}>
+          {stops.map((s) => (
+            <SortableItem key={s.id} id={s.id}>
+              <div className={row}>
+                <SortableHandle label={`Move ${s.name}`} />
+                <span className="w-6 text-xs text-muted-foreground tabular-nums">
+                  <SortablePosition format={(n) => `${n}.`} />
+                </span>
+                <span className="flex-1 truncate text-sm">{s.name}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${s.name}`}
+                  onClick={() => setStops((p) => p.filter((x) => x.id !== s.id))}
+                  className="flex size-(--h-sm) press items-center justify-center rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
+              </div>
+            </SortableItem>
+          ))}
+        </Sortable>
+      </AnimatedHeight>
     )
   },
 }

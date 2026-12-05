@@ -1,4 +1,4 @@
-// @syncrobotic/rollout-overview v0.64.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
+// @syncrobotic/rollout-overview v0.73.0 · update: npx shadcn add @syncrobotic/rollout-overview --overwrite
 "use client"
 
 import * as React from "react"
@@ -25,6 +25,7 @@ import { Pagination } from "@/registry/syncrobotic/ui/pagination"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
 import { ResponsiveTable, type ResponsiveTableColumn } from "@/registry/syncrobotic/ui/responsive-table"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Stepper, StepperItem } from "@/registry/syncrobotic/ui/stepper"
 
@@ -276,11 +277,13 @@ export function RolloutOverviewContent({
             </Stepper>
           </div>
 
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          <Reveal open={!!failure} className="-mt-6">
+            {failure && (
+              <p role="alert" className="pt-6 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
 
           {gates.length > 0 && (
             <section aria-labelledby={`${id}-gates`} className="flex flex-col gap-3">

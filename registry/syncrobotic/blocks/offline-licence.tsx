@@ -1,4 +1,4 @@
-// @syncrobotic/offline-licence v0.64.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
+// @syncrobotic/offline-licence v0.73.0 · update: npx shadcn add @syncrobotic/offline-licence --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,6 +41,7 @@ import {
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
@@ -340,54 +341,60 @@ export function OfflineLicenceContent({
         />
       )}
 
-      {creating && (
-        <form
-          noValidate
-          onSubmit={(e) => {
-            e.preventDefault()
-            void sign()
-          }}
-          className="flex animate-appear flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border"
-          aria-label={l.issueTitle}
-        >
-          <AllOrSomeField
-            legend={l.modules}
-            hint={l.modulesHint}
-            options={options}
-            value={picked}
-            onValueChange={setPicked}
-            allDisabledReason={entitled === null ? undefined : l.allNotEntitled}
-            labels={l.field}
-          />
-          <Field label={l.expiry}>
-            <Select value={expiry} onValueChange={setExpiry}>
-              <SelectTrigger>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {expiryOptions.map((d) => (
-                  <SelectItem key={String(d)} value={String(d)}>
-                    {d === null ? l.never : l.days(d)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </Field>
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
-          <div className="flex gap-2">
-            <Button type="submit" loading={busy} disabled={picked !== null && picked.length === 0}>
-              {l.sign}
-            </Button>
-            <Button type="button" variant="ghost" onClick={() => setCreating(false)}>
-              {l.cancel}
-            </Button>
+      <Reveal open={!!creating} className="-mt-4">
+        {creating && (
+          <div className="pt-4">
+            <form
+              noValidate
+              onSubmit={(e) => {
+                e.preventDefault()
+                void sign()
+              }}
+              className="flex flex-col gap-4 rounded-md bg-card p-4 ring-1 ring-border ring-inset"
+              aria-label={l.issueTitle}
+            >
+              <AllOrSomeField
+                legend={l.modules}
+                hint={l.modulesHint}
+                options={options}
+                value={picked}
+                onValueChange={setPicked}
+                allDisabledReason={entitled === null ? undefined : l.allNotEntitled}
+                labels={l.field}
+              />
+              <Field label={l.expiry}>
+                <Select value={expiry} onValueChange={setExpiry}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {expiryOptions.map((d) => (
+                      <SelectItem key={String(d)} value={String(d)}>
+                        {d === null ? l.never : l.days(d)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Reveal open={!!failure} className="-mt-4">
+                {failure && (
+                  <p role="alert" className="pt-4 text-sm text-danger">
+                    {failure}
+                  </p>
+                )}
+              </Reveal>
+              <div className="flex gap-2">
+                <Button type="submit" loading={busy} disabled={picked !== null && picked.length === 0}>
+                  {l.sign}
+                </Button>
+                <Button type="button" variant="ghost" onClick={() => setCreating(false)}>
+                  {l.cancel}
+                </Button>
+              </div>
+            </form>
           </div>
-        </form>
-      )}
+        )}
+      </Reveal>
 
       {file && (
         <div
@@ -444,11 +451,13 @@ export function OfflineLicenceContent({
         </div>
       )}
 
-      {!creating && failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!creating && !!failure} className="-mt-4">
+        {!creating && failure && (
+          <p role="alert" className="pt-4 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <Card className="gap-0 p-0">
@@ -541,11 +550,13 @@ export function OfflineLicenceContent({
             <AlertDialogTitle>{l.revokeTitle}</AlertDialogTitle>
             <AlertDialogDescription>{l.revokeBody(airGapped)}</AlertDialogDescription>
           </AlertDialogHeader>
-          {failure && (
-            <p role="alert" className="text-sm text-danger">
-              {failure}
-            </p>
-          )}
+          <Reveal open={!!failure} className="-mt-4">
+            {failure && (
+              <p role="alert" className="pt-4 text-sm text-danger">
+                {failure}
+              </p>
+            )}
+          </Reveal>
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>{l.keep}</AlertDialogCancel>
             <Button

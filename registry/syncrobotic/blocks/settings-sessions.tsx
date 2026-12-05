@@ -1,4 +1,4 @@
-// @syncrobotic/settings-sessions v0.64.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
+// @syncrobotic/settings-sessions v0.73.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
 "use client"
 
 import * as React from "react"
@@ -27,6 +27,7 @@ import {
 } from "@/registry/syncrobotic/ui/data-state"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
 import { Item, ItemActions, ItemContent, ItemGroup, ItemMedia, ItemTitle } from "@/registry/syncrobotic/ui/item"
+import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 export type BrowserSession = {
@@ -216,11 +217,13 @@ export function SettingsSessionsContent({
       <p role="status" className="sr-only">
         {said}
       </p>
-      {failure && (
-        <p role="alert" className="text-sm text-danger">
-          {failure}
-        </p>
-      )}
+      <Reveal open={!!failure} className="-mt-8">
+        {failure && (
+          <p role="alert" className="pt-8 text-sm text-danger">
+            {failure}
+          </p>
+        )}
+      </Reveal>
 
       <section aria-labelledby="sessions-title" className="flex flex-col gap-4">
         <SectionHeader
@@ -268,38 +271,41 @@ export function SettingsSessionsContent({
         />
         <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
           <Card className="gap-0 p-0">
-            <ItemGroup aria-label={l.sessions} className="gap-0">
-              {sessions.items.map((s) => {
-                const Icon = icons[s.form]
-                return (
-                  <Item key={s.id} role="listitem" className={row}>
-                    <ItemMedia variant="plain">
-                      <Icon aria-hidden="true" className="size-5 text-muted-foreground" />
-                    </ItemMedia>
-                    <ItemContent className="gap-0">
-                      <ItemTitle className="flex-wrap">
-                        <span>{s.browser}</span>
-                        {s.current && <Badge>{l.thisBrowser}</Badge>}
-                      </ItemTitle>
-                      <Parts items={[l.near(s.location), l.active(relative(s.lastActiveAt, at, locale))]} />
-                    </ItemContent>
-                    {!s.current && (
-                      <ItemActions>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          aria-label={l.signOutName(s.browser, s.location)}
-                          onClick={() => void run(() => onSignOut(s), l.signedOut(s.browser))}
-                        >
-                          {l.signOut}
-                        </Button>
-                      </ItemActions>
-                    )}
-                  </Item>
-                )
-              })}
-            </ItemGroup>
-            {others === 0 && <EmptyState size="inline" className="border-t border-border" title={l.noOthers} />}
+            {/* A browser signed out leaves the list: the card follows its height down instead of snapping. */}
+            <AnimatedHeight>
+              <ItemGroup aria-label={l.sessions} className="gap-0">
+                {sessions.items.map((s) => {
+                  const Icon = icons[s.form]
+                  return (
+                    <Item key={s.id} role="listitem" className={row}>
+                      <ItemMedia variant="plain">
+                        <Icon aria-hidden="true" className="size-5 text-muted-foreground" />
+                      </ItemMedia>
+                      <ItemContent className="gap-0">
+                        <ItemTitle className="flex-wrap">
+                          <span>{s.browser}</span>
+                          {s.current && <Badge>{l.thisBrowser}</Badge>}
+                        </ItemTitle>
+                        <Parts items={[l.near(s.location), l.active(relative(s.lastActiveAt, at, locale))]} />
+                      </ItemContent>
+                      {!s.current && (
+                        <ItemActions>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            aria-label={l.signOutName(s.browser, s.location)}
+                            onClick={() => void run(() => onSignOut(s), l.signedOut(s.browser))}
+                          >
+                            {l.signOut}
+                          </Button>
+                        </ItemActions>
+                      )}
+                    </Item>
+                  )
+                })}
+              </ItemGroup>
+              {others === 0 && <EmptyState size="inline" className="border-t border-border" title={l.noOthers} />}
+            </AnimatedHeight>
           </Card>
         </DataState>
       </section>
@@ -308,44 +314,46 @@ export function SettingsSessionsContent({
         <section aria-labelledby="trusted-title" className="flex flex-col gap-4">
           <SectionHeader id="trusted-title" title={l.trustedTitle} description={l.trustedBody} />
           <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
-            {trusted.total === 0 ? (
-              <Card className="p-0">
-                <EmptyState title={l.noTrusted} description={l.noTrustedBody} />
-              </Card>
-            ) : (
-              <Card className="gap-0 p-0">
-                <ItemGroup aria-label={l.trusted} className="gap-0">
-                  {trusted.items.map((t) => (
-                    <Item key={t.id} role="listitem" className={row}>
-                      <ItemContent className="gap-0">
-                        <ItemTitle className="flex-wrap">
-                          <span>{t.browser}</span>
-                          {t.current && <Badge>{l.thisBrowser}</Badge>}
-                        </ItemTitle>
-                        <Parts
-                          items={[
-                            l.remembered(date.format(new Date(t.since))),
-                            l.until(dateYear.format(new Date(t.until))),
-                          ]}
-                        />
-                      </ItemContent>
-                      {onForget && (
-                        <ItemActions>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            aria-label={l.forgetName(t.browser)}
-                            onClick={() => void run(() => onForget(t), l.forgotten(t.browser))}
-                          >
-                            {l.forget}
-                          </Button>
-                        </ItemActions>
-                      )}
-                    </Item>
-                  ))}
-                </ItemGroup>
-              </Card>
-            )}
+            <AnimatedHeight>
+              {trusted.total === 0 ? (
+                <Card className="p-0">
+                  <EmptyState title={l.noTrusted} description={l.noTrustedBody} />
+                </Card>
+              ) : (
+                <Card className="gap-0 p-0">
+                  <ItemGroup aria-label={l.trusted} className="gap-0">
+                    {trusted.items.map((t) => (
+                      <Item key={t.id} role="listitem" className={row}>
+                        <ItemContent className="gap-0">
+                          <ItemTitle className="flex-wrap">
+                            <span>{t.browser}</span>
+                            {t.current && <Badge>{l.thisBrowser}</Badge>}
+                          </ItemTitle>
+                          <Parts
+                            items={[
+                              l.remembered(date.format(new Date(t.since))),
+                              l.until(dateYear.format(new Date(t.until))),
+                            ]}
+                          />
+                        </ItemContent>
+                        {onForget && (
+                          <ItemActions>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              aria-label={l.forgetName(t.browser)}
+                              onClick={() => void run(() => onForget(t), l.forgotten(t.browser))}
+                            >
+                              {l.forget}
+                            </Button>
+                          </ItemActions>
+                        )}
+                      </Item>
+                    ))}
+                  </ItemGroup>
+                </Card>
+              )}
+            </AnimatedHeight>
           </DataState>
         </section>
       )}
