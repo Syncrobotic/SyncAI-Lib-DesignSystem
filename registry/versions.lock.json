@@ -161,7 +161,7 @@
   },
   "inline-edit": {
     "version": "0.74.0",
-    "hash": "1b1085ea7973e7d8"
+    "hash": "3b1cc212a4ba7017"
   },
   "input-group": {
     "version": "0.73.0",
@@ -749,7 +749,7 @@
   },
   "document-editor": {
     "version": "0.74.0",
-    "hash": "aaa1a4e6d98f8b0f"
+    "hash": "3f41cdc2ee3d0dfd"
   },
   "record-form-demo": {
     "version": "0.64.0",

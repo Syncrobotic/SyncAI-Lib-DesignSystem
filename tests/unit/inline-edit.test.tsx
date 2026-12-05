@@ -146,7 +146,9 @@ describe("InlineEdit multiline", () => {
     fireEvent.change(area(), { target: { value: "   " } })
     fireEvent.blur(area())
     expect(onChange).toHaveBeenCalledWith("")
-    const trigger = screen.getByRole("button", { name: "Edit the guideline" })
+    // Named by the placeholder it shows (what voice control reads), described by its label.
+    const trigger = screen.getByRole("button", { name: "Add a guideline" })
     expect(trigger.textContent).toBe("Add a guideline")
+    expect(trigger.getAttribute("aria-describedby")).toBeTruthy()
   })
 })

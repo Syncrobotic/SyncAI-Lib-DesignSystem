@@ -557,6 +557,8 @@ function Toolbar({
       aria-label={l.toolbar}
       aria-orientation="horizontal"
       data-slot="document-editor-toolbar"
+      // Read-only, its controls are disabled: the toolbar itself takes focus, so a keyboard can still scroll it.
+      tabIndex={disabled ? 0 : undefined}
       onKeyDown={onToolbarKeyDown}
       onFocus={(e) => {
         const tool = (e.target as HTMLElement).closest<HTMLButtonElement>("[data-slot=document-editor-tool]")
@@ -566,7 +568,7 @@ function Toolbar({
         }
       }}
       style={scrollFadeMask(edges)}
-      className="sticky top-0 z-1 flex shrink-0 [scrollbar-width:none] items-center gap-0.5 overflow-x-auto border-b border-border bg-card px-2 py-1"
+      className="sticky top-0 z-1 flex shrink-0 [scrollbar-width:none] items-center gap-0.5 overflow-x-auto border-b border-border bg-card px-2 py-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
     >
       <ToolButton
         tool={{ label: l.undo, icon: Undo2, keys: ["mod", "Z"] }}

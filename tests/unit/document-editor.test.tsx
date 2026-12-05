@@ -85,6 +85,8 @@ describe("DocumentEditor", () => {
     expect(page().getAttribute("contenteditable")).toBe("false")
     expect((screen.getByRole("button", { name: "Bold" }) as HTMLButtonElement).disabled).toBe(true)
     expect(screen.getByText("Only operators can edit.")).toBeTruthy()
+    // Every control is disabled, so the toolbar itself is the Tab stop that scrolls it.
+    expect(screen.getByRole("toolbar").tabIndex).toBe(0)
   })
 
   it("reports nothing on mount, nor when read-only changes: only a change to the document", async () => {

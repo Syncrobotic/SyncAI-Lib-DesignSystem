@@ -167,9 +167,11 @@ export function InlineEdit({
         ref={trigger}
         type="button"
         data-slot="inline-edit-trigger"
-        aria-label={value ? undefined : label}
+        // Its name is the text it shows (the value, or the placeholder while empty), as voice control reads it; the label
+        // describes it. Nothing shown: the label names it.
+        aria-label={value || placeholder ? undefined : label}
         data-multiline={multiline || undefined}
-        aria-describedby={value ? hintId : undefined}
+        aria-describedby={value || placeholder ? hintId : undefined}
         onClick={start}
         onKeyDown={(e) => {
           if (e.key !== "F2") return
