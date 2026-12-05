@@ -154,13 +154,13 @@ export function SettingsNotificationsContent({
   }
 
   const table = (list: readonly NotificationEvent[]) => (
-    <Card className="gap-0 p-0">
+    <Card className="@container gap-0 p-0">
       <Table bare>
         <TableHeader>
           <TableRow>
             <TableHead>{l.event}</TableHead>
             {channels.map((c) => (
-              <TableHead key={c.key} className="w-14 px-1 text-center sm:w-24 sm:px-4">
+              <TableHead key={c.key} className="w-14 px-1 text-center @xl:w-24 @xl:px-4">
                 {c.label}
               </TableHead>
             ))}
@@ -176,7 +176,7 @@ export function SettingsNotificationsContent({
                       and never sits alone under a wrapped name. */}
                   {(e.hint || e.locked?.length) && (
                     <span className="flex items-start gap-2 text-xs text-muted-foreground">
-                      {!!e.locked?.length && <Lock aria-hidden="true" className="size-4 shrink-0 sm:hidden" />}
+                      {!!e.locked?.length && <Lock aria-hidden="true" className="size-4 shrink-0 @xl:hidden" />}
                       {e.hint}
                     </span>
                   )}
@@ -185,7 +185,7 @@ export function SettingsNotificationsContent({
               {channels.map((c) => {
                 if (e.channels && !e.channels.includes(c.key))
                   return (
-                    <TableCell key={c.key} className="px-1 text-center text-muted-foreground sm:px-4">
+                    <TableCell key={c.key} className="px-1 text-center text-muted-foreground @xl:px-4">
                       <span aria-hidden="true">–</span>
                       <span className="sr-only">{l.box(e.label, `${c.label}, ${l.notAvailable}`)}</span>
                     </TableCell>
@@ -194,7 +194,7 @@ export function SettingsNotificationsContent({
                 const k = `${e.key}\u0000${c.key}`
                 const on = locked || (k in pending ? pending[k] : !!preferences[e.key]?.[c.key])
                 return (
-                  <TableCell key={c.key} className="px-1 text-center sm:px-4">
+                  <TableCell key={c.key} className="px-1 text-center @xl:px-4">
                     {/* The lock hangs to the right of the box, out of the flow, so every box stays on its column's centre line. */}
                     <span className="relative inline-flex align-middle">
                       <Checkbox
@@ -206,7 +206,7 @@ export function SettingsNotificationsContent({
                       {locked && (
                         <Lock
                           aria-hidden="true"
-                          className="absolute top-1/2 left-full ml-1 hidden size-4 -translate-y-1/2 text-muted-foreground sm:block"
+                          className="absolute top-1/2 left-full ml-1 hidden size-4 -translate-y-1/2 text-muted-foreground @xl:block"
                         />
                       )}
                     </span>

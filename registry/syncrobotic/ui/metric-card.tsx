@@ -206,7 +206,15 @@ export function MetricCard({
   )
 }
 
-/** The row of MetricCards under a page's header: two across from the smallest phone, so four take half a screen, four from 1280 px. */
+/**
+ * The row of MetricCards under a page's header: two across from the smallest phone, so four take half a screen, four once
+ * its own column is 48 rem wide (`@3xl:`, a container query on a wrapper, so a narrow panel never squeezes four cards).
+ * Override columns with container variants (`@xl:grid-cols-3`).
+ */
 export function MetricGrid({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="metric-grid" className={cn("grid grid-cols-2 gap-4 xl:grid-cols-4", className)} {...props} />
+  return (
+    <div className="@container">
+      <div data-slot="metric-grid" className={cn("grid grid-cols-2 gap-4 @3xl:grid-cols-4", className)} {...props} />
+    </div>
+  )
 }
