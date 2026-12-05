@@ -26,7 +26,7 @@ export function SelectTrigger({ className, children, ...props }: React.Component
       aria-invalid={field?.invalid}
       data-slot="select-trigger"
       className={cn(
-        "flex h-(--h-md) w-full items-center justify-between gap-2 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset",
+        "flex h-(--h-md) w-full items-center justify-between gap-2 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset on-surface:bg-muted on-surface:ring-0",
         "transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
         "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border aria-invalid:ring-2 aria-invalid:ring-danger data-[placeholder]:text-muted-foreground",
         "[&>span]:truncate",

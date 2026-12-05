@@ -959,13 +959,8 @@ function Readout({
           <span
             className={cn(
               "text-2xl font-bold tabular-nums",
-              stale
-                ? "text-muted-foreground"
-                : tone === "danger"
-                  ? "text-danger"
-                  : tone === "warning"
-                    ? "text-warning"
-                    : "",
+              // The number stays ink past a limit: the mark, the symbol and the word carry the tone.
+              stale && "text-muted-foreground",
             )}
           >
             {number}
@@ -1248,17 +1243,7 @@ export function Gauge({
         <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center">
           <span
             data-slot="gauge-number"
-            className={cn(
-              GAUGE_NUMBER[size],
-              "leading-none font-bold tabular-nums",
-              stale
-                ? "text-muted-foreground"
-                : tone === "danger"
-                  ? "text-danger"
-                  : tone === "warning"
-                    ? "text-warning"
-                    : "",
-            )}
+            className={cn(GAUGE_NUMBER[size], "leading-none font-bold tabular-nums", stale && "text-muted-foreground")}
           >
             {shown === undefined ? l.noValue : fmt(shown)}
           </span>

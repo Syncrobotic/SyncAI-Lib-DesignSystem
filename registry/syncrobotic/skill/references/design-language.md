@@ -15,7 +15,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - Levels that stay (battery, storage, signal) are a `Meter`, never a `Progress`. Battery: warning below 15 %, never danger, everywhere. A finished Progress is grey (`tone="neutral"`; no success tone), and an IconTile has no info or success tone: a calm state is `neutral`.
 - A switch that is on is `--primary`, never green. A KPI's change takes colour only when worse; good news stays neutral.
 - The environment badge (Production, Staging) is a neutral outline: a colour on every page all day stops meaning anything.
-- Field edges (`--input`: fields, checkboxes, radios, a switch that is off) are 3:1 on the card, the page and a muted tile; dividers and card edges (`--border`) stay quiet.
+- Field edges (`--input`: checkboxes, radios, a switch that is off, and a field on the page) are 3:1 on the card, the page and a muted tile; a field inside a card or sheet is filled instead (`on-surface:`), its label and place saying what it is; dividers and card edges (`--border`) stay quiet.
 - An overview puts what needs someone first: active alarms above the numbers and tables.
 - Solid red (`--stop`) is the emergency stop only. Destructive actions: danger outline and text. An action rail's primary that raises an alarm (`tone: "danger"`) is the danger tint with that outline, confirmed in an AlertDialog; never a solid fill.
 - The focus ring is the foreground colour (`--ring`), so focus never looks like a status.

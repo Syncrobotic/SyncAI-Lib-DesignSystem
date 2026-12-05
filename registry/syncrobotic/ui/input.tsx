@@ -12,7 +12,7 @@ export function Input({ className, type = "text", ...props }: React.ComponentPro
       type={type}
       data-slot="input"
       className={cn(
-        "flex h-(--h-md) w-full min-w-0 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset",
+        "flex h-(--h-md) w-full min-w-0 rounded-sm bg-card px-3 text-base ring-1 ring-input ring-inset on-surface:bg-muted on-surface:ring-0",
         "transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
         "placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground disabled:ring-border",
         "file:mr-3 file:border-0 file:bg-transparent file:text-sm file:font-medium",

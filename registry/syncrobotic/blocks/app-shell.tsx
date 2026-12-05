@@ -773,6 +773,8 @@ export function AppShell({
         <main
           id={main}
           tabIndex={-1}
+          // The inset panel is the page, not a surface on it: fields directly on it keep their edge.
+          data-page={inset || undefined}
           className={cn(
             "flex min-h-0 flex-1 flex-col overflow-y-auto",
             inset && "rounded-md bg-card ring-1 ring-border",

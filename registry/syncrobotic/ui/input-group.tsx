@@ -45,7 +45,7 @@ export function InputGroup({
     <div
       data-slot="input-group"
       className={cn(
-        "flex h-(--h-md) w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input ring-inset",
+        "flex h-(--h-md) w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input ring-inset on-surface:bg-muted on-surface:ring-0",
         "transition-shadow duration-(--motion-fast) ease-(--ease-standard)",
         // The focus ring belongs to the whole group, not the bare text box inside it.
         "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",
