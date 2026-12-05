@@ -743,7 +743,8 @@ export function SettingsWebhooksContent({
                         }}
                         className={cn(
                           "flex w-full press items-start gap-2 px-4 py-3 text-left hover:bg-accent in-[li:first-child]:rounded-t-md in-[li:last-child]:rounded-b-md",
-                          current && "bg-accent",
+                          // Selected, not hovered: the accent fill with its inset ink bar, as list-detail's rows.
+                          current && "bg-accent selected-bar",
                         )}
                       >
                         <Plug aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted-foreground" />
