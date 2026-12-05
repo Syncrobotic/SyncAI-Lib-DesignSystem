@@ -4689,8 +4689,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`bare` draws no header band, body fill or rounding, and reaches 16 px into the surface's padding on each side, so the first and last columns' text lines up with the surface's content while a selected row keeps its bar (#583)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -4801,8 +4806,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.72.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`bare` phone list: no edge, rounding or fill, reaching 16 px into the surface's padding like the bare table (#583). Needs table 0.74.0 and, for the selected-row bar, the 0.73.0 theme."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -11522,10 +11532,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.74.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "`trailing`: a small control (a help button) at the end of the first secondary row, or after the primary when there are no rows and on phones. It adds no height (#584)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

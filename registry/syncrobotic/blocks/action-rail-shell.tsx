@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.73.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.74.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -220,6 +220,11 @@ type ActionRailShellProps = {
    * short screen. On any touch screen `sm` is 44 px too.
    */
   secondarySize?: "sm" | "md"
+  /**
+   * One small control beside the rows (a help icon button with its own name): at the end of the first secondary row, or
+   * after the primary when there are no rows and on phones, where the rows are in a menu. It adds no height.
+   */
+  trailing?: React.ReactNode
   /** Name of the phones' menu button. Default "More actions". */
   moreLabel?: string
   /** Swap in your router's link (e.g. next/link). */
@@ -315,6 +320,7 @@ export function ActionRailShell({
   stepLabel,
   primary,
   secondary = [],
+  trailing,
   secondarySize = "md",
   moreLabel,
   linkAs: Link = "a",
@@ -674,6 +680,15 @@ export function ActionRailShell({
           </DropdownMenu>
         )}
         {actionButton(primary, true, primary.id ?? "primary", "min-w-0 flex-1")}
+        {trailing && (
+          // With rows it sits on the first of them, wide; here it shows where they are a menu.
+          <div
+            data-slot="action-rail-trailing"
+            className={cn("flex shrink-0 items-center", secondary.length > 0 && "lg:hidden")}
+          >
+            {trailing}
+          </div>
+        )}
       </div>
       {primary.disabled && primary.disabledReason && (
         <p id={reasonId} className="text-xs text-muted-foreground">
@@ -683,7 +698,19 @@ export function ActionRailShell({
 
       {secondary.length > 0 && (
         <div className="flex flex-col gap-1 border-t border-border pt-3 max-lg:hidden">
-          {secondary.map((a, i) => actionButton(a, false, a.id ?? `secondary-${i}`))}
+          {secondary.map((a, i) =>
+            i === 0 && trailing ? (
+              <div key={a.id ?? `secondary-${i}`} className="flex items-center gap-1">
+                {/* A box round the row, so a row with a hint (its tooltip's wrapper) takes the width too. */}
+                <div className="flex min-w-0 flex-1 flex-col">{actionButton(a, false, a.id ?? `secondary-${i}`)}</div>
+                <div data-slot="action-rail-trailing" className="flex shrink-0 items-center">
+                  {trailing}
+                </div>
+              </div>
+            ) : (
+              actionButton(a, false, a.id ?? `secondary-${i}`)
+            ),
+          )}
         </div>
       )}
     </RailTag>

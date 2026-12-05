@@ -6,9 +6,11 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Added
 - **`inline-edit` 0.74.0:** `multiline` for text of several lines (a guideline, a note): it wraps at rest, as tall as it is, and a click, Enter or F2 opens a textarea in the same box that grows as it is typed. Enter starts a new line; ⌘/Ctrl+Enter or leaving the field saves; Esc puts it back. `maxRows` caps how tall it grows before it scrolls, and an emptied text saves as empty. `placeholder`, for both forms, shows muted while the value is empty. Issue #578.
+- **`action-rail-shell` 0.74.0:** `trailing`, a slot for a small control such as a help button: at the end of the first secondary row on wide screens, after the primary when there are no rows and on phones. It adds no height. Issue #584.
 
 ### Fixed
 - **`page-header` 0.74.0:** with `size="shell"` and `actions`, the 16 px title line takes a button's height and centres on it, and the actions centre on the same line, so a default or small button no longer sits below the title's centre. Issue #577.
+- **`table` 0.74.0, `responsive-table` 0.74.0:** `bare` now draws no header band, body fill or rounding, and the table and the phone list reach 16 px into the surface's padding, so their text lines up with the surface's own while a selected row keeps its bar. responsive-table needs table 0.74.0 and the 0.73.0 theme for the selected-row bar. Issue #583.
 
 ## 0.73.0 · 2026-12-05
 

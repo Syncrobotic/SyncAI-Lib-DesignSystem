@@ -68,7 +68,8 @@ import {
   sampleControlTabs,
 } from "@/registry/syncrobotic/blocks/app-shell-control"
 import * as React from "react"
-import { Siren } from "lucide-react"
+import { Info, Siren } from "lucide-react"
+import { Button } from "@/registry/syncrobotic/ui/button"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -401,6 +402,48 @@ export const ActionRailDangerSecondary: S = {
     >
       <img
         src={placeholderPhoto(3, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
+
+// A help button beside the actions (`trailing`): at the end of the first row on wide screens, after the primary on
+// phones. It adds no height.
+const helpButton = (
+  <Button variant="ghost" size="icon" aria-label="How to label">
+    <Info />
+  </Button>
+)
+export const ActionRailTrailing: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      step={{ title: "Label this picture", description: "Tick every class you can see." }}
+      primary={{ label: "Next picture" }}
+      secondary={[{ label: "Skip" }, { label: "Undo the last picture" }]}
+      trailing={helpButton}
+    >
+      <img
+        src={placeholderPhoto(4, "Warehouse shelves")}
+        alt="Warehouse shelves"
+        className="aspect-video w-full rounded-sm object-cover"
+      />
+    </ActionRailShell>
+  ),
+}
+// With only a primary, the help button follows it.
+export const ActionRailTrailingPrimaryOnly: S = {
+  render: () => (
+    <ActionRailShell
+      title="Job 118 · warehouse shelves"
+      step={{ title: "Label this picture", description: "Tick every class you can see." }}
+      primary={{ label: "Next picture" }}
+      trailing={helpButton}
+    >
+      <img
+        src={placeholderPhoto(4, "Warehouse shelves")}
         alt="Warehouse shelves"
         className="aspect-video w-full rounded-sm object-cover"
       />

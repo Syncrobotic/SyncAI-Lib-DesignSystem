@@ -1,4 +1,4 @@
-// @syncrobotic/responsive-table v0.72.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.74.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -55,6 +55,10 @@ const defaultLabels: ResponsiveTableLabels = { actions: "Actions" }
 
 /** The table needs this much of its own width (36rem, 576 px); narrower, the rows are a grouped list. */
 const TABLE_MIN_REM = 36
+
+// Bare, the phone list is the table's twin: no edge, rounding or fill, and it reaches 16 px into the surface's padding, so
+// its words line up with the surface's own.
+const bareList = "-mx-4 rounded-none bg-transparent ring-0"
 
 /**
  * The same rows as a Table where there is room and as a grouped list under 36rem of its own width, from one list of
@@ -173,12 +177,12 @@ export function ResponsiveTable<T>({
   const list =
     rows.length === 0 ? (
       empty ? (
-        <ListGroup data-bare={bare || undefined} className={cn("py-4", bare && "ring-0")}>
+        <ListGroup data-bare={bare || undefined} className={cn("py-4", bare && bareList)}>
           {empty}
         </ListGroup>
       ) : null
     ) : (
-      <ListGroup role="list" aria-label={label} data-bare={bare || undefined} className={cn(bare && "ring-0")}>
+      <ListGroup role="list" aria-label={label} data-bare={bare || undefined} className={cn(bare && bareList)}>
         {rows.map((row) => {
           const present = (m: { value: React.ReactNode }) => m.value !== null && m.value !== undefined && m.value !== ""
           const values = metaColumns.map((c) => ({ id: c.id, wrap: c.wrap, value: phoneValue(c, row) })).filter(present)

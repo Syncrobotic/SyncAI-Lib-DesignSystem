@@ -15133,7 +15133,7 @@
     {
      "name": "bare",
      "type": "boolean",
-     "description": ""
+     "description": "Inside a surface (a card, a panel): no edge, no rounding, no header band or fill, only the hairlines between rows. It reaches 16 px into the surface's padding on each side, so the cells keep their padding (and a selected row its bar) while the first and last columns' text lines up with the surface's content. Give the surface 16 px of padding or more."
     },
     {
      "name": "stickyFirstColumn",

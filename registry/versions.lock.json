@@ -312,12 +312,12 @@
     "hash": "f586c7e4d17d0600"
   },
   "table": {
-    "version": "0.73.0",
-    "hash": "a6fabc86ae47623a"
+    "version": "0.74.0",
+    "hash": "2550b4dc85d0dcfe"
   },
   "responsive-table": {
-    "version": "0.72.0",
-    "hash": "1fb1bf24f871eb7e"
+    "version": "0.74.0",
+    "hash": "51cbe8c9e8622c16"
   },
   "chart": {
     "version": "0.69.0",
@@ -672,8 +672,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.73.0",
-    "hash": "b0aceac2f9f73479"
+    "version": "0.74.0",
+    "hash": "92ce5dd73d4e6424"
   },
   "console-overview": {
     "version": "0.73.0",
