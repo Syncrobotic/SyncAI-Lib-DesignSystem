@@ -4183,8 +4183,13 @@
         }
       ],
       "meta": {
-        "version": "0.70.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "Screen readers no longer hear a literal {hotkey} before every toast: the provider's label drops the placeholder; the region's name keeps the key (#585)."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
@@ -11549,7 +11554,7 @@
           {
             "version": "0.74.0",
             "date": "2026-12-05",
-            "note": "`trailing`: a small control (a help button) at the end of the first secondary row, or after the primary when there are no rows and on phones. It adds no height (#584)."
+            "note": "`header`: the rail's head row, as tall as a column's head with the same hairline, so the two line up. The step's title stays on one line (cut, whole in a tooltip), and `stepTrailing` puts a help button at its end without making it taller (#588)."
           },
           {
             "version": "0.73.0",

@@ -221,10 +221,16 @@ type ActionRailShellProps = {
    */
   secondarySize?: "sm" | "md"
   /**
-   * One small control beside the rows (a help icon button with its own name): at the end of the first secondary row, or
-   * after the primary when there are no rows and on phones, where the rows are in a menu. It adds no height.
+   * The rail's head row, from 1024 px: as tall as a column's head (ActionRailColumnHeader in `main`) with the same
+   * hairline, so the two lines run on at one height. A title at its left and small controls at its right; an empty title
+   * keeps the row. Not read with `panel`, whose own head row is above the rail.
    */
-  trailing?: React.ReactNode
+  header?: { title?: string; actions?: React.ReactNode }
+  /**
+   * One icon button at the end of the step's title line (help, with its own name), centred on it: its 44 px target
+   * overhangs the line instead of making it taller, so the primary stays where it is.
+   */
+  stepTrailing?: React.ReactNode
   /** Name of the phones' menu button. Default "More actions". */
   moreLabel?: string
   /** Swap in your router's link (e.g. next/link). */
@@ -286,6 +292,31 @@ export function ActionRailColumnHeader({
   )
 }
 
+// The step's title on one line. Cut, it shows the whole title in a tooltip on hover; uncut, no tooltip repeats it.
+function StepTitle({ id, children }: { id: string; children: string }) {
+  const [open, setOpen] = React.useState(false)
+  const ref = React.useRef<HTMLHeadingElement>(null)
+  return (
+    <Tooltip
+      open={open}
+      onOpenChange={(o) => setOpen(o && !!ref.current && ref.current.scrollWidth > ref.current.clientWidth)}
+    >
+      <TooltipTrigger asChild>
+        <h2
+          ref={ref}
+          id={id}
+          data-slot="action-rail-step-title"
+          className="min-w-0 flex-1 truncate font-bold max-lg:font-medium"
+        >
+          {children}
+        </h2>
+      </TooltipTrigger>
+      {/* The heading already carries the whole title for assistive tech. */}
+      <TooltipContent aria-hidden="true">{children}</TooltipContent>
+    </Tooltip>
+  )
+}
+
 // A phone menu item's words: its label, and its hint under it, where no tooltip shows.
 function MenuWords({ label, hint }: { label: string; hint?: string }) {
   if (!hint) return <>{label}</>
@@ -320,7 +351,8 @@ export function ActionRailShell({
   stepLabel,
   primary,
   secondary = [],
-  trailing,
+  header,
+  stepTrailing,
   secondarySize = "md",
   moreLabel,
   linkAs: Link = "a",
@@ -333,7 +365,7 @@ export function ActionRailShell({
   const mainId = `${autoId}main`
   const workspace = !!(leading || panel)
   const rail = React.useRef<HTMLElement>(null)
-  const header = React.useRef<HTMLElement>(null)
+  const topBar = React.useRef<HTMLElement>(null)
   const [barHeight, setBarHeight] = React.useState<number | null>(null)
   const [shown, setShown] = React.useState(headerItems.length)
   const titleId = React.useId()
@@ -413,7 +445,7 @@ export function ActionRailShell({
   const measured = React.useRef({ widths: new Map<string, number>(), more: 0 })
   const overflowing = shown < headerItems.length
   React.useEffect(() => {
-    const bar = header.current
+    const bar = topBar.current
     if (!bar || !itemKey) return
     const m = measured.current
     const ro = new ResizeObserver(() => {
@@ -626,11 +658,27 @@ export function ActionRailShell({
         "max-lg:fixed max-lg:inset-x-2 max-lg:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] max-lg:gap-2 max-lg:rounded-xl max-lg:bg-float max-lg:p-3 max-lg:shadow-float max-lg:ring-1 max-lg:ring-edge max-lg:backdrop-blur-xl",
       )}
     >
+      {header && !panel && (
+        <ActionRailColumnHeader title={header.title ?? ""} className="max-lg:hidden lg:-mx-4 lg:-mt-4">
+          {header.actions}
+        </ActionRailColumnHeader>
+      )}
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-xs text-muted-foreground max-lg:hidden">{stepLabel ?? l.stepLabel}</p>
-        <h2 id={titleId} className="text-base font-bold max-lg:truncate max-lg:text-sm max-lg:font-medium">
-          {step.title}
-        </h2>
+        {/* One line at every width, so the primary never moves: cut with an ellipsis, the whole title in a tooltip. */}
+        {/* On a phone the 8 px gap under it is less than the button's overhang (12 px): 4 px more keeps it off the primary. */}
+        <div className={cn("flex min-h-lh items-center gap-2 text-base max-lg:text-sm", stepTrailing && "max-lg:mb-1")}>
+          <StepTitle id={titleId}>{step.title}</StepTitle>
+          {stepTrailing && (
+            // A 44 px button on a 24 px line: the overhang is taken back, so the line keeps its height.
+            <div
+              data-slot="action-rail-step-trailing"
+              className="-my-[calc((var(--h-md)-1lh)/2)] flex shrink-0 items-center"
+            >
+              {stepTrailing}
+            </div>
+          )}
+        </div>
         {step.description && <p className="text-sm text-muted-foreground max-lg:hidden">{step.description}</p>}
       </div>
 
@@ -680,15 +728,6 @@ export function ActionRailShell({
           </DropdownMenu>
         )}
         {actionButton(primary, true, primary.id ?? "primary", "min-w-0 flex-1")}
-        {trailing && (
-          // With rows it sits on the first of them, wide; here it shows where they are a menu.
-          <div
-            data-slot="action-rail-trailing"
-            className={cn("flex shrink-0 items-center", secondary.length > 0 && "lg:hidden")}
-          >
-            {trailing}
-          </div>
-        )}
       </div>
       {primary.disabled && primary.disabledReason && (
         <p id={reasonId} className="text-xs text-muted-foreground">
@@ -698,19 +737,7 @@ export function ActionRailShell({
 
       {secondary.length > 0 && (
         <div className="flex flex-col gap-1 border-t border-border pt-3 max-lg:hidden">
-          {secondary.map((a, i) =>
-            i === 0 && trailing ? (
-              <div key={a.id ?? `secondary-${i}`} className="flex items-center gap-1">
-                {/* A box round the row, so a row with a hint (its tooltip's wrapper) takes the width too. */}
-                <div className="flex min-w-0 flex-1 flex-col">{actionButton(a, false, a.id ?? `secondary-${i}`)}</div>
-                <div data-slot="action-rail-trailing" className="flex shrink-0 items-center">
-                  {trailing}
-                </div>
-              </div>
-            ) : (
-              actionButton(a, false, a.id ?? `secondary-${i}`)
-            ),
-          )}
+          {secondary.map((a, i) => actionButton(a, false, a.id ?? `secondary-${i}`))}
         </div>
       )}
     </RailTag>
@@ -806,7 +833,7 @@ export function ActionRailShell({
         {l.skip}
       </a>
       <header
-        ref={header}
+        ref={topBar}
         className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
       >
         {logo && (

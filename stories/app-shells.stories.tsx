@@ -409,39 +409,26 @@ export const ActionRailDangerSecondary: S = {
   ),
 }
 
-// A help button beside the actions (`trailing`): at the end of the first row on wide screens, after the primary on
-// phones. It adds no height.
-const helpButton = (
-  <Button variant="ghost" size="icon" aria-label="How to label">
-    <Info />
-  </Button>
-)
-export const ActionRailTrailing: S = {
+// The rail's head row (`header`) lines up with the head row of `main`, and the help button sits at the end of the step's
+// title (`stepTrailing`). The step's title stays on one line: cut, with the whole title in a tooltip.
+export const ActionRailHeaderAndHelp: S = {
   render: () => (
     <ActionRailShell
       title="Job 118 · warehouse shelves"
-      step={{ title: "Label this picture", description: "Tick every class you can see." }}
+      header={{ title: "Labelling" }}
+      step={{
+        title: "Label every pallet, forklift and person in this picture",
+        description: "Tick every class you can see.",
+      }}
+      stepTrailing={
+        <Button variant="ghost" size="icon" aria-label="How to label">
+          <Info />
+        </Button>
+      }
       primary={{ label: "Next picture" }}
       secondary={[{ label: "Skip" }, { label: "Undo the last picture" }]}
-      trailing={helpButton}
     >
-      <img
-        src={placeholderPhoto(4, "Warehouse shelves")}
-        alt="Warehouse shelves"
-        className="aspect-video w-full rounded-sm object-cover"
-      />
-    </ActionRailShell>
-  ),
-}
-// With only a primary, the help button follows it.
-export const ActionRailTrailingPrimaryOnly: S = {
-  render: () => (
-    <ActionRailShell
-      title="Job 118 · warehouse shelves"
-      step={{ title: "Label this picture", description: "Tick every class you can see." }}
-      primary={{ label: "Next picture" }}
-      trailing={helpButton}
-    >
+      <ActionRailColumnHeader title="Picture 42 of 120" />
       <img
         src={placeholderPhoto(4, "Warehouse shelves")}
         alt="Warehouse shelves"
