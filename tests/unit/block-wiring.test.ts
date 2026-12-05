@@ -8,9 +8,10 @@ const blocks = registry.items.filter((i) => i.type === "registry:block")
 const wiringOf = (i: (typeof blocks)[number]) => (i.meta as { wiring?: string } | undefined)?.wiring
 const exportsContent = (i: (typeof blocks)[number]) =>
   i.files.some((f) => /export (?:function|const) \w+Content\b/.test(readFileSync(f.path, "utf8")))
-// CONTRIBUTING.md, "Controlled blocks": a shell, or a page with nothing to load, is controlled when every element comes
-// from props; its exported component is the content, so it has no separate `…Content`.
-const contentIsTheExport = new Set(["app-shell", "states"])
+// CONTRIBUTING.md, "Controlled blocks": a shell, a page with nothing to load, or one surface with no frame to split off
+// (an editor) is controlled when every element comes from props; its exported component is the content, so it has no
+// separate `…Content`.
+const contentIsTheExport = new Set(["app-shell", "states", "rich-text"])
 
 describe("block wiring", () => {
   it("every block declares example, demo or controlled", () => {

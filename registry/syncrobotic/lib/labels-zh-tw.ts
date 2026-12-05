@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.72.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.74.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -3078,4 +3078,43 @@ export const appShellControlLabels = {
   robots: islandRobotsLabels,
   status: islandStatusLabels,
   notifications: islandNotificationsLabels,
+}
+
+export const documentEditorLabels = {
+  editor: "文稿",
+  toolbar: "格式",
+  undo: "復原",
+  redo: "重做",
+  blockType: "文字樣式",
+  paragraph: "內文",
+  heading: (level: 1 | 2 | 3) => `標題 ${level}`,
+  bold: "粗體",
+  italic: "斜體",
+  underline: "底線",
+  strike: "刪除線",
+  code: "行內程式碼",
+  link: "連結",
+  bulletList: "項目符號清單",
+  orderedList: "編號清單",
+  taskList: "核取清單",
+  quote: "引言",
+  codeBlock: "程式碼區塊",
+  divider: "分隔線",
+  linkAddress: "網址",
+  linkApply: "套用",
+  linkRemove: "移除連結",
+  linkInvalid: "請輸入網址、電子郵件（mailto:）或電話號碼（tel:）。",
+  words: (n: number) => `${formatCount(n)} 個字詞`,
+  characters: (n: number) => `${formatCount(n)} 個字元`,
+  readingTime: (m: number) => `約 ${m} 分鐘閱讀`,
+  shortcuts: "鍵盤快速鍵",
+  markdownRules: "在行首輸入",
+  markdown: {
+    heading: "# 加空格：標題（## 與 ### 為較小的標題）",
+    bulletList: "- 加空格：項目符號清單",
+    orderedList: "1. 加空格：編號清單",
+    taskList: "[ ] 加空格：核取清單",
+    quote: "> 加空格：引言",
+    codeBlock: "```：程式碼區塊",
+  },
 }

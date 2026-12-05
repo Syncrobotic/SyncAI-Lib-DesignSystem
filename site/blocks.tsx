@@ -139,6 +139,7 @@ const meta: Record<string, Meta> = {
   "review-queue": { viewport: "desktop", thumbWidth: 960, height: 820 },
   "settings-page": { viewport: "desktop", height: 820 },
   "record-form": { viewport: "desktop", height: 820 },
+  "document-editor": { viewport: "desktop", thumbWidth: 720, height: 560 },
   "users-roles": { viewport: "desktop", height: 620 },
   "sign-in": { viewport: "desktop", height: 640, thumb: { x: 400, y: 112, width: 480 } },
   "status-pages": {

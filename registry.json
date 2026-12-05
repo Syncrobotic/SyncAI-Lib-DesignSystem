@@ -526,8 +526,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.74.0",
         "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "Adds `documentEditorLabels` for the new document-editor block."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -12980,6 +12985,50 @@
             "version": "0.6.0",
             "date": "2026-11-17",
             "note": "First release."
+          }
+        ]
+      }
+    },
+    {
+      "name": "document-editor",
+      "type": "registry:block",
+      "title": "Document editor",
+      "description": "A rich text editor for notes, procedures and release notes: a toolbar of styles, marks, lists, quote, code and links, Markdown as you type, and a footer with word counts and shortcuts.",
+      "dependencies": [
+        "@tiptap/react@^3",
+        "@tiptap/starter-kit@^3",
+        "@tiptap/extension-list@^3",
+        "@tiptap/extensions@^3",
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/format-number",
+        "@syncrobotic/button",
+        "@syncrobotic/data-state",
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/input",
+        "@syncrobotic/kbd",
+        "@syncrobotic/popover",
+        "@syncrobotic/table",
+        "@syncrobotic/tooltip",
+        "@syncrobotic/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/document-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.74.0",
+        "status": "beta",
+        "wiring": "controlled",
+        "changelog": [
+          {
+            "version": "0.74.0",
+            "date": "2026-12-05",
+            "note": "First release: DocumentEditor, on Tiptap. A toolbar (undo, text style, bold, italic, underline, strikethrough, code, link, lists, checklist, quote, code block, divider), Markdown as you type, word and character counts, a shortcuts list, read-only with a reason."
           }
         ]
       }

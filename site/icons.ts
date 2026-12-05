@@ -1,4 +1,15 @@
 import {
+  Bold,
+  Italic,
+  Underline,
+  Strikethrough,
+  Link,
+  List,
+  ListOrdered,
+  Quote,
+  SquareCode,
+  Redo2,
+  SeparatorHorizontal,
   Activity,
   ArrowDown,
   ArrowDownToLine,
@@ -206,6 +217,7 @@ export type IconGroup = { title: string; icons: IconEntry[] }
 // 1.68 or later), and the page and the allowlist must show the name a product imports.
 // The map is globalThis.Map because Map in this file is the Lucide icon.
 const importedAs = new globalThis.Map<LucideIcon, string>([
+  [Bold, "Bold"],
   [Building2, "Building2"],
   [CircleAlert, "CircleAlert"],
   [FileAudio, "FileAudio"],
@@ -384,6 +396,22 @@ export const iconGroups: IconGroup[] = [
       e(PanelRight, "Open the side panel"),
       e(Keyboard, "Keyboard shortcuts"),
       e(BookOpen, "Documentation"),
+    ],
+  },
+  {
+    title: "Text formatting",
+    icons: [
+      e(Bold, "Bold"),
+      e(Italic, "Italic"),
+      e(Underline, "Underline"),
+      e(Strikethrough, "Strikethrough"),
+      e(Link, "A link in a text"),
+      e(List, "A bulleted list"),
+      e(ListOrdered, "A numbered list"),
+      e(Quote, "A quote"),
+      e(SquareCode, "A code block"),
+      e(SeparatorHorizontal, "A divider between parts of a text"),
+      e(Redo2, "Redo: do again what Undo took back"),
     ],
   },
   {

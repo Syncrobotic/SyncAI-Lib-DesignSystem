@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.72.0",
-    "hash": "a1c29832758c9e76"
+    "version": "0.74.0",
+    "hash": "9fc664c797376851"
   },
   "ros": {
     "version": "0.64.0",
@@ -746,6 +746,10 @@
   "record-form": {
     "version": "0.64.0",
     "hash": "eb9b6073a5e726c3"
+  },
+  "document-editor": {
+    "version": "0.74.0",
+    "hash": "d53c788b6500e2f4"
   },
   "record-form-demo": {
     "version": "0.64.0",
