@@ -74,7 +74,7 @@ export type DocumentEditorLabels = {
   linkInvalid: string
   words: (n: number) => string
   characters: (n: number) => string
-  /** About how long it takes to read, at 200 words a minute. */
+  /** About how long it takes to read: 200 words a minute, 400 Chinese or Japanese characters. */
   readingTime: (minutes: number) => string
   shortcuts: string
   /** The shortcuts popover's second list: what typing at the start of a line does. */
@@ -130,6 +130,21 @@ export const defaultDocumentEditorLabels: DocumentEditorLabels = {
 
 /** What the document is now, on every change: save the JSON (it round-trips), show or send the HTML, count the text. */
 export type DocumentEditorChange = { json: JSONContent; html: string; text: string }
+
+const ideographs = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/gu
+
+/**
+ * Words as a word processor counts them: each Chinese or Japanese character is one, other text splits at spaces. Reading
+ * time at 200 words a minute, or 400 characters for Chinese and Japanese; at least a minute.
+ */
+export function countWords(text: string) {
+  const cjk = text.match(ideographs)?.length ?? 0
+  const spaced = text
+    .replace(ideographs, " ")
+    .split(/\s+/)
+    .filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+  return { words: cjk + spaced, minutes: Math.max(1, Math.round(spaced / 200 + cjk / 400)) }
+}
 
 /**
  * A web address, an email or a phone number as a link's href, or null. A bare domain ("syncrobotic.me/docs") becomes
@@ -257,7 +272,7 @@ export function DocumentEditor({
         error={error}
         onRetry={onRetry}
         skeleton={<EditorSkeleton />}
-        className="min-h-0 flex-1 gap-0"
+        className="min-h-0 flex-1 gap-0 data-[state=loading]:gap-3 data-[state=loading]:p-4"
       >
         {editor ? (
           <>
@@ -306,7 +321,7 @@ const prose = cn(
 
 function EditorSkeleton() {
   return (
-    <div data-slot="document-editor-skeleton" className="flex flex-col gap-3 p-4">
+    <div data-slot="document-editor-skeleton" className="flex flex-col gap-3">
       <Bone className="h-(--h-sm) w-2/3" />
       <Bone className="h-4 w-full" />
       <Bone className="h-4 w-11/12" />
@@ -717,10 +732,10 @@ function LinkPopover({
 }
 
 function Footer({ editor, status, l }: { editor: Editor; status?: React.ReactNode; l: DocumentEditorLabels }) {
-  const { words, characters } = useEditorState({
+  const { words, minutes, characters } = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
-      words: e.storage.characterCount.words() as number,
+      ...countWords(e.getText()),
       characters: e.storage.characterCount.characters() as number,
     }),
   })
@@ -731,7 +746,7 @@ function Footer({ editor, status, l }: { editor: Editor; status?: React.ReactNod
       className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-t border-border px-4 py-1 text-xs text-muted-foreground"
     >
       <span data-slot="document-editor-count">
-        {l.words(words)} · {l.characters(characters)} · {l.readingTime(Math.max(1, Math.round(words / 200)))}
+        {l.words(words)} · {l.characters(characters)} · {l.readingTime(minutes)}
       </span>
       {status && <span className="flex items-center">{status}</span>}
       <Popover>

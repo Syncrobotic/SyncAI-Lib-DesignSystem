@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
-import { DocumentEditor, documentLinkHref } from "@/registry/syncrobotic/blocks/document-editor"
+import { countWords, DocumentEditor, documentLinkHref } from "@/registry/syncrobotic/blocks/document-editor"
 
 afterEach(cleanup)
 
@@ -16,6 +16,16 @@ describe("documentLinkHref", () => {
     expect(documentLinkHref("data:text/html,<b>")).toBeNull()
     expect(documentLinkHref("not a link")).toBeNull()
     expect(documentLinkHref("")).toBeNull()
+  })
+})
+
+describe("countWords", () => {
+  it("counts each Chinese character as a word and spaced text by its words, and reads Chinese at 400 a minute", () => {
+    expect(countWords("AMR-07 在 4 號碼頭停了兩次：地面標記已磨損。")).toEqual({ words: 17, minutes: 1 })
+    expect(countWords("Dock four is closed — again")).toEqual({ words: 5, minutes: 1 })
+    expect(countWords("字".repeat(1200)).minutes).toBe(3)
+    expect(countWords("word ".repeat(1000)).minutes).toBe(5)
+    expect(countWords("")).toEqual({ words: 0, minutes: 1 })
   })
 })
 

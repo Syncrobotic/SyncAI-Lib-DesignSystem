@@ -3104,7 +3104,7 @@ export const documentEditorLabels = {
   linkApply: "套用",
   linkRemove: "移除連結",
   linkInvalid: "請輸入網址、電子郵件（mailto:）或電話號碼（tel:）。",
-  words: (n: number) => `${formatCount(n)} 個字詞`,
+  words: (n: number) => `${formatCount(n)} 字`,
   characters: (n: number) => `${formatCount(n)} 個字元`,
   readingTime: (m: number) => `約 ${m} 分鐘閱讀`,
   shortcuts: "鍵盤快速鍵",
