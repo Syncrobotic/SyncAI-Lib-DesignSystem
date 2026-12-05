@@ -9,7 +9,7 @@ import type { CodeData } from "./code-data"
 const requests = new Map<string, Promise<CodeData>>()
 const loaded = new Map<string, CodeData>()
 
-/** Starts loading a listing (a Code tab or sheet's trigger calls it on hover and focus, so the panel opens filled). */
+/** Starts loading a listing (a Code sheet's trigger calls it on hover and focus, so the panel opens filled). */
 export function loadCode(src: string) {
   let p = requests.get(src)
   if (!p) {
