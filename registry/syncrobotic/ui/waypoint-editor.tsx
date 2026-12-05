@@ -19,6 +19,7 @@ import {
   type RobotMapZone,
 } from "@/registry/syncrobotic/ui/robot-map"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { Sortable, SortableHandle, SortableItem, SortablePosition } from "@/registry/syncrobotic/ui/sortable"
 import { toast } from "@/registry/syncrobotic/ui/toast"
@@ -823,40 +824,42 @@ export function WaypointEditor({
                           </span>
                         </button>
                       </div>
-                      {isSelected && (
-                        <div
-                          id={detailsId}
-                          role="group"
-                          aria-label={name}
-                          className="flex animate-appear flex-col gap-4 border-t border-border px-3 pt-3 pb-4"
-                        >
-                          {readOnly ? (
-                            <ReadOnlyDetails w={w} labels={labels} locale={locale} />
-                          ) : (
-                            <Details
-                              w={w}
-                              own={own}
-                              labels={labels}
-                              update={update}
-                              width={width}
-                              height={height}
-                              locale={locale}
-                            />
-                          )}
-                          {!readOnly && (
-                            <div className="flex flex-wrap gap-2">
-                              <Button variant="outline" size="sm" onClick={() => duplicate(w)}>
-                                <CopyPlus aria-hidden="true" />
-                                {labels.duplicate}
-                              </Button>
-                              <Button variant="destructive" size="sm" onClick={() => removeOne(w)}>
-                                <Trash2 aria-hidden="true" />
-                                {labels.remove}
-                              </Button>
-                            </div>
-                          )}
-                        </div>
-                      )}
+                      <Reveal open={isSelected}>
+                        {isSelected && (
+                          <div
+                            id={detailsId}
+                            role="group"
+                            aria-label={name}
+                            className="flex flex-col gap-4 border-t border-border px-3 pt-3 pb-4"
+                          >
+                            {readOnly ? (
+                              <ReadOnlyDetails w={w} labels={labels} locale={locale} />
+                            ) : (
+                              <Details
+                                w={w}
+                                own={own}
+                                labels={labels}
+                                update={update}
+                                width={width}
+                                height={height}
+                                locale={locale}
+                              />
+                            )}
+                            {!readOnly && (
+                              <div className="flex flex-wrap gap-2">
+                                <Button variant="outline" size="sm" onClick={() => duplicate(w)}>
+                                  <CopyPlus aria-hidden="true" />
+                                  {labels.duplicate}
+                                </Button>
+                                <Button variant="destructive" size="sm" onClick={() => removeOne(w)}>
+                                  <Trash2 aria-hidden="true" />
+                                  {labels.remove}
+                                </Button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </Reveal>
                     </div>
                   </SortableItem>
                 )

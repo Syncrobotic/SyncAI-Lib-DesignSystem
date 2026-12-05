@@ -19,6 +19,7 @@ import { usePresence } from "@/registry/syncrobotic/hooks/use-presence"
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 import { CountBadge } from "@/registry/syncrobotic/ui/badge"
 import { Meter } from "@/registry/syncrobotic/ui/meter"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Tray } from "@/registry/syncrobotic/shell/tray"
 import { StatusGlyph, toneSubtle, toneText, type Status, type Tone } from "@/registry/syncrobotic/shell/status-glyph"
 import {
@@ -256,14 +257,17 @@ export function Island({
           {unread > 0 && <CountBadge count={unread} className="absolute top-0 right-0" />}
         </button>
       </div>
+      {/* A notice or panel mounts folded shut (starting:) and opens, and leaves once it has folded shut again, so the
+          tray grows and shrinks around it instead of snapping. -mt/pt take the tray's gap into the fold. */}
       {slot.mounted && (
-        // A notice or panel leaves the way it came (disappear), instead of the tray snapping shut under it.
         <div
           aria-hidden={slot.leaving || undefined}
-          className={slot.leaving ? "animate-disappear" : undefined}
-          onAnimationEnd={(e) => e.target === e.currentTarget && slot.done()}
+          className="-mt-(--tray-gap)"
+          onTransitionEnd={(e) => e.target === e.currentTarget.firstElementChild && slot.done()}
         >
-          {children ?? lastChildren}
+          <Reveal open={!slot.leaving} className="starting:grid-rows-[0fr] starting:opacity-0">
+            <div className="pt-(--tray-gap)">{children ?? lastChildren}</div>
+          </Reveal>
         </div>
       )}
       {panelSlot.mounted && lastPanel && (
@@ -272,13 +276,14 @@ export function Island({
           role="region"
           aria-label={{ name: l.robotsPanel, status: l.statusPanel, bell: l.notificationsPanel }[lastPanel.zone]}
           aria-hidden={panelSlot.leaving || undefined}
-          className={cn(
-            "max-h-96 overflow-y-auto overscroll-contain",
-            panelSlot.leaving ? "animate-disappear" : "animate-appear",
-          )}
-          onAnimationEnd={(e) => e.target === e.currentTarget && panelSlot.done()}
+          className="-mt-(--tray-gap)"
+          onTransitionEnd={(e) => e.target === e.currentTarget.firstElementChild && panelSlot.done()}
         >
-          {panel ?? lastPanel.node}
+          <Reveal open={!panelSlot.leaving} className="starting:grid-rows-[0fr] starting:opacity-0">
+            <div className="pt-(--tray-gap)">
+              <div className="max-h-96 overflow-y-auto overscroll-contain">{panel ?? lastPanel.node}</div>
+            </div>
+          </Reveal>
         </div>
       )}
     </Tray>
@@ -393,63 +398,65 @@ export function IslandAlarm({ alarms, onAcknowledge, onShowAll, labels, feedback
   return (
     <>
       <AlarmAnnouncer announce={announce} />
-      <div
-        role="group"
-        aria-label={`${l[top.priority]}: ${top.title}`}
-        key={top.id}
-        aria-hidden={presence.leaving || undefined}
-        onAnimationEnd={(e) => e.target === e.currentTarget && presence.done()}
-        className={cn(
-          "flex min-h-(--h-row) flex-wrap items-center gap-2 rounded-md px-2 py-2",
-          presence.leaving ? "animate-disappear" : "animate-appear",
-          // Never tinted, as in AlarmList: the tray's edge, the glyph and the word carry the priority's colour.
-          "bg-muted",
-        )}
-      >
-        <span className={cn("flex size-8 shrink-0 items-center justify-center", p.text)}>
-          <Icon aria-hidden="true" className="size-5" />
-        </span>
-        {/* The alarm is never cut: two lines, and the buttons move to their own row before they squeeze it under 160 px. */}
-        <span className="flex min-w-0 flex-1 basis-40 flex-col">
-          <span className="line-clamp-2 text-sm font-bold break-words">
-            {/* Said as one string, as in AlarmList: a positioned sr-only ": " alone would be read as "High : title". */}
-            <span aria-hidden="true" className={cn("mr-2 font-medium", p.text)}>
-              {l[top.priority]}
+      {/* It folds open from shut (starting:) and folds shut when the last alarm goes; the next alarm replaces it in place. */}
+      <div onTransitionEnd={(e) => e.target === e.currentTarget.firstElementChild && presence.done()}>
+        <Reveal open={!presence.leaving} className="starting:grid-rows-[0fr] starting:opacity-0">
+          <div
+            role="group"
+            aria-label={`${l[top.priority]}: ${top.title}`}
+            key={top.id}
+            className={cn(
+              "flex min-h-(--h-row) animate-appear flex-wrap items-center gap-2 rounded-md px-2 py-2",
+              // Never tinted, as in AlarmList: the tray's edge, the glyph and the word carry the priority's colour.
+              "bg-muted",
+            )}
+          >
+            <span className={cn("flex size-8 shrink-0 items-center justify-center", p.text)}>
+              <Icon aria-hidden="true" className="size-5" />
             </span>
-            <span className="sr-only">{`${l[top.priority]}: `}</span>
-            {top.title}
-          </span>
-          <span className="truncate text-xs text-muted-foreground">
-            {/* Time first, in tabular figures, as in AlarmList's rows. */}
-            {top.time && <span className="font-mono tabular-nums">{top.time}</span>}
-            {top.time && (top.source || (others > 0 && !onShowAll)) && " · "}
-            {[top.source, others > 0 && !onShowAll ? l.more(others) : null].filter(Boolean).join(" · ")}
-          </span>
-        </span>
-        {((others > 0 && onShowAll) || onAcknowledge) && (
-          <span className="ml-auto flex shrink-0 items-center gap-2">
-            {others > 0 && onShowAll && (
-              <button
-                type="button"
-                onClick={onShowAll}
-                className="h-(--h-sm) shrink-0 press rounded-xs px-3 text-sm font-medium ring-1 ring-border ring-inset"
-              >
-                {l.more(others)}
-                <span className="sr-only"> {l.moreAlarms}</span>
-              </button>
+            {/* The alarm is never cut: two lines, and the buttons move to their own row before they squeeze it under 160 px. */}
+            <span className="flex min-w-0 flex-1 basis-40 flex-col">
+              <span className="line-clamp-2 text-sm font-bold break-words">
+                {/* Said as one string, as in AlarmList: a positioned sr-only ": " alone would be read as "High : title". */}
+                <span aria-hidden="true" className={cn("mr-2 font-medium", p.text)}>
+                  {l[top.priority]}
+                </span>
+                <span className="sr-only">{`${l[top.priority]}: `}</span>
+                {top.title}
+              </span>
+              <span className="truncate text-xs text-muted-foreground">
+                {/* Time first, in tabular figures, as in AlarmList's rows. */}
+                {top.time && <span className="font-mono tabular-nums">{top.time}</span>}
+                {top.time && (top.source || (others > 0 && !onShowAll)) && " · "}
+                {[top.source, others > 0 && !onShowAll ? l.more(others) : null].filter(Boolean).join(" · ")}
+              </span>
+            </span>
+            {((others > 0 && onShowAll) || onAcknowledge) && (
+              <span className="ml-auto flex shrink-0 items-center gap-2">
+                {others > 0 && onShowAll && (
+                  <button
+                    type="button"
+                    onClick={onShowAll}
+                    className="h-(--h-sm) shrink-0 press rounded-xs px-3 text-sm font-medium ring-1 ring-border ring-inset"
+                  >
+                    {l.more(others)}
+                    <span className="sr-only"> {l.moreAlarms}</span>
+                  </button>
+                )}
+                {onAcknowledge && (
+                  <button
+                    type="button"
+                    onClick={() => onAcknowledge(top.id)}
+                    // Light, as in AlarmList: the bold title and the edge already say it is waiting.
+                    className="h-(--h-sm) shrink-0 press rounded-xs bg-card px-3 text-sm font-medium ring-1 ring-input ring-inset hover:bg-accent"
+                  >
+                    {l.acknowledge}
+                  </button>
+                )}
+              </span>
             )}
-            {onAcknowledge && (
-              <button
-                type="button"
-                onClick={() => onAcknowledge(top.id)}
-                // Light, as in AlarmList: the bold title and the edge already say it is waiting.
-                className="h-(--h-sm) shrink-0 press rounded-xs bg-card px-3 text-sm font-medium ring-1 ring-input ring-inset hover:bg-accent"
-              >
-                {l.acknowledge}
-              </button>
-            )}
-          </span>
-        )}
+          </div>
+        </Reveal>
       </div>
     </>
   )

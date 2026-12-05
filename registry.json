@@ -1612,7 +1612,8 @@
         "@syncrobotic/badge",
         "@syncrobotic/use-presence",
         "@syncrobotic/avatar",
-        "@syncrobotic/meter"
+        "@syncrobotic/meter",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -3985,7 +3986,8 @@
         "@syncrobotic/feedback",
         "@syncrobotic/robot-icons",
         "@syncrobotic/use-now",
-        "@syncrobotic/collapsible"
+        "@syncrobotic/collapsible",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -4896,7 +4898,8 @@
         "@syncrobotic/clock-time",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/theme-change",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5486,7 +5489,8 @@
         "@syncrobotic/sheet",
         "@syncrobotic/tooltip",
         "@syncrobotic/use-hotkeys",
-        "@syncrobotic/use-now"
+        "@syncrobotic/use-now",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -5825,7 +5829,8 @@
         "@syncrobotic/sortable",
         "@syncrobotic/toast",
         "@syncrobotic/empty-state",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8159,7 +8164,8 @@
         "@syncrobotic/math",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/theme-change",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -8443,7 +8449,8 @@
         "@syncrobotic/input",
         "@syncrobotic/number-field",
         "@syncrobotic/popover",
-        "@syncrobotic/format-number"
+        "@syncrobotic/format-number",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -9331,7 +9338,8 @@
         "@syncrobotic/pagination",
         "@syncrobotic/use-presence",
         "@syncrobotic/table",
-        "@syncrobotic/empty-state"
+        "@syncrobotic/empty-state",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -19001,7 +19009,8 @@
         "@syncrobotic/relative-time",
         "@syncrobotic/alert",
         "@syncrobotic/data-state",
-        "@syncrobotic/permission-gate"
+        "@syncrobotic/permission-gate",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -19292,7 +19301,8 @@
         "@syncrobotic/cn",
         "@syncrobotic/use-reduced-motion",
         "@syncrobotic/button",
-        "@syncrobotic/section-header"
+        "@syncrobotic/section-header",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {

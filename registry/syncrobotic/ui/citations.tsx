@@ -6,6 +6,7 @@ import { ExternalLink } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { Button } from "@/registry/syncrobotic/ui/button"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
 /*
@@ -301,11 +302,16 @@ function SourceEntry({ n, source, ctx }: { n: number; source: CitationSource; ct
         )}
         {where && <span className="truncate text-xs text-muted-foreground">{where}</span>}
         {source.snippet && <p className="line-clamp-3 text-muted-foreground">{source.snippet}</p>}
-        {ctx.arrived === n && (
-          <Button variant="ghost" size="sm" className="-ml-3 self-start" onClick={ctx.back}>
-            {ctx.labels.back(n)}
-          </Button>
-        )}
+        {/* The fold leans out as far as the ghost button does, so its edge never cuts the button's hover. */}
+        <Reveal open={ctx.arrived === n} className="-mt-1 -ml-3">
+          {ctx.arrived === n && (
+            <div className="pt-1">
+              <Button variant="ghost" size="sm" onClick={ctx.back}>
+                {ctx.labels.back(n)}
+              </Button>
+            </div>
+          )}
+        </Reveal>
       </div>
     </li>
   )

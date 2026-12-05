@@ -55,6 +55,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { Pagination } from "@/registry/syncrobotic/ui/pagination"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { useScrollEdges } from "@/registry/syncrobotic/ui/table"
 
 type Density = "default" | "dense"
@@ -808,26 +809,22 @@ export function DataGridPagination({
 export function DataGridSelectionSummary({ children }: { children?: React.ReactNode }) {
   const { table, labels: l } = useGrid()
   const n = table.getSelectedRowModel().rows.length
-  // The bar arrives with the first selection and leaves with the last, keeping its count while it goes.
-  const { mounted, leaving, done } = usePresence(n > 0)
-  // State set during render rather than a ref, so the React Compiler can see what the count depends on.
-  const [last, setLast] = React.useState(n)
-  if (n && n !== last) setLast(n)
-  if (!mounted) return null
+  // The bar folds open with the first selection and shut with the last, keeping its count while it goes. -mt/pt take
+  // the grid's gap into the fold, so shut it takes no room.
   return (
-    <div
-      role="status"
-      onAnimationEnd={(e) => e.target === e.currentTarget && done()}
-      className={cn(
-        "flex h-(--h-md) items-center justify-between gap-3 rounded-sm bg-muted px-3 text-sm",
-        leaving ? "animate-disappear" : "animate-appear",
+    <Reveal open={n > 0} className="-mt-3">
+      {n > 0 && (
+        <div className="pt-3">
+          <div
+            role="status"
+            className="flex h-(--h-md) items-center justify-between gap-3 rounded-sm bg-muted px-3 text-sm"
+          >
+            <span className="tabular-nums">{l.selected(n, table.getRowCount())}</span>
+            <div className="flex items-center gap-2">{children}</div>
+          </div>
+        </div>
       )}
-    >
-      <span className="tabular-nums">{l.selected(n || last, table.getRowCount())}</span>
-      <div className="flex items-center gap-2" inert={leaving || undefined}>
-        {children}
-      </div>
-    </div>
+    </Reveal>
   )
 }
 
@@ -837,13 +834,16 @@ function SubRow({ row, cols, render }: { row: GridRow; cols: number; render?: (r
   if (!mounted || !render) return null
   return (
     <tr>
-      <td colSpan={cols} className="border-b border-border bg-muted/50 p-4">
-        <div
-          onAnimationEnd={(e) => e.target === e.currentTarget && done()}
-          className={leaving ? "animate-disappear" : "animate-appear"}
-        >
-          {render(row)}
-        </div>
+      {/* It mounts folded shut (starting:) and opens, and the row goes once the fold has shut. The padding is inside the
+          fold, so the cell folds to nothing. */}
+      <td
+        colSpan={cols}
+        onTransitionEnd={(e) => e.target === e.currentTarget.firstElementChild && done()}
+        className="border-b border-border bg-muted/50 p-0"
+      >
+        <Reveal open={!leaving} className="starting:grid-rows-[0fr] starting:opacity-0">
+          <div className="p-4">{render(row)}</div>
+        </Reveal>
       </td>
     </tr>
   )

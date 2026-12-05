@@ -8,6 +8,7 @@ import { usePresenceList } from "@/registry/syncrobotic/hooks/use-presence"
 import { useNow } from "@/registry/syncrobotic/hooks/use-now"
 import { feedback as signal } from "@/registry/syncrobotic/lib/feedback"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncrobotic/ui/collapsible"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { DiamondAlert } from "@/registry/syncrobotic/ui/robot-icons"
 
 /**
@@ -195,7 +196,8 @@ export function Alarm({
           style={cleared ? dashedPill : undefined}
         />
       )}
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 py-3 pr-4 pl-6 @xl:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
+      {/* Acknowledged, shelved or cleared, its buttons and words change: the card follows them instead of snapping. */}
+      <AnimatedHeight className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-2 py-3 pr-4 pl-6 @xl:grid-cols-[auto_auto_minmax(0,1fr)_auto]">
         {/* A 20 px glyph on the title's 20 px first line, not the middle of a two-line block. */}
         <Icon aria-hidden="true" className={cn("col-start-1 row-start-1 size-5 shrink-0", p.text)} />
         <p
@@ -290,7 +292,7 @@ export function Alarm({
             )}
           </span>
         </div>
-      </div>
+      </AnimatedHeight>
     </article>
   )
 }

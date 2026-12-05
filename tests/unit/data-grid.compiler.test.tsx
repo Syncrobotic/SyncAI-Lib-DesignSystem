@@ -165,7 +165,7 @@ describe("DataGrid compiled with the React Compiler", () => {
     expect(button.getAttribute("aria-label")).toBe("Hide details")
     expect(screen.getByText("Detail of Robot L")).toBeTruthy()
     fireEvent.click(button)
-    fireEvent.animationEnd(screen.getByText("Detail of Robot L").parentElement!)
+    fireEvent.transitionEnd(screen.getByText("Detail of Robot L").closest("[data-slot=reveal]")!)
     await flush()
     expect(button.getAttribute("aria-expanded")).toBe("false")
     expect(screen.queryByText("Detail of Robot L")).toBeNull()

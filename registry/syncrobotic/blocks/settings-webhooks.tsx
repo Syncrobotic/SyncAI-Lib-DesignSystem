@@ -848,9 +848,16 @@ export function SettingsWebhooksContent({
                     )}
                   </div>
                 )}
-                {selected.status === "disabled" && onSendTest && mayWrite && (
-                  <p className="text-xs text-muted-foreground">{l.enableToTest}</p>
-                )}
+                {/* Keyed by endpoint: choosing another swaps the view at once; disabling this one folds the line open. */}
+                <Reveal
+                  key={selected.id}
+                  open={selected.status === "disabled" && !!onSendTest && mayWrite}
+                  className="-mt-3"
+                >
+                  {selected.status === "disabled" && onSendTest && mayWrite && (
+                    <p className="pt-3 text-xs text-muted-foreground">{l.enableToTest}</p>
+                  )}
+                </Reveal>
                 <DataState
                   state={deliveriesState === "empty" ? "ready" : deliveriesState}
                   error={deliveriesError}

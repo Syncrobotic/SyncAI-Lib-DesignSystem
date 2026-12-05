@@ -21,6 +21,7 @@ import {
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
@@ -555,92 +556,95 @@ function GatePanel({
         </section>
       </div>
 
-      {open && mode === "choose" ? (
-        <div className="flex flex-col gap-3 border-t border-border pt-4">
-          {decided?.decision === "revise" && (
-            <p
-              ref={outcome}
-              tabIndex={-1}
-              role="status"
-              className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              {l.sentBack(decided.reason ?? "")}
-            </p>
-          )}
-          <p className="text-sm text-muted-foreground">{l.nothingMoves(held)}</p>
-          {failed}
-          {onDecide && (
-            // Phones and tablets stack the three full width, the main one first; from 1024 px they share a row.
-            <div className="grid gap-2 lg:flex lg:flex-wrap">
-              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
-                <Button loading={busy === "approve"} onClick={() => void decide("approve")}>
-                  {l.approve}
-                </Button>
-              </PermissionGate>
-              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
-                <Button id={`${id}-revise`} data-mode="revise" variant="secondary" onClick={(e) => ask("revise", e)}>
-                  {l.revise}
-                </Button>
-              </PermissionGate>
-              <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
-                <Button id={`${id}-deny`} data-mode="deny" variant="ghost" onClick={(e) => ask("deny", e)}>
-                  {l.deny}
-                </Button>
-              </PermissionGate>
-            </div>
-          )}
-        </div>
-      ) : open ? (
-        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc from the textarea bubbles here to cancel the form
-        <form
-          noValidate
-          aria-label={mode === "revise" ? l.reviseForm : l.denyForm}
-          className="flex flex-col gap-3 border-t border-border pt-4"
-          onSubmit={(e) => {
-            e.preventDefault()
-            if (mode === "choose") return
-            if (!reason.trim()) return setError(mode === "revise" ? l.reviseRequired : l.denyRequired)
-            void decide(mode, reason.trim())
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              e.preventDefault()
-              cancel()
-            }
-          }}
-        >
-          <Field
-            label={mode === "revise" ? l.reviseLabel : l.denyLabel}
-            hint={mode === "deny" ? l.denyHint(held) : undefined}
-            error={error}
-          >
-            {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Revise or Deny; the reason is the next thing to type */}
-            <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
-          </Field>
-          {failed}
-          <div className="grid gap-2 sm:flex">
-            <Button type="submit" variant="secondary" loading={busy === mode}>
-              {mode === "revise" ? l.sendBack : l.deny}
-            </Button>
-            <Button type="button" variant="ghost" onClick={cancel}>
-              {l.cancel}
-            </Button>
+      {/* The choice, the reason form and the outcome take turns here; the box follows each one's height. */}
+      <AnimatedHeight>
+        {open && mode === "choose" ? (
+          <div className="flex flex-col gap-3 border-t border-border pt-4">
+            {decided?.decision === "revise" && (
+              <p
+                ref={outcome}
+                tabIndex={-1}
+                role="status"
+                className="text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                {l.sentBack(decided.reason ?? "")}
+              </p>
+            )}
+            <p className="text-sm text-muted-foreground">{l.nothingMoves(held)}</p>
+            {failed}
+            {onDecide && (
+              // Phones and tablets stack the three full width, the main one first; from 1024 px they share a row.
+              <div className="grid gap-2 lg:flex lg:flex-wrap">
+                <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                  <Button loading={busy === "approve"} onClick={() => void decide("approve")}>
+                    {l.approve}
+                  </Button>
+                </PermissionGate>
+                <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                  <Button id={`${id}-revise`} data-mode="revise" variant="secondary" onClick={(e) => ask("revise", e)}>
+                    {l.revise}
+                  </Button>
+                </PermissionGate>
+                <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
+                  <Button id={`${id}-deny`} data-mode="deny" variant="ghost" onClick={(e) => ask("deny", e)}>
+                    {l.deny}
+                  </Button>
+                </PermissionGate>
+              </div>
+            )}
           </div>
-        </form>
-      ) : (
-        <p
-          ref={outcome}
-          tabIndex={-1}
-          role="status"
-          className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          {expiry.expired
-            ? l.outcomeExpired(expiry.at)
-            : decided?.decision === "deny"
-              ? l.outcomeDenied(decided.reason ?? "")
-              : l.outcomeApproved(step.status === "done" ? (step.result ?? undefined) : undefined)}
-        </p>
-      )}
+        ) : open ? (
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Esc from the textarea bubbles here to cancel the form
+          <form
+            noValidate
+            aria-label={mode === "revise" ? l.reviseForm : l.denyForm}
+            className="flex flex-col gap-3 border-t border-border pt-4"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (mode === "choose") return
+              if (!reason.trim()) return setError(mode === "revise" ? l.reviseRequired : l.denyRequired)
+              void decide(mode, reason.trim())
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                e.preventDefault()
+                cancel()
+              }
+            }}
+          >
+            <Field
+              label={mode === "revise" ? l.reviseLabel : l.denyLabel}
+              hint={mode === "deny" ? l.denyHint(held) : undefined}
+              error={error}
+            >
+              {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Revise or Deny; the reason is the next thing to type */}
+              <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
+            </Field>
+            {failed}
+            <div className="grid gap-2 sm:flex">
+              <Button type="submit" variant="secondary" loading={busy === mode}>
+                {mode === "revise" ? l.sendBack : l.deny}
+              </Button>
+              <Button type="button" variant="ghost" onClick={cancel}>
+                {l.cancel}
+              </Button>
+            </div>
+          </form>
+        ) : (
+          <p
+            ref={outcome}
+            tabIndex={-1}
+            role="status"
+            className="border-t border-border pt-4 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            {expiry.expired
+              ? l.outcomeExpired(expiry.at)
+              : decided?.decision === "deny"
+                ? l.outcomeDenied(decided.reason ?? "")
+                : l.outcomeApproved(step.status === "done" ? (step.result ?? undefined) : undefined)}
+          </p>
+        )}
+      </AnimatedHeight>
     </div>
   )
 }

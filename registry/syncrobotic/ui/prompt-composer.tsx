@@ -8,7 +8,7 @@ import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 import { Attachment, type AttachmentLabels } from "@/registry/syncrobotic/ui/attachment"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { type FileRejection, matchesAccept } from "@/registry/syncrobotic/ui/file-upload"
-import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
+import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 /*
   A <form> around a text box that grows up to `maxRows`. Enter sends, Shift+Enter adds a line; Enter that ends an input
@@ -291,21 +291,26 @@ export function PromptComposer({
           disabled && "bg-muted ring-border",
         )}
       >
-        {entries.length > 0 && (
-          <ul aria-label={l.files} data-slot="prompt-composer-files" className="flex flex-wrap gap-2">
-            {entries.map((e) => (
-              <li key={e.key} className="flex min-w-0">
-                <Attachment
-                  variant="chip"
-                  name={e.file.name}
-                  size={e.file.size}
-                  labels={l.attachment}
-                  onRemove={() => remove(e.key)}
-                />
-              </li>
-            ))}
-          </ul>
-        )}
+        {/* The list is first in the box, so the gap it brings is the one under it. */}
+        <Reveal open={entries.length > 0} className="-mb-2">
+          {entries.length > 0 && (
+            <AnimatedHeight className="pb-2">
+              <ul aria-label={l.files} data-slot="prompt-composer-files" className="flex flex-wrap gap-2">
+                {entries.map((e) => (
+                  <li key={e.key} className="flex min-w-0">
+                    <Attachment
+                      variant="chip"
+                      name={e.file.name}
+                      size={e.file.size}
+                      labels={l.attachment}
+                      onRemove={() => remove(e.key)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </AnimatedHeight>
+          )}
+        </Reveal>
         {/* focus-ring: the box around the text draws the ring (has-[textarea:focus-visible]). */}
         <textarea
           ref={area}

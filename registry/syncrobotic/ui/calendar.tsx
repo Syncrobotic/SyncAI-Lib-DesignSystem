@@ -42,6 +42,8 @@ export function Calendar({
       labels={{ ...(props.locale?.labels?.labelDayButton ? {} : { labelDayButton }), ...labels }}
       data-slot="calendar"
       showOutsideDays={outside}
+      // Every month six weeks tall, so paging from a five-week month to a six-week one never moves what is under it.
+      fixedWeeks
       weekStartsOn={weekStartsOn}
       className={cn("w-fit text-sm", className)}
       classNames={{

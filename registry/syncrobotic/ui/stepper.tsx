@@ -312,6 +312,8 @@ export function StepperItem({
           <div
             className={cn(
               "flex min-w-0",
+              // As tall as the button it becomes once it can be jumped to, so the row does not grow when a step is done.
+              onValueChange && "min-h-(--h-md)",
               vertical
                 ? "items-start gap-3"
                 : cn(

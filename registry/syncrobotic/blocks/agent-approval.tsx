@@ -17,7 +17,7 @@ import {
 } from "@/registry/syncrobotic/ui/data-state"
 import { Field } from "@/registry/syncrobotic/ui/field"
 import { PermissionGate } from "@/registry/syncrobotic/ui/permission-gate"
-import { Reveal } from "@/registry/syncrobotic/ui/reveal"
+import { AnimatedHeight, Reveal } from "@/registry/syncrobotic/ui/reveal"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
 
@@ -286,72 +286,75 @@ export function AgentApprovalContent({
             )}
           </Reveal>
 
-          {decided ? (
-            <p
-              ref={outcome}
-              tabIndex={-1}
-              role="status"
-              className="flex items-center gap-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-            >
-              <Check aria-hidden="true" className="size-4 shrink-0" />
-              {status === "approved"
-                ? (p.outcome ?? l.approvedOutcome)
-                : status === "rejected"
-                  ? (p.outcome ?? l.rejectedOutcome(p.agent))
-                  : l.expiredOutcome}
-            </p>
-          ) : rejecting && onReject ? (
-            <form
-              noValidate
-              className="flex flex-col gap-3"
-              onSubmit={(e) => {
-                e.preventDefault()
-                if (!reason.trim()) return setReasonError(l.reasonRequired)
-                setReasonError(undefined)
-                void run("reject", () => onReject(reason.trim()))
-              }}
-            >
-              <Field label={l.reason} error={reasonError}>
-                {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Send back; the reason is the next thing to type */}
-                <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
-              </Field>
-              <div className="flex gap-2">
-                <Button type="submit" variant="secondary" loading={busy === "reject"}>
-                  {l.send}
-                </Button>
-                <Button type="button" variant="ghost" onClick={() => setRejecting(false)}>
-                  {l.cancel}
-                </Button>
+          {/* The actions, the send-back form and the outcome take turns here; the box follows each one's height. */}
+          <AnimatedHeight>
+            {decided ? (
+              <p
+                ref={outcome}
+                tabIndex={-1}
+                role="status"
+                className="flex items-center gap-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <Check aria-hidden="true" className="size-4 shrink-0" />
+                {status === "approved"
+                  ? (p.outcome ?? l.approvedOutcome)
+                  : status === "rejected"
+                    ? (p.outcome ?? l.rejectedOutcome(p.agent))
+                    : l.expiredOutcome}
+              </p>
+            ) : rejecting && onReject ? (
+              <form
+                noValidate
+                className="flex flex-col gap-3"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  if (!reason.trim()) return setReasonError(l.reasonRequired)
+                  setReasonError(undefined)
+                  void run("reject", () => onReject(reason.trim()))
+                }}
+              >
+                <Field label={l.reason} error={reasonError}>
+                  {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens on a press of Send back; the reason is the next thing to type */}
+                  <Textarea rows={3} autoFocus value={reason} onChange={(e) => setReason(e.target.value)} />
+                </Field>
+                <div className="flex gap-2">
+                  <Button type="submit" variant="secondary" loading={busy === "reject"}>
+                    {l.send}
+                  </Button>
+                  <Button type="button" variant="ghost" onClick={() => setRejecting(false)}>
+                    {l.cancel}
+                  </Button>
+                </div>
+              </form>
+            ) : (
+              <div
+                // On phones and tablets the actions stack full width (the main one first), so none is left alone on a line;
+                // from 1024 px, where the content beside the shell's sidebar has room, they share a row.
+                className="grid gap-2 border-t border-border pt-4 lg:flex lg:flex-wrap"
+              >
+                {/* The page's main action at 48 px, and the row at its height: one height per row. */}
+                {onApprove && (
+                  <PermissionGate allowed={mayApprove} mode="disabled" reason={l.denied}>
+                    <Button size="lg" loading={busy === "approve"} onClick={() => void run("approve", onApprove)}>
+                      {l.approve}
+                    </Button>
+                  </PermissionGate>
+                )}
+                {onReject && (
+                  <PermissionGate allowed={mayApprove} mode="disabled" reason={l.denied}>
+                    <Button size="lg" variant="secondary" onClick={() => setRejecting(true)}>
+                      {l.reject}
+                    </Button>
+                  </PermissionGate>
+                )}
+                {plannerHref && (
+                  <Button asChild size="lg" variant="ghost">
+                    <Link href={plannerHref}>{l.planner}</Link>
+                  </Button>
+                )}
               </div>
-            </form>
-          ) : (
-            <div
-              // On phones and tablets the actions stack full width (the main one first), so none is left alone on a line;
-              // from 1024 px, where the content beside the shell's sidebar has room, they share a row.
-              className="grid gap-2 border-t border-border pt-4 lg:flex lg:flex-wrap"
-            >
-              {/* The page's main action at 48 px, and the row at its height: one height per row. */}
-              {onApprove && (
-                <PermissionGate allowed={mayApprove} mode="disabled" reason={l.denied}>
-                  <Button size="lg" loading={busy === "approve"} onClick={() => void run("approve", onApprove)}>
-                    {l.approve}
-                  </Button>
-                </PermissionGate>
-              )}
-              {onReject && (
-                <PermissionGate allowed={mayApprove} mode="disabled" reason={l.denied}>
-                  <Button size="lg" variant="secondary" onClick={() => setRejecting(true)}>
-                    {l.reject}
-                  </Button>
-                </PermissionGate>
-              )}
-              {plannerHref && (
-                <Button asChild size="lg" variant="ghost">
-                  <Link href={plannerHref}>{l.planner}</Link>
-                </Button>
-              )}
-            </div>
-          )}
+            )}
+          </AnimatedHeight>
         </div>
       )}
     </DataState>

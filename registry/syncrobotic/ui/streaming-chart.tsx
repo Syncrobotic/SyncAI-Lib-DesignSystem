@@ -15,6 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuMoreTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { ChartViewSwitch, SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncrobotic/ui/table"
 import { formatClockTime } from "@/registry/syncrobotic/lib/clock-time"
@@ -1431,36 +1432,39 @@ export function StreamingChart({
         )}
       </div>
 
-      {/* The legend: each series' line style, its name and its value now. Always shown, so a series is never only a colour. */}
-      <ul role="list" data-slot="streaming-chart-legend" className="flex flex-wrap gap-x-6 gap-y-1">
-        {keys.map((key, i) => {
-          const c = config[key]!
-          return (
-            <li key={key} data-key={key} className="flex items-center gap-2">
-              <svg aria-hidden="true" viewBox="0 0 20 12" className="h-3 w-5 shrink-0">
-                <line
-                  x1="0"
-                  y1="6"
-                  x2="20"
-                  y2="6"
-                  stroke={`var(--chart-${c.color})`}
-                  strokeWidth="2"
-                  strokeDasharray={DASH_TEXT[i]}
-                />
-              </svg>
-              <span className="text-muted-foreground">{c.label}</span>
-              <span data-slot="streaming-chart-value" className="font-mono font-medium tabular-nums" />
-              <span
-                data-slot="streaming-chart-over"
-                className="hidden items-center gap-2 text-xs font-medium text-warning data-over:flex"
-              >
-                <TriangleAlert aria-hidden="true" className="size-4" />
-                <span data-slot="streaming-chart-over-word" />
-              </span>
-            </li>
-          )
-        })}
-      </ul>
+      {/* The legend: each series' line style, its name and its value now. Always shown, so a series is never only a colour.
+          Its values change length (paused, over a limit) and can wrap it onto another line: it follows its height. */}
+      <AnimatedHeight>
+        <ul role="list" data-slot="streaming-chart-legend" className="flex flex-wrap gap-x-6 gap-y-1">
+          {keys.map((key, i) => {
+            const c = config[key]!
+            return (
+              <li key={key} data-key={key} className="flex items-center gap-2">
+                <svg aria-hidden="true" viewBox="0 0 20 12" className="h-3 w-5 shrink-0">
+                  <line
+                    x1="0"
+                    y1="6"
+                    x2="20"
+                    y2="6"
+                    stroke={`var(--chart-${c.color})`}
+                    strokeWidth="2"
+                    strokeDasharray={DASH_TEXT[i]}
+                  />
+                </svg>
+                <span className="text-muted-foreground">{c.label}</span>
+                <span data-slot="streaming-chart-value" className="font-mono font-medium tabular-nums" />
+                <span
+                  data-slot="streaming-chart-over"
+                  className="hidden items-center gap-2 text-xs font-medium text-warning data-over:flex"
+                >
+                  <TriangleAlert aria-hidden="true" className="size-4" />
+                  <span data-slot="streaming-chart-over-word" />
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+      </AnimatedHeight>
 
       {view === "chart" ? (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- the plot is a keyboard-driven chart: Space pauses, arrow keys pan
