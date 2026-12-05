@@ -11,7 +11,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Changed
 - **Visual audit against the design language:**
   - **Breaking default, `badge`:** CountBadge defaults to `tone="neutral"`; pass `tone="danger"` for counts of problems (alarms, failures). Colour only on what needs someone.
-  - `input`, `textarea`, `select`, `input-group`: inside a card, a sheet or a `bg-card` panel a field is filled, not outlined (one edge per surface), through the theme's new `on-surface` variant; on the page, and on the inset app shell's content panel (`data-page`), it keeps its edge.
+  - `input`, `textarea`, `select`, `input-group`, `phone-input`, `time-picker`, `date-selector`, `autocomplete`, `input-otp`: inside a card, a sheet or a `bg-card` panel a field is filled, not outlined (one edge per surface), through the theme's new `on-surface` variant; on the page, and on the inset app shell's content panel (`data-page`), it keeps its edge. A part inside a field, such as the country picker in a phone field, stays clear.
   - `robot-map`, `geo-map`, `settings-webhooks`: a selected row takes the accent fill and the inset ink bar (`selected-bar`); long positions wrap instead of being cut off.
   - `page-header`: `size="shell"` sets the title at 16 px bold under an app shell's top bar, so it is never larger than the bar's h1; dataset-detail, device-detail and device-enrolment use it.
   - `tabs`, `segmented-control`: on touch every trigger is at least 44 px wide.

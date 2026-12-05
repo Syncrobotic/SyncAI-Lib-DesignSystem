@@ -8923,8 +8923,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9018,8 +9023,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9074,8 +9084,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Its country picker stays clear. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9254,8 +9269,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9350,8 +9370,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.73.0",
         "changelog": [
+          {
+            "version": "0.73.0",
+            "date": "2026-12-05",
+            "note": "Inside a card, sheet or bg-card panel the field is filled, not outlined, like input and select; on the page it keeps its edge. Needs the 0.73.0 theme."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
