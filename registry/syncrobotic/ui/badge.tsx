@@ -69,13 +69,14 @@ export function ResultBadge({
 }
 
 /**
- * A count next to a label: unread events, alarms, items. Danger text on its tint when the count needs attention, neutral
- * otherwise; never solid red, which belongs to the emergency stop. Over `max` it shows "99+".
+ * A count next to a label: unread events, alarms, items. Neutral by default; `tone="danger"` (danger text on its tint)
+ * when the count is of problems that need someone (alarms, failures). Never solid red, which belongs to the emergency stop.
+ * Over `max` it shows "99+".
  */
 export function CountBadge({
   count,
   max = 99,
-  tone = "danger",
+  tone = "neutral",
   className,
   ...props
 }: React.ComponentProps<"span"> & { count: number; max?: number; tone?: "danger" | "neutral" }) {
