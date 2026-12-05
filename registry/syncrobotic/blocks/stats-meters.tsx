@@ -1,4 +1,4 @@
-// @syncrobotic/stats-meters v0.64.0 · update: npx shadcn add @syncrobotic/stats-meters --overwrite
+// @syncrobotic/stats-meters v0.73.0 · update: npx shadcn add @syncrobotic/stats-meters --overwrite
 import { cn } from "@/lib/utils"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Meter } from "@/registry/syncrobotic/ui/meter"

@@ -1,4 +1,4 @@
-// @syncrobotic/attitude v0.64.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
+// @syncrobotic/attitude v0.73.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
 "use client"
 
 import * as React from "react"

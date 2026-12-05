@@ -9,6 +9,16 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`action-rail-shell` 0.73.0 (beta):** `secondarySize="sm"` makes the secondary rows compact, 36 px with a mouse or trackpad and still 44 px on any touch screen, for a rail with several rows on a short screen. `hint` on a secondary row explains it: a tooltip on hover and focus, its description for assistive tech, and a second line under the label in the phone menu.
 
 ### Changed
+- **Visual audit against the design language:**
+  - **Breaking default, `badge`:** CountBadge defaults to `tone="neutral"`; pass `tone="danger"` for counts of problems (alarms, failures). Colour only on what needs someone.
+  - `input`, `textarea`, `select`, `input-group`: inside a card, a sheet or a `bg-card` panel a field is filled, not outlined (one edge per surface), through the theme's new `on-surface` variant; on the page, and on the inset app shell's content panel (`data-page`), it keeps its edge.
+  - `robot-map`, `geo-map`, `settings-webhooks`: a selected row takes the accent fill and the inset ink bar (`selected-bar`); long positions wrap instead of being cut off.
+  - `page-header`: `size="shell"` sets the title at 16 px bold under an app shell's top bar, so it is never larger than the bar's h1; dataset-detail, device-detail and device-enrolment use it.
+  - `tabs`, `segmented-control`: on touch every trigger is at least 44 px wide.
+  - `camera-wall`: the alarm word over a picture is light ink on the scrim (10:1, was 3.94:1). `attitude`: past a limit the number stays ink; the mark, symbol and word carry the tone.
+  - `metric-card`: MetricGrid picks its columns from its own width, not the viewport (one more wrapper div). `marketing-hero`, `settings-notifications`, `stats-cards` and `stats-meters` follow their container too.
+  - `project-members` (phone), `webhook-deliveries` (event names no longer break mid-word), `maintenance-work-order` (done steps in the text colour, no strike-through), `markdown` (`bare` tables inside a surface).
+- **More height fixes:** `data-grid` (selection bar, sub-rows), `island`, `filters`, `sidebar` sub-menus, `waypoint-editor`, `prompt-composer` attachments, `citations` Back, `alarm`, `streaming-chart` legend, `point-cloud` footer, `agent-approval`, `agent-run-gate`, `tenant-admin`, `settings-sessions`, `settings-webhooks` fold or follow their height. `calendar` always shows six weeks (`fixedWeeks={false}` to opt out). A view swap (tabs, chart or table, list or detail, a filter's results) still replaces its content at once, by design.
 - **No height jumps, kit-wide.** What appears or leaves inside the page now folds, or animates its height, at the motion tokens (instant under reduced motion):
   - `scope-picker`: the list under "Only these". `message-actions`: the reasons under a thumbs-down. `step-up-dialog`: the error under the code. `prompt-composer`: the hint row, which keeps its status region mounted so a reason is still announced once.
   - `streaming-text`: the Reasoning panel opens through Collapsible; the toggle's words, chevron and ARIA are unchanged. `alarm`: AlarmList's shelved and low-priority groups use Collapsible instead of a raw `<details>`, with the kit's chevron after the words; a closed group's alarms are no longer in the page.

@@ -1,4 +1,4 @@
-// @syncrobotic/markdown v0.64.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
+// @syncrobotic/markdown v0.73.0 · update: npx shadcn add @syncrobotic/markdown --overwrite
 "use client"
 
 import * as React from "react"

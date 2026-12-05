@@ -1,4 +1,4 @@
-// @syncrobotic/textarea v0.64.0 · update: npx shadcn add @syncrobotic/textarea --overwrite
+// @syncrobotic/textarea v0.73.0 · update: npx shadcn add @syncrobotic/textarea --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 

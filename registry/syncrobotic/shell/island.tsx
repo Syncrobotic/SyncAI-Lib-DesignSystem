@@ -1,4 +1,4 @@
-// @syncrobotic/island v0.64.0 · update: npx shadcn add @syncrobotic/island --overwrite
+// @syncrobotic/island v0.73.0 · update: npx shadcn add @syncrobotic/island --overwrite
 "use client"
 
 import * as React from "react"
