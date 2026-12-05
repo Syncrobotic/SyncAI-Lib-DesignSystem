@@ -9,6 +9,7 @@ import {
 } from "@/registry/syncrobotic/ui/annotated-image"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
+import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 import { ToggleGroup, ToggleGroupItem } from "@/registry/syncrobotic/ui/toggle-group"
 import { brokenPhoto, warehouseFrame } from "./placeholder-photos"
 
@@ -346,7 +347,10 @@ function Edit({
           <Undo2 aria-hidden="true" /> Undo
         </Button>
       </div>
-      <p className="text-sm text-muted-foreground">{hints[tool]}</p>
+      {/* Each tool's hint is a different length: the picture under it moves smoothly when one wraps to more lines. */}
+      <AnimatedHeight>
+        <p className="text-sm text-muted-foreground">{hints[tool]}</p>
+      </AnimatedHeight>
       <AnnotatedImage
         src={frame}
         width={W}

@@ -64,6 +64,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - Six patterns (the Motion foundation lists where each is used): appear / disappear (`animate-appear`, `animate-disappear`), sheet in / out (`animate-sheet-in-*`, `animate-sheet-out-*`; scrims `animate-fade-in`), expand / collapse (`animate-expand`, `animate-collapse`), press (`press`, scale .97), swap (icon to icon, `--motion-fast`), move (a value or selection travelling, `--motion-base`).
 - Between pages only the content moves (old fades out at --motion-fast; new fades in with an 8 px rise at --motion-base). A view transition blocks clicks while it runs, so the root is never snapshotted (`:root { view-transition-name: none }`, `::view-transition { pointer-events: none }`) and the stop and the island are never inside one.
 - Every enter has an exit (`usePresence` keeps leaving items mounted). Loops only for waiting: the Spinner, the skeleton's breath and the caret. Reduced motion: opacity only, loops stop.
+- Content that appears or leaves in place folds (`Reveal`) or follows its height (`AnimatedHeight`), never jumps; a view swap (tabs, chart or table, list or detail, a filter's results) replaces content at once, with no height animation.
 - Only the docs site's home page may enter sections on scroll (a 24 px rise and fade over `--motion-sheet`, 60 ms apart, once, nothing under reduced motion). A product screen never animates on scroll; live data moves because the data changed.
 
 ## Touch and sound
