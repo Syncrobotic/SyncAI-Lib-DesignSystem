@@ -245,7 +245,7 @@ export type DeviceEnrolmentContentProps = {
   permissions?: { write?: string }
   /** What a viewer without the write permission sees: the actions `disabled` with the reason (default), or `hidden`. */
   denied?: "disabled" | "hidden"
-  /** 1 when this is the page's own header; 2 under a shell that holds the h1. */
+  /** 1 when this is the page's own header; 2 under a shell that holds the h1, the title then at the shell's 16 px. */
   headingLevel?: 1 | 2
   /** ms since the epoch, for ages; the clock once the page has hydrated when omitted. */
   now?: number
@@ -331,6 +331,7 @@ export function DeviceEnrolmentContent({
     <div data-slot="device-enrolment" className="flex w-full flex-col gap-6">
       <PageHeader
         as={headingLevel === 1 ? "h1" : "h2"}
+        size={headingLevel === 1 ? "page" : "shell"}
         className="pb-0"
         title={l.title}
         description={

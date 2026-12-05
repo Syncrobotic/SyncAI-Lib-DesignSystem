@@ -16,6 +16,7 @@ export function PageHeader({
   actions,
   metaLabel = "About this page",
   as: Heading = "h1",
+  size = "page",
   className,
 }: {
   title: React.ReactNode
@@ -37,8 +38,14 @@ export function PageHeader({
   metaLabel?: string
   /** The title's heading level: h1 for the page's own header, h2 for one under another h1 (a sheet, a tab, an example). */
   as?: "h1" | "h2"
+  /**
+   * "page" (28 px) for a page's own header; "shell" (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the
+   * page's title is never smaller than the heading under it.
+   */
+  size?: "page" | "shell"
   className?: string
 }) {
+  const heading = cn("font-bold text-balance", size === "shell" ? "text-base" : "text-3xl tracking-tight")
   return (
     <header data-slot="page-header" className={cn("flex flex-col gap-3 pb-6", className)}>
       {breadcrumb}
@@ -47,7 +54,7 @@ export function PageHeader({
           {status || badges ? (
             // The status, then the badges, sit on the title's line after it, and wrap under it on a narrow screen.
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Heading className="text-3xl font-bold tracking-tight text-balance">{title}</Heading>
+              <Heading className={heading}>{title}</Heading>
               {status && (
                 <span data-slot="page-header-status" className="inline-flex">
                   {status}
@@ -60,7 +67,7 @@ export function PageHeader({
               )}
             </div>
           ) : (
-            <Heading className="text-3xl font-bold tracking-tight text-balance">{title}</Heading>
+            <Heading className={heading}>{title}</Heading>
           )}
           {description && <p className="text-base text-pretty text-muted-foreground">{description}</p>}
         </div>

@@ -328,7 +328,7 @@ export type DeviceDetailContentProps = {
   can?: (permission: string) => boolean
   permissions?: { write?: string }
   denied?: "disabled" | "hidden"
-  /** 1 when this is the page's own header; 2 under a shell that holds the h1. */
+  /** 1 when this is the page's own header; 2 under a shell that holds the h1, the title then at the shell's 16 px. */
   headingLevel?: 1 | 2
   now?: number
   locale?: string
@@ -472,6 +472,7 @@ export function DeviceDetailContent({
   const header = (
     <PageHeader
       as={headingLevel === 1 ? "h1" : "h2"}
+      size={headingLevel === 1 ? "page" : "shell"}
       className="pb-0"
       title={device.name || l.title}
       status={<InlineStatus status={lifecycleStatus[device.lifecycle]}>{l.lifecycle[device.lifecycle]}</InlineStatus>}
