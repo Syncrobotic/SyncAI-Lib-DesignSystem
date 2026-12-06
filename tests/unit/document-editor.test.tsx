@@ -129,17 +129,18 @@ describe("DocumentEditor", () => {
       editorOf().chain().focus().insertContent("/head").run()
     })
     const list = await screen.findByRole("listbox", { name: "Insert a block" })
+    // Each option: its name, then the Markdown that makes it as a hint.
     expect([...list.querySelectorAll("[role=option]")].map((o) => o.textContent)).toEqual([
-      "Heading 1",
-      "Heading 2",
-      "Heading 3",
+      "Heading 1#",
+      "Heading 2##",
+      "Heading 3###",
     ])
     // The page points at the active option, so a screen reader reads it.
     await waitFor(() =>
       expect(page().getAttribute("aria-activedescendant")).toBe(list.querySelector("[aria-selected=true]")!.id),
     )
     fireEvent.keyDown(page(), { key: "ArrowDown" })
-    await waitFor(() => expect(list.querySelector("[aria-selected=true]")?.textContent).toBe("Heading 2"))
+    await waitFor(() => expect(list.querySelector("[aria-selected=true]")?.textContent).toBe("Heading 2##"))
     fireEvent.keyDown(page(), { key: "Enter" })
     await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull())
     // The empty line became a heading (the paragraph after it is the one a document always ends with).

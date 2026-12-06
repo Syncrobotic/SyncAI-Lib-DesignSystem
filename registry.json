@@ -526,8 +526,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.75.0",
         "changelog": [
+          {
+            "version": "0.75.0",
+            "date": "2026-12-06",
+            "note": "Adds `pageEditorLabels` for the new page-editor block."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -13027,7 +13032,7 @@
         }
       ],
       "meta": {
-        "version": "0.74.1",
+        "version": "0.75.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
@@ -13040,6 +13045,55 @@
             "version": "0.74.1",
             "date": "2026-12-06",
             "note": "The / and @ menus follow the caret as the page or the window scrolls, and hide while it is scrolled out of the page."
+          },
+          {
+            "version": "0.75.0",
+            "date": "2026-12-06",
+            "note": "Exports its toolbar parts, / and @ menus and `useEditorBridge` for page-editor; the / menu shows each block's Markdown shortcut beside its name."
+          }
+        ]
+      }
+    },
+    {
+      "name": "page-editor",
+      "type": "registry:block",
+      "title": "Page editor",
+      "description": "A page editor for wikis, runbooks and handover pages: / blocks, @ mentions, a format bar on a selection, a block gutter to add, move and change blocks, tables, contents and a headings rail.",
+      "dependencies": [
+        "@tiptap/react@^3",
+        "@tiptap/starter-kit@^3",
+        "@tiptap/extension-list@^3",
+        "@tiptap/extensions@^3",
+        "@tiptap/extension-table@^3",
+        "@tiptap/extension-text-align@^3",
+        "@tiptap/pm@^3",
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/document-editor",
+        "@syncrobotic/alert-dialog",
+        "@syncrobotic/data-state",
+        "@syncrobotic/dropdown-menu",
+        "@syncrobotic/toast",
+        "@syncrobotic/use-reduced-motion",
+        "@syncrobotic/skeleton"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/blocks/page-editor.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "meta": {
+        "version": "0.75.0",
+        "status": "beta",
+        "wiring": "controlled",
+        "changelog": [
+          {
+            "version": "0.75.0",
+            "date": "2026-12-06",
+            "note": "First release: PageEditor, on the document editor. Undo, redo and a page menu (full width, small text, lock, copy, clear); / blocks with tables and contents; a format bar; a block gutter to add, drag, turn into, move and delete; a table bar; a headings rail."
           }
         ]
       }

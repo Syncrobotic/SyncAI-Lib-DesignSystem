@@ -194,6 +194,7 @@ const AgentApproval = dynamic(() =>
 )
 const AgentChatDemo = dynamic(() => import("./agent-chat-demo").then((m) => m.AgentChatDemo))
 const DocumentEditorDemo = dynamic(() => import("./document-editor-demo").then((m) => m.DocumentEditorDemo))
+const PageEditorDemo = dynamic(() => import("./page-editor-demo").then((m) => m.PageEditorDemo))
 const AgentRunGate = dynamic(() =>
   import("@/registry/syncrobotic/blocks/agent-run-gate-demo").then((m) => m.AgentRunGate),
 )
@@ -324,6 +325,7 @@ export const blockRenders: Record<string, () => React.ReactNode> = {
   "settings-page": () => <SettingsPage />,
   "record-form": () => <RecordForm />,
   "document-editor": () => <DocumentEditorDemo />,
+  "page-editor": () => <PageEditorDemo />,
   "users-roles": () => <UsersRoles />,
   "sign-in": () => <SignIn />,
   "status-pages": () => (
