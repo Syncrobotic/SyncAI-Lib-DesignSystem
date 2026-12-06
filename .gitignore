@@ -10,5 +10,6 @@ next-env.d.ts
 *.tsbuildinfo
 .vercel
 
-# Python caches from .claude/skills scripts
+# Third-party agent skills: installed locally from skills-lock.json, never redistributed
+.claude/skills/
 __pycache__/
