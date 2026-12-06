@@ -1413,6 +1413,34 @@ export const AvatarGroupOverflow: S = {
   ),
 }
 
+/** `outlined`: a 1 px edge that reads at 3:1 on the page and on a card, for presence rows where the circles must count. */
+export const AvatarOutlined: S = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {["bg-background", "bg-card"].map((surface) => (
+        <div key={surface} className={`flex items-center gap-4 rounded-md p-4 ring-1 ring-border ${surface}`}>
+          <Avatar outlined>
+            <AvatarFallback>ML</AvatarFallback>
+          </Avatar>
+          <AvatarGroup
+            outlined
+            max={3}
+            label="On this page: Mei Lin, Arjun Rao, Sara Kim and Tom Wu"
+            className={surface === "bg-card" ? "*:data-[slot=avatar]:ring-card" : undefined}
+          >
+            {["ML", "AR", "SK", "TW"].map((i) => (
+              <Avatar key={i}>
+                <AvatarFallback>{i}</AvatarFallback>
+              </Avatar>
+            ))}
+          </AvatarGroup>
+          <span className="text-sm text-muted-foreground">{surface === "bg-card" ? "On a card" : "On the page"}</span>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
 export const AvatarImageFallback: S = {
   render: () => (
     <div className="flex items-center gap-3">

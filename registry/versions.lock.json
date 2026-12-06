@@ -228,8 +228,8 @@
     "hash": "cf79a264b0bc350a"
   },
   "avatar": {
-    "version": "0.64.0",
-    "hash": "0d73267c54f43d51"
+    "version": "0.76.0",
+    "hash": "8423356c3bf9d6cd"
   },
   "separator": {
     "version": "0.64.0",
@@ -424,8 +424,8 @@
     "hash": "934d2a7e697b9571"
   },
   "kbd": {
-    "version": "0.64.0",
-    "hash": "ef48a38da04ab939"
+    "version": "0.76.0",
+    "hash": "93a4689ca7675b50"
   },
   "code": {
     "version": "0.64.0",
