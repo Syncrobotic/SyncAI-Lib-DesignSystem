@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **`document-editor` 0.74.1:** the `/` and `@` menus follow the caret as the page or the window scrolls, instead of staying where they opened, and hide while the caret is scrolled out of the page.
+
 ## 0.74.0 · 2026-12-05
 
 ### Added
