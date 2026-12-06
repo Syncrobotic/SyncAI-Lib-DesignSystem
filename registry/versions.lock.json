@@ -40,8 +40,8 @@
     "hash": "1cfd1a32d5c61373"
   },
   "labels-zh-tw": {
-    "version": "0.74.0",
-    "hash": "5cc1b173e3fd8655"
+    "version": "0.75.0",
+    "hash": "3b5eaa4acd616ecc"
   },
   "ros": {
     "version": "0.64.0",
@@ -748,8 +748,12 @@
     "hash": "eb9b6073a5e726c3"
   },
   "document-editor": {
-    "version": "0.74.1",
-    "hash": "811622239e79661f"
+    "version": "0.75.0",
+    "hash": "b37da96775a06f71"
+  },
+  "page-editor": {
+    "version": "0.75.0",
+    "hash": "e59bc5ac3c0ec5b4"
   },
   "record-form-demo": {
     "version": "0.64.0",

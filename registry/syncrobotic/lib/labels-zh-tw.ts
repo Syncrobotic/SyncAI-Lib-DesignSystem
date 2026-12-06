@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.74.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.75.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -3141,4 +3141,37 @@ export const documentEditorLabels = {
     slash: "/：區塊選單",
     mention: "@：提及某人",
   },
+}
+
+export const pageEditorLabels = {
+  ...documentEditorLabels,
+  editor: "頁面",
+  table: "表格",
+  contents: "目錄",
+  contentsEmpty: "頁面上的標題會列在這裡。",
+  addBlock: "在下方新增區塊",
+  blockActions: "區塊動作，或拖曳以移動",
+  turnInto: "轉換為",
+  duplicate: "建立副本",
+  moveUp: "上移",
+  moveDown: "下移",
+  deleteBlock: "刪除",
+  outline: "大綱",
+  tableBar: "表格",
+  addRowBelow: "在下方新增列",
+  addColumnRight: "在右側新增欄",
+  headerRow: "標題列",
+  deleteRow: "刪除列",
+  deleteColumn: "刪除欄",
+  deleteTable: "刪除表格",
+  deleteTableTitle: "要刪除表格嗎？",
+  deleteTableDescription: "表格與其中的內容都會移除，刪除後可以立即復原。",
+  pageActions: "頁面選項",
+  fullWidth: "全寬",
+  smallText: "小字",
+  lockPage: "鎖定頁面",
+  clear: "清空頁面",
+  clearTitle: "要清空頁面嗎？",
+  cleared: "已清空頁面",
+  placeholder: "開始撰寫，或輸入 / 插入區塊",
 }

@@ -231,7 +231,10 @@ export const blockTypes: BlockType[] = [
     title: "Rich text",
     group: "Patterns",
     description: "Writing longer text with formatting: notes, procedures, release notes, a dataset's readme.",
-    use: ["A document someone writes and others read: a procedure, a handover note, release notes."],
+    use: [
+      "A document someone writes and others read: a procedure, a handover note, release notes.",
+      "A page in a wiki or a runbook, written in blocks: PageEditor, with tables, a contents block and a headings rail.",
+    ],
     instead: [
       "A line or two of plain text: the Textarea component.",
       "A message to an agent: the Prompt composer component.",
@@ -712,6 +715,7 @@ export const placement: Record<string, { type: string; fit: "screen" | "content"
   "settings-sessions": { type: "settings", fit: "content" },
   "record-form": { type: "form", fit: "screen" },
   "document-editor": { type: "rich-text", fit: "content" },
+  "page-editor": { type: "rich-text", fit: "content" },
   "status-pages": { type: "states", fit: "content" },
   "marketing-hero": { type: "landing", fit: "content" },
   "dialog-confirm-destructive": { type: "confirm-destructive", fit: "screen" },
