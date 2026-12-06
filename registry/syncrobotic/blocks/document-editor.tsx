@@ -630,7 +630,10 @@ export function DocumentEditor({
             <div
               data-slot="document-editor-page"
               data-editor-page=""
-              className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-md has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
+              // Locked, the page has nothing to focus inside it: the box takes Tab itself so the keyboard can scroll it.
+              // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- axe's scrollable-region-focusable: a locked page is still read with the keyboard
+              tabIndex={locked ? 0 : undefined}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-md focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
             >
               <EditorContent editor={editor} />
             </div>

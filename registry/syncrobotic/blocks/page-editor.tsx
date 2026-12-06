@@ -482,7 +482,9 @@ export function PageEditor({
           ref={scroller}
           data-slot="page-editor-scroll"
           data-editor-page=""
-          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
+          // Locked, the page has nothing to focus inside it: the box takes Tab itself so the keyboard can scroll it.
+          tabIndex={editable ? undefined : 0}
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
         >
           {readOnly && readOnlyReason && (
             <p
