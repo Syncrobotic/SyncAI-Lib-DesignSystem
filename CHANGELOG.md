@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.76.1 · 2026-12-06
+
+### Changed
+
+- **Repository:** the third-party agent skills (impeccable, stageshow, ui-ux-pro-max) are no longer committed under `.claude/skills/`: impeccable ships no licence, so this public repository must not redistribute it. `skills-lock.json` still pins their sources for a local install. No component, block or site changes.
+
 ## 0.76.0 · 2026-12-06
 
 ### Added
