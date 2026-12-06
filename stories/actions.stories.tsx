@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
-import { Download, Map, Plus, Trash2, Video } from "lucide-react"
+import { Download, Map, Plus, RotateCw, Trash2, Video } from "lucide-react"
 import { Toggle } from "@/registry/syncrobotic/ui/toggle"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
@@ -71,6 +71,26 @@ export const ButtonStates: S = {
       <div>
         <Button loading>Saving</Button>
       </div>
+    </div>
+  ),
+}
+
+// Icon-only and loading: the spinner takes the icon's place, so the button keeps one glyph and its size.
+export const ButtonIconLoading: S = {
+  render: () => (
+    <div className="flex items-center gap-3">
+      <Button size="icon" variant="outline" aria-label="Re-check services">
+        <RotateCw aria-hidden="true" />
+      </Button>
+      <Button size="icon" variant="outline" loading aria-label="Re-check services">
+        <RotateCw aria-hidden="true" />
+      </Button>
+      <Button size="icon-sm" variant="ghost" aria-label="Re-check services">
+        <RotateCw aria-hidden="true" />
+      </Button>
+      <Button size="icon-sm" variant="ghost" loading aria-label="Re-check services">
+        <RotateCw aria-hidden="true" />
+      </Button>
     </div>
   ),
 }
