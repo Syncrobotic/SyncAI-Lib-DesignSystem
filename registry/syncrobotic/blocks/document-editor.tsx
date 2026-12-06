@@ -1,4 +1,4 @@
-// @syncrobotic/document-editor v0.74.0 · update: npx shadcn add @syncrobotic/document-editor --overwrite
+// @syncrobotic/document-editor v0.74.1 · update: npx shadcn add @syncrobotic/document-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -296,7 +296,10 @@ type Menu = {
   kind: "slash" | "mention"
   items: MenuItem[]
   active: number
-  rect: DOMRect | null
+  /** Where the caret is now, measured each time it is asked: the menu follows it as the page scrolls. */
+  rect: () => DOMRect | null
+  /** The page that scrolls the text: the menu hides while the caret is scrolled out of it. */
+  page: Element | null
   pick: (item: MenuItem) => void
 }
 
@@ -320,7 +323,14 @@ function suggestionRender(kind: Menu["kind"]) {
     }
     const open = (p: SuggestionProps<MenuItem>, active: number) => {
       show = bridges.get(p.editor)?.show
-      set({ kind, items: p.items, active, rect: p.clientRect?.() ?? null, pick: (item) => p.command(item) })
+      set({
+        kind,
+        items: p.items,
+        active,
+        rect: () => p.clientRect?.() ?? null,
+        page: p.decorationNode?.closest("[data-slot=document-editor-page]") ?? null,
+        pick: (item) => p.command(item),
+      })
     }
     return {
       onStart: (p) => open(p, 0),
@@ -1133,10 +1143,21 @@ function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEd
   React.useEffect(() => {
     list.current?.querySelector(`#${CSS.escape(`${id}-${menu.active}`)}`)?.scrollIntoView({ block: "nearest" })
   }, [id, menu.active])
-  if (!menu.rect) return null
-  // shortcut: placed once per keystroke from the caret, so scrolling the page with the menu open leaves it behind; a
-  // floating-ui anchor would follow, if that ever matters.
-  const below = menu.rect.bottom + 296 < window.innerHeight
+  // Any scroll (the page, the window, a scrolling parent) or resize places it again from the caret.
+  const [, redraw] = React.useReducer((n: number) => n + 1, 0)
+  React.useEffect(() => {
+    window.addEventListener("scroll", redraw, { capture: true, passive: true })
+    window.addEventListener("resize", redraw)
+    return () => {
+      window.removeEventListener("scroll", redraw, { capture: true })
+      window.removeEventListener("resize", redraw)
+    }
+  }, [])
+  const rect = menu.rect()
+  if (!rect) return null
+  const page = menu.page?.getBoundingClientRect()
+  if (page && (rect.bottom < page.top || rect.top > page.bottom)) return null
+  const below = rect.bottom + 296 < window.innerHeight
   return createPortal(
     <div
       ref={list}
@@ -1145,8 +1166,8 @@ function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEd
       aria-label={menu.kind === "slash" ? l.slashMenu : l.mentionMenu}
       data-slot="document-editor-suggestions"
       style={{
-        left: Math.max(8, Math.min(menu.rect.left, window.innerWidth - 264)),
-        top: below ? menu.rect.bottom + 4 : menu.rect.top - 4,
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - 264)),
+        top: below ? rect.bottom + 4 : rect.top - 4,
       }}
       className={cn(
         "fixed z-50 flex max-h-72 w-64 flex-col overflow-y-auto rounded-md bg-popover p-1 text-sm text-popover-foreground shadow-float ring-1 ring-border",
