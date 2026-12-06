@@ -13027,7 +13027,7 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.74.1",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
@@ -13035,6 +13035,11 @@
             "version": "0.74.0",
             "date": "2026-12-05",
             "note": "First release: DocumentEditor, on Tiptap. A toolbar (undo, text style, bold, italic, underline, strikethrough, code, link, lists, checklist, quote, code block, divider), Markdown as you type, word and character counts, a shortcuts list, read-only with a reason."
+          },
+          {
+            "version": "0.74.1",
+            "date": "2026-12-06",
+            "note": "The / and @ menus follow the caret as the page or the window scrolls, and hide while it is scrolled out of the page."
           }
         ]
       }
