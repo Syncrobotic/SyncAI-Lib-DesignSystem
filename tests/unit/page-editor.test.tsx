@@ -73,6 +73,22 @@ describe("PageEditor", () => {
     expect(onChange).toHaveBeenCalled()
   })
 
+  it("the block handle drags: a press on it is never cancelled, and a click opens the block menu", async () => {
+    render(<PageEditor title="Runbook" defaultContent="<p>One</p><p>Two</p>" />)
+    await waitFor(() => expect(page()).toBeTruthy())
+    act(() => {
+      editorOf().commands.setTextSelection(2)
+    })
+    const handle = await screen.findByRole("button", { name: "Block actions, or drag to move" })
+    expect(handle.getAttribute("draggable")).toBe("true")
+    // A cancelled pointerdown stops the browser from starting a drag.
+    expect(fireEvent.pointerDown(handle, { button: 0, pointerType: "mouse" })).toBe(true)
+    expect(handle.getAttribute("aria-expanded")).toBe("false")
+    fireEvent.click(handle)
+    await screen.findByRole("menuitem", { name: "Duplicate" })
+    expect(handle.getAttribute("aria-expanded")).toBe("true")
+  })
+
   it("Lock page in the page menu stops editing; read-only keeps it locked with the reason over the page", async () => {
     render(<PageEditor title="Runbook" defaultContent="<p>Dock four</p>" />)
     await waitFor(() => expect(page()).toBeTruthy())

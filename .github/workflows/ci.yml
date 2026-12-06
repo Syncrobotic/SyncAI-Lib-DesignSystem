@@ -196,8 +196,9 @@ jobs:
   # inner + padding, scripts/check-radius.cjs), rows of actions that wrap badly on a 375 px phone (scripts/check-wrap.cjs),
   # a docs link followed from far down a page opening the next at its top (scripts/check-scroll.cjs), and axe on every
   # docs page and block preview, dark and light (scripts/check-site-a11y.cjs; the examples' stories run axe themselves).
+  # Skipped on the dev → stage and stage → main promotions: each lands a tree the PR into dev already passed here.
   site-checks:
-    if: github.event_name == 'pull_request' && github.base_ref != 'main'
+    if: github.event_name == 'pull_request' && github.base_ref != 'main' && !(github.base_ref == 'stage' && github.head_ref == 'dev')
     runs-on: ubuntu-latest
     timeout-minutes: 35
     container:

@@ -13086,7 +13086,7 @@
         }
       ],
       "meta": {
-        "version": "0.75.0",
+        "version": "0.75.1",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
@@ -13094,6 +13094,11 @@
             "version": "0.75.0",
             "date": "2026-12-06",
             "note": "First release: PageEditor, on the document editor. Undo, redo and a page menu (full width, small text, lock, copy, clear); / blocks with tables and contents; a format bar; a block gutter to add, drag, turn into, move and delete; a table bar; a headings rail."
+          },
+          {
+            "version": "0.75.1",
+            "date": "2026-12-06",
+            "note": "Dragging a block by its handle works, with a copy of the block following the pointer and a line where it lands. A click or Enter on the handle still opens the block menu."
           }
         ]
       }
