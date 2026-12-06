@@ -1,4 +1,4 @@
-// @syncrobotic/page-editor v0.75.0 · update: npx shadcn add @syncrobotic/page-editor --overwrite
+// @syncrobotic/page-editor v0.75.1 · update: npx shadcn add @syncrobotic/page-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -380,6 +380,8 @@ export function PageEditor({
       StarterKit.configure({
         heading: { levels: [1, 2, 3] },
         link: { openOnClick: false, autolink: true, defaultProtocol: "https", isAllowedUri: allowedLink },
+        // Where a dragged block lands: a line in the focus colour.
+        dropcursor: { color: "var(--ring)", width: 2 },
       }),
       TaskList,
       TaskItem.configure({ nested: true }),
@@ -638,12 +640,58 @@ function startDrag(editor: Editor, pos: number, e: React.DragEvent) {
   const node = view.state.doc.nodeAt(pos)
   if (!node) return
   const sel = NodeSelection.create(view.state.doc, pos)
+  const dom = view.nodeDOM(pos)
   view.dispatch(view.state.tr.setSelection(sel))
   view.dragging = { slice: sel.content(), move: true }
   e.dataTransfer.effectAllowed = "move"
   e.dataTransfer.setData("text/plain", node.textContent)
-  const dom = view.nodeDOM(pos)
-  if (dom instanceof HTMLElement) e.dataTransfer.setDragImage(dom, 0, 0)
+  if (dom instanceof HTMLElement) follow(dom, e)
+}
+
+// A 1 px transparent GIF: the browser's own drag image is hidden, so only the copy below follows the pointer.
+const blank =
+  typeof Image === "undefined"
+    ? null
+    : Object.assign(new Image(), { src: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAACH5BAEAAAAALAAAAAABAAEAAAIBRAA7" })
+
+/**
+ * A copy of the block that follows the pointer while it is dragged, held where it was grabbed. Browsers draw their own
+ * drag image faded out, and pinned by its corner; this one is the block in the page's type, on a lifted surface.
+ */
+function follow(dom: HTMLElement, e: React.DragEvent) {
+  // React clears currentTarget once the handler returns; the handle is kept for its dragend.
+  const source = e.currentTarget
+  const rect = dom.getBoundingClientRect()
+  const dx = e.clientX - rect.left
+  const dy = e.clientY - rect.top
+  const ghost = document.createElement("div")
+  // The page's type (not the editor's own classes, whose position would win over fixed); the rest lifts it off the page.
+  ghost.className = cn(
+    pageProse,
+    // A heading's margin would push it below where it was grabbed.
+    "pointer-events-none fixed start-0 top-0 z-50 min-h-0 rounded-md bg-background px-3 py-2 opacity-80 shadow-float ring-1 ring-border [&>*]:my-0!",
+  )
+  ghost.setAttribute("aria-hidden", "true")
+  ghost.dataset.slot = "page-editor-drag-preview"
+  ghost.style.width = `${rect.width}px`
+  ghost.append(dom.cloneNode(true))
+  document.body.append(ghost)
+  const move = (x: number, y: number) => {
+    ghost.style.transform = `translate(${x - dx}px, ${y - dy}px)`
+  }
+  move(e.clientX, e.clientY)
+  if (blank) e.dataTransfer.setDragImage(blank, 0, 0)
+  const over = (ev: DragEvent) => move(ev.clientX, ev.clientY)
+  const end = () => {
+    ghost.remove()
+    document.removeEventListener("dragover", over)
+    document.removeEventListener("drop", end, true)
+    source.removeEventListener("dragend", end)
+  }
+  document.addEventListener("dragover", over)
+  // The handle's dragend fires however the drag ends; drop as well, as the handle can be gone by then.
+  document.addEventListener("drop", end, true)
+  source.addEventListener("dragend", end)
 }
 
 /** The top-level block under a point (or the caret): its position, and its first line's offset in `box`. */
@@ -677,6 +725,7 @@ function Column({
   const box = React.useRef<HTMLDivElement>(null)
   const [hover, setHover] = React.useState<Hover | null>(null)
   const [menuOpen, setMenuOpen] = React.useState(false)
+  const handle = React.useRef<HTMLButtonElement>(null)
   // The gutter follows the caret too, so the keyboard reaches the block it is in.
   React.useEffect(() => {
     const follow = () => {
@@ -750,21 +799,37 @@ function Column({
           className="absolute start-2 hidden items-center gap-0.5 sm:flex"
         >
           <GutterButton label={l.addBlock} icon={Plus} onClick={addBelow} data-slot="page-editor-add" />
+          {/* Not the menu's trigger: a trigger cancels the press, and a cancelled press never starts a drag. */}
+          <GutterButton
+            ref={handle}
+            label={l.blockActions}
+            icon={GripVertical}
+            draggable
+            onDragStart={onDragStart}
+            aria-haspopup="menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((o) => !o)}
+            data-slot="page-editor-handle"
+            className="cursor-grab active:cursor-grabbing"
+          />
           <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+            {/* Where the menu opens from: over the handle, never focused or clicked itself. */}
             <DropdownMenuTrigger asChild>
-              <GutterButton
-                label={l.blockActions}
-                icon={GripVertical}
-                draggable
-                onDragStart={onDragStart}
-                // A press drags; a click (or Enter) opens the menu, so the press is kept from opening it first.
-                onPointerDown={(e) => e.preventDefault()}
-                onClick={() => setMenuOpen((o) => !o)}
-                data-slot="page-editor-handle"
-                className="cursor-grab active:cursor-grabbing"
-              />
+              <span aria-hidden="true" tabIndex={-1} className="pointer-events-none absolute inset-y-0 end-0 w-6" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" side="left" data-slot="page-editor-block-menu">
+            <DropdownMenuContent
+              align="start"
+              side="left"
+              data-slot="page-editor-block-menu"
+              // A click on the handle toggles the menu itself; closing it here first would reopen it.
+              onPointerDownOutside={(e) => {
+                if (handle.current?.contains(e.target as globalThis.Node)) e.preventDefault()
+              }}
+              onCloseAutoFocus={(e) => {
+                e.preventDefault()
+                handle.current?.focus()
+              }}
+            >
               {textual && (
                 <>
                   <DropdownMenuSub>

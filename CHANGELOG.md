@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **`page-editor` 0.75.1:** dragging a block by its handle moves it again. The handle was also the block menu's trigger, and the menu cancelled the press that starts a browser drag, so no drag ever began. The handle now only drags; a click or Enter on it opens the block menu, which returns focus to it on close. While a block is dragged, a copy of it follows the pointer from where it was grabbed (browsers draw their own drag image faded, pinned by its corner), and a 2 px line in the focus colour shows where it lands.
+
+### Changed
+
+- **CI:** `site-checks` no longer runs on the dev → stage promotion, as on stage → main: both land a tree the pull request into dev already passed. A pull request into stage from any other branch still runs it.
+
 ## 0.75.0 · 2026-12-06
 
 ### Added
