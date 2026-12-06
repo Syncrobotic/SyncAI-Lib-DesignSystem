@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`button` 0.77.0:** on an icon-only button (`size="icon"`, `icon-sm`), `loading` puts the spinner in the icon's place, in the same box, so the button shows one glyph and keeps its size. It still waits 300 ms, so a quick action never flashes; `disabled` and `aria-busy` are as before. Labelled buttons keep the spinner beside their words. Issue #615.
+- **`action-rail-shell` 0.77.0:** a resizable column's grip hides until the pointer is over the column it resizes, as the sidebar's rail does, so it no longer reads as a stray scrollbar. On the handle it grows and darkens, dragged it is the foreground, and it always shows on a touch screen and on keyboard focus. The hit area and cursor are unchanged. Needs `resizable` 0.77.0, whose grip now carries `data-slot="resizable-grip"`. Issue #614.
+
 ## 0.76.1 · 2026-12-06
 
 ### Changed

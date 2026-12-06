@@ -1874,8 +1874,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.77.0",
         "changelog": [
+          {
+            "version": "0.77.0",
+            "date": "2026-12-06",
+            "note": "On an icon-only button (`size=\"icon\"`, `icon-sm`), `loading` puts the spinner in the icon's place, in the same box, so the button keeps one glyph and its size. Labelled buttons keep the spinner beside their words (#615)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10130,8 +10135,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.77.0",
         "changelog": [
+          {
+            "version": "0.77.0",
+            "date": "2026-12-06",
+            "note": "The grip has `data-slot=\"resizable-grip\"`, so a layout can style it from the handle. Nothing changes on its own."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -11567,10 +11577,15 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.77.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.77.0",
+            "date": "2026-12-06",
+            "note": "A resizable column's grip hides until the pointer is over the column it resizes, as the sidebar's rail does: on the handle it grows and darkens, dragged it is the foreground, and it always shows on a touch screen and on keyboard focus. The hit area and cursor are unchanged (#614)."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",

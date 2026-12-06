@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.74.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.77.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -784,12 +784,23 @@ export function ActionRailShell({
   ) : (
     railElement
   )
-  // The line between `main` and a resizable column: the gap itself (8 px), its grip the cue that it drags.
-  const handle = (className: string) => (
+  // The line between `main` and a resizable column: the gap itself (8 px), its grip the cue that it drags. As with the
+  // sidebar's rail, the grip hides until the pointer is over the column it resizes (`column`: the panel after it, or the
+  // leading column before it); on the handle it grows, dragged it is the foreground. Always shown on touch and focus.
+  const handle = (className: string, column: "before" | "after") => (
     <ResizableHandle
       withHandle
       className={cn(
         "w-2 bg-transparent hover:bg-transparent data-[separator=active]:bg-transparent data-[separator=hover]:bg-transparent",
+        "*:data-[slot=resizable-grip]:w-1 *:data-[slot=resizable-grip]:scale-y-50 *:data-[slot=resizable-grip]:bg-border *:data-[slot=resizable-grip]:opacity-0 *:data-[slot=resizable-grip]:ring-0",
+        "*:data-[slot=resizable-grip]:transition-[height,background-color,opacity,scale] *:data-[slot=resizable-grip]:duration-(--motion-base) *:data-[slot=resizable-grip]:ease-(--ease-standard) motion-reduce:*:data-[slot=resizable-grip]:transition-none",
+        column === "after"
+          ? "[&:has(+*:hover)]:*:data-[slot=resizable-grip]:scale-y-100 [&:has(+*:hover)]:*:data-[slot=resizable-grip]:opacity-100"
+          : "[*:hover+&]:*:data-[slot=resizable-grip]:scale-y-100 [*:hover+&]:*:data-[slot=resizable-grip]:opacity-100",
+        "pointer-coarse:*:data-[slot=resizable-grip]:scale-y-100 pointer-coarse:*:data-[slot=resizable-grip]:opacity-100",
+        "hover:*:data-[slot=resizable-grip]:h-12 hover:*:data-[slot=resizable-grip]:scale-y-100 hover:*:data-[slot=resizable-grip]:bg-muted-foreground hover:*:data-[slot=resizable-grip]:opacity-100",
+        "focus-visible:*:data-[slot=resizable-grip]:h-12 focus-visible:*:data-[slot=resizable-grip]:scale-y-100 focus-visible:*:data-[slot=resizable-grip]:bg-foreground focus-visible:*:data-[slot=resizable-grip]:opacity-100",
+        "data-[separator=active]:*:data-[slot=resizable-grip]:h-12 data-[separator=active]:*:data-[slot=resizable-grip]:scale-y-100 data-[separator=active]:*:data-[slot=resizable-grip]:bg-foreground data-[separator=active]:*:data-[slot=resizable-grip]:opacity-100",
         className,
       )}
     />
@@ -966,7 +977,7 @@ export function ActionRailShell({
                 >
                   {leadingElement}
                 </ResizablePanel>
-                {handle("max-xl:hidden")}
+                {handle("max-xl:hidden", "before")}
               </>
             )}
             <ResizablePanel id={`${groupKey}-main`} minSize="30%" className={panelClass}>
@@ -974,7 +985,7 @@ export function ActionRailShell({
             </ResizablePanel>
             {panel && panelResizes && (
               <>
-                {handle("max-lg:hidden")}
+                {handle("max-lg:hidden", "after")}
                 <ResizablePanel id={`${groupKey}-panel`} {...size(panel, "22.5rem")} panelRef={panelPanel}>
                   {panelElement}
                 </ResizablePanel>
