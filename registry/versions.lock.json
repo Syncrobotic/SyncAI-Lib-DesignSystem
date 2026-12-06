@@ -128,8 +128,8 @@
     "hash": "791ecec7fe7a54df"
   },
   "button": {
-    "version": "0.64.0",
-    "hash": "2d3152f4e58d31a1"
+    "version": "0.77.0",
+    "hash": "1b328625f5634e7b"
   },
   "geo-map": {
     "version": "0.73.0",
@@ -604,8 +604,8 @@
     "hash": "fe16113abc1157b1"
   },
   "resizable": {
-    "version": "0.72.0",
-    "hash": "390feafb991b0acd"
+    "version": "0.77.0",
+    "hash": "d5666979e1aecffa"
   },
   "file-upload": {
     "version": "0.64.0",
@@ -672,8 +672,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.74.0",
-    "hash": "f20683450bfcebc5"
+    "version": "0.77.0",
+    "hash": "7facb5b969041758"
   },
   "console-overview": {
     "version": "0.73.0",
