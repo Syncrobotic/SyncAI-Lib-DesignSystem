@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.64.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.77.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -56,10 +56,16 @@ export type ButtonProps = React.ComponentProps<"button"> &
  */
 export function Button({ className, variant, size, asChild, loading, disabled, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button"
+  // Icon-only: the spinner takes the icon's place once it shows, so the button keeps one glyph and its size.
+  const iconOnly = loading && (size === "icon" || size === "icon-sm")
   return (
     <Comp
       data-slot="button"
-      className={cn(buttonVariants({ variant, size }), className)}
+      className={cn(
+        buttonVariants({ variant, size }),
+        iconOnly && "relative has-[>[role=status]]:*:not-[[role=status]]:invisible",
+        className,
+      )}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
@@ -68,7 +74,7 @@ export function Button({ className, variant, size, asChild, loading, disabled, c
         children
       ) : (
         <>
-          {loading && <Spinner className="size-4" />}
+          {loading && <Spinner className={iconOnly ? cn("absolute", size === "icon-sm" && "size-4") : "size-4"} />}
           {children}
         </>
       )}

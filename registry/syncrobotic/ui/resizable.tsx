@@ -1,4 +1,4 @@
-// @syncrobotic/resizable v0.72.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
+// @syncrobotic/resizable v0.77.0 · update: npx shadcn add @syncrobotic/resizable --overwrite
 "use client"
 
 import * as React from "react"
@@ -228,6 +228,7 @@ export function ResizableHandle({ withHandle, className, ...props }: SeparatorPr
     >
       {withHandle && (
         <span
+          data-slot="resizable-grip"
           aria-hidden="true"
           className="z-10 h-8 w-1.5 shrink-0 rounded-full bg-input ring-2 ring-card group-hover/handle:bg-muted-foreground group-aria-[orientation=horizontal]/handle:h-1.5 group-aria-[orientation=horizontal]/handle:w-8 group-data-[separator=active]/handle:bg-ring group-data-[separator=hover]/handle:bg-muted-foreground"
         />
