@@ -1,4 +1,4 @@
-// @syncrobotic/document-editor v0.74.1 · update: npx shadcn add @syncrobotic/document-editor --overwrite
+// @syncrobotic/document-editor v0.75.0 · update: npx shadcn add @syncrobotic/document-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -250,7 +250,7 @@ export function documentLinkHref(input: string): string | null {
   return null
 }
 
-const allowedLink = (url: string) => documentLinkHref(url) === url
+export const allowedLink = (url: string) => documentLinkHref(url) === url
 
 /** A highlight's colour, kept in the document as this id (data-color), never as a colour: the theme draws it. */
 export type DocumentHighlight = "mark" | "neutral" | "success" | "warning" | "danger"
@@ -275,8 +275,8 @@ const alignIcon: Record<DocumentAlign, LucideIcon> = {
 /** Someone "@" can mention: kept in the document as their id and the name shown. */
 export type DocumentEditorMention = { id: string; label: string; description?: string }
 
-// Highlight with the colour as an id: pasted inline colours fall back to the plain highlight.
-const ColorHighlight = Highlight.extend({
+/** Highlight with the colour as an id: pasted inline colours fall back to the plain highlight. */
+export const ColorHighlight = Highlight.extend({
   addAttributes() {
     return {
       color: {
@@ -292,6 +292,8 @@ const ColorHighlight = Highlight.extend({
 }).configure({ multicolor: true })
 
 type MenuItem = { id: string; label: string; description?: string; icon?: LucideIcon }
+/** An open "/" or "@" menu (useEditorBridge gives it; SuggestionMenu draws it). */
+export type SuggestionMenuState = Menu
 type Menu = {
   kind: "slash" | "mention"
   items: MenuItem[]
@@ -303,14 +305,45 @@ type Menu = {
   pick: (item: MenuItem) => void
 }
 
-// The editor's extensions are made once, outside React; each editor finds its component's latest labels, people search
-// and menu here.
+// The editor's extensions are made once, outside React; each editor finds its component's latest labels, people search,
+// "/" blocks and menu here.
 type Bridge = {
   wording: DocumentEditorLabels
   mentions?: (query: string) => DocumentEditorMention[] | Promise<DocumentEditorMention[]>
+  blocks?: SlashBlock[]
   show: (menu: Menu | null) => void
 }
 const bridges = new WeakMap<Editor, Bridge>()
+
+/**
+ * Connects an editor made with `slashCommand` and `mention` to its component: the labels, the people search and the "/"
+ * blocks (the document editor's own when left out). Gives the open menu for SuggestionMenu, and points the page at its
+ * active option for a screen reader.
+ */
+export function useEditorBridge(
+  editor: Editor | null,
+  wording: DocumentEditorLabels,
+  mentions?: Bridge["mentions"],
+  blocks?: SlashBlock[],
+) {
+  const [menu, setMenu] = React.useState<Menu | null>(null)
+  React.useEffect(() => {
+    if (editor) bridges.set(editor, { wording, mentions, blocks, show: setMenu })
+  }, [editor, wording, mentions, blocks])
+  const listId = React.useId()
+  React.useEffect(() => {
+    const dom = editor && !editor.isDestroyed ? editor.view.dom : null
+    if (!dom) return
+    if (menu?.items.length) {
+      dom.setAttribute("aria-controls", listId)
+      dom.setAttribute("aria-activedescendant", `${listId}-${menu.active}`)
+    } else {
+      dom.removeAttribute("aria-controls")
+      dom.removeAttribute("aria-activedescendant")
+    }
+  }, [editor, menu, listId])
+  return { menu, listId }
+}
 
 /** The menu a suggestion ("/", "@") opens: the editor's plugin drives it, React draws it. */
 function suggestionRender(kind: Menu["kind"]) {
@@ -328,7 +361,7 @@ function suggestionRender(kind: Menu["kind"]) {
         items: p.items,
         active,
         rect: () => p.clientRect?.() ?? null,
-        page: p.decorationNode?.closest("[data-slot=document-editor-page]") ?? null,
+        page: p.decorationNode?.closest("[data-editor-page]") ?? null,
         pick: (item) => p.command(item),
       })
     }
@@ -354,18 +387,39 @@ function suggestionRender(kind: Menu["kind"]) {
   }
 }
 
-type Block = MenuItem & { run: (e: Editor) => void }
+/** A block "/" offers: its name, icon, the Markdown that makes it (as a hint) and how to make it. */
+export type SlashBlock = MenuItem & { run: (e: Editor) => void }
+type Block = SlashBlock
 
-const slashBlocks = (l: DocumentEditorLabels): Block[] => [
-  { id: "paragraph", label: l.paragraph, icon: Pilcrow, run: (e) => e.chain().focus().setParagraph().run() },
-  ...([1, 2, 3] as const).map((level) => ({
-    id: `heading${level}`,
-    label: l.heading(level),
-    icon: [Heading1, Heading2, Heading3][level - 1]!,
-    run: (e: Editor) => e.chain().focus().setHeading({ level }).run(),
-  })),
-  ...blockTools(l).map((t) => ({ id: t.id, label: t.label, icon: t.icon, run: t.run })),
-]
+const markdownHint: Record<string, string> = {
+  heading1: "#",
+  heading2: "##",
+  heading3: "###",
+  bulletList: "-",
+  orderedList: "1.",
+  taskList: "[ ]",
+  quote: ">",
+  codeBlock: "```",
+  divider: "---",
+}
+
+/** The document editor's "/" blocks: text, three headings, the lists, quote, code block and divider. */
+export const slashBlocks = (l: DocumentEditorLabels): SlashBlock[] =>
+  [
+    {
+      id: "paragraph",
+      label: l.paragraph,
+      icon: Pilcrow,
+      run: (e: Editor) => void e.chain().focus().setParagraph().run(),
+    },
+    ...([1, 2, 3] as const).map((level) => ({
+      id: `heading${level}`,
+      label: l.heading(level),
+      icon: [Heading1, Heading2, Heading3][level - 1]!,
+      run: (e: Editor) => void e.chain().focus().setHeading({ level }).run(),
+    })),
+    ...blockTools(l).map((t) => ({ id: t.id, label: t.label, icon: t.icon, run: t.run })),
+  ].map((b) => ({ ...b, description: markdownHint[b.id] }))
 
 /** "/" at the start of a word: the blocks whose names hold what follows it. */
 const SlashCommand = Extension.create<{
@@ -378,15 +432,16 @@ const SlashCommand = Extension.create<{
   },
 })
 
-const slashCommand = SlashCommand.configure({
+/** The "/" menu, for an editor joined to its component by useEditorBridge. */
+export const slashCommand = SlashCommand.configure({
   suggestion: {
     char: "/",
     allow: ({ editor: e }) => e.isEditable && !e.isActive("codeBlock"),
     items: ({ query, editor: e }) => {
-      const labels = bridges.get(e)?.wording ?? defaultDocumentEditorLabels
+      const bridge = bridges.get(e)
       const q = query.toLowerCase()
       // By the start of a word of its name ("he" finds the headings, not "Checklist").
-      return slashBlocks(labels).filter((b) =>
+      return (bridge?.blocks ?? slashBlocks(bridge?.wording ?? defaultDocumentEditorLabels)).filter((b) =>
         [b.id, ...b.label.split(/\s+/)].some((w) => w.toLowerCase().startsWith(q)),
       )
     },
@@ -398,7 +453,8 @@ const slashCommand = SlashCommand.configure({
   },
 })
 
-const mention = Mention.configure({
+/** "@" mentions from the people search given to useEditorBridge; without one, "@" is just a character. */
+export const mention = Mention.configure({
   HTMLAttributes: { "data-slot": "document-editor-mention" },
   suggestion: {
     char: "@",
@@ -478,7 +534,6 @@ export function DocumentEditor({
   // Viewing: the reader's own choice from the document menu; readOnly: yours, which they cannot undo.
   const [viewing, setViewing] = React.useState(false)
   const locked = !!readOnly || viewing
-  const [menu, setMenu] = React.useState<Menu | null>(null)
   // The callback the editor calls is fixed when it is made; this keeps the latest one.
   const changed = React.useRef(onChange)
   React.useEffect(() => {
@@ -510,7 +565,7 @@ export function DocumentEditor({
         "aria-label": l.editor,
         "data-slot": "document-editor-content",
         // focus-ring: the page's box draws it (has-[…:focus-visible]), so the outline here is off.
-        class: cn(prose, "outline-none"),
+        class: cn(documentProse, "outline-none"),
       },
       handleKeyDown: (_view, e) => {
         // ⌘K / Ctrl+K: the link popover, from the selection.
@@ -528,22 +583,7 @@ export function DocumentEditor({
     // Without emitting an update: changing what may be edited changes nothing in the document.
     if (editor && !editor.isDestroyed && editor.isEditable === locked) editor.setEditable(!locked, false)
   }, [editor, locked])
-  React.useEffect(() => {
-    if (editor) bridges.set(editor, { wording: { ...defaultDocumentEditorLabels, ...labels }, mentions, show: setMenu })
-  }, [editor, labels, mentions])
-  // The open menu's list and its active item, for a screen reader on the page (aria-activedescendant).
-  const listId = React.useId()
-  React.useEffect(() => {
-    const dom = editor && !editor.isDestroyed ? editor.view.dom : null
-    if (!dom) return
-    if (menu?.items.length) {
-      dom.setAttribute("aria-controls", listId)
-      dom.setAttribute("aria-activedescendant", `${listId}-${menu.active}`)
-    } else {
-      dom.removeAttribute("aria-controls")
-      dom.removeAttribute("aria-activedescendant")
-    }
-  }, [editor, menu, listId])
+  const { menu, listId } = useEditorBridge(editor, l, mentions)
 
   return (
     <section
@@ -589,6 +629,7 @@ export function DocumentEditor({
             )}
             <div
               data-slot="document-editor-page"
+              data-editor-page=""
               className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-b-md has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
             >
               <EditorContent editor={editor} />
@@ -605,7 +646,7 @@ export function DocumentEditor({
 }
 
 // The page's type, on the kit's scale: headings 24/20/18, body 16, lists, quotes and code as the Markdown component draws them.
-const prose = cn(
+export const documentProse = cn(
   "min-h-48 px-4 py-4 text-base break-words text-foreground [&>*+*]:mt-3",
   "[&_:is(h1,h2,h3)]:text-pretty [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:text-xl [&_h2]:font-bold [&_h3]:text-lg [&_h3]:font-medium",
   "[&_li]:marker:text-muted-foreground [&_li_:is(ul,ol)]:mt-1 [&_li+li]:mt-1 [&_ol]:list-decimal [&_ol]:ps-6 [&_ul]:list-disc [&_ul]:ps-6",
@@ -654,7 +695,7 @@ type Tool = {
   can?: (e: Editor) => boolean
 }
 
-const markTools = (l: DocumentEditorLabels): Tool[] => [
+export const markTools = (l: DocumentEditorLabels): Tool[] => [
   {
     id: "bold",
     label: l.bold,
@@ -697,7 +738,7 @@ const markTools = (l: DocumentEditorLabels): Tool[] => [
   },
 ]
 
-const blockTools = (l: DocumentEditorLabels): Tool[] => [
+export const blockTools = (l: DocumentEditorLabels): Tool[] => [
   {
     id: "bulletList",
     label: l.bulletList,
@@ -746,7 +787,7 @@ const blockTools = (l: DocumentEditorLabels): Tool[] => [
   },
 ]
 
-function Keys({ keys }: { keys: string[] }) {
+export function Keys({ keys }: { keys: string[] }) {
   const mod = useModKey()
   return (
     <KbdGroup>
@@ -762,7 +803,7 @@ const ariaKeys = (keys: string[] | undefined, mod: string) =>
   keys?.map((k) => (k === "mod" ? (mod === "⌘" ? "Meta" : "Control") : k)).join("+")
 
 /** One button of the toolbar: an icon named by its label, its keys in the tooltip, pressed while its style applies. */
-const ToolButton = React.forwardRef<
+export const ToolButton = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof Button> & { tool: Pick<Tool, "label" | "icon" | "keys">; pressed?: boolean }
 >(function ToolButton({ tool, pressed, className, ...props }, ref) {
@@ -800,7 +841,7 @@ function Divider() {
 }
 
 // The toolbar is one Tab stop: ← → (and Home, End) move between its controls, as WAI-ARIA's toolbar pattern says.
-function onToolbarKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+export function onToolbarKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
   if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return
   const items = [...e.currentTarget.querySelectorAll<HTMLElement>("[data-slot=document-editor-tool]:not(:disabled)")]
   const at = items.indexOf(document.activeElement as HTMLElement)
@@ -968,7 +1009,7 @@ function Toolbar({
   )
 }
 
-function HighlightMenu({
+export function HighlightMenu({
   editor,
   value,
   disabled,
@@ -1138,7 +1179,7 @@ function DocumentMenu({
 }
 
 /** The "/" or "@" menu, under the caret (over it near the bottom of the window). */
-function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEditorLabels }) {
+export function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEditorLabels }) {
   const list = React.useRef<HTMLDivElement>(null)
   React.useEffect(() => {
     list.current?.querySelector(`#${CSS.escape(`${id}-${menu.active}`)}`)?.scrollIntoView({ block: "nearest" })
@@ -1200,7 +1241,7 @@ function SuggestionMenu({ menu, id, l }: { menu: Menu; id: string; l: DocumentEd
   )
 }
 
-function LinkPopover({
+export function LinkPopover({
   editor,
   open,
   onOpenChange,

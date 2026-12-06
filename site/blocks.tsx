@@ -140,6 +140,7 @@ const meta: Record<string, Meta> = {
   "settings-page": { viewport: "desktop", height: 820 },
   "record-form": { viewport: "desktop", height: 820 },
   "document-editor": { viewport: "desktop", thumbWidth: 720, height: 560 },
+  "page-editor": { viewport: "desktop", thumbWidth: 720, height: 640 },
   "users-roles": { viewport: "desktop", height: 620 },
   "sign-in": { viewport: "desktop", height: 640, thumb: { x: 400, y: 112, width: 480 } },
   "status-pages": {
