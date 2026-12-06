@@ -164,6 +164,26 @@ export const KbdShortcutList: S = {
   },
 }
 
+/** In a disabled button the key greys with the label and drops its fill, so the shortcut does not look live. */
+export const KbdInDisabledButton: S = {
+  render: () => (
+    <div className="flex w-fit flex-wrap items-center gap-3">
+      <Button variant="outline">
+        Save <Kbd>S</Kbd>
+      </Button>
+      <Button variant="outline" disabled>
+        Save <Kbd>S</Kbd>
+      </Button>
+      <Button disabled>
+        Publish <Kbd>P</Kbd>
+      </Button>
+      <Button variant="ghost" aria-disabled="true">
+        Skip <Kbd>3</Kbd>
+      </Button>
+    </div>
+  ),
+}
+
 /** A key going down: it sinks and its edge thickens to the text colour, so it reads without colour. */
 export const KbdPressed: S = {
   render: () => (

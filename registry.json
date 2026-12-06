@@ -3494,8 +3494,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.76.0",
         "changelog": [
+          {
+            "version": "0.76.0",
+            "date": "2026-12-06",
+            "note": "`outlined` (on Avatar and AvatarGroup, which passes it to every avatar and the +N): a 1 px edge in the field-border colour, 3:1 on the page, cards and popovers in light and dark. Issue #591."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -6850,8 +6855,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.76.0",
         "changelog": [
+          {
+            "version": "0.76.0",
+            "date": "2026-12-06",
+            "note": "Inside a disabled control (`:disabled`, `aria-disabled=true` or `data-disabled`) it greys with the control's label and drops its fill. Issue #589."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

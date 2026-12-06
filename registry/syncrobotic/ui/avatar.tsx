@@ -1,4 +1,4 @@
-// @syncrobotic/avatar v0.64.0 · update: npx shadcn add @syncrobotic/avatar --overwrite
+// @syncrobotic/avatar v0.76.0 · update: npx shadcn add @syncrobotic/avatar --overwrite
 "use client"
 
 import * as React from "react"
@@ -22,17 +22,25 @@ export function Avatar({
   className,
   size = "md",
   shape = "circle",
+  outlined,
   ...props
-}: React.ComponentProps<typeof AvatarPrimitive.Root> & { size?: keyof typeof sizes; shape?: "circle" | "square" }) {
+}: React.ComponentProps<typeof AvatarPrimitive.Root> & {
+  size?: keyof typeof sizes
+  shape?: "circle" | "square"
+  /** A 1 px edge in the field-border colour, 3:1 on every surface: for avatars that must read as shapes (who is here). */
+  outlined?: boolean
+}) {
   return (
     <AvatarPrimitive.Root
       data-slot="avatar"
       data-size={size}
       data-shape={shape}
+      data-outlined={outlined || undefined}
       // Labelled ("Patrol dog 7F3A, 3 open alarms"), it is one picture to a screen reader, not a bare span.
       role={props["aria-label"] ? "img" : undefined}
       className={cn(
         "group/avatar relative flex shrink-0 select-none",
+        edge,
         sizes[size],
         // Square corners follow the icon tile of the same size, so a robot beside an icon lines up: 4, 8, 12, 12.
         shape === "circle"
@@ -44,6 +52,10 @@ export function Avatar({
     />
   )
 }
+
+// Over the picture (an image would hide an inset ring on the avatar itself), under the badge (z-10).
+const edge =
+  "data-outlined:after:pointer-events-none data-outlined:after:absolute data-outlined:after:inset-0 data-outlined:after:rounded-[inherit] data-outlined:after:ring-1 data-outlined:after:ring-input data-outlined:after:ring-inset"
 
 // The image and the initials fill the avatar and take its corner; the badge sits outside that clip.
 const inner =
@@ -102,15 +114,16 @@ export function AvatarBadge({
 /**
  * A row of avatars; past `max` they fold into "+N" (give `label` so screen readers hear everyone). Round ones overlap by
  * 4 px with a 2 px page-colour ring (on a card: `*:data-[slot=avatar]:ring-card`); square ones sit 4 px apart, since an
- * overlap would cut their initials.
+ * overlap would cut their initials. `outlined` gives each one, and the +N, the edge Avatar's `outlined` draws.
  */
 export function AvatarGroup({
   max,
   label,
+  outlined,
   className,
   children,
   ...props
-}: React.ComponentProps<"div"> & { max?: number; label?: string }) {
+}: React.ComponentProps<"div"> & { max?: number; label?: string; outlined?: boolean }) {
   const all = React.Children.toArray(children)
   const shown = max !== undefined && all.length > max ? all.slice(0, max) : all
   const rest = all.length - shown.length
@@ -129,9 +142,13 @@ export function AvatarGroup({
       )}
       {...props}
     >
-      {shown}
+      {outlined
+        ? shown.map((c) =>
+            React.isValidElement<{ outlined?: boolean }>(c) ? React.cloneElement(c, { outlined: true }) : c,
+          )
+        : shown}
       {rest > 0 && (
-        <AvatarGroupCount size={size} shape={square ? "square" : "circle"}>
+        <AvatarGroupCount size={size} shape={square ? "square" : "circle"} data-outlined={outlined || undefined}>
           +{rest}
         </AvatarGroupCount>
       )}
@@ -154,6 +171,7 @@ export function AvatarGroupCount({
       data-shape={shape}
       className={cn(
         "relative flex shrink-0 items-center justify-center bg-track font-medium text-foreground tabular-nums",
+        edge,
         // Square corners follow the icon tile of the same size, so a robot beside an icon lines up: 4, 8, 12, 12.
         shape === "circle"
           ? "rounded-full"

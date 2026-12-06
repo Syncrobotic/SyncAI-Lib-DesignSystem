@@ -1,4 +1,4 @@
-// @syncrobotic/kbd v0.64.0 · update: npx shadcn add @syncrobotic/kbd --overwrite
+// @syncrobotic/kbd v0.76.0 · update: npx shadcn add @syncrobotic/kbd --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils"
 
 /**
  * A keyboard key in shortcuts and instructions; KbdGroup for chords. One key per Kbd; "Hold" is a word beside it. In a
- * tooltip it takes the tooltip's text colour, so it shows in both modes. `pressed` sinks it and thickens its edge while
- * its shortcut runs, so the change is not colour alone.
+ * tooltip it takes the tooltip's text colour, so it shows in both modes; in a disabled control, the control's greyed text
+ * and no fill. `pressed` sinks it and thickens its edge while its shortcut runs, so the change is not colour alone.
  */
 export function Kbd({ className, pressed, ...props }: React.ComponentProps<"kbd"> & { pressed?: boolean }) {
   return (
@@ -18,6 +18,8 @@ export function Kbd({ className, pressed, ...props }: React.ComponentProps<"kbd"
         "inline-flex h-6 min-w-6 shrink-0 items-center justify-center gap-1 rounded-2xs bg-muted px-1 font-sans text-xs font-medium text-muted-foreground ring-1 ring-border select-none ring-inset [&_svg]:size-4",
         "transition-[scale,color,box-shadow] duration-(--motion-fast) ease-(--ease-standard) data-pressed:scale-90 data-pressed:text-foreground data-pressed:ring-2 data-pressed:ring-foreground",
         "[[data-slot=tooltip-content]_&]:bg-primary-foreground/15 [[data-slot=tooltip-content]_&]:text-current [[data-slot=tooltip-content]_&]:ring-primary-foreground/20",
+        // In a disabled control it greys with the control's label and drops its fill, so the shortcut does not look live.
+        "in-disabled:bg-transparent in-disabled:text-current in-aria-disabled:bg-transparent in-aria-disabled:text-current in-data-disabled:bg-transparent in-data-disabled:text-current",
         className,
       )}
       {...props}

@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.76.0 · 2026-12-06
+
+### Added
+
+- **`avatar` 0.76.0:** `outlined`, a 1 px edge in the field-border colour (`--input`), which reads at 3:1 or more on the page, cards, popovers and muted surfaces in light and dark. The fill alone is about 1.7:1 against a card, so a row of people in a presence list barely showed its circles. `AvatarGroup outlined` passes it to every avatar and to the +N. Off by default: existing avatars do not change. Issue #591.
+
+### Fixed
+
+- **`kbd` 0.76.0:** inside a disabled control (`:disabled`, `aria-disabled="true"` or `data-disabled` on an ancestor) the key takes the control's greyed text colour and drops its fill, so a disabled action's shortcut no longer looks live. Nothing to pass. Issue #589.
+
 ## 0.75.1 · 2026-12-06
 
 ### Fixed

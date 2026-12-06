@@ -1650,6 +1650,11 @@
      "type": "\"circle\" | \"square\"",
      "default": "\"circle\"",
      "description": ""
+    },
+    {
+     "name": "outlined",
+     "type": "boolean",
+     "description": "A 1 px edge in the field-border colour, 3:1 on every surface: for avatars that must read as shapes (who is here)."
     }
    ],
    "inherits": [
@@ -1694,6 +1699,11 @@
     {
      "name": "label",
      "type": "string",
+     "description": ""
+    },
+    {
+     "name": "outlined",
+     "type": "boolean",
      "description": ""
     }
    ],
