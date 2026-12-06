@@ -404,7 +404,7 @@ export function PageEditor({
         "aria-multiline": "true",
         "aria-label": l.editor,
         "data-slot": "page-editor-content",
-        // focus-ring: the caret, as in a text field; a ring round the whole page would frame the window, not a control.
+        // focus-ring: the scroller draws it (has-[…:focus-visible]), as the document editor's page box does.
         class: cn(pageProse, "outline-none"),
       },
       handleKeyDown: (view, e) => {
@@ -482,7 +482,7 @@ export function PageEditor({
           ref={scroller}
           data-slot="page-editor-scroll"
           data-editor-page=""
-          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain"
+          className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain has-[[contenteditable]:focus-visible]:outline-2 has-[[contenteditable]:focus-visible]:-outline-offset-2 has-[[contenteditable]:focus-visible]:outline-ring"
         >
           {readOnly && readOnlyReason && (
             <p
