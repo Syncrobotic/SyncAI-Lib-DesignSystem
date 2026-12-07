@@ -7808,8 +7808,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.70.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Trackpad and wheel with no click first: two fingers pan a zoomed picture 1:1 (a fitted one scrolls the page), a pinch zooms at the fingers, Safari's gesture events too, and a mouse wheel zooms at the cursor. `zoom.wheel` pins a plain wheel to `\"zoom\"` or `\"pan\"`."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
