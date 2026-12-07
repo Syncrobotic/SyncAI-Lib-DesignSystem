@@ -858,7 +858,7 @@ const EventRows = () => (
 )
 
 /** A long sheet: the title and the actions stay put while SheetBody scrolls, fading an edge while rows are hidden past it. */
-export const SheetScrollingBody: S = {
+export const SheetScrollingBodyOpen: S = {
   render: () => (
     <Sheet defaultOpen>
       <SheetContent side="end">
@@ -880,7 +880,7 @@ export const SheetScrollingBody: S = {
 }
 
 /** A long dialog: the header and the footer stay put while DialogBody scrolls, with fading edges. */
-export const DialogScrollingBody: S = {
+export const DialogScrollingBodyOpen: S = {
   render: () => (
     <Dialog defaultOpen>
       <DialogContent>

@@ -116,13 +116,13 @@ const scrollTo = (page: Page, selector: string, where: "middle" | "end") =>
 for (const { name, id, body, head } of [
   {
     name: "SheetBody",
-    id: "overlays--sheet-scrolling-body",
+    id: "overlays--sheet-scrolling-body-open",
     body: "[data-slot=sheet-body]",
     head: "[data-slot=sheet-content] h2",
   },
   {
     name: "DialogBody",
-    id: "overlays--dialog-scrolling-body",
+    id: "overlays--dialog-scrolling-body-open",
     body: "[data-slot=dialog-body]",
     head: "[data-slot=dialog-content] h2",
   },
