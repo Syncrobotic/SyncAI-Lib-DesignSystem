@@ -32,7 +32,7 @@ export default function RadiusPage() {
     <article>
       <DocHeader
         title="Radius"
-        lead="Six steps, 4 to 24, each 4 px apart, sharing the spacing base. Because steps differ by the padding between them, nested corners can always be concentric. `npm run check:radius` (run locally, with the site running) finds corners that are not, on the home page, the foundation pages, every component page and every block preview."
+        lead="Six steps, 4 to 24, each 4 px apart, sharing the spacing base. Because steps differ by the padding between them, nested corners can always be concentric. `npm run check:radius`, run on every pull request, finds corners that are not, on the home page, the foundation pages, every component page and every block preview."
       />
 
       <Section id="scale" title="Scale">

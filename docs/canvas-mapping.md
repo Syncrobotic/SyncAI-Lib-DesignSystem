@@ -14,10 +14,10 @@
 | Components: actions and input → button, segmented control, switch, input | `registry/syncrobotic/ui/` on Radix UI, restyled to the system's radius, heights and selected state        | Done                                                          |
 | State machines: button, switch, input                                    | `stories/actions`, `stories/inputs`                                                                        | Done                                                          |
 | Robot state machine (17 states)                                          | Full-screen stories                                                                                        | To do                                                         |
-| 3D point cloud map                                                       | Map component (Three.js or deck.gl)                                                                        | To do; needs the point cloud format from R&D                  |
+| 3D point cloud map                                                       | `point-cloud` (WebGL2, no library)                                                                         | Done                                                          |
 
 ## Differences from the canvas
 
-- Theme v0.9: light mode defined `--ring` twice, and the tray edge value overrode the focus ring colour. The tray edge is now `--edge` (Tailwind: `ring-edge`).
+- The tray edge is its own token, `--edge` (Tailwind: `ring-edge`), separate from the focus ring's `--ring`.
 - Added `animate-breath` (the whole skeleton breathes over 1.2 s), turned off under reduced motion.
 - Default copy is English. Every string can be replaced through props.

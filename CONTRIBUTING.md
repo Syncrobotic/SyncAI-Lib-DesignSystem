@@ -23,10 +23,16 @@ npm run lint:numbers     # a number written with toLocaleString or its own Intl.
 npm run lint:motion      # durations and easing outside the motion tokens, buttons without press feedback
 npm run lint:versions    # an item changed without a version bump and changelog line
 npm run lint:dtcg        # the DTCG token files out of date with the theme
+npm run lint:props       # the API reference out of date with the components' types (npm run props writes it)
+npm run lint:a11y        # a rendered component without its measured entry in site/a11y.json (npm run a11y writes it)
+npm run lint:thumbs      # the component thumbnails out of date (the visual-baseline workflow writes them)
+npm run lint             # ESLint
 npm run typecheck        # the site, the registry as a strict product compiles it, and the CI scripts through their JSDoc types
 npm test                 # behaviour tests (Vitest)
 npx vitest run --sequence.shuffle --sequence.seed=<n>  # the same in a shuffled order; a failing seed reproduces
 npm run build            # registry JSON in public/r, and the docs site
+npm run lint:html-size   # after the build: a prerendered docs page's HTML over its size budget
+npm run lint:js-budget   # after the build: a route's first-load JavaScript over its budget (scripts/js-budget.json)
 npm run build-storybook
 ```
 
@@ -39,12 +45,14 @@ npm run check:radius     # with the site running (npm start): nested corners fol
                          # home page, the foundation pages, every component page and every block preview
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
                          # and no text moves when Geist replaces its fallback
+node scripts/check-scroll.cjs  # with the site running: a docs link followed from far down a page opens the next at its top
+npm run check:a11y       # with the site running: axe on every docs page and block preview, dark and light
 ```
 
 - Story checks run on pull requests into `stage`, where a release is assembled, in Playwright's own image (`mcr.microsoft.com/playwright`), four shards. `main` receives `stage`'s tree unchanged, so they are not repeated there. Run them on any branch with Actions → `ci` → Run workflow.
 - Into `main`, stage's tree arrives unchanged: only the release checks run (the CHANGELOG section for the version, nothing ahead of it), under the same `check` name. Into `dev`, the accessibility data is measured for the components the change can move (`scripts/a11y-affected.mjs`); into `stage`, for all of them.
-- The registry install test runs on every pull request that touches `registry/`, `registry.json`, the package files or the TypeScript config, and is skipped otherwise.
-- `check:radius` and `check:wrap` are local only: run them before a release.
+- The registry install test runs on every pull request that touches `registry/`, `registry.json`, the package files, `components.json`, `scripts/registry*` or the TypeScript config, and is skipped otherwise.
+- The site checks (`check:radius`, `check:wrap`, `check-scroll` and `check:a11y`) run in the `site-checks` job on pull requests into `dev` and `stage`, against the built site; the promotions skip them. Run them locally against `npm start`.
 - Tests must pass in any order: each cleans up what it renders, mocks, stores and caches. CI runs them in file order, since a random seed per run would let an unrelated change fail on a race; run a few shuffled seeds when a test touches shared state.
 
 Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, with the `gh` CLI signed in) lists the items a product has installed, from each file's version header, how far each is behind this registry and the CHANGELOG lines in between, and in a local directory the product's own look-alikes of kit items (`--json` for machines). Its logic is tested in `tests/unit/adoption.test.ts`.
@@ -55,8 +63,8 @@ Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, wit
 - No raw colours; use tokens such as `bg-stop` and `text-info`.
 - Spacing only 1, 2, 3, 4, 6, 8 (4, 8, 12, 16, 24, 32 px).
 - Font sizes only from the scale (xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl); weights only 400, 500, 700.
-- `rounded-full` only for what is round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers. The [Radius foundation](https://design-system.syncrobotic.me/docs/foundations/radius#full) is the source; each file that uses it is listed with its use in `scripts/check-tokens.mjs` (`ROUND`).
-- Motion only marks a change of state and uses the motion tokens; in JavaScript, import `site/motion.ts`. Every duration class has `ease-(--ease-standard)` beside it; overlays animate in and out; every button presses.
+- `rounded-full` only for what is round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row (an alarm's priority bar, a selected row's ink bar). The [Radius foundation](https://design-system.syncrobotic.me/docs/foundations/radius#full) is the source; each file that uses it is listed with its use in `scripts/check-tokens.mjs` (`ROUND`).
+- Motion only marks a change of state and uses the motion tokens; in JavaScript, import `site/motion.ts`. Every duration class has `ease-(--ease-standard)` beside it (or `ease-(--ease-exit)` on an exit); overlays animate in and out; every button presses.
 - Loops only while waiting: the Spinner, the skeleton's breath and the caret (no `animate-pulse`, `ping` or `bounce`).
 - Icons are 16, 20 or 24 px (`size-4`, `size-5`, `size-6`) with a 2 px stroke; an icon beside a label is 8 px from it (`gap-2`), except inside a 24 px Badge.
 - A registry file that uses hooks or handlers starts with `"use client"` (`lint:registry`).
@@ -71,7 +79,7 @@ Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, wit
 - No history in source comments ("used to", "before 0.40", "the audit found"): that goes in `CHANGELOG.md`. Keep the rule, drop the story. An upstream fact ("rosbridge before 0.11") takes a `history-ok:` marker.
 - A comment block is at most 8 lines. Longer is a docs page; point to it.
 - A `registry.json` description is at most 200 characters; a `meta.changelog` note at most 300 (what changed and why).
-- `lint:rules` checks the comments (`scripts/check-comments.mjs`, in `scripts/`, `site/`, `app/` and `stories/`); `lint:registry` checks the lengths.
+- `lint:rules` checks the comments (`scripts/check-comments.mjs`, in `registry/`, `scripts/`, `site/`, `app/`, `stories/` and `.storybook/`; not in `tests/`, where a comment may tell a regression's story); `lint:registry` checks the lengths.
 - What an item is is said once, in its `registry.json` description. `lint:registry` fails on a line in `site/overview.ts` or `site/catalog.ts` that repeats it, and on an item whose doc does not open with it, word for word: the JSDoc of the export named for the item, else the module's header comment, else the first documented export. A line that starts with a digit ends the summary, so wrap so none does.
 
 ## Visual baselines
@@ -124,7 +132,10 @@ A block's installable file never imports `app-shell`: installing a block brings 
 | `registry/syncrobotic/ui/`            | General components (Radix UI based)                                                                               |
 | `registry/syncrobotic/shell/`         | Robot shell: emergency stop, slide to release, dock, island, status                                               |
 | `registry/syncrobotic/blocks/`        | Blocks (application and robot-operations screens) and patterns (ready-made uses of one component, such as charts) |
-| `registry/syncrobotic/hooks/`, `lib/` | Interaction hooks and `cn()`                                                                                      |
+| `registry/syncrobotic/hooks/`, `lib/` | Interaction hooks and shared code: `cn()`, number and time formats, ROS, the app metadata                         |
+| `registry/syncrobotic/app-metadata/`  | The files `app-metadata` installs into a product's `app/` (tab icon, Apple touch icon)                            |
+| `registry/syncrobotic/examples/`      | Examples that install as source (the form example)                                                                |
+| `registry/syncrobotic/skill/`         | The agent skill (`@syncrobotic/agent-skill`)                                                                      |
 | `stories/`                            | One story per state                                                                                               |
 | `tests/unit/`                         | Behaviour tests                                                                                                   |
 | `app/`, `site/`                       | The docs site                                                                                                     |
@@ -144,3 +155,5 @@ When `main` gets a `package.json` version that has no tag, the `release` workflo
 ## Deployment
 
 The docs site and the registry deploy on Vercel: `main` to production, `dev` and `stage` to preview URLs. `vercel.json` pins the framework to Next.js, and `npm run build` builds the registry and the site. No environment variables are needed: the canonical URL comes from Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (the custom domain once one is attached), and only the production deployment (`VERCEL_ENV=production`) is open to search engines; previews are `noindex`.
+
+Storybook deploys to GitHub Pages, https://syncrobotic.github.io/SyncAI-Lib-DesignSystem/, from every push to `main` (the `storybook` job in `release.yml`).

@@ -20,7 +20,7 @@ export const metadata: Metadata = pageMeta({
 
 const registries = `{
   "registries": {
-    "@localmind": "https://localmind.xyz/r/{name}.json",
+    "@your-product": "https://registry.example.com/r/{name}.json",
     "@syncrobotic": "${site.registryUrl}/r/{name}.json"
   }
 }`
