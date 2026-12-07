@@ -31,7 +31,8 @@ const releases = new Set(
 )
 const latestRelease = [...releases].reduce((a, b) => (after(b, a) ? b : a), "0.0.0")
 
-const HEADER = /^(\/\/ @syncrobotic\/\S+ v\S+.*\n|\/\* @syncrobotic\/\S+ v\S+.*\*\/\n|<!-- @syncrobotic\/\S+ v\S+.*-->\n)/
+const HEADER =
+  /^(\/\/ @syncrobotic\/\S+ v\S+.*\n|\/\* @syncrobotic\/\S+ v\S+.*\*\/\n|<!-- @syncrobotic\/\S+ v\S+.*-->\n)/
 /**
  * @param {string} file
  * @param {string} name
