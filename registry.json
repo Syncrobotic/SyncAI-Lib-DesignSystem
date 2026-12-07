@@ -4714,8 +4714,13 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`fadeSize` (a CSS length, default `\"2rem\"`) sets how far each fade runs; `\"var(--h-row)\"` fades a whole tall row, not its first line. `scrollFadeMask` takes the same `size` as a fourth argument."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",
@@ -4836,8 +4841,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.74.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`maxHeight` and `fadeSize` pass on to its Table: past the height the rows scroll under a header that stays put. The phone list ignores them; the page scrolls there."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -7086,8 +7096,13 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`ScrollFade` takes `fadeSize` (a CSS length, default `\"1.5rem\"`), how far each fade runs."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",

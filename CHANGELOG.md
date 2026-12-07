@@ -4,6 +4,12 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ## 0.79.0 · 2026-12-07
 
+### Added
+
+- **`responsive-table` 0.79.0:** `maxHeight`, passed on to its Table as `bare`, `flush` and `stickyFirstColumn` are: past it the rows scroll under a header that stays put, with the table's fades. The phone list ignores it; the page scrolls there. `fadeSize` passes on too. Issue #632.
+- **`table` 0.79.0:** `fadeSize` (a CSS length, default `"2rem"`) sets how far each fade runs, so a table with tall rows can fade over one whole row (`fadeSize="var(--h-row)"`) rather than dim its first line only. `scrollFadeMask` takes the same length as a fourth argument. Issue #632.
+- **`scroll-area` 0.79.0:** `ScrollFade` takes `fadeSize` too (default `"1.5rem"`). Issue #632.
+
 ### Changed
 
 - **`chart` 0.79.0 and the chart blocks:** rounder, as the radius scale asks. Every line and area curve has rounded joins, so a step line's corners are soft. Lines and areas in the blocks are smooth (`type="monotone"`: through every point, never past the data): `area-chart-battery`, `area-chart-cumulative`, `line-chart-compare`, `line-chart-limit` and `line-chart-telemetry` 0.79.0. Bars have 8 px rounded data ends (were 4 px): `bar-chart-missions`, `bar-chart-ranked`, `bar-chart-stacked` and `bar-chart-variance` 0.79.0; `histogram-battery` 0.79.0 has 4 px tops (were 2 px). In your own charts, pass `type="monotone"` to Line and Area (not to a step) and `radius={[8, 8, 0, 0]}` to Bar. `ChartTable` is now `h-64`, as tall as a default `ChartContainer` (it was at most 256 px, shorter with few rows), so switching between chart and table keeps the card's height; where the chart has another height, give the table the same one, as the blocks now do.

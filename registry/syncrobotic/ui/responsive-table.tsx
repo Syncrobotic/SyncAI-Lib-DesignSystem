@@ -1,4 +1,4 @@
-// @syncrobotic/responsive-table v0.74.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.79.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -77,6 +77,8 @@ export function ResponsiveTable<T>({
   bare,
   flush,
   stickyFirstColumn,
+  maxHeight,
+  fadeSize,
   labels,
   className,
 }: {
@@ -100,6 +102,10 @@ export function ResponsiveTable<T>({
   flush?: boolean
   /** The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns. */
   stickyFirstColumn?: boolean
+  /** The tallest the table may be (Table's `maxHeight`): past it the rows scroll under a header that stays put. The phone list ignores it: the page scrolls there. */
+  maxHeight?: string
+  /** How far the table's fades run (Table's `fadeSize`, default `"2rem"`). */
+  fadeSize?: string
   /** The words it says, to translate them. */
   labels?: Partial<ResponsiveTableLabels>
   className?: string
@@ -116,7 +122,14 @@ export function ResponsiveTable<T>({
   const phoneValue = (c: ResponsiveTableColumn<T>, row: T) => (c.phoneCell ?? c.cell)(row)
 
   const table = (
-    <Table aria-label={label} bare={bare} flush={flush} stickyFirstColumn={stickyFirstColumn}>
+    <Table
+      aria-label={label}
+      bare={bare}
+      flush={flush}
+      stickyFirstColumn={stickyFirstColumn}
+      maxHeight={maxHeight}
+      fadeSize={fadeSize}
+    >
       <TableHeader>
         <TableRow>
           {columns.map((c) => (

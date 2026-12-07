@@ -1,4 +1,4 @@
-// @syncrobotic/scroll-area v0.78.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
+// @syncrobotic/scroll-area v0.79.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,7 +9,15 @@ import { cn } from "@/lib/utils"
  * `ScrollArea` it needs no set height: as a flex child (`min-h-0 flex-1`) it fills what a column with only a max height
  * leaves, as in a bottom sheet or a dialog. A Tab stop while it scrolls and holds no control, so the keyboard can scroll it.
  */
-export function ScrollFade({ className, style, ...props }: React.ComponentProps<"div">) {
+export function ScrollFade({
+  className,
+  style,
+  fadeSize = "1.5rem",
+  ...props
+}: React.ComponentProps<"div"> & {
+  /** How far each fade runs (a CSS length, default `"1.5rem"`): one row's height fades a whole tall row. */
+  fadeSize?: string
+}) {
   const ref = React.useRef<HTMLDivElement>(null)
   const edges = useHiddenEdges(ref, "y")
   // A Tab stop only when nothing inside takes focus: a control inside already lets the keyboard scroll it, and a sheet or
@@ -29,8 +37,8 @@ export function ScrollFade({ className, style, ...props }: React.ComponentProps<
       tabIndex={(edges.start || edges.end) && !hasControl ? 0 : undefined}
       style={
         {
-          "--fade-start": edges.start ? "1.5rem" : "0rem",
-          "--fade-end": edges.end ? "1.5rem" : "0rem",
+          "--fade-start": edges.start ? fadeSize : "0rem",
+          "--fade-end": edges.end ? fadeSize : "0rem",
           ...style,
         } as React.CSSProperties
       }
