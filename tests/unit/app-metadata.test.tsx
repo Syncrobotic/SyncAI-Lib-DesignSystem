@@ -42,7 +42,7 @@ describe("siteMetadata", () => {
     const m = siteMetadata({ ...app, locale: "zh_TW" })
     expect(m.title).toEqual({ default: "Annotator", template: "%s · Annotator" })
     expect(m.openGraph).toMatchObject({ siteName: "Annotator", locale: "zh_TW", url: "/" })
-    expect(m.metadataBase?.href).toBe("https://annotator.example.com/")
+    expect(String(m.metadataBase)).toBe("https://annotator.example.com/")
   })
 })
 
