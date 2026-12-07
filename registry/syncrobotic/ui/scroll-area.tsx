@@ -68,17 +68,26 @@ export function ScrollArea({
 /**
  * A box that scrolls top to bottom with the browser's own scrollbar, fading an edge while content is hidden past it. Unlike
  * `ScrollArea` it needs no set height: as a flex child (`min-h-0 flex-1`) it fills what a column with only a max height
- * leaves, as in a bottom sheet or a dialog. A Tab stop while it scrolls, so the keyboard can scroll it.
+ * leaves, as in a bottom sheet or a dialog. A Tab stop while it scrolls and holds no control, so the keyboard can scroll it.
  */
 export function ScrollFade({ className, style, ...props }: React.ComponentProps<"div">) {
   const ref = React.useRef<HTMLDivElement>(null)
   const edges = useHiddenEdges(ref, "y")
+  // A Tab stop only when nothing inside takes focus: a control inside already lets the keyboard scroll it, and a sheet or
+  // dialog should open on its first field, not on the box around it.
+  const [hasControl, setHasControl] = React.useState(false)
+  React.useLayoutEffect(() => {
+    const found = !!ref.current?.querySelector(
+      "a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1']), [contenteditable=true]",
+    )
+    setHasControl((h) => (h === found ? h : found))
+  })
   return (
     <div
       ref={ref}
       data-slot="scroll-fade"
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
-      tabIndex={edges.start || edges.end ? 0 : undefined}
+      tabIndex={(edges.start || edges.end) && !hasControl ? 0 : undefined}
       style={
         {
           "--fade-start": edges.start ? "1.5rem" : "0rem",
