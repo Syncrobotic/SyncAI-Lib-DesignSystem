@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.80.1 · 2026-12-07
+
+### Added
+
+- **Storybook online:** every story is now at https://syncrobotic.github.io/SyncAI-Lib-DesignSystem/, rebuilt from each release. Until now it ran only locally (`npm run storybook`).
+
+### Changed
+
+- **Dev tooling:** Storybook 11 (`storybook`, `@storybook/addon-a11y` and `@storybook/react-vite` 11.0.3, from 10.6.9). It makes the docgen plugins optional, so the `overrides` entry for Storybook's docgen plugin is gone and the plugin is no longer installed; `npm audit` reports 0. No item changes.
+
 ## 0.80.0 · 2026-12-07
 
 ### Fixed
