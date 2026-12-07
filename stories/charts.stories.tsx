@@ -83,6 +83,7 @@ function SpeedChart() {
           <ChartTooltip />
           <ChartLegend />
           <Line
+            type="monotone"
             dataKey="north"
             stroke="var(--color-north)"
             strokeWidth={2}
@@ -91,6 +92,7 @@ function SpeedChart() {
             {...chartMotion}
           />
           <Line
+            type="monotone"
             dataKey="south"
             stroke="var(--color-south)"
             strokeWidth={2}
@@ -117,7 +119,7 @@ function BatteryChart() {
           Battery · Patrol dog 7F3A <span className="font-normal text-muted-foreground">· %</span>
         </>
       }
-      table={<ChartTable data={battery} x="t" xLabel="Time" config={batteryConfig} />}
+      table={<ChartTable className="h-48" data={battery} x="t" xLabel="Time" config={batteryConfig} />}
     >
       <ChartContainer config={batteryConfig} label="Battery of patrol dog 7F3A by hour" className="h-48">
         <AreaChart data={battery} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
@@ -127,7 +129,7 @@ function BatteryChart() {
           <ChartTooltip />
           <Area
             dataKey="battery"
-            type="linear"
+            type="monotone"
             stroke="var(--color-battery)"
             strokeWidth={2}
             fill="var(--color-battery)"
@@ -152,7 +154,7 @@ const missionConfig = {
 } satisfies ChartConfig
 
 /**
- * Grouped bars: 4 px rounded ends on the data side, a 2 px gap between neighbours, a band behind the hovered day. Filled
+ * Grouped bars: 8 px rounded ends on the data side, a 2 px gap between neighbours, a band behind the hovered day. Filled
  * marks take the accent and the mid grey (3): a bar in the strong grey (2) would outweigh the accent.
  */
 function MissionChart() {
@@ -168,8 +170,8 @@ function MissionChart() {
           <YAxis {...chartAxis} allowDecimals={false} width={40} />
           <ChartTooltip />
           <ChartLegend />
-          <Bar dataKey="done" fill="var(--color-done)" radius={[4, 4, 0, 0]} maxBarSize={24} {...chartMotion} />
-          <Bar dataKey="aborted" fill="var(--color-aborted)" radius={[4, 4, 0, 0]} maxBarSize={24} {...chartMotion} />
+          <Bar dataKey="done" fill="var(--color-done)" radius={[8, 8, 0, 0]} maxBarSize={24} {...chartMotion} />
+          <Bar dataKey="aborted" fill="var(--color-aborted)" radius={[8, 8, 0, 0]} maxBarSize={24} {...chartMotion} />
         </BarChart>
       </ChartContainer>
     </Switchable>
@@ -236,7 +238,7 @@ export const ChartStackedBar: S = {
             fill="var(--color-idle)"
             stroke="var(--card)"
             strokeWidth={2}
-            radius={[4, 4, 0, 0]}
+            radius={[8, 8, 0, 0]}
             maxBarSize={32}
             {...chartMotion}
           />
@@ -260,7 +262,7 @@ export const ChartHorizontalBar: S = {
   render: () => (
     <Switchable
       title="Why robots stopped · last 30 days"
-      table={<ChartTable data={incidents} x="cause" xLabel="Cause" config={incidentConfig} />}
+      table={<ChartTable className="h-56" data={incidents} x="cause" xLabel="Cause" config={incidentConfig} />}
     >
       <ChartContainer config={incidentConfig} label="Number of robot stops by cause, last 30 days" className="h-56">
         <BarChart data={incidents} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
@@ -268,7 +270,7 @@ export const ChartHorizontalBar: S = {
           <XAxis type="number" {...chartAxis} allowDecimals={false} />
           <YAxis type="category" dataKey="cause" {...chartAxis} width={112} />
           <ChartTooltip />
-          <Bar dataKey="n" fill="var(--color-n)" radius={[0, 4, 4, 0]} maxBarSize={20} {...chartMotion} />
+          <Bar dataKey="n" fill="var(--color-n)" radius={[0, 8, 8, 0]} maxBarSize={20} {...chartMotion} />
         </BarChart>
       </ChartContainer>
     </Switchable>
@@ -287,7 +289,7 @@ export const ChartThreshold: S = {
           Motor temperature · 7F3A <span className="font-normal text-muted-foreground">· °C</span>
         </>
       }
-      table={<ChartTable data={temp} x="t" xLabel="Time" config={tempConfig} />}
+      table={<ChartTable className="h-48" data={temp} x="t" xLabel="Time" config={tempConfig} />}
     >
       <ChartContainer
         config={tempConfig}
@@ -307,6 +309,7 @@ export const ChartThreshold: S = {
             label={{ value: "Limit 60 °C", position: "insideTopRight", fill: "var(--muted-foreground)", fontSize: 12 }}
           />
           <Line
+            type="monotone"
             dataKey="motor"
             stroke="var(--color-motor)"
             strokeWidth={2}
@@ -326,7 +329,10 @@ const loadConfig = { robots: { label: "Robots out", color: 1 } } satisfies Chart
 /** A count that changes in jumps: a step line, not a smooth curve that invents values between hours. */
 export const ChartStepLine: S = {
   render: () => (
-    <Switchable title="Robots out on patrol" table={<ChartTable data={load} x="t" xLabel="Time" config={loadConfig} />}>
+    <Switchable
+      title="Robots out on patrol"
+      table={<ChartTable className="h-40" data={load} x="t" xLabel="Time" config={loadConfig} />}
+    >
       <ChartContainer config={loadConfig} label="Number of robots out on patrol by hour" className="h-40">
         <AreaChart data={load} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} />
@@ -365,7 +371,7 @@ export const ChartSmallMultiples: S = {
   render: () => (
     <Switchable
       title="Battery by robot"
-      table={<ChartTable data={fleetTable} x="t" xLabel="Time" config={fleetConfig} />}
+      table={<ChartTable className="h-113 sm:h-35" data={fleetTable} x="t" xLabel="Time" config={fleetConfig} />}
     >
       <div className="grid w-full gap-4 sm:grid-cols-3">
         {fleetBattery.map((r) => (
@@ -380,7 +386,7 @@ export const ChartSmallMultiples: S = {
                 <ChartTooltip />
                 <Area
                   dataKey="battery"
-                  type="linear"
+                  type="monotone"
                   stroke="var(--color-battery)"
                   strokeWidth={2}
                   fill="var(--color-battery)"
@@ -437,6 +443,7 @@ export const ChartPreviousPeriod: S = {
           <ChartTooltip />
           <ChartLegend />
           <Line
+            type="monotone"
             dataKey="before"
             stroke="var(--color-before)"
             strokeWidth={2}
@@ -445,6 +452,7 @@ export const ChartPreviousPeriod: S = {
             {...chartMotion}
           />
           <Line
+            type="monotone"
             dataKey="now"
             stroke="var(--color-now)"
             strokeWidth={2}
@@ -533,7 +541,7 @@ export const ChartAboveBelowZero: S = {
           Patrol time against plan <span className="font-normal text-muted-foreground">· min</span>
         </>
       }
-      table={<ChartTable data={drift} x="r" xLabel="Robot" config={driftConfig} />}
+      table={<ChartTable className="h-48" data={drift} x="r" xLabel="Robot" config={driftConfig} />}
     >
       <ChartContainer config={driftConfig} label="Minutes each robot's patrol ran over or under plan" className="h-48">
         <BarChart data={drift} margin={{ top: 4, right: 8, left: 0, bottom: 0 }}>
@@ -542,7 +550,7 @@ export const ChartAboveBelowZero: S = {
           <YAxis {...chartAxis} domain={[-12, 12]} ticks={[-12, -6, 0, 6, 12]} width={40} />
           <ReferenceLine y={0} stroke="var(--muted-foreground)" />
           <ChartTooltip />
-          <Bar dataKey="delta" fill="var(--color-delta)" radius={4} maxBarSize={24} {...chartMotion} />
+          <Bar dataKey="delta" fill="var(--color-delta)" radius={8} maxBarSize={24} {...chartMotion} />
         </BarChart>
       </ChartContainer>
     </Switchable>

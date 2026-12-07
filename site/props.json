@@ -740,8 +740,8 @@
     },
     {
      "name": "zoom",
-     "type": "boolean | { max?: number; }",
-     "description": "Zoom and pan in place, on the same picture: the wheel (once the picture has focus, or with Ctrl / ⌘) and a pinch zoom around the pointer, a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. Off by default."
+     "type": "boolean | { max?: number; wheel?: \"zoom\" | \"pan\" | \"auto\"; }",
+     "description": "Zoom and pan in place, on the same picture, with the pointer over it and no click first: a mouse wheel and a pinch (Ctrl / ⌘ + wheel, or Safari's gesture) zoom around the pointer, a trackpad's two-finger move pans a zoomed picture (on a fitted one it scrolls the page), a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. `wheel` pins what a plain wheel does: `\"zoom\"`, `\"pan\"`, or `\"auto\"` (default), which tells a mouse from a trackpad. Off by default."
     },
     {
      "name": "onAnnotationsChange",
@@ -11674,6 +11674,16 @@
      "description": "The table's first column stays put while it scrolls sideways (Table's `stickyFirstColumn`); the list has no columns."
     },
     {
+     "name": "maxHeight",
+     "type": "string",
+     "description": "The tallest the table may be (Table's `maxHeight`): past it the rows scroll under a header that stays put. The phone list ignores it: the page scrolls there."
+    },
+    {
+     "name": "fadeSize",
+     "type": "string",
+     "description": "How far the table's fades run (Table's `fadeSize`, default `\"2rem\"`)."
+    },
+    {
      "name": "labels",
      "type": "Partial<ResponsiveTableLabels>",
      "description": "The words it says, to translate them.",
@@ -13022,7 +13032,14 @@
  "scroll-area": [
   {
    "name": "ScrollFade",
-   "props": [],
+   "props": [
+    {
+     "name": "fadeSize",
+     "type": "string",
+     "default": "\"1.5rem\"",
+     "description": "How far each fade runs (a CSS length, default `\"1.5rem\"`): one row's height fades a whole tall row."
+    }
+   ],
    "inherits": [
     "<div>"
    ]
@@ -15185,6 +15202,12 @@
      "name": "maxHeight",
      "type": "string",
      "description": "The tallest the table may be (a CSS length, e.g. `\"24rem\"`): past it the rows scroll under a header that stays put, fading at the top (under the header) and the bottom while rows are hidden there."
+    },
+    {
+     "name": "fadeSize",
+     "type": "string",
+     "default": "\"2rem\"",
+     "description": "How far each fade runs (a CSS length, default `\"2rem\"`). With tall rows, one row's height (`\"var(--h-row)\"`, or the row's own) fades a whole row rather than its first line."
     },
     {
      "name": "label",

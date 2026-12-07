@@ -334,13 +334,16 @@ describe("AnnotatedImage zoom", () => {
       .update(html.replace(/_r_[0-9a-z]+_/g, "ID"))
       .digest("hex")
   // jsdom's WheelEvent drops the mouse fields (position, Ctrl), so the test builds the event the browser would send.
-  const wheel = (el: Element, init: { deltaY: number; clientX: number; clientY: number; ctrlKey?: boolean }) => {
-    const e = Object.assign(new Event("wheel", { bubbles: true, cancelable: true }), {
-      deltaMode: 0,
-      ctrlKey: false,
-      metaKey: false,
-      ...init,
-    })
+  let clock = 0
+  const wheel = (
+    el: Element,
+    init: { deltaY: number; clientX: number; clientY: number; ctrlKey?: boolean; deltaX?: number; deltaMode?: number },
+  ) => {
+    const e = new Event("wheel", { bubbles: true, cancelable: true })
+    // Far enough apart that each event is a gesture of its own, unless a test moves the clock itself.
+    clock += 1000
+    const fields = { deltaMode: 0, deltaX: 0, ctrlKey: false, metaKey: false, timeStamp: clock, ...init }
+    for (const [k, value] of Object.entries(fields)) Object.defineProperty(e, k, { value })
     let passed = true
     act(() => {
       passed = el.dispatchEvent(e)
@@ -490,13 +493,10 @@ describe("AnnotatedImage zoom", () => {
     expect(stage().className).not.toMatch(/transition/)
   })
 
-  it("the wheel zooms around the pointer once the picture has focus or with Ctrl, and scrolls the page otherwise", () => {
+  it("a mouse wheel zooms around the pointer with no click first, and zooming out a fitted picture scrolls the page", () => {
     frameBox()
     render(zoomed())
     const f = frame()
-    expect(wheel(f, { deltaY: -100, clientX: 0, clientY: 0 })).toBe(true)
-    expect(stage().style.width).toBe("100%")
-    act(() => f.focus())
     // Fitted, zooming out is the page's scroll.
     expect(wheel(f, { deltaY: 100, clientX: 0, clientY: 0 })).toBe(true)
     expect(wheel(f, { deltaY: -100, clientX: 0, clientY: 0 })).toBe(false)
@@ -504,13 +504,67 @@ describe("AnnotatedImage zoom", () => {
     expect(parseFloat(stage().style.width)).toBeCloseTo(Math.exp(0.2) * 100)
     expect(parseFloat(stage().style.left)).toBeCloseTo(0)
     expect(parseFloat(stage().style.top)).toBeCloseTo(0)
-    act(() => f.blur())
-    // The picture's point under the pointer stays under it.
+    // The picture's point under the pointer stays under it; a pinch (Ctrl + wheel) the same.
     const under = () => (100 - parseFloat(stage().style.left)) / parseFloat(stage().style.width)
     const before = under()
     wheel(f, { deltaY: -100, ctrlKey: true, clientX: 320, clientY: 240 })
     expect(parseFloat(stage().style.width)).toBeCloseTo(Math.exp(0.4) * 100)
     expect(under()).toBeCloseTo(before)
+    // A line-mode notch (Firefox) zooms too.
+    expect(wheel(f, { deltaY: -3, deltaMode: 1, clientX: 320, clientY: 240 })).toBe(false)
+    expect(parseFloat(stage().style.width)).toBeCloseTo(Math.exp(0.4 + 0.096) * 100)
+  })
+
+  it("a trackpad's two-finger move pans a zoomed picture 1:1 on both axes, and scrolls the page past a fitted one", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    expect(wheel(f, { deltaX: 3, deltaY: 7.5, clientX: 0, clientY: 0 })).toBe(true)
+    expect(stage().style.width).toBe("100%")
+    fireEvent.keyDown(f, { key: "+" })
+    const [left, top] = [parseFloat(stage().style.left), parseFloat(stage().style.top)]
+    // 32 px right and 24 px down of a 320 x 240 frame: the picture moves 10 % of the frame left and up.
+    expect(wheel(f, { deltaX: 32, deltaY: 24, clientX: 0, clientY: 0 })).toBe(false)
+    expect(parseFloat(stage().style.left)).toBeCloseTo(left - 10)
+    expect(parseFloat(stage().style.top)).toBeCloseTo(top - 10)
+    // A whole-pixel straight scroll right after it is the same gesture, not a mouse notch.
+    clock -= 950
+    const width = stage().style.width
+    wheel(f, { deltaY: 60, clientX: 0, clientY: 0 })
+    expect(stage().style.width).toBe(width)
+  })
+
+  it("wheel pins what a plain wheel does", () => {
+    frameBox()
+    const { rerender } = render(zoomed({ zoom: { wheel: "pan" } }))
+    const f = frame()
+    wheel(f, { deltaY: -100, clientX: 0, clientY: 0 })
+    expect(stage().style.width).toBe("100%")
+    rerender(zoomed({ zoom: { wheel: "zoom" } }))
+    wheel(f, { deltaX: 3, deltaY: -7.5, clientX: 0, clientY: 0 })
+    expect(parseFloat(stage().style.width)).toBeGreaterThan(100)
+  })
+
+  it("Safari's pinch (gesture events) zooms around the fingers, and its Ctrl + wheel copies are ignored", () => {
+    frameBox()
+    render(zoomed())
+    const f = frame()
+    const gesture = (type: string, scale: number) => {
+      const e = new Event(type, { bubbles: true, cancelable: true })
+      for (const [k, value] of Object.entries({ scale, clientX: 0, clientY: 0 })) Object.defineProperty(e, k, { value })
+      let passed = true
+      act(() => {
+        passed = f.dispatchEvent(e)
+      })
+      return passed
+    }
+    expect(gesture("gesturestart", 1)).toBe(false)
+    gesture("gesturechange", 1.5)
+    wheel(f, { deltaY: -100, ctrlKey: true, clientX: 0, clientY: 0 })
+    gesture("gesturechange", 2)
+    gesture("gestureend", 2)
+    expect(parseFloat(stage().style.width)).toBeCloseTo(200)
+    expect(parseFloat(stage().style.left)).toBeCloseTo(0)
   })
 
   it("a drag pans a zoomed picture and its click does not select; a press that does not move still selects", () => {

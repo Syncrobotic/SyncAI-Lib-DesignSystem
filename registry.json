@@ -4714,8 +4714,13 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`fadeSize` (a CSS length, default `\"2rem\"`) sets how far each fade runs; `\"var(--h-row)\"` fades a whole tall row, not its first line. `scrollFadeMask` takes the same `size` as a fourth argument."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",
@@ -4836,8 +4841,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.74.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`maxHeight` and `fadeSize` pass on to its Table: past the height the rows scroll under a header that stays put. The phone list ignores them; the page scrolls there."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -4911,8 +4921,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Rounder: every line and area curve has rounded joins, and the doc rule asks for smooth lines (`type=\"monotone\"`) and 8 px bar ends. `ChartTable` is `h-64`, as tall as `ChartContainer` (was at most 256 px): give it the chart's height when the chart has another."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -7081,8 +7096,13 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "`ScrollFade` takes `fadeSize` (a CSS length, default `\"1.5rem\"`), how far each fade runs."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",
@@ -7808,8 +7828,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.70.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Trackpad and wheel with no click first: two fingers pan a zoomed picture 1:1 (a fitted one scrolls the page), a pinch zooms at the fingers, Safari's gesture events too, and a mouse wheel zooms at the cursor. `zoom.wheel` pins a plain wheel to `\"zoom\"` or `\"pan\"`."
+          },
           {
             "version": "0.70.0",
             "date": "2026-12-03",
@@ -13707,10 +13732,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13760,10 +13790,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13827,10 +13862,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13904,10 +13944,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14033,10 +14078,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14105,10 +14155,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14167,10 +14222,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14229,10 +14289,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14291,10 +14356,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14994,10 +15064,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bins with 4 px rounded tops (were 2 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

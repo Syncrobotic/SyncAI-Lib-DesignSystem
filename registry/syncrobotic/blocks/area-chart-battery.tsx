@@ -1,4 +1,4 @@
-// @syncrobotic/area-chart-battery v0.64.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
+// @syncrobotic/area-chart-battery v0.79.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
 "use client"
 
 import * as React from "react"
@@ -65,7 +65,7 @@ export function AreaChartBattery() {
             />
             <Area
               dataKey="battery"
-              type="linear"
+              type="monotone"
               stroke="var(--color-battery)"
               strokeWidth={2}
               fill="var(--color-battery)"
@@ -75,8 +75,8 @@ export function AreaChartBattery() {
           </AreaChart>
         </ChartContainer>
       ) : (
-        <div className="flex flex-col gap-2">
-          <ChartTable data={data} x="t" xLabel="Time" config={config} />
+        <div className="flex h-48 flex-col gap-2">
+          <ChartTable className="h-auto min-h-0 flex-1" data={data} x="t" xLabel="Time" config={config} />
           <p className="text-xs text-muted-foreground tabular-nums">Returns to dock at {dock} %.</p>
         </div>
       )}

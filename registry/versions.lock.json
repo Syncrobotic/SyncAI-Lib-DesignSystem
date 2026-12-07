@@ -312,16 +312,16 @@
     "hash": "f586c7e4d17d0600"
   },
   "table": {
-    "version": "0.78.0",
-    "hash": "a2549ce5e65318b4"
+    "version": "0.79.0",
+    "hash": "a24c47c66a141a88"
   },
   "responsive-table": {
-    "version": "0.74.0",
-    "hash": "4d2c524752266776"
+    "version": "0.79.0",
+    "hash": "a6a25b99630e92c4"
   },
   "chart": {
-    "version": "0.69.0",
-    "hash": "28e179dc6343a79c"
+    "version": "0.79.0",
+    "hash": "8dd04a8ad19f967b"
   },
   "streaming-chart": {
     "version": "0.73.0",
@@ -440,8 +440,8 @@
     "hash": "53df95c7c04e30b9"
   },
   "scroll-area": {
-    "version": "0.78.0",
-    "hash": "efaca964a9a40232"
+    "version": "0.79.0",
+    "hash": "739eecd1a8449ab3"
   },
   "toggle-group": {
     "version": "0.64.0",
@@ -484,8 +484,8 @@
     "hash": "c0a567d6d9663135"
   },
   "annotated-image": {
-    "version": "0.70.0",
-    "hash": "504e75b907cee1de"
+    "version": "0.79.0",
+    "hash": "708026feacf2331a"
   },
   "grounded-text": {
     "version": "0.64.0",
@@ -780,44 +780,44 @@
     "hash": "691823dca47320ce"
   },
   "line-chart-telemetry": {
-    "version": "0.64.0",
-    "hash": "372f0573683ea785"
+    "version": "0.79.0",
+    "hash": "232d3574008cbc96"
   },
   "line-chart-limit": {
-    "version": "0.64.0",
-    "hash": "f6a39b08dbb537be"
+    "version": "0.79.0",
+    "hash": "66e8a5aefeafd1c1"
   },
   "line-chart-compare": {
-    "version": "0.64.0",
-    "hash": "75a7fba26d36dad3"
+    "version": "0.79.0",
+    "hash": "c1e77dbe0139d673"
   },
   "area-chart-battery": {
-    "version": "0.64.0",
-    "hash": "8bb3915f87ec1f64"
+    "version": "0.79.0",
+    "hash": "6cd247ce4d0006a7"
   },
   "area-chart-fleet-states": {
     "version": "0.64.0",
     "hash": "612744f2d3497cf8"
   },
   "area-chart-cumulative": {
-    "version": "0.64.0",
-    "hash": "0c61b38e999d8296"
+    "version": "0.79.0",
+    "hash": "bacdbae2804e8899"
   },
   "bar-chart-missions": {
-    "version": "0.64.0",
-    "hash": "cc694bc2a7595129"
+    "version": "0.79.0",
+    "hash": "94aade0ba0fed0ea"
   },
   "bar-chart-ranked": {
-    "version": "0.64.0",
-    "hash": "8c19ef024e84c1ee"
+    "version": "0.79.0",
+    "hash": "b0547236150277b9"
   },
   "bar-chart-stacked": {
-    "version": "0.64.0",
-    "hash": "84392e591094222d"
+    "version": "0.79.0",
+    "hash": "3a4ebb2064617db3"
   },
   "bar-chart-variance": {
-    "version": "0.64.0",
-    "hash": "61911af46e29e5df"
+    "version": "0.79.0",
+    "hash": "80aafd33a56d481e"
   },
   "sparkline-robot-list": {
     "version": "0.64.0",
@@ -860,8 +860,8 @@
     "hash": "ff625ae7cee0a8ea"
   },
   "histogram-battery": {
-    "version": "0.64.0",
-    "hash": "3af500bc3590ad5c"
+    "version": "0.79.0",
+    "hash": "7c102c7e8dc51df2"
   },
   "app-shell-mobile-tabs": {
     "version": "0.64.0",
