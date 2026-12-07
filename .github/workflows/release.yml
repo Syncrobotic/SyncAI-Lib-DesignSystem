@@ -1,6 +1,7 @@
 name: release
 # When main carries a package.json version that has no tag yet, tag it vX.Y.Z and publish a GitHub Release
 # whose notes are that version's CHANGELOG section. Bumping the version (and writing its CHANGELOG section) is the release.
+# Every push to main also publishes Storybook to GitHub Pages (the storybook job).
 on:
   push:
     branches: [main]

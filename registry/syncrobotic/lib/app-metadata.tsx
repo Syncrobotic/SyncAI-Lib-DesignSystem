@@ -7,7 +7,7 @@
 import type { Metadata, MetadataRoute } from "next"
 import { ImageResponse } from "next/og"
 
-/** What every helper here needs to know about the product. `locale` is Open Graph's form, such as "en_US" or "zh_TW". */
+/** What every helper here needs to know about the product. `locale` is Open Graph's form, "en_US" (the default) or "zh_TW". */
 export type AppInfo = {
   name: string
   description: string
@@ -83,7 +83,8 @@ const needsCjk = (text: string) => /[^\u0000-ɏ -⁯]/.test(text)
 /**
  * Noto Sans TC, cut down by Google Fonts to the glyphs in `text`, for next/og (which takes TrueType, the type Google
  * serves a client with no browser user agent). It covers Traditional and Simplified Chinese and Japanese kana.
- * shortcut: fetched at render time, so a card built offline falls back to Geist; ship a font file if that matters.
+ * It is fetched when the card renders (at build time for a static card), so a build without network falls back to
+ * Geist; ship a font file and pass it to ImageResponse if that matters.
  */
 export async function cjkFonts(text: string): Promise<OgFont[]> {
   const load = async (weight: 400 | 700) => {

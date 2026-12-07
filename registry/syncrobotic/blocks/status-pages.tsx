@@ -1,4 +1,4 @@
-// @syncrobotic/status-pages v0.64.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
+// @syncrobotic/status-pages v0.81.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
 "use client"
 
 import * as React from "react"
@@ -118,6 +118,7 @@ export const defaultNotFoundPageLabels: NotFoundPageLabels = {
 /** Its words, to translate them (notFoundPageLabels in labels-zh-tw). */
 type Labelled<L> = { labels?: Partial<L> }
 
+/** 404, also for a record in another tenant, so its existence is never confirmed. */
 export function NotFoundPage({ labels, primary, secondary, ...props }: PageProps & Labelled<NotFoundPageLabels>) {
   const l = { ...defaultNotFoundPageLabels, ...labels }
   return (
@@ -245,6 +246,7 @@ export const defaultOfflinePageLabels: OfflinePageLabels = {
   primary: "Retry now",
 }
 
+/** No connection: what still works without it, and a retry; it reconnects on its own. */
 export function OfflinePage({ labels, primary, ...props }: PageProps & Labelled<OfflinePageLabels>) {
   const l = { ...defaultOfflinePageLabels, ...labels }
   return (

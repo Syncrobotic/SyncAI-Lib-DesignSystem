@@ -771,8 +771,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: RosTimeoutError, RosServiceError and RosConnectionError each say when they are thrown and what to do: check before calling again, show the reason, or wait for the reconnect. The code is unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -1916,8 +1921,13 @@
         }
       ],
       "meta": {
-        "version": "0.80.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: `loading` says that with `asChild` there is no spinner, only the busy and disabled attributes. The code is unchanged."
+          },
           {
             "version": "0.80.0",
             "date": "2026-12-07",
@@ -7875,8 +7885,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.80.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: a zoom comment no longer says the picture always covers the frame, which 1:1 of a small picture (0.80.0) made untrue. The code is unchanged."
+          },
           {
             "version": "0.80.0",
             "date": "2026-12-07",
@@ -13513,10 +13528,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.81.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: NotFoundPage and OfflinePage have a doc comment, like the other pages, so the API reference describes them. The code is unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13613,8 +13633,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "The workflow no longer says data blocks bring a sample app shell: a block installs its content alone, and its -demo item adds the shell."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",

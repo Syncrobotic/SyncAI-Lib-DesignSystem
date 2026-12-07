@@ -35,9 +35,8 @@ const preview: Preview = {
         if (more) document.documentElement.dataset.contrast = "more"
         else delete document.documentElement.dataset.contrast
       }, [dark, more])
-      // Phone width, so components are judged at the size they ship at. The frame is at most 390 px rather than exactly
-      // 390 px: a fixed width plus the 16 px padding made the page 16 px wider than a 390 px phone, so every story
-      // scrolled sideways there. The story screenshots run at 422 px (390 plus the padding), where it is still 390 px.
+      // Phone width, so components are judged at the size they ship at. At most 390 px, not exactly: with the 16 px
+      // padding a fixed 390 would overflow a 390 px phone. The story screenshots run at 422 px, where it is 390 px.
       // A whole-page shell (`frame: "page"`) takes the window's width, so a wider window shows its desktop layout whole.
       const page = ctx.parameters.frame === "page"
       return (

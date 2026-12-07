@@ -1,7 +1,7 @@
 # Dependency updates, as pull requests into dev (the branch every change starts from).
 # Minor and patch updates come grouped, one pull request a week per ecosystem, so CI checks them together.
 # Majors come one at a time: each is a migration, and for packages the registry items import it changes what
-# products install, so it needs a changelog entry and a version bump (CONTRIBUTING, "Versions").
+# products install, so it needs a changelog entry and a version bump (CONTRIBUTING, "Adding a component").
 version: 2
 updates:
   - package-ecosystem: npm
