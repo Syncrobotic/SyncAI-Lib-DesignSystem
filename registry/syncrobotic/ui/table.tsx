@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.78.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.79.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -46,12 +46,14 @@ export function scrollFadeMask(
   /** Where the start fade begins (a CSS length), so a sticky column or header before it stays solid. */
   startAt?: string,
   axis: "x" | "y" = "x",
+  /** How far each fade runs (a CSS length). */
+  size = "2rem",
 ): React.CSSProperties | undefined {
   if (!start && !end) return undefined
   const from = startAt
-    ? `black ${startAt}, transparent ${startAt}, black calc(${startAt} + 2rem)`
-    : "transparent, black 2rem"
-  const image = `linear-gradient(to ${axis === "x" ? "right" : "bottom"}, ${start ? from : "black, black"}, ${end ? "black calc(100% - 2rem), transparent" : "black"})`
+    ? `black ${startAt}, transparent ${startAt}, black calc(${startAt} + ${size})`
+    : `transparent, black ${size}`
+  const image = `linear-gradient(to ${axis === "x" ? "right" : "bottom"}, ${start ? from : "black, black"}, ${end ? `black calc(100% - ${size}), transparent` : "black"})`
   return { maskImage: image, WebkitMaskImage: image }
 }
 
@@ -78,6 +80,7 @@ export function Table({
   flush,
   stickyFirstColumn,
   maxHeight,
+  fadeSize = "2rem",
   label,
   labels,
   ...props
@@ -104,6 +107,11 @@ export function Table({
    * fading at the top (under the header) and the bottom while rows are hidden there.
    */
   maxHeight?: string
+  /**
+   * How far each fade runs (a CSS length, default `"2rem"`). With tall rows, one row's height (`"var(--h-row)"`, or
+   * the row's own) fades a whole row rather than its first line.
+   */
+  fadeSize?: string
   /** Names the scrolling region (a Tab stop). Defaults to the table's `aria-label`, then its caption. */
   label?: string
   labels?: Partial<TableLabels>
@@ -156,8 +164,8 @@ export function Table({
     ro.observe(head)
     return () => ro.disconnect()
   })
-  const across = scrollFadeMask(edges, stickyFirstColumn ? "var(--fade-start, 0px)" : undefined)
-  const down = maxHeight ? scrollFadeMask(rows, "var(--fade-top, 0px)", "y") : undefined
+  const across = scrollFadeMask(edges, stickyFirstColumn ? "var(--fade-start, 0px)" : undefined, "x", fadeSize)
+  const down = maxHeight ? scrollFadeMask(rows, "var(--fade-top, 0px)", "y", fadeSize) : undefined
   // Both ways at once: each gradient keeps what it keeps, so the two masks intersect.
   const mask =
     across && down
