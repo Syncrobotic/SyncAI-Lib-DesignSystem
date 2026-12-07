@@ -137,7 +137,7 @@
     "@eslint/compat": "^2.1.1",
     "@hookform/resolvers": "^7.0.9",
     "@playwright/test": "^1.49.1",
-    "@storybook/addon-a11y": "^10.6.9",
+    "@storybook/addon-a11y": "^11.0.2",
     "@storybook/react-vite": "^10.6.9",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.0.0",
