@@ -7074,6 +7074,10 @@
         {
           "path": "registry/syncrobotic/ui/scroll-area.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/syncrobotic/ui/scroll-fade.tsx",
+          "type": "registry:ui"
         }
       ],
       "meta": {

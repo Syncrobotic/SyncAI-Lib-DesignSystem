@@ -13021,6 +13021,13 @@
  ],
  "scroll-area": [
   {
+   "name": "ScrollFade",
+   "props": [],
+   "inherits": [
+    "<div>"
+   ]
+  },
+  {
    "name": "ScrollArea",
    "props": [
     {
@@ -13043,13 +13050,6 @@
    ],
    "inherits": [
     "Radix ScrollArea.Root"
-   ]
-  },
-  {
-   "name": "ScrollFade",
-   "props": [],
-   "inherits": [
-    "<div>"
    ]
   },
   {

@@ -377,7 +377,7 @@
   },
   "dialog": {
     "version": "0.78.0",
-    "hash": "79de3b9181af4fa8"
+    "hash": "933ca4c1e7d10c74"
   },
   "alert-dialog": {
     "version": "0.64.0",
@@ -389,7 +389,7 @@
   },
   "sheet": {
     "version": "0.78.0",
-    "hash": "5a35aed4420f345a"
+    "hash": "1e4c17cd9dad3f88"
   },
   "popover": {
     "version": "0.64.0",
@@ -441,7 +441,7 @@
   },
   "scroll-area": {
     "version": "0.78.0",
-    "hash": "d85918514aa15872"
+    "hash": "efaca964a9a40232"
   },
   "toggle-group": {
     "version": "0.64.0",
@@ -673,7 +673,7 @@
   },
   "action-rail-shell": {
     "version": "0.78.0",
-    "hash": "c2f1f192a2b7d77d"
+    "hash": "745338952f2260c3"
   },
   "console-overview": {
     "version": "0.73.0",

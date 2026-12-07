@@ -15,7 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
-import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-area"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"

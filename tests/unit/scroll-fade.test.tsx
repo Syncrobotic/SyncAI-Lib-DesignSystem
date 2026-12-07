@@ -1,6 +1,6 @@
 import { cleanup, render } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
-import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-area"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 
 afterEach(cleanup)
 

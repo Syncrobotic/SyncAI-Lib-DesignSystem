@@ -5,7 +5,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-area"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 
 /**
  * A short decision or form that needs an answer before you go on, in a panel over the page. Focus stays inside until it

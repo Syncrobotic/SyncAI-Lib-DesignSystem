@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
-import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-area"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 
 /**
  * A panel that slides in and floats 8 px from the screen's edges: a bottom sheet with a grab handle on phones, a side
