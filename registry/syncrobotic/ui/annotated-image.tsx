@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.79.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.80.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -491,7 +491,7 @@ type AnnotatedImageProps = {
    * Zoom and pan in place, on the same picture, with the pointer over it and no click first: a mouse wheel and a pinch
    * (Ctrl / ⌘ + wheel, or Safari's gesture) zoom around the pointer, a trackpad's two-finger move pans a zoomed picture
    * (on a fitted one it scrolls the page), a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far
-   * past the fitted size it zooms (default 8); 1:1 is always reachable. `wheel` pins what a plain wheel does: `"zoom"`,
+   * past the fitted size it zooms (default 8); 1:1 is always reachable, and shows a picture smaller than the frame at its own pixels, centred. `wheel` pins what a plain wheel does: `"zoom"`,
    * `"pan"`, or `"auto"` (default), which tells a mouse from a trackpad. Off by default.
    */
   zoom?: boolean | { max?: number; wheel?: "zoom" | "pan" | "auto" }
@@ -878,13 +878,14 @@ export function AnnotatedImage({
   }
   const setView = (next: Pick<ZoomView, "k" | "x" | "y">, glide: boolean) => {
     const w = frameWidth()
-    const k = clamp(next.k, 1, ceilingNow())
+    // Fitted is the floor, except 1:1 of a picture smaller than the frame: it shows at its own pixels, centred.
+    const k = clamp(next.k, Math.min(1, w ? width / w : 1), ceilingNow())
     const half = 0.5 / k
     const v = {
       src,
       k,
-      x: clamp(next.x, half, 1 - half),
-      y: clamp(next.y, half, 1 - half),
+      x: k <= 1 ? 0.5 : clamp(next.x, half, 1 - half),
+      y: k <= 1 ? 0.5 : clamp(next.y, half, 1 - half),
       glide,
       ceiling: ceilingNow(),
     }
@@ -900,7 +901,8 @@ export function AnnotatedImage({
   const moveView = (factor: number, from: [number, number], to: [number, number], glide: boolean) => {
     const v = viewRef.current
     if (![factor, ...from, ...to].every(Number.isFinite)) return
-    const k = clamp(v.k * factor, 1, ceilingNow())
+    // Never below fitted, nor below a smaller 1:1 already shown: zooming in from there grows from where it is.
+    const k = clamp(v.k * factor, Math.min(1, v.k), ceilingNow())
     setView(
       { k, x: v.x + (from[0] - 0.5) / v.k - (to[0] - 0.5) / k, y: v.y + (from[1] - 0.5) / v.k - (to[1] - 0.5) / k },
       glide,

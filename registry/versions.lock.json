@@ -124,12 +124,12 @@
     "hash": "067bc79370b5f293"
   },
   "skeleton": {
-    "version": "0.53.0",
-    "hash": "791ecec7fe7a54df"
+    "version": "0.80.0",
+    "hash": "fe89b5388e78e17f"
   },
   "button": {
-    "version": "0.77.0",
-    "hash": "1b328625f5634e7b"
+    "version": "0.80.0",
+    "hash": "b838e3c879c72fd8"
   },
   "geo-map": {
     "version": "0.73.0",
@@ -484,16 +484,16 @@
     "hash": "c0a567d6d9663135"
   },
   "annotated-image": {
-    "version": "0.79.0",
-    "hash": "708026feacf2331a"
+    "version": "0.80.0",
+    "hash": "0aebb38a4400d4c6"
   },
   "grounded-text": {
     "version": "0.64.0",
     "hash": "fa3f9090b3ff6044"
   },
   "media-player": {
-    "version": "0.64.0",
-    "hash": "3cd5cb656d12fa59"
+    "version": "0.80.0",
+    "hash": "e894a271400c062e"
   },
   "camera-feed": {
     "version": "0.64.0",

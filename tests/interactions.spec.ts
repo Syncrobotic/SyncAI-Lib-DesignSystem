@@ -202,3 +202,41 @@ test.describe("action rail column body (#619)", () => {
     expect(await fadesAt()).toEqual(["1.5rem", "0rem"])
   })
 })
+
+test("loading in place: the width and the label's place never change, one glyph at a time (#639)", async ({ page }) => {
+  await story(page, "actions--button-loading-in-place")
+  await page.waitForTimeout(500) // the spinner's 300 ms delay
+  const pairs = await page.locator("button[data-pair]").evaluateAll((bs) =>
+    bs.map((b) => {
+      const text = [...b.querySelectorAll("*"), b]
+        .flatMap((e) => [...e.childNodes])
+        .find((n) => n.nodeType === 3 && n.textContent!.trim())!
+      const range = document.createRange()
+      range.selectNodeContents(text)
+      const bx = b.getBoundingClientRect()
+      const glyphs = [...b.querySelectorAll("svg")].filter((s) => getComputedStyle(s).visibility === "visible")
+      return {
+        kind: b.getAttribute("data-pair"),
+        loading: b.getAttribute("aria-busy") === "true",
+        width: bx.width,
+        textX: range.getBoundingClientRect().x - bx.x,
+        textShown: getComputedStyle(text.parentElement!).visibility === "visible",
+        glyphs: glyphs.map((s) => s.getAttribute("role") ?? "icon"),
+      }
+    }),
+  )
+  expect(pairs).toHaveLength(12)
+  for (let i = 0; i < pairs.length; i += 2) {
+    const [rest, busy] = [pairs[i]!, pairs[i + 1]!]
+    expect(busy.loading).toBe(true)
+    expect(busy.width).toBe(rest.width)
+    expect(busy.textX).toBe(rest.textX)
+    if (rest.kind === "icon") {
+      expect([rest.glyphs, busy.glyphs]).toEqual([["icon"], ["status"]])
+      expect(busy.textShown).toBe(true)
+    } else {
+      expect([rest.glyphs, busy.glyphs]).toEqual([[], ["status"]])
+      expect(busy.textShown).toBe(false)
+    }
+  }
+})
