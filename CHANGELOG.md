@@ -2,10 +2,11 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## 0.80.1 · 2026-12-07
+## 0.81.0 · 2026-12-07
 
 ### Added
 
+- **`app-metadata` 0.81.0** (new, beta): the page info every product needs, from one install. It puts `app/icon.svg` (the mark on its dark tile) and `app/apple-icon.tsx` in place, and gives `ogCard({ name, title, line })` for `app/opengraph-image.tsx`, `appManifest(app)`, `siteMetadata(app)` for the root layout (a title template, Open Graph and Twitter defaults, and `noindex, nofollow, nocache` unless `public: true`) and `pageMeta(app, { title, description, path })`, which repeats the Open Graph fields Next drops when a page sets its own. A card with Chinese or Japanese text loads Noto Sans TC from Google Fonts, cut to its glyphs; offline it falls back to Geist. The docs site now uses it for its own icons, cards and manifest. Issue #646.
 - **Storybook online:** every story is now at https://syncrobotic.github.io/SyncAI-Lib-DesignSystem/, rebuilt from each release. Until now it ran only locally (`npm run storybook`).
 
 ### Changed
