@@ -16,12 +16,15 @@ updates:
         update-types: [minor, patch]
     # Held majors that are migrations, not bumps: @types/node follows the Node runtime (.nvmrc, 22), so its types never
     # offer an API Node 22 lacks; TypeScript 7 waits for typescript-eslint and a JS API (see 0.42.0). Each moves in its
-    # own pull request when we choose to.
+    # own pull request when we choose to. recharts past 3.11.1 changes what the legend and tooltip receive (4 chart tests
+    # fail): held until chart.tsx is adapted, then this entry goes.
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      - dependency-name: recharts
+        versions: [">3.11.1"]
     # Titles read build(deps): … and build(deps-dev): …, Conventional Commits like every other PR.
     commit-message:
       prefix: build
