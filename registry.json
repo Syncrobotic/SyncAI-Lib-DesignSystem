@@ -7838,8 +7838,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.79.0",
+        "version": "0.80.0",
         "changelog": [
+          {
+            "version": "0.80.0",
+            "date": "2026-12-07",
+            "note": "1:1 (Shift+0 and the button) shows a picture smaller than its frame at 100 %, centred, and the zoom level reads 100 %; before, it stayed fitted. Fitted is still the floor for the wheel, a pinch and zoom out; zoom in from a smaller 1:1 grows from there."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",

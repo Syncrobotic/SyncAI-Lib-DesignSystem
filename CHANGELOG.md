@@ -7,6 +7,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Fixed
 
 - **`button` 0.80.0:** a loading button never moves. After its 300 ms delay the spinner takes the leading icon's place (the icon keeps its box, hidden), so a button with an icon and words shows one glyph, not the spinner beside the icon; a button with words only shows the spinner over them, and they keep their width. The width and the label's place are the same before, during and after. Icon-only buttons are as before; `aria-busy` and the delay stay. This reaches every block that passes `loading` (about 60 buttons). Issue #639.
+- **`annotated-image` 0.80.0:** 1:1 (Shift+0 and the 1:1 button) shows a picture smaller than its frame at its own pixels, centred on the frame's ground, and the zoom level reads 100 %. It used to stay at the fitted size, upscaled, which blurs the judgement of whether a small object is really resolvable. Fitted stays the default and the floor for the wheel, a pinch and zoom out; zooming in from a smaller 1:1 grows from there. Issue #641.
 - **`skeleton` 0.80.0:** `LoadingLine` keeps its spinner's box during the 300 ms wait, so its words no longer jump when the spinner shows.
 - **`media-player` 0.80.0:** the loading and buffering pill stays hidden until its spinner shows, so a short buffer no longer flashes an empty box.
 
