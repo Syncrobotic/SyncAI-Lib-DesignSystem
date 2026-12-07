@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.77.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.80.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -44,7 +44,7 @@ export type ButtonProps = React.ComponentProps<"button"> &
     /** Render the child element (e.g. a link) with button styles. */
     asChild?: boolean
     /** Disables the button (no double submit) and shows a spinner after 300 ms, so quick actions never flash. It keeps its look:
-     *  busy is not unavailable. */
+     *  busy is not unavailable. The spinner takes the leading icon's place, or sits over the words; nothing moves. */
     loading?: boolean
   }
 
@@ -56,28 +56,67 @@ export type ButtonProps = React.ComponentProps<"button"> &
  */
 export function Button({ className, variant, size, asChild, loading, disabled, children, ...props }: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button"
-  // Icon-only: the spinner takes the icon's place once it shows, so the button keeps one glyph and its size.
-  const iconOnly = loading && (size === "icon" || size === "icon-sm")
+  const iconOnly = size === "icon" || size === "icon-sm"
+  // Loading never moves anything: the spinner takes a glyph's place once it shows (after its delay), and what it
+  // replaces stays in the layout, hidden, so the button keeps its width and the label its place.
+  const hideOnSpin = "has-[>[role=status]]:*:not-[[role=status]]:invisible"
+  let content: React.ReactNode = children
+  if (loading && !asChild) {
+    if (iconOnly) {
+      content = (
+        <>
+          <Spinner className={cn("absolute", size === "icon-sm" && "size-4")} />
+          {children}
+        </>
+      )
+    } else {
+      const [first, ...rest] = flat(children)
+      content = isIcon(first) ? (
+        // A leading icon: the spinner takes its box.
+        <>
+          <span data-slot="button-icon" className={cn("relative inline-flex", hideOnSpin)}>
+            <Spinner className="absolute inset-0 size-full" />
+            {first}
+          </span>
+          {rest}
+        </>
+      ) : (
+        // Words only: the spinner sits over their middle, and they keep their width.
+        <>
+          <Spinner className="absolute inset-0 m-auto size-4" />
+          <span data-slot="button-label" className="contents">
+            {children}
+          </span>
+        </>
+      )
+    }
+  }
   return (
     <Comp
       data-slot="button"
       className={cn(
         buttonVariants({ variant, size }),
-        iconOnly && "relative has-[>[role=status]]:*:not-[[role=status]]:invisible",
+        loading && !asChild && (iconOnly ? cn("relative", hideOnSpin) : "relative"),
+        loading && !asChild && !iconOnly && "has-[>[role=status]]:[&>[data-slot=button-label]]:invisible",
         className,
       )}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {asChild ? (
-        children
-      ) : (
-        <>
-          {loading && <Spinner className={iconOnly ? cn("absolute", size === "icon-sm" && "size-4") : "size-4"} />}
-          {children}
-        </>
-      )}
+      {content}
     </Comp>
   )
+}
+
+/** The children with fragments opened, so `<>{icon}{label}</>` still starts with its icon. */
+function flat(children: React.ReactNode): React.ReactNode[] {
+  return React.Children.toArray(children).flatMap((c) =>
+    React.isValidElement<{ children?: React.ReactNode }>(c) && c.type === React.Fragment ? flat(c.props.children) : [c],
+  )
+}
+
+/** An icon component (lucide's, or an `<svg>`) rather than words or a wrapper of them. */
+function isIcon(node: React.ReactNode) {
+  return React.isValidElement(node) && (typeof node.type !== "string" || node.type === "svg")
 }

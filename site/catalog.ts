@@ -652,6 +652,7 @@ const entries: Record<string, Entry> = {
       "44 px is the default. 36 px (sm) is for a mouse only: on a touch screen it is 44 px by itself. 48 px for a page's main action.",
       "Name the result (“Delete route”), not the mechanism (“OK”, “Submit”).",
       "Disabled says why, next to it or in the hint (“Robot offline: cannot dispatch”). Its words stay readable: filled buttons become a grey block; outline and destructive keep their outline with text-disabled; never opacity.",
+      "Busy is `loading`, never a Spinner of your own in the button: after 300 ms the spinner takes the leading icon's place, or sits over the words (an icon-only button: over its icon). Nothing moves: the width and the label's place stay the same before, during and after.",
     ],
   },
   "segmented-control": {
@@ -866,6 +867,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "display", prefix: "Spinner" },
     rules: [
       "Waits 300 ms before it appears. Work that finishes sooner never flashes a spinner.",
+      "Keep its box while it waits: in a fixed glyph slot (`grid size-4 place-items-center`) beside words, so they never move when it shows; a box around it alone (a scrim pill) hides until it shows. In a button, use the button's `loading`.",
       "Prefer Skeleton when you know the shape of what is loading.",
       "In the text's colour, muted beside a label, never blue: waiting is not a process the person can follow. Blue belongs to Progress and to a running state's shape (a Trace step, a route being driven).",
     ],
