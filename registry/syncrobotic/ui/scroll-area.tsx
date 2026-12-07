@@ -1,9 +1,12 @@
-// @syncrobotic/scroll-area v0.64.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
+// @syncrobotic/scroll-area v0.78.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
 "use client"
 
 import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
+import { useHiddenEdges } from "@/registry/syncrobotic/ui/scroll-fade"
+
+export { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 
 /**
  * A bounded region with a thin themed scrollbar, vertical, horizontal or both, with optional fading edges. `fade`
@@ -63,32 +66,6 @@ export function ScrollArea({
       <ScrollAreaPrimitive.Corner />
     </ScrollAreaPrimitive.Root>
   )
-}
-
-/** Which ends of the viewport still hide content along `axis` (null: not watched). */
-function useHiddenEdges(ref: React.RefObject<HTMLDivElement | null>, axis: "x" | "y" | null) {
-  const [edges, setEdges] = React.useState({ start: false, end: false })
-  React.useEffect(() => {
-    const el = ref.current
-    if (!el || !axis) return
-    const update = () => {
-      const pos = axis === "x" ? el.scrollLeft : el.scrollTop
-      const max = axis === "x" ? el.scrollWidth - el.clientWidth : el.scrollHeight - el.clientHeight
-      const start = pos > 1
-      const end = pos < max - 1
-      setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
-    }
-    update()
-    el.addEventListener("scroll", update, { passive: true })
-    const ro = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update)
-    ro?.observe(el)
-    if (el.firstElementChild) ro?.observe(el.firstElementChild)
-    return () => {
-      el.removeEventListener("scroll", update)
-      ro?.disconnect()
-    }
-  }, [ref, axis])
-  return edges
 }
 
 export function ScrollBar({

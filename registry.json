@@ -4714,8 +4714,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.78.0",
         "changelog": [
+          {
+            "version": "0.78.0",
+            "date": "2026-12-07",
+            "note": "`maxHeight`: past it the rows scroll under a header that stays put, fading at the top (from under the header) and at the bottom while rows are hidden there; it combines with the sideways fade and `stickyFirstColumn`. `useScrollEdges` and `scrollFadeMask` take an `axis` (#620)."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -6012,7 +6017,8 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn"
+        "@syncrobotic/cn",
+        "@syncrobotic/scroll-area"
       ],
       "files": [
         {
@@ -6021,8 +6027,13 @@
         }
       ],
       "meta": {
-        "version": "0.66.0",
+        "version": "0.78.0",
         "changelog": [
+          {
+            "version": "0.78.0",
+            "date": "2026-12-07",
+            "note": "`DialogBody`: the part of a long dialog that scrolls under its header and above its footer, with fading edges. A dialog with one is at most the screen's height less 16 px above and below (#621)."
+          },
           {
             "version": "0.66.0",
             "date": "2026-12-02",
@@ -6181,7 +6192,8 @@
         "radix-ui@^1"
       ],
       "registryDependencies": [
-        "@syncrobotic/cn"
+        "@syncrobotic/cn",
+        "@syncrobotic/scroll-area"
       ],
       "files": [
         {
@@ -6190,8 +6202,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.78.0",
         "changelog": [
+          {
+            "version": "0.78.0",
+            "date": "2026-12-07",
+            "note": "`SheetBody`: the part of the sheet that scrolls, between a header and a footer that stay put, with fading edges. It flexes, so it works in a bottom sheet that has only a max height (#621)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7057,11 +7074,20 @@
         {
           "path": "registry/syncrobotic/ui/scroll-area.tsx",
           "type": "registry:ui"
+        },
+        {
+          "path": "registry/syncrobotic/ui/scroll-fade.tsx",
+          "type": "registry:ui"
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.78.0",
         "changelog": [
+          {
+            "version": "0.78.0",
+            "date": "2026-12-07",
+            "note": "`ScrollFade`: a box that scrolls top to bottom with the browser's scrollbar, fading an edge while content is hidden past it. It needs no set height, so as a flex child it fills a column with only a max height (#621)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11568,7 +11594,8 @@
         "@syncrobotic/inline-edit",
         "@syncrobotic/tooltip",
         "@syncrobotic/resizable",
-        "@syncrobotic/use-reduced-motion"
+        "@syncrobotic/use-reduced-motion",
+        "@syncrobotic/scroll-area"
       ],
       "files": [
         {
@@ -11577,10 +11604,15 @@
         }
       ],
       "meta": {
-        "version": "0.77.0",
+        "version": "0.78.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.78.0",
+            "date": "2026-12-07",
+            "note": "A column's body fades its top or bottom edge while rows are hidden past it, from 1024 px where it scrolls on its own (#619)."
+          },
           {
             "version": "0.77.0",
             "date": "2026-12-06",

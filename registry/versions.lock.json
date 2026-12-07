@@ -312,8 +312,8 @@
     "hash": "f586c7e4d17d0600"
   },
   "table": {
-    "version": "0.74.0",
-    "hash": "cebdb0def90540a4"
+    "version": "0.78.0",
+    "hash": "a2549ce5e65318b4"
   },
   "responsive-table": {
     "version": "0.74.0",
@@ -376,8 +376,8 @@
     "hash": "173293d1b87f0afd"
   },
   "dialog": {
-    "version": "0.66.0",
-    "hash": "8c6b347a47543fae"
+    "version": "0.78.0",
+    "hash": "933ca4c1e7d10c74"
   },
   "alert-dialog": {
     "version": "0.64.0",
@@ -388,8 +388,8 @@
     "hash": "9d319bc38b5c8bfb"
   },
   "sheet": {
-    "version": "0.64.0",
-    "hash": "3988a867cf3aae17"
+    "version": "0.78.0",
+    "hash": "1e4c17cd9dad3f88"
   },
   "popover": {
     "version": "0.64.0",
@@ -440,8 +440,8 @@
     "hash": "53df95c7c04e30b9"
   },
   "scroll-area": {
-    "version": "0.64.0",
-    "hash": "3418a94821ec5e0e"
+    "version": "0.78.0",
+    "hash": "efaca964a9a40232"
   },
   "toggle-group": {
     "version": "0.64.0",
@@ -672,8 +672,8 @@
     "hash": "0b9bad0282f53850"
   },
   "action-rail-shell": {
-    "version": "0.77.0",
-    "hash": "7facb5b969041758"
+    "version": "0.78.0",
+    "hash": "745338952f2260c3"
   },
   "console-overview": {
     "version": "0.73.0",

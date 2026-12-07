@@ -1,10 +1,11 @@
-// @syncrobotic/dialog v0.66.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
+// @syncrobotic/dialog v0.78.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
 "use client"
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 
 /**
  * A short decision or form that needs an answer before you go on, in a panel over the page. Focus stays inside until it
@@ -88,6 +89,8 @@ export function DialogContent({
         data-size={size === "default" ? undefined : size}
         className={cn(
           "fixed inset-x-4 top-1/2 z-50 mx-auto flex -translate-y-1/2 flex-col gap-4",
+          // With a DialogBody: never taller than the screen less 16 px above and below, so the body is what scrolls.
+          "has-[>[data-slot=dialog-body]]:max-h-[calc(100dvh-var(--spacing)*8)]",
           dialogSizes[size],
           "rounded-lg bg-popover p-6 text-popover-foreground shadow-overlay ring-1 ring-border",
           "data-[state=closed]:animate-disappear data-[state=open]:animate-appear",
@@ -111,6 +114,14 @@ export function DialogContent({
 
 export function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="dialog-header" className={cn("flex flex-col gap-2 pr-8", className)} {...props} />
+}
+
+/**
+ * The part of a long dialog that scrolls: between the header and the footer, which stay put, with an edge that fades
+ * while content is hidden past it.
+ */
+export function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return <ScrollFade data-slot="dialog-body" className={cn("-mx-6 flex-1 px-6", className)} {...props} />
 }
 
 export function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {

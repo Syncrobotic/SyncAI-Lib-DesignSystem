@@ -2,6 +2,19 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.78.0 · 2026-12-07
+
+### Added
+
+- **`scroll-area` 0.78.0:** `ScrollFade`, a box that scrolls top to bottom with the browser's own scrollbar and fades an edge while content is hidden past it. Unlike `ScrollArea` it needs no set height: as a flex child it fills a column that has only a max height. It is a Tab stop only while it scrolls and holds no control (so a sheet still opens on its first field), and the fade steps aside while it has keyboard focus, so the focus ring is whole.
+- **`sheet` 0.78.0:** `SheetBody`, the part of a sheet that scrolls. The title and `SheetFooter` stay put, and an edge fades while rows are hidden past it. It flexes rather than taking 100 %, so it works in a bottom sheet with only a max height. Issue #621.
+- **`dialog` 0.78.0:** `DialogBody`, the same for a long dialog: the header and footer stay put while it scrolls. A dialog with a `DialogBody` is at most the screen's height less 16 px above and below; dialogs without one are unchanged. Issue #621.
+- **`table` 0.78.0:** `maxHeight` (a CSS length). Past it the rows scroll under a header that stays put; the top fade starts under the header and the bottom fades while rows are hidden there. It works with the sideways fade and `stickyFirstColumn`. `useScrollEdges` and `scrollFadeMask` take an `axis` (`"x"` by default). Issue #620.
+
+### Changed
+
+- **`action-rail-shell` 0.78.0:** a column's body fades its top or bottom edge while rows are hidden past it, from 1024 px where it scrolls on its own. Nothing to pass. Issue #619.
+
 ## 0.77.0 · 2026-12-06
 
 ### Changed

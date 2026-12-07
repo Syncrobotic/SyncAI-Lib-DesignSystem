@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.77.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.78.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/syncrobotic/ui/dropdown-menu"
 import { InlineEdit } from "@/registry/syncrobotic/ui/inline-edit"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-fade"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/syncrobotic/ui/tooltip"
 import { Kbd, KbdGroup, useModKey } from "@/registry/syncrobotic/ui/kbd"
 import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
@@ -630,12 +631,10 @@ export function ActionRailShell({
       <ActionRailColumnHeader id={id} title={c.title}>
         {c.actions}
       </ActionRailColumnHeader>
-      <div
-        data-slot="action-rail-column-body"
-        className="p-4 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain"
-      >
+      {/* Scrolls on its own from 1024 px, fading an edge while rows are hidden past it; below, the page scrolls. */}
+      <ScrollFade data-slot="action-rail-column-body" className="p-4 max-lg:overflow-visible lg:flex-1">
         {c.children}
-      </div>
+      </ScrollFade>
     </>
   )
 
