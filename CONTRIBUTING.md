@@ -1,6 +1,6 @@
 # Contributing
 
-How to work on the design system: setup, the checks, adding a component, and how a change reaches a release. How work is chosen and reviewed is in [ROADMAP.md](ROADMAP.md).
+How to work on the design system: setup, the checks, adding a component, and how a change reaches a release. How work flows from issue to release, and what is still open, is in [ROADMAP.md](ROADMAP.md).
 
 ## Setup
 
