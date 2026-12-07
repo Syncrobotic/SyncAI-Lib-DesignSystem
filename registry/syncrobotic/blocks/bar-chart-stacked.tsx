@@ -1,4 +1,4 @@
-// @syncrobotic/bar-chart-stacked v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-stacked --overwrite
+// @syncrobotic/bar-chart-stacked v0.79.0 · update: npx shadcn add @syncrobotic/bar-chart-stacked --overwrite
 "use client"
 
 import * as React from "react"
@@ -76,7 +76,7 @@ export function BarChartStacked() {
               fill="var(--color-idle)"
               stroke="var(--card)"
               strokeWidth={2}
-              radius={[4, 4, 0, 0]}
+              radius={[8, 8, 0, 0]}
               maxBarSize={32}
               {...chartMotion}
             />

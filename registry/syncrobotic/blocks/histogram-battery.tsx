@@ -1,4 +1,4 @@
-// @syncrobotic/histogram-battery v0.64.0 · update: npx shadcn add @syncrobotic/histogram-battery --overwrite
+// @syncrobotic/histogram-battery v0.79.0 · update: npx shadcn add @syncrobotic/histogram-battery --overwrite
 "use client"
 
 import * as React from "react"
@@ -119,7 +119,7 @@ export function HistogramBattery() {
             />
             <YAxis {...chartAxis} allowDecimals={false} width={32} />
             <ChartTooltip labelFormatter={rangeOf} />
-            <Bar dataKey="n" fill="var(--color-n)" radius={[2, 2, 0, 0]} {...chartMotion}>
+            <Bar dataKey="n" fill="var(--color-n)" radius={[4, 4, 0, 0]} {...chartMotion}>
               {data.map((d) => (
                 <Cell key={d.mid} fill={d.low ? "var(--warning)" : "var(--color-n)"} />
               ))}
@@ -139,8 +139,14 @@ export function HistogramBattery() {
           </BarChart>
         </ChartContainer>
       ) : (
-        <div className="flex flex-col gap-2">
-          <ChartTable data={data} x="range" xLabel="Battery at docking" config={config} />
+        <div className="flex h-56 flex-col gap-2">
+          <ChartTable
+            className="h-auto min-h-0 flex-1"
+            data={data}
+            x="range"
+            xLabel="Battery at docking"
+            config={config}
+          />
           <p className="text-xs text-muted-foreground tabular-nums">
             Each bin includes its lower edge, not its upper; the last includes 100 %. Median {med} % · {lowCount} below{" "}
             {LOW} %

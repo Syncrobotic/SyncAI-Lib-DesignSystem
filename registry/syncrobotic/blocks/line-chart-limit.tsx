@@ -1,4 +1,4 @@
-// @syncrobotic/line-chart-limit v0.64.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
+// @syncrobotic/line-chart-limit v0.79.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
 "use client"
 
 import * as React from "react"
@@ -91,6 +91,7 @@ export function LineChartLimit() {
               }}
             />
             <Line
+              type="monotone"
               dataKey="temp"
               stroke="var(--color-temp)"
               strokeWidth={2}
@@ -101,8 +102,8 @@ export function LineChartLimit() {
           </LineChart>
         </ChartContainer>
       ) : (
-        <div className="flex flex-col gap-2">
-          <ChartTable data={data} x="t" xLabel="Time" config={config} />
+        <div className="flex h-48 flex-col gap-2">
+          <ChartTable className="h-auto min-h-0 flex-1" data={data} x="t" xLabel="Time" config={config} />
           <p className="text-xs text-muted-foreground tabular-nums">
             Limit {limit} °C{overAt.length > 0 && ` · over it at ${overAt.join(", ")}`}
           </p>

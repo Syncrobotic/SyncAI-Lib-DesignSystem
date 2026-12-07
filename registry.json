@@ -4911,8 +4911,13 @@
         }
       ],
       "meta": {
-        "version": "0.69.0",
+        "version": "0.79.0",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Rounder: every line and area curve has rounded joins, and the doc rule asks for smooth lines (`type=\"monotone\"`) and 8 px bar ends. `ChartTable` is `h-64`, as tall as `ChartContainer` (was at most 256 px): give it the chart's height when the chart has another."
+          },
           {
             "version": "0.69.0",
             "date": "2026-12-03",
@@ -13712,10 +13717,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13765,10 +13775,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13832,10 +13847,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13909,10 +13929,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14038,10 +14063,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Smooth lines (`type=\"monotone\"`, through every point, never past the data) with rounded joins, as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14110,10 +14140,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14172,10 +14207,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14234,10 +14274,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14296,10 +14341,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bars with 8 px rounded data ends (were 4 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14999,10 +15049,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.79.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.79.0",
+            "date": "2026-12-07",
+            "note": "Bins with 4 px rounded tops (were 2 px), as the radius scale asks. The table view is as tall as the chart, so switching keeps the card's height."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
