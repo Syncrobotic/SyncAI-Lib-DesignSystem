@@ -48,6 +48,7 @@ import {
 } from "@/registry/syncrobotic/ui/command"
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -78,6 +79,7 @@ import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { Popover, PopoverContent, PopoverTrigger } from "@/registry/syncrobotic/ui/popover"
 import {
   Sheet,
+  SheetBody,
   SheetClose,
   SheetContent,
   SheetDescription,
@@ -837,5 +839,62 @@ export const CommandDestructive: S = {
         </CommandGroup>
       </CommandList>
     </Command>
+  ),
+}
+
+const events = Array.from({ length: 24 }, (_, i) => ({
+  t: `${String(14 - Math.floor(i / 4)).padStart(2, "0")}:${String((i * 13) % 60).padStart(2, "0")}`,
+  e: ["Patrol started", "Door 3 checked", "Battery at 60 %", "Obstacle cleared"][i % 4]!,
+}))
+const EventRows = () => (
+  <ol className="flex flex-col">
+    {events.map((r, i) => (
+      <li key={i} className="flex justify-between border-b border-border py-2 text-sm last:border-0">
+        <span>{r.e}</span>
+        <span className="text-muted-foreground tabular-nums">{r.t}</span>
+      </li>
+    ))}
+  </ol>
+)
+
+/** A long sheet: the title and the actions stay put while SheetBody scrolls, fading an edge while rows are hidden past it. */
+export const SheetScrollingBody: S = {
+  render: () => (
+    <Sheet defaultOpen>
+      <SheetContent side="end">
+        <SheetHeader>
+          <SheetTitle>Patrol dog 7F3A</SheetTitle>
+          <SheetDescription>Today's events</SheetDescription>
+        </SheetHeader>
+        <SheetBody>
+          <EventRows />
+        </SheetBody>
+        <SheetFooter>
+          <SheetClose asChild>
+            <Button>Done</Button>
+          </SheetClose>
+        </SheetFooter>
+      </SheetContent>
+    </Sheet>
+  ),
+}
+
+/** A long dialog: the header and the footer stay put while DialogBody scrolls, with fading edges. */
+export const DialogScrollingBody: S = {
+  render: () => (
+    <Dialog defaultOpen>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Today's events</DialogTitle>
+          <DialogDescription>Patrol dog 7F3A</DialogDescription>
+        </DialogHeader>
+        <DialogBody>
+          <EventRows />
+        </DialogBody>
+        <DialogFooter>
+          <Button>Done</Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   ),
 }

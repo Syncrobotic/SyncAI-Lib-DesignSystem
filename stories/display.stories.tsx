@@ -208,6 +208,34 @@ export const TableDefault: S = {
   ),
 }
 
+/** `maxHeight`: past it the rows scroll under a header that stays put, fading at the top (under the header) and the bottom. */
+export const TableScrollingRows: S = {
+  render: () => (
+    <Table maxHeight="16rem" label="Robots">
+      <TableHeader>
+        <TableRow>
+          <TableHead>Robot</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead className="text-right">Battery</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {Array.from({ length: 16 }, (_, i) => (
+          <TableRow key={i}>
+            <TableCell className="font-medium">{(0x7f3a + i * 97).toString(16).toUpperCase()}</TableCell>
+            <TableCell>
+              <InlineStatus status={i % 5 === 2 ? "warning" : "normal"}>
+                {i % 5 === 2 ? "Low battery" : "Docked"}
+              </InlineStatus>
+            </TableCell>
+            <TableCell className="text-right">{100 - ((i * 17) % 90)} %</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+}
+
 /** A row's actions: a ghost ⋯ in TableActionsCell, named after its row ("More actions for Patrol dog 7F3A"). */
 export const TableRowActions: S = {
   render: () => (

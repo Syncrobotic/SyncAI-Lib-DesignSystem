@@ -1,9 +1,10 @@
-// @syncrobotic/sheet v0.64.0 · update: npx shadcn add @syncrobotic/sheet --overwrite
+// @syncrobotic/sheet v0.78.0 · update: npx shadcn add @syncrobotic/sheet --overwrite
 "use client"
 
 import * as React from "react"
 import { Dialog as SheetPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
+import { ScrollFade } from "@/registry/syncrobotic/ui/scroll-area"
 
 /**
  * A panel that slides in and floats 8 px from the screen's edges: a bottom sheet with a grab handle on phones, a side
@@ -73,6 +74,15 @@ export function SheetContent({
 
 export function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div className={cn("flex flex-col gap-1", className)} {...props} />
+}
+
+/**
+ * The part of the sheet that scrolls: it fills what the header and footer leave, so the title and the actions stay put,
+ * and an edge fades while content is hidden past it. It flexes rather than taking 100%, so it works in a bottom sheet
+ * that has only a max height.
+ */
+export function SheetBody({ className, ...props }: React.ComponentProps<"div">) {
+  return <ScrollFade data-slot="sheet-body" className={cn("-mx-6 flex-1 px-6", className)} {...props} />
 }
 
 /**

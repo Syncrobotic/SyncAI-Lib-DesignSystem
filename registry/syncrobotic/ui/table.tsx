@@ -1,4 +1,4 @@
-// @syncrobotic/table v0.74.0 · update: npx shadcn add @syncrobotic/table --overwrite
+// @syncrobotic/table v0.78.0 · update: npx shadcn add @syncrobotic/table --overwrite
 "use client"
 
 import * as React from "react"
@@ -6,17 +6,21 @@ import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /**
- * Which ends of a sideways-scrolling box still hide content, so a fade can say there is more that way. The data grid
- * uses it too.
+ * Which ends of a scrolling box still hide content along `axis` (sideways by default), so a fade can say there is more
+ * that way. The data grid uses it too.
  */
-export function useScrollEdges(ref: React.RefObject<HTMLElement | null>) {
+export function useScrollEdges(ref: React.RefObject<HTMLElement | null>, axis: "x" | "y" = "x") {
   const [edges, setEdges] = React.useState({ start: false, end: false })
   React.useEffect(() => {
     const el = ref.current
     if (!el) return
     const update = () => {
-      const start = el.scrollLeft > 4
-      const end = el.scrollLeft < el.scrollWidth - el.clientWidth - 4
+      const [pos, max] =
+        axis === "x"
+          ? [el.scrollLeft, el.scrollWidth - el.clientWidth]
+          : [el.scrollTop, el.scrollHeight - el.clientHeight]
+      const start = pos > 4
+      const end = pos < max - 4
       setEdges((e) => (e.start === start && e.end === end ? e : { start, end }))
     }
     update()
@@ -28,24 +32,26 @@ export function useScrollEdges(ref: React.RefObject<HTMLElement | null>) {
       el.removeEventListener("scroll", update)
       ro?.disconnect()
     }
-  }, [ref])
+  }, [ref, axis])
   return edges
 }
 
 /**
- * The cue that a box scrolls sideways: content fades at each end that hides columns. A mask, so the background shows
- * through with no smear over the rows. Put it on the scrolling box; draw the edge on a box around it.
+ * The cue that a box scrolls: content fades at each end that hides more, sideways by default (`axis="y"`: top to
+ * bottom). A mask, so the background shows through with no smear over the rows. Put it on the scrolling box; draw the
+ * edge on a box around it.
  */
 export function scrollFadeMask(
   { start, end }: { start: boolean; end: boolean },
-  /** Where the start fade begins (a CSS length), so a sticky column before it stays solid. */
+  /** Where the start fade begins (a CSS length), so a sticky column or header before it stays solid. */
   startAt?: string,
+  axis: "x" | "y" = "x",
 ): React.CSSProperties | undefined {
   if (!start && !end) return undefined
   const from = startAt
     ? `black ${startAt}, transparent ${startAt}, black calc(${startAt} + 2rem)`
     : "transparent, black 2rem"
-  const image = `linear-gradient(to right, ${start ? from : "black, black"}, ${end ? "black calc(100% - 2rem), transparent" : "black"})`
+  const image = `linear-gradient(to ${axis === "x" ? "right" : "bottom"}, ${start ? from : "black, black"}, ${end ? "black calc(100% - 2rem), transparent" : "black"})`
   return { maskImage: image, WebkitMaskImage: image }
 }
 
@@ -71,6 +77,7 @@ export function Table({
   bare,
   flush,
   stickyFirstColumn,
+  maxHeight,
   label,
   labels,
   ...props
@@ -92,12 +99,18 @@ export function Table({
    * rows have moved under it; the fade starts after it.
    */
   stickyFirstColumn?: boolean
+  /**
+   * The tallest the table may be (a CSS length, e.g. `"24rem"`): past it the rows scroll under a header that stays put,
+   * fading at the top (under the header) and the bottom while rows are hidden there.
+   */
+  maxHeight?: string
   /** Names the scrolling region (a Tab stop). Defaults to the table's `aria-label`, then its caption. */
   label?: string
   labels?: Partial<TableLabels>
 }) {
   const scroller = React.useRef<HTMLDivElement>(null)
   const edges = useScrollEdges(scroller)
+  const rows = useScrollEdges(scroller, "y")
   const named = label ?? props["aria-label"]
   const captionId = React.useId()
   // A caption, once rendered, names the region instead of the fallback word. Set on the node: React does not render
@@ -127,6 +140,34 @@ export function Table({
     ro.observe(first)
     return () => ro.disconnect()
   })
+  // The header's height, as --fade-top: the top fade begins under it, and a row focused by Tab scrolls clear of it.
+  React.useLayoutEffect(() => {
+    const el = scroller.current
+    const head = maxHeight && el?.querySelector<HTMLElement>(":scope > table > thead")
+    if (!el) return
+    if (!head) {
+      el.style.removeProperty("--fade-top")
+      return
+    }
+    const update = () => el.style.setProperty("--fade-top", `${head.getBoundingClientRect().height}px`)
+    update()
+    if (typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(update)
+    ro.observe(head)
+    return () => ro.disconnect()
+  })
+  const across = scrollFadeMask(edges, stickyFirstColumn ? "var(--fade-start, 0px)" : undefined)
+  const down = maxHeight ? scrollFadeMask(rows, "var(--fade-top, 0px)", "y") : undefined
+  // Both ways at once: each gradient keeps what it keeps, so the two masks intersect.
+  const mask =
+    across && down
+      ? {
+          maskImage: `${across.maskImage}, ${down.maskImage}`,
+          WebkitMaskImage: `${across.maskImage}, ${down.maskImage}`,
+          maskComposite: "intersect",
+          WebkitMaskComposite: "source-in",
+        }
+      : (across ?? down)
   return (
     // The frame draws the edge and the focus ring, so the fade on the scrolling box never eats either.
     <div
@@ -145,7 +186,7 @@ export function Table({
         tabIndex={0}
         role="region"
         aria-label={named ?? labels?.region ?? defaultTableLabels.region}
-        style={scrollFadeMask(edges, stickyFirstColumn ? "var(--fade-start, 0px)" : undefined)}
+        style={maxHeight ? { maxHeight, ...mask } : mask}
         // Chrome leaves a focused control that is partly in view where it is, half under the sticky column, so bring it
         // clear (scroll-padding keeps it after the column). Not a control in the sticky column, which is always in view.
         onFocus={
@@ -161,6 +202,7 @@ export function Table({
           "relative w-full overflow-x-auto outline-none",
           !bare && "rounded-md",
           stickyFirstColumn && "scroll-ps-(--fade-start)",
+          maxHeight && "scroll-pt-(--fade-top) overflow-y-auto overscroll-contain",
         )}
       >
         <table
@@ -173,6 +215,14 @@ export function Table({
             bare && "[&_tbody]:bg-transparent [&_thead]:bg-transparent",
             // Opaque, on the row's own background, so the columns scroll behind it. The hairline is drawn by the cell
             // (a collapsed border would stay with the table), and only once something is behind it.
+            // Rows scroll under the header: each header cell sticks, opaque, with the hairline under it drawn by the cell
+            // (the row's collapsed border would scroll away). Over the sticky first column at the corner.
+            maxHeight && [
+              "[&_thead_th]:sticky [&_thead_th]:top-0 [&_thead_th]:z-2",
+              "[&_thead_th]:after:absolute [&_thead_th]:after:inset-x-0 [&_thead_th]:after:bottom-0 [&_thead_th]:after:h-px [&_thead_th]:after:bg-border",
+              bare ? "[&_thead_th]:bg-card" : "[&_thead_th]:bg-muted",
+              "[&_thead_tr>:first-child]:z-3",
+            ],
             stickyFirstColumn && [
               "[&_tr>:first-child]:sticky [&_tr>:first-child]:start-0 [&_tr>:first-child]:z-1",
               "[&_tbody_tr>:first-child]:bg-card [&_tr[data-state=selected]>:first-child]:bg-accent",

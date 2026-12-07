@@ -95,3 +95,110 @@ test("icon-only loading button: one glyph, same size (#615)", async ({ page }) =
     { size: "36x36", shown: ["status"] },
   ])
 })
+
+// #619, #620, #621: an edge fades only while content is hidden past it, and the header stays put.
+const mask = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const c = getComputedStyle(el)
+      return c.maskImage !== "none" ? c.maskImage : c.webkitMaskImage
+    })
+const scrollTo = (page: Page, selector: string, where: "middle" | "end") =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el, w) => {
+      el.scrollTop = w === "end" ? el.scrollHeight : (el.scrollHeight - el.clientHeight) / 2
+    }, where)
+
+for (const { name, id, body, head } of [
+  {
+    name: "SheetBody",
+    id: "overlays--sheet-scrolling-body",
+    body: "[data-slot=sheet-body]",
+    head: "[data-slot=sheet-content] h2",
+  },
+  {
+    name: "DialogBody",
+    id: "overlays--dialog-scrolling-body",
+    body: "[data-slot=dialog-body]",
+    head: "[data-slot=dialog-content] h2",
+  },
+]) {
+  test(`${name}: scrolls under a fixed title, fading only the edges that hide rows`, async ({ page }) => {
+    await page.setViewportSize({ width: 422, height: 600 })
+    await story(page, id)
+    const region = page.locator(body)
+    await expect(region).toBeVisible()
+    const title = await page.locator(head).boundingBox()
+    // At the top: only the bottom fades, and it is a Tab stop because it scrolls.
+    expect(await region.getAttribute("tabindex")).toBe("0")
+    const top = await region.evaluate((el) => getComputedStyle(el).getPropertyValue("--fade-start").trim())
+    const bottom = await region.evaluate((el) => getComputedStyle(el).getPropertyValue("--fade-end").trim())
+    expect([top, bottom]).toEqual(["0rem", "1.5rem"])
+    await scrollTo(page, body, "end")
+    await page.waitForTimeout(100)
+    expect(
+      await region.evaluate((el) =>
+        ["--fade-start", "--fade-end"].map((v) => getComputedStyle(el).getPropertyValue(v).trim()),
+      ),
+    ).toEqual(["1.5rem", "0rem"])
+    expect(await page.locator(head).boundingBox()).toEqual(title)
+    // The content fits inside the screen: the sheet or dialog itself does not scroll.
+    const outer = await region.evaluate((el) => {
+      const c = el.parentElement!
+      return c.scrollHeight - c.clientHeight
+    })
+    expect(outer).toBeLessThanOrEqual(1)
+  })
+}
+
+test("Table maxHeight: the header stays put while rows scroll, the top fade starts under it (#620)", async ({
+  page,
+}) => {
+  await story(page, "display--table-scrolling-rows")
+  const box = "[data-slot=table-container]"
+  const head = page.locator(box).first().locator("thead th").first()
+  const before = await head.boundingBox()
+  const h = await page
+    .locator(box)
+    .first()
+    .locator("thead")
+    .evaluate((el) => el.getBoundingClientRect().height)
+  // Computed masks use rgba(0, 0, 0, 0) for transparent. The top fade is "solid header, clear at its foot, then rows".
+  const state = async () => {
+    const m = await mask(page, box)
+    return { top: m.includes(`rgba(0, 0, 0, 0) ${h}px`), bottom: m.endsWith("rgba(0, 0, 0, 0))") }
+  }
+  expect(await state()).toEqual({ top: false, bottom: true })
+  await scrollTo(page, box, "middle")
+  await page.waitForTimeout(100)
+  expect(await head.boundingBox()).toEqual(before)
+  expect(await state()).toEqual({ top: true, bottom: true })
+  await scrollTo(page, box, "end")
+  await page.waitForTimeout(100)
+  expect(await state()).toEqual({ top: true, bottom: false })
+  expect(await head.boundingBox()).toEqual(before)
+  await expect(page.locator(box).first()).toHaveAttribute("tabindex", "0")
+})
+
+test.describe("action rail column body (#619)", () => {
+  test.use({ viewport: { width: 1440, height: 560 } })
+  test("fades the edges that hide rows, and only those", async ({ page }) => {
+    await story(page, "app-shells--action-rail-resizable")
+    const body = "[data-slot=action-rail-leading] [data-slot=action-rail-column-body]"
+    const fadesAt = () =>
+      page
+        .locator(body)
+        .evaluate((el) => ["--fade-start", "--fade-end"].map((v) => getComputedStyle(el).getPropertyValue(v).trim()))
+    expect(await fadesAt()).toEqual(["0rem", "1.5rem"])
+    await scrollTo(page, body, "middle")
+    await page.waitForTimeout(100)
+    expect(await fadesAt()).toEqual(["1.5rem", "1.5rem"])
+    await scrollTo(page, body, "end")
+    await page.waitForTimeout(100)
+    expect(await fadesAt()).toEqual(["1.5rem", "0rem"])
+  })
+})
