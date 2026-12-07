@@ -740,8 +740,8 @@
     },
     {
      "name": "zoom",
-     "type": "boolean | { max?: number; }",
-     "description": "Zoom and pan in place, on the same picture: the wheel (once the picture has focus, or with Ctrl / ⌘) and a pinch zoom around the pointer, a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. Off by default."
+     "type": "boolean | { max?: number; wheel?: \"zoom\" | \"pan\" | \"auto\"; }",
+     "description": "Zoom and pan in place, on the same picture, with the pointer over it and no click first: a mouse wheel and a pinch (Ctrl / ⌘ + wheel, or Safari's gesture) zoom around the pointer, a trackpad's two-finger move pans a zoomed picture (on a fitted one it scrolls the page), a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size it zooms (default 8); 1:1 is always reachable. `wheel` pins what a plain wheel does: `\"zoom\"`, `\"pan\"`, or `\"auto\"` (default), which tells a mouse from a trackpad. Off by default."
     },
     {
      "name": "onAnnotationsChange",

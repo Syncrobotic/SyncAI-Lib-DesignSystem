@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`annotated-image` 0.79.0:** with `zoom`, the pointer over the picture is enough, no click first. A trackpad's two-finger move pans a zoomed picture 1:1 on both axes, and on a fitted picture it still scrolls the page. A pinch zooms at the fingers, in Safari through its gesture events too. A mouse wheel zooms at the cursor, and zooming out of a fitted picture still scrolls the page. `zoom={{ wheel: "zoom" | "pan" | "auto" }}` pins what a plain wheel does; the default, `"auto"`, tells a mouse from a trackpad. An app that turned a plain wheel into Ctrl + wheel can drop that. Issue #626.
+
 ## 0.78.0 · 2026-12-07
 
 ### Added
