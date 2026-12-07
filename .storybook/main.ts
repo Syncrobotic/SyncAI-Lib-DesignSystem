@@ -11,7 +11,17 @@ const config: StorybookConfig = {
   staticDirs: [{ from: "../public/media", to: "/media" }],
   framework: { name: "@storybook/react-vite", options: {} },
   viteFinal: async (cfg) => {
-    cfg.plugins = [...(cfg.plugins ?? []), tailwindcss()]
+    cfg.plugins = [
+      ...(cfg.plugins ?? []),
+      tailwindcss(),
+      // Stories load media from /media/, which the docs site serves at its root. GitHub Pages serves this Storybook
+      // under /SyncAI-Lib-DesignSystem/, so the build makes those paths relative to iframe.html instead.
+      {
+        name: "relative-media",
+        transform: (code: string, id: string) =>
+          id.includes("/stories/") ? code.replace(/(["'`])\/media\//g, "$1media/") : undefined,
+      },
+    ]
     // postcss.config.mjs belongs to Next.js; an inline config stops Vite from loading it and running Tailwind twice.
     cfg.css = { ...cfg.css, postcss: { plugins: [] } }
     cfg.resolve = cfg.resolve ?? {}
