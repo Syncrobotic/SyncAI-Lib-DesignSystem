@@ -95,6 +95,33 @@ export const ButtonIconLoading: S = {
   ),
 }
 
+// Loading in place (#639): each pair is the same button at rest and loading. The spinner takes the leading icon's place,
+// or sits over the words; the width and the label's place never change.
+export const ButtonLoadingInPlace: S = {
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {(["md", "sm", "lg"] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-3">
+          <Button size={size} data-pair="icon">
+            <Download aria-hidden="true" />
+            Export log
+          </Button>
+          <Button size={size} data-pair="icon" loading>
+            <Download aria-hidden="true" />
+            Export log
+          </Button>
+          <Button size={size} variant="secondary" data-pair="text">
+            Save
+          </Button>
+          <Button size={size} variant="secondary" data-pair="text" loading>
+            Save
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+}
+
 export const SegmentedControlDefault: S = {
   render: () => (
     <div className="flex flex-col gap-4">

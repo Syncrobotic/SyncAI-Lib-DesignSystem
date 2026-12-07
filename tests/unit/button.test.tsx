@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react"
+import { act, cleanup, render, screen, within } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { RotateCw } from "lucide-react"
 import { Button } from "@/registry/syncrobotic/ui/button"
@@ -27,11 +27,45 @@ describe("Button loading", () => {
     expect(button.className).toContain("*:not-[[role=status]]:invisible")
   })
 
-  it("a labelled button keeps the spinner beside its words", () => {
+  it("a leading icon: the spinner takes its box, the label stays where it was", () => {
+    vi.useFakeTimers()
+    render(
+      <Button loading>
+        <>
+          <RotateCw aria-hidden="true" />
+          Re-check
+        </>
+      </Button>,
+    )
+    const box = document.querySelector<HTMLElement>("[data-slot=button-icon]")!
+    // The icon keeps its box, hidden once the spinner shows over it.
+    expect(box.querySelector("svg.lucide-rotate-cw")).not.toBeNull()
+    expect(box.className).toContain("*:not-[[role=status]]:invisible")
+    act(() => vi.advanceTimersByTime(300))
+    const spinner = within(box).getByRole("status")
+    expect(spinner.classList.contains("absolute")).toBe(true)
+    expect(screen.getByRole("button").textContent).toBe("Re-check")
+  })
+
+  it("words only: the spinner sits over them, and they keep their width", () => {
     vi.useFakeTimers()
     render(<Button loading>Saving</Button>)
+    const button = screen.getByRole("button")
+    expect(button.querySelector("[data-slot=button-label]")?.textContent).toBe("Saving")
+    expect(button.className).toContain("[&>[data-slot=button-label]]:invisible")
     act(() => vi.advanceTimersByTime(300))
-    expect(screen.getByRole("status").classList.contains("absolute")).toBe(false)
-    expect(screen.getByRole("button").className).not.toContain("invisible")
+    expect(screen.getByRole("status").classList.contains("absolute")).toBe(true)
+  })
+
+  it("not loading: the children are as given", () => {
+    render(
+      <Button>
+        <RotateCw aria-hidden="true" />
+        Re-check
+      </Button>,
+    )
+    const button = screen.getByRole("button")
+    expect(button.querySelector("[data-slot=button-icon], [data-slot=button-label]")).toBeNull()
+    expect(button.className).not.toContain("relative")
   })
 })

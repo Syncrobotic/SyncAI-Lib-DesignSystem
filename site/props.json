@@ -1962,7 +1962,7 @@
     {
      "name": "loading",
      "type": "boolean",
-     "description": "Disables the button (no double submit) and shows a spinner after 300 ms, so quick actions never flash. It keeps its look: busy is not unavailable."
+     "description": "Disables the button (no double submit) and shows a spinner after 300 ms, so quick actions never flash. It keeps its look: busy is not unavailable. The spinner takes the leading icon's place, or sits over the words; nothing moves."
     }
    ],
    "inherits": [

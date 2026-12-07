@@ -1,4 +1,4 @@
-// @syncrobotic/media-player v0.64.0 · update: npx shadcn add @syncrobotic/media-player --overwrite
+// @syncrobotic/media-player v0.80.0 · update: npx shadcn add @syncrobotic/media-player --overwrite
 "use client"
 
 import * as React from "react"
@@ -495,7 +495,8 @@ export function MediaPlayer({
 
           {(loading || buffering) && (
             <div className="pointer-events-none absolute inset-0 grid place-items-center">
-              <span className="flex items-center gap-2 rounded-sm bg-scrim px-3 py-2 text-sm">
+              {/* Hidden until the spinner shows (after 300 ms), so a short buffer never flashes an empty box. */}
+              <span className="flex items-center gap-2 rounded-sm bg-scrim px-3 py-2 text-sm not-has-[[role=status]]:invisible">
                 <Spinner className="size-5" label={loading ? l.loading : l.buffering} />
                 {loading && <span aria-hidden="true">{l.loading}</span>}
               </span>
