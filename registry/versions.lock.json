@@ -39,6 +39,10 @@
     "version": "0.64.0",
     "hash": "1cfd1a32d5c61373"
   },
+  "app-metadata": {
+    "version": "0.81.0",
+    "hash": "553353f8cdcd7555"
+  },
   "labels-zh-tw": {
     "version": "0.75.0",
     "hash": "3b5eaa4acd616ecc"

@@ -81,7 +81,7 @@ for (const item of registry.items) {
           fail(item.name, `imports ${spec} but does not depend on @syncrobotic/${target}`)
       } else if (!spec.startsWith(".")) {
         const pkg = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]
-        if (!BUILTIN.has(pkg) && !deps.has(pkg)) fail(item.name, `imports ${pkg} but does not list it in dependencies`)
+        if (!BUILTIN.has(pkg) && !pkg.startsWith("node:") && !deps.has(pkg)) fail(item.name, `imports ${pkg} but does not list it in dependencies`)
       }
     }
     const usesClient =

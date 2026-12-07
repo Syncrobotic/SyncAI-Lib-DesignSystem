@@ -515,6 +515,43 @@
       }
     },
     {
+      "name": "app-metadata",
+      "type": "registry:lib",
+      "title": "App metadata",
+      "description": "The page info every SYNCROBOTIC product needs: tab icon, Apple touch icon, social card (with CJK text), web manifest, and metadata defaults that keep a product out of search unless it is public.",
+      "dependencies": [
+        "geist@^1",
+        "next@^16"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/lib/app-metadata.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/syncrobotic/app-metadata/icon.svg",
+          "type": "registry:file",
+          "target": "app/icon.svg"
+        },
+        {
+          "path": "registry/syncrobotic/app-metadata/apple-icon.tsx",
+          "type": "registry:file",
+          "target": "app/apple-icon.tsx"
+        }
+      ],
+      "meta": {
+        "version": "0.81.0",
+        "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "New: icon.svg, the Apple touch icon, ogCard (CJK through Noto Sans TC), appManifest, siteMetadata (noindex unless public) and pageMeta (repeats Open Graph's shared fields). Issue #646."
+          }
+        ],
+        "status": "beta"
+      }
+    },
+    {
       "name": "labels-zh-tw",
       "type": "registry:lib",
       "title": "Labels: Traditional Chinese (Taiwan)",

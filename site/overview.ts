@@ -1864,6 +1864,15 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: ["Anything drawn with CSS or SVG classes: the tokens follow the theme by themselves."],
   },
+  "app-metadata": {
+    use: [
+      "A new product's `app/`: it installs `icon.svg` and `apple-icon.tsx`; call `siteMetadata(app)` in the root layout, `appManifest(app)` in `app/manifest.ts` and `ogCard` in `app/opengraph-image.tsx`.",
+      "A page that sets its own title: `pageMeta(app, { title, description, path })`, so the link preview keeps the site's name and locale.",
+    ],
+    instead: [
+      "A product's own artwork in the tab or the card: the brand page asks every product to carry the SYNCROBOTIC mark.",
+    ],
+  },
   "labels-zh-tw": {
     use: ["A product in Traditional Chinese: pass each component its `…Labels` export as `labels`."],
     instead: ["Another language: write your own labels object of the same type, with the zh-TW one as the checklist."],
