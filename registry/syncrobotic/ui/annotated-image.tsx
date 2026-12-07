@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.80.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.81.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -871,7 +871,7 @@ export function AnnotatedImage({
   const sayTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   React.useEffect(() => () => clearTimeout(sayTimer.current), [])
   const frameWidth = () => frameRef.current?.getBoundingClientRect().width ?? 0
-  // Between fitted and the larger of `max` and 1:1, with the picture always covering the frame.
+  // The ceiling: the larger of `max` and 1:1.
   const ceilingNow = () => {
     const w = frameWidth()
     return Math.max(zoomMax, w ? width / w : 1)

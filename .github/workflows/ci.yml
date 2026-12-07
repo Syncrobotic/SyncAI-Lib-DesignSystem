@@ -65,7 +65,7 @@ jobs:
       - run: npm run lint
       # Also the registry items alone under noUncheckedIndexedAccess, as a strict product compiles them
       - run: npm run typecheck
-      # Behaviour of safety-critical interactions: stop, stop all, slide to release, keyboard and AT paths.
+      # Behaviour tests (Vitest), safety-critical interactions first: stop, stop all, slide to release, keyboard and AT.
       # With coverage, report only (no thresholds): the totals go to the run's summary, the HTML report to an artifact.
       - run: npm run test:coverage
       - if: ${{ !cancelled() && hashFiles('coverage/coverage-summary.json') != '' }}
@@ -98,7 +98,7 @@ jobs:
   # Story checks: every story, dark and light, opened once for its screenshot (against the committed baselines in
   # tests/__screenshots__/) and for axe (WCAG 2.2 A/AA), split over four runners.
   # They gate promotion into stage, where a release is assembled, and manual runs. Main receives stage's tree unchanged,
-  # so it is not checked again; PRs into dev and main get the fast checks (and, into dev, stories-changed).
+  # so it is not checked again: PRs into dev get the fast checks and stories-changed; into main, only the release check.
   # They run in Playwright's own image (same Ubuntu, browser and fonts preinstalled): installing them took 20 s to 4.5 min.
   stories:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && github.base_ref == 'stage')
@@ -136,7 +136,7 @@ jobs:
   # On a pull request into dev, the stories it can change (scripts/changed-stories.mjs) are compared with dev's baselines
   # (reported, not failed: see below), then run twice: once with axe, writing their pictures, then against those pictures,
   # since a story must draw the same picture twice before visual-baseline proposes it.
-  # Split over four runners like stories: a change to every item picks all ~1,700 stories (two passes, 21 min on one).
+  # Split over four runners like stories: a change to every item picks all ~1,000 stories (two passes, 21 min on one).
   stories-changed:
     if: github.event_name == 'pull_request' && github.base_ref == 'dev'
     runs-on: ubuntu-latest

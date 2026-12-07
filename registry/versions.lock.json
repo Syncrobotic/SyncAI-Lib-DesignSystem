@@ -39,13 +39,17 @@
     "version": "0.64.0",
     "hash": "1cfd1a32d5c61373"
   },
+  "app-metadata": {
+    "version": "0.81.0",
+    "hash": "e230f6d99935b598"
+  },
   "labels-zh-tw": {
     "version": "0.75.0",
     "hash": "3b5eaa4acd616ecc"
   },
   "ros": {
-    "version": "0.64.0",
-    "hash": "ffcc1a791d6bf733"
+    "version": "0.81.0",
+    "hash": "4ad71e8fcea8518b"
   },
   "use-long-press": {
     "version": "0.53.0",
@@ -128,8 +132,8 @@
     "hash": "fe89b5388e78e17f"
   },
   "button": {
-    "version": "0.80.0",
-    "hash": "b838e3c879c72fd8"
+    "version": "0.81.0",
+    "hash": "cd72cba34cd249bf"
   },
   "geo-map": {
     "version": "0.73.0",
@@ -484,8 +488,8 @@
     "hash": "c0a567d6d9663135"
   },
   "annotated-image": {
-    "version": "0.80.0",
-    "hash": "0aebb38a4400d4c6"
+    "version": "0.81.0",
+    "hash": "95449f61a9a0a365"
   },
   "grounded-text": {
     "version": "0.64.0",
@@ -772,12 +776,12 @@
     "hash": "8f4da4c39ad0e6ec"
   },
   "status-pages": {
-    "version": "0.64.0",
-    "hash": "6c69c90ca95725ad"
+    "version": "0.81.0",
+    "hash": "b271897b3d03b1d5"
   },
   "agent-skill": {
-    "version": "0.73.0",
-    "hash": "691823dca47320ce"
+    "version": "0.81.0",
+    "hash": "af6aa1f68ce81bae"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",

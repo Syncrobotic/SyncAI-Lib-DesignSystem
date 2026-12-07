@@ -2,6 +2,19 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.81.0 · 2026-12-07
+
+### Added
+
+- **`app-metadata` 0.81.0** (new, beta): the page info every product needs, from one install. It puts `app/icon.svg` (the mark on its dark tile) and `app/apple-icon.tsx` in place, and gives `ogCard({ name, title, line })` for `app/opengraph-image.tsx`, `appManifest(app)`, `siteMetadata(app)` for the root layout (a title template, Open Graph and Twitter defaults, and `noindex, nofollow, nocache` unless `public: true`) and `pageMeta(app, { title, description, path })`, which repeats the Open Graph fields Next drops when a page sets its own. A card with Chinese or Japanese text loads Noto Sans TC from Google Fonts, cut to its glyphs; offline it falls back to Geist. The docs site now uses it for its own icons, cards and manifest. Issue #646.
+- **Storybook online:** every story is now at https://syncrobotic.github.io/SyncAI-Lib-DesignSystem/, rebuilt from every push to `main`. Until now it ran only locally (`npm run storybook`).
+
+### Changed
+
+- **Docs, no code change:** `button` 0.81.0 (with `asChild`, `loading` draws no spinner), `annotated-image` 0.81.0 (a zoom comment matches 1:1 of a small picture), `status-pages` 0.81.0 (`NotFoundPage` and `OfflinePage` documented), `ros` 0.81.0 (when each error class is thrown and what to do). `agent-skill` 0.81.0: a data block installs its content alone; its `-demo` item adds the sample shell.
+- **Docs and guides:** CONTRIBUTING lists every check `npm run ci` runs and says the site checks (radius, wrap, scroll, axe) run on pull requests, not only locally; README groups blocks by product area and links the Storybook; ROADMAP marks the conformance report done; the comment check now covers `.storybook/`.
+- **Dev tooling:** Storybook 11 (`storybook`, `@storybook/addon-a11y` and `@storybook/react-vite` 11.0.3, from 10.6.9). It makes the docgen plugins optional, so the `overrides` entry for Storybook's docgen plugin is gone and the plugin is no longer installed; `npm audit` reports 0. No item changes.
+
 ## 0.80.0 · 2026-12-07
 
 ### Fixed

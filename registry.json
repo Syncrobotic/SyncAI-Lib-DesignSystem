@@ -515,6 +515,43 @@
       }
     },
     {
+      "name": "app-metadata",
+      "type": "registry:lib",
+      "title": "App metadata",
+      "description": "The page info every SYNCROBOTIC product needs: tab icon, Apple touch icon, social card (with CJK text), web manifest, and metadata defaults that keep a product out of search unless it is public.",
+      "dependencies": [
+        "geist@^1",
+        "next@^16"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/lib/app-metadata.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/syncrobotic/app-metadata/icon.svg",
+          "type": "registry:file",
+          "target": "app/icon.svg"
+        },
+        {
+          "path": "registry/syncrobotic/app-metadata/apple-icon.tsx",
+          "type": "registry:file",
+          "target": "app/apple-icon.tsx"
+        }
+      ],
+      "meta": {
+        "version": "0.81.0",
+        "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "New: icon.svg, the Apple touch icon, ogCard (CJK through Noto Sans TC), appManifest, siteMetadata (noindex unless public) and pageMeta (repeats Open Graph's shared fields). Issue #646."
+          }
+        ],
+        "status": "beta"
+      }
+    },
+    {
       "name": "labels-zh-tw",
       "type": "registry:lib",
       "title": "Labels: Traditional Chinese (Taiwan)",
@@ -734,8 +771,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: RosTimeoutError, RosServiceError and RosConnectionError each say when they are thrown and what to do: check before calling again, show the reason, or wait for the reconnect. The code is unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -1879,8 +1921,13 @@
         }
       ],
       "meta": {
-        "version": "0.80.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: `loading` says that with `asChild` there is no spinner, only the busy and disabled attributes. The code is unchanged."
+          },
           {
             "version": "0.80.0",
             "date": "2026-12-07",
@@ -7838,8 +7885,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.80.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: a zoom comment no longer says the picture always covers the frame, which 1:1 of a small picture (0.80.0) made untrue. The code is unchanged."
+          },
           {
             "version": "0.80.0",
             "date": "2026-12-07",
@@ -13476,10 +13528,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.81.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "Docs: NotFoundPage and OfflinePage have a doc comment, like the other pages, so the API reference describes them. The code is unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13576,8 +13633,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.81.0",
         "changelog": [
+          {
+            "version": "0.81.0",
+            "date": "2026-12-07",
+            "note": "The workflow no longer says data blocks bring a sample app shell: a block installs its content alone, and its -demo item adds the shell."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",

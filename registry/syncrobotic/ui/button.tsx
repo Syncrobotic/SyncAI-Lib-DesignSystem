@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.80.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.81.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -44,7 +44,8 @@ export type ButtonProps = React.ComponentProps<"button"> &
     /** Render the child element (e.g. a link) with button styles. */
     asChild?: boolean
     /** Disables the button (no double submit) and shows a spinner after 300 ms, so quick actions never flash. It keeps its look:
-     *  busy is not unavailable. The spinner takes the leading icon's place, or sits over the words; nothing moves. */
+     *  busy is not unavailable. The spinner takes the leading icon's place, or sits over the words; nothing moves. With
+     *  `asChild` there is no spinner, only the busy and disabled attributes. */
     loading?: boolean
   }
 
