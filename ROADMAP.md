@@ -66,8 +66,9 @@ The milestones are themes, not version numbers, listed by number. The open items
 
 ### 0.9 · Accessibility evidence
 
-- [ ] Manual screen-reader and keyboard test matrix per component (VoiceOver, TalkBack, NVDA)
-- [ ] Accessibility conformance report (ACR / VPAT)
+- [x] Manual test matrix for the stable components, published at [/docs/accessibility/manual-testing](https://design-system.syncrobotic.me/docs/accessibility/manual-testing)
+- [ ] Recorded manual passes against that matrix (keyboard, screen readers, touch): none recorded yet (#36)
+- [x] Accessibility conformance report (ACR, VPAT 2.5 INT terms), at [/docs/accessibility/conformance](https://design-system.syncrobotic.me/docs/accessibility/conformance)
 
 ### 0.16 · Data tools and review (done)
 

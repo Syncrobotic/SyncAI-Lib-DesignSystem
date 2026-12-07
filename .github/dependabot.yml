@@ -1,7 +1,7 @@
 # Dependency updates, as pull requests into dev (the branch every change starts from).
 # Minor and patch updates come grouped, one pull request a week per ecosystem, so CI checks them together.
 # Majors come one at a time: each is a migration, and for packages the registry items import it changes what
-# products install, so it needs a changelog entry and a version bump (CONTRIBUTING, "Versions").
+# products install, so it needs a changelog entry and a version bump (CONTRIBUTING, "Adding a component").
 version: 2
 updates:
   - package-ecosystem: npm
@@ -16,12 +16,15 @@ updates:
         update-types: [minor, patch]
     # Held majors that are migrations, not bumps: @types/node follows the Node runtime (.nvmrc, 22), so its types never
     # offer an API Node 22 lacks; TypeScript 7 waits for typescript-eslint and a JS API (see 0.42.0). Each moves in its
-    # own pull request when we choose to.
+    # own pull request when we choose to. recharts past 3.11.1 changes what the legend and tooltip receive (4 chart tests
+    # fail): held until chart.tsx is adapted, then this entry goes.
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      - dependency-name: recharts
+        versions: [">3.11.1"]
     # Titles read build(deps): … and build(deps-dev): …, Conventional Commits like every other PR.
     commit-message:
       prefix: build

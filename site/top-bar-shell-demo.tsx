@@ -17,7 +17,7 @@ export function TopBarShellDemo() {
       ]}
       current="#overview"
       search={sampleSearch}
-      user={{ name: "Mei Lin", initials: "ML", email: "mei.lin@syncrobotic.ai" }}
+      user={{ name: "Mei Lin", initials: "ML", email: "mei.lin@example.com" }}
       footer={
         <>
           <span>© 2026 SYNCROBOTIC</span>

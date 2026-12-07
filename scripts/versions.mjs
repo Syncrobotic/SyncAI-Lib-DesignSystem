@@ -31,7 +31,8 @@ const releases = new Set(
 )
 const latestRelease = [...releases].reduce((a, b) => (after(b, a) ? b : a), "0.0.0")
 
-const HEADER = /^(\/\/ @syncrobotic\/\S+ v\S+.*\n|\/\* @syncrobotic\/\S+ v\S+.*\*\/\n)/
+const HEADER =
+  /^(\/\/ @syncrobotic\/\S+ v\S+.*\n|\/\* @syncrobotic\/\S+ v\S+.*\*\/\n|<!-- @syncrobotic\/\S+ v\S+.*-->\n)/
 /**
  * @param {string} file
  * @param {string} name
@@ -41,6 +42,7 @@ const header = (file, name, version) => {
   // Markdown (the agent skill) carries no header: a skill file must start with its frontmatter. Its version is in the lock.
   if (file.endsWith(".md")) return ""
   const text = `@syncrobotic/${name} v${version} · update: npx shadcn add @syncrobotic/${name} --overwrite`
+  if (file.endsWith(".svg")) return `<!-- ${text} -->\n`
   return file.endsWith(".css") ? `/* ${text} */\n` : `// ${text}\n`
 }
 /** @param {string} src */

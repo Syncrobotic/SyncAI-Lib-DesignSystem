@@ -1,4 +1,4 @@
-// @syncrobotic/ros v0.64.0 · update: npx shadcn add @syncrobotic/ros --overwrite
+// @syncrobotic/ros v0.81.0 · update: npx shadcn add @syncrobotic/ros --overwrite
 /*
   ROS and ROS 2 over rosbridge with no ROS library: a rosbridge v2 client on WebSocket and pure converters between ROS
   messages and the kit's maps, scans, clouds, joints, poses and Nav2 goals. `use-ros` is the React layer. Subscriptions
@@ -138,6 +138,7 @@ export type RosPublisher<T> = {
   release: () => void
 }
 
+/** A service call had no answer within its timeout. The service may still have run it: check before you call again. */
 export class RosTimeoutError extends Error {
   constructor(what: string, ms: number) {
     super(`${what}: no answer within ${ms} ms`)
@@ -145,6 +146,7 @@ export class RosTimeoutError extends Error {
   }
 }
 
+/** The service answered and said no (`result: false`). Show its reason (`values`); retrying will not help. */
 export class RosServiceError extends Error {
   /** What rosbridge sent back as `values`: usually a string saying why. */
   readonly values: unknown
@@ -155,6 +157,8 @@ export class RosServiceError extends Error {
   }
 }
 
+/** No working connection: none could be opened, it closed before the answer, or a message was dropped. The socket
+ * reconnects by itself; show that it is offline and try again once it is back. */
 export class RosConnectionError extends Error {
   constructor(message: string) {
     super(message)
