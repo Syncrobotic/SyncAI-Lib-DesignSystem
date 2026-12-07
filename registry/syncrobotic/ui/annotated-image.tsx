@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.70.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.79.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -488,11 +488,13 @@ type AnnotatedImageProps = {
    */
   onLoadError?: () => void
   /**
-   * Zoom and pan in place, on the same picture: the wheel (once the picture has focus, or with Ctrl / ⌘) and a pinch zoom
-   * around the pointer, a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far past the fitted size
-   * it zooms (default 8); 1:1 is always reachable. Off by default.
+   * Zoom and pan in place, on the same picture, with the pointer over it and no click first: a mouse wheel and a pinch
+   * (Ctrl / ⌘ + wheel, or Safari's gesture) zoom around the pointer, a trackpad's two-finger move pans a zoomed picture
+   * (on a fitted one it scrolls the page), a drag pans, and buttons and keys zoom, fit and show 1:1. `max` is how far
+   * past the fitted size it zooms (default 8); 1:1 is always reachable. `wheel` pins what a plain wheel does: `"zoom"`,
+   * `"pan"`, or `"auto"` (default), which tells a mouse from a trackpad. Off by default.
    */
-  zoom?: boolean | { max?: number }
+  zoom?: boolean | { max?: number; wheel?: "zoom" | "pan" | "auto" }
   /**
    * Makes the marks editable: called once per finished drag, click or key with the whole new list and what changed. The
    * app keeps the list, and so its undo. Changed and drawn marks come back with `edited: true`. Selection is the
@@ -509,6 +511,22 @@ type AnnotatedImageProps = {
   newAnnotation?: { label?: string; kind?: AnnotationKind; id?: () => string }
   labels?: Partial<AnnotatedImageLabels>
   className?: string
+}
+
+/**
+ * Whether a plain wheel event is a trackpad's two-finger move (it pans) rather than a mouse notch (it zooms). A trackpad
+ * scrolls sideways too, or in pixels that are not whole steps; a mouse notch is a line, or a large whole number of pixels
+ * straight up or down. Once a trackpad is seen, the rest of that gesture (events less than 200 ms apart) stays one.
+ */
+function isTrackpad(e: WheelEvent, mode: "zoom" | "pan" | "auto", until: { current: number }) {
+  if (mode !== "auto") return mode === "pan"
+  const now = e.timeStamp
+  const notch = e.deltaMode !== 0 || (e.deltaX === 0 && Number.isInteger(e.deltaY) && Math.abs(e.deltaY) >= 50)
+  if (now < until.current || !notch) {
+    until.current = now + 200
+    return true
+  }
+  return false
 }
 
 /**
@@ -840,6 +858,7 @@ export function AnnotatedImage({
   // Zoom. A new `src` starts fitted. Handlers read the view from a ref, kept in step after each commit.
   const zoomable = !!zoom
   const zoomMax = Math.max(1, (typeof zoom === "object" && zoom.max) || 8)
+  const wheelMode = (typeof zoom === "object" && zoom.wheel) || "auto"
   const fitted: ZoomView = { src, k: 1, x: 0.5, y: 0.5, glide: false, ceiling: zoomMax }
   const [viewState, setViewState] = React.useState(fitted)
   const view = viewState.src === src ? viewState : fitted
@@ -903,23 +922,62 @@ export function AnnotatedImage({
     if (Math.abs(x - v.x) > 0.5 / v.k || Math.abs(y - v.y) > 0.5 / v.k) setView({ k: v.k, x, y }, true)
   }
 
-  // The wheel zooms once the picture has focus (a click or Tab put it there), or with Ctrl / ⌘ (a trackpad pinch sends
-  // Ctrl). Otherwise it scrolls the page, as it does on a fitted picture zooming out.
+  // Over the picture, no focus needed: Ctrl / ⌘ + wheel (a pinch in Chrome and Firefox) and Safari's gesture events zoom
+  // around the fingers; a plain wheel zooms (a mouse) or pans (a trackpad's two-finger move, 1:1 in pixels). Zooming out
+  // or panning a fitted picture is the page's scroll.
+  const trackpadUntil = React.useRef(0)
+  const gesture = React.useRef<number | null>(null)
   React.useEffect(() => {
     const el = frameRef.current
     if (!el) return
+    const at = (e: { clientX: number; clientY: number }): [number, number] => {
+      const r = el.getBoundingClientRect()
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]
+    }
     const onWheel = (e: WheelEvent) => {
       const pinch = e.ctrlKey || e.metaKey
-      if (!(pinch || el.contains(document.activeElement))) return
+      if (pinch && gesture.current !== null) return e.preventDefault() // Safari's gesture events have it
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.getBoundingClientRect().height : 1
+      if (!pinch && isTrackpad(e, wheelMode, trackpadUntil)) {
+        if (viewRef.current.k <= 1) return
+        e.preventDefault()
+        const r = el.getBoundingClientRect()
+        moveView(1, [0.5, 0.5], [0.5 - (e.deltaX * unit) / r.width, 0.5 - (e.deltaY * unit) / r.height], false)
+        return
+      }
       if (!pinch && e.deltaY > 0 && viewRef.current.k <= 1) return
       e.preventDefault()
-      const r = el.getBoundingClientRect()
-      const unit = e.deltaMode === 1 ? 16 : 1
-      const at: [number, number] = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]
-      moveView(Math.exp(-e.deltaY * unit * 0.002), at, at, false)
+      const p = at(e)
+      moveView(Math.exp(-e.deltaY * unit * 0.002), p, p, false)
+    }
+    // Safari (no Ctrl + wheel for a pinch): `scale` is the whole gesture's, so each step applies what changed since the last.
+    type GestureEvent = UIEvent & { scale: number; clientX: number; clientY: number }
+    const onGestureStart = (e: Event) => {
+      e.preventDefault()
+      gesture.current = (e as GestureEvent).scale || 1
+    }
+    const onGestureChange = (e: Event) => {
+      const g = e as GestureEvent
+      e.preventDefault()
+      if (gesture.current === null || !g.scale) return
+      const p = at(g)
+      moveView(g.scale / gesture.current, p, p, false)
+      gesture.current = g.scale
+    }
+    const onGestureEnd = (e: Event) => {
+      e.preventDefault()
+      gesture.current = null
     }
     el.addEventListener("wheel", onWheel, { passive: false })
-    return () => el.removeEventListener("wheel", onWheel)
+    el.addEventListener("gesturestart", onGestureStart)
+    el.addEventListener("gesturechange", onGestureChange)
+    el.addEventListener("gestureend", onGestureEnd)
+    return () => {
+      el.removeEventListener("wheel", onWheel)
+      el.removeEventListener("gesturestart", onGestureStart)
+      el.removeEventListener("gesturechange", onGestureChange)
+      el.removeEventListener("gestureend", onGestureEnd)
+    }
   })
 
   // One pointer pans a zoomed picture; two pinch and pan. A press that does not move stays a click (an annotation selects),
