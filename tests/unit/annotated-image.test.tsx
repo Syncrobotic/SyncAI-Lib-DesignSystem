@@ -444,15 +444,35 @@ describe("AnnotatedImage zoom", () => {
     expect(stage().style.width).toBe("200%")
   })
 
-  it("1:1 is reachable past `max`, and never smaller than fitted", () => {
+  it("1:1 is reachable past `max`", () => {
     frameBox()
-    const { rerender } = render(zoomed({ zoom: { max: 1.5 } }))
+    render(zoomed({ zoom: { max: 1.5 } }))
     fireEvent.click(screen.getByRole("button", { name: "Actual pixels, 1:1" }))
     expect(stage().style.width).toBe("200%")
-    // A picture smaller than its frame: 1:1 would shrink it, so it stays fitted.
-    rerender(zoomed({ src: `${src}#small`, width: 160, height: 120 }))
-    fireEvent.click(screen.getByRole("button", { name: "Actual pixels, 1:1" }))
+  })
+
+  it("1:1 of a picture smaller than its frame shows its own pixels, centred, and says 100 % (#641)", () => {
+    vi.useFakeTimers()
+    frameBox()
+    render(zoomed({ src: `${src}#small`, width: 160, height: 120 }))
+    const f = frame()
+    // 160 px in a 320 px frame: half the fitted size, in the middle.
+    fireEvent.keyDown(f, { key: ")", code: "Digit0", shiftKey: true })
+    expect([stage().style.width, stage().style.left, stage().style.top]).toEqual(["50%", "25%", "25%"])
+    act(() => vi.advanceTimersByTime(500))
+    expect(document.querySelector("[data-slot=annotated-image-zoom-level]")?.textContent).toBe("100 %")
+    // The button does the same.
+    fireEvent.keyDown(f, { key: "!", code: "Digit1", shiftKey: true })
     expect(stage().style.width).toBe("100%")
+    fireEvent.click(screen.getByRole("button", { name: "Actual pixels, 1:1" }))
+    expect(stage().style.width).toBe("50%")
+    // Zoom out stays put there; zoom in grows from it, not straight back to fitted.
+    fireEvent.keyDown(f, { key: "-" })
+    expect(stage().style.width).toBe("50%")
+    fireEvent.keyDown(f, { key: "+" })
+    expect(parseFloat(stage().style.width)).toBeCloseTo(75)
+    expect(parseFloat(stage().style.left)).toBeCloseTo(12.5)
+    vi.useRealTimers()
   })
 
   it("keys on the picture: + and - zoom, Shift+0 shows 1:1, Shift+1 fits, arrows pan only when zoomed and stop at the edge", () => {

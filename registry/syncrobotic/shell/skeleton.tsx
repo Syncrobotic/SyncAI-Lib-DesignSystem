@@ -1,4 +1,4 @@
-// @syncrobotic/skeleton v0.53.0 · update: npx shadcn add @syncrobotic/skeleton --overwrite
+// @syncrobotic/skeleton v0.80.0 · update: npx shadcn add @syncrobotic/skeleton --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
@@ -16,7 +16,10 @@ export function Bone({ className }: { className?: string }) {
 export function LoadingLine({ children }: { children: React.ReactNode }) {
   return (
     <p role="status" className="flex items-center gap-2 text-sm text-muted-foreground">
-      <Spinner className="size-4" />
+      {/* The spinner's box is kept while it waits its 300 ms, so the words never move when it shows. */}
+      <span className="grid size-4 shrink-0 place-items-center">
+        <Spinner className="size-4" />
+      </span>
       {children}
     </p>
   )

@@ -1818,8 +1818,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.80.0",
         "changelog": [
+          {
+            "version": "0.80.0",
+            "date": "2026-12-07",
+            "note": "`LoadingLine` keeps the spinner's box while it waits its 300 ms, so the words no longer jump when it shows."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -1874,8 +1879,13 @@
         }
       ],
       "meta": {
-        "version": "0.77.0",
+        "version": "0.80.0",
         "changelog": [
+          {
+            "version": "0.80.0",
+            "date": "2026-12-07",
+            "note": "`loading` never moves anything: the spinner takes a leading icon's place (the icon keeps its box, hidden), or sits over the words, which keep their width. Before, it was put in front of the children: two glyphs, and a label that jumped 24 px when it showed. Icon-only is as before."
+          },
           {
             "version": "0.77.0",
             "date": "2026-12-06",
@@ -7828,8 +7838,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.79.0",
+        "version": "0.80.0",
         "changelog": [
+          {
+            "version": "0.80.0",
+            "date": "2026-12-07",
+            "note": "1:1 (Shift+0 and the button) shows a picture smaller than its frame at 100 %, centred, and the zoom level reads 100 %; before, it stayed fitted. Fitted is still the floor for the wheel, a pinch and zoom out; zoom in from a smaller 1:1 grows from there."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -7972,8 +7987,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.80.0",
         "changelog": [
+          {
+            "version": "0.80.0",
+            "date": "2026-12-07",
+            "note": "The loading and buffering pill stays hidden until its spinner shows (after 300 ms), so a short buffer no longer flashes an empty box."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
