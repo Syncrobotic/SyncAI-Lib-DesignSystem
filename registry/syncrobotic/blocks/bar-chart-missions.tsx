@@ -1,4 +1,4 @@
-// @syncrobotic/bar-chart-missions v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-missions --overwrite
+// @syncrobotic/bar-chart-missions v0.79.0 · update: npx shadcn add @syncrobotic/bar-chart-missions --overwrite
 "use client"
 
 import * as React from "react"
@@ -47,8 +47,8 @@ export function BarChartMissions() {
             <YAxis {...chartAxis} allowDecimals={false} width={40} />
             <ChartTooltip />
             <ChartLegend />
-            <Bar dataKey="done" fill="var(--color-done)" radius={[4, 4, 0, 0]} maxBarSize={24} {...chartMotion} />
-            <Bar dataKey="aborted" fill="var(--color-aborted)" radius={[4, 4, 0, 0]} maxBarSize={24} {...chartMotion} />
+            <Bar dataKey="done" fill="var(--color-done)" radius={[8, 8, 0, 0]} maxBarSize={24} {...chartMotion} />
+            <Bar dataKey="aborted" fill="var(--color-aborted)" radius={[8, 8, 0, 0]} maxBarSize={24} {...chartMotion} />
           </BarChart>
         </ChartContainer>
       ) : (

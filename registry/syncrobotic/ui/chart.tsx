@@ -1,4 +1,4 @@
-// @syncrobotic/chart v0.69.0 · update: npx shadcn add @syncrobotic/chart --overwrite
+// @syncrobotic/chart v0.79.0 · update: npx shadcn add @syncrobotic/chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -128,6 +128,9 @@ export function ChartContainer({
           // Recessive frame: muted axis text, hairline grid, no axis lines; the data carries the contrast.
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border",
           "[&_.recharts-reference-line_line]:stroke-muted-foreground",
+          // Rounded joins: a step's corners and a line's turns follow the radius scale's soft corners. Caps stay butt, so
+          // dashes keep their lengths.
+          "[&_.recharts-curve]:[stroke-linejoin:round]",
           "[&_.recharts-rectangle.recharts-tooltip-cursor]:fill-accent [&_.recharts-tooltip-cursor]:stroke-muted-foreground",
           className,
         )}
@@ -259,7 +262,8 @@ export function ChartTable<T extends Record<string, unknown>>({
 }) {
   const keys = Object.keys(config)
   return (
-    <div className={cn("max-h-64 overflow-auto", className)}>
+    // As tall as the chart it switches with (ChartContainer's h-64), so the card keeps its height: give both the same height.
+    <div className={cn("h-64 overflow-auto", className)}>
       <Table>
         <TableHeader>
           <TableRow>

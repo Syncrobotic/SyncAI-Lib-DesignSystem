@@ -1,4 +1,4 @@
-// @syncrobotic/bar-chart-ranked v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-ranked --overwrite
+// @syncrobotic/bar-chart-ranked v0.79.0 · update: npx shadcn add @syncrobotic/bar-chart-ranked --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,13 +41,13 @@ export function BarChartRanked() {
             <XAxis type="number" {...chartAxis} allowDecimals={false} />
             <YAxis type="category" dataKey="cause" {...chartAxis} width={112} />
             <ChartTooltip />
-            <Bar dataKey="n" fill="var(--color-n)" radius={[0, 4, 4, 0]} maxBarSize={20} {...chartMotion}>
+            <Bar dataKey="n" fill="var(--color-n)" radius={[0, 8, 8, 0]} maxBarSize={20} {...chartMotion}>
               <LabelList dataKey="n" position="right" className="fill-foreground text-xs tabular-nums" />
             </Bar>
           </BarChart>
         </ChartContainer>
       ) : (
-        <ChartTable data={data} x="cause" xLabel="Cause" config={config} />
+        <ChartTable className="h-56" data={data} x="cause" xLabel="Cause" config={config} />
       )}
     </Card>
   )

@@ -1,4 +1,4 @@
-// @syncrobotic/bar-chart-variance v0.64.0 · update: npx shadcn add @syncrobotic/bar-chart-variance --overwrite
+// @syncrobotic/bar-chart-variance v0.79.0 · update: npx shadcn add @syncrobotic/bar-chart-variance --overwrite
 "use client"
 
 import * as React from "react"
@@ -63,11 +63,11 @@ export function BarChartVariance() {
             />
             <ReferenceLine y={0} stroke="var(--muted-foreground)" />
             <ChartTooltip />
-            <Bar dataKey="delta" fill="var(--color-delta)" radius={4} maxBarSize={24} {...chartMotion} />
+            <Bar dataKey="delta" fill="var(--color-delta)" radius={8} maxBarSize={24} {...chartMotion} />
           </BarChart>
         </ChartContainer>
       ) : (
-        <ChartTable data={data} x="r" xLabel="Robot" config={config} />
+        <ChartTable className="h-48" data={data} x="r" xLabel="Robot" config={config} />
       )}
     </Card>
   )
