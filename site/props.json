@@ -4769,6 +4769,13 @@
    ]
   },
   {
+   "name": "DialogBody",
+   "props": [],
+   "inherits": [
+    "<div>"
+   ]
+  },
+  {
    "name": "DialogFooter",
    "props": [],
    "inherits": [
@@ -13014,6 +13021,13 @@
  ],
  "scroll-area": [
   {
+   "name": "ScrollFade",
+   "props": [],
+   "inherits": [
+    "<div>"
+   ]
+  },
+  {
    "name": "ScrollArea",
    "props": [
     {
@@ -13472,6 +13486,13 @@
   },
   {
    "name": "SheetHeader",
+   "props": [],
+   "inherits": [
+    "<div>"
+   ]
+  },
+  {
+   "name": "SheetBody",
    "props": [],
    "inherits": [
     "<div>"
@@ -15159,6 +15180,11 @@
      "name": "stickyFirstColumn",
      "type": "boolean",
      "description": "The first column (header and cells) stays put while the table scrolls sideways, with a hairline at its edge once the rows have moved under it; the fade starts after it."
+    },
+    {
+     "name": "maxHeight",
+     "type": "string",
+     "description": "The tallest the table may be (a CSS length, e.g. `\"24rem\"`): past it the rows scroll under a header that stays put, fading at the top (under the header) and the bottom while rows are hidden there."
     },
     {
      "name": "label",

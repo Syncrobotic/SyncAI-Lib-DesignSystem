@@ -41,7 +41,8 @@ describe("DialogContent size", () => {
     const dialog = open()
     expect(classes(dialog)).toContain("max-w-md")
     expect(dialog.hasAttribute("data-size")).toBe(false)
-    expect(dialog.className).not.toMatch(/max-h-|overflow-y-auto/)
+    // Only a dialog with a DialogBody is capped (has-[…]:max-h-…); this one is not.
+    expect(classes(dialog).filter((c) => /^(max-h-|overflow-y-auto)/.test(c))).toEqual([])
     expect(classes(dialog)).toEqual(expect.arrayContaining(["inset-x-4", "mx-auto"]))
   })
 
