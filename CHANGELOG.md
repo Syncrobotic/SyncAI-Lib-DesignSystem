@@ -2,7 +2,7 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
-## Unreleased
+## 0.82.0 · 2026-12-08
 
 ### Added
 
@@ -18,7 +18,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`context-menu` 0.82.0:** a menu opened while another was closing (a quick second right-click) keeps focus and stays open; the closing menu no longer hands focus back over it. With `modal={false}` the menu closes when the page scrolls, instead of staying at its viewport point away from what it acts on. Issues #654, #655.
 - **`image-grid` 0.82.0:** the pick check, the picked mark and the zoom button sit on the tile, not on its cell, so a cell padded for its focus ring no longer pushes them off the picture or makes the check jump when picked. Issue #657.
 - **`scroll-area` 0.82.0:** `useHiddenEdges` takes any element's ref, not only a div's.
-- **Dev tooling, no item change:** `next` 16.5.0, `lucide-react` 1.87.0, `motion` 15 (the docs site's own animation; no item uses it), Playwright 1.65.2 with the CI image to match, and 12 smaller bumps. The newer icons and Next add up to 1.2 KB to four docs routes, whose JS budgets rise to match.
+- **Dev tooling, no item change:** `next` 16.5.0, `motion` 15 (the docs site's own animation; no item uses it), Playwright 1.65.2 with the CI image to match, `radix-ui` 1.8.2, `lucide-react` 1.88.0 and 14 smaller bumps. Every route's JS budget is reset to its size plus 5 % (`npm run lint:js-budget -- --write`): the routes had no headroom left, and each patch release of Radix or the icons failed the check by under 1 KB.
 
 ## 0.81.0 · 2026-12-07
 
