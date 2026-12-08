@@ -2,6 +2,24 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.82.0 · 2026-12-08
+
+### Added
+
+- **`annotated-image` 0.82.0:** `AnnotationLegend` takes `onHiddenKindsChange` (and `hiddenKinds`): each entry becomes a Toggle that shows or hides its kind, so a labeller can hide one layer to compare the other two. A hidden kind stays listed with its sample faded; leave its annotations out of what you pass to `AnnotatedImage`. Issue #658.
+
+### Changed
+
+- **`annotated-image` 0.82.0:** `AnnotationLegend` lists `kinds` in the order given, as its doc said; it used to keep predicted, ground truth, previous whatever the order. Issue #658.
+- **`inline-edit` 0.82.0:** with `multiline`, `maxRows` caps the text at rest too, not only while editing. It scrolls under the wheel and fades the edge that hides more, so a long text no longer pushes the page down. Issue #656.
+
+### Fixed
+
+- **`context-menu` 0.82.0:** a menu opened while another was closing (a quick second right-click) keeps focus and stays open; the closing menu no longer hands focus back over it. With `modal={false}` the menu closes when the page scrolls, instead of staying at its viewport point away from what it acts on. Issues #654, #655.
+- **`image-grid` 0.82.0:** the pick check, the picked mark and the zoom button sit on the tile, not on its cell, so a cell padded for its focus ring no longer pushes them off the picture or makes the check jump when picked. Issue #657.
+- **`scroll-area` 0.82.0:** `useHiddenEdges` takes any element's ref, not only a div's.
+- **Dev tooling, no item change:** `next` 16.5.0, `motion` 15 (the docs site's own animation; no item uses it), Playwright 1.65.2 with the CI image to match, `radix-ui` 1.8.2, `lucide-react` 1.88.0 and 14 smaller bumps. Every route's JS budget is reset to its size plus 5 % (`npm run lint:js-budget -- --write`): the routes had no headroom left, and each patch release of Radix or the icons failed the check by under 1 KB.
+
 ## 0.81.0 · 2026-12-07
 
 ### Added

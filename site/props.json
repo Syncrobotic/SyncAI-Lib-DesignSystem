@@ -961,7 +961,7 @@
      "name": "kinds",
      "type": "AnnotationKind[]",
      "default": "kinds",
-     "description": "The kinds to list, in this order: predicted, ground truth, previous version."
+     "description": "The kinds to list, in this order (default: predicted, ground truth, previous version)."
     },
     {
      "name": "labels",
@@ -993,6 +993,17 @@
        "description": ""
       }
      ]
+    },
+    {
+     "name": "hiddenKinds",
+     "type": "AnnotationKind[]",
+     "default": "[]",
+     "description": "With `onHiddenKindsChange`: the kinds turned off. They stay listed, so they can be turned back on."
+    },
+    {
+     "name": "onHiddenKindsChange",
+     "type": "(kinds: AnnotationKind[]) => void",
+     "description": "Makes each entry a toggle. Leave out of the annotations you pass to AnnotatedImage the kinds it hides."
     }
    ],
    "inherits": []
@@ -7500,7 +7511,7 @@
     {
      "name": "maxRows",
      "type": "number",
-     "description": "With `multiline`: the most lines the field grows to before it scrolls."
+     "description": "With `multiline`: the most lines shown, at rest and while editing, before the text scrolls."
     },
     {
      "name": "placeholder",

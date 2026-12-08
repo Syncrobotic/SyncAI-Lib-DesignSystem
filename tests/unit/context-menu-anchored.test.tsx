@@ -208,3 +208,78 @@ describe("DropdownMenu submenus", () => {
     expect(document.querySelector("[data-slot=dropdown-menu-sub-content]")).toBeTruthy()
   })
 })
+
+describe("ContextMenu closing", () => {
+  function Loose() {
+    const [open, setOpen] = React.useState(false)
+    return (
+      <>
+        <button onClick={() => setOpen(true)}>Shape 3</button>
+        <div role="menu">
+          <button role="menuitem">Other menu item</button>
+        </div>
+        <ContextMenu open={open} anchor={{ x: 10, y: 10 }} onOpenChange={setOpen} modal={false}>
+          <ContextMenuContent aria-label="Shape">
+            <ContextMenuItem>Copy</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </>
+    )
+  }
+  const shapeMenu = () => screen.queryByRole("menu", { name: "Shape" })
+
+  it("closes when the page scrolls, not when the menu itself does", async () => {
+    render(<Loose />)
+    fireEvent.click(screen.getByRole("button", { name: "Shape 3" }))
+    await flush()
+    fireEvent.scroll(shapeMenu()!)
+    await flush()
+    expect(shapeMenu()).not.toBeNull()
+    fireEvent.scroll(window)
+    await flush()
+    expect(shapeMenu()).toBeNull()
+  })
+
+  it("closes on scroll when opened by right-click too", async () => {
+    render(
+      <ContextMenu modal={false}>
+        <ContextMenuTrigger>Row</ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem>Copy</ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>,
+    )
+    fireEvent.contextMenu(screen.getByText("Row"))
+    await flush()
+    expect(screen.queryByRole("menu")).not.toBeNull()
+    fireEvent.scroll(document)
+    await flush()
+    expect(screen.queryByRole("menu")).toBeNull()
+  })
+
+  it("leaves focus in a menu opened in the tick before this one hands it back", async () => {
+    render(
+      <>
+        <button>Before</button>
+        <div role="menu">
+          <button role="menuitem">Next menu item</button>
+        </div>
+        <ContextMenu>
+          <ContextMenuTrigger>Row</ContextMenuTrigger>
+          <ContextMenuContent>
+            <ContextMenuItem>Copy</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      </>,
+    )
+    // A modal menu hides the rest of the page from the accessibility tree, so find it first.
+    const next = screen.getByRole("menuitem", { name: "Next menu item" })
+    screen.getByRole("button", { name: "Before" }).focus()
+    fireEvent.contextMenu(screen.getByText("Row"))
+    await flush()
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: "Copy" }), { key: "Escape" })
+    act(() => next.focus())
+    await flush()
+    expect(document.activeElement).toBe(next)
+  })
+})

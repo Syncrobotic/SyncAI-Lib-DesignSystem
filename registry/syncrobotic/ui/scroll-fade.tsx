@@ -1,4 +1,4 @@
-// @syncrobotic/scroll-area v0.79.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
+// @syncrobotic/scroll-area v0.82.0 · update: npx shadcn add @syncrobotic/scroll-area --overwrite
 "use client"
 
 import * as React from "react"
@@ -56,7 +56,7 @@ export function ScrollFade({
 }
 
 /** Which ends of the viewport still hide content along `axis` (null: not watched). */
-export function useHiddenEdges(ref: React.RefObject<HTMLDivElement | null>, axis: "x" | "y" | null) {
+export function useHiddenEdges(ref: React.RefObject<HTMLElement | null>, axis: "x" | "y" | null) {
   const [edges, setEdges] = React.useState({ start: false, end: false })
   React.useEffect(() => {
     const el = ref.current
