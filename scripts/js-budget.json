@@ -2,7 +2,7 @@
   "/": 234,
   "/_not-found": 222,
   "/blocks": 225,
-  "/blocks/[name]": 250,
+  "/blocks/[name]": 252,
   "/brand": 224,
   "/docs": 225,
   "/docs/accessibility/conformance": 226,
@@ -14,7 +14,7 @@
   "/docs/components/[name]/accessibility": 232,
   "/docs/components/[name]/properties": 232,
   "/docs/foundations/accessibility": 230,
-  "/docs/foundations/alarms": 237,
+  "/docs/foundations/alarms": 239,
   "/docs/foundations/color": 225,
   "/docs/foundations/data-visualisation": 229,
   "/docs/foundations/elevation": 225,
@@ -41,7 +41,7 @@
   "/docs/upgrading/0-63": 229,
   "/docs/upgrading/0-68": 229,
   "/docs/upgrading/0-69": 229,
-  "/icons": 237,
-  "/icons/lucide": 238,
+  "/icons": 240,
+  "/icons/lucide": 240,
   "/preview/[name]": 231
 }
