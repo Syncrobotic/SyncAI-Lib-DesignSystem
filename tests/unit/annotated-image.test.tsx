@@ -140,7 +140,22 @@ describe("AnnotatedImage", () => {
     )
     expect(
       [...screen.getByRole("list", { name: "線條樣式" }).querySelectorAll("li")].map((li) => li.textContent),
-    ).toEqual(["模型預測", "上一版"])
+    ).toEqual(["上一版", "模型預測"])
+  })
+
+  it("makes each legend entry a toggle with onHiddenKindsChange, keeping hidden kinds listed", () => {
+    const changed = vi.fn()
+    render(
+      <AnnotationLegend kinds={["truth", "predicted"]} hiddenKinds={["predicted"]} onHiddenKindsChange={changed} />,
+    )
+    const truth = screen.getByRole("button", { name: "Ground truth" })
+    const predicted = screen.getByRole("button", { name: "Predicted" })
+    expect(truth.getAttribute("aria-pressed")).toBe("true")
+    expect(predicted.getAttribute("aria-pressed")).toBe("false")
+    fireEvent.click(truth)
+    expect(changed).toHaveBeenLastCalledWith(["predicted", "truth"])
+    fireEvent.click(predicted)
+    expect(changed).toHaveBeenLastCalledWith([])
   })
 
   it("hides the annotations, words and legend when the picture fails, and says so", () => {

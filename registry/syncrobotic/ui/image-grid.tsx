@@ -1,4 +1,4 @@
-// @syncrobotic/image-grid v0.71.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
+// @syncrobotic/image-grid v0.82.0 · update: npx shadcn add @syncrobotic/image-grid --overwrite
 "use client"
 
 import * as React from "react"
@@ -310,7 +310,7 @@ export function ImageGrid({
     strip ? "flex snap-x snap-mandatory scroll-px-1 gap-2 overflow-x-auto p-1" : cn("grid gap-2", gridSizes[size]),
     className,
   )
-  const itemClass = cn("relative", strip && cn("shrink-0 snap-start", stripSizes[size]))
+  const itemClass = cn(strip && cn("shrink-0 snap-start", stripSizes[size]))
 
   if (loading) {
     const n = loadingCount ?? (strip ? 4 : 8)
@@ -385,99 +385,102 @@ export function ImageGrid({
               role={single ? "none" : undefined}
               className={cn(itemClass, "group/tile")}
             >
-              <RestrictedPreview
-                restricted={hidden}
-                reason={item.reason}
-                label={labels.reveal}
-                data-slot="image-grid-reveal"
-                onReveal={() => reveal(item, true)}
-                className={cn("w-full", aspects[aspect])}
-              >
-                {interactive ? (
-                  <button
-                    data-slot="image-grid-item"
-                    type="button"
-                    role={single ? "radio" : undefined}
-                    aria-checked={single ? isSelected : undefined}
-                    aria-pressed={picking && !single ? isSelected : undefined}
-                    aria-haspopup={picking ? undefined : "dialog"}
-                    tabIndex={item.id === tabStop ? 0 : -1}
-                    onFocus={() => setCurrent(item.id)}
-                    onKeyDown={(e) => onTileKey(e, i, item.id)}
-                    onKeyUp={(e) => {
-                      if (e.key === " " && spaceStarted.current) {
-                        spaceStarted.current = false
-                        e.preventDefault()
+              {/* The corner controls sit on the tile, not the cell, so a cell padded for its focus ring moves nothing. */}
+              <div className="relative">
+                <RestrictedPreview
+                  restricted={hidden}
+                  reason={item.reason}
+                  label={labels.reveal}
+                  data-slot="image-grid-reveal"
+                  onReveal={() => reveal(item, true)}
+                  className={cn("w-full", aspects[aspect])}
+                >
+                  {interactive ? (
+                    <button
+                      data-slot="image-grid-item"
+                      type="button"
+                      role={single ? "radio" : undefined}
+                      aria-checked={single ? isSelected : undefined}
+                      aria-pressed={picking && !single ? isSelected : undefined}
+                      aria-haspopup={picking ? undefined : "dialog"}
+                      tabIndex={item.id === tabStop ? 0 : -1}
+                      onFocus={() => setCurrent(item.id)}
+                      onKeyDown={(e) => onTileKey(e, i, item.id)}
+                      onKeyUp={(e) => {
+                        if (e.key === " " && spaceStarted.current) {
+                          spaceStarted.current = false
+                          e.preventDefault()
+                        }
+                      }}
+                      onClick={(e) =>
+                        !picking ? show(i) : onDemand && e.shiftKey ? pickRange(item.id) : toggle(item.id)
                       }
-                    }}
-                    onClick={(e) =>
-                      !picking ? show(i) : onDemand && e.shiftKey ? pickRange(item.id) : toggle(item.id)
-                    }
-                    className="relative block w-full press rounded-sm"
-                    // A face of your own may hold more words than the picture's; the tile is named by its alt either way.
-                    aria-label={renderTile && !isBroken ? item.alt : undefined}
-                  >
-                    {face}
-                    {picking && <Picked on={isSelected} round={single} />}
-                  </button>
-                ) : (
-                  face
-                )}
-                {picking && opens && (
-                  <button
-                    type="button"
-                    data-slot="image-grid-zoom"
-                    aria-label={labels.viewLarger(item.name)}
-                    aria-haspopup="dialog"
-                    // Not a Tab stop: Enter on the tile opens.
-                    tabIndex={-1}
-                    onClick={() => show(i, true)}
-                    className={cn(
-                      "absolute top-0 right-0 flex size-(--h-md) press items-center justify-center rounded-sm text-foreground",
-                      // On a small tile the plate sits in the corner of its 44 px target, so it covers less of the picture.
-                      size === "sm" && "items-start justify-end p-2",
-                    )}
-                  >
-                    {/* A small plate under the icon, so it reads on any picture without covering the corner. */}
-                    <span
+                      className="relative block w-full press rounded-sm"
+                      // A face of your own may hold more words than the picture's; the tile is named by its alt either way.
+                      aria-label={renderTile && !isBroken ? item.alt : undefined}
+                    >
+                      {face}
+                      {picking && <Picked on={isSelected} round={single} />}
+                    </button>
+                  ) : (
+                    face
+                  )}
+                  {picking && opens && (
+                    <button
+                      type="button"
+                      data-slot="image-grid-zoom"
+                      aria-label={labels.viewLarger(item.name)}
+                      aria-haspopup="dialog"
+                      // Not a Tab stop: Enter on the tile opens.
+                      tabIndex={-1}
+                      onClick={() => show(i, true)}
                       className={cn(
-                        "flex items-center justify-center bg-card ring-1 ring-border",
-                        size === "sm" ? "size-6 rounded-2xs" : "size-8 rounded-xs",
+                        "absolute top-0 right-0 flex size-(--h-md) press items-center justify-center rounded-sm text-foreground",
+                        // On a small tile the plate sits in the corner of its 44 px target, so it covers less of the picture.
+                        size === "sm" && "items-start justify-end p-2",
                       )}
                     >
-                      <ZoomIn aria-hidden="true" className="size-4" />
-                    </span>
-                  </button>
-                )}
-                {onDemand && !picking && (
-                  <button
-                    type="button"
-                    data-slot="image-grid-pick"
-                    aria-label={labels.pick(item.name)}
-                    aria-pressed={false}
-                    // Not a Tab stop: Space on the tile picks.
-                    tabIndex={-1}
-                    onClick={() => {
-                      // The check leaves once picking starts; focus goes to the tile, now a pressed toggle.
-                      focusTile.current = item.id
-                      toggle(item.id)
-                    }}
-                    className={cn(
-                      // 36 px with a mouse, 44 on touch; the box sits where the picked mark will, 8 px in.
-                      "absolute top-0 left-0 flex size-(--h-sm) press items-start justify-start rounded-sm p-2",
-                      "transition-opacity duration-(--motion-fast) ease-(--ease-standard) motion-reduce:transition-none",
-                      // Out of sight only with a mouse and no touch screen, and only until the tile is hovered or focused.
-                      "[@media(pointer:fine)_and_(not_(any-pointer:coarse))]:not-group-hover/tile:not-group-focus-within/tile:opacity-0",
-                    )}
-                  >
-                    {/* The unpicked mark's empty box, filled with the card so it reads on dark pictures; no check until picked. */}
-                    <span
-                      aria-hidden="true"
-                      className="block size-6 rounded-2xs bg-card ring-2 ring-card outline-1 outline-foreground ring-inset"
-                    />
-                  </button>
-                )}
-              </RestrictedPreview>
+                      {/* A small plate under the icon, so it reads on any picture without covering the corner. */}
+                      <span
+                        className={cn(
+                          "flex items-center justify-center bg-card ring-1 ring-border",
+                          size === "sm" ? "size-6 rounded-2xs" : "size-8 rounded-xs",
+                        )}
+                      >
+                        <ZoomIn aria-hidden="true" className="size-4" />
+                      </span>
+                    </button>
+                  )}
+                  {onDemand && !picking && (
+                    <button
+                      type="button"
+                      data-slot="image-grid-pick"
+                      aria-label={labels.pick(item.name)}
+                      aria-pressed={false}
+                      // Not a Tab stop: Space on the tile picks.
+                      tabIndex={-1}
+                      onClick={() => {
+                        // The check leaves once picking starts; focus goes to the tile, now a pressed toggle.
+                        focusTile.current = item.id
+                        toggle(item.id)
+                      }}
+                      className={cn(
+                        // 36 px with a mouse, 44 on touch; the box sits where the picked mark will, 8 px in.
+                        "absolute top-0 left-0 flex size-(--h-sm) press items-start justify-start rounded-sm p-2",
+                        "transition-opacity duration-(--motion-fast) ease-(--ease-standard) motion-reduce:transition-none",
+                        // Out of sight only with a mouse and no touch screen, and only until the tile is hovered or focused.
+                        "[@media(pointer:fine)_and_(not_(any-pointer:coarse))]:not-group-hover/tile:not-group-focus-within/tile:opacity-0",
+                      )}
+                    >
+                      {/* The unpicked mark's empty box, filled with the card so it reads on dark pictures; no check until picked. */}
+                      <span
+                        aria-hidden="true"
+                        className="block size-6 rounded-2xs bg-card ring-2 ring-card outline-1 outline-foreground ring-inset"
+                      />
+                    </button>
+                  )}
+                </RestrictedPreview>
+              </div>
             </li>
           )
         })}

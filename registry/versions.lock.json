@@ -164,8 +164,8 @@
     "hash": "a0cc6a3878d5afe7"
   },
   "inline-edit": {
-    "version": "0.74.0",
-    "hash": "3b1cc212a4ba7017"
+    "version": "0.82.0",
+    "hash": "2b5a5300fba92d5b"
   },
   "input-group": {
     "version": "0.73.0",
@@ -412,8 +412,8 @@
     "hash": "f3edf1bae29abace"
   },
   "context-menu": {
-    "version": "0.72.0",
-    "hash": "30b7458c45803bf2"
+    "version": "0.82.0",
+    "hash": "503f615262e73369"
   },
   "command": {
     "version": "0.64.0",
@@ -444,8 +444,8 @@
     "hash": "53df95c7c04e30b9"
   },
   "scroll-area": {
-    "version": "0.79.0",
-    "hash": "739eecd1a8449ab3"
+    "version": "0.82.0",
+    "hash": "f3e6d7287bdee9c0"
   },
   "toggle-group": {
     "version": "0.64.0",
@@ -484,12 +484,12 @@
     "hash": "037247938d5d2a34"
   },
   "image-grid": {
-    "version": "0.71.0",
-    "hash": "c0a567d6d9663135"
+    "version": "0.82.0",
+    "hash": "fd88ff69792eaf97"
   },
   "annotated-image": {
-    "version": "0.81.0",
-    "hash": "95449f61a9a0a365"
+    "version": "0.82.0",
+    "hash": "42f127e793e82e7f"
   },
   "grounded-text": {
     "version": "0.64.0",

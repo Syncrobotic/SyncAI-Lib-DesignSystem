@@ -1,10 +1,11 @@
-// @syncrobotic/inline-edit v0.74.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
+// @syncrobotic/inline-edit v0.82.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
 "use client"
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { Input } from "@/registry/syncrobotic/ui/input"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
+import { useHiddenEdges } from "@/registry/syncrobotic/ui/scroll-fade"
 
 export type InlineEditProps = {
   /** The saved text. The component shows it and never keeps its own copy once editing ends. */
@@ -22,7 +23,7 @@ export type InlineEditProps = {
    * textarea in the same box that grows as it is typed. Enter starts a new line; ⌘/Ctrl+Enter or leaving it saves.
    */
   multiline?: boolean
-  /** With `multiline`: the most lines the field grows to before it scrolls. */
+  /** With `multiline`: the most lines shown, at rest and while editing, before the text scrolls. */
   maxRows?: number
   /** Shown muted when the value is empty, at rest and in the empty field. */
   placeholder?: string
@@ -97,6 +98,7 @@ export function InlineEdit({
   }
   // The rows a multi-line field may grow to, then it scrolls: the line box times the rows, plus its 4 px above and below.
   const tallest = multiline && maxRows ? { maxHeight: `calc(${maxRows}lh + 0.5rem)` } : undefined
+  const edges = useHiddenEdges(trigger, tallest && !editing ? "y" : null)
 
   if (editing && multiline)
     return (
@@ -172,6 +174,12 @@ export function InlineEdit({
         aria-label={value || placeholder ? undefined : label}
         data-multiline={multiline || undefined}
         aria-describedby={value || placeholder ? hintId : undefined}
+        style={
+          tallest && {
+            ...tallest,
+            ...{ "--fade-start": edges.start ? "1rem" : "0rem", "--fade-end": edges.end ? "1rem" : "0rem" },
+          }
+        }
         onClick={start}
         onKeyDown={(e) => {
           if (e.key !== "F2") return
@@ -183,6 +191,10 @@ export function InlineEdit({
           // invisible strip centred on it. The text truncates, not the button, so the strip is not clipped.
           "relative inline-flex max-w-full press cursor-text rounded-sm px-2 py-1 text-left hover:bg-accent",
           multiline && "w-full",
+          // Capped at rest too: the text scrolls under the wheel, fading the edge that hides more; F2 opens it whole.
+          tallest && "overflow-y-auto overscroll-contain",
+          (edges.start || edges.end) &&
+            "[mask-image:linear-gradient(to_bottom,transparent,black_var(--fade-start),black_calc(100%-var(--fade-end)),transparent)] focus-visible:[mask-image:none]",
           "before:absolute before:inset-x-0 before:top-1/2 before:h-(--h-md) before:-translate-y-1/2 before:content-['']",
           className,
         )}

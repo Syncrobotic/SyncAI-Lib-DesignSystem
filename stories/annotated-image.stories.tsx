@@ -5,7 +5,9 @@ import {
   AnnotatedImage,
   type Annotation,
   type AnnotationChange,
+  type AnnotationKind,
   type AnnotationTool,
+  AnnotationLegend,
 } from "@/registry/syncrobotic/ui/annotated-image"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { DescriptionList } from "@/registry/syncrobotic/ui/description-list"
@@ -46,6 +48,25 @@ export const AnnotatedImageEvaluation: S = {
     <AnnotatedImage src={frame} width={W} height={H} label="Camera 2, aisle 3, 14:08" annotations={evaluation} />
   ),
 }
+
+/** The legend as toggles: the person's own boxes first, and either layer hidden to compare the other with them. */
+function LayerToggles() {
+  const [hidden, setHidden] = React.useState<AnnotationKind[]>([])
+  return (
+    <div className="flex flex-col gap-2">
+      <AnnotatedImage
+        src={frame}
+        width={W}
+        height={H}
+        label="Camera 2, aisle 3, 14:08"
+        legend={false}
+        annotations={evaluation.filter((a) => !hidden.includes(a.kind))}
+      />
+      <AnnotationLegend kinds={["truth", "predicted"]} hiddenKinds={hidden} onHiddenKindsChange={setHidden} />
+    </div>
+  )
+}
+export const AnnotatedImageLayerToggles: S = { render: () => <LayerToggles /> }
 
 /** The same frame against the previous version of the model: last version dotted and faded under this one. */
 export const AnnotatedImagePreviousVersion: S = {
