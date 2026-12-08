@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run format:check
@@ -106,7 +106,7 @@ jobs:
     timeout-minutes: 20
     container:
       {
-        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+        image: "mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5",
       }
     strategy:
       fail-fast: false
@@ -116,7 +116,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build-storybook
@@ -143,7 +143,7 @@ jobs:
     timeout-minutes: 20
     container:
       {
-        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+        image: "mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5",
       }
     strategy:
       fail-fast: false
@@ -160,7 +160,7 @@ jobs:
           if echo "$files" | grep -qE '^(registry/syncrobotic/|stories/)'; then echo "run=true" >> "$GITHUB_OUTPUT"
           else echo "run=false" >> "$GITHUB_OUTPUT"; echo "No component or story changed: skipped."; fi
       - if: steps.changed.outputs.run == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - if: steps.changed.outputs.run == 'true'
         run: npm ci && npm run build-storybook
@@ -203,13 +203,13 @@ jobs:
     timeout-minutes: 35
     container:
       {
-        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+        image: "mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5",
       }
     env: { HOME: /root, SITE: "http://127.0.0.1:3000" }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - run: npm ci
       # .next/cache, as in check
@@ -238,7 +238,7 @@ jobs:
     timeout-minutes: 20
     container:
       {
-        image: "mcr.microsoft.com/playwright:v1.65.1-noble@sha256:1507cbfc550a63a6b7396791ca4f00df17beb56342d2447b3f106c306f525579",
+        image: "mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5",
       }
     env: { HOME: /root }
     steps:
@@ -264,7 +264,7 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"; echo "No component or story changed: skipped."
           fi
       - if: steps.changed.outputs.run == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - if: steps.changed.outputs.run == 'true'
         run: npm ci
@@ -306,7 +306,7 @@ jobs:
             echo "registry=false" >> "$GITHUB_OUTPUT"; echo "No registry files changed: skipped."
           fi
       - if: steps.changed.outputs.registry == 'true'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: { node-version: 22, cache: npm }
       - if: steps.changed.outputs.registry == 'true'
         run: npm ci

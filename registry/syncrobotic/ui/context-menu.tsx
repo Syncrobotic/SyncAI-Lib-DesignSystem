@@ -1,4 +1,4 @@
-// @syncrobotic/context-menu v0.72.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
+// @syncrobotic/context-menu v0.82.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -37,7 +37,7 @@ const useParts = () => (React.useContext(Anchored) === null ? parts : dropdownPa
  * are also on a visible control. Shift+F10 and the Menu key open it too. Nobody can see a context menu exists, so never
  * put an action only here.
  * With `open`, the caller opens it at `anchor`, no trigger: at the pointer from your own contextmenu handler (or nothing
- * for that event), or at a selected shape's rect on Shift+F10 or the Menu key. Focus returns to what had it on close.
+ * for that event), or at a selected shape's rect on Shift+F10 or the Menu key. Focus returns to what had it on close. With `modal={false}` the menu closes when the page scrolls.
  */
 export function ContextMenu({
   open,
@@ -54,9 +54,25 @@ export function ContextMenu({
 }) {
   const [at, setAt] = React.useState(anchor)
   if (anchor && anchor !== at) setAt(anchor)
+  const [opened, setOpened] = React.useState(false)
+  const shown = open ?? opened
+  const change = (o: boolean) => {
+    setOpened(o)
+    onOpenChange?.(o)
+  }
+  // A non-modal menu sits at a viewport point, so a scroll would leave it away from what it acts on: it closes, as an
+  // OS menu does. A modal menu locks the scroll.
+  React.useEffect(() => {
+    if (modal || !shown) return
+    const onScroll = (e: Event) => {
+      if (!(e.target instanceof Element && e.target.closest("[role=menu]"))) change(false)
+    }
+    addEventListener("scroll", onScroll, { capture: true, passive: true })
+    return () => removeEventListener("scroll", onScroll, { capture: true })
+  })
   if (open === undefined)
     return (
-      <ContextPrimitive.Root onOpenChange={onOpenChange} modal={modal} dir={dir}>
+      <ContextPrimitive.Root open={opened} onOpenChange={change} modal={modal} dir={dir}>
         {children}
       </ContextPrimitive.Root>
     )
@@ -148,7 +164,13 @@ function useFocusReturn(
   React.useLayoutEffect(() => {
     back.current = document.activeElement
   }, [])
-  if (modal === null) return { onOpenAutoFocus, onCloseAutoFocus, onInteractOutside }
+  // Focus goes back a tick after the close, so a menu opened in that tick (a quick second right-click) already has it.
+  const closeAutoFocus = (e: Event) => {
+    onCloseAutoFocus?.(e)
+    const now = document.activeElement
+    if (now?.closest("[role=menu]") && !(e.currentTarget as Node).contains(now)) e.preventDefault()
+  }
+  if (modal === null) return { onOpenAutoFocus, onCloseAutoFocus: closeAutoFocus, onInteractOutside }
   return {
     "aria-labelledby": undefined,
     align: "start" as const,
@@ -164,7 +186,7 @@ function useFocusReturn(
       first.focus()
     },
     onCloseAutoFocus: (e: Event) => {
-      onCloseAutoFocus?.(e)
+      closeAutoFocus(e)
       if (e.defaultPrevented) return
       e.preventDefault()
       if (!outside.current && back.current instanceof HTMLElement) back.current.focus({ preventScroll: true })

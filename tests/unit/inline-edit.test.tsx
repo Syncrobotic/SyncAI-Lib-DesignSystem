@@ -151,4 +151,12 @@ describe("InlineEdit multiline", () => {
     expect(trigger.textContent).toBe("Add a guideline")
     expect(trigger.getAttribute("aria-describedby")).toBeTruthy()
   })
+
+  it("caps a multi-line text at maxRows at rest too, as it does while editing", () => {
+    render(<InlineEdit multiline maxRows={3} value={"a\nb\nc\nd\ne"} label="Edit guideline" onChange={() => {}} />)
+    const rest = screen.getByRole("button")
+    expect(rest.style.maxHeight).toBe("calc(3lh + 0.5rem)")
+    fireEvent.click(rest)
+    expect(screen.getByRole("textbox").style.maxHeight).toBe("calc(3lh + 0.5rem)")
+  })
 })

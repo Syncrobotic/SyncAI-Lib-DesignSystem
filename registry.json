@@ -2471,7 +2471,8 @@
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/input",
-        "@syncrobotic/textarea"
+        "@syncrobotic/textarea",
+        "@syncrobotic/scroll-area"
       ],
       "files": [
         {
@@ -2480,8 +2481,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.82.0",
         "changelog": [
+          {
+            "version": "0.82.0",
+            "date": "2026-12-08",
+            "note": "`multiline` with `maxRows` caps the text at rest too, not only while editing: it scrolls under the wheel and fades the edge that hides more, so a long text no longer pushes the page down. Issue #656."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -6645,8 +6651,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.72.0",
+        "version": "0.82.0",
         "changelog": [
+          {
+            "version": "0.82.0",
+            "date": "2026-12-08",
+            "note": "Focus is not handed back to what had it when a menu opened in the same tick (a quick second right-click) already took it, so that menu stays open. With `modal={false}` the menu closes when the page scrolls instead of floating away from its point. Issues #654, #655."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -7153,8 +7164,13 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.82.0",
         "changelog": [
+          {
+            "version": "0.82.0",
+            "date": "2026-12-08",
+            "note": "`useHiddenEdges` takes any element's ref, not only a div's. InlineEdit uses it."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -7802,8 +7818,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.71.0",
+        "version": "0.82.0",
         "changelog": [
+          {
+            "version": "0.82.0",
+            "date": "2026-12-08",
+            "note": "The pick check, the picked mark and the zoom button sit on the tile, not on the cell, so a cell padded for its focus ring no longer moves them off the picture. Issue #657."
+          },
           {
             "version": "0.71.0",
             "date": "2026-12-04",
@@ -7875,7 +7896,8 @@
         "@syncrobotic/skeleton",
         "@syncrobotic/button",
         "@syncrobotic/button-group",
-        "@syncrobotic/math"
+        "@syncrobotic/math",
+        "@syncrobotic/toggle"
       ],
       "files": [
         {
@@ -7885,8 +7907,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.81.0",
+        "version": "0.82.0",
         "changelog": [
+          {
+            "version": "0.82.0",
+            "date": "2026-12-08",
+            "note": "`AnnotationLegend` lists `kinds` in the order given. With `onHiddenKindsChange` (and `hiddenKinds`) each entry is a Toggle that shows or hides its kind; a hidden kind stays listed, its sample faded. Issue #658."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",

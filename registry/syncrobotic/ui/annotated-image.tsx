@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.81.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.82.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Bone } from "@/registry/syncrobotic/shell/skeleton"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { ButtonGroup } from "@/registry/syncrobotic/ui/button-group"
+import { Toggle } from "@/registry/syncrobotic/ui/toggle"
 import { clamp } from "@/registry/syncrobotic/lib/math"
 
 /** Where an annotation came from: a model, a person, or the last version of the same labels. */
@@ -1654,16 +1655,23 @@ export function AnnotatedImage({
 
 /**
  * The legend for annotations: a sample of each line with its word, so the kinds read without colour. AnnotatedImage shows
- * it under the picture; use it on its own beside several pictures or in a toolbar. List only the kinds on screen.
+ * it under the picture; use it on its own beside several pictures or in a toolbar. List only the kinds on screen. With
+ * `onHiddenKindsChange` each entry is a toggle that shows or hides its kind.
  */
 export function AnnotationLegend({
   kinds: shown = kinds,
   labels: labelsProp,
+  hiddenKinds = [],
+  onHiddenKindsChange,
   className,
 }: {
-  /** The kinds to list, in this order: predicted, ground truth, previous version. */
+  /** The kinds to list, in this order (default: predicted, ground truth, previous version). */
   kinds?: AnnotationKind[]
   labels?: Partial<Pick<AnnotatedImageLabels, "predicted" | "truth" | "previous" | "legend">>
+  /** With `onHiddenKindsChange`: the kinds turned off. They stay listed, so they can be turned back on. */
+  hiddenKinds?: AnnotationKind[]
+  /** Makes each entry a toggle. Leave out of the annotations you pass to AnnotatedImage the kinds it hides. */
+  onHiddenKindsChange?: (kinds: AnnotationKind[]) => void
   className?: string
 }) {
   const labels = { ...defaultLabels, ...labelsProp }
@@ -1671,26 +1679,47 @@ export function AnnotationLegend({
     <ul
       data-slot="annotation-legend"
       aria-label={labels.legend}
-      className={cn("flex flex-wrap gap-x-4 gap-y-2 text-sm", className)}
+      className={cn("flex flex-wrap gap-x-4 gap-y-2 text-sm", onHiddenKindsChange && "gap-x-2", className)}
     >
-      {kinds
-        .filter((k) => shown.includes(k))
+      {shown
+        .filter((k) => kinds.includes(k))
         .map((k) => {
           const s = style[k]
+          const off = hiddenKinds.includes(k)
           const line = { x1: 3, y1: 8, x2: 29, y2: 8, strokeDasharray: s.dash, strokeLinecap: s.cap }
-          return (
-            <li key={k} className="flex items-center gap-2">
-              {/* The line on a halo-coloured plate, as it is drawn on the picture. */}
+          const entry = (
+            <>
+              {/* The line on a halo-coloured plate, as it is drawn on the picture; faded while its kind is hidden. */}
               <svg
                 viewBox="0 0 32 16"
                 aria-hidden="true"
-                className="h-4 w-8 shrink-0 rounded-2xs bg-annotate-halo ring-1 ring-border"
+                className={cn(
+                  "h-4 w-8 shrink-0 rounded-2xs bg-annotate-halo ring-1 ring-border",
+                  onHiddenKindsChange && off && "opacity-40",
+                )}
               >
                 <g style={k === "previous" ? fade : undefined}>
                   <line {...line} className={s.ink} strokeWidth={2} />
                 </g>
               </svg>
               <span>{labels[k]}</span>
+            </>
+          )
+          return (
+            <li key={k} className="flex items-center gap-2">
+              {onHiddenKindsChange ? (
+                <Toggle
+                  pressed={!off}
+                  onPressedChange={(on) =>
+                    onHiddenKindsChange(on ? hiddenKinds.filter((h) => h !== k) : [...hiddenKinds, k])
+                  }
+                  className="font-normal"
+                >
+                  {entry}
+                </Toggle>
+              ) : (
+                entry
+              )}
             </li>
           )
         })}
