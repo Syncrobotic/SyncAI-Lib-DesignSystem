@@ -27,7 +27,7 @@ describe("Field", () => {
     expect(screen.getByLabelText("節點名稱")).toHaveAttribute("aria-invalid", "true");
   });
 
-  it("marks a required field without borrowing the error colour", () => {
+  it("marks a required field in its own red, which the error does not change", () => {
     const { container, rerender } = render(
       <Field id="name" label="節點名稱" required>
         <Input {...fieldControlProps("name")} />
@@ -35,15 +35,18 @@ describe("Field", () => {
     );
     const mark = container.querySelector('[data-slot="field-required"]');
     expect(mark).toHaveTextContent("*");
-    expect(mark).toHaveClass("text-[color:var(--in-label-muted-fg)]");
+    expect(mark).toHaveClass("text-[color:var(--in-required-fg)]");
 
-    // It joins the error only when there is one.
+    // 「這欄要填」和「這欄填錯了」是兩件事，所以星號不跟著 error 變色 ——
+    // 錯誤本來就由邊框和底下那行訊息負責說。
     rerender(
       <Field id="name" label="節點名稱" required error="名稱不能空白。">
         <Input {...fieldControlProps("name", { error: "名稱不能空白。" })} />
       </Field>,
     );
-    expect(container.querySelector('[data-slot="field-required"]')).toHaveClass("text-[color:var(--in-error)]");
+    const after = container.querySelector('[data-slot="field-required"]');
+    expect(after).toHaveClass("text-[color:var(--in-required-fg)]");
+    expect(after).not.toHaveClass("text-[color:var(--in-error)]");
   });
 
   it("writes the optional mark, and lets the caller say it in its own language", () => {

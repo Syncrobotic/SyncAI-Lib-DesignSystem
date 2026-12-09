@@ -75,16 +75,19 @@ function Field({
           className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]"
         >
           {label}
-          {/* All three marks sit 4px after the label and take the same muted
-              grey, which is the one colour the file gives a mark beside a
-              label. The required one is the exception: it joins the error red
-              once the field actually is one — a required mark is not an error
-              until it has been ignored. */}
+          {/* The three marks sit 4px after the label. Optional and info take
+              the muted grey; required is red, and red of its own — not
+              --in-error. A field that must be filled and a field that was
+              filled wrongly are different things, and the file gives them
+              different reds (2681:133 against the error token) so the mark
+              does not change meaning when the field fails. It therefore does
+              not react to `error` either: the border and the message already
+              carry that. */}
           {mark === "required" ? (
             <span
               data-slot="field-required"
               aria-hidden="true"
-              className={cn("ml-1", error ? "text-[color:var(--in-error)]" : "text-[color:var(--in-label-muted-fg)]")}
+              className="ml-1 text-[color:var(--in-required-fg)]"
             >
               *
             </span>
