@@ -847,14 +847,15 @@ export function ActionRailShell({
         className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
       >
         {logo && (
-          // A mark, not a button (#675): no tile behind it, so it starts on the content's 16 px line at any width. The link
-          // is still a 44 px (48 in gloves) target: a narrower mark sits at its start.
+          // A mark, not a button (#675): no tile on hover. The link is a 44 px (48 in gloves) target with 8 px either side
+          // of the mark, pulled back by 8, so the mark starts on the content's 16 px line at any width and the focus
+          // outline sits evenly round it.
           <Link
             href={home}
             data-slot="action-rail-home"
             aria-label={product ?? l.home}
             title={product ?? l.home}
-            className="flex h-(--h-md) min-w-(--h-md) shrink-0 items-center rounded-xs"
+            className="-ml-2 flex h-(--h-md) min-w-(--h-md) shrink-0 items-center justify-center rounded-sm px-2"
           >
             {logo}
           </Link>
