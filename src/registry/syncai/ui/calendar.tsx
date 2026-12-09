@@ -80,7 +80,7 @@ function MonthYearPanel({ month }: { month: Date }) {
 }
 
 const navButtonClass =
-  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[color:var(--cal-caption-fg)] outline-none transition-colors hover:bg-primary/10 disabled:pointer-events-none disabled:opacity-30";
+  "inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-[color:var(--cal-caption-fg)] outline-none transition-colors hover:bg-primary/10 unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent";
 
 function CalendarNavButton({ direction, large }: { direction: "previous" | "next"; large?: boolean }) {
   const { previousMonth, nextMonth, goToMonth } = useDayPicker();
@@ -212,7 +212,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         week: "flex w-full",
         day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),
         day_button: cn(
-          "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
+          "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent",
           // Range cells are 44 tall and fill their column, so consecutive days
           // in a row meet with no seam.
           isWide ? "h-11 w-full" : singleDayClass,

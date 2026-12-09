@@ -225,7 +225,7 @@ function AlertClose({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="alert-close"
       className={cn(
-        "shrink-0 cursor-pointer rounded-xs text-(--alert-close-fg) opacity-70 outline-none transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-4",
+        "shrink-0 cursor-pointer rounded-xs text-(--alert-close-fg) opacity-70 outline-none transition-opacity not-disabled:hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed [&_svg]:size-4",
         className,
       )}
       {...props}

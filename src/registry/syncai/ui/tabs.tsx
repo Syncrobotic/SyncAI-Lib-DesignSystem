@@ -157,7 +157,7 @@ const tabsTriggerVariants = cva(
   // The hovered label's colour and the timing live on the variants: capsule
   // hands its label to a pill that takes 300ms to arrive, and neither is true
   // of the other two.
-  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-(--tab-fg) outline-none transition-[color,background-color,border-color,box-shadow,transform] ease-out disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:ring-2 focus-visible:ring-(--tab-ring)",
+  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-(--tab-fg) outline-none transition-[color,background-color,border-color,box-shadow,transform] ease-out unavailable:cursor-not-allowed unavailable:text-(--text-disabled) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:ring-2 focus-visible:ring-(--tab-ring)",
   {
     variants: {
       variant: {

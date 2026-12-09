@@ -133,7 +133,7 @@ function DrawerCloseButton({ className, ...props }: React.ComponentProps<typeof 
       data-slot="drawer-close-button"
       className={cn(
         "absolute top-6 right-6 flex h-[var(--drw-head-h)] cursor-pointer items-center rounded-xs text-(--drw-title) opacity-70 outline-none",
-        "transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-5",
+        "transition-opacity not-disabled:hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed [&_svg]:size-5",
         className,
       )}
       {...props}

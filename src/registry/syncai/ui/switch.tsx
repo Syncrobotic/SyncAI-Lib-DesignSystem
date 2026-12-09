@@ -53,8 +53,12 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
         "aria-invalid:data-[state=checked]:[--sw-x-track-col:var(--sw-track-error)]",
         "aria-invalid:data-[state=checked]:[--sw-x-track-shadow:var(--sw-track-error-glow),var(--sw-track-on-inset)]",
         // Disabled dims, and on light washes the colour out with it.
-        "disabled:cursor-not-allowed disabled:opacity-[var(--sw-disabled-opacity)]",
-        "disabled:[filter:var(--sw-disabled-filter)]",
+        // 停用不靠透明度也不靠濾鏡：軌道直接換色票。關著是 fill/disabled，
+        // 開著是 text/disabled 的灰實心 —— 開著又停用若留品牌紫，會像還能切換。
+        "unavailable:cursor-not-allowed",
+        "unavailable:[--sw-x-track-img:none] unavailable:[--sw-x-track-shadow:none]",
+        "unavailable:data-[state=unchecked]:[--sw-x-track-col:var(--fill-disabled)]",
+        "unavailable:data-[state=checked]:[--sw-x-track-col:var(--text-disabled)]",
         // Pressing sinks the whole control, which is how 62:428 draws Active.
         // Snappier than the toggle, so the press reads as its own gesture.
         "not-disabled:active:scale-95 not-disabled:active:duration-100",

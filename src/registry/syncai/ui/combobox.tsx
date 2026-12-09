@@ -33,7 +33,7 @@ const triggerClass =
   // file's white `mix-blend-saturation` layer does.
   "disabled:cursor-not-allowed disabled:border-[color:var(--cbx-disabled-border)] " +
   "disabled:bg-[image:none] disabled:bg-[color:var(--cbx-disabled-veil)] " +
-  "disabled:text-[color:var(--cbx-disabled-fg)] disabled:opacity-50 disabled:saturate-0 " +
+  "disabled:text-[color:var(--cbx-disabled-fg)] " +
   "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:text-[color:var(--cbx-error-fg)] " +
   "aria-invalid:shadow-[var(--cbx-error-inset)]";
 
@@ -52,7 +52,7 @@ const popoverContentClass =
 const listItemClass =
   "relative flex w-full cursor-pointer items-center justify-between gap-2 rounded-xs " +
   "px-4 py-3 text-[16px]/[1.2] text-[color:var(--cbx-item-fg)] select-none " +
-  "data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
+  "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent";
 
 /**
  * 把面板實際開在哪一側寫回欄位上。欄位在 CSS 裡讀不到 data-side —— 那個屬性在
@@ -477,7 +477,7 @@ function Autocomplete({
               "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:shadow-[var(--cbx-error-inset)] " +
               "data-disabled:cursor-not-allowed data-disabled:border-[color:var(--cbx-disabled-border)] " +
               "data-disabled:bg-[image:none] data-disabled:bg-[color:var(--cbx-disabled-veil)] " +
-              "data-disabled:opacity-50 data-disabled:saturate-0",
+              "data-disabled:text-(--text-disabled)",
             className,
           )}
           {...props}
@@ -501,7 +501,7 @@ function Autocomplete({
                 onClick={() => removeValue(option.value)}
                 aria-label={`Remove ${option.label}`}
                 data-slot="autocomplete-chip-remove"
-                className="opacity-[var(--cbx-chip-remove-opacity)] transition-opacity hover:opacity-100 disabled:pointer-events-none"
+                className="opacity-[var(--cbx-chip-remove-opacity)] transition-opacity not-disabled:hover:opacity-100 disabled:cursor-not-allowed"
               >
                 <X className="size-3" aria-hidden="true" />
               </button>

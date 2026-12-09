@@ -32,7 +32,13 @@ const checkboxClasses = cn(
   "backdrop-blur-[2px] outline-2 outline-offset-[3px] outline-transparent",
   "transition-[color,background-color,border-color,box-shadow,outline-color] duration-200 ease-out",
   "focus-visible:outline-[color:var(--cb-ring)]",
-  "disabled:cursor-not-allowed disabled:opacity-30",
+  "unavailable:cursor-not-allowed",
+  // 未勾選：底換成 fill/disabled，框與陰影收掉。
+  "unavailable:data-[state=unchecked]:border-transparent unavailable:data-[state=unchecked]:bg-(--fill-disabled) unavailable:data-[state=unchecked]:shadow-none",
+  // 已勾選／不確定：灰色實心，不是品牌紫 —— 停用的勾選框若留著品牌色，看起來
+  // 像是還可以按。勾本身改吃 fill/disabled，在灰底上才讀得出來。
+  "unavailable:data-[state=checked]:border-transparent unavailable:data-[state=checked]:bg-(--text-disabled) unavailable:data-[state=checked]:text-(--fill-disabled) unavailable:data-[state=checked]:shadow-none",
+  "unavailable:data-[state=indeterminate]:border-transparent unavailable:data-[state=indeterminate]:bg-(--text-disabled) unavailable:data-[state=indeterminate]:text-(--fill-disabled) unavailable:data-[state=indeterminate]:shadow-none",
   // Unchecked — guarded against the error state so the two never tie.
   "data-[state=unchecked]:not-aria-invalid:border-[color:var(--cb-border)]",
   "data-[state=unchecked]:not-aria-invalid:bg-[var(--cb-overlay)]",

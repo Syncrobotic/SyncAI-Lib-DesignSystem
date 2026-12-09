@@ -47,7 +47,9 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
         "aria-invalid:border-[color:var(--rd-error-border)] aria-invalid:bg-[var(--rd-error-bg)]",
         "aria-invalid:[--rd-dot:var(--rd-error-border)]",
         "aria-invalid:[--rd-dot-shadow:var(--rd-error-dot-shadow)]",
-        "disabled:cursor-not-allowed disabled:opacity-[var(--rd-disabled-opacity)]",
+        // 同 Checkbox：選中又停用的圓點走灰實心，不留品牌紫。
+        "unavailable:cursor-not-allowed unavailable:border-transparent unavailable:bg-(--fill-disabled)",
+        "unavailable:[--rd-dot:var(--text-disabled)] unavailable:[--rd-dot-shadow:none]",
         className,
       )}
       {...props}

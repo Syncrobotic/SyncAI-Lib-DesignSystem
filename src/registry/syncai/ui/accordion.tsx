@@ -172,7 +172,6 @@ function AccordionItem({ className, ...props }: React.ComponentProps<typeof Acco
         "has-[button:disabled]:[--ac-x-fg:var(--ac-disabled-fg)]",
         "has-[button:disabled]:[--ac-x-radius:var(--ac-disabled-radius)]",
         "has-[button:disabled]:[--ac-x-wash:var(--ac-disabled-wash)]",
-        "has-[button:disabled]:opacity-[var(--ac-disabled-opacity)]",
         "rounded-[calc(var(--ac-x-radius))] border-[color:var(--ac-x-border)] p-[calc(var(--ac-x-pad))]",
         "bg-[color:var(--ac-x-bg)] bg-[image:linear-gradient(var(--ac-x-wash),var(--ac-x-wash))]",
         "shadow-[var(--ac-x-ring),var(--ac-x-shadow)]",

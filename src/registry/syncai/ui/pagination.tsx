@@ -85,7 +85,7 @@ function PaginationLink({ className, isActive, disabled, ...props }: PaginationL
         // The matrix marks disabled "no show" — a control at the end of the
         // range is taken away, not dimmed — but a consumer that would rather
         // keep the row from reflowing can still disable one.
-        "disabled:pointer-events-none disabled:opacity-30",
+        "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent",
         className,
       )}
       {...props}
@@ -110,7 +110,7 @@ function PaginationNavButton({ className, label, children, ...props }: Paginatio
         // a caller's override rather than a second size here.
         "inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-(--pg-item-fg) transition-colors duration-200 ease-out",
         "hover:bg-(--pg-item-hover-bg) focus-visible:bg-(--pg-item-hover-bg) focus-visible:ring-1 focus-visible:ring-(--pg-item-ring) focus-visible:outline-none",
-        "disabled:pointer-events-none disabled:opacity-30 [&_svg]:size-5",
+        "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent [&_svg]:size-5",
         className,
       )}
       {...props}

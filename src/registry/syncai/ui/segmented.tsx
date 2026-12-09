@@ -46,7 +46,7 @@ const itemClasses =
   "flex h-[32px] cursor-pointer items-center rounded-sm border border-transparent px-4 " +
   "text-[12px] font-bold capitalize leading-[1.2] outline-none transition-colors " +
   "focus-visible:ring-2 focus-visible:ring-ring/50 " +
-  "disabled:pointer-events-none disabled:opacity-40 " +
+  "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) " +
   // Unselected. Hover is scoped to `data-[state=off]` so it never ties with the
   // selected background on specificity.
   "data-[state=off]:text-(--text-secondary) " +

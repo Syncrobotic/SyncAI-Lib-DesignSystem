@@ -94,7 +94,7 @@ function NotificationCenterAction({ className, ...props }: React.ComponentProps<
         "inline-flex shrink-0 items-center rounded-xs px-2.5 py-1.5 font-sans text-[12px] font-bold capitalize",
         "text-(--nc-action-fg) transition-colors duration-150 ease-out outline-none",
         "hover:bg-(--nc-action-hover-bg) focus-visible:bg-(--nc-action-hover-bg)",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent",
         className,
       )}
       {...props}

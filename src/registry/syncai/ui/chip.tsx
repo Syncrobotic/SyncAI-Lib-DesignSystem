@@ -147,7 +147,7 @@ function Chip({
             event.stopPropagation();
             onDismiss(event);
           }}
-          className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-current/0 transition-colors hover:bg-current/15 focus-visible:bg-current/15 disabled:pointer-events-none"
+          className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-current/0 transition-colors not-disabled:hover:bg-current/15 focus-visible:bg-current/15 disabled:cursor-not-allowed"
         >
           <X aria-hidden="true" className="size-3.5" />
         </button>

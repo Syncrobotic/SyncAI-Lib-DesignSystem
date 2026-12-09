@@ -2,6 +2,11 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* 停用的樣子只寫一次。規格要求 aria-disabled="true" 的控制項要和真正 disabled 的
+   長得一樣 —— aria-disabled 用在「看起來不能用、但按了會告訴你為什麼」的情況，
+   那種控制項必須保留事件，所以不能用 disabled 屬性。Radix 的 data-disabled 也算
+   在內，這樣選單項目、下拉選項那些不是原生 <button> 的東西走同一條規則。 */
+@custom-variant unavailable (&:is(:disabled, [aria-disabled="true"], [data-disabled]));
 
 /* `, [data-brand]` 不是為了提高權重，是為了讓這一整塊「重新算一次」。
    一個 custom property 的 var() 在宣告它的那個元素上就替換完了：
@@ -39,7 +44,11 @@
   --bg-surface: #ffffff;
   --text-primary: #1a1a2e;
   --text-secondary: #565670;
-  --text-disabled: #8f8fa8;
+  /* 停用狀態。文字從 #8f8fa8 收深到 #6e6e8c：停用不等於看不見，整套系統的停用
+     畫法從「整體調透明度」改成「換色票」之後，這個顏色要自己站得住 —— 在
+     --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
+  --text-disabled: #6e6e8c;
+  --fill-disabled: #e9e8f0;
 
   /* ---- Brand + semantic (Figma) ---- */
   --brand-syncrobotic: #5347a8;
@@ -457,7 +466,6 @@
   --rd-error-bg: rgba(192, 57, 43, 0.05);
   --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
   --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --rd-disabled-opacity: 0.4;
   --rd-label-disabled-fg: #8f8fa8;
 
   /* Select — website page 75:2582 against library 20:4329. The trigger is
@@ -593,7 +601,6 @@
   --sl-tip-fg: #ffffff;
   /* drop-shadow() takes no spread radius; the light pill has no drop. */
   --sl-tip-shadow: 0 0 0 #0000;
-  --sl-disabled-opacity: 0.4;
   /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
      x on/off matrix. The library flattens every alpha to 8%, as it does for
      Slider; the page carries the real ones, so the page wins.
@@ -630,8 +637,6 @@
   --sw-track-error: #ff6f63;
   --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
   /* Light dims to 30% and washes the colour out with it; dark only dims. */
-  --sw-disabled-opacity: 0.3;
-  --sw-disabled-filter: saturate(0);
   --sw-row-bg: #ffffff;
   --sw-card-bg: #ffffff;
   --sw-card-border: rgba(201, 196, 212, 0.15);
@@ -1563,7 +1568,6 @@
   --ac-disabled-border: rgba(210, 208, 220, 0.2);
   --ac-disabled-fg: #737685;
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
-  --ac-disabled-opacity: 0.6;
 
   /* ---- Card (Figma website 162:4700, library 97:1452) ----
      The file's four use cases — chart, notification feed, media list, form —
@@ -1636,7 +1640,9 @@
   --bg-surface: #161626;
   --text-primary: #f0f0f5;
   --text-secondary: #b0b0c4;
-  --text-disabled: #71718a;
+  /* 同上，暗色這一支往亮的方向調：在 --fill-disabled 上量到 3.83:1（原本 2.98:1）。 */
+  --text-disabled: #83839c;
+  --fill-disabled: #2a2a38;
   color-scheme: dark;
 
   /* ---- 文件站自己的外框（--fc-*）在深色下的對應值 ----
@@ -2010,7 +2016,6 @@
   --rd-error-bg: rgba(255, 82, 82, 0.2);
   --rd-error-dot-shadow: 0 0 15px 0 rgba(255, 82, 82, 0.3);
   --rd-focus-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
-  --rd-disabled-opacity: 0.3;
   --rd-label-disabled-fg: #8f8fa8;
 
   /* Select — 75:2582, dark half. */
@@ -2150,7 +2155,6 @@
   --sl-tip-fg: #ffffff;
   /* drop-shadow() takes no spread radius, so this one is written without it. */
   --sl-tip-shadow: 0 0 7.5px color-mix(in srgb, var(--brand-active) 8%, transparent);
-  --sl-disabled-opacity: 0.4;
   /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
      x on/off matrix. The library flattens every alpha to 8%, as it does for
      Slider; the page carries the real ones, so the page wins.
@@ -2189,8 +2193,6 @@
   );
   --sw-track-error: #ff6f63;
   --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
-  --sw-disabled-opacity: 0.2;
-  --sw-disabled-filter: none;
   --sw-row-bg: transparent;
   --sw-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
   --sw-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
@@ -2757,7 +2759,11 @@
   --bg-surface: #ffffff;
   --text-primary: #1a1a2e;
   --text-secondary: #565670;
-  --text-disabled: #8f8fa8;
+  /* 停用狀態。文字從 #8f8fa8 收深到 #6e6e8c：停用不等於看不見，整套系統的停用
+     畫法從「整體調透明度」改成「換色票」之後，這個顏色要自己站得住 —— 在
+     --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
+  --text-disabled: #6e6e8c;
+  --fill-disabled: #e9e8f0;
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺
      灰 —— 亮底配淺字。這裡把整組補齊，.light 才是一個完整的亮色範圍。 */
@@ -3149,7 +3155,6 @@
   --rd-error-bg: rgba(192, 57, 43, 0.05);
   --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
   --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --rd-disabled-opacity: 0.4;
   --rd-label-disabled-fg: #8f8fa8;
 
   /* Select — website page 75:2582 against library 20:4329. The trigger is
@@ -3285,7 +3290,6 @@
   --sl-tip-fg: #ffffff;
   /* drop-shadow() takes no spread radius; the light pill has no drop. */
   --sl-tip-shadow: 0 0 0 #0000;
-  --sl-disabled-opacity: 0.4;
   /* Switch — website page 124:3649 against library 62:238, a 6-state x 2-mode
      x on/off matrix. The library flattens every alpha to 8%, as it does for
      Slider; the page carries the real ones, so the page wins.
@@ -3322,8 +3326,6 @@
   --sw-track-error: #ff6f63;
   --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
   /* Light dims to 30% and washes the colour out with it; dark only dims. */
-  --sw-disabled-opacity: 0.3;
-  --sw-disabled-filter: saturate(0);
   --sw-row-bg: #ffffff;
   --sw-card-bg: #ffffff;
   --sw-card-border: rgba(201, 196, 212, 0.15);
@@ -3963,7 +3965,6 @@
   --ac-disabled-border: rgba(210, 208, 220, 0.2);
   --ac-disabled-fg: #737685;
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
-  --ac-disabled-opacity: 0.6;
 
   /* ---- Card (Figma website 162:4700, library 97:1452) ----
      The file's four use cases — chart, notification feed, media list, form —

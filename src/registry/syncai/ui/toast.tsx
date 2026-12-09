@@ -192,7 +192,7 @@ function ToastActions({ className, ...props }: React.ComponentProps<"div">) {
 
 /* 按鈕本身的尺寸與字級；三種強弱共用。 */
 const actionBase =
-  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-md px-3 font-sans text-xs font-bold tracking-[1.1px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-md px-3 font-sans text-xs font-bold tracking-[1.1px] outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 unavailable:cursor-not-allowed unavailable:text-(--text-disabled)";
 
 /**
  * 實心那一階的底色。跟 Alert 的 solid tone 用同一組 token、同一組配對，所以

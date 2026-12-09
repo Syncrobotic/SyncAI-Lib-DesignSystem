@@ -172,7 +172,7 @@ function DialogCloseButton({ className, ...props }: React.ComponentProps<typeof 
       data-slot="dialog-close-button"
       className={cn(
         "absolute top-[25px] right-[25px] cursor-pointer rounded-xs text-(--dlg-body) opacity-70 outline-none",
-        "transition-opacity hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none [&_svg]:size-3.5",
+        "transition-opacity not-disabled:hover:opacity-100 focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed [&_svg]:size-3.5",
         className,
       )}
       {...props}

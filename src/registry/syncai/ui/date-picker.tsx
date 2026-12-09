@@ -34,7 +34,8 @@ export const dateTimeFieldClass =
   "text-[color:var(--dtp-fg)] [text-shadow:var(--dtp-text-shadow)] " +
   "not-disabled:shadow-[var(--dtp-shadow),var(--dtp-inset)] " +
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
-  "disabled:cursor-not-allowed disabled:opacity-50";
+  "unavailable:cursor-not-allowed unavailable:border-transparent " +
+  "unavailable:bg-[image:none] unavailable:bg-(--fill-disabled) unavailable:text-(--text-disabled) unavailable:shadow-none";
 
 /* --------------------------------------- DatePicker --------------------------------------- */
 

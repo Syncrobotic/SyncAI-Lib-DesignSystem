@@ -129,7 +129,7 @@ function Slider({
         "data-[disabled]:[--sl-x-range-shadow:0_0_#0000] data-[disabled]:[--sl-x-range-radius:999px]",
         "data-[disabled]:[--sl-x-thumb-img:none] data-[disabled]:[--sl-x-thumb-col:var(--sl-thumb-disabled)]",
         "data-[disabled]:[--sl-x-glow:0_0_#0000] data-[disabled]:[--sl-x-inset:0_0_#0000]",
-        "data-[disabled]:opacity-[var(--sl-disabled-opacity)]",
+        "unavailable:cursor-not-allowed",
         ticks && "pt-1",
         className,
       )}

@@ -213,7 +213,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
         "data-[highlighted]:bg-[color:var(--sel-item-hover-bg)] data-[highlighted]:text-[color:var(--sel-item-hover-fg)]",
         "not-data-[highlighted]:data-[state=checked]:bg-[color:var(--sel-item-active-bg)]",
         "not-data-[highlighted]:data-[state=checked]:text-[color:var(--sel-item-active-fg)]",
-        "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+        "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
