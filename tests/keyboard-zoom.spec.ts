@@ -40,7 +40,7 @@ for (const s of stories) {
       last = at.key
       // Elements that keep focus for a moment and hand it on (a focus guard) have no size, and nothing to show.
       if (at.box.width < 2 || at.box.height < 2) continue
-      await page.evaluate((y) => window.scrollTo(0, Math.max(0, y - 100)), at.box.y + window.scrollY)
+      await page.evaluate(() => document.activeElement?.scrollIntoView({ block: "center", inline: "nearest" }))
       const pad = 6
       const box = await page.evaluate((p) => {
         const r = (document.activeElement as HTMLElement).getBoundingClientRect()
