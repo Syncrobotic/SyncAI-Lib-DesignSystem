@@ -71,6 +71,12 @@ export interface SelectTriggerProps
   extends React.ComponentProps<typeof SelectPrimitive.Trigger>,
     VariantProps<typeof selectTriggerVariants> {}
 
+/**
+ * 這顆一定要有名字，而且給不了自己。Radix 把它渲染成 `role="combobox"`，而
+ * combobox 不是「從內容取名」的角色 —— 裡面顯示的選項文字（或 placeholder）
+ * 對輔助技術而言不算名稱。包在 `Field` 裡時由它的 `<label htmlFor>` 提供；
+ * 單獨使用時要自己給 `aria-label`，否則讀螢幕的人只會聽到「下拉方塊」。
+ */
 function SelectTrigger({ className, selectSize = "default", children, ...props }: SelectTriggerProps) {
   return (
     <SelectPrimitive.Trigger

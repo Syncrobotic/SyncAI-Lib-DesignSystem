@@ -49,7 +49,7 @@ export const Playground: Story = {
   render: (args) => (
     <div className="w-64">
       <Select {...args}>
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue placeholder="選一個區域" />
         </SelectTrigger>
         <SelectContent>
@@ -72,7 +72,7 @@ export const Sizes: Story = {
     <div className="flex w-64 flex-col gap-3">
       {(["sm", "default", "lg"] as const).map((size) => (
         <Select key={size} defaultValue="tw">
-          <SelectTrigger selectSize={size}>
+          <SelectTrigger selectSize={size} aria-label="部署區域">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -96,7 +96,7 @@ export const Placeholder: Story = {
   render: () => (
     <div className="flex w-64 flex-col gap-3">
       <Select>
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue placeholder="尚未選擇" />
         </SelectTrigger>
         <SelectContent>
@@ -109,7 +109,7 @@ export const Placeholder: Story = {
       </Select>
 
       <Select defaultValue="jp">
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -129,7 +129,7 @@ export const Disabled: Story = {
   render: () => (
     <div className="w-64">
       <Select disabled defaultValue="tw">
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -171,7 +171,7 @@ export const Grouped: Story = {
   render: () => (
     <div className="w-64">
       <Select defaultValue="tw">
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -199,7 +199,7 @@ export const DisabledItem: Story = {
   render: () => (
     <div className="w-64">
       <Select defaultValue="tw">
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
@@ -220,7 +220,7 @@ export const Open: Story = {
   render: () => (
     <div className="h-72 w-64">
       <Select defaultOpen defaultValue="tw">
-        <SelectTrigger>
+        <SelectTrigger aria-label="部署區域">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
