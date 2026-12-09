@@ -42,7 +42,8 @@ const header = (file, name, version) => {
   // Markdown (the agent skill) carries no header: a skill file must start with its frontmatter. Its version is in the lock.
   if (file.endsWith(".md")) return ""
   const text = `@syncrobotic/${name} v${version} · update: npx shadcn add @syncrobotic/${name} --overwrite`
-  if (file.endsWith(".svg")) return `<!-- ${text} -->\n`
+  // XML forbids "--" inside a comment: with it the SVG does not parse and the browser shows no icon (#663).
+  if (file.endsWith(".svg")) return `<!-- ${text.replace(" --overwrite", " (overwrite)")} -->\n`
   return file.endsWith(".css") ? `/* ${text} */\n` : `// ${text}\n`
 }
 /** @param {string} src */
@@ -83,6 +84,8 @@ for (const item of registry.items) {
 
   for (const f of item.files) {
     const src = readFileSync(f.path, "utf8")
+    if (f.path.endsWith(".svg") && [...src.matchAll(/<!--([\s\S]*?)-->/g)].some((m) => m[1].includes("--")))
+      errors.push(`${f.path}: "--" inside an XML comment makes the SVG invalid`)
     const want = header(f.path, item.name, version)
     if (src.startsWith(want)) continue
     if (WRITE) writeFileSync(f.path, want + body(src))
