@@ -150,7 +150,15 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
   );
 }
 
-const cellSizeClass = { sm: "size-9", lg: "size-11" };
+// The single calendar's day is 40 wide and 36 tall — not square. The library's
+// own Calendar page (2691:225) lays the week out at x = 0, 40, 80 … 240 for a
+// 280px grid with *no* horizontal gutter, and puts the 4px gap between the week
+// rows instead. It was `size-9` here, which is the right height but 4px short,
+// so a month came out 252 wide against the file's 280.
+//
+// There is no `lg` entry because there cannot be one: `cellSize="lg"` is the
+// wide range layout, and that branch sizes its own day below.
+const singleDayClass = "h-9 w-10";
 
 // Every range surface is painted on the day button rather than its cell, so a
 // range end keeps its own rounded pill. The file leaves a 3px gutter between
@@ -196,7 +204,10 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         month: cn("relative flex flex-col", isWide ? "gap-8 p-8" : "gap-4"),
         month_grid: cn("w-full border-separate", isWide ? "border-spacing-y-0" : "border-spacing-y-1"),
         weekdays: "flex",
-        weekday: "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal text-[color:var(--cal-weekday-fg)]",
+        weekday:
+          // 大寫是規格的一部分，不是渲染巧合：格式器給的是 "Mo"，檔案畫的是 "MO"。
+          // 這一排是小標不是可按的東西，所以留著全大寫與字距。
+          "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal uppercase text-[color:var(--cal-weekday-fg)]",
         weeks: "flex flex-col gap-1",
         week: "flex w-full",
         day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),
@@ -204,7 +215,7 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
           "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-40",
           // Range cells are 44 tall and fill their column, so consecutive days
           // in a row meet with no seam.
-          isWide ? "h-11 w-full" : cellSizeClass[cellSize],
+          isWide ? "h-11 w-full" : singleDayClass,
         ),
         range_start: rangeEndsClass,
         range_end: rangeEndsClass,
