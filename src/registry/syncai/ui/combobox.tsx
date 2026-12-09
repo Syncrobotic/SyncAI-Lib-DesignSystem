@@ -264,6 +264,7 @@ function Combobox({
       <PopoverPrimitive.Portal container={container}>
         <PopoverPrimitive.Content
           data-slot="combobox-content"
+          aria-label="選項清單"
           align="start"
           sideOffset={0}
           className={popoverContentClass}
@@ -542,6 +543,7 @@ function Autocomplete({
       <PopoverPrimitive.Portal container={container}>
         <PopoverPrimitive.Content
           data-slot="autocomplete-content"
+          aria-label="建議清單"
           align="start"
           sideOffset={0}
           className={popoverContentClass}

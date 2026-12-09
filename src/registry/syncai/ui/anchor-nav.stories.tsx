@@ -63,7 +63,9 @@ export const Variants: Story = {
       {(["vertical", "horizontal", "marketing"] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-2">
           <span className="font-sans text-xs text-(--text-secondary)">{variant}</span>
-          <AnchorNav variant={variant} activeHref="#install">
+          {/* 同一頁三個 <nav>，不各自取名的話 landmark 清單上就是三個分不出來的
+              「navigation」。 */}
+          <AnchorNav variant={variant} activeHref="#install" aria-label={`${variant} 導覽`}>
             {SECTIONS.map((section) => (
               <AnchorNavItem key={section.href} href={section.href}>
                 {section.label}
@@ -119,6 +121,9 @@ export const Scrollspy: Story = {
 
         <div
           ref={setRoot}
+          // 會捲動的區塊要自己能被聚焦，否則只用鍵盤的人捲不動它 —— 裡面是純
+          // 文字，沒有任何可聚焦的東西可以借。
+          tabIndex={0}
           className="h-64 w-96 overflow-y-auto rounded-xl border border-(--card-hairline) p-4"
         >
           {SECTIONS.map((section) => (

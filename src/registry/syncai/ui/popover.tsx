@@ -52,6 +52,11 @@ export interface PopoverContentProps extends React.ComponentProps<typeof Popover
   showArrow?: boolean;
 }
 
+/**
+ * 這塊面板被 Radix 渲染成 `role="dialog"`，而 dialog 一定要有名字 —— 給
+ * `aria-label`，或用 `aria-labelledby` 指向面板裡的標題。面板裝什麼只有呼叫端
+ * 知道，所以這裡不給預設；不給名字的話，輔助技術只會念出「對話方塊」。
+ */
 function PopoverContent({
   className,
   align = "center",

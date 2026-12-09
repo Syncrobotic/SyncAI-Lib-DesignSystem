@@ -34,7 +34,7 @@ export const Playground: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">這是什麼？</Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72">
+      <PopoverContent aria-label="篩選條件" className="w-72">
         <p className="font-sans text-sm text-(--text-secondary)">
           自動擴充會在佇列長度連續三分鐘超過門檻時增加節點，並在閒置十分鐘後收回。
         </p>
@@ -52,7 +52,7 @@ export const Sides: Story = {
           <PopoverTrigger asChild>
             <Button variant="secondary">{side}</Button>
           </PopoverTrigger>
-          <PopoverContent side={side} className="w-40">
+          <PopoverContent side={side} aria-label={`${side} 面板`} className="w-40">
             <p className="font-sans text-sm">side = {side}</p>
           </PopoverContent>
         </Popover>
@@ -68,7 +68,7 @@ export const WithItems: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">動作</Button>
       </PopoverTrigger>
-      <PopoverContent className="w-48 p-1">
+      <PopoverContent aria-label="更多動作" className="w-48 p-1">
         <PopoverItem>
           <Pencil aria-hidden="true" />
           重新命名
@@ -96,7 +96,7 @@ export const WithForm: Story = {
       <PopoverTrigger asChild>
         <Button variant="secondary">重新命名</Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72">
+      <PopoverContent aria-label="篩選條件" className="w-72">
         <div className="flex flex-col gap-4">
           <Field id="rename" label="新名稱">
             <Input {...fieldControlProps("rename")} defaultValue="推論 API" />
@@ -125,7 +125,7 @@ export const Open: Story = {
         <PopoverTrigger asChild>
           <Button variant="secondary">已展開</Button>
         </PopoverTrigger>
-        <PopoverContent className="w-72">
+        <PopoverContent aria-label="篩選條件" className="w-72">
           <p className="font-sans text-sm text-(--text-secondary)">
             切換工具列的主題或品牌，這張面板要跟著變。
           </p>

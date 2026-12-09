@@ -120,6 +120,9 @@ function DatePicker({
           sideOffset={8}
           avoidCollisions={avoidCollisions}
           onOpenAutoFocus={handleOpenAutoFocus}
+          // Radix 把面板渲染成 role="dialog"，而 dialog 一定要有名字。面板裡是
+          // 一張日曆，沒有任何標題可以指，所以名字由這裡給。
+          aria-label="選擇日期"
           className={popoverContentClass}
         >
           <div className="rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-5 shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
@@ -258,6 +261,7 @@ function DateRangePicker({
           sideOffset={8}
           avoidCollisions={avoidCollisions}
           onOpenAutoFocus={handleOpenAutoFocus}
+          aria-label="選擇日期區間"
           className={popoverContentClass}
         >
           <div className="overflow-hidden rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">

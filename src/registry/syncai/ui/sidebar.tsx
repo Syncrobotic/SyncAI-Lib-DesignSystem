@@ -351,6 +351,10 @@ function SidebarGroup({
       <Comp
         {...(asChild ? null : { type: "button" as const })}
         data-slot="sidebar-group-trigger"
+        // 收合時整列只剩一個 aria-hidden 的圖示 —— 標籤被 SidebarLabel 藏起來了，
+        // 讀螢幕的人聽到的是一顆沒有名字的按鈕。把 label 借過來當名字；它不是
+        // 字串時借不了，那種情況呼叫端要自己給 aria-label。
+        aria-label={collapsed && typeof label === "string" ? label : undefined}
         aria-expanded={hasChildren && !collapsed ? open : undefined}
         onClick={(event) => {
           onClick?.(event);

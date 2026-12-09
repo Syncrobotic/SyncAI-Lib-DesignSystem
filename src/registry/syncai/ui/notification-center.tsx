@@ -147,6 +147,9 @@ function NotificationList({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="notification-list"
+      // 這一疊會捲動，而不帶動作的通知卡片沒有任何可聚焦的東西 —— 只用鍵盤的人
+      // 捲不到下面那些。清單自己收一個 tab 停點，捲動就回來了。
+      tabIndex={0}
       className={cn("flex min-h-0 flex-1 list-none flex-col gap-3 overflow-y-auto px-4 pb-5", className)}
       {...props}
     />

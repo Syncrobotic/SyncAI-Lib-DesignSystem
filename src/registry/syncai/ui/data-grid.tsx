@@ -335,7 +335,13 @@ export function DataGrid<TData>({
       <Table containerClassName={containerClassName}>
         <TableHeader>
           <TableRow>
-            {reorderable ? <TableHead aria-label="拖曳排序" className="w-9" /> : null}
+            {reorderable ? (
+              // 名字要是真的文字，不能只有 aria-label：讀螢幕的人用表格模式逐格
+              // 讀的時候念的是儲存格內容，空的儲存格就是空的。
+              <TableHead className="w-9">
+                <span className="sr-only">拖曳排序</span>
+              </TableHead>
+            ) : null}
             {selectable ? (
               <TableHead aria-label="選取全部">
                 <Checkbox

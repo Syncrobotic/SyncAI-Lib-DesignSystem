@@ -304,13 +304,22 @@ function CommandPaletteSurface({
       <div className="relative min-h-0 flex-1">
         <div
           data-slot="command-palette-list"
-          role="listbox"
-          aria-label={placeholder}
+          // 沒有結果時這裡不是 listbox。一個 listbox 只能裝 option，而「什麼都
+          // 搜不到」是一句話不是一個選項 —— 掛著空的 listbox 角色，輔助技術讀到
+          // 的是一份壞掉的清單。
+          role={flatItems.length === 0 ? undefined : "listbox"}
+          aria-label={flatItems.length === 0 ? undefined : placeholder}
           className="h-full overflow-y-auto p-2"
           style={listMaxHeight ? { maxHeight: listMaxHeight } : undefined}
         >
           {flatItems.length === 0 ? (
-            <p data-slot="command-palette-empty" className="px-4 py-10 text-center font-sans text-sm text-(--cmd-desc)">
+            // status：搜不到是打字之後才發生的事，要主動念出來，不然使用者只會
+            // 覺得畫面沒反應。
+            <p
+              data-slot="command-palette-empty"
+              role="status"
+              className="px-4 py-10 text-center font-sans text-sm text-(--cmd-desc)"
+            >
               {emptyMessage}
             </p>
           ) : (
