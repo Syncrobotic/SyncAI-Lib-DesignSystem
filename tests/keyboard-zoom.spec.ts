@@ -27,7 +27,14 @@ for (const s of stories) {
           name,
           key: path.join("."),
           box: { x: r.x, y: r.y, width: r.width, height: r.height },
-          inDialog: !!el.closest("[role=dialog],[role=alertdialog]"),
+          // In a menu Tab does not move between items (the arrow keys do), so staying put is not a trap.
+          inDialog: !!el.closest("[role=dialog],[role=alertdialog],[role=menu],[role=menubar]"),
+          text:
+            el.isContentEditable ||
+            el instanceof HTMLTextAreaElement ||
+            (el instanceof HTMLInputElement &&
+              !["checkbox", "radio", "button", "submit", "range", "color", "file"].includes(el.type)) ||
+            el.getAttribute("tabindex") === "-1",
         }
       })
       if (!at) break
@@ -38,23 +45,17 @@ for (const s of stories) {
       if (at.key === first) break // went round: every stop seen
       first ??= at.key
       last = at.key
-      // Elements that keep focus for a moment and hand it on (a focus guard) have no size, and nothing to show.
-      if (at.box.width < 2 || at.box.height < 2) continue
+      // Elements that keep focus for a moment and hand it on (a focus guard) have no size; a text field shows its caret.
+      if (at.box.width < 2 || at.box.height < 2 || at.text) continue
       await page.evaluate(() => document.activeElement?.scrollIntoView({ block: "center", inline: "nearest" }))
-      const pad = 6
-      const box = await page.evaluate((p) => {
-        const r = (document.activeElement as HTMLElement).getBoundingClientRect()
-        return { x: Math.max(0, r.x - p), y: Math.max(0, r.y - p), width: r.width + 2 * p, height: r.height + 2 * p }
-      }, pad)
-      const clip = { ...box, width: Math.min(box.width, 422 - box.x), height: Math.min(box.height, 900 - box.y) }
-      if (clip.width < 1 || clip.height < 1) continue
-      const focused = await page.screenshot({ clip, animations: "disabled", caret: "hide" })
+      // The whole viewport, not the element's box: a card or a row often draws the ring for a link inside it.
+      const focused = await page.screenshot({ animations: "disabled", caret: "hide" })
       await page.evaluate(() => {
         const el = document.activeElement as HTMLElement
         ;(window as unknown as { __kz: HTMLElement }).__kz = el
         el.blur()
       })
-      const blurred = await page.screenshot({ clip, animations: "disabled", caret: "hide" })
+      const blurred = await page.screenshot({ animations: "disabled", caret: "hide" })
       if (focused.equals(blurred)) problems.push(`no visible focus on ${at.name}`)
       await page.evaluate(() => (window as unknown as { __kz: HTMLElement }).__kz.focus())
     }
