@@ -234,7 +234,7 @@ function NotificationsCard() {
     <FeedCard
       title="通知中心"
       action={
-        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-sm tracking-[1.1px] text-primary normal-case">
+        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-sm text-primary normal-case">
           View All
           <ArrowRight aria-hidden="true" />
         </Button>
@@ -289,7 +289,7 @@ function MediaListCard({ dark }: { dark?: boolean }) {
     <FeedCard
       title="設備概況"
       action={
-        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-xs tracking-[1.1px] text-primary">
+        <Button variant="ghost" size="sm" className="h-8 gap-1 font-sans text-xs text-primary">
           More
           <ArrowRight aria-hidden="true" />
         </Button>

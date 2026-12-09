@@ -5,8 +5,12 @@ import { Slot as SlotPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
 
+// 按鈕文字：Title Case、字距 0。這是元件庫 Button 說明（8:95）寫定的 ——
+// 「按鈕文字用 Title Case、字距 0；介系詞／冠詞／連接詞小寫（to, of, and…），
+// 例：Return to Dock。中文不受影響。」基底原本帶 tracking-[1.1px]，那是全大寫
+// 時期留下的。大寫小標（WARNING、BATTERY 這類）仍然保留 1.1px，但那不是按鈕。
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[1.2] font-bold tracking-[1.1px] cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-sm text-[14px]/[1.2] font-bold cursor-pointer transition-[color,background-color,border-color,box-shadow,filter] duration-200 ease-out disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:border-destructive aria-invalid:ring-destructive/20",
   {
     variants: {
       /** 這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。 */

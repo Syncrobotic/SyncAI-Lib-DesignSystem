@@ -486,7 +486,7 @@ function SidebarAction({ className, children, ...props }: React.ComponentProps<"
       <a
         data-slot="sidebar-action"
         className={cn(
-          "flex items-center justify-center gap-2 rounded-sm border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold tracking-[1.1px] text-primary backdrop-blur-sm transition-colors hover:bg-primary/10",
+          "flex items-center justify-center gap-2 rounded-sm border border-primary/20 bg-primary/5 py-2 font-sans text-xs font-bold text-primary backdrop-blur-sm transition-colors hover:bg-primary/10",
           className,
         )}
         {...props}
