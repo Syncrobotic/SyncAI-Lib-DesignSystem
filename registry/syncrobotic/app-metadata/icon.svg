@@ -1,4 +1,4 @@
-<!-- @syncrobotic/app-metadata v0.81.0 · update: npx shadcn add @syncrobotic/app-metadata --overwrite -->
+<!-- @syncrobotic/app-metadata v0.82.1 · update: npx shadcn add @syncrobotic/app-metadata (overwrite) -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
 <rect width="200" height="200" rx="44" fill="#09090b"/>
 <g transform="translate(28 28) scale(0.72)">

@@ -540,8 +540,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.82.1",
         "changelog": [
+          {
+            "version": "0.82.1",
+            "date": "2026-12-09",
+            "note": "Fixed: icon.svg no longer has \"--\" in its header comment, which made it invalid XML so browsers showed no tab icon. Issue #663."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
