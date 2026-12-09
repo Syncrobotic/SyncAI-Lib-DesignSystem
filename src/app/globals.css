@@ -413,6 +413,12 @@
   --in-bg: #ffffff;
   --in-bg-image: none;
   --in-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  /* Hover and active are the same hue the default border only hints at, taken
+     to full strength — library 16:3400 and 16:3402 both measure #5347a8, which
+     is --brand-active itself. Active also fills; hover does not. */
+  --in-hover-border: var(--brand-active);
+  --in-active-border: var(--brand-active);
+  --in-active-bg: #f1f3ff;
   --in-blur: 0px;
   --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --in-inset: inset 0 0 #0000;
@@ -1956,6 +1962,13 @@
   --in-bg: transparent;
   --in-bg-image: linear-gradient(146.5deg, rgba(53, 45, 108, 0.25) 0%, rgba(11, 11, 20, 0.85) 100%);
   --in-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
+  /* Same rule as light: 16:3408 and 16:3410 draw the border at #9d95d1, which
+     is --brand-glow at full strength against the default's 65%. Dark has no
+     fill of its own — the gradient stays and a black wash underneath takes the
+     surface down, which is what the active field measures. */
+  --in-hover-border: var(--brand-glow);
+  --in-active-border: var(--brand-glow);
+  --in-active-bg: rgba(0, 0, 0, 0.35);
   --in-blur: 16px;
   --in-shadow: 0 0 #0000;
   --in-inset: inset 0 0 20px 1px rgba(255, 255, 255, 0.05);
@@ -3085,6 +3098,12 @@
   --in-bg: #ffffff;
   --in-bg-image: none;
   --in-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
+  /* Hover and active are the same hue the default border only hints at, taken
+     to full strength — library 16:3400 and 16:3402 both measure #5347a8, which
+     is --brand-active itself. Active also fills; hover does not. */
+  --in-hover-border: var(--brand-active);
+  --in-active-border: var(--brand-active);
+  --in-active-bg: #f1f3ff;
   --in-blur: 0px;
   --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --in-inset: inset 0 0 #0000;

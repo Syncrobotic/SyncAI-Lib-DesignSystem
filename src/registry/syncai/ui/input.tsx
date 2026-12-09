@@ -11,9 +11,12 @@ import { cn } from "@/lib/utils";
 // The two modes do not even share horizontal padding (17 vs 21), so that is a
 // token too rather than a value repeated in a dark: variant.
 //
-// Disabled and error are the file's own two departures from the default field:
-// disabled swaps the border and lays a wash over the surface, error goes to a
-// 2px red border and — on dark — trades the inset for a brand-coloured glow.
+// The library draws eight states. Five of them are the field with one thing
+// changed: hover and active take the border to the brand hue at full strength
+// (the default only hints at it, 20% on light and 65% on dark), active also
+// fills, disabled swaps the border and lays a wash over the surface, and error
+// goes to a 2px red border and — on dark — trades the inset for a brand glow.
+// Read-only is the odd one: it takes the field away and leaves the text.
 
 const inputVariants = cva(
   [
@@ -27,11 +30,25 @@ const inputVariants = cva(
     // stepper is wanted it draws its own, in the field's own colours.
     "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",
     "selection:bg-primary selection:text-primary-foreground",
+    // Hover and active, both guarded so they never fire on a field that cannot
+    // be typed into or is already showing an error. Hover only moves the border;
+    // active also fills, which is the one state that changes the surface.
+    "not-disabled:not-read-only:not-aria-invalid:hover:border-[color:var(--in-hover-border)]",
+    "not-disabled:not-read-only:not-aria-invalid:active:border-[color:var(--in-active-border)]",
+    "not-disabled:not-read-only:not-aria-invalid:active:bg-[color:var(--in-active-bg)]",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
     // Disabled: the file keeps the text legible and washes the surface instead.
     "disabled:cursor-not-allowed disabled:border-[color:var(--in-disabled-border)]",
     "disabled:bg-[image:none] disabled:bg-[color:var(--in-disabled-overlay)]",
     "disabled:text-[color:var(--in-disabled-fg)] disabled:shadow-none",
+    // Read-only is the field with the field taken away: text on the page, no
+    // border, no surface, no shadow. `not-disabled` is not optional — CSS
+    // `:read-only` matches a *disabled* input too, so without it every disabled
+    // field would lose the washed surface the rule above just gave it.
+    "not-disabled:not-aria-invalid:read-only:border-transparent",
+    "not-disabled:not-aria-invalid:read-only:bg-transparent",
+    "not-disabled:not-aria-invalid:read-only:bg-[image:none]",
+    "not-disabled:not-aria-invalid:read-only:shadow-none",
     // Error outranks the rest on specificity rather than on emit order.
     "aria-invalid:border-2 aria-invalid:border-[color:var(--in-error)]",
     "aria-invalid:shadow-[var(--in-error-shadow),var(--in-inset)]",

@@ -106,16 +106,24 @@ export const PointerStates: Story = {
   parameters: {
     layout: "padded",
     controls: { disable: true },
-    pseudo: { hover: ".s-hover", focusVisible: ".s-focus" },
+    pseudo: { hover: ".s-hover", active: ".s-active", focusVisible: ".s-focus" },
   },
   render: () => (
     <div className="flex w-80 flex-col gap-3">
-      <Input placeholder="Default" />
-      <Input placeholder="Hover" className="s-hover" />
-      <Input placeholder="Focus" className="s-focus" />
+      <Input defaultValue="Placeholder" placeholder="Placeholder" />
+      <Input defaultValue="Default" />
+      {/* hover 與 active 走同一個品牌色：預設邊框只是它的 20%（暗色 65%），
+          這兩個狀態把它推到滿。active 還會上色，hover 不會。 */}
+      <Input defaultValue="Hover" className="s-hover" />
+      <Input defaultValue="Active" className="s-active" />
+      <Input defaultValue="Focus" className="s-focus" />
       {/* 錯誤的焦點環是另一組顏色，不是把預設那圈染紅。 */}
-      <Input placeholder="Focus + 錯誤" aria-invalid className="s-focus" />
-      <Input placeholder="Disabled" disabled />
+      <Input defaultValue="Focus + 錯誤" aria-invalid className="s-focus" />
+      <Input defaultValue="Disabled" disabled />
+      {/* 唯讀是把欄位拿掉只留字。注意它和 disabled 的差別不只是顏色 ——
+          CSS 的 :read-only 連 disabled 的欄位都算，所以元件那邊是用
+          not-disabled 擋著的，這兩列排在一起才看得出擋成功了。 */}
+      <Input defaultValue="Read-only" readOnly />
     </div>
   ),
 };

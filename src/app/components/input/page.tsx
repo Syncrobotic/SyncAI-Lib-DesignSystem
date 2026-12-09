@@ -76,6 +76,11 @@ function TextInputDemo({ dark }: { dark?: boolean }) {
       <Field label="禁用狀態 Disabled" tone="muted">
         <Input disabled defaultValue={dark ? "深色按下" : undefined} placeholder={dark ? undefined : "受保護欄位"} />
       </Field>
+      {/* 唯讀和停用不是同一件事：停用的欄位還看得出是個欄位（洗白的底、留著的
+          邊框），唯讀的把欄位本身收掉，只留下值。 */}
+      <Field label="唯讀狀態 Read-only" tone="muted">
+        <Input readOnly defaultValue="不可修改內容" />
+      </Field>
       <Field
         label="驗證錯誤 Error"
         tone="error"
