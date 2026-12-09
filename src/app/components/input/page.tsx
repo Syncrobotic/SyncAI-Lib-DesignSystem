@@ -16,7 +16,7 @@ function FieldLabel({ tone = "default", children }: { tone?: Tone; children: Rea
   return (
     <p
       className={cn(
-        "font-sans text-[14px]/[normal] font-bold",
+        "font-sans text-[14px]/[normal] font-medium",
         tone === "default" && "text-[color:var(--in-label-fg)]",
         tone === "muted" && "text-[color:var(--in-label-muted-fg)]",
         tone === "error" && "text-[color:var(--in-error)]",

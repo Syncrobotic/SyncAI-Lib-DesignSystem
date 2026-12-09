@@ -616,7 +616,7 @@ function ConfirmationDemo() {
       ) : files.length > 0 ? (
         <div className="flex w-full max-w-[420px] flex-col gap-3">
           <div className="flex items-center justify-between gap-4">
-            <p className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
+            <p className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]">
               已上傳的檔案（{files.length}）
             </p>
             <FileUploadButton size="sm" variant="ghost" onFilesSelected={upload}>

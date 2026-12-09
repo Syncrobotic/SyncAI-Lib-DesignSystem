@@ -86,7 +86,7 @@ function MicroFormDemo({ dark }: { dark?: boolean }) {
         {/* 166:5824 — a form popover breathes at 16 rather than the menu's 8. */}
         <PopoverContent align="start" {...scope} className={cn("flex flex-col gap-4 p-4", scope.className)}>
           <div className="flex flex-col gap-2">
-            <label htmlFor={id} className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
+            <label htmlFor={id} className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]">
               節點名稱
             </label>
             <Input id={id} value={name} onChange={(event) => setName(event.target.value)} placeholder="請輸入內容..." />

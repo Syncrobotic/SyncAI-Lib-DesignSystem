@@ -72,7 +72,9 @@ function Field({
           id={`${id}-label`}
           htmlFor={id}
           data-slot="field-label"
-          className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]"
+          // 14 Medium，不是 Bold —— 元件庫的 Label 說明就是這麼寫的（2681:179）。
+          // 標籤是欄位的名字，不是標題；700 會讓每一個欄位都在搶同一份注意力。
+          className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]"
         >
           {label}
           {/* The three marks sit 4px after the label. Optional and info take

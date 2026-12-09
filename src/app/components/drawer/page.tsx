@@ -87,7 +87,7 @@ function EditUserForm({ id, container }: { id: string; container?: HTMLElement |
 
 function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
+    <label htmlFor={htmlFor} className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]">
       {children}
     </label>
   );

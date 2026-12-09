@@ -76,7 +76,7 @@ function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.Re
   return (
     <label
       htmlFor={htmlFor}
-      className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)] uppercase"
+      className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)] uppercase"
     >
       {children}
     </label>

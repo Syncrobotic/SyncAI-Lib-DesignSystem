@@ -346,7 +346,7 @@ function CreateAndRename() {
         {/* 建出來的東西要看得到，改名才有對象 —— 這是同一套規則的第二個尺寸。
             清單本身就是 List 元件，不是另外刻一份分隔線。 */}
         <div className="flex flex-col gap-3">
-          <p className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]">
+          <p className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]">
             聯絡人（{contacts.length}）
           </p>
           <List variant="divided">
@@ -674,7 +674,7 @@ const createCode = `/** 標籤、控制項、一行說明。錯誤取代說明�
 function Field({ id, label, hint, error, required, children }: FieldProps) {
   return (
     <div className="flex flex-col gap-2">
-      <label htmlFor={id} className="text-[14px] font-bold text-[color:var(--in-label-fg)]">
+      <label htmlFor={id} className="text-[14px] font-medium text-[color:var(--in-label-fg)]">
         {label}
         {required ? <span className="ml-1 text-[color:var(--in-error)]">*</span> : null}
       </label>
