@@ -11760,7 +11760,7 @@
           {
             "version": "0.83.0",
             "date": "2026-12-09",
-            "note": "The bar's last button sits as far from the bar's edge as from its top and bottom, and with no logo the back button does too. The logo link takes any width: a wordmark widens it, its start still on the content's line. Issue #675."
+            "note": "The logo is a mark, not a button: no tile on hover, so a logo of any width, wordmark included, starts on the content's 16 px line like the page's text. Buttons at the bar's ends keep the bar's padding. Issue #675."
           },
           {
             "version": "0.78.0",
