@@ -67,6 +67,10 @@ pagination.
 when a component imports another one that is not listed in its
 `registryDependencies`, which compiles fine here and breaks on install.
 
+Nothing is published yet, which is why `homepage` still reads `localhost:3000`.
+SyncAI is a separate kit from the one already serving `@syncrobotic`, so it will
+need a domain and a namespace of its own before any of this goes out.
+
 ## Project structure
 
 ```
