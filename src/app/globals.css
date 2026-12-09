@@ -354,7 +354,10 @@
   --cal-outside-fg: #786b93;
   --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
   --cal-range-fg: var(--brand-btn-mid);
-  --cal-outside-opacity: 0.3;
+  /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
+     上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
+     #887c9f，約等於這個顏色不打折。 */
+  --cal-outside-opacity: 1;
   --cal-selected-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --cal-selected-text-shadow: none;
 
@@ -3039,7 +3042,10 @@
   --cal-outside-fg: #786b93;
   --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
   --cal-range-fg: var(--brand-btn-mid);
-  --cal-outside-opacity: 0.3;
+  /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
+     上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
+     #887c9f，約等於這個顏色不打折。 */
+  --cal-outside-opacity: 1;
   --cal-selected-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --cal-selected-text-shadow: none;
 
