@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.78.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.83.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -844,16 +844,22 @@ export function ActionRailShell({
       </a>
       <header
         ref={topBar}
-        className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
+        // --end pulls the bar's last button out so its tile sits as far from the bar's edge as from its top and bottom
+        // (#675): 16 px of padding less the gap above a 44 px tile in a 56 px bar, in every density.
+        className={cn(
+          "flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border",
+          "[--end:calc(1rem_-_(var(--h-row)_-_var(--h-md))_/_2)] [&>:last-child:not(h1)]:-mr-(--end)",
+        )}
       >
         {logo && (
           // The mark is 28 px; the link is the full 44 px (48 in gloves) target around it, its edge on the bar's padding.
+          // Any width: a wordmark widens the link, and 8 px each side keeps its start on the content's 16 px line.
           <Link
             href={home}
             data-slot="action-rail-home"
             aria-label={product ?? l.home}
             title={product ?? l.home}
-            className="-ml-2 flex size-(--h-md) shrink-0 items-center justify-center rounded-sm hover:bg-accent"
+            className="-ml-2 flex h-(--h-md) min-w-(--h-md) shrink-0 items-center justify-center rounded-sm px-2 hover:bg-accent"
           >
             {logo}
           </Link>
@@ -868,7 +874,7 @@ export function ActionRailShell({
             onClick={onBack}
             className={cn(
               "flex size-(--h-md) shrink-0 press items-center justify-center rounded-sm hover:bg-accent",
-              !logo && "-ml-3",
+              !logo && "-ml-(--end)",
             )}
           >
             <ArrowLeft aria-hidden="true" className="size-5" />

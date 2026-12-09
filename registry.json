@@ -2145,8 +2145,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "Too wide for its column, the items scroll inside the track instead of pushing the page sideways at 320 px or 200 % zoom. Issue #36."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -3124,9 +3129,14 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.83.0",
         "status": "stable",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "Content with a long unbreakable line truncates inside the reveal instead of widening it past its container (the island's notifications at 320 px). Issue #36."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -7243,8 +7253,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "Horizontal and too wide for its column, the row scrolls in its own box instead of pushing the page sideways at 320 px or 200 % zoom; the items' focus outline stays inside. Issue #36."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10637,8 +10652,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "Horizontal and scrolled, the row drops its fade while focused, so the focus outline shows; the fade's mask used to hide it. Issue #36."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11733,10 +11753,15 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.83.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "The bar's last button sits as far from the bar's edge as from its top and bottom, and with no logo the back button does too. The logo link takes any width: a wordmark widens it, its start still on the content's line. Issue #675."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",
@@ -19524,10 +19549,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.83.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-09",
+            "note": "Opened modal without focusing the composer (focusOnOpen={false} on a narrow screen), focus goes into the sheet instead of staying on the covered page. Issue #36."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

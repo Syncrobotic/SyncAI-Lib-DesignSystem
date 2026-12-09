@@ -1,4 +1,4 @@
-// @syncrobotic/agent-chat-demo v0.64.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
+// @syncrobotic/agent-chat-demo v0.83.0 · update: npx shadcn add @syncrobotic/agent-chat-demo --overwrite
 "use client"
 
 import * as React from "react"
@@ -270,6 +270,8 @@ export function AgentChatSheet({
           e.preventDefault()
           if (focusOnOpen)
             content.current?.querySelector<HTMLTextAreaElement>("[data-slot=prompt-composer-input]")?.focus()
+          // Modal, the page behind is out of reach: focus left there would Tab onto controls the sheet covers.
+          else if (!wide) content.current?.focus()
         }}
       >
         <SheetHeader className="flex-row items-start gap-2 border-b border-border py-2 pr-2 pl-4">

@@ -1,4 +1,4 @@
-// @syncrobotic/segmented-control v0.73.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
+// @syncrobotic/segmented-control v0.83.0 · update: npx shadcn add @syncrobotic/segmented-control --overwrite
 "use client"
 
 import * as React from "react"
@@ -90,7 +90,9 @@ export function SegmentedControl({
       onValueChange={select}
       // The muted track has no edge of its own (1.35:1 on the card); in high contrast it takes the 3:1 field edge.
       className={cn(
-        "group/segmented relative inline-flex h-(--h-md) w-full items-center gap-1 rounded-sm bg-muted p-1 in-data-[contrast=more]:ring-1 in-data-[contrast=more]:ring-input in-data-[contrast=more]:ring-inset",
+        // Too wide for its column, the items scroll inside the track (no scrollbar in a 44 px track: the cut-off item
+        // shows there is more, and focus scrolls it into view); the track's 4 px padding holds their focus outline.
+        "group/segmented relative inline-flex h-(--h-md) w-full [scrollbar-width:none] items-center gap-1 overflow-x-auto rounded-sm bg-muted p-1 in-data-[contrast=more]:ring-1 in-data-[contrast=more]:ring-input in-data-[contrast=more]:ring-inset",
         className,
       )}
       {...props}

@@ -10,6 +10,10 @@ for (const s of stories) {
   test(`keyboard · ${s.id}`, async ({ page }) => {
     await openStory(page, s.id, "dark")
     await page.clock.resume()
+    // The browser's own screenshot: Playwright's (with its caret and animation styles) blurs a checkbox in the page
+    // editor while it shoots, so both pictures would be unfocused.
+    const cdp = await page.context().newCDPSession(page)
+    const shot = async () => (await cdp.send("Page.captureScreenshot")).data
     const problems: string[] = []
     let first: string | null = null
     let last: string | null = null
@@ -49,14 +53,14 @@ for (const s of stories) {
       if (at.box.width < 2 || at.box.height < 2 || at.text) continue
       await page.evaluate(() => document.activeElement?.scrollIntoView({ block: "center", inline: "nearest" }))
       // The whole viewport, not the element's box: a card or a row often draws the ring for a link inside it.
-      const focused = await page.screenshot({ animations: "disabled", caret: "hide" })
+      const focused = await shot()
       await page.evaluate(() => {
         const el = document.activeElement as HTMLElement
         ;(window as unknown as { __kz: HTMLElement }).__kz = el
         el.blur()
       })
-      const blurred = await page.screenshot({ animations: "disabled", caret: "hide" })
-      if (focused.equals(blurred)) problems.push(`no visible focus on ${at.name}`)
+      const blurred = await shot()
+      if (focused === blurred) problems.push(`no visible focus on ${at.name}`)
       await page.evaluate(() => (window as unknown as { __kz: HTMLElement }).__kz.focus())
     }
     expect(problems).toEqual([])

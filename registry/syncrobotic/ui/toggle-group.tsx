@@ -1,4 +1,4 @@
-// @syncrobotic/toggle-group v0.64.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
+// @syncrobotic/toggle-group v0.83.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -36,6 +36,9 @@ export function ToggleGroup({
       className={cn(
         "flex w-fit items-stretch",
         orientation === "vertical" && "flex-col",
+        // Too wide for its column (a phone, 200 % zoom), the row scrolls in its own box instead of the page; the 4 px of
+        // padding, given back by the margin, keeps the items' focus outline inside the clip.
+        orientation === "horizontal" && "-m-1 max-w-[calc(100%+0.5rem)] overflow-x-auto p-1",
         !joined && "gap-2",
         // Ghost items have no outline to join: they sit 4 px apart and keep their own corners, so a selected one is a
         // whole rounded fill, never a square block.

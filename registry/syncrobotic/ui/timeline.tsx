@@ -1,4 +1,4 @@
-// @syncrobotic/timeline v0.64.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
+// @syncrobotic/timeline v0.83.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
 "use client"
 
 import * as React from "react"
@@ -41,7 +41,9 @@ export function Timeline({
             ? cn(
                 "flex w-full overflow-x-auto rounded-sm pb-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
                 // Events past the right edge: the last visible one fades out, the cue that the row scrolls.
-                more && "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]",
+                // The mask would clip the focus outline too: focused, the row drops it.
+                more &&
+                  "[mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] focus-visible:[mask-image:none]",
               )
             : "flex flex-col",
           className,

@@ -1,4 +1,4 @@
-// @syncrobotic/reveal v0.73.0 · update: npx shadcn add @syncrobotic/reveal --overwrite
+// @syncrobotic/reveal v0.83.0 · update: npx shadcn add @syncrobotic/reveal --overwrite
 "use client"
 
 import * as React from "react"
@@ -38,8 +38,9 @@ export function Reveal({
       )}
     >
       {/* Clip, not hidden: a 4 px margin lets focus rings show past the edge, and a clipped box never scrolls, so a field
-      focused while it unfolds stays in place. Shut, the margin shows nothing: the part is transparent. */}
-      <div className="min-h-0 overflow-clip [overflow-clip-margin:4px]">{open ? children : last}</div>
+      focused while it unfolds stays in place. Shut, the margin shows nothing: the part is transparent. min-w-0: a long
+      unbreakable line truncates inside, instead of widening the reveal past its container. */}
+      <div className="min-h-0 min-w-0 overflow-clip [overflow-clip-margin:4px]">{open ? children : last}</div>
     </div>
   )
 }
