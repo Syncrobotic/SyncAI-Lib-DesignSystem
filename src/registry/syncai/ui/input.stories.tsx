@@ -154,6 +154,36 @@ export const WithField: Story = {
   ),
 };
 
+/**
+ * 標籤後面的標記有四種，說的是四件不同的事：沒有標記＝沒有特別規定，`*`＝這欄必填，
+ * `(optional)`＝這欄可以不填，`ⓘ`＝底下那行提示值得讀。一次只會出現一個。
+ *
+ * `(optional)` 的字是 prop 不是寫死的 —— 元件庫畫的是英文，因為它的標籤是英文，
+ * 我們的不是。
+ *
+ * `ⓘ` 刻意不進無障礙樹：它承諾的內容就是底下那行提示，而提示已經透過
+ * `aria-describedby` 念出來了，圖示再報一次名字就會聽到兩遍。
+ */
+export const LabelMarkers: Story = {
+  parameters: { controls: { disable: true }, layout: "padded" },
+  render: () => (
+    <div className="flex w-80 flex-col gap-6">
+      <Field id="m-none" label="節點名稱">
+        <Input {...fieldControlProps("m-none")} defaultValue="robot-7f3a" />
+      </Field>
+      <Field id="m-req" label="節點名稱" required>
+        <Input {...fieldControlProps("m-req")} defaultValue="robot-7f3a" />
+      </Field>
+      <Field id="m-opt" label="暱稱" marker="optional" optionalLabel="（選填）">
+        <Input {...fieldControlProps("m-opt")} placeholder="顯示在清單上的名字" />
+      </Field>
+      <Field id="m-info" label="部署區域" marker="info" hint="跨區部署會增加約 40 ms 延遲。">
+        <Input {...fieldControlProps("m-info", { hint: true })} defaultValue="Asia/Taipei" />
+      </Field>
+    </div>
+  ),
+};
+
 /* ----------------------------- Textarea ----------------------------- */
 
 /** 同一片表面，只是高度放開、不給拉。多行欄位的高度由版面決定，不該讓使用者自己拖。 */

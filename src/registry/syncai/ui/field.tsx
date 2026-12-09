@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Info } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -31,12 +32,36 @@ export interface FieldProps extends Omit<React.ComponentProps<"div">, "id"> {
   hint?: React.ReactNode;
   /** Marks the control invalid and replaces the hint. */
   error?: React.ReactNode;
-  /** Adds the required mark after the label. */
+  /** Adds the required mark after the label. Shorthand for `marker="required"`. */
   required?: boolean;
+  /**
+   * The mark after the label. The library draws four (2681:123-2681:176) and
+   * they say different things: `required` is a rule, `optional` is permission,
+   * `info` says the hint underneath is worth reading. Only one at a time.
+   */
+  marker?: "required" | "optional" | "info";
+  /**
+   * The words the optional mark shows. The library writes "(optional)" because
+   * its labels are English; this file's callers are not, so it is a prop rather
+   * than a string baked into the component.
+   */
+  optionalLabel?: React.ReactNode;
 }
 
-function Field({ id, label, hint, error, required, className, children, ...props }: FieldProps) {
+function Field({
+  id,
+  label,
+  hint,
+  error,
+  required,
+  marker,
+  optionalLabel = "(optional)",
+  className,
+  children,
+  ...props
+}: FieldProps) {
   const message = error ?? hint;
+  const mark = marker ?? (required ? "required" : undefined);
 
   return (
     <div data-slot="field" data-invalid={error ? true : undefined} className={cn("flex flex-col gap-2", className)} {...props}>
@@ -50,9 +75,12 @@ function Field({ id, label, hint, error, required, className, children, ...props
           className="font-sans text-[14px]/[normal] font-bold text-[color:var(--in-label-fg)]"
         >
           {label}
-          {/* The required mark is not an error. It stays the muted label grey
-              until the field actually is one, and then joins it. */}
-          {required ? (
+          {/* All three marks sit 4px after the label and take the same muted
+              grey, which is the one colour the file gives a mark beside a
+              label. The required one is the exception: it joins the error red
+              once the field actually is one — a required mark is not an error
+              until it has been ignored. */}
+          {mark === "required" ? (
             <span
               data-slot="field-required"
               aria-hidden="true"
@@ -60,6 +88,26 @@ function Field({ id, label, hint, error, required, className, children, ...props
             >
               *
             </span>
+          ) : null}
+          {mark === "optional" ? (
+            // 12px, and not bold: the label carries the weight, the mark does
+            // not compete with it.
+            <span
+              data-slot="field-optional"
+              className="ml-1 text-[12px]/[16px] font-normal text-[color:var(--in-label-muted-fg)]"
+            >
+              {optionalLabel}
+            </span>
+          ) : null}
+          {mark === "info" ? (
+            // Decorative on purpose: what it promises is the hint underneath,
+            // which `fieldControlProps` already hands to the control as its
+            // description. An icon that announced itself would say it twice.
+            <Info
+              data-slot="field-info"
+              aria-hidden="true"
+              className="ml-1 inline-block size-4 shrink-0 align-text-bottom text-[color:var(--in-label-muted-fg)]"
+            />
           ) : null}
         </label>
       ) : null}

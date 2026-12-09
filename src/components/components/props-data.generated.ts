@@ -3720,7 +3720,23 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "type": "boolean",
         "required": false,
         "default": null,
-        "description": "Adds the required mark after the label."
+        "description": "Adds the required mark after the label. Shorthand for `marker=\"required\"`."
+      },
+      {
+        "origin": "own",
+        "name": "marker",
+        "type": "\"info\" | \"required\" | \"optional\"",
+        "required": false,
+        "default": null,
+        "description": "The mark after the label. The library draws four (2681:123-2681:176) and they say different things: `required` is a rule, `optional` is permission, `info` says the hint underneath is worth reading. Only one at a time."
+      },
+      {
+        "origin": "own",
+        "name": "optionalLabel",
+        "type": "ReactNode",
+        "required": false,
+        "default": "\"(optional)\"",
+        "description": "The words the optional mark shows. The library writes \"(optional)\" because its labels are English; this file's callers are not, so it is a prop rather than a string baked into the component."
       }
     ]
   },

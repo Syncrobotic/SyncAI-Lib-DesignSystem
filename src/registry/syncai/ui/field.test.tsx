@@ -46,6 +46,44 @@ describe("Field", () => {
     expect(container.querySelector('[data-slot="field-required"]')).toHaveClass("text-[color:var(--in-error)]");
   });
 
+  it("writes the optional mark, and lets the caller say it in its own language", () => {
+    const { container, rerender } = render(
+      <Field id="nick" label="暱稱" marker="optional">
+        <Input {...fieldControlProps("nick")} />
+      </Field>,
+    );
+    expect(container.querySelector('[data-slot="field-optional"]')).toHaveTextContent("(optional)");
+
+    rerender(
+      <Field id="nick" label="暱稱" marker="optional" optionalLabel="（選填）">
+        <Input {...fieldControlProps("nick")} />
+      </Field>,
+    );
+    expect(container.querySelector('[data-slot="field-optional"]')).toHaveTextContent("（選填）");
+  });
+
+  it("keeps the info mark out of the accessibility tree", () => {
+    const { container } = render(
+      <Field id="zone" label="區域" marker="info" hint="跨區部署會增加延遲。">
+        <Input {...fieldControlProps("zone", { hint: "跨區部署會增加延遲。" })} />
+      </Field>,
+    );
+    // 圖示承諾的就是底下那行提示，而提示已經透過 aria-describedby 念出來了。
+    // 圖示再報一次名字，讀螢幕的人會聽到同一件事兩遍。
+    expect(container.querySelector('[data-slot="field-info"]')).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByLabelText("區域")).toHaveAttribute("aria-describedby", "zone-help");
+  });
+
+  it("shows one mark at a time — marker wins over the required shorthand", () => {
+    const { container } = render(
+      <Field id="nick" label="暱稱" required marker="optional">
+        <Input {...fieldControlProps("nick")} />
+      </Field>,
+    );
+    expect(container.querySelector('[data-slot="field-optional"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-slot="field-required"]')).not.toBeInTheDocument();
+  });
+
   it("keeps the aria wiring when the label lives elsewhere", () => {
     render(
       <Field id="ws" error="不能空白。">
