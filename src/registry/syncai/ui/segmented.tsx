@@ -34,6 +34,10 @@ export interface SegmentedProps
 // 不是同一種灰。改吃 token：亮色的底是頁面底色（#f5f4fa，跟 #f5f5f5 差不到一階，
 // 但帶著系統的紫），深色的底是面板色（#161626，跟原本同值），框線兩個模式都交給
 // --border，跟 Card、Table 同一條線。
+//
+// 軌道 36 / 項目 32 是 Button 頁（4:243）的規格。元件庫後來另開了一個 Toggle
+// Group 頁（2655:186），同一個東西在那裡畫成 40 —— 兩份 Figma 規格互相矛盾。
+// 2026-12-09 由使用者裁定以 36 為準，所以這裡不是漏改，是選過的。
 const trackClasses =
   "inline-flex h-[36px] items-center rounded-sm border border-border px-1 py-px " +
   "bg-(--bg-base) dark:bg-(--bg-surface)";
