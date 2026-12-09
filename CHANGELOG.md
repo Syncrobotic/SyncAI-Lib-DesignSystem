@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## 0.82.1 · 2026-12-09
+
+### Fixed
+
+- **`app-metadata` 0.82.1:** `icon.svg` is valid XML again. Its header comment held `--overwrite`, and XML forbids `--` inside a comment, so browsers did not parse the file and showed no tab icon. Re-run the update to take the fixed file; the registry check now fails on `--` in any shipped SVG's comment. Issue #663.
+
 ## 0.82.0 · 2026-12-08
 
 ### Added

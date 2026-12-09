@@ -1,4 +1,4 @@
-// @syncrobotic/app-metadata v0.81.0 · update: npx shadcn add @syncrobotic/app-metadata --overwrite
+// @syncrobotic/app-metadata v0.82.1 · update: npx shadcn add @syncrobotic/app-metadata --overwrite
 /*
   The page info every SYNCROBOTIC product needs: tab icon, Apple touch icon, social card (with CJK text), web manifest, and
   metadata defaults that keep a product out of search unless it is public. It also installs app/icon.svg and

@@ -1,4 +1,4 @@
-// @syncrobotic/app-metadata v0.81.0 · update: npx shadcn add @syncrobotic/app-metadata --overwrite
+// @syncrobotic/app-metadata v0.82.1 · update: npx shadcn add @syncrobotic/app-metadata --overwrite
 import { appleIcon } from "@/registry/syncrobotic/lib/app-metadata"
 
 // Next reads these two at build time; keep them literal.
