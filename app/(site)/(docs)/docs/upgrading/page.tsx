@@ -90,7 +90,10 @@ export default function UpgradingPage() {
       <TokenTable
         head={["Criterion", "Evidence"]}
         rows={[
-          ["Settled", "Shipped in each of the last ten releases, and no Breaking entry in them names it"],
+          [
+            "Settled",
+            "Shipped through the last ten releases or four weeks, whichever is longer, and no Breaking entry in them names it",
+          ],
           [
             "Tested",
             "A unit test exercises it; a block's test renders its `Content` export from props, an example's test the example",
@@ -129,6 +132,21 @@ export default function UpgradingPage() {
             · a product's own PageHeader, MetricCard or StatusDot to the kit's, with a codemod
           </span>
         </li>
+        <li id="0-73">
+          <a href="/docs/upgrading/0-73" className={textLink}>
+            0.73: counts are neutral unless they count a problem
+          </a>
+          <span className="text-muted-foreground">
+            {" "}
+            · CountBadge defaults to neutral; alarms pass tone=&quot;danger&quot;
+          </span>
+        </li>
+        <li id="0-70">
+          <a href="/docs/upgrading/0-70" className={textLink}>
+            0.70: annotated-image gains a point tool
+          </a>
+          <span className="text-muted-foreground"> · a map or switch over every AnnotationTool adds point</span>
+        </li>
         <li id="0-69">
           <a href="/docs/upgrading/0-69" className={textLink}>
             0.69: the digit keys stay the page&apos;s
@@ -162,6 +180,15 @@ export default function UpgradingPage() {
           </a>
           <span className="text-muted-foreground">
             {" · 34 screens' demos move to <block>-demo, so installing a block no longer brings app-shell"}
+          </span>
+        </li>
+        <li id="0-55">
+          <a href="/docs/upgrading/0-55" className={textLink}>
+            0.55: settings blocks take the API&apos;s data
+          </a>
+          <span className="text-muted-foreground">
+            {" "}
+            · ISO timestamps instead of text; NoAccessPage names a permission
           </span>
         </li>
         <li id="0-42">

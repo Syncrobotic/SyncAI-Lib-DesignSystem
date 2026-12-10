@@ -12,8 +12,10 @@ import { pathToFileURL } from "node:url"
 import ts from "typescript"
 import { compareVersions, parseChangelog, scanDir } from "./adoption.mjs"
 
-/** Releases an item must have shipped in, unbroken, before it can be stable. */
+/** An item must have shipped, unbroken, through the last WINDOW releases and the last DAYS days, whichever is longer:
+ * at several releases a week, ten releases alone is a few days of use. */
 export const WINDOW = 10
+export const DAYS = 28
 export const HARD = /** @type {const} */ (["tested", "measured", "documented", "dependencies", "deprecated first"])
 /** Robot and model parts: their API is proven only against a real robot or model, so they need a product that uses them. */
 const DOMAIN_GROUPS = new Set(["Robotics", "AI"])
@@ -49,19 +51,33 @@ export function breakingByItem(sections, names) {
   return out
 }
 
+/** The release the rule was adopted in: earlier breaks predate it and are not judged. */
+export const DEPRECATION_FROM = "0.58.0"
+/** Breaks of a stable item that shipped without a Deprecated release, kept here so the guard stays on for the rest. */
+export const SHIPPED_BREAKS = new Set(["badge@0.73.0"])
+
 /**
- * A stable item breaks only after a release deprecated what it removes: a note starting "Breaking" after its
- * "Stable:" note needs an earlier one starting "Deprecated". Null when the rule holds.
+ * A stable item breaks only after a release deprecated what it removes: a note starting "Breaking" after it became
+ * stable needs an earlier one starting "Deprecated". It became stable at its "Stable:" note, or, with none, at its first
+ * release (the items stable from the start). Null when the rule holds.
  * @param {import("./types.js").ChangelogEntry[]} changelog newest first, as in registry.json
+ * @param {string} [name] the item, to look up SHIPPED_BREAKS
  */
-export function deprecationProblem(changelog) {
+export function deprecationProblem(changelog, name = "") {
   const oldestFirst = [...changelog].reverse()
-  const stableAt = oldestFirst.findIndex((c) => c.note.startsWith("Stable:"))
-  if (stableAt < 0) return null
+  const stableAt = Math.max(
+    0,
+    oldestFirst.findIndex((c) => c.note.startsWith("Stable:")),
+  )
   let deprecated = false
   for (const c of oldestFirst.slice(stableAt + 1)) {
     if (c.note.startsWith("Deprecated")) deprecated = true
-    else if (c.note.startsWith("Breaking") && !deprecated)
+    else if (
+      c.note.startsWith("Breaking") &&
+      !deprecated &&
+      compareVersions(c.version, DEPRECATION_FROM) >= 0 &&
+      !SHIPPED_BREAKS.has(`${name}@${c.version}`)
+    )
       return `${c.version} breaks it with no Deprecated note in an earlier release`
   }
   return null
@@ -161,7 +177,11 @@ function testImports() {
 export function evaluate(registry = JSON.parse(readFileSync("registry.json", "utf8")), usedBy = new Map()) {
   const sections = parseChangelog(readFileSync("CHANGELOG.md", "utf8"))
   const broke = breakingByItem(sections, new Set(registry.items.map((i) => i.name)))
-  const windowStart = sections.slice(0, WINDOW).at(-1)?.version ?? "0.0.0"
+  const since = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10)
+  const byReleases = sections.slice(0, WINDOW).at(-1)?.version ?? "0.0.0"
+  // The oldest release on or after the cut-off (sections are newest first).
+  const byDays = sections.filter((s) => s.date >= since).at(-1)?.version ?? byReleases
+  const windowStart = compareVersions(byDays, byReleases) < 0 ? byDays : byReleases
   const a11y = JSON.parse(readFileSync("site/a11y.json", "utf8"))
   const docs = documented("site/overview.ts", "overviews", "", ["use", "instead"])
   const typeDocs = documented("site/block-types.ts", "blockTypes", "slug", ["use", "instead"])
@@ -187,7 +207,7 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
       .filter((c) => compareVersions(c.version, windowStart) >= 0 && c.note.startsWith("Breaking"))
       .map((c) => c.version)
     if (compareVersions(first, windowStart) > 0)
-      checks.settled = `first released in ${first}, inside the last ${WINDOW} releases`
+      checks.settled = `first released in ${first}, inside the window (${windowStart} on: the last ${WINDOW} releases or ${DAYS} days)`
     else if (recent.length || marked.length)
       checks.settled = `breaking change in ${[...new Set([...recent, ...marked])].join(", ")}`
     else checks.settled = true
@@ -219,7 +239,7 @@ export function evaluate(registry = JSON.parse(readFileSync("registry.json", "ut
     if (DOMAIN_GROUPS.has(groupOf.get(item.name) ?? "") || DOMAIN_ITEMS.has(item.name))
       checks.proven = usedBy.has(item.name) ? true : "a robot or model part no product has installed"
 
-    checks["deprecated first"] = (status === "stable" && deprecationProblem(changelog)) || true
+    checks["deprecated first"] = (status === "stable" && deprecationProblem(changelog, item.name)) || true
 
     const hardFailures =
       status === "stable" ? HARD.filter((h) => checks[h] !== true).map((h) => `${h}: ${checks[h]}`) : []
@@ -268,7 +288,7 @@ function main() {
   const candidates = new Set(rows.filter((r) => r.candidate).map((r) => r.name))
   const beta = rows.filter((r) => r.status === "beta")
   console.log(
-    `Criteria: settled (${WINDOW} releases, none breaking), tested, measured, documented, dependencies stable, controlled (blocks, not examples), proven (robot and model parts)\n`,
+    `Criteria: settled (the last ${WINDOW} releases or ${DAYS} days, whichever is longer, none breaking), tested, measured, documented, dependencies stable, controlled (blocks, not examples), proven (robot and model parts)\n`,
   )
   console.log(`Candidates for stable (${candidates.size} of ${beta.length} beta):`)
   for (const r of beta.filter((r) => r.candidate)) console.log(`  ${r.name}${used(r.name)}`)

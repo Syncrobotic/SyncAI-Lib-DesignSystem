@@ -3400,7 +3400,7 @@
           {
             "version": "0.73.0",
             "date": "2026-12-05",
-            "note": "Behaviour change: CountBadge defaults to tone=\"neutral\". Pass tone=\"danger\" for counts of problems (alarms, failures); colour only on what needs someone."
+            "note": "Breaking default: CountBadge defaults to tone=\"neutral\". Pass tone=\"danger\" for counts of problems (alarms, failures); colour only on what needs someone."
           },
           {
             "version": "0.64.0",
@@ -7952,7 +7952,7 @@
           {
             "version": "0.70.0",
             "date": "2026-12-03",
-            "note": "A `point` tool: one click or tap places a point mark with `newAnnotation`'s class, selected, and the tool stays. Points drag, nudge with the arrows and delete as other marks do; the `drawing` label takes `tool: \"point\"`."
+            "note": "Breaking (beta): A `point` tool: one click or tap places a point mark with `newAnnotation`'s class, selected, and the tool stays. Points drag, nudge with the arrows and delete as other marks do; the `drawing` label takes `tool: \"point\"`."
           },
           {
             "version": "0.69.0",
@@ -7962,7 +7962,7 @@
           {
             "version": "0.68.0",
             "date": "2026-12-02",
-            "note": "Editing with `onAnnotationsChange`: move, resize, draw boxes (drag or two clicks), polygons and quads (`tool`); points by pointer or `[` `]` keys; one call per gesture. Edited marks dashed. Zoom controls under the picture. Breaking: new `quad` shape. #519"
+            "note": "Breaking (beta): Editing with `onAnnotationsChange`: move, resize, draw boxes (drag or two clicks), polygons and quads (`tool`); points by pointer or `[` `]` keys; one call per gesture. Edited marks dashed. Zoom controls under the picture. Breaking: new `quad` shape. #519"
           },
           {
             "version": "0.67.0",
@@ -10345,7 +10345,7 @@
           {
             "version": "0.42.0",
             "date": "2026-11-26",
-            "note": "On react-resizable-panels 4. Numbers are still percentages (strings take a unit), direction is also orientation and autoSaveId works without a hydration mismatch. Callbacks and refs follow v4 (onResize, panelRef, groupRef, onLayoutChanged). F6 moves between handles; double-click restores."
+            "note": "Breaking: On react-resizable-panels 4. Numbers are still percentages (strings take a unit), direction is also orientation and autoSaveId works without a hydration mismatch. Callbacks and refs follow v4 (onResize, panelRef, groupRef, onLayoutChanged). F6 moves between handles; double-click restores."
           },
           {
             "version": "0.17.3",
@@ -15790,7 +15790,7 @@
           {
             "version": "0.62.0",
             "date": "2026-11-30",
-            "note": "Controlled: `AuthInviteContent` renders the invitation from props with a data state, `askName`, `onAccept`/`onDecline` promises, refusals by `code` and expiry through Intl; `labels` (zh-TW `authInviteLabels`). Breaking: `Invitation.expires` becomes ISO `expiresAt`."
+            "note": "Breaking, controlled: `AuthInviteContent` renders the invitation from props with a data state, `askName`, `onAccept`/`onDecline` promises, refusals by `code` and expiry through Intl; `labels` (zh-TW `authInviteLabels`). Breaking: `Invitation.expires` becomes ISO `expiresAt`."
           },
           {
             "version": "0.53.0",
