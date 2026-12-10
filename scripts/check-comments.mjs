@@ -3,8 +3,7 @@
 // Escape: `history-ok:` on the line, for an upstream fact such as another library's version.
 //
 //   node scripts/check-comments.mjs [dirs or files…]   default: ROOTS
-import { readFileSync, readdirSync, statSync } from "node:fs"
-import { join } from "node:path"
+import { globSync, readFileSync, statSync } from "node:fs"
 
 const ROOTS = ["registry", "scripts", "site", "app", "stories", ".storybook"]
 const MAX_LINES = 8
@@ -14,7 +13,7 @@ const HISTORY =
 /** @type {(path: string) => string[]} */
 const walk = (path) =>
   statSync(path).isDirectory()
-    ? readdirSync(path).flatMap((f) => (f === "node_modules" ? [] : walk(join(path, f))))
+    ? globSync(`${path}/**/*.{ts,tsx,js,cjs,mjs,css}`).filter((f) => !f.includes("node_modules"))
     : /\.(tsx?|[cm]?js|css)$/.test(path)
       ? [path]
       : []

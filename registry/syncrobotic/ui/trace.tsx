@@ -1,22 +1,17 @@
-// @syncrobotic/trace v0.73.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.83.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "radix-ui"
 import { ChevronRight, Circle, CircleAlert, CircleCheck, Minus, TriangleAlert } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { formatElapsed } from "@/registry/syncrobotic/lib/relative-time"
 import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
 export type TraceStatus = "pending" | "running" | "done" | "warning" | "error" | "skipped"
 
-/** 840 ms, 1.2 s, 2 m 05 s, 1 h 04 m. */
-export function formatDuration(ms: number) {
-  if (ms < 1000) return `${Math.round(ms)} ms`
-  if (ms < 60_000) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} s`
-  const s = Math.round(ms / 1000)
-  if (s < 3600) return `${Math.floor(s / 60)} m ${String(s % 60).padStart(2, "0")} s`
-  return `${Math.floor(s / 3600)} h ${String(Math.floor((s % 3600) / 60)).padStart(2, "0")} m`
-}
+/** 0.8 s, 1.2 s, 2 min 5 s, in the reader's locale (formatElapsed). */
+export const formatDuration = (ms: number, locale?: string) => formatElapsed(ms, { locale })
 
 export type TraceLabels = {
   /** Each status in words, read after a step's title and used in TraceHeader's counts. */
