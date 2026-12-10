@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.75.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.83.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -670,14 +670,8 @@ export const traceLabels = {
   error: "失敗",
   skipped: "已略過",
   count: (n: number, status: string) => `${status} ${n}`,
-  // As the English duration (840 ms, 1.2 s, 2 m 05 s, 1 h 04 m), with Chinese words for seconds, minutes and hours.
-  duration: (ms: number) => {
-    if (ms < 1000) return `${Math.round(ms)} ms`
-    if (ms < 60_000) return `${(ms / 1000).toFixed(ms < 10_000 ? 1 : 0)} 秒`
-    const s = Math.round(ms / 1000)
-    if (s < 3600) return `${Math.floor(s / 60)} 分 ${pad(s % 60)} 秒`
-    return `${Math.floor(s / 3600)} 小時 ${pad(Math.floor((s % 3600) / 60))} 分`
-  },
+  // The same words as the streamed answer's duration (0.8 秒, 2 分 5 秒).
+  duration: (ms: number) => streamDuration(ms, undefined),
 }
 
 export const traceHeaderLabels = traceLabels

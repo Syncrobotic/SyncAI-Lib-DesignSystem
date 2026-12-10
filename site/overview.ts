@@ -505,7 +505,7 @@ export const overviews: Record<string, Overview> = {
       "Thousands of log lines: `data-grid` with virtual rows.",
     ],
     notes: [
-      "formatDuration(ms) gives 840 ms, 1.2 s, 2 m 05 s.",
+      "formatDuration(ms, locale) gives 0.8 s, 1.2 s, 2 min 5 s, as streaming-text does.",
       "Nest a Trace inside a TraceItem for sub-steps; size and total are inherited.",
     ],
   },

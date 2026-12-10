@@ -1,10 +1,11 @@
-// @syncrobotic/streaming-text v0.73.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
+// @syncrobotic/streaming-text v0.83.0 · update: npx shadcn add @syncrobotic/streaming-text --overwrite
 "use client"
 
 import * as React from "react"
 import { ChevronDown, ChevronRight, CircleAlert, CircleCheck, CircleStop } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { formatCount, formatNumber } from "@/registry/syncrobotic/lib/format-number"
+import { formatCount } from "@/registry/syncrobotic/lib/format-number"
+import { formatElapsed } from "@/registry/syncrobotic/lib/relative-time"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Collapsible, CollapsibleContent } from "@/registry/syncrobotic/ui/collapsible"
 import { Markdown, markdownToText, type MarkdownProps } from "@/registry/syncrobotic/ui/markdown"
@@ -52,18 +53,8 @@ export type StreamingTextLabels = {
   duration: (ms: number, locale: string | undefined) => string
 }
 
-/** A duration in words: tenths of a second below 10 s, whole seconds below a minute, then minutes and seconds. */
-export function formatDuration(ms: number, locale?: string) {
-  const s = Math.max(0, ms) / 1000
-  if (s < 10) return `${formatNumber(s, { locale, minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`
-  if (s < 60) return `${formatCount(Math.round(s), { locale })} s`
-  const whole = Math.round(s)
-  const m = Math.floor(whole / 60)
-  const rest = whole % 60
-  return rest
-    ? `${formatCount(m, { locale })} min ${formatCount(rest, { locale })} s`
-    : `${formatCount(m, { locale })} min`
-}
+/** A duration in words: "2.4 s", "42 s", "1 min 12 s" (formatElapsed). */
+export const formatDuration = (ms: number, locale?: string) => formatElapsed(ms, { locale })
 
 export const defaultStreamingTextLabels: StreamingTextLabels = {
   name: "Answer",

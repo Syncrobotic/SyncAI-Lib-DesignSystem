@@ -428,8 +428,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "formatElapsed: a short span timed to the tenth (0.8 s, 42 s, 1 min 12 s), for how long a step or an answer took. streaming-text and trace use it, so the three duration formats are two."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -568,8 +573,13 @@
         }
       ],
       "meta": {
-        "version": "0.75.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "traceLabels.duration reads as the streamed answer's (0.8 秒, 2 分 5 秒); was 840 ms and 2 分 05 秒."
+          },
           {
             "version": "0.75.0",
             "date": "2026-12-06",
@@ -9930,7 +9940,8 @@
         "@syncrobotic/spinner",
         "@syncrobotic/format-number",
         "@syncrobotic/markdown",
-        "@syncrobotic/collapsible"
+        "@syncrobotic/collapsible",
+        "@syncrobotic/relative-time"
       ],
       "files": [
         {
@@ -9940,8 +9951,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "formatDuration is formatElapsed from relative-time; the output is unchanged."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -10962,7 +10978,8 @@
       ],
       "registryDependencies": [
         "@syncrobotic/cn",
-        "@syncrobotic/spinner"
+        "@syncrobotic/spinner",
+        "@syncrobotic/relative-time"
       ],
       "files": [
         {
@@ -10971,8 +10988,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "Behaviour change: durations read as streaming-text's do, in the reader's locale (0.8 s, 1.2 s, 2 min 5 s), through formatElapsed; were 840 ms and 2 m 05 s. formatDuration takes an optional locale."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

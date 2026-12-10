@@ -28,8 +28,8 @@
     "hash": "5968ec410d5d9915"
   },
   "relative-time": {
-    "version": "0.64.0",
-    "hash": "7c937252ae5780f0"
+    "version": "0.83.0",
+    "hash": "f9e36543b5eb1768"
   },
   "input-modality": {
     "version": "0.58.0",
@@ -44,8 +44,8 @@
     "hash": "e230f6d99935b598"
   },
   "labels-zh-tw": {
-    "version": "0.75.0",
-    "hash": "3b5eaa4acd616ecc"
+    "version": "0.83.0",
+    "hash": "7a04c9325ad8f19f"
   },
   "ros": {
     "version": "0.81.0",
@@ -584,8 +584,8 @@
     "hash": "6c216eab78bb4e2a"
   },
   "streaming-text": {
-    "version": "0.73.0",
-    "hash": "ef800db9e3c36d68"
+    "version": "0.83.0",
+    "hash": "0d289f868637311a"
   },
   "message": {
     "version": "0.64.0",
@@ -644,8 +644,8 @@
     "hash": "13eb5a738c13d5e7"
   },
   "trace": {
-    "version": "0.73.0",
-    "hash": "aad92cf80bb65a60"
+    "version": "0.83.0",
+    "hash": "1cc140a68d85bbb9"
   },
   "marker": {
     "version": "0.64.0",
