@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.73.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.84.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -50,6 +50,10 @@
      the page, the card, a muted tile or a selected row, and their own tint. */
   --warning: #7c5200;
   --warning-subtle: #f4ecda;
+  /* A warning drawn as a small fill, not text: a bar segment, a dot. --warning sits at the lightness of --success, so at
+     8 px the two differ by hue alone (deutan ΔE 8); the mark is lighter: 3:1 on the card, the page and a muted tile,
+     deutan ΔE 19 from success. Dark and high contrast restate it below. Never text: text stays --warning. */
+  --warning-mark: #a87d17;
   --danger: #860012;
   --danger-subtle: #f6e2e1;
   --neutral: #52525b;
@@ -155,6 +159,7 @@
   --success-subtle: #172720;
   --warning: #ffd663;
   --warning-subtle: #2b2516;
+  --warning-mark: var(--warning);
   --danger: #f87583;
   --danger-subtle: #321c1c;
   --neutral: #a1a1aa;
@@ -224,6 +229,7 @@
   --info: #1d3d8f;
   --success: #0a4a32;
   --warning: #5e3e00;
+  --warning-mark: #7c5c04; /* 4.5:1 on the card and a muted tile, deutan ΔE 16 from success */
   --danger: #6e000f;
   --neutral: #3f3f46;
 
@@ -289,6 +295,7 @@
   --success-subtle: #172720;
   --warning: #ffe08a;
   --warning-subtle: #2b2516;
+  --warning-mark: var(--warning);
   --danger: #ffa3ab;
   --danger-subtle: #321c1c;
   --neutral: #d4d4d8;
@@ -353,6 +360,7 @@
   --color-success-subtle: var(--success-subtle);
   --color-warning: var(--warning);
   --color-warning-subtle: var(--warning-subtle);
+  --color-warning-mark: var(--warning-mark);
   --color-danger: var(--danger);
   --color-danger-subtle: var(--danger-subtle);
   --color-neutral: var(--neutral);

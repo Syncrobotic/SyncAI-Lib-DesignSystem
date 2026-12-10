@@ -1,7 +1,7 @@
 {
   "syncrobotic-theme": {
-    "version": "0.73.0",
-    "hash": "88bb09339ff4f349"
+    "version": "0.84.0",
+    "hash": "3f2ca0ac56dffeaf"
   },
   "cn": {
     "version": "0.53.0",
@@ -44,8 +44,8 @@
     "hash": "e230f6d99935b598"
   },
   "labels-zh-tw": {
-    "version": "0.83.0",
-    "hash": "7a04c9325ad8f19f"
+    "version": "0.84.0",
+    "hash": "148b4a3ed0c7db68"
   },
   "ros": {
     "version": "0.81.0",
@@ -302,6 +302,10 @@
   "heartbeat-strip": {
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
+  },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
   },
   "scope-picker": {
     "version": "0.73.0",

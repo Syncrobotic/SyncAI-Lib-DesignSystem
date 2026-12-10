@@ -80,13 +80,17 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
   },
   {
     title: "Status (pairs)",
-    tokens: tones.flatMap(({ t }) => [t, `${t}-subtle`]),
-    use: Object.fromEntries(
-      tones.flatMap(({ t, means }) => [
-        [t, means],
-        [`${t}-subtle`, `Tint behind ${t}`],
-      ]),
-    ),
+    tokens: tones.flatMap(({ t }) => (t === "warning" ? [t, `${t}-subtle`, "warning-mark"] : [t, `${t}-subtle`])),
+    use: {
+      ...Object.fromEntries(
+        tones.flatMap(({ t, means }) => [
+          [t, means],
+          [`${t}-subtle`, `Tint behind ${t}`],
+        ]),
+      ),
+      "warning-mark":
+        "A warning drawn as a small fill, never text: a bar segment, a dot. Lighter than warning, so beside success it differs in lightness, not only hue. Small marks take success, warning-mark, danger and info, and track for none; each still has a name or tooltip",
+    },
   },
   {
     title: "Emergency stop",
