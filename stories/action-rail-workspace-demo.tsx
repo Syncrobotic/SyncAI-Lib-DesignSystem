@@ -9,6 +9,7 @@ import { Field } from "@/registry/syncrobotic/ui/field"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/syncrobotic/ui/segmented-control"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/registry/syncrobotic/ui/sheet"
 import { Textarea } from "@/registry/syncrobotic/ui/textarea"
+import { useMediaQuery } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 import { placeholderPhoto } from "./placeholder-photos"
 
 // The action-rail shell as a full-screen workspace (#343, #312): the run history left of main from 1280 px, the fields for
@@ -49,6 +50,8 @@ function RunHistory() {
  */
 export function ActionRailWorkspaceDemo({ resizable = false }: { resizable?: boolean }) {
   const [dark, setDark] = React.useState(false)
+  // From 1280 px History is a column; a hidden button would still hold a gap at the bar's end.
+  const xl = useMediaQuery("(min-width: 80rem)", true)
   return (
     <ActionRailShell
       logo={
@@ -95,18 +98,20 @@ export function ActionRailWorkspaceDemo({ resizable = false }: { resizable?: boo
         },
       ]}
       actions={
-        <Sheet>
-          <SheetTrigger asChild>
-            <Button variant="ghost" size="md" className="xl:hidden">
-              <History aria-hidden="true" />
-              History
-            </Button>
-          </SheetTrigger>
-          <SheetContent side="left" className="w-80">
-            <SheetTitle className="pb-4">History</SheetTitle>
-            <RunHistory />
-          </SheetContent>
-        </Sheet>
+        !xl && (
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="md">
+                <History aria-hidden="true" />
+                History
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-80">
+              <SheetTitle className="pb-4">History</SheetTitle>
+              <RunHistory />
+            </SheetContent>
+          </Sheet>
+        )
       }
       leading={{
         title: "History",

@@ -46,6 +46,22 @@ describe("deprecationProblem", () => {
   it("does not apply before the item is stable", () => {
     expect(deprecationProblem([{ version: "0.50.0", date: "", note: "Breaking: renamed." }])).toBeNull()
   })
+
+  it("holds an item stable from its first release, with no Stable note, to the rule too", () => {
+    const first = { version: "0.5.0", date: "", note: "Added." }
+    expect(deprecationProblem([{ version: "0.60.0", date: "", note: "Breaking: renamed." }, first])).toMatch(/0\.60/)
+    // Breaks from before the rule was adopted are history, not judged.
+    expect(deprecationProblem([{ version: "0.40.0", date: "", note: "Breaking: renamed." }, first])).toBeNull()
+  })
+
+  it("skips a break listed as already shipped", () => {
+    const log = [
+      { version: "0.73.0", date: "", note: "Breaking default: x." },
+      { version: "0.5.0", date: "", note: "" },
+    ]
+    expect(deprecationProblem(log, "badge")).toBeNull()
+    expect(deprecationProblem(log, "other")).toMatch(/0\.73/)
+  })
 })
 
 describe("evaluate", () => {

@@ -5,7 +5,7 @@
 // long data lists as a client component given strings, a rarely opened catalog as static JSON fetched after load.
 //
 //   npm run build && npm run lint:html-size        fails when a page is over the limit, and lists the largest pages
-import { readFileSync, readdirSync, statSync } from "node:fs"
+import { globSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 
 const ROOT = ".next/server/app"
@@ -19,10 +19,7 @@ const LIMIT_KB = Number(process.env.HTML_LIMIT_KB ?? 400)
 const ceilings = {}
 
 /** @param {string} dir @param {string} ext @returns {string[]} */
-const walkFiles = (dir, ext) =>
-  readdirSync(dir).flatMap((f) =>
-    statSync(join(dir, f)).isDirectory() ? walkFiles(join(dir, f), ext) : f.endsWith(ext) ? [join(dir, f)] : [],
-  )
+const walkFiles = (dir, ext) => globSync(`${dir}/**/*${ext}`)
 /** @param {string} dir */
 const walk = (dir) => walkFiles(dir, ".html")
 

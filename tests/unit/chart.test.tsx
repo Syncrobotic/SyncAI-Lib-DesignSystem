@@ -21,11 +21,14 @@ const config: ChartConfig = {
   other: { label: "Other", color: 4 },
 }
 
-// happy-dom lays nothing out, and ResponsiveContainer draws nothing at 0 × 0: give every box a size.
+// happy-dom lays nothing out, and ResponsiveContainer draws nothing at 0 × 0: give every box a size. Recharts 3.11.3
+// measures clientWidth and clientHeight; the chart inside it reads getBoundingClientRect.
 beforeEach(() => {
   vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
     DOMRect.fromRect({ width: 400, height: 200 }),
   )
+  vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(400)
+  vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(200)
 })
 afterEach(() => {
   cleanup()

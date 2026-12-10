@@ -6,16 +6,11 @@
 // component). Field-edge contrast (--input 3:1) is a number, so it is a unit test: tests/unit/rules.test.ts.
 //
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
-import { readFileSync, readdirSync, statSync } from "node:fs"
-import { join } from "node:path"
+import { globSync, readFileSync } from "node:fs"
 
 const ROOTS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry", "site", "app", "stories"]
 /** @type {(dir: string) => string[]} */
-const walk = (dir) =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f)
-    return statSync(p).isDirectory() ? walk(p) : /\.(tsx|ts)$/.test(p) ? [p] : []
-  })
+const walk = (dir) => globSync(`${dir}/**/*.{tsx,ts}`)
 
 let bad = 0
 /**

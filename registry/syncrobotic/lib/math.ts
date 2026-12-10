@@ -1,6 +1,6 @@
-// @syncrobotic/math v0.53.0 · update: npx shadcn add @syncrobotic/math --overwrite
-// The small number helpers the kit's components share: clamp a value into a range, pad a number with leading zeros,
-// and the standard easing curve for a glide drawn in JavaScript.
+// @syncrobotic/math v0.83.0 · update: npx shadcn add @syncrobotic/math --overwrite
+// The small number helpers the kit's components share: clamp, pad with leading zeros, the standard easing curve for a
+// glide drawn in JavaScript, and whether a point is inside a polygon.
 
 /** `value` held between `min` and `max` (either may be left out). */
 export const clamp = (value: number, min = -Infinity, max = Infinity) => Math.min(max, Math.max(min, value))
@@ -20,4 +20,17 @@ export function easeStandard(t: number) {
     else hi = mid
   }
   return bez(0, 1, (lo + hi) / 2)
+}
+
+/** Whether the point [x, y] is inside a polygon of [x, y] corners (even-odd rule). */
+export function pointInPolygon([x, y]: readonly [number, number], poly: readonly (readonly [number, number])[]) {
+  let inside = false
+  // Each edge runs from the previous corner j to corner i. Both are below poly.length, and the loop never runs on an
+  // empty polygon, so both corners exist.
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]!
+    const [xj, yj] = poly[j]!
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
+  }
+  return inside
 }

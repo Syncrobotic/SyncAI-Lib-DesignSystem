@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL("..", import.meta.url))
 
 // Only the fields of a registry item the scanner reads, so the tests can pass small items without files.
 /** @typedef {{ name: string; type: string; meta?: { status?: string; version?: string; changelog?: import("./types.js").ChangelogEntry[] } }} Item */
-/** @typedef {{ version: string; lines: string[] }} Section */
+/** @typedef {{ version: string; date: string; lines: string[] }} Section */
 /** @typedef {{ behind: boolean; ahead: boolean; majors: number; minors: number; patches: number }} Distance */
 /** @typedef {{ name: string; version: string; file: string }} Found */
 /** @typedef {{ version: string; text: string | undefined; source: string }} Change */
@@ -86,8 +86,8 @@ export function parseChangelog(text) {
   let current = null
   for (const line of text.split("\n")) {
     if (line.startsWith("## ")) {
-      const m = /^## (\d+\.\d+\.\d+)\b/.exec(line)
-      current = m ? { version: m[1], lines: [] } : null // "## Unreleased" and other headings are not a version
+      const m = /^## (\d+\.\d+\.\d+)\b(?:.*?(\d{4}-\d{2}-\d{2}))?/.exec(line)
+      current = m ? { version: m[1], date: m[2] ?? "", lines: [] } : null // "## Unreleased" and other headings are not a version
       if (current) sections.push(current)
     } else if (current) current.lines.push(line)
   }

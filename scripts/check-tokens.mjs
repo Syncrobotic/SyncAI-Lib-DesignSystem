@@ -5,8 +5,7 @@
 //
 // Escape hatch: a comment containing `tokens-ok: <reason>` on the line or within three lines above skips that line.
 // Use it for values that cannot be tokens (brand file colours, OS metadata), never to save effort.
-import { readFileSync, readdirSync, statSync } from "node:fs"
-import { join } from "node:path"
+import { globSync, readFileSync } from "node:fs"
 import { checkBrand, readTheme } from "./brand.mjs"
 
 const ROOTS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry", "site", "app", "stories"]
@@ -121,10 +120,7 @@ const ICON_TYPES = new Set(["LucideIcon", "LucideProps", "createLucideIcon"])
  * @returns {string[]}
  */
 function walk(dir) {
-  return readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f)
-    return statSync(p).isDirectory() ? walk(p) : /\.(tsx?|jsx?)$/.test(p) ? [p] : []
-  })
+  return globSync(`${dir}/**/*.{ts,tsx,js,jsx}`)
 }
 
 let bad = 0

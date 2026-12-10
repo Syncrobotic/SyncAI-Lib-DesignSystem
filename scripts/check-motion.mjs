@@ -4,16 +4,11 @@
 //  3. timing comes from the tokens: no duration-150, ease-in-out and the like
 //  4. every duration class has ease-(--ease-standard) beside it; 5. loops only while waiting (Spinner, skeleton breath,
 //     caret); 6. icon sizes and stroke; 7. icon to label is 8 px (gap-2), except inside a 24 px Badge
-import { readFileSync, readdirSync, statSync } from "node:fs"
-import { join } from "node:path"
+import { globSync, readFileSync } from "node:fs"
 
 const ROOTS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry"]
 /** @type {(dir: string) => string[]} */
-const walk = (dir) =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f)
-    return statSync(p).isDirectory() ? walk(p) : /\.tsx$/.test(p) ? [p] : []
-  })
+const walk = (dir) => globSync(`${dir}/**/*.tsx`)
 
 let bad = 0
 /**

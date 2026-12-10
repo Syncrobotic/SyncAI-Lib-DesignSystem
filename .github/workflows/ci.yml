@@ -96,7 +96,8 @@ jobs:
         with: { name: registry, path: public/r }
 
   # Story checks: every story, dark and light, opened once for its screenshot (against the committed baselines in
-  # tests/__screenshots__/) and for axe (WCAG 2.2 A/AA), split over four runners.
+  # tests/__screenshots__/) and for axe (WCAG 2.2 A/AA), split over four runners. tests/keyboard-zoom.spec.ts runs here too:
+  # every story tabbed through for a visible focus and no trap, and opened 320 px wide for no sideways scroll (#36).
   # They gate promotion into stage, where a release is assembled, and manual runs. Main receives stage's tree unchanged,
   # so it is not checked again: PRs into dev get the fast checks and stories-changed; into main, only the release check.
   # They run in Playwright's own image (same Ubuntu, browser and fonts preinstalled): installing them took 20 s to 4.5 min.
