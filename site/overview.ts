@@ -148,7 +148,6 @@ export const overviews: Record<string, Overview> = {
       "Opening a picture large in a new tab or a download so a reviewer can see a detail: `zoom`, which keeps it in place.",
     ],
     notes: [
-      "Annotation coordinates are image pixels, not percentages or CSS pixels; `width` and `height` are the picture's natural size.",
       "Without `onSelectedChange` the picture is one role=img with a generated summary; with it, a group of buttons with aria-pressed. Do not wrap it in another button.",
       "Placeholders and tests draw the picture in code (an SVG data URI); never an external URL.",
       "`highlighted` and `onActiveChange` link the marks to something outside the picture; `grounded-text` uses them for words.",
@@ -427,7 +426,6 @@ export const overviews: Record<string, Overview> = {
       "The wheel zooms only once the view has focus (or with Ctrl, a trackpad pinch); one finger scrolls the page past it until it is tapped, as `robot-map` does.",
       "Goal mode is controlled: the map draws the app's `goal`, keeps only one not yet sent, and reports `onGoal` once confirmed. A goal in a keep-out or outside every allowed fence is never reported: the reason shows beside the disabled Send and is said. The app still checks it.",
       "Steps are said in an aria-live region, the crosshair's coordinates once the arrows rest for 400 ms, and fix changes in one sentence at most every `announceEveryMs` (3 s).",
-      "Screen readers hear the view as its `label` and \"3D point cloud\", a name that stays the same while scans arrive; the point count and extent are its description, which changes at once with the view's state and otherwise at most every 5 s, so a live cloud is not read out at the sensor's rate.",
       "Without WebGL2 it says so in words and still gives screen readers the point count and extent. Its buffers, programs and timers are freed on unmount; a context the GPU takes away is asked back, and everything is rebuilt and uploaded again when it returns.",
       "The pure parts are exported (`pointCloudBounds`, `fitPointCloudCamera`, `orbitPointCloudCamera`, `panPointCloudCamera`, `zoomPointCloudCamera`, `pointCloudCameraForKey`, `pointCloudColorRange`, `packPointCloud`, `pointCloudClassCounts`, `pointCloudRobotLines`, `pointCloudWheelZoom`, `pointCloudPaletteSources`) for apps that frame their own overlays or decode in a worker.",
       "Every string is in `labels`, including the axes' words and `formatTime` for the last scan's time.",
@@ -537,10 +535,7 @@ export const overviews: Record<string, Overview> = {
   timeline: {
     use: ["What a robot did on a shift.", "How an incident unfolded.", "Maintenance and release history."],
     instead: ["A sortable, filterable log: `data-grid`.", "Steps someone has to go through: `stepper`."],
-    notes: [
-      "`status` draws the status glyph (or colours the icon); colour only for warning and danger, never on the title.",
-      "TimelineHeading groups events by day.",
-    ],
+    notes: ["TimelineHeading groups events by day."],
   },
   scrollspy: {
     use: ["Long settings or detail pages.", "Docs pages.", "A robot's detail panel with many sections."],
@@ -572,7 +567,6 @@ export const overviews: Record<string, Overview> = {
       "Below 768 px it is a sheet, decided in JavaScript; pass isMobile to fix the form in a preview or a test.",
       'Two triggers can share the toggle: `show="expanded"` in SidebarHeader shows only while the column is open (never on phones), `show="collapsed"` in the top bar only while it is a rail or hidden (always on phones, hidden by CSS from 768 px before hydration).',
       'From the keyboard, the trigger that hides moves focus to the one that shows. `show="always"` (default) is a single trigger.',
-      "SidebarRail is a window splitter beside the sidebar (role separator, in the Tab order): drag from 200 to 320 px (under 140 it folds to the rail), click or Enter to collapse and expand, ← and → by 16 px. Shown on pointer hover; always on touch.",
       "The width is kept in `<cookieName>_width`, first set by `defaultWidth`, and read as `--sidebar-width`. An inner frame clips, not the Sidebar, so the handle can sit beside the edge.",
       "Path to stable: it meets the automated criteria (`npm run stability`), and its API has not changed since 0.49. It stays beta until a manual pass (keyboard, a Windows screen reader, VoiceOver, a touch reader) is recorded in `site/a11y-manual.json` and an end-to-end test covers the column's scroll cues in a real browser.",
     ],
@@ -1015,8 +1009,6 @@ export const overviews: Record<string, Overview> = {
       "Several values about one thing (a robot's facts): `description-list`.",
     ],
     notes: [
-      'Set `trend` from whether the change is good for the reader, not from its sign; only "bad" is coloured.',
-      "`tone` colours the caption (glyph and words) and needs one that says why; never colour the value or the card yourself.",
       "Pass `unavailable` with the reason instead of value 0 when the source is down or the count is unknown.",
       "`labels` translates the words only screen readers hear (better, worse, loading, unavailable).",
     ],
@@ -1074,10 +1066,7 @@ export const overviews: Record<string, Overview> = {
       "A key to press: `kbd`.",
       "A value to copy: `copy-button` beside the Code.",
     ],
-    notes: [
-      "Never set a font size or em value on it; it inherits the text's size.",
-      "It has no copy prop: put a CopyButton beside it, never inside.",
-    ],
+    notes: ["Never set a font size or em value on it; it inherits the text's size."],
   },
   "code-block": {
     use: [
@@ -1109,7 +1098,6 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Variants: primary (one per screen), secondary, outline, ghost, destructive (danger outline, never a solid red fill), link.",
       "Sizes sm (36 px, mouse only; 44 on touch), md (44), lg (48), icon, icon-sm. Icons inside size themselves; pass none.",
-      "`loading` shows a spinner only after 300 ms and keeps the button's width.",
     ],
   },
   "segmented-control": {
@@ -1262,7 +1250,6 @@ export const overviews: Record<string, Overview> = {
     // CountBadge, in the same file, is the one way to draw a count next to a label.
     notes: [
       "Neutral (the default) or outline only: the tinted tones were removed in 0.40. A state (Low battery) is an InlineStatus, never a badge.",
-      "At most one status beside a title, then its badges.",
       "For counts use CountBadge, never a Badge with a number and never a solid red circle.",
     ],
   },
@@ -1473,7 +1460,6 @@ export const overviews: Record<string, Overview> = {
     ],
     notes: [
       "Write each column once, with `phone` saying where it goes; never a second hand-written phone list beside a Table hidden with `sm:hidden`.",
-      "Keep the phone row to its title, one trailing state and one or two facts; mark the rest `hidden`.",
       'Pass `layout="list"` or `"table"` only where the width never changes (a side panel); `auto` measures.',
     ],
   },
@@ -1490,7 +1476,6 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Active and normal render in the foreground colour, not blue or green.",
       '`status="none"` takes `GlyphStatus`; `Status` keeps its five values, so a `Record<Status, string>` of words needs no new key.',
-      "Work states (`WorkStatus`: notStarted, waiting, done) are `GlyphStatus` values too, for a labelling job or a review; a fleet never uses them.",
     ],
   },
   "status-eyebrow": {
@@ -1504,10 +1489,7 @@ export const overviews: Record<string, Overview> = {
       "A count: CountBadge in `badge`.",
       "The shape alone, with the word elsewhere: `status-glyph`.",
     ],
-    notes: [
-      "Both come with `npx shadcn add @syncrobotic/status-eyebrow`: there is no separate inline-status item.",
-      'In a 12 px meta line, give InlineStatus `className="text-xs"` so the line keeps one size.',
-    ],
+    notes: ["Both come with `npx shadcn add @syncrobotic/status-eyebrow`: there is no separate inline-status item."],
   },
   skeleton: {
     use: ["A page or card whose data is loading."],
@@ -1522,7 +1504,6 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "Alarms are for what a person must act on, by ISA-18.2 priority (critical, high, low). Never show them as toasts.",
       "AlarmList sorts and announces new alarms itself; give it the data and onAcknowledge, and `acknowledgedAt` once acknowledged so the row says when.",
-      "“Acknowledge all” appears only with `onAcknowledgeAll`, which receives the ids in view: never critical (acknowledged row by row), shelved, suppressed or out-of-service ones.",
     ],
   },
   alert: {
@@ -1770,10 +1751,6 @@ export const overviews: Record<string, Overview> = {
     use: ["Every screen that controls a robot, always in the same place."],
     instead: [
       "Any other destructive action: `button` with the destructive variant. Solid red belongs to the stop alone.",
-    ],
-    notes: [
-      "UI only. Send the stop command, wait for the dog, fall back to Bluetooth after 1.5 s in the app, and pass the result back as `state`.",
-      "Its height is --h-stop: 56 px, 64 px in glove density. It never shrinks, compact density included.",
     ],
   },
   "slide-to-release": {
