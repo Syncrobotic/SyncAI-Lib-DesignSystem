@@ -8,7 +8,7 @@
 // an item's doc must open with it, word for word.
 import { readFileSync, readdirSync } from "node:fs"
 import ts from "typescript"
-import { parseChangelog } from "./adoption.mjs"
+import { compareVersions, parseChangelog } from "./adoption.mjs"
 import { evaluate } from "./stability.mjs"
 
 /** @type {import("./types.js").Registry} */
@@ -19,12 +19,6 @@ const BUILTIN = new Set(["react", "react-dom"])
 const pkg = JSON.parse(readFileSync("package.json", "utf8"))
 /** @param {string} v */
 const minor = (v) => v.split(".").slice(0, 2).join(".")
-/** @type {(a: string, b: string) => boolean} a is a newer x.y.z than b */
-const newer = (a, b) => {
-  const [x, y] = [a, b].map((v) => v.split(".").map(Number))
-  const i = x.findIndex((n, k) => n !== y[k])
-  return i >= 0 && x[i] > y[i]
-}
 const MAX_DESCRIPTION = 200
 const MAX_NOTE = 300
 // Notes up to here are released history, kept as written.
@@ -119,7 +113,7 @@ for (const item of registry.items) {
       `description is ${description.length} characters (max ${MAX_DESCRIPTION}): say what it is and when to use it; details go to the docs`,
     )
   for (const { version, note } of item.meta?.changelog ?? [])
-    if (newer(version, NOTE_LIMIT_AFTER) && note.length > MAX_NOTE)
+    if (compareVersions(version, NOTE_LIMIT_AFTER) > 0 && note.length > MAX_NOTE)
       fail(
         item.name,
         `changelog note for ${version} is ${note.length} characters (max ${MAX_NOTE}): what changed and why; the rest goes to CHANGELOG.md or the docs`,
