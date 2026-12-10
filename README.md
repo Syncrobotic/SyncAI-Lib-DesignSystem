@@ -132,7 +132,7 @@ Light is the default, because it reads in daylight and glare; add `class="dark"`
 
 ## Quality you can rely on
 
-The rules are not a style guide that drifts: checks enforce them. On every pull request into `dev`: the lints (tokens, registry, rules, numbers, motion, versions, DTCG, props, accessibility data, thumbnails, ESLint), types, tests, the build with its size budgets, and the site checks (radius, wrap, scroll, axe on every docs page); [CONTRIBUTING](CONTRIBUTING.md#checks) has the list. Before a release (pull requests into `stage`): axe and screenshots of every story.
+The rules are not a style guide that drifts: checks enforce them. On every pull request into `dev`: the lints, types, tests, the build with its size budgets and the site checks; [CONTRIBUTING](CONTRIBUTING.md#checks) has the list. Before a release (pull requests into `stage`): axe and screenshots of every story.
 
 - **Accessibility.** Before a release, every story, in dark and light, is checked with axe against WCAG 2.2 AA. Status colours are validated for colour-vision deficiency, and the warning and danger pair stays apart for deutan eyes. The [conformance report](https://design-system.syncrobotic.me/docs/accessibility/conformance) states each WCAG 2.2 A and AA criterion with its evidence, and the [manual test matrix](https://design-system.syncrobotic.me/docs/accessibility/manual-testing) sets out the screen-reader support matrix and tasks for the stable components. Manual screen-reader passes are still pending: no results are recorded yet.
 - **Visual regression.** Before a release, every state of every component is a screenshot compared with its baseline in both themes; a change to how anything looks needs an approved new baseline.
