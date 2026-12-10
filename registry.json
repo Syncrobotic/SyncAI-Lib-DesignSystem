@@ -256,7 +256,7 @@
       "name": "math",
       "type": "registry:lib",
       "title": "Math",
-      "description": "The small number helpers the kit's components share: clamp a value into a range, pad a number with leading zeros, and the standard easing curve for a glide drawn in JavaScript.",
+      "description": "The small number helpers the kit's components share: clamp, pad with leading zeros, the standard easing curve for a glide drawn in JavaScript, and whether a point is inside a polygon.",
       "files": [
         {
           "path": "registry/syncrobotic/lib/math.ts",
@@ -264,8 +264,13 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "pointInPolygon([x, y], corners): whether a point is inside a polygon (even-odd rule). robot-map and geo-map share it."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",
@@ -2031,8 +2036,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "geoPointInPolygon uses lib/math's pointInPolygon; same result."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -5939,8 +5949,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.83.0",
         "changelog": [
+          {
+            "version": "0.83.0",
+            "date": "2026-12-10",
+            "note": "pointInPolygon comes from lib/math; robot-map still exports it, unchanged."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",

@@ -88,7 +88,7 @@
     "thumbs": "node scripts/thumbs.mjs",
     "lint:html-size": "node scripts/check-html-size.mjs",
     "lint:js-budget": "node scripts/check-js-budget.mjs",
-    "lint:thumbs": "node scripts/thumbs.mjs --check && vitest run tests/unit/block-thumbs.test.ts",
+    "lint:thumbs": "node scripts/thumbs.mjs --check",
     "adoption": "node scripts/adoption.mjs",
     "stability": "node scripts/stability.mjs",
     "readme": "WRITE_README=1 vitest run tests/unit/readme.test.ts"

@@ -1,4 +1,4 @@
-// @syncrobotic/geo-map v0.73.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
+// @syncrobotic/geo-map v0.83.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,7 @@ import { ButtonGroup } from "@/registry/syncrobotic/ui/button-group"
 import { ViewportOverlay, ViewportPanel } from "@/registry/syncrobotic/ui/viewport-overlay"
 import { SafetyZone } from "@/registry/syncrobotic/ui/robot-icons"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { clamp, easeStandard } from "@/registry/syncrobotic/lib/math"
+import { clamp, easeStandard, pointInPolygon } from "@/registry/syncrobotic/lib/math"
 import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 
 /** A place on Earth in WGS 84 degrees: latitude north positive, longitude east positive. Objects, never a pair, so the order is never in doubt. */
@@ -97,16 +97,11 @@ export const tileUrlFor = (template: string | ((tile: GeoMapTile) => string), ti
     : template.replaceAll("{z}", String(tile.z)).replaceAll("{x}", String(tile.x)).replaceAll("{y}", String(tile.y))
 
 /** Whether a point is inside a polygon of degrees (even-odd rule, longitude as x): right for a site, not for one that crosses the antimeridian. */
-export function geoPointInPolygon({ lat, lon }: GeoPoint, poly: GeoPoint[]) {
-  let inside = false
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const a = poly[i]!
-    const b = poly[j]!
-    if (a.lat > lat !== b.lat > lat && lon < ((b.lon - a.lon) * (lat - a.lat)) / (b.lat - a.lat) + a.lon)
-      inside = !inside
-  }
-  return inside
-}
+export const geoPointInPolygon = ({ lat, lon }: GeoPoint, poly: GeoPoint[]) =>
+  pointInPolygon(
+    [lon, lat],
+    poly.map((p) => [p.lon, p.lat] as const),
+  )
 
 /** The first fence a point is in, keep-outs before allowed areas (being in a keep-out is what matters). */
 export const fenceOf = (p: GeoPoint, fences: GeoMapFence[]) =>
