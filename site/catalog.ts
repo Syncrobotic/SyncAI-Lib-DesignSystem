@@ -102,6 +102,7 @@ export type StoryFile =
   | "evidence-panel"
   | "desired-state"
   | "heartbeat-strip"
+  | "item-strip"
   | "scope-picker"
   | "quota-field"
   | "all-or-some-field"
@@ -187,6 +188,16 @@ const entries: Record<string, Entry> = {
       "Marker for moments that change how the lines after it read (a takeover, a new day, unread). Not for every event.",
       "MarkerRow is one line; details belong in a Trace or a detail panel.",
       "Tone only for warning and danger.",
+    ],
+  },
+  "item-strip": {
+    group: "Navigation",
+    examples: { file: "item-strip", prefix: "ItemStrip" },
+    rules: [
+      "For moving between the items of one task (the questions or objects of a picture), 2 to 50 or more. A short ordered flow is a Stepper; sections of a page are Tabs.",
+      "Segment colours are the item's state: done success, changed warning-mark, not started track. The current item is a taller ink bar, never a ring, so it is not taken for focus.",
+      "The arrows are the touch path (44 px); the segments are an overview to jump with a pointer, as thin as the count makes them.",
+      "Give `keys` only when nothing else on the page binds them; they show in the arrows' tooltips.",
     ],
   },
   stepper: {
@@ -1849,6 +1860,13 @@ const keyboard: Record<string, [string, string][]> = {
   trace: [
     ["`Tab`", "Focus a step that opens"],
     ["`Enter` / `Space`", "Open or close its details"],
+  ],
+  "item-strip": [
+    ["`Tab`", "The arrows, then the strip at the current item"],
+    ["`←` `→`", "In the strip, move to the earlier or later item"],
+    ["`Home` / `End`", "First or last item"],
+    ["`Enter` / `Space`", "Go to the item in focus"],
+    ["`keys` (e.g. `↑` `↓`)", "Previous or next item from anywhere on the page, except while typing"],
   ],
   stepper: [
     ["`Tab`", "Focus a step people may go back to"],

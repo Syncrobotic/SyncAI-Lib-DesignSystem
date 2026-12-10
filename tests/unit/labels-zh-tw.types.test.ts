@@ -90,6 +90,7 @@ import type { FreshnessStampLabels } from "@/registry/syncrobotic/ui/freshness-s
 import type { EvidencePanelLabels } from "@/registry/syncrobotic/ui/evidence-panel"
 import type { DesiredStateLabels } from "@/registry/syncrobotic/ui/desired-state"
 import type { HeartbeatStripLabels } from "@/registry/syncrobotic/ui/heartbeat-strip"
+import type { ItemStripLabels } from "@/registry/syncrobotic/ui/item-strip"
 import type { FleetTableLabels } from "@/registry/syncrobotic/blocks/fleet-table"
 import type { UsersRolesLabels } from "@/registry/syncrobotic/blocks/users-roles"
 import type { UsersInvitationsLabels } from "@/registry/syncrobotic/blocks/users-invitations"
@@ -252,6 +253,7 @@ it("fits every component's labels type", () => {
   fits<EvidencePanelLabels>()(zh.evidencePanelLabels)
   fits<DesiredStateLabels>()(zh.desiredStateLabels)
   fits<HeartbeatStripLabels>()(zh.heartbeatStripLabels)
+  fits<ItemStripLabels>()(zh.itemStripLabels)
   fits<Required<FleetTableLabels>>()(zh.fleetTableLabels)
   fits<Required<UsersRolesLabels>>()(zh.usersRolesLabels)
   fits<Required<UsersInvitationsLabels>>()(zh.usersInvitationsLabels)

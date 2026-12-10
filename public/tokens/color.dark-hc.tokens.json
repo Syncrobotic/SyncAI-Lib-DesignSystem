@@ -109,6 +109,10 @@
       "$type": "color",
       "$value": "#2b2516"
     },
+    "warning-mark": {
+      "$type": "color",
+      "$value": "{color.warning}"
+    },
     "danger": {
       "$type": "color",
       "$value": "#ffa3ab"

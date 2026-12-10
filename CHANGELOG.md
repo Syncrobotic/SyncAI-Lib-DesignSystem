@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Added
+
+- **`item-strip` 0.84.0 (beta):** moving between the items of one task (the questions or objects of a picture): previous and next around the position ("4 / 12"), one segment per item in its state's colour (done, changed, not started) with a tooltip, the current one a taller ink bar. The same height for 2 items or 50, one Tab stop with arrow keys, optional page-wide keys shown in the tooltips; nothing for a single item. Issue #671.
+- **`syncrobotic-theme` 0.84.0:** `--warning-mark` (`bg-warning-mark`), a warning drawn as a small fill (a bar segment, a dot). `--warning` sits at the lightness of `--success` in light mode, so at 8 px the two differed by hue alone (deutan ΔE 8); the mark is lighter (ΔE 19) and still 3:1 on the card, the page and a muted tile. Text stays `--warning`. Small marks take `success`, `warning-mark`, `danger`, `info`, and `track` for none. Issue #672.
+
 ## 0.83.0 · 2026-12-10
 
 ### Changed

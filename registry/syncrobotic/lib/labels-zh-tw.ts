@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.83.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.84.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -1535,6 +1535,16 @@ export const heartbeatStripLabels = {
   state: "狀態",
   events: "事件",
   view: chartViewSwitchLabels,
+}
+
+export const itemStripLabels = {
+  strip: "項目",
+  previous: "上一個",
+  next: "下一個",
+  position: (n: string, total: string) => `${n} / ${total}`,
+  done: "已完成",
+  changed: "已修改",
+  untouched: "未開始",
 }
 
 // ---------- Grants, quotas and the project switcher ----------
