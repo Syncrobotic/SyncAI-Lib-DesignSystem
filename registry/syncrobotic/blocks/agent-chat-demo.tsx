@@ -261,7 +261,8 @@ export function AgentChatSheet({
         ref={content}
         side="end"
         // The conversation scrolls inside; the sheet itself does not. 28 rem: below 42, every turn starts at the start.
-        className="max-w-md gap-0 overflow-hidden p-0"
+        // focus-ring: the sheet takes focus only to keep Tab inside it; the controls in it show their own rings.
+        className="max-w-md gap-0 overflow-hidden p-0 outline-none"
         // Not modal: working on the page beside it does not close it.
         onInteractOutside={(e) => {
           if (wide) e.preventDefault()
