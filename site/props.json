@@ -8205,6 +8205,91 @@
    ]
   }
  ],
+ "item-strip": [
+  {
+   "name": "ItemStrip",
+   "props": [
+    {
+     "name": "items",
+     "type": "ItemStripItem[]",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "current",
+     "type": "string",
+     "required": true,
+     "description": "The current item's key."
+    },
+    {
+     "name": "onCurrentChange",
+     "type": "(key: string) => void",
+     "required": true,
+     "description": ""
+    },
+    {
+     "name": "keys",
+     "type": "{ previous: string; next: string; previousLabel?: string; nextLabel?: string; }",
+     "description": "Page-wide keys for previous and next ({ previous: \"ArrowUp\", next: \"ArrowDown\" }): bound while mounted, quiet while someone types, and shown in the arrows' tooltips. Leave out when the page binds its own."
+    },
+    {
+     "name": "locale",
+     "type": "string",
+     "description": ""
+    },
+    {
+     "name": "labels",
+     "type": "Partial<ItemStripLabels>",
+     "description": "",
+     "keys": [
+      {
+       "name": "strip",
+       "type": "string",
+       "default": "\"Items\"",
+       "description": "Names the row of segments."
+      },
+      {
+       "name": "previous",
+       "type": "string",
+       "default": "\"Previous item\"",
+       "description": ""
+      },
+      {
+       "name": "next",
+       "type": "string",
+       "default": "\"Next item\"",
+       "description": ""
+      },
+      {
+       "name": "position",
+       "type": "(n: string, total: string, item: ItemStripItem) => string",
+       "default": "(n, total) => `${n} / ${total}`",
+       "description": "The line between the arrows: \"4 / 12\". Put the kind in front where it helps (\"Question 4 / 12\")."
+      },
+      {
+       "name": "done",
+       "type": "string",
+       "default": "\"Done\"",
+       "description": ""
+      },
+      {
+       "name": "changed",
+       "type": "string",
+       "default": "\"Changed\"",
+       "description": ""
+      },
+      {
+       "name": "untouched",
+       "type": "string",
+       "default": "\"Not started\"",
+       "description": ""
+      }
+     ]
+    }
+   ],
+   "inherits": []
+  }
+ ],
  "joint-state": [
   {
    "name": "JointState",

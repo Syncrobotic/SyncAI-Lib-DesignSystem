@@ -340,6 +340,11 @@
     "tabStops": 3,
     "live": false
   },
+  "item-strip": {
+    "roles": ["button", "group"],
+    "tabStops": 3,
+    "live": true
+  },
   "scope-picker": {
     "roles": ["checkbox", "group", "radio", "radiogroup"],
     "tabStops": 9,

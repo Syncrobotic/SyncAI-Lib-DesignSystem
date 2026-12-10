@@ -2,7 +2,7 @@
 
 # SYNCROBOTIC Design System
 
-**A robotics UI kit for React.** Interfaces for the people who run robots: the design language behind every SYNCROBOTIC product, with design tokens, 141 React components, 73 blocks and 18 patterns, shipped as a [shadcn/ui](https://ui.shadcn.com) registry for Tailwind CSS v4. Components install into your project as source you can read and change.
+**A robotics UI kit for React.** Interfaces for the people who run robots: the design language behind every SYNCROBOTIC product, with design tokens, 142 React components, 73 blocks and 18 patterns, shipped as a [shadcn/ui](https://ui.shadcn.com) registry for Tailwind CSS v4. Components install into your project as source you can read and change.
 
 For robot apps it has what general UI kits leave out: an emergency stop, a fail-safe teleoperation pad, a robot map with ROS occupancy grids, laser scans and mission editing, a live camera feed, a LiDAR point cloud viewer, a URDF robot model, joint states and an alarm system. See [Robotics UI kit](https://design-system.syncrobotic.me/docs/robotics).
 
@@ -56,7 +56,7 @@ Light is the default, because it reads in daylight and glare; add `class="dark"`
 | | |
 | --- | --- |
 | **Foundations** | Principles, colour, typography, spacing, radius, elevation, motion, iconography, accessibility, alarms, data visualisation, and permissions and data states, each with its tokens and the rules for using them, plus an [icon set](https://design-system.syncrobotic.me/icons) that gives each icon one meaning, with robot icons Lucide lacks drawn to match. Tokens also ship as [DTCG JSON](public/tokens) for design tools, in light, dark and high contrast. |
-| **141 components** | General UI on Radix primitives, a charts component on Recharts, building blocks for data tools (filters, data grid, text diff, image grid), and the robot shell: emergency stop, slide to release, dock and dynamic island. |
+| **142 components** | General UI on Radix primitives, a charts component on Recharts, building blocks for data tools (filters, data grid, text diff, image grid), and the robot shell: emergency stop, slide to release, dock and dynamic island. |
 | **73 blocks, 18 patterns** | Blocks are whole screens and sections, grouped by product area: shell and navigation (including an action-rail page), identity and account (sign-in, settings), tenancy and access (users and access with project ownership and the permission matrix, tenants and quotas), device lifecycle (enrolment, detail and offline licences, firmware rollout), fleet operations (incidents, maintenance), platform admin (webhook deliveries), and data and AI (data operations with a keyboard-first review queue, AI agents). Patterns are ready-made uses of one component (charts, timelines, dialogs, sheets) and live on that component's page. Both install the same way. By wiring: 49 controlled, 4 demo data and 38 examples ([what each means](https://design-system.syncrobotic.me/docs/upgrading#wiring)). |
 
 <details>
@@ -78,7 +78,7 @@ Light is the default, because it reads in daylight and glare; add `class="dark"`
 | Charts | `chart`, `streaming-chart`, `share-bar`, `bar-list`, `heartbeat-strip` |
 | Media and files | `restricted-preview`, `thumbnail`, `image-grid`, `annotated-image`, `media-player`, `file-upload`, `attachment`, `file-type` |
 | Feedback | `skeleton`, `spinner`, `progress`, `banner`, `alert`, `alarm`, `toast`, `empty-state`, `data-state`, `permission-gate`, `route-progress` |
-| Navigation | `tabs`, `pagination`, `breadcrumb`, `accordion`, `collapsible`, `sidebar`, `project-switcher`, `load-more`, `stepper`, `scrollspy`, `navigation-menu`, `reveal` |
+| Navigation | `tabs`, `pagination`, `breadcrumb`, `accordion`, `collapsible`, `sidebar`, `project-switcher`, `load-more`, `stepper`, `item-strip`, `scrollspy`, `navigation-menu`, `reveal` |
 | Overlays | `dialog`, `alert-dialog`, `step-up-dialog`, `sheet`, `popover`, `hover-card`, `tooltip`, `dropdown-menu`, `context-menu`, `command` |
 | Layout | `card`, `separator`, `scroll-area`, `page-header`, `section-header`, `resizable` |
 | Hooks and libraries | `list-query`, `ros`, `use-long-press`, `use-slide-release`, `use-presence`, `use-debounce`, `use-list-query`, `use-step-up`, `use-ros`, `use-hotkeys`, `format-number`, `clock-time`, `relative-time`, `feedback`, `use-now`, `use-reduced-motion` |
