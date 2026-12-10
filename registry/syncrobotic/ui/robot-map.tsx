@@ -1,4 +1,4 @@
-// @syncrobotic/robot-map v0.73.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
+// @syncrobotic/robot-map v0.83.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,7 +11,7 @@ import { ButtonGroup } from "@/registry/syncrobotic/ui/button-group"
 import { ViewportOverlay, ViewportPanel } from "@/registry/syncrobotic/ui/viewport-overlay"
 import { ChargingDock, SafetyZone } from "@/registry/syncrobotic/ui/robot-icons"
 import { EmptyState } from "@/registry/syncrobotic/ui/empty-state"
-import { clamp, easeStandard } from "@/registry/syncrobotic/lib/math"
+import { clamp, easeStandard, pointInPolygon } from "@/registry/syncrobotic/lib/math"
 import { prefersReducedMotion } from "@/registry/syncrobotic/hooks/use-reduced-motion"
 
 /**
@@ -401,18 +401,8 @@ const merge = (given?: Partial<RobotMapLabels>): RobotMapLabels => ({
 
 const abnormal = (s: Status) => s === "warning" || s === "danger"
 
-/** Whether a point is inside a polygon (even-odd rule). */
-export function pointInPolygon([x, y]: RobotMapPoint, poly: RobotMapPoint[]) {
-  let inside = false
-  // Each edge runs from the previous corner j to corner i. Both are below poly.length, and the loop never runs on an
-  // empty polygon, so both corners exist.
-  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-    const [xi, yi] = poly[i]!
-    const [xj, yj] = poly[j]!
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside
-  }
-  return inside
-}
+/** Whether a point is inside a polygon (even-odd rule): lib/math's, kept here for the map's own imports. */
+export { pointInPolygon }
 
 /** The first zone a robot stands in, in the order given. */
 export const zoneOf = (r: RobotMapRobot, zones: RobotMapZone[]) =>

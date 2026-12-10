@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.78.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.83.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -847,13 +847,15 @@ export function ActionRailShell({
         className="flex h-(--h-row) shrink-0 items-center gap-3 rounded-md bg-card px-4 ring-1 ring-border"
       >
         {logo && (
-          // The mark is 28 px; the link is the full 44 px (48 in gloves) target around it, its edge on the bar's padding.
+          // A mark, not a button (#675): no tile on hover. The link is a 44 px (48 in gloves) target with 8 px either side
+          // of the mark, pulled back by 8, so the mark starts on the content's 16 px line at any width and the focus
+          // outline sits evenly round it.
           <Link
             href={home}
             data-slot="action-rail-home"
             aria-label={product ?? l.home}
             title={product ?? l.home}
-            className="-ml-2 flex size-(--h-md) shrink-0 items-center justify-center rounded-sm hover:bg-accent"
+            className="-ml-2 flex h-(--h-md) min-w-(--h-md) shrink-0 items-center justify-center rounded-sm px-2"
           >
             {logo}
           </Link>

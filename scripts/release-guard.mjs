@@ -2,19 +2,14 @@
 // CHANGELOG section): every item's version is at most the package version, so nothing reaches main untagged, and the
 // package version has its own dated CHANGELOG section, not "Unreleased".
 import { readFileSync } from "node:fs"
+import { compareVersions } from "./adoption.mjs"
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8")).version
 /** @type {{ name: string, meta?: { version?: string } }[]} */
 const items = JSON.parse(readFileSync("registry.json", "utf8")).items
-/** @param {string} v */
-const n = (v) => v.split(".").map(Number)
-/** @param {string} a @param {string} b */
-const gt = (a, b) => {
-  const [x, y] = [n(a), n(b)]
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]
-  return false
-}
-const ahead = items.flatMap((i) => (i.meta?.version && gt(i.meta.version, pkg) ? [`${i.name} ${i.meta.version}`] : []))
+const ahead = items.flatMap((i) =>
+  i.meta?.version && compareVersions(i.meta.version, pkg) > 0 ? [`${i.name} ${i.meta.version}`] : [],
+)
 const log = readFileSync("CHANGELOG.md", "utf8")
 const errors = []
 if (ahead.length)

@@ -7,6 +7,7 @@
 //   node scripts/versions.mjs --write  after bumping meta.version in registry.json: write headers and the lock
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
+import { compareVersions } from "./adoption.mjs"
 
 const WRITE = process.argv.includes("--write")
 const LOCK = "registry/versions.lock.json"
@@ -18,14 +19,8 @@ const lock = existsSync(LOCK) ? JSON.parse(readFileSync(LOCK, "utf8")) : {}
 const KIT_TAGS = "registry/kit-tags.json"
 /** @type {Record<string, string>} */
 const kitTags = existsSync(KIT_TAGS) ? JSON.parse(readFileSync(KIT_TAGS, "utf8")) : {}
-/** @param {string} v */
-const semver = (v) => v.split(".").map(Number)
 /** @param {string} a @param {string} b */
-const after = (a, b) => {
-  const [x, y] = [semver(a), semver(b)]
-  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i]
-  return false
-}
+const after = (a, b) => compareVersions(a, b) > 0
 const releases = new Set(
   [...readFileSync("CHANGELOG.md", "utf8").matchAll(/^## (\d+\.\d+\.\d+) · /gm)].map((m) => m[1]),
 )

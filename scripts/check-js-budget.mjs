@@ -6,7 +6,7 @@
 //   npm run build && npm run lint:js-budget -- --write   sets every budget to today's size plus 5 %
 //
 // Budgets come from Turbopack, as CI builds (npm run build): next build --webpack splits chunks differently.
-import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, globSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 import { gzipSync } from "node:zlib"
 
@@ -24,10 +24,7 @@ if (readdirSync(".next/static/chunks").some((f) => f.startsWith("webpack-"))) {
 }
 
 /** @param {string} dir @returns {string[]} */
-const walk = (dir) =>
-  readdirSync(dir).flatMap((f) =>
-    statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : f.endsWith(".html") ? [join(dir, f)] : [],
-  )
+const walk = (dir) => globSync(`${dir}/**/*.html`)
 /** @type {{ routes: Record<string, { srcRoute?: string }> }} */
 const prerender = JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8"))
 

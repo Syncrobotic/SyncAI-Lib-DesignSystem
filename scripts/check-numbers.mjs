@@ -6,8 +6,8 @@
 // Dates and times are clock-time's business. Comment lines are skipped; a file that truly needs either goes in ALLOW.
 //
 //   node scripts/check-numbers.mjs [dirs…]   default: registry/syncrobotic
-import { readFileSync, readdirSync, statSync } from "node:fs"
-import { join, sep } from "node:path"
+import { globSync, readFileSync } from "node:fs"
+import { sep } from "node:path"
 
 const ROOTS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry/syncrobotic"]
 /** The number path itself. */
@@ -16,11 +16,7 @@ const HOME = ["registry", "syncrobotic", "lib", "format-number.ts"].join(sep)
 const ALLOW = {}
 
 /** @type {(dir: string) => string[]} */
-const walk = (dir) =>
-  readdirSync(dir).flatMap((f) => {
-    const p = join(dir, f)
-    return statSync(p).isDirectory() ? walk(p) : /\.(tsx|ts|mjs|js)$/.test(p) ? [p] : []
-  })
+const walk = (dir) => globSync(`${dir}/**/*.{tsx,ts,mjs,js}`)
 
 const RULES = [
   {

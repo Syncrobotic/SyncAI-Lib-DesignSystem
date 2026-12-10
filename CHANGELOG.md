@@ -2,6 +2,28 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`trace` 0.83.0 (beta):** step durations read as streaming-text's do, in the reader's locale: 0.8 s, 1.2 s, 2 min 5 s (were 840 ms and 2 m 05 s). `formatDuration` takes an optional locale. `labels-zh-tw`'s `traceLabels.duration` matches (0.8 秒, 2 分 5 秒).
+- **`action-rail-shell` 0.83.0:** the logo is a mark, not a button: no tile on hover, its start on the content's 16 px line at any width, the link still a 44 px target with an even focus outline. Buttons at the bar's ends keep the bar's padding. #675.
+
+### Added
+
+- **`relative-time` 0.83.0:** `formatElapsed(ms, { locale })` for a short span timed to the tenth; streaming-text and trace use it.
+- **`math` 0.83.0:** `pointInPolygon([x, y], corners)`; robot-map (which still exports it) and geo-map share it.
+
+### Fixed
+
+- **Keyboard and 200 % zoom (#36):** every story is now tabbed through for a visible focus and no trap, and opened 320 px wide for no sideways scroll, before each release. Fixed on the way: `timeline` keeps its focus outline when its row fades; the narrow `agent-chat-demo` sheet takes focus; `toggle-group` and `segmented-control` scroll in their own box; `reveal` no longer widens past its container.
+
+### Docs and CI
+
+- Migration pages for 0.55, 0.70 and 0.73, which broke things without one; `lint:registry` now fails on a breaking release with no page, and on a breaking CHANGELOG entry whose item note does not start "Breaking" (five notes fixed).
+- The deprecate-before-breaking guard covers the stable items that had no `Stable:` note (48 of 101). Settled means the last ten releases or four weeks, whichever is longer.
+- Scripts share one version comparison and use `fs.globSync`; the overview drops 16 agent notes that repeated a rule; CONTRIBUTING and the README list the rules and checks once.
+
 ## 0.82.1 · 2026-12-09
 
 ### Fixed

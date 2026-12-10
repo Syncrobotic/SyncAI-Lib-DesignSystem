@@ -1,11 +1,11 @@
-// @syncrobotic/relative-time v0.64.0 · update: npx shadcn add @syncrobotic/relative-time --overwrite
+// @syncrobotic/relative-time v0.83.0 · update: npx shadcn add @syncrobotic/relative-time --overwrite
 /**
  * How long ago (or how far ahead) a moment is, and the moment itself, through Intl in any locale: for timestamps a
- * server sends. formatRelative ("3 minutes ago", "3 分鐘前"), formatAbsolute, formatDuration, and relativeParts for a
+ * server sends. formatRelative ("3 minutes ago", "3 分鐘前"), formatAbsolute, formatDuration, formatElapsed, and relativeParts for a
  * product's own message keys. English when no locale is given, so the server and the browser agree. Read `now` with
  * use-now in a component, never `Date.now()` during render.
  */
-import { formatNumber, resolveLocale } from "@/registry/syncrobotic/lib/format-number"
+import { formatCount, formatNumber, resolveLocale } from "@/registry/syncrobotic/lib/format-number"
 
 /** A moment as an API sends it: a Date, ms since the epoch, or an ISO 8601 string. */
 export type DateInput = Date | number | string
@@ -140,6 +140,22 @@ export function formatDuration(ms: number, { locale }: { locale?: string } = {})
     .filter(([n]) => n > 0)
     .map(([n, unit]) => formatNumber(n, { locale, style: "unit", unit, unitDisplay: "short" }))
     .join(" ")
+}
+
+/**
+ * A short span, timed to the tenth: "0.8 s" and "2.4 s" below 10 s, "42 s" below a minute, then "1 min 12 s". For how
+ * long a step or an answer took; formatDuration is for longer spans in its two largest units.
+ */
+export function formatElapsed(ms: number, { locale }: { locale?: string } = {}): string {
+  const s = Math.max(0, ms) / 1000
+  if (s < 10) return `${formatNumber(s, { locale, minimumFractionDigits: 1, maximumFractionDigits: 1 })} s`
+  if (s < 60) return `${formatCount(Math.round(s), { locale })} s`
+  const whole = Math.round(s)
+  const m = Math.floor(whole / 60)
+  const rest = whole % 60
+  return rest
+    ? `${formatCount(m, { locale })} min ${formatCount(rest, { locale })} s`
+    : `${formatCount(m, { locale })} min`
 }
 
 /** How often relative text about `date` can change: every second under a minute, every minute under an hour, else hourly. */
