@@ -520,6 +520,14 @@ export const overviews: Record<string, Overview> = {
       "MarkerRow takes a StatusGlyph `status`: only the glyph takes the colour, never the title; danger and warning are also spoken. Marker's `status` (warning or danger) colours its label.",
     ],
   },
+  "item-strip": {
+    use: [
+      "A labelling rail: the questions or objects of one picture.",
+      "Any task with many items worked through in any order, where each item's state should show at a glance.",
+    ],
+    instead: ["A short, fixed sequence done once: `stepper`.", "Pages of a long list: `pagination`."],
+    notes: ["Renders nothing for a single item, so it can stay in the layout."],
+  },
   stepper: {
     use: ["Commissioning a robot.", "An import or upload wizard.", "A pre-shift checklist done in order."],
     instead: [

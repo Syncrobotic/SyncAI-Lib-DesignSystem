@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.84.0",
         "changelog": [
+          {
+            "version": "0.84.0",
+            "date": "2026-12-10",
+            "note": "`--warning-mark` (`bg-warning-mark`): a warning drawn as a small fill (a bar segment, a dot), lighter than `--warning` so beside success it differs in lightness, not only hue (deutan ΔE 8 → 19 in light). Text stays `--warning`. Issue #672."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -578,8 +583,13 @@
         }
       ],
       "meta": {
-        "version": "0.83.0",
+        "version": "0.84.0",
         "changelog": [
+          {
+            "version": "0.84.0",
+            "date": "2026-12-10",
+            "note": "`itemStripLabels` for the new item-strip (上一個, 下一個, 已完成, 已修改, 未開始)."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
@@ -10665,6 +10675,40 @@
           }
         ],
         "status": "stable"
+      }
+    },
+    {
+      "name": "item-strip",
+      "type": "registry:ui",
+      "title": "Item strip",
+      "description": "Moving between the items of one task: previous and next around the position in words, and one segment per item in its state's colour, the same height for 2 items or 50.",
+      "dependencies": [
+        "lucide-react@^1"
+      ],
+      "registryDependencies": [
+        "@syncrobotic/cn",
+        "@syncrobotic/format-number",
+        "@syncrobotic/use-hotkeys",
+        "@syncrobotic/button",
+        "@syncrobotic/kbd",
+        "@syncrobotic/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/syncrobotic/ui/item-strip.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "meta": {
+        "status": "beta",
+        "version": "0.84.0",
+        "changelog": [
+          {
+            "version": "0.84.0",
+            "date": "2026-12-10",
+            "note": "First release: previous and next around the position (\"4 / 12\"), one segment per item (done, changed, not started) with a tooltip, the current one a taller ink bar; one Tab stop with arrow keys, optional page-wide keys shown in the tooltips; nothing for one item. Issue #671."
+          }
+        ]
       }
     },
     {

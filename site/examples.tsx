@@ -42,6 +42,7 @@ const files = {
   "evidence-panel": () => import("@/stories/evidence-panel.stories"),
   "desired-state": () => import("@/stories/desired-state.stories"),
   "heartbeat-strip": () => import("@/stories/heartbeat-strip.stories"),
+  "item-strip": () => import("@/stories/item-strip.stories"),
   "scope-picker": () => import("@/stories/scope-picker.stories"),
   "quota-field": () => import("@/stories/quota-field.stories"),
   "all-or-some-field": () => import("@/stories/all-or-some-field.stories"),
