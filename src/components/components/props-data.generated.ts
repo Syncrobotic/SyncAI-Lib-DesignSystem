@@ -3737,6 +3737,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"(optional)\"",
         "description": "The words the optional mark shows. The library writes \"(optional)\" because its labels are English; this file's callers are not, so it is a prop rather than a string baked into the component."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Greys the label, its mark and the message with --text-disabled (2681:322). The library dims with a lower-contrast colour, never opacity. It does not disable the control: pass `disabled` to that as well."
       }
     ]
   },

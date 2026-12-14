@@ -56,7 +56,14 @@ function SearchInput({
           // Room for whichever affordances are showing. An invalid query that
           // still has text in it is exactly the one worth clearing, so the two
           // sit side by side rather than one replacing the other.
-          invalid && canClear ? "pr-[68px]" : invalid || canClear ? "pr-10" : undefined,
+          // aria-invalid: so these replace Input's own error padding rather than
+          // losing to it on specificity.
+          invalid ? (canClear ? "aria-invalid:pr-[68px]" : "aria-invalid:pr-10") : canClear ? "pr-10" : undefined,
+          // This field draws its glyph as an element beside the clear button, so
+          // it keeps Input's surface and drops Input's background glyph.
+          // Position and size too: left alone, the glyph's 20px box would shrink
+          // the dark gradient into a square at the right edge.
+          "aria-invalid:bg-[image:var(--in-bg-image)] aria-invalid:bg-[position:0_0] aria-invalid:bg-[size:100%_100%]",
           // Safari draws its own clear glyph on type=search; this one is ours.
           "[&::-webkit-search-cancel-button]:appearance-none",
           className,

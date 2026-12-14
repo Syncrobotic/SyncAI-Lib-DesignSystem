@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CircleAlert, Eye, EyeOff, Minus, Plus } from "lucide-react";
+import { Eye, EyeOff, Minus, Plus } from "lucide-react";
 import { Input, Textarea, inputVariants } from "@/registry/syncai/ui/input";
 import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { BrandScope } from "@/components/components/brand-tabs";
@@ -86,13 +86,7 @@ function TextInputDemo({ dark }: { dark?: boolean }) {
         tone="error"
         helper={dark ? "偵測到數據不匹配。" : "此欄位為必填項以進行驗證"}
       >
-        <div className="relative">
-          <Input aria-invalid defaultValue={dark ? "重大錯誤" : "無效的數據格式"} className="pr-9" />
-          <CircleAlert
-            className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
-            aria-hidden="true"
-          />
-        </div>
+        <Input aria-invalid defaultValue={dark ? "重大錯誤" : "無效的數據格式"} />
       </Field>
     </div>
   );
@@ -236,12 +230,8 @@ function PasswordField({
         aria-invalid={invalid || undefined}
         className="pr-10"
       />
-      {invalid ? (
-        <CircleAlert
-          className="pointer-events-none absolute top-1/2 right-3 z-10 size-5 -translate-y-1/2 text-[color:var(--in-error)]"
-          aria-hidden="true"
-        />
-      ) : (
+      {/* Invalid: Input draws its own alert glyph where the eye button sits. */}
+      {invalid ? null : (
         <button
           type="button"
           disabled={disabled}

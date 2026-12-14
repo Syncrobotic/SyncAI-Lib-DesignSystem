@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
  *    hands to the control as aria-describedby along with aria-invalid, so the
  *    two agree with a screen reader without the caller wiring it twice.
  *
- * Colours come from the Input page's own tokens (--in-label-fg, --in-error),
+ * Colours come from the Input page's own tokens (--in-label-fg, --in-hint-fg),
  * so a field follows the docs' forced light/dark panels with no dark: variants.
  * ------------------------------------------------------------------------- */
 
@@ -46,6 +46,12 @@ export interface FieldProps extends Omit<React.ComponentProps<"div">, "id"> {
    * than a string baked into the component.
    */
   optionalLabel?: React.ReactNode;
+  /**
+   * Greys the label, its mark and the message with --text-disabled (2681:322).
+   * The library dims with a lower-contrast colour, never opacity. It does not
+   * disable the control: pass `disabled` to that as well.
+   */
+  disabled?: boolean;
 }
 
 function Field({
@@ -56,6 +62,7 @@ function Field({
   required,
   marker,
   optionalLabel = "(optional)",
+  disabled,
   className,
   children,
   ...props
@@ -64,7 +71,7 @@ function Field({
   const mark = marker ?? (required ? "required" : undefined);
 
   return (
-    <div data-slot="field" data-invalid={error ? true : undefined} className={cn("flex flex-col gap-2", className)} {...props}>
+    <div data-slot="field" data-invalid={error ? true : undefined} data-disabled={disabled || undefined} className={cn("flex flex-col gap-2", className)} {...props}>
       {label ? (
         <label
           // 標籤自己也帶 id：radiogroup、checkbox 群組這種不能被 <label for>
@@ -74,7 +81,10 @@ function Field({
           data-slot="field-label"
           // 14 Medium，不是 Bold —— 元件庫的 Label 說明就是這麼寫的（2681:179）。
           // 標籤是欄位的名字，不是標題；700 會讓每一個欄位都在搶同一份注意力。
-          className="font-sans text-[14px]/[normal] font-medium text-[color:var(--in-label-fg)]"
+          className={cn(
+            "font-sans text-[14px]/[normal] font-medium",
+            disabled ? "text-(--text-disabled)" : "text-[color:var(--in-label-fg)]",
+          )}
         >
           {label}
           {/* The three marks sit 4px after the label. Optional and info take
@@ -89,7 +99,8 @@ function Field({
             <span
               data-slot="field-required"
               aria-hidden="true"
-              className="ml-1 text-[color:var(--in-required-fg)]"
+              // 停用時星號也灰掉（2681:139）：一個填不了的欄位，「必填」已經不是要求。
+              className={cn("ml-1", !disabled && "text-[color:var(--in-required-fg)]")}
             >
               *
             </span>
@@ -99,7 +110,7 @@ function Field({
             // not compete with it.
             <span
               data-slot="field-optional"
-              className="ml-1 text-[12px]/[16px] font-normal text-[color:var(--in-label-muted-fg)]"
+              className={cn("ml-1 text-[12px]/[16px] font-normal", !disabled && "text-[color:var(--in-label-muted-fg)]")}
             >
               {optionalLabel}
             </span>
@@ -111,7 +122,10 @@ function Field({
             <Info
               data-slot="field-info"
               aria-hidden="true"
-              className="ml-1 inline-block size-4 shrink-0 align-text-bottom text-[color:var(--in-label-muted-fg)]"
+              className={cn(
+                "ml-1 inline-block size-4 shrink-0 align-text-bottom",
+                !disabled && "text-[color:var(--in-label-muted-fg)]",
+              )}
             />
           ) : null}
         </label>
@@ -124,8 +138,19 @@ function Field({
           id={`${id}-help`}
           data-slot={error ? "field-error" : "field-hint"}
           role={error ? "alert" : undefined}
-          className={cn("font-sans text-[12px]/[1.5]", error ? "text-[color:var(--in-error)]" : "text-(--fc-body)")}
+          // The error text takes the required red, not --in-error: 2681:294 draws
+          // the words in #a3261b and keeps #c0392b for the control's border.
+          className={cn(
+            "font-sans text-[12px]/[16px]",
+            disabled
+              ? "text-(--text-disabled)"
+              : error
+                ? "text-[color:var(--in-required-fg)]"
+                : "text-[color:var(--in-hint-fg)]",
+          )}
         >
+          {/* Text only. 2681:246 drew a 16px glyph before it, but the Input page
+              (14:101) never did, and the library was aligned to the Input page. */}
           {message}
         </p>
       ) : null}

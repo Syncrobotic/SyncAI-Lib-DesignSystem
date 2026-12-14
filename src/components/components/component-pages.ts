@@ -62,6 +62,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
     icon: SlidersHorizontal,
     items: [
       item("Input", true),
+      /* Figma 叫這頁「Label & Field」（2681:2），但 & 進不了網址，元件也只匯出
+         Field，所以目錄上用 Field，標籤那半邊靠 keywords 找得到。 */
+      item("Field", true, "label & field 標籤 欄位 必填 選填 提示 錯誤"),
       item("Select", true),
       item("Combobox", true),
       item("Checkbox", true),
@@ -71,6 +74,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
          「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */
       item("DatePicker", true, "date picker 日期 time picker timepicker 時間 時分秒", "date-picker"),
+      /* DatePicker 彈出的那張月曆，Figma 另開一頁（2683:2）。 */
+      item("Calendar", true, "月曆 日曆 date range 日期區間"),
       item("File Upload", true),
     ],
   },

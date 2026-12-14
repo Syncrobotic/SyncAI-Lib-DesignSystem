@@ -87,6 +87,31 @@ describe("Field", () => {
     expect(container.querySelector('[data-slot="field-required"]')).not.toBeInTheDocument();
   });
 
+  it("writes the error in the required red and leaves --in-error to the border", () => {
+    render(
+      <Field id="name" label="節點名稱" error="名稱不能空白。">
+        <Input {...fieldControlProps("name", { error: "名稱不能空白。" })} />
+      </Field>,
+    );
+    const message = screen.getByRole("alert");
+    expect(message).toHaveClass("text-[color:var(--in-required-fg)]");
+    expect(message).not.toHaveClass("text-[color:var(--in-error)]");
+  });
+
+  it("greys the label, its mark and the hint when disabled", () => {
+    const { container } = render(
+      <Field id="name" label="節點名稱" required hint="建立後仍可修改。" disabled>
+        <Input disabled {...fieldControlProps("name", { hint: "建立後仍可修改。" })} />
+      </Field>,
+    );
+    expect(container.querySelector('[data-slot="field-label"]')).toHaveClass("text-(--text-disabled)");
+    // 星號不另外上色，跟著標籤的灰。
+    expect(container.querySelector('[data-slot="field-required"]')).not.toHaveClass(
+      "text-[color:var(--in-required-fg)]",
+    );
+    expect(screen.getByText("建立後仍可修改。")).toHaveClass("text-(--text-disabled)");
+  });
+
   it("keeps the aria wiring when the label lives elsewhere", () => {
     render(
       <Field id="ws" error="不能空白。">

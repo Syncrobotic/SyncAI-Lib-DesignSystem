@@ -31,7 +31,7 @@ function MonthYearPanel({ month }: { month: Date }) {
   return (
     <div
       data-slot="calendar-month-picker"
-      className="absolute inset-x-0 bottom-0 top-12 z-10 flex flex-col gap-3 rounded-sm bg-[color:var(--popover)] p-2"
+      className="absolute inset-x-0 bottom-0 top-8 z-10 flex flex-col gap-3 rounded-sm bg-[color:var(--popover)] p-2"
     >
       <div className="flex items-center justify-between px-1">
         <button
@@ -112,7 +112,8 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
   if (months.length === 1) {
     const isOpen = picker?.open ?? false;
     return (
-      <div className={cn("flex h-8 items-center justify-between px-1", className)}>
+      // 24 tall (2691:200), the 16/24 title's own line.
+      <div className={cn("flex h-6 items-center justify-between px-1", className)}>
         <button
           type="button"
           aria-expanded={isOpen}
@@ -126,7 +127,7 @@ function CalendarMonthCaption({ calendarMonth, displayIndex, className }: MonthC
             aria-hidden="true"
           />
         </button>
-        <span className="flex items-center gap-1.5">
+        <span className="flex items-center gap-1">
           <CalendarNavButton direction="previous" />
           <CalendarNavButton direction="next" />
         </span>
@@ -188,6 +189,8 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
     <DayPicker
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
+      // 「固定 6 週」(2683:680): the panel keeps its height from month to month.
+      fixedWeeks
       weekStartsOn={1}
       className={cn("w-fit font-sans", className)}
       formatters={{
@@ -201,18 +204,24 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
           // pixel of width rather than giving up one of its own.
           ? "flex [&>*]:w-[359.5px] [&>*+*]:w-[360.5px] [&>*+*]:border-l [&>*+*]:border-[color:var(--cal-border)]"
           : "flex flex-col gap-8 sm:flex-row sm:gap-12",
-        month: cn("relative flex flex-col", isWide ? "gap-8 p-8" : "gap-4"),
+        // 8 between caption, weekdays and weeks in the single layout (2683:220).
+        month: cn("relative flex flex-col", isWide ? "gap-8 p-8" : "gap-2"),
         month_grid: cn("w-full border-separate", isWide ? "border-spacing-y-0" : "border-spacing-y-1"),
         weekdays: "flex",
         weekday:
           // 大寫是規格的一部分，不是渲染巧合：格式器給的是 "Mo"，檔案畫的是 "MO"。
           // 這一排是小標不是可按的東西，所以留著全大寫與字距。
-          "flex-1 pt-4 pb-0 text-center font-sans text-[10px]/[15px] font-normal uppercase text-[color:var(--cal-weekday-fg)]",
+          cn(
+            "flex-1 text-center font-sans text-[10px] uppercase text-[color:var(--cal-weekday-fg)]",
+            // Single: a 20px row of 10/14 Medium (2691:211). The wide range
+            // layout keeps the spacing its own file (859:12579) gives it.
+            isWide ? "pt-4 pb-0 leading-[15px] font-normal" : "flex h-5 items-center justify-center leading-[14px] font-medium",
+          ),
         weeks: "flex flex-col gap-1",
         week: "flex w-full",
         day: cn("p-0 text-center align-middle", isWide && "w-[42.21px]"),
         day_button: cn(
-          "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent",
+          "mx-auto flex items-center justify-center rounded-sm font-sans text-[14px]/[1.2] font-normal text-[color:var(--cal-day-fg)] outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50 unavailable:cursor-not-allowed unavailable:text-[color:var(--cal-disabled-fg)] unavailable:hover:bg-transparent",
           // Range cells are 44 tall and fill their column, so consecutive days
           // in a row meet with no seam.
           isWide ? "h-11 w-full" : singleDayClass,
@@ -228,9 +237,13 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
         // rounded by range_start / range_end.
         range_middle:
           "[&:not(.day-outside)_button]:rounded-none [&:not(.day-outside)_button]:bg-[var(--cal-range-bg)] " +
-          "[&:not(.day-outside)_button]:font-semibold [&:not(.day-outside)_button]:text-[color:var(--cal-range-fg)]",
+          "[&:not(.day-outside)_button]:text-[color:var(--cal-range-fg)]",
         selected: isRange ? "" : rangeEndsClass,
-        today: "",
+        // Outline and bold brand ink (2683:137). Not on a selected day: the
+        // gradient already says more than the outline would.
+        today:
+          "[&:not([data-selected])_button]:border [&:not([data-selected])_button]:border-[color:var(--cal-today-border)] " +
+          "[&:not([data-selected])_button]:font-bold [&:not([data-selected])_button]:text-[color:var(--cal-today-fg)]",
         // Dims the number rather than the cell, so a range end landing on an
         // outside day keeps its pill. The marker class is what range_middle
         // tests against.

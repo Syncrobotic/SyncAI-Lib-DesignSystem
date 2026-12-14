@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 // The library draws eight states. Five of them are the field with one thing
 // changed: hover and active take the border to the brand hue at full strength
 // (the default only hints at it, 20% on light and 65% on dark), active also
-// fills, disabled swaps the border and lays a wash over the surface, and error
-// goes to a 2px red border and — on dark — trades the inset for a brand glow.
+// fills, disabled takes the system's disabled fill and text colour, and error
+// goes to a 2px red border with an alert glyph at the right edge.
 // Read-only is the odd one: it takes the field away and leaves the text.
 
 const inputVariants = cva(
@@ -37,7 +37,7 @@ const inputVariants = cva(
     "not-disabled:not-read-only:not-aria-invalid:active:border-[color:var(--in-active-border)]",
     "not-disabled:not-read-only:not-aria-invalid:active:bg-[color:var(--in-active-bg)]",
     "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
-    // Disabled: the file keeps the text legible and washes the surface instead.
+    // Disabled: --fill-disabled under --text-disabled (2681:322), no opacity.
     "disabled:cursor-not-allowed disabled:border-[color:var(--in-disabled-border)]",
     "disabled:bg-[image:none] disabled:bg-[color:var(--in-disabled-overlay)]",
     "disabled:text-[color:var(--in-disabled-fg)] disabled:shadow-none",
@@ -70,12 +70,22 @@ const inputVariants = cva(
 
 export interface InputProps extends Omit<React.ComponentProps<"input">, "size">, VariantProps<typeof inputVariants> {}
 
+// The error glyph is a second background layer, not an element: an <input> has
+// no children, and wrapping it only while invalid would remount it and drop the
+// caret mid-typing. 20px glyph, 20px from the inside of the border (2681:272).
+// Input only — a Textarea has no single line to centre a glyph on.
+const invalidGlyph = [
+  "aria-invalid:bg-[image:var(--in-error-icon),var(--in-bg-image)] aria-invalid:bg-no-repeat",
+  "aria-invalid:bg-[position:right_20px_center,0_0] aria-invalid:bg-[size:20px_20px,100%_100%]",
+  "aria-invalid:pr-12",
+].join(" ");
+
 function Input({ className, inputSize = "default", type = "text", ...props }: InputProps) {
   return (
     <input
       type={type}
       data-slot="input"
-      className={cn(inputVariants({ inputSize, className }))}
+      className={cn(invalidGlyph, inputVariants({ inputSize, className }))}
       {...props}
     />
   );

@@ -26,6 +26,7 @@ import {
   BreadcrumbSeparator,
 } from "@/registry/syncai/ui/breadcrumb";
 import { Button } from "@/registry/syncai/ui/button";
+import { Calendar } from "@/registry/syncai/ui/calendar";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { Combobox } from "@/registry/syncai/ui/combobox";
@@ -36,6 +37,7 @@ import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm }
 import { DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
+import { Field } from "@/registry/syncai/ui/field";
 import { FileUploadButton } from "@/registry/syncai/ui/file-upload";
 import { Input } from "@/registry/syncai/ui/input";
 import { List, ListItem, ListItemContent, ListItemTitle, ListItemDescription } from "@/registry/syncai/ui/list";
@@ -129,6 +131,20 @@ const PREVIEWS: Record<string, Preview> = {
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
+  /* 280×296 的月曆縮到 0.45。scale 不改版面佔位，所以外框先量好縮後的
+     尺寸，月曆從左上角縮進去，卡片才不會被原尺寸撐破。 */
+  Calendar: (
+    <div className="pointer-events-none relative h-[133px] w-[126px]" aria-hidden="true">
+      <div className="absolute top-0 left-0 origin-top-left scale-[0.45]">
+        <Calendar mode="single" defaultMonth={new Date(2026, 11, 1)} selected={new Date(2026, 11, 15)} />
+      </div>
+    </div>
+  ),
+  Field: (
+    <Field id="overview-field" label="Robot name" required hint="Shown on the fleet map." className="w-40">
+      <Input id="overview-field" placeholder="Atlas-07" aria-describedby="overview-field-help" />
+    </Field>
+  ),
   Select: (
     // 選單會 portal，關著的 trigger 才是這個元件的預設型態。
     <Select>

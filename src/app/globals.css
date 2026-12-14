@@ -361,7 +361,14 @@
   --cal-weekday-fg: #777482;
   --cal-day-fg: #1a1c1c;
   --cal-outside-fg: #786b93;
-  --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
+  /* 2683:149：#e4dfff 60%。原本的 14% 在白底上幾乎看不出是一段區間。 */
+  --cal-range-bg: rgba(228, 223, 255, 0.6);
+  /* 今天：外框加粗體紫字（2683:137）。 */
+  --cal-today-border: rgba(83, 71, 168, 0.3);
+  --cal-today-fg: #5347a8;
+  /* 停用的日期（2683:161）比「本月以外」再淡一階。刻意比 --text-disabled 淡、
+     低於 3:1：使用者裁定照檔案畫的，讓停用與鄰月日期分得出來。 */
+  --cal-disabled-fg: #c9c4d4;
   --cal-range-fg: var(--brand-btn-mid);
   /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
      上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
@@ -442,11 +449,19 @@
      錯誤，兩者共用一個紅會讓「這欄要填」和「這欄填錯了」看起來是同一件事。
      量到 7.37:1，比先前那個灰（5.00:1）還高。 */
   --in-required-fg: #a3261b;
+  /* Field 的提示（2681:251）。比 --in-helper-fg 深一階，也不是 --fc-body。 */
+  --in-hint-fg: #6b6b80;
   --in-helper-fg: #717171;
-  --in-disabled-border: rgba(210, 208, 220, 0.2);
-  --in-disabled-overlay: rgba(255, 255, 255, 0.5);
-  --in-disabled-fg: #737685;
+  /* 停用跟著全系統的停用色走（2681:322）：底換成 --fill-disabled、字換成
+     --text-disabled，不再是白色半透明蓋一層。名字沿用，值換掉。 */
+  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-overlay: var(--fill-disabled);
+  --in-disabled-fg: var(--text-disabled);
   --in-error: #c0392b;
+  /* 錯誤時欄位右側的 alert-circle（2681:272 內的 857:525），筆畫是 --in-error。
+     做成背景圖是因為 <input> 裡放不了元素，而外包一層會在錯誤出現時換掉
+     輸入框、打斷正在打字的焦點。 */
+  --in-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20.0833 20' fill='none' stroke='%23c0392b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4097 10C18.4097 14.6024 14.6632 18.3333 10.0417 18.3333C5.42012 18.3333 1.67361 14.6024 1.67361 10C1.67361 5.39763 5.42012 1.66667 10.0417 1.66667C14.6632 1.66667 18.4097 5.39763 18.4097 10Z'/%3E%3Cpath d='M10.0417 6.66667V10'/%3E%3Cpath d='M10.0417 13.3333H10.05'/%3E%3C/svg%3E");
   --in-error-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 
   /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
@@ -1916,6 +1931,11 @@
   --cal-outside-fg: var(--neutral-600);
   --cal-range-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --cal-range-fg: #ffffff;
+  /* 2683:139 */
+  --cal-today-border: rgba(157, 149, 209, 0.4);
+  --cal-today-fg: #c7bfff;
+  /* 2683:163 */
+  --cal-disabled-fg: #334155;
   --cal-outside-opacity: 1;
   --cal-selected-shadow: 0 0 10px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
   --cal-selected-text-shadow: 0 0 12px rgba(199, 191, 255, 0.5);
@@ -1989,11 +2009,14 @@
   --in-label-muted-fg: var(--neutral-400);
   /* 2681:136，暗色的那一支。量到 8.58:1。 */
   --in-required-fg: #ff8a80;
+  /* 2681:267 */
+  --in-hint-fg: #b0b0c4;
   --in-helper-fg: rgba(255, 255, 255, 0.55);
   --in-disabled-border: rgba(255, 255, 255, 0.2);
-  --in-disabled-overlay: rgba(0, 0, 0, 0.4);
-  --in-disabled-fg: rgba(255, 255, 255, 0.9);
+  --in-disabled-overlay: var(--fill-disabled);
+  --in-disabled-fg: var(--text-disabled);
   --in-error: #ff5252;
+  --in-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20.0833 20' fill='none' stroke='%23ff5252' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4097 10C18.4097 14.6024 14.6632 18.3333 10.0417 18.3333C5.42012 18.3333 1.67361 14.6024 1.67361 10C1.67361 5.39763 5.42012 1.66667 10.0417 1.66667C14.6632 1.66667 18.4097 5.39763 18.4097 10Z'/%3E%3Cpath d='M10.0417 6.66667V10'/%3E%3Cpath d='M10.0417 13.3333H10.05'/%3E%3C/svg%3E");
   /* The dark error field carries no outer glow — 840:10998 keeps only the
      inset highlight the default field has. */
   --in-error-shadow: 0 0 #0000;
@@ -3050,7 +3073,14 @@
   --cal-weekday-fg: #777482;
   --cal-day-fg: #1a1c1c;
   --cal-outside-fg: #786b93;
-  --cal-range-bg: color-mix(in srgb, var(--brand-active-tint) 14%, transparent);
+  /* 2683:149：#e4dfff 60%。原本的 14% 在白底上幾乎看不出是一段區間。 */
+  --cal-range-bg: rgba(228, 223, 255, 0.6);
+  /* 今天：外框加粗體紫字（2683:137）。 */
+  --cal-today-border: rgba(83, 71, 168, 0.3);
+  --cal-today-fg: #5347a8;
+  /* 停用的日期（2683:161）比「本月以外」再淡一階。刻意比 --text-disabled 淡、
+     低於 3:1：使用者裁定照檔案畫的，讓停用與鄰月日期分得出來。 */
+  --cal-disabled-fg: #c9c4d4;
   --cal-range-fg: var(--brand-btn-mid);
   /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
      上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
@@ -3131,11 +3161,19 @@
      錯誤，兩者共用一個紅會讓「這欄要填」和「這欄填錯了」看起來是同一件事。
      量到 7.37:1，比先前那個灰（5.00:1）還高。 */
   --in-required-fg: #a3261b;
+  /* Field 的提示（2681:251）。比 --in-helper-fg 深一階，也不是 --fc-body。 */
+  --in-hint-fg: #6b6b80;
   --in-helper-fg: #717171;
-  --in-disabled-border: rgba(210, 208, 220, 0.2);
-  --in-disabled-overlay: rgba(255, 255, 255, 0.5);
-  --in-disabled-fg: #737685;
+  /* 停用跟著全系統的停用色走（2681:322）：底換成 --fill-disabled、字換成
+     --text-disabled，不再是白色半透明蓋一層。名字沿用，值換掉。 */
+  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-overlay: var(--fill-disabled);
+  --in-disabled-fg: var(--text-disabled);
   --in-error: #c0392b;
+  /* 錯誤時欄位右側的 alert-circle（2681:272 內的 857:525），筆畫是 --in-error。
+     做成背景圖是因為 <input> 裡放不了元素，而外包一層會在錯誤出現時換掉
+     輸入框、打斷正在打字的焦點。 */
+  --in-error-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20.0833 20' fill='none' stroke='%23c0392b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18.4097 10C18.4097 14.6024 14.6632 18.3333 10.0417 18.3333C5.42012 18.3333 1.67361 14.6024 1.67361 10C1.67361 5.39763 5.42012 1.66667 10.0417 1.66667C14.6632 1.66667 18.4097 5.39763 18.4097 10Z'/%3E%3Cpath d='M10.0417 6.66667V10'/%3E%3Cpath d='M10.0417 13.3333H10.05'/%3E%3C/svg%3E");
   --in-error-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
 
   /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
