@@ -48,7 +48,10 @@ const groupsInSourceOrder: ComponentGroup[] = [
       /* Segmented 的說明在這一頁的 07 段 —— Figma 也把它歸在
          Button › Layout (segmented)，所以它不自己開一頁。 */
       item("Button", true, "segmented control 分段 切換 區間"),
+      item("Copy Button", true, "copy clipboard 複製 剪貼簿"),
+      item("Button Group", true, "split button 分割按鈕 stepper 加減 zoom 縮放 按鈕組"),
       item("Badge", true),
+      item("Tier Badge", true, "tier 層級 授權 license deployment"),
       item("Chip", true),
       item("Divider", true),
       item("Skeleton", true),
@@ -56,7 +59,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Spinner", true, "loading 載入 轉圈 讀取中"),
       item("Kbd", true, "keyboard shortcut 快捷鍵 按鍵"),
       item("Code", true, "inline code 程式碼 等寬"),
+      item("Code Block", true, "code block 程式碼區塊 terminal 終端機 secret api key 密鑰"),
       item("Status Glyph", true, "status 狀態 圖形"),
+      item("Inline Status", true, "status 狀態 eyebrow 小標"),
       item("Icon Tile", true, "icon 圖示 底塊"),
     ],
   },

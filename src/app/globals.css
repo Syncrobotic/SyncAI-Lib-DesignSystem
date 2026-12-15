@@ -120,6 +120,17 @@
   --border-divider: #e1e1ea; /* border/divider */
   --bg-elevated: #ffffff; /* bg/elevated */
   --item-card-hover-bg: color-mix(in srgb, var(--brand-active) 5%, #ffffff); /* fill/subtle on bg/elevated */
+  /* Group 4 —— Figma 值配最接近、且名稱合用途的 token。 */
+  --status-warning-on-tint: #7a4a00; /* status/warning-on-tint */
+  --status-critical-tint: #fbe7e5; /* status/critical-tint */
+  --status-critical-border: color-mix(in srgb, #c0392b 45%, transparent); /* status/critical-border */
+  --status-neutral-border: color-mix(in srgb, #6d7078 45%, transparent); /* status/neutral-border */
+  --brand-tint: color-mix(in srgb, var(--brand-active) 10%, transparent); /* brand/tint */
+  --brand-accent: var(--brand-active); /* brand/accent */
+  --brand-on-tint: #3b2e8f; /* brand/on-tint */
+  --code-block-bg: #2a2a3a; /* code-block/bg：兩個模式都是深色卡片 */
+  --code-block-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
+  --border-strong: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -1813,6 +1824,17 @@
   --border-divider: #313142; /* border/divider */
   --bg-elevated: #1e1e33; /* bg/elevated */
   --item-card-hover-bg: color-mix(in srgb, #ffffff 5%, #1e1e33); /* fill/subtle on bg/elevated */
+  /* Group 4 —— Figma 值配最接近、且名稱合用途的 token。 */
+  --status-warning-on-tint: #fbbf24; /* status/warning-on-tint */
+  --status-critical-tint: color-mix(in srgb, #ff5252 20%, transparent); /* status/critical-tint */
+  --status-critical-border: color-mix(in srgb, #ff6b6b 45%, transparent); /* status/critical-border */
+  --status-neutral-border: color-mix(in srgb, #b0b0c4 45%, transparent); /* status/neutral-border */
+  --brand-tint: color-mix(in srgb, #5347a8 20%, transparent); /* brand/tint */
+  --brand-accent: #c7bfff; /* brand/accent */
+  --brand-on-tint: #c7bfff; /* brand/on-tint */
+  --code-block-bg: #2a2a3a; /* code-block/bg */
+  --code-block-border: rgba(255, 255, 255, 0.1); /* border/default */
+  --border-strong: rgba(255, 255, 255, 0.2); /* border/strong */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -3029,6 +3051,17 @@
   --border-divider: #e1e1ea; /* border/divider */
   --bg-elevated: #ffffff; /* bg/elevated */
   --item-card-hover-bg: color-mix(in srgb, var(--brand-active) 5%, #ffffff); /* fill/subtle on bg/elevated */
+  /* Group 4 —— Figma 值配最接近、且名稱合用途的 token。 */
+  --status-warning-on-tint: #7a4a00; /* status/warning-on-tint */
+  --status-critical-tint: #fbe7e5; /* status/critical-tint */
+  --status-critical-border: color-mix(in srgb, #c0392b 45%, transparent); /* status/critical-border */
+  --status-neutral-border: color-mix(in srgb, #6d7078 45%, transparent); /* status/neutral-border */
+  --brand-tint: color-mix(in srgb, var(--brand-active) 10%, transparent); /* brand/tint */
+  --brand-accent: var(--brand-active); /* brand/accent */
+  --brand-on-tint: #3b2e8f; /* brand/on-tint */
+  --code-block-bg: #2a2a3a; /* code-block/bg：兩個模式都是深色卡片 */
+  --code-block-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
+  --border-strong: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺

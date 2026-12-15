@@ -10,7 +10,7 @@
  * 對外的是 <ComponentPreview>。 */
 
 import * as React from "react";
-import { Activity, Boxes, Home, Search, Settings, Share2, Trash2 } from "lucide-react";
+import { Activity, Boxes, Home, Search, Settings, Share2, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
 import { Alert, AlertBody, AlertDescription, AlertIcon, AlertMain, AlertTitle } from "@/registry/syncai/ui/alert";
@@ -44,6 +44,10 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/syncai/
 import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
 import { StatusGlyph } from "@/registry/syncai/ui/status-glyph";
+import { InlineStatus } from "@/registry/syncai/ui/inline-status";
+import { TierBadge } from "@/registry/syncai/ui/tier-badge";
+import { CopyButton } from "@/registry/syncai/ui/copy-button";
+import { ButtonGroup, ButtonGroupText } from "@/registry/syncai/ui/button-group";
 import { Toggle } from "@/registry/syncai/ui/toggle";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { Field } from "@/registry/syncai/ui/field";
@@ -216,6 +220,42 @@ const PREVIEWS: Record<string, Preview> = {
       <StatusGlyph status="warning" />
       <StatusGlyph status="danger" />
       <StatusGlyph status="offline" />
+    </div>
+  ),
+  "Inline Status": (
+    <div className="flex flex-col gap-2">
+      <InlineStatus status="active">Active</InlineStatus>
+      <InlineStatus status="warning">Warning</InlineStatus>
+      <InlineStatus status="danger">Critical</InlineStatus>
+    </div>
+  ),
+  "Tier Badge": (
+    <div className="flex flex-col items-start gap-2">
+      <TierBadge tier="T0" />
+      <TierBadge tier="T1" />
+      <TierBadge tier="T3" />
+    </div>
+  ),
+  "Copy Button": <CopyButton value="RBT-7F3A-2026" tabIndex={-1} />,
+  "Button Group": (
+    <ButtonGroup aria-label="Zoom">
+      <Button variant="secondary" size="icon" className="size-8" tabIndex={-1} aria-label="Zoom out">
+        <ZoomOut />
+      </Button>
+      <ButtonGroupText>100%</ButtonGroupText>
+      <Button variant="secondary" size="icon" className="size-8" tabIndex={-1} aria-label="Zoom in">
+        <ZoomIn />
+      </Button>
+    </ButtonGroup>
+  ),
+  "Code Block": (
+    <div className="w-48 overflow-hidden rounded-md border border-(--code-block-border) bg-(--code-block-bg) font-mono text-[11px]/[18px] text-[#c7bfff] shadow-e2">
+      <div className="flex gap-1.5 border-b border-white/10 bg-white/5 px-3 py-2">
+        <span className="size-2 rounded-full bg-[#ff5f56]" />
+        <span className="size-2 rounded-full bg-[#ffbd2e]" />
+        <span className="size-2 rounded-full bg-[#27c93f]" />
+      </div>
+      <pre className="px-3 py-2">{"robot:\n  id: 7F3A\n  zone: A-12"}</pre>
     </div>
   ),
   "Icon Tile": (

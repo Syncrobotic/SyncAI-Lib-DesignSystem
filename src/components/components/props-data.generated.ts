@@ -602,6 +602,23 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ButtonGroup": {
+    "file": "src/registry/syncai/ui/button-group.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "aria-label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "一定要給，說出這一組在做什麼（例如「Zoom」「Quantity」）。"
+      }
+    ]
+  },
+  "ButtonGroupText": {
+    "file": "src/registry/syncai/ui/button-group.tsx",
+    "props": []
+  },
   "Button": {
     "file": "src/registry/syncai/ui/button.tsx",
     "props": [
@@ -1477,6 +1494,51 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "CodeBlock": {
+    "file": "src/registry/syncai/ui/code-block.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "code",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "程式碼、指令或密鑰的原文；複製的永遠是這一份。"
+      },
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"code\" | \"terminal\" | \"secret\"",
+        "required": false,
+        "default": "\"code\"",
+        "description": "code 會加行號；terminal 會把開頭的「$ 」調淡；secret 會遮住，按 Show 才顯示。"
+      },
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "標題列左邊的檔名或標題，例如 robot.yaml、Terminal、API key。"
+      },
+      {
+        "origin": "own",
+        "name": "language",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "標題列右邊的語言，例如 YAML、Bash。"
+      },
+      {
+        "origin": "own",
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "底列左邊的版本或說明。"
       }
     ]
   },
@@ -2704,6 +2766,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "CopyButton": {
+    "file": "src/registry/syncai/ui/copy-button.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "要複製的文字。"
+      },
+      {
+        "origin": "own",
+        "name": "iconOnly",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "只顯示圖示。這時一定要給 aria-label，說出複製的是什麼（例如「Copy reference」）。"
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<Record<CopyState, string>>",
+        "required": false,
+        "default": null,
+        "description": "三種狀態的文字，預設 Copy／Copied／Not copied。"
+      },
+      {
+        "origin": "own",
+        "name": "onCopied",
+        "type": "((result: \"copied\" | \"failed\") => void)",
+        "required": false,
+        "default": null,
+        "description": "複製之後呼叫，帶結果：copied 或 failed。"
       }
     ]
   },
@@ -4756,6 +4855,27 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "square 是圓角方塊，circle 是全圓；在圓形上，狀態點會往內收到圓邊上。"
+      }
+    ]
+  },
+  "InlineStatus": {
+    "file": "src/registry/syncai/ui/inline-status.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
+        "required": true,
+        "default": null,
+        "description": "狀態，決定圖形；只有 warning、danger 會讓文字上色。"
+      },
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"inline\" | \"eyebrow\"",
+        "required": false,
+        "default": null,
+        "description": "inline：14 Medium，放在句子或表格裡。eyebrow：12 粗體大寫，放在標題上方當小標。"
       }
     ]
   },
@@ -7383,6 +7503,27 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "TierBadge": {
+    "file": "src/registry/syncai/ui/tier-badge.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "tier",
+        "type": "\"T0\" | \"T1\" | \"T2\" | \"T3\"",
+        "required": true,
+        "default": null,
+        "description": "層級。T0 灰底、T1 品牌淡底、T2 灰外框、T3 深外框；刻意不用狀態色。"
+      },
+      {
+        "origin": "own",
+        "name": "compact",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "只顯示代碼。名稱仍會給螢幕閱讀器讀出，也放在滑鼠提示裡。"
       }
     ]
   },
