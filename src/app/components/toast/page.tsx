@@ -355,8 +355,7 @@ export default function ToastPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Toast</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Toast 用於向使用者提供操作後即時、非阻斷式狀態回饋的懸浮貼片，默默出現在畫面的邊緣，並在設定的時間（例如 3 到 5
-            秒）後自動淡出，不佔用任何版面空間。
+            Toast 是操作後在畫面邊緣出現的浮動貼片，即時回報結果卻不打斷使用者，也不佔版面，幾秒後就會自動淡出。
           </p>
         </header>
       </Reveal>

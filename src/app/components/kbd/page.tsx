@@ -48,7 +48,7 @@ export default function KbdPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Kbd</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Kbd 標示一個鍵盤按鍵，用在快捷鍵提示、選單旁的捷徑與操作說明裡，讓使用者一眼認出「這是要按的鍵」而不是一段文字；組合鍵就是幾個鍵並排，不加加號。
+            Kbd 標示一個鍵盤按鍵，用在快捷鍵提示、選單旁的捷徑與操作說明裡，讓使用者一眼認出這是要按的鍵而不是一段文字，組合鍵就把幾個鍵並排，中間不加加號。
           </p>
         </header>
       </Reveal>

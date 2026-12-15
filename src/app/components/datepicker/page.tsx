@@ -171,8 +171,7 @@ export default function DatePickerPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">DateTime Pickers</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            DateTime Pickers
-            是用於輸入、選取或篩選特定時間維度數據的複合型高階元件家族，建立在完全共享的幾何骨架、狀態矩陣與輸入防呆邏輯之上，確保使用者無論在面對微觀時間（分/秒）或巨觀時間（年/月/日曆）時，皆能獲得高透亮、極致精準且不容出錯的交互體驗。
+            DateTime Pickers 是用來輸入、選取或篩選時間的一組元件，從時分秒到年月日都共用同一套外觀、狀態與防呆邏輯，讓使用者不管挑哪一種時間都能精準而不易出錯。
           </p>
         </header>
       </Reveal>

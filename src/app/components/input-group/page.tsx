@@ -82,7 +82,7 @@ export default function InputGroupPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Input Group</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Input Group 在輸入框的邊緣放圖示、單位或按鈕，例如搜尋的放大鏡與清除、密碼的顯示切換、數值後面的單位。外框、聚焦與錯誤由整組一起畫，所以裡面放什麼都不會破壞輸入框的樣子。逐步加減數字請用 Number Input。
+            Input Group 在輸入框邊緣放圖示、單位或按鈕，例如搜尋的放大鏡與清除鍵、密碼的顯示切換和數值後面的單位，外框、聚焦與錯誤狀態由整組一起畫，裡面放什麼都不會破壞輸入框的樣子，逐步加減數字則用 Number Input。
           </p>
         </header>
       </Reveal>

@@ -61,7 +61,7 @@ export default function FieldPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Field</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Field 是每一個表單控制項外面的那層殼：上方是標籤，中間是控制項，下方一行是提示或錯誤原因。錯誤訊息會取代提示，而不是疊在提示下面，所以欄位出錯時不會把整張表單往下推。標籤後面的標記一次只放一個：必填是規則，選填是允許，資訊圖示則是提醒底下那行提示值得一讀。
+            Field 是每個表單控制項外面的那層殼，上方是標籤，中間是控制項，下方一行放提示或錯誤原因，錯誤會取代提示而不會疊在下面，所以出錯時整張表單不會被往下推，標籤後的標記一次只放一個，必填、選填和資訊圖示三選一。
           </p>
         </header>
       </Reveal>

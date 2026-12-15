@@ -66,7 +66,7 @@ export default function CalendarPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Calendar</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Calendar 是 DatePicker 彈出的那張月曆，也可以單獨放在頁面上。日期格是 40×36 的圓角格：今天用外框加粗體標出，選中的日期與區間兩端填品牌漸層，區間中間是一條淡色帶；不屬於本月的日期淡一階，停用的日期再淡一階而且點不了。點月份標題可以直接跳到其他年月。
+            Calendar 是 DatePicker 彈出的那張月曆，也能單獨放在頁面上，今天以外框加粗體標出，選中的日期與區間兩端填上品牌漸層，區間中段是一條淡色帶，不屬於本月和停用的日期依序淡一階，點月份標題就能直接跳到其他年月。
           </p>
         </header>
       </Reveal>

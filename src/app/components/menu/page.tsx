@@ -192,9 +192,7 @@ export default function MenuPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Menu</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Menu
-            用於縱向展示一系列具備關聯性的操作指令、跳轉連結或狀態切換。它是一個純靜態佈局元件，不自帶任何彈窗彈出邏輯，完全依賴父級容器（如
-            Dropdown、Sidebar、Command Palette）來決定其呈現方式；Dropdown 的浮層內裝的就是這一塊，兩者共用同一套表面樣式。
+            Menu 用來縱向排列一組相關的操作、連結或狀態切換，本身只負責版面而不會自己彈出，由 Dropdown、Sidebar 或 Command Palette 這類容器決定怎麼呈現，Dropdown 的浮層裡裝的就是它，兩者共用同一套表面樣式。
           </p>
         </header>
       </Reveal>

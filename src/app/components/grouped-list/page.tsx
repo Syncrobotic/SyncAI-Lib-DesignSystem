@@ -66,7 +66,7 @@ export default function GroupedListPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Grouped List</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Grouped List 把機器人、任務或設定分成幾組，每組一塊底板、上面一個小標題，用在手機和側邊面板。每一列右邊可以放即時狀態、一個值，或可點列的箭頭。欄位多、要互相比較時用 Table；超過大約 50 列，改用 Data Grid 或加上搜尋。
+            Grouped List 把機器人、任務或設定分成幾組，每組一塊底板加一個小標題，適合手機和側邊面板，每列右邊可以放即時狀態、一個值或箭頭，欄位多又要互相比較時改用 Table，超過大約 50 列則改用 Data Grid 或加上搜尋。
           </p>
         </header>
       </Reveal>

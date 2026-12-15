@@ -100,7 +100,7 @@ export default function ContextMenuPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Context Menu</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Context Menu 是在某個東西上按右鍵（觸控裝置長按 700 毫秒，或按 Shift+F10、選單鍵）跳出的動作清單，讓熟手不必移到工具列就能操作。它是捷徑，不是唯一的入口：裡面的每個動作，畫面上都要另有看得見的按鈕。
+            Context Menu 是在某個東西上按右鍵、觸控長按或按 Shift+F10 時跳出的動作清單，讓熟手不必移到工具列就能操作，但它只是捷徑，裡面的每個動作在畫面上都要另有看得見的按鈕。
           </p>
         </header>
       </Reveal>

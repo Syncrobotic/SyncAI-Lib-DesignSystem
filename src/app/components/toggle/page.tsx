@@ -92,7 +92,7 @@ export default function TogglePage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Toggle</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Toggle 是按一下就開、再按一下就關的按鈕，用在影像疊圖、顯示模式這類可以同時開好幾個的選項；Toggle Group 把幾個 Toggle 排成一組。只能選一個、而且一定要選一個的情況請用 Segmented。
+            Toggle 是按一下開、再按一下關的按鈕，用在影像疊圖或顯示模式這類可以同時開啟好幾個的選項，Toggle Group 把幾個 Toggle 排成一組，只能選一個且一定要選時則改用 Segmented。
           </p>
         </header>
       </Reveal>

@@ -135,7 +135,7 @@ export default function ItemPage() {
         <header className="flex flex-col gap-5">
           <h1 className="font-brand text-[64px]/[1.1] font-black tracking-[2px] text-(--fc-page-title)">Item</h1>
           <p className="text-base leading-[1.6] text-(--fc-body)">
-            Item 是一列內容：左邊一個圖示塊，中間標題和說明，右邊放時間、數量、箭頭或選單。用在人員、檔案、整合服務、設定連結這類清單。機器人的即時狀態請用 Grouped List；要排序的欄位用 Table；一組組的「名稱：值」用 Description List。
+            Item 是一列內容，左邊一個圖示塊，中間是標題和說明，右邊放時間、數量、箭頭或選單，適合人員、檔案、整合服務與設定連結這類清單，機器人的即時狀態改用 Grouped List，需要排序的欄位用 Table，成組的名稱與數值則用 Description List。
           </p>
         </header>
       </Reveal>
