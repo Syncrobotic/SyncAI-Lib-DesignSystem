@@ -69,6 +69,40 @@
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
   --bg-inset: #f1f1f5; /* bg/inset：卡片或浮層裡的內嵌區塊 */
+  --fill-muted: color-mix(in srgb, #30304a 8%, transparent); /* fill/muted */
+  /* Group 2 —— 取 Figma 的值，再配到 SyncAI-Tokens 裡最接近的語意色（註解是 token 名）。 */
+  --kbd-bg: #ffffff; /* bg/elevated */
+  --kbd-border: #e1e1ea; /* border/divider */
+  --kbd-fg: var(--text-secondary);
+  --kbd-pressed-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* segmented/selected-bg */
+  --kbd-pressed-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* segmented/selected-border */
+  --kbd-pressed-fg: var(--brand-active); /* brand/accent */
+  --kbd-disabled-border: var(--fill-disabled);
+  --kbd-disabled-fg: #83839c; /* kbd/disabled-text */
+  --it-neutral-bg: color-mix(in srgb, var(--brand-active) 12%, transparent); /* state/hover-tint */
+  --it-neutral-fg: var(--brand-active); /* brand/accent */
+  --it-neutral-dot: var(--brand-active); /* status/standby */
+  --it-muted-bg: #eceaf0; /* fill/track */
+  --it-muted-fg: var(--text-secondary);
+  --it-muted-dot: #737685; /* icon-tile/muted-dot */
+  --it-warning-bg: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --it-warning-fg: #7a4a00; /* status/warning-on-tint */
+  --it-warning-dot: var(--semantic-warning);
+  --it-danger-bg: #fbe7e5; /* status/critical-tint */
+  --it-danger-fg: var(--status-critical-on-tint);
+  --it-danger-dot: var(--semantic-error);
+  --it-ring: #ffffff; /* icon-tile/dot-ring */
+  --tgl-off-border: var(--border); /* border/float */
+  --tgl-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent); /* state/hover-tint */
+  --tgl-hover-border: color-mix(in srgb, var(--brand-active) 40%, transparent); /* state/hover-border */
+  --tgl-hover-fg: var(--brand-active);
+  --tgl-on-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* segmented/selected-bg */
+  --tgl-on-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* segmented/selected-border */
+  --tgl-on-fg: var(--brand-active); /* brand/accent */
+  --tgl-on-shadow: 0 0 #0000;
+  --tgl-dison-bg: #83839c; /* toggle/disabled-on-bg */
+  --tgl-dison-fg: #ffffff; /* toggle/disabled-on-text */
+  --tgl-track-bg: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -1711,6 +1745,40 @@
   --text-disabled: #83839c;
   --fill-disabled: #2a2a38;
   --bg-inset: rgba(255, 255, 255, 0.06); /* bg/inset：卡片或浮層裡的內嵌區塊 */
+  --fill-muted: rgba(255, 255, 255, 0.1); /* fill/muted */
+  /* Group 2 —— 取 Figma 的值，再配到 SyncAI-Tokens 裡最接近的語意色（註解是 token 名）。 */
+  --kbd-bg: #1e1e33; /* bg/elevated */
+  --kbd-border: #313142; /* border/divider */
+  --kbd-fg: var(--text-secondary);
+  --kbd-pressed-bg: color-mix(in srgb, var(--brand-active) 30%, transparent); /* segmented/selected-bg */
+  --kbd-pressed-border: color-mix(in srgb, var(--brand-active) 70%, transparent); /* segmented/selected-border */
+  --kbd-pressed-fg: #c7bfff; /* brand/accent */
+  --kbd-disabled-border: var(--fill-disabled);
+  --kbd-disabled-fg: #6e6e8c; /* kbd/disabled-text */
+  --it-neutral-bg: color-mix(in srgb, #f1dfff 12%, transparent); /* state/hover-tint */
+  --it-neutral-fg: #c7bfff; /* brand/accent */
+  --it-neutral-dot: #c7bfff; /* status/standby */
+  --it-muted-bg: #2a2a3a; /* fill/track */
+  --it-muted-fg: var(--text-secondary);
+  --it-muted-dot: #c3c6d6; /* icon-tile/muted-dot */
+  --it-warning-bg: color-mix(in srgb, #fbbf24 16%, transparent); /* status/warning-tile */
+  --it-warning-fg: #fbbf24; /* status/warning-on-tint */
+  --it-warning-dot: var(--semantic-warning);
+  --it-danger-bg: color-mix(in srgb, #ff5252 20%, transparent); /* status/critical-tint */
+  --it-danger-fg: var(--status-critical-on-tint);
+  --it-danger-dot: var(--semantic-error);
+  --it-ring: #141424; /* icon-tile/dot-ring */
+  --tgl-off-border: rgba(255, 255, 255, 0.12); /* border/float */
+  --tgl-hover-bg: color-mix(in srgb, #f1dfff 12%, transparent); /* state/hover-tint */
+  --tgl-hover-border: color-mix(in srgb, #f1dfff 85%, transparent); /* state/hover-border */
+  --tgl-hover-fg: var(--text-primary);
+  --tgl-on-bg: color-mix(in srgb, var(--brand-active) 30%, transparent); /* segmented/selected-bg */
+  --tgl-on-border: color-mix(in srgb, var(--brand-active) 70%, transparent); /* segmented/selected-border */
+  --tgl-on-fg: #c7bfff; /* brand/accent */
+  --tgl-on-shadow: 0 0 4px 0 color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --tgl-dison-bg: #6e6e8c; /* toggle/disabled-on-bg */
+  --tgl-dison-fg: #141424; /* toggle/disabled-on-text */
+  --tgl-track-bg: rgba(255, 255, 255, 0.05); /* fill/subtle */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -2876,6 +2944,40 @@
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
   --bg-inset: #f1f1f5; /* bg/inset：卡片或浮層裡的內嵌區塊 */
+  --fill-muted: color-mix(in srgb, #30304a 8%, transparent); /* fill/muted */
+  /* Group 2 —— 取 Figma 的值，再配到 SyncAI-Tokens 裡最接近的語意色（註解是 token 名）。 */
+  --kbd-bg: #ffffff; /* bg/elevated */
+  --kbd-border: #e1e1ea; /* border/divider */
+  --kbd-fg: var(--text-secondary);
+  --kbd-pressed-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* segmented/selected-bg */
+  --kbd-pressed-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* segmented/selected-border */
+  --kbd-pressed-fg: var(--brand-active); /* brand/accent */
+  --kbd-disabled-border: var(--fill-disabled);
+  --kbd-disabled-fg: #83839c; /* kbd/disabled-text */
+  --it-neutral-bg: color-mix(in srgb, var(--brand-active) 12%, transparent); /* state/hover-tint */
+  --it-neutral-fg: var(--brand-active); /* brand/accent */
+  --it-neutral-dot: var(--brand-active); /* status/standby */
+  --it-muted-bg: #eceaf0; /* fill/track */
+  --it-muted-fg: var(--text-secondary);
+  --it-muted-dot: #737685; /* icon-tile/muted-dot */
+  --it-warning-bg: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --it-warning-fg: #7a4a00; /* status/warning-on-tint */
+  --it-warning-dot: var(--semantic-warning);
+  --it-danger-bg: #fbe7e5; /* status/critical-tint */
+  --it-danger-fg: var(--status-critical-on-tint);
+  --it-danger-dot: var(--semantic-error);
+  --it-ring: #ffffff; /* icon-tile/dot-ring */
+  --tgl-off-border: var(--border); /* border/float */
+  --tgl-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent); /* state/hover-tint */
+  --tgl-hover-border: color-mix(in srgb, var(--brand-active) 40%, transparent); /* state/hover-border */
+  --tgl-hover-fg: var(--brand-active);
+  --tgl-on-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* segmented/selected-bg */
+  --tgl-on-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* segmented/selected-border */
+  --tgl-on-fg: var(--brand-active); /* brand/accent */
+  --tgl-on-shadow: 0 0 #0000;
+  --tgl-dison-bg: #83839c; /* toggle/disabled-on-bg */
+  --tgl-dison-fg: #ffffff; /* toggle/disabled-on-text */
+  --tgl-track-bg: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺

@@ -54,6 +54,10 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Skeleton", true),
       item("Avatar", true),
       item("Spinner", true, "loading 載入 轉圈 讀取中"),
+      item("Kbd", true, "keyboard shortcut 快捷鍵 按鍵"),
+      item("Code", true, "inline code 程式碼 等寬"),
+      item("Status Glyph", true, "status 狀態 圖形"),
+      item("Icon Tile", true, "icon 圖示 底塊"),
     ],
   },
   {
@@ -70,6 +74,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Checkbox", true),
       item("Radio", true, "radio group radiogroup 單選", "radio-group"),
       item("Switch", true),
+      item("Toggle", true, "toggle group 切換 開關按鈕"),
       item("Slider", true),
       /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
          「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */

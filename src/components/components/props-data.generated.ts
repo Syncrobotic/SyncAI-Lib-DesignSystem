@@ -1390,6 +1390,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Code": {
+    "file": "src/registry/syncai/ui/code.tsx",
+    "props": []
+  },
   "Combobox": {
     "file": "src/registry/syncai/ui/combobox.tsx",
     "props": [
@@ -3911,6 +3915,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "IconTile": {
+    "file": "src/registry/syncai/ui/icon-tile.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "dot",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Shows the corner status dot."
+      },
+      {
+        "origin": "own",
+        "name": "tone",
+        "type": "\"warning\" | \"neutral\" | \"muted\" | \"danger\" | null",
+        "required": false,
+        "default": null,
+        "description": "色調。neutral 是品牌淡色，給一般類別；muted 是灰，給 Item 與導覽選單；warning、danger 表示嚴重程度。狀態點跟著色調換色。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | null",
+        "required": false,
+        "default": null,
+        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
+      },
+      {
+        "origin": "own",
+        "name": "shape",
+        "type": "\"circle\" | \"square\" | null",
+        "required": false,
+        "default": null,
+        "description": "square 是圓角方塊，circle 是全圓；在圓形上，狀態點會往內收到圓邊上。"
+      }
+    ]
+  },
   "Input": {
     "file": "src/registry/syncai/ui/input.tsx",
     "props": [
@@ -3926,6 +3967,31 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   },
   "Textarea": {
     "file": "src/registry/syncai/ui/input.tsx",
+    "props": []
+  },
+  "Kbd": {
+    "file": "src/registry/syncai/ui/kbd.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "pressed",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "The shortcut is running right now."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "The control this key drives is disabled."
+      }
+    ]
+  },
+  "KbdGroup": {
+    "file": "src/registry/syncai/ui/kbd.tsx",
     "props": []
   },
   "List": {
@@ -5742,7 +5808,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "tone",
-        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"current\" | \"muted\" | \"on-brand\" | null",
+        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"muted\" | \"current\" | \"on-brand\" | null",
         "required": false,
         "default": "\"primary\"",
         "description": null
@@ -5862,6 +5928,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": "Series of numeric samples rendered left-to-right as a mini line chart."
+      }
+    ]
+  },
+  "StatusGlyph": {
+    "file": "src/registry/syncai/ui/status-glyph.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
+        "required": true,
+        "default": null,
+        "description": "要畫的狀態。機器狀態：active 實心圓、normal 空心圓、warning 三角、danger 方塊、offline 斜線灰圓、none 虛線圓（不適用，不是故障）。工作狀態：waiting 藍色時鐘、done 勾。圖形對螢幕閱讀器是隱藏的，一定要配文字。"
       }
     ]
   },
@@ -6822,6 +6901,181 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   "ToastClose": {
     "file": "src/registry/syncai/ui/toast.tsx",
     "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "Toggle": {
+    "file": "src/registry/syncai/ui/toggle.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"default\" | \"ghost\" | \"capsule\" | \"segmented\" | null",
+        "required": false,
+        "default": null,
+        "description": "外觀。default 是單獨一顆、沒開時有外框；ghost 沒開時沒有外框，適合工具列；segmented 與 capsule 是放進 Toggle Group 軌道裡的樣子，通常由 ToggleGroup 自動帶入。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"icon\" | null",
+        "required": false,
+        "default": null,
+        "description": "icon 是正方形，給只有圖示沒有文字的 Toggle，這時一定要給 aria-label。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "pressed",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The controlled state of the toggle."
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultPressed",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The state of the toggle when initially rendered. Use `defaultPressed` if you do not need to control the state of the toggle."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPressedChange",
+        "type": "((pressed: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": "The callback that fires when the state of the toggle changes."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ToggleGroup": {
+    "file": "src/registry/syncai/ui/toggle.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"ghost\" | \"capsule\" | \"segmented\" | \"spaced\"",
+        "required": false,
+        "default": "\"segmented\"",
+        "description": "群組的樣式。segmented 是一條有外框的軌道；capsule 跟 Tabs 的膠囊同一套，只有橫排；spaced 是分開的 Toggle，間距 8；ghost 沒有外框，間距 4。每一項會自動用對應的 Toggle 外觀。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"icon\" | null",
+        "required": false,
+        "default": "\"default\"",
+        "description": "傳給每一項的尺寸。icon 讓每一項變成只有圖示的正方形。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "type",
+        "type": "\"single\" | \"multiple\"",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string | string[]",
+        "required": false,
+        "default": null,
+        "description": "The controlled stateful value of the item that is pressed. The controlled stateful value of the items that are pressed."
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultValue",
+        "type": "string | string[]",
+        "required": false,
+        "default": null,
+        "description": "The value of the item that is pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group. The value of the items that are pressed when initially rendered. Use `defaultValue` if you do not need to control the state of a toggle group."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onValueChange",
+        "type": "((value: string) => void) | ((value: string[]) => void)",
+        "required": false,
+        "default": null,
+        "description": "The callback that fires when the value of the toggle group changes. The callback that fires when the state of the toggle group changes."
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Whether the group is disabled from user interaction."
+      },
+      {
+        "origin": "forwarded",
+        "name": "rovingFocus",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Whether the group should maintain roving focus of its buttons."
+      },
+      {
+        "origin": "forwarded",
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "dir",
+        "type": "\"ltr\" | \"rtl\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ToggleGroupItem": {
+    "file": "src/registry/syncai/ui/toggle.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "A string value for the toggle group item. All items within a toggle group should use a unique value."
+      },
       {
         "origin": "forwarded",
         "name": "asChild",

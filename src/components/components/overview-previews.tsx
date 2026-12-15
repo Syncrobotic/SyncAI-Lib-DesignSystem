@@ -10,7 +10,7 @@
  * 對外的是 <ComponentPreview>。 */
 
 import * as React from "react";
-import { Home, Search, Settings, Share2, Trash2 } from "lucide-react";
+import { Activity, Boxes, Home, Search, Settings, Share2, Trash2 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
 import { Alert, AlertBody, AlertDescription, AlertIcon, AlertMain, AlertTitle } from "@/registry/syncai/ui/alert";
@@ -36,6 +36,11 @@ import { Chip } from "@/registry/syncai/ui/chip";
 import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm } from "@/registry/syncai/ui/description-list";
 import { DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Divider } from "@/registry/syncai/ui/divider";
+import { Code } from "@/registry/syncai/ui/code";
+import { IconTile } from "@/registry/syncai/ui/icon-tile";
+import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
+import { StatusGlyph } from "@/registry/syncai/ui/status-glyph";
+import { Toggle } from "@/registry/syncai/ui/toggle";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { Field } from "@/registry/syncai/ui/field";
 import { FileUploadButton } from "@/registry/syncai/ui/file-upload";
@@ -182,6 +187,32 @@ const PREVIEWS: Record<string, Preview> = {
     </RadioGroup>
   ),
   Switch: (active: boolean) => <Switch checked={active} />,
+  Toggle: (active: boolean) => (
+    <Toggle pressed={active}>
+      <Boxes />
+      Boxes
+    </Toggle>
+  ),
+  Kbd: (
+    <KbdGroup>
+      <Kbd>⌘</Kbd>
+      <Kbd>K</Kbd>
+    </KbdGroup>
+  ),
+  Code: <Code>robot-7F3A</Code>,
+  "Status Glyph": (
+    <div className="flex items-center gap-3">
+      <StatusGlyph status="active" />
+      <StatusGlyph status="warning" />
+      <StatusGlyph status="danger" />
+      <StatusGlyph status="offline" />
+    </div>
+  ),
+  "Icon Tile": (
+    <IconTile dot>
+      <Activity />
+    </IconTile>
+  ),
   Slider: (active: boolean) => (
     <div className="w-36">
       <Slider value={[active ? 88 : 42]} />
