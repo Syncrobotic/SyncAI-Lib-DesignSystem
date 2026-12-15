@@ -774,6 +774,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "BarList": {
+    "file": "src/registry/syncai/ui/bar-list.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "items",
+        "type": "BarListItem[]",
+        "required": true,
+        "default": null,
+        "description": "會由大到小排好再畫，不用先排。"
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "最多顯示幾列，其餘以「N more」帶過；預設全部顯示。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"compact\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "compact：12 的字、4 高的長條，給表格欄位和側欄。"
+      },
+      {
+        "origin": "own",
+        "name": "empty",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "沒有資料時顯示的內容，放一個 Empty State。"
+      }
+    ]
+  },
   "Breadcrumb": {
     "file": "src/registry/syncai/ui/breadcrumb.tsx",
     "props": []
@@ -5577,6 +5614,51 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/list.tsx",
     "props": []
   },
+  "LoadMore": {
+    "file": "src/registry/syncai/ui/load-more.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "shown",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "目前顯示幾筆。"
+      },
+      {
+        "origin": "own",
+        "name": "total",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "總共幾筆。"
+      },
+      {
+        "origin": "own",
+        "name": "step",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "每次多載幾筆。"
+      },
+      {
+        "origin": "own",
+        "name": "onLoadMore",
+        "type": "() => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": null
+      }
+    ]
+  },
   "OrbitalSpinner": {
     "file": "src/registry/syncai/ui/loading-overlay.tsx",
     "props": []
@@ -5636,6 +5718,64 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "Portal mount node (defaults to `document.body`)."
+      }
+    ]
+  },
+  "Marker": {
+    "file": "src/registry/syncai/ui/marker.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"warning\" | \"default\" | \"danger\" | \"unread\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "align",
+        "type": "\"center\" | \"start\"",
+        "required": false,
+        "default": "\"center\"",
+        "description": "start：標籤靠左，線只在右邊。"
+      }
+    ]
+  },
+  "MarkerRow": {
+    "file": "src/registry/syncai/ui/marker.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "detail",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "time",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "時間，例如 22:04:13；可傳 <time>。"
       }
     ]
   },
@@ -6557,6 +6697,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "RouteProgress": {
+    "file": "src/registry/syncai/ui/route-progress.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "active",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": "頁面載入中為 true；到達時改回 false。"
+      }
+    ]
+  },
   "SearchInput": {
     "file": "src/registry/syncai/ui/search-input.tsx",
     "props": [
@@ -7030,6 +7183,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "ShareBar": {
+    "file": "src/registry/syncai/ui/share-bar.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "parts",
+        "type": "SharePart[]",
+        "required": true,
+        "default": null,
+        "description": "依提供順序上色，不依大小排序。"
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "左上的標題，例如 Images by use；也是讀屏念出的名稱。"
+      },
+      {
+        "origin": "own",
+        "name": "total",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右上的總數文字，例如 22,830 images。"
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "放進表格欄位時關掉，只留長條；表格外一定要有圖例。"
       }
     ]
   },

@@ -138,6 +138,7 @@
   --status-warning-tile: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
   --status-warning-border: #e8d4a0; /* status/warning-border */
   --status-critical-tile: color-mix(in srgb, #c0392b 16%, transparent); /* status/critical-tile */
+  --brand-muted: color-mix(in srgb, var(--brand-active) 50%, transparent); /* brand/muted */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -1849,6 +1850,7 @@
   --status-warning-tile: color-mix(in srgb, #fbbf24 16%, transparent); /* status/warning-tile */
   --status-warning-border: #7a5900; /* status/warning-border */
   --status-critical-tile: color-mix(in srgb, #ff5252 16%, transparent); /* status/critical-tile */
+  --brand-muted: #9d95d1; /* brand/muted */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -3083,6 +3085,7 @@
   --status-warning-tile: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
   --status-warning-border: #e8d4a0; /* status/warning-border */
   --status-critical-tile: color-mix(in srgb, #c0392b 16%, transparent); /* status/critical-tile */
+  --brand-muted: color-mix(in srgb, var(--brand-active) 50%, transparent); /* brand/muted */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺

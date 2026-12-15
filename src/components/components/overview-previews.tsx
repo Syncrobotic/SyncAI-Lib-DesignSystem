@@ -37,6 +37,10 @@ import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm }
 import { DialogFooter, DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Banner } from "@/registry/syncai/ui/banner";
 import { Meter } from "@/registry/syncai/ui/meter";
+import { ShareBar } from "@/registry/syncai/ui/share-bar";
+import { BarList } from "@/registry/syncai/ui/bar-list";
+import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
+import { LoadMore } from "@/registry/syncai/ui/load-more";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { Code } from "@/registry/syncai/ui/code";
@@ -373,6 +377,36 @@ const PREVIEWS: Record<string, Preview> = {
     </Collapsible>
   ),
   Meter: <Meter label="Battery" value={24} className="w-44" />,
+  "Share Bar": (
+    <ShareBar
+      className="w-48"
+      label="Missions"
+      total="750"
+      parts={[
+        { label: "Patrol", value: 55 },
+        { label: "Inspect", value: 25 },
+        { label: "Escort", value: 20 },
+      ]}
+    />
+  ),
+  "Bar List": (
+    <BarList
+      className="w-44"
+      size="compact"
+      items={[
+        { label: "Person", value: 48 },
+        { label: "Vehicle", value: 29 },
+        { label: "Robot", value: 17 },
+      ]}
+    />
+  ),
+  Marker: (
+    <div className="flex w-52 flex-col">
+      <Marker status="unread">New</Marker>
+      <MarkerRow status="warning" title="Obstacle" detail="Rerouting" time="22:11" />
+    </div>
+  ),
+  "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
   Chart: (
     // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上
     // 量出來是 0 高。這一張是唯一的仿品：用 Statistic 的走勢語彙畫一條靜態
@@ -594,6 +628,11 @@ const PREVIEWS: Record<string, Preview> = {
         <StatusGlyph status="active" />
         Active · Mapping
       </p>
+    </div>
+  ),
+  "Route Progress": (
+    <div className="relative h-16 w-48 overflow-hidden rounded-sm border border-(--border-divider)">
+      <div className="h-[3px] w-3/5 rounded-full bg-linear-to-r from-transparent via-(--progress-fill-from) via-30% to-(--progress-bright) shadow-[0_0_6px_var(--progress-glow-strong)]" />
     </div>
   ),
   Tooltip: (

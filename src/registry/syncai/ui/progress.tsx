@@ -99,8 +99,21 @@ export interface ProgressProps
   glow?: boolean;
 }
 
+/** False for the first frame after mount, then true: lets a bar transition in from empty. */
+function useEntered() {
+  const [entered, setEntered] = React.useState(false);
+  React.useEffect(() => {
+    const frame = requestAnimationFrame(() => setEntered(true));
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return entered;
+}
+
 function Progress({ className, value, max = 100, size, status = "default", glow = false, ...props }: ProgressProps) {
   const pct = value == null ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
+  // Grows in from empty once, on mount, on the same transition later values
+  // ride; reduced motion drops it with every other transition.
+  const entered = useEntered();
 
   return (
     <ProgressPrimitive.Root
@@ -114,7 +127,7 @@ function Progress({ className, value, max = 100, size, status = "default", glow 
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
         className={cn(progressIndicatorVariants({ status, size, glow }))}
-        style={value == null ? undefined : { transform: `translateX(-${100 - pct}%)` }}
+        style={value == null ? undefined : { transform: `translateX(-${100 - (entered ? pct : 0)}%)` }}
       />
     </ProgressPrimitive.Root>
   );
@@ -216,4 +229,4 @@ function CircularProgress({
   );
 }
 
-export { Progress, CircularProgress, progressTrackVariants, progressIndicatorVariants };
+export { Progress, CircularProgress, progressTrackVariants, progressIndicatorVariants, useEntered };

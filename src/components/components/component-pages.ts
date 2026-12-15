@@ -111,6 +111,10 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Empty State", true),
       item("Progress", true),
       item("Meter", true, "電量 battery 儲存 storage 訊號 signal 門檻 gauge"),
+      item("Share Bar", true, "占比 比例 堆疊 stacked bar 組成 split"),
+      item("Bar List", true, "排名 排行 top ranking 長條 清單"),
+      item("Marker", true, "日誌 log 分隔 換日 未讀 unread marker row 事件"),
+      item("Load More", true, "載入更多 分批 分頁 pagination more"),
     ],
   },
   {
@@ -144,6 +148,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Command Palette", true),
       item("Notification Center", true, "notification 通知 未讀 通知中心", "notification-center"),
       item("Loading Overlay", true),
+      item("Route Progress", true, "頁面載入 路由 導覽 進度條 nprogress top bar loading"),
       item("Banner", true, "橫幅 頁頂 系統通知 announcement"),
       item("Alert Dialog", true, "確認 刪除 不可復原 confirm destructive alertdialog"),
       item("Hover Card", true, "懸停 預覽 hovercard preview"),
