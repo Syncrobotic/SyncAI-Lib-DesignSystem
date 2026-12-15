@@ -724,9 +724,9 @@ export default function AnalyticsTemplate() {
                   <XAxis dataKey="x" tickLine={false} axisLine={false} tickMargin={8} fontSize={10} interval={0} />
                   <YAxis tickLine={false} axisLine={false} tickMargin={8} fontSize={10} width={40} unit="%" />
                   <ChartTooltip content={<ChartTooltipContent />} />
-                  <Line type="monotone" dataKey="activation" stroke="var(--color-activation)" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="retention" stroke="var(--color-retention)" strokeWidth={2} dot={false} />
-                  <Line type="monotone" dataKey="adoption" stroke="var(--color-adoption)" strokeWidth={2} dot={false} />
+                  <Line type="linear" dataKey="activation" stroke="var(--color-activation)" strokeWidth={2} dot={false} />
+                  <Line type="linear" dataKey="retention" stroke="var(--color-retention)" strokeWidth={2} dot={false} />
+                  <Line type="linear" dataKey="adoption" stroke="var(--color-adoption)" strokeWidth={2} dot={false} />
                   <Legend itemSorter={null} content={<ChartLegendContent />} />
                 </LineChart>
               </ChartContainer>
@@ -889,7 +889,7 @@ export default function AnalyticsTemplate() {
                   {/* 兩個系列都是填色的 Area。前期淡一階並畫在下面：同樣的濃度疊
                       起來是一整片暗塊，交叉點會被吃掉。 */}
                   <Area
-                    type="monotone"
+                    type="linear"
                     dataKey="previous"
                     stroke="var(--color-previous)"
                     fill="var(--color-previous)"
@@ -897,7 +897,7 @@ export default function AnalyticsTemplate() {
                     strokeWidth={2}
                   />
                   <Area
-                    type="monotone"
+                    type="linear"
                     dataKey="current"
                     stroke="var(--color-current)"
                     fill="var(--color-current)"

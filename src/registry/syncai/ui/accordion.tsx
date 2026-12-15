@@ -117,7 +117,7 @@ function Accordion({ className, variant = "boxed", ...props }: AccordionProps) {
           "gap-0",
           "[--ac-bg:transparent] [--ac-open-bg:transparent]",
           "[--ac-shadow:0_0_#0000] [--ac-hover-shadow:0_0_#0000] [--ac-open-shadow:0_0_#0000]",
-          "[--ac-radius:0px] [--ac-disabled-radius:0px]",
+          "[--ac-radius:0px] [--ac-open-radius:0px] [--ac-disabled-radius:0px]",
           // The header wash is a rounded band that belongs to a shell; with no
           // shell to sit in it reads as a stray highlight. The open state keeps
           // its colour and its weight, which is signal enough.
@@ -164,9 +164,11 @@ function AccordionItem({ className, ...props }: React.ComponentProps<typeof Acco
         "has-[button[data-state=open]]:[--ac-x-fg:var(--ac-open-fg)]",
         "has-[button[data-state=open]]:[--ac-x-shadow:var(--ac-open-shadow)]",
         "has-[button[data-state=open]]:[--ac-x-pad:1px]",
+        // 211:1505 rounds a closed panel to 8 and an open one to 16.
+        "has-[button[data-state=open]]:[--ac-x-radius:var(--ac-open-radius)]",
         // Disabled, written last so it outranks the three above at the same
         // specificity. The file gives it no fill at all — just a wash over
-        // whatever is behind — and pulls the corners in from 12 to 8.
+        // whatever is behind — and keeps the closed 8 corners.
         "has-[button:disabled]:[--ac-x-bg:transparent]",
         "has-[button:disabled]:[--ac-x-border:var(--ac-disabled-border)]",
         "has-[button:disabled]:[--ac-x-fg:var(--ac-disabled-fg)]",
@@ -210,7 +212,8 @@ function AccordionTrigger({
   ...props
 }: AccordionTriggerProps) {
   const glyph = props.disabled ? (
-    <LockGlyph className="h-[21px] w-4 shrink-0" />
+    // Dark draws the padlock brighter than the label (211:2180).
+    <LockGlyph className="h-[21px] w-4 shrink-0 text-(--ac-disabled-icon)" />
   ) : icon === "chevron" ? (
     // rotate, not transform: Tailwind v4's rotate-* sets the rotate
     // property, so a transform transition would never reach it.
@@ -267,7 +270,7 @@ function AccordionTrigger({
           // one pixel tighter, so the wash does not square off inside them.
           "data-[state=open]:font-bold",
           "data-[state=open]:border-b data-[state=open]:border-[color:var(--ac-head-rule)]",
-          "data-[state=open]:rounded-t-[max(0px,calc(var(--ac-radius)-1px))]",
+          "data-[state=open]:rounded-t-[max(0px,calc(var(--ac-open-radius)-1px))]",
           "data-[state=open]:px-[24px] data-[state=open]:pt-[8px] data-[state=open]:pb-2",
           // Disabled drops to regular weight and the file's tighter leading. It
           // reaches that leading's 4px back through the padding, because the

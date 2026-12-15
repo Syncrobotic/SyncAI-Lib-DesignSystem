@@ -15,9 +15,8 @@ import { cn } from "@/lib/utils";
 
 /* ------------------------------- 01. Default States ------------------------------- */
 
-// Figma 75:3122 (light) / 75:3155 (dark). The disabled row is faded twice over in
-// the design — once on the box, once on its label. The component already fades a
-// disabled box, so only the label needs the second pass here.
+// Figma 75:3122 (light) / 75:3155 (dark). The disabled label takes text/disabled,
+// as the component set draws it (20:13228), rather than a faded tint.
 //
 // The controls are uncontrolled so each one actually toggles; the labels name
 // the state a row starts in rather than pinning it. Disabled is the exception —
@@ -43,7 +42,7 @@ function DefaultStatesDemo() {
               state.key === "error"
                 ? "text-(--cb-label-error-fg)"
                 : state.key === "disabled"
-                  ? "text-(--cb-label-muted-fg) opacity-30"
+                  ? "text-(--text-disabled)"
                   : "text-(--cb-label-fg)",
             )}
           >

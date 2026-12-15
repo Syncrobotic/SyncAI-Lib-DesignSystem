@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Moon, Sun } from "lucide-react";
@@ -29,7 +30,10 @@ import {
 
 function ThemeControl() {
   const { resolvedTheme, setTheme } = useTheme();
-  const dark = resolvedTheme === "dark";
+  // The server can't know the stored theme, so render the light state until
+  // hydrated; reading it on the first client render breaks hydration.
+  const hydrated = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const dark = hydrated && resolvedTheme === "dark";
 
   return (
     <TopBarIconButton

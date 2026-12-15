@@ -44,6 +44,8 @@ const avatarVariants = cva(
         square: "rounded-sm",
       },
     },
+    // 1130:299 tightens the xs square to a 4 radius; 8 would read as a circle.
+    compoundVariants: [{ size: "xs", shape: "square", class: "rounded-xs" }],
     defaultVariants: { size: "md", shape: "circle" },
   },
 );
@@ -104,7 +106,7 @@ function Avatar({
       data-slot="avatar"
       className={cn(
         "relative inline-flex shrink-0 align-middle",
-        shape === "square" ? "rounded-sm" : "rounded-full",
+        shape === "square" ? (size === "xs" ? "rounded-xs" : "rounded-sm") : "rounded-full",
         className,
       )}
       style={style}

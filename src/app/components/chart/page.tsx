@@ -412,8 +412,8 @@ export default function ChartPage() {
                       <XAxis dataKey="x" tickLine={false} axisLine={false} tickMargin={8} fontSize={10} interval={0} />
                       <YAxis {...valueAxis} />
                       <ChartTooltip content={<ChartTooltipContent />} />
-                      <Line type="monotone" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
-                      <Line type="monotone" dataKey="system" stroke="var(--color-system)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+                      <Line type="linear" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
+                      <Line type="linear" dataKey="system" stroke="var(--color-system)" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
                       <Legend itemSorter={null} content={<ChartLegendContent />} />
                     </LineChart>
                   </ChartContainer>
@@ -439,7 +439,7 @@ export default function ChartPage() {
                       <YAxis {...valueAxis} />
                       <ChartTooltip content={<ChartTooltipContent />} />
                       <Area
-                        type="monotone"
+                        type="linear"
                         dataKey="user"
                         stroke="var(--color-user)"
                         fill="var(--color-user)"
@@ -447,7 +447,7 @@ export default function ChartPage() {
                         strokeWidth={2}
                       />
                       <Area
-                        type="monotone"
+                        type="linear"
                         dataKey="system"
                         stroke="var(--color-system)"
                         fill="var(--color-system)"

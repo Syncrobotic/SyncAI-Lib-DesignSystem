@@ -235,7 +235,7 @@ function DigitalDial({ value, onChange }: { value: TimeValue; onChange: (value: 
   return (
     <div
       data-slot="time-picker-dial"
-      className="flex items-center gap-6 rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] px-8 py-8 shadow-[var(--tp-shadow)] backdrop-blur-[var(--cal-blur)]"
+      className="flex items-center gap-6 rounded-lg border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] px-8 py-8 shadow-[var(--tp-shadow)] backdrop-blur-[var(--cal-blur)]"
     >
       <DialColumn label="Hours" value={value.hours} max={24} onChange={(hours) => onChange({ ...value, hours })} />
       <Separator />

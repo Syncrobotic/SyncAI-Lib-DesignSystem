@@ -66,7 +66,7 @@ const meta = {
     config: CONFIG,
     children: (
       <LineChart data={TREND}>
-        <Line type="monotone" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
+        <Line type="linear" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
       </LineChart>
     ),
   },
@@ -92,8 +92,8 @@ export const Line_: Story = {
           <CartesianGrid vertical={false} />
           <XAxis dataKey="x" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Line type="monotone" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
-          <Line type="monotone" dataKey="system" stroke="var(--color-system)" strokeWidth={2} dot={false} />
+          <Line type="linear" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
+          <Line type="linear" dataKey="system" stroke="var(--color-system)" strokeWidth={2} dot={false} />
           <Legend content={<ChartLegendContent />} />
         </LineChart>
       </ChartContainer>
@@ -111,14 +111,14 @@ export const Area_: Story = {
           <XAxis dataKey="x" tickLine={false} axisLine={false} />
           <ChartTooltip content={<ChartTooltipContent />} />
           <Area
-            type="monotone"
+            type="linear"
             dataKey="user"
             stroke="var(--color-user)"
             fill="var(--color-user)"
             fillOpacity={0.15}
           />
           <Area
-            type="monotone"
+            type="linear"
             dataKey="system"
             stroke="var(--color-system)"
             fill="var(--color-system)"
@@ -213,7 +213,7 @@ export const TooltipIndicators: Story = {
               <CartesianGrid vertical={false} />
               <XAxis dataKey="x" tickLine={false} axisLine={false} />
               <ChartTooltip content={<ChartTooltipContent indicator={indicator} />} />
-              <Line type="monotone" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
+              <Line type="linear" dataKey="user" stroke="var(--color-user)" strokeWidth={2} dot={false} />
             </LineChart>
           </ChartContainer>
         </div>

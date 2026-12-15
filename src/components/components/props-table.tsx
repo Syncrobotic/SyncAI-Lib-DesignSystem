@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { Badge } from "@/registry/syncai/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/registry/syncai/ui/table";
 import { COMPONENT_PROPS } from "@/components/components/props-data.generated";
@@ -80,14 +81,15 @@ export function PropsTable({ of }: { of: string[] }) {
                     key={prop.name}
                     // 轉發的那一段整體壓低一階，並在交界處加一條分隔線。它們是
                     // 能用的，但不是這個系統在說的事 —— 顏色與一條線就夠了，
-                    // 不必為它們另外開一張表。
-                    className={
-                      prop.origin === "forwarded"
-                        ? index > 0 && data.props[index - 1].origin === "own"
-                          ? "border-t-2 border-t-(--fc-hairline) opacity-70"
-                          : "opacity-70"
-                        : undefined
-                    }
+                    // 不必為它們另外開一張表。壓低用 tertiary 字色而不是透明度：
+                    // 70% 會把次要字拉到 3:1。
+                    className={cn(
+                      prop.origin === "forwarded" && "text-(--text-tertiary)",
+                      prop.origin === "forwarded" &&
+                        index > 0 &&
+                        data.props[index - 1].origin === "own" &&
+                        "border-t-2 border-t-(--fc-hairline)",
+                    )}
                   >
                     <TableCell className="w-56 align-top">
                       <span className="flex flex-wrap items-center gap-2">
@@ -102,20 +104,20 @@ export function PropsTable({ of }: { of: string[] }) {
                     {/* 型別字串可以很長（事件處理器、聯集值），所以這一欄允許換行，
                         不是截斷 —— 被截掉的通常正好是你要找的那一個值。 */}
                     <TableCell className="w-64 align-top whitespace-normal">
-                      <span className="font-mono text-xs break-words text-(--text-secondary)">{prop.type}</span>
+                      <span className={cn("font-mono text-xs break-words", prop.origin !== "forwarded" && "text-(--text-secondary)")}>{prop.type}</span>
                     </TableCell>
                     <TableCell className="w-28 align-top">
                       {prop.default ? (
                         <span className="font-mono text-xs">{prop.default}</span>
                       ) : (
-                        <span className="text-(--text-secondary)">—</span>
+                        <span className={cn(prop.origin !== "forwarded" && "text-(--text-secondary)")}>—</span>
                       )}
                     </TableCell>
                     <TableCell className="w-72 align-top whitespace-normal">
                       {prop.description ? (
                         <span className="font-sans text-sm leading-[1.5]">{prop.description}</span>
                       ) : (
-                        <span className="text-(--text-secondary)">—</span>
+                        <span className={cn(prop.origin !== "forwarded" && "text-(--text-secondary)")}>—</span>
                       )}
                     </TableCell>
                   </TableRow>

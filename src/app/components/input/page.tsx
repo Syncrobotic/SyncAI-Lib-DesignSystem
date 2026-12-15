@@ -151,7 +151,8 @@ function NumberStepper({
       aria-invalid={invalid || undefined}
       className={cn(
         inputVariants({ inputSize: "default" }),
-        "items-center gap-1 px-1.5",
+        // Figma keeps the stepper at 40 when invalid; the text input grows to 48.
+        "items-center gap-1 px-1.5 aria-invalid:h-10",
         disabled &&
           "cursor-not-allowed border-[color:var(--in-disabled-border)] bg-[image:none] bg-[color:var(--in-disabled-overlay)] shadow-none",
       )}

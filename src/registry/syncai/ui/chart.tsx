@@ -88,7 +88,11 @@ function ChartContainer({ id, className, children, config, ...props }: ChartCont
         style={style}
         className={cn(
           "flex w-full justify-center font-sans text-xs outline-none",
-          "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground",
+          // Recharts 3 groups tick labels per axis; the old
+          // `.recharts-cartesian-axis-tick` hook no longer exists, so ticks fell
+          // back to Recharts' own #666 in both modes.
+          "[&_.recharts-xAxis-tick-labels_text]:fill-(--ch-axis-x)",
+          "[&_.recharts-yAxis-tick-labels_text]:fill-(--ch-axis-y)",
           "[&_.recharts-cartesian-grid_line]:stroke-(--chart-grid)",
           "[&_.recharts-curve.recharts-tooltip-cursor]:stroke-(--chart-grid)",
           "[&_.recharts-radial-bar-background-sector]:fill-(--chart-track)",

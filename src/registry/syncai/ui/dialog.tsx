@@ -67,13 +67,13 @@ const dialogSurfaceVariants = cva(
     variants: {
       size: {
         // The two dialogs the file draws are not the same shell at two widths:
-        // the alert (293:4312) is 360 on a 16 radius, breathing at 16, under
-        // one pair of shadows; the form (293:4339) is 600 on a 32 radius,
-        // breathing at 24, under a heavier set. Each size publishes its own
-        // rhythm, radius and shadow so the parts inside can follow.
+        // the alert (293:4312) is 360, breathing at 16; the form (293:4339) is
+        // 600, breathing at 24. Both round to 16 (197:791; the form's old 32
+        // was ruled out 2026-12-14). Each size publishes its own rhythm,
+        // radius and shadow so the parts inside can follow.
         sm: "max-w-[360px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
         default: "max-w-[480px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
-        lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:var(--radius-2xl)] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
+        lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:var(--radius-lg)] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
       },
     },
     defaultVariants: { size: "default" },

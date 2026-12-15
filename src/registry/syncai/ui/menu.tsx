@@ -45,7 +45,7 @@ export const menuSurfaceClass =
  *  from the file is that a keyboard-focused row keeps its highlight tint
  *  underneath the ring, because Radix highlights and focuses in one move. */
 export const menuItemClass =
-  "relative flex w-full cursor-pointer items-center gap-3 rounded-sm px-2 py-1 leading-5 outline-none select-none hover:bg-(--menu-item-hover-bg) data-[highlighted]:bg-(--menu-item-hover-bg) focus-visible:ring-2 focus-visible:ring-(--menu-item-ring) active:bg-(--menu-item-active-bg) active:text-(--menu-item-active-fg) data-[highlighted]:active:bg-(--menu-item-active-bg) data-[highlighted]:active:text-(--menu-item-active-fg) data-[state=active]:bg-(--menu-item-active-bg) data-[state=active]:text-(--menu-item-active-fg) unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent unavailable:data-[highlighted]:bg-transparent data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
+  "relative flex w-full cursor-pointer items-center gap-3 rounded-sm px-2 py-1 leading-5 outline-none select-none hover:bg-(--menu-item-hover-bg) data-[highlighted]:bg-(--menu-item-hover-bg) focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline) active:bg-(--menu-item-active-bg) active:text-(--menu-item-active-fg) data-[highlighted]:active:bg-(--menu-item-active-bg) data-[highlighted]:active:text-(--menu-item-active-fg) data-[state=active]:bg-(--menu-item-active-bg) data-[state=active]:text-(--menu-item-active-fg) unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent unavailable:data-[highlighted]:bg-transparent data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4";
 
 /** A section heading: 10/15 with 0.5 tracking, 4 clear of the rows. */
 export const menuLabelClass =
@@ -59,7 +59,7 @@ export const menuSeparatorClass = "pointer-events-none my-2 h-px w-full bg-(--me
  *  row left to menuItemClass alone would highlight and press in brand purple
  *  while its label stayed red. */
 export const menuItemDestructiveClass =
-  "text-destructive hover:bg-destructive/10 data-[highlighted]:bg-destructive/10 focus-visible:ring-destructive/50 active:bg-destructive active:text-destructive-foreground data-[highlighted]:active:bg-destructive data-[highlighted]:active:text-destructive-foreground data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground";
+  "text-destructive hover:bg-destructive/10 data-[highlighted]:bg-destructive/10 focus-visible:outline-destructive/50 active:bg-destructive active:text-destructive-foreground data-[highlighted]:active:bg-destructive data-[highlighted]:active:text-destructive-foreground data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground";
 
 function Menu({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -109,9 +109,12 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      // Opacity rather than a colour of its own, so the shortcut follows the
-      // row into white when the row is pointed at.
-      className={cn("ml-auto font-sans text-xs tracking-widest opacity-60", className)}
+      // Tertiary text, not opacity: 60% of secondary fell to 2.6:1. On a pressed
+      // or active row it follows the row's colour instead.
+      className={cn(
+        "ml-auto font-sans text-xs tracking-widest text-(--text-tertiary) in-active:text-inherit in-data-[state=active]:text-inherit",
+        className,
+      )}
       {...props}
     />
   );

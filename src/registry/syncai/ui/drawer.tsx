@@ -59,16 +59,16 @@ const drawerContentVariants = cva(
   // publishes for its own parts: 72/80 down an edge (355:1726), 60/60 across
   // one (355:2111), where the header also loses its rule. Only the corners
   // that face the page are rounded — the two against the screen edge are not.
-  "group/drawer fixed z-50 flex flex-col bg-(--drw-surface) p-6 text-foreground shadow-e2 outline-none duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+  "group/drawer fixed z-50 flex flex-col bg-(--drw-surface) p-6 text-foreground shadow-[var(--drw-shadow)] outline-none duration-300 data-[state=closed]:animate-out data-[state=open]:animate-in data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
   {
     variants: {
       side: {
-        top: "inset-x-0 top-0 rounded-b-lg [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
+        top: "inset-x-0 top-0 rounded-b-xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-top-full data-[state=open]:slide-in-from-top-full",
         bottom:
-          "inset-x-0 bottom-0 rounded-t-lg [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
-        left: "inset-y-0 left-0 rounded-r-lg [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
+          "inset-x-0 bottom-0 rounded-t-xl [--drw-head-h:60px] [--drw-head-rule:0px] [--drw-foot-h:60px] data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
+        left: "inset-y-0 left-0 rounded-r-xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-left-full data-[state=open]:slide-in-from-left-full",
         right:
-          "inset-y-0 right-0 rounded-l-lg [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
+          "inset-y-0 right-0 rounded-l-xl [--drw-head-h:72px] [--drw-head-rule:1px] [--drw-foot-h:80px] data-[state=closed]:slide-out-to-right-full data-[state=open]:slide-in-from-right-full",
       },
       size: {
         sm: "",

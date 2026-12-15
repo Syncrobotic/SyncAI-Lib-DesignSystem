@@ -147,7 +147,7 @@ export function BentoGrid() {
                 className="gap-1.5"
               >
                 {group.label}
-                <span className="font-bold tabular-nums opacity-70">{group.items.length}</span>
+                <span className="font-bold tabular-nums">{group.items.length}</span>
               </Badge>
             ))}
           </div>

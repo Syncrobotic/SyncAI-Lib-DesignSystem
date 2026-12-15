@@ -33,10 +33,17 @@ const inputVariants = cva(
     // Hover and active, both guarded so they never fire on a field that cannot
     // be typed into or is already showing an error. Hover only moves the border;
     // active also fills, which is the one state that changes the surface.
-    "not-disabled:not-read-only:not-aria-invalid:hover:border-[color:var(--in-hover-border)]",
-    "not-disabled:not-read-only:not-aria-invalid:active:border-[color:var(--in-active-border)]",
-    "not-disabled:not-read-only:not-aria-invalid:active:bg-[color:var(--in-active-bg)]",
-    "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50",
+    // Both also stand down while the field has focus, so focus keeps its own look.
+    "not-disabled:not-read-only:not-aria-invalid:not-focus-visible:hover:border-[color:var(--in-hover-border)]",
+    "not-disabled:not-read-only:not-aria-invalid:not-focus-visible:hover:shadow-[var(--in-hover-shadow),var(--in-inset)]",
+    "not-disabled:not-read-only:not-aria-invalid:not-focus-visible:active:border-[color:var(--in-active-border)]",
+    "not-disabled:not-read-only:not-aria-invalid:not-focus-visible:active:bg-[color:var(--in-active-bg)]",
+    "not-disabled:not-read-only:not-aria-invalid:not-focus-visible:active:shadow-[var(--in-active-shadow),var(--in-inset)]",
+    // Focus: a 2px border (the second pixel is an inset shadow, so nothing
+    // shifts) inside a 2px outline at half strength.
+    "focus-visible:border-[color:var(--in-focus-border)] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0",
+    "focus-visible:outline-[color:var(--focus-outline)]",
+    "focus-visible:shadow-[var(--in-focus-shadow),var(--in-inset),inset_0_0_0_1px_var(--in-focus-border)]",
     // Disabled: --fill-disabled under --text-disabled (2681:322), no opacity.
     "disabled:cursor-not-allowed disabled:border-[color:var(--in-disabled-border)]",
     "disabled:bg-[image:none] disabled:bg-[color:var(--in-disabled-overlay)]",
@@ -44,15 +51,18 @@ const inputVariants = cva(
     // Read-only is the field with the field taken away: text on the page, no
     // border, no surface, no shadow. `not-disabled` is not optional — CSS
     // `:read-only` matches a *disabled* input too, so without it every disabled
-    // field would lose the washed surface the rule above just gave it.
-    "not-disabled:not-aria-invalid:read-only:border-transparent",
-    "not-disabled:not-aria-invalid:read-only:bg-transparent",
-    "not-disabled:not-aria-invalid:read-only:bg-[image:none]",
-    "not-disabled:not-aria-invalid:read-only:shadow-none",
+    // field would lose the washed surface the rule above just gave it. Scoped to
+    // input/textarea because every non-editable element is :read-only too, and
+    // the NumberStepper and slider value box are divs wearing these classes.
+    "not-disabled:not-aria-invalid:[&:is(input,textarea):read-only]:border-transparent",
+    "not-disabled:not-aria-invalid:[&:is(input,textarea):read-only]:bg-transparent",
+    "not-disabled:not-aria-invalid:[&:is(input,textarea):read-only]:bg-[image:none]",
+    "not-disabled:not-aria-invalid:[&:is(input,textarea):read-only]:shadow-none",
     // Error outranks the rest on specificity rather than on emit order.
     "aria-invalid:border-2 aria-invalid:border-[color:var(--in-error)]",
     "aria-invalid:shadow-[var(--in-error-shadow),var(--in-inset)]",
-    "aria-invalid:focus-visible:border-[color:var(--in-error)] aria-invalid:focus-visible:ring-[color:var(--in-error)]/20",
+    "aria-invalid:focus-visible:border-[color:var(--in-error)] aria-invalid:focus-visible:outline-[color:var(--in-error)]/20",
+    "aria-invalid:focus-visible:shadow-[var(--in-error-shadow),var(--in-inset)]",
   ].join(" "),
   {
     variants: {

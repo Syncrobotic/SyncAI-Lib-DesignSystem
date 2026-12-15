@@ -940,7 +940,7 @@ export default function BillingTemplate() {
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Area
                   yAxisId="churn"
-                  type="monotone"
+                  type="linear"
                   dataKey="churn"
                   stroke="var(--color-churn)"
                   fill="var(--color-churn)"
@@ -949,7 +949,7 @@ export default function BillingTemplate() {
                 />
                 <Area
                   yAxisId="mrr"
-                  type="monotone"
+                  type="linear"
                   dataKey="mrr"
                   stroke="var(--color-mrr)"
                   fill="var(--color-mrr)"

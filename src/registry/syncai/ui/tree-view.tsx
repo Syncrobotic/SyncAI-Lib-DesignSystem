@@ -258,8 +258,8 @@ function TreeView({
       className={cn(
         "flex w-full flex-col",
         bordered &&
-          // 866:12046 — 12 radius, 12 of vertical padding, and its own drop.
-          "overflow-hidden rounded-md border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-[var(--tree-shell-shadow)]",
+          // 558:210 — 16 radius (was 12 in 866:12046), 12 of vertical padding, and its own drop.
+          "overflow-hidden rounded-lg border border-(--tree-shell-border) bg-(--tree-shell-bg) py-3 shadow-[var(--tree-shell-shadow)]",
         className,
       )}
     >
@@ -361,9 +361,9 @@ function TreeView({
 
             {resolvedShowSize && node.size && (
               // 12px, and its own grey rather than the label's — 866:11859.
-              // (The file darkens it a step on the selected row, 866:11865's
-              // #616161 against #717171; one value here.)
-              <span className="shrink-0 text-xs text-(--tree-meta-fg)">{node.size}</span>
+              // On the selected row it takes the row's own colour: secondary on
+              // the dark selected wash was 4.46:1, short of 4.5.
+              <span className={cn("shrink-0 text-xs text-(--tree-meta-fg)", isSelected && "text-inherit")}>{node.size}</span>
             )}
           </div>
         );

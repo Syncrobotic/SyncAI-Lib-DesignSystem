@@ -142,7 +142,7 @@ function StepperIndicator({ className, status, onClick, disabled, selected, chil
       indicatorInteractiveClass[status],
       // The ring is the node's own colour, set off from it by the surface it
       // sits on — 1450:46 draws that gap rather than a halo.
-      "focus-visible:ring-2 focus-visible:ring-(--stepper-ring) focus-visible:ring-offset-2 focus-visible:ring-offset-(--background) focus-visible:outline-none",
+      "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-outline)",
     ],
     onClick && disabled && "cursor-not-allowed opacity-50",
     className,

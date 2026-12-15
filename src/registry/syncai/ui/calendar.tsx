@@ -189,8 +189,6 @@ function Calendar({ className, classNames, cellSize = "sm", showOutsideDays = tr
     <DayPicker
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
-      // 「固定 6 週」(2683:680): the panel keeps its height from month to month.
-      fixedWeeks
       weekStartsOn={1}
       className={cn("w-fit font-sans", className)}
       formatters={{

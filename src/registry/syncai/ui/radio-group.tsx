@@ -29,7 +29,8 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
       className={cn(
         "peer relative flex size-[18px] shrink-0 items-center justify-center rounded-full border",
         "outline-none transition-[color,box-shadow,border-color,background-color] duration-200 ease-out",
-        "focus-visible:ring-[3px] focus-visible:ring-[color:var(--rd-focus-ring)]",
+        // 205:1492: a 2px ring 2px clear of the dot, following its round edge.
+        "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--rd-focus-ring)]",
         // Unselected — guarded against the error state so the two never tie.
         "data-[state=unchecked]:not-aria-invalid:border-[color:var(--rd-border)]",
         "data-[state=unchecked]:not-aria-invalid:bg-[var(--rd-bg)]",
@@ -47,8 +48,9 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
         "aria-invalid:border-[color:var(--rd-error-border)] aria-invalid:bg-[var(--rd-error-bg)]",
         "aria-invalid:[--rd-dot:var(--rd-error-border)]",
         "aria-invalid:[--rd-dot-shadow:var(--rd-error-dot-shadow)]",
-        // 同 Checkbox：選中又停用的圓點走灰實心，不留品牌紫。
-        "unavailable:cursor-not-allowed unavailable:border-transparent unavailable:bg-(--fill-disabled)",
+        // Figma Disabled（20:14574）只有一圈外框、透明底；選中又停用的圓點走灰，不留品牌紫。
+        // `!`: the state rules above carry an extra attribute selector and would win.
+        "unavailable:cursor-not-allowed unavailable:border-(--rd-disabled-border)! unavailable:bg-transparent! unavailable:shadow-none!",
         "unavailable:[--rd-dot:var(--text-disabled)] unavailable:[--rd-dot-shadow:none]",
         className,
       )}

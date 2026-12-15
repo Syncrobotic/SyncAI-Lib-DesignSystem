@@ -20,11 +20,11 @@ const badgeVariants = cva(
       },
       size: {
         lg: "h-8 px-4 text-sm",
-        md: "h-6 px-4 text-xs",
+        md: "h-6 px-2 text-xs",
         sm: "h-5 px-2 text-[10px] tracking-[0.5px] capitalize",
       },
       shape: {
-        square: "rounded-sm",
+        square: "rounded-xs",
         rounded: "rounded-full",
         circle: "aspect-square justify-center rounded-full p-0",
       },

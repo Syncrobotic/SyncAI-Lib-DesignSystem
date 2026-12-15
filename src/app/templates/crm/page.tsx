@@ -978,8 +978,8 @@ export default function CrmTemplate() {
                     unit=" 天"
                   />
                   <ChartTooltip content={<ChartTooltipContent />} />
-                  <Line yAxisId="win" type="monotone" dataKey="win" stroke="var(--color-win)" strokeWidth={2} dot={false} />
-                  <Line yAxisId="cycle" type="monotone" dataKey="cycle" stroke="var(--color-cycle)" strokeWidth={2} dot={false} />
+                  <Line yAxisId="win" type="linear" dataKey="win" stroke="var(--color-win)" strokeWidth={2} dot={false} />
+                  <Line yAxisId="cycle" type="linear" dataKey="cycle" stroke="var(--color-cycle)" strokeWidth={2} dot={false} />
                   <Legend itemSorter={null} content={<ChartLegendContent />} />
                 </LineChart>
               </ChartContainer>

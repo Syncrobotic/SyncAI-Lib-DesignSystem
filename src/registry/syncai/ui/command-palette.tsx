@@ -275,7 +275,7 @@ function CommandPaletteSurface({
     <div
       data-slot="command-palette-surface"
       className={cn(
-        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-md border border-(--cmd-border) bg-(--cmd-surface) shadow-[var(--cmd-shadow)]",
+        "flex w-full max-w-[600px] flex-col overflow-hidden rounded-lg border border-(--cmd-border) bg-(--cmd-surface) shadow-[var(--cmd-shadow)]",
         className,
       )}
       {...props}

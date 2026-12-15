@@ -33,8 +33,8 @@ const checkboxClasses = cn(
   "transition-[color,background-color,border-color,box-shadow,outline-color] duration-200 ease-out",
   "focus-visible:outline-[color:var(--cb-ring)]",
   "unavailable:cursor-not-allowed",
-  // 未勾選：底換成 fill/disabled，框與陰影收掉。
-  "unavailable:data-[state=unchecked]:border-transparent unavailable:data-[state=unchecked]:bg-(--fill-disabled) unavailable:data-[state=unchecked]:shadow-none",
+  // 未勾選：底換成 fill/disabled，留一圈淡框（Figma 31:981），陰影收掉。
+  "unavailable:data-[state=unchecked]:border-(--cb-disabled-border) unavailable:data-[state=unchecked]:bg-(--fill-disabled) unavailable:data-[state=unchecked]:shadow-none",
   // 已勾選／不確定：灰色實心，不是品牌紫 —— 停用的勾選框若留著品牌色，看起來
   // 像是還可以按。勾本身改吃 fill/disabled，在灰底上才讀得出來。
   "unavailable:data-[state=checked]:border-transparent unavailable:data-[state=checked]:bg-(--text-disabled) unavailable:data-[state=checked]:text-(--fill-disabled) unavailable:data-[state=checked]:shadow-none",
@@ -65,12 +65,21 @@ const checkboxClasses = cn(
 );
 
 /** Figma draws the indicators on a 14px box with a 2.04px round stroke — heavier
- *  than the icon set's default, so the paths are inlined rather than imported. */
+ *  than the icon set's default, so the paths are inlined rather than imported.
+ *
+ *  The stroke draws itself in over the same 200ms the fill fades on. Mounting
+ *  the glyph outright put a white tick on a still-transparent box for the
+ *  first frames (and pulled it before the fill left on the way out), which on
+ *  a select-all read as the tick lagging behind. */
+const drawClass =
+  "[stroke-dasharray:1_2] [stroke-dashoffset:1.05] transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none";
 function CheckGlyph({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 14 14" fill="none" aria-hidden="true" className={cn("size-3.5", className)}>
       <path
         d="M2.91667 7L5.83333 9.91667L11.6667 4.08333"
+        pathLength={1}
+        className={cn(drawClass, "group-data-[state=checked]:[stroke-dashoffset:0]")}
         stroke="currentColor"
         strokeWidth={2.04167}
         strokeLinecap="round"
@@ -85,6 +94,8 @@ function MinusGlyph({ className }: { className?: string }) {
     <svg viewBox="0 0 14 14" fill="none" aria-hidden="true" className={cn("size-3.5", className)}>
       <path
         d="M3.5 7H10.5"
+        pathLength={1}
+        className={cn(drawClass, "group-data-[state=indeterminate]:[stroke-dashoffset:0]")}
         stroke="currentColor"
         strokeWidth={2.04167}
         strokeLinecap="round"
@@ -124,12 +135,16 @@ function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxP
       {...props}
     >
       {showLock && <LockGlyph />}
+      {/* Always mounted, so the glyphs can draw out as well as in — and laid
+          over the box rather than in its flow, so an empty one doesn't shove
+          the padlock or the error dot off centre. */}
       <CheckboxPrimitive.Indicator
+        forceMount
         data-slot="checkbox-indicator"
-        className="flex items-center justify-center text-current"
+        className="absolute inset-0 flex items-center justify-center text-current"
       >
-        <CheckGlyph className="group-data-[state=indeterminate]:hidden" />
-        <MinusGlyph className="absolute hidden group-data-[state=indeterminate]:block" />
+        <CheckGlyph />
+        <MinusGlyph className="absolute" />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   );

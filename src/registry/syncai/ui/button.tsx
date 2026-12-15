@@ -89,7 +89,7 @@ const buttonVariants = cva(
           "dark:[--ghost-fg:#FFFFFF] dark:[--ghost-fg-active:#FFFFFF] dark:[--ghost-bg-hover:rgba(241,223,255,0.1)] dark:[--ghost-bg-active:rgba(241,223,255,0.15)] " +
           "text-[var(--ghost-fg)] " +
           "hover:bg-[var(--ghost-bg-hover)] active:bg-[var(--ghost-bg-active)] active:text-[var(--ghost-fg-active)] " +
-          "dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_50%,transparent)] dark:focus-visible:not-active:bg-[rgba(241,223,255,0.06)] " +
+          "dark:focus-visible:ring-(--focus-outline) dark:focus-visible:not-active:bg-[rgba(241,223,255,0.06)] " +
           "unavailable:not-aria-busy:bg-transparent unavailable:not-aria-busy:text-(--text-disabled)",
         // SyncAI Component Library › Button › Variant=Link
         // Figma — light: 8:238/244/250/258/265 · dark: 8:376/382/388/396/403
@@ -104,7 +104,7 @@ const buttonVariants = cva(
           "text-[var(--link-fg)] opacity-[var(--link-opacity)] underline decoration-from-font [text-underline-position:from-font] " +
           "hover:not-active:opacity-[var(--link-opacity-hover)] dark:hover:not-active:drop-shadow-[0_5px_5px_color-mix(in_srgb,var(--brand-active)_8%,transparent)] " +
           "active:text-[var(--link-fg-active)] active:opacity-[var(--link-opacity-active)] " +
-          "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-[color-mix(in_srgb,var(--brand-glow)_33.5%,transparent)] " +
+          "dark:focus-visible:not-active:opacity-[0.95] dark:focus-visible:ring-(--focus-outline) " +
           "unavailable:not-aria-busy:text-(--text-disabled) unavailable:not-aria-busy:no-underline",
       },
       /** 高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。 */

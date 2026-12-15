@@ -268,7 +268,7 @@ function AnchorNav({
             // highlight along its top edge. --btn-border-primary, not
             // primary/30: --primary lightens on dark and the file keeps this
             // hairline at rgba(83,71,168,.3) in both.
-            className="pointer-events-none absolute top-0 left-0 h-10 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary),inset_0_1px_1px_1px_rgba(255,255,255,0.2)] transition-[transform,width] duration-300 ease-standard"
+            className="pointer-events-none absolute top-0 left-0 h-10 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[0_10px_30px_-10px_rgba(45,36,99,0.08),inset_0_1px_1px_1px_rgba(255,255,255,0.08)] transition-[transform,width] duration-300 ease-standard"
             style={{ width: marker.size, transform: `translate(${marker.start}px, ${marker.cross}px)` }}
           />
         ) : null}
@@ -282,7 +282,7 @@ const anchorNavItemVariants = cva(
   // The label's colour rides the marker: same 300ms and same curve, so a tab
   // going white and the capsule arriving under it are one movement rather than
   // two that finish 100ms apart.
-  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-sans outline-none transition-[color,background-color,box-shadow] duration-300 ease-standard focus-visible:ring-[3px] focus-visible:ring-ring/50",
+  "group relative inline-flex shrink-0 cursor-pointer items-center whitespace-nowrap font-sans outline-none transition-[color,background-color,box-shadow] duration-300 ease-standard focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
   {
     variants: {
       variant: {

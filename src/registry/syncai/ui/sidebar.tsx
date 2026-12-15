@@ -72,7 +72,7 @@ function SidebarLabel({
  *  would run the full height and eat into the box. */
 const sidebarRowClass =
   "relative flex w-full cursor-pointer items-center rounded-xs font-sans transition-colors outline-none " +
-  "text-(--sb-item-fg) hover:bg-(--sb-item-bg) focus-visible:ring-1 focus-visible:ring-(--sb-item-ring)";
+  "text-(--sb-item-fg) hover:bg-(--sb-item-bg) focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)";
 
 /** The current page: the wash, the label in brand and bold, and a 4px brand
  *  bar down the whole left edge. The row clips to its own radius, so the bar
@@ -109,7 +109,7 @@ function Sidebar({ collapsed = false, className, children, ...props }: SidebarPr
         data-slot="sidebar"
         data-collapsed={collapsed || undefined}
         className={cn(
-          "group/sidebar flex h-full flex-col overflow-hidden rounded-md border border-(--card-hairline) bg-card text-card-foreground shadow-e1 transition-[width] duration-350 ease-standard motion-reduce:transition-none",
+          "group/sidebar flex h-full flex-col overflow-hidden rounded-md border border-(--card-hairline) bg-card text-card-foreground shadow-e2 transition-[width] duration-350 ease-standard motion-reduce:transition-none",
           collapsed ? "w-[72px]" : "w-64",
           className,
         )}
@@ -194,7 +194,7 @@ function SidebarToggle({
         "transition-[opacity,background-color]",
         !collapsed && "opacity-0 group-hover/sidebar:opacity-100 focus-visible:opacity-100",
         "hover:bg-(--sb-toggle-hover-bg) active:bg-(--sb-toggle-active-bg)",
-        "focus-visible:ring-1 focus-visible:ring-(--sb-item-ring) focus-visible:outline-none",
+        "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
         className,
       )}
       {...props}

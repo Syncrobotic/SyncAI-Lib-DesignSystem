@@ -30,11 +30,11 @@ import { ChartContainer } from "@/registry/syncai/ui/chart";
 
 const statisticVariants = cva(
   [
-    // 491:7865 — 25 all round, children 16 apart, radius 24. (The dark Standard
+    // 491:7865 — 25 all round, children 16 apart; radius 16 per Metric Card 2714. (The dark Standard
     // mock 491:7886 draws 12; every other card in the file, Gradient included,
     // draws 24, so the component keeps one radius rather than changing shape
     // between modes.)
-    "flex w-full flex-col gap-4 rounded-xl p-6",
+    "flex w-full flex-col gap-4 rounded-lg p-6",
     // The file groups the value and its timestamp into one block 4 apart and
     // sets that block 16 from the header, so a meta directly under a value
     // closes the 16 back down to 4 rather than the caller wrapping them.
@@ -218,8 +218,7 @@ function StatisticSparkline({ data, className, ...props }: StatisticSparklinePro
           <YAxis hide domain={["dataMin", "dataMax"]} />
           <Line
             // 491:7884 is a polyline — straight segments between samples, not a
-            // smoothed curve. (The Chart page's line charts use monotone; that
-            // is a different drawing.)
+            // smoothed curve, same as the Chart page's line and area charts.
             type="linear"
             dataKey="value"
             stroke="var(--color-value)"

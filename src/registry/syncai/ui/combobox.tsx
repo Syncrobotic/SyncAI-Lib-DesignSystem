@@ -21,19 +21,19 @@ const triggerClass =
   "text-[16px]/[1.5] outline-none transition-[color,box-shadow,border-color] duration-200 ease-out " +
   "border-[color:var(--cbx-border)] bg-[image:var(--cbx-bg)] backdrop-blur-[var(--cbx-blur)] " +
   "text-[color:var(--cbx-value-fg)] [text-shadow:var(--cbx-text-shadow)] " +
-  "not-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
-  "not-disabled:hover:border-[color:var(--cbx-hover-border)] not-disabled:hover:bg-[image:var(--cbx-hover-bg)] " +
-  "not-disabled:hover:text-[color:var(--cbx-hover-fg)] not-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
+  "not-data-disabled:not-aria-invalid:shadow-[var(--cbx-shadow),var(--cbx-inset)] " +
+  "not-data-disabled:hover:border-[color:var(--cbx-hover-border)] not-data-disabled:hover:bg-[image:var(--cbx-hover-bg)] " +
+  "not-data-disabled:hover:text-[color:var(--cbx-hover-fg)] not-data-disabled:hover:shadow-[var(--cbx-hover-shadow)] " +
   "data-[state=open]:border-[color:var(--cbx-open-border)] " +
   "data-[state=open]:shadow-[var(--cbx-open-ring)] " +
   "data-[panel-side=bottom]:data-[state=open]:rounded-b-none data-[panel-side=bottom]:data-[state=open]:border-b-0 " +
   "data-[panel-side=top]:data-[state=open]:rounded-t-none data-[panel-side=top]:data-[state=open]:border-t-0 " +
   "focus-visible:border-[color:var(--cbx-open-border)] focus-visible:shadow-[var(--cbx-open-ring)] " +
-  // Disabled drops the glass for a flat veil and desaturates, which is what the
-  // file's white `mix-blend-saturation` layer does.
-  "disabled:cursor-not-allowed disabled:border-[color:var(--cbx-disabled-border)] " +
-  "disabled:bg-[image:none] disabled:bg-[color:var(--cbx-disabled-veil)] " +
-  "disabled:text-[color:var(--cbx-disabled-fg)] " +
+  // The trigger is a div, so `:disabled` never matches it; the flag rides on
+  // data-disabled instead (Figma 226:628: fill/disabled, text/disabled).
+  "data-disabled:cursor-not-allowed data-disabled:border-[color:var(--cbx-disabled-border)] " +
+  "data-disabled:bg-[image:none] data-disabled:bg-[color:var(--cbx-disabled-veil)] " +
+  "data-disabled:text-[color:var(--cbx-disabled-fg)] " +
   "aria-invalid:border-[color:var(--cbx-error-border)] aria-invalid:text-[color:var(--cbx-error-fg)] " +
   "aria-invalid:shadow-[var(--cbx-error-inset)]";
 
@@ -220,6 +220,7 @@ function Combobox({
           // (square bottom corners, brand border) hangs off this.
           data-state={isOpen ? "open" : "closed"}
           aria-invalid={ariaInvalid}
+          data-disabled={disabled ? "" : undefined}
           onMouseDown={(event) => {
             if (disabled) return;
             // Let a click anywhere in the field focus the input and open the list,
@@ -255,7 +256,7 @@ function Combobox({
             }}
             onKeyDown={handleKeyDown}
             data-slot="combobox-input"
-            className="min-w-0 flex-1 bg-transparent text-[inherit] outline-none placeholder:text-[color:var(--cbx-placeholder-fg)] disabled:cursor-not-allowed"
+            className="min-w-0 flex-1 bg-transparent text-[inherit] outline-none placeholder:text-[color:var(--cbx-placeholder-fg)] disabled:cursor-not-allowed disabled:placeholder:text-(--cbx-disabled-fg)"
           />
           {endAdornment}
           <ChevronDown className="size-5 shrink-0" aria-hidden="true" />

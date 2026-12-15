@@ -53,9 +53,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    // 7.5px to the helper, 8px from label to field, and the disabled row is faded
-    // as a whole — the trigger fades again on top of it, as the file has it.
-    <div className={cn("flex w-full flex-col gap-2", tone === "muted" && "opacity-60")}>
+    // 7.5px to the helper, 8px from label to field.
+    <div className="flex w-full flex-col gap-2">
       <div className="flex w-full flex-col gap-2">
         <FieldLabel tone={tone}>{label}</FieldLabel>
         {children}

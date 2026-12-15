@@ -250,7 +250,7 @@ export function DataGrid<TData>({
         showContextualToolbar ? (
           <div
             data-slot="data-grid-contextual-toolbar"
-            className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-primary/20 bg-primary/[0.05] px-5 py-3.5 shadow-e1 backdrop-blur-md"
           >
             <p className="font-sans text-sm font-bold text-primary">已選取 {selectedCount} 個項目</p>
             {/* 跟上面那條一樣：窄螢幕上「已選取 N 個」先佔一列，動作那組接著自己

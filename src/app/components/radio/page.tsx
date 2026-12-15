@@ -29,7 +29,7 @@ function PlanRow({
         className={cn(
           "font-sans text-[14px]/[20px]",
           disabled
-            ? "text-[color:var(--rd-label-disabled-fg)] opacity-60"
+            ? "text-[color:var(--rd-label-disabled-fg)]"
             : invalid
               ? "text-[color:var(--rd-error-border)]"
               : "text-[color:var(--rd-title-fg)]",

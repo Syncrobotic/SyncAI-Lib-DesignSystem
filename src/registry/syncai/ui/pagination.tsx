@@ -74,7 +74,7 @@ function PaginationLink({ className, isActive, disabled, ...props }: PaginationL
         // the rest are regular, which is what separates them at a glance
         // before the fill does.
         "inline-flex size-8 shrink-0 items-center justify-center rounded-sm font-sans text-sm transition-colors duration-200 ease-out",
-        "focus-visible:bg-(--pg-item-hover-bg) focus-visible:ring-1 focus-visible:ring-(--pg-item-ring) focus-visible:outline-none",
+        "focus-visible:bg-(--pg-item-hover-bg) focus-visible:outline-solid focus-visible:outline-[1.6px] focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
         isActive
           ? // The active page is the Primary button's ramp, hairline and glow
             // — 245:1578 samples #4e42a2 to #32276f along 135deg, which is
@@ -109,7 +109,7 @@ function PaginationNavButton({ className, label, children, ...props }: Paginatio
         // numbers; the data-intensive row runs it at 16 (851:10980), which is
         // a caller's override rather than a second size here.
         "inline-flex size-8 shrink-0 items-center justify-center rounded-sm text-(--pg-item-fg) transition-colors duration-200 ease-out",
-        "hover:bg-(--pg-item-hover-bg) focus-visible:bg-(--pg-item-hover-bg) focus-visible:ring-1 focus-visible:ring-(--pg-item-ring) focus-visible:outline-none",
+        "hover:bg-(--pg-item-hover-bg) focus-visible:bg-(--pg-item-hover-bg) focus-visible:outline-solid focus-visible:outline-[1.6px] focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
         "unavailable:cursor-not-allowed unavailable:text-(--text-disabled) unavailable:hover:bg-transparent [&_svg]:size-5",
         className,
       )}

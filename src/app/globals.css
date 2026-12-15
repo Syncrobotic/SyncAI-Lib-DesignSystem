@@ -19,6 +19,11 @@
    拿到亮色的值蓋掉繼承來的深色值。 */
 :root,
 [data-brand] {
+  /* SyncAI-Tokens Elevation：depth 依層級意義。控制項不用；深色模式另用品牌光暈。 */
+  --depth-1: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
+  --depth-2: 0 4px 6px -4px rgba(0, 0, 0, 0.1), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --depth-3: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --depth-4: 0 30px 60px -20px rgba(0, 0, 0, 0.1);
   /* ---- Neutral scale (Figma) ---- */
   /* 中性灰階。原本整條是 Tailwind 的 slate（色相 210–223，偏青），而 Color 頁
      宣告的中性色是淡紫灰（色相 247）—— 同一個系統裡兩套灰，元件只要吃了這條
@@ -42,13 +47,28 @@
      指著同一批顏色），這裡把它們收成一個有名字的來源，文件頁才有東西可指。 */
   --bg-base: #f5f4fa;
   --bg-surface: #ffffff;
-  --text-primary: #1a1a2e;
-  --text-secondary: #565670;
+  --text-primary: #30304a;
+  --text-secondary: #5e5e78;
+  --text-tertiary: #6d7078; /* SyncAI-Tokens text/tertiary */
+  /* SyncAI-Tokens 新增（2026-12-14 決定）：timeline/latest-text、calendar/outside-text、calendar/disabled-text、control/disabled-border、loading/success */
+  --timeline-latest-text: #7d3d4a;
+  --calendar-outside-text: #786b93;
+  --control-disabled-border: #737685;
+  --loading-success: #22c55e;
+  --calendar-disabled-text: #c9c4d4;
+  --status-critical-on-tint: #a3261b;
+  --bg-inverse: rgba(22, 22, 38, 0.95);
+  --text-on-inverse: #ffffff;
+  --toast-neutral-bg: rgba(81, 83, 83, 0.9);
+  --bg-header-glass: color-mix(in srgb, #ffffff 72%, transparent);
+  --chart-series-3: #10b981;
+  --chart-series-4: #f59e0b;
   /* 停用狀態。文字從 #8f8fa8 收深到 #6e6e8c：停用不等於看不見，整套系統的停用
      畫法從「整體調透明度」改成「換色票」之後，這個顏色要自己站得住 —— 在
      --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
+  --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
   --brand-syncrobotic: #5347a8;
@@ -137,13 +157,10 @@
   --brand-chart-2: #06b6d4;
   --brand-chart-2-bright: #a8edfa;
   --semantic-success: #4f805c;
-  --semantic-warning: #d4a520;
-  /* 壓在警示金上的字色。四個語意色裡只有警示的底夠亮，白字在 #d4a520 上是
-     2.28:1，所以只有它壓墨。值取 Badge 那一節（214:1052 / 214:1077）的 #333 ——
-     檔案上 Alert 那一節寫的是 #2b2110，同一個角色兩個值，這裡收成 Badge 的。
-     它不能吃 --text-primary：那個在深色模式會翻成淺色，貼在依然明亮的警示金上
-     就讀不到了，所以是一個三個模式同值的獨立 token。 */
-  --on-warning: #333333;
+  --semantic-warning: #b7791f;
+  /* 壓在警示色上的字色，兩個模式都是近黑：#b7791f 上白字只有 3.6:1，#1e1a0a 有 4.78:1。
+     （SyncAI-Tokens status/on-warning 淺色寫白字，已請設計師改。） */
+  --on-warning: #1e1a0a;
   /* 同樣的道理擴到另外三個語意色。實心 Badge 一直是「語意底 + 白字」，在亮色
      模式沒事（#4f805c 配白是 5.1:1），但深色模式的語意色是另一組亮值，白字
      壓上去只剩 1.7～3.2:1。所以壓在實心語意底上的字色也是 token，跟著模式
@@ -153,8 +170,8 @@
      模式的實心徽章就會變成螢光綠、螢光藍。填色在兩個模式同值 —— Chip 早就是這樣
      （它的三個語意底在三個範圍裡都是同一個值，那組值是對著檔案的深色節點量的）。 */
   --semantic-success-fill: #4f805c;
-  --semantic-warning-fill: #d4a520;
-  --semantic-error-fill: #af5a5a;
+  --semantic-warning-fill: #b7791f;
+  --semantic-error-fill: #c0392b;
   --semantic-info-fill: #5676ab;
   --on-success: #ffffff;
   --on-error: #ffffff;
@@ -168,18 +185,18 @@
      ambient theme is dark. */
   --badge-primary-soft-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --badge-primary-soft-fg: var(--brand-syncrobotic);
-  --badge-success-soft-bg: #edf2ee;
-  --badge-success-soft-fg: #3d6647;
-  --badge-warning-soft-bg: #f6f0e2;
-  --badge-warning-soft-fg: #7a5c10;
-  --badge-error-soft-bg: #f7e8e8;
+  --badge-success-soft-bg: #e7f2ea;
+  --badge-success-soft-fg: #3b6b48;
+  --badge-warning-soft-bg: #fdebb5;
+  --badge-warning-soft-fg: #7a4a00;
+  --badge-error-soft-bg: #fbe7e5;
   /* 214:1060 —— 跟實心那顆同一個紅，不是語意紅 #c0392b。
      spec-exempt（對比）：#af5a5a 壓在 #f7e8e8 上是 3.98:1，12px 粗體要 4.5。
      換成 #c0392b 可以到 4.61，但同一列裡實心的底就會跟柔和的字變成兩個紅 ——
      決定照檔案走，同色優先。柔和徽章是輔助標示，不是唯一的訊息來源。 */
-  --badge-error-soft-fg: #af5a5a;
+  --badge-error-soft-fg: var(--status-critical-on-tint);
   --badge-info-soft-bg: #e5ecf5;
-  --badge-info-soft-fg: #3d5585;
+  --badge-info-soft-fg: #46639a;
 
   /* ---- Chip "secondary" variant (Figma Components > Chip, node 336:5356) ----
      Same light/dark-scoped-custom-property approach as Badge above: the
@@ -201,9 +218,9 @@
      二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
          亮色系（#4ade80 / #ff5252 / #60a5fa）。
      所以三個模式下都是同一組值。 */
-  --chip-success-bg: #4f805c;
-  --chip-error-bg: #af5a5a;
-  --chip-info-bg: #5676ab;
+  --chip-success-bg: var(--semantic-success-fill);
+  --chip-error-bg: var(--semantic-error-fill);
+  --chip-info-bg: var(--semantic-info-fill);
 
   /* ---- Divider line color (Figma Components > Divider, node 118:3268) ----
      A single wash-neutral tone tuned per surface (see .dark/.light below)
@@ -214,7 +231,7 @@
      Base tint + sweeping highlight gradient, scoped per :root/.dark/.light
      (same reasoning as Badge/Chip/Divider above) so a forced-light preview
      panel renders its light appearance even under an ambient dark theme. */
-  --skeleton-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --skeleton-bg: #eceaf5; /* SyncAI-Tokens skeleton/base */
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
   /* ---- Avatar (Components > Avatar) ----
@@ -225,7 +242,7 @@
      same forced-light-panel reason as Badge/Skeleton above. */
   --avatar-fallback-bg: var(--brand-active);
   --avatar-fallback-fg: #ffffff;
-  --avatar-overflow-bg: #eae8f5;
+  --avatar-overflow-bg: #eceaf5;
   --avatar-overflow-fg: var(--brand-active);
   --avatar-ring-color: #ffffff;
   --avatar-status-online: #22c55e;
@@ -242,36 +259,37 @@
      the design file specifies independently of the global text tokens.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Avatar above. */
-  --cb-border: rgba(115, 118, 133, 0.3);
+  --cb-border: #d6d3e6;
   --cb-overlay: rgba(255, 255, 255, 0.05);
   --cb-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
-  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.8);
+  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
   --cb-checked-bg: var(--brand-active);
   --cb-checked-fg: #ffffff;
-  --cb-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --cb-checked-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.2);
+  --cb-checked-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cb-checked-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
   --cb-indet-border: var(--brand-active);
   --cb-indet-overlay: rgba(255, 255, 255, 0);
   --cb-indet-fg: var(--brand-active);
-  --cb-indet-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.8);
-  --cb-lock-fg: #737685;
+  --cb-indet-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
+  --cb-lock-fg: var(--text-disabled);
+  --cb-disabled-border: #d6d3e6;
   --cb-error-border: #c0392b;
-  --cb-error-bg: rgba(192, 57, 43, 0.05);
+  --cb-error-bg: #fbe7e5;
   --cb-error-dot: #c0392b;
   --cb-error-dot-shadow: 0 0 #0000;
-  --cb-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --cb-label-fg: #1a1a2e;
-  --cb-label-muted-fg: #737685;
+  --cb-ring: var(--focus-outline);
+  --cb-label-fg: var(--text-primary);
+  --cb-label-muted-fg: var(--text-tertiary);
   --cb-label-error-fg: #c0392b;
-  --cb-desc-fg: #565670;
-  --cb-rule: rgba(210, 208, 220, 0.1);
-  --cb-table-head-rule: var(--neutral-100);
-  --cb-table-head-fg: var(--neutral-500);
+  --cb-desc-fg: var(--text-secondary);
+  --cb-rule: #e2e8f0;
+  --cb-table-head-rule: #e2e8f0;
+  --cb-table-head-fg: var(--text-tertiary);
   --cb-table-rule: var(--neutral-50);
-  --cb-table-cell-fg: #515353;
+  --cb-table-cell-fg: var(--text-secondary);
   --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cb-table-row-border: var(--neutral-200);
+  --cb-table-row-border: #e2e8f0;
 
   /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
      library 229:378, website page 335:4584) ----
@@ -282,8 +300,8 @@
      ring tints read --brand-active, since the file paints them in the brand.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as the
      blocks above. */
-  --cbx-label-fg: #1a1a2e;
-  --cbx-label-disabled-fg: #737685;
+  --cbx-label-fg: var(--text-primary);
+  --cbx-label-disabled-fg: var(--text-disabled);
   --cbx-label-error-fg: #c0392b;
   --cbx-px: 17px;
   --cbx-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
@@ -291,12 +309,12 @@
   --cbx-blur: 8px;
   --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
   --cbx-inset: inset 0 0 #0000;
-  --cbx-value-fg: #1a1a2e;
-  --cbx-placeholder-fg: #747676;
+  --cbx-value-fg: var(--text-primary);
+  --cbx-placeholder-fg: var(--text-tertiary);
   --cbx-text-shadow: none;
-  --cbx-disabled-border: rgba(210, 208, 220, 0.2);
-  --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
-  --cbx-disabled-fg: #737685;
+  --cbx-disabled-border: #e2e8f0;
+  --cbx-disabled-veil: var(--fill-disabled);
+  --cbx-disabled-fg: var(--text-disabled);
   --cbx-error-border: #c0392b;
   --cbx-error-fg: #c0392b;
   --cbx-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
@@ -307,7 +325,7 @@
   --cbx-chips-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.3) 100%);
   --cbx-chips-blur: 6px;
   --cbx-chips-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 4%, transparent);
-  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.08), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
   --cbx-chip-pl: 13px;
   --cbx-chip-pr: 9px;
   --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
@@ -316,7 +334,7 @@
   --cbx-chip-blur: 4px;
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
-  --cbx-add-fg: var(--neutral-500);
+  --cbx-add-fg: var(--text-tertiary);
   --cbx-hover-border: var(--brand-active);
   --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
   --cbx-hover-fg: var(--brand-active);
@@ -324,8 +342,8 @@
   --cbx-open-border: var(--brand-active);
   --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent), 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --cbx-list-bg: linear-gradient(134.63deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
-  --cbx-list-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
-  --cbx-item-fg: #434654;
+  --cbx-list-shadow: var(--depth-3);
+  --cbx-item-fg: var(--text-primary);
   --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --cbx-item-hover-fg: var(--brand-active);
   --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
@@ -343,7 +361,7 @@
   --dtp-blur: 8px;
   --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --dtp-inset: inset 0 0 #0000;
-  --dtp-fg: #1a1c1c;
+  --dtp-fg: var(--text-primary);
   --dtp-size: 14px;
   --dtp-tracking: -0.35px;
   --dtp-text-shadow: none;
@@ -353,22 +371,22 @@
      The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
      re-themes; everything else is mode-specific. Light fades outside days with
      opacity on a purple-grey, dark uses a solid dim slate instead. */
-  --cal-bg: rgba(255, 255, 255, 0.7);
-  --cal-border: rgba(201, 196, 212, 0.15);
+  --cal-bg: color-mix(in srgb, #ffffff 72%, transparent);
+  --cal-border: #e2e8f0;
   --cal-blur: 8px;
-  --cal-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.2);
-  --cal-caption-fg: #1a1c1c;
-  --cal-weekday-fg: #777482;
-  --cal-day-fg: #1a1c1c;
-  --cal-outside-fg: #786b93;
+  --cal-shadow: var(--depth-3);
+  --cal-caption-fg: var(--text-primary);
+  --cal-weekday-fg: var(--text-tertiary);
+  --cal-day-fg: var(--text-primary);
+  --cal-outside-fg: var(--calendar-outside-text);
   /* 2683:149：#e4dfff 60%。原本的 14% 在白底上幾乎看不出是一段區間。 */
-  --cal-range-bg: rgba(228, 223, 255, 0.6);
+  --cal-range-bg: rgba(228, 223, 255, 0.3);
   /* 今天：外框加粗體紫字（2683:137）。 */
   --cal-today-border: rgba(83, 71, 168, 0.3);
   --cal-today-fg: #5347a8;
   /* 停用的日期（2683:161）比「本月以外」再淡一階。刻意比 --text-disabled 淡、
      低於 3:1：使用者裁定照檔案畫的，讓停用與鄰月日期分得出來。 */
-  --cal-disabled-fg: #c9c4d4;
+  --cal-disabled-fg: var(--calendar-disabled-text);
   --cal-range-fg: var(--brand-btn-mid);
   /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
      上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
@@ -381,14 +399,14 @@
      The file gives the dial no background of its own — it sits on the preview
      panel — so the popover here borrows the calendar's --cal-* panel instead,
      which a floating layer needs. */
-  --tp-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.2);
+  --tp-shadow: var(--depth-3);
   --tp-label-fg: var(--brand-active);
-  --tp-item-fg: #474552;
+  --tp-item-fg: var(--text-primary);
   /* Brand-derived so the tabs re-theme the centre pill; at 24% over the
      panel this lands on the same #f7f5ff the fixed lavender rendered. */
   --tp-selected-bg: color-mix(in srgb, var(--brand-active-tint) 24%, transparent);
   --tp-selected-fg: var(--brand-btn-mid);
-  --tp-sep-fg: #474552;
+  --tp-sep-fg: var(--text-primary);
 
   /* File Upload — library 322:2172. The dropzone and row surfaces are
      brand-derived; the error red, the progress sheen and the neutral greys are
@@ -399,28 +417,28 @@
   --fu-zone-blur: 0px;
   --fu-icon-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-icon-fg: var(--brand-active);
-  --fu-label-fg: #1a1a2e;
-  --fu-hint-fg: #73738c;
+  --fu-label-fg: var(--text-primary);
+  --fu-hint-fg: var(--text-tertiary);
   --fu-row-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --fu-row-shadow: 0 0 #0000;
   --fu-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-tile-fg: var(--brand-active);
-  --fu-name-fg: #515353;
-  --fu-meta-fg: #717171;
-  --fu-action-fg: #717171;
-  --fu-track-bg: #e8e8e8;
+  --fu-name-fg: var(--text-secondary);
+  --fu-meta-fg: var(--text-tertiary);
+  --fu-action-fg: var(--text-tertiary);
+  --fu-track-bg: #e9e8f0;
   --fu-progress: linear-gradient(to right, var(--brand-active) 0%, #7b68ee 50%, var(--brand-active) 100%);
   --fu-percent-fg: var(--brand-btn-mid);
   --fu-glass-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --fu-glass-blur: 0px;
   --fu-pending-bg: #ffffff;
-  --fu-pending-border: rgba(201, 196, 212, 0.2);
+  --fu-pending-border: #e2e8f0;
   --fu-pending-opacity: 0.6;
-  --fu-pending-meta-fg: #474552;
+  --fu-pending-meta-fg: var(--text-primary);
   --fu-error-bg: #ffffff;
-  --fu-error-border: #ff6f63;
-  --fu-error-tile-bg: rgba(192, 57, 43, 0.1);
+  --fu-error-border: color-mix(in srgb, #c0392b 45%, transparent);
+  --fu-error-tile-bg: #fbe7e5;
   --fu-error-fg: #c0392b;
   --fu-retry-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-retry-fg: var(--brand-active);
@@ -437,24 +455,29 @@
      is --brand-active itself. Active also fills; hover does not. */
   --in-hover-border: var(--brand-active);
   --in-active-border: var(--brand-active);
-  --in-active-bg: #f1f3ff;
+  --in-active-bg: var(--bg-base);
   --in-blur: 0px;
-  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08);
   --in-inset: inset 0 0 #0000;
-  --in-fg: #515353;
-  --in-placeholder: #717171;
-  --in-label-fg: #1a1a2e;
-  --in-label-muted-fg: var(--neutral-500);
+  /* Figma Input 9:1216: shadows at 8%, focus = 2px border + 2px 50% outline. */
+  --in-hover-shadow: 0 0 15px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --in-active-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08), inset 0 2px 4px 1px rgba(0, 0, 0, 0.08);
+  --in-focus-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+  --in-focus-border: var(--brand-active);
+  --in-fg: var(--text-secondary);
+  --in-placeholder: var(--text-tertiary);
+  --in-label-fg: var(--text-primary);
+  --in-label-muted-fg: var(--text-tertiary);
   /* 必填星號是紅的，而且是它自己的紅（2681:133），不是 --in-error —— 必填不是
      錯誤，兩者共用一個紅會讓「這欄要填」和「這欄填錯了」看起來是同一件事。
      量到 7.37:1，比先前那個灰（5.00:1）還高。 */
   --in-required-fg: #a3261b;
   /* Field 的提示（2681:251）。比 --in-helper-fg 深一階，也不是 --fc-body。 */
-  --in-hint-fg: #6b6b80;
-  --in-helper-fg: #717171;
+  --in-hint-fg: var(--text-tertiary);
+  --in-helper-fg: var(--text-tertiary);
   /* 停用跟著全系統的停用色走（2681:322）：底換成 --fill-disabled、字換成
      --text-disabled，不再是白色半透明蓋一層。名字沿用，值換掉。 */
-  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-border: #e2e8f0;
   --in-disabled-overlay: var(--fill-disabled);
   --in-disabled-fg: var(--text-disabled);
   --in-error: #c0392b;
@@ -467,7 +490,8 @@
   /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
      page 75:3366. Ring, dot and glows are brand-derived; the neutral border
      and the error red are fixed. */
-  --rd-border: #737685;
+  --rd-border: #83839c;
+  --rd-disabled-border: var(--control-disabled-border); /* Figma Radio Disabled 20:14574 / 20:14600 */
   --rd-bg: transparent;
   --rd-shadow: 0 0 #0000;
   --rd-checked-border: var(--brand-active);
@@ -478,10 +502,10 @@
   --rd-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --rd-hover-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --rd-error-border: #c0392b;
-  --rd-error-bg: rgba(192, 57, 43, 0.05);
+  --rd-error-bg: #fbe7e5;
   --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
-  --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --rd-label-disabled-fg: #8f8fa8;
+  --rd-focus-ring: var(--focus-outline);
+  --rd-label-disabled-fg: var(--text-disabled);
 
   /* Select — website page 75:2582 against library 20:4329. The trigger is
      close to the Input field but not the same surface: a white gradient behind
@@ -490,15 +514,15 @@
   --sel-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
   --sel-bg-image: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
   --sel-blur: 5px;
-  --sel-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --sel-shadow: 0 1px 2px -4px rgba(0, 0, 0, 0.08);
   --sel-inset: inset 0 0 #0000;
-  --sel-fg: #515353;
-  --sel-placeholder: #717171;
-  --sel-label-fg: #1a1a2e;
-  --sel-label-muted-fg: #8f8fa8;
-  --sel-disabled-bg: rgba(255, 255, 255, 0.5);
-  --sel-disabled-border: rgba(210, 208, 220, 0.2);
-  --sel-disabled-fg: #737685;
+  --sel-fg: var(--text-secondary);
+  --sel-placeholder: var(--text-tertiary);
+  --sel-label-fg: var(--text-primary);
+  --sel-label-muted-fg: var(--text-tertiary);
+  --sel-disabled-bg: var(--fill-disabled);
+  --sel-disabled-border: #e2e8f0;
+  --sel-disabled-fg: var(--text-disabled);
   --sel-error: #c0392b;
   --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
   /* The count badge is the brand at 85% over white — the #6d63b5 both
@@ -538,11 +562,11 @@
      contradict: an opaque fill has nothing behind it to blur, in Figma as much
      as in CSS, so the blur never showed. Kept white — 78% still reads as a
      white panel — with enough alpha for the blur it asks for to register. */
-  --sel-panel-bg: rgba(255, 255, 255, 0.78);
+  --sel-panel-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --sel-panel-bg-image: none;
   --sel-panel-blur: 5px;
-  --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
-  --sel-item-fg: #434654;
+  --sel-panel-shadow: var(--depth-3);
+  --sel-item-fg: var(--text-primary);
   --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sel-item-active-fg: var(--brand-active);
   --sel-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
@@ -552,14 +576,14 @@
      20px box on the left instead of a tick on the right. */
   --sel-check-panel-border: rgba(255, 255, 255, 0.5);
   --sel-check-panel-blur: 8px;
-  --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-panel-shadow: var(--depth-3);
   --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --sel-check-title-fg: #434654;
+  --sel-check-title-fg: var(--text-primary);
   --sel-check-title-active-fg: var(--text-primary);
-  --sel-check-caption-fg: #434654;
+  --sel-check-caption-fg: var(--text-primary);
   --sel-check-caption-opacity: 0.4;
   --sel-check-caption-active-opacity: 0.6;
-  --sel-box-border: rgba(115, 118, 133, 0.3);
+  --sel-box-border: #d6d3e6;
   --sel-box-bg: rgba(255, 255, 255, 0.05);
   --sel-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
   --sel-box-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
@@ -574,13 +598,13 @@
      Track and thumb are separate surfaces: the track is a neutral rail that
      only error and disabled repaint, while every lit state moves on the
      thumb's glow alone. */
-  --sl-track-bg: var(--neutral-200);
+  --sl-track-bg: #e9e8f0;
   /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
      so hover reads on the thumb and the 1px ring alone. */
   --sl-track-hover-bg: var(--sl-track-bg);
   --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
-  --sl-track-error-bg: #fee2e2;
-  --sl-track-disabled-bg: var(--neutral-200);
+  --sl-track-error-bg: #fbe7e5;
+  --sl-track-disabled-bg: #e9e8f0;
   --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
   --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-range-error: #c0392b;
@@ -621,7 +645,7 @@
      Slider; the page carries the real ones, so the page wins.
      The control is two surfaces: a 48x24 rail and a 20x20 thumb inset 2px,
      each with its own fill, drop and inner light. */
-  --sw-track-off: #e2e2e2;
+  --sw-track-off: #e9e8f0;
   --sw-track-off-inset: inset 0 1px 2px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
   --sw-track-on: linear-gradient(135deg, var(--brand-btn-mid) 0%, var(--brand-btn-from) 100%);
   --sw-track-on-glow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
@@ -650,22 +674,22 @@
     rgba(255, 255, 255, 0) 60%
   );
   --sw-track-error: #ff6f63;
-  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --sw-focus-ring: 0 0 0 2px var(--focus-outline);
   /* Light dims to 30% and washes the colour out with it; dark only dims. */
   --sw-row-bg: #ffffff;
   --sw-card-bg: #ffffff;
-  --sw-card-border: rgba(201, 196, 212, 0.15);
-  --sw-label-fg: #1a1a2e;
-  --sw-label-muted-fg: #8f8fa8;
+  --sw-card-border: #e2e8f0;
+  --sw-label-fg: var(--text-primary);
+  --sw-label-muted-fg: var(--text-tertiary);
   --sw-label-error-fg: #c0392b;
-  --sw-desc-fg: #565670;
-  --rd-title-fg: #1a1a2e;
-  --rd-desc-fg: #434654;
+  --sw-desc-fg: var(--text-secondary);
+  --rd-title-fg: var(--text-primary);
+  --rd-desc-fg: var(--text-primary);
   --rd-card-bg: #ffffff;
-  --rd-card-border: var(--neutral-200);
+  --rd-card-border: #e2e8f0;
   --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --rd-card-idle-bg: var(--neutral-50);
-  --rd-card-idle-border: var(--neutral-200);
+  --rd-card-idle-border: #e2e8f0;
   --rd-card-idle-shadow: 0 0 #0000;
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
@@ -673,7 +697,7 @@
      without competing with the elevation shadow. Scoped per
      :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Divider/Skeleton/Avatar above. */
-  --card-hairline: rgba(59, 46, 143, 0.05);
+  --card-hairline: color-mix(in srgb, #5347a8 12%, transparent);
 
   /* ---- Progress (Figma Components > Progress, node 360:7547) ----
      Linear track/fill use a three-stop brand gradient bar; the circular
@@ -699,16 +723,16 @@
   --progress-circular-label: var(--brand-active);
   /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
      under its percentage, 799:11636. */
-  --progress-label-fg: rgba(11, 11, 20, 0.6);
-  --progress-value-fg: #1a1c1c;
-  --progress-caption-fg: #515353;
+  --progress-label-fg: var(--text-tertiary);
+  --progress-value-fg: var(--text-primary);
+  --progress-caption-fg: var(--text-secondary);
 
   /* ---- Spinner (no dedicated Figma frame — see spinner.tsx header) ----
      `LoadingOverlay`'s scrim only; the ring itself reads `currentColor` off
      Tailwind text-color utilities. Scoped per :root/.dark/.light for the
      same forced-light-panel reason as Badge/Chip/Divider/Skeleton/Avatar/
      Card/Progress above. */
-  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
+  --spinner-overlay-bg: color-mix(in srgb, #ffffff 72%, transparent);
 
   /* ---- Breadcrumb (Figma Components > Breadcrumbs, node 321:3705) ----
      The current (trailing) crumb reads as brand-primary in light mode but
@@ -716,12 +740,12 @@
      `--primary` — a deliberate Figma choice, not a generic semantic-token
      fit. Scoped per :root/.dark/.light for the same forced-light-panel
      reason as Badge/Chip/Divider/Skeleton/Avatar/Card/Progress above. */
-  --breadcrumb-link-fg: #515353;
+  --breadcrumb-link-fg: var(--text-secondary);
   --breadcrumb-current-fg: var(--brand-active);
   /* 321:3813's slash. The file tints the chevron separator paler —
      rgba(201,196,212,.6) on 321:3865 — but a separator is a separator, and
      the pale lavender all but disappears behind a 5x8 glyph. One value. */
-  --breadcrumb-separator-fg: #767676;
+  --breadcrumb-separator-fg: var(--text-tertiary);
   --breadcrumb-ellipsis-bg: #f3f4f3;
   /* The file's matrix (218:478) states default, hover and active for the
      link and nothing for the ellipsis, but leaving the chip inert while its
@@ -730,7 +754,7 @@
      "the brand, lightly" means one thing across the system. */
   --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   /* 321:3816 fills the dots with #787583 in both modes. */
-  --breadcrumb-ellipsis-fg: #787583;
+  --breadcrumb-ellipsis-fg: var(--text-tertiary);
   /* Pressed, in the register Button's Link variant uses for the same job:
      light shifts hue down the brand ramp, dark shifts white's opacity. */
   --breadcrumb-pressed-fg: var(--brand-btn-to);
@@ -741,10 +765,10 @@
      plus a ring, in the same pair the menus use (#a9a3d3 / #55557d). The
      disabled row is marked "no show": a control at the end of the range is
      taken away rather than dimmed. */
-  --pg-item-fg: #515353;
+  --pg-item-fg: var(--text-secondary);
   --pg-item-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
-  --pg-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --pg-meta-fg: #515353;
+  --pg-item-ring: var(--focus-outline);
+  --pg-meta-fg: var(--text-secondary);
   /* ---- Sidebar (website 394:10728 / library 302:924) ----
      302:922 and 302:923 give the nav row four states. Hover and active share
      one wash — #f6f6fa light is the brand at 5%, #1d2044 dark is the brand at
@@ -754,16 +778,16 @@
      fill under the pointer, and only appears once the sidebar itself is
      hovered. */
   /* 父層用文件站導覽的同一個灰（#605d7a，6.3:1），元件與文件站的分類同色。 */
-  --sb-item-fg: #605d7a;
+  --sb-item-fg: var(--text-secondary);
   /* 子項目再退一階：#76738c 在白底上是 4.56:1 —— 這是還過得了 AA 的最淡一階，
      再淡就低於 4.5（例如 --neutral-400 只有 2.7:1，導覽字不能用）。
      三層因此讀得出來：父 6.3 → 子 4.6 → 被選到的品牌紫 7.4。 */
-  --sb-nested-fg: #76738c;
+  --sb-nested-fg: var(--text-tertiary);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --sb-item-active-fg: var(--brand-active);
-  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-item-ring: var(--focus-outline);
   --sb-toggle-hover-bg: rgba(0, 0, 0, 0.1);
-  --sb-toggle-active-bg: rgba(0, 0, 0, 0.2);
+  --sb-toggle-active-bg: rgba(0, 0, 0, 0.15);
 
   /* ---- Tooltip (Figma Components > Tooltip, node 175:5978) ----
      The surface deliberately inverts against the ambient theme — a dark,
@@ -771,9 +795,9 @@
      mode — so it reads as a high-contrast overlay no matter which surface it
      sits above. Scoped per :root/.dark/.light for the same forced-light-panel
      reason as Badge/Chip/Divider/Skeleton/Avatar above. */
-  --tooltip-bg: rgba(22, 22, 38, 0.95);
-  --tooltip-fg: #ffffff;
-  --tooltip-border: rgba(201, 196, 212, 0.15);
+  --tooltip-bg: var(--bg-inverse);
+  --tooltip-fg: var(--text-on-inverse);
+  --tooltip-border: #e2e8f0;
   /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
      shape where it meets a chip that is 95% of itself. */
   --tooltip-arrow: var(--neutral-800);
@@ -795,8 +819,8 @@
      chip, which is the one thing only a toast has: an inverted slab carrying
      a single line. */
   --toast-border: var(--alert-border);
-  --toast-simple-bg: rgba(81, 83, 83, 0.9);
-  --toast-simple-fg: #ffffff;
+  --toast-simple-bg: var(--toast-neutral-bg);
+  --toast-simple-fg: var(--text-on-inverse);
   /* The docs keep a 64 top bar pinned, so a toast in a top corner measures
      from under it rather than landing on it. */
   --toast-inset-top: 64px;
@@ -813,28 +837,28 @@
      one lilac hairline rather than a border per hue, and the title is ink
      rather than the hue: the glyph carries the status, the words carry the
      message. */
-  --alert-border: rgba(201, 196, 212, 0.15);
-  --alert-title-fg: #1a1a2e;
-  --alert-description-fg: #565670;
-  --alert-close-fg: #1a1a2e;
+  --alert-border: #e2e8f0;
+  --alert-title-fg: var(--text-primary);
+  --alert-description-fg: var(--text-secondary);
+  --alert-close-fg: var(--text-primary);
   /* 998:12159 does not paint an opaque fill: the hue at 20% sits over white at
      80%, which is why it also carries a 3px blur. Mixing into a translucent
      white keeps that — the panel lets a little of the page through and the
      blur softens it, while the ink on top is unchanged. */
   --alert-info-bg: color-mix(in srgb, var(--semantic-info) 20%, rgba(255, 255, 255, 0.82));
-  --alert-info-fg: var(--semantic-info);
+  --alert-info-fg: #46639a;
   --alert-success-bg: color-mix(in srgb, var(--semantic-success) 20%, rgba(255, 255, 255, 0.82));
-  --alert-success-fg: var(--semantic-success);
+  --alert-success-fg: #3b6b48;
   --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
-  --alert-warning-fg: var(--semantic-warning);
+  --alert-warning-fg: #7a4a00;
   /* Was the destructive ramp's own #be372d, a hair off --semantic-error's
      old muted rose. The Color page (1275:14042) gives the semantic red as
      #c0392b — the same brick — so the two are one value now and Alert reads
      it from the token like its three siblings do. */
   --alert-error-bg: color-mix(in srgb, var(--semantic-error) 20%, rgba(255, 255, 255, 0.82));
-  --alert-error-fg: var(--semantic-error);
+  --alert-error-fg: var(--status-critical-on-tint);
   --alert-neutral-bg: var(--neutral-100);
-  --alert-neutral-fg: var(--neutral-600);
+  --alert-neutral-fg: var(--text-primary);
   /* The glyph takes the hue in light; dark overrides all five to white. */
   --alert-info-icon-fg: var(--alert-info-fg);
   --alert-success-icon-fg: var(--alert-success-fg);
@@ -852,24 +876,24 @@
 
   /* ---- shadcn semantic tokens (light) ---- */
   --background: var(--neutral-50);
-  --foreground: var(--neutral-900);
+  --foreground: var(--text-primary);
   --card: #ffffff;
-  --card-foreground: var(--neutral-900);
+  --card-foreground: var(--text-primary);
   --popover: #ffffff;
-  --popover-foreground: var(--neutral-900);
+  --popover-foreground: var(--text-primary);
   --primary: var(--brand-active);
   --primary-foreground: var(--neutral-50);
   --secondary: var(--neutral-100);
-  --secondary-foreground: var(--neutral-900);
+  --secondary-foreground: var(--text-primary);
   --muted: var(--neutral-100);
-  --muted-foreground: var(--neutral-500);
+  --muted-foreground: var(--text-tertiary);
   --accent: var(--neutral-100);
-  --accent-foreground: var(--neutral-900);
+  --accent-foreground: var(--text-primary);
   --destructive: var(--semantic-error);
   --destructive-foreground: var(--neutral-50);
-  --border: var(--neutral-200);
+  --border: #e2e8f0;
   --input: var(--neutral-200);
-  --ring: var(--brand-active);
+  --ring: var(--focus-outline);
 
   /* ---- Radius (Figma; base = md 12px) ---- */
   --radius: 0.75rem;
@@ -885,10 +909,10 @@
 
   /* ---- Elevation (Figma two-layer shadows) ---- */
   --elevation-0: none;
-  --elevation-1: 0 2px 4px rgba(26,28,30,0.04), 0 1px 2px rgba(26,28,30,0.02);
-  --elevation-2: 0 4px 12px rgba(26,28,30,0.06), 0 2px 4px rgba(26,28,30,0.04);
-  --elevation-3: 0 12px 24px rgba(26,28,30,0.10), 0 8px 16px rgba(26,28,30,0.08);
-  --elevation-max: 0 24px 48px rgba(26,28,30,0.15), 0 16px 32px rgba(26,28,30,0.12);
+  --elevation-1: var(--depth-1);
+  --elevation-2: var(--depth-2);
+  --elevation-3: var(--depth-3);
+  --elevation-max: var(--depth-4);
 
   /* ---- Z-index (Figma Foundations > Z-index layering scale) ---- */
   --z-index-base: 0;
@@ -921,7 +945,7 @@
   /* ---- Foundations chrome (Figma "Website" page shell) ---- */
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
-  --fc-section-rule: rgba(230, 229, 237, 0.7);
+  --fc-section-rule: #e2e8f0;
   /* 章節編號原本是 --neutral-300，在 #f5f4fa 的頁面底上只有 1.39:1 —— 它不是
      裝飾，是「這是第幾段」這個資訊，量到近乎看不見就等於沒有。改到中性階中段，
      兩個模式同一階，維持「比標題安靜」但讀得到。 */
@@ -935,7 +959,7 @@
      <img> 讀不到頁面的 CSS 變數，所以原本檔案裡那個 var(--fill-0, …) 的鉤子永遠
      只會落到 fallback，深色模式下就是一塊深紫壓在近黑上。 */
   --fc-logo-fg: #5347a8;
-  --fc-logo-footer-fg: #515353;
+  --fc-logo-footer-fg: var(--text-secondary);
   --fc-brand-ink: var(--brand-syncrobotic);
   /* 小標籤色被當底用的時候，壓在上面的字。 */
   --fc-eyebrow-on: #ffffff;
@@ -943,11 +967,11 @@
      --neutral-200 / --neutral-100：那兩階在深色下不會翻面，整頁翻黑後只剩它
      們是亮的，而壓在上面的字已經翻成淺色了。 */
   --fc-stage: var(--neutral-200);
-  --fc-chip-bg: var(--neutral-100);
+  --fc-chip-bg: #f5f4fa;
   /* 切品牌色那條 capsule 的底與邊。亮色是「霧面白疊在淺灰頁面上」—— 比頁面
      亮一階、邊界靠一圈更白的框。深色不能照抄那兩個白：60% 白疊在 #0b0b14 上
      是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
-  --fc-capsule-bg: rgba(255, 255, 255, 0.6);
+  --fc-capsule-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --fc-capsule-border: rgba(255, 255, 255, 0.8);
   /* 示範用的假內容條（斷點頁的版面示意）。原本寫死 --neutral-300 —— 色階不
      翻面，畫在深色卡上就是幾條亮灰。 */
@@ -955,8 +979,8 @@
   /* Z-index 頁那疊等角玻璃板。亮色是白色半透明疊在淺灰上；深色要反過來，
      白色壓到很低的透明度才會是「一層薄玻璃」而不是一塊亮板。 */
   --fc-plate-1: rgba(255, 255, 255, 0.4);
-  --fc-plate-2: rgba(255, 255, 255, 0.6);
-  --fc-plate-3: rgba(255, 255, 255, 0.8);
+  --fc-plate-2: color-mix(in srgb, #ffffff 72%, transparent);
+  --fc-plate-3: color-mix(in srgb, #ffffff 72%, transparent);
   /* 板子上的字。亮色是白板壓深紫；深色的板子本身是深的，字要往亮的走。 */
   --fc-plate-label: var(--fc-eyebrow);
   /* 高度階梯的表面色。亮色模式下每一階都是同一張白紙 —— 撐出高度的是陰影；
@@ -971,21 +995,21 @@
      fallback，所以這兩行只是把值宣告在根上）。 */
   --fc-table-card-bg: #ffffff;
   --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff);
-  --fc-glass-bg: rgba(255,255,255,0.7);
+  --fc-glass-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --fc-glass-border: var(--fc-hairline);
   --fc-nav-muted: #605d7a;
   --fc-nav-active: #1a1633;
-  --fc-sidebar-heading: #2d2463;
+  --fc-sidebar-heading: #3b2e8f;
   --fc-eyebrow: #3b2e8f;
   /* 文件站的內文與強調標題原本是 slate 的 600 / 900，跟系統自己的淡紫灰不是
      同一種灰 —— 同一頁上兩套灰會互相說謊。收到 Color 頁列的那兩個值。 */
   --fc-body: #565670;
-  --fc-heading-strong: #1a1a2e;
+  --fc-heading-strong: var(--text-primary);
   --fc-anchor-grey: #515353;
   /* 每一頁 64px 的大標。亮色穿定錨灰 —— 那是檔案給頁首的顏色；深色不能跟著
      翻成 --neutral-300，那個值比內文的 #f0f0f5 還暗一階，標題會比內文輕。 */
   --fc-page-title: var(--fc-anchor-grey);
-  --fc-tab-rule: rgba(201, 196, 212, 0.2);
+  --fc-tab-rule: #e2e8f0;
 
   /* ---- Gradient stops (Figma "Gradient Application" section) ---- */
   /* 首頁大標「SYNCROBOTIC團隊」那一段的漸層。原本兩個模式共用
@@ -1003,7 +1027,7 @@
 
   /* ---- Button "Flux" gradients (Figma Components > Button, node 41:848) ---- */
   --btn-gradient-primary: linear-gradient(135deg, var(--brand-syncrobotic) 0%, #3b2e8f 50%, #2d2463 100%);
-  --btn-gradient-destructive: linear-gradient(135deg, #e53935 0%, #d32f2f 50%, #b71c1c 100%);
+  --btn-gradient-destructive: linear-gradient(135deg, #c0392b 0%, #b3261e 50%, #b71c1c 100%);
   --btn-glow-primary: 0 10px 30px -10px rgba(45, 36, 99, 0.4);
 
   /* Primary interaction states — Figma light 8:132/126/120, dark 8:297/291/285.
@@ -1012,8 +1036,8 @@
      0.08); Button no longer uses it but Switch still does for its checked state. */
   --btn-gradient-primary-hover: linear-gradient(135deg, #6859d3 0%, #3b2e8f 100%);
   --btn-gradient-primary-active: linear-gradient(135deg, #403782 0%, #2b2269 50%, #1c163d 100%);
-  --btn-glow-primary-default: 0 10px 30px -10px rgba(45, 36, 99, 0.08), inset 0 1px 1px 1px rgba(255, 255, 255, 0.08);
-  --btn-glow-primary-hover: 0 15px 35px -10px rgba(83, 71, 168, 0.08);
+  --btn-glow-primary-default: 0 0 #0000;
+  --btn-glow-primary-hover: 0 0 #0000;
   --btn-inset-primary-active: inset 0 2px 4px 1px rgba(0, 0, 0, 0.08);
   --btn-border-primary: rgba(83, 71, 168, 0.3);
   --btn-glow-destructive: 0 10px 30px -10px rgba(183, 28, 28, 0.4);
@@ -1037,9 +1061,9 @@
      same shell with a brand-purple diagonal wash. Label/meta/value hues and
      the trend pill's up/down fills are scoped per :root/.dark/.light for the
      same forced-light-panel reason as Badge/Chip/Card/Progress above. */
-  --statistic-card-bg: rgba(255, 255, 255, 0.7);
-  --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  --statistic-card-bg: color-mix(in srgb, #ffffff 72%, transparent);
+  --statistic-card-border: color-mix(in srgb, #5347a8 12%, transparent);
+  --statistic-card-shadow: var(--depth-1);
   /* 933:12397 — the Gradient variant is a white glass wash raked across the
      card, not the brand-purple tint this was carrying, and it sits over a 9px
      backdrop blur with a light catching its top edge. */
@@ -1050,14 +1074,14 @@
     rgba(255, 255, 255, 0) 97.56%
   );
   --statistic-gradient-border: rgba(255, 255, 255, 0.8);
-  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), 0 10px 24px 0 rgba(0, 0, 0, 0.07);
-  --statistic-label-fg: rgba(26, 26, 46, 0.8);
-  --statistic-value-fg: #1a1a2e;
-  --statistic-meta-fg: #565670;
+  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), var(--depth-1);
+  --statistic-label-fg: var(--text-secondary);
+  --statistic-value-fg: var(--text-primary);
+  --statistic-meta-fg: var(--text-secondary);
   /* 491:7884 strokes the sparkline with #5347A8, which is --brand-active. */
   --statistic-spark: var(--brand-active);
-  --statistic-trend-up-bg: var(--semantic-success);
-  --statistic-trend-down-bg: var(--semantic-error);
+  --statistic-trend-up-bg: var(--semantic-success-fill);
+  --statistic-trend-down-bg: var(--semantic-error-fill);
 
   /* ---- Timeline (Figma Components > Timeline, node 492:8053) ----
      The outer shell and the hollow "pending" node read lighter/darker than
@@ -1073,27 +1097,27 @@
      itself — so the shell tokens are gone with it. */
   --timeline-connector: var(--neutral-200);
   --timeline-node-bg: #ffffff;
-  --timeline-node-border: var(--neutral-300);
+  --timeline-node-border: #d6d3e6;
   --timeline-done-bg: #4f805c;
   --timeline-done-fg: #ffffff;
   /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
      --brand-active exactly, so it follows a brand scope for free. */
   --timeline-active-halo: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --timeline-active-dot: var(--brand-active);
-  --timeline-title-fg: #1a1a2e;
-  --timeline-time-fg: #7468c2;
-  --timeline-body-fg: #565670;
-  --timeline-bullet-fg: var(--neutral-500);
+  --timeline-title-fg: var(--text-primary);
+  --timeline-time-fg: var(--brand-active);
+  --timeline-body-fg: var(--text-secondary);
+  --timeline-bullet-fg: var(--text-tertiary);
   /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
      tag beside the newest release (493:8537). */
-  --timeline-pill-bg: var(--neutral-100);
-  --timeline-pill-fg: var(--neutral-600);
+  --timeline-pill-bg: #f5f4fa;
+  --timeline-pill-fg: var(--text-primary);
   --timeline-pill-current-bg: var(--brand-active);
   --timeline-pill-current-fg: #ffffff;
   /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
      shared soft-error token is #AF5A5A. The background and the dark pair
      come from Badge itself. */
-  --timeline-latest-fg: #7d3d4a;
+  --timeline-latest-fg: var(--timeline-latest-text);
 
   /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
      1456:406 lays the node out as three states across four interactions. A
@@ -1106,9 +1130,9 @@
      `data-status` via `group-data-*`. `error` reuses the shared --destructive
      tokens directly, same as Timeline's error state. Scoped per
      :root/.dark/.light for the same forced-light-panel reason as the rest. */
-  --stepper-completed-bg: #4f805c;
-  --stepper-completed-bg-hover: color-mix(in srgb, #4f805c 40%, #ffffff);
-  --stepper-completed-bg-active: #3c6949;
+  --stepper-completed-bg: var(--semantic-success-fill);
+  --stepper-completed-bg-hover: color-mix(in srgb, var(--semantic-success-fill) 40%, #ffffff);
+  --stepper-completed-bg-active: color-mix(in srgb, var(--semantic-success-fill) 85%, #000000);
   --stepper-completed-fg: #ffffff;
   --stepper-current-bg: var(--brand-active);
   --stepper-current-bg-hover: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
@@ -1116,13 +1140,13 @@
   --stepper-current-fg: #ffffff;
   --stepper-upcoming-bg: #ffffff;
   --stepper-upcoming-border: #e1e1ea;
-  --stepper-upcoming-fg: #757586;
+  --stepper-upcoming-fg: var(--text-tertiary);
   --stepper-line-completed: #4f805c;
   --stepper-line-current: var(--brand-active);
   --stepper-line-upcoming: #e1e1ea;
   --stepper-title-completed-fg: #4f805c;
   --stepper-title-current-fg: var(--brand-active);
-  --stepper-title-upcoming-fg: #757586;
+  --stepper-title-upcoming-fg: var(--text-tertiary);
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Both variants carry four states. A resting tab is #515353; hover lifts it
      to the brand at 50% and, on the Ghost Line, draws that same 50% under it
@@ -1130,12 +1154,12 @@
      underline, ending at --brand-btn-to (202:1155). The Floating Capsule
      answers hover with a pale brand pill — #e8e7f1 is the brand at 12% over
      white, and dark's #272f40 is white at 10% (201:723 / 201:732). */
-  --tab-fg: #515353;
+  --tab-fg: var(--text-secondary);
   --tab-hover-fg: color-mix(in srgb, var(--brand-active) 50%, #ffffff);
   --tab-active-fg: var(--brand-active);
   --tab-hover-line: color-mix(in srgb, var(--brand-active) 50%, transparent);
   --tab-capsule-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent);
-  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-ring: var(--focus-outline);
   /* 202:1155 samples the active line at #4e42a3 -> #3c2f90 -> #2d2464, which
      is the Primary ramp read left to right rather than down the diagonal. */
   --tab-active-line: linear-gradient(
@@ -1145,7 +1169,7 @@
     var(--brand-btn-to) 100%
   );
   --tab-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
-  --tab-track-border: rgba(255, 255, 255, 0.6);
+  --tab-track-border: color-mix(in srgb, #ffffff 72%, transparent);
   --tab-track-line: #e1e1ea;
 
   /* ---- Top Bar (website 389:10021; instances 854:11335 / 389:10116 /
@@ -1156,25 +1180,25 @@
      anchor grey held back to 80% and the selection is the brand with a 2px
      rule; dark hands both to white, the way Tabs does. */
   --tbar-bg: #ffffff;
-  --tbar-border: rgba(0, 0, 0, 0.05);
-  --tbar-glass-bg: rgba(255, 255, 255, 0.6);
+  --tbar-border: #e2e8f0;
+  --tbar-glass-bg: var(--bg-header-glass);
   --tbar-link-fg: color-mix(in srgb, #515353 80%, transparent);
   /* 312:5188 — hover is the brand at half strength, not a darker grey; the
      glyph buttons keep the full-strength colour, since a 20px icon fading is
      not a hover so much as a disable. */
   --tbar-link-hover-fg: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --tbar-icon-hover-fg: #515353;
+  --tbar-icon-hover-fg: var(--text-secondary);
   /* 312:5200 / 312:5198 — the same 2px outline in both modes. */
-  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-focus-ring: var(--focus-outline);
   --tbar-link-active-fg: var(--brand-active);
   --tbar-link-active-line: var(--brand-active);
   --tbar-icon-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --tbar-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --tbar-title-fg: #515353;
+  --tbar-ring: var(--focus-outline);
+  --tbar-title-fg: var(--text-secondary);
   /* The workspace chip (291:607) is the system's glass overlay: a white rake
      over whatever is behind it, on a lilac hairline. */
-  --tbar-chip-fg: #515353;
-  --tbar-chip-border: rgba(204, 201, 229, 0.68);
+  --tbar-chip-fg: var(--text-secondary);
+  --tbar-chip-border: #e1e1ea;
   --tbar-chip-bg: linear-gradient(
     116deg,
     rgba(255, 255, 255, 0.4) 0%,
@@ -1204,16 +1228,16 @@
      底，兩邊還沒合流；真要合流的話是改 --sel-item-*，不是把這裡改回去。 */
   --cmd-surface: #ffffff;
   /* 檔案畫 #e2e0ea，跟 --neutral-200（#e6e5ed）差四個單位，走同一條中性軸。 */
-  --cmd-border: var(--neutral-200);
+  --cmd-border: #e2e8f0;
   /* 分隔線在亮色跟外框同值，深色不同 —— 深色的外框是品牌紫，線是白的低透明度。 */
-  --cmd-divider: var(--neutral-200);
-  --cmd-shadow: 0 16px 40px -12px rgba(51, 43, 102, 0.14), 0 1px 2px 0 rgba(26, 26, 46, 0.06);
-  --cmd-footer-bg: #fafafc;
-  --cmd-footer-fg: #6b6b80;
-  --cmd-placeholder: #6b6b80;
-  --cmd-heading: #6b6b80;
-  --cmd-title: #1a1a2e;
-  --cmd-desc: #6b6b80;
+  --cmd-divider: #e2e8f0;
+  --cmd-shadow: var(--depth-4);
+  --cmd-footer-bg: #ffffff;
+  --cmd-footer-fg: var(--text-tertiary);
+  --cmd-placeholder: var(--text-tertiary);
+  --cmd-heading: var(--text-tertiary);
+  --cmd-title: var(--text-primary);
+  --cmd-desc: var(--text-tertiary);
   --cmd-shortcut: #6b6b80;
   /* 搜尋時，標題裡比對到的那幾個字。 */
   --cmd-match: var(--brand-active);
@@ -1222,16 +1246,16 @@
      一個模式用得到的那個，另一個就給 none/transparent。 */
   --cmd-active-bg: #ffffff;
   --cmd-active-img: none;
-  --cmd-active-border: rgba(204, 201, 229, 0.68);
+  --cmd-active-border: #e1e1ea;
   --cmd-active-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --cmd-active-blur: 0px;
   --cmd-active-title: var(--brand-active);
-  --cmd-active-desc: #6b6b80;
+  --cmd-active-desc: var(--text-tertiary);
 
   /* 按鍵籌碼。新版只有這一種 —— 搜尋列的 Esc、列尾的 ↵、頁尾的 ↑↓ 共用它。 */
   --cmd-kbd-bg: #ffffff;
-  --cmd-kbd-border: var(--neutral-200);
-  --cmd-kbd-fg: #6b6b80;
+  --cmd-kbd-border: #e2e8f0;
+  --cmd-kbd-fg: var(--text-tertiary);
 
   /* 捲動清單底部那道 8px 的淡出，讓被切斷的那一列讀起來像還有下文。 */
   --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
@@ -1247,24 +1271,24 @@
      兩張卡會黏成一塊。 */
   --nc-surface: #ffffff;
   --nc-radius: 16px;
-  --nc-shadow: 0 12px 24px 0 rgba(83, 71, 168, 0.08);
-  --nc-title-fg: #1a1a2e;
+  --nc-shadow: var(--depth-4);
+  --nc-title-fg: var(--text-primary);
   --nc-count-bg: var(--semantic-error-fill);
   --nc-count-fg: #ffffff;
-  --nc-action-fg: rgba(83, 71, 168, 0.8);
+  --nc-action-fg: var(--brand-active);
   --nc-action-hover-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
   --nc-divider: rgba(83, 71, 168, 0.1);
   --nc-footer-fg: var(--brand-active);
 
   /* 卡片。unread 帶一層品牌色的薄底，read 退回面板色。 */
-  --nc-card-unread-bg: #f5f3ff;
+  --nc-card-unread-bg: #f5f4fa;
   --nc-card-unread-border: transparent;
   --nc-card-read-bg: #ffffff;
   --nc-card-read-border: transparent;
-  --nc-card-fg: #1a1a2e;
-  --nc-card-desc-fg: #565670;
-  --nc-card-read-desc-fg: rgba(86, 86, 112, 0.8);
-  --nc-card-time-fg: rgba(83, 71, 168, 0.85);
+  --nc-card-fg: var(--text-primary);
+  --nc-card-desc-fg: var(--text-secondary);
+  --nc-card-read-desc-fg: var(--text-tertiary);
+  --nc-card-time-fg: var(--brand-active);
   /* hover 與 active 是同一層品牌色往上加濃度（10% → 18%），疊在卡自己的底色上，
      所以 unread 與 read 兩種卡都用同一條規則。 */
   --nc-card-hover-wash: color-mix(in srgb, var(--brand-active) 10%, transparent);
@@ -1288,20 +1312,17 @@
   /* 293:4312 sets 72%, but it draws the dialog over a plain light page. Over
      a scrim it read grey; 88% keeps the glass — what is behind still blurs
      through — while the panel itself stays the white the file shows. */
-  --dlg-surface: rgba(255, 255, 255, 0.88);
-  --dlg-border: rgba(201, 196, 212, 0.15);
+  --dlg-surface: color-mix(in srgb, #ffffff 92%, transparent);
+  --dlg-border: #e2e8f0;
   --dlg-blur: 30px;
-  --dlg-shadow:
-    0 12px 24px -6px rgba(0, 0, 0, 0.05),
-    0 25px 50px -12px color-mix(in srgb, var(--brand-active) 12%, transparent);
-  /* 293:4340 — the form's own, scaled to a dialog three times the area. */
-  --dlg-shadow-lg:
-    0 20px 40px -10px rgba(0, 0, 0, 0.08),
-    0 40px 80px -20px color-mix(in srgb, var(--brand-active) 15%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--brand-active) 2%, transparent);
-  --dlg-title: #1a1a2e;
+  /* 197:791 draws the light dialog with no drop at all — the scrim does the
+     lifting. The drawer keeps a faint 4% one (355:215). */
+  --dlg-shadow: var(--depth-4);
+  --dlg-shadow-lg: var(--depth-4);
+  --drw-shadow: var(--depth-3);
+  --dlg-title: var(--text-primary);
   --dlg-body: #565670;
-  --dlg-divider: rgba(201, 196, 212, 0.1);
+  --dlg-divider: #e2e8f0;
   /* One scrim for everything that dims the page — dialog, drawer, command
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
@@ -1316,8 +1337,8 @@
      the edge of the screen, divided by a hairline under its header and above
      its footer. */
   --drw-surface: #ffffff;
-  --drw-divider: var(--neutral-200);
-  --drw-title: var(--neutral-800);
+  --drw-divider: #e2e8f0;
+  --drw-title: var(--text-primary);
   /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
      muted-foreground the component was borrowing. */
   --drw-body: #515353;
@@ -1343,14 +1364,14 @@
      但卡片本身是白的。 */
   --lo-card-bg: rgba(255, 255, 255, 0.97);
   --lo-card-border: rgba(83, 71, 168, 0.2);
-  --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --lo-card-shadow: var(--depth-3);
   --lo-ring-outer: rgba(84, 71, 168, 0.2);
   --lo-ring-mid: #5447a8;
   --lo-ring-inner: #5447a8;
   --lo-dot: #5347a8;
-  --lo-label: #515353;
-  --lo-success-bg: #22c55e;
-  --lo-success-border: rgba(34, 197, 94, 0.85);
+  --lo-label: var(--text-secondary);
+  --lo-success-bg: var(--loading-success);
+  --lo-success-border: color-mix(in srgb, var(--loading-success) 85%, transparent);
   --lo-success-check: #ffffff;
 
   /* ---- Tree View (Figma Components > Tree View, node 500:7936) ----
@@ -1364,20 +1385,20 @@
      rail (418:14700) and the marketing row (418:14741). The active capsule
      is the Button's own ramp and glow, so it is not restated here. */
   --an-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
-  --an-track-border: rgba(255, 255, 255, 0.6);
+  --an-track-border: color-mix(in srgb, #ffffff 72%, transparent);
   --an-track-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
-  --an-tab-fg: #515353;
+  --an-tab-fg: var(--text-secondary);
   --an-rail: rgba(201, 196, 212, 0.3);
-  --an-item-fg: #515353;
+  --an-item-fg: var(--text-secondary);
   --an-item-active-fg: var(--brand-active);
   /* The marker stays the brand in both modes — 418:14727 keeps #5347A8 on
      dark where the label goes white — and only its glow changes. */
   --an-marker: var(--brand-active);
-  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   /* See the dark scope: 80% against 100% of the same grey is not a state.
      Light takes the brand instead, which is what the vertical rail already
      uses to mark its active row. */
-  --an-link-fg: rgba(81, 83, 83, 0.8);
+  --an-link-fg: var(--text-tertiary);
   --an-link-active-fg: var(--brand-active);
   /* ---- Menu surface (website 403:12619 / library 312:2708) ----
      The one menu skin in the system: Menu draws it standing still and
@@ -1393,9 +1414,8 @@
      enough. A menu is still a floating layer, though, so it casts the same
      cool shadow the preview panels do — just enough to say it is above the
      page rather than cut into it. */
-  --menu-surface-shadow:
-    0 12px 32px -10px rgba(11, 11, 20, 0.18), 0 2px 6px -2px rgba(11, 11, 20, 0.08);
-  --menu-item-fg: #515353;
+  --menu-surface-shadow: var(--depth-3);
+  --menu-item-fg: var(--text-secondary);
   /* 312:3881 documents five row states. Hover is a brand wash, not the brand
      itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
      row a mock is pointing at — is the brand solid. Focused draws no fill at
@@ -1403,18 +1423,18 @@
   --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --menu-item-active-bg: var(--brand-active);
   --menu-item-active-fg: #ffffff;
-  --menu-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --menu-item-ring: var(--focus-outline);
   --menu-separator: rgba(81, 83, 83, 0.1);
-  --menu-label-fg: #767676;
+  --menu-label-fg: var(--text-tertiary);
   /* ---- Tree View (website 500:7936 / library 558:988) ----
      866:12046 — the card around the rows is TreeView's own, not the preview
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
      its radius. */
   --tree-shell-bg: #ffffff;
-  --tree-shell-border: var(--neutral-200);
-  --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
-  --tree-label-fg: #515353;
-  --tree-meta-fg: #717171;
+  --tree-shell-border: #e2e8f0;
+  --tree-shell-shadow: var(--depth-1);
+  --tree-label-fg: var(--text-secondary);
+  --tree-meta-fg: var(--text-secondary);
   /* 866:11839 carries the chevron at 80%, so the glyph reads a step behind
      the label it belongs to. */
   --tree-chevron: rgba(81, 83, 83, 0.8);
@@ -1436,15 +1456,15 @@
      forced-light-panel reason as Badge/Card/Timeline/Tree View above. */
   --chart-1: var(--primary);
   --chart-2: var(--brand-chart-2);
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
+  --chart-3: var(--chart-series-3);
+  --chart-4: var(--chart-series-4);
   /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
      gauge all read it, so one token moves them together per brand. Series 2-4
      have no per-brand value: the file labels all three palettes #06B6D4,
      #10B981, #F59E0B. */
   --chart-1-bright: var(--brand-chart-bright);
-  --chart-grid: rgba(77, 77, 77, 0.12);
-  --chart-track: #e6e6e6;
+  --chart-grid: #e2e8f0;
+  --chart-track: #eceaf0;
 
   /* ---- Table (website 188:6444 / library 107:930) ----
      Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
@@ -1472,12 +1492,12 @@
      revised darker: the body no longer shares Description List's #565670, and
      the meta is now a solid violet rather than the brand at 85%, so it is a
      literal here and not a mix off --brand-active. */
-  --ls-title-fg: #1a1c1c;
-  --ls-body-fg: #373750;
-  --ls-meta-fg: #41378c;
-  --ls-card-border: var(--neutral-200);
+  --ls-title-fg: var(--text-primary);
+  --ls-body-fg: var(--text-primary);
+  --ls-meta-fg: #3b2e8f;
+  --ls-card-border: #e2e8f0;
   --ls-card-bg: #ffffff;
-  --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --ls-card-shadow: var(--depth-1);
   /* Hover and Active, off the library's 5-state matrix (116:409 divided,
      115:2362 card). The brand tints are color-mixes off --brand-active rather
      than the file's literal #5347a8 so a [data-brand] scope re-resolves them.
@@ -1491,7 +1511,7 @@
   --ls-row-active-title: var(--brand-active);
   --ls-card-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --ls-card-hover-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --ls-card-hover-shadow: 0 1px 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ls-card-hover-shadow: var(--depth-1);
   --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ls-card-active-border: var(--brand-active);
   --ls-card-active-shadow: 0 0 #0000;
@@ -1501,23 +1521,23 @@
      裡最大、最上面的那個紫色物件反而是不能點的。
      用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
      #e9eaea，在淡紫的頁面上帶綠味。 */
-  --es-tile-bg: var(--neutral-100);
+  --es-tile-bg: #f5f4fa;
   --es-glyph: #515353;
-  --es-title-fg: #1a1c1c;
-  --es-body-fg: #565670;
-  --dl-term-fg: #1a1c1c;
-  --dl-detail-fg: #565670;
-  --dl-rule: rgba(201, 196, 212, 0.15);
+  --es-title-fg: var(--text-primary);
+  --es-body-fg: var(--text-secondary);
+  --dl-term-fg: var(--text-primary);
+  --dl-detail-fg: var(--text-secondary);
+  --dl-rule: #e2e8f0;
   --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
-  --tb-head-bg: var(--neutral-100);
+  --tb-head-bg: #f5f4fa;
   /* 原本是 #6b6e78，量到 4.60:1 —— 只比 AA 的 4.5 高 0.10，而這是 12px、字距
      1.5px 的粗體灰字，讀起來是吃力的。改用系統既有的「次要但讀得到」那一階，
      不另外發明一個顏色。 */
   --tb-head-fg: var(--text-secondary);
-  --tb-head-border: var(--neutral-100);
+  --tb-head-border: #e2e8f0;
   --tb-row-border: var(--neutral-50);
-  --tb-cell-fg: #515353;
+  --tb-cell-fg: var(--text-secondary);
   /* Row fills. Same values the Checkbox page's Table Integration uses
      (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
      lighter of the two is hover, not a second selected state — Figma just
@@ -1526,7 +1546,7 @@
   --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
      leaving it a bare fill. Same value the Checkbox page uses. */
-  --tb-row-outline: var(--neutral-200);
+  --tb-row-outline: #e2e8f0;
   /* The frozen column has to occlude what scrolls under it, so unlike
      266:1839 — which is transparent because nothing scrolls in a mock — it
      takes the panel's own surface. --background was wrong here: that is the
@@ -1552,15 +1572,15 @@
 
      Scoped per :root/.dark/.light for the same forced-light-panel reason as the
      blocks above. */
-  --ac-radius: 12px;
+  --ac-radius: 8px;
+  --ac-open-radius: 16px;
   --ac-bg: #ffffff;
-  --ac-border: rgba(201, 196, 212, 0.2);
+  --ac-border: #e2e8f0;
   --ac-fg: var(--fc-anchor-grey);
   --ac-shadow: 0 0 #0000;
   --ac-hover-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-hover-fg: var(--brand-active);
-  --ac-hover-shadow: 0 10px 15px -3px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent),
-    0 4px 6px -4px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-hover-shadow: 0 0 #0000;
   /* Focus keeps the resting label colour in the file; only the shell moves. */
   --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
@@ -1568,7 +1588,7 @@
   --ac-open-bg: #ffffff;
   --ac-open-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-open-fg: var(--brand-active);
-  --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-open-shadow: 0 0 #0000;
   --ac-head-bg: linear-gradient(
     to right,
     color-mix(in srgb, var(--brand-active) 5%, transparent) 0%,
@@ -1577,11 +1597,12 @@
   --ac-head-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --ac-body-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ac-body-blur: 6px;
-  --ac-body-fg: #474552;
+  --ac-body-fg: var(--text-primary);
   /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
   --ac-disabled-radius: 8px;
-  --ac-disabled-border: rgba(210, 208, 220, 0.2);
-  --ac-disabled-fg: #737685;
+  --ac-disabled-border: #e2e8f0;
+  --ac-disabled-fg: var(--text-disabled);
+  --ac-disabled-icon: var(--text-disabled);
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
 
   /* ---- Card (Figma website 162:4700, library 97:1452) ----
@@ -1594,38 +1615,38 @@
      white. Rows nested inside a card get their own --cd-row-* treatment: on
      light they are opaque white lifted a single pixel off the card, on dark a
      deeper panel with a hairline and no lift. */
-  --cd-bg: rgba(255, 255, 255, 0.7);
+  --cd-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --cd-blur: 5px;
-  --cd-border: rgba(59, 46, 143, 0.05);
-  --cd-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 12px 0 rgba(0, 0, 0, 0.08);
-  --cd-title: #1a1a2e;
-  --cd-meta: #565670;
+  --cd-border: color-mix(in srgb, #5347a8 12%, transparent);
+  --cd-shadow: var(--depth-1);
+  --cd-title: var(--text-primary);
+  --cd-meta: var(--text-secondary);
   --cd-time: #6d6a7a;
   --cd-row-bg: #ffffff;
-  --cd-row-border: var(--neutral-200);
+  --cd-row-border: #e2e8f0;
   --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  --cd-bar-label: #4d4d4d;
+  --cd-bar-label: var(--text-secondary);
 
   /* ---- Chart card (Figma website 474:7329, library 363:2022) ----
      410:5557 / 410:5592 give the card its own shell — 12px corners and a single
      2px drop, lighter than the Card page's 24px glass panel — and its own axis,
      grid and legend inks. */
-  --ch-card-bg: #ffffff;
-  --ch-card-border: rgba(0, 0, 0, 0.08);
-  --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
-  --ch-title: #1a1c1c;
-  --ch-sub: #565670;
-  --ch-baseline: rgba(77, 77, 77, 0.2);
-  --ch-axis-y: #4d4d4d;
-  --ch-axis-x: #6b6878;
-  --ch-legend: #515353;
+  --ch-card-bg: var(--bg-surface);
+  --ch-card-border: #e2e8f0;
+  --ch-card-shadow: var(--depth-1);
+  --ch-title: var(--text-primary);
+  --ch-sub: var(--text-secondary);
+  --ch-baseline: #e1e1ea;
+  --ch-axis-y: var(--text-secondary);
+  --ch-axis-x: var(--text-tertiary);
+  --ch-legend: var(--text-secondary);
   /* 410:5657 / 410:5701 — a translucent plate over a 2.5px blur, not the
      opaque popover the tooltip was borrowing. */
-  --ch-tip-bg: rgba(255, 255, 255, 0.8);
+  --ch-tip-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --ch-tip-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --ch-tip-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08);
-  --ch-tip-label: #515353;
-  --ch-tip-fg: #1a1c1c;
+  --ch-tip-shadow: var(--depth-3);
+  --ch-tip-label: var(--text-secondary);
+  --ch-tip-fg: var(--text-primary);
   /* The radial gauge's ramp, and only that ramp — the bars and the pie keep the
      file's own. 455:7753 and 455:7777 both run #5347A8 → #7B68EE horizontally,
      and those two hexes are already tokens: --brand-active is #5347A8 and
@@ -1644,20 +1665,38 @@
   --ch-gauge2-to: var(--chart-2);
   /* The parting between pie slices is the card behind them, not a fixed white:
      455:7604 strokes with white and 455:7630 with #0F1426. */
-  --ch-slice-gap: #ffffff;
+  --ch-slice-gap: var(--bg-surface);
 }
 
 .dark,
 .dark [data-brand] {
+  /* SyncAI-Tokens SyncAI/Dark/depth-3、4：暗底上黑影看不見，浮層改用品牌光暈。depth-1、2 沿用淺色。 */
+  --depth-3: 0 0 80px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --depth-4: 0 0 80px 0 color-mix(in srgb, var(--brand-active) 8%, transparent), inset 0 0 12px 0 rgba(102, 89, 191, 0.15);
 
   /* Color 頁「中性色階」的暗色那一列。 */
   --bg-base: #0b0b14;
   --bg-surface: #161626;
   --text-primary: #f0f0f5;
   --text-secondary: #b0b0c4;
+  --text-tertiary: #8e96b0; /* SyncAI-Tokens text/tertiary */
+  /* SyncAI-Tokens 新增（2026-12-14 決定）：timeline/latest-text、calendar/outside-text、calendar/disabled-text、control/disabled-border、loading/success */
+  --timeline-latest-text: #d4a0a0;
+  --calendar-outside-text: #3d3b4d;
+  --control-disabled-border: #c3c6d6;
+  --loading-success: #ffffff;
+  --calendar-disabled-text: #334155;
+  --status-critical-on-tint: #ff6b6b;
+  --bg-inverse: rgba(255, 255, 255, 0.9);
+  --text-on-inverse: #161626;
+  --toast-neutral-bg: #ffffff;
+  --bg-header-glass: rgba(11, 11, 20, 0.72);
+  --chart-series-3: #10b981;
+  --chart-series-4: #f59e0b;
   /* 同上，暗色這一支往亮的方向調：在 --fill-disabled 上量到 3.83:1（原本 2.98:1）。 */
   --text-disabled: #83839c;
   --fill-disabled: #2a2a38;
+  --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
   /* ---- 文件站自己的外框（--fc-*）在深色下的對應值 ----
@@ -1667,7 +1706,7 @@
      --text-*，品牌字吃 --brand-active-tint，分隔線改成白色的低透明度
      （深色上的細線只能加光，不能加墨）。 */
   --fc-page-bg: var(--neutral-900);
-  --fc-hairline: rgba(255, 255, 255, 0.08);
+  --fc-hairline: color-mix(in srgb, #ffffff 10%, transparent);
   --fc-section-rule: rgba(255, 255, 255, 0.12);
   /* 深色底要再淺一階才追得上亮色那份的 4.5:1（--neutral-500 在 #0b0b14 上是
      3.9:1）。編號與標題的階差還在：標題是品牌淺階，比編號亮一倍。 */
@@ -1688,11 +1727,11 @@
   /* 亮色那邊 capsule 比頁面亮一階、邊界幾乎看不見；深色要維持同一種關係，
      所以底要站得住（面板色的九成，跟側邊欄同一階），邊只是收個口。 */
   --fc-capsule-bg: color-mix(in srgb, var(--neutral-800) 90%, transparent);
-  --fc-capsule-border: rgba(255, 255, 255, 0.08);
+  --fc-capsule-border: color-mix(in srgb, #ffffff 10%, transparent);
   --fc-placeholder: rgba(255, 255, 255, 0.14);
   --fc-plate-1: rgba(255, 255, 255, 0.06);
   --fc-plate-2: rgba(255, 255, 255, 0.10);
-  --fc-plate-3: rgba(255, 255, 255, 0.16);
+  --fc-plate-3: color-mix(in srgb, #ffffff 10%, transparent);
   --fc-plate-label: var(--brand-active-tint);
   --fc-elev-0: var(--neutral-900);
   --fc-elev-1: var(--neutral-800);
@@ -1730,43 +1769,43 @@
      --semantic-*-fill，兩個模式同值，所以壓在上面的字也就維持白（見 :root）。 */
   /* 授权推导的暗色主题（灰阶反转 + 品牌紫提亮，目标 WCAG AA） */
   --background: var(--neutral-900);
-  --foreground: var(--neutral-100);
+  --foreground: var(--text-primary);
   --card: var(--neutral-800);
-  --card-foreground: var(--neutral-100);
+  --card-foreground: var(--text-primary);
   --popover: var(--neutral-800);
-  --popover-foreground: var(--neutral-100);
+  --popover-foreground: var(--text-primary);
   --primary: var(--brand-active-dark);
   --primary-foreground: var(--neutral-900);
   --secondary: var(--neutral-700);
-  --secondary-foreground: var(--neutral-100);
+  --secondary-foreground: var(--text-primary);
   --muted: var(--neutral-700);
-  --muted-foreground: var(--neutral-400);
+  --muted-foreground: var(--text-tertiary);
   --accent: var(--neutral-700);
-  --accent-foreground: var(--neutral-100);
-  --destructive: #c97a7a;
+  --accent-foreground: var(--text-primary);
+  --destructive: var(--semantic-error);
   --destructive-foreground: var(--neutral-900);
   --border: rgba(255,255,255,0.10);
   --input: rgba(255,255,255,0.14);
-  --ring: var(--brand-active-dark);
+  --ring: var(--focus-outline);
 
   /* Badge "soft" tone — primary neutralizes to a glass chip on dark
      surfaces; semantic colors keep a readable desaturated tint. */
   --badge-primary-soft-bg: rgba(255, 255, 255, 0.1);
   --badge-primary-soft-fg: #ffffff;
-  --badge-success-soft-bg: rgba(79, 128, 92, 0.18);
-  --badge-success-soft-fg: #8ec5a0;
-  --badge-warning-soft-bg: rgba(212, 165, 32, 0.18);
-  --badge-warning-soft-fg: #d4b040;
-  --badge-error-soft-bg: rgba(175, 90, 90, 0.18);
-  --badge-error-soft-fg: #d4a0a0;
-  --badge-info-soft-bg: rgba(86, 118, 171, 0.18);
-  --badge-info-soft-fg: #8aaad4;
+  --badge-success-soft-bg: color-mix(in srgb, #4ade80 16%, transparent);
+  --badge-success-soft-fg: var(--semantic-success);
+  --badge-warning-soft-bg: color-mix(in srgb, #fbbf24 16%, transparent);
+  --badge-warning-soft-fg: var(--semantic-warning);
+  --badge-error-soft-bg: color-mix(in srgb, #ff5252 20%, transparent);
+  --badge-error-soft-fg: var(--status-critical-on-tint);
+  --badge-info-soft-bg: color-mix(in srgb, #60a5fa 16%, transparent);
+  --badge-info-soft-fg: var(--semantic-info);
 
   --chip-secondary-bg: rgba(255, 255, 255, 0.1);
   --chip-secondary-fg: #ffffff;
   --chip-secondary-bg-hover: rgba(255, 255, 255, 0.2);
   --chip-secondary-bg-active: rgba(255, 255, 255, 0.3);
-  --chip-secondary-fg-active: rgba(255, 255, 255, 0.7);
+  --chip-secondary-fg-active: var(--text-secondary);
 
   /* Chip 的語意底色（Figma › SyncAI Component Library › Chip ›
      Semantic Indicators 235:1463，量到的是 success #4f805c、error #af5a5a、
@@ -1775,13 +1814,13 @@
      二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
          亮色系（#4ade80 / #ff5252 / #60a5fa）。
      所以三個模式下都是同一組值。 */
-  --chip-success-bg: #4f805c;
-  --chip-error-bg: #af5a5a;
-  --chip-info-bg: #5676ab;
+  --chip-success-bg: var(--semantic-success-fill);
+  --chip-error-bg: var(--semantic-error-fill);
+  --chip-info-bg: var(--semantic-info-fill);
 
   --divider-color: rgba(255, 255, 255, 0.2);
 
-  --skeleton-bg: rgba(255, 255, 255, 0.1);
+  --skeleton-bg: #24223d; /* SyncAI-Tokens skeleton/base */
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
 
   /* The brand, lightened, rather than the brand's own lavender written out:
@@ -1791,7 +1830,7 @@
      follows the switch. */
   --avatar-fallback-bg: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
   --avatar-fallback-fg: #ffffff;
-  --avatar-overflow-bg: var(--neutral-700);
+  --avatar-overflow-bg: #2a2a38;
   --avatar-overflow-fg: #ffffff;
   --avatar-ring-color: var(--neutral-900);
   --avatar-status-online: #22c55e;
@@ -1810,33 +1849,34 @@
      Badge/Chip/Avatar above. */
   --cb-border: color-mix(in srgb, var(--brand-syncrobotic) 55%, transparent);
   --cb-overlay: rgba(255, 255, 255, 0.05);
-  --cb-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.4);
-  --cb-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.1);
+  --cb-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.08);
+  --cb-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.08);
   --cb-checked-bg: var(--brand-active);
   --cb-checked-fg: #ffffff;
-  --cb-checked-shadow: 0 0 7.5px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --cb-checked-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --cb-checked-inset: inset 0 0 #0000;
   --cb-indet-border: var(--brand-active);
   --cb-indet-overlay: rgba(255, 255, 255, 0.05);
   --cb-indet-fg: var(--brand-active);
-  --cb-indet-inset: inset 0 0 6px 0 rgba(178, 197, 255, 0.1);
-  --cb-lock-fg: #b2c5ff;
-  --cb-error-border: rgba(255, 82, 82, 0.5);
-  --cb-error-bg: rgba(255, 82, 82, 0.1);
+  --cb-indet-inset: inset 0 0 6px 1px rgba(178, 197, 255, 0.08);
+  --cb-lock-fg: var(--text-disabled);
+  --cb-disabled-border: #83839c;
+  --cb-error-border: color-mix(in srgb, #ff6b6b 45%, transparent);
+  --cb-error-bg: color-mix(in srgb, #ff5252 20%, transparent);
   --cb-error-dot: #ff5252;
   --cb-error-dot-shadow: 0 0 10px 0 #ba1a1a;
-  --cb-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  --cb-ring: var(--focus-outline);
   --cb-label-fg: #f0f0f5;
-  --cb-label-muted-fg: rgba(210, 208, 220, 0.6);
-  --cb-label-error-fg: rgba(255, 82, 82, 0.9);
+  --cb-label-muted-fg: var(--text-tertiary);
+  --cb-label-error-fg: var(--semantic-error);
   --cb-desc-fg: #b0b0c4;
   --cb-rule: rgba(255, 255, 255, 0.1);
   --cb-table-head-rule: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --cb-table-head-fg: #9da0a6;
+  --cb-table-head-fg: var(--text-tertiary);
   --cb-table-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --cb-table-cell-fg: #ffffff;
   --cb-table-row-hover-bg: rgba(255, 255, 255, 0.05);
-  --cb-table-row-selected-bg: rgba(255, 255, 255, 0.15);
+  --cb-table-row-selected-bg: color-mix(in srgb, #ffffff 10%, transparent);
   --cb-table-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
 
   /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
@@ -1849,20 +1889,20 @@
      Scoped per :root/.dark/.light for the same forced-light-panel reason as the
      blocks above. */
   --cbx-label-fg: #f0f0f5;
-  --cbx-label-disabled-fg: #71718a;
+  --cbx-label-disabled-fg: var(--text-disabled);
   --cbx-label-error-fg: #ff5252;
   --cbx-px: 21px;
   --cbx-border: color-mix(in srgb, var(--brand-tint-strong) 65%, transparent);
   --cbx-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-blur: 16px;
   --cbx-shadow: 0 0 #0000;
-  --cbx-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --cbx-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.08);
   --cbx-value-fg: #f0f0f5;
-  --cbx-placeholder-fg: rgba(255, 255, 255, 0.55);
-  --cbx-text-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  --cbx-placeholder-fg: var(--text-tertiary);
+  --cbx-text-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 8%, transparent);
   --cbx-disabled-border: rgba(255, 255, 255, 0.2);
-  --cbx-disabled-veil: rgba(0, 0, 0, 0.4);
-  --cbx-disabled-fg: #71718a;
+  --cbx-disabled-veil: var(--fill-disabled);
+  --cbx-disabled-fg: var(--text-disabled);
   --cbx-error-border: #ff5252;
   --cbx-error-fg: #ff5252;
   --cbx-error-inset: inset 0 0 #0000;
@@ -1873,16 +1913,16 @@
   --cbx-chips-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-chips-blur: 16px;
   --cbx-chips-shadow: 0 0 #0000;
-  --cbx-chips-ring: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --cbx-chips-ring: inset 0 0 20px 0 rgba(255, 255, 255, 0.08);
   --cbx-chip-pl: 17px;
   --cbx-chip-pr: 13px;
   --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 45%, transparent);
   --cbx-chip-border: color-mix(in srgb, var(--brand-tint-strong) 60%, transparent);
   --cbx-chip-fg: #f0f0f5;
   --cbx-chip-blur: 8px;
-  --cbx-chip-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 20%, transparent);
+  --cbx-chip-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --cbx-chip-remove-opacity: 0.9;
-  --cbx-add-fg: rgba(255, 255, 255, 0.6);
+  --cbx-add-fg: var(--text-tertiary);
   --cbx-hover-border: var(--brand-tint-strong);
   --cbx-hover-bg: linear-gradient(143.62deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
   --cbx-hover-fg: #f0f0f5;
@@ -1890,7 +1930,7 @@
   --cbx-open-border: var(--brand-tint-strong);
   --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-glow) 8%, transparent), 0 0 30px 0 color-mix(in srgb, var(--brand-glow) 8%, transparent);
   --cbx-list-bg: linear-gradient(134.63deg, color-mix(in srgb, var(--brand-active) 25%, transparent) 0%, rgba(11, 11, 20, 0.85) 100%);
-  --cbx-list-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --cbx-list-shadow: var(--depth-3);
   --cbx-item-fg: #ffffff;
   --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 60%, transparent);
   --cbx-item-hover-fg: #ffffff;
@@ -1924,18 +1964,18 @@
   --cal-bg: rgba(22, 22, 38, 0.4);
   --cal-border: rgba(255, 255, 255, 0.05);
   --cal-blur: 12px;
-  --cal-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-active) 25%, transparent);
+  --cal-shadow: var(--depth-3);
   --cal-caption-fg: #ffffff;
-  --cal-weekday-fg: var(--neutral-500);
-  --cal-day-fg: var(--neutral-300);
-  --cal-outside-fg: var(--neutral-600);
+  --cal-weekday-fg: var(--text-tertiary);
+  --cal-day-fg: var(--text-primary);
+  --cal-outside-fg: var(--calendar-outside-text);
   --cal-range-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --cal-range-fg: #ffffff;
   /* 2683:139 */
-  --cal-today-border: rgba(157, 149, 209, 0.4);
+  --cal-today-border: #4b4870;
   --cal-today-fg: #c7bfff;
   /* 2683:163 */
-  --cal-disabled-fg: #334155;
+  --cal-disabled-fg: var(--calendar-disabled-text);
   --cal-outside-opacity: 1;
   --cal-selected-shadow: 0 0 10px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
   --cal-selected-text-shadow: 0 0 12px rgba(199, 191, 255, 0.5);
@@ -1944,9 +1984,9 @@
      The file gives the dial no background of its own — it sits on the preview
      panel — so the popover here borrows the calendar's --cal-* panel instead,
      which a floating layer needs. */
-  --tp-shadow: 0 25px 50px 0 color-mix(in srgb, var(--brand-active) 25%, transparent);
-  --tp-label-fg: rgba(255, 255, 255, 0.8);
-  --tp-item-fg: var(--neutral-300);
+  --tp-shadow: var(--depth-3);
+  --tp-label-fg: var(--text-primary);
+  --tp-item-fg: var(--text-primary);
   --tp-selected-bg: color-mix(in srgb, var(--brand-active) 40%, transparent);
   --tp-selected-fg: #ffffff;
   --tp-sep-fg: var(--neutral-600);
@@ -1962,15 +2002,15 @@
   --fu-icon-fg: #ffffff;
   --fu-label-fg: #f0f0f5;
   /* #838393 壓在上傳區的 #222231 上是 4.22:1，12px 要 4.5。 */
-  --fu-hint-fg: var(--neutral-400);
-  --fu-row-bg: var(--neutral-700);
+  --fu-hint-fg: var(--text-tertiary);
+  --fu-row-bg: #2a2a38;
   --fu-row-border: rgba(255, 255, 255, 0.05);
   --fu-row-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
   --fu-tile-bg: color-mix(in srgb, var(--brand-active-tint) 10%, transparent);
   --fu-tile-fg: #ffffff;
   --fu-name-fg: #ffffff;
-  --fu-meta-fg: rgba(255, 255, 255, 0.5);
-  --fu-action-fg: rgba(255, 255, 255, 0.85);
+  --fu-meta-fg: var(--text-tertiary);
+  --fu-action-fg: var(--text-primary);
   --fu-track-bg: rgba(255, 255, 255, 0.1);
   --fu-progress: linear-gradient(to right, #7b68ee 0%, #c7bfff 50%, #7b68ee 100%);
   --fu-percent-fg: #ffffff;
@@ -1979,10 +2019,10 @@
   --fu-pending-bg: rgba(255, 255, 255, 0.05);
   --fu-pending-border: rgba(255, 255, 255, 0.1);
   --fu-pending-opacity: 0.4;
-  --fu-pending-meta-fg: rgba(255, 255, 255, 0.5);
+  --fu-pending-meta-fg: var(--text-tertiary);
   --fu-error-bg: rgba(255, 255, 255, 0.05);
   --fu-error-border: #ff5252;
-  --fu-error-tile-bg: rgba(255, 111, 99, 0.1);
+  --fu-error-tile-bg: color-mix(in srgb, #ff5252 20%, transparent);
   --fu-error-fg: #ff5252;
   --fu-retry-bg: color-mix(in srgb, var(--brand-active-tint) 10%, transparent);
   --fu-retry-fg: #ffffff;
@@ -2002,16 +2042,21 @@
   --in-active-bg: rgba(0, 0, 0, 0.35);
   --in-blur: 16px;
   --in-shadow: 0 0 #0000;
-  --in-inset: inset 0 0 20px 1px rgba(255, 255, 255, 0.05);
+  --in-inset: inset 0 0 20px 1px rgba(255, 255, 255, 0.08);
+  /* Figma Input 9:1216: shadows at 8%, focus = 2px border + 2px 50% outline. */
+  --in-hover-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --in-active-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --in-focus-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --in-focus-border: #dae2ff;
   --in-fg: #ffffff;
-  --in-placeholder: rgba(255, 255, 255, 0.55);
+  --in-placeholder: var(--text-tertiary);
   --in-label-fg: #f0f0f5;
-  --in-label-muted-fg: var(--neutral-400);
+  --in-label-muted-fg: var(--text-tertiary);
   /* 2681:136，暗色的那一支。量到 8.58:1。 */
-  --in-required-fg: #ff8a80;
+  --in-required-fg: var(--semantic-error);
   /* 2681:267 */
   --in-hint-fg: #b0b0c4;
-  --in-helper-fg: rgba(255, 255, 255, 0.55);
+  --in-helper-fg: var(--text-tertiary);
   --in-disabled-border: rgba(255, 255, 255, 0.2);
   --in-disabled-overlay: var(--fill-disabled);
   --in-disabled-fg: var(--text-disabled);
@@ -2023,6 +2068,7 @@
 
   /* Radio — library 20:13493, dark half. */
   --rd-border: var(--neutral-300);
+  --rd-disabled-border: var(--control-disabled-border); /* Figma Radio Disabled 20:14574 / 20:14600 */
   --rd-bg: transparent;
   --rd-shadow: 0 0 #0000;
   --rd-checked-border: var(--brand-glow);
@@ -2036,10 +2082,10 @@
   --rd-hover-bg: color-mix(in srgb, var(--brand-active-dark) 10%, transparent);
   --rd-hover-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active-dark) 8%, transparent);
   --rd-error-border: #ff5252;
-  --rd-error-bg: rgba(255, 82, 82, 0.2);
+  --rd-error-bg: color-mix(in srgb, #ff5252 20%, transparent);
   --rd-error-dot-shadow: 0 0 15px 0 rgba(255, 82, 82, 0.3);
-  --rd-focus-ring: color-mix(in srgb, var(--brand-glow) 50%, transparent);
-  --rd-label-disabled-fg: #8f8fa8;
+  --rd-focus-ring: var(--focus-outline);
+  --rd-label-disabled-fg: var(--text-disabled);
 
   /* Select — 75:2582, dark half. */
   --sel-px: 21px;
@@ -2051,14 +2097,14 @@
   );
   --sel-blur: 16px;
   --sel-shadow: 0 0 #0000;
-  --sel-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --sel-inset: inset 0 0 #0000;
   --sel-fg: #ffffff;
-  --sel-placeholder: rgba(255, 255, 255, 0.55);
-  --sel-label-fg: rgba(240, 240, 245, 0.9);
-  --sel-label-muted-fg: #71718a;
-  --sel-disabled-bg: rgba(0, 0, 0, 0.4);
+  --sel-placeholder: var(--text-tertiary);
+  --sel-label-fg: var(--text-primary);
+  --sel-label-muted-fg: var(--text-tertiary);
+  --sel-disabled-bg: var(--fill-disabled);
   --sel-disabled-border: rgba(255, 255, 255, 0.2);
-  --sel-disabled-fg: rgba(255, 255, 255, 0.9);
+  --sel-disabled-fg: var(--text-disabled);
   --sel-error: #ff5252;
   --sel-error-inset: inset 0 0 #0000;
   --sel-badge-bg: color-mix(in srgb, var(--brand-active) 85%, #ffffff);
@@ -2070,26 +2116,26 @@
   --sel-check-border: rgba(255, 255, 255, 0.2);
   --sel-helper-size: 12px;
   --sel-helper-tracking: -0.25px;
-  --sel-value-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 50%, transparent);
+  --sel-value-shadow: 0 0 12px color-mix(in srgb, var(--brand-glow) 8%, transparent);
   /* Hover — 20:10736. */
   --sel-hover-border: var(--brand-glow);
   --sel-hover-blur: 16px;
   --sel-hover-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
-  --sel-hover-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  --sel-hover-inset: inset 0 0 #0000;
   --sel-hover-fg: #f0f0f5;
   /* Focused — 20:10739. */
   --sel-focus-border: var(--brand-glow);
   --sel-focus-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
-  --sel-focus-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  --sel-focus-inset: inset 0 0 #0000;
   /* Dark needs a ring the file does not draw. Its focus border only goes from
      the brand at 65% to the brand at 100% — 1.93:1 between the two states,
      against the 3:1 WCAG 2.4.11 asks for — and the drop it pairs that with is
      black, so it disappears against the panel. The ring restores the change
      the light border makes on its own. */
-  --sel-focus-ring: 2px solid var(--brand-glow);
+  --sel-focus-ring: 2px solid var(--focus-outline);
   /* Expanded — 20:10738. */
   --sel-open-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
-  --sel-open-inset: inset 0 0 20px 0 rgba(0, 0, 0, 0.08);
+  --sel-open-inset: inset 0 0 #0000;
   --sel-panel-bg: transparent;
   --sel-panel-bg-image: linear-gradient(
     134.77deg,
@@ -2097,7 +2143,7 @@
     rgba(11, 11, 20, 0.85) 100%
   );
   --sel-panel-blur: 16px;
-  --sel-panel-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-panel-shadow: var(--depth-3);
   --sel-item-fg: #ffffff;
   --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 40%, transparent);
   --sel-item-active-fg: #ffffff;
@@ -2106,11 +2152,11 @@
   /* Check Select expanded — 25:2750. */
   --sel-check-panel-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
   --sel-check-panel-blur: 16px;
-  --sel-check-panel-shadow: 0 0 40px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-panel-shadow: var(--depth-3);
   --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --sel-check-title-fg: #ffffff;
   --sel-check-title-active-fg: #ffffff;
-  --sel-check-caption-fg: rgba(255, 255, 255, 0.9);
+  --sel-check-caption-fg: var(--text-primary);
   --sel-check-caption-opacity: 1;
   --sel-check-caption-active-opacity: 1;
   --sel-box-border: color-mix(in srgb, var(--brand-glow) 65%, transparent);
@@ -2214,17 +2260,17 @@
     rgba(255, 255, 255, 0.48) 0%,
     rgba(255, 255, 255, 0) 60%
   );
-  --sw-track-error: #ff6f63;
-  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --sw-track-error: var(--semantic-error);
+  --sw-focus-ring: 0 0 0 2px var(--focus-outline);
   --sw-row-bg: transparent;
   --sw-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
   --sw-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
   --sw-label-fg: #f0f0f5;
-  --sw-label-muted-fg: #71718a;
+  --sw-label-muted-fg: var(--text-tertiary);
   --sw-label-error-fg: #ff5252;
   --sw-desc-fg: #b0b0c4;
   --rd-title-fg: #f0f0f5;
-  --rd-desc-fg: rgba(255, 255, 255, 0.9);
+  --rd-desc-fg: var(--text-primary);
   --rd-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
   --rd-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
   --rd-card-shadow: 0 0 #0000;
@@ -2232,7 +2278,7 @@
   --rd-card-idle-border: rgba(255, 255, 255, 0.05);
   --rd-card-idle-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
 
-  --card-hairline: rgba(255, 255, 255, 0.08);
+  --card-hairline: color-mix(in srgb, #ffffff 10%, transparent);
 
   --progress-track: rgba(255, 255, 255, 0.05);
   /* Dark runs one step brighter — 360:7677 is #7B68EE → #C7BFFF → #7B68EE. The
@@ -2252,9 +2298,9 @@
   --progress-circular-from: var(--progress-bright);
   --progress-circular-to: var(--brand-lavender);
   --progress-circular-label: #ffffff;
-  --progress-label-fg: rgba(255, 255, 255, 0.6);
+  --progress-label-fg: var(--text-tertiary);
   --progress-value-fg: #ffffff;
-  --progress-caption-fg: rgba(255, 255, 255, 0.6);
+  --progress-caption-fg: var(--text-tertiary);
 
   --spinner-overlay-bg: rgba(11, 11, 20, 0.6);
 
@@ -2271,63 +2317,63 @@
   --statistic-gradient-border: rgba(255, 255, 255, 0.1);
   /* 491:7933 carries no drop at all. */
   --statistic-gradient-shadow: 0 0 #0000;
-  --statistic-label-fg: rgba(240, 240, 245, 0.7);
+  --statistic-label-fg: var(--text-secondary);
   --statistic-value-fg: #f0f0f5;
   --statistic-meta-fg: #b0b0c4;
   --statistic-spark: var(--brand-active);
   /* 釘在原本解析出來的值：--semantic-* 在暗色被改寫成亮版之後，這兩顆
      趨勢片不跟著變亮，維持它自己那張圖的樣子。 */
-  --statistic-trend-up-bg: #4f805c;
-  --statistic-trend-down-bg: #c0392b;
+  --statistic-trend-up-bg: var(--semantic-success-fill);
+  --statistic-trend-down-bg: var(--semantic-error-fill);
 
   --timeline-connector: var(--neutral-600);
   --timeline-node-bg: var(--neutral-800);
-  --timeline-node-border: var(--neutral-600);
+  --timeline-node-border: color-mix(in srgb, #ffffff 20%, transparent);
   --timeline-done-bg: #4ade80;
   --timeline-done-fg: #ffffff;
   /* Dark drops the brand for plain white here, 493:8784. */
   --timeline-active-halo: rgba(255, 255, 255, 0.2);
   --timeline-active-dot: #ffffff;
   --timeline-title-fg: #f0f0f5;
-  --timeline-time-fg: #b4a8e8;
+  --timeline-time-fg: #c7bfff;
   --timeline-body-fg: #b0b0c4;
-  --timeline-bullet-fg: var(--neutral-400);
-  --timeline-pill-bg: var(--neutral-700);
-  --timeline-pill-fg: var(--neutral-400);
+  --timeline-bullet-fg: var(--text-tertiary);
+  --timeline-pill-bg: #2a2a38;
+  --timeline-pill-fg: var(--text-tertiary);
   --timeline-pill-current-bg: #ffffff;
   --timeline-pill-current-fg: var(--neutral-900);
-  --timeline-latest-fg: #d4a0a0;
+  --timeline-latest-fg: var(--timeline-latest-text);
 
   /* Dark keeps the green but lifts it, and hands "in progress" to white
      rather than the brand — 1449:50 fills the node white with a dark number,
      and 1449:71 runs its connector in grey. Hover and pressed both brighten
      here, where light's deepen. */
-  --stepper-completed-bg: #5e8669;
-  --stepper-completed-bg-hover: #6ea57d;
-  --stepper-completed-bg-active: #78b98c;
+  --stepper-completed-bg: var(--semantic-success-fill);
+  --stepper-completed-bg-hover: color-mix(in srgb, var(--semantic-success-fill) 88%, #f1dfff);
+  --stepper-completed-bg-active: color-mix(in srgb, var(--semantic-success-fill) 82%, #f1dfff);
   --stepper-completed-fg: #ffffff;
   --stepper-current-bg: #f0f0f5;
   --stepper-current-bg-hover: #c2c3c7;
   --stepper-current-bg-active: #ffffff;
   --stepper-current-fg: var(--neutral-900);
   --stepper-upcoming-bg: var(--neutral-800);
-  --stepper-upcoming-border: var(--neutral-700);
-  --stepper-upcoming-fg: #8a89a6;
+  --stepper-upcoming-border: color-mix(in srgb, #ffffff 10%, transparent);
+  --stepper-upcoming-fg: var(--text-tertiary);
   --stepper-line-completed: #4f805c;
   --stepper-line-current: #6d7079;
   --stepper-line-upcoming: var(--neutral-700);
   --stepper-title-completed-fg: #5e8669;
   --stepper-title-current-fg: #f0f0f5;
-  --stepper-title-upcoming-fg: #8a89a6;
+  --stepper-title-upcoming-fg: var(--text-tertiary);
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Dark hands the accent to white and keeps the brand for the line it draws
      under a hovered tab (about 40% there, where light takes 50%). */
-  --tab-fg: rgba(255, 255, 255, 0.6);
-  --tab-hover-fg: rgba(255, 255, 255, 0.85);
+  --tab-fg: var(--text-tertiary);
+  --tab-hover-fg: var(--text-primary);
   --tab-active-fg: #ffffff;
   --tab-hover-line: color-mix(in srgb, var(--brand-active) 40%, transparent);
   --tab-capsule-hover-bg: rgba(255, 255, 255, 0.1);
-  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-ring: var(--focus-outline);
   --tab-active-line: linear-gradient(
     90deg,
     var(--brand-active) 0%,
@@ -2336,7 +2382,7 @@
   );
   /* The capsule's edge is barely there on dark — white at 60% was drawing a
      bright ring where the file leaves a hairline you have to look for. */
-  --tab-track-bg: rgba(255, 255, 255, 0.04);
+  --tab-track-bg: color-mix(in srgb, #ffffff 5%, transparent);
   --tab-track-border: rgba(255, 255, 255, 0.06);
   --tab-track-line: rgba(255, 255, 255, 0.1);
 
@@ -2346,19 +2392,19 @@
   /* 389:10158 frosts to #0e121d over the page's own ground (now #0b0b14,
      --neutral-900); stated with an
      alpha so it still reads as glass over a hero rather than a flat slab. */
-  --tbar-glass-bg: rgba(11, 11, 20, 0.72);
-  --tbar-link-fg: rgba(255, 255, 255, 0.8);
+  --tbar-glass-bg: var(--bg-header-glass);
+  --tbar-link-fg: var(--text-primary);
   /* 312:5192 — white at half, which reads as a dim rather than a lift; it is
      what the file draws. */
-  --tbar-link-hover-fg: rgba(255, 255, 255, 0.5);
+  --tbar-link-hover-fg: var(--text-tertiary);
   --tbar-icon-hover-fg: #ffffff;
-  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-focus-ring: var(--focus-outline);
   --tbar-link-active-fg: #ffffff;
   --tbar-link-active-line: #ffffff;
   --tbar-icon-hover-bg: rgba(255, 255, 255, 0.1);
   --tbar-title-fg: #ffffff;
-  --tbar-chip-fg: #e5e1ea;
-  --tbar-chip-border: rgba(157, 149, 209, 0.65);
+  --tbar-chip-fg: var(--text-primary);
+  --tbar-chip-border: color-mix(in srgb, #9d95d1 50%, transparent);
   --tbar-chip-bg: linear-gradient(
     118deg,
     rgba(83, 71, 168, 0.25) 0%,
@@ -2372,13 +2418,13 @@
   --scrollbar-track: transparent;
 
   /* ---- Command Palette ---- (2469:284 / 2469:493 / 2469:716) */
-  --cmd-surface: #1a1535;
+  --cmd-surface: #24204a;
   /* 深色的外框是品牌紫的三成，線是白的 8% —— 兩個不同值，所以 --cmd-divider
      不能直接吃 --cmd-border。 */
   --cmd-border: color-mix(in srgb, var(--brand-syncrobotic) 30%, transparent);
-  --cmd-divider: rgba(255, 255, 255, 0.08);
-  --cmd-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4);
-  --cmd-footer-bg: rgba(255, 255, 255, 0.03);
+  --cmd-divider: color-mix(in srgb, #ffffff 10%, transparent);
+  --cmd-shadow: var(--depth-4);
+  --cmd-footer-bg: color-mix(in srgb, #ffffff 5%, transparent);
   --cmd-footer-fg: var(--text-secondary);
   --cmd-placeholder: var(--text-secondary);
   --cmd-heading: var(--text-secondary);
@@ -2393,10 +2439,10 @@
      起來只是另一塊面板。 */
   --cmd-active-bg: transparent;
   --cmd-active-img: linear-gradient(180deg, rgba(83, 71, 168, 0.18) 0%, rgba(83, 71, 168, 0.07) 100%);
-  --cmd-active-border: rgba(157, 149, 209, 0.65);
+  --cmd-active-border: color-mix(in srgb, #9d95d1 50%, transparent);
   --cmd-active-shadow: 0 0 #0000;
   --cmd-active-blur: 16px;
-  --cmd-active-title: #b8afff;
+  --cmd-active-title: #c7bfff;
   --cmd-active-desc: var(--text-secondary);
 
   --cmd-kbd-bg: rgba(255, 255, 255, 0.06);
@@ -2406,23 +2452,23 @@
   --cmd-fade: linear-gradient(180deg, rgba(26, 21, 53, 0) 0%, #1a1535 100%);
 
   /* ---- Notification Center ---- (640:3563) */
-  --nc-surface: #1e1a36;
-  --nc-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.08);
+  --nc-surface: #1e1e33;
+  --nc-shadow: var(--depth-4);
   --nc-title-fg: var(--text-primary);
-  --nc-action-fg: rgba(255, 255, 255, 0.8);
+  --nc-action-fg: var(--text-primary);
   --nc-action-hover-bg: rgba(255, 255, 255, 0.06);
-  --nc-divider: rgba(255, 255, 255, 0.15);
+  --nc-divider: color-mix(in srgb, #ffffff 12%, transparent);
   /* 頁尾在深色是白的，不是品牌紫：#5347a8 壓在 #1e1a36 上只有 2.2:1。 */
   --nc-footer-fg: #ffffff;
 
-  --nc-card-unread-bg: #2a2446;
+  --nc-card-unread-bg: #24204a;
   --nc-card-unread-border: rgba(255, 255, 255, 0.05);
-  --nc-card-read-bg: #1e1a36;
+  --nc-card-read-bg: #1e1e33;
   --nc-card-read-border: transparent;
   --nc-card-fg: var(--text-primary);
   --nc-card-desc-fg: var(--text-secondary);
   --nc-card-read-desc-fg: var(--text-secondary);
-  --nc-card-time-fg: #94a3b8;
+  --nc-card-time-fg: var(--text-tertiary);
   /* 深色的細線與反饋只能加光，所以這裡疊的是白，不是品牌紫。 */
   --nc-card-hover-wash: rgba(255, 255, 255, 0.06);
   --nc-card-active-wash: rgba(255, 255, 255, 0.12);
@@ -2437,18 +2483,20 @@
   --dlg-surface: var(--neutral-800);
   --dlg-border: rgba(255, 255, 255, 0.1);
   --dlg-blur: 30px;
-  --dlg-shadow: 0 0 40px color-mix(in srgb, var(--brand-active) 25%, transparent);
-  --dlg-shadow-lg: 0 0 40px color-mix(in srgb, var(--brand-active) 25%, transparent);
+  /* 197:791 / 355:215: an 8% brand glow, and the dialog a lavender inner rim. */
+  --dlg-shadow: var(--depth-4);
+  --dlg-shadow-lg: var(--dlg-shadow);
+  --drw-shadow: var(--depth-3);
   --dlg-title: #f0f0f5;
   --dlg-body: #b0b0c4;
-  --dlg-divider: rgba(255, 255, 255, 0.08);
+  --dlg-divider: color-mix(in srgb, #ffffff 10%, transparent);
   /* Dark's panels are opaque, so the scrim can be as deep as it likes. */
   --scrim: rgba(11, 11, 20, 0.55);
   --scrim-strong: rgba(11, 11, 20, 0.85);
 
   /* ---- Drawer ---- (355:1839) */
   --drw-surface: var(--neutral-800);
-  --drw-divider: #403d54;
+  --drw-divider: color-mix(in srgb, #ffffff 20%, transparent);
   --drw-title: #f0f0f5;
   /* The file leaves #515353 in the dark variant too, which on this panel is
      barely legible; dark takes the secondary white the rest of the system
@@ -2468,33 +2516,33 @@
   --lo-scrim-blur: 0px;
   --lo-bloom: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(83, 71, 168, 0.12), rgba(15, 11, 38, 0));
   --lo-card-bg: rgba(255, 255, 255, 0.05);
-  --lo-card-border: rgba(139, 127, 245, 0.25);
-  --lo-card-shadow: none;
+  --lo-card-border: #4b4870;
+  --lo-card-shadow: var(--depth-3);
   --lo-ring-outer: rgba(139, 127, 245, 0.65);
   --lo-ring-mid: #8b7ff5;
   --lo-ring-inner: #c4b5fd;
   --lo-dot: #8b7ff5;
   --lo-label: #ffffff;
-  --lo-success-bg: #ffffff;
-  --lo-success-border: #ffffff;
+  --lo-success-bg: var(--loading-success);
+  --lo-success-border: var(--loading-success);
   --lo-success-check: #403c59;
 
   --an-track-bg: rgba(0, 0, 0, 0.4);
   --an-track-border: rgba(255, 255, 255, 0.05);
   /* 418:14682 carries no drop on dark. */
   --an-track-shadow: 0 0 #0000;
-  --an-tab-fg: rgba(255, 255, 255, 0.55);
+  --an-tab-fg: var(--text-tertiary);
   --an-rail: rgba(255, 255, 255, 0.1);
   /* 418:14722 sets #7B8EA8, a steel blue that belongs to no family here —
      every other dark secondary in the system is this lavender grey. */
   --an-item-fg: #b0b0c4;
   --an-item-active-fg: #ffffff;
   --an-marker: var(--brand-active);
-  --an-marker-glow: 0 0 8px 0 var(--brand-active);
+  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   /* The file puts these 20% apart — 80% against full — which is not enough
      to read as "you are here". The resting link drops to the 55% the capsule
      track's own inactive tab uses, so the active one stands clear. */
-  --an-link-fg: rgba(255, 255, 255, 0.55);
+  --an-link-fg: var(--text-tertiary);
   --an-link-active-fg: #ffffff;
   /* 5% white over --neutral-900 lands on #171d2b, which is what the file
      renders (312:4730) — the surface colour is right. What the file cannot
@@ -2510,16 +2558,14 @@
      89% of #191e2d composites to #171d2c over the panel and stays dark
      anywhere else, while the 11% left keeps the blur worth having. */
   --menu-surface-bg: rgba(22, 22, 38, 0.89);
-  --menu-surface-border: rgba(255, 255, 255, 0.14);
+  --menu-surface-border: color-mix(in srgb, #ffffff 12%, transparent);
   /* 403:12739 blurs harder on dark — there is more behind it to soften. */
   --menu-surface-blur: 20px;
   /* Dark needs the cast shadow to do the work light gets from contrast: a
      deep, wide pool that darkens the panel under the menu, plus a 1px inner
      highlight along the top edge — the lit rim that reads as glass. */
-  --menu-surface-shadow:
-    0 18px 44px -12px rgba(0, 0, 0, 0.75), 0 4px 12px -6px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
-  --menu-item-fg: rgba(255, 255, 255, 0.8);
+  --menu-surface-shadow: var(--depth-3);
+  --menu-item-fg: var(--text-primary);
   /* The dark half of the same matrix: hover is #1d2044, the brand at 20% —
      twice light's, since the same 10% would vanish against the panel. */
   --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
@@ -2529,35 +2575,35 @@
   --menu-item-active-fg: #ffffff;
   /* Flat, not a mix: 312:3881 draws #55557d, which is lighter than any blend
      of the brand into this background would land. */
-  --menu-item-ring: #55557d;
+  --menu-item-ring: var(--focus-outline);
   /* The file gives no dark divider; this is the hairline its own surface
      border uses, which is the family the rest of the dark scope is in. */
   --menu-separator: rgba(255, 255, 255, 0.1);
-  --menu-label-fg: rgba(255, 255, 255, 0.5);
+  --menu-label-fg: var(--text-tertiary);
   --tree-shell-bg: var(--neutral-800);
   --tree-shell-border: rgba(255, 255, 255, 0.05);
   --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
-  --tree-label-fg: rgba(255, 255, 255, 0.9);
-  --tree-meta-fg: rgba(255, 255, 255, 0.7);
+  --tree-label-fg: var(--text-primary);
+  --tree-meta-fg: var(--text-secondary);
   /* Dark drops the 80% — 866:11899 carries the chevron at full white. */
   --tree-chevron: #ffffff;
   --tree-hover-bg: rgba(255, 255, 255, 0.1);
-  --tree-hover-fg: rgba(255, 255, 255, 0.8);
+  --tree-hover-fg: var(--text-primary);
   --tree-selected-bg: rgba(255, 255, 255, 0.2);
   --tree-selected-fg: #ffffff;
   --tree-selected-accent: #ffffff;
 
   --chart-1: var(--primary);
   --chart-2: var(--brand-chart-2);
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
+  --chart-3: var(--chart-series-3);
+  --chart-4: var(--chart-series-4);
   /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
      gauge all read it, so one token moves them together per brand. Series 2-4
      have no per-brand value: the file labels all three palettes #06B6D4,
      #10B981, #F59E0B. */
   --chart-1-bright: var(--brand-chart-bright-dark);
   --chart-grid: rgba(255, 255, 255, 0.1);
-  --chart-track: var(--neutral-600);
+  --chart-track: #2a2a3a;
 
   /* ---- Table (website 188:6444 / library 107:930) ----
      Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
@@ -2570,8 +2616,8 @@
   /* See :root. */
   /* See :root. */
   /* See :root. */
-  --ls-title-fg: #f0f0ff;
-  --ls-body-fg: #c8c8dc;
+  --ls-title-fg: var(--text-primary);
+  --ls-body-fg: var(--text-secondary);
   --ls-meta-fg: var(--text-secondary);
   --ls-card-border: rgba(255, 255, 255, 0.1);
   --ls-card-bg: var(--neutral-800);
@@ -2581,32 +2627,32 @@
      contact; 116:411 lifts the row to #2a2446 under 12% white (= #443e5c) and
      adds the lilac hairline, and 115:2330 takes the card to 10% white. */
   --ls-row-hover-bg: rgba(255, 255, 255, 0.05);
-  --ls-row-active-bg: #443e5c;
+  --ls-row-active-bg: color-mix(in srgb, #f1dfff 18%, transparent);
   --ls-row-active-ring: #9d95d1;
-  --ls-row-active-title: #c4b5fd;
-  --ls-card-hover-bg: var(--neutral-700);
+  --ls-row-active-title: #c7bfff;
+  --ls-card-hover-bg: color-mix(in srgb, #f1dfff 12%, transparent);
   --ls-card-hover-border: rgba(255, 255, 255, 0.05);
   --ls-card-hover-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
   --ls-card-active-bg: rgba(255, 255, 255, 0.1);
-  --ls-card-active-border: rgba(157, 149, 209, 0.6);
+  --ls-card-active-border: color-mix(in srgb, #9d95d1 50%, transparent);
   --ls-card-active-shadow: 0 4px 40px 0 rgba(83, 71, 168, 0.08);
   --es-tile-bg: var(--neutral-800);
   --es-glyph: var(--text-secondary);
-  --es-title-fg: #f0f0ff;
+  --es-title-fg: var(--text-primary);
   --es-body-fg: #b0b0c4;
-  --dl-term-fg: #f0f0ff;
+  --dl-term-fg: var(--text-primary);
   --dl-detail-fg: #b0b0c4;
   --dl-rule: rgba(255, 255, 255, 0.1);
-  --dl-lead-fg: #6b7086;
+  --dl-lead-fg: var(--text-tertiary);
   --dl-accent-fg: var(--brand-active-dark);
   --tb-head-bg: var(--neutral-800);
   --tb-head-fg: var(--text-secondary);
-  --tb-head-border: var(--neutral-600);
+  --tb-head-border: color-mix(in srgb, #ffffff 20%, transparent);
   --tb-row-border: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --tb-cell-fg: #f0f0f5;
   /* See :root. On dark the tints are white rather than brand. */
   --tb-row-hover-bg: rgba(255, 255, 255, 0.05);
-  --tb-row-selected-bg: rgba(255, 255, 255, 0.15);
+  --tb-row-selected-bg: color-mix(in srgb, #ffffff 10%, transparent);
   /* See :root. */
   --tb-row-outline: color-mix(in srgb, var(--brand-active) 20%, transparent);
   /* See :root. */
@@ -2614,45 +2660,45 @@
   --tb-frozen-bg: var(--neutral-900);
   --tb-frozen-shadow: inset -10px 0 18px -10px rgba(0, 0, 0, 0.55);
 
-  --breadcrumb-link-fg: rgba(255, 255, 255, 0.7);
+  --breadcrumb-link-fg: var(--text-secondary);
   --breadcrumb-current-fg: #ffffff;
-  --breadcrumb-separator-fg: #8e8d9c;
-  --breadcrumb-ellipsis-bg: rgba(232, 232, 232, 0.1);
+  --breadcrumb-separator-fg: var(--text-tertiary);
+  --breadcrumb-ellipsis-bg: color-mix(in srgb, #f1dfff 12%, transparent);
   /* 20% on dark, like the menu rows: the same 10% disappears against the
      panel. */
   --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --breadcrumb-ellipsis-fg: #787583;
+  --breadcrumb-ellipsis-fg: var(--text-tertiary);
   /* Pressed, in the register Button's Link variant uses for the same job:
      light shifts hue down the brand ramp, dark shifts white's opacity. */
-  --breadcrumb-pressed-fg: rgba(255, 255, 255, 0.6);
+  --breadcrumb-pressed-fg: var(--text-tertiary);
   /* ---- Pagination (website 338:5708 / library 245:401) ---- */
-  --pg-item-fg: rgba(255, 255, 255, 0.8);
+  --pg-item-fg: var(--text-primary);
   /* White, not the brand: 245:1610's dark hover reads #1b2335 over the panel,
      which is white at 5%. */
   --pg-item-hover-bg: rgba(255, 255, 255, 0.05);
-  --pg-item-ring: #55557d;
-  --pg-meta-fg: rgba(255, 255, 255, 0.5);
+  --pg-item-ring: var(--focus-outline);
+  --pg-meta-fg: var(--text-tertiary);
   /* ---- Sidebar (website 394:10728 / library 302:924) ---- */
-  --sb-item-fg: rgba(255, 255, 255, 0.6);
+  --sb-item-fg: var(--text-tertiary);
   /* 0.45 疊在 #161626 上量到 4.49:1，差 0.01 過不了 AA；0.47 肉眼分不出來，
      但父／子的階差還在（0.6 對 0.47）。 */
-  --sb-nested-fg: rgba(255, 255, 255, 0.47);
+  --sb-nested-fg: var(--text-tertiary);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sb-item-active-fg: #ffffff;
-  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --sb-toggle-hover-bg: rgba(255, 255, 255, 0.13);
-  --sb-toggle-active-bg: rgba(255, 255, 255, 0.28);
+  --sb-item-ring: var(--focus-outline);
+  --sb-toggle-hover-bg: color-mix(in srgb, #f1dfff 12%, transparent);
+  --sb-toggle-active-bg: color-mix(in srgb, #f1dfff 18%, transparent);
 
-  --tooltip-bg: rgba(255, 255, 255, 0.9);
-  --tooltip-fg: var(--neutral-800);
-  --tooltip-border: rgba(201, 196, 212, 0.15);
+  --tooltip-bg: var(--bg-inverse);
+  --tooltip-fg: var(--text-on-inverse);
+  --tooltip-border: #313142;
   --tooltip-arrow: #e7e8ea;
 
   /* Dark inverts the chip the other way: white, with the page's own ink on it
      (sampled off 325:4607). */
   --toast-border: var(--alert-border);
-  --toast-simple-bg: #ffffff;
-  --toast-simple-fg: var(--neutral-900);
+  --toast-simple-bg: var(--toast-neutral-bg);
+  --toast-simple-fg: var(--text-on-inverse);
 
   /* Inline Alert — desaturated tint per semantic hue, same reasoning as
      Badge's dark "soft" tone above. */
@@ -2662,7 +2708,7 @@
   --alert-title-fg: #f0f0f5;
   /* 0.7 疊在語意色最暗的那張底（警示的 #32270b）上是 4.15:1；0.8 補到 4.8，
      跟標題（不透明）之間的階差還在。 */
-  --alert-description-fg: rgba(176, 176, 196, 0.8);
+  --alert-description-fg: var(--text-tertiary);
   /* The dismiss inherited the page's ink on dark, which on a fill this deep
      was all but invisible. */
   --alert-close-fg: #f0f0f5;
@@ -2675,9 +2721,9 @@
   --alert-warning-bg: rgba(54, 42, 10, 0.9);
   --alert-warning-fg: #fbbf24;
   --alert-error-bg: rgba(55, 19, 20, 0.9);
-  --alert-error-fg: #ff5252;
+  --alert-error-fg: var(--status-critical-on-tint);
   --alert-neutral-bg: rgba(255, 255, 255, 0.06);
-  --alert-neutral-fg: rgba(255, 255, 255, 0.85);
+  --alert-neutral-fg: var(--text-primary);
   /* On these deep tints the vivid hue reads as a second colour competing with
      the words; dark's glyph is white, like its heading. */
   --alert-info-icon-fg: #ffffff;
@@ -2686,7 +2732,7 @@
   --alert-error-icon-fg: #ffffff;
   --alert-neutral-icon-fg: #ffffff;
   --alert-hint-bg: rgba(255, 255, 255, 0.04);
-  --alert-hint-border: rgba(255, 255, 255, 0.08);
+  --alert-hint-border: color-mix(in srgb, #ffffff 10%, transparent);
   /* The brand purple has nothing to sit against on 4% of white; dark's hint
      glyph is plain white. */
   --alert-hint-icon-fg: #ffffff;
@@ -2706,7 +2752,7 @@
      reason; --brand-glow lightened 10% lands on #a69fd6, dOK 0.0087 - closer
      than the Radio page's accepted #7b6fce -> --brand-tint-strong at 0.0185. */
   --ac-bg: var(--neutral-800);
-  --ac-border: var(--neutral-700);
+  --ac-border: color-mix(in srgb, #ffffff 10%, transparent);
   --ac-fg: #ffffff;
   --ac-shadow: 0 0 #0000;
   --ac-hover-border: color-mix(in srgb, var(--brand-active) 40%, transparent);
@@ -2730,7 +2776,8 @@
   --ac-body-blur: 12px;
   --ac-body-fg: #ffffff;
   --ac-disabled-border: rgba(255, 255, 255, 0.2);
-  --ac-disabled-fg: rgba(255, 255, 255, 0.9);
+  --ac-disabled-fg: var(--text-disabled);
+  --ac-disabled-icon: rgba(255, 255, 255, 0.9);
   --ac-disabled-wash: rgba(0, 0, 0, 0.4);
 
   /* ---- Card - see :root ----
@@ -2738,27 +2785,27 @@
      裡不再是「偏離色階的一個例外」，而是同一個值 —— 直接指過去。 */
   --cd-bg: var(--neutral-800);
   --cd-border: rgba(255, 255, 255, 0.1);
-  --cd-title: #f0f0ff;
+  --cd-title: var(--text-primary);
   --cd-meta: #b0b0c4;
   --cd-time: var(--neutral-400);
   --cd-row-bg: var(--neutral-800);
   --cd-row-border: rgba(255, 255, 255, 0.1);
   --cd-row-shadow: 0 0 #0000;
-  --cd-bar-label: #cccccc;
+  --cd-bar-label: var(--text-secondary);
 
   /* ---- Chart card - see :root ---- */
-  --ch-card-bg: var(--neutral-800);
+  --ch-card-bg: var(--bg-surface);
   --ch-card-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
-  --ch-title: #f0f0ff;
-  --ch-sub: #b0b0c4;
-  --ch-baseline: rgba(255, 255, 255, 0.15);
-  --ch-axis-y: rgba(255, 255, 255, 0.5);
-  --ch-axis-x: rgba(255, 255, 255, 0.5);
-  --ch-legend: rgba(255, 255, 255, 0.8);
-  --ch-tip-bg: rgba(39, 37, 52, 0.8);
-  --ch-tip-border: rgba(255, 255, 255, 0.15);
-  --ch-tip-shadow: 0 8px 20px 0 rgba(0, 0, 0, 0.08);
+  --ch-title: var(--text-primary);
+  --ch-sub: var(--text-secondary);
+  --ch-baseline: rgba(255, 255, 255, 0.2);
+  --ch-axis-y: var(--text-tertiary);
+  --ch-axis-x: var(--text-tertiary);
+  --ch-legend: var(--text-secondary);
+  --ch-tip-bg: color-mix(in srgb, #1e1c32 96%, transparent);
+  --ch-tip-border: color-mix(in srgb, #ffffff 12%, transparent);
+  --ch-tip-shadow: var(--depth-3);
   --ch-tip-label: #ffffff;
   --ch-tip-fg: #ffffff;
   /* Given. It is lighter than both of the dark card's existing stops, so it
@@ -2768,7 +2815,7 @@
   --ch-gauge-to: var(--brand-chart-bright-dark);
   --ch-gauge2-from: color-mix(in oklab, var(--chart-2) 45%, #ffffff);
   --ch-gauge2-to: var(--chart-2);
-  --ch-slice-gap: var(--neutral-800);
+  --ch-slice-gap: var(--bg-surface);
 }
 
 /* Forces a light token scope regardless of the ancestor theme.
@@ -2780,33 +2827,48 @@
   /* 同一組的亮色那一列 —— 強制 .light 的預覽框裡要回得來。 */
   --bg-base: #f5f4fa;
   --bg-surface: #ffffff;
-  --text-primary: #1a1a2e;
-  --text-secondary: #565670;
+  --text-primary: #30304a;
+  --text-secondary: #5e5e78;
+  --text-tertiary: #6d7078; /* SyncAI-Tokens text/tertiary */
+  /* SyncAI-Tokens 新增（2026-12-14 決定）：timeline/latest-text、calendar/outside-text、calendar/disabled-text、control/disabled-border、loading/success */
+  --timeline-latest-text: #7d3d4a;
+  --calendar-outside-text: #786b93;
+  --control-disabled-border: #737685;
+  --loading-success: #22c55e;
+  --calendar-disabled-text: #c9c4d4;
+  --status-critical-on-tint: #a3261b;
+  --bg-inverse: rgba(22, 22, 38, 0.95);
+  --text-on-inverse: #ffffff;
+  --toast-neutral-bg: rgba(81, 83, 83, 0.9);
+  --bg-header-glass: color-mix(in srgb, #ffffff 72%, transparent);
+  --chart-series-3: #10b981;
+  --chart-series-4: #f59e0b;
   /* 停用狀態。文字從 #8f8fa8 收深到 #6e6e8c：停用不等於看不見，整套系統的停用
      畫法從「整體調透明度」改成「換色票」之後，這個顏色要自己站得住 —— 在
      --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
+  --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺
      灰 —— 亮底配淺字。這裡把整組補齊，.light 才是一個完整的亮色範圍。 */
   --fc-page-bg: #f5f4fa;
   --fc-hairline: rgba(83,71,168,0.1);
-  --fc-section-rule: rgba(230, 229, 237, 0.7);
+  --fc-section-rule: #e2e8f0;
   --fc-section-number: var(--neutral-500);
   /* 標誌的顏色。兩個檔案都是單色的 SVG，載進來之後用 mask 塗色（見 logo.tsx）：
      <img> 讀不到頁面的 CSS 變數，所以原本檔案裡那個 var(--fill-0, …) 的鉤子永遠
      只會落到 fallback，深色模式下就是一塊深紫壓在近黑上。 */
   --fc-logo-fg: #5347a8;
-  --fc-logo-footer-fg: #515353;
+  --fc-logo-footer-fg: var(--text-secondary);
   --fc-brand-ink: var(--brand-syncrobotic);
   --fc-eyebrow-on: #ffffff;
   --fc-stage: var(--neutral-200);
-  --fc-chip-bg: var(--neutral-100);
+  --fc-chip-bg: #f5f4fa;
   /* 切品牌色那條 capsule 的底與邊。亮色是「霧面白疊在淺灰頁面上」—— 比頁面
      亮一階、邊界靠一圈更白的框。深色不能照抄那兩個白：60% 白疊在 #0b0b14 上
      是一塊中灰板，會變成整個畫面最亮的東西，裡面的紫色藥丸反而沉下去。 */
-  --fc-capsule-bg: rgba(255, 255, 255, 0.6);
+  --fc-capsule-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --fc-capsule-border: rgba(255, 255, 255, 0.8);
   /* 示範用的假內容條（斷點頁的版面示意）。原本寫死 --neutral-300 —— 色階不
      翻面，畫在深色卡上就是幾條亮灰。 */
@@ -2814,8 +2876,8 @@
   /* Z-index 頁那疊等角玻璃板。亮色是白色半透明疊在淺灰上；深色要反過來，
      白色壓到很低的透明度才會是「一層薄玻璃」而不是一塊亮板。 */
   --fc-plate-1: rgba(255, 255, 255, 0.4);
-  --fc-plate-2: rgba(255, 255, 255, 0.6);
-  --fc-plate-3: rgba(255, 255, 255, 0.8);
+  --fc-plate-2: color-mix(in srgb, #ffffff 72%, transparent);
+  --fc-plate-3: color-mix(in srgb, #ffffff 72%, transparent);
   /* 板子上的字。亮色是白板壓深紫；深色的板子本身是深的，字要往亮的走。 */
   --fc-plate-label: var(--fc-eyebrow);
   /* 高度階梯的表面色。亮色模式下每一階都是同一張白紙 —— 撐出高度的是陰影；
@@ -2828,19 +2890,19 @@
   --fc-elev-max: var(--bg-surface);
   --fc-table-card-bg: #ffffff;
   --fc-table-head-bg: color-mix(in srgb, var(--brand-syncrobotic) 16%, #ffffff);
-  --fc-glass-bg: rgba(255,255,255,0.7);
+  --fc-glass-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --fc-glass-border: var(--fc-hairline);
   --fc-nav-muted: #605d7a;
   --fc-nav-active: #1a1633;
-  --fc-sidebar-heading: #2d2463;
+  --fc-sidebar-heading: #3b2e8f;
   --fc-eyebrow: #3b2e8f;
   --fc-body: #565670;
-  --fc-heading-strong: #1a1a2e;
+  --fc-heading-strong: var(--text-primary);
   --fc-anchor-grey: #515353;
   /* 每一頁 64px 的大標。亮色穿定錨灰 —— 那是檔案給頁首的顏色；深色不能跟著
      翻成 --neutral-300，那個值比內文的 #f0f0f5 還暗一階，標題會比內文輕。 */
   --fc-page-title: var(--fc-anchor-grey);
-  --fc-tab-rule: rgba(201, 196, 212, 0.2);
+  --fc-tab-rule: #e2e8f0;
   /* 首頁大標「SYNCROBOTIC團隊」那一段的漸層。原本兩個模式共用
      --brand-syncrobotic → --brand-active-tint，而那兩個值各有一端會死在自己的底
      上：亮色的尾端 #dcd6ff 對 #f5f4fa 只有 1.27:1，深色的起點 #5347a8 對 #0b0b14
@@ -2857,7 +2919,7 @@
   /* 語意色的亮色那一列也要回得來：.light 只補了文字與底，沒補語意色時，暗色
      頁裡被強制打亮的預覽框會拿到 .dark 的 #4ade80／#ff5252，一框之內兩套語意。 */
   --semantic-success: #4f805c;
-  --semantic-warning: #d4a520;
+  --semantic-warning: #b7791f;
   --semantic-error: #c0392b;
   --semantic-info: #5676ab;
   /* 實心語意底。跟 --semantic-* 分開是因為那一組在深色會翻成另一組亮值，那組值
@@ -2865,50 +2927,50 @@
      模式的實心徽章就會變成螢光綠、螢光藍。填色在兩個模式同值 —— Chip 早就是這樣
      （它的三個語意底在三個範圍裡都是同一個值，那組值是對著檔案的深色節點量的）。 */
   --semantic-success-fill: #4f805c;
-  --semantic-warning-fill: #d4a520;
-  --semantic-error-fill: #af5a5a;
+  --semantic-warning-fill: #b7791f;
+  --semantic-error-fill: #c0392b;
   --semantic-info-fill: #5676ab;
   --on-success: #ffffff;
   --on-error: #ffffff;
   --on-info: #ffffff;
   color-scheme: light;
   --background: var(--neutral-50);
-  --foreground: var(--neutral-900);
+  --foreground: var(--text-primary);
   --card: #ffffff;
-  --card-foreground: var(--neutral-900);
+  --card-foreground: var(--text-primary);
   --popover: #ffffff;
-  --popover-foreground: var(--neutral-900);
+  --popover-foreground: var(--text-primary);
   --primary: var(--brand-active);
   --primary-foreground: var(--neutral-50);
   --secondary: var(--neutral-100);
-  --secondary-foreground: var(--neutral-900);
+  --secondary-foreground: var(--text-primary);
   --muted: var(--neutral-100);
-  --muted-foreground: var(--neutral-500);
+  --muted-foreground: var(--text-tertiary);
   --accent: var(--neutral-100);
-  --accent-foreground: var(--neutral-900);
+  --accent-foreground: var(--text-primary);
   --destructive: var(--semantic-error);
   --destructive-foreground: var(--neutral-50);
-  --border: var(--neutral-200);
+  --border: #e2e8f0;
   --input: var(--neutral-200);
-  --ring: var(--brand-active);
+  --ring: var(--focus-outline);
 
   /* Re-declare the light badge "soft" tone: without this, a `.light`
      panel nested under an ambient `.dark` <html> would otherwise inherit
      the dark values below via normal CSS custom-property cascade. */
   --badge-primary-soft-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --badge-primary-soft-fg: var(--brand-syncrobotic);
-  --badge-success-soft-bg: #edf2ee;
-  --badge-success-soft-fg: #3d6647;
-  --badge-warning-soft-bg: #f6f0e2;
-  --badge-warning-soft-fg: #7a5c10;
-  --badge-error-soft-bg: #f7e8e8;
+  --badge-success-soft-bg: #e7f2ea;
+  --badge-success-soft-fg: #3b6b48;
+  --badge-warning-soft-bg: #fdebb5;
+  --badge-warning-soft-fg: #7a4a00;
+  --badge-error-soft-bg: #fbe7e5;
   /* 214:1060 —— 跟實心那顆同一個紅，不是語意紅 #c0392b。
      spec-exempt（對比）：#af5a5a 壓在 #f7e8e8 上是 3.98:1，12px 粗體要 4.5。
      換成 #c0392b 可以到 4.61，但同一列裡實心的底就會跟柔和的字變成兩個紅 ——
      決定照檔案走，同色優先。柔和徽章是輔助標示，不是唯一的訊息來源。 */
-  --badge-error-soft-fg: #af5a5a;
+  --badge-error-soft-fg: var(--status-critical-on-tint);
   --badge-info-soft-bg: #e5ecf5;
-  --badge-info-soft-fg: #3d5585;
+  --badge-info-soft-fg: #46639a;
 
   --chip-secondary-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   /* --brand-active，不是 --brand-syncrobotic：底色上一行就是跟著當下品牌走的，
@@ -2926,18 +2988,18 @@
      二、Figma 這三顆在深色面板上用的是同一組值，不像 --semantic-* 會翻成
          亮色系（#4ade80 / #ff5252 / #60a5fa）。
      所以三個模式下都是同一組值。 */
-  --chip-success-bg: #4f805c;
-  --chip-error-bg: #af5a5a;
-  --chip-info-bg: #5676ab;
+  --chip-success-bg: var(--semantic-success-fill);
+  --chip-error-bg: var(--semantic-error-fill);
+  --chip-info-bg: var(--semantic-info-fill);
 
   --divider-color: color-mix(in srgb, var(--neutral-400) 70%, transparent);
 
-  --skeleton-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --skeleton-bg: #eceaf5; /* SyncAI-Tokens skeleton/base */
   --skeleton-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
 
   --avatar-fallback-bg: var(--brand-active);
   --avatar-fallback-fg: #ffffff;
-  --avatar-overflow-bg: #eae8f5;
+  --avatar-overflow-bg: #eceaf5;
   --avatar-overflow-fg: var(--brand-active);
   --avatar-ring-color: #ffffff;
   --avatar-status-online: #22c55e;
@@ -2954,36 +3016,37 @@
      the design file specifies independently of the global text tokens.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as
      Badge/Chip/Avatar above. */
-  --cb-border: rgba(115, 118, 133, 0.3);
+  --cb-border: #d6d3e6;
   --cb-overlay: rgba(255, 255, 255, 0.05);
   --cb-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
-  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.8);
+  --cb-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
   --cb-checked-bg: var(--brand-active);
   --cb-checked-fg: #ffffff;
-  --cb-checked-shadow: 0 4px 6px 0 color-mix(in srgb, var(--brand-active) 30%, transparent);
-  --cb-checked-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.2);
+  --cb-checked-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --cb-checked-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
   --cb-indet-border: var(--brand-active);
   --cb-indet-overlay: rgba(255, 255, 255, 0);
   --cb-indet-fg: var(--brand-active);
-  --cb-indet-inset: inset 0 0 4px 0 rgba(255, 255, 255, 0.8);
-  --cb-lock-fg: #737685;
+  --cb-indet-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
+  --cb-lock-fg: var(--text-disabled);
+  --cb-disabled-border: #d6d3e6;
   --cb-error-border: #c0392b;
-  --cb-error-bg: rgba(192, 57, 43, 0.05);
+  --cb-error-bg: #fbe7e5;
   --cb-error-dot: #c0392b;
   --cb-error-dot-shadow: 0 0 #0000;
-  --cb-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --cb-label-fg: #1a1a2e;
-  --cb-label-muted-fg: #737685;
+  --cb-ring: var(--focus-outline);
+  --cb-label-fg: var(--text-primary);
+  --cb-label-muted-fg: var(--text-tertiary);
   --cb-label-error-fg: #c0392b;
-  --cb-desc-fg: #565670;
-  --cb-rule: rgba(210, 208, 220, 0.1);
-  --cb-table-head-rule: var(--neutral-100);
-  --cb-table-head-fg: var(--neutral-500);
+  --cb-desc-fg: var(--text-secondary);
+  --cb-rule: #e2e8f0;
+  --cb-table-head-rule: #e2e8f0;
+  --cb-table-head-fg: var(--text-tertiary);
   --cb-table-rule: var(--neutral-50);
-  --cb-table-cell-fg: #515353;
+  --cb-table-cell-fg: var(--text-secondary);
   --cb-table-row-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --cb-table-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
-  --cb-table-row-border: var(--neutral-200);
+  --cb-table-row-border: #e2e8f0;
 
   /* ---- Combobox / Autocomplete (Figma Components > Combobox / Autocomplete —
      library 229:378, website page 335:4584) ----
@@ -2994,8 +3057,8 @@
      ring tints read --brand-active, since the file paints them in the brand.
      Scoped per :root/.dark/.light for the same forced-light-panel reason as the
      blocks above. */
-  --cbx-label-fg: #1a1a2e;
-  --cbx-label-disabled-fg: #737685;
+  --cbx-label-fg: var(--text-primary);
+  --cbx-label-disabled-fg: var(--text-disabled);
   --cbx-label-error-fg: #c0392b;
   --cbx-px: 17px;
   --cbx-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
@@ -3003,12 +3066,12 @@
   --cbx-blur: 8px;
   --cbx-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
   --cbx-inset: inset 0 0 #0000;
-  --cbx-value-fg: #1a1a2e;
-  --cbx-placeholder-fg: #747676;
+  --cbx-value-fg: var(--text-primary);
+  --cbx-placeholder-fg: var(--text-tertiary);
   --cbx-text-shadow: none;
-  --cbx-disabled-border: rgba(210, 208, 220, 0.2);
-  --cbx-disabled-veil: rgba(255, 255, 255, 0.5);
-  --cbx-disabled-fg: #737685;
+  --cbx-disabled-border: #e2e8f0;
+  --cbx-disabled-veil: var(--fill-disabled);
+  --cbx-disabled-fg: var(--text-disabled);
   --cbx-error-border: #c0392b;
   --cbx-error-fg: #c0392b;
   --cbx-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
@@ -3019,7 +3082,7 @@
   --cbx-chips-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.3) 100%);
   --cbx-chips-blur: 6px;
   --cbx-chips-shadow: 0 4px 12px 0 color-mix(in srgb, var(--brand-active) 4%, transparent);
-  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+  --cbx-chips-ring: inset 0 1px 0 1px rgba(255, 255, 255, 0.08), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
   --cbx-chip-pl: 13px;
   --cbx-chip-pr: 9px;
   --cbx-chip-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
@@ -3028,7 +3091,7 @@
   --cbx-chip-blur: 4px;
   --cbx-chip-shadow: 0 0 #0000;
   --cbx-chip-remove-opacity: 0.6;
-  --cbx-add-fg: var(--neutral-500);
+  --cbx-add-fg: var(--text-tertiary);
   --cbx-hover-border: var(--brand-active);
   --cbx-hover-bg: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%), linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
   --cbx-hover-fg: var(--brand-active);
@@ -3036,8 +3099,8 @@
   --cbx-open-border: var(--brand-active);
   --cbx-open-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent), 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --cbx-list-bg: linear-gradient(134.63deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
-  --cbx-list-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
-  --cbx-item-fg: #434654;
+  --cbx-list-shadow: var(--depth-3);
+  --cbx-item-fg: var(--text-primary);
   --cbx-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --cbx-item-hover-fg: var(--brand-active);
   --cbx-item-selected-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
@@ -3055,7 +3118,7 @@
   --dtp-blur: 8px;
   --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --dtp-inset: inset 0 0 #0000;
-  --dtp-fg: #1a1c1c;
+  --dtp-fg: var(--text-primary);
   --dtp-size: 14px;
   --dtp-tracking: -0.35px;
   --dtp-text-shadow: none;
@@ -3065,22 +3128,22 @@
      The selected day's fill is the brand ramp (--brand-btn-from/-to), so it
      re-themes; everything else is mode-specific. Light fades outside days with
      opacity on a purple-grey, dark uses a solid dim slate instead. */
-  --cal-bg: rgba(255, 255, 255, 0.7);
-  --cal-border: rgba(201, 196, 212, 0.15);
+  --cal-bg: color-mix(in srgb, #ffffff 72%, transparent);
+  --cal-border: #e2e8f0;
   --cal-blur: 8px;
-  --cal-shadow: 0 8px 30px -12px rgba(0, 0, 0, 0.2);
-  --cal-caption-fg: #1a1c1c;
-  --cal-weekday-fg: #777482;
-  --cal-day-fg: #1a1c1c;
-  --cal-outside-fg: #786b93;
+  --cal-shadow: var(--depth-3);
+  --cal-caption-fg: var(--text-primary);
+  --cal-weekday-fg: var(--text-tertiary);
+  --cal-day-fg: var(--text-primary);
+  --cal-outside-fg: var(--calendar-outside-text);
   /* 2683:149：#e4dfff 60%。原本的 14% 在白底上幾乎看不出是一段區間。 */
-  --cal-range-bg: rgba(228, 223, 255, 0.6);
+  --cal-range-bg: rgba(228, 223, 255, 0.3);
   /* 今天：外框加粗體紫字（2683:137）。 */
   --cal-today-border: rgba(83, 71, 168, 0.3);
   --cal-today-fg: #5347a8;
   /* 停用的日期（2683:161）比「本月以外」再淡一階。刻意比 --text-disabled 淡、
      低於 3:1：使用者裁定照檔案畫的，讓停用與鄰月日期分得出來。 */
-  --cal-disabled-fg: #c9c4d4;
+  --cal-disabled-fg: var(--calendar-disabled-text);
   --cal-range-fg: var(--brand-btn-mid);
   /* 滿不透明，跟暗色一致。原本 0.3 把 #786b93 洗成 #d6d2de，對白底只有 1.4:1 ——
      上個月與下個月的日期是讀得到也點得下去的東西，不是裝飾。檔案畫的是
@@ -3093,14 +3156,14 @@
      The file gives the dial no background of its own — it sits on the preview
      panel — so the popover here borrows the calendar's --cal-* panel instead,
      which a floating layer needs. */
-  --tp-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.2);
+  --tp-shadow: var(--depth-3);
   --tp-label-fg: var(--brand-active);
-  --tp-item-fg: #474552;
+  --tp-item-fg: var(--text-primary);
   /* Brand-derived so the tabs re-theme the centre pill; at 24% over the
      panel this lands on the same #f7f5ff the fixed lavender rendered. */
   --tp-selected-bg: color-mix(in srgb, var(--brand-active-tint) 24%, transparent);
   --tp-selected-fg: var(--brand-btn-mid);
-  --tp-sep-fg: #474552;
+  --tp-sep-fg: var(--text-primary);
 
   /* File Upload — library 322:2172. The dropzone and row surfaces are
      brand-derived; the error red, the progress sheen and the neutral greys are
@@ -3111,28 +3174,28 @@
   --fu-zone-blur: 0px;
   --fu-icon-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-icon-fg: var(--brand-active);
-  --fu-label-fg: #1a1a2e;
-  --fu-hint-fg: #73738c;
+  --fu-label-fg: var(--text-primary);
+  --fu-hint-fg: var(--text-tertiary);
   --fu-row-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-row-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --fu-row-shadow: 0 0 #0000;
   --fu-tile-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-tile-fg: var(--brand-active);
-  --fu-name-fg: #515353;
-  --fu-meta-fg: #717171;
-  --fu-action-fg: #717171;
-  --fu-track-bg: #e8e8e8;
+  --fu-name-fg: var(--text-secondary);
+  --fu-meta-fg: var(--text-tertiary);
+  --fu-action-fg: var(--text-tertiary);
+  --fu-track-bg: #e9e8f0;
   --fu-progress: linear-gradient(to right, var(--brand-active) 0%, #7b68ee 50%, var(--brand-active) 100%);
   --fu-percent-fg: var(--brand-btn-mid);
   --fu-glass-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --fu-glass-blur: 0px;
   --fu-pending-bg: #ffffff;
-  --fu-pending-border: rgba(201, 196, 212, 0.2);
+  --fu-pending-border: #e2e8f0;
   --fu-pending-opacity: 0.6;
-  --fu-pending-meta-fg: #474552;
+  --fu-pending-meta-fg: var(--text-primary);
   --fu-error-bg: #ffffff;
-  --fu-error-border: #ff6f63;
-  --fu-error-tile-bg: rgba(192, 57, 43, 0.1);
+  --fu-error-border: color-mix(in srgb, #c0392b 45%, transparent);
+  --fu-error-tile-bg: #fbe7e5;
   --fu-error-fg: #c0392b;
   --fu-retry-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --fu-retry-fg: var(--brand-active);
@@ -3149,24 +3212,29 @@
      is --brand-active itself. Active also fills; hover does not. */
   --in-hover-border: var(--brand-active);
   --in-active-border: var(--brand-active);
-  --in-active-bg: #f1f3ff;
+  --in-active-bg: var(--bg-base);
   --in-blur: 0px;
-  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --in-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08);
   --in-inset: inset 0 0 #0000;
-  --in-fg: #515353;
-  --in-placeholder: #717171;
-  --in-label-fg: #1a1a2e;
-  --in-label-muted-fg: var(--neutral-500);
+  /* Figma Input 9:1216: shadows at 8%, focus = 2px border + 2px 50% outline. */
+  --in-hover-shadow: 0 0 15px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --in-active-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08), inset 0 2px 4px 1px rgba(0, 0, 0, 0.08);
+  --in-focus-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+  --in-focus-border: var(--brand-active);
+  --in-fg: var(--text-secondary);
+  --in-placeholder: var(--text-tertiary);
+  --in-label-fg: var(--text-primary);
+  --in-label-muted-fg: var(--text-tertiary);
   /* 必填星號是紅的，而且是它自己的紅（2681:133），不是 --in-error —— 必填不是
      錯誤，兩者共用一個紅會讓「這欄要填」和「這欄填錯了」看起來是同一件事。
      量到 7.37:1，比先前那個灰（5.00:1）還高。 */
   --in-required-fg: #a3261b;
   /* Field 的提示（2681:251）。比 --in-helper-fg 深一階，也不是 --fc-body。 */
-  --in-hint-fg: #6b6b80;
-  --in-helper-fg: #717171;
+  --in-hint-fg: var(--text-tertiary);
+  --in-helper-fg: var(--text-tertiary);
   /* 停用跟著全系統的停用色走（2681:322）：底換成 --fill-disabled、字換成
      --text-disabled，不再是白色半透明蓋一層。名字沿用，值換掉。 */
-  --in-disabled-border: rgba(195, 198, 214, 0.2);
+  --in-disabled-border: #e2e8f0;
   --in-disabled-overlay: var(--fill-disabled);
   --in-disabled-fg: var(--text-disabled);
   --in-error: #c0392b;
@@ -3179,7 +3247,8 @@
   /* Radio — library 20:13493 (6 states x 2 modes), as consumed by website
      page 75:3366. Ring, dot and glows are brand-derived; the neutral border
      and the error red are fixed. */
-  --rd-border: #737685;
+  --rd-border: #83839c;
+  --rd-disabled-border: var(--control-disabled-border); /* Figma Radio Disabled 20:14574 / 20:14600 */
   --rd-bg: transparent;
   --rd-shadow: 0 0 #0000;
   --rd-checked-border: var(--brand-active);
@@ -3190,10 +3259,10 @@
   --rd-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --rd-hover-shadow: 0 0 12px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --rd-error-border: #c0392b;
-  --rd-error-bg: rgba(192, 57, 43, 0.05);
+  --rd-error-bg: #fbe7e5;
   --rd-error-dot-shadow: 0 0 12px 0 rgba(192, 57, 43, 0.3);
-  --rd-focus-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --rd-label-disabled-fg: #8f8fa8;
+  --rd-focus-ring: var(--focus-outline);
+  --rd-label-disabled-fg: var(--text-disabled);
 
   /* Select — website page 75:2582 against library 20:4329. The trigger is
      close to the Input field but not the same surface: a white gradient behind
@@ -3202,15 +3271,15 @@
   --sel-border: color-mix(in srgb, var(--brand-tint-soft) 68%, transparent);
   --sel-bg-image: linear-gradient(143.62deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.1) 100%);
   --sel-blur: 5px;
-  --sel-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --sel-shadow: 0 1px 2px -4px rgba(0, 0, 0, 0.08);
   --sel-inset: inset 0 0 #0000;
-  --sel-fg: #515353;
-  --sel-placeholder: #717171;
-  --sel-label-fg: #1a1a2e;
-  --sel-label-muted-fg: #8f8fa8;
-  --sel-disabled-bg: rgba(255, 255, 255, 0.5);
-  --sel-disabled-border: rgba(210, 208, 220, 0.2);
-  --sel-disabled-fg: #737685;
+  --sel-fg: var(--text-secondary);
+  --sel-placeholder: var(--text-tertiary);
+  --sel-label-fg: var(--text-primary);
+  --sel-label-muted-fg: var(--text-tertiary);
+  --sel-disabled-bg: var(--fill-disabled);
+  --sel-disabled-border: #e2e8f0;
+  --sel-disabled-fg: var(--text-disabled);
   --sel-error: #c0392b;
   --sel-error-inset: inset 0 0 10px 0 rgba(255, 77, 77, 0.1);
   /* The count badge is the brand at 85% over white — the #6d63b5 both
@@ -3250,11 +3319,11 @@
      contradict: an opaque fill has nothing behind it to blur, in Figma as much
      as in CSS, so the blur never showed. Kept white — 78% still reads as a
      white panel — with enough alpha for the blur it asks for to register. */
-  --sel-panel-bg: rgba(255, 255, 255, 0.78);
+  --sel-panel-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --sel-panel-bg-image: none;
   --sel-panel-blur: 5px;
-  --sel-panel-shadow: 0 20px 15px 0 rgba(0, 0, 0, 0.08);
-  --sel-item-fg: #434654;
+  --sel-panel-shadow: var(--depth-3);
+  --sel-item-fg: var(--text-primary);
   --sel-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --sel-item-active-fg: var(--brand-active);
   --sel-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
@@ -3264,14 +3333,14 @@
      20px box on the left instead of a tick on the right. */
   --sel-check-panel-border: rgba(255, 255, 255, 0.5);
   --sel-check-panel-blur: 8px;
-  --sel-check-panel-shadow: 0 25px 25px 0 rgba(0, 0, 0, 0.08);
+  --sel-check-panel-shadow: var(--depth-3);
   --sel-check-item-active-bg: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --sel-check-title-fg: #434654;
+  --sel-check-title-fg: var(--text-primary);
   --sel-check-title-active-fg: var(--text-primary);
-  --sel-check-caption-fg: #434654;
+  --sel-check-caption-fg: var(--text-primary);
   --sel-check-caption-opacity: 0.4;
   --sel-check-caption-active-opacity: 0.6;
-  --sel-box-border: rgba(115, 118, 133, 0.3);
+  --sel-box-border: #d6d3e6;
   --sel-box-bg: rgba(255, 255, 255, 0.05);
   --sel-box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
   --sel-box-inset: inset 0 0 4px 1px rgba(255, 255, 255, 0.08);
@@ -3286,13 +3355,13 @@
      Track and thumb are separate surfaces: the track is a neutral rail that
      only error and disabled repaint, while every lit state moves on the
      thumb's glow alone. */
-  --sl-track-bg: var(--neutral-200);
+  --sl-track-bg: #e9e8f0;
   /* The file hovers the rail to #f1f5f9; held at the resting colour instead,
      so hover reads on the thumb and the 1px ring alone. */
   --sl-track-hover-bg: var(--sl-track-bg);
   --sl-track-hover-ring: 0 0 0 1px color-mix(in srgb, var(--brand-active) 8%, transparent);
-  --sl-track-error-bg: #fee2e2;
-  --sl-track-disabled-bg: var(--neutral-200);
+  --sl-track-error-bg: #fbe7e5;
+  --sl-track-disabled-bg: #e9e8f0;
   --sl-range: linear-gradient(to right, var(--brand-lavender) 0%, var(--brand-active) 100%);
   --sl-range-shadow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   --sl-range-error: #c0392b;
@@ -3333,7 +3402,7 @@
      Slider; the page carries the real ones, so the page wins.
      The control is two surfaces: a 48x24 rail and a 20x20 thumb inset 2px,
      each with its own fill, drop and inner light. */
-  --sw-track-off: #e2e2e2;
+  --sw-track-off: #e9e8f0;
   --sw-track-off-inset: inset 0 1px 2px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
   --sw-track-on: linear-gradient(135deg, var(--brand-btn-mid) 0%, var(--brand-btn-from) 100%);
   --sw-track-on-glow: 0 0 15px 0 color-mix(in srgb, var(--brand-active) 40%, transparent),
@@ -3362,25 +3431,25 @@
     rgba(255, 255, 255, 0) 60%
   );
   --sw-track-error: #ff6f63;
-  --sw-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 40%, transparent);
+  --sw-focus-ring: 0 0 0 2px var(--focus-outline);
   /* Light dims to 30% and washes the colour out with it; dark only dims. */
   --sw-row-bg: #ffffff;
   --sw-card-bg: #ffffff;
-  --sw-card-border: rgba(201, 196, 212, 0.15);
-  --sw-label-fg: #1a1a2e;
-  --sw-label-muted-fg: #8f8fa8;
+  --sw-card-border: #e2e8f0;
+  --sw-label-fg: var(--text-primary);
+  --sw-label-muted-fg: var(--text-tertiary);
   --sw-label-error-fg: #c0392b;
-  --sw-desc-fg: #565670;
-  --rd-title-fg: #1a1a2e;
-  --rd-desc-fg: #434654;
+  --sw-desc-fg: var(--text-secondary);
+  --rd-title-fg: var(--text-primary);
+  --rd-desc-fg: var(--text-primary);
   --rd-card-bg: #ffffff;
-  --rd-card-border: var(--neutral-200);
+  --rd-card-border: #e2e8f0;
   --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --rd-card-idle-bg: var(--neutral-50);
-  --rd-card-idle-border: var(--neutral-200);
+  --rd-card-idle-border: #e2e8f0;
   --rd-card-idle-shadow: 0 0 #0000;
 
-  --card-hairline: rgba(59, 46, 143, 0.05);
+  --card-hairline: color-mix(in srgb, #5347a8 12%, transparent);
 
   --progress-track: #f3f4f3;
   /* 360:7649 runs #5347A8 → #7B68EE → #5347A8, and both of those hexes are
@@ -3400,15 +3469,15 @@
   --progress-circular-label: var(--brand-active);
   /* The row labels and readouts, 360:7645 / 360:7647, and the ring's caption
      under its percentage, 799:11636. */
-  --progress-label-fg: rgba(11, 11, 20, 0.6);
-  --progress-value-fg: #1a1c1c;
-  --progress-caption-fg: #515353;
+  --progress-label-fg: var(--text-tertiary);
+  --progress-value-fg: var(--text-primary);
+  --progress-caption-fg: var(--text-secondary);
 
-  --spinner-overlay-bg: rgba(255, 255, 255, 0.6);
+  --spinner-overlay-bg: color-mix(in srgb, #ffffff 72%, transparent);
 
-  --statistic-card-bg: rgba(255, 255, 255, 0.7);
-  --statistic-card-border: rgba(59, 46, 143, 0.05);
-  --statistic-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.04);
+  --statistic-card-bg: color-mix(in srgb, #ffffff 72%, transparent);
+  --statistic-card-border: color-mix(in srgb, #5347a8 12%, transparent);
+  --statistic-card-shadow: var(--depth-1);
   /* 933:12397 — the Gradient variant is a white glass wash raked across the
      card, not the brand-purple tint this was carrying, and it sits over a 9px
      backdrop blur with a light catching its top edge. */
@@ -3419,14 +3488,14 @@
     rgba(255, 255, 255, 0) 97.56%
   );
   --statistic-gradient-border: rgba(255, 255, 255, 0.8);
-  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), 0 10px 24px 0 rgba(0, 0, 0, 0.07);
-  --statistic-label-fg: rgba(26, 26, 46, 0.8);
-  --statistic-value-fg: #1a1a2e;
-  --statistic-meta-fg: #565670;
+  --statistic-gradient-shadow: 0 -1px 0 0 rgba(255, 255, 255, 0.4), var(--depth-1);
+  --statistic-label-fg: var(--text-secondary);
+  --statistic-value-fg: var(--text-primary);
+  --statistic-meta-fg: var(--text-secondary);
   /* 491:7884 strokes the sparkline with #5347A8, which is --brand-active. */
   --statistic-spark: var(--brand-active);
-  --statistic-trend-up-bg: var(--semantic-success);
-  --statistic-trend-down-bg: var(--semantic-error);
+  --statistic-trend-up-bg: var(--semantic-success-fill);
+  --statistic-trend-down-bg: var(--semantic-error-fill);
 
   /* ---- Timeline (website 492:8053 / library 501:736) ----
      The rail and its three node states, off 493:8701. The bordered card the
@@ -3434,33 +3503,33 @@
      itself — so the shell tokens are gone with it. */
   --timeline-connector: var(--neutral-200);
   --timeline-node-bg: #ffffff;
-  --timeline-node-border: var(--neutral-300);
+  --timeline-node-border: #d6d3e6;
   --timeline-done-bg: #4f805c;
   --timeline-done-fg: #ffffff;
   /* The active node is a 20% halo around a 10px dot, both #5347A8 — which is
      --brand-active exactly, so it follows a brand scope for free. */
   --timeline-active-halo: color-mix(in srgb, var(--brand-active) 20%, transparent);
   --timeline-active-dot: var(--brand-active);
-  --timeline-title-fg: #1a1a2e;
-  --timeline-time-fg: #7468c2;
-  --timeline-body-fg: #565670;
-  --timeline-bullet-fg: var(--neutral-500);
+  --timeline-title-fg: var(--text-primary);
+  --timeline-time-fg: var(--brand-active);
+  --timeline-body-fg: var(--text-secondary);
+  --timeline-bullet-fg: var(--text-tertiary);
   /* The version feed's leading pill (493:8527 / 493:8563) and the "Latest"
      tag beside the newest release (493:8537). */
-  --timeline-pill-bg: var(--neutral-100);
-  --timeline-pill-fg: var(--neutral-600);
+  --timeline-pill-bg: #f5f4fa;
+  --timeline-pill-fg: var(--text-primary);
   --timeline-pill-current-bg: var(--brand-active);
   --timeline-pill-current-fg: #ffffff;
   /* Only the Latest tag's light text: 493:8538 is #7D3D4A where Badge's
      shared soft-error token is #AF5A5A. The background and the dark pair
      come from Badge itself. */
-  --timeline-latest-fg: #7d3d4a;
+  --timeline-latest-fg: var(--timeline-latest-text);
 
   /* ---- Stepper (Figma Components > Stepper, node 362:8048) ----
      Same values as :root; see the prose there. */
-  --stepper-completed-bg: #4f805c;
-  --stepper-completed-bg-hover: color-mix(in srgb, #4f805c 40%, #ffffff);
-  --stepper-completed-bg-active: #3c6949;
+  --stepper-completed-bg: var(--semantic-success-fill);
+  --stepper-completed-bg-hover: color-mix(in srgb, var(--semantic-success-fill) 40%, #ffffff);
+  --stepper-completed-bg-active: color-mix(in srgb, var(--semantic-success-fill) 85%, #000000);
   --stepper-completed-fg: #ffffff;
   --stepper-current-bg: var(--brand-active);
   --stepper-current-bg-hover: color-mix(in srgb, var(--brand-active) 80%, #ffffff);
@@ -3468,13 +3537,13 @@
   --stepper-current-fg: #ffffff;
   --stepper-upcoming-bg: #ffffff;
   --stepper-upcoming-border: #e1e1ea;
-  --stepper-upcoming-fg: #757586;
+  --stepper-upcoming-fg: var(--text-tertiary);
   --stepper-line-completed: #4f805c;
   --stepper-line-current: var(--brand-active);
   --stepper-line-upcoming: #e1e1ea;
   --stepper-title-completed-fg: #4f805c;
   --stepper-title-current-fg: var(--brand-active);
-  --stepper-title-upcoming-fg: #757586;
+  --stepper-title-upcoming-fg: var(--text-tertiary);
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Both variants carry four states. A resting tab is #515353; hover lifts it
      to the brand at 50% and, on the Ghost Line, draws that same 50% under it
@@ -3482,12 +3551,12 @@
      underline, ending at --brand-btn-to (202:1155). The Floating Capsule
      answers hover with a pale brand pill — #e8e7f1 is the brand at 12% over
      white, and dark's #272f40 is white at 10% (201:723 / 201:732). */
-  --tab-fg: #515353;
+  --tab-fg: var(--text-secondary);
   --tab-hover-fg: color-mix(in srgb, var(--brand-active) 50%, #ffffff);
   --tab-active-fg: var(--brand-active);
   --tab-hover-line: color-mix(in srgb, var(--brand-active) 50%, transparent);
   --tab-capsule-hover-bg: color-mix(in srgb, var(--brand-active) 12%, transparent);
-  --tab-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --tab-ring: var(--focus-outline);
   /* 202:1155 samples the active line at #4e42a3 -> #3c2f90 -> #2d2464, which
      is the Primary ramp read left to right rather than down the diagonal. */
   --tab-active-line: linear-gradient(
@@ -3497,7 +3566,7 @@
     var(--brand-btn-to) 100%
   );
   --tab-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
-  --tab-track-border: rgba(255, 255, 255, 0.6);
+  --tab-track-border: color-mix(in srgb, #ffffff 72%, transparent);
   --tab-track-line: #e1e1ea;
 
   /* ---- Top Bar (website 389:10021; instances 854:11335 / 389:10116 /
@@ -3508,25 +3577,25 @@
      anchor grey held back to 80% and the selection is the brand with a 2px
      rule; dark hands both to white, the way Tabs does. */
   --tbar-bg: #ffffff;
-  --tbar-border: rgba(0, 0, 0, 0.05);
-  --tbar-glass-bg: rgba(255, 255, 255, 0.6);
+  --tbar-border: #e2e8f0;
+  --tbar-glass-bg: var(--bg-header-glass);
   --tbar-link-fg: color-mix(in srgb, #515353 80%, transparent);
   /* 312:5188 — hover is the brand at half strength, not a darker grey; the
      glyph buttons keep the full-strength colour, since a 20px icon fading is
      not a hover so much as a disable. */
   --tbar-link-hover-fg: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --tbar-icon-hover-fg: #515353;
+  --tbar-icon-hover-fg: var(--text-secondary);
   /* 312:5200 / 312:5198 — the same 2px outline in both modes. */
-  --tbar-focus-ring: color-mix(in srgb, var(--brand-active) 75%, transparent);
+  --tbar-focus-ring: var(--focus-outline);
   --tbar-link-active-fg: var(--brand-active);
   --tbar-link-active-line: var(--brand-active);
   --tbar-icon-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
-  --tbar-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --tbar-title-fg: #515353;
+  --tbar-ring: var(--focus-outline);
+  --tbar-title-fg: var(--text-secondary);
   /* The workspace chip (291:607) is the system's glass overlay: a white rake
      over whatever is behind it, on a lilac hairline. */
-  --tbar-chip-fg: #515353;
-  --tbar-chip-border: rgba(204, 201, 229, 0.68);
+  --tbar-chip-fg: var(--text-secondary);
+  --tbar-chip-border: #e1e1ea;
   --tbar-chip-bg: linear-gradient(
     116deg,
     rgba(255, 255, 255, 0.4) 0%,
@@ -3546,48 +3615,48 @@
   /* ---- Command Palette ---- 值與 :root 那份相同，說明寫在那裡。這一份是給
      「深色頁面裡強制亮色的預覽面板」用的，少了它那種面板會停在深色的值上。 */
   --cmd-surface: #ffffff;
-  --cmd-border: var(--neutral-200);
-  --cmd-divider: var(--neutral-200);
-  --cmd-shadow: 0 16px 40px -12px rgba(51, 43, 102, 0.14), 0 1px 2px 0 rgba(26, 26, 46, 0.06);
-  --cmd-footer-bg: #fafafc;
-  --cmd-footer-fg: #6b6b80;
-  --cmd-placeholder: #6b6b80;
-  --cmd-heading: #6b6b80;
-  --cmd-title: #1a1a2e;
-  --cmd-desc: #6b6b80;
+  --cmd-border: #e2e8f0;
+  --cmd-divider: #e2e8f0;
+  --cmd-shadow: var(--depth-4);
+  --cmd-footer-bg: #ffffff;
+  --cmd-footer-fg: var(--text-tertiary);
+  --cmd-placeholder: var(--text-tertiary);
+  --cmd-heading: var(--text-tertiary);
+  --cmd-title: var(--text-primary);
+  --cmd-desc: var(--text-tertiary);
   --cmd-shortcut: #6b6b80;
   --cmd-match: var(--brand-active);
   --cmd-active-bg: #ffffff;
   --cmd-active-img: none;
-  --cmd-active-border: rgba(204, 201, 229, 0.68);
+  --cmd-active-border: #e1e1ea;
   --cmd-active-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --cmd-active-blur: 0px;
   --cmd-active-title: var(--brand-active);
-  --cmd-active-desc: #6b6b80;
+  --cmd-active-desc: var(--text-tertiary);
   --cmd-kbd-bg: #ffffff;
-  --cmd-kbd-border: var(--neutral-200);
-  --cmd-kbd-fg: #6b6b80;
+  --cmd-kbd-border: #e2e8f0;
+  --cmd-kbd-fg: var(--text-tertiary);
   --cmd-fade: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
 
   /* ---- Notification Center ---- 同上，值與 :root 那份相同。 */
   --nc-surface: #ffffff;
   --nc-radius: 16px;
-  --nc-shadow: 0 12px 24px 0 rgba(83, 71, 168, 0.08);
-  --nc-title-fg: #1a1a2e;
+  --nc-shadow: var(--depth-4);
+  --nc-title-fg: var(--text-primary);
   --nc-count-bg: var(--semantic-error-fill);
   --nc-count-fg: #ffffff;
-  --nc-action-fg: rgba(83, 71, 168, 0.8);
+  --nc-action-fg: var(--brand-active);
   --nc-action-hover-bg: color-mix(in srgb, var(--brand-active) 8%, transparent);
   --nc-divider: rgba(83, 71, 168, 0.1);
   --nc-footer-fg: var(--brand-active);
-  --nc-card-unread-bg: #f5f3ff;
+  --nc-card-unread-bg: #f5f4fa;
   --nc-card-unread-border: transparent;
   --nc-card-read-bg: #ffffff;
   --nc-card-read-border: transparent;
-  --nc-card-fg: #1a1a2e;
-  --nc-card-desc-fg: #565670;
-  --nc-card-read-desc-fg: rgba(86, 86, 112, 0.8);
-  --nc-card-time-fg: rgba(83, 71, 168, 0.85);
+  --nc-card-fg: var(--text-primary);
+  --nc-card-desc-fg: var(--text-secondary);
+  --nc-card-read-desc-fg: var(--text-tertiary);
+  --nc-card-time-fg: var(--brand-active);
   --nc-card-hover-wash: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --nc-card-active-wash: color-mix(in srgb, var(--brand-active) 18%, transparent);
   --nc-card-focus-border: var(--brand-active);
@@ -3607,20 +3676,17 @@
   /* 293:4312 sets 72%, but it draws the dialog over a plain light page. Over
      a scrim it read grey; 88% keeps the glass — what is behind still blurs
      through — while the panel itself stays the white the file shows. */
-  --dlg-surface: rgba(255, 255, 255, 0.88);
-  --dlg-border: rgba(201, 196, 212, 0.15);
+  --dlg-surface: color-mix(in srgb, #ffffff 92%, transparent);
+  --dlg-border: #e2e8f0;
   --dlg-blur: 30px;
-  --dlg-shadow:
-    0 12px 24px -6px rgba(0, 0, 0, 0.05),
-    0 25px 50px -12px color-mix(in srgb, var(--brand-active) 12%, transparent);
-  /* 293:4340 — the form's own, scaled to a dialog three times the area. */
-  --dlg-shadow-lg:
-    0 20px 40px -10px rgba(0, 0, 0, 0.08),
-    0 40px 80px -20px color-mix(in srgb, var(--brand-active) 15%, transparent),
-    0 0 0 1px color-mix(in srgb, var(--brand-active) 2%, transparent);
-  --dlg-title: #1a1a2e;
+  /* 197:791 draws the light dialog with no drop at all — the scrim does the
+     lifting. The drawer keeps a faint 4% one (355:215). */
+  --dlg-shadow: var(--depth-4);
+  --dlg-shadow-lg: var(--depth-4);
+  --drw-shadow: var(--depth-3);
+  --dlg-title: var(--text-primary);
   --dlg-body: #565670;
-  --dlg-divider: rgba(201, 196, 212, 0.1);
+  --dlg-divider: #e2e8f0;
   /* One scrim for everything that dims the page — dialog, drawer, command
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
@@ -3635,8 +3701,8 @@
      the edge of the screen, divided by a hairline under its header and above
      its footer. */
   --drw-surface: #ffffff;
-  --drw-divider: var(--neutral-200);
-  --drw-title: var(--neutral-800);
+  --drw-divider: #e2e8f0;
+  --drw-title: var(--text-primary);
   /* 355:2170 — the sheet's prose is the anchor grey, not the blue-grey
      muted-foreground the component was borrowing. */
   --drw-body: #515353;
@@ -3662,14 +3728,14 @@
      但卡片本身是白的。 */
   --lo-card-bg: rgba(255, 255, 255, 0.97);
   --lo-card-border: rgba(83, 71, 168, 0.2);
-  --lo-card-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --lo-card-shadow: var(--depth-3);
   --lo-ring-outer: rgba(84, 71, 168, 0.2);
   --lo-ring-mid: #5447a8;
   --lo-ring-inner: #5447a8;
   --lo-dot: #5347a8;
-  --lo-label: #515353;
-  --lo-success-bg: #22c55e;
-  --lo-success-border: rgba(34, 197, 94, 0.85);
+  --lo-label: var(--text-secondary);
+  --lo-success-bg: var(--loading-success);
+  --lo-success-border: color-mix(in srgb, var(--loading-success) 85%, transparent);
   --lo-success-check: #ffffff;
 
   /* ---- Anchor Nav (website 418:14584 / library 332:481) ----
@@ -3677,20 +3743,20 @@
      rail (418:14700) and the marketing row (418:14741). The active capsule
      is the Button's own ramp and glow, so it is not restated here. */
   --an-track-bg: color-mix(in srgb, var(--brand-active) 6%, transparent);
-  --an-track-border: rgba(255, 255, 255, 0.6);
+  --an-track-border: color-mix(in srgb, #ffffff 72%, transparent);
   --an-track-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.08);
-  --an-tab-fg: #515353;
+  --an-tab-fg: var(--text-secondary);
   --an-rail: rgba(201, 196, 212, 0.3);
-  --an-item-fg: #515353;
+  --an-item-fg: var(--text-secondary);
   --an-item-active-fg: var(--brand-active);
   /* The marker stays the brand in both modes — 418:14727 keeps #5347A8 on
      dark where the label goes white — and only its glow changes. */
   --an-marker: var(--brand-active);
-  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --an-marker-glow: 0 0 8px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
   /* See the dark scope: 80% against 100% of the same grey is not a state.
      Light takes the brand instead, which is what the vertical rail already
      uses to mark its active row. */
-  --an-link-fg: rgba(81, 83, 83, 0.8);
+  --an-link-fg: var(--text-tertiary);
   --an-link-active-fg: var(--brand-active);
   /* ---- Menu surface (website 403:12619 / library 312:2708) ----
      The one menu skin in the system: Menu draws it standing still and
@@ -3706,9 +3772,8 @@
      enough. A menu is still a floating layer, though, so it casts the same
      cool shadow the preview panels do — just enough to say it is above the
      page rather than cut into it. */
-  --menu-surface-shadow:
-    0 12px 32px -10px rgba(11, 11, 20, 0.18), 0 2px 6px -2px rgba(11, 11, 20, 0.08);
-  --menu-item-fg: #515353;
+  --menu-surface-shadow: var(--depth-3);
+  --menu-item-fg: var(--text-secondary);
   /* 312:3881 documents five row states. Hover is a brand wash, not the brand
      itself: #edecf6 is the brand at 10% over white. Active — pressed, or the
      row a mock is pointing at — is the brand solid. Focused draws no fill at
@@ -3716,18 +3781,18 @@
   --menu-item-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --menu-item-active-bg: var(--brand-active);
   --menu-item-active-fg: #ffffff;
-  --menu-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --menu-item-ring: var(--focus-outline);
   --menu-separator: rgba(81, 83, 83, 0.1);
-  --menu-label-fg: #767676;
+  --menu-label-fg: var(--text-tertiary);
   /* ---- Tree View (website 500:7936 / library 558:988) ----
      866:12046 — the card around the rows is TreeView's own, not the preview
      panel's, and it sits on a 12 of vertical padding with the rows clipped to
      its radius. */
   --tree-shell-bg: #ffffff;
-  --tree-shell-border: var(--neutral-200);
-  --tree-shell-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.05);
-  --tree-label-fg: #515353;
-  --tree-meta-fg: #717171;
+  --tree-shell-border: #e2e8f0;
+  --tree-shell-shadow: var(--depth-1);
+  --tree-label-fg: var(--text-secondary);
+  --tree-meta-fg: var(--text-secondary);
   /* 866:11839 carries the chevron at 80%, so the glyph reads a step behind
      the label it belongs to. */
   --tree-chevron: rgba(81, 83, 83, 0.8);
@@ -3746,15 +3811,15 @@
      brand tabs could not move. */
   --chart-1: var(--primary);
   --chart-2: var(--brand-chart-2);
-  --chart-3: #10b981;
-  --chart-4: #f59e0b;
+  --chart-3: var(--chart-series-3);
+  --chart-4: var(--chart-series-4);
   /* Series 1's ramp opens toward this — the bars, the pie's first slice and the
      gauge all read it, so one token moves them together per brand. Series 2-4
      have no per-brand value: the file labels all three palettes #06B6D4,
      #10B981, #F59E0B. */
   --chart-1-bright: var(--brand-chart-bright);
-  --chart-grid: rgba(77, 77, 77, 0.12);
-  --chart-track: #e6e6e6;
+  --chart-grid: #e2e8f0;
+  --chart-track: #eceaf0;
 
   /* ---- Table (website 188:6444 / library 107:930) ----
      Read off 278:3154 (light) and 278:3185 (dark), which give the same geometry
@@ -3782,12 +3847,12 @@
      revised darker: the body no longer shares Description List's #565670, and
      the meta is now a solid violet rather than the brand at 85%, so it is a
      literal here and not a mix off --brand-active. */
-  --ls-title-fg: #1a1c1c;
-  --ls-body-fg: #373750;
-  --ls-meta-fg: #41378c;
-  --ls-card-border: var(--neutral-200);
+  --ls-title-fg: var(--text-primary);
+  --ls-body-fg: var(--text-primary);
+  --ls-meta-fg: #3b2e8f;
+  --ls-card-border: #e2e8f0;
   --ls-card-bg: #ffffff;
-  --ls-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
+  --ls-card-shadow: var(--depth-1);
   /* Hover and Active, off the library's 5-state matrix (116:409 divided,
      115:2362 card). The brand tints are color-mixes off --brand-active rather
      than the file's literal #5347a8 so a [data-brand] scope re-resolves them.
@@ -3801,7 +3866,7 @@
   --ls-row-active-title: var(--brand-active);
   --ls-card-hover-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --ls-card-hover-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --ls-card-hover-shadow: 0 1px 15px 0 color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --ls-card-hover-shadow: var(--depth-1);
   --ls-card-active-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ls-card-active-border: var(--brand-active);
   --ls-card-active-shadow: 0 0 #0000;
@@ -3811,23 +3876,23 @@
      裡最大、最上面的那個紫色物件反而是不能點的。
      用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
      #e9eaea，在淡紫的頁面上帶綠味。 */
-  --es-tile-bg: var(--neutral-100);
+  --es-tile-bg: #f5f4fa;
   --es-glyph: #515353;
-  --es-title-fg: #1a1c1c;
-  --es-body-fg: #565670;
-  --dl-term-fg: #1a1c1c;
-  --dl-detail-fg: #565670;
-  --dl-rule: rgba(201, 196, 212, 0.15);
+  --es-title-fg: var(--text-primary);
+  --es-body-fg: var(--text-secondary);
+  --dl-term-fg: var(--text-primary);
+  --dl-detail-fg: var(--text-secondary);
+  --dl-rule: #e2e8f0;
   --dl-lead-fg: var(--neutral-400);
   --dl-accent-fg: var(--brand-active);
-  --tb-head-bg: var(--neutral-100);
+  --tb-head-bg: #f5f4fa;
   /* 原本是 #6b6e78，量到 4.60:1 —— 只比 AA 的 4.5 高 0.10，而這是 12px、字距
      1.5px 的粗體灰字，讀起來是吃力的。改用系統既有的「次要但讀得到」那一階，
      不另外發明一個顏色。 */
   --tb-head-fg: var(--text-secondary);
-  --tb-head-border: var(--neutral-100);
+  --tb-head-border: #e2e8f0;
   --tb-row-border: var(--neutral-50);
-  --tb-cell-fg: #515353;
+  --tb-cell-fg: var(--text-secondary);
   /* Row fills. Same values the Checkbox page's Table Integration uses
      (--cb-table-row-*): the file draws one tint at 5% and one at 15%, and the
      lighter of the two is hover, not a second selected state — Figma just
@@ -3836,7 +3901,7 @@
   --tb-row-selected-bg: color-mix(in srgb, var(--brand-active) 15%, transparent);
   /* 266:710 rings the tinted row with a 4px-cornered hairline rather than
      leaving it a bare fill. Same value the Checkbox page uses. */
-  --tb-row-outline: var(--neutral-200);
+  --tb-row-outline: #e2e8f0;
   /* The frozen column has to occlude what scrolls under it, so unlike
      266:1839 — which is transparent because nothing scrolls in a mock — it
      takes the panel's own surface. --background was wrong here: that is the
@@ -3850,12 +3915,12 @@
   --tb-frozen-bg: #ffffff;
   --tb-frozen-shadow: inset -8px 0 15px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
 
-  --breadcrumb-link-fg: #515353;
+  --breadcrumb-link-fg: var(--text-secondary);
   --breadcrumb-current-fg: var(--brand-active);
   /* 321:3813's slash. The file tints the chevron separator paler —
      rgba(201,196,212,.6) on 321:3865 — but a separator is a separator, and
      the pale lavender all but disappears behind a 5x8 glyph. One value. */
-  --breadcrumb-separator-fg: #767676;
+  --breadcrumb-separator-fg: var(--text-tertiary);
   --breadcrumb-ellipsis-bg: #f3f4f3;
   /* The file's matrix (218:478) states default, hover and active for the
      link and nothing for the ellipsis, but leaving the chip inert while its
@@ -3864,7 +3929,7 @@
      "the brand, lightly" means one thing across the system. */
   --breadcrumb-ellipsis-open-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
   /* 321:3816 fills the dots with #787583 in both modes. */
-  --breadcrumb-ellipsis-fg: #787583;
+  --breadcrumb-ellipsis-fg: var(--text-tertiary);
   /* Pressed, in the register Button's Link variant uses for the same job:
      light shifts hue down the brand ramp, dark shifts white's opacity. */
   --breadcrumb-pressed-fg: var(--brand-btn-to);
@@ -3875,10 +3940,10 @@
      plus a ring, in the same pair the menus use (#a9a3d3 / #55557d). The
      disabled row is marked "no show": a control at the end of the range is
      taken away rather than dimmed. */
-  --pg-item-fg: #515353;
+  --pg-item-fg: var(--text-secondary);
   --pg-item-hover-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
-  --pg-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
-  --pg-meta-fg: #515353;
+  --pg-item-ring: var(--focus-outline);
+  --pg-meta-fg: var(--text-secondary);
   /* ---- Sidebar (website 394:10728 / library 302:924) ----
      302:922 and 302:923 give the nav row four states. Hover and active share
      one wash — #f6f6fa light is the brand at 5%, #1d2044 dark is the brand at
@@ -3888,20 +3953,20 @@
      fill under the pointer, and only appears once the sidebar itself is
      hovered. */
   /* 父層用文件站導覽的同一個灰（#605d7a，6.3:1），元件與文件站的分類同色。 */
-  --sb-item-fg: #605d7a;
+  --sb-item-fg: var(--text-secondary);
   /* 子項目再退一階：#76738c 在白底上是 4.56:1 —— 這是還過得了 AA 的最淡一階，
      再淡就低於 4.5（例如 --neutral-400 只有 2.7:1，導覽字不能用）。
      三層因此讀得出來：父 6.3 → 子 4.6 → 被選到的品牌紫 7.4。 */
-  --sb-nested-fg: #76738c;
+  --sb-nested-fg: var(--text-tertiary);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --sb-item-active-fg: var(--brand-active);
-  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-item-ring: var(--focus-outline);
   --sb-toggle-hover-bg: rgba(0, 0, 0, 0.1);
-  --sb-toggle-active-bg: rgba(0, 0, 0, 0.2);
+  --sb-toggle-active-bg: rgba(0, 0, 0, 0.15);
 
-  --tooltip-bg: rgba(22, 22, 38, 0.95);
-  --tooltip-fg: #ffffff;
-  --tooltip-border: rgba(201, 196, 212, 0.15);
+  --tooltip-bg: var(--bg-inverse);
+  --tooltip-fg: var(--text-on-inverse);
+  --tooltip-border: #e2e8f0;
   /* 175:6089 paints the arrow opaque, so it does not read as a second, paler
      shape where it meets a chip that is 95% of itself. */
   --tooltip-arrow: var(--neutral-800);
@@ -3911,8 +3976,8 @@
      chip, which is the one thing only a toast has: an inverted slab carrying
      a single line. */
   --toast-border: var(--alert-border);
-  --toast-simple-bg: rgba(81, 83, 83, 0.9);
-  --toast-simple-fg: #ffffff;
+  --toast-simple-bg: var(--toast-neutral-bg);
+  --toast-simple-fg: var(--text-on-inverse);
   /* The docs keep a 64 top bar pinned, so a toast in a top corner measures
      from under it rather than landing on it. */
   --toast-inset-top: 64px;
@@ -3923,28 +3988,28 @@
      one lilac hairline rather than a border per hue, and the title is ink
      rather than the hue: the glyph carries the status, the words carry the
      message. */
-  --alert-border: rgba(201, 196, 212, 0.15);
-  --alert-title-fg: #1a1a2e;
-  --alert-description-fg: #565670;
-  --alert-close-fg: #1a1a2e;
+  --alert-border: #e2e8f0;
+  --alert-title-fg: var(--text-primary);
+  --alert-description-fg: var(--text-secondary);
+  --alert-close-fg: var(--text-primary);
   /* 998:12159 does not paint an opaque fill: the hue at 20% sits over white at
      80%, which is why it also carries a 3px blur. Mixing into a translucent
      white keeps that — the panel lets a little of the page through and the
      blur softens it, while the ink on top is unchanged. */
   --alert-info-bg: color-mix(in srgb, var(--semantic-info) 20%, rgba(255, 255, 255, 0.82));
-  --alert-info-fg: var(--semantic-info);
+  --alert-info-fg: #46639a;
   --alert-success-bg: color-mix(in srgb, var(--semantic-success) 20%, rgba(255, 255, 255, 0.82));
-  --alert-success-fg: var(--semantic-success);
+  --alert-success-fg: #3b6b48;
   --alert-warning-bg: color-mix(in srgb, var(--semantic-warning) 20%, rgba(255, 255, 255, 0.82));
-  --alert-warning-fg: var(--semantic-warning);
+  --alert-warning-fg: #7a4a00;
   /* Was the destructive ramp's own #be372d, a hair off --semantic-error's
      old muted rose. The Color page (1275:14042) gives the semantic red as
      #c0392b — the same brick — so the two are one value now and Alert reads
      it from the token like its three siblings do. */
   --alert-error-bg: color-mix(in srgb, var(--semantic-error) 20%, rgba(255, 255, 255, 0.82));
-  --alert-error-fg: var(--semantic-error);
+  --alert-error-fg: var(--status-critical-on-tint);
   --alert-neutral-bg: var(--neutral-100);
-  --alert-neutral-fg: var(--neutral-600);
+  --alert-neutral-fg: var(--text-primary);
   /* The glyph takes the hue in light; dark overrides all five to white. */
   --alert-info-icon-fg: var(--alert-info-fg);
   --alert-success-icon-fg: var(--alert-success-fg);
@@ -3972,15 +4037,15 @@
 
      Scoped per :root/.dark/.light for the same forced-light-panel reason as the
      blocks above. */
-  --ac-radius: 12px;
+  --ac-radius: 8px;
+  --ac-open-radius: 16px;
   --ac-bg: #ffffff;
-  --ac-border: rgba(201, 196, 212, 0.2);
+  --ac-border: #e2e8f0;
   --ac-fg: var(--fc-anchor-grey);
   --ac-shadow: 0 0 #0000;
   --ac-hover-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-hover-fg: var(--brand-active);
-  --ac-hover-shadow: 0 10px 15px -3px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent),
-    0 4px 6px -4px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-hover-shadow: 0 0 #0000;
   /* Focus keeps the resting label colour in the file; only the shell moves. */
   --ac-focus-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-focus-ring: 0 0 0 2px color-mix(in srgb, var(--brand-active) 8%, transparent),
@@ -3988,7 +4053,7 @@
   --ac-open-bg: #ffffff;
   --ac-open-border: color-mix(in srgb, var(--brand-active) 30%, transparent);
   --ac-open-fg: var(--brand-active);
-  --ac-open-shadow: 0 25px 50px -12px color-mix(in srgb, var(--brand-btn-mid) 8%, transparent);
+  --ac-open-shadow: 0 0 #0000;
   --ac-head-bg: linear-gradient(
     to right,
     color-mix(in srgb, var(--brand-active) 5%, transparent) 0%,
@@ -3997,11 +4062,12 @@
   --ac-head-rule: color-mix(in srgb, var(--brand-active) 10%, transparent);
   --ac-body-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
   --ac-body-blur: 6px;
-  --ac-body-fg: #474552;
+  --ac-body-fg: var(--text-primary);
   /* Disabled drops the fill entirely and lays a wash over whatever is behind. */
   --ac-disabled-radius: 8px;
-  --ac-disabled-border: rgba(210, 208, 220, 0.2);
-  --ac-disabled-fg: #737685;
+  --ac-disabled-border: #e2e8f0;
+  --ac-disabled-fg: var(--text-disabled);
+  --ac-disabled-icon: var(--text-disabled);
   --ac-disabled-wash: rgba(255, 255, 255, 0.5);
 
   /* ---- Card (Figma website 162:4700, library 97:1452) ----
@@ -4014,38 +4080,38 @@
      white. Rows nested inside a card get their own --cd-row-* treatment: on
      light they are opaque white lifted a single pixel off the card, on dark a
      deeper panel with a hairline and no lift. */
-  --cd-bg: rgba(255, 255, 255, 0.7);
+  --cd-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --cd-blur: 5px;
-  --cd-border: rgba(59, 46, 143, 0.05);
-  --cd-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 4px 12px 0 rgba(0, 0, 0, 0.08);
-  --cd-title: #1a1a2e;
-  --cd-meta: #565670;
+  --cd-border: color-mix(in srgb, #5347a8 12%, transparent);
+  --cd-shadow: var(--depth-1);
+  --cd-title: var(--text-primary);
+  --cd-meta: var(--text-secondary);
   --cd-time: #6d6a7a;
   --cd-row-bg: #ffffff;
-  --cd-row-border: var(--neutral-200);
+  --cd-row-border: #e2e8f0;
   --cd-row-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
-  --cd-bar-label: #4d4d4d;
+  --cd-bar-label: var(--text-secondary);
 
   /* ---- Chart card (Figma website 474:7329, library 363:2022) ----
      410:5557 / 410:5592 give the card its own shell — 12px corners and a single
      2px drop, lighter than the Card page's 24px glass panel — and its own axis,
      grid and legend inks. */
-  --ch-card-bg: #ffffff;
-  --ch-card-border: rgba(0, 0, 0, 0.08);
-  --ch-card-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
-  --ch-title: #1a1c1c;
-  --ch-sub: #565670;
-  --ch-baseline: rgba(77, 77, 77, 0.2);
-  --ch-axis-y: #4d4d4d;
-  --ch-axis-x: #6b6878;
-  --ch-legend: #515353;
+  --ch-card-bg: var(--bg-surface);
+  --ch-card-border: #e2e8f0;
+  --ch-card-shadow: var(--depth-1);
+  --ch-title: var(--text-primary);
+  --ch-sub: var(--text-secondary);
+  --ch-baseline: #e1e1ea;
+  --ch-axis-y: var(--text-secondary);
+  --ch-axis-x: var(--text-tertiary);
+  --ch-legend: var(--text-secondary);
   /* 410:5657 / 410:5701 — a translucent plate over a 2.5px blur, not the
      opaque popover the tooltip was borrowing. */
-  --ch-tip-bg: rgba(255, 255, 255, 0.8);
+  --ch-tip-bg: color-mix(in srgb, #ffffff 72%, transparent);
   --ch-tip-border: color-mix(in srgb, var(--brand-active) 20%, transparent);
-  --ch-tip-shadow: 0 6px 16px 0 rgba(0, 0, 0, 0.08);
-  --ch-tip-label: #515353;
-  --ch-tip-fg: #1a1c1c;
+  --ch-tip-shadow: var(--depth-3);
+  --ch-tip-label: var(--text-secondary);
+  --ch-tip-fg: var(--text-primary);
   /* The radial gauge's ramp, and only that ramp — the bars and the pie keep the
      file's own. 455:7753 and 455:7777 both run #5347A8 → #7B68EE horizontally,
      and those two hexes are already tokens: --brand-active is #5347A8 and
@@ -4064,7 +4130,7 @@
   --ch-gauge2-to: var(--chart-2);
   /* The parting between pie slices is the card behind them, not a fixed white:
      455:7604 strokes with white and 455:7630 with #0F1426. */
-  --ch-slice-gap: #ffffff;
+  --ch-slice-gap: var(--bg-surface);
 }
 
 /* Brand tab strip → per-brand accent. See "Active brand" in :root above. */
@@ -4128,18 +4194,18 @@
      --brand-active 變成 #0047c7 的同時，--primary 還是 #5347a8。
      凡是語意別名指向品牌色的，都得在這個範圍裡重新宣告一次。 */
   --primary: var(--brand-active);
-  --ring: var(--brand-active);
+  --ring: var(--focus-outline);
   --breadcrumb-current-fg: var(--brand-active);
   --sb-item-active-fg: var(--brand-active);
   --sb-item-bg: color-mix(in srgb, var(--brand-active) 5%, transparent);
-  --sb-item-ring: color-mix(in srgb, var(--brand-active) 50%, transparent);
+  --sb-item-ring: var(--focus-outline);
 }
 
 /* 深色那一側的值跟亮色不同（有幾個根本不是品牌色），所以不能只寫一份。
    `.dark [data-brand]` 的權重 0,2,0 壓得過上面的 0,1,0。 */
 .dark [data-brand] {
   --primary: var(--brand-active-dark);
-  --ring: var(--brand-active-dark);
+  --ring: var(--focus-outline);
   /* 深色的麵包屑與側邊欄選中列是白字壓在品牌色上，本來就不跟著換色 —— 這裡
      重寫一次只是因為上面那條會蓋掉繼承來的值。 */
   --breadcrumb-current-fg: #ffffff;
@@ -4161,7 +4227,7 @@
     color-mix(in oklab, var(--brand-btn-mid) 80%, #000000) 50%,
     color-mix(in oklab, var(--brand-btn-to) 80%, #000000) 100%
   );
-  --btn-glow-primary-hover: 0 15px 35px -10px color-mix(in srgb, var(--brand-active) 8%, transparent);
+  --btn-glow-primary-hover: 0 0 #0000;
 }
 
 @theme inline {

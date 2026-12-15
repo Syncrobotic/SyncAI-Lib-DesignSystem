@@ -110,7 +110,7 @@ function CardRow({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-row"
       className={cn(
-        "flex items-center gap-4 rounded-md border p-4",
+        "flex items-center gap-4 rounded-sm border p-4",
         "border-(--cd-row-border) bg-(--cd-row-bg) shadow-(--cd-row-shadow)",
         className,
       )}
@@ -138,7 +138,7 @@ function CardMedia({ className, status, children, ...props }: CardMediaProps) {
     // 4px past the thumbnail's right and bottom edges, so an overflow-hidden on
     // the same box that rounds the image cuts the dot down to a quarter circle.
     <div data-slot="card-media" className={cn("relative size-16 shrink-0", className)} {...props}>
-      <div className="absolute inset-0 overflow-hidden rounded-md">{children}</div>
+      <div className="absolute inset-0 overflow-hidden rounded-sm">{children}</div>
       {status ? (
         <span
           data-slot="card-media-status"

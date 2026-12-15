@@ -219,7 +219,7 @@ function TableHead({
             // it has to cover the cell — otherwise the padding around the label
             // looks sortable but is not.
             "inline-flex h-full w-full cursor-pointer items-center gap-1 outline-none",
-            "focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-active)",
+            "focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-outline)",
             cellJustifyClass[align],
           )}
         >

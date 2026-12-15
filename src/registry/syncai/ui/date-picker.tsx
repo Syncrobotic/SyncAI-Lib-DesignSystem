@@ -125,7 +125,7 @@ function DatePicker({
           aria-label="選擇日期"
           className={popoverContentClass}
         >
-          <div className="rounded-md border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-5 shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
+          <div className="rounded-lg border border-[color:var(--cal-border)] bg-[color:var(--cal-bg)] p-5 shadow-[var(--cal-shadow)] backdrop-blur-[var(--cal-blur)]">
             <Calendar mode="single" cellSize="sm" selected={selected} onSelect={handleSelect} defaultMonth={selected} />
           </div>
         </PopoverPrimitive.Content>

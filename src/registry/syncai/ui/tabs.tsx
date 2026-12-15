@@ -49,7 +49,7 @@ const tabsListVariants = cva("relative inline-flex w-fit items-center", {
       // whatever holds them.
       underline: "w-fit gap-1 border-b border-(--tab-track-line)",
       capsule:
-        "gap-0 rounded-full border border-(--tab-track-border) bg-(--tab-track-bg) p-1 shadow-[0_1px_2px_0_rgba(0,0,0,0.1)] backdrop-blur-md",
+        "gap-0 rounded-full border border-(--tab-track-border) bg-(--tab-track-bg) p-1 shadow-[0_1px_2px_0_rgba(0,0,0,0.08)] backdrop-blur-md",
       enclosed: "gap-1 rounded-xl border border-border bg-muted/50 p-1",
     },
   },
@@ -139,7 +139,7 @@ function TabsList({ className, variant = "underline", size = "md", children, ...
             <span
               data-slot="tabs-marker"
               aria-hidden="true"
-              className="pointer-events-none absolute top-[5px] bottom-[5px] left-0 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[var(--btn-glow-primary)] transition-[transform,width] duration-300 ease-standard motion-reduce:transition-none"
+              className="pointer-events-none absolute top-[5px] bottom-[5px] left-0 rounded-full border border-(--btn-border-primary) bg-[image:var(--btn-gradient-primary)] shadow-[0_10px_30px_-10px_rgba(45,36,99,0.08),inset_0_1px_1px_1px_rgba(255,255,255,0.08)] transition-[transform,width] duration-300 ease-standard motion-reduce:transition-none"
               style={{ width: marker.width, transform: `translateX(${marker.left}px)` }}
             />
           ) : null}
@@ -157,7 +157,7 @@ const tabsTriggerVariants = cva(
   // The hovered label's colour and the timing live on the variants: capsule
   // hands its label to a pill that takes 300ms to arrive, and neither is true
   // of the other two.
-  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-(--tab-fg) outline-none transition-[color,background-color,border-color,box-shadow,transform] ease-out unavailable:cursor-not-allowed unavailable:text-(--text-disabled) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:ring-2 focus-visible:ring-(--tab-ring)",
+  "group inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 whitespace-nowrap font-sans font-normal text-(--tab-fg) outline-none transition-[color,background-color,border-color,box-shadow,transform] ease-out unavailable:cursor-not-allowed unavailable:text-(--text-disabled) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
   {
     variants: {
       variant: {
@@ -249,7 +249,7 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
     <TabsPrimitive.Content
       data-slot="tabs-content"
       className={cn(
-        "font-sans text-sm text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        "font-sans text-sm text-muted-foreground outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-(--focus-outline)",
         className,
       )}
       {...props}

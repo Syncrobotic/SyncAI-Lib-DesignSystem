@@ -96,11 +96,9 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       role="link"
       aria-disabled="true"
       aria-current="page"
-      // 218:478's ACTIVE row draws the current crumb bold as well as
-      // coloured. It stays regular here by choice: the colour alone already
-      // separates it, and now that hover underlines, a hovered link and the
-      // current crumb no longer read the same.
-      className={cn("inline-flex items-center gap-1.5 font-normal text-(--breadcrumb-current-fg)", className)}
+      // 218:478's ACTIVE row draws the current crumb bold as well as coloured;
+      // the page demos' regular weight was ruled the stray (2026-12-14).
+      className={cn("inline-flex items-center gap-1.5 font-bold text-(--breadcrumb-current-fg)", className)}
       {...props}
     />
   );
@@ -144,7 +142,7 @@ function BreadcrumbEllipsis({ items, container, className, ...props }: Breadcrum
       className={cn(
         // 321:3814 — 32x20 at a 6 radius. rounded-md is 12 on this scale, so
         // the corner is stated outright.
-        "flex h-5 w-8 items-center justify-center rounded-sm outline-none transition-colors",
+        "flex h-5 w-8 items-center justify-center rounded-[6px] outline-none transition-colors",
         "bg-(--breadcrumb-ellipsis-bg) text-(--breadcrumb-ellipsis-fg)",
         items?.length && [
           "cursor-pointer hover:text-(--breadcrumb-current-fg) focus-visible:ring-2 focus-visible:ring-ring/50",

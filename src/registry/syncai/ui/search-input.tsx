@@ -80,7 +80,7 @@ function SearchInput({
             "absolute top-1/2 z-10 flex size-5 -translate-y-1/2 items-center justify-center",
             "rounded-xs text-[color:var(--in-placeholder)] opacity-70 transition-opacity",
             "hover:opacity-100 focus-visible:opacity-100",
-            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-active)",
+            "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--focus-outline)",
             invalid ? "right-10" : "right-3",
           )}
         >

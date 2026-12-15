@@ -75,11 +75,12 @@ function PopoverContent({
         side={side}
         sideOffset={sideOffset}
         className={cn(
-          // The panel is Menu's panel: the same 12 radius, 9 of padding,
+          // The panel is Menu's panel: the same padding,
           // hairline, blur and drop, imported rather than restated so the two
           // cannot drift the way Menu and Dropdown once did.
           menuSurfaceClass,
-          "z-50 w-64 font-sans outline-none",
+          // Figma Popover 100:517 rounds to 16; the shadow is Menu's.
+          "z-50 w-64 rounded-lg font-sans outline-none",
           // It grows out of the corner nearest the trigger rather than out of
           // its own middle — Radix publishes that origin, and using it is what
           // makes the panel look like it came from the button.

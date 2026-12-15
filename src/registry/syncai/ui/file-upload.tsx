@@ -235,7 +235,7 @@ function FileUpload({
           {...dropHandlers}
           className={cn(zoneClass, "flex flex-col items-center justify-center px-6 py-11 text-center")}
         >
-          <div className="mb-4 flex size-16 items-center justify-center rounded-md bg-[color:var(--fu-icon-bg)]">
+          <div className="mb-4 flex size-16 items-center justify-center rounded-sm bg-[color:var(--fu-icon-bg)]">
             <UploadCloud className="size-6 text-[color:var(--fu-icon-fg)]" aria-hidden="true" />
           </div>
           <p className="mb-1 font-sans text-[16px]/[24px] font-medium text-[color:var(--fu-label-fg)]">{label}</p>
@@ -363,7 +363,7 @@ function FileRow({
       data-slot="file-upload-row"
       data-status={status}
       className={cn(
-        "flex w-full flex-col gap-2 rounded-md border p-4",
+        "flex w-full flex-col gap-2 rounded-sm border p-4",
         "border-[color:var(--fu-row-border)] bg-[color:var(--fu-row-bg)] shadow-[var(--fu-row-shadow)]",
       )}
     >
