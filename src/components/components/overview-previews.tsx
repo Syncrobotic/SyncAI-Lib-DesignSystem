@@ -34,7 +34,10 @@ import { CommandPaletteSurface } from "@/registry/syncai/ui/command-palette";
 import { DatePicker } from "@/registry/syncai/ui/date-picker";
 import { Chip } from "@/registry/syncai/ui/chip";
 import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm } from "@/registry/syncai/ui/description-list";
-import { DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
+import { DialogFooter, DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
+import { Banner } from "@/registry/syncai/ui/banner";
+import { Meter } from "@/registry/syncai/ui/meter";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
@@ -363,6 +366,13 @@ const PREVIEWS: Record<string, Preview> = {
       </Accordion>
     </div>
   ),
+  Collapsible: (active: boolean) => (
+    <Collapsible open={active} className="w-44">
+      <CollapsibleTrigger tabIndex={-1}>Collapsible</CollapsibleTrigger>
+      <CollapsibleContent>收起來的細節。</CollapsibleContent>
+    </Collapsible>
+  ),
+  Meter: <Meter label="Battery" value={24} className="w-44" />,
   Chart: (
     // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上
     // 量出來是 0 高。這一張是唯一的仿品：用 Statistic 的走勢語彙畫一條靜態
@@ -553,6 +563,37 @@ const PREVIEWS: Record<string, Preview> = {
   Popover: (
     <div className={cn(menuSurfaceClass, "w-40 p-3 font-sans text-xs text-(--fc-body)")}>
       貼著某個元素浮出來的一小塊內容。
+    </div>
+  ),
+  Banner: (
+    <Shrink className="w-[300px] scale-[0.8]">
+      <Banner tone="warning" title="Low battery" description="3 robots returning." />
+    </Shrink>
+  ),
+  "Alert Dialog": (
+    <Shrink className="w-[260px] scale-[0.78]">
+      <DialogSurface standalone size="sm">
+        <DialogHeader className="pr-0">
+          <DialogTitle>Delete route?</DialogTitle>
+        </DialogHeader>
+        <DialogFooter>
+          <Button variant="ghost" tabIndex={-1}>
+            Keep
+          </Button>
+          <Button variant="destructive" tabIndex={-1}>
+            Delete
+          </Button>
+        </DialogFooter>
+      </DialogSurface>
+    </Shrink>
+  ),
+  "Hover Card": (
+    <div className={cn(menuSurfaceClass, "w-40 gap-1 rounded-lg p-3 font-sans")}>
+      <p className="text-[13px] font-bold text-(--text-primary)">RBT-07</p>
+      <p className="flex items-center gap-1.5 text-[11px] text-(--text-secondary)">
+        <StatusGlyph status="active" />
+        Active · Mapping
+      </p>
     </div>
   ),
   Tooltip: (

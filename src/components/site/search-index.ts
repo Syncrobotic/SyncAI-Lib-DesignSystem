@@ -1,4 +1,4 @@
-import { COMPONENT_GROUPS } from "@/components/components/component-pages";
+import { COMPONENT_GROUPS, componentSource } from "@/components/components/component-pages";
 import { FOUNDATION_PAGES } from "@/components/foundations/foundation-pages";
 import { PATTERN_PAGES } from "@/components/patterns/patterns";
 import { TEMPLATE_PAGES } from "@/components/templates/templates";
@@ -13,6 +13,8 @@ export interface SearchEntry {
   section: string;
   /** 額外的比對關鍵字：中文的分類名，讓「導航」也找得到 Breadcrumbs。 */
   keywords: string;
+  /** 元件在程式裡的名字；打的字跟它完全一樣就排第一，Alert 才不會被 Alert Dialog 搶走。 */
+  code?: string;
 }
 
 export const SEARCH_INDEX: SearchEntry[] = [
@@ -30,6 +32,7 @@ export const SEARCH_INDEX: SearchEntry[] = [
       // 分類名加上這個元件自己的別名，中間留一個空格 —— 比對是子字串，兩段
       // 黏在一起會意外造出跨欄位的字。
       keywords: [group.label, item.keywords].filter(Boolean).join(" "),
+      code: componentSource(item),
     })),
   ),
   ...PATTERN_PAGES.filter((page) => page.ready).map((page) => ({
@@ -60,7 +63,8 @@ export function searchSite(query: string, limit = 8): SearchEntry[] {
   for (const entry of SEARCH_INDEX) {
     const title = entry.title.toLowerCase();
     const at = title.indexOf(q);
-    if (at === 0) scored.push({ entry, score: 0 });
+    if (q === entry.code) scored.push({ entry, score: -1 });
+    else if (at === 0) scored.push({ entry, score: 0 });
     else if (at > 0) scored.push({ entry, score: 1 });
     else if (`${entry.section} ${entry.keywords}`.toLowerCase().includes(q)) scored.push({ entry, score: 2 });
   }

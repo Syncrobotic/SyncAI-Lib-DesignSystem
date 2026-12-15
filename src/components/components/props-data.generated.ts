@@ -261,6 +261,179 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "AlertDialogContent": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "overlayClassName",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "加在遮罩上的 class；Dialog 也有同名 prop，用來把面板的主題帶到 body 上的遮罩。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "deferPointerDownOutside",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the escape key is down. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on open. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onCloseAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on close. Can be prevented."
+      }
+    ]
+  },
+  "AlertDialogHeader": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": []
+  },
+  "AlertDialogTitle": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "AlertDialogDescription": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "AlertDialogCancel": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
+      },
+      {
+        "origin": "own",
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
+      },
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
+        "required": false,
+        "default": null,
+        "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+        "required": false,
+        "default": null,
+        "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
+      }
+    ]
+  },
+  "AlertDialogAction": {
+    "file": "src/registry/syncai/ui/alert-dialog.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "把樣式套到唯一的子元素上，而不是自己渲染一個 <button> —— 包 Link 或 a 的時候用。"
+      },
+      {
+        "origin": "own",
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "換成旋轉圖示並擋下點擊。按鈕本身不會變 disabled，所以仍然聚焦得到、讀得出來。"
+      },
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"link\" | \"default\" | \"destructive\" | \"secondary\" | \"ghost\" | null",
+        "required": false,
+        "default": null,
+        "description": "這顆按鈕在畫面上的份量。一個區塊裡只該有一顆 default。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
+        "required": false,
+        "default": null,
+        "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
+      }
+    ]
+  },
   "Alert": {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": [
@@ -459,7 +632,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | null",
+        "type": "\"sm\" | \"lg\" | \"xs\" | \"md\" | \"xl\" | null",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -496,7 +669,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "type": "\"sm\" | \"lg\" | \"xs\" | \"md\" | \"xl\"",
         "required": false,
         "default": "\"md\"",
         "description": "Size applied to the generated \"+N\" overflow avatar — should match the group's members."
@@ -524,18 +697,18 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       },
       {
         "origin": "own",
-        "name": "tone",
-        "type": "\"solid\" | \"soft\" | null",
+        "name": "size",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
-        "default": "\"solid\"",
+        "default": "\"md\"",
         "description": null
       },
       {
         "origin": "own",
-        "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "name": "tone",
+        "type": "\"solid\" | \"soft\" | null",
         "required": false,
-        "default": "\"md\"",
+        "default": "\"solid\"",
         "description": null
       },
       {
@@ -545,6 +718,59 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"square\"",
         "description": null
+      }
+    ]
+  },
+  "Banner": {
+    "file": "src/registry/syncai/ui/banner.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": "粗一點的開頭，例如 Scheduled maintenance。"
+      },
+      {
+        "origin": "own",
+        "name": "tone",
+        "type": "\"warning\" | \"info\" | \"neutral\" | \"danger\"",
+        "required": false,
+        "default": "\"neutral\"",
+        "description": "neutral 平穩告知、info 只在某個程序進行中、warning 在東西會遺失之前、danger 應用程式無法運作。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "接在標題後面的一句說明。"
+      },
+      {
+        "origin": "own",
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "換掉預設圖示（neutral 資訊、info 重新整理、warning 三角、danger 驚嘆號）。"
+      },
+      {
+        "origin": "own",
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "最多一個動作，放一顆 Button variant=\"secondary\"，文字寫出結果。"
+      },
+      {
+        "origin": "own",
+        "name": "onDismiss",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": "給了才會出現關閉鈕。會自己結束的狀況（離線、唯讀）不要給。"
       }
     ]
   },
@@ -649,7 +875,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
         "required": false,
         "default": "\"default\"",
         "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
@@ -1474,7 +1700,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "variant",
-        "type": "\"info\" | \"success\" | \"error\" | \"primary\" | \"secondary\" | null",
+        "type": "\"info\" | \"secondary\" | \"success\" | \"error\" | \"primary\" | null",
         "required": false,
         "default": "\"primary\"",
         "description": null
@@ -1482,7 +1708,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -1545,6 +1771,40 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   "Code": {
     "file": "src/registry/syncai/ui/code.tsx",
     "props": []
+  },
+  "CollapsibleTrigger": {
+    "file": "src/registry/syncai/ui/collapsible.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "CollapsibleContent": {
+    "file": "src/registry/syncai/ui/collapsible.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
   },
   "Combobox": {
     "file": "src/registry/syncai/ui/combobox.tsx",
@@ -2108,7 +2368,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
@@ -2256,7 +2516,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": null
@@ -2674,7 +2934,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": null
@@ -3306,7 +3566,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | \"panel\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"panel\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -3343,7 +3603,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | \"panel\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"panel\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -3399,7 +3659,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
@@ -3512,7 +3772,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "weight",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
         "default": "\"sm\"",
         "description": null
@@ -3662,7 +3922,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -3726,7 +3986,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
@@ -3946,7 +4206,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": null
@@ -4395,7 +4655,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": null
@@ -4536,7 +4796,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
         "default": "\"lg\"",
         "description": null
@@ -4703,7 +4963,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | \"icon\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | \"icon\" | null",
         "required": false,
         "default": null,
         "description": "高度與左右內距。icon 是正方形，給只有圖示沒有文字的按鈕。"
@@ -4810,7 +5070,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
         "required": true,
         "default": null,
         "description": "狀態圖形，見 Status Glyph。"
@@ -4820,6 +5080,200 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   "GroupedListValue": {
     "file": "src/registry/syncai/ui/grouped-list.tsx",
     "props": []
+  },
+  "HoverCard": {
+    "file": "src/registry/syncai/ui/hover-card.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "openDelay",
+        "type": "number",
+        "required": false,
+        "default": "500",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "closeDelay",
+        "type": "number",
+        "required": false,
+        "default": "300",
+        "description": null
+      }
+    ]
+  },
+  "HoverCardContent": {
+    "file": "src/registry/syncai/ui/hover-card.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "浮層要掛在哪個節點底下；預設是 document.body。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the escape key is down. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the a `pointerdown` event happens outside of the `HoverCard`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the focus moves outside of the `HoverCard`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when an interaction happens outside the `HoverCard`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "side",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "sideOffset",
+        "type": "number",
+        "required": false,
+        "default": "8",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "align",
+        "type": "\"center\" | \"start\" | \"end\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "alignOffset",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "arrowPadding",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "avoidCollisions",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionBoundary",
+        "type": "Boundary | Boundary[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionPadding",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "sticky",
+        "type": "\"partial\" | \"always\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "hideWhenDetached",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "updatePositionStrategy",
+        "type": "\"always\" | \"optimized\"",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
   },
   "IconTile": {
     "file": "src/registry/syncai/ui/icon-tile.tsx",
@@ -4834,19 +5288,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       },
       {
         "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"lg\" | \"md\" | \"xl\" | null",
+        "required": false,
+        "default": null,
+        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
+      },
+      {
+        "origin": "own",
         "name": "tone",
         "type": "\"warning\" | \"neutral\" | \"danger\" | \"muted\" | null",
         "required": false,
         "default": null,
         "description": "色調。neutral 是品牌淡色，給一般類別；muted 是灰，給 Item 與導覽選單；warning、danger 表示嚴重程度。狀態點跟著色調換色。"
-      },
-      {
-        "origin": "own",
-        "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | null",
-        "required": false,
-        "default": null,
-        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
       },
       {
         "origin": "own",
@@ -4864,7 +5318,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
         "required": true,
         "default": null,
         "description": "狀態，決定圖形；只有 warning、danger 會讓文字上色。"
@@ -4885,7 +5339,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "inputSize",
-        "type": "\"sm\" | \"lg\" | \"default\"",
+        "type": "\"default\" | \"sm\" | \"lg\"",
         "required": false,
         "default": "\"default\"",
         "description": "高度，跟 Input 的 inputSize 一樣：sm 32、default 40、lg 48。"
@@ -4910,7 +5364,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "inputSize",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -4955,19 +5409,19 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       },
       {
         "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"lg\" | \"md\" | \"xl\" | null",
+        "required": false,
+        "default": null,
+        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
+      },
+      {
+        "origin": "own",
         "name": "tone",
         "type": "\"warning\" | \"neutral\" | \"danger\" | \"muted\" | null",
         "required": false,
         "default": null,
         "description": "色調。neutral 是品牌淡色，給一般類別；muted 是灰，給 Item 與導覽選單；warning、danger 表示嚴重程度。狀態點跟著色調換色。"
-      },
-      {
-        "origin": "own",
-        "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | null",
-        "required": false,
-        "default": null,
-        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
       },
       {
         "origin": "own",
@@ -5296,6 +5750,51 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   "MenuSubContent": {
     "file": "src/registry/syncai/ui/menu.tsx",
     "props": []
+  },
+  "Meter": {
+    "file": "src/registry/syncai/ui/meter.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "0–100。"
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "量的是什麼，例如 Battery；會以大寫顯示，也是讀屏念出的名稱。"
+      },
+      {
+        "origin": "own",
+        "name": "layout",
+        "type": "\"stacked\" | \"inline\"",
+        "required": false,
+        "default": "\"stacked\"",
+        "description": "stacked：標籤和數值在軌道上方。inline：標籤、軌道、數值排成一列。"
+      },
+      {
+        "origin": "own",
+        "name": "low",
+        "type": "number",
+        "required": false,
+        "default": "30",
+        "description": "低於這個百分比轉成 Warning 並標上 LOW，軌道上也畫在這裡。"
+      },
+      {
+        "origin": "own",
+        "name": "critical",
+        "type": "number",
+        "required": false,
+        "default": "10",
+        "description": "低於這個百分比轉成 Critical，要小於 low。"
+      }
+    ]
   },
   "NotificationCenter": {
     "file": "src/registry/syncai/ui/notification-center.tsx",
@@ -5690,7 +6189,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "onInteractOutside",
-        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
         "required": false,
         "default": null,
         "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
@@ -5836,7 +6335,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"warning\" | \"success\" | \"error\" | \"default\"",
+        "type": "\"warning\" | \"default\" | \"success\" | \"error\"",
         "required": false,
         "default": "\"default\"",
         "description": "Flat semantic fill instead of the brand gradient."
@@ -5852,7 +6351,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
         "default": null,
         "description": null
@@ -5905,7 +6404,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\"",
+        "type": "\"sm\" | \"lg\" | \"md\"",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -5913,7 +6412,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"warning\" | \"success\" | \"error\" | \"default\"",
+        "type": "\"warning\" | \"default\" | \"success\" | \"error\"",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -6088,7 +6587,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "inputSize",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | null",
         "required": false,
         "default": null,
         "description": null
@@ -6281,7 +6780,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "selectSize",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"default\" | \"sm\" | \"lg\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -6714,7 +7213,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"default\"",
+        "type": "\"default\" | \"sm\"",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -6855,7 +7354,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "type": "\"sm\" | \"lg\" | \"xs\" | \"md\" | \"xl\"",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -6992,7 +7491,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
         "required": true,
         "default": null,
         "description": "要畫的狀態。機器狀態：active 實心圓、normal 空心圓、warning 三角、danger 方塊、offline 斜線灰圓、none 虛線圓（不適用，不是故障）。工作狀態：waiting 藍色時鐘、done 勾。圖形對螢幕閱讀器是隱藏的，一定要配文字。"
@@ -7409,7 +7908,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\"",
+        "type": "\"sm\" | \"lg\" | \"md\"",
         "required": false,
         "default": "\"md\"",
         "description": null
@@ -7454,7 +7953,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"md\" | \"lg\" | null",
+        "type": "\"sm\" | \"lg\" | \"md\" | null",
         "required": false,
         "default": null,
         "description": null
@@ -7938,7 +8437,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "tone",
-        "type": "\"solid\" | \"ghost\" | \"outline\"",
+        "type": "\"ghost\" | \"solid\" | \"outline\"",
         "required": false,
         "default": "\"outline\"",
         "description": "這顆按鈕有多重。一顆按鈕時用 `outline` 就夠；兩顆的時候把要被按的那顆給 `solid`，另一顆留 `ghost`，讓眼睛一眼知道該按哪一顆。"
@@ -8425,7 +8924,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"md\" | \"lg\" | null",
+        "type": "\"lg\" | \"md\" | null",
         "required": false,
         "default": null,
         "description": null
@@ -8462,7 +8961,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "collapseAt",
-        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+        "type": "\"sm\" | \"lg\" | \"md\" | \"xl\"",
         "required": false,
         "default": "\"md\"",
         "description": "收起來的分界點，預設 md。整頁寬的頁首用 md 就好；如果這條 bar 活在一個更窄 的容器裡（例如文件站的預覽框），就往上調到容器真的裝得下整排為止。"

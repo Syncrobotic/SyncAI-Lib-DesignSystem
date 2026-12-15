@@ -131,6 +131,13 @@
   --code-block-bg: #2a2a3a; /* code-block/bg：兩個模式都是深色卡片 */
   --code-block-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
   --border-strong: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
+  /* Group 5 */
+  --bg-header: #ffffff; /* bg/header */
+  --status-info-tint: #e5ecf5; /* status/info-tint */
+  --status-info-border: color-mix(in srgb, #5676ab 45%, transparent); /* status/info-border */
+  --status-warning-tile: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --status-warning-border: #e8d4a0; /* status/warning-border */
+  --status-critical-tile: color-mix(in srgb, #c0392b 16%, transparent); /* status/critical-tile */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -1835,6 +1842,13 @@
   --code-block-bg: #2a2a3a; /* code-block/bg */
   --code-block-border: rgba(255, 255, 255, 0.1); /* border/default */
   --border-strong: rgba(255, 255, 255, 0.2); /* border/strong */
+  /* Group 5 */
+  --bg-header: #141424; /* bg/header */
+  --status-info-tint: color-mix(in srgb, #60a5fa 16%, transparent); /* status/info-tint */
+  --status-info-border: color-mix(in srgb, #60a5fa 45%, transparent); /* status/info-border */
+  --status-warning-tile: color-mix(in srgb, #fbbf24 16%, transparent); /* status/warning-tile */
+  --status-warning-border: #7a5900; /* status/warning-border */
+  --status-critical-tile: color-mix(in srgb, #ff5252 16%, transparent); /* status/critical-tile */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -3062,6 +3076,13 @@
   --code-block-bg: #2a2a3a; /* code-block/bg：兩個模式都是深色卡片 */
   --code-block-border: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
   --border-strong: color-mix(in srgb, var(--brand-active) 20%, transparent); /* border/strong */
+  /* Group 5 */
+  --bg-header: #ffffff; /* bg/header */
+  --status-info-tint: #e5ecf5; /* status/info-tint */
+  --status-info-border: color-mix(in srgb, #5676ab 45%, transparent); /* status/info-border */
+  --status-warning-tile: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --status-warning-border: #e8d4a0; /* status/warning-border */
+  --status-critical-tile: color-mix(in srgb, #c0392b 16%, transparent); /* status/critical-tile */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺
