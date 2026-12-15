@@ -37,6 +37,10 @@ import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm }
 import { DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { Code } from "@/registry/syncai/ui/code";
+import { Alarm } from "@/registry/syncai/ui/alarm";
+import { GroupedList, GroupedListRow, GroupedListSection, GroupedListStatus } from "@/registry/syncai/ui/grouped-list";
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/registry/syncai/ui/item";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/syncai/ui/input-group";
 import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
 import { StatusGlyph } from "@/registry/syncai/ui/status-glyph";
@@ -136,6 +140,12 @@ const PREVIEWS: Record<string, Preview> = {
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
+  "Input Group": (
+    <InputGroup className="w-40">
+      <InputGroupInput aria-label="距離" defaultValue="120" tabIndex={-1} />
+      <InputGroupAddon>m</InputGroupAddon>
+    </InputGroup>
+  ),
   /* 280×296 的月曆縮到 0.45。scale 不改版面佔位，所以外框先量好縮後的
      尺寸，月曆從左上角縮進去，卡片才不會被原尺寸撐破。 */
   Calendar: (
@@ -445,6 +455,18 @@ const PREVIEWS: Record<string, Preview> = {
       <div className={menuItemClass}>複製連結</div>
     </div>
   ),
+  "Context Menu": (
+    <div className={cn(menuSurfaceClass, "w-36 p-1")}>
+      <div className={menuItemClass}>
+        Edit
+        <Kbd className="ml-auto">E</Kbd>
+      </div>
+      <div className={menuItemClass}>
+        Copy ID
+        <Kbd className="ml-auto">C</Kbd>
+      </div>
+    </div>
+  ),
   Menu: (
     <div className={cn(menuSurfaceClass, "w-36 p-1")}>
       <div className={menuItemClass}>
@@ -517,6 +539,34 @@ const PREVIEWS: Record<string, Preview> = {
         <div className="h-1.5 w-full rounded-full bg-(--fc-hairline)" />
       </div>
     </div>
+  ),
+  Item: (
+    <Shrink className="w-[250px] scale-[0.82]">
+      <Item>
+        <ItemMedia>
+          <Activity />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>Night patrol</ItemTitle>
+          <ItemDescription>Every night at 22:00</ItemDescription>
+        </ItemContent>
+      </Item>
+    </Shrink>
+  ),
+  "Grouped List": (
+    <Shrink className="w-[250px] scale-[0.82]">
+      <GroupedList>
+        <GroupedListSection label="Robots">
+          <GroupedListRow title="Patrol Dog 7F3A" trailing={<GroupedListStatus status="active">Online</GroupedListStatus>} />
+          <GroupedListRow title="Patrol Dog 9D04" trailing={<GroupedListStatus status="offline">Offline</GroupedListStatus>} />
+        </GroupedListSection>
+      </GroupedList>
+    </Shrink>
+  ),
+  Alarm: (
+    <Shrink className="w-[250px] scale-[0.82]">
+      <Alarm severity="critical" time="14:32" title="E-stop on 7F3A" meta="Zone A · Dock 2" />
+    </Shrink>
   ),
   "Inline Alert": (
     <Shrink className="w-[250px] scale-[0.82]">

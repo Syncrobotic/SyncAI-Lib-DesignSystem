@@ -103,6 +103,23 @@
   --tgl-dison-bg: #83839c; /* toggle/disabled-on-bg */
   --tgl-dison-fg: #ffffff; /* toggle/disabled-on-text */
   --tgl-track-bg: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
+  /* Group 3 —— 同樣取 Figma 的值、配最接近的 token。 */
+  --alarm-bg: #ffffff; /* bg/elevated */
+  --alarm-border: #e1e1ea; /* border/divider */
+  --alarm-critical: var(--semantic-error); /* status/critical */
+  --alarm-critical-pill-bg: #fbe7e5; /* status/critical-tint */
+  --alarm-critical-pill-fg: var(--status-critical-on-tint);
+  --alarm-warning: var(--semantic-warning); /* status/warning */
+  --alarm-warning-pill-bg: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --alarm-warning-pill-fg: #7a4a00; /* status/warning-on-tint */
+  --alarm-info: var(--brand-active); /* status/standby */
+  --alarm-info-pill-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* alarm/info-pill-bg */
+  --alarm-info-pill-fg: #3b2e8f; /* brand/on-tint */
+  --ig-action-fg: var(--brand-active); /* brand/accent */
+  --fill-subtle: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
+  --border-divider: #e1e1ea; /* border/divider */
+  --bg-elevated: #ffffff; /* bg/elevated */
+  --item-card-hover-bg: color-mix(in srgb, var(--brand-active) 5%, #ffffff); /* fill/subtle on bg/elevated */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -1779,6 +1796,23 @@
   --tgl-dison-bg: #6e6e8c; /* toggle/disabled-on-bg */
   --tgl-dison-fg: #141424; /* toggle/disabled-on-text */
   --tgl-track-bg: rgba(255, 255, 255, 0.05); /* fill/subtle */
+  /* Group 3 —— 同樣取 Figma 的值、配最接近的 token。 */
+  --alarm-bg: #1e1e33; /* bg/elevated */
+  --alarm-border: #313142; /* border/divider */
+  --alarm-critical: var(--semantic-error); /* status/critical */
+  --alarm-critical-pill-bg: color-mix(in srgb, #ff5252 20%, transparent); /* status/critical-tint */
+  --alarm-critical-pill-fg: var(--status-critical-on-tint);
+  --alarm-warning: var(--semantic-warning); /* status/warning */
+  --alarm-warning-pill-bg: color-mix(in srgb, #fbbf24 16%, transparent); /* status/warning-tile */
+  --alarm-warning-pill-fg: #fbbf24; /* status/warning-on-tint */
+  --alarm-info: #c7bfff; /* status/standby */
+  --alarm-info-pill-bg: color-mix(in srgb, var(--brand-active) 30%, transparent); /* alarm/info-pill-bg */
+  --alarm-info-pill-fg: #c7bfff; /* brand/on-tint */
+  --ig-action-fg: #c7bfff; /* brand/accent */
+  --fill-subtle: rgba(255, 255, 255, 0.05); /* fill/subtle */
+  --border-divider: #313142; /* border/divider */
+  --bg-elevated: #1e1e33; /* bg/elevated */
+  --item-card-hover-bg: color-mix(in srgb, #ffffff 5%, #1e1e33); /* fill/subtle on bg/elevated */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -2978,6 +3012,23 @@
   --tgl-dison-bg: #83839c; /* toggle/disabled-on-bg */
   --tgl-dison-fg: #ffffff; /* toggle/disabled-on-text */
   --tgl-track-bg: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
+  /* Group 3 —— 同樣取 Figma 的值、配最接近的 token。 */
+  --alarm-bg: #ffffff; /* bg/elevated */
+  --alarm-border: #e1e1ea; /* border/divider */
+  --alarm-critical: var(--semantic-error); /* status/critical */
+  --alarm-critical-pill-bg: #fbe7e5; /* status/critical-tint */
+  --alarm-critical-pill-fg: var(--status-critical-on-tint);
+  --alarm-warning: var(--semantic-warning); /* status/warning */
+  --alarm-warning-pill-bg: color-mix(in srgb, #b7791f 16%, transparent); /* status/warning-tile */
+  --alarm-warning-pill-fg: #7a4a00; /* status/warning-on-tint */
+  --alarm-info: var(--brand-active); /* status/standby */
+  --alarm-info-pill-bg: color-mix(in srgb, var(--brand-active) 15%, transparent); /* alarm/info-pill-bg */
+  --alarm-info-pill-fg: #3b2e8f; /* brand/on-tint */
+  --ig-action-fg: var(--brand-active); /* brand/accent */
+  --fill-subtle: color-mix(in srgb, var(--brand-active) 5%, transparent); /* fill/subtle */
+  --border-divider: #e1e1ea; /* border/divider */
+  --bg-elevated: #ffffff; /* bg/elevated */
+  --item-card-hover-bg: color-mix(in srgb, var(--brand-active) 5%, #ffffff); /* fill/subtle on bg/elevated */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺

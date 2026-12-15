@@ -171,13 +171,103 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "AlarmSeverityPill": {
+    "file": "src/registry/syncai/ui/alarm.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "severity",
+        "type": "\"critical\" | \"warning\" | \"info\"",
+        "required": true,
+        "default": null,
+        "description": "嚴重度，決定顏色；字預設是 Critical／Warning／Info，可以用 children 換掉。"
+      }
+    ]
+  },
+  "Alarm": {
+    "file": "src/registry/syncai/ui/alarm.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "severity",
+        "type": "\"critical\" | \"warning\" | \"info\"",
+        "required": true,
+        "default": null,
+        "description": "嚴重度：critical、warning、info。"
+      },
+      {
+        "origin": "own",
+        "name": "time",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": "發生時間，放在最前面，用等寬數字。"
+      },
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": "發生了什麼，例如「E-stop triggered on 7F3A」。"
+      },
+      {
+        "origin": "own",
+        "name": "state",
+        "type": "\"unacknowledged\" | \"cleared\" | \"acknowledged\"",
+        "required": false,
+        "default": "\"unacknowledged\"",
+        "description": "處理進度。unacknowledged 是還沒確認；cleared 是狀況已解除但還沒確認；acknowledged 是已確認。"
+      },
+      {
+        "origin": "own",
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "在哪裡，例如「Zone A · Dock 2」。"
+      },
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右側的狀態字，例如「Cleared 14:40」或「Acknowledged 14:35」。"
+      },
+      {
+        "origin": "own",
+        "name": "onAcknowledge",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": "按下 Acknowledge 時呼叫。已確認的列不顯示按鈕。"
+      },
+      {
+        "origin": "own",
+        "name": "acknowledgeLabel",
+        "type": "string",
+        "required": false,
+        "default": "\"Acknowledge\"",
+        "description": "Acknowledge 按鈕的字。"
+      },
+      {
+        "origin": "own",
+        "name": "severityLabel",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "嚴重度標籤的字，預設是英文的 Critical／Warning／Info。"
+      }
+    ]
+  },
   "Alert": {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": [
       {
         "origin": "own",
         "name": "variant",
-        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"neutral\" | null",
+        "type": "\"warning\" | \"info\" | \"success\" | \"error\" | \"neutral\" | null",
         "required": false,
         "default": "\"info\"",
         "description": null
@@ -427,7 +517,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "variant",
-        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | null",
+        "type": "\"warning\" | \"info\" | \"success\" | \"error\" | \"primary\" | null",
         "required": false,
         "default": "\"primary\"",
         "description": null
@@ -1979,6 +2069,644 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ContextMenu": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "dir",
+        "type": "\"ltr\" | \"rtl\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "modal",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuTrigger": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuGroup": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuContent": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "浮層要掛到哪個元素裡。預設是 body；放在有自己主題的區塊裡時，傳一個區塊內的元素，顏色才會跟著那個區塊。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onCloseAutoFocus",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when auto-focusing on close. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Whether keyboard navigation should loop around"
+      },
+      {
+        "origin": "forwarded",
+        "name": "alignOffset",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "arrowPadding",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "avoidCollisions",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionBoundary",
+        "type": "Boundary | Boundary[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionPadding",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "sticky",
+        "type": "\"partial\" | \"always\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "hideWhenDetached",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "updatePositionStrategy",
+        "type": "\"always\" | \"optimized\"",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuItem": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "variant",
+        "type": "\"default\" | \"destructive\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "destructive 是刪除這類動作：紅字，放在最後、前面隔一條分隔線。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textValue",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuCheckboxItem": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "checked",
+        "type": "CheckedState",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textValue",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onCheckedChange",
+        "type": "((checked: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuRadioGroup": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onValueChange",
+        "type": "((value: string) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuRadioItem": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textValue",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuLabel": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuSeparator": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuShortcut": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "pressed",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The shortcut is running right now."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The control this key drives is disabled."
+      }
+    ]
+  },
+  "ContextMenuSub": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuSubTrigger": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textValue",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ContextMenuSubContent": {
+    "file": "src/registry/syncai/ui/context-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "同 ContextMenuContent 的 container。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: PointerDownOutsideEvent | FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "loop",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Whether keyboard navigation should loop around"
+      },
+      {
+        "origin": "forwarded",
+        "name": "sideOffset",
+        "type": "number",
+        "required": false,
+        "default": "14",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "align",
+        "type": "\"start\" | \"end\"",
+        "required": false,
+        "default": null,
+        "description": "Controls the direction the subcontent appears from its anchor menu item Default: start"
+      },
+      {
+        "origin": "forwarded",
+        "name": "alignOffset",
+        "type": "number",
+        "required": false,
+        "default": "8",
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "arrowPadding",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "avoidCollisions",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionBoundary",
+        "type": "Boundary | Boundary[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "collisionPadding",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "sticky",
+        "type": "\"partial\" | \"always\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "hideWhenDetached",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "updatePositionStrategy",
+        "type": "\"always\" | \"optimized\"",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "DataGrid": {
     "file": "src/registry/syncai/ui/data-grid.tsx",
     "props": [
@@ -2843,7 +3571,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "side",
-        "type": "\"top\" | \"bottom\" | \"left\" | \"right\" | null",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\" | null",
         "required": false,
         "default": "\"right\"",
         "description": null
@@ -3143,7 +3871,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "side",
-        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
         "required": false,
         "default": null,
         "description": null
@@ -3199,7 +3927,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "collisionPadding",
-        "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
         "required": false,
         "default": null,
         "description": null
@@ -3632,7 +4360,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "collisionPadding",
-        "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
         "required": false,
         "default": null,
         "description": null
@@ -3915,6 +4643,85 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "GroupedList": {
+    "file": "src/registry/syncai/ui/grouped-list.tsx",
+    "props": []
+  },
+  "GroupedListSection": {
+    "file": "src/registry/syncai/ui/grouped-list.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "組名，以大寫小字顯示在底板上方。"
+      }
+    ]
+  },
+  "GroupedListRow": {
+    "file": "src/registry/syncai/ui/grouped-list.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": "標題，Medium 16。"
+      },
+      {
+        "origin": "own",
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "前方圖示，20。只在它真的幫得上忙時才放；同一組裡要嘛都有、要嘛都沒有。"
+      },
+      {
+        "origin": "own",
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "標題下的說明，12。"
+      },
+      {
+        "origin": "own",
+        "name": "trailing",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "後方：GroupedListStatus、GroupedListValue，或可點列的箭頭。"
+      },
+      {
+        "origin": "own",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "整列可點時傳一個 a 或 button，才會有 hover 與聚焦框。"
+      }
+    ]
+  },
+  "GroupedListStatus": {
+    "file": "src/registry/syncai/ui/grouped-list.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
+        "required": true,
+        "default": null,
+        "description": "狀態圖形，見 Status Glyph。"
+      }
+    ]
+  },
+  "GroupedListValue": {
+    "file": "src/registry/syncai/ui/grouped-list.tsx",
+    "props": []
+  },
   "IconTile": {
     "file": "src/registry/syncai/ui/icon-tile.tsx",
     "props": [
@@ -3929,7 +4736,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "tone",
-        "type": "\"warning\" | \"neutral\" | \"muted\" | \"danger\" | null",
+        "type": "\"warning\" | \"neutral\" | \"danger\" | \"muted\" | null",
         "required": false,
         "default": null,
         "description": "色調。neutral 是品牌淡色，給一般類別；muted 是灰，給 Item 與導覽選單；warning、danger 表示嚴重程度。狀態點跟著色調換色。"
@@ -3952,6 +4759,31 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "InputGroup": {
+    "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "inputSize",
+        "type": "\"sm\" | \"lg\" | \"default\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "高度，跟 Input 的 inputSize 一樣：sm 32、default 40、lg 48。"
+      }
+    ]
+  },
+  "InputGroupInput": {
+    "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": []
+  },
+  "InputGroupAddon": {
+    "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": []
+  },
+  "InputGroupButton": {
+    "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": []
+  },
   "Input": {
     "file": "src/registry/syncai/ui/input.tsx",
     "props": [
@@ -3967,6 +4799,109 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   },
   "Textarea": {
     "file": "src/registry/syncai/ui/input.tsx",
+    "props": []
+  },
+  "Item": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"compact\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "default 有標題和說明，高 62；compact 只有標題，高 48，右邊常放數量。"
+      },
+      {
+        "origin": "own",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "把樣式套到唯一的子元素上 —— 整列可點時傳一個 a 或 button，才會有 hover 與聚焦框。"
+      }
+    ]
+  },
+  "ItemMedia": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "dot",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Shows the corner status dot."
+      },
+      {
+        "origin": "own",
+        "name": "tone",
+        "type": "\"warning\" | \"neutral\" | \"danger\" | \"muted\" | null",
+        "required": false,
+        "default": null,
+        "description": "色調。neutral 是品牌淡色，給一般類別；muted 是灰，給 Item 與導覽選單；warning、danger 表示嚴重程度。狀態點跟著色調換色。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"md\" | \"lg\" | \"xl\" | null",
+        "required": false,
+        "default": null,
+        "description": "sm 32、md 40、lg 48、xl 64；圖示依序是 16、20、24、24。xl 的圓角是 16，其餘 8。"
+      },
+      {
+        "origin": "own",
+        "name": "shape",
+        "type": "\"circle\" | \"square\" | null",
+        "required": false,
+        "default": null,
+        "description": "square 是圓角方塊，circle 是全圓；在圓形上，狀態點會往內收到圓邊上。"
+      }
+    ]
+  },
+  "ItemContent": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemTitle": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemDescription": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemActions": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemMeta": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemCard": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "整張卡是連結時傳一個 a 或 button，才會有 hover 與聚焦框。"
+      }
+    ]
+  },
+  "ItemCardHeader": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemCardBody": {
+    "file": "src/registry/syncai/ui/item.tsx",
+    "props": []
+  },
+  "ItemCardFooter": {
+    "file": "src/registry/syncai/ui/item.tsx",
     "props": []
   },
   "Kbd": {
@@ -4659,7 +5594,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "side",
-        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
         "required": false,
         "default": "\"bottom\"",
         "description": null
@@ -4715,7 +5650,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "collisionPadding",
-        "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
         "required": false,
         "default": null,
         "description": null
@@ -4781,7 +5716,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"success\" | \"warning\" | \"error\" | \"default\"",
+        "type": "\"warning\" | \"success\" | \"error\" | \"default\"",
         "required": false,
         "default": "\"default\"",
         "description": "Flat semantic fill instead of the brand gradient."
@@ -4858,7 +5793,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"success\" | \"warning\" | \"error\" | \"default\"",
+        "type": "\"warning\" | \"success\" | \"error\" | \"default\"",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -5303,7 +6238,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "side",
-        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
         "required": false,
         "default": null,
         "description": null
@@ -5359,7 +6294,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "collisionPadding",
-        "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
         "required": false,
         "default": null,
         "description": null
@@ -5808,7 +6743,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "tone",
-        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"primary\" | \"muted\" | \"current\" | \"on-brand\" | null",
+        "type": "\"warning\" | \"info\" | \"success\" | \"error\" | \"primary\" | \"muted\" | \"current\" | \"on-brand\" | null",
         "required": false,
         "default": "\"primary\"",
         "description": null
@@ -5937,7 +6872,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "status",
-        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"danger\" | \"normal\" | \"waiting\"",
+        "type": "\"none\" | \"done\" | \"warning\" | \"active\" | \"offline\" | \"normal\" | \"danger\" | \"waiting\"",
         "required": true,
         "default": null,
         "description": "要畫的狀態。機器狀態：active 實心圓、normal 空心圓、warning 三角、danger 方塊、offline 斜線灰圓、none 虛線圓（不適用，不是故障）。工作狀態：waiting 藍色時鐘、done 勾。圖形對螢幕閱讀器是隱藏的，一定要配文字。"
@@ -6620,7 +7555,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "swipeDirection",
-        "type": "\"left\" | \"right\" | \"up\" | \"down\"",
+        "type": "\"right\" | \"left\" | \"up\" | \"down\"",
         "required": false,
         "default": null,
         "description": "Direction of pointer swipe that should close the toast."
@@ -6686,7 +7621,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "variant",
-        "type": "\"info\" | \"success\" | \"warning\" | \"error\" | \"neutral\" | \"simple\"",
+        "type": "\"warning\" | \"info\" | \"success\" | \"error\" | \"neutral\" | \"simple\"",
         "required": false,
         "default": "\"simple\"",
         "description": null
@@ -7256,7 +8191,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "side",
-        "type": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+        "type": "\"top\" | \"right\" | \"bottom\" | \"left\"",
         "required": false,
         "default": "\"top\"",
         "description": null
@@ -7312,7 +8247,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "forwarded",
         "name": "collisionPadding",
-        "type": "number | Partial<Record<\"top\" | \"bottom\" | \"left\" | \"right\", number>>",
+        "type": "number | Partial<Record<\"top\" | \"right\" | \"bottom\" | \"left\", number>>",
         "required": false,
         "default": null,
         "description": null

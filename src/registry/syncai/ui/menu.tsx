@@ -57,9 +57,9 @@ export const menuSeparatorClass = "pointer-events-none my-2 h-px w-full bg-(--me
 /** A row that destroys something: the same five states in the destructive
  *  ramp instead of the brand's. Every one of them has to be restated, since a
  *  row left to menuItemClass alone would highlight and press in brand purple
- *  while its label stayed red. */
+ *  while its label stayed red. Focus is the exception: the grey ring is shared. */
 export const menuItemDestructiveClass =
-  "text-destructive hover:bg-destructive/10 data-[highlighted]:bg-destructive/10 focus-visible:outline-destructive/50 active:bg-destructive active:text-destructive-foreground data-[highlighted]:active:bg-destructive data-[highlighted]:active:text-destructive-foreground data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground";
+  "text-destructive hover:bg-destructive/10 data-[highlighted]:bg-destructive/10 active:bg-destructive active:text-destructive-foreground data-[highlighted]:active:bg-destructive data-[highlighted]:active:text-destructive-foreground data-[state=active]:bg-destructive data-[state=active]:text-destructive-foreground";
 
 function Menu({ className, ...props }: React.ComponentProps<"div">) {
   return (

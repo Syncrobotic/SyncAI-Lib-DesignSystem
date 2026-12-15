@@ -75,6 +75,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Radio", true, "radio group radiogroup 單選", "radio-group"),
       item("Switch", true),
       item("Toggle", true, "toggle group 切換 開關按鈕"),
+      item("Input Group", true, "input addon 輸入框 單位 搜尋 密碼 adornment"),
       item("Slider", true),
       /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
          「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */
@@ -92,6 +93,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Table", true),
       item("Data Grid", true),
       item("List", true),
+      item("Item", true, "row 列 清單項目 item card"),
+      item("Grouped List", true, "grouped 分組 清單 設定 settings list"),
       item("Card", true),
       item("Description List", true),
       item("Accordion", true),
@@ -115,6 +118,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Sidebar", true),
       item("Dropdown", true, "dropdown menu dropdownmenu 下拉", "dropdown-menu"),
       item("Menu", true),
+      item("Context Menu", true, "right click 右鍵 長按 選單 contextmenu"),
       item("Anchor Nav", true),
       item("Top Bar", true),
     ],
@@ -133,6 +137,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Command Palette", true),
       item("Notification Center", true, "notification 通知 未讀 通知中心", "notification-center"),
       item("Loading Overlay", true),
+      item("Alarm", true, "警報 告警 isa-18.2 acknowledge 確認 severity 嚴重度"),
     ],
   },
 ];
