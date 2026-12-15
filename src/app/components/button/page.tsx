@@ -207,13 +207,19 @@ export default function ButtonPage() {
           <Reveal>
             <ShowcaseSection
               title="07. Segmented"
-              code={`<Segmented\n  aria-label="Billing period"\n  options={[\n    { value: "monthly", label: "Monthly" },\n    { value: "quarterly", label: "Quarterly" },\n    { value: "yearly", label: "Yearly" },\n  ]}\n/>`}
+              code={`<Segmented\n  aria-label="Billing period"\n  options={[\n    { value: "monthly", label: "Monthly" },\n    { value: "quarterly", label: "Quarterly" },\n    { value: "yearly", label: "Yearly" },\n  ]}\n/>\n\n{/* Fill: the track takes the container's width, segments split it evenly */}\n<Segmented width="fill" options={...} aria-label="Billing period" />`}
             >
               <PreviewPanel className="sm:col-span-1">
-                <Segmented options={billingPeriods} aria-label="Billing period" />
+                <div className="flex w-full max-w-sm flex-col items-center gap-4">
+                  <Segmented options={billingPeriods} aria-label="Billing period" />
+                  <Segmented width="fill" options={billingPeriods} aria-label="Billing period, fill" />
+                </div>
               </PreviewPanel>
               <PreviewPanel dark className="sm:col-span-1">
-                <Segmented options={billingPeriods} aria-label="Billing period" />
+                <div className="flex w-full max-w-sm flex-col items-center gap-4">
+                  <Segmented options={billingPeriods} aria-label="Billing period" />
+                  <Segmented width="fill" options={billingPeriods} aria-label="Billing period, fill" />
+                </div>
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

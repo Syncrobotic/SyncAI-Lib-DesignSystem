@@ -362,7 +362,53 @@ function StepperDescription({ className, ...props }: React.ComponentProps<"p">) 
   );
 }
 
+export interface StepProgressProps extends Omit<React.ComponentProps<"div">, "title"> {
+  /** What the current step is called. */
+  title: React.ReactNode;
+  /** The current step, counted from 1. */
+  step: number;
+  total: number;
+  /** A hint at what comes after, on the right of the title row. */
+  next?: React.ReactNode;
+}
+
+/** 2436:89 Step Progress / App — the compact app stepper: title, a step count,
+ *  a next-step hint and one bar segment per step. Done segments sit at 45% of
+ *  the current one; upcoming ones are a faint track. */
+function StepProgress({ className, title, step, total, next, ...props }: StepProgressProps) {
+  return (
+    <div data-slot="step-progress" className={cn("flex flex-col gap-2 px-4 pt-4 pb-3", className)} {...props}>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="truncate text-[14px]/[17px] font-bold text-(--text-primary)">{title}</p>
+          <span className="shrink-0 rounded-full bg-(--stp-app-counter-bg) px-2 text-[12px]/[17px] font-medium text-(--stp-app-counter-fg) tabular-nums">
+            {step}/{total}
+          </span>
+        </div>
+        {next ? <p className="shrink-0 text-[12px]/[16px] text-(--text-secondary)">{next}</p> : null}
+      </div>
+      <div
+        role="progressbar"
+        aria-valuemin={1}
+        aria-valuemax={total}
+        aria-valuenow={step}
+        aria-valuetext={`${step} / ${total}`}
+        className="flex gap-1"
+      >
+        {Array.from({ length: total }, (_, i) => (
+          <span
+            key={i}
+            data-state={i + 1 < step ? "done" : i + 1 === step ? "current" : "upcoming"}
+            className="h-1 min-w-px flex-1 rounded-full bg-(--stp-app-upcoming) data-[state=current]:bg-(--stp-app-current) data-[state=done]:bg-(--stp-app-done)"
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export {
+  StepProgress,
   Stepper,
   StepperItem,
   StepperIndicator,

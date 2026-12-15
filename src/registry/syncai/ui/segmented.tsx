@@ -18,6 +18,9 @@ export interface SegmentedProps
   /** Uncontrolled initial selection. Defaults to the first enabled option. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** `hug` sizes each segment to its label; `fill` stretches the track to its
+   *  container and splits it evenly (Figma 14:30, width=Fill). */
+  width?: "hug" | "fill";
 }
 
 // SyncAI Component Library › Button › Layout (segmented)
@@ -63,6 +66,7 @@ function Segmented({
   value,
   defaultValue,
   onValueChange,
+  width = "hug",
   className,
   ...props
 }: SegmentedProps) {
@@ -104,7 +108,8 @@ function Segmented({
   };
 
   return (
-    <div data-slot="segmented" role="radiogroup" className={cn(trackClasses, className)} {...props}>
+    <div data-slot="segmented" role="radiogroup" data-width={width}
+      className={cn(trackClasses, width === "fill" && "flex w-full", className)} {...props}>
       {options.map((option, index) => {
         const isSelected = option.value === selected;
         return (
@@ -123,7 +128,7 @@ function Segmented({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => select(option.value, index)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={itemClasses}
+            className={cn(itemClasses, width === "fill" && "min-w-0 flex-1 justify-center")}
           >
             {option.label}
           </button>

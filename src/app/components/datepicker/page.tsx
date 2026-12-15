@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DatePicker, DateRangePicker } from "@/registry/syncai/ui/date-picker";
 import { DigitalDial, TimePicker, type TimeValue } from "@/registry/syncai/ui/time-picker";
+import { Field, fieldControlProps } from "@/registry/syncai/ui/field";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { PropsTable } from "@/components/components/props-table";
@@ -149,6 +150,19 @@ function DialDemo() {
 
 /* --------------------------------------------- Page --------------------------------------------- */
 
+// 76:4045 / 76:4050 — the field in its error state, wired through Field so the
+// message is its description. No portal host: the demo is about the field.
+function ErrorDemo({ idPrefix }: { idPrefix: string }) {
+  const error = "日期不能早於今天";
+  return (
+    <div className="w-full max-w-sm">
+      <Field label="出貨日期" id={idPrefix} error={error}>
+        <DatePicker {...fieldControlProps(idPrefix, { error })} defaultValue={demoDate} />
+      </Field>
+    </div>
+  );
+}
+
 export default function DatePickerPage() {
   return (
     <div className="flex flex-col gap-16 pt-8">
@@ -223,6 +237,21 @@ export default function DatePickerPage() {
               </PreviewPanel>
               <PreviewPanel dark className="min-h-0 py-10">
                 <DialDemo />
+              </PreviewPanel>
+            </ShowcaseSection>
+          </Reveal>
+
+          <Reveal>
+            <ShowcaseSection
+              title="05. Error"
+              code={`<Field label="出貨日期" id="ship" error="日期不能早於今天">\n  <DatePicker {...fieldControlProps("ship", { error: "日期不能早於今天" })} defaultValue={date} />\n</Field>`}
+              codeFooter="錯誤走 aria-invalid：外框與日期轉紅，日曆圖示左邊多一個驚嘆號。滑過欄位時外框換成品牌色，跟 Input 一樣。"
+            >
+              <PreviewPanel className="min-h-0 py-10">
+                <ErrorDemo idPrefix="dp-error-light" />
+              </PreviewPanel>
+              <PreviewPanel dark className="min-h-0 py-10">
+                <ErrorDemo idPrefix="dp-error-dark" />
               </PreviewPanel>
             </ShowcaseSection>
           </Reveal>

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { AlertTriangle, ChartNoAxesColumnIncreasing } from "lucide-react";
 import * as RechartsPrimitive from "recharts";
 
 import { cn } from "@/lib/utils";
@@ -276,4 +277,45 @@ function ChartLegendContent({ className, hideIcon = false, payload, nameKey, lay
   );
 }
 
-export { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent };
+/* -------------------------------------- ChartState -------------------------------------- */
+
+export interface ChartStateProps extends Omit<React.ComponentProps<"div">, "title"> {
+  /** `empty`: nothing to plot yet. `error`: the data failed to load. */
+  state: "empty" | "error";
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** A follow-up, e.g. a retry button. Figma 2618:2666 puts it where the description sits. */
+  action?: React.ReactNode;
+}
+
+/**
+ * What a chart card's body shows instead of a chart (Figma 2618:2773 — Chart /
+ * State). Not EmptyState: the file draws a smaller 46px tile and keeps the
+ * error tile neutral rather than red, because the card around it already says
+ * which chart failed.
+ */
+function ChartState({ state, title, description, action, className, ...props }: ChartStateProps) {
+  return (
+    <div
+      data-slot="chart-state"
+      data-state={state}
+      role={state === "error" ? "alert" : "status"}
+      className={cn("flex h-full w-full flex-col items-center justify-center gap-4 text-center", className)}
+      {...props}
+    >
+      <div
+        aria-hidden="true"
+        className="flex size-[46px] items-center justify-center rounded-sm bg-(--ch-state-tile-bg) text-(--es-glyph) [&_svg]:size-[30px]"
+      >
+        {state === "error" ? <AlertTriangle strokeWidth={1.75} /> : <ChartNoAxesColumnIncreasing strokeWidth={1.75} />}
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <p className="font-sans text-[18px] font-semibold text-(--text-primary)">{title}</p>
+        {description ? <p className="font-sans text-[14px]/[1.5] text-(--text-secondary)">{description}</p> : null}
+        {action}
+      </div>
+    </div>
+  );
+}
+
+export { ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartState };

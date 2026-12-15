@@ -74,6 +74,21 @@ const dialogSurfaceVariants = cva(
         sm: "max-w-[360px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
         default: "max-w-[480px] [--dlg-gap:16px] [--dlg-radius:var(--radius-lg)] [--dlg-box-shadow:var(--dlg-shadow)]",
         lg: "max-w-[600px] [--dlg-gap:24px] [--dlg-radius:var(--radius-lg)] [--dlg-body-leading:26px] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
+        // 1691:468 — a tall picker, not a bigger form: header and footer fenced
+        // by rules and padded 20, a scrolling body padded 20 sideways only (a
+        // toolbar above it brings its own air), so the shell carries no
+        // padding or gap. Title 18 semibold over a 12
+        // secondary line, 4 apart. Shadow stays depth-4 like every dialog.
+        panel: cn(
+          "h-[min(720px,calc(100dvh-2rem))] max-w-[800px] gap-0 overflow-hidden p-0",
+          "[--dlg-gap:4px] [--dlg-radius:var(--radius-xl)] [--dlg-box-shadow:var(--dlg-shadow-lg)]",
+          "[&>[data-slot=dialog-header]]:border-b [&>[data-slot=dialog-header]]:border-(--dlg-divider) [&>[data-slot=dialog-header]]:p-5 [&>[data-slot=dialog-header]]:pr-12",
+          "[&_[data-slot=dialog-title]]:font-semibold",
+          "[&_[data-slot=dialog-description]]:text-[12px]/[normal] [&_[data-slot=dialog-description]]:text-(--text-secondary)",
+          "[&>[data-slot=dialog-body]]:px-5",
+          "[&>[data-slot=dialog-footer]]:gap-3 [&>[data-slot=dialog-footer]]:border-t [&>[data-slot=dialog-footer]]:border-(--dlg-divider) [&>[data-slot=dialog-footer]]:p-5",
+          "[&>[data-slot=dialog-close-button]]:top-[23px] [&>[data-slot=dialog-close-button]]:right-[23px]",
+        ),
       },
     },
     defaultVariants: { size: "default" },
@@ -88,6 +103,7 @@ const dialogContentVariants = cva(
         sm: "max-w-[360px]",
         default: "max-w-[480px]",
         lg: "max-w-[600px]",
+        panel: "max-w-[800px]",
       },
     },
     defaultVariants: { size: "default" },
@@ -216,6 +232,13 @@ function DialogFooter({ className, divider = false, ...props }: DialogFooterProp
   );
 }
 
+/** The part of a dialog that scrolls when its content outgrows it — the body of `size="panel"`. */
+function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div data-slot="dialog-body" className={cn("flex min-h-0 flex-1 flex-col overflow-y-auto", className)} {...props} />
+  );
+}
+
 function DialogTitle({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Title>) {
   return (
     <DialogPrimitive.Title
@@ -246,6 +269,7 @@ export {
   DialogTrigger,
   DialogContent,
   DialogHeader,
+  DialogBody,
   DialogFooter,
   DialogTitle,
   DialogDescription,

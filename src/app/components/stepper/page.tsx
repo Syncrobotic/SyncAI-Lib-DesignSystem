@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Stepper, StepperItem, StepperContent, StepperTitle } from "@/registry/syncai/ui/stepper";
+import { StepProgress, Stepper, StepperItem, StepperContent, StepperTitle } from "@/registry/syncai/ui/stepper";
 import { PreviewPanel, ShowcaseSection } from "@/components/components/showcase-section";
 import { PropsTable } from "@/components/components/props-table";
 import { Reveal } from "@/components/motion/reveal";
@@ -91,6 +91,23 @@ function StackedLabelDemo() {
   );
 }
 
+/** 2436:185 — every step of the same four-step flow, as the file lays them out. */
+function AppDemo() {
+  return (
+    <div className="grid w-full gap-6 md:grid-cols-2">
+      {STEPS.map((item, i) => (
+        <StepProgress
+          key={item.label}
+          title={item.label}
+          step={i + 1}
+          total={STEPS.length}
+          next={STEPS[i + 1] ? `下一步：${STEPS[i + 1].label}` : undefined}
+        />
+      ))}
+    </div>
+  );
+}
+
 /* --------------------------------------------------- Page --------------------------------------------------- */
 
 export default function StepperPage() {
@@ -137,10 +154,24 @@ export default function StepperPage() {
             </PreviewPanel>
           </ShowcaseSection>
         </Reveal>
+
+        <Reveal>
+          <ShowcaseSection
+            title="03. App"
+            code={`{/* App 用的精簡版：標題、步驟計數、下一步提示，與每步一段的進度條 */}\n<StepProgress title="生效排程" step={3} total={4} next="下一步：總覽確認" />`}
+          >
+            <PreviewPanel className="flex-col items-stretch sm:col-span-2">
+              <AppDemo />
+            </PreviewPanel>
+            <PreviewPanel dark className="flex-col items-stretch sm:col-span-2">
+              <AppDemo />
+            </PreviewPanel>
+          </ShowcaseSection>
+        </Reveal>
       </div>
 
       <Reveal>
-        <PropsTable of={["Stepper", "StepperIndicator", "StepperConnector", "StepperItem"]} />
+        <PropsTable of={["Stepper", "StepperIndicator", "StepperConnector", "StepperItem", "StepProgress"]} />
       </Reveal>
     </div>
   );

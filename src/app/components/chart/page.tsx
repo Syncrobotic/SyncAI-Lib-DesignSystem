@@ -24,9 +24,12 @@ import {
   ChartContainer,
   ChartLegendContent,
   ChartTooltip,
+  ChartState,
   ChartTooltipContent,
   type ChartConfig,
 } from "@/registry/syncai/ui/chart";
+import { RotateCw } from "lucide-react";
+import { Button } from "@/registry/syncai/ui/button";
 import { Segmented } from "@/registry/syncai/ui/segmented";
 import { BrandScope } from "@/components/components/brand-tabs";
 import { hiddenPanelClass, ShowcaseSection, usePanelVisible } from "@/components/components/showcase-section";
@@ -761,11 +764,41 @@ export default function ChartPage() {
               ))}
             </ShowcaseSection>
           </Reveal>
+
+          {/* 08. States — 2618:2773 */}
+          <Reveal>
+            <ShowcaseSection
+              title="08. States"
+              code={`<ChartState state="empty" title="暫無數據" description="請選擇時間範圍以查看圖表" />\n\n<ChartState\n  state="error"\n  title="數據載入失敗"\n  action={<Button variant="secondary" size="sm" onClick={retry}><RotateCw /> 重新載入</Button>}\n/>`}
+              codeFooter="放在圖表卡片的內容區，取代圖表本身。錯誤的圖示維持中性灰：卡片標題已經說了是哪張圖出錯。"
+            >
+              {[false, true].map((dark) => (
+                <div key={`states-${dark}`} className="flex w-full flex-col gap-4">
+                  <ChartCard dark={dark} title="警報趨勢" height={200}>
+                    {() => <ChartState state="empty" title="暫無數據" description="請選擇時間範圍以查看圖表" />}
+                  </ChartCard>
+                  <ChartCard dark={dark} title="警報趨勢" height={200}>
+                    {() => (
+                      <ChartState
+                        state="error"
+                        title="數據載入失敗"
+                        action={
+                          <Button variant="secondary" size="sm">
+                            <RotateCw /> 重新載入
+                          </Button>
+                        }
+                      />
+                    )}
+                  </ChartCard>
+                </div>
+              ))}
+            </ShowcaseSection>
+          </Reveal>
         </div>
       </BrandScope>
 
       <Reveal>
-        <PropsTable of={["ChartContainer", "ChartTooltipContent", "ChartLegendContent"]} />
+        <PropsTable of={["ChartContainer", "ChartTooltipContent", "ChartLegendContent", "ChartState"]} />
       </Reveal>
     </div>
   );

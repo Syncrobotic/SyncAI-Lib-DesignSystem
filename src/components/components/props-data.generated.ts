@@ -1239,6 +1239,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ChartState": {
+    "file": "src/registry/syncai/ui/chart.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "state",
+        "type": "\"error\" | \"empty\"",
+        "required": true,
+        "default": null,
+        "description": "`empty`: nothing to plot yet. `error`: the data failed to load."
+      },
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "action",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "A follow-up, e.g. a retry button. Figma 2618:2666 puts it where the description sits."
+      }
+    ]
+  },
   "Checkbox": {
     "file": "src/registry/syncai/ui/checkbox.tsx",
     "props": [
@@ -2438,7 +2475,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"sm\" | \"lg\" | \"default\" | \"panel\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -2475,7 +2512,7 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       {
         "origin": "own",
         "name": "size",
-        "type": "\"sm\" | \"lg\" | \"default\" | null",
+        "type": "\"sm\" | \"lg\" | \"default\" | \"panel\" | null",
         "required": false,
         "default": "\"default\"",
         "description": null
@@ -2583,6 +2620,10 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "293:4347 — a form's footer is fenced off by a rule and sits 25 below it; an alert's (293:4319) is neither, just 8 of air under the body. The rule carries the wider gap with it, since the two always travel together."
       }
     ]
+  },
+  "DialogBody": {
+    "file": "src/registry/syncai/ui/dialog.tsx",
+    "props": []
   },
   "DialogTitle": {
     "file": "src/registry/syncai/ui/dialog.tsx",
@@ -4967,6 +5008,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      },
+      {
+        "origin": "own",
+        "name": "width",
+        "type": "\"fill\" | \"hug\"",
+        "required": false,
+        "default": "\"hug\"",
+        "description": "`hug` sizes each segment to its label; `fill` stretches the track to its container and splits it evenly (Figma 14:30, width=Fill)."
       }
     ]
   },
@@ -5967,6 +6016,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   "StepperDescription": {
     "file": "src/registry/syncai/ui/stepper.tsx",
     "props": []
+  },
+  "StepProgress": {
+    "file": "src/registry/syncai/ui/stepper.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": "What the current step is called."
+      },
+      {
+        "origin": "own",
+        "name": "step",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": "The current step, counted from 1."
+      },
+      {
+        "origin": "own",
+        "name": "total",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "next",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "A hint at what comes after, on the right of the title row."
+      }
+    ]
   },
   "Switch": {
     "file": "src/registry/syncai/ui/switch.tsx",

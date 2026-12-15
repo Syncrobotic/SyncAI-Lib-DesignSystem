@@ -86,4 +86,16 @@ describe("Segmented", () => {
     render(<Segmented options={options} className="mt-4" />);
     expect(screen.getByRole("radiogroup")).toHaveClass("mt-4");
   });
+
+  it("stretches each segment evenly when width is fill", () => {
+    render(<Segmented options={options} width="fill" aria-label="Billing period" />);
+    expect(screen.getByRole("radiogroup")).toHaveClass("w-full");
+    for (const radio of screen.getAllByRole("radio")) expect(radio).toHaveClass("flex-1");
+  });
+
+  it("leaves segments sized to their labels by default", () => {
+    render(<Segmented options={options} aria-label="Billing period" />);
+    expect(screen.getByRole("radiogroup")).not.toHaveClass("w-full");
+    expect(screen.getAllByRole("radio")[0]).not.toHaveClass("flex-1");
+  });
 });

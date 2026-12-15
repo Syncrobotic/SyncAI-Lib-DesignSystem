@@ -68,6 +68,7 @@
      --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
+  --bg-inset: #f1f1f5; /* bg/inset：卡片或浮層裡的內嵌區塊 */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
 
   /* ---- Brand + semantic (Figma) ---- */
@@ -361,6 +362,8 @@
   --dtp-blur: 8px;
   --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --dtp-inset: inset 0 0 #0000;
+  --dtp-error-border: color-mix(in srgb, var(--semantic-error) 50%, transparent);
+  --dtp-error-shadow: 0 0 25px 0 rgba(255, 77, 77, 0.08), inset 0 0 10px 0 rgba(255, 77, 77, 0.08);
   --dtp-fg: var(--text-primary);
   --dtp-size: 14px;
   --dtp-tracking: -0.35px;
@@ -1147,6 +1150,12 @@
   --stepper-title-completed-fg: #4f805c;
   --stepper-title-current-fg: var(--brand-active);
   --stepper-title-upcoming-fg: var(--text-tertiary);
+  /* 2436:89 Step Progress / App — 已完成段是當前段的 45%，計數膠囊是 10% 的底。 */
+  --stp-app-current: var(--brand-active);
+  --stp-app-done: color-mix(in srgb, var(--brand-active) 45%, transparent);
+  --stp-app-upcoming: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  --stp-app-counter-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --stp-app-counter-fg: var(--brand-active);
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Both variants carry four states. A resting tab is #515353; hover lifts it
      to the brand at 50% and, on the Ghost Line, draws that same 50% under it
@@ -1323,6 +1332,10 @@
   --dlg-title: var(--text-primary);
   --dlg-body: #565670;
   --dlg-divider: #e2e8f0;
+  /* 1691:468 Panel 的分組列與工具列。分組底用 bg/inset（Figma 畫 #f8fafc / #24243a）。 */
+  --dlg-group-bg: var(--bg-inset);
+  --dlg-group-fg: var(--dlg-body);
+  --dlg-action-fg: var(--brand-active);
   /* One scrim for everything that dims the page — dialog, drawer, command
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
@@ -1522,6 +1535,7 @@
      用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
      #e9eaea，在淡紫的頁面上帶綠味。 */
   --es-tile-bg: #f5f4fa;
+  --ch-state-tile-bg: color-mix(in srgb, #30304a 8%, transparent);
   --es-glyph: #515353;
   --es-title-fg: var(--text-primary);
   --es-body-fg: var(--text-secondary);
@@ -1696,6 +1710,7 @@
   /* 同上，暗色這一支往亮的方向調：在 --fill-disabled 上量到 3.83:1（原本 2.98:1）。 */
   --text-disabled: #83839c;
   --fill-disabled: #2a2a38;
+  --bg-inset: rgba(255, 255, 255, 0.06); /* bg/inset：卡片或浮層裡的內嵌區塊 */
   --focus-outline: #6e6e8c; /* SyncAI-Tokens border/focus */
   color-scheme: dark;
 
@@ -1951,6 +1966,8 @@
      one below, plus the text-shadow. */
   --dtp-shadow: 0 0 #0000;
   --dtp-inset: inset 0 0 20px 0 rgba(255, 255, 255, 0.05);
+  --dtp-error-border: var(--semantic-error);
+  --dtp-error-shadow: 0 0 45px 0 rgba(255, 77, 77, 0.08);
   --dtp-fg: #ffffff;
   --dtp-size: 16px;
   --dtp-tracking: 0px;
@@ -2365,6 +2382,12 @@
   --stepper-title-completed-fg: #5e8669;
   --stepper-title-current-fg: #f0f0f5;
   --stepper-title-upcoming-fg: var(--text-tertiary);
+  /* 2436:137 — 深色改用品牌光暈色，未到的段是白 12%，計數字用 #b8afff（同 --cmd-match）。 */
+  --stp-app-current: var(--brand-glow);
+  --stp-app-done: color-mix(in srgb, var(--brand-glow) 45%, transparent);
+  --stp-app-upcoming: color-mix(in srgb, #ffffff 12%, transparent);
+  --stp-app-counter-bg: color-mix(in srgb, var(--brand-glow) 16%, transparent);
+  --stp-app-counter-fg: #b8afff;
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Dark hands the accent to white and keeps the brand for the line it draws
      under a hovered tab (about 40% there, where light takes 50%). */
@@ -2490,6 +2513,9 @@
   --dlg-title: #f0f0f5;
   --dlg-body: #b0b0c4;
   --dlg-divider: color-mix(in srgb, #ffffff 10%, transparent);
+  --dlg-group-bg: var(--bg-inset);
+  --dlg-group-fg: var(--dlg-title);
+  --dlg-action-fg: var(--text-primary);
   /* Dark's panels are opaque, so the scrim can be as deep as it likes. */
   --scrim: rgba(11, 11, 20, 0.55);
   --scrim-strong: rgba(11, 11, 20, 0.85);
@@ -2637,6 +2663,7 @@
   --ls-card-active-border: color-mix(in srgb, #9d95d1 50%, transparent);
   --ls-card-active-shadow: 0 4px 40px 0 rgba(83, 71, 168, 0.08);
   --es-tile-bg: var(--neutral-800);
+  --ch-state-tile-bg: rgba(255, 255, 255, 0.1);
   --es-glyph: var(--text-secondary);
   --es-title-fg: var(--text-primary);
   --es-body-fg: #b0b0c4;
@@ -2848,6 +2875,7 @@
      --fill-disabled 上量到 4.04:1（原本 2.59:1）。 */
   --text-disabled: #6e6e8c;
   --fill-disabled: #e9e8f0;
+  --bg-inset: #f1f1f5; /* bg/inset：卡片或浮層裡的內嵌區塊 */
   --focus-outline: #83839c; /* SyncAI-Tokens border/focus */
   /* 文件站外框的亮色那一份。原本 --fc-* 只寫在 :root 與 .dark 上，所以一旦
      把 .light 套在深色頁裡的插圖上，插圖的底翻回亮色、字卻還留在 .dark 的淺
@@ -3118,6 +3146,8 @@
   --dtp-blur: 8px;
   --dtp-shadow: 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --dtp-inset: inset 0 0 #0000;
+  --dtp-error-border: color-mix(in srgb, var(--semantic-error) 50%, transparent);
+  --dtp-error-shadow: 0 0 25px 0 rgba(255, 77, 77, 0.08), inset 0 0 10px 0 rgba(255, 77, 77, 0.08);
   --dtp-fg: var(--text-primary);
   --dtp-size: 14px;
   --dtp-tracking: -0.35px;
@@ -3544,6 +3574,12 @@
   --stepper-title-completed-fg: #4f805c;
   --stepper-title-current-fg: var(--brand-active);
   --stepper-title-upcoming-fg: var(--text-tertiary);
+  /* 2436:89 Step Progress / App — 已完成段是當前段的 45%，計數膠囊是 10% 的底。 */
+  --stp-app-current: var(--brand-active);
+  --stp-app-done: color-mix(in srgb, var(--brand-active) 45%, transparent);
+  --stp-app-upcoming: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  --stp-app-counter-bg: color-mix(in srgb, var(--brand-active) 10%, transparent);
+  --stp-app-counter-fg: var(--brand-active);
   /* ---- Tabs (website 299:4529 / library 200:264) ----
      Both variants carry four states. A resting tab is #515353; hover lifts it
      to the brand at 50% and, on the Ghost Line, draws that same 50% under it
@@ -3687,6 +3723,10 @@
   --dlg-title: var(--text-primary);
   --dlg-body: #565670;
   --dlg-divider: #e2e8f0;
+  /* 1691:468 Panel 的分組列與工具列。分組底用 bg/inset（Figma 畫 #f8fafc / #24243a）。 */
+  --dlg-group-bg: var(--bg-inset);
+  --dlg-group-fg: var(--dlg-body);
+  --dlg-action-fg: var(--brand-active);
   /* One scrim for everything that dims the page — dialog, drawer, command
      palette. It has to be light because the dialog over it is not opaque:
      black at 50% read straight through the glass and turned a white dialog
@@ -3877,6 +3917,7 @@
      用 --neutral-100 而不是原本的定錨灰 10%：定錨灰色相在 180，疊白後是
      #e9eaea，在淡紫的頁面上帶綠味。 */
   --es-tile-bg: #f5f4fa;
+  --ch-state-tile-bg: color-mix(in srgb, #30304a 8%, transparent);
   --es-glyph: #515353;
   --es-title-fg: var(--text-primary);
   --es-body-fg: var(--text-secondary);

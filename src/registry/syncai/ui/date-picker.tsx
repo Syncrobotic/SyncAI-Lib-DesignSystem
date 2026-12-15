@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, CircleAlert } from "lucide-react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import type { DateRange } from "react-day-picker";
 
@@ -33,9 +33,31 @@ export const dateTimeFieldClass =
   "border-[color:var(--dtp-border)] bg-[image:var(--dtp-bg)] backdrop-blur-[var(--dtp-blur)] " +
   "text-[color:var(--dtp-fg)] [text-shadow:var(--dtp-text-shadow)] " +
   "not-disabled:shadow-[var(--dtp-shadow),var(--dtp-inset)] " +
+  // Hover (76:4042) is Input's hover to the value — brand border, a soft brand
+  // glow — so it reads Input's tokens rather than copying them.
+  "not-disabled:not-aria-invalid:hover:border-[color:var(--in-hover-border)] " +
+  "not-disabled:not-aria-invalid:hover:shadow-[var(--in-hover-shadow),var(--dtp-inset)] " +
+  // Error (76:4045 / 76:4050): its own border and glow, not Input's 2px rule.
+  "aria-invalid:border-[color:var(--dtp-error-border)] aria-invalid:text-[color:var(--semantic-error)] " +
+  "not-disabled:aria-invalid:shadow-[var(--dtp-error-shadow)] " +
   "focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 " +
   "unavailable:cursor-not-allowed unavailable:border-transparent " +
   "unavailable:bg-[image:none] unavailable:bg-(--fill-disabled) unavailable:text-(--text-disabled) unavailable:shadow-none";
+
+/** The field's trailing icons: the error glyph joins the calendar, 12px apart. */
+function FieldIcons({ invalid }: { invalid: boolean }) {
+  return (
+    <span className="flex shrink-0 items-center gap-3">
+      {invalid ? <CircleAlert className="size-5 text-(--semantic-error)" aria-hidden="true" /> : null}
+      {/* Pinned to the field's own colour: the error state turns the text red, the calendar stays grey. */}
+      <CalendarDays className="size-5 shrink-0 text-[color:var(--dtp-fg)] opacity-[var(--dtp-icon-opacity)]" aria-hidden="true" />
+    </span>
+  );
+}
+
+function isInvalid(value: React.AriaAttributes["aria-invalid"]) {
+  return value === true || value === "true";
+}
 
 /* --------------------------------------- DatePicker --------------------------------------- */
 
@@ -111,7 +133,7 @@ function DatePicker({
           <span className={cn("truncate", !selected && "opacity-60")}>
             {selected ? formatISODate(selected) : placeholder}
           </span>
-          <CalendarDays className="size-5 shrink-0 opacity-[var(--dtp-icon-opacity)]" aria-hidden="true" />
+          <FieldIcons invalid={isInvalid(props["aria-invalid"])} />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
@@ -252,7 +274,7 @@ function DateRangePicker({
           {...props}
         >
           <span className={cn("truncate", !label && "text-muted-foreground")}>{label || placeholder}</span>
-          <CalendarDays className="size-5 shrink-0 opacity-[var(--dtp-icon-opacity)]" aria-hidden="true" />
+          <FieldIcons invalid={isInvalid(props["aria-invalid"])} />
         </button>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal container={container}>
