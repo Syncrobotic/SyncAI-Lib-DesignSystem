@@ -42,6 +42,14 @@ import { BarList } from "@/registry/syncai/ui/bar-list";
 import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
 import { LoadMore } from "@/registry/syncai/ui/load-more";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
+import {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/registry/syncai/ui/navigation-menu";
+import { Reveal } from "@/registry/syncai/ui/reveal";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
@@ -376,6 +384,15 @@ const PREVIEWS: Record<string, Preview> = {
       <CollapsibleContent>收起來的細節。</CollapsibleContent>
     </Collapsible>
   ),
+  Reveal: (active: boolean) => (
+    <div className="flex w-44 flex-col font-sans text-xs">
+      <span className="text-(--text-primary)">儲存失敗</span>
+      <Reveal open={active}>
+        <span className="block pt-1 text-(--text-secondary)">展開時底下的字一起往下移。</span>
+      </Reveal>
+      <span className="pt-1 text-(--text-secondary)">下一行</span>
+    </div>
+  ),
   Meter: <Meter label="Battery" value={24} className="w-44" />,
   "Share Bar": (
     <ShareBar
@@ -581,6 +598,23 @@ const PREVIEWS: Record<string, Preview> = {
         <Avatar initials="AC" size="sm" />
       </div>
     </div>
+  ),
+
+  "Navigation Menu": (
+    <NavigationMenu viewport={false}>
+      <NavigationMenuList>
+        <NavigationMenuItem>
+          <NavigationMenuTrigger tabIndex={-1} active>
+            Robots
+          </NavigationMenuTrigger>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink tabIndex={-1}>
+            Docs
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+      </NavigationMenuList>
+    </NavigationMenu>
   ),
 
   /* --------------------------------- 反饋 --------------------------------- */
