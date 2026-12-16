@@ -50,6 +50,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Button", true, "segmented control 分段 切換 區間"),
       item("Copy Button", true, "copy clipboard 複製 剪貼簿"),
       item("Button Group", true, "split button 分割按鈕 stepper 加減 zoom 縮放 按鈕組"),
+      item("Theme Toggle", true, "主題 深色 淺色 dark light mode 外觀 theme switch"),
       item("Badge", true),
       item("Tier Badge", true, "tier 層級 授權 license deployment"),
       item("Chip", true),
@@ -132,6 +133,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Context Menu", true, "right click 右鍵 長按 選單 contextmenu"),
       item("Anchor Nav", true),
       item("Top Bar", true),
+      item("Page Header", true, "頁首 標題 page title header 麵包屑 操作"),
+      item("Section Header", true, "區塊標題 段落標題 section title heading 筆數"),
     ],
   },
   {
