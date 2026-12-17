@@ -53,6 +53,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Badge", true),
       item("Tier Badge", true, "tier 層級 授權 license deployment"),
       item("Chip", true),
+      item("Chip Group", true, "chip group 籌碼群組 篩選 saved views filter links"),
       item("Divider", true),
       item("Skeleton", true),
       item("Avatar", true),
@@ -100,6 +101,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
     items: [
       item("Table", true),
       item("Data Grid", true),
+      item("Facets", true, "facets facet filter 篩選欄 分面 側欄篩選 drawer"),
       item("List", true),
       item("Item", true, "row 列 清單項目 item card"),
       item("Grouped List", true, "grouped 分組 清單 設定 settings list"),

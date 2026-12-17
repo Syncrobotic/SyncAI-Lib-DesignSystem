@@ -1768,6 +1768,75 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ChipGroup": {
+    "file": "src/registry/syncai/ui/chip-group.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "options",
+        "type": "ChipGroupOption[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string | string[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many, then \"+N more\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ more?: ((hidden: number) => string) | undefined; less?: string | undefined; }",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "required": false,
+        "default": null,
+        "description": "Size of every chip."
+      },
+      {
+        "origin": "own",
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((value: string) => void) | ((value: string[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "Chip": {
     "file": "src/registry/syncai/ui/chip.tsx",
     "props": [
@@ -4993,6 +5062,176 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "origin": "own",
         "name": "orientation",
         "type": "\"stacked\" | \"inline\" | null",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "Facets": {
+    "file": "src/registry/syncai/ui/facets.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "facets",
+        "type": "Facet[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FacetValue",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: FacetValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The result line in the header, like \"8 of 24 recordings\"."
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many rows per facet, then \"Show all\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "FacetsLabels",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "FacetsDrawer": {
+    "file": "src/registry/syncai/ui/facets.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "facets",
+        "type": "Facet[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FacetValue",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: FacetValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the drawer portals to; keep it inside a themed scope."
+      },
+      {
+        "origin": "own",
+        "name": "modal",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "trigger",
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+        "required": false,
+        "default": null,
+        "description": "Replaces the default \"Filters\" button with its active count."
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The result line in the header, like \"8 of 24 recordings\"."
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many rows per facet, then \"Show all\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "FacetsLabels",
         "required": false,
         "default": null,
         "description": null
