@@ -57,7 +57,6 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Divider", true),
       item("Skeleton", true),
       item("Avatar", true),
-      item("Spinner", true, "loading 載入 轉圈 讀取中"),
       item("Kbd", true, "keyboard shortcut 快捷鍵 按鍵"),
       item("Code", true, "inline code 程式碼 等寬"),
       item("Code Block", true, "code block 程式碼區塊 terminal 終端機 secret api key 密鑰"),
@@ -92,6 +91,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       /* DatePicker 彈出的那張月曆，Figma 另開一頁（2683:2）。 */
       item("Calendar", true, "月曆 日曆 date range 日期區間"),
       item("File Upload", true),
+      item("Facets", true, "facets facet filter 篩選欄 分面 側欄篩選 drawer"),
     ],
   },
   {
@@ -101,7 +101,6 @@ const groupsInSourceOrder: ComponentGroup[] = [
     items: [
       item("Table", true),
       item("Data Grid", true),
-      item("Facets", true, "facets facet filter 篩選欄 分面 側欄篩選 drawer"),
       item("List", true),
       item("Item", true, "row 列 清單項目 item card"),
       item("Grouped List", true, "grouped 分組 清單 設定 settings list"),
@@ -158,6 +157,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Alert Dialog", true, "確認 刪除 不可復原 confirm destructive alertdialog"),
       item("Hover Card", true, "懸停 預覽 hovercard preview"),
       item("Alarm", true, "警報 告警 isa-18.2 acknowledge 確認 severity 嚴重度"),
+      item("Spinner", true, "loading 載入 轉圈 讀取中"),
     ],
   },
 ];
