@@ -84,6 +84,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/registry/syncai/ui/tabs";
 import { Timeline, TimelineContent, TimelineItem, TimelineTitle } from "@/registry/syncai/ui/timeline";
 import { TreeView } from "@/registry/syncai/ui/tree-view";
+import { AllOrSomeField } from "@/registry/syncai/ui/all-or-some-field";
+import { ChoiceField } from "@/registry/syncai/ui/choice-field";
+import { ChipGroup } from "@/registry/syncai/ui/chip-group";
+import { QuotaField } from "@/registry/syncai/ui/quota-field";
 import { useCardActive } from "@/components/components/card-active";
 import { cn } from "@/lib/utils";
 
@@ -404,6 +408,51 @@ const PREVIEWS: Record<string, Preview> = {
     <div className="flex w-52 flex-col">
       <Marker status="unread">New</Marker>
       <MarkerRow status="warning" title="Obstacle" detail="Rerouting" time="22:11" />
+    </div>
+  ),
+  "Choice Field": (
+    <div inert className="flex w-52 flex-col">
+      <ChoiceField label="Patrolling" trailing={5} control={<Checkbox checked />} />
+      <ChoiceField label="Docked" trailing={2} control={<Checkbox />} />
+      <ChoiceField label="Offline" trailing={1} control={<Checkbox />} />
+    </div>
+  ),
+  "All or Some Field": (
+    <div inert className="w-52">
+      <AllOrSomeField
+        legend="Modules"
+        options={[]}
+        value={null}
+        onValueChange={() => {}}
+        labels={{ all: "All", allDescription: "", some: "Only these", someDescription: "" }}
+      />
+    </div>
+  ),
+  "Quota Field": (
+    <div inert className="w-52">
+      <QuotaField legend="Seats" value={5} onValueChange={() => {}} labels={{ unlimitedDescription: "" }} />
+    </div>
+  ),
+  "Chip Group": (
+    <div inert className="w-52">
+      <ChipGroup
+        aria-label="Event type"
+        options={[
+          { value: "all", label: "All", count: 67 },
+          { value: "detection", label: "Detection", count: 42 },
+          { value: "tracking", label: "Tracking", count: 18 },
+        ]}
+        value="detection"
+      />
+    </div>
+  ),
+  Facets: (
+    <div inert className="flex w-52 flex-col">
+      <span className="px-3 pb-1 font-sans text-[12px]/[18px] font-bold tracking-[1.1px] text-(--text-secondary) uppercase">
+        Site
+      </span>
+      <ChoiceField label="North campus" trailing={12} control={<Checkbox checked />} />
+      <ChoiceField label="South campus" trailing={8} control={<Checkbox />} />
     </div>
   ),
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
