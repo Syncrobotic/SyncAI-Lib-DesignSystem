@@ -101,10 +101,12 @@ function DescriptionCard({ value, title, description }: DescriptionItem) {
     <label
       className={cn(
         "group flex w-full cursor-pointer items-start gap-5 rounded-md border p-4 transition-colors",
-        "border-[color:var(--rd-card-idle-border)] bg-[color:var(--rd-card-idle-bg)] shadow-[var(--rd-card-idle-shadow)]",
-        "has-data-[state=checked]:border-[color:var(--rd-card-border)]",
-        "has-data-[state=checked]:bg-[color:var(--rd-card-bg)]",
-        "has-data-[state=checked]:shadow-[var(--rd-card-shadow)]",
+        // Figma — website 489:8405, library 115:2479. Same rule as Choice Field's radio cards: a grey unpicked card reads as
+        // disabled, so every card is bg/elevated and the picked one takes the
+        // radio's brand edge, 2px drawn inset so nothing moves.
+        "border-(--border) bg-(--bg-elevated) hover:border-(--in-hover-border)",
+        "has-data-[state=checked]:border-(--rd-checked-border)",
+        "has-data-[state=checked]:shadow-[inset_0_0_0_1px_var(--rd-checked-border)]",
       )}
     >
       <RadioGroupItem value={value} className="mt-1" />

@@ -496,6 +496,83 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": []
   },
+  "AllOrSomeField": {
+    "file": "src/registry/syncai/ui/all-or-some-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "options",
+        "type": "AllOrSomeOption[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string[] | null",
+        "required": true,
+        "default": null,
+        "description": "`null` is all, including ones added later; an array is exactly those."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: string[] | null) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "allDisabledReason",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "When \"All\" cannot be picked: the reason under it, and the card is disabled."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ all?: ReactNode; allDescription?: ReactNode; some?: ReactNode; someDescription?: ReactNode; none?: ReactNode; }",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "AnchorNav": {
     "file": "src/registry/syncai/ui/anchor-nav.tsx",
     "props": [
@@ -1754,6 +1831,80 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "origin": "own",
         "name": "interactive",
         "type": "boolean | null",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ChoiceField": {
+    "file": "src/registry/syncai/ui/choice-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "control",
+        "type": "ReactElement<Record<string, unknown>, string | JSXElementConstructor<any>>",
+        "required": true,
+        "default": null,
+        "description": "A Checkbox, RadioGroupItem or Switch."
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "trailing",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "A count or a value at the end of the row."
+      },
+      {
+        "origin": "own",
+        "name": "controlAt",
+        "type": "\"start\" | \"end\"",
+        "required": false,
+        "default": null,
+        "description": "Where the control sits. Defaults to the end for a Switch, the start otherwise."
+      }
+    ]
+  },
+  "FieldSet": {
+    "file": "src/registry/syncai/ui/choice-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "One line under the group, replaced by `error` when there is one."
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
         "required": false,
         "default": null,
         "description": null
@@ -5412,6 +5563,67 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/input.tsx",
     "props": []
   },
+  "ItemStrip": {
+    "file": "src/registry/syncai/ui/item-strip.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "items",
+        "type": "ItemStripItem[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "current",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The current item's key."
+      },
+      {
+        "origin": "own",
+        "name": "onCurrentChange",
+        "type": "(key: string) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "keys",
+        "type": "{ previous: string; next: string; previousLabel?: string | undefined; nextLabel?: string | undefined; }",
+        "required": false,
+        "default": null,
+        "description": "Page-wide keys for previous and next, quiet while someone types and shown in the arrows' tooltips. Leave out when the page binds its own."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "BCP 47 tag for the numbers; the browser's when left out."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ strip: string; previous: string; next: string; position: (n: string, total: string, item: ItemStripItem) => string; done: string; changed: string; untouched: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the tooltips mount; `document.body` by default."
+      }
+    ]
+  },
   "Item": {
     "file": "src/registry/syncai/ui/item.tsx",
     "props": [
@@ -6572,6 +6784,237 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "A caption under the readout (799:11636 puts \"使用率\" there). Needs `showLabel`."
+      }
+    ]
+  },
+  "QuestionField": {
+    "file": "src/registry/syncai/ui/questionnaire.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "question",
+        "type": "Question",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "Answer",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onChange",
+        "type": "(value: Answer) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Shown under the question; set when a required one is left empty."
+      },
+      {
+        "origin": "own",
+        "name": "number",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Put before the title, like \"1.\"."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ submit: string; required: string; review: string; position: (n: number, total: number) => string; percent: (n: number) => string; progress: string; answers: string; edit: string; editQuestion: (n: number) => string; back: string; next: string; notAnswered: string; scaleAnswer: (value: number, max: number) => string; upTo: (max: number) => string; requiredMark: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "Questionnaire": {
+    "file": "src/registry/syncai/ui/questionnaire.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "questions",
+        "type": "Question[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSubmit",
+        "type": "(answers: Answers) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "mode",
+        "type": "\"list\" | \"paged\"",
+        "required": false,
+        "default": "\"paged\"",
+        "description": "One question per page, or every question on one form."
+      },
+      {
+        "origin": "own",
+        "name": "defaultAnswers",
+        "type": "Answers",
+        "required": false,
+        "default": "{}",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "review",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Paged only: a last page listing every answer with Edit, before sending."
+      },
+      {
+        "origin": "own",
+        "name": "defaultStep",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Paged only: the page to start on; `questions.length` is the review page."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ submit: string; required: string; review: string; position: (n: number, total: number) => string; percent: (n: number) => string; progress: string; answers: string; edit: string; editQuestion: (n: number) => string; back: string; next: string; notAnswered: string; scaleAnswer: (value: number, max: number) => string; upTo: (max: number) => string; requiredMark: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "QuotaField": {
+    "file": "src/registry/syncai/ui/quota-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "number | null",
+        "required": true,
+        "default": null,
+        "description": "`null` is unlimited; 0 allows none."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "After the number, as in \"10 devices\"."
+      },
+      {
+        "origin": "own",
+        "name": "used",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "How many are in use now."
+      },
+      {
+        "origin": "own",
+        "name": "initialLimit",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "The number the box starts at when a limit is first turned on."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ unlimited?: ReactNode; unlimitedDescription?: ReactNode; limit?: string | undefined; decrease?: string | undefined; increase?: string | undefined; usage?: ((used: string, limit: string) => ReactNode) | undefined; over?: ((used: string, limit: string) => ReactNode) | undefined; }",
+        "required": false,
+        "default": null,
+        "description": null
       }
     ]
   },
