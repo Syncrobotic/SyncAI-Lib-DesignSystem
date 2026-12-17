@@ -55,7 +55,7 @@ import { InlineStatus } from "@/registry/syncai/ui/inline-status";
 import { TierBadge } from "@/registry/syncai/ui/tier-badge";
 import { CopyButton } from "@/registry/syncai/ui/copy-button";
 import { ButtonGroup, ButtonGroupText } from "@/registry/syncai/ui/button-group";
-import { Toggle } from "@/registry/syncai/ui/toggle";
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/registry/syncai/ui/toggle";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { Field } from "@/registry/syncai/ui/field";
 import { FileUploadButton } from "@/registry/syncai/ui/file-upload";
@@ -430,6 +430,41 @@ const PREVIEWS: Record<string, Preview> = {
   "Quota Field": (
     <div inert className="w-52">
       <QuotaField legend="Seats" value={5} onValueChange={() => {}} labels={{ unlimitedDescription: "" }} />
+    </div>
+  ),
+  Questionnaire: (
+    <div inert className="flex w-52 flex-col gap-3">
+      <div className="flex justify-between font-sans text-[11px] text-(--text-secondary)">
+        <span>Question 1 of 4</span>
+        <span>25 %</span>
+      </div>
+      <Progress value={25} size="sm" aria-label="Progress" />
+      <span className="font-sans text-[14px] font-bold text-(--text-primary)">Which area are you patrolling?</span>
+      <ToggleGroup type="single" variant="spaced" value="4" aria-label="Route" className="gap-1.5">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <ToggleGroupItem key={n} value={String(n)} className="size-8 text-[12px]">
+            {n}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  ),
+  "Item Strip": (
+    <div inert className="flex w-52 flex-col gap-2">
+      <span className="text-center font-sans text-[13px] font-bold text-(--text-primary)">Question 4 / 12</span>
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "flex-1 rounded-full",
+              i === 3
+                ? "h-3 bg-(--text-primary)"
+                : cn("h-2", i < 5 ? (i === 2 ? "bg-(--semantic-warning)" : "bg-(--semantic-success)") : "bg-(--progress-track)"),
+            )}
+          />
+        ))}
+      </div>
     </div>
   ),
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,

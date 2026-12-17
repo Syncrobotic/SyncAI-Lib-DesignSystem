@@ -5563,6 +5563,67 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/input.tsx",
     "props": []
   },
+  "ItemStrip": {
+    "file": "src/registry/syncai/ui/item-strip.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "items",
+        "type": "ItemStripItem[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "current",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The current item's key."
+      },
+      {
+        "origin": "own",
+        "name": "onCurrentChange",
+        "type": "(key: string) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "keys",
+        "type": "{ previous: string; next: string; previousLabel?: string | undefined; nextLabel?: string | undefined; }",
+        "required": false,
+        "default": null,
+        "description": "Page-wide keys for previous and next, quiet while someone types and shown in the arrows' tooltips. Leave out when the page binds its own."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "BCP 47 tag for the numbers; the browser's when left out."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ strip: string; previous: string; next: string; position: (n: string, total: string, item: ItemStripItem) => string; done: string; changed: string; untouched: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the tooltips mount; `document.body` by default."
+      }
+    ]
+  },
   "Item": {
     "file": "src/registry/syncai/ui/item.tsx",
     "props": [
@@ -6723,6 +6784,120 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "A caption under the readout (799:11636 puts \"使用率\" there). Needs `showLabel`."
+      }
+    ]
+  },
+  "QuestionField": {
+    "file": "src/registry/syncai/ui/questionnaire.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "question",
+        "type": "Question",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "Answer",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onChange",
+        "type": "(value: Answer) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Shown under the question; set when a required one is left empty."
+      },
+      {
+        "origin": "own",
+        "name": "number",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Put before the title, like \"1.\"."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ submit: string; required: string; review: string; position: (n: number, total: number) => string; percent: (n: number) => string; progress: string; answers: string; edit: string; editQuestion: (n: number) => string; back: string; next: string; notAnswered: string; scaleAnswer: (value: number, max: number) => string; upTo: (max: number) => string; requiredMark: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "Questionnaire": {
+    "file": "src/registry/syncai/ui/questionnaire.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "questions",
+        "type": "Question[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSubmit",
+        "type": "(answers: Answers) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "mode",
+        "type": "\"list\" | \"paged\"",
+        "required": false,
+        "default": "\"paged\"",
+        "description": "One question per page, or every question on one form."
+      },
+      {
+        "origin": "own",
+        "name": "defaultAnswers",
+        "type": "Answers",
+        "required": false,
+        "default": "{}",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "review",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Paged only: a last page listing every answer with Edit, before sending."
+      },
+      {
+        "origin": "own",
+        "name": "defaultStep",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": "Paged only: the page to start on; `questions.length` is the review page."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ submit: string; required: string; review: string; position: (n: number, total: number) => string; percent: (n: number) => string; progress: string; answers: string; edit: string; editQuestion: (n: number) => string; back: string; next: string; notAnswered: string; scaleAnswer: (value: number, max: number) => string; upTo: (max: number) => string; requiredMark: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
       }
     ]
   },
