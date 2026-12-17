@@ -54,6 +54,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Tier Badge", true, "tier 層級 授權 license deployment"),
       item("Chip", true),
       item("Divider", true),
+      item("Scroll Area", true, "scroll 捲動 捲軸 scrollbar 淡出 fade overflow"),
+      item("Resizable", true, "resizable 調整大小 拖拉 分隔 split pane panel 面板"),
       item("Skeleton", true),
       item("Avatar", true),
       item("Spinner", true, "loading 載入 轉圈 讀取中"),

@@ -43,6 +43,8 @@ import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
 import { LoadMore } from "@/registry/syncai/ui/load-more";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import { Divider } from "@/registry/syncai/ui/divider";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncai/ui/resizable";
+import { ScrollArea } from "@/registry/syncai/ui/scroll-area";
 import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
 import { GroupedList, GroupedListRow, GroupedListSection, GroupedListStatus } from "@/registry/syncai/ui/grouped-list";
@@ -132,6 +134,28 @@ const PREVIEWS: Record<string, Preview> = {
   Divider: (
     <div className="w-32">
       <Divider />
+    </div>
+  ),
+  "Scroll Area": (
+    <ScrollArea tabIndex={-1} className="h-20 w-40 rounded-sm border border-(--divider-color)" viewportClassName="px-2">
+      {["Waypoint reached", "Battery 64 %", "Door 3 opened", "Obstacle cleared", "Lift called"].map((line) => (
+        <p key={line} className="py-1 font-sans text-xs text-(--text-secondary)">
+          {line}
+        </p>
+      ))}
+    </ScrollArea>
+  ),
+  Resizable: (
+    <div className="h-20 w-44 overflow-hidden rounded-sm border border-(--divider-color)">
+      <ResizablePanelGroup>
+        <ResizablePanel defaultSize={40}>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">清單</span>
+        </ResizablePanel>
+        <ResizableHandle withHandle disabled />
+        <ResizablePanel>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">地圖</span>
+        </ResizablePanel>
+      </ResizablePanelGroup>
     </div>
   ),
   Skeleton: (
