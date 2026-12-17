@@ -197,6 +197,25 @@ export interface TopBarLinkProps extends React.ComponentProps<"a"> {
   asChild?: boolean;
 }
 
+/** The link's whole look, keyed off `data-active` so anything that marks
+ *  itself active the same way wears it too: Navigation Menu's top row. */
+const topBarLinkClass = cn(
+  "border-b-2 border-transparent pb-[4px] font-sans text-[16px]/[24px] whitespace-nowrap text-(--tbar-link-fg) outline-none transition-colors duration-200 ease-out",
+  // Hover belongs to the links you could go to. The one you are already
+  // on holds its colour — 312:5206 pairs hover with the default state,
+  // never with the selected one.
+  "not-data-[active]:hover:text-(--tbar-link-hover-fg)",
+  // 312:5200 draws the focus ring as a 2px outline on an 8 radius, sat
+  // right against the label — an outline rather than a ring so it does
+  // not have to clear the rule the selected state carries.
+  // `outline-(--var)` is ambiguous between width and colour and silently
+  // does nothing; the bracket form says which. The style has to be
+  // restated too, or the base `outline-none` leaves it at style: none
+  // and a 2px outline in the right colour draws nothing at all.
+  "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:[outline-style:solid] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--tbar-focus-ring)]",
+  "data-[active]:border-(--tbar-link-active-line) data-[active]:font-bold data-[active]:text-(--tbar-link-active-fg)",
+);
+
 /**
  * 795:10694 / 795:10690, with the four states matrixed at 312:5206 — the
  * anchor grey at 80% resting, the brand at half strength on hover (white at
@@ -225,25 +244,7 @@ function TopBarLink({ className, active, asChild = false, ...props }: TopBarLink
       data-slot="top-bar-link"
       data-active={active || undefined}
       aria-current={active ? "page" : undefined}
-      className={cn(
-        "border-b-2 border-transparent pb-[4px] font-sans text-[16px]/[24px] whitespace-nowrap text-(--tbar-link-fg) outline-none transition-colors duration-200 ease-out",
-        // Hover belongs to the links you could go to. The one you are already
-        // on holds its colour — 312:5206 pairs hover with the default state,
-        // never with the selected one.
-        !active && "hover:text-(--tbar-link-hover-fg)",
-        // 312:5200 draws the focus ring as a 2px outline on an 8 radius, sat
-        // right against the label — an outline rather than a ring so it does
-        // not have to clear the rule the selected state carries.
-        // `outline-(--var)` is ambiguous between width and colour and silently
-        // does nothing; the bracket form says which.
-        // `outline-(--var)` is ambiguous between width and colour and silently
-        // does nothing; the bracket form says which. The style has to be
-        // restated too, or the base `outline-none` leaves it at style: none
-        // and a 2px outline in the right colour draws nothing at all.
-        "focus-visible:rounded-sm focus-visible:outline-2 focus-visible:[outline-style:solid] focus-visible:outline-offset-0 focus-visible:outline-[color:var(--tbar-focus-ring)]",
-        active && "border-(--tbar-link-active-line) font-bold text-(--tbar-link-active-fg)",
-        className,
-      )}
+      className={cn(topBarLinkClass, className)}
       {...props}
     />
   );
@@ -452,6 +453,7 @@ export {
   TopBarIconButton,
   TopBarLink,
   TopBarNav,
+  topBarLinkClass,
   TopBarSearch,
   TopBarTitle,
   TopBarWorkspace,
