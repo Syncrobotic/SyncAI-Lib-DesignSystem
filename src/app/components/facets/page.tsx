@@ -58,7 +58,7 @@ function List({ items, className = "" }: { items: Recording[]; className?: strin
           </span>
         </li>
       ))}
-      {items.length > 6 ? <li className="py-2.5 text-[12px] text-(--text-secondary)">and {items.length - 6} more</li> : null}
+      {items.length > 6 ? <li className="py-2.5 text-[12px] text-(--text-secondary)">Showing 6 of {items.length}</li> : null}
       {items.length === 0 ? <li className="py-2.5 text-[12px] text-(--text-secondary)">No recordings match.</li> : null}
     </ul>
   );

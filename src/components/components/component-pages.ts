@@ -92,6 +92,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Calendar", true, "月曆 日曆 date range 日期區間"),
       item("File Upload", true),
       item("Facets", true, "facets facet filter 篩選欄 分面 側欄篩選 drawer"),
+      item("Filters", true, "filters query rules saved views 篩選 條件 查詢 檢視"),
+      item("Filter Form", true, "filter form url search params 篩選表單 網址 搜尋"),
+      item("Form", true, "form validation submit 表單 驗證 送出 錯誤 伺服器"),
     ],
   },
   {

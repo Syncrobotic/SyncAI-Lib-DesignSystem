@@ -5429,6 +5429,226 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "FilterForm": {
+    "file": "src/registry/syncai/ui/filter-form.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The path the URL points at; the current one when left out."
+      },
+      {
+        "origin": "own",
+        "name": "onNavigate",
+        "type": "Navigate",
+        "required": false,
+        "default": "browserNavigate",
+        "description": "Where the new URL goes; the browser's history by default."
+      },
+      {
+        "origin": "own",
+        "name": "delay",
+        "type": "number",
+        "required": false,
+        "default": "400",
+        "description": "How long after the last key typing applies, in ms."
+      },
+      {
+        "origin": "own",
+        "name": "drop",
+        "type": "string[]",
+        "required": false,
+        "default": "[\"page\"]",
+        "description": "Keys never carried into the URL."
+      },
+      {
+        "origin": "own",
+        "name": "defaults",
+        "type": "Record<string, string>",
+        "required": false,
+        "default": null,
+        "description": "Values that mean \"no filter\", by key, so they stay out of the URL: `{ site: \"any\" }`."
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "\"Filters\"",
+        "description": "The search landmark's name."
+      }
+    ]
+  },
+  "Filters": {
+    "file": "src/registry/syncai/ui/filters.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "fields",
+        "type": "FilterField[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FilterRule[]",
+        "required": false,
+        "default": null,
+        "description": "The rules, when the caller keeps them (in the URL, say)."
+      },
+      {
+        "origin": "own",
+        "name": "defaultValue",
+        "type": "FilterRule[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((rules: FilterRule[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The line at the end of the bar, like \"16 of 40 robots\"."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ filter: string; clearAll: string; and: string; searchFields: string; noFields: string; apply: string; back: string; from: string; to: string; value: string; edit: (rule: string) => string; remove: (rule: string) => string; operators: { contains: string; not_contains: string; is: string; is_not: string; any_of: string; none_of: string; eq: string; neq: string; lt: string; gt: string; between: string; before: string; after: string; is_true: string; is_false: string; }; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "BCP 47 tag for numbers and dates; the browser's when left out."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the picker mounts; `document.body` by default."
+      }
+    ]
+  },
+  "FilterViews": {
+    "file": "src/registry/syncai/ui/filters.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "views",
+        "type": "FilterView[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "rules",
+        "type": "FilterRule[]",
+        "required": true,
+        "default": null,
+        "description": "The rules on the bar now; the view holding the same rules is the picked one."
+      },
+      {
+        "origin": "own",
+        "name": "onSelect",
+        "type": "(view: FilterView) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSave",
+        "type": "((label: string, rules: FilterRule[]) => void)",
+        "required": false,
+        "default": null,
+        "description": "Shows Save View while the bar holds rules no view has."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ savedViews: string; modified: string; reset: string; saveView: string; viewName: string; save: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the Save View box mounts; `document.body` by default."
+      }
+    ]
+  },
+  "MissionForm": {
+    "file": "src/registry/syncai/ui/form.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "defaultValues",
+        "type": "Partial<MissionValues>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSave",
+        "type": "((values: MissionValues) => void | Promise<void>)",
+        "required": false,
+        "default": null,
+        "description": "Saves the values; throw a FormError to refuse them."
+      },
+      {
+        "origin": "own",
+        "name": "onCancel",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "mode",
+        "type": "\"create\" | \"edit\"",
+        "required": false,
+        "default": "\"create\"",
+        "description": "Edit keeps the button off until something changes, and says Saved after."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the robot list mounts; `document.body` by default."
+      }
+    ]
+  },
   "GroupedList": {
     "file": "src/registry/syncai/ui/grouped-list.tsx",
     "props": []
