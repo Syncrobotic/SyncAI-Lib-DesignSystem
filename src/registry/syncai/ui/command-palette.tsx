@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 
 import { cn } from "@/lib/utils";
+import { Spinner } from "./spinner";
 
 /* ---------------------------------------------------------------------------
  * Command Palette — the system's global, keyboard-first launcher.
@@ -160,6 +161,8 @@ export interface CommandPaletteItemData {
   label: string;
   description?: string;
   icon?: React.ComponentType<{ className?: string }>;
+  /** Drawn where the icon goes, for a mark that is not an icon (a logo, a letter tile). */
+  leading?: React.ReactNode;
   /** Rendered verbatim, e.g. "⌘K" or "⌘⇧D". */
   shortcut?: string;
   disabled?: boolean;
@@ -167,6 +170,7 @@ export interface CommandPaletteItemData {
 }
 
 export interface CommandPaletteGroupData {
+  /** Leave empty for a group of actions that needs no heading. */
   heading: string;
   items: CommandPaletteItemData[];
 }
@@ -211,6 +215,11 @@ export interface CommandPaletteSurfaceProps extends Omit<React.ComponentProps<"d
   onRun?: (item: CommandPaletteItemData) => void;
   /** 被選到那一列尾端、↵ 旁邊的動詞。2468:181 寫的是「開啟」。 */
   openLabel?: React.ReactNode;
+  /** The query, held by the caller. With it the surface filters nothing: `groups` are shown as given. */
+  query?: string;
+  onQueryChange?: (query: string) => void;
+  /** A search is under way elsewhere: a spinner takes the shortcut's place. */
+  loading?: boolean;
 }
 
 /**
@@ -230,10 +239,15 @@ function CommandPaletteSurface({
   defaultQuery = "",
   onRun,
   openLabel = "開啟",
+  query: controlledQuery,
+  onQueryChange,
+  loading = false,
   className,
   ...props
 }: CommandPaletteSurfaceProps) {
-  const [query, setQuery] = React.useState(defaultQuery);
+  const [innerQuery, setQuery] = React.useState(defaultQuery);
+  const controlled = controlledQuery !== undefined;
+  const query = controlled ? controlledQuery : innerQuery;
   const [activeIndex, setActiveIndex] = React.useState(() => {
     if (!defaultActiveValue) return 0;
     const index = groups.flatMap((group) => group.items).findIndex((item) => item.value === defaultActiveValue);
@@ -241,11 +255,15 @@ function CommandPaletteSurface({
   });
   const inputRef = React.useRef<HTMLInputElement>(null);
 
-  const filteredGroups = React.useMemo(() => filterGroups(groups, query), [groups, query]);
+  const filteredGroups = React.useMemo(
+    () => (controlled ? groups : filterGroups(groups, query)),
+    [controlled, groups, query],
+  );
   const flatItems = React.useMemo(() => filteredGroups.flatMap((group) => group.items), [filteredGroups]);
 
   function handleQueryChange(next: string) {
     setQuery(next);
+    onQueryChange?.(next);
     setActiveIndex(0);
   }
 
@@ -293,7 +311,11 @@ function CommandPaletteSurface({
           data-slot="command-palette-input"
           className="h-full min-w-0 flex-1 bg-transparent font-sans text-[17px]/[24px] text-(--cmd-title) outline-none placeholder:text-(--cmd-placeholder)"
         />
-        {searchShortcut ? <CommandPaletteKbd>{searchShortcut}</CommandPaletteKbd> : null}
+        {loading ? (
+          <Spinner size="sm" tone="muted" />
+        ) : searchShortcut ? (
+          <CommandPaletteKbd>{searchShortcut}</CommandPaletteKbd>
+        ) : null}
       </div>
 
       <div className="border-t border-(--cmd-divider)" />
@@ -323,14 +345,21 @@ function CommandPaletteSurface({
               {emptyMessage}
             </p>
           ) : (
-            filteredGroups.map((group) => (
-              <div key={group.heading} data-slot="command-palette-group" role="group" aria-label={group.heading}>
+            filteredGroups.map((group, groupIndex) => (
+              <div
+                key={group.heading || groupIndex}
+                data-slot="command-palette-group"
+                role="group"
+                aria-label={group.heading || undefined}
+              >
                 {/* 2468:151 — 12/medium, 10 above and 6 below. 舊版是 10 的粗體
                     全大寫；新版把它降回一般的小標，因為全大寫的中文不會變大寫，
                     只會少掉字母大小寫原本給的那點層次。 */}
-                <p className="px-3 pt-2.5 pb-1.5 font-sans text-[12px]/[16px] font-medium text-(--cmd-heading)">
-                  {group.heading}
-                </p>
+                {group.heading ? (
+                  <p className="px-3 pt-2.5 pb-1.5 font-sans text-[12px]/[16px] font-medium text-(--cmd-heading)">
+                    {group.heading}
+                  </p>
+                ) : null}
                 {group.items.map((item) => {
                   const flatIndex = cursor;
                   cursor += 1;
@@ -368,6 +397,7 @@ function CommandPaletteSurface({
                         item.disabled && "pointer-events-none opacity-50",
                       )}
                     >
+                      {item.leading ?? null}
                       {Icon ? (
                         <Icon
                           className={cn(

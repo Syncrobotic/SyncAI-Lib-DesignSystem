@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { Checkbox } from "./checkbox";
 import { ChoiceField, FieldSet } from "./choice-field";
 import { RadioGroup, RadioGroupItem } from "./radio-group";
+import { Reveal } from "./reveal";
 
 // All or Some Field — Figma 2894:583 (page 2894:316), drawn from this code with Choice Field's rows.
 //
@@ -14,7 +15,7 @@ import { RadioGroup, RadioGroupItem } from "./radio-group";
 // list only shows under "Only these". `null` means all; an array, even a full
 // or an empty one, means exactly those. Ticking every box never turns into all,
 // and the last list comes back after a trip to "All".
-// shortcut: plain conditional rendering, not Reveal — swap in Reveal once #690 lands on syncai/dev.
+// The list folds open and shut under "Only these" with Reveal, so nothing below jumps.
 
 export interface AllOrSomeOption {
   value: string;
@@ -26,7 +27,10 @@ export interface AllOrSomeOption {
 }
 
 export interface AllOrSomeFieldProps {
-  options: AllOrSomeOption[];
+  /** The rows under "Only these". Leave out when `list` draws them instead. */
+  options?: AllOrSomeOption[];
+  /** Your own rows under "Only these", in place of `options`: Scope Picker's grouped scopes. */
+  list?: React.ReactNode;
   /** `null` is all, including ones added later; an array is exactly those. */
   value: string[] | null;
   onValueChange: (value: string[] | null) => void;
@@ -47,7 +51,8 @@ export interface AllOrSomeFieldProps {
 }
 
 function AllOrSomeField({
-  options,
+  options = [],
+  list,
   value,
   onValueChange,
   legend,
@@ -86,33 +91,35 @@ function AllOrSomeField({
         <ChoiceField
           label={labels?.some ?? "Only these"}
           description={labels?.someDescription ?? "Fixed: anything added later is not included."}
-          control={<RadioGroupItem value="some" aria-controls={value ? listId : undefined} />}
+          control={<RadioGroupItem value="some" aria-controls={listId} />}
         />
       </RadioGroup>
       {/* 27 = card edge 1 + padding 12 + radio 18 + gap 8, less the row's own 12: the boxes line up under "Only these". */}
-      {value ? (
-        <div id={listId} role="group" aria-label="Included" className="flex flex-col gap-1 pl-[27px]">
-          {options.map((option) => (
-            <ChoiceField
-              key={option.value}
-              label={option.label}
-              description={option.reason ?? option.description}
-              control={
-                <Checkbox
-                  checked={value.includes(option.value)}
-                  onCheckedChange={(on) => toggle(option.value, on === true)}
-                  disabled={option.disabled}
-                />
-              }
-            />
-          ))}
-          {value.length === 0 ? (
+      {/* -mt-2 cancels the FieldSet's gap, so a shut list takes no space; pt-2 puts it back inside. */}
+      <Reveal open={value !== null} className="-mt-2">
+        <div id={listId} role="group" aria-label="Included" className="flex flex-col gap-1 pt-2 pl-[27px]">
+          {list ??
+            options.map((option) => (
+              <ChoiceField
+                key={option.value}
+                label={option.label}
+                description={option.reason ?? option.description}
+                control={
+                  <Checkbox
+                    checked={value?.includes(option.value) ?? false}
+                    onCheckedChange={(on) => toggle(option.value, on === true)}
+                    disabled={option.disabled}
+                  />
+                }
+              />
+            ))}
+          {list == null && value?.length === 0 ? (
             <p className={cn("px-3 font-sans text-[12px]/[18px] text-(--status-warning-on-tint)")}>
               {labels?.none ?? "None picked: nothing is included."}
             </p>
           ) : null}
         </div>
-      ) : null}
+      </Reveal>
     </FieldSet>
   );
 }
