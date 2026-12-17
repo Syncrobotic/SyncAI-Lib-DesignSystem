@@ -5349,6 +5349,67 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "InlineEdit": {
+    "file": "src/registry/syncai/ui/inline-edit.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The saved text. The component shows it and keeps no copy once editing ends."
+      },
+      {
+        "origin": "own",
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": true,
+        "default": null,
+        "description": "Called once per edit with the trimmed text; not when it is unchanged, and not when it is empty unless multiline (a note may be cleared, a name may not)."
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "What editing does, such as Rename dataset: the field's name, and the button's description at rest."
+      },
+      {
+        "origin": "own",
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "multiline",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Wrap at rest, and edit in a Textarea that grows as it is typed into."
+      },
+      {
+        "origin": "own",
+        "name": "maxRows",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "With multiline, the most lines shown, at rest and while editing, before the text scrolls."
+      },
+      {
+        "origin": "own",
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Shown muted when the value is empty, at rest and in the empty field."
+      }
+    ]
+  },
   "InlineStatus": {
     "file": "src/registry/syncai/ui/inline-status.tsx",
     "props": [
@@ -5393,6 +5454,128 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   },
   "InputGroupButton": {
     "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": []
+  },
+  "InputOTP": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "mask",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Draw a dot in each filled box instead of the character, for a PIN."
+      },
+      {
+        "origin": "forwarded",
+        "name": "maxLength",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onChange",
+        "type": "((newValue: string) => unknown)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textAlign",
+        "type": "\"center\" | \"right\" | \"left\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onComplete",
+        "type": "((...args: any[]) => unknown)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "pushPasswordManagerStrategy",
+        "type": "\"none\" | \"increase-width\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "pasteTransformer",
+        "type": "((pasted: string) => string)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "containerClassName",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "noScriptCSSFallback",
+        "type": "string | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "nonce",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "render",
+        "type": "InputOTPRenderFn",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "InputOTPGroup": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": []
+  },
+  "InputOTPSlot": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "index",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "InputOTPSeparator": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
     "props": []
   },
   "Input": {
@@ -6151,6 +6334,131 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "Where to portal the menu — an element inside a scoped `.light`/`.dark` subtree, or the menu lands on document.body in the wrong palette."
+      }
+    ]
+  },
+  "PhoneInput": {
+    "file": "src/registry/syncai/ui/phone-input.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "E.164, such as +886912345678."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((e164: string | undefined, country: CountryCode) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called on every change with the E.164 number, or undefined while it is incomplete."
+      },
+      {
+        "origin": "own",
+        "name": "defaultCountry",
+        "type": "\"AC\" | \"AD\" | \"AE\" | \"AF\" | \"AG\" | \"AI\" | \"AL\" | \"AM\" | \"AO\" | \"AR\" | \"AS\" | \"AT\" | \"AU\" | \"AW\" | \"AX\" | \"AZ\" | \"BA\" | \"BB\" | \"BD\" | \"BE\" | \"BF\" | \"BG\" | \"BH\" | \"BI\" | \"BJ\" | \"BL\" | \"BM\" | \"BN\" | \"BO\" | \"BQ\" | \"BR\" | \"BS\" | \"BT\" | \"BW\" | \"BY\" | \"BZ\" | \"CA\" | \"CC\" | \"CD\" | \"CF\" | \"CG\" | \"CH\" | \"CI\" | \"CK\" | \"CL\" | \"CM\" | \"CN\" | \"CO\" | \"CR\" | \"CU\" | \"CV\" | \"CW\" | \"CX\" | \"CY\" | \"CZ\" | \"DE\" | \"DJ\" | \"DK\" | \"DM\" | \"DO\" | \"DZ\" | \"EC\" | \"EE\" | \"EG\" | \"EH\" | \"ER\" | \"ES\" | \"ET\" | \"FI\" | \"FJ\" | \"FK\" | \"FM\" | \"FO\" | \"FR\" | \"GA\" | \"GB\" | \"GD\" | \"GE\" | \"GF\" | \"GG\" | \"GH\" | \"GI\" | \"GL\" | \"GM\" | \"GN\" | \"GP\" | \"GQ\" | \"GR\" | \"GT\" | \"GU\" | \"GW\" | \"GY\" | \"HK\" | \"HN\" | \"HR\" | \"HT\" | \"HU\" | \"ID\" | \"IE\" | \"IL\" | \"IM\" | \"IN\" | \"IO\" | \"IQ\" | \"IR\" | \"IS\" | \"IT\" | \"JE\" | \"JM\" | \"JO\" | \"JP\" | \"KE\" | \"KG\" | \"KH\" | \"KI\" | \"KM\" | \"KN\" | \"KP\" | \"KR\" | \"KW\" | \"KY\" | \"KZ\" | \"LA\" | \"LB\" | \"LC\" | \"LI\" | \"LK\" | \"LR\" | \"LS\" | \"LT\" | \"LU\" | \"LV\" | \"LY\" | \"MA\" | \"MC\" | \"MD\" | \"ME\" | \"MF\" | \"MG\" | \"MH\" | \"MK\" | \"ML\" | \"MM\" | \"MN\" | \"MO\" | \"MP\" | \"MQ\" | \"MR\" | \"MS\" | \"MT\" | \"MU\" | \"MV\" | \"MW\" | \"MX\" | \"MY\" | \"MZ\" | \"NA\" | \"NC\" | \"NE\" | \"NF\" | \"NG\" | \"NI\" | \"NL\" | \"NO\" | \"NP\" | \"NR\" | \"NU\" | \"NZ\" | \"OM\" | \"PA\" | \"PE\" | \"PF\" | \"PG\" | \"PH\" | \"PK\" | \"PL\" | \"PM\" | \"PR\" | \"PS\" | \"PT\" | \"PW\" | \"PY\" | \"QA\" | \"RE\" | \"RO\" | \"RS\" | \"RU\" | \"RW\" | \"SA\" | \"SB\" | \"SC\" | \"SD\" | \"SE\" | \"SG\" | \"SH\" | \"SI\" | \"SJ\" | \"SK\" | \"SL\" | \"SM\" | \"SN\" | \"SO\" | \"SR\" | \"SS\" | \"ST\" | \"SV\" | \"SX\" | \"SY\" | \"SZ\" | \"TA\" | \"TC\" | \"TD\" | \"TG\" | \"TH\" | \"TJ\" | \"TK\" | \"TL\" | \"TM\" | \"TN\" | \"TO\" | \"TR\" | \"TT\" | \"TV\" | \"TW\" | \"TZ\" | \"UA\" | \"UG\" | \"US\" | \"UY\" | \"UZ\" | \"VA\" | \"VC\" | \"VE\" | \"VG\" | \"VI\" | \"VN\" | \"VU\" | \"WF\" | \"WS\" | \"XK\" | \"YE\" | \"YT\" | \"ZA\" | \"ZM\" | \"ZW\"",
+        "required": false,
+        "default": "\"TW\"",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "countryOptions",
+        "type": "CountryCode[]",
+        "required": false,
+        "default": null,
+        "description": "Limit the country list, such as to the countries you operate in."
+      },
+      {
+        "origin": "own",
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Goes on the number box, so a Field's label names it."
+      },
+      {
+        "origin": "own",
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Wins over `labels.phoneNumber` and over a Field's label."
+      },
+      {
+        "origin": "own",
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onBlur",
+        "type": "FocusEventHandler<HTMLInputElement>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<PhoneInputLabels>",
+        "required": false,
+        "default": null,
+        "description": "The words it says, to translate them."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": "\"en\"",
+        "description": "The language of the country names and their order, a BCP 47 tag such as zh-TW."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the country list mounts; see Select."
       }
     ]
   },
