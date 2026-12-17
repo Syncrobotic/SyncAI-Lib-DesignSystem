@@ -758,12 +758,7 @@
   --sw-desc-fg: var(--text-secondary);
   --rd-title-fg: var(--text-primary);
   --rd-desc-fg: var(--text-primary);
-  --rd-card-bg: #ffffff;
-  --rd-card-border: #e2e8f0;
-  --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --rd-card-idle-bg: var(--neutral-50);
-  --rd-card-idle-border: #e2e8f0;
-  --rd-card-idle-shadow: 0 0 #0000;
 
   /* ---- Card hairline border (Figma Components > Card, node 162:4700) ----
      A near-invisible brand-tinted border that reads as a physical edge
@@ -2428,12 +2423,7 @@
   --sw-desc-fg: #b0b0c4;
   --rd-title-fg: #f0f0f5;
   --rd-desc-fg: var(--text-primary);
-  --rd-card-bg: color-mix(in srgb, var(--brand-syncrobotic) 18%, transparent);
-  --rd-card-border: color-mix(in srgb, var(--brand-syncrobotic) 45%, transparent);
-  --rd-card-shadow: 0 0 #0000;
   --rd-card-idle-bg: var(--neutral-800);
-  --rd-card-idle-border: rgba(255, 255, 255, 0.05);
-  --rd-card-idle-shadow: 0 10px 7.5px 0 rgba(0, 0, 0, 0.08), 0 4px 3px 0 rgba(0, 0, 0, 0.08);
 
   --card-hairline: color-mix(in srgb, #ffffff 10%, transparent);
 
@@ -3682,12 +3672,7 @@
   --sw-desc-fg: var(--text-secondary);
   --rd-title-fg: var(--text-primary);
   --rd-desc-fg: var(--text-primary);
-  --rd-card-bg: #ffffff;
-  --rd-card-border: #e2e8f0;
-  --rd-card-shadow: 0 1px 1px 0 rgba(0, 0, 0, 0.08);
   --rd-card-idle-bg: var(--neutral-50);
-  --rd-card-idle-border: #e2e8f0;
-  --rd-card-idle-shadow: 0 0 #0000;
 
   --card-hairline: color-mix(in srgb, #5347a8 12%, transparent);
 
