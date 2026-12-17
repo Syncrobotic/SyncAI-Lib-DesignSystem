@@ -107,6 +107,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Description List", true),
       item("Accordion", true),
       item("Collapsible", true, "收合 展開 折疊 disclosure expand"),
+      item("Reveal", true, "展開 收合 動畫 高度 animated height fold motion"),
       item("Chart", true),
       item("Statistic", true),
       item("Timeline", true),
@@ -135,6 +136,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Context Menu", true, "right click 右鍵 長按 選單 contextmenu"),
       item("Anchor Nav", true),
       item("Top Bar", true),
+      item("Navigation Menu", true, "navigation menu navbar 導覽 導航列 mega menu 網站選單"),
     ],
   },
   {
