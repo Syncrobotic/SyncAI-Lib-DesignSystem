@@ -496,6 +496,83 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/alert.tsx",
     "props": []
   },
+  "AllOrSomeField": {
+    "file": "src/registry/syncai/ui/all-or-some-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "options",
+        "type": "AllOrSomeOption[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string[] | null",
+        "required": true,
+        "default": null,
+        "description": "`null` is all, including ones added later; an array is exactly those."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: string[] | null) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "allDisabledReason",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "When \"All\" cannot be picked: the reason under it, and the card is disabled."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ all?: ReactNode; allDescription?: ReactNode; some?: ReactNode; someDescription?: ReactNode; none?: ReactNode; }",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "AnchorNav": {
     "file": "src/registry/syncai/ui/anchor-nav.tsx",
     "props": [
@@ -1691,6 +1768,75 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ChipGroup": {
+    "file": "src/registry/syncai/ui/chip-group.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "options",
+        "type": "ChipGroupOption[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string | string[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many, then \"+N more\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ more?: ((hidden: number) => string) | undefined; less?: string | undefined; }",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"sm\" | \"md\"",
+        "required": false,
+        "default": null,
+        "description": "Size of every chip."
+      },
+      {
+        "origin": "own",
+        "name": "multiple",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((value: string) => void) | ((value: string[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "Chip": {
     "file": "src/registry/syncai/ui/chip.tsx",
     "props": [
@@ -1754,6 +1900,80 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "origin": "own",
         "name": "interactive",
         "type": "boolean | null",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "ChoiceField": {
+    "file": "src/registry/syncai/ui/choice-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "control",
+        "type": "ReactElement<Record<string, unknown>, string | JSXElementConstructor<any>>",
+        "required": true,
+        "default": null,
+        "description": "A Checkbox, RadioGroupItem or Switch."
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "trailing",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "A count or a value at the end of the row."
+      },
+      {
+        "origin": "own",
+        "name": "controlAt",
+        "type": "\"start\" | \"end\"",
+        "required": false,
+        "default": null,
+        "description": "Where the control sits. Defaults to the end for a Switch, the start otherwise."
+      }
+    ]
+  },
+  "FieldSet": {
+    "file": "src/registry/syncai/ui/choice-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "One line under the group, replaced by `error` when there is one."
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
         "required": false,
         "default": null,
         "description": null
@@ -4848,6 +5068,176 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "Facets": {
+    "file": "src/registry/syncai/ui/facets.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "facets",
+        "type": "Facet[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FacetValue",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: FacetValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The result line in the header, like \"8 of 24 recordings\"."
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many rows per facet, then \"Show all\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "FacetsLabels",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "FacetsDrawer": {
+    "file": "src/registry/syncai/ui/facets.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "facets",
+        "type": "Facet[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FacetValue",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: FacetValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the drawer portals to; keep it inside a themed scope."
+      },
+      {
+        "origin": "own",
+        "name": "modal",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "trigger",
+        "type": "ReactElement<unknown, string | JSXElementConstructor<any>>",
+        "required": false,
+        "default": null,
+        "description": "Replaces the default \"Filters\" button with its active count."
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The result line in the header, like \"8 of 24 recordings\"."
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "Show this many rows per facet, then \"Show all\"."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "FacetsLabels",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "Field": {
     "file": "src/registry/syncai/ui/field.tsx",
     "props": [
@@ -5036,6 +5426,226 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "Fires with the raw `File[]` whenever new files are accepted."
+      }
+    ]
+  },
+  "FilterForm": {
+    "file": "src/registry/syncai/ui/filter-form.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "action",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The path the URL points at; the current one when left out."
+      },
+      {
+        "origin": "own",
+        "name": "onNavigate",
+        "type": "Navigate",
+        "required": false,
+        "default": "browserNavigate",
+        "description": "Where the new URL goes; the browser's history by default."
+      },
+      {
+        "origin": "own",
+        "name": "delay",
+        "type": "number",
+        "required": false,
+        "default": "400",
+        "description": "How long after the last key typing applies, in ms."
+      },
+      {
+        "origin": "own",
+        "name": "drop",
+        "type": "string[]",
+        "required": false,
+        "default": "[\"page\"]",
+        "description": "Keys never carried into the URL."
+      },
+      {
+        "origin": "own",
+        "name": "defaults",
+        "type": "Record<string, string>",
+        "required": false,
+        "default": null,
+        "description": "Values that mean \"no filter\", by key, so they stay out of the URL: `{ site: \"any\" }`."
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": false,
+        "default": "\"Filters\"",
+        "description": "The search landmark's name."
+      }
+    ]
+  },
+  "Filters": {
+    "file": "src/registry/syncai/ui/filters.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "fields",
+        "type": "FilterField[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "FilterRule[]",
+        "required": false,
+        "default": null,
+        "description": "The rules, when the caller keeps them (in the URL, say)."
+      },
+      {
+        "origin": "own",
+        "name": "defaultValue",
+        "type": "FilterRule[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((rules: FilterRule[]) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "result",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "The line at the end of the bar, like \"16 of 40 robots\"."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ filter: string; clearAll: string; and: string; searchFields: string; noFields: string; apply: string; back: string; from: string; to: string; value: string; edit: (rule: string) => string; remove: (rule: string) => string; operators: { contains: string; not_contains: string; is: string; is_not: string; any_of: string; none_of: string; eq: string; neq: string; lt: string; gt: string; between: string; before: string; after: string; is_true: string; is_false: string; }; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "BCP 47 tag for numbers and dates; the browser's when left out."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the picker mounts; `document.body` by default."
+      }
+    ]
+  },
+  "FilterViews": {
+    "file": "src/registry/syncai/ui/filters.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "views",
+        "type": "FilterView[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "rules",
+        "type": "FilterRule[]",
+        "required": true,
+        "default": null,
+        "description": "The rules on the bar now; the view holding the same rules is the picked one."
+      },
+      {
+        "origin": "own",
+        "name": "onSelect",
+        "type": "(view: FilterView) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSave",
+        "type": "((label: string, rules: FilterRule[]) => void)",
+        "required": false,
+        "default": null,
+        "description": "Shows Save View while the bar holds rules no view has."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<{ savedViews: string; modified: string; reset: string; saveView: string; viewName: string; save: string; }>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the Save View box mounts; `document.body` by default."
+      }
+    ]
+  },
+  "MissionForm": {
+    "file": "src/registry/syncai/ui/form.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "defaultValues",
+        "type": "Partial<MissionValues>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onSave",
+        "type": "((values: MissionValues) => void | Promise<void>)",
+        "required": false,
+        "default": null,
+        "description": "Saves the values; throw a FormError to refuse them."
+      },
+      {
+        "origin": "own",
+        "name": "onCancel",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "mode",
+        "type": "\"create\" | \"edit\"",
+        "required": false,
+        "default": "\"create\"",
+        "description": "Edit keeps the button off until something changes, and says Saved after."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the robot list mounts; `document.body` by default."
       }
     ]
   },
@@ -6572,6 +7182,123 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "A caption under the readout (799:11636 puts \"使用率\" there). Needs `showLabel`."
+      }
+    ]
+  },
+  "QuotaField": {
+    "file": "src/registry/syncai/ui/quota-field.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "number | null",
+        "required": true,
+        "default": null,
+        "description": "`null` is unlimited; 0 allows none."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: number | null) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "min",
+        "type": "number",
+        "required": false,
+        "default": "0",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "max",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "step",
+        "type": "number",
+        "required": false,
+        "default": "1",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "unit",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "After the number, as in \"10 devices\"."
+      },
+      {
+        "origin": "own",
+        "name": "used",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "How many are in use now."
+      },
+      {
+        "origin": "own",
+        "name": "initialLimit",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "The number the box starts at when a limit is first turned on."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "{ unlimited?: ReactNode; unlimitedDescription?: ReactNode; limit?: string | undefined; decrease?: string | undefined; increase?: string | undefined; usage?: ((used: string, limit: string) => ReactNode) | undefined; over?: ((used: string, limit: string) => ReactNode) | undefined; }",
+        "required": false,
+        "default": null,
+        "description": null
       }
     ]
   },

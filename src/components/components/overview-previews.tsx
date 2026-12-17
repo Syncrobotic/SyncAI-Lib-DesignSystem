@@ -10,7 +10,7 @@
  * 對外的是 <ComponentPreview>。 */
 
 import * as React from "react";
-import { Activity, Boxes, Home, Search, Settings, Share2, Trash2, ZoomIn, ZoomOut } from "lucide-react";
+import { Activity, Boxes, Home, Plus, Search, Settings, Share2, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
 import { Alert, AlertBody, AlertDescription, AlertIcon, AlertMain, AlertTitle } from "@/registry/syncai/ui/alert";
@@ -32,7 +32,8 @@ import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { Combobox } from "@/registry/syncai/ui/combobox";
 import { CommandPaletteSurface } from "@/registry/syncai/ui/command-palette";
 import { DatePicker } from "@/registry/syncai/ui/date-picker";
-import { Chip } from "@/registry/syncai/ui/chip";
+import { Chip, chipVariants } from "@/registry/syncai/ui/chip";
+import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm } from "@/registry/syncai/ui/description-list";
 import { DialogFooter, DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Banner } from "@/registry/syncai/ui/banner";
@@ -84,6 +85,10 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/registry/syncai/ui/tabs";
 import { Timeline, TimelineContent, TimelineItem, TimelineTitle } from "@/registry/syncai/ui/timeline";
 import { TreeView } from "@/registry/syncai/ui/tree-view";
+import { AllOrSomeField } from "@/registry/syncai/ui/all-or-some-field";
+import { ChoiceField } from "@/registry/syncai/ui/choice-field";
+import { ChipGroup } from "@/registry/syncai/ui/chip-group";
+import { QuotaField } from "@/registry/syncai/ui/quota-field";
 import { useCardActive } from "@/components/components/card-active";
 import { cn } from "@/lib/utils";
 
@@ -404,6 +409,73 @@ const PREVIEWS: Record<string, Preview> = {
     <div className="flex w-52 flex-col">
       <Marker status="unread">New</Marker>
       <MarkerRow status="warning" title="Obstacle" detail="Rerouting" time="22:11" />
+    </div>
+  ),
+  "Choice Field": (
+    <div inert className="flex w-52 flex-col">
+      <ChoiceField label="Patrolling" trailing={5} control={<Checkbox checked />} />
+      <ChoiceField label="Docked" trailing={2} control={<Checkbox />} />
+      <ChoiceField label="Offline" trailing={1} control={<Checkbox />} />
+    </div>
+  ),
+  "All or Some Field": (
+    <div inert className="w-52">
+      <AllOrSomeField
+        legend="Modules"
+        options={[]}
+        value={null}
+        onValueChange={() => {}}
+        labels={{ all: "All", allDescription: "", some: "Only these", someDescription: "" }}
+      />
+    </div>
+  ),
+  "Quota Field": (
+    <div inert className="w-52">
+      <QuotaField legend="Seats" value={5} onValueChange={() => {}} labels={{ unlimitedDescription: "" }} />
+    </div>
+  ),
+  "Chip Group": (
+    <div inert className="w-52">
+      <ChipGroup
+        aria-label="Event type"
+        options={[
+          { value: "all", label: "All", count: 67 },
+          { value: "detection", label: "Detection", count: 42 },
+          { value: "tracking", label: "Tracking", count: 18 },
+        ]}
+        value="detection"
+      />
+    </div>
+  ),
+  Facets: (
+    <div inert className="flex w-52 flex-col">
+      <span className="px-3 pb-1 font-sans text-[12px]/[18px] font-bold tracking-[1.1px] text-(--text-secondary) uppercase">
+        Site
+      </span>
+      <ChoiceField label="North campus" trailing={12} control={<Checkbox checked />} />
+      <ChoiceField label="South campus" trailing={8} control={<Checkbox />} />
+    </div>
+  ),
+  Filters: (
+    <div inert className="flex w-56 flex-wrap items-center gap-2">
+      <span className={cn(chipVariants({ variant: "secondary", size: "sm" }))}>Battery is below 20%</span>
+      <Button variant="secondary" size="sm">
+        <Plus aria-hidden="true" />
+        Filter
+      </Button>
+    </div>
+  ),
+  "Filter Form": (
+    <div inert className="flex w-52 flex-col gap-2">
+      <SearchInput aria-label="Search robots" value="north gate" onValueChange={() => {}} />
+      <Code className="self-start text-[12px]">/robots?q=north+gate</Code>
+    </div>
+  ),
+  Form: (
+    <div inert className="flex w-44 flex-col gap-3">
+      <Field id="overview-form" label="Mission name" required error="Use at least 3 characters.">
+        <Input id="overview-form" inputSize="sm" value="N" readOnly aria-invalid aria-describedby="overview-form-help" />
+      </Field>
     </div>
   ),
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
