@@ -5708,6 +5708,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "false",
         "description": "整列可點時傳一個 a 或 button，才會有 hover 與聚焦框。"
+      },
+      {
+        "origin": "own",
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "列尾另外的按鈕（例如 ⋯ 選單），放在整列按鈕的外面，不會變成巢狀的按鈕。"
       }
     ]
   },
@@ -8569,6 +8577,91 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ResponsiveTable": {
+    "file": "src/registry/syncai/ui/responsive-table.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "rows",
+        "type": "readonly T[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "columns",
+        "type": "readonly ResponsiveTableColumn<T>[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "rowKey",
+        "type": "(row: T) => Key",
+        "required": true,
+        "default": null,
+        "description": "每一列穩定的 key。"
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "給螢幕閱讀器的表格與清單名稱，例如 Robots。"
+      },
+      {
+        "origin": "own",
+        "name": "onRowClick",
+        "type": "((row: T) => void)",
+        "required": false,
+        "default": null,
+        "description": "打開一列：表格裡標題格變成按鈕，窄版整列變成帶箭頭的按鈕。"
+      },
+      {
+        "origin": "own",
+        "name": "rowActions",
+        "type": "((row: T) => ReactNode)",
+        "required": false,
+        "default": null,
+        "description": "每列的 ⋯ 選單或一兩個圖示按鈕：表格的最後一格、窄版列尾。"
+      },
+      {
+        "origin": "own",
+        "name": "empty",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "沒有資料時顯示，通常是 size=\"sm\" 的 Empty State。"
+      },
+      {
+        "origin": "own",
+        "name": "layout",
+        "type": "\"table\" | \"list\" | \"auto\"",
+        "required": false,
+        "default": "\"auto\"",
+        "description": "auto 量自己的寬度；table 或 list 固定版型，例如永遠很窄的側欄。"
+      },
+      {
+        "origin": "own",
+        "name": "stickyFirstColumn",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "橫向捲動時第一欄留在原地。"
+      },
+      {
+        "origin": "own",
+        "name": "actionsLabel",
+        "type": "string",
+        "required": false,
+        "default": "\"Actions\"",
+        "description": "表格最後一欄（操作欄）的螢幕閱讀器名稱。"
+      }
+    ]
+  },
   "Reveal": {
     "file": "src/registry/syncai/ui/reveal.tsx",
     "props": [
@@ -9527,6 +9620,106 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "Sortable": {
+    "file": "src/registry/syncai/ui/sortable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "T[]",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(next: T[]) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "getId",
+        "type": "(item: T) => UniqueIdentifier",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "getLabel",
+        "type": "((item: T) => string)",
+        "required": false,
+        "default": null,
+        "description": "用名字宣讀每一次移動；沒給就只念位置。"
+      },
+      {
+        "origin": "own",
+        "name": "layout",
+        "type": "\"grid\" | \"list\"",
+        "required": false,
+        "default": "\"list\"",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<SortableLabels>",
+        "required": false,
+        "default": null,
+        "description": "螢幕閱讀器聽到的話，翻譯用。"
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "移動選單要畫進去的容器。"
+      }
+    ]
+  },
+  "SortableItem": {
+    "file": "src/registry/syncai/ui/sortable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "id",
+        "type": "UniqueIdentifier",
+        "required": true,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "SortableHandle": {
+    "file": "src/registry/syncai/ui/sortable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "SortablePosition": {
+    "file": "src/registry/syncai/ui/sortable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "format",
+        "type": "((position: number) => ReactNode)",
+        "required": false,
+        "default": "(n) => n",
+        "description": "寫出號碼，例如 (n) => `Step ${n}`；沒給就只有數字。"
       }
     ]
   },

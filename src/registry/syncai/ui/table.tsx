@@ -56,7 +56,8 @@ function Table({
     <div
       data-slot="table-container"
       data-bordered={bordered || undefined}
-      className={cn(bordered && "rounded-lg border border-border shadow-e1", containerClassName)}
+      // overflow-hidden so the tinted header follows the shell's corner instead of drawing its own, smaller one.
+      className={cn(bordered && "overflow-hidden rounded-lg border border-border shadow-e1", containerClassName)}
     >
       <div className="w-full overflow-x-auto">
         <table data-slot="table" className={cn("w-full caption-bottom border-collapse text-sm", className)} {...props} />

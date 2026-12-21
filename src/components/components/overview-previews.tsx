@@ -68,6 +68,8 @@ import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
 import { StatusGlyph } from "@/registry/syncai/ui/status-glyph";
 import { InlineStatus } from "@/registry/syncai/ui/inline-status";
+import { ResponsiveTable } from "@/registry/syncai/ui/responsive-table";
+import { Sortable, SortableHandle, SortableItem, SortablePosition } from "@/registry/syncai/ui/sortable";
 import { TierBadge } from "@/registry/syncai/ui/tier-badge";
 import { CopyButton } from "@/registry/syncai/ui/copy-button";
 import { ButtonGroup, ButtonGroupText } from "@/registry/syncai/ui/button-group";
@@ -869,6 +871,36 @@ const PREVIEWS: Record<string, Preview> = {
         </ItemContent>
       </Item>
     </Shrink>
+  ),
+  "Responsive Table": (
+    <Shrink className="w-[250px] scale-[0.82]">
+      <ResponsiveTable
+        label="Robots"
+        layout="list"
+        rows={[
+          { id: "7f3a", name: "Patrol Dog 7F3A", site: "North gate" },
+          { id: "2b19", name: "Courier 2B19", site: "Hall B" },
+        ]}
+        rowKey={(r) => r.id}
+        columns={[
+          { key: "name", header: "Robot", cell: (r) => r.name },
+          { key: "site", header: "Site", cell: (r) => r.site, phone: "meta" },
+        ]}
+      />
+    </Shrink>
+  ),
+  Sortable: (
+    <div inert className="w-52">
+      <Sortable value={["Dock A", "North gate", "Hall B"]} onValueChange={() => {}} getId={(w) => w}>
+        {["Dock A", "North gate", "Hall B"].map((w) => (
+          <SortableItem key={w} id={w}>
+            <SortableHandle label={`Move ${w}`} />
+            <SortablePosition />
+            <span className="truncate text-[13px] font-medium text-(--text-primary)">{w}</span>
+          </SortableItem>
+        ))}
+      </Sortable>
+    </div>
   ),
   "Grouped List": (
     <Shrink className="w-[250px] scale-[0.82]">
