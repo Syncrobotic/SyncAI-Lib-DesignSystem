@@ -6056,6 +6056,96 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/notification-center.tsx",
     "props": []
   },
+  "PageHeader": {
+    "file": "src/registry/syncai/ui/page-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "as",
+        "type": "\"h2\" | \"h1\"",
+        "required": false,
+        "default": null,
+        "description": "頁面只有一個 h1；放在另一個標題底下時改成 h2。"
+      },
+      {
+        "origin": "own",
+        "name": "breadcrumb",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "放一個 <Breadcrumb>。"
+      },
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "最多一個 <InlineStatus>。"
+      },
+      {
+        "origin": "own",
+        "name": "badges",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "固定屬性的 <Badge>，例如 Production、Beta、版本。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "一行說明。"
+      },
+      {
+        "origin": "own",
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "<MetaPill> 們：筆數、負責人、更新時間。"
+      },
+      {
+        "origin": "own",
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右側的 <Button> 們，頁面唯一的 Primary 放最右邊；shell 時用 size=\"sm\"。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"shell\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "shell：在 app shell 的 Top Bar 底下，標題 16、間距更緊。"
+      }
+    ]
+  },
+  "MetaPill": {
+    "file": "src/registry/syncai/ui/page-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "有 href 時是一個加底線的連結。"
+      }
+    ]
+  },
   "Pagination": {
     "file": "src/registry/syncai/ui/pagination.tsx",
     "props": []
@@ -6747,6 +6837,59 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "SectionHeader": {
+    "file": "src/registry/syncai/ui/section-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "level",
+        "type": "\"page\" | \"surface\"",
+        "required": false,
+        "default": "\"page\"",
+        "description": "page：頁面上、卡片外（h2）。surface：卡片、面板裡（h3）。"
+      },
+      {
+        "origin": "own",
+        "name": "count",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "以千分位完整寫出，接在標題後面。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右側的 <Button> 們；surface 用 size=\"sm\"。"
+      },
+      {
+        "origin": "own",
+        "name": "line",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "標題下畫一條分隔線。"
+      }
+    ]
+  },
   "Segmented": {
     "file": "src/registry/syncai/ui/segmented.tsx",
     "props": [
@@ -6789,6 +6932,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"hug\"",
         "description": "`hug` sizes each segment to its label; `fill` stretches the track to its container and splits it evenly (Figma 14:30, width=Fill)."
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"icon\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "`icon`: 28×28 square segments 4 apart, radius 4 (Theme Toggle 2718:351). Give each label an sr-only name next to its icon."
       }
     ]
   },
@@ -8192,6 +8343,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "ThemeToggle": {
+    "file": "src/registry/syncai/ui/theme-toggle.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "\"light\" | \"system\" | \"dark\"",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: ThemeValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "type",
+        "type": "\"menu\" | \"segmented\"",
+        "required": false,
+        "default": "\"segmented\"",
+        "description": "segmented：三段圖示，放設定頁。menu：一顆圖示按鈕，放 Top Bar 最右側。"
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "menu 的選單要掛在哪個節點底下；預設是 document.body。"
       }
     ]
   },

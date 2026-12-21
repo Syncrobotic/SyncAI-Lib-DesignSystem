@@ -21,6 +21,9 @@ export interface SegmentedProps
   /** `hug` sizes each segment to its label; `fill` stretches the track to its
    *  container and splits it evenly (Figma 14:30, width=Fill). */
   width?: "hug" | "fill";
+  /** `icon`: 28×28 square segments 4 apart, radius 4 (Theme Toggle 2718:351). Give
+   *  each label an sr-only name next to its icon. */
+  size?: "default" | "icon";
 }
 
 // SyncAI Component Library › Button › Layout (segmented)
@@ -67,6 +70,7 @@ function Segmented({
   defaultValue,
   onValueChange,
   width = "hug",
+  size = "default",
   className,
   ...props
 }: SegmentedProps) {
@@ -109,7 +113,7 @@ function Segmented({
 
   return (
     <div data-slot="segmented" role="radiogroup" data-width={width}
-      className={cn(trackClasses, width === "fill" && "flex w-full", className)} {...props}>
+      className={cn(trackClasses, width === "fill" && "flex w-full", size === "icon" && "gap-1", className)} {...props}>
       {options.map((option, index) => {
         const isSelected = option.value === selected;
         return (
@@ -128,7 +132,11 @@ function Segmented({
             tabIndex={isSelected ? 0 : -1}
             onClick={() => select(option.value, index)}
             onKeyDown={(event) => onKeyDown(event, index)}
-            className={cn(itemClasses, width === "fill" && "min-w-0 flex-1 justify-center")}
+            className={cn(
+              itemClasses,
+              width === "fill" && "min-w-0 flex-1 justify-center",
+              size === "icon" && "size-7 justify-center rounded-xs px-0 [&_svg]:size-4",
+            )}
           >
             {option.label}
           </button>

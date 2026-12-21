@@ -41,6 +41,9 @@ import { ShareBar } from "@/registry/syncai/ui/share-bar";
 import { BarList } from "@/registry/syncai/ui/bar-list";
 import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
 import { LoadMore } from "@/registry/syncai/ui/load-more";
+import { MetaPill, PageHeader } from "@/registry/syncai/ui/page-header";
+import { SectionHeader } from "@/registry/syncai/ui/section-header";
+import { ThemeToggle } from "@/registry/syncai/ui/theme-toggle";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import { Divider } from "@/registry/syncai/ui/divider";
 import { Code } from "@/registry/syncai/ui/code";
@@ -406,6 +409,18 @@ const PREVIEWS: Record<string, Preview> = {
       <MarkerRow status="warning" title="Obstacle" detail="Rerouting" time="22:11" />
     </div>
   ),
+  "Page Header": (
+    <Shrink className="w-[280px] scale-[0.8]">
+      <PageHeader
+        as="h2"
+        title="Robot 7F3A"
+        description="Assigned to Zone B."
+        meta={<MetaPill>1,284 missions</MetaPill>}
+      />
+    </Shrink>
+  ),
+  "Section Header": <SectionHeader className="w-52" level="surface" title="Robots" count={1284} line />,
+  "Theme Toggle": <ThemeToggle value="system" onValueChange={() => {}} />,
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
   Chart: (
     // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上
