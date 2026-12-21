@@ -1,4 +1,4 @@
-// @syncrobotic/trace v0.83.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.85.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"
@@ -53,8 +53,8 @@ export function Trace({
   className,
   ...props
 }: React.ComponentProps<"ol"> & {
-  /** sm: tighter rows for a long run. Rows you can open stay 44 px. */
-  size?: "default" | "sm"
+  /** md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
+  size?: "md" | "sm" | "default"
   /** Length of the whole run in ms. With it, steps that have `start` and `duration` draw a waterfall bar. */
   total?: number
   /** The words it says, to translate them. Nested traces take their parent's. */

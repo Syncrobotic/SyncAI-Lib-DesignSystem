@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`data-grid`, `timeline`, `trace` 0.85.0:** `size="default"`, in favour of `size="md"`, so every size in the kit reads `sm`, `md`, `lg`. `md` is the default and draws exactly as `default` did; `default` keeps working until the next minor release. To migrate, write `size="md"` or leave `size` out.
+
+### Docs
+
+- **CONTRIBUTING:** a `size` prop takes `sm`, `md`, `lg` (plus `icon`, `icon-sm`), `md` the default; only a part that is not a control goes on to `xl`. `tone` names a meaning, `variant` a look.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

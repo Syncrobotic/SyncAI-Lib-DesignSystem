@@ -1,4 +1,4 @@
-// @syncrobotic/timeline v0.83.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
+// @syncrobotic/timeline v0.85.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,15 +15,15 @@ const TimelineCtx = React.createContext<Ctx>({ orientation: "vertical", align: "
 export function Timeline({
   orientation = "vertical",
   align = "start",
-  size = "default",
+  size = "md",
   className,
   ...props
 }: React.ComponentProps<"ol"> & {
   orientation?: "vertical" | "horizontal"
   /** alternate puts time on one side and content on the other (vertical, wide screens only). */
   align?: "start" | "alternate"
-  /** sm: less space between events, for a long history. */
-  size?: "default" | "sm"
+  /** md: the default spacing; sm: less space between events, for a long history. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
+  size?: "md" | "sm" | "default"
 }) {
   const density = size === "sm" ? "dense" : "default"
   const list = React.useRef<HTMLOListElement>(null)

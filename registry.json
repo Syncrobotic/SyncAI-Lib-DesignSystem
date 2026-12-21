@@ -9735,8 +9735,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: size \"default\", in favour of \"md\", so every size in the kit reads sm, md, lg. `size=\"md\"` is the default; `size=\"default\"` still works as md and goes in the next minor release."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -10727,8 +10732,13 @@
         }
       ],
       "meta": {
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: size \"default\", in favour of \"md\", so every size in the kit reads sm, md, lg. `size=\"md\"` is the default; `size=\"default\"` still works as md and goes in the next minor release."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-09",
@@ -11047,8 +11057,13 @@
         }
       ],
       "meta": {
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: size \"default\", in favour of \"md\", so every size in the kit reads sm, md, lg. `size=\"md\"` is the default; `size=\"default\"` still works as md and goes in the next minor release."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
