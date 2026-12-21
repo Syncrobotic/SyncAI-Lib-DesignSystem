@@ -522,7 +522,7 @@
     "live": false
   },
   "button-group": {
-    "roles": ["button", "group", "searchbox", "separator"],
+    "roles": ["button", "group", "searchbox"],
     "tabStops": 5,
     "live": true
   },
