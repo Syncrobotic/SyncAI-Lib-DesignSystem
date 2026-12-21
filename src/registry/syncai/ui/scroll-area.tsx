@@ -67,6 +67,16 @@ const overflow = {
   both: "overflow-auto",
 };
 
+/* A scrollbar runs the full length of the box that scrolls, so flush against a
+ * rounded shell its ends were cut by the corners. The shell keeps 8 clear on the
+ * side each bar sits, and the viewport drops its own radius there: at 8 in, a
+ * 16 corner takes only 2 off the bar's end, which its rounded thumb absorbs. */
+const barSide = {
+  vertical: ["pr-2", "rounded-r-none"],
+  horizontal: ["pb-2", "rounded-b-none"],
+  both: ["pr-2 pb-2", "rounded-r-none rounded-b-none"],
+};
+
 export interface ScrollAreaProps extends React.ComponentProps<"div"> {
   /** 往哪個方向捲。horizontal 與 both 預設跟容器一樣寬，內容比較寬時在裡面捲，不會把區塊撐開。 */
   orientation?: "vertical" | "horizontal" | "both";
@@ -93,7 +103,7 @@ function ScrollArea({
   return (
     <div
       data-slot="scroll-area"
-      className={cn("relative overflow-hidden", orientation !== "vertical" && "w-full", className)}
+      className={cn("relative overflow-hidden", barSide[orientation][0], orientation !== "vertical" && "w-full", className)}
       {...props}
     >
       <div
@@ -105,6 +115,7 @@ function ScrollArea({
         className={cn(
           "size-full rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-outline) focus-visible:outline-solid",
           overflow[orientation],
+          barSide[orientation][1],
           viewportClassName,
         )}
       >
