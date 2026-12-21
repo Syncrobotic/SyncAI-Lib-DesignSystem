@@ -173,6 +173,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Hover Card", true, "懸停 預覽 hovercard preview"),
       item("Alarm", true, "警報 告警 isa-18.2 acknowledge 確認 severity 嚴重度"),
       item("Spinner", true, "loading 載入 轉圈 讀取中"),
+      item("Permission Gate", true, "permission rbac access 權限 停用 唯讀 無權限 forbidden read only"),
+      item("Step-up Dialog", true, "step up sudo 2fa totp reauth 二次驗證 驗證碼 密碼 再確認"),
     ],
   },
 ];

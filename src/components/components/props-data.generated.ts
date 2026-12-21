@@ -7415,6 +7415,83 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "PermissionGate": {
+    "file": "src/registry/syncai/ui/permission-gate.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "mode",
+        "type": "\"hidden\" | \"disabled\" | \"read-only\" | \"forbidden\"",
+        "required": false,
+        "default": "\"hidden\"",
+        "description": "How the guarded part shows when it is not allowed."
+      },
+      {
+        "origin": "own",
+        "name": "reason",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Why it is not allowed and who can change it: the tooltip of `disabled`, the line of `read-only`, the body of `forbidden`."
+      },
+      {
+        "origin": "own",
+        "name": "fallback",
+        "type": "ReactNode",
+        "required": false,
+        "default": "null",
+        "description": "Shown instead when `hidden`."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<PermissionGateLabels>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Portal mount node for the reason's tooltip."
+      },
+      {
+        "origin": "own",
+        "name": "allowed",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "The decision, when you already have it. Wins over `can`."
+      },
+      {
+        "origin": "own",
+        "name": "can",
+        "type": "((permission: string) => boolean)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "permission",
+        "type": "string | readonly string[]",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "match",
+        "type": "\"all\" | \"any\"",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "PhoneInput": {
     "file": "src/registry/syncai/ui/phone-input.tsx",
     "props": [
@@ -9677,6 +9754,83 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": "要畫的狀態。機器狀態：active 實心圓、normal 空心圓、warning 三角、danger 方塊、offline 斜線灰圓、none 虛線圓（不適用，不是故障）。工作狀態：waiting 藍色時鐘、done 勾。圖形對螢幕閱讀器是隱藏的，一定要配文字。"
+      }
+    ]
+  },
+  "StepUpDialog": {
+    "file": "src/registry/syncai/ui/step-up-dialog.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "verify",
+        "type": "(proof: StepUpProof) => Promise<void>",
+        "required": true,
+        "default": null,
+        "description": "Checks the proof with your auth server; reject with an error whose `code` picks the message."
+      },
+      {
+        "origin": "own",
+        "name": "onVerified",
+        "type": "() => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onCancel",
+        "type": "() => void",
+        "required": true,
+        "default": null,
+        "description": "Cancel, Esc, the close button or a click outside."
+      },
+      {
+        "origin": "own",
+        "name": "setup",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "No second factor yet: offers `onSetup` instead of a field."
+      },
+      {
+        "origin": "own",
+        "name": "onSetup",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": "Goes to second-factor setup; the pending action is cancelled."
+      },
+      {
+        "origin": "own",
+        "name": "methods",
+        "type": "readonly StepUpMethod[]",
+        "required": false,
+        "default": "[\"totp\"]",
+        "description": "Which proofs to offer, the first shown first."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "(Partial<Omit<StepUpDialogLabels, \"errors\">> & { errors?: Record<string, ReactNode> | undefined; })",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Portal mount node."
       }
     ]
   },

@@ -26,6 +26,7 @@ import {
   BreadcrumbSeparator,
 } from "@/registry/syncai/ui/breadcrumb";
 import { Button } from "@/registry/syncai/ui/button";
+import { PermissionGate } from "@/registry/syncai/ui/permission-gate";
 import { Calendar } from "@/registry/syncai/ui/calendar";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/syncai/ui/card";
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
@@ -799,6 +800,29 @@ const PREVIEWS: Record<string, Preview> = {
   Banner: (
     <Shrink className="w-[300px] scale-[0.8]">
       <Banner tone="warning" title="Low battery" description="3 robots returning." />
+    </Shrink>
+  ),
+  "Permission Gate": (
+    <div inert className="w-52">
+      <PermissionGate allowed={false} mode="read-only" reason="Admins can change it.">
+        <Input aria-label="Site name" defaultValue="Taipei DC" />
+      </PermissionGate>
+    </div>
+  ),
+  "Step-up Dialog": (
+    <Shrink className="w-[300px] scale-[0.7]">
+      <DialogSurface standalone size="sm">
+        <DialogHeader className="pr-0">
+          <DialogTitle>Confirm it&apos;s you</DialogTitle>
+        </DialogHeader>
+        <InputOTP maxLength={6} value="1234" onChange={() => {}} tabIndex={-1}>
+          <InputOTPGroup>
+            {Array.from({ length: 6 }, (_, i) => (
+              <InputOTPSlot key={i} index={i} />
+            ))}
+          </InputOTPGroup>
+        </InputOTP>
+      </DialogSurface>
     </Shrink>
   ),
   "Alert Dialog": (
