@@ -88,30 +88,33 @@ function Results({
   return (
     // role=listbox 不寫：欄位沒有 aria-activedescendant 的配套，半套的 combobox
     // 語意比沒有更糟。上下鍵仍然能用，讀屏使用者用 Tab 走連結也到得了。
-    <ul className="max-h-[60vh] w-[280px] overflow-y-auto rounded-md border border-(--fc-hairline) bg-(--bg-surface) py-1 shadow-e2">
-      {hits.map((hit, index) => (
-        <li key={hit.href}>
-          <Link
-            href={hit.href}
-            onMouseEnter={() => onHover(index)}
-            // mousedown 而不是 click：欄位的 blur 會先發生，等到 click 時這張清單
-            // 已經收起來了。
-            onMouseDown={(event) => {
-              event.preventDefault();
-              onPick(hit);
-            }}
-            className={cn(
-              "flex items-center justify-between gap-3 px-4 py-2 font-sans text-sm transition-colors",
-              index === active
-                ? "bg-(--sb-item-bg) text-(--sb-item-active-fg)"
-                : "text-(--text-primary)",
-            )}
-          >
-            <span className="truncate">{hit.title}</span>
-            <span className="shrink-0 text-xs text-(--text-secondary)">{hit.section}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    // The frame is a wrapper and the list scrolls inside its padding, so the scrollbar stops short of the rounded corners.
+    <div className="w-[280px] overflow-hidden rounded-md border border-(--fc-hairline) bg-(--bg-surface) py-1.5 shadow-e2">
+      <ul className="max-h-[calc(60vh-0.75rem)] overflow-y-auto">
+        {hits.map((hit, index) => (
+          <li key={hit.href}>
+            <Link
+              href={hit.href}
+              onMouseEnter={() => onHover(index)}
+              // mousedown 而不是 click：欄位的 blur 會先發生，等到 click 時這張清單
+              // 已經收起來了。
+              onMouseDown={(event) => {
+                event.preventDefault();
+                onPick(hit);
+              }}
+              className={cn(
+                "flex items-center justify-between gap-3 px-4 py-2 font-sans text-sm transition-colors",
+                index === active
+                  ? "bg-(--sb-item-bg) text-(--sb-item-active-fg)"
+                  : "text-(--text-primary)",
+              )}
+            >
+              <span className="truncate">{hit.title}</span>
+              <span className="shrink-0 text-xs text-(--text-secondary)">{hit.section}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
