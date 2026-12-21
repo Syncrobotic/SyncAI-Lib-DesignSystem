@@ -5959,6 +5959,67 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "InlineEdit": {
+    "file": "src/registry/syncai/ui/inline-edit.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "The saved text. The component shows it and keeps no copy once editing ends."
+      },
+      {
+        "origin": "own",
+        "name": "onChange",
+        "type": "(value: string) => void",
+        "required": true,
+        "default": null,
+        "description": "Called once per edit with the trimmed text; not when it is unchanged, and not when it is empty unless multiline (a note may be cleared, a name may not)."
+      },
+      {
+        "origin": "own",
+        "name": "label",
+        "type": "string",
+        "required": true,
+        "default": null,
+        "description": "What editing does, such as Rename dataset: the field's name, and the button's description at rest."
+      },
+      {
+        "origin": "own",
+        "name": "maxLength",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "multiline",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Wrap at rest, and edit in a Textarea that grows as it is typed into."
+      },
+      {
+        "origin": "own",
+        "name": "maxRows",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "With multiline, the most lines shown, at rest and while editing, before the text scrolls."
+      },
+      {
+        "origin": "own",
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Shown muted when the value is empty, at rest and in the empty field."
+      }
+    ]
+  },
   "InlineStatus": {
     "file": "src/registry/syncai/ui/inline-status.tsx",
     "props": [
@@ -6003,6 +6064,128 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
   },
   "InputGroupButton": {
     "file": "src/registry/syncai/ui/input-group.tsx",
+    "props": []
+  },
+  "InputOTP": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "mask",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Draw a dot in each filled box instead of the character, for a PIN."
+      },
+      {
+        "origin": "forwarded",
+        "name": "maxLength",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onChange",
+        "type": "((newValue: string) => unknown)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "textAlign",
+        "type": "\"center\" | \"right\" | \"left\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onComplete",
+        "type": "((...args: any[]) => unknown)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "pushPasswordManagerStrategy",
+        "type": "\"none\" | \"increase-width\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "pasteTransformer",
+        "type": "((pasted: string) => string)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "containerClassName",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "noScriptCSSFallback",
+        "type": "string | null",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "nonce",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "render",
+        "type": "InputOTPRenderFn",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "InputOTPGroup": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": []
+  },
+  "InputOTPSlot": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "index",
+        "type": "number",
+        "required": true,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "InputOTPSeparator": {
+    "file": "src/registry/syncai/ui/input-otp.tsx",
     "props": []
   },
   "Input": {
@@ -6666,6 +6849,96 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "file": "src/registry/syncai/ui/notification-center.tsx",
     "props": []
   },
+  "PageHeader": {
+    "file": "src/registry/syncai/ui/page-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "as",
+        "type": "\"h2\" | \"h1\"",
+        "required": false,
+        "default": null,
+        "description": "頁面只有一個 h1；放在另一個標題底下時改成 h2。"
+      },
+      {
+        "origin": "own",
+        "name": "breadcrumb",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "放一個 <Breadcrumb>。"
+      },
+      {
+        "origin": "own",
+        "name": "status",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "最多一個 <InlineStatus>。"
+      },
+      {
+        "origin": "own",
+        "name": "badges",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "固定屬性的 <Badge>，例如 Production、Beta、版本。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "一行說明。"
+      },
+      {
+        "origin": "own",
+        "name": "meta",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "<MetaPill> 們：筆數、負責人、更新時間。"
+      },
+      {
+        "origin": "own",
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右側的 <Button> 們，頁面唯一的 Primary 放最右邊；shell 時用 size=\"sm\"。"
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"shell\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "shell：在 app shell 的 Top Bar 底下，標題 16、間距更緊。"
+      }
+    ]
+  },
+  "MetaPill": {
+    "file": "src/registry/syncai/ui/page-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "href",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "有 href 時是一個加底線的連結。"
+      }
+    ]
+  },
   "Pagination": {
     "file": "src/registry/syncai/ui/pagination.tsx",
     "props": []
@@ -6761,6 +7034,131 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": "Where to portal the menu — an element inside a scoped `.light`/`.dark` subtree, or the menu lands on document.body in the wrong palette."
+      }
+    ]
+  },
+  "PhoneInput": {
+    "file": "src/registry/syncai/ui/phone-input.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "E.164, such as +886912345678."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "((e164: string | undefined, country: CountryCode) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called on every change with the E.164 number, or undefined while it is incomplete."
+      },
+      {
+        "origin": "own",
+        "name": "defaultCountry",
+        "type": "\"AC\" | \"AD\" | \"AE\" | \"AF\" | \"AG\" | \"AI\" | \"AL\" | \"AM\" | \"AO\" | \"AR\" | \"AS\" | \"AT\" | \"AU\" | \"AW\" | \"AX\" | \"AZ\" | \"BA\" | \"BB\" | \"BD\" | \"BE\" | \"BF\" | \"BG\" | \"BH\" | \"BI\" | \"BJ\" | \"BL\" | \"BM\" | \"BN\" | \"BO\" | \"BQ\" | \"BR\" | \"BS\" | \"BT\" | \"BW\" | \"BY\" | \"BZ\" | \"CA\" | \"CC\" | \"CD\" | \"CF\" | \"CG\" | \"CH\" | \"CI\" | \"CK\" | \"CL\" | \"CM\" | \"CN\" | \"CO\" | \"CR\" | \"CU\" | \"CV\" | \"CW\" | \"CX\" | \"CY\" | \"CZ\" | \"DE\" | \"DJ\" | \"DK\" | \"DM\" | \"DO\" | \"DZ\" | \"EC\" | \"EE\" | \"EG\" | \"EH\" | \"ER\" | \"ES\" | \"ET\" | \"FI\" | \"FJ\" | \"FK\" | \"FM\" | \"FO\" | \"FR\" | \"GA\" | \"GB\" | \"GD\" | \"GE\" | \"GF\" | \"GG\" | \"GH\" | \"GI\" | \"GL\" | \"GM\" | \"GN\" | \"GP\" | \"GQ\" | \"GR\" | \"GT\" | \"GU\" | \"GW\" | \"GY\" | \"HK\" | \"HN\" | \"HR\" | \"HT\" | \"HU\" | \"ID\" | \"IE\" | \"IL\" | \"IM\" | \"IN\" | \"IO\" | \"IQ\" | \"IR\" | \"IS\" | \"IT\" | \"JE\" | \"JM\" | \"JO\" | \"JP\" | \"KE\" | \"KG\" | \"KH\" | \"KI\" | \"KM\" | \"KN\" | \"KP\" | \"KR\" | \"KW\" | \"KY\" | \"KZ\" | \"LA\" | \"LB\" | \"LC\" | \"LI\" | \"LK\" | \"LR\" | \"LS\" | \"LT\" | \"LU\" | \"LV\" | \"LY\" | \"MA\" | \"MC\" | \"MD\" | \"ME\" | \"MF\" | \"MG\" | \"MH\" | \"MK\" | \"ML\" | \"MM\" | \"MN\" | \"MO\" | \"MP\" | \"MQ\" | \"MR\" | \"MS\" | \"MT\" | \"MU\" | \"MV\" | \"MW\" | \"MX\" | \"MY\" | \"MZ\" | \"NA\" | \"NC\" | \"NE\" | \"NF\" | \"NG\" | \"NI\" | \"NL\" | \"NO\" | \"NP\" | \"NR\" | \"NU\" | \"NZ\" | \"OM\" | \"PA\" | \"PE\" | \"PF\" | \"PG\" | \"PH\" | \"PK\" | \"PL\" | \"PM\" | \"PR\" | \"PS\" | \"PT\" | \"PW\" | \"PY\" | \"QA\" | \"RE\" | \"RO\" | \"RS\" | \"RU\" | \"RW\" | \"SA\" | \"SB\" | \"SC\" | \"SD\" | \"SE\" | \"SG\" | \"SH\" | \"SI\" | \"SJ\" | \"SK\" | \"SL\" | \"SM\" | \"SN\" | \"SO\" | \"SR\" | \"SS\" | \"ST\" | \"SV\" | \"SX\" | \"SY\" | \"SZ\" | \"TA\" | \"TC\" | \"TD\" | \"TG\" | \"TH\" | \"TJ\" | \"TK\" | \"TL\" | \"TM\" | \"TN\" | \"TO\" | \"TR\" | \"TT\" | \"TV\" | \"TW\" | \"TZ\" | \"UA\" | \"UG\" | \"US\" | \"UY\" | \"UZ\" | \"VA\" | \"VC\" | \"VE\" | \"VG\" | \"VI\" | \"VN\" | \"VU\" | \"WF\" | \"WS\" | \"XK\" | \"YE\" | \"YT\" | \"ZA\" | \"ZM\" | \"ZW\"",
+        "required": false,
+        "default": "\"TW\"",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "countryOptions",
+        "type": "CountryCode[]",
+        "required": false,
+        "default": null,
+        "description": "Limit the country list, such as to the countries you operate in."
+      },
+      {
+        "origin": "own",
+        "name": "placeholder",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "readOnly",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "id",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Goes on the number box, so a Field's label names it."
+      },
+      {
+        "origin": "own",
+        "name": "aria-label",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Wins over `labels.phoneNumber` and over a Field's label."
+      },
+      {
+        "origin": "own",
+        "name": "aria-invalid",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "aria-describedby",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onBlur",
+        "type": "FocusEventHandler<HTMLInputElement>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<PhoneInputLabels>",
+        "required": false,
+        "default": null,
+        "description": "The words it says, to translate them."
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": "\"en\"",
+        "description": "The language of the country names and their order, a BCP 47 tag such as zh-TW."
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Where the country list mounts; see Select."
       }
     ]
   },
@@ -7424,6 +7822,261 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ResizablePanelGroup": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": "horizontal 是左右並排（預設），vertical 是上下疊。"
+      },
+      {
+        "origin": "own",
+        "name": "direction",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": "跟 orientation 一樣，react-resizable-panels 3 用的名字。"
+      },
+      {
+        "origin": "own",
+        "name": "autoSaveId",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "用這個名字把尺寸記在這個瀏覽器裡。每個 Panel 都要有 id，記下的尺寸才找得到它。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Disable resize functionality."
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultLayout",
+        "type": "Layout",
+        "required": false,
+        "default": null,
+        "description": "Default layout for the Group. ℹ️ This value allows layouts to be remembered between page reloads. ⚠️ Slight layout shift may occur when server-rendering panels with percentage-based default sizes. Refer to the documentation for suggestions on how to minimize the impact of this."
+      },
+      {
+        "origin": "forwarded",
+        "name": "disableCursor",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "This library sets custom mouse cursor styles to indicate drag state. Use this prop to disable that behavior for Panels and Separators in this group."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement | null>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "groupRef",
+        "type": "Ref<GroupImperativeHandle | null>",
+        "required": false,
+        "default": null,
+        "description": "Exposes the following imperative API: - `getLayout(): Layout` - `setLayout(layout: Layout): Layout` ℹ️ The `useGroupRef` and `useGroupCallbackRef` hooks are exported for convenience in TypeScript projects."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onLayoutChange",
+        "type": "((layout: Layout) => void | undefined)",
+        "required": false,
+        "default": null,
+        "description": "Called when the Group's layout is changing. ⚠️ For layout changes caused by pointer events, this method is called each time the pointer is moved. For most cases, it is recommended to use the `onLayoutChanged` callback instead."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onLayoutChanged",
+        "type": "((layout: Layout, meta: LayoutChangedMeta<Layout>) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called after the Group's layout has been changed. ℹ️ For layout changes caused by pointer events, this callback is not called until the pointer has been released. This callback is recommended for saving layouts to storage. ℹ️ The second argument contains meta information about the layout change. The `isUserInteraction` attribute signals whether the resize was caused by direct user input. It is true for resizes caused by pointer or keyboard input and false for other triggers (e.g. imperative API calls, initial mount, etc.) The `requestedLayout` attribute is the layout before constraints were applied for the current Group size; prefer it when persisting layouts."
+      },
+      {
+        "origin": "forwarded",
+        "name": "resizePreviewMode",
+        "type": "\"separator\" | \"panel\"",
+        "required": false,
+        "default": null,
+        "description": "Controls whether pointer dragging updates `Panel` sizes immediately, or renders overlay separator previews until the pointer is released. Defaults to `\"panel\"` (immediate resizing); `\"separator\"` defers resizing until release. Customize previews using the `SeparatorOverlay` component."
+      },
+      {
+        "origin": "forwarded",
+        "name": "resizeTargetMinimumSize",
+        "type": "{ coarse: number; fine: number; }",
+        "required": false,
+        "default": null,
+        "description": "Minimum size of the resizable hit target area (either `Separator` or `Panel` edge). This threshold ensures targets are large enough to avoid mis-clicks. - Coarse inputs (typically a finger on a touchscreen) have reduced accuracy; to ensure accessibility and ease of use, hit targets should be larger to prevent mis-clicks. - Fine inputs (typically a mouse) can be smaller ℹ️ [Apple interface guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) suggest `20pt` (`27px`) on desktops and `28pt` (`37px`) for touch devices. In practice this seems to be much larger than many of their own applications use though."
+      },
+      {
+        "origin": "forwarded",
+        "name": "snapBehavior",
+        "type": "\"on-drag\" | \"on-release\"",
+        "required": false,
+        "default": null,
+        "description": "When dragged separators snap to the `snapSizes` of their neighboring panels: - \"on-drag\": separators snap to the nearest snap size while they're dragged - \"on-release\": separators move freely, then snap to the nearest snap size when the pointer is released"
+      }
+    ]
+  },
+  "ResizablePanel": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "defaultSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "一開始的大小。數字是群組的百分比，字串帶單位。"
+      },
+      {
+        "origin": "own",
+        "name": "minSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖到最小可以多小，單位同上。設了它面板才不會不小心縮到沒有。"
+      },
+      {
+        "origin": "own",
+        "name": "maxSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖到最大可以多大，單位同上。"
+      },
+      {
+        "origin": "own",
+        "name": "collapsedSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "收合後的大小（要配 collapsible），預設 0。"
+      },
+      {
+        "origin": "own",
+        "name": "collapsedThreshold",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖過 minSize 多遠才收合。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "collapsible",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "This panel can be collapsed. ℹ️ A collapsible panel will collapse when its size is less than the specified `minSize`"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When disabled, a panel cannot be resized either directly or indirectly (by resizing another panel)."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement | null>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onResize",
+        "type": "((panelSize: PanelSize, id: string | number | undefined, prevPanelSize: PanelSize | undefined) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called when panel sizes change."
+      },
+      {
+        "origin": "forwarded",
+        "name": "groupResizeBehavior",
+        "type": "\"preserve-relative-size\" | \"preserve-pixel-size\"",
+        "required": false,
+        "default": null,
+        "description": "How should this Panel behave if the parent Group is resized? Defaults to `preserve-relative-size`. - `preserve-relative-size`: Retain the current relative size (as a percentage of the Group) - `preserve-pixel-size`: Retain its current size (in pixels) ℹ️ Panel min/max size constraints may impact this behavior. ⚠️ A Group must contain at least one Panel with `preserve-relative-size` resize behavior."
+      },
+      {
+        "origin": "forwarded",
+        "name": "panelRef",
+        "type": "Ref<PanelImperativeHandle | null>",
+        "required": false,
+        "default": null,
+        "description": "Exposes the following imperative API: - `collapse(): void` - `expand(): void` - `getSize(): PanelSize` - `isCollapsed(): boolean` - `resize(size: number | string): void` ℹ️ The `usePanelRef` and `usePanelCallbackRef` hooks are exported for convenience in TypeScript projects."
+      },
+      {
+        "origin": "forwarded",
+        "name": "snapSizes",
+        "type": "readonly (string | number)[]",
+        "required": false,
+        "default": null,
+        "description": "Sizes this Panel can be resized to (it can also be collapsed, if it's collapsible). Dragged separators snap to the nearest one (see the parent Group's or Grid's `snapBehavior` prop), arrow keys move to the next one, and the imperative `resize` API resizes to the nearest one. A collapsed panel expands to the smallest one (unless it's restoring a previous size). ℹ️ Default layouts and layouts set with the imperative `setLayout` API are also snapped (as closely as other constraints allow), as are fixed snap sizes (e.g. pixels) when the parent is resized. ℹ️ Panels are only snapped by the separators next to them; a panel that is pushed by a separator it isn't adjacent to may be resized to any size, unless a snap size would prevent the separator from moving that far. ℹ️ Interpretation rules are the same as for `minSize` and `maxSize`; sizes outside of those constraints are ignored."
+      }
+    ]
+  },
+  "ResizableHandle": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "withHandle",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "線上加一個看得到的握把。觸控螢幕上細線很難找，那時候要開。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When disabled, the separator cannot be used to resize its neighboring panels. ℹ️ The panels may still be resized indirectly (while other panels are being resized). To prevent a panel from being resized at all, it needs to also be disabled."
+      },
+      {
+        "origin": "forwarded",
+        "name": "disableDoubleClick",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When true, double-clicking this `Separator` will not reset its `Panel` to its default size."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "preview",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Overrides the `Group` default preview for this `Separator` when `resizePreviewMode` is \"separator\"."
+      }
+    ]
+  },
   "RouteProgress": {
     "file": "src/registry/syncai/ui/route-progress.tsx",
     "props": [
@@ -7434,6 +8087,48 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": "頁面載入中為 true；到達時改回 false。"
+      }
+    ]
+  },
+  "ScrollArea": {
+    "file": "src/registry/syncai/ui/scroll-area.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\" | \"both\"",
+        "required": false,
+        "default": "\"vertical\"",
+        "description": "往哪個方向捲。horizontal 與 both 預設跟容器一樣寬，內容比較寬時在裡面捲，不會把區塊撐開。"
+      },
+      {
+        "origin": "own",
+        "name": "fade",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "還有內容藏在某一邊時，那一邊淡出。捲到底就不淡。"
+      },
+      {
+        "origin": "own",
+        "name": "viewportClassName",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "給捲動的那一層（viewport）加 class，例如內距。"
+      }
+    ]
+  },
+  "ScrollFade": {
+    "file": "src/registry/syncai/ui/scroll-area.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "fadeSize",
+        "type": "string",
+        "required": false,
+        "default": "\"1.5rem\"",
+        "description": "每一邊淡出的距離（CSS 長度）。"
       }
     ]
   },
@@ -7471,6 +8166,59 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "SectionHeader": {
+    "file": "src/registry/syncai/ui/section-header.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "level",
+        "type": "\"page\" | \"surface\"",
+        "required": false,
+        "default": "\"page\"",
+        "description": "page：頁面上、卡片外（h2）。surface：卡片、面板裡（h3）。"
+      },
+      {
+        "origin": "own",
+        "name": "count",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "以千分位完整寫出，接在標題後面。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "actions",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "右側的 <Button> 們；surface 用 size=\"sm\"。"
+      },
+      {
+        "origin": "own",
+        "name": "line",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "標題下畫一條分隔線。"
       }
     ]
   },
@@ -7516,6 +8264,14 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"hug\"",
         "description": "`hug` sizes each segment to its label; `fill` stretches the track to its container and splits it evenly (Figma 14:30, width=Fill)."
+      },
+      {
+        "origin": "own",
+        "name": "size",
+        "type": "\"default\" | \"icon\"",
+        "required": false,
+        "default": "\"default\"",
+        "description": "`icon`: 28×28 square segments 4 apart, radius 4 (Theme Toggle 2718:351). Give each label an sr-only name next to its icon."
       }
     ]
   },
@@ -8919,6 +9675,43 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": null,
         "description": null
+      }
+    ]
+  },
+  "ThemeToggle": {
+    "file": "src/registry/syncai/ui/theme-toggle.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "\"light\" | \"system\" | \"dark\"",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: ThemeValue) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "type",
+        "type": "\"menu\" | \"segmented\"",
+        "required": false,
+        "default": "\"segmented\"",
+        "description": "segmented：三段圖示，放設定頁。menu：一顆圖示按鈕，放 Top Bar 最右側。"
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "menu 的選單要掛在哪個節點底下；預設是 document.body。"
       }
     ]
   },

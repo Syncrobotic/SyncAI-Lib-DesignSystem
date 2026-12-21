@@ -42,12 +42,19 @@ import { ShareBar } from "@/registry/syncai/ui/share-bar";
 import { BarList } from "@/registry/syncai/ui/bar-list";
 import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
 import { LoadMore } from "@/registry/syncai/ui/load-more";
+import { MetaPill, PageHeader } from "@/registry/syncai/ui/page-header";
+import { SectionHeader } from "@/registry/syncai/ui/section-header";
+import { ThemeToggle } from "@/registry/syncai/ui/theme-toggle";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import { Divider } from "@/registry/syncai/ui/divider";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncai/ui/resizable";
+import { ScrollArea } from "@/registry/syncai/ui/scroll-area";
 import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
 import { GroupedList, GroupedListRow, GroupedListSection, GroupedListStatus } from "@/registry/syncai/ui/grouped-list";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/registry/syncai/ui/item";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/syncai/ui/input-otp";
+import { PhoneInput } from "@/registry/syncai/ui/phone-input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/syncai/ui/input-group";
 import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
@@ -139,6 +146,28 @@ const PREVIEWS: Record<string, Preview> = {
       <Divider />
     </div>
   ),
+  "Scroll Area": (
+    <ScrollArea tabIndex={-1} className="h-20 w-40 rounded-sm border border-(--divider-color)" viewportClassName="px-2">
+      {["Waypoint reached", "Battery 64 %", "Door 3 opened", "Obstacle cleared", "Lift called"].map((line) => (
+        <p key={line} className="py-1 font-sans text-xs text-(--text-secondary)">
+          {line}
+        </p>
+      ))}
+    </ScrollArea>
+  ),
+  Resizable: (
+    <div className="h-20 w-44 overflow-hidden rounded-sm border border-(--divider-color)">
+      <ResizablePanelGroup>
+        <ResizablePanel defaultSize={40}>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">清單</span>
+        </ResizablePanel>
+        <ResizableHandle withHandle disabled />
+        <ResizablePanel>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">地圖</span>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  ),
   Skeleton: (
     <div className="flex w-32 flex-col gap-2">
       <Skeleton className="h-3 w-full" />
@@ -156,6 +185,21 @@ const PREVIEWS: Record<string, Preview> = {
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
+  "Input OTP": (
+    <InputOTP maxLength={4} value="48" disabled aria-label="驗證碼" tabIndex={-1}>
+      <InputOTPGroup>
+        {[0, 1, 2, 3].map((i) => (
+          <InputOTPSlot key={i} index={i} className="size-9 text-[16px]" />
+        ))}
+      </InputOTPGroup>
+    </InputOTP>
+  ),
+  "Phone Input": <PhoneInput readOnly value="+886912345678" className="w-48" aria-label="電話" />,
+  "Inline Edit": (
+    <span className="pointer-events-none rounded-sm bg-(--fill-muted) px-1 py-1 font-sans text-[16px]/6 font-bold text-(--text-primary)" aria-hidden="true">
+      Patrol route A
+    </span>
+  ),
   "Input Group": (
     <InputGroup className="w-40">
       <InputGroupInput aria-label="距離" defaultValue="120" tabIndex={-1} />
@@ -478,6 +522,18 @@ const PREVIEWS: Record<string, Preview> = {
       </Field>
     </div>
   ),
+  "Page Header": (
+    <Shrink className="w-[280px] scale-[0.8]">
+      <PageHeader
+        as="h2"
+        title="Robot 7F3A"
+        description="Assigned to Zone B."
+        meta={<MetaPill>1,284 missions</MetaPill>}
+      />
+    </Shrink>
+  ),
+  "Section Header": <SectionHeader className="w-52" level="surface" title="Robots" count={1284} line />,
+  "Theme Toggle": <ThemeToggle value="system" onValueChange={() => {}} />,
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
   Chart: (
     // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上

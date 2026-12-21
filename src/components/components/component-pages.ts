@@ -50,11 +50,14 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Button", true, "segmented control 分段 切換 區間"),
       item("Copy Button", true, "copy clipboard 複製 剪貼簿"),
       item("Button Group", true, "split button 分割按鈕 stepper 加減 zoom 縮放 按鈕組"),
+      item("Theme Toggle", true, "主題 深色 淺色 dark light mode 外觀 theme switch"),
       item("Badge", true),
       item("Tier Badge", true, "tier 層級 授權 license deployment"),
       item("Chip", true),
       item("Chip Group", true, "chip group 籌碼群組 篩選 saved views filter links"),
       item("Divider", true),
+      item("Scroll Area", true, "scroll 捲動 捲軸 scrollbar 淡出 fade overflow"),
+      item("Resizable", true, "resizable 調整大小 拖拉 分隔 split pane panel 面板"),
       item("Skeleton", true),
       item("Avatar", true),
       item("Kbd", true, "keyboard shortcut 快捷鍵 按鍵"),
@@ -84,6 +87,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Quota Field", true, "quota limit unlimited 配額 上限 不限 用量"),
       item("Toggle", true, "toggle group 切換 開關按鈕"),
       item("Input Group", true, "input addon 輸入框 單位 搜尋 密碼 adornment"),
+      item("Input OTP", true, "otp one-time code 驗證碼 一次性密碼 pin 配對碼 簡訊"),
+      item("Phone Input", true, "phone tel 電話 手機 國碼 country e164"),
+      item("Inline Edit", true, "inline edit 就地編輯 原地編輯 重新命名 rename 點擊編輯"),
       item("Slider", true),
       /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
          「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */
@@ -139,6 +145,8 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Context Menu", true, "right click 右鍵 長按 選單 contextmenu"),
       item("Anchor Nav", true),
       item("Top Bar", true),
+      item("Page Header", true, "頁首 標題 page title header 麵包屑 操作"),
+      item("Section Header", true, "區塊標題 段落標題 section title heading 筆數"),
     ],
   },
   {
