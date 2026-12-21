@@ -6509,6 +6509,323 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "NavigationMenu": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "viewport",
+        "type": "boolean",
+        "required": false,
+        "default": "true",
+        "description": "預設 true：所有面板共用一個框，換選單時框跟著內容改大小。false 時每個面板各自掛在自己的觸發鈕底下。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultValue",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onValueChange",
+        "type": "((value: string) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "dir",
+        "type": "\"ltr\" | \"rtl\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "delayDuration",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "The duration from when the pointer enters the trigger until the tooltip gets opened."
+      },
+      {
+        "origin": "forwarded",
+        "name": "skipDelayDuration",
+        "type": "number",
+        "required": false,
+        "default": null,
+        "description": "How much time a user has to enter another trigger without incurring a delay again."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuList": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuItem": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "value",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuTrigger": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "目前的頁面在這個面板裡。觸發鈕跟著畫成選中的樣子，面板關著也看得出人在哪一區。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuContent": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "deferPointerDownOutside",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When `true`, a `'pointerdown'` event outside of the layered element will wait for the interaction's click event before dispatching, allowing third-party code to stop propagation of later events and cancel dismissal."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onEscapeKeyDown",
+        "type": "((event: KeyboardEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the escape key is down. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onPointerDownOutside",
+        "type": "((event: PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the a `pointerdown` event happens outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onFocusOutside",
+        "type": "((event: FocusOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when the focus moves outside of the `DismissableLayer`. Can be prevented."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onInteractOutside",
+        "type": "((event: FocusOutsideEvent | PointerDownOutsideEvent) => void)",
+        "required": false,
+        "default": null,
+        "description": "Event handler called when an interaction happens outside the `DismissableLayer`. Specifically, when a `pointerdown` event happens outside or focus moves outside of it. Can be prevented."
+      }
+    ]
+  },
+  "NavigationMenuViewport": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuLink": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuCard": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "title",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "icon",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "左邊的圖示，放進 sm 的 muted Icon Tile。"
+      },
+      {
+        "origin": "own",
+        "name": "description",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "標題底下一行說明。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "onSelect",
+        "type": "((event: Event) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "forwarded",
+        "name": "active",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
+  "NavigationMenuIndicator": {
+    "file": "src/registry/syncai/ui/navigation-menu.tsx",
+    "props": [
+      {
+        "origin": "forwarded",
+        "name": "forceMount",
+        "type": "true",
+        "required": false,
+        "default": null,
+        "description": "Used to force mounting when more control is needed. Useful when controlling animation with React animation libraries."
+      },
+      {
+        "origin": "forwarded",
+        "name": "asChild",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      }
+    ]
+  },
   "NotificationCenter": {
     "file": "src/registry/syncai/ui/notification-center.tsx",
     "props": []
@@ -7856,6 +8173,23 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "description": "Overrides the `Group` default preview for this `Separator` when `resizePreviewMode` is \"separator\"."
       }
     ]
+  },
+  "Reveal": {
+    "file": "src/registry/syncai/ui/reveal.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "open",
+        "type": "boolean",
+        "required": true,
+        "default": null,
+        "description": "開或關。關的時候整段收成 0 高，裡面的東西也不能被 Tab 到。"
+      }
+    ]
+  },
+  "AnimatedHeight": {
+    "file": "src/registry/syncai/ui/reveal.tsx",
+    "props": []
   },
   "RouteProgress": {
     "file": "src/registry/syncai/ui/route-progress.tsx",
