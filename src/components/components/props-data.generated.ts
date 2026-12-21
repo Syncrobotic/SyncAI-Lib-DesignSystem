@@ -501,14 +501,6 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
     "props": [
       {
         "origin": "own",
-        "name": "options",
-        "type": "AllOrSomeOption[]",
-        "required": true,
-        "default": null,
-        "description": null
-      },
-      {
-        "origin": "own",
         "name": "value",
         "type": "string[] | null",
         "required": true,
@@ -530,6 +522,22 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": null
+      },
+      {
+        "origin": "own",
+        "name": "options",
+        "type": "AllOrSomeOption[]",
+        "required": false,
+        "default": "[]",
+        "description": "The rows under \"Only these\". Leave out when `list` draws them instead."
+      },
+      {
+        "origin": "own",
+        "name": "list",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Your own rows under \"Only these\", in place of `options`: Scope Picker's grouped scopes."
       },
       {
         "origin": "own",
@@ -2480,6 +2488,30 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": false,
         "default": "\"開啟\"",
         "description": "被選到那一列尾端、↵ 旁邊的動詞。2468:181 寫的是「開啟」。"
+      },
+      {
+        "origin": "own",
+        "name": "query",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "The query, held by the caller. With it the surface filters nothing: `groups` are shown as given."
+      },
+      {
+        "origin": "own",
+        "name": "onQueryChange",
+        "type": "((query: string) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "A search is under way elsewhere: a spinner takes the shortcut's place."
       }
     ]
   },
@@ -7961,6 +7993,131 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ProjectSwitcher": {
+    "file": "src/registry/syncai/ui/project-switcher.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "projects",
+        "type": "readonly SwitcherProject[]",
+        "required": true,
+        "default": null,
+        "description": "The projects to list: all of them, or the server's matches for `search`."
+      },
+      {
+        "origin": "own",
+        "name": "onSelect",
+        "type": "(project: SwitcherProject) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "current",
+        "type": "SwitcherProject | null",
+        "required": false,
+        "default": "null",
+        "description": "The project the page shows. It may be outside `projects`; it still names the trigger."
+      },
+      {
+        "origin": "own",
+        "name": "recent",
+        "type": "readonly SwitcherProject[]",
+        "required": false,
+        "default": "[]",
+        "description": "Most recent first. Shown above the list while nothing is typed."
+      },
+      {
+        "origin": "own",
+        "name": "search",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "With `onSearchChange`, the server searches: the list shows `projects` as given and filters nothing itself."
+      },
+      {
+        "origin": "own",
+        "name": "onSearchChange",
+        "type": "((search: string) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "loading",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "A server search is under way."
+      },
+      {
+        "origin": "own",
+        "name": "onCreate",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": "Shows New project at the end. Leave out for a viewer who may not create one."
+      },
+      {
+        "origin": "own",
+        "name": "onViewAll",
+        "type": "(() => void)",
+        "required": false,
+        "default": null,
+        "description": "Shows View all at the end."
+      },
+      {
+        "origin": "own",
+        "name": "mark",
+        "type": "((project: SwitcherProject) => ReactNode)",
+        "required": false,
+        "default": null,
+        "description": "The mark before a name, such as a logo. Defaults to the first letter on a tile."
+      },
+      {
+        "origin": "own",
+        "name": "open",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "onOpenChange",
+        "type": "((open: boolean) => void)",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "defaultOpen",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<ProjectSwitcherLabels>",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "container",
+        "type": "HTMLElement | null",
+        "required": false,
+        "default": null,
+        "description": "Portal mount node for the panel."
+      }
+    ]
+  },
   "QuestionField": {
     "file": "src/registry/syncai/ui/questionnaire.tsx",
     "props": [
@@ -8596,6 +8753,107 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": "頁面載入中為 true；到達時改回 false。"
+      }
+    ]
+  },
+  "ScopePicker": {
+    "file": "src/registry/syncai/ui/scope-picker.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "scopes",
+        "type": "readonly ScopeOption[]",
+        "required": true,
+        "default": null,
+        "description": "Every scope a grant can hold, in the order to list them."
+      },
+      {
+        "origin": "own",
+        "name": "value",
+        "type": "readonly string[] | null",
+        "required": true,
+        "default": null,
+        "description": "The picked scopes. `null` means all, including ones added later, and only with `allowAll`."
+      },
+      {
+        "origin": "own",
+        "name": "onValueChange",
+        "type": "(value: string[] | null) => void",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "legend",
+        "type": "ReactNode",
+        "required": true,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "allowedScopes",
+        "type": "readonly string[]",
+        "required": false,
+        "default": null,
+        "description": "The scopes the viewer holds and so may grant. The rest show disabled with the reason. Defaults to all of `scopes`."
+      },
+      {
+        "origin": "own",
+        "name": "allowAll",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "Offers \"All, including future ones\" beside \"Only these\"."
+      },
+      {
+        "origin": "own",
+        "name": "hint",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "error",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "resourceLabels",
+        "type": "Record<string, string>",
+        "required": false,
+        "default": null,
+        "description": "Words for a resource's heading, e.g. `{ devices: \"Devices\" }`. Defaults to the resource as written."
+      },
+      {
+        "origin": "own",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": null
+      },
+      {
+        "origin": "own",
+        "name": "locale",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "Formats the counts."
+      },
+      {
+        "origin": "own",
+        "name": "labels",
+        "type": "Partial<ScopePickerLabels>",
+        "required": false,
+        "default": null,
+        "description": null
       }
     ]
   },

@@ -550,4 +550,5 @@ export {
   SidebarFooter,
   SidebarAction,
   SidebarUser,
+  useSidebarContext,
 };

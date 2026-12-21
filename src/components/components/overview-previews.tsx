@@ -31,6 +31,8 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/registry/syncai/
 import { Checkbox } from "@/registry/syncai/ui/checkbox";
 import { Combobox } from "@/registry/syncai/ui/combobox";
 import { CommandPaletteSurface } from "@/registry/syncai/ui/command-palette";
+import { ProjectSwitcher } from "@/registry/syncai/ui/project-switcher";
+import { ScopePicker } from "@/registry/syncai/ui/scope-picker";
 import { DatePicker } from "@/registry/syncai/ui/date-picker";
 import { Chip, chipVariants } from "@/registry/syncai/ui/chip";
 import { SearchInput } from "@/registry/syncai/ui/search-input";
@@ -490,6 +492,20 @@ const PREVIEWS: Record<string, Preview> = {
       />
     </div>
   ),
+  "Scope Picker": (
+    <div inert className="w-52">
+      <ScopePicker
+        legend="Scopes"
+        scopes={[
+          { value: "devices:read", label: "Read" },
+          { value: "devices:write", label: "Change" },
+        ]}
+        value={["devices:read"]}
+        onValueChange={() => {}}
+        resourceLabels={{ devices: "Devices" }}
+      />
+    </div>
+  ),
   "Quota Field": (
     <div inert className="w-52">
       <QuotaField legend="Seats" value={5} onValueChange={() => {}} labels={{ unlimitedDescription: "" }} />
@@ -693,6 +709,15 @@ const PREVIEWS: Record<string, Preview> = {
           </StepperContent>
         </StepperItem>
       </Stepper>
+    </div>
+  ),
+  "Project Switcher": (
+    <div inert className="w-52">
+      <ProjectSwitcher
+        projects={[]}
+        current={{ id: "tpe", name: "Taipei DC", detail: "Warehouse" }}
+        onSelect={() => {}}
+      />
     </div>
   ),
   Sidebar: (
