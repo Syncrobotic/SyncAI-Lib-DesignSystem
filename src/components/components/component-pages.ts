@@ -84,6 +84,9 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Switch", true),
       item("Toggle", true, "toggle group 切換 開關按鈕"),
       item("Input Group", true, "input addon 輸入框 單位 搜尋 密碼 adornment"),
+      item("Input OTP", true, "otp one-time code 驗證碼 一次性密碼 pin 配對碼 簡訊"),
+      item("Phone Input", true, "phone tel 電話 手機 國碼 country e164"),
+      item("Inline Edit", true, "inline edit 就地編輯 原地編輯 重新命名 rename 點擊編輯"),
       item("Slider", true),
       /* 這一頁同時涵蓋 DatePicker 與 TimePicker（Figma 也是一頁
          「DateTime Pickers」75:167），所以兩邊的字都要查得到。 */

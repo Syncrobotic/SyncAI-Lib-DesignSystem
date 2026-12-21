@@ -52,6 +52,8 @@ import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
 import { GroupedList, GroupedListRow, GroupedListSection, GroupedListStatus } from "@/registry/syncai/ui/grouped-list";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/registry/syncai/ui/item";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/syncai/ui/input-otp";
+import { PhoneInput } from "@/registry/syncai/ui/phone-input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/syncai/ui/input-group";
 import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
@@ -178,6 +180,21 @@ const PREVIEWS: Record<string, Preview> = {
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
+  "Input OTP": (
+    <InputOTP maxLength={4} value="48" disabled aria-label="驗證碼" tabIndex={-1}>
+      <InputOTPGroup>
+        {[0, 1, 2, 3].map((i) => (
+          <InputOTPSlot key={i} index={i} className="size-9 text-[16px]" />
+        ))}
+      </InputOTPGroup>
+    </InputOTP>
+  ),
+  "Phone Input": <PhoneInput readOnly value="+886912345678" className="w-48" aria-label="電話" />,
+  "Inline Edit": (
+    <span className="pointer-events-none rounded-sm bg-(--fill-muted) px-1 py-1 font-sans text-[16px]/6 font-bold text-(--text-primary)" aria-hidden="true">
+      Patrol route A
+    </span>
+  ),
   "Input Group": (
     <InputGroup className="w-40">
       <InputGroupInput aria-label="距離" defaultValue="120" tabIndex={-1} />
