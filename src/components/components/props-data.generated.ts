@@ -6787,6 +6787,261 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
       }
     ]
   },
+  "ResizablePanelGroup": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": "horizontal 是左右並排（預設），vertical 是上下疊。"
+      },
+      {
+        "origin": "own",
+        "name": "direction",
+        "type": "\"horizontal\" | \"vertical\"",
+        "required": false,
+        "default": null,
+        "description": "跟 orientation 一樣，react-resizable-panels 3 用的名字。"
+      },
+      {
+        "origin": "own",
+        "name": "autoSaveId",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "用這個名字把尺寸記在這個瀏覽器裡。每個 Panel 都要有 id，記下的尺寸才找得到它。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "Disable resize functionality."
+      },
+      {
+        "origin": "forwarded",
+        "name": "defaultLayout",
+        "type": "Layout",
+        "required": false,
+        "default": null,
+        "description": "Default layout for the Group. ℹ️ This value allows layouts to be remembered between page reloads. ⚠️ Slight layout shift may occur when server-rendering panels with percentage-based default sizes. Refer to the documentation for suggestions on how to minimize the impact of this."
+      },
+      {
+        "origin": "forwarded",
+        "name": "disableCursor",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "This library sets custom mouse cursor styles to indicate drag state. Use this prop to disable that behavior for Panels and Separators in this group."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement | null>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "groupRef",
+        "type": "Ref<GroupImperativeHandle | null>",
+        "required": false,
+        "default": null,
+        "description": "Exposes the following imperative API: - `getLayout(): Layout` - `setLayout(layout: Layout): Layout` ℹ️ The `useGroupRef` and `useGroupCallbackRef` hooks are exported for convenience in TypeScript projects."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onLayoutChange",
+        "type": "((layout: Layout) => void | undefined)",
+        "required": false,
+        "default": null,
+        "description": "Called when the Group's layout is changing. ⚠️ For layout changes caused by pointer events, this method is called each time the pointer is moved. For most cases, it is recommended to use the `onLayoutChanged` callback instead."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onLayoutChanged",
+        "type": "((layout: Layout, meta: LayoutChangedMeta<Layout>) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called after the Group's layout has been changed. ℹ️ For layout changes caused by pointer events, this callback is not called until the pointer has been released. This callback is recommended for saving layouts to storage. ℹ️ The second argument contains meta information about the layout change. The `isUserInteraction` attribute signals whether the resize was caused by direct user input. It is true for resizes caused by pointer or keyboard input and false for other triggers (e.g. imperative API calls, initial mount, etc.) The `requestedLayout` attribute is the layout before constraints were applied for the current Group size; prefer it when persisting layouts."
+      },
+      {
+        "origin": "forwarded",
+        "name": "resizePreviewMode",
+        "type": "\"separator\" | \"panel\"",
+        "required": false,
+        "default": null,
+        "description": "Controls whether pointer dragging updates `Panel` sizes immediately, or renders overlay separator previews until the pointer is released. Defaults to `\"panel\"` (immediate resizing); `\"separator\"` defers resizing until release. Customize previews using the `SeparatorOverlay` component."
+      },
+      {
+        "origin": "forwarded",
+        "name": "resizeTargetMinimumSize",
+        "type": "{ coarse: number; fine: number; }",
+        "required": false,
+        "default": null,
+        "description": "Minimum size of the resizable hit target area (either `Separator` or `Panel` edge). This threshold ensures targets are large enough to avoid mis-clicks. - Coarse inputs (typically a finger on a touchscreen) have reduced accuracy; to ensure accessibility and ease of use, hit targets should be larger to prevent mis-clicks. - Fine inputs (typically a mouse) can be smaller ℹ️ [Apple interface guidelines](https://developer.apple.com/design/human-interface-guidelines/accessibility) suggest `20pt` (`27px`) on desktops and `28pt` (`37px`) for touch devices. In practice this seems to be much larger than many of their own applications use though."
+      },
+      {
+        "origin": "forwarded",
+        "name": "snapBehavior",
+        "type": "\"on-drag\" | \"on-release\"",
+        "required": false,
+        "default": null,
+        "description": "When dragged separators snap to the `snapSizes` of their neighboring panels: - \"on-drag\": separators snap to the nearest snap size while they're dragged - \"on-release\": separators move freely, then snap to the nearest snap size when the pointer is released"
+      }
+    ]
+  },
+  "ResizablePanel": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "defaultSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "一開始的大小。數字是群組的百分比，字串帶單位。"
+      },
+      {
+        "origin": "own",
+        "name": "minSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖到最小可以多小，單位同上。設了它面板才不會不小心縮到沒有。"
+      },
+      {
+        "origin": "own",
+        "name": "maxSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖到最大可以多大，單位同上。"
+      },
+      {
+        "origin": "own",
+        "name": "collapsedSize",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "收合後的大小（要配 collapsible），預設 0。"
+      },
+      {
+        "origin": "own",
+        "name": "collapsedThreshold",
+        "type": "Size",
+        "required": false,
+        "default": null,
+        "description": "拖過 minSize 多遠才收合。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "collapsible",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "This panel can be collapsed. ℹ️ A collapsible panel will collapse when its size is less than the specified `minSize`"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When disabled, a panel cannot be resized either directly or indirectly (by resizing another panel)."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement | null>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "onResize",
+        "type": "((panelSize: PanelSize, id: string | number | undefined, prevPanelSize: PanelSize | undefined) => void)",
+        "required": false,
+        "default": null,
+        "description": "Called when panel sizes change."
+      },
+      {
+        "origin": "forwarded",
+        "name": "groupResizeBehavior",
+        "type": "\"preserve-relative-size\" | \"preserve-pixel-size\"",
+        "required": false,
+        "default": null,
+        "description": "How should this Panel behave if the parent Group is resized? Defaults to `preserve-relative-size`. - `preserve-relative-size`: Retain the current relative size (as a percentage of the Group) - `preserve-pixel-size`: Retain its current size (in pixels) ℹ️ Panel min/max size constraints may impact this behavior. ⚠️ A Group must contain at least one Panel with `preserve-relative-size` resize behavior."
+      },
+      {
+        "origin": "forwarded",
+        "name": "panelRef",
+        "type": "Ref<PanelImperativeHandle | null>",
+        "required": false,
+        "default": null,
+        "description": "Exposes the following imperative API: - `collapse(): void` - `expand(): void` - `getSize(): PanelSize` - `isCollapsed(): boolean` - `resize(size: number | string): void` ℹ️ The `usePanelRef` and `usePanelCallbackRef` hooks are exported for convenience in TypeScript projects."
+      },
+      {
+        "origin": "forwarded",
+        "name": "snapSizes",
+        "type": "readonly (string | number)[]",
+        "required": false,
+        "default": null,
+        "description": "Sizes this Panel can be resized to (it can also be collapsed, if it's collapsible). Dragged separators snap to the nearest one (see the parent Group's or Grid's `snapBehavior` prop), arrow keys move to the next one, and the imperative `resize` API resizes to the nearest one. A collapsed panel expands to the smallest one (unless it's restoring a previous size). ℹ️ Default layouts and layouts set with the imperative `setLayout` API are also snapped (as closely as other constraints allow), as are fixed snap sizes (e.g. pixels) when the parent is resized. ℹ️ Panels are only snapped by the separators next to them; a panel that is pushed by a separator it isn't adjacent to may be resized to any size, unless a snap size would prevent the separator from moving that far. ℹ️ Interpretation rules are the same as for `minSize` and `maxSize`; sizes outside of those constraints are ignored."
+      }
+    ]
+  },
+  "ResizableHandle": {
+    "file": "src/registry/syncai/ui/resizable.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "withHandle",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "線上加一個看得到的握把。觸控螢幕上細線很難找，那時候要開。"
+      },
+      {
+        "origin": "forwarded",
+        "name": "disabled",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When disabled, the separator cannot be used to resize its neighboring panels. ℹ️ The panels may still be resized indirectly (while other panels are being resized). To prevent a panel from being resized at all, it needs to also be disabled."
+      },
+      {
+        "origin": "forwarded",
+        "name": "disableDoubleClick",
+        "type": "boolean",
+        "required": false,
+        "default": null,
+        "description": "When true, double-clicking this `Separator` will not reset its `Panel` to its default size."
+      },
+      {
+        "origin": "forwarded",
+        "name": "elementRef",
+        "type": "Ref<HTMLDivElement>",
+        "required": false,
+        "default": null,
+        "description": "Ref attached to the root `HTMLDivElement`."
+      },
+      {
+        "origin": "forwarded",
+        "name": "preview",
+        "type": "ReactNode",
+        "required": false,
+        "default": null,
+        "description": "Overrides the `Group` default preview for this `Separator` when `resizePreviewMode` is \"separator\"."
+      }
+    ]
+  },
   "RouteProgress": {
     "file": "src/registry/syncai/ui/route-progress.tsx",
     "props": [
@@ -6797,6 +7052,48 @@ export const COMPONENT_PROPS: Record<string, ComponentProps> = {
         "required": true,
         "default": null,
         "description": "頁面載入中為 true；到達時改回 false。"
+      }
+    ]
+  },
+  "ScrollArea": {
+    "file": "src/registry/syncai/ui/scroll-area.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "orientation",
+        "type": "\"horizontal\" | \"vertical\" | \"both\"",
+        "required": false,
+        "default": "\"vertical\"",
+        "description": "往哪個方向捲。horizontal 與 both 預設跟容器一樣寬，內容比較寬時在裡面捲，不會把區塊撐開。"
+      },
+      {
+        "origin": "own",
+        "name": "fade",
+        "type": "boolean",
+        "required": false,
+        "default": "false",
+        "description": "還有內容藏在某一邊時，那一邊淡出。捲到底就不淡。"
+      },
+      {
+        "origin": "own",
+        "name": "viewportClassName",
+        "type": "string",
+        "required": false,
+        "default": null,
+        "description": "給捲動的那一層（viewport）加 class，例如內距。"
+      }
+    ]
+  },
+  "ScrollFade": {
+    "file": "src/registry/syncai/ui/scroll-area.tsx",
+    "props": [
+      {
+        "origin": "own",
+        "name": "fadeSize",
+        "type": "string",
+        "required": false,
+        "default": "\"1.5rem\"",
+        "description": "每一邊淡出的距離（CSS 長度）。"
       }
     ]
   },
