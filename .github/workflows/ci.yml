@@ -51,6 +51,11 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Storybook 那組測試在真的瀏覽器裡跑；CI 的機器是空的，不先裝 Chromium
+      # 就開不起來，整個 Test 步驟會失敗。
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
       - name: Typecheck
         run: pnpm typecheck
 
