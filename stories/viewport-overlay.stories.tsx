@@ -32,7 +32,7 @@ export const ViewportOverlayOnMap: S = {
         </ViewportPanel>
       </ViewportOverlay>
       <ViewportOverlay position="bottom-left">
-        <ButtonGroup className="pointer-events-auto rounded-sm shadow-float">
+        <ButtonGroup className="pointer-events-auto bg-float shadow-float ring-edge backdrop-blur-xl">
           <Button variant="secondary" size="icon" aria-label="Zoom in" title="Zoom in">
             <ZoomIn aria-hidden="true" />
           </Button>

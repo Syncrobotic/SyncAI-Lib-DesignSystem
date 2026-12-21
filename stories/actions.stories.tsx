@@ -25,10 +25,20 @@ export const ButtonVariants: S = {
 
 export const ButtonSizes: S = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm">Small 36</Button>
-      <Button size="md">Default 44</Button>
-      <Button size="lg">Large 48</Button>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm">Small 36</Button>
+        <Button size="md">Default 44</Button>
+        <Button size="lg">Large 48</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" size="icon-sm" aria-label="Add a step">
+          <Plus aria-hidden="true" />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Add a step">
+          <Plus aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   ),
 }
@@ -47,7 +57,7 @@ export const ButtonWithIcon: S = {
         <Button variant="destructive" size="icon" aria-label="Delete task">
           <Trash2 aria-hidden="true" />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Add a step">
+        <Button variant="ghost" size="icon" aria-label="Add a step">
           <Plus aria-hidden="true" />
         </Button>
       </div>

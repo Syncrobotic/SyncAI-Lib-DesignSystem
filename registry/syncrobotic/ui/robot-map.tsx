@@ -1,4 +1,4 @@
-// @syncrobotic/robot-map v0.83.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
+// @syncrobotic/robot-map v0.85.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -2046,7 +2046,7 @@ export function RobotMap({
         {/* Stacked on a tall map; in a row on a short one (a phone), where a column would cover a third of it. */}
         <ButtonGroup
           orientation={vertical ? "vertical" : "horizontal"}
-          className="pointer-events-auto rounded-sm shadow-float"
+          className="pointer-events-auto bg-float shadow-float ring-edge backdrop-blur-xl"
         >
           <Button
             variant="secondary"

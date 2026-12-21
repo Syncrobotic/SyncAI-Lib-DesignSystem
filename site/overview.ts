@@ -969,7 +969,8 @@ export const overviews: Record<string, Overview> = {
       "Unrelated actions in a toolbar: separate buttons with a gap.",
     ],
     notes: [
-      "Filled buttons need ButtonGroupSeparator between them; outline buttons share their edge.",
+      "The group draws one rounded edge with its parts 4 px inside and 4 px apart; outline buttons and fields inside lose their own edge, so never add a ring or a separator of your own.",
+      "Keep the buttons one size: the track takes the height of a button of that size (`sm`, `md`, `lg`).",
       "ButtonGroupText is not interactive; use it for a value or count.",
       'Set orientation="vertical" for map zoom and tool palettes.',
     ],
@@ -998,7 +999,7 @@ export const overviews: Record<string, Overview> = {
     ],
     notes: [
       "Single mode allows clearing the value; guard against an empty value if one is required.",
-      "Use joined={false} for filter chips that read as separate options.",
+      "Use joined={false} for filter chips that read as separate options; joined outline items sit in one rounded track, 4 px apart.",
     ],
   },
   "choice-field": {

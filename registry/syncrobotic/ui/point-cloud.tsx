@@ -1,4 +1,4 @@
-// @syncrobotic/point-cloud v0.73.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
+// @syncrobotic/point-cloud v0.85.0 · update: npx shadcn add @syncrobotic/point-cloud --overwrite
 "use client"
 
 import * as React from "react"
@@ -1649,7 +1649,7 @@ export function PointCloud({
         {interactive && (
           // Bottom left, clear of the emergency stop, which products keep bottom right.
           <ViewportOverlay position="bottom-left">
-            <ButtonGroup className="pointer-events-auto rounded-sm shadow-float">
+            <ButtonGroup className="pointer-events-auto bg-float shadow-float ring-edge backdrop-blur-xl">
               <Button variant="secondary" size="icon" aria-label={l.resetView} title={l.resetView} onClick={resetView}>
                 <Rotate3d aria-hidden="true" />
               </Button>

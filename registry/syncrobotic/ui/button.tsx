@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.81.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.85.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -95,6 +95,8 @@ export function Button({ className, variant, size, asChild, loading, disabled, c
   return (
     <Comp
       data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
       className={cn(
         buttonVariants({ variant, size }),
         loading && !asChild && (iconOnly ? cn("relative", hideOnSpin) : "relative"),

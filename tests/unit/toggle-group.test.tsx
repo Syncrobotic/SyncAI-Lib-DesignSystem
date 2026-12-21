@@ -110,4 +110,40 @@ describe("ToggleGroup", () => {
     press(map!, "ArrowDown")
     expect(document.activeElement).toBe(camera)
   })
+
+  it("joined outline: one rounded track, the items rounded inside it with no edge of their own", () => {
+    render(
+      <ToggleGroup type="single" aria-label="Tool" defaultValue="map">
+        {items}
+      </ToggleGroup>,
+    )
+    const group = screen.getByRole("radiogroup", { name: "Tool" })
+    for (const c of ["rounded-sm", "p-1", "gap-1", "ring-1", "h-(--h-md)"]) expect(group.className).toContain(c)
+    expect(group.className).not.toMatch(/rounded-[lrtb]-none|-m[lt]-px/)
+    const map = screen.getByRole("radio", { name: "Map" })
+    expect(map.className).toContain("rounded-xs")
+    expect(map.className).toContain("h-full")
+    expect(map.className).not.toContain("ring-1")
+  })
+
+  it("spaced or ghost: no track, each item keeps its own corners", () => {
+    render(
+      <>
+        <ToggleGroup type="multiple" aria-label="Spaced" joined={false}>
+          {items}
+        </ToggleGroup>
+        <ToggleGroup type="multiple" aria-label="Ghost" variant="ghost">
+          {items}
+        </ToggleGroup>
+      </>,
+    )
+    const spaced = screen.getByRole("toolbar", { name: "Spaced" })
+    const ghost = screen.getByRole("toolbar", { name: "Ghost" })
+    expect(spaced.className).toContain("gap-2")
+    expect(ghost.className).toContain("gap-1")
+    for (const g of [spaced, ghost]) {
+      expect(g.className).not.toContain("ring-1")
+      expect(g.querySelector("[data-slot=toggle-group-item]")!.className).toContain("rounded-sm")
+    }
+  })
 })
