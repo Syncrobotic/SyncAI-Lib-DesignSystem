@@ -10,7 +10,7 @@
  * 對外的是 <ComponentPreview>。 */
 
 import * as React from "react";
-import { Activity, Boxes, Home, Search, Settings, Share2, Trash2, ZoomIn, ZoomOut } from "lucide-react";
+import { Activity, Boxes, Home, Plus, Search, Settings, Share2, Trash2, ZoomIn, ZoomOut } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/registry/syncai/ui/accordion";
 import { Alert, AlertBody, AlertDescription, AlertIcon, AlertMain, AlertTitle } from "@/registry/syncai/ui/alert";
@@ -34,7 +34,8 @@ import { CommandPaletteSurface } from "@/registry/syncai/ui/command-palette";
 import { ProjectSwitcher } from "@/registry/syncai/ui/project-switcher";
 import { ScopePicker } from "@/registry/syncai/ui/scope-picker";
 import { DatePicker } from "@/registry/syncai/ui/date-picker";
-import { Chip } from "@/registry/syncai/ui/chip";
+import { Chip, chipVariants } from "@/registry/syncai/ui/chip";
+import { SearchInput } from "@/registry/syncai/ui/search-input";
 import { DescriptionItem, DescriptionDetails, DescriptionList, DescriptionTerm } from "@/registry/syncai/ui/description-list";
 import { DialogFooter, DialogSurface, DialogHeader, DialogTitle } from "@/registry/syncai/ui/dialog";
 import { Banner } from "@/registry/syncai/ui/banner";
@@ -43,6 +44,9 @@ import { ShareBar } from "@/registry/syncai/ui/share-bar";
 import { BarList } from "@/registry/syncai/ui/bar-list";
 import { Marker, MarkerRow } from "@/registry/syncai/ui/marker";
 import { LoadMore } from "@/registry/syncai/ui/load-more";
+import { MetaPill, PageHeader } from "@/registry/syncai/ui/page-header";
+import { SectionHeader } from "@/registry/syncai/ui/section-header";
+import { ThemeToggle } from "@/registry/syncai/ui/theme-toggle";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/syncai/ui/collapsible";
 import {
   NavigationMenu,
@@ -53,10 +57,14 @@ import {
 } from "@/registry/syncai/ui/navigation-menu";
 import { Reveal } from "@/registry/syncai/ui/reveal";
 import { Divider } from "@/registry/syncai/ui/divider";
+import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/syncai/ui/resizable";
+import { ScrollArea } from "@/registry/syncai/ui/scroll-area";
 import { Code } from "@/registry/syncai/ui/code";
 import { Alarm } from "@/registry/syncai/ui/alarm";
 import { GroupedList, GroupedListRow, GroupedListSection, GroupedListStatus } from "@/registry/syncai/ui/grouped-list";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@/registry/syncai/ui/item";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/registry/syncai/ui/input-otp";
+import { PhoneInput } from "@/registry/syncai/ui/phone-input";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/syncai/ui/input-group";
 import { IconTile } from "@/registry/syncai/ui/icon-tile";
 import { Kbd, KbdGroup } from "@/registry/syncai/ui/kbd";
@@ -65,7 +73,7 @@ import { InlineStatus } from "@/registry/syncai/ui/inline-status";
 import { TierBadge } from "@/registry/syncai/ui/tier-badge";
 import { CopyButton } from "@/registry/syncai/ui/copy-button";
 import { ButtonGroup, ButtonGroupText } from "@/registry/syncai/ui/button-group";
-import { Toggle } from "@/registry/syncai/ui/toggle";
+import { Toggle, ToggleGroup, ToggleGroupItem } from "@/registry/syncai/ui/toggle";
 import { EmptyState } from "@/registry/syncai/ui/empty-state";
 import { Field } from "@/registry/syncai/ui/field";
 import { FileUploadButton } from "@/registry/syncai/ui/file-upload";
@@ -96,6 +104,7 @@ import { Timeline, TimelineContent, TimelineItem, TimelineTitle } from "@/regist
 import { TreeView } from "@/registry/syncai/ui/tree-view";
 import { AllOrSomeField } from "@/registry/syncai/ui/all-or-some-field";
 import { ChoiceField } from "@/registry/syncai/ui/choice-field";
+import { ChipGroup } from "@/registry/syncai/ui/chip-group";
 import { QuotaField } from "@/registry/syncai/ui/quota-field";
 import { useCardActive } from "@/components/components/card-active";
 import { cn } from "@/lib/utils";
@@ -147,6 +156,28 @@ const PREVIEWS: Record<string, Preview> = {
       <Divider />
     </div>
   ),
+  "Scroll Area": (
+    <ScrollArea tabIndex={-1} className="h-20 w-40 rounded-sm border border-(--divider-color)" viewportClassName="px-2">
+      {["Waypoint reached", "Battery 64 %", "Door 3 opened", "Obstacle cleared", "Lift called"].map((line) => (
+        <p key={line} className="py-1 font-sans text-xs text-(--text-secondary)">
+          {line}
+        </p>
+      ))}
+    </ScrollArea>
+  ),
+  Resizable: (
+    <div className="h-20 w-44 overflow-hidden rounded-sm border border-(--divider-color)">
+      <ResizablePanelGroup>
+        <ResizablePanel defaultSize={40}>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">清單</span>
+        </ResizablePanel>
+        <ResizableHandle withHandle disabled />
+        <ResizablePanel>
+          <span className="flex size-full items-center justify-center font-sans text-xs text-(--text-secondary)">地圖</span>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+    </div>
+  ),
   Skeleton: (
     <div className="flex w-32 flex-col gap-2">
       <Skeleton className="h-3 w-full" />
@@ -164,6 +195,21 @@ const PREVIEWS: Record<string, Preview> = {
 
   /* ------------------------------- 表單輸入 ------------------------------- */
   Input: <Input placeholder="Placeholder" className="w-40" />,
+  "Input OTP": (
+    <InputOTP maxLength={4} value="48" disabled aria-label="驗證碼" tabIndex={-1}>
+      <InputOTPGroup>
+        {[0, 1, 2, 3].map((i) => (
+          <InputOTPSlot key={i} index={i} className="size-9 text-[16px]" />
+        ))}
+      </InputOTPGroup>
+    </InputOTP>
+  ),
+  "Phone Input": <PhoneInput readOnly value="+886912345678" className="w-48" aria-label="電話" />,
+  "Inline Edit": (
+    <span className="pointer-events-none rounded-sm bg-(--fill-muted) px-1 py-1 font-sans text-[16px]/6 font-bold text-(--text-primary)" aria-hidden="true">
+      Patrol route A
+    </span>
+  ),
   "Input Group": (
     <InputGroup className="w-40">
       <InputGroupInput aria-label="距離" defaultValue="120" tabIndex={-1} />
@@ -465,6 +511,97 @@ const PREVIEWS: Record<string, Preview> = {
       <QuotaField legend="Seats" value={5} onValueChange={() => {}} labels={{ unlimitedDescription: "" }} />
     </div>
   ),
+  Questionnaire: (
+    <div inert className="flex w-52 flex-col gap-3">
+      <div className="flex justify-between font-sans text-[11px] text-(--text-secondary)">
+        <span>Question 1 of 4</span>
+        <span>25 %</span>
+      </div>
+      <Progress value={25} size="sm" aria-label="Progress" />
+      <span className="font-sans text-[14px] font-bold text-(--text-primary)">Which area are you patrolling?</span>
+      <ToggleGroup type="single" variant="spaced" value="4" aria-label="Route" className="gap-1.5">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <ToggleGroupItem key={n} value={String(n)} className="size-8 text-[12px]">
+            {n}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  ),
+  "Item Strip": (
+    <div inert className="flex w-52 flex-col gap-2">
+      <span className="text-center font-sans text-[13px] font-bold text-(--text-primary)">Question 4 / 12</span>
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 12 }, (_, i) => (
+          <span
+            key={i}
+            className={cn(
+              "flex-1 rounded-full",
+              i === 3
+                ? "h-3 bg-(--text-primary)"
+                : cn("h-2", i < 5 ? (i === 2 ? "bg-(--semantic-warning)" : "bg-(--semantic-success)") : "bg-(--progress-track)"),
+            )}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+  "Chip Group": (
+    <div inert className="w-52">
+      <ChipGroup
+        aria-label="Event type"
+        options={[
+          { value: "all", label: "All", count: 67 },
+          { value: "detection", label: "Detection", count: 42 },
+          { value: "tracking", label: "Tracking", count: 18 },
+        ]}
+        value="detection"
+      />
+    </div>
+  ),
+  Facets: (
+    <div inert className="flex w-52 flex-col">
+      <span className="px-3 pb-1 font-sans text-[12px]/[18px] font-bold tracking-[1.1px] text-(--text-secondary) uppercase">
+        Site
+      </span>
+      <ChoiceField label="North campus" trailing={12} control={<Checkbox checked />} />
+      <ChoiceField label="South campus" trailing={8} control={<Checkbox />} />
+    </div>
+  ),
+  Filters: (
+    <div inert className="flex w-56 flex-wrap items-center gap-2">
+      <span className={cn(chipVariants({ variant: "secondary", size: "sm" }))}>Battery is below 20%</span>
+      <Button variant="secondary" size="sm">
+        <Plus aria-hidden="true" />
+        Filter
+      </Button>
+    </div>
+  ),
+  "Filter Form": (
+    <div inert className="flex w-52 flex-col gap-2">
+      <SearchInput aria-label="Search robots" value="north gate" onValueChange={() => {}} />
+      <Code className="self-start text-[12px]">/robots?q=north+gate</Code>
+    </div>
+  ),
+  Form: (
+    <div inert className="flex w-44 flex-col gap-3">
+      <Field id="overview-form" label="Mission name" required error="Use at least 3 characters.">
+        <Input id="overview-form" inputSize="sm" value="N" readOnly aria-invalid aria-describedby="overview-form-help" />
+      </Field>
+    </div>
+  ),
+  "Page Header": (
+    <Shrink className="w-[280px] scale-[0.8]">
+      <PageHeader
+        as="h2"
+        title="Robot 7F3A"
+        description="Assigned to Zone B."
+        meta={<MetaPill>1,284 missions</MetaPill>}
+      />
+    </Shrink>
+  ),
+  "Section Header": <SectionHeader className="w-52" level="surface" title="Robots" count={1284} line />,
+  "Theme Toggle": <ThemeToggle value="system" onValueChange={() => {}} />,
   "Load More": <LoadMore shown={12} total={53} step={12} onLoadMore={() => {}} tabIndex={-1} />,
   Chart: (
     // 真的 recharts 畫在這裡要帶 ResponsiveContainer 與量測，一張 224 的卡上
