@@ -467,7 +467,7 @@
    "props": [
     {
      "name": "tone",
-     "type": "\"neutral\" | \"info\" | \"warning\" | \"danger\"",
+     "type": "\"neutral\" | \"danger\" | \"info\" | \"warning\"",
      "default": "\"neutral\"",
      "description": ""
     }
@@ -1748,10 +1748,14 @@
    "name": "Badge",
    "props": [
     {
+     "name": "variant",
+     "type": "\"outline\" | \"default\" | null",
+     "description": "`default`, a grey tag, or `outline`."
+    },
+    {
      "name": "tone",
-     "type": "\"outline\" | \"neutral\"",
-     "default": "\"neutral\"",
-     "description": ""
+     "type": "\"neutral\" | \"outline\" | null",
+     "description": "Deprecated: a badge has no tones; `tone=\"outline\"` still draws the outline, use `variant=\"outline\"`."
     },
     {
      "name": "asChild",
@@ -1954,16 +1958,19 @@
    "name": "Button",
    "props": [
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is always the danger outline, whatever the variant: solid red belongs to the emergency stop alone."
+    },
+    {
      "name": "variant",
-     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\"",
-     "default": "\"primary\"",
-     "description": ""
+     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | null",
+     "description": "`\"destructive\"` is deprecated: it still draws the danger outline; use `tone=\"danger\"`."
     },
     {
      "name": "size",
      "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | \"icon-sm\"",
-     "default": "\"md\"",
-     "description": ""
+     "description": "`sm`, `md` (the default) or `lg`; `icon` and `icon-sm` for an icon-only button."
     },
     {
      "name": "asChild",
@@ -7267,7 +7274,7 @@
     },
     {
      "name": "tone",
-     "type": "\"neutral\" | \"warning\" | \"danger\"",
+     "type": "\"neutral\" | \"danger\" | \"warning\"",
      "default": "\"neutral\"",
      "description": ""
     },
@@ -7292,7 +7299,7 @@
    "props": [
     {
      "name": "tone",
-     "type": "\"neutral\" | \"warning\" | \"danger\" | \"success\"",
+     "type": "\"neutral\" | \"danger\" | \"warning\" | \"success\"",
      "default": "\"neutral\"",
      "description": ""
     },
@@ -8121,7 +8128,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"outline\" | \"muted\" | \"default\"",
+     "type": "\"outline\" | \"default\" | \"muted\"",
      "default": "\"default\"",
      "description": ""
     },
@@ -9129,7 +9136,7 @@
     },
     {
      "name": "status",
-     "type": "\"warning\" | \"danger\"",
+     "type": "\"danger\" | \"warning\"",
      "description": "warning or danger colour the label; leave it out for an ordinary line."
     },
     {
@@ -9960,7 +9967,7 @@
     },
     {
      "name": "tone",
-     "type": "\"warning\" | \"danger\"",
+     "type": "\"danger\" | \"warning\"",
      "description": "The number needs attention (warning) or someone now (danger): the caption takes the status glyph and colour, so it should say why (\"3 blocking a release\"). The value stays foreground. Calm by default."
     },
     {
@@ -10662,7 +10669,7 @@
       },
       {
        "name": "classes",
-       "type": "Record<\"warning\" | \"danger\" | \"person\", string>",
+       "type": "Record<\"danger\" | \"warning\" | \"person\", string>",
        "default": "{ danger: \"Danger\", person: \"Tracked person\", warning: \"Warning\" }",
        "description": "Each class's name, in the legend and in the summary."
       },
@@ -10840,7 +10847,7 @@
    "props": [
     {
      "name": "tone",
-     "type": "\"neutral\" | \"info\" | \"warning\" | \"danger\"",
+     "type": "\"neutral\" | \"danger\" | \"info\" | \"warning\"",
      "default": "\"info\"",
      "description": ""
     }
@@ -12719,7 +12726,7 @@
     },
     {
      "name": "highlightStatus",
-     "type": "\"warning\" | \"danger\"",
+     "type": "\"danger\" | \"warning\"",
      "default": "\"warning\"",
      "description": "The status colour of the highlight. `warning` (needs attention) by default; `danger` for a fault."
     },

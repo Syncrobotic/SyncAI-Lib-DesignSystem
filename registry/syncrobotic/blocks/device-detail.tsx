@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail v0.73.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.85.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -476,7 +476,7 @@ export function DeviceDetailContent({
       className="pb-0"
       title={device.name || l.title}
       status={<InlineStatus status={lifecycleStatus[device.lifecycle]}>{l.lifecycle[device.lifecycle]}</InlineStatus>}
-      badges={<Badge tone="outline">{l.connectivity[device.connectivity]}</Badge>}
+      badges={<Badge variant="outline">{l.connectivity[device.connectivity]}</Badge>}
       actions={state === "ready" || state === "stale" ? menu || undefined : undefined}
     />
   )
@@ -783,7 +783,7 @@ export function DeviceDetailContent({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>{l.keep}</AlertDialogCancel>
             <Button
-              variant={confirm === "cancel" ? "primary" : "destructive"}
+              {...(confirm === "cancel" ? { variant: "primary" as const } : { tone: "danger" as const })}
               loading={busy}
               disabled={confirm === "force" && reason.trim().length < forceReasonMinLength}
               onClick={() => {

@@ -1,4 +1,4 @@
-// @syncrobotic/diagnostics v0.64.0 · update: npx shadcn add @syncrobotic/diagnostics --overwrite
+// @syncrobotic/diagnostics v0.85.0 · update: npx shadcn add @syncrobotic/diagnostics --overwrite
 "use client"
 
 import * as React from "react"
@@ -669,7 +669,7 @@ function Details({
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           {status.message && <span className="min-w-0 wrap-anywhere">{status.message}</span>}
           {status.hardwareId && (
-            <Badge tone="outline" className="font-mono">
+            <Badge variant="outline" className="font-mono">
               <span className="sr-only">{l.hardwareId} </span>
               {status.hardwareId}
             </Badge>

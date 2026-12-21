@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.83.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.85.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -528,7 +528,9 @@ export function ActionRailShell({
       </>
     )
     const props = {
-      variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
+      ...(danger
+        ? { tone: "danger" as const }
+        : { variant: primaryAction ? ("primary" as const) : ("ghost" as const) }),
       size: primaryAction ? ("lg" as const) : secondarySize,
       className: cn(
         primaryAction ? "w-full" : "w-full justify-start",

@@ -1,4 +1,4 @@
-// @syncrobotic/settings-webhooks v0.73.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
+// @syncrobotic/settings-webhooks v0.85.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
 "use client"
 
 import * as React from "react"
@@ -528,7 +528,7 @@ function DeleteEndpoint({
       <PermissionGate allowed={allowed} mode="disabled" reason={l.denied}>
         <AlertDialogTrigger asChild>
           {/* A destructive action looks it on the page too (danger outline and text); the confirmation asks for the name. */}
-          <Button variant="destructive" size="sm">
+          <Button tone="danger" size="sm">
             {l.remove}
           </Button>
         </AlertDialogTrigger>

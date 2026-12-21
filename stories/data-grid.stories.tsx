@@ -194,7 +194,7 @@ export const DataGridSelection: S = {
           <Button size="sm" variant="outline">
             <Pause aria-hidden="true" /> Pause
           </Button>
-          <Button size="sm" variant="destructive">
+          <Button size="sm" tone="danger">
             <Trash2 aria-hidden="true" /> Remove
           </Button>
         </DataGridSelectionSummary>

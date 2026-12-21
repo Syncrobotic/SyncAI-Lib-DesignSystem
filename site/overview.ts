@@ -1096,7 +1096,7 @@ export const overviews: Record<string, Overview> = {
     use: [
       "The one primary action of a screen or dialog (primary).",
       "Other actions beside it (secondary, outline, ghost).",
-      "An action that deletes or cannot be undone (destructive).",
+      'An action that deletes or cannot be undone (`tone="danger"`).',
     ],
     instead: [
       "Going to another page: a link, or `button` with the link variant.",
@@ -1104,7 +1104,7 @@ export const overviews: Record<string, Overview> = {
       "Turning one thing on and off: `toggle` or `switch`.",
     ],
     notes: [
-      "Variants: primary (one per screen), secondary, outline, ghost, destructive (danger outline, never a solid red fill), link.",
+      'Variants: primary (one per screen), secondary, outline, ghost, link; `tone="danger"` for a destructive action (danger outline, never a solid red fill).',
       "Sizes sm (36 px, mouse only; 44 on touch), md (44), lg (48), icon, icon-sm. Icons inside size themselves; pass none.",
     ],
   },
@@ -1257,7 +1257,7 @@ export const overviews: Record<string, Overview> = {
     ],
     // CountBadge, in the same file, is the one way to draw a count next to a label.
     notes: [
-      "Neutral (the default) or outline only: the tinted tones were removed in 0.40. A state (Low battery) is an InlineStatus, never a badge.",
+      "`variant` default (grey) or `outline` only: the tinted tones were removed in 0.40. A state (Low battery) is an InlineStatus, never a badge.",
       "For counts use CountBadge, never a Badge with a number and never a solid red circle.",
     ],
   },
@@ -1269,7 +1269,7 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: [
       "A dataset's state (blocks release, held back): `status-eyebrow` (InlineStatus).",
-      "Any other category: `badge` with tone neutral or outline.",
+      'Any other category: `badge`, grey or `variant="outline"`.',
     ],
     notes: ["The tiers and their words are fixed (`Tier`, `tiers`); `labels` changes only the words."],
   },
@@ -1757,9 +1757,7 @@ export const overviews: Record<string, Overview> = {
   },
   "stop-button": {
     use: ["Every screen that controls a robot, always in the same place."],
-    instead: [
-      "Any other destructive action: `button` with the destructive variant. Solid red belongs to the stop alone.",
-    ],
+    instead: ['Any other destructive action: `button` with `tone="danger"`. Solid red belongs to the stop alone.'],
   },
   "slide-to-release": {
     use: ["Releasing an emergency stop, where a tap would be too easy in a panic."],

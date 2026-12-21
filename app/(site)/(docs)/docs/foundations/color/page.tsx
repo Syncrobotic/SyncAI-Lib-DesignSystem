@@ -66,7 +66,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
       foreground: "Body text",
       "muted-foreground": "Secondary text",
       disabled:
-        "Disabled text on text-only and outlined controls (outline and destructive buttons keep their outline): 3:1 on the page, a card and a muted track, lighter than secondary text",
+        "Disabled text on text-only and outlined controls (outline and danger buttons keep their outline): 3:1 on the page, a card and a muted track, lighter than secondary text",
     },
   },
   {
@@ -299,7 +299,7 @@ export default function ColorPage() {
             visual: (
               <div className="flex gap-3">
                 <Button variant="secondary">Cancel</Button>
-                <Button variant="destructive">Delete route</Button>
+                <Button tone="danger">Delete route</Button>
               </div>
             ),
             text: "Destructive actions use the danger outline and text.",
@@ -325,7 +325,7 @@ export default function ColorPage() {
               <div className="flex flex-wrap gap-x-4 gap-y-2">
                 <InlineStatus status="warning">Low battery</InlineStatus>
                 <InlineStatus status="danger">Motor fault</InlineStatus>
-                <Badge tone="outline">Production</Badge>
+                <Badge variant="outline">Production</Badge>
               </div>
             ),
             text: "Write a state as its shape and word (InlineStatus), in the tone of what it means: low battery needs attention (warning), a fault needs someone now (danger). A fixed attribute is a neutral badge.",
@@ -382,7 +382,7 @@ export default function ColorPage() {
                 </li>
                 <li className="flex items-center justify-between gap-2">
                   Counting objects
-                  <Badge tone="outline" className="text-danger ring-danger">
+                  <Badge variant="outline" className="text-danger ring-danger">
                     <CircleAlert aria-hidden="true" /> Failed
                   </Badge>
                 </li>

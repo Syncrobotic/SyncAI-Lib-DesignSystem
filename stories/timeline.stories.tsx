@@ -94,7 +94,7 @@ export const TimelineReleaseNotes: S = {
         <TimelineItem key={r.v} icon={<GitCommitVertical />} time={r.d} title={`Version ${r.v}`}>
           <span className="flex flex-wrap gap-2 pt-1">
             {r.notes.map((n) => (
-              <Badge key={n} tone="outline">
+              <Badge key={n} variant="outline">
                 {n}
               </Badge>
             ))}

@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.81.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.85.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -7,9 +7,9 @@ import { Spinner } from "@/registry/syncrobotic/ui/spinner"
 
 /**
  * Buttons follow the colour rules: primary is neutral high contrast (white in dark mode),
- * destructive is a danger outline and text — solid red belongs to the emergency stop alone.
+ * `tone="danger"` is a danger outline and text — solid red belongs to the emergency stop alone.
  */
-export const buttonVariants = cva(
+const buttonStyles = cva(
   "inline-flex shrink-0 press items-center justify-center gap-2 rounded-sm font-medium whitespace-nowrap select-none disabled:pointer-events-none disabled:not-aria-busy:bg-muted disabled:not-aria-busy:text-muted-foreground disabled:not-aria-busy:no-underline disabled:not-aria-busy:ring-transparent aria-disabled:not-aria-busy:bg-muted aria-disabled:not-aria-busy:text-muted-foreground aria-disabled:not-aria-busy:no-underline aria-disabled:not-aria-busy:ring-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
@@ -22,6 +22,7 @@ export const buttonVariants = cva(
         // Without a surface, disabled stays without one: solid disabled ink, no grey block that could read as selected.
         ghost:
           "hover:bg-accent hover:text-accent-foreground disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled",
+        // The look of tone="danger" (and of the deprecated variant="destructive").
         destructive:
           "bg-transparent text-danger ring-1 ring-danger ring-inset hover:bg-danger-subtle disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled disabled:not-aria-busy:ring-border aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:ring-border",
         // A link reads as a link by its underline, not by colour: blue is for a process someone is waiting on.
@@ -39,8 +40,31 @@ export const buttonVariants = cva(
   },
 )
 
+/** What the button looks like (`variant`) and what it means (`tone`). */
+export type ButtonTone = {
+  /** `neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is always the danger
+   *  outline, whatever the variant: solid red belongs to the emergency stop alone. */
+  tone?: "neutral" | "danger"
+  /** `"destructive"` is deprecated: it still draws the danger outline; use `tone="danger"`. */
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "link" | "destructive" | null
+}
+
+type ButtonSize = VariantProps<typeof buttonStyles>["size"]
+
+/** The button's classes, for an element that looks like a button but is not a Button (a link, a dialog's action). */
+export function buttonVariants({
+  tone,
+  variant,
+  size,
+  className,
+}: ButtonTone & { size?: ButtonSize; className?: string } = {}) {
+  return buttonStyles({ variant: tone === "danger" ? "destructive" : variant, size, className })
+}
+
 export type ButtonProps = React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
+  ButtonTone & {
+    /** `sm`, `md` (the default) or `lg`; `icon` and `icon-sm` for an icon-only button. */
+    size?: ButtonSize
     /** Render the child element (e.g. a link) with button styles. */
     asChild?: boolean
     /** Disables the button (no double submit) and shows a spinner after 300 ms, so quick actions never flash. It keeps its look:
@@ -50,12 +74,22 @@ export type ButtonProps = React.ComponentProps<"button"> &
   }
 
 /**
- * A control that does one thing now, labelled with a verb: primary, secondary, outline, ghost, destructive and
- * link; 36, 44 and 48 px; loading state with a delayed spinner. An icon-only button (`size="icon"`) needs an
+ * A control that does one thing now, labelled with a verb: primary, secondary, outline, ghost and link,
+ * in a danger tone to delete; 36, 44 and 48 px; loading state with a delayed spinner. An icon-only button (`size="icon"`) needs an
  * `aria-label` and a Tooltip. `aria-disabled="true"` looks disabled but stays focusable, for a reason in a tooltip
  * (permission-gate); its handler must refuse the click.
  */
-export function Button({ className, variant, size, asChild, loading, disabled, children, ...props }: ButtonProps) {
+export function Button({
+  className,
+  variant,
+  tone,
+  size,
+  asChild,
+  loading,
+  disabled,
+  children,
+  ...props
+}: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button"
   const iconOnly = size === "icon" || size === "icon-sm"
   // Loading never moves anything: the spinner takes a glyph's place once it shows (after its delay), and what it
@@ -95,8 +129,10 @@ export function Button({ className, variant, size, asChild, loading, disabled, c
   return (
     <Comp
       data-slot="button"
+      // Only danger carries a tone: across the kit, data-tone marks what has colour.
+      data-tone={tone === "danger" || variant === "destructive" ? "danger" : undefined}
       className={cn(
-        buttonVariants({ variant, size }),
+        buttonStyles({ variant: tone === "danger" ? "destructive" : variant, size }),
         loading && !asChild && (iconOnly ? cn("relative", hideOnSpin) : "relative"),
         loading && !asChild && !iconOnly && "has-[>[role=status]]:[&>[data-slot=button-label]]:invisible",
         className,

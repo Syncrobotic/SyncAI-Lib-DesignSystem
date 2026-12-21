@@ -98,7 +98,7 @@ export const PageHeaderWithStatus: S = {
       status={<InlineStatus status="active">Patrolling</InlineStatus>}
       badges={
         <>
-          <Badge tone="outline">Production</Badge>
+          <Badge variant="outline">Production</Badge>
           <Badge>Firmware 4.8</Badge>
         </>
       }
@@ -120,7 +120,7 @@ export const PageHeaderShellWithAction: S = {
       size="shell"
       title="Warehouse scans, March"
       status={<InlineStatus status="done">Ready</InlineStatus>}
-      badges={<Badge tone="outline">v3</Badge>}
+      badges={<Badge variant="outline">v3</Badge>}
       description="Lidar sweeps of aisles 1 to 12, labelled for pallets and people."
       actions={
         <Button variant="outline">

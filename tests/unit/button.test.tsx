@@ -69,3 +69,38 @@ describe("Button loading", () => {
     expect(button.className).not.toContain("relative")
   })
 })
+
+describe("Button tone", () => {
+  it("draws danger as the danger outline, the same as the deprecated destructive variant", () => {
+    render(
+      <>
+        <Button tone="danger">New</Button>
+        <Button variant="destructive">Old</Button>
+        <Button>Plain</Button>
+      </>,
+    )
+    const danger = screen.getByRole("button", { name: "New" })
+    expect(danger.className).toBe(screen.getByRole("button", { name: "Old" }).className)
+    expect(danger.className).toContain("ring-danger")
+    expect(danger.className.split(" ")).not.toContain("bg-danger")
+    expect(danger.dataset.tone).toBe("danger")
+    expect(screen.getByRole("button", { name: "Old" }).dataset.tone).toBe("danger")
+    expect(screen.getByRole("button", { name: "Plain" }).dataset.tone).toBeUndefined()
+  })
+
+  it("draws danger as the outline whatever the variant: solid red is the emergency stop's", () => {
+    render(
+      <>
+        <Button tone="danger" variant="outline">
+          Delete
+        </Button>
+        <Button tone="danger" variant="primary">
+          Wipe
+        </Button>
+      </>,
+    )
+    const wipe = screen.getByRole("button", { name: "Wipe" })
+    expect(wipe.className).toBe(screen.getByRole("button", { name: "Delete" }).className)
+    expect(wipe.className).not.toContain("bg-primary")
+  })
+})

@@ -142,9 +142,9 @@ export const ItemPeople: S = {
   render: () => (
     <ItemGroup>
       {[
-        { name: "Mei Lin", role: "Operator, night shift", status: "On shift", tone: "neutral" as const },
-        { name: "Arjun Rao", role: "Field technician", status: "Away", tone: "outline" as const },
-        { name: "Sara Kim", role: "Site supervisor", status: "Off", tone: "outline" as const },
+        { name: "Mei Lin", role: "Operator, night shift", status: "On shift", variant: "default" as const },
+        { name: "Arjun Rao", role: "Field technician", status: "Away", variant: "outline" as const },
+        { name: "Sara Kim", role: "Site supervisor", status: "Off", variant: "outline" as const },
       ].map((p) => (
         <div role="listitem" key={p.name}>
           <Item>
@@ -165,7 +165,7 @@ export const ItemPeople: S = {
               <ItemDescription>{p.role}</ItemDescription>
             </ItemContent>
             <ItemActions>
-              <Badge tone={p.tone}>{p.status}</Badge>
+              <Badge variant={p.variant}>{p.status}</Badge>
             </ItemActions>
           </Item>
         </div>
@@ -189,7 +189,7 @@ export const ItemFiles: S = {
             <ItemContent>
               <ItemTitle>
                 <span className="font-mono">{f.name}</span>
-                <Badge tone={f.state === "Live" ? "neutral" : "outline"}>{f.state}</Badge>
+                <Badge variant={f.state === "Live" ? "default" : "outline"}>{f.state}</Badge>
               </ItemTitle>
               <ItemDescription>{f.meta}</ItemDescription>
             </ItemContent>
@@ -294,7 +294,7 @@ export const ItemCard: S = {
     <Item variant="outline" className="flex-wrap items-start py-3">
       <ItemHeader>
         <span className="text-xs text-muted-foreground">Mission</span>
-        <Badge tone="outline">Running</Badge>
+        <Badge variant="outline">Running</Badge>
       </ItemHeader>
       <ItemContent>
         <ItemTitle>

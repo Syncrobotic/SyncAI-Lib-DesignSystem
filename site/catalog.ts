@@ -659,10 +659,10 @@ const entries: Record<string, Entry> = {
     examples: { file: "actions", prefix: "Button" },
     rules: [
       "One primary button per view. Primary is neutral high contrast, never blue or red.",
-      "Destructive is a danger outline and text. Solid red belongs to the emergency stop alone.",
+      'A destructive action is `tone="danger"`: a danger outline and text, whatever the variant. Solid red belongs to the emergency stop alone.',
       "44 px is the default. 36 px (sm) is for a mouse only: on a touch screen it is 44 px by itself. 48 px for a page's main action.",
       "Name the result (“Delete route”), not the mechanism (“OK”, “Submit”).",
-      "Disabled says why, next to it or in the hint (“Robot offline: cannot dispatch”). Its words stay readable: filled buttons become a grey block; outline and destructive keep their outline with text-disabled; never opacity.",
+      "Disabled says why, next to it or in the hint (“Robot offline: cannot dispatch”). Its words stay readable: filled buttons become a grey block; outline and danger keep their outline with text-disabled; never opacity.",
       "Busy is `loading`, never a Spinner of your own in the button: after 300 ms the spinner takes the leading icon's place, or sits over the words (an icon-only button: over its icon). Nothing moves: the width and the label's place stay the same before, during and after.",
     ],
   },
@@ -823,7 +823,7 @@ const entries: Record<string, Entry> = {
       "A fixed attribute or category: a tier, a data use, an environment, a version, Beta. A state that changes (a robot's status, a job's state) is `status-eyebrow`'s `InlineStatus`, in a row or a header; a count is a `CountBadge`.",
       "In a table column whose header already names the attribute, the values are plain text, not a badge on every row. A page header shows at most one status, then its badges after the title.",
       'Test and audit results are a `ResultBadge`: `result="passed"` (grey with a check), `"failed"` (danger outline) or `"insufficient"` (grey, dashed circle). Never a green pass.',
-      'Neutral (the default) or `outline` (the environment: Production, Staging). There are no status tones (removed in 0.40: `tone="warning"` is a type error). A state in a tinted box is the mistake the Do / Don\'t example shows; it is an `InlineStatus`.',
+      '`variant` default (grey) or `outline` (the environment: Production, Staging). There are no status tones (removed in 0.40: `tone="warning"` is a type error). A state in a tinted box is the mistake the Do / Don\'t example shows; it is an `InlineStatus`.',
     ],
   },
   "tier-badge": {

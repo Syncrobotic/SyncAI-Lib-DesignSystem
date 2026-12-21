@@ -2,6 +2,20 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`button` 0.85.0:** `variant="destructive"`, in favour of `tone="danger"`: `tone` names a meaning, `variant` a look. Danger is always the danger outline, whatever the variant, since solid red belongs to the emergency stop. The old name still draws the same, and a danger button now carries `data-tone="danger"`. `buttonVariants` takes `tone` too. Migrate: `variant="destructive"` → `tone="danger"`.
+- **`badge` 0.85.0:** `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, and outline is a look. `tone="outline"` still draws the outline. Migrate: `tone="outline"` → `variant="outline"`; drop `tone="neutral"`.
+- **`tier-badge` 0.85.0:** the `tone` field of `tiers`, in favour of `variant`, with Badge's names (`neutral` is `default`). Migrate: read `tiers[t].variant`.
+
+Each goes in the next minor release.
+
+### Changed
+
+- **`alert-dialog`, `action-rail-shell`, `app-shell`, `device-detail`, `device-enrolment`, `diagnostics`, `dialog-confirm-destructive`, `marketing-hero`, `offline-licence`, `settings-page`, `settings-webhooks`, `waypoint-editor` 0.85.0:** use the new names; nothing looks different.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

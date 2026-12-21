@@ -26,7 +26,7 @@ function Opener({
   const [said, setSaid] = React.useState("")
   return (
     <div className="flex flex-col items-start gap-3">
-      <Button variant="destructive" onClick={() => setOpen(true)}>
+      <Button tone="danger" onClick={() => setOpen(true)}>
         <Trash2 aria-hidden="true" />
         {label}
       </Button>
@@ -92,7 +92,7 @@ export const UseStepUpReplay: S = {
     return (
       <div className="flex flex-col items-start gap-3">
         <Button
-          variant="destructive"
+          tone="danger"
           onClick={async () => {
             note("Asked the server to delete key_7f3a.")
             try {

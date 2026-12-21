@@ -1,4 +1,4 @@
-// @syncrobotic/waypoint-editor v0.74.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
+// @syncrobotic/waypoint-editor v0.85.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -855,7 +855,7 @@ export function WaypointEditor({
                                   <CopyPlus aria-hidden="true" />
                                   {labels.duplicate}
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => removeOne(w)}>
+                                <Button tone="danger" size="sm" onClick={() => removeOne(w)}>
                                   <Trash2 aria-hidden="true" />
                                   {labels.remove}
                                 </Button>

@@ -9,11 +9,21 @@ describe("Badge", () => {
     render(
       <>
         <Badge>Beta</Badge>
-        <Badge tone="outline">Production</Badge>
+        <Badge variant="outline">Production</Badge>
       </>,
     )
     expect(screen.getByText("Beta").className).toContain("bg-neutral-subtle")
     expect(screen.getByText("Production").className).toContain("ring-border")
+  })
+
+  it('still draws the deprecated tone="outline" as the outline', () => {
+    render(
+      <>
+        <Badge variant="outline">New</Badge>
+        <Badge tone="outline">Old</Badge>
+      </>,
+    )
+    expect(screen.getByText("Old").className).toBe(screen.getByText("New").className)
   })
 
   it("has no status tones since 0.40: a state is an InlineStatus", () => {
@@ -50,5 +60,6 @@ describe("CountBadge and ResultBadge keep their own looks", () => {
     expect(screen.getByText("Passed").className).toContain("bg-neutral-subtle")
     expect(screen.getByText("Failed").className).toContain("ring-danger")
     expect(screen.getByText("Failed").className).toContain("text-danger")
+    expect(screen.getByText("Failed").className).not.toContain("bg-neutral-subtle")
   })
 })

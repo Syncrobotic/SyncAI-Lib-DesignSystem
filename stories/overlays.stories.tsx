@@ -164,7 +164,7 @@ export const DialogMediaOpen: S = { render: () => <MediaDialog open /> }
 const DeleteConfirm = ({ open }: { open?: boolean }) => (
   <AlertDialog defaultOpen={open}>
     <AlertDialogTrigger asChild>
-      <Button variant="destructive">Delete video</Button>
+      <Button tone="danger">Delete video</Button>
     </AlertDialogTrigger>
     <AlertDialogContent>
       <AlertDialogHeader>

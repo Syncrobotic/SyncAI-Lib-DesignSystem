@@ -1,4 +1,4 @@
-// @syncrobotic/device-enrolment v0.73.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
+// @syncrobotic/device-enrolment v0.85.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
 "use client"
 
 import * as React from "react"
@@ -716,7 +716,7 @@ function Review({
               <Button variant="secondary" disabled={!!busy} onClick={() => setConfirming(false)}>
                 {l.goBack}
               </Button>
-              <Button variant="destructive" loading={busy === "reject"} onClick={() => void decide("reject")}>
+              <Button tone="danger" loading={busy === "reject"} onClick={() => void decide("reject")}>
                 <X aria-hidden="true" />
                 {l.reject}
               </Button>
@@ -724,7 +724,7 @@ function Review({
           ) : (
             <>
               {gate(
-                <Button variant="destructive" disabled={!!busy} onClick={() => setConfirming(true)}>
+                <Button tone="danger" disabled={!!busy} onClick={() => setConfirming(true)}>
                   <X aria-hidden="true" />
                   {l.reject}
                 </Button>,

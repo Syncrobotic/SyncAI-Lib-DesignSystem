@@ -17,7 +17,7 @@ export const ButtonVariants: S = {
       <Button variant="secondary">Schedule</Button>
       <Button variant="outline">Export</Button>
       <Button variant="ghost">Skip</Button>
-      <Button variant="destructive">Delete route</Button>
+      <Button tone="danger">Delete route</Button>
       <Button variant="link">View log</Button>
     </div>
   ),
@@ -44,7 +44,7 @@ export const ButtonWithIcon: S = {
         <Download aria-hidden="true" /> Download
       </Button>
       <div className="flex items-center gap-3">
-        <Button variant="destructive" size="icon" aria-label="Delete task">
+        <Button tone="danger" size="icon" aria-label="Delete task">
           <Trash2 aria-hidden="true" />
         </Button>
         <Button variant="ghost" size="icon-sm" aria-label="Add a step">

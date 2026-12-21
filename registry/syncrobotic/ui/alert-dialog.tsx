@@ -1,4 +1,4 @@
-// @syncrobotic/alert-dialog v0.64.0 · update: npx shadcn add @syncrobotic/alert-dialog --overwrite
+// @syncrobotic/alert-dialog v0.85.0 · update: npx shadcn add @syncrobotic/alert-dialog --overwrite
 "use client"
 
 import * as React from "react"
@@ -60,7 +60,7 @@ export function AlertDialogAction({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { destructive?: boolean }) {
   return (
     <AlertDialogPrimitive.Action
-      className={cn(buttonVariants({ variant: destructive ? "destructive" : "primary" }), className)}
+      className={cn(buttonVariants(destructive ? { tone: "danger" } : { variant: "primary" }), className)}
       {...props}
     />
   )

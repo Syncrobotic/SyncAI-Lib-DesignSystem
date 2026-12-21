@@ -1935,7 +1935,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "A control that does one thing now, labelled with a verb: primary, secondary, outline, ghost, destructive and link; 36, 44 and 48 px; loading state with a delayed spinner.",
+      "description": "A control that does one thing now, labelled with a verb: primary, secondary, outline, ghost and link, in a danger tone to delete; 36, 44 and 48 px; loading state with a delayed spinner.",
       "dependencies": [
         "radix-ui@^1",
         "class-variance-authority@^0.7"
@@ -1951,8 +1951,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is always the outline. The old name still draws the same and goes in the next minor release. Adds `data-tone=\"danger\"`."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
@@ -3409,7 +3414,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A small neutral or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count and ResultBadge for a pass, a fail or too few samples.",
+      "description": "A small grey or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count and ResultBadge for a pass, a fail or too few samples.",
       "dependencies": [
         "class-variance-authority@^0.7",
         "lucide-react@^1",
@@ -3425,8 +3430,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, outline is a look. `tone=\"outline\"` still draws the outline and goes in the next minor release."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -3497,8 +3507,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.58.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: the `tone` field of `tiers`, in favour of `variant`, Badge's new name for the same look. `tone` stays until the next minor release."
+          },
           {
             "version": "0.58.0",
             "date": "2026-11-28",
@@ -6085,8 +6100,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -6230,8 +6250,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "AlertDialogAction `destructive` draws Button `tone=\"danger\"`; it looks the same."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8457,8 +8482,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11524,10 +11554,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -11592,10 +11627,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -11834,10 +11874,15 @@
         }
       ],
       "meta": {
-        "version": "0.83.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-09",
@@ -13109,10 +13154,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13771,8 +13821,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "design-language: an outlined disabled button is outline or `tone=\"danger\"`, the new name for destructive."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
@@ -16202,10 +16257,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -16532,10 +16592,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17567,10 +17632,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17673,10 +17743,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -18065,10 +18140,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

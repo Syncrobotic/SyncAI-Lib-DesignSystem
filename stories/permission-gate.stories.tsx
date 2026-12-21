@@ -37,7 +37,7 @@ export const PermissionGateDisabled: S = {
         mode="disabled"
         reason="Only a project admin or owner can remove devices."
       >
-        <Button variant="destructive">
+        <Button tone="danger">
           <Trash2 aria-hidden="true" />
           Remove device
         </Button>

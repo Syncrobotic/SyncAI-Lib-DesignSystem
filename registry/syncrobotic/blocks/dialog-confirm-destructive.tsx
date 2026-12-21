@@ -1,4 +1,4 @@
-// @syncrobotic/dialog-confirm-destructive v0.64.0 · update: npx shadcn add @syncrobotic/dialog-confirm-destructive --overwrite
+// @syncrobotic/dialog-confirm-destructive v0.85.0 · update: npx shadcn add @syncrobotic/dialog-confirm-destructive --overwrite
 "use client"
 
 import * as React from "react"
@@ -44,7 +44,7 @@ export function DialogConfirmDestructive({
     <div className="flex min-h-[var(--app-shell-height,100dvh)] items-center justify-center bg-background p-6">
       <AlertDialog defaultOpen={defaultOpen} onOpenChange={() => setTyped("")}>
         <AlertDialogTrigger asChild>
-          <Button variant="destructive">
+          <Button tone="danger">
             <Trash2 aria-hidden="true" />
             Delete map
           </Button>

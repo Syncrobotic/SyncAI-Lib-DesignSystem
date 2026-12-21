@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell v0.73.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
+// @syncrobotic/app-shell v0.85.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -248,9 +248,9 @@ export const sampleUser: AppUser = { name: "Mei Lin", initials: "ML", email: "me
 // Which backend this is, as a neutral outline. Not a status colour: the badge is on every page, all day, and a colour
 // that never goes away stops meaning anything (and would dull the warnings and alarms that do need someone).
 const environments = {
-  production: { tone: "outline", label: "Production" },
-  staging: { tone: "outline", label: "Staging" },
-  local: { tone: "outline", label: "Local" },
+  production: { variant: "outline", label: "Production" },
+  staging: { variant: "outline", label: "Staging" },
+  local: { variant: "outline", label: "Local" },
 } as const
 
 type AppShellProps = {
@@ -748,7 +748,7 @@ export function AppShell({
           <h1 className="truncate text-base font-bold">{title}</h1>
           {/* On phones the title keeps the room; the environment shows from 640 px. */}
           {env && (
-            <Badge tone={env.tone} className="max-sm:hidden">
+            <Badge variant={env.variant} className="max-sm:hidden">
               {env.label}
             </Badge>
           )}

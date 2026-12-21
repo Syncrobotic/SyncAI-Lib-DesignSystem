@@ -119,7 +119,11 @@ const confirmDialog: Row[] = [
     "the children of `AlertDialogAction`, `AlertDialogCancel`",
     'Required: name the consequence ("Revoke key"), never "Confirm".',
   ],
-  ['`variant="destructive"`', "`AlertDialogAction destructive`", "The danger outline; never solid red."],
+  [
+    '`variant="destructive"`',
+    "`AlertDialogAction destructive`",
+    'The danger outline (`Button tone="danger"`); never solid red.',
+  ],
   [
     "`isLoading`, `confirmDisabled`, `confirmIcon`",
     "a `Button` inside `AlertDialogAction asChild`",

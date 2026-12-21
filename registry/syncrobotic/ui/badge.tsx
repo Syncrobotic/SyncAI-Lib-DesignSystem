@@ -1,36 +1,49 @@
-// @syncrobotic/badge v0.73.0 · update: npx shadcn add @syncrobotic/badge --overwrite
+// @syncrobotic/badge v0.85.0 · update: npx shadcn add @syncrobotic/badge --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
-import { cva, type VariantProps } from "class-variance-authority"
+import { cva } from "class-variance-authority"
 import { CircleAlert, CircleCheck, CircleDashed } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-export const badgeVariants = cva(
+const badgeStyles = cva(
   "inline-flex h-(--h-tag) shrink-0 items-center gap-1 rounded-xs px-2 text-xs font-medium whitespace-nowrap [&_svg]:size-4",
   {
     variants: {
-      tone: {
-        neutral: "bg-neutral-subtle text-neutral",
+      variant: {
+        default: "bg-neutral-subtle text-neutral",
         outline: "text-foreground ring-1 ring-border ring-inset",
       },
     },
-    defaultVariants: { tone: "neutral" },
+    defaultVariants: { variant: "default" },
   },
 )
 
+type BadgeVariant = {
+  /** `default`, a grey tag, or `outline`. */
+  variant?: "default" | "outline" | null
+  /** Deprecated: a badge has no tones; `tone="outline"` still draws the outline, use `variant="outline"`. */
+  tone?: "neutral" | "outline" | null
+}
+
+/** The badge's classes, for an element that looks like a badge but is not one. */
+export function badgeVariants({ variant, tone, className }: BadgeVariant & { className?: string } = {}) {
+  return badgeStyles({ variant: variant === undefined && tone === "outline" ? "outline" : variant, className })
+}
+
 /**
- * A small neutral or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count
+ * A small grey or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count
  * and ResultBadge for a pass, a fail or too few samples. A changing state is an InlineStatus, so a badge has no status
  * tones.
  */
 export function Badge({
   className,
+  variant,
   tone,
   asChild,
   ...props
-}: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+}: React.ComponentProps<"span"> & BadgeVariant & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span"
-  return <Comp data-slot="badge" className={cn(badgeVariants({ tone }), className)} {...props} />
+  return <Comp data-slot="badge" className={cn(badgeVariants({ variant, tone }), className)} {...props} />
 }
 
 const results = {
@@ -59,7 +72,7 @@ export function ResultBadge({
     <span
       data-slot="result-badge"
       data-result={result}
-      className={cn(badgeVariants({ tone: null }), r.className, className)}
+      className={cn(badgeVariants({ variant: null }), r.className, className)}
       {...props}
     >
       <Icon aria-hidden="true" />

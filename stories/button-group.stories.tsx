@@ -211,7 +211,7 @@ export const ButtonGroupSeparateDanger: S = {
           <X aria-hidden="true" /> Clear
         </Button>
       </ButtonGroup>
-      <Button variant="destructive" size="sm">
+      <Button tone="danger" size="sm">
         <Trash2 aria-hidden="true" /> Delete
       </Button>
     </div>
