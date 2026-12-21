@@ -56,6 +56,7 @@
   --control-disabled-border: #737685;
   --loading-success: #22c55e;
   --calendar-disabled-text: #c9c4d4;
+  --sortable-handle-fg: var(--neutral-400); /* Sortable 把手：比 text/tertiary 淡一階 */
   --status-critical-on-tint: #a3261b;
   --bg-inverse: rgba(22, 22, 38, 0.95);
   --text-on-inverse: #ffffff;
@@ -1765,6 +1766,7 @@
   --control-disabled-border: #c3c6d6;
   --loading-success: #ffffff;
   --calendar-disabled-text: #334155;
+  --sortable-handle-fg: var(--neutral-500); /* Sortable 把手：比 text/tertiary 淡一階 */
   --status-critical-on-tint: #ff6b6b;
   --bg-inverse: rgba(255, 255, 255, 0.9);
   --text-on-inverse: #161626;
@@ -2993,6 +2995,7 @@
   --control-disabled-border: #737685;
   --loading-success: #22c55e;
   --calendar-disabled-text: #c9c4d4;
+  --sortable-handle-fg: var(--neutral-400); /* Sortable 把手：比 text/tertiary 淡一階 */
   --status-critical-on-tint: #a3261b;
   --bg-inverse: rgba(22, 22, 38, 0.95);
   --text-on-inverse: #ffffff;

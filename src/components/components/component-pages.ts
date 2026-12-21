@@ -111,6 +111,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
     items: [
       item("Table", true),
       item("Data Grid", true),
+      item("Responsive Table", true, "responsive table 響應式 表格 手機 清單 窄版 mobile"),
       item("List", true),
       item("Item", true, "row 列 清單項目 item card"),
       item("Grouped List", true, "grouped 分組 清單 設定 settings list"),
@@ -123,6 +124,7 @@ const groupsInSourceOrder: ComponentGroup[] = [
       item("Statistic", true),
       item("Timeline", true),
       item("Tree View", true),
+      item("Sortable", true, "sortable drag reorder 拖曳 排序 重新排列 把手 dnd"),
       item("Empty State", true),
       item("Progress", true),
       item("Meter", true, "電量 battery 儲存 storage 訊號 signal 門檻 gauge"),

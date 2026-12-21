@@ -51,9 +51,11 @@ export interface GroupedListRowProps extends Omit<React.ComponentProps<"div">, "
   trailing?: React.ReactNode;
   /** 整列可點時傳一個 a 或 button，才會有 hover 與聚焦框。 */
   asChild?: boolean;
+  /** 列尾另外的按鈕（例如 ⋯ 選單），放在整列按鈕的外面，不會變成巢狀的按鈕。 */
+  actions?: React.ReactNode;
 }
 
-function GroupedListRow({ icon, title, meta, trailing, asChild = false, className, children, ...props }: GroupedListRowProps) {
+function GroupedListRow({ icon, title, meta, trailing, asChild = false, actions, className, children, ...props }: GroupedListRowProps) {
   const Comp = asChild ? SlotPrimitive.Slot : "div";
   const inner = (
     <>
@@ -68,10 +70,10 @@ function GroupedListRow({ icon, title, meta, trailing, asChild = false, classNam
     </>
   );
   return (
-    <li data-slot="grouped-list-row" className="group/gl-row">
+    <li data-slot="grouped-list-row" className={cn("group/gl-row", actions && "flex items-stretch")}>
       <Comp
         className={cn(
-          "flex w-full items-center gap-3 pl-4 text-left transition-colors",
+          "flex w-full min-w-0 items-center gap-3 pl-4 text-left transition-colors",
           "[&:is(a,button)]:cursor-pointer [&:is(a,button)]:hover:bg-(--fill-subtle)",
           "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--focus-outline)",
           className,
@@ -82,6 +84,9 @@ function GroupedListRow({ icon, title, meta, trailing, asChild = false, classNam
           ? React.cloneElement(children, undefined, inner)
           : inner}
       </Comp>
+      {actions ? (
+        <span className="flex shrink-0 items-center border-b border-(--border-divider) pr-2 group-last/gl-row:border-b-0">{actions}</span>
+      ) : null}
     </li>
   );
 }
