@@ -7,7 +7,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Changed
 
 - **`button-group` 0.85.0:** one rounded track instead of a joined strip. The parts sit 4 px in and 4 px apart, each rounded, with no squared inner corner; outline buttons and fields inside lose their own edge, and the track is as tall as one button of their size. `ButtonGroupSeparator` draws nothing now: the gap parts filled buttons. The API is unchanged.
-- **`toggle-group` 0.85.0:** joined outline items sit in one rounded track, as SegmentedControl's do, so a selected item is an inset rounded block and two on side by side stay two. Spaced and ghost groups are unchanged. The API is unchanged.
+- **`toggle-group` 0.85.0:** joined outline items sit in one rounded track, as SegmentedControl's do, so a selected item is an inset rounded block and two on side by side stay two. Spaced and ghost groups are unchanged. The root writes `data-variant`, `data-size` and `data-joined`; the API is unchanged.
 - **`button` 0.85.0:** the element carries `data-variant` and `data-size`, defaults included, as shadcn's does; a group sizes its track from them. It looks the same.
 - **`point-cloud`, `robot-map`, `geo-map`, `robot-model` 0.85.0:** their view and zoom controls sit in a Float track with rounded parts.
 

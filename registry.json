@@ -7313,7 +7313,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Joined outline items sit in one rounded track, as SegmentedControl's do: 4 px in, 4 px apart, each rounded, so a selected item is an inset block and two on side by side need no line between them. Spaced and ghost groups are unchanged. API unchanged."
+            "note": "Joined outline items sit in one rounded track, as SegmentedControl's do: 4 px in, 4 px apart, each rounded, so a selected item is an inset block and two on side by side need no line between them. Spaced and ghost groups are unchanged. The root writes data-variant, data-size and data-joined."
           },
           {
             "version": "0.83.0",

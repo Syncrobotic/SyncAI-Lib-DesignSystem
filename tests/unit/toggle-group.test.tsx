@@ -146,4 +146,28 @@ describe("ToggleGroup", () => {
       expect(g.querySelector("[data-slot=toggle-group-item]")!.className).toContain("rounded-sm")
     }
   })
+
+  it("writes its look as data attributes, defaults included", () => {
+    const { container } = render(
+      <>
+        <ToggleGroup type="single" aria-label="a">
+          <ToggleGroupItem value="x">X</ToggleGroupItem>
+        </ToggleGroup>
+        <ToggleGroup type="single" aria-label="b" variant="ghost" size="sm" joined={false}>
+          <ToggleGroupItem value="x">X</ToggleGroupItem>
+        </ToggleGroup>
+      </>,
+    )
+    const [a, b] = [...container.querySelectorAll("[data-slot=toggle-group]")]
+    expect([a!.getAttribute("data-variant"), a!.getAttribute("data-size"), a!.hasAttribute("data-joined")]).toEqual([
+      "outline",
+      "md",
+      true,
+    ])
+    expect([b!.getAttribute("data-variant"), b!.getAttribute("data-size"), b!.hasAttribute("data-joined")]).toEqual([
+      "ghost",
+      "sm",
+      false,
+    ])
+  })
 })

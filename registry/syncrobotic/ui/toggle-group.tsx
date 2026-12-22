@@ -33,6 +33,9 @@ export function ToggleGroup({
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
+      data-variant={variant}
+      data-size={size}
+      data-joined={joined ? "" : undefined}
       orientation={orientation}
       className={cn(
         "flex w-fit items-stretch",
