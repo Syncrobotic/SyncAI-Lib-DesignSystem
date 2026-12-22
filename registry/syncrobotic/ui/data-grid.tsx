@@ -236,7 +236,13 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
   }, [table, density, variant, loading, emptyText, labels])
   return (
     <GridContext.Provider value={ctx}>
-      <div data-slot="data-grid" className={cn("flex w-full min-w-0 flex-col gap-3", className)}>
+      <div
+        data-slot="data-grid"
+        data-size={size === "default" ? "md" : size}
+        data-variant={variant}
+        data-loading={loading ? "" : undefined}
+        className={cn("flex w-full min-w-0 flex-col gap-3", className)}
+      >
         {children}
       </div>
     </GridContext.Provider>

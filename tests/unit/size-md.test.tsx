@@ -39,4 +39,17 @@ describe("size: sm | md, md the default", () => {
     expect(classes(ui("default"))).toEqual(unset)
     expect(classes(ui("sm"))).not.toEqual(unset)
   })
+
+  it("Timeline writes its size and align as data attributes, the deprecated default as md", () => {
+    const attrs = (size: Size) => {
+      const { container, unmount } = render(timeline(size))
+      const t = container.querySelector("[data-slot=timeline]")!
+      const out = [t.getAttribute("data-size"), t.getAttribute("data-align")]
+      unmount()
+      return out
+    }
+    expect(attrs(undefined)).toEqual(["md", "start"])
+    expect(attrs("default")).toEqual(["md", "start"])
+    expect(attrs("sm")).toEqual(["sm", "start"])
+  })
 })

@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Deprecated
 
-- **`data-grid`, `timeline`, `trace` 0.85.0:** `size="default"`, in favour of `size="md"`, so every size in the kit reads `sm`, `md`, `lg`. `md` is the default and draws exactly as `default` did; `default` keeps working until the next minor release. To migrate, write `size="md"` or leave `size` out.
+- **`data-grid`, `timeline`, `trace` 0.85.0:** `size="default"`, in favour of `size="md"`, so every size in the kit reads `sm`, `md`, `lg`. `md` is the default and draws exactly as `default` did; `default` keeps working until the next minor release. To migrate, write `size="md"` or leave `size` out. Data Grid writes `data-size`, `data-variant` and `data-loading`, and Timeline `data-size` and `data-align` (`md` for the deprecated `default`).
 
 ### Docs
 

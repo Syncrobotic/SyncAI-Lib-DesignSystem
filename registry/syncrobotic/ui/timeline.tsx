@@ -34,6 +34,8 @@ export function Timeline({
         ref={list}
         data-slot="timeline"
         data-orientation={orientation}
+        data-align={align}
+        data-size={size === "default" ? "md" : size}
         // A horizontal timeline scrolls; the keyboard needs to reach it.
         tabIndex={orientation === "horizontal" ? 0 : undefined}
         className={cn(

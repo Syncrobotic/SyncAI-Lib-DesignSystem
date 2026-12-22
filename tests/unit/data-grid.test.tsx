@@ -303,4 +303,17 @@ describe("DataGrid", () => {
     expect(classes("default")).toEqual(unset)
     expect(classes("sm")).not.toEqual(unset)
   })
+
+  it("writes its size, variant and loading as data attributes, defaults included", () => {
+    const attrs = (ui: React.ReactElement) => {
+      const { container, unmount } = render(ui)
+      const g = container.querySelector("[data-slot=data-grid]")!
+      const out = [g.getAttribute("data-size"), g.getAttribute("data-variant"), g.hasAttribute("data-loading")]
+      unmount()
+      return out
+    }
+    expect(attrs(<Grid />)).toEqual(["md", "default", false])
+    expect(attrs(<Grid size="default" />)).toEqual(["md", "default", false])
+    expect(attrs(<Grid size="sm" data={[]} loading />)).toEqual(["sm", "default", true])
+  })
 })
