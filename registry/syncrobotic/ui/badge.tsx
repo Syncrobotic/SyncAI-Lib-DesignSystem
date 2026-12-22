@@ -43,7 +43,15 @@ export function Badge({
   ...props
 }: React.ComponentProps<"span"> & BadgeVariant & { asChild?: boolean }) {
   const Comp = asChild ? Slot.Root : "span"
-  return <Comp data-slot="badge" className={cn(badgeVariants({ variant, tone }), className)} {...props} />
+  return (
+    <Comp
+      data-slot="badge"
+      // The look drawn: the deprecated tone="outline" is the outline variant.
+      data-variant={variant ?? (tone === "outline" ? "outline" : "default")}
+      className={cn(badgeVariants({ variant, tone }), className)}
+      {...props}
+    />
+  )
 }
 
 const results = {
@@ -97,6 +105,7 @@ export function CountBadge({
   return (
     <span
       data-slot="count-badge"
+      data-tone={tone}
       className={cn(
         "inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full px-1 text-xs font-medium tabular-nums",
         tone === "danger" ? "bg-danger-subtle text-danger" : "bg-muted text-foreground",

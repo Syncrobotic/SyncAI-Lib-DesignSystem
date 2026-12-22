@@ -3435,7 +3435,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Deprecated: `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, outline is a look. `tone=\"outline\"` still draws the outline and goes in the next minor release."
+            "note": "Deprecated: `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, outline is a look. `tone=\"outline\"` still draws the outline and goes in the next minor release. Badge writes data-variant, CountBadge data-tone."
           },
           {
             "version": "0.73.0",

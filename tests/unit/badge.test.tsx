@@ -62,4 +62,25 @@ describe("CountBadge and ResultBadge keep their own looks", () => {
     expect(screen.getByText("Failed").className).toContain("text-danger")
     expect(screen.getByText("Failed").className).not.toContain("bg-neutral-subtle")
   })
+
+  it("writes its look as data attributes, the deprecated tone as the variant it draws", () => {
+    const { container } = render(
+      <>
+        <Badge>Beta</Badge>
+        <Badge variant="outline">v2</Badge>
+        <Badge tone="outline">Staging</Badge>
+        <CountBadge count={3} />
+        <CountBadge count={2} tone="danger" />
+      </>,
+    )
+    expect([...container.querySelectorAll("[data-slot=badge]")].map((b) => b.getAttribute("data-variant"))).toEqual([
+      "default",
+      "outline",
+      "outline",
+    ])
+    expect([...container.querySelectorAll("[data-slot=count-badge]")].map((b) => b.getAttribute("data-tone"))).toEqual([
+      "neutral",
+      "danger",
+    ])
+  })
 })
