@@ -425,7 +425,7 @@
   },
   "icon-tile": {
     "version": "0.85.0",
-    "hash": "61c89e81f720c474"
+    "hash": "b23a08f3e54a8d11"
   },
   "kbd": {
     "version": "0.76.0",
@@ -784,8 +784,8 @@
     "hash": "b271897b3d03b1d5"
   },
   "agent-skill": {
-    "version": "0.81.0",
-    "hash": "af6aa1f68ce81bae"
+    "version": "0.85.0",
+    "hash": "9e6ef2914d2ea274"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",

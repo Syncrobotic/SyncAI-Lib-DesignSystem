@@ -85,7 +85,10 @@ export function IconTile({
   return (
     <Comp
       data-slot="icon-tile"
+      data-variant={variant ?? "outline"}
       data-status={statusOf(status, tone)}
+      data-size={size ?? "md"}
+      data-shape={shape ?? "square"}
       className={cn(
         iconTileVariants({ variant, status, tone, size, shape }),
         asChild && "press transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
@@ -116,6 +119,7 @@ export function IconTileDot({
     <span
       role="img"
       aria-label={label}
+      data-status={s}
       className={cn("absolute -top-1 -right-1 size-3 rounded-full ring-2 ring-background", fill, className)}
     />
   )

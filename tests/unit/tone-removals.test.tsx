@@ -36,6 +36,24 @@ describe("tones that only ever drew grey are gone", () => {
     expect(a).toContain("bg-foreground")
     expect(d).toBe(c)
     expect(c).toContain("bg-muted-foreground")
+    const states = [...container.querySelectorAll("[role=img]")].map((x) => x.getAttribute("data-status"))
+    expect(states).toEqual(["active", "active", "normal", "normal"])
+  })
+
+  it("IconTile writes each prop with a default as a data attribute, defaults included", () => {
+    const { container } = render(
+      <>
+        <IconTile />
+        <IconTile variant="soft" size="lg" shape="circle" status="warning" />
+      </>,
+    )
+    const attrs = [...container.querySelectorAll("[data-slot=icon-tile]")].map((x) =>
+      ["variant", "status", "size", "shape"].map((k) => x.getAttribute(`data-${k}`)),
+    )
+    expect(attrs).toEqual([
+      ["outline", "normal", "md", "square"],
+      ["soft", "warning", "lg", "circle"],
+    ])
   })
 
   it("IconTile takes status; the deprecated tone draws the same, its neutral as normal", () => {

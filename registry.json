@@ -6949,7 +6949,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Deprecated: tone, in favour of status (normal, warning, danger), since a tile holds a state; tone's neutral is normal. IconTileDot takes status too (active is busy, on a mission). The tile writes data-status. tone still works until the next minor release."
+            "note": "Deprecated: tone, in favour of status (normal, warning, danger), since a tile holds a state; tone's neutral is normal. IconTileDot takes status too (active is busy). The tile writes data-variant, -status, -size and -shape, the dot data-status. tone works until the next minor."
           },
           {
             "version": "0.64.0",
@@ -13776,8 +13776,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "design-language: an IconTile's calm status is normal, not neutral."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
