@@ -303,10 +303,6 @@
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
   },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
-  },
   "scope-picker": {
     "version": "0.73.0",
     "hash": "eabb786882b341d0"
@@ -631,6 +627,10 @@
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
   },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
+  },
   "timeline": {
     "version": "0.83.0",
     "hash": "8f6c77d3f22b7cfe"
@@ -784,8 +784,8 @@
     "hash": "b271897b3d03b1d5"
   },
   "agent-skill": {
-    "version": "0.81.0",
-    "hash": "af6aa1f68ce81bae"
+    "version": "0.85.0",
+    "hash": "91a4ff519b3cf304"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",

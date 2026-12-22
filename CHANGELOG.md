@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Docs
+
+- **Choosing, catalog, `agent-skill` 0.85.0:** SegmentedControl may be saved with its form when its two to four choices are short words that need no explaining (Now / Later, Auto / Ask / Blocked), as the catalog and two blocks already did; RadioGroup is for options whose words need reading or a line each. The checklist names the one exception to 36 px mouse targets: marks along a track, such as a media timeline's markers, may be 24 px when the same action is offered full size elsewhere.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
