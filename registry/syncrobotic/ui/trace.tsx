@@ -1,4 +1,4 @@
-// @syncrobotic/trace v0.83.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.85.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"
@@ -178,7 +178,7 @@ export function TraceItem({
           <span
             className={cn(
               "absolute inset-y-0 rounded-full",
-              status === "error" ? "bg-danger" : status === "warning" ? "bg-warning" : "bg-foreground/60",
+              status === "error" ? "bg-danger" : status === "warning" ? "bg-warning-mark" : "bg-foreground/60",
             )}
             style={{ left: `${(start! / total!) * 100}%`, width: `${Math.max((duration! / total!) * 100, 1)}%` }}
           />

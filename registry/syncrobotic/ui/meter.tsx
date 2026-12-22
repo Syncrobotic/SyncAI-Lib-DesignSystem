@@ -1,4 +1,4 @@
-// @syncrobotic/meter v0.64.0 · update: npx shadcn add @syncrobotic/meter --overwrite
+// @syncrobotic/meter v0.85.0 · update: npx shadcn add @syncrobotic/meter --overwrite
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { StatusGlyph, statusText } from "@/registry/syncrobotic/shell/status-glyph"
@@ -123,7 +123,7 @@ export function Meter({
       <span
         className={cn(
           "absolute inset-y-0 left-0 rounded-full transition-[width] duration-(--motion-base) ease-(--ease-standard)",
-          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning" : "bg-muted-foreground",
+          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning-mark" : "bg-muted-foreground",
         )}
         style={{ width: `${pct}%` }}
       />

@@ -240,8 +240,8 @@
     "hash": "83ea81a5bebac7ff"
   },
   "progress": {
-    "version": "0.64.0",
-    "hash": "9e57a30fc1ebcc2c"
+    "version": "0.85.0",
+    "hash": "19ba4a037bec7a44"
   },
   "description-list": {
     "version": "0.64.0",
@@ -252,8 +252,8 @@
     "hash": "2beb88f6e3a0ff9c"
   },
   "meter": {
-    "version": "0.64.0",
-    "hash": "11009a9f4bb7a6a3"
+    "version": "0.85.0",
+    "hash": "0231a2ec5a9ba29d"
   },
   "metric-card": {
     "version": "0.73.0",
@@ -268,8 +268,8 @@
     "hash": "ec0a2a0091e50d7a"
   },
   "alarm": {
-    "version": "0.73.0",
-    "hash": "1e68a91c4124e6d4"
+    "version": "0.85.0",
+    "hash": "8f4fa48bd99530a9"
   },
   "toast": {
     "version": "0.74.0",
@@ -300,12 +300,8 @@
     "hash": "57e0004bb617bb64"
   },
   "heartbeat-strip": {
-    "version": "0.64.0",
-    "hash": "e2ea1dfd02c5d4d2"
-  },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
+    "version": "0.85.0",
+    "hash": "e12d2b70e205118d"
   },
   "scope-picker": {
     "version": "0.73.0",
@@ -512,8 +508,8 @@
     "hash": "e0ab75cff4958e16"
   },
   "joint-state": {
-    "version": "0.64.0",
-    "hash": "2f06e3957bb352bc"
+    "version": "0.85.0",
+    "hash": "eab5ffb74aff7559"
   },
   "diagnostics": {
     "version": "0.64.0",
@@ -631,6 +627,10 @@
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
   },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
+  },
   "timeline": {
     "version": "0.83.0",
     "hash": "8f6c77d3f22b7cfe"
@@ -648,8 +648,8 @@
     "hash": "13eb5a738c13d5e7"
   },
   "trace": {
-    "version": "0.83.0",
-    "hash": "1cc140a68d85bbb9"
+    "version": "0.85.0",
+    "hash": "0393c38dfca2d1ac"
   },
   "marker": {
     "version": "0.64.0",
@@ -836,12 +836,12 @@
     "hash": "4718beba712af0ba"
   },
   "status-tracker-uptime": {
-    "version": "0.64.0",
-    "hash": "c32f47b89b54473a"
+    "version": "0.85.0",
+    "hash": "f850af76bfd58154"
   },
   "status-tracker-runs": {
-    "version": "0.53.0",
-    "hash": "49905795d48b514c"
+    "version": "0.85.0",
+    "hash": "ca4a4ce2eb81d03a"
   },
   "status-tracker-rollout": {
     "version": "0.64.0",

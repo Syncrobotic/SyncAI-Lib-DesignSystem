@@ -1,4 +1,4 @@
-// @syncrobotic/alarm v0.73.0 · update: npx shadcn add @syncrobotic/alarm --overwrite
+// @syncrobotic/alarm v0.85.0 · update: npx shadcn add @syncrobotic/alarm --overwrite
 "use client"
 
 import * as React from "react"
@@ -28,7 +28,7 @@ export const alarmPriority = {
   high: {
     icon: TriangleAlert,
     text: "text-warning",
-    bar: "bg-warning",
+    bar: "bg-warning-mark",
     border: "border-warning",
     rank: 1,
   },

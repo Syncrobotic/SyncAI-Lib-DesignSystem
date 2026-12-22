@@ -1,4 +1,4 @@
-// @syncrobotic/status-tracker-runs v0.53.0 · update: npx shadcn add @syncrobotic/status-tracker-runs --overwrite
+// @syncrobotic/status-tracker-runs v0.85.0 · update: npx shadcn add @syncrobotic/status-tracker-runs --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -7,7 +7,7 @@ import { Card, CardDataHeader } from "@/registry/syncrobotic/ui/card"
 
 type Run = "ok" | "partial" | "failed"
 // A run that passed is calm grey, opaque and 3:1 on the card (--input, the field-edge grey); only the others take colour.
-const cell: Record<Run, string> = { ok: "bg-input", partial: "bg-warning", failed: "bg-danger" }
+const cell: Record<Run, string> = { ok: "bg-input", partial: "bg-warning-mark", failed: "bg-danger" }
 const outcome = {
   partial: { status: "warning", label: "Partial" },
   failed: { status: "danger", label: "Failed" },

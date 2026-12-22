@@ -1,4 +1,4 @@
-// @syncrobotic/status-tracker-uptime v0.64.0 · update: npx shadcn add @syncrobotic/status-tracker-uptime --overwrite
+// @syncrobotic/status-tracker-uptime v0.85.0 · update: npx shadcn add @syncrobotic/status-tracker-uptime --overwrite
 "use client"
 
 import * as React from "react"
@@ -12,7 +12,7 @@ type Day = "up" | "degraded" | "down" | "none"
 // (--input is the field-edge grey, held to 3:1 by tests/unit/rules.test.ts).
 const cell: Record<Day, string> = {
   up: "bg-input",
-  degraded: "bg-warning",
+  degraded: "bg-warning-mark",
   down: "bg-danger",
   none: "bg-transparent ring-1 ring-input ring-inset",
 }

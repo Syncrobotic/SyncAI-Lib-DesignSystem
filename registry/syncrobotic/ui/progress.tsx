@@ -1,4 +1,4 @@
-// @syncrobotic/progress v0.64.0 · update: npx shadcn add @syncrobotic/progress --overwrite
+// @syncrobotic/progress v0.85.0 · update: npx shadcn add @syncrobotic/progress --overwrite
 "use client"
 
 import * as React from "react"
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 const fill = {
   info: "bg-info",
   // No success: done is calm, so a finished bar is `neutral` (green is a confirmation that comes and goes, a toast).
-  warning: "bg-warning",
+  warning: "bg-warning-mark",
   danger: "bg-danger",
   neutral: "bg-neutral",
 } as const

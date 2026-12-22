@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`progress`, `heartbeat-strip`, `meter`, `trace`, `alarm`, `joint-state`, `status-tracker-runs`, `status-tracker-uptime` 0.85.0:** a warning drawn as a small fill (a bar, a cell, a dot) takes `bg-warning-mark`, as the colour page says small marks do. Only light mode changes: the mark is lighter than `--warning`, so beside a success it differs in lightness, not only hue. Dark and high contrast are unchanged, and warning text and icons stay `--warning`.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
