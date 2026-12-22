@@ -7295,7 +7295,7 @@
     {
      "name": "status",
      "type": "\"active\" | \"warning\" | \"danger\" | \"normal\"",
-     "description": "A Status: active (ink, such as online), normal (grey, the default), warning or danger."
+     "description": "A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger."
     },
     {
      "name": "tone",

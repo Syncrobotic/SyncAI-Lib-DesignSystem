@@ -104,7 +104,7 @@ export function IconTileDot({
   label,
 }: {
   className?: string
-  /** A Status: active (ink, such as online), normal (grey, the default), warning or danger. */
+  /** A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger. */
   status?: "active" | "normal" | "warning" | "danger"
   /** @deprecated Use `status`: success is now active, neutral normal. Still works until the next minor release. */
   tone?: "success" | "warning" | "danger" | "neutral"
