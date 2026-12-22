@@ -200,8 +200,9 @@
 
 /* ---------- High contrast ---------- */
 /* For bright sun, glare on a tablet outdoors, and low vision: data-contrast="more" on <html> or any container, in light or
-   dark. Text and status reach 7:1 (WCAG AAA) on every surface they sit on, edges reach 3:1 so a field or card is visible
-   without its fill, and nothing over the map is translucent. Meanings do not change: blue is still a process, solid red
+   dark. Text and status reach 7:1 (WCAG AAA) on every surface they sit on, except that status colours on --accent (a
+   hover, a selected row) reach 5.5:1 or more (danger in dark, 5.51, the lowest); edges reach 3:1 so a field or card is
+   visible without its fill, and nothing over the map is translucent. Meanings do not change: blue is still a process, solid red
    still only the stop. To follow the system setting, set it from matchMedia("(prefers-contrast: more)"). */
 [data-contrast="more"] {
   --background: #ffffff;
