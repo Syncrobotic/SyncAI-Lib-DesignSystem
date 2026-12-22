@@ -207,7 +207,7 @@ export const overviews: Record<string, Overview> = {
       "It does not connect to anything: the app sets up WebRTC (or another transport) and passes the `MediaStream`, or a URL the browser plays by itself. MJPEG and HLS libraries are out of scope.",
       "Live, Stalled and Connecting come from the frames themselves (`requestVideoFrameCallback`, else `timeupdate`), so a stream that stays connected but stops sending pictures still reads Stalled. `status` is only what the transport knows: connecting, live or offline.",
       "Pause view freezes this screen only; the robot keeps streaming, and the feed says Paused until it resumes.",
-      "The state is a shape and a word (a filled dot for Live, a triangle for Stalled, a slashed circle for offline); only Stalled has colour, and blue only spins while connecting. The dot never pulses.",
+      "The state is a shape and a word (a filled dot for Live, a triangle for Stalled, a slashed circle for offline); only Stalled has colour, and a spinner in the text colour turns while connecting. The dot never pulses.",
       "Every string is in `labels`, including `formatTime` for the last frame's time (24-hour clock by default; pass the site's time zone if the operator is elsewhere).",
       "`bare` is just the picture, for a feed inside something that names it and takes the keyboard (camera-wall's tiles); `onStateChange` reports each state once.",
     ],
@@ -675,7 +675,7 @@ export const overviews: Record<string, Overview> = {
       "Shown as text: raw HTML, setext headings, indented code, reference links, footnote definitions, task lists.",
       "Parsing is linear: no backtracking patterns, code spans find their closers from one index, emphasis uses one stack per character, URLs are bounded, containers nest at most 8 deep and inline styles 24. A 100 KB hostile text parses in milliseconds.",
       "Incremental: `createMarkdownParser` keeps the finished blocks and parses only the last again when the text grows by appending; finished blocks keep their identity, so React skips them. A 20 KB answer in 200 chunks parses in a few ms in all. A text that changes before its last block starts is parsed again from the start.",
-      "Strong is 500, as the kit writes emphasis in running text; headings are 18, 16 and then 14 px medium, the surface's levels, never bold.",
+      "Strong is 500, as the kit writes emphasis in running text; headings are 18, 16 and then 14 px medium, never bold, so they stay under the page's bold titles.",
       "`parseMarkdown`, `parseInline`, `markdownToText` and `safeHref` are exported, for tests, previews and reading aloud.",
     ],
   },
@@ -1735,7 +1735,7 @@ export const overviews: Record<string, Overview> = {
     ],
     notes: [
       "In an app, pass AppShell `search` (groups with scope); it wires the field, the scope and ⌘K / Ctrl+K.",
-      "Group results by kind; give robots a `tone` so their state shows its shape.",
+      "Group results by kind; give robots a `status` so their state shows its shape.",
     ],
   },
   "dropdown-menu": {
