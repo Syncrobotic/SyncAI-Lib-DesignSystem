@@ -3414,7 +3414,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A small grey or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count and ResultBadge for a pass, a fail or too few samples.",
+      "description": "A small grey or outline tag for a fixed attribute (Beta, a version, Production, a data use), with CountBadge for a count and ResultBadge for a pass, a fail or too few samples.",
       "dependencies": [
         "class-variance-authority@^0.7",
         "lucide-react@^1",
@@ -13826,7 +13826,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "design-language: an outlined disabled button is outline or `tone=\"danger\"`, the new name for destructive."
+            "note": "design-language: an outlined disabled button is outline or `tone=\"danger\"`, the new name for destructive; destructive actions are `tone=\"danger\"`, text alone on a ghost."
           },
           {
             "version": "0.81.0",

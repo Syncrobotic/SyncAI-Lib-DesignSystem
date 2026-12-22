@@ -31,7 +31,7 @@ export function badgeVariants({ variant, tone, className }: BadgeVariant & { cla
 }
 
 /**
- * A small grey or outline tag for a fixed attribute (Beta, a version, Production, a tier), with CountBadge for a count
+ * A small grey or outline tag for a fixed attribute (Beta, a version, Production, a data use), with CountBadge for a count
  * and ResultBadge for a pass, a fail or too few samples. A changing state is an InlineStatus, so a badge has no status
  * tones.
  */

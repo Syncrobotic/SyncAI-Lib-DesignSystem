@@ -29,8 +29,8 @@ const migration: string[][] = [
   [
     "Badge",
     '`tone="info" | "success" | "warning" | "danger"`',
-    "`neutral` or `outline`",
-    "A state is an `InlineStatus` with the status; a category keeps a neutral Badge; a count is a CountBadge.",
+    "`neutral` or `outline` (since 0.85, `variant`: `default` or `outline`)",
+    "A state is an `InlineStatus` with the status; a category keeps a grey Badge; a count is a CountBadge.",
   ],
   [
     "IconTile",

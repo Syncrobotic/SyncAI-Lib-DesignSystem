@@ -221,7 +221,7 @@
   },
   "badge": {
     "version": "0.85.0",
-    "hash": "b94f95d8f329209c"
+    "hash": "bc8a6eb2071959c4"
   },
   "tier-badge": {
     "version": "0.85.0",
@@ -785,7 +785,7 @@
   },
   "agent-skill": {
     "version": "0.85.0",
-    "hash": "dad8f29f1f37f082"
+    "hash": "77c67875d0e80caa"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",
