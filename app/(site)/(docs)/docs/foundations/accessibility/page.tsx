@@ -141,7 +141,7 @@ export default function AccessibilityPage() {
         id="high-contrast"
         title="High contrast"
         lead={
-          "For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on, the emergency stop's label included (white on the stop 7.6:1), field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."
+          "For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on, the emergency stop's label included (white on the stop 7.6:1); on a hover or a selected row status colours reach 5.5:1 or more, field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."
         }
       >
         <Specimen>
