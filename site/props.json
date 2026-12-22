@@ -13907,7 +13907,7 @@
     {
      "name": "tone",
      "type": "\"neutral\" | \"danger\"",
-     "default": "\"danger\"",
+     "default": "\"neutral\"",
      "description": ""
     }
    ],

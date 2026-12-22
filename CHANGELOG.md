@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`sidebar`, `app-shell` 0.85.0:** a `SidebarMenuBadge` count is neutral by default, as the catalog has always said: red only for what needs someone, such as unacknowledged alarms. It was red unless told otherwise, so every count in the app shell's nav was red (a "Governance 3" read as an alarm). App shell nav items and sub-items take `tone` for their count. To keep a count red, pass `tone="danger"` (on `SidebarMenuBadge`, or on the nav item).
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
