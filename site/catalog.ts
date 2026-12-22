@@ -553,6 +553,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "page-header", prefix: "PageHeader" },
     rules: [
       "One per page, first in the content: the breadcrumb says where, the h1 says what. No label above the title.",
+      'The default `size="lg"` (a 28 px title) on a page of its own; `size="sm"` (16 px bold) under an app shell\'s top bar, whose own title is 16 px, so the page never shouts over the bar.',
       "A state (the robot's, the job's, the dataset's) goes in `status`: one `InlineStatus` beside the title, at most one, never a pill or a badge. Fixed attributes (Production as an outline, Beta, a version) go in `badges`, after it.",
       "Meta pills are facts (counts, owner, last update), never a state: a state in a boxed pill reads as one more fact, so it goes in `status`. MetaPill has no tone.",
       'A fact that leads somewhere ("2 compliance items open" to that tab) takes `href` (and `linkAs` for your router): the pill becomes an underlined link with the focus ring and a 36 px target (44 on touch), the same height on screen. Never wrap a pill in your own link.',
@@ -929,7 +930,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "Says what is missing, why, and the next step as a button. Never a bare “No data”.",
       "When a filter or search caused it, the action clears it.",
-      'Every empty place uses it at its host\'s size: `panel` (default) in a card, a section or a dialog; `size="inline"` in a table, list, toolbar or small panel; `variant="overlay"` over a map, point cloud, 3D model or camera. Never a hand-made icon and paragraph, a bare grey line or a boxed note.',
+      'Every empty place uses it at its host\'s size: `md` (default) in a card, a section or a dialog; `size="sm"` in a table, list, toolbar or small panel; `variant="overlay"` over a map, point cloud, 3D model or camera. Never a hand-made icon and paragraph, a bare grey line or a boxed note.',
       "The panel's icon sits on IconTile; inline and overlay icons are bare. Never a tile of its own.",
     ],
   },
@@ -1013,7 +1014,7 @@ const entries: Record<string, Entry> = {
       "Right-align numbers. Numbers are tabular by default.",
       "`bare` inside something that is already a surface (a card, a sheet, a step's panel): no edge of its own, only the hairlines between rows, so edges never nest.",
       "A row's actions sit in its last cell, TableActionsCell: a ⋯ menu (DropdownMenuMoreTrigger with the row's name) or one or two icon buttons. Its header cell takes the same padding (`w-0 pr-2 pl-0 sm:px-4`) and a visually hidden “Actions”.",
-      'No rows: one row whose cell spans every column and holds an inline EmptyState (`size="inline"`), never a bare line of grey text.',
+      'No rows: one row whose cell spans every column and holds an inline EmptyState (`size="sm"`), never a bare line of grey text.',
       "A wide table in a narrow column: `stickyFirstColumn` keeps the row's name in view while the rest scrolls behind it, with a hairline at its edge once scrolled and the fade starting after it. Keep that column short (a name, an ID).",
       "Rows that phones see too: `responsive-table`, which renders this table and a grouped list from one list of columns, never a second phone list written by hand.",
     ],

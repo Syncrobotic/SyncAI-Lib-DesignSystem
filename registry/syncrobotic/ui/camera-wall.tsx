@@ -1,4 +1,4 @@
-// @syncrobotic/camera-wall v0.73.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
+// @syncrobotic/camera-wall v0.85.0 · update: npx shadcn add @syncrobotic/camera-wall --overwrite
 "use client"
 
 import * as React from "react"
@@ -578,7 +578,7 @@ export function CameraWall({
           {shown.length === 0 ? (
             <div data-slot="camera-wall-empty" className="rounded-md ring-1 ring-border">
               <EmptyState
-                size="inline"
+                size="sm"
                 icon={VideoOff}
                 title={cameras.length === 0 ? l.empty : l.noneNeedAttention}
                 action={

@@ -136,8 +136,8 @@
     "hash": "cd72cba34cd249bf"
   },
   "geo-map": {
-    "version": "0.83.0",
-    "hash": "f408e55637a9d7cd"
+    "version": "0.85.0",
+    "hash": "722a2874cb0b2fbc"
   },
   "spinner": {
     "version": "0.64.0",
@@ -276,12 +276,12 @@
     "hash": "0ad6144b6c4db595"
   },
   "empty-state": {
-    "version": "0.64.0",
-    "hash": "d2916c4169931c93"
+    "version": "0.85.0",
+    "hash": "5445f639813b0c5e"
   },
   "data-state": {
-    "version": "0.64.0",
-    "hash": "1cc90ea871e146e5"
+    "version": "0.85.0",
+    "hash": "b24327ed309f9274"
   },
   "permission-gate": {
     "version": "0.64.0",
@@ -303,10 +303,6 @@
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
   },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
-  },
   "scope-picker": {
     "version": "0.73.0",
     "hash": "eabb786882b341d0"
@@ -324,8 +320,8 @@
     "hash": "a24c47c66a141a88"
   },
   "responsive-table": {
-    "version": "0.79.0",
-    "hash": "a6a25b99630e92c4"
+    "version": "0.85.0",
+    "hash": "183d51203e9feab2"
   },
   "chart": {
     "version": "0.79.0",
@@ -372,16 +368,16 @@
     "hash": "c83da2d404a114a5"
   },
   "graph": {
-    "version": "0.64.0",
-    "hash": "643415516a5444f1"
+    "version": "0.85.0",
+    "hash": "58e5c11ba78dcb9f"
   },
   "robot-map": {
-    "version": "0.83.0",
-    "hash": "34318db1fdff0c2f"
+    "version": "0.85.0",
+    "hash": "caa4dc5cd21e79e9"
   },
   "waypoint-editor": {
-    "version": "0.74.0",
-    "hash": "173293d1b87f0afd"
+    "version": "0.85.0",
+    "hash": "2095cb430b7954f0"
   },
   "dialog": {
     "version": "0.78.0",
@@ -456,8 +452,8 @@
     "hash": "5d5335102c41b432"
   },
   "page-header": {
-    "version": "0.74.0",
-    "hash": "46fa5f8569a65b5b"
+    "version": "0.85.0",
+    "hash": "be6b150d80d70372"
   },
   "section-header": {
     "version": "0.64.0",
@@ -472,8 +468,8 @@
     "hash": "cd0a864b9b8533a9"
   },
   "bar-list": {
-    "version": "0.64.0",
-    "hash": "913c1621d0a4a7cd"
+    "version": "0.85.0",
+    "hash": "80d6d3fb5ccae1df"
   },
   "load-more": {
     "version": "0.53.0",
@@ -508,8 +504,8 @@
     "hash": "da794bc5cb5c4daf"
   },
   "camera-wall": {
-    "version": "0.73.0",
-    "hash": "e0ab75cff4958e16"
+    "version": "0.85.0",
+    "hash": "face62d74ecd1c90"
   },
   "joint-state": {
     "version": "0.64.0",
@@ -580,12 +576,12 @@
     "hash": "e2d9a2b82cfe5718"
   },
   "data-grid": {
-    "version": "0.74.0",
-    "hash": "fb270ef8c5267271"
+    "version": "0.85.0",
+    "hash": "c65a5eaf54d4e0ab"
   },
   "log-viewer": {
-    "version": "0.73.0",
-    "hash": "6c216eab78bb4e2a"
+    "version": "0.85.0",
+    "hash": "133d25d81fd9975e"
   },
   "streaming-text": {
     "version": "0.83.0",
@@ -631,6 +627,10 @@
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
   },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
+  },
   "timeline": {
     "version": "0.83.0",
     "hash": "8f6c77d3f22b7cfe"
@@ -660,8 +660,8 @@
     "hash": "418cb9ca75b91258"
   },
   "fleet-table": {
-    "version": "0.73.0",
-    "hash": "6ac8a061933b09e5"
+    "version": "0.85.0",
+    "hash": "7cb9c81f597f8c51"
   },
   "robot-status-card": {
     "version": "0.64.0",
@@ -692,16 +692,16 @@
     "hash": "afb41d31b8356a67"
   },
   "list-detail": {
-    "version": "0.73.0",
-    "hash": "95ea1ab39ca9c556"
+    "version": "0.85.0",
+    "hash": "13f136773c5f3ccf"
   },
   "list-detail-demo": {
     "version": "0.64.0",
     "hash": "6411ce0e61b0641d"
   },
   "event-log": {
-    "version": "0.73.0",
-    "hash": "b2fd95ffbd4bdf09"
+    "version": "0.85.0",
+    "hash": "d59f3e1f34e8d4af"
   },
   "event-log-demo": {
     "version": "0.64.0",
@@ -716,16 +716,16 @@
     "hash": "60be8b6e9fc4327d"
   },
   "data-catalog": {
-    "version": "0.64.0",
-    "hash": "ac4cb7308d1dde93"
+    "version": "0.85.0",
+    "hash": "ed855da632a387e8"
   },
   "data-catalog-demo": {
     "version": "0.61.0",
     "hash": "32fc706d962467fe"
   },
   "dataset-detail": {
-    "version": "0.73.0",
-    "hash": "9411900edbfdaab1"
+    "version": "0.85.0",
+    "hash": "12978869c38bef47"
   },
   "dataset-detail-demo": {
     "version": "0.61.0",
@@ -768,8 +768,8 @@
     "hash": "9895c12fc967610f"
   },
   "users-roles": {
-    "version": "0.73.0",
-    "hash": "33a390d2196d20d1"
+    "version": "0.85.0",
+    "hash": "673f64b0c3bd4d41"
   },
   "users-roles-demo": {
     "version": "0.64.1",
@@ -784,8 +784,8 @@
     "hash": "b271897b3d03b1d5"
   },
   "agent-skill": {
-    "version": "0.81.0",
-    "hash": "af6aa1f68ce81bae"
+    "version": "0.85.0",
+    "hash": "bd2d2cfa9ab97d19"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",
@@ -912,20 +912,20 @@
     "hash": "18dacd94396a6ffa"
   },
   "settings-api-keys": {
-    "version": "0.73.0",
-    "hash": "17aa7fee49f0557d"
+    "version": "0.85.0",
+    "hash": "fa038204e897b115"
   },
   "settings-webhooks": {
-    "version": "0.73.0",
-    "hash": "879d5aaf47e885f6"
+    "version": "0.85.0",
+    "hash": "f6c5974d5cf06a53"
   },
   "settings-sessions": {
-    "version": "0.73.0",
-    "hash": "fbbd8fa8d114f18a"
+    "version": "0.85.0",
+    "hash": "92ef709c86646539"
   },
   "settings-billing": {
-    "version": "0.73.0",
-    "hash": "5f2964f96ab42c9d"
+    "version": "0.85.0",
+    "hash": "54fcd1d87c865fca"
   },
   "notification-center": {
     "version": "0.64.0",
@@ -948,8 +948,8 @@
     "hash": "4ab8f915d4ad1096"
   },
   "sheet-filters": {
-    "version": "0.64.0",
-    "hash": "1ff92dd4c6fb72c1"
+    "version": "0.85.0",
+    "hash": "de6ee9aa94e4c71a"
   },
   "timeline-activity": {
     "version": "0.64.0",
@@ -976,40 +976,40 @@
     "hash": "e8b577405e75a2c1"
   },
   "users-invitations": {
-    "version": "0.73.0",
-    "hash": "17cb68a5d2b5d197"
+    "version": "0.85.0",
+    "hash": "4495f86ae3624a91"
   },
   "users-invitations-demo": {
     "version": "0.64.0",
     "hash": "1f06dd0d35b0ac5f"
   },
   "users-audit-log": {
-    "version": "0.73.0",
-    "hash": "5966ec9678a75dad"
+    "version": "0.85.0",
+    "hash": "b4e83ab558d1567e"
   },
   "users-audit-log-demo": {
     "version": "0.64.0",
     "hash": "fffcc623c31dff06"
   },
   "device-enrolment": {
-    "version": "0.73.0",
-    "hash": "016cfdb1da6392c5"
+    "version": "0.85.0",
+    "hash": "9860ec1e9acc6803"
   },
   "device-enrolment-demo": {
     "version": "0.64.0",
     "hash": "22270c76514b5b5d"
   },
   "device-detail": {
-    "version": "0.73.0",
-    "hash": "dff4edb5e80a9443"
+    "version": "0.85.0",
+    "hash": "f881e1dfccaf4fa1"
   },
   "device-detail-demo": {
     "version": "0.64.0",
     "hash": "bb239a9f6b4122b5"
   },
   "project-members": {
-    "version": "0.73.0",
-    "hash": "5838e52c8ee49e7b"
+    "version": "0.85.0",
+    "hash": "65693a456eef02ea"
   },
   "project-members-demo": {
     "version": "0.64.1",
@@ -1024,40 +1024,40 @@
     "hash": "0d76ae019d74d7c2"
   },
   "webhook-deliveries": {
-    "version": "0.73.0",
-    "hash": "3adb0cfb6caf0af5"
+    "version": "0.85.0",
+    "hash": "35ad6dd2cdb2f43e"
   },
   "webhook-deliveries-demo": {
     "version": "0.64.1",
     "hash": "fec21405ad0f23b6"
   },
   "offline-licence": {
-    "version": "0.73.0",
-    "hash": "51e3d78bdac9d767"
+    "version": "0.85.0",
+    "hash": "9a0a988eea40ab7e"
   },
   "offline-licence-demo": {
     "version": "0.64.1",
     "hash": "ea01fb1360313fc4"
   },
   "tenant-admin": {
-    "version": "0.73.0",
-    "hash": "8e208d90b6493fc7"
+    "version": "0.85.0",
+    "hash": "7f4ba49d3f3b593d"
   },
   "tenant-admin-demo": {
     "version": "0.64.1",
     "hash": "b5d71735383eb32d"
   },
   "platform-health": {
-    "version": "0.64.0",
-    "hash": "942942e5d87da938"
+    "version": "0.85.0",
+    "hash": "87e56229d9b46eb4"
   },
   "platform-health-demo": {
     "version": "0.64.0",
     "hash": "6c94ed043cd001ad"
   },
   "incident-queue": {
-    "version": "0.73.0",
-    "hash": "9b5047491d117ae5"
+    "version": "0.85.0",
+    "hash": "159c929edefeb4f9"
   },
   "incident-queue-demo": {
     "version": "0.64.0",
@@ -1072,8 +1072,8 @@
     "hash": "2a8f4908a7778219"
   },
   "maintenance-due": {
-    "version": "0.73.0",
-    "hash": "219555898e624168"
+    "version": "0.85.0",
+    "hash": "04e9856e7f755f75"
   },
   "maintenance-due-demo": {
     "version": "0.64.0",
@@ -1104,8 +1104,8 @@
     "hash": "5b163b4278ba1e2d"
   },
   "agent-runs": {
-    "version": "0.73.0",
-    "hash": "3e623d660559106b"
+    "version": "0.85.0",
+    "hash": "21255215a4d58f79"
   },
   "agent-runs-demo": {
     "version": "0.64.0",
@@ -1144,8 +1144,8 @@
     "hash": "c3a442fedb4b5c5d"
   },
   "agent-run-outcome": {
-    "version": "0.73.0",
-    "hash": "5f9458afbce179dc"
+    "version": "0.85.0",
+    "hash": "ed153c54f284942a"
   },
   "agent-run-outcome-demo": {
     "version": "0.64.0",
@@ -1160,8 +1160,8 @@
     "hash": "381c9b838834f2e4"
   },
   "agent-tool-permissions": {
-    "version": "0.73.0",
-    "hash": "c9db9a62127de838"
+    "version": "0.85.0",
+    "hash": "e32533f805e20421"
   },
   "agent-tool-permissions-demo": {
     "version": "0.64.0",

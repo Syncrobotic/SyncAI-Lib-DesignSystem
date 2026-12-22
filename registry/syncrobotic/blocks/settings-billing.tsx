@@ -1,4 +1,4 @@
-// @syncrobotic/settings-billing v0.73.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
+// @syncrobotic/settings-billing v0.85.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
 "use client"
 
 import * as React from "react"
@@ -370,7 +370,7 @@ export function SettingsBillingContent({
           onRetry={onRetry}
           skeleton={skeleton}
           labels={l.data}
-          size="panel"
+          size="md"
           className={shown === "loading" ? undefined : "rounded-lg bg-card ring-1 ring-border"}
         />
       </section>

@@ -1,4 +1,4 @@
-// @syncrobotic/settings-api-keys v0.73.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
+// @syncrobotic/settings-api-keys v0.85.0 · update: npx shadcn add @syncrobotic/settings-api-keys --overwrite
 "use client"
 
 import * as React from "react"
@@ -361,7 +361,7 @@ export function SettingsApiKeysContent({
       <DataState state={state === "empty" ? "ready" : state} error={error} onRetry={onRetry} labels={l.data}>
         <Card className="gap-0 p-0">
           {keys.items.length === 0 ? (
-            <EmptyState size="inline" icon={KeyRound} title={l.empty} description={l.emptyBody} />
+            <EmptyState size="sm" icon={KeyRound} title={l.empty} description={l.emptyBody} />
           ) : (
             <ItemGroup aria-label={l.list} className="gap-0">
               {keys.items.map((k) => {

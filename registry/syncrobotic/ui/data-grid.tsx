@@ -1,4 +1,4 @@
-// @syncrobotic/data-grid v0.74.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
+// @syncrobotic/data-grid v0.85.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
 "use client"
 "use no memo"
 
@@ -543,7 +543,7 @@ export function DataGridTable({
                   {/* As wide as the visible part of the grid and held at its left edge, so the words stay in view however
                       wide the columns behind them are. 100cqw is the scroll area's own width (it is the container). */}
                   <div className="sticky left-0 flex min-h-32 w-[100cqw] items-center justify-center text-center whitespace-normal text-muted-foreground">
-                    {typeof emptyText === "string" ? <EmptyState size="inline" title={emptyText} /> : emptyText}
+                    {typeof emptyText === "string" ? <EmptyState size="sm" title={emptyText} /> : emptyText}
                   </div>
                 </td>
               </tr>

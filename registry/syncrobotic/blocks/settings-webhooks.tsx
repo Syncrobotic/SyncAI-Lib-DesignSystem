@@ -1,4 +1,4 @@
-// @syncrobotic/settings-webhooks v0.73.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
+// @syncrobotic/settings-webhooks v0.85.0 · update: npx shadcn add @syncrobotic/settings-webhooks --overwrite
 "use client"
 
 import * as React from "react"
@@ -862,7 +862,7 @@ export function SettingsWebhooksContent({
                   state={deliveriesState === "empty" ? "ready" : deliveriesState}
                   error={deliveriesError}
                   onRetry={onDeliveriesRetry}
-                  size="inline"
+                  size="sm"
                   labels={l.data}
                 >
                   <Card className="gap-0 p-0">

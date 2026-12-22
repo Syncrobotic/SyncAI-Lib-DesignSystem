@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions v0.73.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.85.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"
@@ -685,7 +685,7 @@ export function AgentToolPermissionsContent({
               rowKey={(c) => c.id}
               empty={
                 <EmptyState
-                  size="inline"
+                  size="sm"
                   icon={SearchX}
                   title={filterName ? l.emptyAgent(filterName) : l.emptyCalls}
                   description={filterName ? l.emptyAgentBody : l.emptyCallsBody}

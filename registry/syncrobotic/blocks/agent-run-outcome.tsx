@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-outcome v0.73.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
+// @syncrobotic/agent-run-outcome v0.85.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
 "use client"
 
 import * as React from "react"
@@ -438,7 +438,7 @@ export function AgentRunOutcomeContent({
               rows={page.items}
               columns={columns}
               rowKey={(r) => r.robot}
-              empty={<EmptyState size="inline" icon={Sparkles} title={l.empty} description={l.emptyBody} />}
+              empty={<EmptyState size="sm" icon={Sparkles} title={l.empty} description={l.emptyBody} />}
             />
             {loaded && page.total > query.limit && (
               <Pagination

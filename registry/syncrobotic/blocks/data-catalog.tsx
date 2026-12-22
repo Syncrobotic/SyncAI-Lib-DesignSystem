@@ -1,4 +1,4 @@
-// @syncrobotic/data-catalog v0.64.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
+// @syncrobotic/data-catalog v0.85.0 · update: npx shadcn add @syncrobotic/data-catalog --overwrite
 "use client"
 
 import * as React from "react"
@@ -302,7 +302,7 @@ export function DataCatalogContent({ datasets = sampleDatasets }: DataCatalogPro
               <TableRow>
                 <TableCell colSpan={6} className="h-auto py-4 whitespace-normal">
                   <EmptyState
-                    size="inline"
+                    size="sm"
                     icon={SearchX}
                     title="No datasets match"
                     description="Clear a filter or search for something broader."

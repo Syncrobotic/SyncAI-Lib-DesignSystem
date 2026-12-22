@@ -2046,8 +2046,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
@@ -4418,8 +4423,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: size \"panel\" and \"inline\", in favour of \"md\" (the default) and \"sm\", the kit's size names. The old names still draw the same, and data-size keeps them, until the next minor release."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4476,8 +4486,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: size \"panel\" and \"inline\", in favour of \"md\" (the default) and \"sm\", the kit's size names. The old names still draw the same and go in the next minor release."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4949,8 +4964,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.79.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -5866,8 +5886,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -5959,8 +5984,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
@@ -6085,8 +6115,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -7344,8 +7379,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: size \"page\" and \"shell\", in favour of \"lg\" (the default) and \"sm\", the kit's size names. The old names still draw the same and go in the next minor release."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -7638,8 +7678,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8309,8 +8354,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -9735,8 +9785,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -9886,8 +9941,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -11309,10 +11369,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -12132,10 +12197,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -12331,10 +12401,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -12660,10 +12735,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12796,10 +12876,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -13464,10 +13549,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -13771,8 +13861,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "checklist and design-language: EmptyState sizes are md (default) and sm, the kit's names for panel and inline."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
@@ -16108,10 +16203,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -16202,10 +16302,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -16292,10 +16397,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -16368,10 +16478,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -16820,10 +16935,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17296,10 +17416,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17428,10 +17553,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17567,10 +17697,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17673,10 +17808,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17773,10 +17913,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17958,10 +18103,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -18065,10 +18215,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -18171,10 +18326,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -18273,10 +18433,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -18365,10 +18530,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -18628,10 +18798,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -19149,10 +19324,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -19824,10 +20004,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -20067,10 +20252,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

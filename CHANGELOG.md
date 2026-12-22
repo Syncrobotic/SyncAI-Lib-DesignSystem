@@ -2,6 +2,20 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`page-header`, `empty-state`, `data-state` 0.85.0:** `size` named a place, not a size: Page Header's `"page"` and `"shell"`, and Empty State's and Data State's `"panel"` and `"inline"`. They take the kit's size names now: `lg` (Page Header's default) and `sm`; `md` (the default) and `sm`. The old names still draw the same, and Empty State's `data-size` keeps them, until the next minor release. Migrate: `size="shell"` → `size="sm"`; `size="inline"` → `size="sm"`; drop `size="page"` and `size="panel"`.
+
+### Changed
+
+- **34 blocks and components that show an empty state, a data state or a page header** (among them `data-grid`, `graph`, `robot-map`, `geo-map`, `log-viewer`, `fleet-table`, `device-detail`, `list-detail`, `platform-health`) 0.85.0: use the new names; nothing looks different.
+
+### Docs
+
+- `agent-skill` 0.85.0: the checklist and the design language name Empty State's sizes `md` and `sm`. The Page Header rules say when to use `sm`.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

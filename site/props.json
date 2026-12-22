@@ -3945,9 +3945,9 @@
     },
     {
      "name": "size",
-     "type": "\"panel\" | \"inline\"",
-     "default": "\"panel\"",
-     "description": "`panel` (default) in a card or a section; `inline` in a table, a list or a small panel."
+     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
+     "default": "\"md\"",
+     "description": "`md` (default) in a card or a section; `sm` in a table, a list or a small panel. `\"panel\"` and `\"inline\"` are deprecated names for them."
     },
     {
      "name": "labels",
@@ -5056,8 +5056,8 @@
     },
     {
      "name": "size",
-     "type": "\"panel\" | \"inline\"",
-     "description": "`panel` (default) for a card or a section; `inline` inside a table, a list or a small panel. An overlay is inline unless set."
+     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
+     "description": "`md` (default) for a card or a section; `sm` inside a table, a list or a small panel. An overlay is sm unless set. `\"panel\"` and `\"inline\"` are deprecated names for md and sm."
     },
     {
      "name": "variant",
@@ -10237,9 +10237,9 @@
     },
     {
      "name": "size",
-     "type": "\"page\" | \"shell\"",
-     "default": "\"page\"",
-     "description": "\"page\" (28 px) for a page's own header; \"shell\" (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it."
+     "type": "\"sm\" | \"lg\" | \"page\" | \"shell\"",
+     "default": "\"lg\"",
+     "description": "`lg` (the default, 28 px) for a page's own header; `sm` (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it. `\"page\"` and `\"shell\"` are deprecated names for them."
     }
    ],
    "inherits": []
@@ -11746,7 +11746,7 @@
     {
      "name": "empty",
      "type": "ReactNode",
-     "description": "What shows when there are no rows: an EmptyState with `size=\"inline\"`."
+     "description": "What shows when there are no rows: an EmptyState with `size=\"sm\"`."
     },
     {
      "name": "layout",

@@ -53,7 +53,7 @@ describe("EmptyState", () => {
   it("inline and overlay draw the icon bare; overlay is inline-sized and passes div props", () => {
     const { container } = render(
       <>
-        <EmptyState size="inline" icon={SearchX} title="No entries match" />
+        <EmptyState size="sm" icon={SearchX} title="No entries match" />
         <EmptyState variant="overlay" icon={SearchX} title="No scan yet" role="alert" />
       </>,
     )

@@ -1,4 +1,4 @@
-// @syncrobotic/project-members v0.73.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
+// @syncrobotic/project-members v0.85.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
 "use client"
 
 import * as React from "react"
@@ -335,7 +335,7 @@ export function ProjectMembersContent({
             {members.items.length === 0 && (
               <TableRow>
                 <TableCell colSpan={3} className="h-auto py-4 whitespace-normal">
-                  <EmptyState size="inline" icon={Users} title={l.empty} description={l.emptyBody} />
+                  <EmptyState size="sm" icon={Users} title={l.empty} description={l.emptyBody} />
                 </TableCell>
               </TableRow>
             )}

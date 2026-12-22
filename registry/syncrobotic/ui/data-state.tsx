@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.64.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.85.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -74,7 +74,7 @@ export function DataState({
   empty,
   forbidden,
   skeleton,
-  size = "panel",
+  size = "md",
   labels,
   className,
   children,
@@ -94,16 +94,17 @@ export function DataState({
   forbidden?: Message
   /** The shape of the content while loading; default three lines of bones. */
   skeleton?: React.ReactNode
-  /** `panel` (default) in a card or a section; `inline` in a table, a list or a small panel. */
-  size?: "panel" | "inline"
+  /** `md` (default) in a card or a section; `sm` in a table, a list or a small panel. `"panel"` and `"inline"` are deprecated names for them. */
+  size?: "sm" | "md" | "panel" | "inline"
   labels?: Partial<DataStateLabels>
   className?: string
   /** The content, shown when ready and when stale. */
   children?: React.ReactNode
 }) {
+  const small = size === "sm" || size === "inline"
   const l = { ...defaultDataStateLabels, ...labels, errors: { ...defaultDataStateLabels.errors, ...labels?.errors } }
   const retry = onRetry && (
-    <Button variant="secondary" size={size === "inline" ? "sm" : "md"} loading={retrying} onClick={onRetry}>
+    <Button variant="secondary" size={small ? "sm" : "md"} loading={retrying} onClick={onRetry}>
       <RotateCw aria-hidden="true" />
       {l.retry}
     </Button>
@@ -130,13 +131,7 @@ export function DataState({
   if (state === "loading")
     body = (
       // The default bones sit inset in the region; a skeleton of your own lays itself out, edge to edge.
-      <div
-        className={cn(
-          "flex flex-col",
-          size === "panel" ? "gap-4" : "gap-3",
-          !skeleton && (size === "panel" ? "p-4" : "p-3"),
-        )}
-      >
+      <div className={cn("flex flex-col", small ? "gap-3" : "gap-4", !skeleton && (small ? "p-3" : "p-4"))}>
         <LoadingLine>{l.loading}</LoadingLine>
         {skeleton ?? (
           <div aria-hidden="true" className="flex flex-col gap-3">
@@ -150,7 +145,7 @@ export function DataState({
   else if (state === "error")
     body = (
       <EmptyState
-        size={size}
+        size={small ? "sm" : "md"}
         icon={CircleAlert}
         title={l.error}
         description={
@@ -165,7 +160,7 @@ export function DataState({
   else if (state === "empty")
     body = (
       <EmptyState
-        size={size}
+        size={small ? "sm" : "md"}
         icon={empty?.icon}
         title={empty?.title ?? l.empty}
         description={empty?.description}
@@ -175,7 +170,7 @@ export function DataState({
   else if (state === "forbidden")
     body = (
       <EmptyState
-        size={size}
+        size={small ? "sm" : "md"}
         icon={forbidden?.icon ?? Lock}
         title={forbidden?.title ?? l.forbidden}
         description={forbidden?.description ?? l.forbiddenBody}

@@ -1272,17 +1272,12 @@ export const EmptyStateOffline: S = {
   ),
 }
 
-/** Inside a table, a list or a small panel: `size="inline"`, a bare icon and 14 px words. */
+/** Inside a table, a list or a small panel: `size="sm"`, a bare icon and 14 px words. */
 export const EmptyStateCompact: S = {
   render: () => (
     <div className={`${emptyWidth} rounded-md bg-card ring-1 ring-border`}>
       <div className="border-b border-border px-4 py-3 text-sm font-medium">Open alarms</div>
-      <EmptyState
-        size="inline"
-        icon={Bell}
-        title="No open alarms"
-        description="New alarms show up here as they happen."
-      />
+      <EmptyState size="sm" icon={Bell} title="No open alarms" description="New alarms show up here as they happen." />
     </div>
   ),
 }

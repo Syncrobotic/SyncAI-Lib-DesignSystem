@@ -1,4 +1,4 @@
-// @syncrobotic/maintenance-due v0.73.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
+// @syncrobotic/maintenance-due v0.85.0 · update: npx shadcn add @syncrobotic/maintenance-due --overwrite
 "use client"
 
 import * as React from "react"
@@ -269,7 +269,7 @@ export function MaintenanceDueContent({
                   )
               : undefined
           }
-          empty={<EmptyState size="inline" icon={CircleCheck} title={l.empty} description={l.emptyBody} />}
+          empty={<EmptyState size="sm" icon={CircleCheck} title={l.empty} description={l.emptyBody} />}
         />
       </DataState>
       {state !== "loading" && state !== "error" && state !== "forbidden" && page.total > query.limit && (

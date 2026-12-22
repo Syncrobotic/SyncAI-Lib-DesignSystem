@@ -1,4 +1,4 @@
-// @syncrobotic/users-invitations v0.73.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
+// @syncrobotic/users-invitations v0.85.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
 "use client"
 
 import * as React from "react"
@@ -359,7 +359,7 @@ export function UsersInvitationsContent({
                   )
                 : undefined
             }
-            empty={<EmptyState size="inline" icon={Mail} title={l.empty} description={l.emptyBody} />}
+            empty={<EmptyState size="sm" icon={Mail} title={l.empty} description={l.emptyBody} />}
           />
         </DataState>
         {query && onQueryChange && invitations.total > query.limit && (

@@ -1,4 +1,4 @@
-// @syncrobotic/list-detail v0.73.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
+// @syncrobotic/list-detail v0.85.0 · update: npx shadcn add @syncrobotic/list-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -269,11 +269,11 @@ export function ListDetailContent({
           </InputGroup>
         </div>
         {state === "loading" || state === "error" ? (
-          <DataState state={state} error={error} onRetry={onRetry} size="inline" labels={l.data} />
+          <DataState state={state} error={error} onRetry={onRetry} size="sm" labels={l.data} />
         ) : (
           <>
             {state === "stale" && (
-              <DataState state="stale" onRetry={onRetry} size="inline" labels={l.data} className="p-2" />
+              <DataState state="stale" onRetry={onRetry} size="sm" labels={l.data} className="p-2" />
             )}
             <ul className="flex-1 overflow-y-auto p-2" aria-label={l.list}>
               {page.items.map((r) => (
@@ -303,14 +303,9 @@ export function ListDetailContent({
               {page.total === 0 && (
                 <li>
                   {query.search ? (
-                    <EmptyState
-                      size="inline"
-                      icon={SearchX}
-                      title={l.noMatch}
-                      description={l.noMatchBody(query.search)}
-                    />
+                    <EmptyState size="sm" icon={SearchX} title={l.noMatch} description={l.noMatchBody(query.search)} />
                   ) : (
-                    <EmptyState size="inline" title={l.empty} description={l.emptyBody} />
+                    <EmptyState size="sm" title={l.empty} description={l.emptyBody} />
                   )}
                 </li>
               )}

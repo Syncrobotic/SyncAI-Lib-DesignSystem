@@ -1,4 +1,4 @@
-// @syncrobotic/robot-map v0.83.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
+// @syncrobotic/robot-map v0.85.0 · update: npx shadcn add @syncrobotic/robot-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -2152,7 +2152,7 @@ export function RobotMapList({
   if (!robots.length) {
     return (
       <div data-slot="robot-map-list" data-empty="" className={cn("rounded-md bg-card ring-1 ring-border", className)}>
-        <EmptyState size="inline" title={labels.empty} />
+        <EmptyState size="sm" title={labels.empty} />
       </div>
     )
   }
