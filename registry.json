@@ -16,8 +16,13 @@
         }
       ],
       "meta": {
-        "version": "0.84.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Comments only: the brand layer lists all five tokens, a field on a card is filled (no edge), and chart Other is just 3:1, not below it."
+          },
           {
             "version": "0.84.0",
             "date": "2026-12-10",
@@ -1329,7 +1334,7 @@
       "name": "status-eyebrow",
       "type": "registry:component",
       "title": "Inline status and eyebrow",
-      "description": "A changing state (a robot's status, a job's state) as a shape and a word with no box: InlineStatus in a row or cell, StatusEyebrow above a headline; only warning and danger are coloured.",
+      "description": "A changing state (a robot's status, a job's state) as a shape and a word with no box: InlineStatus in a row or cell, StatusEyebrow above a headline; warning, danger and a waiting glyph are coloured.",
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/status-glyph"
@@ -1341,8 +1346,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The description says what is coloured: warning, danger and a waiting glyph (blue), not warning and danger only."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -9886,8 +9896,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "`maxLines` says 100,000 lines stay smooth, the count the docs' story shows (was about 200,000, never measured)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -13771,8 +13786,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "design-language: a field on a card is filled muted with no edge, as the code draws it."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",

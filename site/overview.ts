@@ -352,7 +352,7 @@ export const overviews: Record<string, Overview> = {
       "Keyboard: in an edit mode the arrows move a crosshair (about 8 px, 40 with Shift, or `snap`) with its position beside it. Enter or Space places; a goal then turns 15° per ← or → (45° with Shift) until Enter.",
       "Enter or Space picks up a waypoint or, with `editableZones`, a corner; arrows carry it, Enter drops it, Esc puts it back. Delete removes the selected waypoint or a zone's last corner; Enter closes a zone of three corners or more.",
       'Each step is said in an aria-live region ("Goal set at 12.4, 8.0 m, heading 90°"), and the crosshair\'s position once the arrows rest for 400 ms.',
-      "A banner top-left says what a click does and how to finish or cancel (and how to pan, from 480 px wide). Handles are 36 px targets with a mouse and 44 on touch.",
+      "A banner top-left says what a click does and how to finish or cancel (and how to pan, from 480 px wide). Handles are 44 px targets, with a mouse too.",
       "`snap` (metres) rounds every point placed or moved; none by default. Points stay on the plan.",
       "The waypoints' line is dashed grey while it is being drawn and the in-progress blue only with `waypointsPlanned`, once it is the route being driven. Goals and waypoints are ink, never a status colour; a drawn zone is a hairline outline like the others.",
       "For a waypoint list beside the map (as `waypoint-editor` does): `onWaypointEdit` reports added, moved or removed by index; `selectedWaypoint` / `onWaypointSelect` share the selection (a click selects in `view` mode too); `waypointMarks` draws heading ticks and problem marks.",
@@ -399,9 +399,9 @@ export const overviews: Record<string, Overview> = {
       "Offer `GeoMapList` beside `GeoMap` and share `selectedId` / `onSelect` between them.",
       "Coordinates are WGS 84 degrees as objects (`{ lat, lon }`), never pairs, so the order is never in doubt (GeoJSON writes lon, lat). `heading` is degrees clockwise from true north. From ROS (REP 103, ENU), `enuYawToHeading(yaw)`; from `sensor_msgs/NavSatFix`, spread `navSatFixToGeo(msg)` into the robot for `lat`, `lon`, `fix` and `accuracy`. Send a goal with `geoGoalToGeoPoseStamped(goal)` (or `geoGoalToNavSatFix`).",
       "`fix` is `rtk-fixed`, `rtk-float`, `dgps`, `gps` or `none`; `accuracy` is the horizontal accuracy in metres. NavSatFix cannot tell RTK fixed from float: `navSatFixToGeo` calls a GBAS fix within 5 cm fixed (`rtkFixedWithin`) and float otherwise.",
-      "Coordinates are WGS 84 degrees as objects (`{ lat, lon }`), never pairs, so the order is never in doubt. `heading` is degrees clockwise from true north.",
-      "From ROS: `enuYawToHeading(yaw)`; spread `navSatFixToGeo(msg)` into the robot for `lat`, `lon`, `fix` and `accuracy`. Send a goal with `geoGoalToGeoPoseStamped(goal)` or `geoGoalToNavSatFix`.",
       "The first view fits the whole working area (robots, fences and route), unless `center` and `zoom` are given; it is then kept, so robots driving about do not pull the map along. 0 and the fit button show all robots. The map is Web Mercator, north up, zoom 2 to 22 by default (`minZoom`, `maxZoom`).",
+      "Goal mode is controlled: the map draws the app's `goal`, keeps only one not yet sent, and reports `onGoal` once confirmed. A goal in a keep-out or outside every allowed fence is never reported: the reason shows beside the disabled Send and is said. The app still checks it.",
+      "Steps are said in an aria-live region, the crosshair's coordinates once the arrows rest for 400 ms, and fix changes in one sentence at most every `announceEveryMs` (3 s).",
       "`data-tiles` on the map is `loading` or `ready` (every tile in view loaded or failed), for tests and screenshots that wait for the picture.",
       "`tileUrl` is a {z}/{x}/{y} template or a function from a tile to its URL (signed URLs, a local cache). `tileSize` is 256 or 512; past `tileMaxZoom` the deepest tiles are drawn larger.",
       "OpenStreetMap's public tile servers forbid heavy use: run or buy a tile server and pass its licence's words as `attribution`. The docs' stories use test tiles from `scripts/geo-tiles.mjs`, never a real server.",
@@ -424,8 +424,8 @@ export const overviews: Record<string, Overview> = {
       "The camera fits the first cloud that has points and then stays where the person left it, so a live cloud at 10 Hz never yanks the view; a new `robotPose` moves only the footprint and the grid, in their own small buffer, never the camera or the cloud. Reset view goes back to the first angle; Fit keeps the angle and frames the cloud.",
       "A classed point is packed as 1 + its class in the colour position the ramp uses, so classes cost no second buffer; the shader colours it from the danger, annotate-predicted and warning tokens (LinkText, Highlight and GrayText under forced colours: the slots a Windows theme keeps apart from its text) and draws it 1.6× the size. The legend's swatches read the same sources.",
       "The wheel zooms only once the view has focus (or with Ctrl, a trackpad pinch); one finger scrolls the page past it until it is tapped, as `robot-map` does.",
-      "Goal mode is controlled: the map draws the app's `goal`, keeps only one not yet sent, and reports `onGoal` once confirmed. A goal in a keep-out or outside every allowed fence is never reported: the reason shows beside the disabled Send and is said. The app still checks it.",
-      "Steps are said in an aria-live region, the crosshair's coordinates once the arrows rest for 400 ms, and fix changes in one sentence at most every `announceEveryMs` (3 s).",
+      "Colours come from the theme (`--chart-1` into `--track`, from 20 %) and follow theme and contrast changes; under forced colours (Windows High Contrast) the points are CanvasText on Canvas.",
+      "The footer shows the scale with its ends in words, the point count and, once the camera has moved, how long the last frame took to draw on the GPU.",
       "Without WebGL2 it says so in words and still gives screen readers the point count and extent. Its buffers, programs and timers are freed on unmount; a context the GPU takes away is asked back, and everything is rebuilt and uploaded again when it returns.",
       "The pure parts are exported (`pointCloudBounds`, `fitPointCloudCamera`, `orbitPointCloudCamera`, `panPointCloudCamera`, `zoomPointCloudCamera`, `pointCloudCameraForKey`, `pointCloudColorRange`, `packPointCloud`, `pointCloudClassCounts`, `pointCloudRobotLines`, `pointCloudWheelZoom`, `pointCloudPaletteSources`) for apps that frame their own overlays or decode in a worker.",
       "Every string is in `labels`, including the axes' words and `formatTime` for the last scan's time.",
@@ -465,8 +465,6 @@ export const overviews: Record<string, Overview> = {
       "Without WebGL (or with `webgl={false}`, for a device that should not draw 3D) it lists each joint's position in words, highlighted ones marked: the same facts, nothing hidden.",
       'The view is one Tab stop with `role="img"` and a summary (robot, joint count, highlighted joints with their values). Its reset and fit buttons are out of the Tab order; 0 and F do the same.',
       "Every string is in `labels`, including `jointValue` (degrees and millimetres by default), `poseValue` for planar and floating joints and `formatTime` for the last update.",
-      "Colours come from the theme (`--chart-1` into `--track`, from 20 %) and follow theme and contrast changes; under forced colours (Windows High Contrast) the points are CanvasText on Canvas.",
-      "The footer shows the scale with its ends in words, the point count and, once the camera has moved, how long the last frame took to draw on the GPU.",
       "A planar joint takes [x, y, θ] and a floating one [x, y, z, roll, pitch, yaw] (metres and radians); one number is x. They are written in millimetres and degrees per component (`x 120 mm, y −40 mm, θ 30°`).",
     ],
   },
@@ -550,7 +548,7 @@ export const overviews: Record<string, Overview> = {
     instead: ["Separate views people switch between: `tabs`."],
     notes: [
       "useScrollspy(ids) alone gives the current id for a custom display.",
-      'The rail sits beside the content only from sm up (`hidden sm:flex`): on a phone it would leave the content a column a few words wide. Use `variant="pills"` above the content there.',
+      'The rail does not hide itself: give it `className="hidden sm:flex"` so it sits beside the content only from sm up (on a phone it would leave the content a column a few words wide), and use `variant="pills"` above the content there.',
       "Links move focus to the section, so keyboard users land there.",
     ],
   },
@@ -1042,7 +1040,7 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: [
       "Many records to compare: `table`.",
-      "One headline number: a stat in a `card`.",
+      "One headline number: `metric-card`.",
       "What a device claims about itself beside the record: `evidence-panel`.",
       "Several things to open, each with its own fields: `item`.",
     ],
@@ -1246,7 +1244,7 @@ export const overviews: Record<string, Overview> = {
     use: [
       "A release channel or a version after a name: Beta, v2.4.1.",
       "The environment in a header, as a neutral outline: Production, Staging.",
-      "A category that does not change while you look at it: a licence tier (T1), a data use (Internal only).",
+      "A category that does not change while you look at it: a data use (Internal only).",
       "A count next to a title (3 alarms): CountBadge.",
     ],
     instead: [
@@ -1318,8 +1316,9 @@ export const overviews: Record<string, Overview> = {
     instead: ["Progress you can measure: `progress`.", "A page or list still loading: `skeleton`."],
   },
   "empty-state": {
-    use: ["A list with no items yet, search with no results, a page without permission."],
+    use: ["A list with no items yet, search with no results."],
     instead: [
+      "A whole page that will not open (no access, not found, offline): the `status-pages` block.",
       "A temporary error inside a page: `alert`.",
       "A region filled from a server: `data-state`, which shows it when the total is 0.",
     ],
@@ -1472,8 +1471,12 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   list: {
-    use: ["Robots, missions or settings on phones and in side panels."],
-    instead: ["Many columns to compare: `table`.", "The same rows as a table on wide screens: `responsive-table`."],
+    use: ["Robots or missions on phones and in side panels."],
+    instead: [
+      "Settings links, people, files, one row per thing: `item`.",
+      "Many columns to compare: `table`.",
+      "The same rows as a table on wide screens: `responsive-table`.",
+    ],
   },
   "status-glyph": {
     use: [
@@ -1680,9 +1683,9 @@ export const overviews: Record<string, Overview> = {
   chart: {
     use: ["Trends over time, comparisons between a few series."],
     instead: [
-      "A single number: a stat in a `card`.",
+      "A single number: `metric-card`.",
       "A short ranked list of counts: `bar-list`.",
-      "Exact values to read or export: `table` (`ChartTable`).",
+      "Exact values to read or export: `ChartTable`, beside the chart.",
       "A sparkline in a row, a status strip, a ring or a heatmap, with no chart library: the `/blocks/data-visualisation` blocks.",
     ],
     notes: ["Spread `chartMotion` onto marks; do not set Recharts animation timing."],
@@ -1728,8 +1731,9 @@ export const overviews: Record<string, Overview> = {
     ],
   },
   command: {
-    use: ["The app's search for robots, pages and actions (AppShell `search`).", "Picking from a long list by typing."],
+    use: ["The app's search for robots, pages and actions (AppShell `search`)."],
     instead: [
+      "Picking one value from a long list by typing: `autocomplete`.",
       "Filtering a list on the page as you type: `input-group` with a search icon.",
       "A few options: `select`.",
     ],

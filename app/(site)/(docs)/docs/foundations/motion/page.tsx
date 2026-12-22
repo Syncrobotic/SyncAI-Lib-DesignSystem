@@ -105,7 +105,11 @@ export default function MotionPage() {
               <Code key="u">animate-sheet-in-* · animate-sheet-out-*</Code>,
               "Sheet (bottom, right, left); scrims fade in with animate-fade-in",
             ],
-            ["Expand / collapse", <Code key="u">animate-expand · animate-collapse</Code>, "Accordion"],
+            [
+              "Expand / collapse",
+              <Code key="u">animate-expand · animate-collapse</Code>,
+              "Accordion, Collapsible, Tree, Trace",
+            ],
             [
               "Press",
               <Code key="u">press</Code>,

@@ -33,7 +33,7 @@ const pairs: { fg: string; bg: string; use: string }[] = [
 // only group things (the content inside identifies them), so they stay quiet.
 const edges = [
   { fg: "border", bg: "background", use: "Card and divider edge", ui: true },
-  { fg: "input", bg: "card", use: "Field, checkbox and switch edge on a card", ui: true },
+  { fg: "input", bg: "card", use: "Checkbox, radio and switch edge on a card", ui: true },
   { fg: "input", bg: "background", use: "Field edge on the page", ui: true },
 ]
 
@@ -88,7 +88,7 @@ export default function AccessibilityPage() {
         />
         <p className="text-sm text-muted-foreground">
           The emergency stop label is 18 px bold, just under large text, so it is held to 4.5:1 and passes in every
-          theme.
+          theme (7:1 in high contrast).
         </p>
       </Section>
 
@@ -141,7 +141,7 @@ export default function AccessibilityPage() {
         id="high-contrast"
         title="High contrast"
         lead={
-          "For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on (the emergency stop's label is held to 4.5:1, as in every theme: its ratio is in the table below), field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."
+          "For a tablet in bright sun, glare on an outdoor robot's screen, and low vision. Put `data-contrast=\"more\"` on `<html>` or on a container, in light or dark. Text and status reach 7:1 on every surface they sit on, the emergency stop's label included (white on the stop 7.6:1), field and card edges reach 3:1 so they show without their fill, and trays over the map turn opaque. Meanings stay the same: blue is still a process, solid red still only the stop."
         }
       >
         <Specimen>

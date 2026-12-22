@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.84.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.85.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -7,9 +7,9 @@
    (--stop) is the emergency stop only, green confirms what just happened. Full rules: the Colour foundation
    (/docs/foundations/color). */
 
-/* Brand layer: a product swaps only primary, primary-foreground, ring and chart-1, by setting --brand-<token> (light)
-   and --brand-<token>-dark on :root after this file. Unset, each falls back to the kit's own value. High contrast keeps
-   the kit's ink. Contrast each brand value must reach: /docs/tokens#brand. Every other token is semantic and fixed. */
+/* Brand layer: a product swaps only primary, primary-foreground, ring, chart-1 and chart-1-foreground, by setting
+   --brand-<token> (light) and --brand-<token>-dark on :root after this file. Unset, each falls back to the kit's own
+   value. High contrast keeps the kit's ink. Contrast each brand value must reach: /docs/tokens#brand. Every other token is semantic and fixed. */
 
 /* ---------- Light ---------- */
 :root {
@@ -29,8 +29,9 @@
   --accent-foreground: var(--foreground);
   --destructive: #860012;
   --border: #dcdce1;
-  /* The edge of anything you fill in or tick (field, checkbox, radio, switch off): 3:1 on the card, the page and a muted tile
-     (WCAG 1.4.11), because on a card the edge is all that shows where the control is. Dividers stay --border. */
+  /* The edge of anything you tick (checkbox, radio, switch off) and of a field on the page: 3:1 on the card, the page and a
+     muted tile (WCAG 1.4.11), because the edge is all that shows where the control is. A field on a card or sheet is
+     filled instead (on-surface). Dividers stay --border. */
   --input: #80808a;
   --ring: var(--brand-ring, var(--foreground)); /* focus is not a status: the ink colour, never the in-progress blue */
   --disabled: #74747c; /* disabled text: 3:1 on the page, cards and a muted track, still clearly lighter than secondary text */
@@ -74,7 +75,7 @@
   --shadow-overlay: 0 16px 40px rgb(9 9 11 / 0.18);
 
   /* Chart series: 1 the brand indigo accent, for the one series that matters; 2 and 3 graphite (solid, dashed 6 4, dotted
-     1.5 3.5); 4 Other, below 3:1 on purpose and always labelled (a fourth series folds into Other or small multiples);
+     1.5 3.5); 4 Other, the quietest (just 3:1 on the card) and always labelled (a fourth series folds into Other or small multiples);
      5 baseline (a plan or earlier period, always dashed). Bars and stacks keep a 2 px card-coloured gap.
      In every mode slots 1–3, and 3 beside 4, differ by ΔE 15 or more, also under red-green colour blindness, and 1–3
      reach 3:1. Status hues are never a series. See the Data visualisation foundation. */

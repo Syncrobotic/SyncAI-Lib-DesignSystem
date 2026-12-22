@@ -1,7 +1,7 @@
 {
   "syncrobotic-theme": {
-    "version": "0.84.0",
-    "hash": "3f2ca0ac56dffeaf"
+    "version": "0.85.0",
+    "hash": "b82239efe11c77c0"
   },
   "cn": {
     "version": "0.53.0",
@@ -96,8 +96,8 @@
     "hash": "ef86383b0def32f2"
   },
   "status-eyebrow": {
-    "version": "0.72.0",
-    "hash": "3e57c3dfd23f692f"
+    "version": "0.85.0",
+    "hash": "21c248e3f11e8f75"
   },
   "tray": {
     "version": "0.53.0",
@@ -302,10 +302,6 @@
   "heartbeat-strip": {
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
-  },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
   },
   "scope-picker": {
     "version": "0.73.0",
@@ -584,8 +580,8 @@
     "hash": "fb270ef8c5267271"
   },
   "log-viewer": {
-    "version": "0.73.0",
-    "hash": "6c216eab78bb4e2a"
+    "version": "0.85.0",
+    "hash": "03eee50201e1f00a"
   },
   "streaming-text": {
     "version": "0.83.0",
@@ -630,6 +626,10 @@
   "stepper": {
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
+  },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
   },
   "timeline": {
     "version": "0.83.0",
@@ -784,8 +784,8 @@
     "hash": "b271897b3d03b1d5"
   },
   "agent-skill": {
-    "version": "0.81.0",
-    "hash": "af6aa1f68ce81bae"
+    "version": "0.85.0",
+    "hash": "2ad2101d9c0288ca"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",

@@ -2,6 +2,14 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **Docs:** pages that disagreed with the code now say what it does. Fields on a card are filled with no edge (colour, accessibility, design-language, the theme comment). Point Cloud, Geo Map and Robot Model have their own notes back, and Geo Map's repeated lines are gone. Robot Map handles are 44 px and scans are ink. A single number is a `metric-card`, a licence tier a `tier-badge`, a page you cannot open the `status-pages` block, settings links an `item`, typed picking an `autocomplete`. The stop's label reaches 7:1 in high contrast, all five brand tokens are listed, and the motion page's expand demo is named for what it does. `llms.txt` gives the weekly minor limit its condition.
+- **`status-eyebrow` 0.85.0:** the description names a waiting glyph's blue among the colours.
+- **`log-viewer` 0.85.0:** `maxLines` says 100,000 lines stay smooth, the count the docs show.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

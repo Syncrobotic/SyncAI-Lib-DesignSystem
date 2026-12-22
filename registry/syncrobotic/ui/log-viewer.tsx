@@ -1,4 +1,4 @@
-// @syncrobotic/log-viewer v0.73.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
+// @syncrobotic/log-viewer v0.85.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
 "use client"
 
 import * as React from "react"
@@ -515,7 +515,7 @@ type Props = {
   buffer?: LogBuffer
   /** `append`, `clear` and `jumpToLatest`, for a stream that should not go through React state. */
   ref?: React.Ref<LogViewerHandle>
-  /** The most lines kept; the oldest are dropped. Default 10,000. Up to about 200,000 stay smooth. */
+  /** The most lines kept; the oldest are dropped. Default 10,000. 100,000 stay smooth (the docs' story shows it). */
   maxLines?: number
   /** The levels shown at first. Default all. */
   defaultLevels?: readonly LogLevel[]

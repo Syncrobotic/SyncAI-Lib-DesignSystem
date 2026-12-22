@@ -15,7 +15,7 @@ const principles = [
   {
     n: "02",
     title: "One meaning per colour",
-    body: "Grey and ink for every state, busy or idle. Blue for a process someone is waiting on (a progress bar, a stage running, a command being sent). Amber means attention, red means needs someone now: stopped, failed. Green means it just worked. Brand expression lives in neutral contrast, not in hue.",
+    body: "Grey and ink for every state, busy or idle. Blue for a process someone is waiting on (a progress bar, a stage running, a command being sent). Amber means attention, red means needs someone now: stopped, failed. Green means it just worked. A product's brand swaps only the five brand tokens; these meanings stay.",
     rule: "Status colours come in pairs: `text-info` on `bg-info-subtle`.",
   },
   {

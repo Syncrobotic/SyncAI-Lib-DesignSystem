@@ -70,8 +70,8 @@ export function MotionPatterns() {
       </Card>
 
       <Card
-        title="Sheet"
-        token={`patterns.sheet · ${ms(duration.sheet)}`}
+        title="Expand / collapse"
+        token={`patterns.expand · ${ms(duration.base)}`}
         action={
           <button type="button" className={button} aria-expanded={sheet} onClick={() => setSheet((v) => !v)}>
             {sheet ? "Close" : "Open"}
@@ -87,7 +87,7 @@ export function MotionPatterns() {
                 initial="hidden"
                 animate="shown"
                 exit="hidden"
-                variants={patterns.sheet}
+                variants={patterns.expand}
                 className="overflow-hidden"
               >
                 <div className="flex flex-col gap-1 border-t border-border px-4 py-2 text-xs text-muted-foreground">
