@@ -1,4 +1,4 @@
-// @syncrobotic/settings-billing v0.73.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
+// @syncrobotic/settings-billing v0.85.0 · update: npx shadcn add @syncrobotic/settings-billing --overwrite
 "use client"
 
 import * as React from "react"
@@ -212,20 +212,20 @@ export function invoiceStatusText(
   return invoice.status === "due" ? labels.due(due) : labels.overdueSince(due)
 }
 
-/** A part of the billing page: inside a card its title is the card's (`surface`), between the cards it is the page's. */
+/** A part of the billing page: inside a card its title is the card's (`sm`), between the cards it is the page's. */
 function Subsection({
   title,
   aside,
   count,
   locale,
-  variant = "surface",
+  size = "sm",
   children,
 }: {
   title: string
   aside?: React.ReactNode
   count?: number
   locale?: string
-  variant?: "page" | "surface"
+  size?: "sm" | "md"
   children: React.ReactNode
 }) {
   const id = React.useId()
@@ -234,7 +234,7 @@ function Subsection({
       <SectionHeader
         id={id}
         as="h3"
-        variant={variant}
+        size={size}
         title={title}
         count={count}
         locale={locale}
@@ -524,7 +524,7 @@ export function SettingsBillingContent({
 
           <Subsection
             title={l.invoices}
-            variant="page"
+            size="md"
             count={invoices.total > 0 ? invoices.total : undefined}
             locale={locale}
           >

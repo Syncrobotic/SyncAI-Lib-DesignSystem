@@ -37,7 +37,7 @@ function Devices() {
 function Panel({ title = "Devices", count, children }: { title?: string; count?: number; children: React.ReactNode }) {
   return (
     <Card className="w-full max-w-md gap-3">
-      <SectionHeader variant="surface" title={title} count={count} />
+      <SectionHeader size="sm" title={title} count={count} />
       {children}
     </Card>
   )

@@ -7409,7 +7409,7 @@
       "name": "section-header",
       "type": "registry:ui",
       "title": "Section header",
-      "description": "A section heading at page level (16 px bold, outside cards) or surface level (14 px medium, inside one), with an optional count, a line and actions; `as` sets the heading level.",
+      "description": "A section heading at page level (`md`, 16 px bold, outside cards) or inside a surface (`sm`, 14 px medium), with an optional count, a line and actions; `as` sets the heading level.",
       "registryDependencies": [
         "@syncrobotic/cn",
         "@syncrobotic/format-number"
@@ -7422,8 +7422,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: variant, in favour of size, the kit's size names: \"page\" is \"md\" (the default), \"surface\" is \"sm\". It draws the same and goes in the next minor release; size wins when both are given. The root writes data-size, and data-variant (page or surface) until then."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -12497,10 +12502,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -13771,8 +13781,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The design language names SectionHeader size=\"sm\" for a title inside a surface."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",
@@ -16368,10 +16383,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Section titles use SectionHeader size instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17296,10 +17316,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -19692,10 +19717,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -19995,8 +20025,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The heading uses SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -20067,10 +20102,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

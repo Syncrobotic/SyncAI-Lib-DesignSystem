@@ -2,6 +2,20 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`section-header` 0.85.0:** `variant`, in favour of `size`, because `"page"` and `"surface"` named a place and the kit's parts take size names. `"page"` is `md` (the default, 16 px bold), `"surface"` is `sm` (14 px medium). It draws the same until the next minor release; `size` wins when both are given. The root writes `data-size`, and keeps writing `data-variant` (`page` or `surface`) until then, so existing selectors still match. Migrate: `variant="surface"` → `size="sm"`; drop `variant="page"`. The `portal-to-kit` codemod writes `size="sm"`.
+
+### Changed
+
+- **`agent-run-gate`, `agent-tool-permissions`, `map-workspace`, `users-invitations`, `settings-billing`, `citations` 0.85.0:** use Section Header's `size`; nothing looks different.
+
+### Docs
+
+- `agent-skill` 0.85.0: the design language names `SectionHeader size="sm"` for a title inside a surface.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

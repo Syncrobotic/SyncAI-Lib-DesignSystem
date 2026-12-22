@@ -1,4 +1,4 @@
-// @syncrobotic/users-invitations v0.73.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
+// @syncrobotic/users-invitations v0.85.0 · update: npx shadcn add @syncrobotic/users-invitations --overwrite
 "use client"
 
 import * as React from "react"
@@ -242,7 +242,7 @@ export function UsersInvitationsContent({
             onSubmit={(e) => void send(e)}
             className="flex flex-col gap-3 rounded-md bg-card p-4 ring-1 ring-border"
           >
-            <SectionHeader variant="surface" as="h2" title={l.inviteTitle} />
+            <SectionHeader size="sm" as="h2" title={l.inviteTitle} />
             <div className="grid items-start gap-3 sm:grid-cols-[1fr_12rem_auto]">
               <Field label={l.email} error={fieldError}>
                 <Input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
