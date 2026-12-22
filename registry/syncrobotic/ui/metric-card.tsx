@@ -127,6 +127,7 @@ export function MetricCard({
       data-status={status && caption && !loading && !missing ? status : undefined}
       // Deprecated: data-tone repeats data-status; it goes in the next minor release.
       data-tone={status && caption && !loading && !missing ? status : undefined}
+      data-loading={loading ? "" : undefined}
       aria-busy={loading || undefined}
       // In a MetricGrid each card takes two of the grid's rows (subgrid): its head (label, change, value) and its caption.
       // The heads of a row share one height and each value sits at the bottom of its head, so a label on two lines or a

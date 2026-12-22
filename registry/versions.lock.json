@@ -253,11 +253,11 @@
   },
   "meter": {
     "version": "0.85.0",
-    "hash": "a6173a6dd94a18d7"
+    "hash": "b01e1f2f6619c16e"
   },
   "metric-card": {
     "version": "0.85.0",
-    "hash": "e7a668541d7f988b"
+    "hash": "094b1c43ce582089"
   },
   "banner": {
     "version": "0.64.0",
@@ -333,7 +333,7 @@
   },
   "attitude": {
     "version": "0.85.0",
-    "hash": "d790086d7b8d6fc4"
+    "hash": "359fd85596fa3a40"
   },
   "tabs": {
     "version": "0.73.0",

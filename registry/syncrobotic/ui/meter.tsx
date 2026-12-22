@@ -163,6 +163,7 @@ export function Meter({
       aria-valuemax={max}
       aria-valuetext={`${text}${said}`}
       data-slot="meter"
+      data-inline={inline ? "" : undefined}
       data-status={tone}
       // Deprecated: data-tone repeats data-status (a status, so `normal`); it goes in the next minor release.
       data-tone={tone}

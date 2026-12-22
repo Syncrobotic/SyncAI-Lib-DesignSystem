@@ -603,6 +603,7 @@ export function AttitudeIndicator({
       role="group"
       aria-label={label}
       data-slot="attitude"
+      data-size={size}
       data-state={state}
       data-status={worst}
       // Deprecated: data-tone repeats data-status (a status, so `normal`); it goes in the next minor release.
@@ -1186,6 +1187,7 @@ export function Gauge({
   return (
     <div
       data-slot="gauge"
+      data-size={size}
       data-status={tone}
       data-tone={tone}
       data-state={stale ? "stale" : shown === undefined ? "waiting" : "live"}
