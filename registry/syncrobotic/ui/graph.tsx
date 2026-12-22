@@ -1,4 +1,4 @@
-// @syncrobotic/graph v0.64.0 · update: npx shadcn add @syncrobotic/graph --overwrite
+// @syncrobotic/graph v0.85.0 · update: npx shadcn add @syncrobotic/graph --overwrite
 "use client"
 
 import * as React from "react"
@@ -900,7 +900,8 @@ export function GraphList({
                 <Link
                   data-slot="graph-list-link"
                   href={n.href}
-                  className="rounded-2xs text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  // The row's padding takes the target to 36 px without moving the line.
+                  className="relative rounded-2xs text-sm font-medium underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {n.label}
                 </Link>

@@ -2,6 +2,15 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **`graph`, `citations` 0.85.0:** a node's link in the list and a source's link are 36 px targets, reaching into their row's padding; nothing moves.
+- **`radial-chart-battery` 0.85.0:** a low battery's ring takes `warning-mark`, as small marks do; the description no longer names a critical state it never had.
+- **`island`, `syncrobotic-theme` 0.85.0:** comments that said more than the code. `IslandNotice` never dismisses itself (the app removes it); warning text reaches 4.6:1 on a selected row, not 4.8.
+- **Docs:** Inline Edit's keyboard table and rules cover `multiline`: Enter makes a new line, ⌘/Ctrl+Enter saves, and an empty note may be saved.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

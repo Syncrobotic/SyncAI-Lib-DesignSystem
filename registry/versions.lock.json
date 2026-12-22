@@ -1,7 +1,7 @@
 {
   "syncrobotic-theme": {
-    "version": "0.84.0",
-    "hash": "3f2ca0ac56dffeaf"
+    "version": "0.85.0",
+    "hash": "b48f8b23255e2e66"
   },
   "cn": {
     "version": "0.53.0",
@@ -120,8 +120,8 @@
     "hash": "bffdfd43678a4a2f"
   },
   "island": {
-    "version": "0.73.0",
-    "hash": "ec37f46ebd6cfbbe"
+    "version": "0.85.0",
+    "hash": "e1a0eb0cc4559403"
   },
   "list": {
     "version": "0.64.0",
@@ -303,10 +303,6 @@
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
   },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
-  },
   "scope-picker": {
     "version": "0.73.0",
     "hash": "eabb786882b341d0"
@@ -372,8 +368,8 @@
     "hash": "c83da2d404a114a5"
   },
   "graph": {
-    "version": "0.64.0",
-    "hash": "643415516a5444f1"
+    "version": "0.85.0",
+    "hash": "1910ee21bba926c7"
   },
   "robot-map": {
     "version": "0.83.0",
@@ -631,6 +627,10 @@
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
   },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
+  },
   "timeline": {
     "version": "0.83.0",
     "hash": "8f6c77d3f22b7cfe"
@@ -848,8 +848,8 @@
     "hash": "1b992385a9daf6e2"
   },
   "radial-chart-battery": {
-    "version": "0.64.0",
-    "hash": "dbf6f8727b35c05b"
+    "version": "0.85.0",
+    "hash": "730356458973aea1"
   },
   "radial-chart-goal": {
     "version": "0.64.0",
@@ -1156,8 +1156,8 @@
     "hash": "c905c12670bfc966"
   },
   "citations": {
-    "version": "0.73.0",
-    "hash": "381c9b838834f2e4"
+    "version": "0.85.0",
+    "hash": "5290d3b460056925"
   },
   "agent-tool-permissions": {
     "version": "0.73.0",

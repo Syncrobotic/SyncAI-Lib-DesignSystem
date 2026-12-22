@@ -1,4 +1,4 @@
-/* @syncrobotic/syncrobotic-theme v0.84.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
+/* @syncrobotic/syncrobotic-theme v0.85.0 · update: npx shadcn add @syncrobotic/syncrobotic-theme --overwrite */
 /* SYNCROBOTIC theme: tokens for shadcn/ui on Tailwind CSS v4.
    Install: in globals.css, @import this file after @import "tailwindcss", then delete the :root / .dark / @theme inline
    blocks shadcn init generated. Light is :root and the default; dark is class="dark" on <html> (offer ThemeToggle).
@@ -46,8 +46,8 @@
   --success: #166748;
   --success-subtle: #e0eee7;
   /* Warning and danger are told apart by hue and by lightness, so they stay apart for colour-blind eyes (deutan ΔE 10.8
-     light, 21.6 dark) and at a glance (ΔE 16 and 29). Both reach 4.8:1 or more as text on every surface they sit on:
-     the page, the card, a muted tile or a selected row, and their own tint. */
+     light, 21.6 dark) and at a glance (ΔE 16 and 29). Both reach 4.6:1 or more as text on every surface they sit on:
+     the page, the card, a muted tile, a selected row (the lowest, warning 4.64:1) and their own tint. */
   --warning: #7c5200;
   --warning-subtle: #f4ecda;
   /* A warning drawn as a small fill, not text: a bar segment, a dot. --warning sits at the lightness of --success, so at

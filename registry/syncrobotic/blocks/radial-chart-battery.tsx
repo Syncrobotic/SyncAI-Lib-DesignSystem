@@ -1,4 +1,4 @@
-// @syncrobotic/radial-chart-battery v0.64.0 · update: npx shadcn add @syncrobotic/radial-chart-battery --overwrite
+// @syncrobotic/radial-chart-battery v0.85.0 · update: npx shadcn add @syncrobotic/radial-chart-battery --overwrite
 "use client"
 
 import * as React from "react"
@@ -57,10 +57,10 @@ const robots = [
   { id: "9E37", battery: 12 },
   { id: "1715", battery: 27 },
 ]
-const tone = (v: number) => (v < 15 ? "stroke-warning" : "stroke-foreground")
+const tone = (v: number) => (v < 15 ? "stroke-warning-mark" : "stroke-foreground")
 
 /**
- * Battery per robot as rings, neutral until low or critical, the number always in the middle. Below 15 % it turns
+ * Battery per robot as rings, neutral until low, the number always in the middle. Below 15 % it turns
  * warning (never danger), with the warning shape and word under it.
  */
 export function RadialChartBattery() {
