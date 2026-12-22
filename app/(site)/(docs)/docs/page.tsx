@@ -67,7 +67,7 @@ export default function FoundationsPage() {
             {
               href: "/docs/upgrading#status",
               k: "Stable by evidence",
-              d: "Stable items break only after a Deprecated release; at most one minor release a week.",
+              d: "Stable items break only after a Deprecated release; at most one minor release a week once a product follows the releases.",
             },
             {
               href: "/docs/choosing/messages",
