@@ -23,7 +23,7 @@ export const tiers: Record<
   {
     label: string
     variant: "default" | "outline"
-    /** Deprecated: read `variant`, which says the same with Badge's names (`neutral` is `default`). */
+    /** @deprecated Read `variant`, which says the same with Badge's names (`neutral` is `default`). Still there until the next minor release. */
     tone: "neutral" | "outline"
   }
 > = {

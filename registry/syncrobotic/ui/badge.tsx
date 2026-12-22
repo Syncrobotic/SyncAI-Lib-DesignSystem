@@ -21,7 +21,7 @@ const badgeStyles = cva(
 type BadgeVariant = {
   /** `default`, a grey tag, or `outline`. */
   variant?: "default" | "outline" | null
-  /** Deprecated: a badge has no tones; `tone="outline"` still draws the outline, use `variant="outline"`. */
+  /** @deprecated Use `variant`: a badge has no tones; `tone="outline"` still draws the outline. Still works until the next minor release. */
   tone?: "neutral" | "outline" | null
 }
 

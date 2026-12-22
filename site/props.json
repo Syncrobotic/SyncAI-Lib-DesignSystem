@@ -1755,7 +1755,7 @@
     {
      "name": "tone",
      "type": "\"neutral\" | \"outline\" | null",
-     "description": "Deprecated: a badge has no tones; `tone=\"outline\"` still draws the outline, use `variant=\"outline\"`."
+     "description": "Deprecated: Use `variant`: a badge has no tones; `tone=\"outline\"` still draws the outline. Still works until the next minor release."
     },
     {
      "name": "asChild",
