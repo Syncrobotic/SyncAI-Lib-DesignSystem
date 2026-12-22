@@ -1956,7 +1956,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is always the outline. The old name still draws the same and goes in the next minor release. Adds `data-tone=\"danger\"`."
+            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words without an edge on a ghost, never a fill. The old name still draws the same and goes in the next minor release. Adds `data-tone`."
           },
           {
             "version": "0.81.0",
@@ -11881,7 +11881,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same."
           },
           {
             "version": "0.83.0",

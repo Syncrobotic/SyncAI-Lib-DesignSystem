@@ -166,7 +166,8 @@ describe("DeviceDetailContent", () => {
     expect(screen.getAllByText("Does not report").length).toBeGreaterThan(0)
     expect(screen.getByText("Air-gapped: its correct, permanent state")).toBeTruthy()
     expect(screen.getByText(/never checks in\. That is its correct, permanent state/)).toBeTruthy()
-    expect(container.querySelector("[data-tone]")).toBeNull()
+    // Buttons say data-tone="neutral"; nothing here carries a colour.
+    expect(container.querySelector("[data-tone]:not([data-tone=neutral])")).toBeNull()
     // The copy button keeps its failure icon in the DOM, hidden until a copy fails.
     expect(container.querySelector(".text-danger:not(.opacity-0), .text-warning:not(.opacity-0)")).toBeNull()
     expect(container.querySelector("[data-slot=heartbeat-strip]")).toBeNull()

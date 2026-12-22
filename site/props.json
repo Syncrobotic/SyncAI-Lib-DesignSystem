@@ -1960,7 +1960,7 @@
     {
      "name": "tone",
      "type": "\"neutral\" | \"danger\"",
-     "description": "`neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is always the danger outline, whatever the variant: solid red belongs to the emergency stop alone."
+     "description": "`neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is the danger outline, or danger words without an edge on a ghost; never a fill, since solid red belongs to the emergency stop alone, so on primary, secondary or link it is the outline."
     },
     {
      "name": "variant",

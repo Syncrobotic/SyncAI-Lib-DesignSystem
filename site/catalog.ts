@@ -659,7 +659,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "actions", prefix: "Button" },
     rules: [
       "One primary button per view. Primary is neutral high contrast, never blue or red.",
-      'A destructive action is `tone="danger"`: a danger outline and text, whatever the variant. Solid red belongs to the emergency stop alone.',
+      'A destructive action is `tone="danger"`: a danger outline and text, or danger words without an edge with `variant="ghost"` (in a row, a rail or a menu), never a fill. Solid red belongs to the emergency stop alone.',
       "44 px is the default. 36 px (sm) is for a mouse only: on a touch screen it is 44 px by itself. 48 px for a page's main action.",
       "Name the result (“Delete route”), not the mechanism (“OK”, “Submit”).",
       "Disabled says why, next to it or in the hint (“Robot offline: cannot dispatch”). Its words stay readable: filled buttons become a grey block; outline and danger keep their outline with text-disabled; never opacity.",

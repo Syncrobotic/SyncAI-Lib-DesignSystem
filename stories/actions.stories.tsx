@@ -55,6 +55,21 @@ export const ButtonWithIcon: S = {
   ),
 }
 
+/**
+ * Danger is an outline on its own, and danger words without an edge on a ghost, where a row or a menu would be loud with
+ * a box on every line. Never a fill: solid red is the emergency stop's.
+ */
+export const ButtonDanger: S = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button tone="danger">Delete route</Button>
+      <Button tone="danger" variant="ghost">
+        <Trash2 aria-hidden="true" /> Remove from fleet
+      </Button>
+    </div>
+  ),
+}
+
 /** Disabled says why, next to it, and the button points at the reason so a screen reader reads it too. */
 export const ButtonStates: S = {
   render: () => (

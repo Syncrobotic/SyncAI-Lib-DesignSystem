@@ -22,9 +22,12 @@ const buttonStyles = cva(
         // Without a surface, disabled stays without one: solid disabled ink, no grey block that could read as selected.
         ghost:
           "hover:bg-accent hover:text-accent-foreground disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled",
-        // The look of tone="danger" (and of the deprecated variant="destructive").
+        // The look of tone="danger" on an outline (and of the deprecated variant="destructive").
         destructive:
           "bg-transparent text-danger ring-1 ring-danger ring-inset hover:bg-danger-subtle disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled disabled:not-aria-busy:ring-border aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:ring-border",
+        // tone="danger" on a ghost: danger words, the danger tint on hover and focus, no edge (a row's or a rail's delete).
+        "danger-ghost":
+          "text-danger hover:bg-danger-subtle hover:text-danger focus-visible:bg-danger-subtle disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled",
         // A link reads as a link by its underline, not by colour: blue is for a process someone is waiting on.
         link: "text-foreground underline decoration-muted-foreground underline-offset-4 hover:decoration-foreground disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled",
       },
@@ -42,14 +45,19 @@ const buttonStyles = cva(
 
 /** What the button looks like (`variant`) and what it means (`tone`). */
 export type ButtonTone = {
-  /** `neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is always the danger
-   *  outline, whatever the variant: solid red belongs to the emergency stop alone. */
+  /** `neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is the danger outline,
+   *  or danger words without an edge on a ghost; never a fill, since solid red belongs to the emergency stop alone, so
+   *  on primary, secondary or link it is the outline. */
   tone?: "neutral" | "danger"
   /** `"destructive"` is deprecated: it still draws the danger outline; use `tone="danger"`. */
   variant?: "primary" | "secondary" | "outline" | "ghost" | "link" | "destructive" | null
 }
 
 type ButtonSize = VariantProps<typeof buttonStyles>["size"]
+
+/** The look a tone and a variant draw: danger is an outline, or words alone on a ghost, never a fill. */
+const look = ({ tone, variant }: ButtonTone) =>
+  tone !== "danger" ? variant : variant === "ghost" ? ("danger-ghost" as const) : ("destructive" as const)
 
 /** The button's classes, for an element that looks like a button but is not a Button (a link, a dialog's action). */
 export function buttonVariants({
@@ -58,7 +66,7 @@ export function buttonVariants({
   size,
   className,
 }: ButtonTone & { size?: ButtonSize; className?: string } = {}) {
-  return buttonStyles({ variant: tone === "danger" ? "destructive" : variant, size, className })
+  return buttonStyles({ variant: look({ tone, variant }), size, className })
 }
 
 export type ButtonProps = React.ComponentProps<"button"> &
@@ -129,10 +137,9 @@ export function Button({
   return (
     <Comp
       data-slot="button"
-      // Only danger carries a tone: across the kit, data-tone marks what has colour.
-      data-tone={tone === "danger" || variant === "destructive" ? "danger" : undefined}
+      data-tone={tone === "danger" || variant === "destructive" ? "danger" : "neutral"}
       className={cn(
-        buttonStyles({ variant: tone === "danger" ? "destructive" : variant, size }),
+        buttonStyles({ variant: look({ tone, variant }), size }),
         loading && !asChild && (iconOnly ? cn("relative", hideOnSpin) : "relative"),
         loading && !asChild && !iconOnly && "has-[>[role=status]]:[&>[data-slot=button-label]]:invisible",
         className,

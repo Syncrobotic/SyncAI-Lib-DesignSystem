@@ -85,10 +85,10 @@ describe("Button tone", () => {
     expect(danger.className.split(" ")).not.toContain("bg-danger")
     expect(danger.dataset.tone).toBe("danger")
     expect(screen.getByRole("button", { name: "Old" }).dataset.tone).toBe("danger")
-    expect(screen.getByRole("button", { name: "Plain" }).dataset.tone).toBeUndefined()
+    expect(screen.getByRole("button", { name: "Plain" }).dataset.tone).toBe("neutral")
   })
 
-  it("draws danger as the outline whatever the variant: solid red is the emergency stop's", () => {
+  it("draws danger as the outline on a filled variant: solid red is the emergency stop's", () => {
     render(
       <>
         <Button tone="danger" variant="outline">
@@ -102,5 +102,21 @@ describe("Button tone", () => {
     const wipe = screen.getByRole("button", { name: "Wipe" })
     expect(wipe.className).toBe(screen.getByRole("button", { name: "Delete" }).className)
     expect(wipe.className).not.toContain("bg-primary")
+  })
+
+  it("draws danger on a ghost as danger words without an edge", () => {
+    render(
+      <Button tone="danger" variant="ghost">
+        Remove
+      </Button>,
+    )
+    const b = screen.getByRole("button", { name: "Remove" })
+    const c = b.className.split(" ")
+    expect(c).toEqual(
+      expect.arrayContaining(["text-danger", "hover:bg-danger-subtle", "focus-visible:bg-danger-subtle"]),
+    )
+    expect(c).not.toContain("ring-danger")
+    expect(c).not.toContain("hover:bg-accent")
+    expect(b.dataset.tone).toBe("danger")
   })
 })

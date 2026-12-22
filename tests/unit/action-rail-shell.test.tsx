@@ -214,7 +214,7 @@ describe("ActionRailShell danger primary", () => {
       disabledReason: "No camera confirms it yet.",
     })
     const b = button("Confirm fire and alert")
-    expect(b.hasAttribute("data-tone")).toBe(false)
+    expect(b.getAttribute("data-tone")).toBe("neutral")
     expect(b.className).not.toMatch(/danger/)
     expect(classes(b)).toContain("bg-primary")
     expect(b.getAttribute("aria-describedby")).toBeTruthy()
@@ -225,7 +225,7 @@ describe("ActionRailShell danger primary", () => {
 
   it("changes nothing without tone", () => {
     rail({ label: "Start patrol" }, [{ label: "Dismiss", tone: "danger" }, { label: "Help" }])
-    expect(button("Start patrol").hasAttribute("data-tone")).toBe(false)
+    expect(button("Start patrol").getAttribute("data-tone")).toBe("neutral")
     expect(classes(button("Start patrol"))).toContain("bg-primary")
     expect(button("Start patrol").className).not.toMatch(/danger/)
     expect(button("Help").className).not.toMatch(/danger/)
