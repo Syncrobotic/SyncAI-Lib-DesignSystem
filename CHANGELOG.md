@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- **Choosing, catalog, `agent-skill` 0.85.0:** SegmentedControl may be saved with its form when its two to four choices are short words that need no explaining (Now / Later, Auto / Ask / Blocked), as the catalog and two blocks already did; RadioGroup is for options whose words need reading or a line each. The checklist names the one exception to 36 px mouse targets: marks along a track, such as a media timeline's markers, may be 24 px when the same action is offered full size elsewhere.
+- **Choosing, catalog, `agent-skill` 0.85.0:** SegmentedControl may be saved with its form when its two to four choices are short words that need no explaining (Now / Later, Auto / Ask / Blocked), as the catalog and two blocks already did; RadioGroup is for options whose words need reading or a line each. The checklist names where a mouse target may be 24 px (WCAG 2.5.8's minimum) instead of 36: where 36 would cover a neighbour or move the text around it, such as marks along a track or inline in a sentence, a dense strip's segments, an editor's gutter, a shape's handles and a checklist's boxes. On touch it is still 44. design-language calls `--h-md` the minimum on touch.
 
 ## 0.84.0 · 2026-12-10
 

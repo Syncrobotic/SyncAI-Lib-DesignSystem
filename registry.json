@@ -13776,7 +13776,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "The checklist names the one exception to 36 px mouse targets: marks along a track (a media timeline's markers) may be 24 px when the same action is offered full size elsewhere."
+            "note": "The checklist names where a mouse target may be 24 px instead of 36: where 36 would cover a neighbour or move text (track marks, inline marks, dense strips, gutters, handles, checklist boxes); 44 on touch still."
           },
           {
             "version": "0.81.0",
