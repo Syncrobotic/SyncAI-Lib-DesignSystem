@@ -52,7 +52,11 @@ export function PageHeader({
   // On a phone they wrap under the title as before, and the line keeps its own height, so nothing is added above it.
   const line = small && actions ? "sm:min-h-(--h-md) sm:items-center" : undefined
   return (
-    <header data-slot="page-header" className={cn("flex flex-col gap-3 pb-6", className)}>
+    <header
+      data-slot="page-header"
+      data-size={small ? "sm" : "lg"}
+      className={cn("flex flex-col gap-3 pb-6", className)}
+    >
       {breadcrumb}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className={cn("flex max-w-3xl min-w-0 flex-col gap-2", line && "sm:flex-1")}>

@@ -56,3 +56,19 @@ describe("size takes the scale's names, and the old place names still draw the s
     expect(state("sm")).not.toBe(state("md"))
   })
 })
+
+describe("data-size and data-variant are on the root by default", () => {
+  it("writes the scale name, whichever name was passed", () => {
+    const attr = (el: React.ReactElement, slot: string, name: string) => {
+      const { container } = render(el)
+      const v = container.querySelector(`[data-slot="${slot}"]`)?.getAttribute(name)
+      cleanup()
+      return v
+    }
+    expect(attr(<PageHeader title="Datasets" />, "page-header", "data-size")).toBe("lg")
+    expect(attr(<PageHeader size="shell" title="Datasets" />, "page-header", "data-size")).toBe("sm")
+    expect(attr(<DataState state="loading" />, "data-state", "data-size")).toBe("md")
+    expect(attr(<DataState size="inline" state="loading" />, "data-state", "data-size")).toBe("sm")
+    expect(attr(<EmptyState icon={Inbox} title="No runs" />, "empty-state", "data-variant")).toBe("default")
+  })
+})

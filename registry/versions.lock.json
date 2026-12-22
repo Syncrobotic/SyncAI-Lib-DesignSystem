@@ -277,11 +277,11 @@
   },
   "empty-state": {
     "version": "0.85.0",
-    "hash": "017beaf4692f6a86"
+    "hash": "16c951657c3e7fe1"
   },
   "data-state": {
     "version": "0.85.0",
-    "hash": "b24327ed309f9274"
+    "hash": "0bf6afb359cd7960"
   },
   "permission-gate": {
     "version": "0.64.0",
@@ -453,7 +453,7 @@
   },
   "page-header": {
     "version": "0.85.0",
-    "hash": "be6b150d80d70372"
+    "hash": "e20d28268846c794"
   },
   "section-header": {
     "version": "0.64.0",

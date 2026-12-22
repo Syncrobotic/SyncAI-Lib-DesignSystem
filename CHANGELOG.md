@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Deprecated
 
-- **`page-header`, `empty-state`, `data-state` 0.85.0:** `size` named a place, not a size: Page Header's `"page"` and `"shell"`, and Empty State's and Data State's `"panel"` and `"inline"`. They take the kit's size names now: `lg` (Page Header's default) and `sm`; `md` (the default) and `sm`. The old names still draw the same until the next minor release. Empty State's `data-size` says the name passed; with none it stays `panel` (or `inline` for an overlay) while the old names are deprecated, so existing selectors still match. Migrate: `size="shell"` → `size="sm"`; `size="inline"` → `size="sm"`; drop `size="page"` and `size="panel"`.
+- **`page-header`, `empty-state`, `data-state` 0.85.0:** `size` named a place, not a size: Page Header's `"page"` and `"shell"`, and Empty State's and Data State's `"panel"` and `"inline"`. They take the kit's size names now: `lg` (Page Header's default) and `sm`; `md` (the default) and `sm`. The old names still draw the same until the next minor release. Empty State's `data-size` says the name passed; with none it stays `panel` (or `inline` for an overlay) while the old names are deprecated, so existing selectors still match. Page Header and Data State now write `data-size` with the new name (`lg`/`sm`, `md`/`sm`), and Empty State writes `data-variant="default"` when no variant is passed. Migrate: `size="shell"` → `size="sm"`; `size="inline"` → `size="sm"`; drop `size="page"` and `size="panel"`.
 
 ### Changed
 

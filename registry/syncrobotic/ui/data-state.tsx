@@ -202,6 +202,7 @@ export function DataState({
     <div
       data-slot="data-state"
       data-state={state}
+      data-size={small ? "sm" : "md"}
       aria-busy={state === "loading" || retrying || undefined}
       className={cn("relative flex min-w-0 flex-col gap-3", className)}
     >
