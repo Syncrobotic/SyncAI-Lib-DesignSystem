@@ -1,4 +1,4 @@
-// @syncrobotic/project-members v0.73.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
+// @syncrobotic/project-members v0.85.0 · update: npx shadcn add @syncrobotic/project-members --overwrite
 "use client"
 
 import * as React from "react"
@@ -46,6 +46,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/registry/syncrobotic/ui/table"
+import { toast } from "@/registry/syncrobotic/ui/toast"
 
 // A project's members: the owner's row, roles changed in place within the viewer's own permissions, and ownership
 // handed to an existing member, who must accept.
@@ -75,6 +76,7 @@ export type ProjectMembersLabels = {
   denied: string
   remove: string
   removed: (name: string) => string
+  undo: string
   transfer: string
   transferTitle: string
   transferBody: string
@@ -115,6 +117,7 @@ export const defaultProjectMembersLabels: ProjectMembersLabels = {
   denied: "You need the members:write permission. A project admin can grant it.",
   remove: "Remove from project",
   removed: (name) => `${name} removed`,
+  undo: "Undo",
   transfer: "Transfer ownership",
   transferTitle: "Transfer ownership",
   transferBody: "The project gets one new owner, who must already be a member. Nothing changes until they accept.",
@@ -160,7 +163,9 @@ export type ProjectMembersContentProps = {
   canAssign?: (role: ProjectRole) => boolean
   currentUserId?: string
   onRoleChange: (member: ProjectMember, roleId: string) => Promise<void>
+  /** With `onRestore`, the toast after removing offers Undo. Mount a Toaster once in your app. */
   onRemove?: (member: ProjectMember) => Promise<void>
+  onRestore?: (member: ProjectMember) => Promise<void>
   /** Starts a handover; run it through your step-up. Shown to the owner only. */
   onTransfer?: (transfer: ProjectOwnershipTransfer) => Promise<void>
   pendingTransfer?: PendingOwnershipTransfer | null
@@ -190,6 +195,7 @@ export function ProjectMembersContent({
   currentUserId,
   onRoleChange,
   onRemove,
+  onRestore,
   onTransfer,
   pendingTransfer,
   onCancelTransfer,
@@ -233,6 +239,14 @@ export function ProjectMembersContent({
       setFailure(say(e))
       return false
     }
+  }
+
+  const remove = async (u: ProjectMember) => {
+    if (!onRemove || !(await run(() => onRemove(u)))) return
+    toast({
+      title: l.removed(u.name || u.email),
+      action: onRestore ? { label: l.undo, onClick: () => void run(() => onRestore(u)) } : undefined,
+    })
   }
 
   const transfer = async () => {
@@ -404,7 +418,7 @@ export function ProjectMembersContent({
                             mode="disabled"
                             reason={mayWrite ? l.locked : l.denied}
                           >
-                            <DropdownMenuItem destructive onSelect={() => void run(() => onRemove(u))}>
+                            <DropdownMenuItem destructive onSelect={() => void remove(u)}>
                               {l.remove}
                             </DropdownMenuItem>
                           </PermissionGate>

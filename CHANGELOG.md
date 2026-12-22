@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **`fleet-table` 0.85.0:** Remove from fleet acted at once. It now asks first in an AlertDialog that names the robot, as the choosing guide puts a removal; Keep robot removes nothing. New labels `removeTitle`, `removeBody`, `removeConfirm` and `keep` (also in `labels-zh-tw` 0.85.0).
+- **`project-members` 0.85.0:** removing a member said nothing. A toast now names who was removed and, given `onRestore`, offers Undo, as `users-roles` does. New label `undo`. Mount a Toaster once in your app.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

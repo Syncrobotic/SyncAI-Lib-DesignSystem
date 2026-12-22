@@ -1,4 +1,4 @@
-// @syncrobotic/labels-zh-tw v0.84.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
+// @syncrobotic/labels-zh-tw v0.85.0 · update: npx shadcn add @syncrobotic/labels-zh-tw --overwrite
 // The kit's words in Traditional Chinese (Taiwan): one typed labels object per component that takes `labels`, with
 // numbers and units formatted as in the English defaults. Pass each to its component
 // (`<DataGrid labels={dataGridLabels} />`), with `locale="zh-TW"` where it formats numbers, days or times. It imports no
@@ -1610,6 +1610,10 @@ export const fleetTableLabels = {
   showOnMap: "在地圖上顯示",
   rename: "重新命名",
   remove: "從車隊移除",
+  removeTitle: (name: string) => `要將 ${name} 從車隊移除嗎？`,
+  removeBody: "它不會再出現在這個車隊和地圖上。要找回來，請重新加入。",
+  removeConfirm: "從車隊移除",
+  keep: "保留機器人",
   denied: "你需要 devices:write 權限，專案管理員可以授予。",
   noMatch: "沒有符合的機器人",
   noMatchBody: "換個名稱試試，或清除篩選條件。",
@@ -2282,6 +2286,7 @@ export const projectMembersLabels = {
   denied: "你需要 members:write 權限，專案管理員可以授予。",
   remove: "從專案移除",
   removed: (name: string) => `已移除 ${name}`,
+  undo: "復原",
   transfer: "移轉擁有權",
   transferTitle: "移轉擁有權",
   transferBody: "專案會有一位新的擁有者，對方必須已經是成員。在對方接受之前，什麼都不會改變。",

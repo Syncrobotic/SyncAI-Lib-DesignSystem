@@ -583,8 +583,13 @@
         }
       ],
       "meta": {
-        "version": "0.84.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Traditional Chinese for the fleet table's remove confirmation and the project members' Undo."
+          },
           {
             "version": "0.84.0",
             "date": "2026-12-10",
@@ -11282,6 +11287,7 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
+        "@syncrobotic/alert-dialog",
         "@syncrobotic/cn",
         "@syncrobotic/button",
         "@syncrobotic/dropdown-menu",
@@ -11309,10 +11315,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Remove from fleet asks first in an AlertDialog that names the robot; Keep robot removes nothing. New labels: removeTitle, removeBody, removeConfirm, keep."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -17747,6 +17758,7 @@
         "lucide-react@^1"
       ],
       "registryDependencies": [
+        "@syncrobotic/toast",
         "@syncrobotic/cn",
         "@syncrobotic/use-step-up",
         "@syncrobotic/format-number",
@@ -17773,10 +17785,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "After removing a member, a toast names them; with onRestore it offers Undo, as users-roles does. New label: undo."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",

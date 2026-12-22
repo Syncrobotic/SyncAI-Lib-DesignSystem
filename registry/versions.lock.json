@@ -44,8 +44,8 @@
     "hash": "e230f6d99935b598"
   },
   "labels-zh-tw": {
-    "version": "0.84.0",
-    "hash": "148b4a3ed0c7db68"
+    "version": "0.85.0",
+    "hash": "59898f8f09a73f84"
   },
   "ros": {
     "version": "0.81.0",
@@ -302,10 +302,6 @@
   "heartbeat-strip": {
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
-  },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
   },
   "scope-picker": {
     "version": "0.73.0",
@@ -631,6 +627,10 @@
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
   },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
+  },
   "timeline": {
     "version": "0.83.0",
     "hash": "8f6c77d3f22b7cfe"
@@ -660,8 +660,8 @@
     "hash": "418cb9ca75b91258"
   },
   "fleet-table": {
-    "version": "0.73.0",
-    "hash": "6ac8a061933b09e5"
+    "version": "0.85.0",
+    "hash": "86a7eb74ecf85d87"
   },
   "robot-status-card": {
     "version": "0.64.0",
@@ -1008,8 +1008,8 @@
     "hash": "bb239a9f6b4122b5"
   },
   "project-members": {
-    "version": "0.73.0",
-    "hash": "5838e52c8ee49e7b"
+    "version": "0.85.0",
+    "hash": "693195f1b68652b8"
   },
   "project-members-demo": {
     "version": "0.64.1",
