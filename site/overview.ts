@@ -1634,7 +1634,8 @@ export const overviews: Record<string, Overview> = {
   dialog: {
     use: [
       "Rename, a short form, a choice with two or three outcomes.",
-      'One camera, picture or map seen large over the page, with its actions (`size="media"`).',
+      'A form with two columns or a table (`width="lg"`).',
+      'One camera, picture or map seen large over the page, with its actions (`variant="media"`).',
     ],
     instead: [
       "Confirming something that cannot be undone: `alert-dialog`.",

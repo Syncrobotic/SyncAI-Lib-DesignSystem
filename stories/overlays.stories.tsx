@@ -118,6 +118,40 @@ const RenameDialog = ({ open }: { open?: boolean }) => (
 export const DialogDefault: S = { render: () => <RenameDialog /> }
 export const DialogOpen: S = { render: () => <RenameDialog open /> }
 
+// `width="lg"`, 672 px: a form whose fields sit in two columns.
+const ScheduleDialog = ({ open }: { open?: boolean }) => (
+  <Dialog defaultOpen={open}>
+    <DialogTrigger asChild>
+      <Button variant="secondary">Schedule patrol</Button>
+    </DialogTrigger>
+    <DialogContent width="lg">
+      <DialogHeader>
+        <DialogTitle>Schedule patrol</DialogTitle>
+        <DialogDescription>Dog-01 runs the route at these times every day.</DialogDescription>
+      </DialogHeader>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Route">
+          <Input defaultValue="North gate loop" />
+        </Field>
+        <Field label="Robot">
+          <Input defaultValue="Dog-01" />
+        </Field>
+        <Field label="Starts at">
+          <Input defaultValue="22:00" />
+        </Field>
+        <Field label="Ends at">
+          <Input defaultValue="06:00" />
+        </Field>
+      </div>
+      <DialogFooter>
+        <Button>Schedule</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+)
+export const DialogWide: S = { render: () => <ScheduleDialog /> }
+export const DialogWideOpen: S = { render: () => <ScheduleDialog open /> }
+
 // The camera inside the dialog: its drawn stream starts when the dialog opens and stops when it closes.
 function LobbyCamera() {
   const stream = useDemoStream()
@@ -139,7 +173,7 @@ function LobbyCamera() {
 }
 
 /**
- * A camera seen large (`size="media"`): up to 1280 px wide, narrower on a short screen so the picture fits whole, 16 px
+ * A camera seen large (`variant="media"`): up to 1280 px wide, narrower on a short screen so the picture fits whole, 16 px
  * from every edge. The title row holds the close button, so it never covers the picture; the detection is on the feed.
  */
 function MediaDialog({ open }: { open?: boolean }) {
@@ -148,7 +182,7 @@ function MediaDialog({ open }: { open?: boolean }) {
       <DialogTrigger asChild>
         <Button variant="secondary">Open lobby camera</Button>
       </DialogTrigger>
-      <DialogContent size="media">
+      <DialogContent variant="media">
         <DialogHeader>
           <DialogTitle>Lobby camera</DialogTitle>
           <DialogDescription>Smoke detected near the entrance, seen by Dog-01.</DialogDescription>

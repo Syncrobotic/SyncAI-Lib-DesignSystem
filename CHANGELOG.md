@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`dialog` 0.85.0:** `size`, in favour of `width` and `variant`: `width="md"` (448 px, the default) or `"lg"` (672 px), and `variant="media"` for a camera, a picture or a map seen large, which sets its own width. The old values still draw the same, and `data-size` stays for a selector on it; the content now also carries `data-width` or `data-variant`. Migrate: `size="default"` → drop it; `size="wide"` → `width="lg"`; `size="media"` → `variant="media"`. Goes in the next minor release.
+
+### Changed
+
+- **`dialog-share` 0.85.0:** `width="lg"` (672 px) in place of its own 512 px, so it sits on the kit's widths. It is 160 px wider.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

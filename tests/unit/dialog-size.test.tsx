@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
   type DialogSize,
+  type DialogWidth,
 } from "@/registry/syncrobotic/ui/dialog"
 
 afterEach(() => {
@@ -15,13 +16,15 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-const open = (size?: DialogSize, className?: string) => {
+type Sizing = { size?: DialogSize; width?: DialogWidth; variant?: "default" | "media" }
+const open = (sizing?: DialogSize | Sizing, className?: string) => {
+  const props = typeof sizing === "string" ? { size: sizing } : sizing
   render(
     <Dialog>
       <DialogTrigger asChild>
         <Button>Open camera</Button>
       </DialogTrigger>
-      <DialogContent size={size} className={className}>
+      <DialogContent {...props} className={className}>
         <DialogHeader>
           <DialogTitle>Lobby camera</DialogTitle>
         </DialogHeader>
@@ -92,5 +95,47 @@ describe("DialogContent size", () => {
       expect(document.activeElement).toBe(screen.getByRole("button", { name: "Open camera" }))
       cleanup()
     }
+  })
+})
+
+describe("DialogContent width and variant", () => {
+  it("is md by default and lg on asking, each the class of the deprecated size it replaces", () => {
+    const md = open()
+    expect(md.getAttribute("data-width")).toBe("md")
+    const mdClass = md.className
+    cleanup()
+    expect(open({ width: "md" }).className).toBe(mdClass)
+    cleanup()
+    expect(open("default").className).toBe(mdClass)
+    cleanup()
+    const lg = open({ width: "lg" })
+    expect(classes(lg)).toContain("max-w-2xl")
+    expect(lg.getAttribute("data-width")).toBe("lg")
+    const lgClass = lg.className
+    cleanup()
+    expect(open("wide").className).toBe(lgClass)
+  })
+
+  it("draws variant media as size media did, and width does nothing with it", () => {
+    const old = open("media").className
+    cleanup()
+    const media = open({ variant: "media" })
+    expect(media.className).toBe(old)
+    expect(media.getAttribute("data-variant")).toBe("media")
+    expect(media.hasAttribute("data-width")).toBe(false)
+    cleanup()
+    expect(open({ variant: "media", width: "lg" }).className).toBe(old)
+  })
+
+  it("keeps data-size while size is deprecated, so a selector on it still matches", () => {
+    expect(open({ width: "lg" }).getAttribute("data-size")).toBe("wide")
+    cleanup()
+    expect(open({ variant: "media" }).getAttribute("data-size")).toBe("media")
+    cleanup()
+    expect(open({ width: "md" }).hasAttribute("data-size")).toBe(false)
+  })
+
+  it("lets width win over a deprecated size", () => {
+    expect(classes(open({ size: "wide", width: "md" }))).toContain("max-w-md")
   })
 })
