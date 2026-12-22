@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`icon-tile` 0.85.0:** `tone`, in favour of `status`. A tile stays on screen, so it holds a state, which the kit names `status` with the Status values: `normal` (grey, the default; `tone="neutral"` before), `warning`, `danger`. `IconTileDot` takes `status` too: `active` (ink, such as online; `tone="success"` before), `normal`, `warning`, `danger`. `iconTileVariants` takes `status`. The tile writes `data-status`. `tone` still works and draws the same until the next minor release. To migrate, `tone="neutral"` → `status="normal"`, `tone="warning"` → `status="warning"`, `tone="danger"` → `status="danger"`, and on the dot `tone="success"` → `status="active"`.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
