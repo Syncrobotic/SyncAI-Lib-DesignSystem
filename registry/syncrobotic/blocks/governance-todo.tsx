@@ -1,4 +1,4 @@
-// @syncrobotic/governance-todo v0.64.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
+// @syncrobotic/governance-todo v0.85.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
 "use client"
 
 import * as React from "react"
@@ -20,9 +20,16 @@ export type Todo = {
   who: "Maintainer" | "Compliance"
   dataset: string
   what: string
-  state: { tone: Status; label: string }
+  state: { label: string } & (
+    | { status: Status; tone?: never }
+    /** @deprecated `tone`: use `status`, the kit's name for a state. Still works until the next minor release. */
+    | { tone: Status; status?: never }
+  )
   action: string
 }
+
+/** The state's status; the deprecated `tone` still counts. */
+const statusOf = (s: { status?: Status; tone?: Status }) => (s.status ?? s.tone) as Status
 
 export const sampleTodos: Todo[] = [
   {
@@ -30,7 +37,7 @@ export const sampleTodos: Todo[] = [
     who: "Compliance",
     dataset: "faces/site-a@v1",
     what: "Customer contract expires in 12 days",
-    state: { tone: "danger", label: "Blocks release" },
+    state: { status: "danger", label: "Blocks release" },
     action: "Review",
   },
   {
@@ -38,7 +45,7 @@ export const sampleTodos: Todo[] = [
     who: "Compliance",
     dataset: "people/night-parking@v3",
     what: "Consent for site B not recorded",
-    state: { tone: "warning", label: "Items held back" },
+    state: { status: "warning", label: "Items held back" },
     action: "Record consent",
   },
   {
@@ -46,7 +53,7 @@ export const sampleTodos: Todo[] = [
     who: "Maintainer",
     dataset: "lidar/warehouse@v1",
     what: "Validation split has 0 items",
-    state: { tone: "warning", label: "Release check fails" },
+    state: { status: "warning", label: "Release check fails" },
     action: "Rebuild splits",
   },
   {
@@ -54,7 +61,7 @@ export const sampleTodos: Todo[] = [
     who: "Maintainer",
     dataset: "depth/indoor@v2",
     what: "Card owner left the team",
-    state: { tone: "offline", label: "No owner" },
+    state: { status: "offline", label: "No owner" },
     action: "Assign owner",
   },
 ]
@@ -119,7 +126,7 @@ export function GovernanceTodoContent({ todos = sampleTodos, readOnly, onDone }:
                     <span className="font-mono">{t.dataset}</span> · {t.who}
                   </span>
                 </div>
-                <InlineStatus status={t.state.tone}>{t.state.label}</InlineStatus>
+                <InlineStatus status={statusOf(t.state)}>{t.state.label}</InlineStatus>
                 {!readOnly && (
                   <Button
                     variant="secondary"

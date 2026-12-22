@@ -1,4 +1,4 @@
-// @syncrobotic/card-mission v0.53.0 · update: npx shadcn add @syncrobotic/card-mission --overwrite
+// @syncrobotic/card-mission v0.85.0 · update: npx shadcn add @syncrobotic/card-mission --overwrite
 "use client"
 
 import { Bot, Clock, Route, TriangleAlert } from "lucide-react"
@@ -14,7 +14,11 @@ export type Mission = {
   name: string
   route: string
   robot: string
-  state: { tone: Status; label: string }
+  state: { label: string } & (
+    | { status: Status; tone?: never }
+    /** @deprecated `tone`: use `status`, the kit's name for a state. Still works until the next minor release. */
+    | { tone: Status; status?: never }
+  )
   /** Checkpoints passed and in total. */
   checkpoints: { done: number; total: number }
   time: string
@@ -22,12 +26,15 @@ export type Mission = {
   reason?: string
 }
 
+/** The state's status; the deprecated `tone` still counts. */
+const statusOf = (s: { status?: Status; tone?: Status }) => (s.status ?? s.tone) as Status
+
 export const sampleMissions: Mission[] = [
   {
     name: "Night patrol",
     route: "Perimeter, 12 checkpoints",
     robot: "Patrol dog 7F3A",
-    state: { tone: "active", label: "Running" },
+    state: { status: "active", label: "Running" },
     checkpoints: { done: 7, total: 12 },
     time: "14 min left",
   },
@@ -35,7 +42,7 @@ export const sampleMissions: Mission[] = [
     name: "Loading bay sweep",
     route: "Bay A to C, 6 checkpoints",
     robot: "Patrol dog 9E37",
-    state: { tone: "warning", label: "Paused" },
+    state: { status: "warning", label: "Paused" },
     checkpoints: { done: 2, total: 6 },
     time: "Paused 6 min ago",
     reason: "Door C3 closed. Open it or skip the checkpoint.",
@@ -55,7 +62,7 @@ export function CardMission({ missions = sampleMissions, className }: { missions
         return (
           <Card key={m.name} className="gap-4">
             <div className="flex flex-col gap-1">
-              <StatusEyebrow status={m.state.tone}>{m.state.label}</StatusEyebrow>
+              <StatusEyebrow status={statusOf(m.state)}>{m.state.label}</StatusEyebrow>
               <h3 className="text-base font-bold">{m.name}</h3>
             </div>
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">

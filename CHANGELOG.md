@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`card-site`, `card-mission`, `robot-status-card`, `governance-todo` 0.85.0:** `state.tone`, in favour of `state.status`. The value is a Status (`active`, `normal`, `warning`, `danger`, `offline`), which the kit passes as `status`; `tone` names a meaning. `tone` still works and draws the same until the next minor release. To migrate, rename `tone` to `status` inside each item's `state`. `sparkline-robot-list` and `marketing-hero` 0.85.0 rename their sample rows the same way.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

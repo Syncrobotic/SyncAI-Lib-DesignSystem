@@ -11436,10 +11436,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11524,10 +11529,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The sample rows name a robot's state status, not tone, as the kit does; nothing changes on screen."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -12988,10 +12998,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -14641,10 +14656,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The sample rows name a robot's state status, not tone, as the kit does; nothing changes on screen."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15622,10 +15642,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15708,10 +15733,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",

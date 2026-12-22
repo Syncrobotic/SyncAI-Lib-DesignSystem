@@ -6,12 +6,12 @@ import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-gl
 import { Avatar, AvatarFallback } from "@/registry/syncrobotic/ui/avatar"
 
 // Sample data for the page inside the shell.
-const robots: { id: string; tone: Status; state: string; where: string; battery: number }[] = [
-  { id: "7F3A", tone: "active", state: "Patrolling", where: "North gate", battery: 72 },
-  { id: "9E37", tone: "warning", state: "Needs attention", where: "Loading bay", battery: 14 },
-  { id: "DAA6", tone: "normal", state: "Docked", where: "Dock 2", battery: 100 },
-  { id: "1715", tone: "active", state: "Patrolling", where: "Car park", battery: 55 },
-  { id: "C2B0", tone: "offline", state: "Offline", where: "Last seen at Dock 1", battery: 38 },
+const robots: { id: string; status: Status; state: string; where: string; battery: number }[] = [
+  { id: "7F3A", status: "active", state: "Patrolling", where: "North gate", battery: 72 },
+  { id: "9E37", status: "warning", state: "Needs attention", where: "Loading bay", battery: 14 },
+  { id: "DAA6", status: "normal", state: "Docked", where: "Dock 2", battery: 100 },
+  { id: "1715", status: "active", state: "Patrolling", where: "Car park", battery: 55 },
+  { id: "C2B0", status: "offline", state: "Offline", where: "Last seen at Dock 1", battery: 38 },
 ]
 
 // The battery in a row's line: the number, and below 15 % the warning shape before it and the word read out, never danger.
@@ -55,7 +55,7 @@ export function AppShellMobileTabsDemo() {
               </span>
             </span>
             {/* The state is the row's trailing word with its shape, coloured only when it needs someone. */}
-            <InlineStatus status={r.tone}>{r.state}</InlineStatus>
+            <InlineStatus status={r.status}>{r.state}</InlineStatus>
           </li>
         ))}
       </ul>
