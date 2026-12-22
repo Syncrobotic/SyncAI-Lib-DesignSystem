@@ -4750,7 +4750,7 @@
     {
      "name": "size",
      "type": "\"default\" | \"wide\" | \"media\"",
-     "description": "Deprecated: `default` is `width=\"md\"`, `wide` is `width=\"lg\"`, `media` is `variant=\"media\"`."
+     "description": "Deprecated: Use `width` and `variant`: `default` is `width=\"md\"`, `wide` is `width=\"lg\"`, `media` is `variant=\"media\"`. Still works until the next minor release."
     },
     {
      "name": "closeLabel",

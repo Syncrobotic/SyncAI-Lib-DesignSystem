@@ -42,7 +42,7 @@ export const defaultDialogLabels: DialogLabels = { close: "Close" }
 /** How wide a dialog may grow: `md` 448 px, for a short decision; `lg` 672 px, for a form with a table or two columns. */
 export type DialogWidth = "md" | "lg"
 
-/** Deprecated: use `width` (`default` is `md`, `wide` is `lg`) and `variant="media"`. Goes in the next minor release. */
+/** @deprecated Use `width` (`default` is `md`, `wide` is `lg`) and `variant="media"`. Goes in the next minor release. */
 export type DialogSize = "default" | "wide" | "media"
 
 const dialogWidths: Record<DialogWidth, string> = { md: "max-w-md", lg: "max-w-2xl" }
@@ -81,7 +81,7 @@ export function DialogContent({
    * and its title fit without scrolling. It sets its own width, so `width` does nothing with it.
    */
   variant?: "default" | "media"
-  /** Deprecated: `default` is `width="md"`, `wide` is `width="lg"`, `media` is `variant="media"`. */
+  /** @deprecated Use `width` and `variant`: `default` is `width="md"`, `wide` is `width="lg"`, `media` is `variant="media"`. Still works until the next minor release. */
   size?: DialogSize
   /** Same as `labels.close`, and wins over it. */
   closeLabel?: string
