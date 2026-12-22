@@ -6160,7 +6160,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Deprecated: `size`, in favour of `width` (`md` 448 px, the default; `lg` 672 px) and `variant=\"media\"`: default is md, wide is lg. The old values still draw the same, and data-size stays, until the next minor release. Adds data-width and data-variant."
+            "note": "Deprecated: `size`, in favour of `width` (`md` 448 px, the default; `lg` 672 px) and `variant=\"media\"`: default is md, wide is lg. The old values still draw the same, and data-size stays, until the next minor release. Adds data-width and data-variant. data-variant is written for the default too."
           },
           {
             "version": "0.78.0",

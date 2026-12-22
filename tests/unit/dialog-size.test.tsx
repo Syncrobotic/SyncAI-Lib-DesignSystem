@@ -102,6 +102,7 @@ describe("DialogContent width and variant", () => {
   it("is md by default and lg on asking, each the class of the deprecated size it replaces", () => {
     const md = open()
     expect(md.getAttribute("data-width")).toBe("md")
+    expect(md.getAttribute("data-variant")).toBe("default")
     const mdClass = md.className
     cleanup()
     expect(open({ width: "md" }).className).toBe(mdClass)

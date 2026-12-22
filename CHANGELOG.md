@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Deprecated
 
-- **`dialog` 0.85.0:** `size`, in favour of `width` and `variant`: `width="md"` (448 px, the default) or `"lg"` (672 px), and `variant="media"` for a camera, a picture or a map seen large, which sets its own width. The old values still draw the same, and `data-size` stays for a selector on it; the content now also carries `data-width` or `data-variant`. Migrate: `size="default"` → drop it; `size="wide"` → `width="lg"`; `size="media"` → `variant="media"`. Goes in the next minor release.
+- **`dialog` 0.85.0:** `size`, in favour of `width` and `variant`: `width="md"` (448 px, the default) or `"lg"` (672 px), and `variant="media"` for a camera, a picture or a map seen large, which sets its own width. The old values still draw the same, and `data-size` stays for a selector on it; the content now also carries `data-variant` (`default` or `media`) and, unless it is media, `data-width`. Migrate: `size="default"` → drop it; `size="wide"` → `width="lg"`; `size="media"` → `variant="media"`. Goes in the next minor release.
 
 ### Changed
 

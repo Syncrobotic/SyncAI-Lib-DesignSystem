@@ -97,7 +97,7 @@ export function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.Content
         data-slot="dialog-content"
-        data-variant={isMedia ? "media" : undefined}
+        data-variant={isMedia ? "media" : "default"}
         data-width={isMedia ? undefined : w}
         // Kept while size is deprecated, so a selector on it still matches.
         data-size={isMedia ? "media" : w === "lg" ? "wide" : undefined}
