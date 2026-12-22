@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`item-strip` 0.85.0 (beta):** a done item's segment is grey (`bg-neutral`), as a finished Progress, not green. The kit keeps green for a confirmation that comes and goes (a toast), never a state, and Work Status draws done without green too. Changed stays `warning-mark`, not started the track, and the current item the taller ink bar.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

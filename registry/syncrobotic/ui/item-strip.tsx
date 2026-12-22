@@ -1,4 +1,4 @@
-// @syncrobotic/item-strip v0.84.0 · update: npx shadcn add @syncrobotic/item-strip --overwrite
+// @syncrobotic/item-strip v0.85.0 · update: npx shadcn add @syncrobotic/item-strip --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,9 +42,10 @@ export const defaultItemStripLabels: ItemStripLabels = {
   untouched: "Not started",
 }
 
-// Small fills: warning-mark, not warning, so changed and done differ in lightness as well as hue at 8 px (#672).
+// Small fills: warning-mark, not warning, so changed and done differ in lightness as well as hue at 8 px (#672). Done is
+// calm, so grey, as a finished Progress: green is a confirmation that comes and goes, never a state.
 const fill: Record<ItemStripState, string> = {
-  done: "bg-success",
+  done: "bg-neutral",
   changed: "bg-warning-mark",
   untouched: "bg-track",
 }
