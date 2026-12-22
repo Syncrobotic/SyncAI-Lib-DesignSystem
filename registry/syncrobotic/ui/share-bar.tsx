@@ -79,6 +79,7 @@ export function ShareBar({
       role="img"
       aria-label={`${label}: ${shown.map((s) => `${s.label} ${fmt(s.value)}`).join(", ")}`}
       data-slot="share-bar"
+      data-size={size}
       className={cn(
         "flex w-full gap-0.5 overflow-hidden rounded-full",
         size === "sm" ? "h-2" : "h-2.5",

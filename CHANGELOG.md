@@ -7,6 +7,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Deprecated
 
 - **`share-bar` 0.85.0:** a segment's `tone`, in favour of `color`, because `tone` names a meaning and this picks a chart colour (`1` to `4`, or `"other"`). It draws the same; `tone` keeps working until the next minor release, and `color` wins when both are given. To migrate, rename `tone` to `color` in `ShareBar` and `ShareLegend` segments.
+- **`share-bar` 0.85.0:** the bar writes `data-size` (the default `md` included).
 
 ## 0.84.0 · 2026-12-10
 

@@ -9,6 +9,15 @@ import { ShareBar, ShareLegend, type ShareSegment } from "@/registry/syncrobotic
 afterEach(cleanup)
 
 describe("ShareBar", () => {
+  it("writes data-size, the default md included", () => {
+    const seg: ShareSegment[] = [{ key: "done", label: "Done", value: 3 }]
+    const { container, rerender } = render(<ShareBar label="Runs" segments={seg} />)
+    const bar = () => container.querySelector("[data-slot=share-bar]")
+    expect(bar()?.getAttribute("data-size")).toBe("md")
+    rerender(<ShareBar label="Runs" size="sm" segments={seg} />)
+    expect(bar()?.getAttribute("data-size")).toBe("sm")
+  })
+
   it("reads as one sentence and sizes segments by share, skipping empty ones", () => {
     render(
       <ShareBar
