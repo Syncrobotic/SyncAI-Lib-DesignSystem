@@ -1009,7 +1009,7 @@ export const overviews: Record<string, Overview> = {
     use: [
       "The row of numbers under a dashboard's page header: robots online, events, devices, API calls.",
       "A count that opens the list behind it (with `href`).",
-      "A count that needs attention, such as items waiting for review (with `tone`).",
+      "A count that needs attention, such as items waiting for review (with `status`).",
     ],
     instead: [
       "A level in a known range (battery, storage, signal): `meter`.",

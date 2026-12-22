@@ -65,8 +65,8 @@ export const MetricCardTone: S = {
   render: () => (
     <MetricGrid className="@3xl:grid-cols-3">
       <MetricCard label="Datasets" value="128" caption="4 added this week" />
-      <MetricCard label="Needs review" value="14" caption="3 blocking a release" tone="warning" />
-      <MetricCard label="Failed exports" value="2" caption="Storage quota reached" tone="danger" />
+      <MetricCard label="Needs review" value="14" caption="3 blocking a release" status="warning" />
+      <MetricCard label="Failed exports" value="2" caption="Storage quota reached" status="danger" />
     </MetricGrid>
   ),
 }

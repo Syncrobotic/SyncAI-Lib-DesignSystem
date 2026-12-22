@@ -1,4 +1,4 @@
-// @syncrobotic/metric-card v0.73.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
+// @syncrobotic/metric-card v0.85.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
 import * as React from "react"
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -58,7 +58,7 @@ function Sparkline({ series, className }: { series: number[]; className?: string
 }
 
 /**
- * One headline number on a card (label, value, change, context), coloured only for a change for the worse or a `tone`,
+ * One headline number on a card (label, value, change, context), coloured only for a change for the worse or a `status`,
  * with link, loading and unavailable states and MetricGrid for a row. A rise is not always good, so only `trend="bad"`
  * is coloured. `href` makes the card one link; `loading` keeps its height; `unavailable` shows a dash, never a made-up
  * 0.
@@ -71,6 +71,7 @@ export function MetricCard({
   trend = "flat",
   series,
   caption,
+  status: statusProp,
   tone,
   href,
   linkAs: Link = "a",
@@ -98,6 +99,8 @@ export function MetricCard({
    * The number needs attention (warning) or someone now (danger): the caption takes the status glyph and colour, so it
    * should say why ("3 blocking a release"). The value stays foreground. Calm by default.
    */
+  status?: "warning" | "danger"
+  /** @deprecated Use `status`: this is how the number is doing, not a tone. Still works until the next minor release. */
   tone?: "warning" | "danger"
   /** Makes the whole card one link, to the page behind the number. */
   href?: string
@@ -112,6 +115,7 @@ export function MetricCard({
   className?: string
 } & Omit<React.ComponentProps<"div">, "children">) {
   const l = { ...defaultLabels, ...labels }
+  const status = statusProp ?? tone
   const missing = !loading && unavailable !== undefined
   // No change has no direction: "0", "+0", "±0", "0.0 %" get no arrow.
   const unchanged = delta !== undefined && /^[+\-−±]?\s*0+(?:[.,]0+)?\s*%?$/.test(delta.trim())
@@ -120,7 +124,9 @@ export function MetricCard({
     <Card
       data-slot="metric-card"
       data-trend={delta && !loading && !missing ? trend : undefined}
-      data-tone={tone && caption && !loading && !missing ? tone : undefined}
+      data-status={status && caption && !loading && !missing ? status : undefined}
+      // Deprecated: data-tone repeats data-status; it goes in the next minor release.
+      data-tone={status && caption && !loading && !missing ? status : undefined}
       aria-busy={loading || undefined}
       // In a MetricGrid each card takes two of the grid's rows (subgrid): its head (label, change, value) and its caption.
       // The heads of a row share one height and each value sits at the bottom of its head, so a label on two lines or a
@@ -192,10 +198,10 @@ export function MetricCard({
         <span className="text-xs text-muted-foreground">{unavailable}</span>
       ) : (
         caption &&
-        (tone ? (
-          // Status is a shape and a word: the glyph and the caption in the tone's colour; nothing else on the card changes.
-          <span className={cn("flex items-center gap-2 text-xs", statusText[tone])}>
-            <StatusGlyph status={tone} />
+        (status ? (
+          // Status is a shape and a word: the glyph and the caption in the status colour; nothing else on the card changes.
+          <span className={cn("flex items-center gap-2 text-xs", statusText[status])}>
+            <StatusGlyph status={status} />
             <span>{caption}</span>
           </span>
         ) : (

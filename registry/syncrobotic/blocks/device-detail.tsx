@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail v0.73.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.85.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -500,7 +500,7 @@ export function DeviceDetailContent({
               ? ""
               : formatRelative(device.lastSeenAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }),
           caption: freshness === "stale" ? l.stale : freshness === "lagging" ? l.lagging : exact(device.lastSeenAt),
-          tone:
+          status:
             freshness === "stale" ? ("danger" as const) : freshness === "lagging" ? ("warning" as const) : undefined,
         }
   const licenceValue = revoking ? l.licenceState.revoking : latest ? l.licenceState[latest.state] : l.licenceState.none
@@ -523,7 +523,7 @@ export function DeviceDetailContent({
               label={l.lastCheckIn}
               value={checkIn.value}
               caption={checkIn.caption}
-              tone={"tone" in checkIn ? checkIn.tone : undefined}
+              status={"status" in checkIn ? checkIn.status : undefined}
             />
             <MetricCard
               label={l.licence}
@@ -546,7 +546,7 @@ export function DeviceDetailContent({
               label={reportedLabel(l.health)}
               value={reported && report?.health ? l.healthState[report.health] : undefined}
               unavailable={reported && report?.health ? undefined : notReported}
-              tone={reported && report?.health === "degraded" ? "warning" : undefined}
+              status={reported && report?.health === "degraded" ? "warning" : undefined}
               caption={reported && report?.health === "degraded" ? (report.healthNote ?? l.degraded) : l.claims}
             />
           </MetricGrid>

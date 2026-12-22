@@ -71,26 +71,26 @@ describe("AttitudeIndicator", () => {
     expect(readout("pitch").textContent).toBe("3°nose down")
     expect(readout("heading").textContent).toBe("271°W")
     expect(screen.getByRole("group", { name: "Attitude" })).toBe(root())
-    expect(root().dataset.tone).toBe("normal")
+    expect(root().dataset.status).toBe("normal")
   })
 
   it("turns an axis warning, then danger, only past its limit, with a word", () => {
     const { rerender } = render(<AttitudeIndicator label="Attitude" roll={24} pitch={-4} limits={limits} />)
-    expect(readout("roll").dataset.tone).toBe("normal")
+    expect(readout("roll").dataset.status).toBe("normal")
     expect(document.querySelectorAll("[data-slot=attitude-limit-mark][data-on]")).toHaveLength(0)
     rerender(<AttitudeIndicator label="Attitude" roll={25} pitch={-4} limits={limits} />)
-    expect(readout("roll").dataset.tone).toBe("warning")
+    expect(readout("roll").dataset.status).toBe("warning")
     expect(readout("roll").textContent).toContain("Over limit")
-    expect(readout("pitch").dataset.tone).toBe("normal")
+    expect(readout("pitch").dataset.status).toBe("normal")
     expect(instrument().getAttribute("aria-label")).toBe("Roll 25° right, over limit, pitch 4° nose up")
     // The two roll warning triangles light up; the critical squares do not.
     expect(
       document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]"),
     ).toHaveLength(2)
     rerender(<AttitudeIndicator label="Attitude" roll={-36} pitch={-4} limits={limits} />)
-    expect(readout("roll").dataset.tone).toBe("danger")
+    expect(readout("roll").dataset.status).toBe("danger")
     expect(readout("roll").textContent).toContain("Critical")
-    expect(root().dataset.tone).toBe("danger")
+    expect(root().dataset.status).toBe("danger")
     expect(
       document.querySelectorAll("[data-slot=attitude-roll-scale] [data-slot=attitude-limit-mark][data-on]"),
     ).toHaveLength(4)
@@ -133,7 +133,7 @@ describe("AttitudeIndicator", () => {
     run(20)
     act(() => handle.current!.push({ roll: 30 }))
     run(20)
-    expect(readout("roll").dataset.tone).toBe("warning")
+    expect(readout("roll").dataset.status).toBe("warning")
   })
 
   it("announces a crossing politely, not what is already past when data arrives, and at most every 5 s", () => {
@@ -238,13 +238,13 @@ describe("Gauge", () => {
   it("follows Meter's thresholds: lower is worse by default, critical is danger", () => {
     const { rerender } = render(<Gauge label="Pack" value={47} min={42} max={54} unit="V" low={46} critical={44} />)
     const g = () => document.querySelector<HTMLElement>("[data-slot=gauge]")!
-    expect(g().dataset.tone).toBe("normal")
+    expect(g().dataset.status).toBe("normal")
     expect(document.querySelector("[data-slot=gauge-state]")!.textContent).toBe("")
     rerender(<Gauge label="Pack" value={45.2} min={42} max={54} unit="V" low={46} critical={44} />)
-    expect(g().dataset.tone).toBe("warning")
+    expect(g().dataset.status).toBe("warning")
     expect(screen.getByRole("meter")!.getAttribute("aria-valuetext")).toBe("45.2 V, low")
     rerender(<Gauge label="Pack" value={43.9} min={42} max={54} unit="V" low={46} critical={44} />)
-    expect(g().dataset.tone).toBe("danger")
+    expect(g().dataset.status).toBe("danger")
     expect(document.querySelector("[data-slot=gauge-state]")!.textContent).toBe("Critical")
   })
 

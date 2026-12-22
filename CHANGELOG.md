@@ -2,6 +2,13 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Deprecated
+
+- **`meter`, `attitude` 0.85.0:** `data-tone`, in favour of `data-status`. Their level is a status (`normal`, `warning`, `danger`, as Status Glyph draws it), while `tone` across the kit names a meaning whose calm value is `neutral`. Both attributes are written with the same value; `data-tone` goes in the next minor release. To migrate, select `[data-status=…]` in styles and tests.
+- **`metric-card` 0.85.0:** `tone`, in favour of `status`, and `data-tone` in favour of `data-status`. `warning` and `danger` say how the number is doing, the same values Marker takes as `status`, drawn with the same glyph. Both props and both attributes work the same until the next minor release. To migrate, write `status="warning"` (or `"danger"`). `device-detail`, `platform-health` and `agent-run-outcome` 0.85.0 use `status`; nothing changes on screen.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

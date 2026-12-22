@@ -252,12 +252,12 @@
     "hash": "2beb88f6e3a0ff9c"
   },
   "meter": {
-    "version": "0.64.0",
-    "hash": "11009a9f4bb7a6a3"
+    "version": "0.85.0",
+    "hash": "a6173a6dd94a18d7"
   },
   "metric-card": {
-    "version": "0.73.0",
-    "hash": "38de94b5296fb41d"
+    "version": "0.85.0",
+    "hash": "e7a668541d7f988b"
   },
   "banner": {
     "version": "0.64.0",
@@ -303,10 +303,6 @@
     "version": "0.64.0",
     "hash": "e2ea1dfd02c5d4d2"
   },
-  "item-strip": {
-    "version": "0.84.0",
-    "hash": "cd7d1b88ad10cdd4"
-  },
   "scope-picker": {
     "version": "0.73.0",
     "hash": "eabb786882b341d0"
@@ -336,8 +332,8 @@
     "hash": "a33964555370c2b5"
   },
   "attitude": {
-    "version": "0.73.0",
-    "hash": "6bf66f4b34b663a4"
+    "version": "0.85.0",
+    "hash": "d790086d7b8d6fc4"
   },
   "tabs": {
     "version": "0.73.0",
@@ -630,6 +626,10 @@
   "stepper": {
     "version": "0.73.0",
     "hash": "95dda0cbd6ed2645"
+  },
+  "item-strip": {
+    "version": "0.84.0",
+    "hash": "cd7d1b88ad10cdd4"
   },
   "timeline": {
     "version": "0.83.0",
@@ -1000,8 +1000,8 @@
     "hash": "22270c76514b5b5d"
   },
   "device-detail": {
-    "version": "0.73.0",
-    "hash": "dff4edb5e80a9443"
+    "version": "0.85.0",
+    "hash": "f1e8057c76d485d8"
   },
   "device-detail-demo": {
     "version": "0.64.0",
@@ -1048,8 +1048,8 @@
     "hash": "b5d71735383eb32d"
   },
   "platform-health": {
-    "version": "0.64.0",
-    "hash": "942942e5d87da938"
+    "version": "0.85.0",
+    "hash": "9ac05da92ebad7ce"
   },
   "platform-health-demo": {
     "version": "0.64.0",
@@ -1144,8 +1144,8 @@
     "hash": "c3a442fedb4b5c5d"
   },
   "agent-run-outcome": {
-    "version": "0.73.0",
-    "hash": "5f9458afbce179dc"
+    "version": "0.85.0",
+    "hash": "e77dffa1895092d4"
   },
   "agent-run-outcome-demo": {
     "version": "0.64.0",
