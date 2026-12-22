@@ -24,18 +24,21 @@ describe("size takes the scale's names, and the old place names still draw the s
     expect(title("sm")).not.toBe(title("lg"))
   })
 
-  it("EmptyState: md is the default and was panel, sm was inline; data-size keeps the old names", () => {
+  it("EmptyState: md is the default and was panel, sm was inline; data-size says the name passed, the old default name when none", () => {
     const empty = (size?: "sm" | "md" | "panel" | "inline") => {
       const { container } = render(<EmptyState size={size} icon={Inbox} title="No robots" />)
       const html = drawn(container.firstElementChild!)
       cleanup()
       return html
     }
-    expect(empty()).toBe(empty("md"))
-    expect(empty("panel")).toBe(empty("md"))
-    expect(empty("inline")).toBe(empty("sm"))
-    expect(empty("sm")).not.toBe(empty("md"))
-    expect(empty("sm")).toContain('data-size="inline"')
+    const look = (html: string) => html.replace(/ data-size="[^"]*"/, "")
+    expect(look(empty())).toBe(look(empty("md")))
+    expect(look(empty("panel"))).toBe(look(empty("md")))
+    expect(look(empty("inline"))).toBe(look(empty("sm")))
+    expect(look(empty("sm"))).not.toBe(look(empty("md")))
+    expect(empty()).toContain('data-size="panel"')
+    expect(empty("sm")).toContain('data-size="sm"')
+    expect(empty("inline")).toContain('data-size="inline"')
   })
 
   it("DataState: md is the default and was panel, sm was inline", () => {

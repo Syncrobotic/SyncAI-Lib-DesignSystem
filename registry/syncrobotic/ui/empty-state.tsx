@@ -35,8 +35,8 @@ export function EmptyState({
   return (
     <div
       data-slot="empty-state"
-      // The old names, while they are deprecated, so a selector on them still matches.
-      data-size={small ? "inline" : "panel"}
+      // The name the caller passed; with none, the old name while it is deprecated, so an existing selector still matches.
+      data-size={size ?? (small ? "inline" : "panel")}
       data-variant={variant}
       className={cn(
         "flex flex-col items-center text-center",
