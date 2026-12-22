@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **DTCG tokens:** `core.tokens.json` gave `height.thumb` as a CSS `calc(…)` that Figma, Tokens Studio and Style Dictionary cannot read; it is now `48px`, the stop less its 4 px inset. `motion.easing.exit` ships beside `standard`, so exits keep their own curve outside CSS.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
