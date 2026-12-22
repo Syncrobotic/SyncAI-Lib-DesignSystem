@@ -35,8 +35,8 @@ const migration: string[][] = [
   [
     "IconTile",
     '`tone="info" | "success"`',
-    '`tone="neutral"`',
-    "They drew neutral already; `neutral`, `warning` and `danger` remain.",
+    '`tone="neutral"` (since 0.85, `status="normal"`)',
+    "They drew neutral already; `neutral`, `warning` and `danger` remain (since 0.85 as `status`).",
   ],
   ["Progress", '`tone="success"`', '`tone="neutral"`', "It drew neutral already: a finished bar is grey."],
   ["chart", "`useChartMotion()`", "`chartMotion`", "Codemod: `<Line {...chartMotion} />`."],
