@@ -95,7 +95,10 @@ const conversions: [string, string, string, string][] = [
 ]
 
 const states: [string, string][] = [
-  ["connecting", "The blue spinner and Connecting (Reconnecting after a drop): a process being waited on."],
+  [
+    "connecting",
+    "A grey spinner and Connecting (Reconnecting after a drop): a process being waited on, never a colour.",
+  ],
   ["open", "Connected, with the latency when the heartbeat is on. Calm: no colour."],
   [
     "error",

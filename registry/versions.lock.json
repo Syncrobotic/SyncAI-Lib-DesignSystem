@@ -456,8 +456,8 @@
     "hash": "46fa5f8569a65b5b"
   },
   "section-header": {
-    "version": "0.64.0",
-    "hash": "75f240700ea75a51"
+    "version": "0.85.0",
+    "hash": "2d6a37384f49f764"
   },
   "chip-group": {
     "version": "0.73.0",
@@ -500,8 +500,8 @@
     "hash": "e894a271400c062e"
   },
   "camera-feed": {
-    "version": "0.64.0",
-    "hash": "da794bc5cb5c4daf"
+    "version": "0.85.0",
+    "hash": "c64d0fd683f9f6cd"
   },
   "camera-wall": {
     "version": "0.73.0",

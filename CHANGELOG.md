@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- **Site, `agent-skill` 0.85.0:** pages that disagreed now say one thing, the code's. A page `SectionHeader` is 16 px bold (the checklist said 20). Green is for a toast; Alert has no success tone. The connecting spinner is in the text colour, never blue. Select is for six options or more (RadioGroup takes two to five). A busy button takes `loading`, not a Spinner of your own. An unacknowledged alarm's bar is coloured. Icon tile corners follow their size. MetricGrid goes to four columns at its own 48 rem, not a 1280 px screen. The app shell, not Sidebar alone, folds the sidebar to a rail. Search results give robots a `status`. Exit animations name their durations. `syncrobotic-theme` and `sidebar` 0.85.0 correct two comments.
+- **Site, `agent-skill` 0.85.0:** pages that disagreed now say one thing, the code's. A page `SectionHeader` is 16 px bold (the checklist said 20). Green is for a toast; Alert has no success tone. The connecting spinner is in the text colour, never blue. Select is for six options or more (RadioGroup takes two to five). A busy button takes `loading`, not a Spinner of your own. An unacknowledged alarm's bar is coloured. Icon tile corners follow their size. MetricGrid goes to four columns at its own 48 rem, not a 1280 px screen. The app shell, not Sidebar alone, folds the sidebar to a rail. Search results give robots a `status`. Exit animations name their durations. `syncrobotic-theme` and `sidebar` 0.85.0 correct two comments, and `camera-feed` and `section-header` 0.85.0 two more (the grey connecting spinner, a page title's size); the ROS page says the spinner is grey too.
 
 ## 0.84.0 · 2026-12-10
 
