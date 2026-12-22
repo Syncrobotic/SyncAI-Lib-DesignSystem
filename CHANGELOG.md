@@ -2,6 +2,12 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Fixed
+
+- **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added
