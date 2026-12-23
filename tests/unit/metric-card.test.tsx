@@ -163,19 +163,19 @@ describe("StatsCards on MetricCard", () => {
   })
 })
 
-describe("MetricCard tone", () => {
+describe("MetricCard status", () => {
   it("is calm by default: a muted caption, no glyph", () => {
     const { container } = render(<MetricCard label="Datasets" value="128" caption="4 added this week" />)
     expect(container.querySelector("svg")).toBeNull()
     expect(screen.getByText("4 added this week").className).toContain("text-muted-foreground")
-    expect(container.querySelector("[data-tone]")).toBeNull()
+    expect(container.querySelector("[data-status]")).toBeNull()
   })
   it("puts the status shape and colour on the caption only; the value stays foreground and the card is not tinted", () => {
     const { container } = render(
-      <MetricCard label="Needs review" value="14" caption="3 blocking a release" tone="warning" />,
+      <MetricCard label="Needs review" value="14" caption="3 blocking a release" status="warning" />,
     )
     const card = container.querySelector("[data-slot=metric-card]")!
-    expect(card.getAttribute("data-tone")).toBe("warning")
+    expect(card.getAttribute("data-status")).toBe("warning")
     expect(card.className).not.toMatch(/bg-(warning|danger)/)
     const caption = screen.getByText("3 blocking a release").parentElement!
     expect(caption.className).toContain("text-warning")
@@ -183,16 +183,22 @@ describe("MetricCard tone", () => {
     expect(screen.getByText("14").className).not.toMatch(/text-(warning|danger)/)
   })
   it("uses the danger colour and square for danger", () => {
-    render(<MetricCard label="Failed exports" value="2" caption="Storage quota reached" tone="danger" />)
+    render(<MetricCard label="Failed exports" value="2" caption="Storage quota reached" status="danger" />)
     const caption = screen.getByText("Storage quota reached").parentElement!
     expect(caption.className).toContain("text-danger")
     expect(caption.querySelector("svg rect")).not.toBeNull()
   })
   it("has nothing to colour while loading or unavailable", () => {
-    const { container, rerender } = render(<MetricCard label="x" caption="c" tone="warning" loading />)
+    const { container, rerender } = render(<MetricCard label="x" caption="c" status="warning" loading />)
     expect(container.querySelector("[class*=text-warning]")).toBeNull()
-    rerender(<MetricCard label="x" caption="c" tone="warning" unavailable="Offline" />)
+    rerender(<MetricCard label="x" caption="c" status="warning" unavailable="Offline" />)
     expect(container.querySelector("[class*=text-warning]")).toBeNull()
-    expect(container.querySelector("[data-tone]")).toBeNull()
+    expect(container.querySelector("[data-status]")).toBeNull()
+  })
+  it("still takes the deprecated tone, and writes data-tone the same as data-status", () => {
+    const { container } = render(<MetricCard label="x" value="1" caption="c" tone="danger" />)
+    const card = container.querySelector("[data-slot=metric-card]")!
+    expect(card.getAttribute("data-status")).toBe("danger")
+    expect(card.getAttribute("data-tone")).toBe("danger")
   })
 })

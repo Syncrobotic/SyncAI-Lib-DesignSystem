@@ -236,7 +236,7 @@ export const choosing: ChoosingPage[] = [
         cells: [
           "One headline number with its change",
           "The change against a period; a neutral sparkline at most",
-          "Only a change for the worse, or a tone that says why",
+          "Only a change for the worse, or a status that says why",
           "The value itself",
         ],
         rule: "Robots online, events today, items waiting for review: one row in a MetricGrid under the page header.",

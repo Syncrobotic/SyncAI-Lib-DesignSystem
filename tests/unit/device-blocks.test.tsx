@@ -168,6 +168,7 @@ describe("DeviceDetailContent", () => {
     expect(screen.getByText(/never checks in\. That is its correct, permanent state/)).toBeTruthy()
     // Buttons say data-tone="neutral"; nothing here carries a colour.
     expect(container.querySelector("[data-tone]:not([data-tone=neutral])")).toBeNull()
+    expect(container.querySelector("[data-status]")).toBeNull()
     // The copy button keeps its failure icon in the DOM, hidden until a copy fails.
     expect(container.querySelector(".text-danger:not(.opacity-0), .text-warning:not(.opacity-0)")).toBeNull()
     expect(container.querySelector("[data-slot=heartbeat-strip]")).toBeNull()
@@ -176,7 +177,7 @@ describe("DeviceDetailContent", () => {
   it("flags a connected device the server calls offline, on the check-in it missed", () => {
     detail({ device: { ...sampleDevice, offline: true } })
     const card = screen.getByText("Last check-in").closest("[data-slot=metric-card]")!
-    expect(card.getAttribute("data-tone")).toBe("danger")
+    expect(card.getAttribute("data-status")).toBe("danger")
     expect(screen.getByText("Not reporting: what it last said may be out of date")).toBeTruthy()
   })
 

@@ -599,7 +599,7 @@ export function PlatformHealthContent({
                     : l.allAlive
                 : undefined
             }
-            tone={ready("workers") && (down > 0 || workers.length === 0) ? "danger" : undefined}
+            status={ready("workers") && (down > 0 || workers.length === 0) ? "danger" : undefined}
           />
           <MetricCard
             label={l.queued}
@@ -608,7 +608,7 @@ export function PlatformHealthContent({
             caption={
               ready("queues") ? (failedJobs > 0 ? l.failedCount(failedJobs, n(failedJobs)) : l.noneFailed) : undefined
             }
-            tone={ready("queues") && failedJobs > 0 ? "warning" : undefined}
+            status={ready("queues") && failedJobs > 0 ? "warning" : undefined}
           />
           <MetricCard
             label={l.jobs}
@@ -617,7 +617,7 @@ export function PlatformHealthContent({
             caption={
               ready("jobs") ? (attention > 0 ? l.overdueCount(attention, n(attention)) : l.allOnTime) : undefined
             }
-            tone={ready("jobs") && attention > 0 ? "warning" : undefined}
+            status={ready("jobs") && attention > 0 ? "warning" : undefined}
           />
           <MetricCard
             label={l.emailSent}
@@ -631,7 +631,7 @@ export function PlatformHealthContent({
                   : windowText
                 : undefined
             }
-            tone={ready("email") && email && email.failed > 0 ? "warning" : undefined}
+            status={ready("email") && email && email.failed > 0 ? "warning" : undefined}
           />
         </MetricGrid>
       </section>

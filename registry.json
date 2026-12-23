@@ -3930,8 +3930,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: data-tone, in favour of data-status, since a meter's level is a status (normal, warning, danger), not a tone. Both are written until data-tone goes in the next minor release. data-inline is set when inline."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3995,7 +4000,7 @@
       "name": "metric-card",
       "type": "registry:ui",
       "title": "Metric card",
-      "description": "One headline number on a card (label, value, change, context), coloured only for a change for the worse or a `tone`, with link, loading and unavailable states and MetricGrid for a row.",
+      "description": "One headline number on a card (label, value, change, context), coloured only for a change for the worse or a `status`, with link, loading and unavailable states and MetricGrid for a row.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -4013,8 +4018,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: tone, in favour of status, since warning and danger say how the number is doing, as Marker's status does. data-status is written beside data-tone until tone and data-tone go in the next minor release. data-loading is set while loading."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -5258,8 +5268,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: data-tone on the widget, readouts and gauge, in favour of data-status, since the level is a status (normal, warning, danger). Both are written until data-tone goes in the next minor release. AttitudeIndicator and Gauge write data-size."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -18005,6 +18020,11 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
+            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
+          },
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
             "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
           },
           {
@@ -18637,6 +18657,11 @@
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -20213,6 +20238,11 @@
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",

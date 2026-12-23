@@ -52,9 +52,9 @@ describe("compiled", () => {
     expect(pushes).toHaveLength(1)
     act(() => pushes[0]!({ roll: 20, pitch: 1 }))
     run(300)
-    expect(readout("roll").dataset.tone).toBe("normal")
+    expect(readout("roll").dataset.status).toBe("normal")
     rerender(<Panel warning={15} />)
-    expect(readout("roll").dataset.tone).toBe("warning")
+    expect(readout("roll").dataset.status).toBe("warning")
     rerender(<Panel warning={15} />)
     expect(pushes).toHaveLength(1)
     expect(stop).not.toHaveBeenCalled()
@@ -62,7 +62,7 @@ describe("compiled", () => {
     // A crossing pushed after the re-render is judged by the new limits.
     act(() => handle.current!.push({ roll: 10 }))
     run(300)
-    expect(readout("roll").dataset.tone).toBe("normal")
+    expect(readout("roll").dataset.status).toBe("normal")
     expect(readout("roll").textContent).toBe("10°right")
   })
 
@@ -75,7 +75,7 @@ describe("compiled", () => {
     act(() => handle.current!.push(75.25))
     run(300)
     const root = document.querySelector<HTMLElement>("[data-slot=gauge]")!
-    expect(root.dataset.tone).toBe("warning")
+    expect(root.dataset.status).toBe("warning")
     expect(document.querySelector("[data-slot=gauge-number]")!.textContent).toBe("75.3")
   })
 })

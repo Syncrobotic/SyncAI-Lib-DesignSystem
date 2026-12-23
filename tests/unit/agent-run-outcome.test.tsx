@@ -28,9 +28,9 @@ describe("agent-run-outcome", () => {
     render(<AgentRunOutcome />)
     expect(card("Succeeded").textContent).toContain("6/ 11")
     expect(card("Failed").textContent).toContain("2")
-    expect(card("Failed").getAttribute("data-tone")).toBe("danger")
+    expect(card("Failed").getAttribute("data-status")).toBe("danger")
     expect(card("Not verified").textContent).toContain("1")
-    expect(card("Not verified").getAttribute("data-tone")).toBe("warning")
+    expect(card("Not verified").getAttribute("data-status")).toBe("warning")
     expect(card("Skipped").textContent).toContain("2")
     expect(rows().map((r) => r.cells[1]!.textContent)).toEqual([
       "Failed",

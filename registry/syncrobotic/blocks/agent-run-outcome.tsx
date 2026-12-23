@@ -354,13 +354,13 @@ export function AgentRunOutcomeContent({
               label={l.metrics.failed}
               value={formatCount(failed + retrying, { locale })}
               caption={retrying ? l.captions.retrying(retrying) : failed ? l.captions.failed : l.captions.noneFailed}
-              tone={failed ? "danger" : undefined}
+              status={failed ? "danger" : undefined}
             />
             <MetricCard
               label={l.metrics.unverified}
               value={formatCount(unverified, { locale })}
               caption={unverified ? l.captions.unverified : l.captions.allReplied}
-              tone={unverified ? "warning" : undefined}
+              status={unverified ? "warning" : undefined}
             />
             <MetricCard
               label={l.metrics.skipped}

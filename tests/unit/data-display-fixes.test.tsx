@@ -58,7 +58,7 @@ describe("Meter says what its colour means", () => {
       />,
     )
     const m = screen.getByRole("meter")
-    expect(m.getAttribute("data-tone")).toBe("normal")
+    expect(m.getAttribute("data-status")).toBe("normal")
     expect(m.getAttribute("aria-valuetext")).toBe("412 of 512 GB")
   })
 
