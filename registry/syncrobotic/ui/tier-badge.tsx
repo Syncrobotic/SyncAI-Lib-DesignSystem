@@ -1,4 +1,4 @@
-// @syncrobotic/tier-badge v0.85.0 · update: npx shadcn add @syncrobotic/tier-badge --overwrite
+// @syncrobotic/tier-badge v0.86.0 · update: npx shadcn add @syncrobotic/tier-badge --overwrite
 import { Badge } from "@/registry/syncrobotic/ui/badge"
 
 /** A dataset's licence tier: T0 may enter product releases, T1–T3 restrict what you may do with it. */
@@ -23,14 +23,12 @@ export const tiers: Record<
   {
     label: string
     variant: "default" | "outline"
-    /** @deprecated Read `variant`, which says the same with Badge's names (`neutral` is `default`). Still there until the next minor release. */
-    tone: "neutral" | "outline"
   }
 > = {
-  T0: { label: tierBadgeLabels.T0, variant: "default", tone: "neutral" },
-  T1: { label: tierBadgeLabels.T1, variant: "outline", tone: "outline" },
-  T2: { label: tierBadgeLabels.T2, variant: "outline", tone: "outline" },
-  T3: { label: tierBadgeLabels.T3, variant: "outline", tone: "outline" },
+  T0: { label: tierBadgeLabels.T0, variant: "default" },
+  T1: { label: tierBadgeLabels.T1, variant: "outline" },
+  T2: { label: tierBadgeLabels.T2, variant: "outline" },
+  T3: { label: tierBadgeLabels.T3, variant: "outline" },
 }
 
 type TierBadgeProps = {

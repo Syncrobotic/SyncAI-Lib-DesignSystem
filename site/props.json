@@ -1753,11 +1753,6 @@
      "description": "`default`, a grey tag, or `outline`."
     },
     {
-     "name": "tone",
-     "type": "\"neutral\" | \"outline\" | null",
-     "description": "Deprecated: Use `variant`: a badge has no tones; `tone=\"outline\"` still draws the outline. Still works until the next minor release."
-    },
-    {
      "name": "asChild",
      "type": "boolean",
      "description": ""
@@ -1964,8 +1959,8 @@
     },
     {
      "name": "variant",
-     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | null",
-     "description": "`\"destructive\"` is deprecated: it still draws the danger outline; use `tone=\"danger\"`."
+     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | null",
+     "description": ""
     },
     {
      "name": "size",
@@ -3611,9 +3606,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"md\" | \"default\"",
+     "type": "\"sm\" | \"md\"",
      "default": "\"md\"",
-     "description": "md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
+     "description": "md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too."
     },
     {
      "name": "variant",
@@ -3952,9 +3947,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
+     "type": "\"sm\" | \"md\"",
      "default": "\"md\"",
-     "description": "`md` (default) in a card or a section; `sm` in a table, a list or a small panel. `\"panel\"` and `\"inline\"` are deprecated names for them."
+     "description": "`md` (default) in a card or a section; `sm` in a table, a list or a small panel."
     },
     {
      "name": "labels",
@@ -4755,11 +4750,6 @@
      "description": "`media`: up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. It sets its own width, so `width` does nothing with it."
     },
     {
-     "name": "size",
-     "type": "\"default\" | \"wide\" | \"media\"",
-     "description": "Deprecated: Use `width` and `variant`: `default` is `width=\"md\"`, `wide` is `width=\"lg\"`, `media` is `variant=\"media\"`. Still works until the next minor release."
-    },
-    {
      "name": "closeLabel",
      "type": "string",
      "description": "Same as `labels.close`, and wins over it."
@@ -5072,8 +5062,8 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
-     "description": "`md` (default) for a card or a section; `sm` inside a table, a list or a small panel. An overlay is sm unless set. `\"panel\"` and `\"inline\"` are deprecated names for md and sm."
+     "type": "\"sm\" | \"md\"",
+     "description": "`md` (default) for a card or a section; `sm` inside a table, a list or a small panel. An overlay is sm unless set."
     },
     {
      "name": "variant",
@@ -7290,11 +7280,6 @@
      "description": "What the tile states, as a Status: normal (grey, the default), warning or danger."
     },
     {
-     "name": "tone",
-     "type": "\"neutral\" | \"warning\" | \"danger\"",
-     "description": "Deprecated: Use `status`: neutral is now normal. Still works until the next minor release."
-    },
-    {
      "name": "asChild",
      "type": "boolean",
      "description": ""
@@ -7311,12 +7296,8 @@
     {
      "name": "status",
      "type": "\"active\" | \"danger\" | \"warning\" | \"normal\"",
+     "default": "\"normal\"",
      "description": "A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger."
-    },
-    {
-     "name": "tone",
-     "type": "\"neutral\" | \"danger\" | \"warning\" | \"success\"",
-     "description": "Deprecated: Use `status`: success is now active, neutral normal. Still works until the next minor release."
     },
     {
      "name": "label",
@@ -9986,11 +9967,6 @@
      "description": "The number needs attention (warning) or someone now (danger): the caption takes the status glyph and colour, so it should say why (\"3 blocking a release\"). The value stays foreground. Calm by default."
     },
     {
-     "name": "tone",
-     "type": "\"danger\" | \"warning\"",
-     "description": "Deprecated: Use `status`: this is how the number is doing, not a tone. Still works until the next minor release."
-    },
-    {
      "name": "href",
      "type": "string",
      "description": "Makes the whole card one link, to the page behind the number."
@@ -10264,9 +10240,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"lg\" | \"page\" | \"shell\"",
+     "type": "\"sm\" | \"lg\"",
      "default": "\"lg\"",
-     "description": "`lg` (the default, 28 px) for a page's own header; `sm` (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it. `\"page\"` and `\"shell\"` are deprecated names for them."
+     "description": "`lg` (the default, 28 px) for a page's own header; `sm` (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it."
     }
    ],
    "inherits": []
@@ -13334,12 +13310,8 @@
     {
      "name": "size",
      "type": "\"sm\" | \"md\"",
+     "default": "\"md\"",
      "description": "`md` (the default): a section of the page, outside any card (16 px bold). `sm`: inside a card, a sheet or a panel (14 px medium)."
-    },
-    {
-     "name": "variant",
-     "type": "\"page\" | \"surface\"",
-     "description": "Deprecated: Use `size`: `\"page\"` is `\"md\"`, `\"surface\"` is `\"sm\"`. It goes in the next minor release; `size` wins when both are given."
     },
     {
      "name": "as",
@@ -16011,9 +15983,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"md\" | \"default\"",
+     "type": "\"sm\" | \"md\"",
      "default": "\"md\"",
-     "description": "md: the default spacing; sm: less space between events, for a long history. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
+     "description": "md: the default spacing; sm: less space between events, for a long history."
     }
    ],
    "inherits": [
@@ -16232,8 +16204,8 @@
    "props": [
     {
      "name": "size",
-     "type": "\"sm\" | \"md\" | \"default\"",
-     "description": "md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
+     "type": "\"sm\" | \"md\"",
+     "description": "md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px."
     },
     {
      "name": "total",

@@ -5,7 +5,7 @@ import { Trace, TraceCode, TraceItem } from "@/registry/syncrobotic/ui/trace"
 
 afterEach(cleanup)
 
-type Size = "md" | "sm" | "default" | undefined
+type Size = "md" | "sm" | undefined
 
 // The class of every element, so two renders compare without their generated ids.
 const classes = (ui: React.ReactElement) => {
@@ -33,14 +33,13 @@ describe("size: sm | md, md the default", () => {
   it.each([
     ["Timeline", timeline],
     ["Trace", trace],
-  ] as const)("%s: md draws as the default, the deprecated default still works, sm is tighter", (_, ui) => {
+  ] as const)("%s: md draws as the default, sm is tighter", (_, ui) => {
     const unset = classes(ui(undefined))
     expect(classes(ui("md"))).toEqual(unset)
-    expect(classes(ui("default"))).toEqual(unset)
     expect(classes(ui("sm"))).not.toEqual(unset)
   })
 
-  it("Timeline writes its size and align as data attributes, the deprecated default as md", () => {
+  it("Timeline writes its size and align as data attributes", () => {
     const attrs = (size: Size) => {
       const { container, unmount } = render(timeline(size))
       const t = container.querySelector("[data-slot=timeline]")!
@@ -49,7 +48,6 @@ describe("size: sm | md, md the default", () => {
       return out
     }
     expect(attrs(undefined)).toEqual(["md", "start"])
-    expect(attrs("default")).toEqual(["md", "start"])
     expect(attrs("sm")).toEqual(["sm", "start"])
   })
 })

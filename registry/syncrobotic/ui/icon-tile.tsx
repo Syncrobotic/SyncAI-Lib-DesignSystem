@@ -1,4 +1,4 @@
-// @syncrobotic/icon-tile v0.85.0 · update: npx shadcn add @syncrobotic/icon-tile --overwrite
+// @syncrobotic/icon-tile v0.86.0 · update: npx shadcn add @syncrobotic/icon-tile --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -38,26 +38,14 @@ const iconTileStyles = cva("relative inline-flex shrink-0 items-center justify-c
   defaultVariants: { variant: "outline", status: "normal", size: "md", shape: "square" },
 })
 
-type IconTileTone = "neutral" | "warning" | "danger"
 export type IconTileStatus = "normal" | "warning" | "danger"
 
-/** The status to draw: `status`, else the deprecated `tone` (its neutral is normal). */
-const statusOf = (status?: IconTileStatus | null, tone?: IconTileTone | null) =>
-  status ?? (tone ? (tone === "neutral" ? "normal" : tone) : "normal")
-
-/** The tile's classes, for another element that must look like one. `tone` is deprecated: use `status`. */
+/** The tile's classes, for another element that must look like one. */
 export function iconTileVariants({
-  status,
-  tone,
   className,
   ...rest
-}: Omit<VariantProps<typeof iconTileStyles>, "status"> & {
-  status?: IconTileStatus | null
-  /** @deprecated Use `status`: neutral is now normal. Still works until the next minor release. */
-  tone?: IconTileTone | null
-  className?: string
-} = {}) {
-  return cn(iconTileStyles({ ...rest, status: statusOf(status, tone) }), className)
+}: VariantProps<typeof iconTileStyles> & { className?: string } = {}) {
+  return cn(iconTileStyles(rest), className)
 }
 
 /**
@@ -68,7 +56,6 @@ export function IconTile({
   className,
   variant,
   status,
-  tone,
   size,
   shape,
   asChild,
@@ -77,8 +64,6 @@ export function IconTile({
   Omit<VariantProps<typeof iconTileStyles>, "status"> & {
     /** What the tile states, as a Status: normal (grey, the default), warning or danger. */
     status?: IconTileStatus
-    /** @deprecated Use `status`: neutral is now normal. Still works until the next minor release. */
-    tone?: IconTileTone
     asChild?: boolean
   }) {
   const Comp = asChild ? Slot.Root : "span"
@@ -86,11 +71,11 @@ export function IconTile({
     <Comp
       data-slot="icon-tile"
       data-variant={variant ?? "outline"}
-      data-status={statusOf(status, tone)}
+      data-status={status ?? "normal"}
       data-size={size ?? "md"}
       data-shape={shape ?? "square"}
       className={cn(
-        iconTileVariants({ variant, status, tone, size, shape }),
+        iconTileVariants({ variant, status, size, shape }),
         asChild && "press transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
         className,
       )}
@@ -102,29 +87,25 @@ export function IconTile({
 /** A dot pinned to the tile's top-end corner, cut out by the page colour: online, unread, needs attention. */
 export function IconTileDot({
   className,
-  status,
-  tone,
+  status = "normal",
   label,
 }: {
   className?: string
   /** A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger. */
   status?: "active" | "normal" | "warning" | "danger"
-  /** @deprecated Use `status`: success is now active, neutral normal. Still works until the next minor release. */
-  tone?: "success" | "warning" | "danger" | "neutral"
   label: string
 }) {
-  const s = status ?? (tone === "success" ? "active" : tone === "neutral" || !tone ? "normal" : tone)
   const fill = {
     active: "bg-foreground",
     warning: "bg-warning-mark",
     danger: "bg-danger",
     normal: "bg-muted-foreground",
-  }[s]
+  }[status]
   return (
     <span
       role="img"
       aria-label={label}
-      data-status={s}
+      data-status={status}
       className={cn("absolute -top-1 -right-1 size-3 rounded-full ring-2 ring-background", fill, className)}
     />
   )

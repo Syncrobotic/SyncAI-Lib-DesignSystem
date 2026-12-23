@@ -21,12 +21,6 @@ describe("Meter", () => {
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("9 %, critical")
   })
 
-  it("still writes the deprecated data-tone, the same as data-status", () => {
-    render(<Meter value={20} low={30} critical={15} label="Battery" />)
-    const m = screen.getByRole("meter")
-    expect(m.getAttribute("data-tone")).toBe(m.getAttribute("data-status"))
-  })
-
   it("reads higher as worse when asked", () => {
     render(<Meter value={96} low={80} critical={95} higherIsWorse label="Storage" />)
     expect(screen.getByRole("meter").getAttribute("data-status")).toBe("danger")

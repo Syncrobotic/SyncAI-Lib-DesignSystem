@@ -71,20 +71,21 @@ describe("Button loading", () => {
 })
 
 describe("Button tone", () => {
-  it("draws danger as the danger outline, the same as the deprecated destructive variant", () => {
+  it("draws danger as the danger outline, never a fill, whatever the variant", () => {
     render(
       <>
         <Button tone="danger">New</Button>
-        <Button variant="destructive">Old</Button>
+        <Button tone="danger" variant="primary">
+          Filled
+        </Button>
         <Button>Plain</Button>
       </>,
     )
     const danger = screen.getByRole("button", { name: "New" })
-    expect(danger.className).toBe(screen.getByRole("button", { name: "Old" }).className)
+    expect(danger.className).toBe(screen.getByRole("button", { name: "Filled" }).className)
     expect(danger.className).toContain("ring-danger")
     expect(danger.className.split(" ")).not.toContain("bg-danger")
     expect(danger.dataset.tone).toBe("danger")
-    expect(screen.getByRole("button", { name: "Old" }).dataset.tone).toBe("danger")
     expect(screen.getByRole("button", { name: "Plain" }).dataset.tone).toBe("neutral")
   })
 

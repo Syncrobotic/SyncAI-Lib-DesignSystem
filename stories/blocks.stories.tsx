@@ -28,7 +28,7 @@ export const RobotStatusLowBattery: S = {
     <RobotStatusCard
       robot={{
         name: "Patrol dog 9C44",
-        state: { tone: "warning", label: "Low battery" },
+        state: { status: "warning", label: "Low battery" },
         battery: 14,
         online: true,
         signal: "Weak",

@@ -195,10 +195,4 @@ describe("MetricCard status", () => {
     expect(container.querySelector("[class*=text-warning]")).toBeNull()
     expect(container.querySelector("[data-status]")).toBeNull()
   })
-  it("still takes the deprecated tone, and writes data-tone the same as data-status", () => {
-    const { container } = render(<MetricCard label="x" value="1" caption="c" tone="danger" />)
-    const card = container.querySelector("[data-slot=metric-card]")!
-    expect(card.getAttribute("data-status")).toBe("danger")
-    expect(card.getAttribute("data-tone")).toBe("danger")
-  })
 })

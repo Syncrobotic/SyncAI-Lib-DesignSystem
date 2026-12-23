@@ -1,4 +1,4 @@
-// @syncrobotic/governance-todo v0.85.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
+// @syncrobotic/governance-todo v0.86.0 · update: npx shadcn add @syncrobotic/governance-todo --overwrite
 "use client"
 
 import * as React from "react"
@@ -20,16 +20,9 @@ export type Todo = {
   who: "Maintainer" | "Compliance"
   dataset: string
   what: string
-  state: { label: string } & (
-    | { status: Status; tone?: never }
-    /** @deprecated `tone`: use `status`, the kit's name for a state. Still works until the next minor release. */
-    | { tone: Status; status?: never }
-  )
+  state: { label: string; status: Status }
   action: string
 }
-
-/** The state's status; the deprecated `tone` still counts. */
-const statusOf = (s: { status?: Status; tone?: Status }) => (s.status ?? s.tone) as Status
 
 export const sampleTodos: Todo[] = [
   {
@@ -126,7 +119,7 @@ export function GovernanceTodoContent({ todos = sampleTodos, readOnly, onDone }:
                     <span className="font-mono">{t.dataset}</span> · {t.who}
                   </span>
                 </div>
-                <InlineStatus status={statusOf(t.state)}>{t.state.label}</InlineStatus>
+                <InlineStatus status={t.state.status}>{t.state.label}</InlineStatus>
                 {!readOnly && (
                   <Button
                     variant="secondary"

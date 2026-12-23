@@ -1,4 +1,4 @@
-// @syncrobotic/meter v0.85.0 · update: npx shadcn add @syncrobotic/meter --overwrite
+// @syncrobotic/meter v0.86.0 · update: npx shadcn add @syncrobotic/meter --overwrite
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { StatusGlyph, statusText } from "@/registry/syncrobotic/shell/status-glyph"
@@ -165,8 +165,6 @@ export function Meter({
       data-slot="meter"
       data-inline={inline ? "" : undefined}
       data-status={tone}
-      // Deprecated: data-tone repeats data-status (a status, so `normal`); it goes in the next minor release.
-      data-tone={tone}
       className={cn(inline ? "flex items-center gap-2 text-sm" : "flex flex-col gap-2", className)}
     >
       {inline ? (

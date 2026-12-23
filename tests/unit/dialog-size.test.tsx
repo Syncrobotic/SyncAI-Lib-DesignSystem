@@ -7,7 +7,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  type DialogSize,
   type DialogWidth,
 } from "@/registry/syncrobotic/ui/dialog"
 
@@ -16,9 +15,9 @@ afterEach(() => {
   vi.useRealTimers()
 })
 
-type Sizing = { size?: DialogSize; width?: DialogWidth; variant?: "default" | "media" }
-const open = (sizing?: DialogSize | Sizing, className?: string) => {
-  const props = typeof sizing === "string" ? { size: sizing } : sizing
+type Sizing = { width?: DialogWidth; variant?: "default" | "media" }
+const MEDIA: Sizing = { variant: "media" }
+const open = (props?: Sizing, className?: string) => {
   render(
     <Dialog>
       <DialogTrigger asChild>
@@ -39,8 +38,8 @@ const open = (sizing?: DialogSize | Sizing, className?: string) => {
 }
 const classes = (el: Element) => el.className.split(" ")
 
-describe("DialogContent size", () => {
-  it("is 448 px wide with no size, as before, with no data-size and no height cap", () => {
+describe("DialogContent width", () => {
+  it("is 448 px wide by default, with no data-size and no height cap", () => {
     const dialog = open()
     expect(classes(dialog)).toContain("max-w-md")
     expect(dialog.hasAttribute("data-size")).toBe(false)
@@ -49,16 +48,16 @@ describe("DialogContent size", () => {
     expect(classes(dialog)).toEqual(expect.arrayContaining(["inset-x-4", "mx-auto"]))
   })
 
-  it("is 672 px wide for wide", () => {
-    const dialog = open("wide")
+  it("is 672 px wide for lg", () => {
+    const dialog = open({ width: "lg" })
     expect(classes(dialog)).toContain("max-w-2xl")
     expect(classes(dialog)).not.toContain("max-w-md")
-    expect(dialog.getAttribute("data-size")).toBe("wide")
+    expect(dialog.hasAttribute("data-size")).toBe(false)
   })
 
   it("for media is up to 1280 px, narrower on a short screen so a 16:9 picture fits, and scrolls only past that", () => {
-    const dialog = open("media")
-    expect(dialog.getAttribute("data-size")).toBe("media")
+    const dialog = open(MEDIA)
+    expect(dialog.getAttribute("data-variant")).toBe("media")
     expect(classes(dialog)).toEqual(
       expect.arrayContaining([
         "max-w-7xl",
@@ -77,15 +76,15 @@ describe("DialogContent size", () => {
   })
 
   it("lets a className still change the width", () => {
-    expect(classes(open("media", "max-w-5xl"))).toContain("max-w-5xl")
+    expect(classes(open(MEDIA, "max-w-5xl"))).toContain("max-w-5xl")
     cleanup()
-    expect(classes(open("media", "max-w-5xl"))).not.toContain("max-w-7xl")
+    expect(classes(open(MEDIA, "max-w-5xl"))).not.toContain("max-w-7xl")
   })
 
   it("keeps focus management at every size: focus inside, Escape closes and gives focus back to the trigger", () => {
     vi.useFakeTimers()
-    for (const size of ["default", "wide", "media"] as const) {
-      const dialog = open(size)
+    for (const sizing of [{}, { width: "lg" }, MEDIA] satisfies Sizing[]) {
+      const dialog = open(sizing)
       expect(dialog.contains(document.activeElement)).toBe(true)
       expect(screen.getByRole("button", { name: "Close" })).toBeTruthy()
       act(() => void fireEvent.keyDown(document.activeElement!, { key: "Escape" }))
@@ -99,7 +98,7 @@ describe("DialogContent size", () => {
 })
 
 describe("DialogContent width and variant", () => {
-  it("is md by default and lg on asking, each the class of the deprecated size it replaces", () => {
+  it("is md by default and lg on asking", () => {
     const md = open()
     expect(md.getAttribute("data-width")).toBe("md")
     expect(md.getAttribute("data-variant")).toBe("default")
@@ -107,36 +106,17 @@ describe("DialogContent width and variant", () => {
     cleanup()
     expect(open({ width: "md" }).className).toBe(mdClass)
     cleanup()
-    expect(open("default").className).toBe(mdClass)
-    cleanup()
     const lg = open({ width: "lg" })
     expect(classes(lg)).toContain("max-w-2xl")
     expect(lg.getAttribute("data-width")).toBe("lg")
-    const lgClass = lg.className
-    cleanup()
-    expect(open("wide").className).toBe(lgClass)
   })
 
-  it("draws variant media as size media did, and width does nothing with it", () => {
-    const old = open("media").className
-    cleanup()
-    const media = open({ variant: "media" })
-    expect(media.className).toBe(old)
+  it("draws variant media at its own width, and width does nothing with it", () => {
+    const media = open(MEDIA)
+    const old = media.className
     expect(media.getAttribute("data-variant")).toBe("media")
     expect(media.hasAttribute("data-width")).toBe(false)
     cleanup()
     expect(open({ variant: "media", width: "lg" }).className).toBe(old)
-  })
-
-  it("keeps data-size while size is deprecated, so a selector on it still matches", () => {
-    expect(open({ width: "lg" }).getAttribute("data-size")).toBe("wide")
-    cleanup()
-    expect(open({ variant: "media" }).getAttribute("data-size")).toBe("media")
-    cleanup()
-    expect(open({ width: "md" }).hasAttribute("data-size")).toBe(false)
-  })
-
-  it("lets width win over a deprecated size", () => {
-    expect(classes(open({ size: "wide", width: "md" }))).toContain("max-w-md")
   })
 })

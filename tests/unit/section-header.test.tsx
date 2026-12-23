@@ -1,4 +1,3 @@
-import type * as React from "react"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
@@ -38,18 +37,6 @@ describe("SectionHeader", () => {
     const h = screen.getByRole("heading", { name: "Shifts" })
     expect(h.tagName).toBe(as.toUpperCase())
     expect(h.className).toBe(screen.getByRole("heading", { name: "Base" }).className)
-  })
-
-  it("still takes the deprecated variant: page is md, surface is sm, and size wins", () => {
-    const drawn = (el: React.ReactElement) => {
-      const { container } = render(el)
-      const html = container.innerHTML
-      cleanup()
-      return html
-    }
-    expect(drawn(<SectionHeader variant="surface" title="A" />)).toBe(drawn(<SectionHeader size="sm" title="A" />))
-    expect(drawn(<SectionHeader variant="page" title="A" />)).toBe(drawn(<SectionHeader title="A" />))
-    expect(drawn(<SectionHeader variant="surface" size="md" title="A" />)).toBe(drawn(<SectionHeader title="A" />))
   })
 
   it("writes the count in full with grouping, in the heading's name", () => {

@@ -1,4 +1,4 @@
-// @syncrobotic/empty-state v0.85.0 · update: npx shadcn add @syncrobotic/empty-state --overwrite
+// @syncrobotic/empty-state v0.86.0 · update: npx shadcn add @syncrobotic/empty-state --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { IconTile } from "@/registry/syncrobotic/ui/icon-tile"
@@ -24,19 +24,17 @@ export function EmptyState({
   action?: React.ReactNode
   /**
    * `md` (default) for a card or a section; `sm` inside a table, a list or a small panel. An overlay is sm unless set.
-   * `"panel"` and `"inline"` are deprecated names for md and sm.
    */
-  size?: "sm" | "md" | "panel" | "inline"
+  size?: "sm" | "md"
   /** `overlay` over a canvas or a picture: no padding of its own, the host's overlay layer places it. */
   variant?: "default" | "overlay"
 }) {
   const overlay = variant === "overlay"
-  const small = size === "sm" || size === "inline" || (size === undefined && overlay)
+  const small = size === "sm" || (size === undefined && overlay)
   return (
     <div
       data-slot="empty-state"
-      // The name the caller passed; with none, the old name while it is deprecated, so an existing selector still matches.
-      data-size={size ?? (small ? "inline" : "panel")}
+      data-size={small ? "sm" : "md"}
       data-variant={variant ?? "default"}
       className={cn(
         "flex flex-col items-center text-center",

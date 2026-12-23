@@ -1,4 +1,4 @@
-// @syncrobotic/card-mission v0.85.0 · update: npx shadcn add @syncrobotic/card-mission --overwrite
+// @syncrobotic/card-mission v0.86.0 · update: npx shadcn add @syncrobotic/card-mission --overwrite
 "use client"
 
 import { Bot, Clock, Route, TriangleAlert } from "lucide-react"
@@ -14,20 +14,13 @@ export type Mission = {
   name: string
   route: string
   robot: string
-  state: { label: string } & (
-    | { status: Status; tone?: never }
-    /** @deprecated `tone`: use `status`, the kit's name for a state. Still works until the next minor release. */
-    | { tone: Status; status?: never }
-  )
+  state: { label: string; status: Status }
   /** Checkpoints passed and in total. */
   checkpoints: { done: number; total: number }
   time: string
   /** Blocked missions say why. */
   reason?: string
 }
-
-/** The state's status; the deprecated `tone` still counts. */
-const statusOf = (s: { status?: Status; tone?: Status }) => (s.status ?? s.tone) as Status
 
 export const sampleMissions: Mission[] = [
   {
@@ -62,7 +55,7 @@ export function CardMission({ missions = sampleMissions, className }: { missions
         return (
           <Card key={m.name} className="gap-4">
             <div className="flex flex-col gap-1">
-              <StatusEyebrow status={statusOf(m.state)}>{m.state.label}</StatusEyebrow>
+              <StatusEyebrow status={m.state.status}>{m.state.label}</StatusEyebrow>
               <h3 className="text-base font-bold">{m.name}</h3>
             </div>
             <ul className="flex flex-col gap-2 text-sm text-muted-foreground">
