@@ -5800,6 +5800,11 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
+            "note": "SidebarMenuBadge is neutral by default, as the catalog says; tone=\"danger\" only for a count that needs someone (unacknowledged alarms). Pass it where you relied on the red default."
+          },
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
             "note": "A comment named the rail 72 px; it is 68. No behaviour changed."
           },
           {
@@ -11796,6 +11801,11 @@
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
