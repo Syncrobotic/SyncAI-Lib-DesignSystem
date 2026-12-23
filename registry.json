@@ -6200,8 +6200,13 @@
         }
       ],
       "meta": {
-        "version": "0.78.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Deprecated: `size`, in favour of `width` (`md` 448 px, the default; `lg` 672 px) and `variant=\"media\"`: default is md, wide is lg. The old values still draw the same, and data-size stays, until the next minor release. Adds data-width and data-variant. data-variant is written for the default too."
+          },
           {
             "version": "0.78.0",
             "date": "2026-12-07",
@@ -16825,10 +16830,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Uses Dialog `width=\"lg\"` (672 px) in place of its own 512 px, so it sits on the kit's widths."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",

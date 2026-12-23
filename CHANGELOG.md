@@ -12,6 +12,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 Each goes in the next minor release.
 - **`section-header` 0.85.0:** `variant`, in favour of `size`, because `"page"` and `"surface"` named a place and the kit's parts take size names. `"page"` is `md` (the default, 16 px bold), `"surface"` is `sm` (14 px medium). It draws the same until the next minor release; `size` wins when both are given. The root writes `data-size`, and keeps writing `data-variant` (`page` or `surface`) until then, so existing selectors still match. Migrate: `variant="surface"` → `size="sm"`; drop `variant="page"`. The `portal-to-kit` codemod writes `size="sm"`.
 - **`data-grid`, `timeline`, `trace` 0.85.0:** `size="default"`, in favour of `size="md"`, so every size in the kit reads `sm`, `md`, `lg`. `md` is the default and draws exactly as `default` did; `default` keeps working until the next minor release. To migrate, write `size="md"` or leave `size` out. Data Grid writes `data-size`, `data-variant` and `data-loading`, Timeline `data-size` and `data-align` (`md` for the deprecated `default`), TimelineItem `data-status` when set, Trace `data-size` and TraceCode `data-tone` (with a new `data-slot="trace-code"`).
+- **`dialog` 0.85.0:** `size`, in favour of `width` and `variant`: `width="md"` (448 px, the default) or `"lg"` (672 px), and `variant="media"` for a camera, a picture or a map seen large, which sets its own width. The old values still draw the same, and `data-size` stays for a selector on it; the content now also carries `data-variant` (`default` or `media`) and, unless it is media, `data-width`. Migrate: `size="default"` → drop it; `size="wide"` → `width="lg"`; `size="media"` → `variant="media"`. Goes in the next minor release.
 
 ### Changed
 
@@ -21,6 +22,7 @@ Each goes in the next minor release.
 - **`button` 0.85.0:** the element carries `data-variant` and `data-size`, defaults included, as shadcn's does; a group sizes its track from them. It looks the same.
 - **`point-cloud`, `robot-map`, `geo-map`, `robot-model` 0.85.0:** their view and zoom controls sit in a Float track with rounded parts.
 - **`agent-run-gate`, `agent-tool-permissions`, `map-workspace`, `users-invitations`, `settings-billing`, `citations` 0.85.0:** use Section Header's `size`; nothing looks different.
+- **`dialog-share` 0.85.0:** `width="lg"` (672 px) in place of its own 512 px, so it sits on the kit's widths. It is 160 px wider.
 
 ### Docs
 

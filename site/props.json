@@ -4745,10 +4745,19 @@
    "name": "DialogContent",
    "props": [
     {
+     "name": "width",
+     "type": "\"md\" | \"lg\"",
+     "description": "How wide it may grow: `md` (the default) 448 px, for a short decision; `lg` 672 px, for a form with a table or two columns. Each keeps 16 px from the screen's edges."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"media\"",
+     "description": "`media`: up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. It sets its own width, so `width` does nothing with it."
+    },
+    {
      "name": "size",
      "type": "\"default\" | \"wide\" | \"media\"",
-     "default": "\"default\"",
-     "description": "How wide it may grow: `default` 448 px, for a short decision; `wide` 672 px, for a form with a table or two columns; `media` up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. Each keeps 16 px from the screen's edges."
+     "description": "Deprecated: Use `width` and `variant`: `default` is `width=\"md\"`, `wide` is `width=\"lg\"`, `media` is `variant=\"media\"`. Still works until the next minor release."
     },
     {
      "name": "closeLabel",

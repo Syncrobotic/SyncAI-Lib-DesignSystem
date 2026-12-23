@@ -380,8 +380,8 @@
     "hash": "6476b8288ccf5f41"
   },
   "dialog": {
-    "version": "0.78.0",
-    "hash": "933ca4c1e7d10c74"
+    "version": "0.85.0",
+    "hash": "3998474006c29c4e"
   },
   "alert-dialog": {
     "version": "0.85.0",
@@ -940,8 +940,8 @@
     "hash": "1300a9a8fcd33ed9"
   },
   "dialog-share": {
-    "version": "0.64.0",
-    "hash": "86628ca4413da9c9"
+    "version": "0.85.0",
+    "hash": "8d793db05abd750e"
   },
   "sheet-robot-detail": {
     "version": "0.64.0",
