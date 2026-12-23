@@ -1,4 +1,4 @@
-// @syncrobotic/file-type v0.64.0 · update: npx shadcn add @syncrobotic/file-type --overwrite
+// @syncrobotic/file-type v0.85.0 · update: npx shadcn add @syncrobotic/file-type --overwrite
 import * as React from "react"
 import {
   File,
@@ -100,6 +100,8 @@ export function FileTypeIcon({
   return (
     <span
       data-slot="file-type"
+      data-size={size}
+      data-variant={variant}
       aria-hidden="true"
       className={cn(
         "relative inline-flex shrink-0 flex-col items-center justify-center gap-1 rounded-sm bg-muted text-muted-foreground",

@@ -1,4 +1,4 @@
-// @syncrobotic/theme-toggle v0.64.0 · update: npx shadcn add @syncrobotic/theme-toggle --overwrite
+// @syncrobotic/theme-toggle v0.85.0 · update: npx shadcn add @syncrobotic/theme-toggle --overwrite
 "use client"
 
 import { Monitor, Moon, Sun } from "lucide-react"
@@ -52,6 +52,7 @@ export function ThemeToggle({
       <DropdownMenu>
         <DropdownMenuTrigger
           data-slot="theme-toggle"
+          data-variant="menu"
           aria-label={label}
           data-choice={value}
           className={cn(
@@ -90,6 +91,7 @@ export function ThemeToggle({
   return (
     <SegmentedControl
       data-slot="theme-toggle"
+      data-variant="segmented"
       aria-label={label}
       value={value ?? ""}
       onValueChange={(v) => v && onValueChange(v as ThemeChoice)}

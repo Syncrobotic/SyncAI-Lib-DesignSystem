@@ -1,4 +1,4 @@
-// @syncrobotic/item v0.64.0 · update: npx shadcn add @syncrobotic/item --overwrite
+// @syncrobotic/item v0.85.0 · update: npx shadcn add @syncrobotic/item --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -44,6 +44,7 @@ export function Item({
     <Comp
       data-slot="item"
       data-size={size ?? "md"}
+      data-variant={variant ?? "default"}
       className={cn(itemVariants({ variant, size }), className)}
       {...props}
     />
