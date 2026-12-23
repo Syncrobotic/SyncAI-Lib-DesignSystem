@@ -47,13 +47,13 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
     ],
     use: {
       background:
-        "Page only. Never fill a control with it: a field on a panel takes the panel's surface (card) and an input edge, or it reads as a hole",
-      card: "Cards, list groups, app-shell panels, and the fields on them",
+        "Page only. Never fill a control with it: a field on a card or sheet is filled muted with no edge (`on-surface:`), or it reads as a hole",
+      card: "Cards, list groups, app-shell panels",
       popover:
         "Menus, dialogs. In dark one step above the card, so an overlay is told apart by its fill, not only a shadow",
       secondary: "Secondary buttons",
       muted:
-        "The quiet fill: table headers, a segmented control's track, icon and code tiles, disabled fields and filled buttons, and the current page in navigation (with weight). Words on it stay foreground or secondary text",
+        "The quiet fill: table headers, a segmented control's track, icon and code tiles, the fields on a card or sheet, disabled fields and filled buttons, and the current page in navigation (with weight). Words on it stay foreground or secondary text",
       accent:
         "Hover: menu items, ghost buttons, table rows, navigation; also a selected row's fill (with the ink bar). One step darker than muted, so hovering another page never looks like the current one",
       track:
@@ -62,7 +62,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
         "The knob you drag: a slider's thumb, a switch's knob while it is off. White in every mode, with an edge, so it reads on the track and on the filled part",
       border: "Dividers, outlines",
       input:
-        "The edge of anything you fill in or tick: fields, checkboxes, radios, a switch that is off. 3:1, since on a card the edge is all that shows the control",
+        "The edge of anything you tick, and of a field on the page: checkboxes, radios, a switch that is off. 3:1, since the edge is all that shows the control. A field on a card is filled instead",
       foreground: "Body text",
       "muted-foreground": "Secondary text",
       disabled:
@@ -70,7 +70,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
     },
   },
   {
-    title: "Emphasis (brand: a product may swap these)",
+    title: "Emphasis (brand: a product may swap these, and chart-1 with its foreground)",
     tokens: ["primary", "primary-foreground", "ring"],
     use: {
       primary: "Primary action, selected. A fill or an edge, never text on a surface",

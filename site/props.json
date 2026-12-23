@@ -8700,7 +8700,7 @@
      "name": "maxLines",
      "type": "number",
      "default": "10_000",
-     "description": "The most lines kept; the oldest are dropped. Default 10,000. Up to about 200,000 stay smooth."
+     "description": "The most lines kept; the oldest are dropped. Default 10,000. 100,000 stay smooth (the docs' story shows it)."
     },
     {
      "name": "defaultLevels",
