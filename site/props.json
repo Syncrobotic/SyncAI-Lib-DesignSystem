@@ -7272,26 +7272,27 @@
     {
      "name": "variant",
      "type": "\"outline\" | \"muted\" | \"raised\" | \"soft\" | \"solid\"",
-     "default": "\"outline\"",
      "description": ""
     },
     {
      "name": "size",
      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
-     "default": "\"md\"",
-     "description": ""
-    },
-    {
-     "name": "tone",
-     "type": "\"neutral\" | \"danger\" | \"warning\"",
-     "default": "\"neutral\"",
      "description": ""
     },
     {
      "name": "shape",
      "type": "\"circle\" | \"square\"",
-     "default": "\"square\"",
      "description": ""
+    },
+    {
+     "name": "status",
+     "type": "\"normal\" | \"warning\" | \"danger\"",
+     "description": "What the tile states, as a Status: normal (grey, the default), warning or danger."
+    },
+    {
+     "name": "tone",
+     "type": "\"neutral\" | \"warning\" | \"danger\"",
+     "description": "Deprecated: Use `status`: neutral is now normal. Still works until the next minor release."
     },
     {
      "name": "asChild",
@@ -7300,17 +7301,22 @@
     }
    ],
    "inherits": [
-    "<span>"
+    "<span>",
+    "VariantProps<typeof iconTileStyles> (except status)"
    ]
   },
   {
    "name": "IconTileDot",
    "props": [
     {
+     "name": "status",
+     "type": "\"active\" | \"danger\" | \"warning\" | \"normal\"",
+     "description": "A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger."
+    },
+    {
      "name": "tone",
      "type": "\"neutral\" | \"danger\" | \"warning\" | \"success\"",
-     "default": "\"neutral\"",
-     "description": ""
+     "description": "Deprecated: Use `status`: success is now active, neutral normal. Still works until the next minor release."
     },
     {
      "name": "label",
@@ -9975,9 +9981,14 @@
      "description": "One line of context under the value: \"2 docked for charging\", \"Last 7 days\"."
     },
     {
-     "name": "tone",
+     "name": "status",
      "type": "\"danger\" | \"warning\"",
      "description": "The number needs attention (warning) or someone now (danger): the caption takes the status glyph and colour, so it should say why (\"3 blocking a release\"). The value stays foreground. Calm by default."
+    },
+    {
+     "name": "tone",
+     "type": "\"danger\" | \"warning\"",
+     "description": "Deprecated: Use `status`: this is how the number is doing, not a tone. Still works until the next minor release."
     },
     {
      "name": "href",

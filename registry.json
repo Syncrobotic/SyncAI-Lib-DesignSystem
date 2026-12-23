@@ -21,17 +21,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Comments only: warning text reaches 4.6:1 on a selected row (4.64), not 4.8; in high contrast, status colours on --accent reach 5.5:1 or more, not 7:1."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Comments only: the brand layer lists all five tokens, a field on a card is filled (no edge), and chart Other is just 3:1, not below it."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "A comment said the stop keeps its size in every density; glove makes it 64 px. No value changed."
+            "note": "Comments only, no value changed: warning text reaches 4.6:1 on a selected row, not 4.8; high-contrast status colours on --accent reach 5.5:1, not 7:1; the brand layer lists all five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px."
           },
           {
             "version": "0.84.0",
@@ -1986,12 +1976,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "The element carries data-variant and data-size (defaults included), as shadcn does, so a group can size its track to its buttons. Looks unchanged."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words with no edge on a ghost, never a fill. The old name draws the same until the next minor. The root writes data-tone, data-variant, data-size, data-loading."
+            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words on a ghost, never a fill. The old name draws the same until the next minor. The root writes data-tone, data-variant, data-size, data-loading."
           },
           {
             "version": "0.81.0",
@@ -2091,12 +2076,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "The zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
           },
           {
             "version": "0.83.0",
@@ -3970,12 +3950,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Deprecated: data-tone, in favour of data-status, since a meter's level is a status (normal, warning, danger), not a tone. Both are written until data-tone goes in the next minor release. data-inline is set when inline."
+            "note": "Deprecated: data-tone, in favour of data-status (normal, warning, danger); both are written until the next minor. data-inline is set when inline. A warning drawn as a small fill takes warning-mark: lighter in light mode, so it never differs from success by hue alone."
           },
           {
             "version": "0.64.0",
@@ -5865,12 +5840,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "SidebarMenuBadge is neutral by default, as the catalog says; tone=\"danger\" only for a count that needs someone (unacknowledged alarms). Pass it where you relied on the red default."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "A comment named the rail 72 px; it is 68. No behaviour changed."
+            "note": "SidebarMenuBadge is neutral by default, as the catalog says; tone=\"danger\" only for a count that needs someone (unacknowledged alarms). Pass it where you relied on the red default. A comment named the rail 72 px; it is 68."
           },
           {
             "version": "0.73.0",
@@ -6011,12 +5981,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A node's link in the list is a 36 px target, reaching into the row's padding; nothing moves."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "A node's link in the list is a 36 px target, reaching into the row's padding; nothing moves. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
           },
           {
             "version": "0.64.0",
@@ -6114,12 +6079,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "The zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
           },
           {
             "version": "0.83.0",
@@ -6250,12 +6210,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
           },
           {
             "version": "0.74.0",
@@ -7632,12 +7587,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Deprecated: variant, in favour of size, the kit's size names: \"page\" is \"md\" (the default), \"surface\" is \"sm\". It draws the same and goes in the next minor release; size wins when both are given. The root writes data-size, and data-variant (page or surface) until then."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Comment only: the page title above a page section is not given a size (it is 28, or 16 under an app shell)."
+            "note": "Deprecated: variant, in favour of size: \"page\" is \"md\" (the default), \"surface\" is \"sm\". It draws the same and goes in the next minor; size wins when both are given. The root writes data-size, and data-variant until then. A comment no longer gives the page title a size."
           },
           {
             "version": "0.64.0",
@@ -10005,12 +9955,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Deprecated: size \"default\", in favour of \"md\", so every size in the kit reads sm, md, lg. `size=\"md\"` is the default; `size=\"default\"` still works as md and goes in the next minor release. The root writes data-size, data-variant and data-loading."
+            "note": "Deprecated: size \"default\", in favour of \"md\", so every size reads sm, md, lg; `size=\"default\"` still works as md until the next minor. The root writes data-size, data-variant and data-loading. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
           },
           {
             "version": "0.74.0",
@@ -10166,12 +10111,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "`maxLines` says 100,000 lines stay smooth, the count the docs' story shows (was about 200,000, never measured)."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "`maxLines` says 100,000 lines stay smooth, the count the docs' story shows (was about 200,000, never measured). Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -11372,12 +11312,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Deprecated: size \"default\", in favour of \"md\", so every size in the kit reads sm, md, lg. `size=\"md\"` is the default; `size=\"default\"` still works as md and goes in the next minor release. Trace writes data-size; TraceCode gets data-slot and data-tone."
+            "note": "Deprecated: size \"default\", in favour of \"md\"; it works as md until the next minor. Trace writes data-size; TraceCode gets data-slot and data-tone. A warning drawn as a small fill takes warning-mark: lighter in light mode, so it never differs from success by hue alone."
           },
           {
             "version": "0.83.0",
@@ -11652,12 +11587,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Remove from fleet asks first in an AlertDialog that names the robot; Keep robot removes nothing. New labels: removeTitle, removeBody, removeConfirm, keep."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Remove from fleet asks first in an AlertDialog that names the robot; Keep robot removes nothing. New labels: removeTitle, removeBody, removeConfirm, keep. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
           },
           {
             "version": "0.73.0",
@@ -11882,12 +11812,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "The sample rows name a robot's state status, not tone, as the kit does; nothing changes on screen."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+            "note": "The sample rows name a robot's state status, not tone, and use Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; nothing changes on screen."
           },
           {
             "version": "0.73.0",
@@ -11960,12 +11885,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`."
           },
           {
             "version": "0.73.0",
@@ -14202,52 +14122,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Checklist item 19: every string option that sets the look or the state is a data attribute on the root, the default included."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "design-language: in high contrast, status colours on a hover or a selected row reach 5.5:1 or more, not 7:1."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "design-language: a field on a card is filled muted with no edge, as the code draws it, and a licence tier is a TierBadge."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "design-language: an IconTile's calm status is normal, not neutral."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "checklist and design-language: EmptyState sizes are md (default) and sm, the kit's names for panel and inline."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "The design language names SectionHeader size=\"sm\" for a title inside a surface. Checklist item 13 names them md and sm."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "The checklist names where a mouse target may be 24 px instead of 36: where 36 would cover a neighbour or move text (track marks, inline marks, dense strips, gutters, handles, checklist boxes); 44 on touch still, unless a full-size path is beside it or it sits in a line of text."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Docs agree with the code and the catalog: a page SectionHeader is 16 px bold, green is for a toast (Alert has no success), and each exit animation's duration is named."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "The design language says no square corners: controls that belong together sit in one track, rounded-sm with 4 px padding, each part rounded-xs and 4 px apart."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "design-language: an outlined disabled button is outline or `tone=\"danger\"`, the new name for destructive; destructive actions are `tone=\"danger\"`, text alone on a ghost."
+            "note": "Docs: no square corners (grouped controls share one track); tone=\"danger\" for destructive; size names md and sm for EmptyState and SectionHeader; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs now match code and catalog."
           },
           {
             "version": "0.81.0",
@@ -16720,12 +16595,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -16901,12 +16771,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Section titles use SectionHeader size instead of the deprecated variant; nothing changes on screen."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size in place of the deprecated variant; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -17859,12 +17724,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size=\"sm\" in place of the deprecated variant; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -18145,12 +18005,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -18261,17 +18116,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`; it looks the same."
+            "note": "Uses the new size names (EmptyState, DataState, PageHeader), MetricCard status in place of tone, Button `tone=\"danger\"` in place of `variant=\"destructive\"` and Badge `variant=\"outline\"` in place of `tone=\"outline\"`; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -18377,12 +18222,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "After removing a member, a toast names them; with onRestore it offers Undo, as users-roles does. New label: undo."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "After removing a member, a toast names them; with onRestore it offers Undo, as users-roles does. New label: undo. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
           },
           {
             "version": "0.73.0",
@@ -18684,12 +18524,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -18907,12 +18742,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and its metric cards take status in place of the deprecated tone; nothing looks different."
           },
           {
             "version": "0.64.0",
@@ -20488,12 +20318,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Its metric cards take status in place of the deprecated tone; nothing changes on screen."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and its metric cards take status in place of the deprecated tone; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -20667,12 +20492,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A source's link is a 36 px target, reaching into the entry's padding; nothing moves."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "The heading uses SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+            "note": "A source's link is a 36 px target, reaching into the entry's padding; nothing moves. The heading uses SectionHeader size=\"sm\" in place of the deprecated variant."
           },
           {
             "version": "0.73.0",
@@ -20751,12 +20571,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
-          },
-          {
-            "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size=\"sm\" in place of the deprecated variant; nothing looks different."
           },
           {
             "version": "0.73.0",
