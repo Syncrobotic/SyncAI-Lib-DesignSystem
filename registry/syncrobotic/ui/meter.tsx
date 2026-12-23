@@ -123,7 +123,7 @@ export function Meter({
       <span
         className={cn(
           "absolute inset-y-0 left-0 rounded-full transition-[width] duration-(--motion-base) ease-(--ease-standard)",
-          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning" : "bg-muted-foreground",
+          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning-mark" : "bg-muted-foreground",
         )}
         style={{ width: `${pct}%` }}
       />

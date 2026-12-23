@@ -3765,8 +3765,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning bar takes warning-mark, as the colour page says small fills do: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3947,6 +3952,11 @@
       "meta": {
         "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -4236,8 +4246,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -4736,8 +4751,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8563,8 +8583,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11269,6 +11294,11 @@
       "meta": {
         "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -15120,10 +15150,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -15174,10 +15209,15 @@
         }
       ],
       "meta": {
-        "version": "0.53.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+          },
           {
             "version": "0.53.0",
             "date": "2026-11-27",

@@ -1,4 +1,4 @@
-// @syncrobotic/heartbeat-strip v0.64.0 · update: npx shadcn add @syncrobotic/heartbeat-strip --overwrite
+// @syncrobotic/heartbeat-strip v0.85.0 · update: npx shadcn add @syncrobotic/heartbeat-strip --overwrite
 "use client"
 
 import * as React from "react"
@@ -99,7 +99,7 @@ const fill: Record<HeartbeatCell, string> = {
   full: "h-full bg-input",
   partial: "h-1/2 bg-input",
   silent: "h-full border border-dashed border-input",
-  warning: "h-full bg-warning",
+  warning: "h-full bg-warning-mark",
   danger: "h-full bg-danger",
 }
 

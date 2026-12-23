@@ -271,3 +271,13 @@ describe("AlarmList status (0.22.1)", () => {
     expect(assertive.textContent).toContain("Alarm 2")
   })
 })
+
+describe("AlarmList says its state on the root", () => {
+  it("writes data-status, ready by default", () => {
+    const { container, rerender } = render(<AlarmList alarms={[]} />)
+    const root = () => container.querySelector("[data-slot=alarm-list]")?.getAttribute("data-status")
+    expect(root()).toBe("ready")
+    rerender(<AlarmList alarms={[]} status="loading" />)
+    expect(root()).toBe("loading")
+  })
+})

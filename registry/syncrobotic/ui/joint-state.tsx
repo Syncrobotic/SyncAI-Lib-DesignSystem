@@ -1,4 +1,4 @@
-// @syncrobotic/joint-state v0.64.0 · update: npx shadcn add @syncrobotic/joint-state --overwrite
+// @syncrobotic/joint-state v0.85.0 · update: npx shadcn add @syncrobotic/joint-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -448,7 +448,7 @@ function JointRow({
                     : serious
                       ? "bg-danger"
                       : limit.level === "near"
-                        ? "bg-warning"
+                        ? "bg-warning-mark"
                         : "bg-foreground",
                 )}
                 style={{ left: `${pct}%` }}
