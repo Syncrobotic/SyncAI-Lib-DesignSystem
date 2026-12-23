@@ -43,12 +43,12 @@ type Robot = {
   km: number
   tasks: number
 }
-const status: Record<Robot["status"], { tone: Status; label: string }> = {
-  patrolling: { tone: "active", label: "Patrolling" },
-  docked: { tone: "normal", label: "Docked" },
-  attention: { tone: "warning", label: "Needs attention" },
-  stopped: { tone: "danger", label: "Stopped" },
-  offline: { tone: "offline", label: "Offline" },
+const status: Record<Robot["status"], { status: Status; label: string }> = {
+  patrolling: { status: "active", label: "Patrolling" },
+  docked: { status: "normal", label: "Docked" },
+  attention: { status: "warning", label: "Needs attention" },
+  stopped: { status: "danger", label: "Stopped" },
+  offline: { status: "offline", label: "Offline" },
 }
 const sites = ["North gate", "Hall B", "Warehouse 3", "Parking lot", "Perimeter"]
 const kinds = Object.keys(status) as Robot["status"][]
@@ -99,7 +99,7 @@ const columns: Col[] = [
     accessorKey: "status",
     header: ({ column }) => <DataGridColumnHeader column={column} title="Status" />,
     cell: ({ row }) => (
-      <InlineStatus status={status[row.original.status].tone}>{status[row.original.status].label}</InlineStatus>
+      <InlineStatus status={status[row.original.status].status}>{status[row.original.status].label}</InlineStatus>
     ),
     size: 170,
     meta: { label: "Status" },

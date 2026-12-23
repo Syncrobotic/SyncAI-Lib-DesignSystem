@@ -40,6 +40,7 @@ import {
 } from "@/registry/syncrobotic/ui/item"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/syncrobotic/ui/select"
 import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
+import { Toaster, toast } from "@/registry/syncrobotic/ui/toast"
 
 const meta: Meta = { title: "Overlays/Context menu" }
 export default meta
@@ -109,10 +110,21 @@ function RobotList() {
     setRobots((rs) =>
       rs.map((r) => (r.id === id ? { ...r, state: r.state === "Paused" ? "Patrolling" : "Paused" } : r)),
     )
-  const remove = (id: string) => setRobots((rs) => rs.filter((r) => r.id !== id))
+  // A removal can be undone: the robot goes back where it was.
+  const remove = (id: string) => {
+    const at = robots.findIndex((r) => r.id === id)
+    const robot = robots[at]
+    if (!robot) return
+    setRobots((rs) => rs.filter((r) => r.id !== id))
+    toast({
+      title: `${robot.name} removed from the fleet`,
+      action: { label: "Undo", onClick: () => setRobots((rs) => [...rs.slice(0, at), robot, ...rs.slice(at)]) },
+    })
+  }
   if (robots.length === 0)
     return (
       <div className="flex flex-col items-start gap-3 rounded-md bg-card p-4 text-sm ring-1 ring-border">
+        <Toaster />
         <p className="text-muted-foreground">
           No robots on these sites. Removed robots can be added again from Commissioning.
         </p>
@@ -122,47 +134,55 @@ function RobotList() {
       </div>
     )
   return (
-    <ItemGroup className="max-w-xl rounded-md bg-card p-1 ring-1 ring-border">
-      {robots.map((r) => (
-        <ContextMenu key={r.id}>
-          {/* The row opens the context menu; Shift+F10 on its link or button opens it too, so the row needs no Tab stop of its own. */}
-          <ContextMenuTrigger asChild>
-            <Item role="listitem">
-              <ItemMedia>
-                <Bot aria-hidden="true" />
-              </ItemMedia>
-              <ItemContent>
-                <ItemTitle>
-                  <a href={`#robots/${r.id}`} className="truncate underline-offset-4 hover:underline">
-                    {r.name}
-                  </a>
-                </ItemTitle>
-                <ItemDescription className="flex items-center gap-2">
-                  <StatusGlyph status={glyph[r.state]} /> {r.state} · {r.site}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                {/* The visible way to the same actions. Without it, nobody would know they are there, and a mouse-less tablet could not reach them. */}
-                <DropdownMenu modal={false}>
-                  <DropdownMenuMoreTrigger name={r.name} />
-                  <DropdownMenuContent align="end">
-                    <RobotActions
-                      robot={r}
-                      parts={dropdownParts}
-                      onToggle={() => toggle(r.id)}
-                      onRemove={() => remove(r.id)}
-                    />
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </ItemActions>
-            </Item>
-          </ContextMenuTrigger>
-          <ContextMenuContent>
-            <RobotActions robot={r} parts={contextParts} onToggle={() => toggle(r.id)} onRemove={() => remove(r.id)} />
-          </ContextMenuContent>
-        </ContextMenu>
-      ))}
-    </ItemGroup>
+    <>
+      <Toaster />
+      <ItemGroup className="max-w-xl rounded-md bg-card p-1 ring-1 ring-border">
+        {robots.map((r) => (
+          <ContextMenu key={r.id}>
+            {/* The row opens the context menu; Shift+F10 on its link or button opens it too, so the row needs no Tab stop of its own. */}
+            <ContextMenuTrigger asChild>
+              <Item role="listitem">
+                <ItemMedia>
+                  <Bot aria-hidden="true" />
+                </ItemMedia>
+                <ItemContent>
+                  <ItemTitle>
+                    <a href={`#robots/${r.id}`} className="truncate underline-offset-4 hover:underline">
+                      {r.name}
+                    </a>
+                  </ItemTitle>
+                  <ItemDescription className="flex items-center gap-2">
+                    <StatusGlyph status={glyph[r.state]} /> {r.state} · {r.site}
+                  </ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  {/* The visible way to the same actions. Without it, nobody would know they are there, and a mouse-less tablet could not reach them. */}
+                  <DropdownMenu modal={false}>
+                    <DropdownMenuMoreTrigger name={r.name} />
+                    <DropdownMenuContent align="end">
+                      <RobotActions
+                        robot={r}
+                        parts={dropdownParts}
+                        onToggle={() => toggle(r.id)}
+                        onRemove={() => remove(r.id)}
+                      />
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </ItemActions>
+              </Item>
+            </ContextMenuTrigger>
+            <ContextMenuContent>
+              <RobotActions
+                robot={r}
+                parts={contextParts}
+                onToggle={() => toggle(r.id)}
+                onRemove={() => remove(r.id)}
+              />
+            </ContextMenuContent>
+          </ContextMenu>
+        ))}
+      </ItemGroup>
+    </>
   )
 }
 

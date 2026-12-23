@@ -609,13 +609,13 @@ export const CommandWithStatus: S = {
         <CommandEmpty>{(query) => `No robot matches “${query}”. Try a robot ID such as 7F3A.`}</CommandEmpty>
         <CommandGroup heading="Robots">
           {[
-            ["Patrol dog 7F3A", "info", "Patrolling"],
+            ["Patrol dog 7F3A", "active", "Patrolling"],
             ["Courier 9E37", "warning", "Needs attention"],
-            ["Patrol dog DAA6", "success", "Docked"],
-            ["Courier 1715", "neutral", "Offline"],
-          ].map(([n, tone, label]) => (
+            ["Patrol dog DAA6", "normal", "Docked"],
+            ["Courier 1715", "offline", "Offline"],
+          ].map(([n, status, label]) => (
             <CommandItem key={n} value={n}>
-              <StatusGlyph status={tone as Status} />
+              <StatusGlyph status={status as Status} />
               <span className="flex-1">{n}</span>
               <span className="text-xs text-muted-foreground">{label}</span>
             </CommandItem>

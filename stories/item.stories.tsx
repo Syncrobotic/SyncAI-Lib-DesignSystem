@@ -37,6 +37,7 @@ import {
 } from "@/registry/syncrobotic/ui/item"
 import { Kbd, KbdGroup } from "@/registry/syncrobotic/ui/kbd"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
+import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 
 const meta: Meta = { title: "Display/Item" }
 export default meta
@@ -270,7 +271,7 @@ export const ItemWithMenu: S = {
       <ItemContent>
         <ItemTitle>
           <span>Elevator bridge · Tower A</span>
-          <Badge>Connected</Badge>
+          <InlineStatus status="normal">Connected</InlineStatus>
         </ItemTitle>
         <ItemDescription>Lets robots call lifts on floors 1 to 12.</ItemDescription>
       </ItemContent>
@@ -294,7 +295,7 @@ export const ItemCard: S = {
     <Item variant="outline" className="flex-wrap items-start py-3">
       <ItemHeader>
         <span className="text-xs text-muted-foreground">Mission</span>
-        <Badge variant="outline">Running</Badge>
+        <InlineStatus status="active">Running</InlineStatus>
       </ItemHeader>
       <ItemContent>
         <ItemTitle>

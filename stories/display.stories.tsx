@@ -191,14 +191,14 @@ export const TableDefault: S = {
       </TableHeader>
       <TableBody>
         {[
-          { id: "7F3A", tone: "active" as const, s: "Patrolling", b: 72 },
-          { id: "2B10", tone: "normal" as const, s: "Docked", b: 100 },
-          { id: "9C44", tone: "warning" as const, s: "Low battery", b: 12 },
+          { id: "7F3A", status: "active" as const, s: "Patrolling", b: 72 },
+          { id: "2B10", status: "normal" as const, s: "Docked", b: 100 },
+          { id: "9C44", status: "warning" as const, s: "Low battery", b: 12 },
         ].map((r) => (
           <TableRow key={r.id}>
             <TableCell className="font-medium">{r.id}</TableCell>
             <TableCell>
-              <InlineStatus status={r.tone}>{r.s}</InlineStatus>
+              <InlineStatus status={r.status}>{r.s}</InlineStatus>
             </TableCell>
             <TableCell className="text-right">{r.b} %</TableCell>
           </TableRow>
@@ -251,13 +251,13 @@ export const TableRowActions: S = {
       </TableHeader>
       <TableBody>
         {[
-          { name: "Patrol dog 7F3A", tone: "active" as const, s: "Patrolling" },
-          { name: "Patrol dog 2B10", tone: "normal" as const, s: "Docked" },
+          { name: "Patrol dog 7F3A", status: "active" as const, s: "Patrolling" },
+          { name: "Patrol dog 2B10", status: "normal" as const, s: "Docked" },
         ].map((r) => (
           <TableRow key={r.name}>
             <TableCell className="font-medium">{r.name}</TableCell>
             <TableCell>
-              <InlineStatus status={r.tone}>{r.s}</InlineStatus>
+              <InlineStatus status={r.status}>{r.s}</InlineStatus>
             </TableCell>
             <TableActionsCell>
               <DropdownMenu modal={false}>
@@ -1060,7 +1060,7 @@ export const DescriptionListWithStatus: S = {
       columns={2}
       items={[
         { label: "State", value: <InlineStatus status="warning">Needs attention</InlineStatus> },
-        { label: "Licence", value: <Badge variant="outline">Pro</Badge> },
+        { label: "Plan", value: <Badge variant="outline">Pro</Badge> },
         { label: "Battery", value: "12 %" },
         { label: "Odometer", value: "1,284 km" },
       ]}
