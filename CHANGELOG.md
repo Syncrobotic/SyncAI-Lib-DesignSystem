@@ -36,6 +36,7 @@ Each goes in the next minor release.
 - **`item-strip` 0.85.0 (beta):** a done item's segment is grey (`bg-neutral`), as a finished Progress, not green. The kit keeps green for a confirmation that comes and goes (a toast), never a state, and Work Status draws done without green too. Changed stays `warning-mark`, not started the track, and the current item the taller ink bar.
 - **`progress`, `heartbeat-strip`, `meter`, `trace`, `alarm`, `joint-state`, `status-tracker-runs`, `status-tracker-uptime` 0.85.0:** a warning drawn as a small fill (a bar, a cell, a dot) takes `bg-warning-mark`, as the colour page says small marks do. Only light mode changes: the mark is lighter than `--warning`, so beside a success it differs in lightness, not only hue. Dark and high contrast are unchanged, and warning text and icons stay `--warning`.
 - **`alarm` 0.85.0:** AlarmList writes `data-status` (`ready`, `loading` or `error`; `ready` by default) on its root.
+- **`document-editor`, `page-editor` 0.85.0:** on touch (a coarse pointer) a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px. Page Editor's contents rows are 44 px tall on touch. Nothing changes with a mouse.
 
 ### Fixed
 
@@ -60,6 +61,7 @@ Each goes in the next minor release.
 - `agent-skill` 0.85.0: the design language and checklist item 13 name Section Header's sizes `md` (16 px bold) and `sm`.
 - **CONTRIBUTING:** a `size` prop takes `sm`, `md`, `lg` (plus `icon`, `icon-sm`), `md` the default; only a part that is not a control goes on to `xl`. `tone` names a meaning, `variant` a look.
 - `agent-skill` 0.85.0: the checklist and the design language name Empty State's sizes `md` and `sm`. The Page Header rules say when to use `sm`.
+- The Citations rules say why a marker stays small in its sentence (WCAG 2.5.8's inline exception).
 
 ## 0.84.0 · 2026-12-10
 

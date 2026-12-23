@@ -13670,10 +13670,15 @@
         }
       ],
       "meta": {
-        "version": "0.75.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "On touch a checklist row is 44 px tall and its box takes a 44 \u00d7 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -13724,10 +13729,15 @@
         }
       ],
       "meta": {
-        "version": "0.75.1",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "controlled",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse."
+          },
           {
             "version": "0.75.0",
             "date": "2026-12-06",
