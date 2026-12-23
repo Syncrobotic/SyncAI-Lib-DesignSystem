@@ -13881,6 +13881,11 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
+            "note": "The checklist names where a mouse target may be 24 px instead of 36: where 36 would cover a neighbour or move text (track marks, inline marks, dense strips, gutters, handles, checklist boxes); 44 on touch still, unless a full-size path is beside it or it sits in a line of text."
+          },
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
             "note": "Docs agree with the code and the catalog: a page SectionHeader is 16 px bold, green is for a toast (Alert has no success), and each exit animation's duration is named."
           },
           {

@@ -123,13 +123,13 @@ export const choosing: ChoosingPage[] = [
     nav: "Picking an option",
     title: "Select, Autocomplete, SegmentedControl or RadioGroup",
     lead: "Ways to pick from options. They differ in how many options there are, whether all of them should be seen at once, and when the choice takes effect.",
-    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view? SegmentedControl. Two to five in a form? RadioGroup. Six or more? Select. Too many to scroll, or from the server? Autocomplete.",
+    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view, or two to four short words in a form? SegmentedControl. Two to five in a form whose words need reading? RadioGroup. Six or more? Select. Too many to scroll, or from the server? Autocomplete.",
     columns: ["Options", "All in view", "Takes effect", "Where"],
     choices: [
       {
         item: "segmented-control",
-        cells: ["Two to four, short", "Yes", "At once", "Toolbars, card headers"],
-        rule: "Views of the same data, a sort order, a time window.",
+        cells: ["Two to four, short", "Yes", "At once, or with its form", "Toolbars, card headers, forms"],
+        rule: "Views of the same data, a sort order, a time window; in a form, a few short words that need no explaining (Now / Later, Auto / Ask / Blocked).",
       },
       {
         item: "toggle-group",
@@ -139,7 +139,7 @@ export const choosing: ChoosingPage[] = [
       {
         item: "radio-group",
         cells: ["Two to five, worth reading", "Yes", "On submit", "Forms"],
-        rule: "Exactly one of a few options whose words need to be read side by side.",
+        rule: "Exactly one of a few options whose words need to be read side by side, or that each need a line of explaining.",
       },
       {
         item: "select",
