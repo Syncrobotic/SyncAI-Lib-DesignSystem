@@ -250,13 +250,9 @@ export function transform(source, fileName = "file.tsx", options = {}) {
 
     // A renamed component (StatusDot → StatusGlyph, SubsectionHeader → SectionHeader) is renamed where it is written.
     if (tag !== opening.tagName.getText() && portal !== "Section") {
-      edit(
-        opening.tagName.getStart(),
-        opening.tagName.end,
-        portal === "SubsectionHeader" ? `${tag} variant="surface"` : tag,
-      )
+      edit(opening.tagName.getStart(), opening.tagName.end, portal === "SubsectionHeader" ? `${tag} size="sm"` : tag)
       if (ts.isJsxElement(node)) edit(node.closingElement.tagName.getStart(), node.closingElement.tagName.end, tag)
-    } else if (portal === "SubsectionHeader") edit(opening.tagName.end, opening.tagName.end, ' variant="surface"')
+    } else if (portal === "SubsectionHeader") edit(opening.tagName.end, opening.tagName.end, ' size="sm"')
 
     if (portal === "StatusDot") {
       const status = by.get("status")

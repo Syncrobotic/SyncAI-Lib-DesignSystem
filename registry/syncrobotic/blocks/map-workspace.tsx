@@ -1,4 +1,4 @@
-// @syncrobotic/map-workspace v0.73.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
+// @syncrobotic/map-workspace v0.85.0 · update: npx shadcn add @syncrobotic/map-workspace --overwrite
 "use client"
 
 import * as React from "react"
@@ -288,7 +288,7 @@ export function MapWorkspaceContent({
               {robot ? (
                 <>
                   <SectionHeader
-                    variant="surface"
+                    size="sm"
                     as="h2"
                     title={robot.fullName ?? robot.name}
                     actions={<InlineStatus status={robot.status}>{robot.statusLabel}</InlineStatus>}

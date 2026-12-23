@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-gate v0.73.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
+// @syncrobotic/agent-run-gate v0.85.0 · update: npx shadcn add @syncrobotic/agent-run-gate --overwrite
 "use client"
 
 import * as React from "react"
@@ -538,12 +538,12 @@ function GatePanel({
       className="flex flex-col gap-4 border-t border-border pt-4"
     >
       <section aria-labelledby={`${id}-changes`} className="flex flex-col gap-2">
-        <SectionHeader id={`${id}-changes`} variant="surface" as={heading} title={l.changes} count={a.changes.length} />
+        <SectionHeader id={`${id}-changes`} size="sm" as={heading} title={l.changes} count={a.changes.length} />
         <ChangesTable label={l.changesTable(a.title)} changes={a.changes} columns={l.columns} />
       </section>
       <div className="grid gap-4 md:grid-cols-2">
         <section aria-labelledby={`${id}-why`} className="flex flex-col gap-2">
-          <SectionHeader id={`${id}-why`} variant="surface" as={heading} title={l.why} />
+          <SectionHeader id={`${id}-why`} size="sm" as={heading} title={l.why} />
           <ul className="flex list-disc flex-col gap-1 pl-4 text-sm text-muted-foreground">
             {a.why.map((w) => (
               <li key={w}>{w}</li>
@@ -551,7 +551,7 @@ function GatePanel({
           </ul>
         </section>
         <section aria-labelledby={`${id}-facts`} className="flex flex-col gap-2">
-          <SectionHeader id={`${id}-facts`} variant="surface" as={heading} title={l.factsUsed} />
+          <SectionHeader id={`${id}-facts`} size="sm" as={heading} title={l.factsUsed} />
           <DescriptionList variant="bare" columns={2} items={a.facts} />
         </section>
       </div>

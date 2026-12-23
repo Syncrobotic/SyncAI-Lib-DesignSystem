@@ -10,6 +10,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`badge` 0.85.0:** `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, and outline is a look. `tone="outline"` still draws the outline. Migrate: `tone="outline"` → `variant="outline"`; drop `tone="neutral"`. Badge writes `data-variant` (the look drawn) and CountBadge `data-tone`.
 - **`tier-badge` 0.85.0:** the `tone` field of `tiers`, in favour of `variant`, with Badge's names (`neutral` is `default`). Migrate: read `tiers[t].variant`.
 Each goes in the next minor release.
+- **`section-header` 0.85.0:** `variant`, in favour of `size`, because `"page"` and `"surface"` named a place and the kit's parts take size names. `"page"` is `md` (the default, 16 px bold), `"surface"` is `sm` (14 px medium). It draws the same until the next minor release; `size` wins when both are given. The root writes `data-size`, and keeps writing `data-variant` (`page` or `surface`) until then, so existing selectors still match. Migrate: `variant="surface"` → `size="sm"`; drop `variant="page"`. The `portal-to-kit` codemod writes `size="sm"`.
 
 ### Changed
 
@@ -18,6 +19,7 @@ Each goes in the next minor release.
 - **`toggle-group` 0.85.0:** joined outline items sit in one rounded track, as SegmentedControl's do, so a selected item is an inset rounded block and two on side by side stay two. Spaced and ghost groups are unchanged. The root writes `data-variant`, `data-size` and `data-joined`; the API is unchanged.
 - **`button` 0.85.0:** the element carries `data-variant` and `data-size`, defaults included, as shadcn's does; a group sizes its track from them. It looks the same.
 - **`point-cloud`, `robot-map`, `geo-map`, `robot-model` 0.85.0:** their view and zoom controls sit in a Float track with rounded parts.
+- **`agent-run-gate`, `agent-tool-permissions`, `map-workspace`, `users-invitations`, `settings-billing`, `citations` 0.85.0:** use Section Header's `size`; nothing looks different.
 
 ### Docs
 
@@ -25,6 +27,7 @@ Each goes in the next minor release.
 - **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.
 - **Site, `agent-skill` 0.85.0:** pages that disagreed now say one thing, the code's. A page `SectionHeader` is 16 px bold (the checklist said 20). Green is for a toast; Alert has no success tone. The connecting spinner is in the text colour, never blue. Select is for six options or more (RadioGroup takes two to five). A busy button takes `loading`, not a Spinner of your own. An unacknowledged alarm's bar is coloured. Icon tile corners follow their size. MetricGrid goes to four columns at its own 48 rem, not a 1280 px screen. The app shell, not Sidebar alone, folds the sidebar to a rail. Search results give robots a `status`. Exit animations name their durations. `syncrobotic-theme` and `sidebar` 0.85.0 correct two comments, and `camera-feed` and `section-header` 0.85.0 two more (the grey connecting spinner, a page title's size); the ROS page says the spinner is grey too.
 - **Choosing, catalog, `agent-skill` 0.85.0:** SegmentedControl may be saved with its form when its two to four choices are short words that need no explaining (Now / Later, Auto / Ask / Blocked), as the catalog and two blocks already did; RadioGroup is for options whose words need reading or a line each. The checklist names where a mouse target may be 24 px (WCAG 2.5.8's minimum) instead of 36: where 36 would cover a neighbour or move the text around it, such as marks along a track or inline in a sentence, a dense strip's segments, an editor's gutter, a shape's handles and a checklist's boxes. On touch it is still 44, unless the same action is full size right beside it (a dense strip's arrows) or the target sits in a line of text (a citation marker). design-language calls `--h-md` the minimum on touch.
+- `agent-skill` 0.85.0: the design language and checklist item 13 name Section Header's sizes `md` (16 px bold) and `sm`.
 
 ## 0.84.0 · 2026-12-10
 

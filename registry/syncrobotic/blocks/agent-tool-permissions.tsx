@@ -1,4 +1,4 @@
-// @syncrobotic/agent-tool-permissions v0.73.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
+// @syncrobotic/agent-tool-permissions v0.85.0 · update: npx shadcn add @syncrobotic/agent-tool-permissions --overwrite
 "use client"
 
 import * as React from "react"
@@ -616,7 +616,7 @@ export function AgentToolPermissionsContent({
             {agents.map((agent) => (
               <Card key={agent.id} className="gap-0 p-0">
                 <SectionHeader
-                  variant="surface"
+                  size="sm"
                   id={`tool-access-${agent.id}`}
                   title={agent.name}
                   description={agent.description}

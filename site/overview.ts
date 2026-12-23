@@ -30,7 +30,7 @@ export const overviews: Record<string, Overview> = {
       "A card's own title: `card` (CardTitle).",
     ],
     notes: [
-      "Never hand-size a section title (text-base, text-lg, a weight of your own): pick the level instead.",
+      "Never hand-size a section title (text-base, text-lg, a weight of your own): pick the size instead.",
       "Pass the count as a number, not a string: it is written in full with grouping, and `locale` sets the separators.",
     ],
   },
@@ -1283,7 +1283,7 @@ export const overviews: Record<string, Overview> = {
     instead: [
       "Rows of similar items: `list` or `table` inside one card. Cards are never nested.",
       "Label and value pairs: `description-list`.",
-      'A section title inside the card: `section-header` with `variant="surface"`.',
+      'A section title inside the card: `section-header` with `size="sm"`.',
       'A small picture at the start of a row: `thumbnail`, or `item` with ItemMedia `variant="image"`.',
       "Many pictures, picked or opened: `image-grid`.",
     ],

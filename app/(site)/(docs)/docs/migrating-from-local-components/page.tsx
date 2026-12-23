@@ -82,7 +82,7 @@ const sectionHeader: Row[] = [
     "`<section>` with `SectionHeader` first",
     "Codemod: `gap-3`, a `className` merged with `cn`.",
   ],
-  ["`SubsectionHeader`", '`SectionHeader variant="surface"`', "14 px medium h3, inside a card. Codemod."],
+  ["`SubsectionHeader`", '`SectionHeader size="sm"`', "14 px medium h3, inside a card. Codemod."],
   [
     "`icon`, `tone`, `iconClassName`, `align`",
     "none",

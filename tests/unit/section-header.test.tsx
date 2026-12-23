@@ -1,8 +1,10 @@
+import type * as React from "react"
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { SectionHeader } from "@/registry/syncrobotic/ui/section-header"
 
-// Typography's two section levels in one part (#385): page 16 px bold, surface 14 px medium; the count in full.
+// Typography's two section levels in one part (#385): md 16 px bold on the page, sm 14 px medium inside a surface;
+// the count in full.
 afterEach(cleanup)
 
 describe("SectionHeader", () => {
@@ -11,11 +13,11 @@ describe("SectionHeader", () => {
     const h = screen.getByRole("heading", { name: "Robots" })
     expect(h.tagName).toBe("H2")
     expect(h.className).toContain("text-base font-bold")
-    expect(h.closest("[data-slot=section-header]")?.getAttribute("data-variant")).toBe("page")
+    expect(h.closest("[data-slot=section-header]")?.getAttribute("data-size")).toBe("md")
   })
 
   it("inside a surface it is an h3 at 14 px medium, never bold", () => {
-    render(<SectionHeader variant="surface" title="Sensors" />)
+    render(<SectionHeader size="sm" title="Sensors" />)
     const h = screen.getByRole("heading", { name: "Sensors" })
     expect(h.tagName).toBe("H3")
     expect(h.className).toContain("text-sm font-medium")
@@ -23,19 +25,31 @@ describe("SectionHeader", () => {
   })
 
   it.each([
-    ["page", "h3"],
-    ["surface", "h2"],
-    ["surface", "h4"],
-  ] as const)("a %s header takes as=%s and keeps its look", (variant, as) => {
+    ["md", "h3"],
+    ["sm", "h2"],
+    ["sm", "h4"],
+  ] as const)("an %s header takes as=%s and keeps its look", (size, as) => {
     render(
       <>
-        <SectionHeader variant={variant} as={as} title="Shifts" />
-        <SectionHeader variant={variant} title="Base" />
+        <SectionHeader size={size} as={as} title="Shifts" />
+        <SectionHeader size={size} title="Base" />
       </>,
     )
     const h = screen.getByRole("heading", { name: "Shifts" })
     expect(h.tagName).toBe(as.toUpperCase())
     expect(h.className).toBe(screen.getByRole("heading", { name: "Base" }).className)
+  })
+
+  it("still takes the deprecated variant: page is md, surface is sm, and size wins", () => {
+    const drawn = (el: React.ReactElement) => {
+      const { container } = render(el)
+      const html = container.innerHTML
+      cleanup()
+      return html
+    }
+    expect(drawn(<SectionHeader variant="surface" title="A" />)).toBe(drawn(<SectionHeader size="sm" title="A" />))
+    expect(drawn(<SectionHeader variant="page" title="A" />)).toBe(drawn(<SectionHeader title="A" />))
+    expect(drawn(<SectionHeader variant="surface" size="md" title="A" />)).toBe(drawn(<SectionHeader title="A" />))
   })
 
   it("writes the count in full with grouping, in the heading's name", () => {
