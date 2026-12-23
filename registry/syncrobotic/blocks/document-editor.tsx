@@ -667,7 +667,8 @@ export const documentProse = cn(
   // The box: the native checkbox, unseen, is the 24 px target over the line; the label draws the kit's 20 px
   // Checkbox around it (focus-ring: on the drawn box while the input has focus). Tiptap's span is its spoken name.
   // On touch the rows are 44 px apart and the target is a 44 px square (--h-md) centred on the box, reaching into the
-  // row's padding and the margin before the box, never over the text; the drawn box stays 20 px.
+  // row's padding and the margin before the box, never over the text; the drawn box stays 20 px. With gloves (--h-md 48)
+  // neighbouring targets overlap by 4 px: accepted, so the rows keep one spacing in every density.
   "any-pointer-coarse:[&_ul[data-type=taskList]>li]:py-2 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:inset-auto any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:end-0 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:top-1/2 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:size-(--h-md) any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:-translate-y-1/2",
   "[&_ul[data-type=taskList]>li>label]:relative [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:size-6 [&_ul[data-type=taskList]>li>label]:shrink-0 [&_ul[data-type=taskList]>li>label]:items-center [&_ul[data-type=taskList]>li>label]:justify-center",
   "[&_ul[data-type=taskList]>li>label>input]:absolute [&_ul[data-type=taskList]>li>label>input]:inset-0 [&_ul[data-type=taskList]>li>label>input]:z-1 [&_ul[data-type=taskList]>li>label>input]:m-0 [&_ul[data-type=taskList]>li>label>input]:size-full [&_ul[data-type=taskList]>li>label>input]:cursor-pointer [&_ul[data-type=taskList]>li>label>input]:opacity-0 [&_ul[data-type=taskList]>li>label>input:disabled]:cursor-not-allowed",
