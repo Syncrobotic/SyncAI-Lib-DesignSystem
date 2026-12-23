@@ -4,6 +4,21 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ## Unreleased
 
+### Breaking
+
+Every name deprecated in 0.85.0 is gone; each one's migration is in that release's Deprecated section.
+
+- **`button` 0.86.0:** `variant="destructive"`. Write `tone="danger"`. `data-tone` says the tone passed, `neutral` by default.
+- **`badge`, `tier-badge` 0.86.0:** Badge's `tone` (and `badgeVariants`'), and the `tone` field of `tiers`. Write `variant="outline"`, drop `tone="neutral"`, and read `tiers[t].variant`.
+- **`section-header` 0.86.0:** `variant` and its `data-variant`. Write `size="sm"` for `"surface"` and drop `"page"`; select `[data-size=sm]` for `[data-variant=surface]`.
+- **`page-header`, `empty-state`, `data-state` 0.86.0:** size `"page"`, `"shell"`, `"panel"` and `"inline"`. Write `sm` for `"shell"` and `"inline"`, and drop `"page"` and `"panel"`. Empty State's `data-size` is `md` or `sm` now, with no size too, where it said `panel` or `inline`: select the new names.
+- **`data-grid`, `timeline`, `trace` 0.86.0:** `size="default"`. Drop it, or write `size="md"`.
+- **`dialog` 0.86.0:** DialogContent's `size`, the `DialogSize` type and `data-size`. Drop `size="default"`, write `width="lg"` for `"wide"` and `variant="media"` for `"media"`; select `data-width` or `data-variant`.
+- **`meter`, `attitude`, `metric-card` 0.86.0:** `data-tone`, and Metric Card's `tone`. Select `[data-status=…]`, which holds the same value, and write `status` on Metric Card.
+- **`icon-tile` 0.86.0:** `tone` on IconTile, `iconTileVariants` and IconTileDot. Write `status`: `"normal"` for `"neutral"`, and on the dot `"active"` for `"success"`.
+- **`share-bar` 0.86.0:** a segment's `tone` in ShareBar and ShareLegend. Rename it `color`.
+- **`card-site`, `card-mission`, `robot-status-card`, `governance-todo` 0.86.0:** `state.tone`. Rename it `status`.
+
 ### Deprecated
 
 - **`button` 0.85.0:** `variant="destructive"`, in favour of `tone="danger"`: `tone` names a meaning, `variant` a look. Danger is the danger outline, or danger words without an edge with `variant="ghost"`; on a filled variant it is the outline, since solid red belongs to the emergency stop. The old name still draws the same until the next minor release, and the button now carries `data-tone` (`neutral` or `danger`), as Banner does, with `data-variant`, `data-size` (defaults included) and `data-loading` while loading. `buttonVariants` takes `tone` too. Migrate: `variant="destructive"` → `tone="danger"`.

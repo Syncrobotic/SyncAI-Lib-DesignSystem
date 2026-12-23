@@ -1,4 +1,4 @@
-// @syncrobotic/timeline v0.85.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
+// @syncrobotic/timeline v0.86.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
 "use client"
 
 import * as React from "react"
@@ -22,8 +22,8 @@ export function Timeline({
   orientation?: "vertical" | "horizontal"
   /** alternate puts time on one side and content on the other (vertical, wide screens only). */
   align?: "start" | "alternate"
-  /** md: the default spacing; sm: less space between events, for a long history. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
-  size?: "md" | "sm" | "default"
+  /** md: the default spacing; sm: less space between events, for a long history. */
+  size?: "md" | "sm"
 }) {
   const density = size === "sm" ? "dense" : "default"
   const list = React.useRef<HTMLOListElement>(null)
@@ -35,7 +35,7 @@ export function Timeline({
         data-slot="timeline"
         data-orientation={orientation}
         data-align={align}
-        data-size={size === "default" ? "md" : size}
+        data-size={size}
         // A horizontal timeline scrolls; the keyboard needs to reach it.
         tabIndex={orientation === "horizontal" ? 0 : undefined}
         className={cn(

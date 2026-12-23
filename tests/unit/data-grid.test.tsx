@@ -77,7 +77,7 @@ function Grid({
   options?: Partial<TableOptions<Features, Robot>>
   children?: React.ReactNode
   loading?: boolean
-  size?: "md" | "sm" | "default"
+  size?: "md" | "sm"
 }) {
   const table = useTable({
     features,
@@ -291,8 +291,8 @@ describe("DataGrid", () => {
     expect(screen.getByText("No rows")).toBeTruthy()
   })
 
-  it("size md is the default, and the deprecated default still draws the same", () => {
-    const classes = (size?: "md" | "sm" | "default") => {
+  it("size md is the default, and sm is tighter", () => {
+    const classes = (size?: "md" | "sm") => {
       const { container, unmount } = render(<Grid size={size} />)
       const out = [...container.querySelectorAll("*")].map((e) => e.getAttribute("class"))
       unmount()
@@ -300,7 +300,6 @@ describe("DataGrid", () => {
     }
     const unset = classes()
     expect(classes("md")).toEqual(unset)
-    expect(classes("default")).toEqual(unset)
     expect(classes("sm")).not.toEqual(unset)
   })
 
@@ -313,7 +312,6 @@ describe("DataGrid", () => {
       return out
     }
     expect(attrs(<Grid />)).toEqual(["md", "default", false])
-    expect(attrs(<Grid size="default" />)).toEqual(["md", "default", false])
     expect(attrs(<Grid size="sm" data={[]} loading />)).toEqual(["sm", "default", true])
   })
 })

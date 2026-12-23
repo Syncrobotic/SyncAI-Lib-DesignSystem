@@ -1,4 +1,4 @@
-// @syncrobotic/data-state v0.85.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
+// @syncrobotic/data-state v0.86.0 · update: npx shadcn add @syncrobotic/data-state --overwrite
 "use client"
 
 import * as React from "react"
@@ -94,14 +94,14 @@ export function DataState({
   forbidden?: Message
   /** The shape of the content while loading; default three lines of bones. */
   skeleton?: React.ReactNode
-  /** `md` (default) in a card or a section; `sm` in a table, a list or a small panel. `"panel"` and `"inline"` are deprecated names for them. */
-  size?: "sm" | "md" | "panel" | "inline"
+  /** `md` (default) in a card or a section; `sm` in a table, a list or a small panel. */
+  size?: "sm" | "md"
   labels?: Partial<DataStateLabels>
   className?: string
   /** The content, shown when ready and when stale. */
   children?: React.ReactNode
 }) {
-  const small = size === "sm" || size === "inline"
+  const small = size === "sm"
   const l = { ...defaultDataStateLabels, ...labels, errors: { ...defaultDataStateLabels.errors, ...labels?.errors } }
   const retry = onRetry && (
     <Button variant="secondary" size={small ? "sm" : "md"} loading={retrying} onClick={onRetry}>

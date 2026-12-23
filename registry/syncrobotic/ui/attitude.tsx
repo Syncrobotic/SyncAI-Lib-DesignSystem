@@ -1,4 +1,4 @@
-// @syncrobotic/attitude v0.85.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
+// @syncrobotic/attitude v0.86.0 · update: npx shadcn add @syncrobotic/attitude --overwrite
 "use client"
 
 import * as React from "react"
@@ -606,8 +606,6 @@ export function AttitudeIndicator({
       data-size={size}
       data-state={state}
       data-status={worst}
-      // Deprecated: data-tone repeats data-status (a status, so `normal`); it goes in the next minor release.
-      data-tone={worst}
       className={cn("flex w-full flex-wrap items-center gap-6 text-sm", className)}
     >
       <span role="status" className="sr-only">
@@ -956,7 +954,6 @@ function Readout({
       <dd
         data-slot={`attitude-${slot}`}
         data-status={tone}
-        data-tone={tone}
         className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1"
       >
         <span className="flex items-baseline gap-2 whitespace-nowrap">
@@ -1189,7 +1186,6 @@ export function Gauge({
       data-slot="gauge"
       data-size={size}
       data-status={tone}
-      data-tone={tone}
       data-state={stale ? "stale" : shown === undefined ? "waiting" : "live"}
       className={cn("inline-flex w-fit flex-col items-center gap-1", className)}
     >

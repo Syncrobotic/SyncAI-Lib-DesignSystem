@@ -1,4 +1,4 @@
-// @syncrobotic/section-header v0.85.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
+// @syncrobotic/section-header v0.86.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
@@ -17,8 +17,7 @@ const levels = {
  */
 export function SectionHeader({
   title,
-  size,
-  variant,
+  size = "md",
   as,
   count,
   locale,
@@ -30,11 +29,6 @@ export function SectionHeader({
   title: React.ReactNode
   /** `md` (the default): a section of the page, outside any card (16 px bold). `sm`: inside a card, a sheet or a panel (14 px medium). */
   size?: "sm" | "md"
-  /**
-   * @deprecated Use `size`: `"page"` is `"md"`, `"surface"` is `"sm"`. It goes in the next minor release; `size` wins
-   * when both are given.
-   */
-  variant?: "page" | "surface"
   /** The heading level: h2 for `md` and h3 for `sm` by default. Set it so the page's outline skips no level; the look stays the same. */
   as?: "h2" | "h3" | "h4"
   /** How many items the section holds, after the title in muted text: full, with grouping (formatCount). */
@@ -49,15 +43,12 @@ export function SectionHeader({
   id?: string
   className?: string
 }) {
-  const scale = size ?? (variant === "surface" ? "sm" : "md")
-  const level = levels[scale]
+  const level = levels[size]
   const Heading = as ?? level.as
   return (
     <div
       data-slot="section-header"
-      data-size={scale}
-      // Deprecated with variant: still written while it is, so existing selectors match.
-      data-variant={scale === "sm" ? "surface" : "page"}
+      data-size={size}
       className={cn(
         "flex flex-wrap justify-between gap-x-4 gap-y-2",
         description ? "items-start" : "items-center",

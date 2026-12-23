@@ -1,4 +1,4 @@
-// @syncrobotic/share-bar v0.85.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
+// @syncrobotic/share-bar v0.86.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
@@ -22,15 +22,12 @@ export type ShareSegment = {
    * fold the rest into one "Other" segment.
    */
   color?: keyof typeof colors
-  /** @deprecated Use `color`: tone names a meaning, and this is a colour. Still works until the next minor release. */
-  tone?: keyof typeof colors
   /** Where this part leads, such as the list filtered to it: its legend entry becomes a link named with its share. */
   href?: string
 }
 
 /** A segment's colour: its own, or its place in the list (accent, two greys, then Other). Shared, so a legend matches its bars. */
-const colorOf = (s: { color?: keyof typeof colors; tone?: keyof typeof colors }, i: number) =>
-  s.color ?? s.tone ?? (Math.min(i + 1, 4) as 1 | 2 | 3 | 4)
+const colorOf = (s: { color?: keyof typeof colors }, i: number) => s.color ?? (Math.min(i + 1, 4) as 1 | 2 | 3 | 4)
 
 /**
  * How a whole splits, as one thin bar in the chart palette light enough for a table cell, with optional label, total
@@ -143,7 +140,7 @@ export function ShareBar({
   )
 }
 
-export type ShareLegendSegment = Pick<ShareSegment, "key" | "label" | "color" | "tone"> & {
+export type ShareLegendSegment = Pick<ShareSegment, "key" | "label" | "color"> & {
   /** Shown after the label when given: a total across the list, say. */
   value?: number
 }

@@ -43,14 +43,14 @@ describe("DropdownMenuMoreTrigger", () => {
 })
 
 describe("EmptyState", () => {
-  it("panel by default, with its icon on a tile", () => {
+  it("md by default, with its icon on a tile", () => {
     const { container } = render(<EmptyState icon={SearchX} title="No robots match" />)
     const root = container.querySelector("[data-slot=empty-state]")!
-    expect(root.getAttribute("data-size")).toBe("panel")
+    expect(root.getAttribute("data-size")).toBe("md")
     expect(root.querySelector("[data-slot=icon-tile]")).toBeTruthy()
   })
 
-  it("inline and overlay draw the icon bare; overlay is inline-sized and passes div props", () => {
+  it("sm and overlay draw the icon bare; overlay is sm and passes div props", () => {
     const { container } = render(
       <>
         <EmptyState size="sm" icon={SearchX} title="No entries match" />
@@ -59,7 +59,7 @@ describe("EmptyState", () => {
     )
     const [inline, overlay] = [...container.querySelectorAll("[data-slot=empty-state]")]
     expect(inline!.querySelector("[data-slot=icon-tile]")).toBeNull()
-    expect(overlay!.getAttribute("data-size")).toBe("inline")
+    expect(overlay!.getAttribute("data-size")).toBe("sm")
     expect(overlay!.getAttribute("data-variant")).toBe("overlay")
     expect(screen.getByRole("alert").textContent).toBe("No scan yet")
   })

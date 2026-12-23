@@ -484,7 +484,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "icon-tile", prefix: "IconTile" },
     rules: [
       "Grey by default (`normal`). A status only when the tile states one.",
-      "`status` is normal, warning or danger: a tile stays on screen, so it holds a state, and a calm state is grey. There is no info or success (removed in 0.40). IconTileDot adds active (ink: busy, on a mission); online and idle is normal. `tone` is the deprecated name.",
+      "`status` is normal, warning or danger: a tile stays on screen, so it holds a state, and a calm state is grey. There is no info or success (removed in 0.40). IconTileDot adds active (ink: busy, on a mission); online and idle is normal.",
       "Never solid red: a solid danger tile stays on its tint, since solid red belongs to the emergency stop.",
       "Icons inside are 16, 20 or 24 px; the size prop sets them.",
       "Every icon on a tile is an IconTile (an empty state, a status page, a confirmation, a menu card, a row's media): never a hand-made square, whose size and corner drift. sm 32 px with an 8 px corner, md 40 and lg 48 with 12, xl 64 with 16.",
@@ -1414,7 +1414,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "overlays", prefix: "Dialog" },
     rules: [
       "A short decision. On phones prefer Sheet for anything longer.",
-      '`width` is how wide it may grow: the default `"md"` (448 px) for a decision, `"lg"` (672 px) for a form with a table or two columns; `variant="media"` (up to 1280 px) for one camera, picture or map to see large. Never set a width of your own. `size` is deprecated.',
+      '`width` is how wide it may grow: the default `"md"` (448 px) for a decision, `"lg"` (672 px) for a form with a table or two columns; `variant="media"` (up to 1280 px) for one camera, picture or map to see large. Never set a width of your own.',
       'A `"media"` dialog keeps its title row (`DialogHeader` with `DialogTitle`) above the picture, so the close button sits beside the title and never covers it, and the actions in a `DialogFooter` under it. It keeps 16 px from every edge and narrows on a short screen so a 16:9 picture and its title fit without scrolling; size the picture by its width (`camera-feed` keeps 16:9). Content of another shape, or more than a title above it, may still scroll.',
     ],
   },

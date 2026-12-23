@@ -1,4 +1,4 @@
-// @syncrobotic/badge v0.85.0 · update: npx shadcn add @syncrobotic/badge --overwrite
+// @syncrobotic/badge v0.86.0 · update: npx shadcn add @syncrobotic/badge --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva } from "class-variance-authority"
@@ -21,13 +21,11 @@ const badgeStyles = cva(
 type BadgeVariant = {
   /** `default`, a grey tag, or `outline`. */
   variant?: "default" | "outline" | null
-  /** @deprecated Use `variant`: a badge has no tones; `tone="outline"` still draws the outline. Still works until the next minor release. */
-  tone?: "neutral" | "outline" | null
 }
 
 /** The badge's classes, for an element that looks like a badge but is not one. */
-export function badgeVariants({ variant, tone, className }: BadgeVariant & { className?: string } = {}) {
-  return badgeStyles({ variant: variant === undefined && tone === "outline" ? "outline" : variant, className })
+export function badgeVariants({ variant, className }: BadgeVariant & { className?: string } = {}) {
+  return badgeStyles({ variant, className })
 }
 
 /**
@@ -38,7 +36,6 @@ export function badgeVariants({ variant, tone, className }: BadgeVariant & { cla
 export function Badge({
   className,
   variant,
-  tone,
   asChild,
   ...props
 }: React.ComponentProps<"span"> & BadgeVariant & { asChild?: boolean }) {
@@ -46,9 +43,8 @@ export function Badge({
   return (
     <Comp
       data-slot="badge"
-      // The look drawn: the deprecated tone="outline" is the outline variant.
-      data-variant={variant ?? (tone === "outline" ? "outline" : "default")}
-      className={cn(badgeVariants({ variant, tone }), className)}
+      data-variant={variant ?? "default"}
+      className={cn(badgeVariants({ variant }), className)}
       {...props}
     />
   )

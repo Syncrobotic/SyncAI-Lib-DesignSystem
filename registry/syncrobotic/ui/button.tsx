@@ -1,4 +1,4 @@
-// @syncrobotic/button v0.85.0 · update: npx shadcn add @syncrobotic/button --overwrite
+// @syncrobotic/button v0.86.0 · update: npx shadcn add @syncrobotic/button --overwrite
 import * as React from "react"
 import { Slot } from "radix-ui"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -22,8 +22,8 @@ const buttonStyles = cva(
         // Without a surface, disabled stays without one: solid disabled ink, no grey block that could read as selected.
         ghost:
           "hover:bg-accent hover:text-accent-foreground disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled",
-        // The look of tone="danger" on an outline (and of the deprecated variant="destructive").
-        destructive:
+        // tone="danger" on an outline, and on primary, secondary or link.
+        "danger-outline":
           "bg-transparent text-danger ring-1 ring-danger ring-inset hover:bg-danger-subtle disabled:not-aria-busy:bg-transparent disabled:not-aria-busy:text-disabled disabled:not-aria-busy:ring-border aria-disabled:not-aria-busy:bg-transparent aria-disabled:not-aria-busy:text-disabled aria-disabled:not-aria-busy:ring-border",
         // tone="danger" on a ghost: danger words, the danger tint on hover and focus, no edge (a row's or a rail's delete).
         "danger-ghost":
@@ -49,15 +49,14 @@ export type ButtonTone = {
    *  or danger words without an edge on a ghost; never a fill, since solid red belongs to the emergency stop alone, so
    *  on primary, secondary or link it is the outline. */
   tone?: "neutral" | "danger"
-  /** `"destructive"` is deprecated: it still draws the danger outline; use `tone="danger"`. */
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "link" | "destructive" | null
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "link" | null
 }
 
 type ButtonSize = VariantProps<typeof buttonStyles>["size"]
 
 /** The look a tone and a variant draw: danger is an outline, or words alone on a ghost, never a fill. */
 const look = ({ tone, variant }: ButtonTone) =>
-  tone !== "danger" ? variant : variant === "ghost" ? ("danger-ghost" as const) : ("destructive" as const)
+  tone !== "danger" ? variant : variant === "ghost" ? ("danger-ghost" as const) : ("danger-outline" as const)
 
 /** The button's classes, for an element that looks like a button but is not a Button (a link, a dialog's action). */
 export function buttonVariants({
@@ -139,7 +138,7 @@ export function Button({
       data-slot="button"
       data-variant={variant ?? "primary"}
       data-size={size ?? "md"}
-      data-tone={tone === "danger" || variant === "destructive" ? "danger" : "neutral"}
+      data-tone={tone ?? "neutral"}
       data-loading={loading ? "" : undefined}
       className={cn(
         buttonStyles({ variant: look({ tone, variant }), size }),

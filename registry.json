@@ -1971,8 +1971,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `variant=\"destructive\"` is gone, deprecated in 0.85.0. Migrate: `variant=\"destructive\"` → `tone=\"danger\"`. data-tone says the tone passed (`neutral` by default)."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -3455,8 +3460,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `tone` is gone, deprecated in 0.85.0, from Badge and badgeVariants. Migrate: `tone=\"outline\"` → `variant=\"outline\"`; drop `tone=\"neutral\"`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -3532,8 +3542,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: the `tone` field of `tiers` is gone, deprecated in 0.85.0. Migrate: read `tiers[t].variant` (`default` or `outline`)."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -3945,8 +3960,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: data-tone is gone, deprecated in 0.85.0. Migrate: select `[data-status=…]`, which holds the same value."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -4033,8 +4053,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `tone` and data-tone are gone, deprecated in 0.85.0. Migrate: `tone=\"warning\"` → `status=\"warning\"` (or danger); select `[data-status=…]`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -4493,8 +4518,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"panel\" and \"inline\" are gone, deprecated in 0.85.0, and data-size now says md or sm (it said panel or inline with no size). Migrate: `size=\"inline\"` → `size=\"sm\"`; drop `size=\"panel\"`; select `[data-size=md]` and `[data-size=sm]`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -4556,8 +4586,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"panel\" and \"inline\" are gone, deprecated in 0.85.0. Migrate: `size=\"inline\"` → `size=\"sm\"`; drop `size=\"panel\"` (md is the default)."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -5308,8 +5343,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: data-tone is gone from the widget, readouts and gauge, deprecated in 0.85.0. Migrate: select `[data-status=…]`, which holds the same value."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -6280,8 +6320,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: DialogContent `size` and the DialogSize type are gone, deprecated in 0.85.0, and so is data-size. Migrate: drop `size=\"default\"`; `size=\"wide\"` → `width=\"lg\"`; `size=\"media\"` → `variant=\"media\"`; select data-width or data-variant."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -7084,8 +7129,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `tone` is gone from IconTile, iconTileVariants and IconTileDot, deprecated in 0.85.0. Migrate: `tone=\"neutral\"` → `status=\"normal\"`, warning and danger keep their names; on the dot `tone=\"success\"` → `status=\"active\"`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -7499,8 +7549,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"page\" and \"shell\" are gone, deprecated in 0.85.0. Migrate: `size=\"shell\"` → `size=\"sm\"`; drop `size=\"page\"` (lg is the default)."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -7582,8 +7637,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `variant` is gone, deprecated in 0.85.0, and so is data-variant. Migrate: `variant=\"surface\"` → `size=\"sm\"`; drop `variant=\"page\"`; select `[data-size=sm]` in place of `[data-variant=surface]`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -7719,8 +7779,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: a segment's `tone` is gone, deprecated in 0.85.0, in ShareBar and ShareLegend. Migrate: rename `tone` to `color` (1 to 4, or \"other\")."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -9950,8 +10015,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"default\" is gone, deprecated in 0.85.0. Migrate: `size=\"default\"` → drop it, or `size=\"md\"`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -10977,8 +11047,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"default\" is gone, deprecated in 0.85.0. Migrate: `size=\"default\"` → drop it, or `size=\"md\"`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
@@ -11307,8 +11382,13 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: size \"default\" is gone, deprecated in 0.85.0. Migrate: `size=\"default\"` → drop it, or `size=\"md\"`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -11712,10 +11792,15 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `state.tone` is gone, deprecated in 0.85.0. Migrate: rename `tone` to `status` inside the robot's `state`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -13309,10 +13394,15 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `state.tone` is gone, deprecated in 0.85.0. Migrate: rename `tone` to `status` inside each item's `state`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -15993,10 +16083,15 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `state.tone` is gone, deprecated in 0.85.0. Migrate: rename `tone` to `status` inside each site's `state`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",
@@ -16084,10 +16179,15 @@
         }
       ],
       "meta": {
-        "version": "0.85.0",
+        "version": "0.86.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.86.0",
+            "date": "2026-12-23",
+            "note": "Breaking: `state.tone` is gone, deprecated in 0.85.0. Migrate: rename `tone` to `status` inside each mission's `state`."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-22",

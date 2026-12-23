@@ -1,4 +1,4 @@
-// @syncrobotic/data-grid v0.85.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
+// @syncrobotic/data-grid v0.86.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
 "use client"
 "use no memo"
 
@@ -207,8 +207,8 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
 }: {
   table: TanTable<TFeatures, T>
   /** md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which
-   * this follows too. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
-  size?: "md" | "sm" | "default"
+   * this follows too. */
+  size?: "md" | "sm"
   variant?: Variant
   loading?: boolean
   /** Same as `labels.empty`, and wins over it. */
@@ -238,7 +238,7 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
     <GridContext.Provider value={ctx}>
       <div
         data-slot="data-grid"
-        data-size={size === "default" ? "md" : size}
+        data-size={size}
         data-variant={variant}
         data-loading={loading ? "" : undefined}
         className={cn("flex w-full min-w-0 flex-col gap-3", className)}

@@ -16,22 +16,12 @@ describe("Badge", () => {
     expect(screen.getByText("Production").className).toContain("ring-border")
   })
 
-  it('still draws the deprecated tone="outline" as the outline', () => {
+  it("has no tones: a state is an InlineStatus", () => {
     render(
       <>
-        <Badge variant="outline">New</Badge>
-        <Badge tone="outline">Old</Badge>
-      </>,
-    )
-    expect(screen.getByText("Old").className).toBe(screen.getByText("New").className)
-  })
-
-  it("has no status tones since 0.40: a state is an InlineStatus", () => {
-    render(
-      <>
-        {/* @ts-expect-error the tinted tones were removed in 0.40 */}
+        {/* @ts-expect-error tones were removed (the tinted ones in 0.40, outline in 0.86) */}
         <Badge tone="warning">Low battery</Badge>
-        {/* @ts-expect-error the tinted tones were removed in 0.40 */}
+        {/* @ts-expect-error tones were removed (the tinted ones in 0.40, outline in 0.86) */}
         <Badge tone="success">Docked</Badge>
       </>,
     )
@@ -63,19 +53,17 @@ describe("CountBadge and ResultBadge keep their own looks", () => {
     expect(screen.getByText("Failed").className).not.toContain("bg-neutral-subtle")
   })
 
-  it("writes its look as data attributes, the deprecated tone as the variant it draws", () => {
+  it("writes its look as data attributes", () => {
     const { container } = render(
       <>
         <Badge>Beta</Badge>
         <Badge variant="outline">v2</Badge>
-        <Badge tone="outline">Staging</Badge>
         <CountBadge count={3} />
         <CountBadge count={2} tone="danger" />
       </>,
     )
     expect([...container.querySelectorAll("[data-slot=badge]")].map((b) => b.getAttribute("data-variant"))).toEqual([
       "default",
-      "outline",
       "outline",
     ])
     expect([...container.querySelectorAll("[data-slot=count-badge]")].map((b) => b.getAttribute("data-tone"))).toEqual([

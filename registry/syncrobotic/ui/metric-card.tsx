@@ -1,4 +1,4 @@
-// @syncrobotic/metric-card v0.85.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
+// @syncrobotic/metric-card v0.86.0 · update: npx shadcn add @syncrobotic/metric-card --overwrite
 import * as React from "react"
 import { ArrowDownRight, ArrowUpRight, ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -71,8 +71,7 @@ export function MetricCard({
   trend = "flat",
   series,
   caption,
-  status: statusProp,
-  tone,
+  status,
   href,
   linkAs: Link = "a",
   loading = false,
@@ -100,8 +99,6 @@ export function MetricCard({
    * should say why ("3 blocking a release"). The value stays foreground. Calm by default.
    */
   status?: "warning" | "danger"
-  /** @deprecated Use `status`: this is how the number is doing, not a tone. Still works until the next minor release. */
-  tone?: "warning" | "danger"
   /** Makes the whole card one link, to the page behind the number. */
   href?: string
   /** Your router's link (e.g. next/link), for `href`. */
@@ -115,7 +112,6 @@ export function MetricCard({
   className?: string
 } & Omit<React.ComponentProps<"div">, "children">) {
   const l = { ...defaultLabels, ...labels }
-  const status = statusProp ?? tone
   const missing = !loading && unavailable !== undefined
   // No change has no direction: "0", "+0", "±0", "0.0 %" get no arrow.
   const unchanged = delta !== undefined && /^[+\-−±]?\s*0+(?:[.,]0+)?\s*%?$/.test(delta.trim())
@@ -125,8 +121,6 @@ export function MetricCard({
       data-slot="metric-card"
       data-trend={delta && !loading && !missing ? trend : undefined}
       data-status={status && caption && !loading && !missing ? status : undefined}
-      // Deprecated: data-tone repeats data-status; it goes in the next minor release.
-      data-tone={status && caption && !loading && !missing ? status : undefined}
       data-loading={loading ? "" : undefined}
       aria-busy={loading || undefined}
       // In a MetricGrid each card takes two of the grid's rows (subgrid): its head (label, change, value) and its caption.

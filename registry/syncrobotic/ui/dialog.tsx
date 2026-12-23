@@ -1,4 +1,4 @@
-// @syncrobotic/dialog v0.85.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
+// @syncrobotic/dialog v0.86.0 · update: npx shadcn add @syncrobotic/dialog --overwrite
 "use client"
 
 import * as React from "react"
@@ -42,9 +42,6 @@ export const defaultDialogLabels: DialogLabels = { close: "Close" }
 /** How wide a dialog may grow: `md` 448 px, for a short decision; `lg` 672 px, for a form with a table or two columns. */
 export type DialogWidth = "md" | "lg"
 
-/** @deprecated Use `width` (`default` is `md`, `wide` is `lg`) and `variant="media"`. Goes in the next minor release. */
-export type DialogSize = "default" | "wide" | "media"
-
 const dialogWidths: Record<DialogWidth, string> = { md: "max-w-md", lg: "max-w-2xl" }
 
 // Media fits the screen rather than scrolling: as wide as a 16:9 picture can be with the dialog's own rows (padding,
@@ -67,7 +64,6 @@ export function DialogContent({
   showClose = true,
   width,
   variant,
-  size,
   labels,
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Content> & {
@@ -81,8 +77,6 @@ export function DialogContent({
    * and its title fit without scrolling. It sets its own width, so `width` does nothing with it.
    */
   variant?: "default" | "media"
-  /** @deprecated Use `width` and `variant`: `default` is `width="md"`, `wide` is `width="lg"`, `media` is `variant="media"`. Still works until the next minor release. */
-  size?: DialogSize
   /** Same as `labels.close`, and wins over it. */
   closeLabel?: string
   showClose?: boolean
@@ -90,8 +84,8 @@ export function DialogContent({
   labels?: Partial<DialogLabels>
 }) {
   const l = { ...defaultDialogLabels, ...labels }
-  const isMedia = variant === "media" || (variant === undefined && size === "media")
-  const w: DialogWidth = width ?? (size === "wide" ? "lg" : "md")
+  const isMedia = variant === "media"
+  const w: DialogWidth = width ?? "md"
   return (
     <DialogPrimitive.Portal>
       <DialogOverlay />
@@ -99,8 +93,6 @@ export function DialogContent({
         data-slot="dialog-content"
         data-variant={isMedia ? "media" : "default"}
         data-width={isMedia ? undefined : w}
-        // Kept while size is deprecated, so a selector on it still matches.
-        data-size={isMedia ? "media" : w === "lg" ? "wide" : undefined}
         className={cn(
           "fixed inset-x-4 top-1/2 z-50 mx-auto flex -translate-y-1/2 flex-col gap-4",
           // With a DialogBody: never taller than the screen less 16 px above and below, so the body is what scrolls.

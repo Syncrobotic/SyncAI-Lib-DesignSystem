@@ -122,17 +122,6 @@ describe("ShareLegend", () => {
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["A 4.200", "B"])
     expect(screen.queryByRole("link")).toBeNull()
   })
-  it("still takes the deprecated tone, and color wins when both are given", () => {
-    const { container } = render(
-      <ShareLegend
-        segments={[
-          { key: "a", label: "A", tone: "other" },
-          { key: "b", label: "B", tone: 1, color: 3 },
-        ]}
-      />,
-    )
-    expect(dots(container)).toEqual(["bg-chart-4", "bg-chart-3"])
-  })
 })
 
 describe("LoadMore", () => {

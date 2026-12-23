@@ -7,14 +7,14 @@ afterEach(cleanup)
 
 // 0.40 removed the tones that rendered grey under a colour's name: they are type errors now, not a silent neutral.
 describe("tones that only ever drew grey are gone", () => {
-  it("IconTile takes neutral, warning and danger", () => {
+  it("IconTile takes normal, warning and danger", () => {
     const { container } = render(
       <>
-        <IconTile variant="soft" tone="warning" />
+        <IconTile variant="soft" status="warning" />
         {/* @ts-expect-error info was removed in 0.40 */}
-        <IconTile variant="soft" tone="info" />
+        <IconTile variant="soft" status="info" />
         {/* @ts-expect-error success was removed in 0.40 */}
-        <IconTile variant="soft" tone="success" />
+        <IconTile variant="soft" status="success" />
       </>,
     )
     const [warning, info, success] = container.querySelectorAll("[data-slot=icon-tile]")
@@ -22,22 +22,18 @@ describe("tones that only ever drew grey are gone", () => {
     for (const t of [info, success]) expect(t.className).not.toMatch(/(info|success|neutral)-subtle/)
   })
 
-  it("IconTileDot takes status; the deprecated success is active and neutral normal", () => {
+  it("IconTileDot takes status: active is ink, normal (the default) grey", () => {
     const { container } = render(
       <>
         <IconTileDot status="active" label="a" />
-        <IconTileDot tone="success" label="b" />
         <IconTileDot label="c" />
-        <IconTileDot tone="neutral" label="d" />
       </>,
     )
-    const [a, b, c, d] = [...container.querySelectorAll("[role=img]")].map((x) => x.className)
-    expect(b).toBe(a)
+    const [a, c] = [...container.querySelectorAll("[role=img]")].map((x) => x.className)
     expect(a).toContain("bg-foreground")
-    expect(d).toBe(c)
     expect(c).toContain("bg-muted-foreground")
     const states = [...container.querySelectorAll("[role=img]")].map((x) => x.getAttribute("data-status"))
-    expect(states).toEqual(["active", "active", "normal", "normal"])
+    expect(states).toEqual(["active", "normal"])
   })
 
   it("IconTileDot draws a warning as the lighter warning mark, as every small fill does", () => {
@@ -59,28 +55,6 @@ describe("tones that only ever drew grey are gone", () => {
     expect(attrs).toEqual([
       ["outline", "normal", "md", "square"],
       ["soft", "warning", "lg", "circle"],
-    ])
-  })
-
-  it("IconTile takes status; the deprecated tone draws the same, its neutral as normal", () => {
-    const { container } = render(
-      <>
-        <IconTile variant="soft" status="warning" />
-        <IconTile variant="soft" tone="warning" />
-        <IconTile variant="solid" status="normal" />
-        <IconTile variant="solid" tone="neutral" />
-        <IconTile />
-      </>,
-    )
-    const [s, t, n, nt, plain] = [...container.querySelectorAll("[data-slot=icon-tile]")]
-    expect(t.className).toBe(s.className)
-    expect(nt.className).toBe(n.className)
-    expect([s, t, n, nt, plain].map((x) => x.getAttribute("data-status"))).toEqual([
-      "warning",
-      "warning",
-      "normal",
-      "normal",
-      "normal",
     ])
   })
 

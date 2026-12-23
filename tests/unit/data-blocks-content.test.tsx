@@ -125,7 +125,7 @@ describe("TierBadge", () => {
   })
 
   it("is grey for T0 and outlined for the restricted tiers, never a status colour", () => {
-    expect(tiers.T0.tone).toBe("neutral")
+    expect(tiers.T0.variant).toBe("default")
     for (const t of ["T1", "T2", "T3"] as const) expect(tiers[t].variant).toBe("outline")
   })
 })
