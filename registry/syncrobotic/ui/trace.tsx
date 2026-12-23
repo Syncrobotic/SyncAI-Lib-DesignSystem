@@ -71,7 +71,12 @@ export function Trace({
         labels: { ...parent.labels, ...labels },
       }}
     >
-      <ol data-slot="trace" className={cn("flex flex-col", className)} {...props} />
+      <ol
+        data-slot="trace"
+        data-size={(density ?? parent.density) === "dense" ? "sm" : "md"}
+        className={cn("flex flex-col", className)}
+        {...props}
+      />
     </TraceCtx.Provider>
   )
 }
@@ -276,6 +281,8 @@ export function TraceCode({
 }) {
   return (
     <pre
+      data-slot="trace-code"
+      data-tone={tone}
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
       tabIndex={0}
       className={cn(

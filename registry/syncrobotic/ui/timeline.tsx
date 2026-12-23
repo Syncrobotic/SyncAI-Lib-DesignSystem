@@ -136,6 +136,7 @@ export function TimelineItem({
     return (
       <li
         data-slot="timeline-item"
+        data-status={status}
         className={cn("relative flex min-w-40 flex-1 flex-col gap-3 pr-4 last:pr-0", className)}
         {...props}
       >
@@ -157,6 +158,7 @@ export function TimelineItem({
     return (
       <li
         data-slot="timeline-item"
+        data-status={status}
         className={cn("relative grid grid-cols-[1fr_auto_1fr] gap-x-4", className)}
         {...props}
       >
@@ -174,7 +176,7 @@ export function TimelineItem({
   }
 
   return (
-    <li data-slot="timeline-item" className={cn("relative flex gap-3", className)} {...props}>
+    <li data-slot="timeline-item" data-status={status} className={cn("relative flex gap-3", className)} {...props}>
       <div className="relative flex justify-center">
         {marker}
         <span
