@@ -372,6 +372,7 @@ const entries: Record<string, Entry> = {
       "Pass the sources in the order the model numbers them: [1] is the first. Put the answer and `CitationSources` inside one `Citations`; in Markdown, `cite={citationMarker}` turns [1], [^1] and [1, 2] into markers. A number with no source stays the text [N].",
       "Give each source a `title` and an http(s) `url`, or a `location` (a file and page, a manual's section) when it is not a web page; a `snippet` is the passage the answer used, a sentence or two.",
       "Neutral: the markers and their highlight are the kit's quiet fill and inverted number, never a colour per source. A title with a URL opens in a new tab with the external-link icon, and says so to screen readers.",
+      "A marker stays small inside its sentence: WCAG 2.5.8 exempts a target in a line of text, and on touch its padding reaches into the gap between lines without moving them. A bigger target would cover the words around it.",
       'Activating a marker moves focus to its source, which shows "Back to citation N"; that button or Esc returns to the marker. Keep the list on the same page as the answer, under it.',
       "Inside StreamingText, wrap the StreamingText and the list in `Citations` and pass `markdownProps={{ cite: citationMarker }}`: the markers appear as the answer streams, and the reading leaves them out.",
     ],

@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`document-editor`, `page-editor` 0.85.0:** on touch (a coarse pointer) a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px. Page Editor's contents rows are 44 px tall on touch. Nothing changes with a mouse.
+
+### Docs
+
+- The Citations rules say why a marker stays small in its sentence (WCAG 2.5.8's inline exception).
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

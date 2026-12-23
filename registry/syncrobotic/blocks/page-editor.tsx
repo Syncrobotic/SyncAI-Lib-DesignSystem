@@ -1,4 +1,4 @@
-// @syncrobotic/page-editor v0.75.1 · update: npx shadcn add @syncrobotic/page-editor --overwrite
+// @syncrobotic/page-editor v0.85.0 · update: npx shadcn add @syncrobotic/page-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -213,7 +213,7 @@ function ContentsView({ editor }: { editor: Editor }) {
                 type="button"
                 data-slot="page-editor-contents-link"
                 onClick={() => jumpTo(editor, h.pos)}
-                className="min-h-6 press rounded-2xs text-start text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="min-h-6 press rounded-2xs text-start text-sm text-muted-foreground hover:text-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring any-pointer-coarse:min-h-11"
               >
                 {h.text || "…"}
               </button>

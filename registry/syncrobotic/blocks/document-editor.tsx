@@ -1,4 +1,4 @@
-// @syncrobotic/document-editor v0.75.0 · update: npx shadcn add @syncrobotic/document-editor --overwrite
+// @syncrobotic/document-editor v0.85.0 · update: npx shadcn add @syncrobotic/document-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -666,6 +666,9 @@ export const documentProse = cn(
   "[&_li[data-checked=true]>div]:text-muted-foreground [&_li[data-checked=true]>div]:line-through [&_ul[data-type=taskList]>li>div]:min-w-0 [&_ul[data-type=taskList]>li>div]:flex-1",
   // The box: the native checkbox, unseen, is the 24 px target over the line; the label draws the kit's 20 px
   // Checkbox around it (focus-ring: on the drawn box while the input has focus). Tiptap's span is its spoken name.
+  // On touch the rows are 44 px apart and the target is a 44 px square (--h-md) centred on the box, reaching into the
+  // row's padding and the margin before the box, never over the text; the drawn box stays 20 px.
+  "any-pointer-coarse:[&_ul[data-type=taskList]>li]:py-2 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:inset-auto any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:end-0 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:top-1/2 any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:size-(--h-md) any-pointer-coarse:[&_ul[data-type=taskList]>li>label>input]:-translate-y-1/2",
   "[&_ul[data-type=taskList]>li>label]:relative [&_ul[data-type=taskList]>li>label]:flex [&_ul[data-type=taskList]>li>label]:size-6 [&_ul[data-type=taskList]>li>label]:shrink-0 [&_ul[data-type=taskList]>li>label]:items-center [&_ul[data-type=taskList]>li>label]:justify-center",
   "[&_ul[data-type=taskList]>li>label>input]:absolute [&_ul[data-type=taskList]>li>label>input]:inset-0 [&_ul[data-type=taskList]>li>label>input]:z-1 [&_ul[data-type=taskList]>li>label>input]:m-0 [&_ul[data-type=taskList]>li>label>input]:size-full [&_ul[data-type=taskList]>li>label>input]:cursor-pointer [&_ul[data-type=taskList]>li>label>input]:opacity-0 [&_ul[data-type=taskList]>li>label>input:disabled]:cursor-not-allowed",
   "[&_ul[data-type=taskList]>li>label]:before:size-5 [&_ul[data-type=taskList]>li>label]:before:rounded-2xs [&_ul[data-type=taskList]>li>label]:before:bg-card [&_ul[data-type=taskList]>li>label]:before:ring-1 [&_ul[data-type=taskList]>li>label]:before:ring-input [&_ul[data-type=taskList]>li>label]:before:content-[''] [&_ul[data-type=taskList]>li>label]:before:ring-inset",
