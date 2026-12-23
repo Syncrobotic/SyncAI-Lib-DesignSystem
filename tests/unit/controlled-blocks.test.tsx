@@ -90,6 +90,29 @@ describe("FleetTableContent", () => {
     expect(screen.queryByText("Patrol dog 7F3A")).toBeNull()
   })
 
+  it("asks before removing a robot, and Keep removes nothing", async () => {
+    const onRemove = vi.fn(() => Promise.resolve())
+    render(
+      <FleetTableContent
+        page={page(sampleRobots.slice(0, 1), 1)}
+        query={query}
+        onQueryChange={() => {}}
+        onRemove={onRemove}
+      />,
+    )
+    openMenu("More actions for Patrol dog 7F3A")
+    fireEvent.click(await screen.findByRole("menuitem", { name: /Remove from fleet/ }))
+    const dialog = await screen.findByRole("alertdialog", { name: "Remove Patrol dog 7F3A from the fleet?" })
+    expect(onRemove).not.toHaveBeenCalled()
+    fireEvent.click(within(dialog).getByRole("button", { name: "Keep robot" }))
+    expect(onRemove).not.toHaveBeenCalled()
+    openMenu("More actions for Patrol dog 7F3A")
+    fireEvent.click(await screen.findByRole("menuitem", { name: /Remove from fleet/ }))
+    const again = await screen.findByRole("alertdialog")
+    await act(async () => fireEvent.click(within(again).getByRole("button", { name: "Remove from fleet" })))
+    expect(onRemove).toHaveBeenCalledWith(sampleRobots[0])
+  })
+
   it("disables Remove with the reason for a viewer without devices:write", async () => {
     const onRemove = vi.fn(() => Promise.resolve())
     render(
