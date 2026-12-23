@@ -7807,7 +7807,7 @@
     {
      "name": "emphasis",
      "type": "boolean",
-     "description": "Severe events and failures use a danger tint and do not auto-dismiss."
+     "description": "Severe events and failures: the tone's tint. Keep them until they are handled; never dismiss them on a timer."
     },
     {
      "name": "onDismiss",

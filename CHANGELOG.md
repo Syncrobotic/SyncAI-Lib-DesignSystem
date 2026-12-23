@@ -46,6 +46,10 @@ Each goes in the next minor release.
 - **Docs:** pages that disagreed with the code now say what it does. Fields on a card are filled with no edge (colour, accessibility, design-language, the theme comment). Point Cloud, Geo Map and Robot Model have their own notes back, and Geo Map's repeated lines are gone. Robot Map handles are 44 px and scans are ink. A single number is a `metric-card`, a licence tier a `tier-badge`, a page you cannot open the `status-pages` block, settings links an `item`, typed picking an `autocomplete`. The stop's label reaches 7:1 in high contrast, all five brand tokens are listed, and the motion page's expand demo is named for what it does. `llms.txt` gives the weekly minor limit its condition.
 - **`status-eyebrow` 0.85.0:** the description names a waiting glyph's blue among the colours.
 - **`log-viewer` 0.85.0:** `maxLines` says 100,000 lines stay smooth, the count the docs show.
+- **`graph`, `citations` 0.85.0:** a node's link in the list and a source's link are 36 px targets, reaching into their row's padding; nothing moves.
+- **`radial-chart-battery` 0.85.0:** a low battery's ring takes `warning-mark`, as small marks do; the description no longer names a critical state it never had.
+- **`island`, `syncrobotic-theme` 0.85.0:** comments that said more than the code. `IslandNotice` never dismisses itself (the app removes it); warning text reaches 4.6:1 on a selected row, not 4.8; in high contrast, status colours on a hover or selected row (`--accent`) reach 5.5:1 or more, not 7:1. `agent-skill` 0.85.0 and the conformance report say the same.
+- **Docs:** Inline Edit's keyboard table and rules cover `multiline`: Enter makes a new line, ⌘/Ctrl+Enter saves, and an empty note may be saved.
 
 ### Docs
 

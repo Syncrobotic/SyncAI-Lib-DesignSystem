@@ -708,9 +708,9 @@ const entries: Record<string, Entry> = {
     group: "Inputs",
     examples: { file: "inline-edit", prefix: "InlineEdit" },
     rules: [
-      "For one short name renamed where it is shown: a page title, a dataset or a robot's name. A form's fields stay Inputs with labels; never a page of these.",
+      "For one short name renamed where it is shown: a page title, a dataset or a robot's name; `multiline` for a short note in place. A form's fields stay Inputs with labels; never a page of these.",
       "At rest it is the text itself: no edge and no icon, only the hover fill. Give it the type of the text it replaces through `className`, so the field opens at the same size and nothing moves.",
-      "An empty or unchanged value saves nothing. Check the name in `onChange`, and say why a rejected one was refused in a toast, keeping the old name.",
+      "An unchanged value saves nothing, nor an empty one unless `multiline` (a note may be cleared). Check the name in `onChange`, and say why a rejected one was refused in a toast, keeping the old name.",
       "`label` says what editing does (Rename dataset): it names the field and describes the text at rest.",
     ],
   },
@@ -1976,7 +1976,8 @@ const keyboard: Record<string, [string, string][]> = {
   ],
   "inline-edit": [
     ["`Enter` / `F2`", "On the text, edit it"],
-    ["`Enter`", "In the field, save"],
+    ["`Enter`", "In the field, save (with `multiline`, a new line)"],
+    ["`⌘`+`Enter` / `Ctrl`+`Enter`", "In a `multiline` field, save"],
     ["`Esc`", "In the field, put the text back"],
   ],
   "search-field": [
