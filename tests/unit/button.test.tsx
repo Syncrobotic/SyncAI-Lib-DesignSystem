@@ -120,3 +120,17 @@ describe("Button tone", () => {
     expect(b.dataset.tone).toBe("danger")
   })
 })
+
+describe("Button says its look on the root", () => {
+  it("writes data-variant and data-size with their defaults, and data-loading only while loading", () => {
+    const { rerender } = render(<Button>Save</Button>)
+    const b = () => screen.getByRole("button", { name: "Save" })
+    expect([b().dataset.variant, b().dataset.size, b().dataset.loading]).toEqual(["primary", "md", undefined])
+    rerender(
+      <Button variant="ghost" size="sm" loading>
+        Save
+      </Button>,
+    )
+    expect([b().dataset.variant, b().dataset.size, b().dataset.loading]).toEqual(["ghost", "sm", ""])
+  })
+})

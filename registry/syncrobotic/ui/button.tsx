@@ -137,7 +137,10 @@ export function Button({
   return (
     <Comp
       data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
       data-tone={tone === "danger" || variant === "destructive" ? "danger" : "neutral"}
+      data-loading={loading ? "" : undefined}
       className={cn(
         buttonStyles({ variant: look({ tone, variant }), size }),
         loading && !asChild && (iconOnly ? cn("relative", hideOnSpin) : "relative"),

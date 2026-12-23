@@ -1956,7 +1956,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words without an edge on a ghost, never a fill. The old name still draws the same and goes in the next minor release. Adds `data-tone`."
+            "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words with no edge on a ghost, never a fill. The old name draws the same until the next minor. The root writes data-tone, data-variant, data-size, data-loading."
           },
           {
             "version": "0.81.0",

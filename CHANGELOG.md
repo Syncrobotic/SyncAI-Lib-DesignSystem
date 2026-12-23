@@ -6,7 +6,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Deprecated
 
-- **`button` 0.85.0:** `variant="destructive"`, in favour of `tone="danger"`: `tone` names a meaning, `variant` a look. Danger is the danger outline, or danger words without an edge with `variant="ghost"`; on a filled variant it is the outline, since solid red belongs to the emergency stop. The old name still draws the same, and the button now carries `data-tone` (`neutral` or `danger`), as Banner does. `buttonVariants` takes `tone` too. Migrate: `variant="destructive"` → `tone="danger"`.
+- **`button` 0.85.0:** `variant="destructive"`, in favour of `tone="danger"`: `tone` names a meaning, `variant` a look. Danger is the danger outline, or danger words without an edge with `variant="ghost"`; on a filled variant it is the outline, since solid red belongs to the emergency stop. The old name still draws the same, and the button now carries `data-tone` (`neutral` or `danger`), as Banner does, with `data-variant`, `data-size` (defaults included) and `data-loading` while loading. `buttonVariants` takes `tone` too. Migrate: `variant="destructive"` → `tone="danger"`.
 - **`badge` 0.85.0:** `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, and outline is a look. `tone="outline"` still draws the outline. Migrate: `tone="outline"` → `variant="outline"`; drop `tone="neutral"`. Badge writes `data-variant` (the look drawn) and CountBadge `data-tone`.
 - **`tier-badge` 0.85.0:** the `tone` field of `tiers`, in favour of `variant`, with Badge's names (`neutral` is `default`). Migrate: read `tiers[t].variant`.
 
