@@ -14,7 +14,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- `agent-skill` 0.85.0: the design language names `SectionHeader size="sm"` for a title inside a surface.
+- `agent-skill` 0.85.0: the design language and checklist item 13 name Section Header's sizes `md` (16 px bold) and `sm`.
 
 ## 0.84.0 · 2026-12-10
 

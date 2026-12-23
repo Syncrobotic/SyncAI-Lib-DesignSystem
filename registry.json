@@ -13786,7 +13786,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "The design language names SectionHeader size=\"sm\" for a title inside a surface."
+            "note": "The design language names SectionHeader size=\"sm\" for a title inside a surface. Checklist item 13 names them md and sm."
           },
           {
             "version": "0.81.0",
