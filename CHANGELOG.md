@@ -40,6 +40,7 @@ Each goes in the next minor release.
 - **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
 - **`fleet-table` 0.85.0:** Remove from fleet acted at once. It now asks first in an AlertDialog that names the robot, as the choosing guide puts a removal; Keep robot removes nothing. New labels `removeTitle`, `removeBody`, `removeConfirm` and `keep` (also in `labels-zh-tw` 0.85.0).
 - **`project-members` 0.85.0:** removing a member said nothing. A toast now names who was removed and, given `onRestore`, offers Undo, as `users-roles` does. New label `undo`. Mount a Toaster once in your app.
+- **DTCG tokens:** `core.tokens.json` gave `height.thumb` as a CSS `calc(…)` that Figma, Tokens Studio and Style Dictionary cannot read; it is now `48px`, the stop less its 4 px inset. `motion.easing.exit` ships beside `standard`, so exits keep their own curve outside CSS.
 
 ### Docs
 
