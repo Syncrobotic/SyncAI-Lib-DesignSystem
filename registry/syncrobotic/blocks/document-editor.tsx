@@ -1161,7 +1161,7 @@ function DocumentMenu({
             {l.copyText}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem destructive disabled={readOnly || viewing || empty} onSelect={() => setConfirm(true)}>
+          <DropdownMenuItem tone="danger" disabled={readOnly || viewing || empty} onSelect={() => setConfirm(true)}>
             <Trash2 aria-hidden="true" />
             {l.clear}
           </DropdownMenuItem>
@@ -1175,7 +1175,7 @@ function DocumentMenu({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{l.cancel}</AlertDialogCancel>
-            <AlertDialogAction destructive onClick={clear} data-slot="document-editor-clear">
+            <AlertDialogAction tone="danger" onClick={clear} data-slot="document-editor-clear">
               {l.clear}
             </AlertDialogAction>
           </AlertDialogFooter>

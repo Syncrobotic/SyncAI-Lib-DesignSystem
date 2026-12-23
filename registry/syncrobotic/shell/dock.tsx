@@ -1,4 +1,4 @@
-// @syncrobotic/dock v0.64.0 · update: npx shadcn add @syncrobotic/dock --overwrite
+// @syncrobotic/dock v0.85.0 · update: npx shadcn add @syncrobotic/dock --overwrite
 "use client"
 
 import * as React from "react"
@@ -43,18 +43,23 @@ type Act = { label: string; onClick: () => void; icon?: React.ElementType }
 export function DockActions({
   secondary,
   primary,
+  tone,
   destructive,
 }: {
   secondary: Act
   primary: Act
+  /** `neutral` (the default) or `danger`, when the primary deletes or cannot be undone: a danger outline, never a fill. */
+  tone?: "neutral" | "danger"
+  /** @deprecated Use `tone="danger"`: tone names a meaning, as on Button. Still works until the next minor release. */
   destructive?: boolean
 }) {
+  const t = tone ?? (destructive ? "danger" : "neutral")
   // Labels wrap to a second line rather than run past the edge on a narrow phone: a consequence ("Delete 38 GB") must stay readable.
   const base =
     "press flex min-h-(--h-lg) min-w-0 flex-1 items-center justify-center gap-2 rounded-md px-2 py-1 text-center text-sm font-medium leading-tight"
   const S = secondary.icon
   return (
-    <div className="flex gap-(--tray-gap)">
+    <div data-tone={t} className="flex gap-(--tray-gap)">
       <button type="button" onClick={secondary.onClick} className={cn(base, "text-foreground")}>
         {S && <S aria-hidden="true" className="size-5" />}
         {secondary.label}
@@ -64,7 +69,7 @@ export function DockActions({
         onClick={primary.onClick}
         className={cn(
           base,
-          destructive ? "text-danger ring-1 ring-danger" : "bg-muted text-foreground ring-1 ring-edge",
+          t === "danger" ? "text-danger ring-1 ring-danger" : "bg-muted text-foreground ring-1 ring-edge",
         )}
       >
         {primary.label}

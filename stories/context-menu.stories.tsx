@@ -60,7 +60,7 @@ const glyph: Record<Robot["state"], Status> = { Patrolling: "active", Paused: "n
  */
 type MenuParts = {
   Item: React.ComponentType<{
-    destructive?: boolean
+    tone?: "neutral" | "danger"
     disabled?: boolean
     onSelect?: () => void
     children: React.ReactNode
@@ -95,7 +95,7 @@ function RobotActions({
         {paused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />} {paused ? "Resume" : "Pause"}
       </P.Item>
       <P.Separator />
-      <P.Item destructive onSelect={onRemove}>
+      <P.Item tone="danger" onSelect={onRemove}>
         <Trash2 aria-hidden="true" /> Remove from fleet
       </P.Item>
     </>
@@ -368,7 +368,7 @@ function AnnotationCanvas() {
             </ContextMenuSubContent>
           </ContextMenuSub>
           <ContextMenuSeparator />
-          <ContextMenuItem destructive>
+          <ContextMenuItem tone="danger">
             <Trash2 aria-hidden="true" /> Delete
             <ContextMenuShortcut>
               <Kbd>Del</Kbd>

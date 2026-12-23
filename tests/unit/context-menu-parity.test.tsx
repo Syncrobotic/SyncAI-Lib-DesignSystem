@@ -50,7 +50,7 @@ describe("ContextMenu and DropdownMenu", () => {
         <DropdownMenuContent>
           <DropdownMenuLabel>Robot 7F3A</DropdownMenuLabel>
           <DropdownMenuItem>Open</DropdownMenuItem>
-          <DropdownMenuItem destructive>Remove</DropdownMenuItem>
+          <DropdownMenuItem tone="danger">Remove</DropdownMenuItem>
           <DropdownMenuCheckboxItem checked>Battery</DropdownMenuCheckboxItem>
           <DropdownMenuSeparator />
         </DropdownMenuContent>
@@ -69,7 +69,7 @@ describe("ContextMenu and DropdownMenu", () => {
         <ContextMenuContent>
           <ContextMenuLabel>Robot 7F3A</ContextMenuLabel>
           <ContextMenuItem>Open</ContextMenuItem>
-          <ContextMenuItem destructive>Remove</ContextMenuItem>
+          <ContextMenuItem tone="danger">Remove</ContextMenuItem>
           <ContextMenuCheckboxItem checked>Battery</ContextMenuCheckboxItem>
           <ContextMenuSeparator />
         </ContextMenuContent>

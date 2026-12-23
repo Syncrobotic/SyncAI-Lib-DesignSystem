@@ -36,7 +36,7 @@ function RobotRow({ onPause = () => {}, onRemove = () => {} }: { onPause?: () =>
         <ContextMenuItem>Assign mission…</ContextMenuItem>
         <ContextMenuItem onSelect={onPause}>Pause</ContextMenuItem>
         <ContextMenuSeparator />
-        <ContextMenuItem destructive onSelect={onRemove}>
+        <ContextMenuItem tone="danger" onSelect={onRemove}>
           Remove from fleet
         </ContextMenuItem>
       </ContextMenuContent>

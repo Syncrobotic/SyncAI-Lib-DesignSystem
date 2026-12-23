@@ -545,9 +545,14 @@
    "name": "AlertDialogAction",
    "props": [
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, for an action that deletes or cannot be undone."
+    },
+    {
      "name": "destructive",
      "type": "boolean",
-     "description": ""
+     "description": "Deprecated: Use `tone=\"danger\"`: tone names a meaning, as on Button. Still works until the next minor release."
     }
    ],
    "inherits": [
@@ -3476,9 +3481,14 @@
    "name": "ContextMenuItem",
    "props": [
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, for an item that deletes or cannot be undone."
+    },
+    {
      "name": "destructive",
      "type": "boolean",
-     "description": ""
+     "description": "Deprecated: Use `tone=\"danger\"`: tone names a meaning, as on Button. Still works until the next minor release."
     }
    ],
    "inherits": [
@@ -4863,9 +4873,14 @@
      "description": ""
     },
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, when the primary deletes or cannot be undone: a danger outline, never a fill."
+    },
+    {
      "name": "destructive",
      "type": "boolean",
-     "description": ""
+     "description": "Deprecated: Use `tone=\"danger\"`: tone names a meaning, as on Button. Still works until the next minor release."
     }
    ],
    "inherits": []
@@ -4986,9 +5001,14 @@
    "name": "DropdownMenuItem",
    "props": [
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, for an item that deletes or cannot be undone."
+    },
+    {
      "name": "destructive",
      "type": "boolean",
-     "description": ""
+     "description": "Deprecated: Use `tone=\"danger\"`: tone names a meaning, as on Button. Still works until the next minor release."
     }
    ],
    "inherits": [
@@ -7508,12 +7528,6 @@
      "description": "The saved text. The component shows it and never keeps its own copy once editing ends."
     },
     {
-     "name": "onChange",
-     "type": "(value: string) => void",
-     "required": true,
-     "description": "Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged, and not when it is empty unless `multiline` (a guideline may be cleared; a name may not)."
-    },
-    {
      "name": "label",
      "type": "string",
      "required": true,
@@ -7539,6 +7553,16 @@
      "name": "placeholder",
      "type": "string",
      "description": "Shown muted when the value is empty, at rest and in the empty field."
+    },
+    {
+     "name": "onValueChange",
+     "type": "(value: string) => void",
+     "description": "Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged, and not when it is empty unless `multiline` (a guideline may be cleared; a name may not)."
+    },
+    {
+     "name": "onChange",
+     "type": "(value: string) => void",
+     "description": "Deprecated: Use `onValueChange`, the kit's name for a callback that gets the new value. Still works until the next minor release."
     }
    ],
    "inherits": []
@@ -11395,12 +11419,6 @@
      "description": ""
     },
     {
-     "name": "onChange",
-     "type": "(v: Answers[string]) => void",
-     "required": true,
-     "description": ""
-    },
-    {
      "name": "error",
      "type": "ReactNode",
      "description": ""
@@ -11501,6 +11519,16 @@
        "description": "Read after a required question's title by screen readers only."
       }
      ]
+    },
+    {
+     "name": "onValueChange",
+     "type": "(v: Answers[string]) => void",
+     "description": "Called with the new answer."
+    },
+    {
+     "name": "onChange",
+     "type": "(v: Answers[string]) => void",
+     "description": "Deprecated: Use `onValueChange`, the kit's name for a callback that gets the new value. Still works until the next minor release."
     }
    ],
    "inherits": []

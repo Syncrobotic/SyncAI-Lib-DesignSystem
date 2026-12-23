@@ -258,7 +258,7 @@ export function SettingsSessionsContent({
                   <AlertDialogFooter>
                     <AlertDialogCancel>{l.keepOthers}</AlertDialogCancel>
                     <AlertDialogAction
-                      destructive
+                      tone="danger"
                       onClick={() => void run(onSignOutOthers, l.signedOutOthers(l.browsers(others)))}
                     >
                       {l.signOutCount(l.browsers(others))}

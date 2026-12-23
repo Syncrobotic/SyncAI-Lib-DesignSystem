@@ -67,7 +67,7 @@ export function DialogConfirmDestructive({
           </Field>
           <AlertDialogFooter>
             <AlertDialogCancel>Keep map</AlertDialogCancel>
-            <AlertDialogAction destructive disabled={!match} onClick={onConfirm}>
+            <AlertDialogAction tone="danger" disabled={!match} onClick={onConfirm}>
               Delete map
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -266,7 +266,7 @@ export const TableRowActions: S = {
                   <DropdownMenuItem>Show on map</DropdownMenuItem>
                   <DropdownMenuItem>Rename</DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem destructive>Remove from fleet</DropdownMenuItem>
+                  <DropdownMenuItem tone="danger">Remove from fleet</DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </TableActionsCell>

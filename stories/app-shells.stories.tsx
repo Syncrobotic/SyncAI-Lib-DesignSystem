@@ -358,7 +358,7 @@ function ConfirmFireRail() {
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Keep checking</AlertDialogCancel>
-            <AlertDialogAction destructive>Sound the alarm</AlertDialogAction>
+            <AlertDialogAction tone="danger">Sound the alarm</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

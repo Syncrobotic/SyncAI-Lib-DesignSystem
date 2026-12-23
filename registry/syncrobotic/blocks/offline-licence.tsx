@@ -526,7 +526,7 @@ export function OfflineLicenceContent({
                                   reason={l.denied}
                                   className={mayWrite ? undefined : "text-disabled"}
                                 >
-                                  <DropdownMenuItem destructive onSelect={() => setRevoking(x)}>
+                                  <DropdownMenuItem tone="danger" onSelect={() => setRevoking(x)}>
                                     {l.revoke}
                                   </DropdownMenuItem>
                                 </PermissionGate>

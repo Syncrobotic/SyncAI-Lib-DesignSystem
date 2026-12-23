@@ -28,7 +28,7 @@ function Confirm({ onAction, onOpenChange }: { onAction?: () => void; onOpenChan
         </AlertDialogHeader>
         <AlertDialogFooter>
           <AlertDialogCancel>Keep</AlertDialogCancel>
-          <AlertDialogAction destructive onClick={onAction}>
+          <AlertDialogAction tone="danger" onClick={onAction}>
             Delete 38 GB of video
           </AlertDialogAction>
         </AlertDialogFooter>

@@ -135,7 +135,7 @@ export const QuestionnaireSingleQuestion: S = {
       ],
     }
     const [v, setV] = React.useState<Answers[string]>("obstacle")
-    return <QuestionField question={q} value={v} onChange={setV} />
+    return <QuestionField question={q} value={v} onValueChange={setV} />
   },
 }
 
@@ -153,7 +153,7 @@ export const QuestionnaireRequiredError: S = {
         required: true,
       }}
       value={undefined}
-      onChange={() => {}}
+      onValueChange={() => {}}
       error="Answer this question to continue."
     />
   ),
@@ -246,7 +246,7 @@ export const QuestionnaireDescribedOptions: S = {
           ],
         }}
         value={v}
-        onChange={setV}
+        onValueChange={setV}
       />
     )
   },
@@ -264,7 +264,7 @@ export const QuestionnaireTextRequired: S = {
         placeholder: "e.g. Event in the hall tonight",
       }}
       value=""
-      onChange={() => {}}
+      onValueChange={() => {}}
       error="Answer this question to continue."
     />
   ),

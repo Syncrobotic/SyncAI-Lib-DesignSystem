@@ -1,4 +1,4 @@
-// @syncrobotic/context-menu v0.82.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
+// @syncrobotic/context-menu v0.85.0 · update: npx shadcn add @syncrobotic/context-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -259,17 +259,25 @@ const item =
 const inset =
   "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
 
-/** `destructive` items use danger text; keep them last, after a separator. */
+/** `tone="danger"` items use danger text; keep them last, after a separator. */
 export function ContextMenuItem({
   className,
+  tone,
   destructive,
   ...props
-}: React.ComponentProps<typeof ContextPrimitive.Item> & { destructive?: boolean }) {
+}: React.ComponentProps<typeof ContextPrimitive.Item> & {
+  /** `neutral` (the default) or `danger`, for an item that deletes or cannot be undone. */
+  tone?: "neutral" | "danger"
+  /** @deprecated Use `tone="danger"`: tone names a meaning, as on Button. Still works until the next minor release. */
+  destructive?: boolean
+}) {
   const P = useParts()
+  const t = tone ?? (destructive ? "danger" : "neutral")
   return (
     <P.Item
       data-slot="context-menu-item"
-      className={cn(item, inset, destructive && "text-danger focus:bg-danger-subtle", className)}
+      data-tone={t}
+      className={cn(item, inset, t === "danger" && "text-danger focus:bg-danger-subtle", className)}
       {...props}
     />
   )

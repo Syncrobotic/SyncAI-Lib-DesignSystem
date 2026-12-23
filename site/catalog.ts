@@ -711,7 +711,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "For one short name renamed where it is shown: a page title, a dataset or a robot's name; `multiline` for a short note in place. A form's fields stay Inputs with labels; never a page of these.",
       "At rest it is the text itself: no edge and no icon, only the hover fill. Give it the type of the text it replaces through `className`, so the field opens at the same size and nothing moves.",
-      "An unchanged value saves nothing, nor an empty one unless `multiline` (a note may be cleared). Check the name in `onChange`, and say why a rejected one was refused in a toast, keeping the old name.",
+      "An unchanged value saves nothing, nor an empty one unless `multiline` (a note may be cleared). Check the name in `onValueChange`, and say why a rejected one was refused in a toast, keeping the old name.",
       "`label` says what editing does (Rename dataset): it names the field and describes the text at rest.",
     ],
   },

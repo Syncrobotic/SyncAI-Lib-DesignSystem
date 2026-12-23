@@ -209,7 +209,7 @@ const DeleteConfirm = ({ open }: { open?: boolean }) => (
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel>Keep video</AlertDialogCancel>
-        <AlertDialogAction destructive>Delete 38 GB</AlertDialogAction>
+        <AlertDialogAction tone="danger">Delete 38 GB</AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
   </AlertDialog>
@@ -281,7 +281,7 @@ const RowMenu = ({ open }: { open?: boolean }) => (
         <Copy aria-hidden="true" /> Duplicate
       </DropdownMenuItem>
       <DropdownMenuSeparator />
-      <DropdownMenuItem destructive>
+      <DropdownMenuItem tone="danger">
         <Trash2 aria-hidden="true" /> Delete route
       </DropdownMenuItem>
     </DropdownMenuContent>
@@ -454,7 +454,7 @@ export const DropdownMenuWithSubmenu: S = {
           </DropdownMenuSubContent>
         </DropdownMenuSub>
         <DropdownMenuSeparator />
-        <DropdownMenuItem destructive>Cancel mission</DropdownMenuItem>
+        <DropdownMenuItem tone="danger">Cancel mission</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   ),

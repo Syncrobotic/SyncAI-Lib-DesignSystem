@@ -606,7 +606,7 @@ function HeadTools({
             {l.copyText}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
-          <DropdownMenuItem destructive disabled={!editable || s.empty} onSelect={() => setConfirm(true)}>
+          <DropdownMenuItem tone="danger" disabled={!editable || s.empty} onSelect={() => setConfirm(true)}>
             <Trash2 aria-hidden="true" />
             {l.clear}
           </DropdownMenuItem>
@@ -620,7 +620,7 @@ function HeadTools({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>{l.cancel}</AlertDialogCancel>
-            <AlertDialogAction destructive onClick={clear} data-slot="page-editor-clear">
+            <AlertDialogAction tone="danger" onClick={clear} data-slot="page-editor-clear">
               {l.clear}
             </AlertDialogAction>
           </AlertDialogFooter>
@@ -860,7 +860,7 @@ function Column({
                 {l.moveDown}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
-              <DropdownMenuItem destructive onSelect={() => deleteBlock(editor, hover.pos)}>
+              <DropdownMenuItem tone="danger" onSelect={() => deleteBlock(editor, hover.pos)}>
                 <Trash2 aria-hidden="true" />
                 {l.deleteBlock}
               </DropdownMenuItem>
@@ -961,7 +961,7 @@ function TableBar({
           <AlertDialogFooter>
             <AlertDialogCancel>{l.cancel}</AlertDialogCancel>
             <AlertDialogAction
-              destructive
+              tone="danger"
               onClick={() => run((c) => c.deleteTable())}
               data-slot="page-editor-delete-table"
             >
