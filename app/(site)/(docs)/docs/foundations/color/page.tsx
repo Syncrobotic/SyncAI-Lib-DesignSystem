@@ -22,7 +22,7 @@ const tones = [
     t: "info",
     means: "A process someone is waiting on: progress, a running stage, a command being sent. Never a state.",
   },
-  { t: "success", means: "Just done: a confirmation that comes and goes (toast, alert). A calm state stays grey." },
+  { t: "success", means: "Just done: a confirmation that comes and goes (a toast). A calm state stays grey." },
   { t: "warning", means: "Needs attention soon: low battery, a degraded sensor." },
   { t: "danger", means: "Needs someone now: stopped, failed." },
   { t: "neutral", means: "Offline, inactive: grey, with its shape and its word." },

@@ -1,10 +1,10 @@
-// @syncrobotic/section-header v0.64.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
+// @syncrobotic/section-header v0.85.0 · update: npx shadcn add @syncrobotic/section-header --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
 
 const levels = {
-  // A section of the page, outside any card: 16 px bold, under the page's title (18) and level with a card's title.
+  // A section of the page, outside any card: 16 px bold, under the page's title and level with a card's title.
   page: { heading: "text-base font-bold", description: "text-sm", as: "h2" },
   // A section inside a card, a sheet or a panel: 14 px medium, never bold, as CardDataHeader's title.
   surface: { heading: "text-sm font-medium", description: "text-xs", as: "h3" },

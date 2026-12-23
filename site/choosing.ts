@@ -123,7 +123,7 @@ export const choosing: ChoosingPage[] = [
     nav: "Picking an option",
     title: "Select, Autocomplete, SegmentedControl or RadioGroup",
     lead: "Ways to pick from options. They differ in how many options there are, whether all of them should be seen at once, and when the choice takes effect.",
-    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view? SegmentedControl. Two to five in a form? RadioGroup. Five or more? Select. Too many to scroll, or from the server? Autocomplete.",
+    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view? SegmentedControl. Two to five in a form? RadioGroup. Six or more? Select. Too many to scroll, or from the server? Autocomplete.",
     columns: ["Options", "All in view", "Takes effect", "Where"],
     choices: [
       {
@@ -144,7 +144,7 @@ export const choosing: ChoosingPage[] = [
       {
         item: "select",
         cells: [
-          "Five or more, or long names",
+          "Six or more, or long names",
           "No",
           "On submit, or at once in a toolbar",
           "Forms, table rows, toolbars",
@@ -375,7 +375,7 @@ export const choosing: ChoosingPage[] = [
           "A turning mark, after 300 ms",
           "None",
         ],
-        rule: "Inside a button while its action runs; measurable work is Progress.",
+        rule: "Beside what is loading; a button that is busy takes `loading`, not a Spinner of your own; measurable work is Progress.",
       },
     ],
   },
