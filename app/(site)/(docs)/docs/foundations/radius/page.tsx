@@ -119,6 +119,38 @@ export default function RadiusPage() {
       </Section>
 
       <Section
+        id="edge"
+        title="Flush with the edge: that side is square"
+        lead="The one exception to no square corners. A part flush with the screen or window edge (a full-width banner, a sidebar that is not inset, video in full screen) is square on that side, and every other side stays rounded. Anything not full width or full screen is rounded as usual."
+      >
+        <DoDont
+          good={{
+            visual: (
+              <div className="flex h-24 w-56 flex-col gap-2 border border-dashed border-border">
+                <span className="flex h-8 items-center border-b border-border bg-warning-subtle px-3 text-xs font-medium">
+                  Maintenance at 22:00
+                </span>
+                <span className="mx-2 flex h-8 items-center rounded-xs bg-card px-3 text-xs font-medium ring-1 ring-border ring-inset">
+                  Robot 07 docked
+                </span>
+              </div>
+            ),
+            text: "A banner across the whole window is square where it meets the edge; the card inset below it stays rounded.",
+          }}
+          bad={{
+            visual: (
+              <div className="flex h-24 w-56 items-start border border-dashed border-border p-2">
+                <span className="flex h-8 w-full items-center border border-border bg-card px-3 text-xs font-medium">
+                  Robot 07 docked
+                </span>
+              </div>
+            ),
+            text: "A card inset from every edge with square corners.",
+          }}
+        />
+      </Section>
+
+      <Section
         id="full"
         title="Full: only for things that are round"
         lead="`rounded-full` is not a seventh step. Round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row. Never a container, card or button."
