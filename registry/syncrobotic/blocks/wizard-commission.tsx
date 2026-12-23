@@ -1,4 +1,4 @@
-// @syncrobotic/wizard-commission v0.73.0 · update: npx shadcn add @syncrobotic/wizard-commission --overwrite
+// @syncrobotic/wizard-commission v0.85.0 · update: npx shadcn add @syncrobotic/wizard-commission --overwrite
 "use client"
 
 import * as React from "react"
@@ -88,6 +88,7 @@ export function WizardCommission({
                 <p className="text-sm text-muted-foreground">It waits at its dock until you give it a mission.</p>
               </div>
               <DescriptionList
+                variant="bare"
                 columns={3}
                 items={[
                   { label: "Serial", value: serial.trim().toUpperCase() },

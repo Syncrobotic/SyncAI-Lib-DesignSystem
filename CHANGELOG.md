@@ -32,6 +32,10 @@ Each goes in the next minor release.
 - **34 blocks and components that show an empty state, a data state or a page header** (among them `data-grid`, `graph`, `robot-map`, `geo-map`, `log-viewer`, `fleet-table`, `device-detail`, `list-detail`, `platform-health`) 0.85.0: use the new names; nothing looks different.
 - **`sidebar`, `app-shell` 0.85.0:** a `SidebarMenuBadge` count is neutral by default, as the catalog has always said: red only for what needs someone, such as unacknowledged alarms. It was red unless told otherwise, so every count in the app shell's nav was red (a "Governance 3" read as an alarm). App shell nav items and sub-items take `tone` for their count. To keep a count red, pass `tone="danger"` (on `SidebarMenuBadge`, or on the nav item).
 
+### Fixed
+
+- **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
+
 ### Docs
 
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.

@@ -17330,10 +17330,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The summary after commissioning sits in the card as a bare DescriptionList, not a second card inside it: cards never nest."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
