@@ -244,7 +244,7 @@ describe("Questionnaire labels", () => {
 
 describe("QuestionField on its own", () => {
   it("marks a required title for screen readers", () => {
-    render(<QuestionField question={questions[0]!} value={undefined} onChange={vi.fn()} />)
+    render(<QuestionField question={questions[0]!} value={undefined} onValueChange={vi.fn()} />)
     expect(screen.getByText("(required)", { exact: false }).className).toContain("sr-only")
   })
 
@@ -254,11 +254,24 @@ describe("QuestionField on its own", () => {
       <QuestionField
         question={{ id: "nps", type: "scale", title: "NPS", min: 0, max: 10 }}
         value={7}
-        onChange={onChange}
+        onValueChange={onChange}
       />,
     )
     expect(screen.getAllByRole("radio")).toHaveLength(11)
     fireEvent.click(screen.getByRole("radio", { name: "0" }))
     expect(onChange).toHaveBeenCalledWith(0)
+  })
+
+  it("still calls the deprecated onChange", () => {
+    const onChange = vi.fn()
+    render(
+      <QuestionField
+        question={{ id: "nps", type: "scale", title: "NPS", min: 0, max: 10 }}
+        value={7}
+        onChange={onChange}
+      />,
+    )
+    fireEvent.click(screen.getByRole("radio", { name: "3" }))
+    expect(onChange).toHaveBeenCalledWith(3)
   })
 })

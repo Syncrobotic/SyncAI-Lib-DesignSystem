@@ -113,15 +113,24 @@ export type ActionRailHeaderItem = {
 }
 
 /** How wide the leading column is from 1536 px. */
-export type ActionRailColumnWidth = "default" | "wide" | "fill"
+export type ActionRailColumnWidth =
+  | "md"
+  | "lg"
+  | "fill"
+  /** @deprecated Use `"md"`, the kit's size name. Still works until the next minor release. */
+  | "default"
+  /** @deprecated Use `"lg"`, the kit's size name. Still works until the next minor release. */
+  | "wide"
 
 // From 1536 px only: at 1280 px a wide or filled leading column leaves main 408 or 444 px, too narrow for a map with its
 // overlays and the stop's corner. At 1536 px main keeps 664 px beside a wide one, 572 px beside a filled one.
-const leadingWidths: Record<ActionRailColumnWidth, string> = {
-  default: "w-72",
-  wide: "w-72 2xl:w-120",
+const leadingWidths: Record<"md" | "lg" | "fill", string> = {
+  md: "w-72",
+  lg: "w-72 2xl:w-120",
   fill: "w-72 2xl:w-auto 2xl:min-w-0 2xl:flex-1",
 }
+/** The deprecated names to the scale's: default is md, wide is lg. */
+const widthOf = (w?: ActionRailColumnWidth) => (w === "default" ? "md" : w === "wide" ? "lg" : (w ?? "md"))
 
 /** A side column of the workspace. Its title heads it, in a row as tall as every column's head, and names its landmark. */
 export type ActionRailColumn = {
@@ -129,9 +138,9 @@ export type ActionRailColumn = {
   /** Small controls at the right of the column's head row (an icon button, a count). */
   actions?: React.ReactNode
   /**
-   * The leading column's width: `default` 288 px; `wide` 480 px, for pictures (camera tiles); `fill` an equal share with
-   * `main`, so a picture there is as large as the one in `main`. Below 1536 px every width is the default, so `main` keeps
-   * room for a map. Only `leading` reads it.
+   * The leading column's width: `md` (the default) 288 px; `lg` 480 px, for pictures (camera tiles); `fill` an equal
+   * share with `main`, so a picture there is as large as the one in `main`. Below 1536 px every width is md, so `main`
+   * keeps room for a map. Only `leading` reads it. `"default"` and `"wide"` are deprecated names for md and lg.
    */
   width?: ActionRailColumnWidth
   /**
@@ -702,7 +711,7 @@ export function ActionRailShell({
                   <DropdownMenuItem
                     asChild={!!a.href && !a.disabled}
                     disabled={a.disabled}
-                    destructive={a.tone === "danger" && !a.disabled}
+                    tone={a.tone === "danger" && !a.disabled ? "danger" : undefined}
                     onSelect={a.onSelect}
                     // A hint is a second line here, where no tooltip shows: the label stays the item's name.
                     aria-label={a.hint ? a.label : undefined}
@@ -746,10 +755,11 @@ export function ActionRailShell({
     <aside
       data-slot="action-rail-leading"
       aria-labelledby={leadingId}
-      data-width={leading.width}
+      // The name passed, so a selector on a deprecated one still matches while it is.
+      data-width={leading.width ?? "md"}
       className={cn(
         "hidden shrink-0 flex-col rounded-md bg-card ring-1 ring-border xl:flex",
-        leadingResizes ? "min-w-0 flex-1" : leadingWidths[leading.width ?? "default"],
+        leadingResizes ? "min-w-0 flex-1" : leadingWidths[widthOf(leading.width)],
       )}
     >
       {column(leading, leadingId)}
@@ -888,7 +898,12 @@ export function ActionRailShell({
           )}
         >
           {onTitleChange ? (
-            <InlineEdit value={title} onChange={onTitleChange} label={l.renameTitle} className="text-base font-bold" />
+            <InlineEdit
+              value={title}
+              onValueChange={onTitleChange}
+              label={l.renameTitle}
+              className="text-base font-bold"
+            />
           ) : (
             <span>{title}</span>
           )}

@@ -432,7 +432,7 @@ export function DeviceDetailContent({
 
   const item = (key: Confirm, label: string, opts: { destructive?: boolean; reason?: string }) => {
     const node = (
-      <DropdownMenuItem destructive={opts.destructive} onSelect={() => open(key)}>
+      <DropdownMenuItem tone={opts.destructive ? "danger" : undefined} onSelect={() => open(key)}>
         {label}
       </DropdownMenuItem>
     )

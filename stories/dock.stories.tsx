@@ -98,7 +98,7 @@ export const DestructiveConfirm: S = {
         <DockActions
           secondary={{ label: "Cancel", onClick: fn() }}
           primary={{ label: "Delete 38 GB of video", onClick: fn() }}
-          destructive
+          tone="danger"
         />
       }
     />
@@ -173,7 +173,7 @@ export const DockActionStates: S = {
               <DockActions
                 secondary={{ label: "Cancel", onClick: fn() }}
                 primary={{ label: "Delete 38 GB of video", onClick: fn() }}
-                destructive
+                tone="danger"
               />
             }
           />,

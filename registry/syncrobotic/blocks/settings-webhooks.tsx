@@ -545,7 +545,7 @@ function DeleteEndpoint({
         </Field>
         <AlertDialogFooter>
           <AlertDialogCancel>{l.keep}</AlertDialogCancel>
-          <AlertDialogAction destructive disabled={typed.trim() !== name} onClick={onDelete}>
+          <AlertDialogAction tone="danger" disabled={typed.trim() !== name} onClick={onDelete}>
             {l.remove}
           </AlertDialogAction>
         </AlertDialogFooter>

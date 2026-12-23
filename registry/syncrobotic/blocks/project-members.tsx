@@ -418,7 +418,7 @@ export function ProjectMembersContent({
                             mode="disabled"
                             reason={mayWrite ? l.locked : l.denied}
                           >
-                            <DropdownMenuItem destructive onSelect={() => void remove(u)}>
+                            <DropdownMenuItem tone="danger" onSelect={() => void remove(u)}>
                               {l.remove}
                             </DropdownMenuItem>
                           </PermissionGate>

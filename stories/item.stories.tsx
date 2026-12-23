@@ -282,7 +282,7 @@ export const ItemWithMenu: S = {
             <DropdownMenuItem>Test connection</DropdownMenuItem>
             <DropdownMenuItem>Edit floors</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem destructive>Disconnect</DropdownMenuItem>
+            <DropdownMenuItem tone="danger">Disconnect</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </ItemActions>

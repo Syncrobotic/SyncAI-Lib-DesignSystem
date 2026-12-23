@@ -46,7 +46,7 @@ describe("DockActions", () => {
       <DockActions
         secondary={{ label: "Cancel", onClick: () => {} }}
         primary={{ label: "Delete 38 GB", onClick: () => {} }}
-        destructive
+        tone="danger"
       />,
     )
     const del = screen.getByRole("button", { name: "Delete 38 GB" })

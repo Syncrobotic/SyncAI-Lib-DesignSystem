@@ -408,7 +408,7 @@ export function SettingsApiKeysContent({
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>{l.keep}</AlertDialogCancel>
-                              <AlertDialogAction destructive onClick={() => void revoke(k)}>
+                              <AlertDialogAction tone="danger" onClick={() => void revoke(k)}>
                                 {l.revokeKey}
                               </AlertDialogAction>
                             </AlertDialogFooter>

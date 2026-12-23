@@ -1652,8 +1652,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-23",
+            "note": "Deprecated: DockActions `destructive`, in favour of `tone=\"danger\"`, as on Button: tone names a meaning. It draws the same until the next minor release. DockActions writes data-tone (`neutral` or `danger`)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -2551,8 +2556,13 @@
         }
       ],
       "meta": {
-        "version": "0.82.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-23",
+            "note": "Deprecated: `onChange`, in favour of `onValueChange`, the kit's name for a callback that gets the new value. It is called the same until the next minor release."
+          },
           {
             "version": "0.82.0",
             "date": "2026-12-08",
@@ -5312,8 +5322,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Deprecated: data-tone on the widget, readouts and gauge, in favour of data-status, since the level is a status (normal, warning, danger). Both are written until data-tone goes in the next minor release. AttitudeIndicator and Gauge write data-size."
+            "date": "2026-12-23",
+            "note": "Deprecated: data-tone, in favour of data-status (normal, warning, danger); both are written until the next minor release. AttitudeIndicator and Gauge write data-size. A warning gauge arc, limit mark and roll pointer take warning-mark, as every small fill."
           },
           {
             "version": "0.73.0",
@@ -6364,8 +6374,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "AlertDialogAction `destructive` draws Button `tone=\"danger\"`; it looks the same."
+            "date": "2026-12-23",
+            "note": "Deprecated: AlertDialogAction `destructive`, in favour of `tone=\"danger\"`, as on Button: tone names a meaning. It draws the same until the next minor release. The action writes data-tone (`neutral` or `danger`)."
           },
           {
             "version": "0.64.0",
@@ -6724,8 +6734,13 @@
         }
       ],
       "meta": {
-        "version": "0.72.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-23",
+            "note": "Deprecated: DropdownMenuItem `destructive`, in favour of `tone=\"danger\"`, as on Button: tone names a meaning. It draws the same until the next minor release. The item writes data-tone (`neutral` or `danger`)."
+          },
           {
             "version": "0.72.0",
             "date": "2026-12-04",
@@ -6836,8 +6851,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.82.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-23",
+            "note": "Deprecated: ContextMenuItem `destructive`, in favour of `tone=\"danger\"`, as on Button: tone names a meaning. It draws the same until the next minor release. The item writes data-tone (`neutral` or `danger`)."
+          },
           {
             "version": "0.82.0",
             "date": "2026-12-08",
@@ -11220,8 +11240,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-23",
+            "note": "Deprecated: QuestionField `onChange`, in favour of `onValueChange`, the kit's name for a callback that gets the new value. It is called the same until the next minor release; Questionnaire uses the new name."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -11586,8 +11611,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Remove from fleet asks first in an AlertDialog that names the robot; Keep robot removes nothing. New labels: removeTitle, removeBody, removeConfirm, keep. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
+            "date": "2026-12-23",
+            "note": "Remove from fleet asks first in an AlertDialog that names the robot; Keep robot removes nothing. New labels: removeTitle, removeBody, removeConfirm, keep. Uses the new size names (sm, md, lg), and `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -12131,8 +12156,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same."
+            "date": "2026-12-23",
+            "note": "Deprecated: leading `width` \"default\" and \"wide\", in favour of \"md\" and \"lg\", the kit's size names; they draw the same until the next minor release. data-width says the name passed, md by default. Danger actions use Button `tone=\"danger\"`; InlineEdit takes onValueChange."
           },
           {
             "version": "0.83.0",
@@ -13441,8 +13466,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "date": "2026-12-23",
+            "note": "Uses `tone=\"danger\"` on Button and confirms in place of the deprecated `variant=\"destructive\"` and `destructive`; it looks the same."
           },
           {
             "version": "0.64.0",
@@ -13661,8 +13686,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px."
+            "date": "2026-12-23",
+            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px. Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.74.0",
@@ -13720,8 +13745,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse."
+            "date": "2026-12-23",
+            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse. Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.75.0",
@@ -13811,8 +13836,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg). Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -16495,8 +16520,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg). Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -16594,8 +16619,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and `tone=\"danger\"` on Button and confirms in place of the deprecated names; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -16689,8 +16714,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg). Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -16770,8 +16795,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size in place of the deprecated variant; nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size in place of the deprecated variant. Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -16939,8 +16964,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; it looks the same."
+            "date": "2026-12-23",
+            "note": "Uses Button and AlertDialogAction `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"` and `destructive`; it looks the same."
           },
           {
             "version": "0.64.0",
@@ -17723,8 +17748,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size=\"sm\" in place of the deprecated variant; nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and SectionHeader size=\"sm\" in place of the deprecated variant. Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -18115,8 +18140,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names (EmptyState, DataState, PageHeader), MetricCard status in place of tone, Button `tone=\"danger\"` in place of `variant=\"destructive\"` and Badge `variant=\"outline\"` in place of `tone=\"outline\"`; nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names (EmptyState, DataState, PageHeader), MetricCard status, Button and menu items `tone=\"danger\"` and Badge `variant=\"outline\"` in place of the deprecated names; nothing looks different."
           },
           {
             "version": "0.73.0",
@@ -18221,8 +18246,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "After removing a member, a toast names them; with onRestore it offers Undo, as users-roles does. New label: undo. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg)."
+            "date": "2026-12-23",
+            "note": "After removing a member, a toast names them; with onRestore it offers Undo, as users-roles does. New label: undo. Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg). Danger menu items and confirms take `tone=\"danger\"` in place of `destructive`."
           },
           {
             "version": "0.73.0",
@@ -18523,8 +18548,8 @@
         "changelog": [
           {
             "version": "0.85.0",
-            "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "date": "2026-12-23",
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and `tone=\"danger\"` on Button, menu items and confirms in place of the deprecated names; nothing looks different."
           },
           {
             "version": "0.73.0",

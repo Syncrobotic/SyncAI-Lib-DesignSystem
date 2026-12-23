@@ -121,7 +121,7 @@ const confirmDialog: Row[] = [
   ],
   [
     '`variant="destructive"`',
-    "`AlertDialogAction destructive`",
+    '`AlertDialogAction tone="danger"`',
     'The danger outline (`Button tone="danger"`); never solid red.',
   ],
   [

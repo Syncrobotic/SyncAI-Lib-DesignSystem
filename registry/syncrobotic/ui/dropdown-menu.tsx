@@ -1,4 +1,4 @@
-// @syncrobotic/dropdown-menu v0.72.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
+// @syncrobotic/dropdown-menu v0.85.0 · update: npx shadcn add @syncrobotic/dropdown-menu --overwrite
 "use client"
 
 import * as React from "react"
@@ -117,16 +117,24 @@ const item =
 const inset =
   "group-has-[[role=menuitemcheckbox],[role=menuitemradio]]/menu:not-has-[>svg:first-child]:pl-[calc(var(--spacing)*9)]"
 
-/** `destructive` items use danger text; keep them last, after a separator. */
+/** `tone="danger"` items use danger text; keep them last, after a separator. */
 export function DropdownMenuItem({
   className,
+  tone,
   destructive,
   ...props
-}: React.ComponentProps<typeof MenuPrimitive.Item> & { destructive?: boolean }) {
+}: React.ComponentProps<typeof MenuPrimitive.Item> & {
+  /** `neutral` (the default) or `danger`, for an item that deletes or cannot be undone. */
+  tone?: "neutral" | "danger"
+  /** @deprecated Use `tone="danger"`: tone names a meaning, as on Button. Still works until the next minor release. */
+  destructive?: boolean
+}) {
+  const t = tone ?? (destructive ? "danger" : "neutral")
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
-      className={cn(item, inset, destructive && "text-danger focus:bg-danger-subtle", className)}
+      data-tone={t}
+      className={cn(item, inset, t === "danger" && "text-danger focus:bg-danger-subtle", className)}
       {...props}
     />
   )

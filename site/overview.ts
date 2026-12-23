@@ -1140,7 +1140,7 @@ export const overviews: Record<string, Overview> = {
       "A value that is not text (a number, a date, a choice): its own field.",
     ],
     notes: [
-      "It is controlled: pass the saved `value` back after `onChange`; on a failed save, keep the old value and say why.",
+      "It is controlled: pass the saved `value` back after `onValueChange`; on a failed save, keep the old value and say why.",
       "Never wrap it in a label or a button: it is the button.",
       "Its fill and field reach 8 px past the text on each side: put `-mx-2` on the heading that holds it, so the words line up with the text above and below.",
     ],

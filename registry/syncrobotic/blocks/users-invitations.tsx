@@ -349,7 +349,7 @@ export function UsersInvitationsContent({
                             </DropdownMenuItem>
                           )}
                           {onRevoke && (
-                            <DropdownMenuItem destructive onSelect={() => revoke(i)}>
+                            <DropdownMenuItem tone="danger" onSelect={() => revoke(i)}>
                               <Trash2 aria-hidden="true" /> {l.revoke}
                             </DropdownMenuItem>
                           )}

@@ -1,4 +1,4 @@
-// @syncrobotic/questionnaire v0.73.0 · update: npx shadcn add @syncrobotic/questionnaire --overwrite
+// @syncrobotic/questionnaire v0.85.0 · update: npx shadcn add @syncrobotic/questionnaire --overwrite
 "use client"
 
 import * as React from "react"
@@ -182,7 +182,7 @@ export function Questionnaire({
       key={q.id}
       question={q}
       value={answers[q.id]}
-      onChange={(v) => set(q.id, v)}
+      onValueChange={(v) => set(q.id, v)}
       error={errors[q.id] ? requiredMessage : undefined}
       labels={l}
     />
@@ -313,17 +313,29 @@ function formatAnswer(q: Question, a: Answers[string], l: QuestionnaireLabels): 
 export function QuestionField({
   question: q,
   value,
-  onChange,
+  onValueChange,
+  onChange: onChangeOld,
   error,
   labels,
 }: {
   question: Question
   value: Answers[string]
-  onChange: (v: Answers[string]) => void
   error?: React.ReactNode
   /** The words it says (`requiredMark`, `upTo`), to translate them. */
   labels?: Partial<QuestionnaireLabels>
-}) {
+} & (
+  | {
+      /** Called with the new answer. */
+      onValueChange: (v: Answers[string]) => void
+      onChange?: never
+    }
+  | {
+      /** @deprecated Use `onValueChange`, the kit's name for a callback that gets the new value. Still works until the next minor release. */
+      onChange: (v: Answers[string]) => void
+      onValueChange?: never
+    }
+)) {
+  const onChange = (v: Answers[string]) => (onValueChange ?? onChangeOld)?.(v)
   const l = { ...defaultQuestionnaireLabels, ...labels }
   const titleId = React.useId()
   const legend = (

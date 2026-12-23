@@ -246,7 +246,7 @@ function LimitMark({
       data-slot="attitude-limit-mark"
       data-on={on || undefined}
       d={`M${x} ${y - h}L${x + h} ${y + h}H${x - h}Z`}
-      className={cn("fill-muted-foreground", on && "fill-warning")}
+      className={cn("fill-muted-foreground", on && "fill-warning-mark")}
     />
   ) : (
     <rect
@@ -861,7 +861,7 @@ function Horizon({
             d={`M0 ${-(R - 14)}L6 ${-(R - 22)}H-6Z`}
             className={cn(
               "fill-foreground",
-              rollTone === "warning" && "fill-warning",
+              rollTone === "warning" && "fill-warning-mark",
               rollTone === "danger" && "fill-danger",
             )}
           />
@@ -1219,7 +1219,7 @@ export function Gauge({
             visibility={shownValue === undefined || frac(shownValue) <= 0 ? "hidden" : undefined}
             className={cn(
               "stroke-muted-foreground",
-              tone === "warning" && "stroke-warning",
+              tone === "warning" && "stroke-warning-mark",
               tone === "danger" && "stroke-danger",
             )}
           />

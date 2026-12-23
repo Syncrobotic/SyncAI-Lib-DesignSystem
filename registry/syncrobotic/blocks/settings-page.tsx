@@ -304,7 +304,7 @@ export function SettingsPageContent({
                     <AlertDialogFooter>
                       <AlertDialogCancel>{l.keep}</AlertDialogCancel>
                       <AlertDialogAction
-                        destructive
+                        tone="danger"
                         onClick={() =>
                           void onDelete().catch((e: unknown) => {
                             const said = say(e)

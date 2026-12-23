@@ -295,13 +295,22 @@ describe("ActionRailShell as a workspace (#343, #312)", () => {
   it("keeps the leading column 288 px with no width, as before, and widens it only from 1536 px", () => {
     const leading = () => document.querySelector<HTMLElement>("[data-slot=action-rail-leading]")!
     workspace()
-    expect(leading().hasAttribute("data-width")).toBe(false)
+    expect(leading().getAttribute("data-width")).toBe("md")
     expect(leading().className).toContain("w-72")
     expect(leading().className).not.toMatch(/2xl:/)
     cleanup()
+    workspace({ leading: { title: "Cameras", width: "lg", children: <p>Tiles</p> } })
+    expect(leading().getAttribute("data-width")).toBe("lg")
+    const lg = leading().className
+    expect(lg.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:w-120", "shrink-0"]))
+    cleanup()
+    // The deprecated names draw md and lg until the next minor release, and data-width keeps the name passed.
     workspace({ leading: { title: "Cameras", width: "wide", children: <p>Tiles</p> } })
+    expect(leading().className).toBe(lg)
     expect(leading().getAttribute("data-width")).toBe("wide")
-    expect(leading().className.split(" ")).toEqual(expect.arrayContaining(["w-72", "2xl:w-120", "shrink-0"]))
+    cleanup()
+    workspace({ leading: { title: "Cameras", width: "default", children: <p>Tiles</p> } })
+    expect(leading().className.split(" ")).not.toContain("2xl:w-120")
     cleanup()
     workspace({ leading: { title: "Cameras", width: "fill", children: <p>Tiles</p> } })
     // An equal share with main, which is flex-1 too; it may shrink below its content like main.

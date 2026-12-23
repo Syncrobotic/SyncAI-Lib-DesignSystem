@@ -406,7 +406,7 @@ export function FleetTableContent({
                         <>
                           {(onShowOnMap || onRename) && <DropdownMenuSeparator />}
                           {guarded(
-                            <DropdownMenuItem destructive onSelect={() => setRemoving(r)}>
+                            <DropdownMenuItem tone="danger" onSelect={() => setRemoving(r)}>
                               <Trash2 aria-hidden="true" /> {l.remove}
                             </DropdownMenuItem>,
                           )}
@@ -459,7 +459,7 @@ export function FleetTableContent({
           <AlertDialogFooter>
             <AlertDialogCancel>{l.keep}</AlertDialogCancel>
             <AlertDialogAction
-              destructive
+              tone="danger"
               onClick={() => {
                 const r = removing
                 if (r && onRemove) void run(() => onRemove(r))

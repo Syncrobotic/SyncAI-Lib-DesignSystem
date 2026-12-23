@@ -1,4 +1,4 @@
-// @syncrobotic/inline-edit v0.82.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
+// @syncrobotic/inline-edit v0.85.0 · update: npx shadcn add @syncrobotic/inline-edit --overwrite
 "use client"
 
 import * as React from "react"
@@ -10,11 +10,6 @@ import { useHiddenEdges } from "@/registry/syncrobotic/ui/scroll-fade"
 export type InlineEditProps = {
   /** The saved text. The component shows it and never keeps its own copy once editing ends. */
   value: string
-  /**
-   * Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged, and
-   * not when it is empty unless `multiline` (a guideline may be cleared; a name may not).
-   */
-  onChange: (value: string) => void
   /** What editing does ("Rename dataset"): the field's name, and the button's description at rest. */
   label: string
   maxLength?: number
@@ -29,7 +24,21 @@ export type InlineEditProps = {
   placeholder?: string
   /** Type for both states (`text-base font-bold` for a title): the field takes the text's size so nothing moves. */
   className?: string
-}
+} & (
+  | {
+      /**
+       * Called once on Enter (⌘/Ctrl+Enter when `multiline`) or blur with the trimmed new text; not when it is unchanged,
+       * and not when it is empty unless `multiline` (a guideline may be cleared; a name may not).
+       */
+      onValueChange: (value: string) => void
+      onChange?: never
+    }
+  | {
+      /** @deprecated Use `onValueChange`, the kit's name for a callback that gets the new value. Still works until the next minor release. */
+      onChange: (value: string) => void
+      onValueChange?: never
+    }
+)
 
 // The fill and the field reach 8 px past the text on each side: give the container `-mx-2` to keep the text in line.
 // Not here: a negative margin inside a container that sizes to its content would cut 16 px off the text.
@@ -43,6 +52,7 @@ const multiRoot = "grid w-full min-w-0"
  */
 export function InlineEdit({
   value,
+  onValueChange,
   onChange,
   label,
   maxLength,
@@ -81,7 +91,7 @@ export function InlineEdit({
     const next = draft.trim()
     returnFocus.current = refocus
     setDraft(null)
-    if (save && (next || multiline) && next !== value) onChange(next)
+    if (save && (next || multiline) && next !== value) (onValueChange ?? onChange)?.(next)
   }
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.nativeEvent.isComposing) return

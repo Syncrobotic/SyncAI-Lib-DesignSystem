@@ -12,7 +12,7 @@ function Controlled({ onChange }: { onChange: (v: string) => void }) {
       <InlineEdit
         value={value}
         label="Rename batch"
-        onChange={(v) => {
+        onValueChange={(v) => {
           onChange(v)
           setValue(v)
         }}
@@ -98,7 +98,7 @@ describe("InlineEdit", () => {
   })
 
   it("an empty value is named by its label", () => {
-    render(<InlineEdit value="" label="Rename batch" onChange={() => {}} />)
+    render(<InlineEdit value="" label="Rename batch" onValueChange={() => {}} />)
     expect(screen.getByRole("button", { name: "Rename batch" })).toBeTruthy()
   })
 })
@@ -112,7 +112,7 @@ describe("InlineEdit multiline", () => {
         value={value}
         label="Edit the guideline"
         placeholder="Add a guideline"
-        onChange={(v) => {
+        onValueChange={(v) => {
           onChange(v)
           setValue(v)
         }}
@@ -153,10 +153,21 @@ describe("InlineEdit multiline", () => {
   })
 
   it("caps a multi-line text at maxRows at rest too, as it does while editing", () => {
-    render(<InlineEdit multiline maxRows={3} value={"a\nb\nc\nd\ne"} label="Edit guideline" onChange={() => {}} />)
+    render(<InlineEdit multiline maxRows={3} value={"a\nb\nc\nd\ne"} label="Edit guideline" onValueChange={() => {}} />)
     const rest = screen.getByRole("button")
     expect(rest.style.maxHeight).toBe("calc(3lh + 0.5rem)")
     fireEvent.click(rest)
     expect(screen.getByRole("textbox").style.maxHeight).toBe("calc(3lh + 0.5rem)")
+  })
+})
+
+describe("InlineEdit's deprecated onChange", () => {
+  it("is still called with the saved text", () => {
+    const onChange = vi.fn()
+    render(<InlineEdit value="Batch 12" label="Rename batch" onChange={onChange} />)
+    fireEvent.click(screen.getByRole("button", { name: "Batch 12" }))
+    fireEvent.change(field(), { target: { value: "Batch 13" } })
+    fireEvent.keyDown(field(), { key: "Enter" })
+    expect(onChange).toHaveBeenCalledWith("Batch 13")
   })
 })

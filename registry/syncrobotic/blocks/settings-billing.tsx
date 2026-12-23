@@ -413,7 +413,7 @@ export function SettingsBillingContent({
             <AlertDialogFooter>
               <AlertDialogCancel>{l.cancelKeep}</AlertDialogCancel>
               <AlertDialogAction
-                destructive
+                tone="danger"
                 onClick={() => void run(onCancelPlan, l.cancelled(formatDate(plan.renewsOn, locale)))}
               >
                 {l.cancelPlan}

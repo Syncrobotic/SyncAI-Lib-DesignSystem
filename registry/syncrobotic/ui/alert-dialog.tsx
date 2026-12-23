@@ -52,15 +52,23 @@ export function AlertDialogDescription({
   return <AlertDialogPrimitive.Description className={cn("text-sm text-muted-foreground", className)} {...props} />
 }
 
-/** `destructive` gives the danger outline; the confirm is never solid red. */
+/** `tone="danger"` gives the danger outline; the confirm is never solid red. */
 export function AlertDialogAction({
   className,
+  tone,
   destructive,
   ...props
-}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & { destructive?: boolean }) {
+}: React.ComponentProps<typeof AlertDialogPrimitive.Action> & {
+  /** `neutral` (the default) or `danger`, for an action that deletes or cannot be undone. */
+  tone?: "neutral" | "danger"
+  /** @deprecated Use `tone="danger"`: tone names a meaning, as on Button. Still works until the next minor release. */
+  destructive?: boolean
+}) {
+  const t = tone ?? (destructive ? "danger" : "neutral")
   return (
     <AlertDialogPrimitive.Action
-      className={cn(buttonVariants(destructive ? { tone: "danger" } : { variant: "primary" }), className)}
+      data-tone={t}
+      className={cn(buttonVariants(t === "danger" ? { tone: "danger" } : { variant: "primary" }), className)}
       {...props}
     />
   )
