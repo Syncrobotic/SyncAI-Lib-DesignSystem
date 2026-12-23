@@ -77,24 +77,24 @@ export const IconTileStatusTones: S = {
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
-        <IconTile variant="soft" tone="neutral">
+        <IconTile variant="soft" status="normal">
           <CircleCheck aria-hidden="true" />
         </IconTile>
-        <IconTile variant="soft" tone="warning">
+        <IconTile variant="soft" status="warning">
           <TriangleAlert aria-hidden="true" />
         </IconTile>
-        <IconTile variant="soft" tone="danger">
+        <IconTile variant="soft" status="danger">
           <OctagonAlert aria-hidden="true" />
         </IconTile>
-        <IconTile variant="soft" tone="neutral">
+        <IconTile variant="soft" status="normal">
           <Bot aria-hidden="true" />
         </IconTile>
       </div>
       <div className="flex items-center gap-3">
-        <IconTile variant="solid" tone="neutral">
+        <IconTile variant="solid" status="normal">
           <CircleCheck aria-hidden="true" />
         </IconTile>
-        <IconTile variant="solid" tone="warning">
+        <IconTile variant="solid" status="warning">
           <TriangleAlert aria-hidden="true" />
         </IconTile>
         <IconTile variant="solid">
@@ -114,7 +114,7 @@ export const IconTileWithDot: S = {
       </IconTile>
       <IconTile variant="raised" size="lg">
         <Battery aria-hidden="true" />
-        <IconTileDot tone="warning" label="Low battery" />
+        <IconTileDot status="warning" label="Low battery" />
       </IconTile>
     </div>
   ),

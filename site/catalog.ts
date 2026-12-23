@@ -482,8 +482,8 @@ const entries: Record<string, Entry> = {
     group: "Data display",
     examples: { file: "icon-tile", prefix: "IconTile" },
     rules: [
-      "Neutral by default. A tone only when the tile states a status.",
-      "Tones are neutral, warning and danger: a tile stays on screen, so it is a state, and a calm state is grey. There is no info or success tone (removed in 0.40).",
+      "Grey by default (`normal`). A status only when the tile states one.",
+      "`status` is normal, warning or danger: a tile stays on screen, so it holds a state, and a calm state is grey. There is no info or success (removed in 0.40). IconTileDot adds active (ink: busy, on a mission); online and idle is normal. `tone` is the deprecated name.",
       "Never solid red: a solid danger tile stays on its tint, since solid red belongs to the emergency stop.",
       "Icons inside are 16, 20 or 24 px; the size prop sets them.",
       "Every icon on a tile is an IconTile (an empty state, a status page, a confirmation, a menu card, a row's media): never a hand-made square, whose size and corner drift. sm 32 px with an 8 px corner, md 40 and lg 48 with 12, xl 64 with 16.",
