@@ -40,6 +40,12 @@ describe("tones that only ever drew grey are gone", () => {
     expect(states).toEqual(["active", "active", "normal", "normal"])
   })
 
+  it("IconTileDot draws a warning as the lighter warning mark, as every small fill does", () => {
+    const { container } = render(<IconTileDot status="warning" label="w" />)
+    const dot = container.querySelector("[role=img]")!.className
+    expect(dot).toContain("bg-warning-mark")
+  })
+
   it("IconTile writes each prop with a default as a data attribute, defaults included", () => {
     const { container } = render(
       <>

@@ -114,7 +114,12 @@ export function IconTileDot({
   label: string
 }) {
   const s = status ?? (tone === "success" ? "active" : tone === "neutral" || !tone ? "normal" : tone)
-  const fill = { active: "bg-foreground", warning: "bg-warning", danger: "bg-danger", normal: "bg-muted-foreground" }[s]
+  const fill = {
+    active: "bg-foreground",
+    warning: "bg-warning-mark",
+    danger: "bg-danger",
+    normal: "bg-muted-foreground",
+  }[s]
   return (
     <span
       role="img"
