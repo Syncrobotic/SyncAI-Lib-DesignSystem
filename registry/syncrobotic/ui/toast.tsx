@@ -1,4 +1,4 @@
-// @syncrobotic/toast v0.74.0 · update: npx shadcn add @syncrobotic/toast --overwrite
+// @syncrobotic/toast v0.85.0 · update: npx shadcn add @syncrobotic/toast --overwrite
 "use client"
 
 import * as React from "react"
@@ -124,6 +124,7 @@ export function Toast({
   return (
     <ToastPrimitive.Root
       data-slot="toast"
+      data-tone={tone}
       // Failures interrupt (assertive); everything else waits its turn (polite).
       type={tone === "danger" ? "foreground" : "background"}
       onEscapeKeyDown={(e) => {

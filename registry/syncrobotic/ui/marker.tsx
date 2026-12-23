@@ -1,4 +1,4 @@
-// @syncrobotic/marker v0.64.0 · update: npx shadcn add @syncrobotic/marker --overwrite
+// @syncrobotic/marker v0.85.0 · update: npx shadcn add @syncrobotic/marker --overwrite
 import * as React from "react"
 import { type Status, StatusGlyph } from "@/registry/syncrobotic/shell/status-glyph"
 import { cn } from "@/lib/utils"
@@ -25,7 +25,13 @@ export function Marker({
 }) {
   return (
     // As wide as its container: the lines either side of the label fill what is left, even where the parent shrinks to fit.
-    <div data-slot="marker" className={cn("flex min-h-8 w-full items-center gap-3 text-xs", className)} {...props}>
+    <div
+      data-slot="marker"
+      data-status={status}
+      data-align={align}
+      className={cn("flex min-h-8 w-full items-center gap-3 text-xs", className)}
+      {...props}
+    >
       {align === "center" && <span aria-hidden="true" className="h-px flex-1 bg-border" />}
       <span
         className={cn(
@@ -67,7 +73,12 @@ export function MarkerRow({
   time?: React.ReactNode
 }) {
   return (
-    <div data-slot="marker-row" className={cn("flex min-h-8 min-w-0 items-center gap-2 text-sm", className)} {...props}>
+    <div
+      data-slot="marker-row"
+      data-status={status}
+      className={cn("flex min-h-8 min-w-0 items-center gap-2 text-sm", className)}
+      {...props}
+    >
       {status ? (
         <span className="grid size-4 shrink-0 place-items-center">
           <StatusGlyph status={status} />

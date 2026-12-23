@@ -1,4 +1,4 @@
-// @syncrobotic/alert v0.64.0 · update: npx shadcn add @syncrobotic/alert --overwrite
+// @syncrobotic/alert v0.85.0 · update: npx shadcn add @syncrobotic/alert --overwrite
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
@@ -27,6 +27,7 @@ export function Alert({ className, tone, ...props }: React.ComponentProps<"div">
   return (
     <div
       data-slot="alert"
+      data-tone={tone ?? "neutral"}
       role={tone === "danger" ? "alert" : "status"}
       className={cn(alertVariants({ tone }), className)}
       {...props}

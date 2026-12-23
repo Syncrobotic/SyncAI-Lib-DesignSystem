@@ -1,4 +1,4 @@
-// @syncrobotic/attachment v0.64.0 · update: npx shadcn add @syncrobotic/attachment --overwrite
+// @syncrobotic/attachment v0.85.0 · update: npx shadcn add @syncrobotic/attachment --overwrite
 "use client"
 
 import * as React from "react"
@@ -104,6 +104,7 @@ export function Attachment({
     return (
       <figure
         data-slot="attachment"
+        data-variant={variant}
         data-status={status}
         onAnimationEnd={onAnimationEnd}
         className={cn("group relative flex w-28 flex-col gap-1", className)}
@@ -144,6 +145,7 @@ export function Attachment({
     return (
       <span
         data-slot="attachment"
+        data-variant={variant}
         data-status={status}
         onAnimationEnd={onAnimationEnd}
         className={cn(
@@ -173,6 +175,7 @@ export function Attachment({
   return (
     <div
       data-slot="attachment"
+      data-variant={variant}
       data-status={status}
       onAnimationEnd={onAnimationEnd}
       className={cn(

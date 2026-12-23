@@ -1,4 +1,4 @@
-// @syncrobotic/description-list v0.64.0 · update: npx shadcn add @syncrobotic/description-list --overwrite
+// @syncrobotic/description-list v0.85.0 · update: npx shadcn add @syncrobotic/description-list --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { CopyButton, type CopyButtonLabels } from "@/registry/syncrobotic/ui/copy-button"
@@ -57,6 +57,7 @@ export function DescriptionList({
   return (
     <dl
       data-slot="description-list"
+      data-variant={variant}
       className={cn(
         "grid gap-4",
         cols[columns],

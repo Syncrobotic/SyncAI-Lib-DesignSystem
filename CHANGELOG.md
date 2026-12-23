@@ -2,6 +2,16 @@
 
 Components install as source, so a project keeps the version it installed. Re-run `npx shadcn add @syncrobotic/<item> --overwrite` to take a newer one, and read the entries below first.
 
+## Unreleased
+
+### Changed
+
+- **`alert`, `item`, `marker`, `toast`, `attachment`, `autocomplete`, `description-list`, `file-type`, `freshness-stamp`, `message`, `scrollspy`, `stepper`, `theme-toggle` 0.85.0:** the root writes each look option as a data attribute, the default included: `data-tone` (Alert, Toast), `data-variant` (Item, Attachment, Description List, File Type, Freshness Stamp, Scrollspy, Theme Toggle), `data-size` (Autocomplete, File Type, Stepper), `data-status` (Marker, MarkerRow) and `data-align` (Marker, Message, Stepper). Autocomplete's field gets `data-slot="autocomplete"`. Nothing changes on screen.
+
+### Docs
+
+- `agent-skill` 0.85.0: checklist item 19, every string option that sets the look or the state is a `data-<name>` on the root, the default included; a boolean only when true; numbers never; a deprecated value keeps its old name until it goes.
+
 ## 0.84.0 · 2026-12-10
 
 ### Added

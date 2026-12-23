@@ -3778,8 +3778,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4106,8 +4111,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-tone, neutral by default."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4311,8 +4321,13 @@
         }
       ],
       "meta": {
-        "version": "0.74.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-tone."
+          },
           {
             "version": "0.74.0",
             "date": "2026-12-05",
@@ -4557,8 +4572,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -6894,8 +6914,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant (default when none is passed)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9056,8 +9081,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant (segmented or menu)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9185,8 +9215,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The field writes data-slot=\"autocomplete\" and data-size."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -10043,8 +10078,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-align."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10492,8 +10532,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant (row, chip or image)."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10556,8 +10601,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-size and data-variant."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -10596,8 +10646,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-size and data-align."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -10804,8 +10859,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "The root writes data-variant."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11154,8 +11214,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Marker writes data-status and data-align, MarkerRow data-status."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -13771,8 +13836,13 @@
         }
       ],
       "meta": {
-        "version": "0.81.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Checklist item 19: every string option that sets the look or the state is a data attribute on the root, the default included."
+          },
           {
             "version": "0.81.0",
             "date": "2026-12-07",

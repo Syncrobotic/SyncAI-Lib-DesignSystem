@@ -1,4 +1,4 @@
-// @syncrobotic/message v0.64.0 · update: npx shadcn add @syncrobotic/message --overwrite
+// @syncrobotic/message v0.85.0 · update: npx shadcn add @syncrobotic/message --overwrite
 "use client"
 
 import * as React from "react"
@@ -108,6 +108,7 @@ export function Message({
     <article
       data-slot="message"
       data-role={role}
+      data-align={align}
       data-status={status}
       aria-label={l.label({ role: roleWord, name, time })}
       aria-busy={status === "streaming" || undefined}

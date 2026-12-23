@@ -1,4 +1,4 @@
-// @syncrobotic/scrollspy v0.64.0 · update: npx shadcn add @syncrobotic/scrollspy --overwrite
+// @syncrobotic/scrollspy v0.85.0 · update: npx shadcn add @syncrobotic/scrollspy --overwrite
 "use client"
 
 import * as React from "react"
@@ -94,6 +94,7 @@ export function Scrollspy({
     <nav
       aria-label={typeof title === "string" ? title : "On this page"}
       data-slot="scrollspy"
+      data-variant={variant}
       className={cn("flex flex-col gap-2", className)}
       {...props}
     >
