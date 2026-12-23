@@ -109,7 +109,7 @@ const emptyState: Row[] = [
   ],
   ["`actionLabel` with `actionHref` or `onAction`", "`action`", "The Button itself. Codemod."],
   ["`eyebrow`", "none", "Dropped. Codemod."],
-  ["(none)", "`size`, `variant`", "`inline` in a table or list; `overlay` over a canvas."],
+  ["(none)", "`size`, `variant`", "`sm` in a table or list; `overlay` over a canvas."],
 ]
 const confirmDialog: Row[] = [
   ["`open`, `onOpenChange`", "`AlertDialog`", "The same props."],

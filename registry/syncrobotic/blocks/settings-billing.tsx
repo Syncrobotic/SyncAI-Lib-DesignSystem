@@ -370,7 +370,7 @@ export function SettingsBillingContent({
           onRetry={onRetry}
           skeleton={skeleton}
           labels={l.data}
-          size="panel"
+          size="md"
           className={shown === "loading" ? undefined : "rounded-lg bg-card ring-1 ring-border"}
         />
       </section>

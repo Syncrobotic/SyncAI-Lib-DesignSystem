@@ -1,4 +1,4 @@
-// @syncrobotic/responsive-table v0.79.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
+// @syncrobotic/responsive-table v0.85.0 · update: npx shadcn add @syncrobotic/responsive-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -92,7 +92,7 @@ export function ResponsiveTable<T>({
   onRowClick?: (row: T) => void
   /** A row's ⋯ menu or one or two icon buttons (`DropdownMenuMoreTrigger` with the row's name): the table's last cell, the end of a phone row. */
   rowActions?: (row: T) => React.ReactNode
-  /** What shows when there are no rows: an EmptyState with `size="inline"`. */
+  /** What shows when there are no rows: an EmptyState with `size="sm"`. */
   empty?: React.ReactNode
   /** `auto` measures its own width; `table` or `list` fixes the layout (a side panel that is always narrow). */
   layout?: "auto" | "table" | "list"

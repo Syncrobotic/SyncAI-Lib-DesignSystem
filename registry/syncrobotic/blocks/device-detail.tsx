@@ -472,7 +472,7 @@ export function DeviceDetailContent({
   const header = (
     <PageHeader
       as={headingLevel === 1 ? "h1" : "h2"}
-      size={headingLevel === 1 ? "page" : "shell"}
+      size={headingLevel === 1 ? "lg" : "sm"}
       className="pb-0"
       title={device.name || l.title}
       status={<InlineStatus status={lifecycleStatus[device.lifecycle]}>{l.lifecycle[device.lifecycle]}</InlineStatus>}
@@ -606,9 +606,9 @@ export function DeviceDetailContent({
                 {reported && stamp()}
               </CardHeader>
               {airGapped ? (
-                <EmptyState size="inline" title={l.airGapped} description={l.servicesAirGapped} />
+                <EmptyState size="sm" title={l.airGapped} description={l.servicesAirGapped} />
               ) : !report ? (
-                <EmptyState size="inline" title={l.servicesNever} description={l.servicesNeverBody} />
+                <EmptyState size="sm" title={l.servicesNever} description={l.servicesNeverBody} />
               ) : !report.services?.length ? (
                 <p className="text-sm text-muted-foreground">{report.services ? l.servicesNone : l.notReported}</p>
               ) : (
@@ -653,11 +653,11 @@ export function DeviceDetailContent({
             />
             <Card>
               {airGapped ? (
-                <EmptyState size="inline" title={l.airGapped} description={l.checkInsAirGapped} />
+                <EmptyState size="sm" title={l.airGapped} description={l.checkInsAirGapped} />
               ) : heartbeat ? (
                 <HeartbeatStrip {...heartbeat} locale={locale} timeZone={timeZone} />
               ) : (
-                <EmptyState size="inline" title={l.servicesNever} />
+                <EmptyState size="sm" title={l.servicesNever} />
               )}
             </Card>
           </section>
@@ -708,7 +708,7 @@ export function DeviceDetailContent({
             )}
             <Card>
               {licences.length === 0 ? (
-                <EmptyState size="inline" title={l.noLicences} description={l.noLicencesBody} />
+                <EmptyState size="sm" title={l.noLicences} description={l.noLicencesBody} />
               ) : (
                 <Table bare aria-label={l.licences}>
                   <TableHeader>

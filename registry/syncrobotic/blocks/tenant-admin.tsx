@@ -1,4 +1,4 @@
-// @syncrobotic/tenant-admin v0.73.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
+// @syncrobotic/tenant-admin v0.85.0 · update: npx shadcn add @syncrobotic/tenant-admin --overwrite
 "use client"
 
 import * as React from "react"
@@ -326,7 +326,7 @@ export function TenantAdminContent({
                 <TableRow>
                   <TableCell colSpan={4} className="h-auto py-4 whitespace-normal">
                     <EmptyState
-                      size="inline"
+                      size="sm"
                       icon={Building2}
                       title={query.search ? l.noMatch(query.search) : l.empty}
                       description={query.search ? undefined : l.emptyBody}

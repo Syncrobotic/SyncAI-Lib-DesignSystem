@@ -13,6 +13,7 @@ Each goes in the next minor release.
 - **`section-header` 0.85.0:** `variant`, in favour of `size`, because `"page"` and `"surface"` named a place and the kit's parts take size names. `"page"` is `md` (the default, 16 px bold), `"surface"` is `sm` (14 px medium). It draws the same until the next minor release; `size` wins when both are given. The root writes `data-size`, and keeps writing `data-variant` (`page` or `surface`) until then, so existing selectors still match. Migrate: `variant="surface"` → `size="sm"`; drop `variant="page"`. The `portal-to-kit` codemod writes `size="sm"`.
 - **`data-grid`, `timeline`, `trace` 0.85.0:** `size="default"`, in favour of `size="md"`, so every size in the kit reads `sm`, `md`, `lg`. `md` is the default and draws exactly as `default` did; `default` keeps working until the next minor release. To migrate, write `size="md"` or leave `size` out. Data Grid writes `data-size`, `data-variant` and `data-loading`, Timeline `data-size` and `data-align` (`md` for the deprecated `default`), TimelineItem `data-status` when set, Trace `data-size` and TraceCode `data-tone` (with a new `data-slot="trace-code"`).
 - **`dialog` 0.85.0:** `size`, in favour of `width` and `variant`: `width="md"` (448 px, the default) or `"lg"` (672 px), and `variant="media"` for a camera, a picture or a map seen large, which sets its own width. The old values still draw the same, and `data-size` stays for a selector on it; the content now also carries `data-variant` (`default` or `media`) and, unless it is media, `data-width`. Migrate: `size="default"` → drop it; `size="wide"` → `width="lg"`; `size="media"` → `variant="media"`. Goes in the next minor release.
+- **`page-header`, `empty-state`, `data-state` 0.85.0:** `size` named a place, not a size: Page Header's `"page"` and `"shell"`, and Empty State's and Data State's `"panel"` and `"inline"`. They take the kit's size names now: `lg` (Page Header's default) and `sm`; `md` (the default) and `sm`. The old names still draw the same until the next minor release. Empty State's `data-size` says the name passed; with none it stays `panel` (or `inline` for an overlay) while the old names are deprecated, so existing selectors still match. Page Header and Data State now write `data-size` with the new name (`lg`/`sm`, `md`/`sm`), and Empty State writes `data-variant="default"` when no variant is passed. Migrate: `size="shell"` → `size="sm"`; `size="inline"` → `size="sm"`; drop `size="page"` and `size="panel"`.
 
 ### Changed
 
@@ -23,6 +24,7 @@ Each goes in the next minor release.
 - **`point-cloud`, `robot-map`, `geo-map`, `robot-model` 0.85.0:** their view and zoom controls sit in a Float track with rounded parts.
 - **`agent-run-gate`, `agent-tool-permissions`, `map-workspace`, `users-invitations`, `settings-billing`, `citations` 0.85.0:** use Section Header's `size`; nothing looks different.
 - **`dialog-share` 0.85.0:** `width="lg"` (672 px) in place of its own 512 px, so it sits on the kit's widths. It is 160 px wider.
+- **34 blocks and components that show an empty state, a data state or a page header** (among them `data-grid`, `graph`, `robot-map`, `geo-map`, `log-viewer`, `fleet-table`, `device-detail`, `list-detail`, `platform-health`) 0.85.0: use the new names; nothing looks different.
 
 ### Docs
 
@@ -32,6 +34,7 @@ Each goes in the next minor release.
 - **Choosing, catalog, `agent-skill` 0.85.0:** SegmentedControl may be saved with its form when its two to four choices are short words that need no explaining (Now / Later, Auto / Ask / Blocked), as the catalog and two blocks already did; RadioGroup is for options whose words need reading or a line each. The checklist names where a mouse target may be 24 px (WCAG 2.5.8's minimum) instead of 36: where 36 would cover a neighbour or move the text around it, such as marks along a track or inline in a sentence, a dense strip's segments, an editor's gutter, a shape's handles and a checklist's boxes. On touch it is still 44, unless the same action is full size right beside it (a dense strip's arrows) or the target sits in a line of text (a citation marker). design-language calls `--h-md` the minimum on touch.
 - `agent-skill` 0.85.0: the design language and checklist item 13 name Section Header's sizes `md` (16 px bold) and `sm`.
 - **CONTRIBUTING:** a `size` prop takes `sm`, `md`, `lg` (plus `icon`, `icon-sm`), `md` the default; only a part that is not a control goes on to `xl`. `tone` names a meaning, `variant` a look.
+- `agent-skill` 0.85.0: the checklist and the design language name Empty State's sizes `md` and `sm`. The Page Header rules say when to use `sm`.
 
 ## 0.84.0 · 2026-12-10
 

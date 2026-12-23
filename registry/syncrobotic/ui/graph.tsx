@@ -1,4 +1,4 @@
-// @syncrobotic/graph v0.64.0 · update: npx shadcn add @syncrobotic/graph --overwrite
+// @syncrobotic/graph v0.85.0 · update: npx shadcn add @syncrobotic/graph --overwrite
 "use client"
 
 import * as React from "react"
@@ -555,7 +555,7 @@ export function Graph({
   if (!layout.nodes.length) {
     return (
       <div data-slot="graph" data-empty="" className={cn(frame, "grid place-items-center", className)}>
-        <EmptyState size="inline" title={empty} />
+        <EmptyState size="sm" title={empty} />
       </div>
     )
   }
@@ -879,7 +879,7 @@ export function GraphList({
   if (!layout.nodes.length) {
     return (
       <div data-slot="graph-list" data-empty="" className={cn("rounded-md bg-card ring-1 ring-border", className)}>
-        <EmptyState size="inline" title={empty} />
+        <EmptyState size="sm" title={empty} />
       </div>
     )
   }

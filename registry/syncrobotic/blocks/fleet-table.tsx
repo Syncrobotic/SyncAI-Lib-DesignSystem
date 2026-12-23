@@ -1,4 +1,4 @@
-// @syncrobotic/fleet-table v0.73.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
+// @syncrobotic/fleet-table v0.85.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -401,7 +401,7 @@ export function FleetTableContent({
           empty={
             filtered ? (
               <EmptyState
-                size="inline"
+                size="sm"
                 icon={SearchX}
                 title={l.noMatch}
                 description={l.noMatchBody}
@@ -412,7 +412,7 @@ export function FleetTableContent({
                 }
               />
             ) : (
-              <EmptyState size="inline" title={l.empty} description={l.emptyBody} />
+              <EmptyState size="sm" title={l.empty} description={l.emptyBody} />
             )
           }
         />

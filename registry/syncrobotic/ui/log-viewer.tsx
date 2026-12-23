@@ -1,4 +1,4 @@
-// @syncrobotic/log-viewer v0.73.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
+// @syncrobotic/log-viewer v0.85.0 · update: npx shadcn add @syncrobotic/log-viewer --overwrite
 "use client"
 
 import * as React from "react"
@@ -878,7 +878,7 @@ export function LogViewer({
       <div className="relative min-h-0 flex-1">
         {total === 0 || seqs.length === 0 ? (
           <EmptyState
-            size="inline"
+            size="sm"
             icon={total === 0 ? ScrollText : SearchX}
             title={total === 0 ? l.empty : l.noMatch}
             action={

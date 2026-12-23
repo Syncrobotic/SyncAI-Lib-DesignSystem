@@ -187,7 +187,7 @@ export const ResponsiveTableEmpty: S = {
       rowKey={(r) => r.id}
       empty={
         <EmptyState
-          size="inline"
+          size="sm"
           icon={SearchX}
           title="No robots match"
           description="Clear the search to see the whole fleet."

@@ -1643,7 +1643,7 @@ export function GeoMapList({
   if (!robots.length) {
     return (
       <div data-slot="geo-map-list" data-empty="" className={cn("rounded-md bg-card ring-1 ring-border", className)}>
-        <EmptyState size="inline" title={labels.empty} />
+        <EmptyState size="sm" title={labels.empty} />
       </div>
     )
   }

@@ -862,7 +862,7 @@ export function SettingsWebhooksContent({
                   state={deliveriesState === "empty" ? "ready" : deliveriesState}
                   error={deliveriesError}
                   onRetry={onDeliveriesRetry}
-                  size="inline"
+                  size="sm"
                   labels={l.data}
                 >
                   <Card className="gap-0 p-0">

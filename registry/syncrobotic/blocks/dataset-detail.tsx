@@ -1,4 +1,4 @@
-// @syncrobotic/dataset-detail v0.73.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
+// @syncrobotic/dataset-detail v0.85.0 · update: npx shadcn add @syncrobotic/dataset-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -107,7 +107,7 @@ export function DatasetDetailContent({
       {/* The shell's top bar holds the page's h1, so the dataset's header is an h2, at the page title's size. */}
       <PageHeader
         as="h2"
-        size="shell"
+        size="sm"
         className="pb-0"
         breadcrumb={
           <Breadcrumb>

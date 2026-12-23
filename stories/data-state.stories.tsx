@@ -111,12 +111,12 @@ export const DataStateForbidden: S = {
   ),
 }
 
-/** Inside a table or a filtered list: `size="inline"`, smaller and closer. A search with no match is empty, not an error. */
+/** Inside a table or a filtered list: `size="sm"`, smaller and closer. A search with no match is empty, not an error. */
 export const DataStateInline: S = {
   render: () => (
     <Panel count={0}>
       <DataState
-        size="inline"
+        size="sm"
         state="empty"
         empty={{
           icon: SearchX,

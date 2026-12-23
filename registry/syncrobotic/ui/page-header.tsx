@@ -1,4 +1,4 @@
-// @syncrobotic/page-header v0.74.0 · update: npx shadcn add @syncrobotic/page-header --overwrite
+// @syncrobotic/page-header v0.85.0 · update: npx shadcn add @syncrobotic/page-header --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
@@ -16,7 +16,7 @@ export function PageHeader({
   actions,
   metaLabel = "About this page",
   as: Heading = "h1",
-  size = "page",
+  size = "lg",
   className,
 }: {
   title: React.ReactNode
@@ -39,19 +39,24 @@ export function PageHeader({
   /** The title's heading level: h1 for the page's own header, h2 for one under another h1 (a sheet, a tab, an example). */
   as?: "h1" | "h2"
   /**
-   * "page" (28 px) for a page's own header; "shell" (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the
-   * page's title is never smaller than the heading under it.
+   * `lg` (the default, 28 px) for a page's own header; `sm` (16 px bold) under an app shell's top bar, whose h1 is 16 px,
+   * so the page's title is never smaller than the heading under it. `"page"` and `"shell"` are deprecated names for them.
    */
-  size?: "page" | "shell"
+  size?: "sm" | "lg" | "page" | "shell"
   className?: string
 }) {
-  const heading = cn("font-bold text-balance", size === "shell" ? "text-base" : "text-3xl tracking-tight")
+  const small = size === "sm" || size === "shell"
+  const heading = cn("font-bold text-balance", small ? "text-base" : "text-3xl tracking-tight")
   // A 16 px title line is shorter than a button. From sm the actions stay beside the title (the title's column narrows
   // instead of pushing them under it), and the title's line takes a button's height and centres on it, as do the actions.
   // On a phone they wrap under the title as before, and the line keeps its own height, so nothing is added above it.
-  const line = size === "shell" && actions ? "sm:min-h-(--h-md) sm:items-center" : undefined
+  const line = small && actions ? "sm:min-h-(--h-md) sm:items-center" : undefined
   return (
-    <header data-slot="page-header" className={cn("flex flex-col gap-3 pb-6", className)}>
+    <header
+      data-slot="page-header"
+      data-size={small ? "sm" : "lg"}
+      className={cn("flex flex-col gap-3 pb-6", className)}
+    >
       {breadcrumb}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className={cn("flex max-w-3xl min-w-0 flex-col gap-2", line && "sm:flex-1")}>

@@ -117,7 +117,7 @@ export const PageHeaderShellWithAction: S = {
   render: () => (
     <PageHeader
       as="h2"
-      size="shell"
+      size="sm"
       title="Warehouse scans, March"
       status={<InlineStatus status="done">Ready</InlineStatus>}
       badges={<Badge variant="outline">v3</Badge>}

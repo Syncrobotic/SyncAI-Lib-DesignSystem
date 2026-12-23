@@ -1,4 +1,4 @@
-// @syncrobotic/sheet-filters v0.64.0 · update: npx shadcn add @syncrobotic/sheet-filters --overwrite
+// @syncrobotic/sheet-filters v0.85.0 · update: npx shadcn add @syncrobotic/sheet-filters --overwrite
 "use client"
 
 import * as React from "react"
@@ -111,7 +111,7 @@ export function SheetFilters({
       {shown.length === 0 ? (
         <ListGroup className="py-4">
           <EmptyState
-            size="inline"
+            size="sm"
             icon={SearchX}
             title="No robots match"
             description="Pick another state or site."

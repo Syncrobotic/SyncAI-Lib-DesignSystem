@@ -685,7 +685,7 @@ export function AgentToolPermissionsContent({
               rowKey={(c) => c.id}
               empty={
                 <EmptyState
-                  size="inline"
+                  size="sm"
                   icon={SearchX}
                   title={filterName ? l.emptyAgent(filterName) : l.emptyCalls}
                   description={filterName ? l.emptyAgentBody : l.emptyCallsBody}

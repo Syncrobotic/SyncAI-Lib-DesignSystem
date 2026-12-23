@@ -1,4 +1,4 @@
-// @syncrobotic/platform-health v0.64.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
+// @syncrobotic/platform-health v0.85.0 · update: npx shadcn add @syncrobotic/platform-health --overwrite
 "use client"
 
 import * as React from "react"
@@ -476,7 +476,7 @@ export function PlatformHealthContent({
           error={stateOf(id).error}
           onRetry={onRetry ? () => onRetry(id) : undefined}
           labels={l.data}
-          size="inline"
+          size="sm"
         >
           {children}
         </DataState>
@@ -650,7 +650,7 @@ export function PlatformHealthContent({
         l.workers,
         l.workersBody,
         workers.length === 0 ? (
-          <EmptyState size="inline" title={l.noWorkers} />
+          <EmptyState size="sm" title={l.noWorkers} />
         ) : (
           <Table bare aria-label={l.workers}>
             <TableHeader>
@@ -718,7 +718,7 @@ export function PlatformHealthContent({
         l.queues,
         l.queuesBody,
         queues.length === 0 ? (
-          <EmptyState size="inline" title={l.noQueues} />
+          <EmptyState size="sm" title={l.noQueues} />
         ) : (
           <Table bare aria-label={l.queues}>
             <TableHeader>
@@ -763,7 +763,7 @@ export function PlatformHealthContent({
         l.jobs,
         l.jobsBody,
         jobs.length === 0 ? (
-          <EmptyState size="inline" title={l.noJobs} />
+          <EmptyState size="sm" title={l.noJobs} />
         ) : (
           <Table bare aria-label={l.jobs}>
             <TableHeader>

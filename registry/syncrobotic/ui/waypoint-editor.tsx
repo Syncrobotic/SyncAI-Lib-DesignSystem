@@ -737,7 +737,7 @@ export function WaypointEditor({
           {readOnly && <p className="text-sm text-muted-foreground">{labels.readOnly}</p>}
           {draft.length === 0 ? (
             <div data-slot="waypoint-editor-empty" className="rounded-md bg-card ring-1 ring-border">
-              <EmptyState size="inline" icon={Waypoints} title={labels.empty} />
+              <EmptyState size="sm" icon={Waypoints} title={labels.empty} />
             </div>
           ) : (
             <Sortable

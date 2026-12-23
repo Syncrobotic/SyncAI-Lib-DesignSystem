@@ -359,7 +359,7 @@ export function UsersInvitationsContent({
                   )
                 : undefined
             }
-            empty={<EmptyState size="inline" icon={Mail} title={l.empty} description={l.emptyBody} />}
+            empty={<EmptyState size="sm" icon={Mail} title={l.empty} description={l.emptyBody} />}
           />
         </DataState>
         {query && onQueryChange && invitations.total > query.limit && (
