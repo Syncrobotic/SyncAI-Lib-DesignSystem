@@ -33,6 +33,7 @@ Each goes in the next minor release.
 - **`dialog-share` 0.85.0:** `width="lg"` (672 px) in place of its own 512 px, so it sits on the kit's widths. It is 160 px wider.
 - **34 blocks and components that show an empty state, a data state or a page header** (among them `data-grid`, `graph`, `robot-map`, `geo-map`, `log-viewer`, `fleet-table`, `device-detail`, `list-detail`, `platform-health`) 0.85.0: use the new names; nothing looks different.
 - **`sidebar`, `app-shell` 0.85.0:** a `SidebarMenuBadge` count is neutral by default, as the catalog has always said: red only for what needs someone, such as unacknowledged alarms. It was red unless told otherwise, so every count in the app shell's nav was red (a "Governance 3" read as an alarm). App shell nav items and sub-items take `tone` for their count. To keep a count red, pass `tone="danger"` (on `SidebarMenuBadge`, or on the nav item).
+- **`item-strip` 0.85.0 (beta):** a done item's segment is grey (`bg-neutral`), as a finished Progress, not green. The kit keeps green for a confirmation that comes and goes (a toast), never a state, and Work Status draws done without green too. Changed stays `warning-mark`, not started the track, and the current item the taller ink bar.
 
 ### Fixed
 

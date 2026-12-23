@@ -35,7 +35,7 @@ describe("ItemStrip", () => {
     expect(segs.map((s) => s.getAttribute("aria-label"))).toEqual(["Q1, Done", "Q2, Changed", "Q3, Not started"])
     expect(segs[1]!.getAttribute("aria-current")).toBe("step")
     expect(segs[1]!.querySelector("span")!.className).toContain("bg-foreground")
-    expect(segs[0]!.querySelector("span")!.className).toContain("bg-success")
+    expect(segs[0]!.querySelector("span")!.className).toContain("bg-neutral")
     expect(segs[2]!.querySelector("span")!.className).toContain("bg-track")
   })
 

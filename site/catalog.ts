@@ -195,7 +195,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "item-strip", prefix: "ItemStrip" },
     rules: [
       "For moving between the items of one task (the questions or objects of a picture), 2 to 50 or more. A short ordered flow is a Stepper; sections of a page are Tabs.",
-      "Segment colours are the item's state: done success, changed warning-mark, not started track. The current item is a taller ink bar, never a ring, so it is not taken for focus.",
+      "Segment colours are the item's state: done neutral (grey, calm, as a finished Progress; never green), changed warning-mark, not started track. The current item is a taller ink bar, never a ring, so it is not taken for focus.",
       "The arrows are the touch path (44 px); the segments are an overview to jump with a pointer, as thin as the count makes them.",
       "Give `keys` only when nothing else on the page binds them; they show in the arrows' tooltips.",
     ],
