@@ -586,6 +586,7 @@ export function AlarmList({
   return (
     <section
       data-slot="alarm-list"
+      data-status={source}
       aria-labelledby={headingId}
       aria-busy={loading || undefined}
       className={cn("@container w-full overflow-hidden rounded-md bg-card ring-1 ring-border", className)}

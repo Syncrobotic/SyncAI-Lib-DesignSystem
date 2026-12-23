@@ -4191,7 +4191,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning."
+            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default)."
           },
           {
             "version": "0.73.0",
