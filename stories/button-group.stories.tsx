@@ -22,7 +22,7 @@ import {
   ZoomOut,
 } from "lucide-react"
 import { Button } from "@/registry/syncrobotic/ui/button"
-import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/syncrobotic/ui/button-group"
+import { ButtonGroup, ButtonGroupText } from "@/registry/syncrobotic/ui/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -67,7 +67,6 @@ export const ButtonGroupSplitButton: S = {
   render: () => (
     <ButtonGroup aria-label="Deploy map">
       <Button onClick={fn()}>Deploy map</Button>
-      <ButtonGroupSeparator />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="icon" aria-label="More deploy options">
@@ -95,7 +94,7 @@ export const ButtonGroupStepper: S = {
         <Button variant="outline" size="icon" aria-label="Slower" onClick={() => step(-0.2)} disabled={speed <= 0.2}>
           <Minus aria-hidden="true" />
         </Button>
-        <ButtonGroupText className="w-24 justify-center bg-card text-foreground" aria-live="polite">
+        <ButtonGroupText className="w-24 justify-center bg-transparent text-foreground" aria-live="polite">
           {speed.toFixed(1)} m/s
         </ButtonGroupText>
         <Button variant="outline" size="icon" aria-label="Faster" onClick={() => step(0.2)} disabled={speed >= 2}>
@@ -211,7 +210,7 @@ export const ButtonGroupSeparateDanger: S = {
           <X aria-hidden="true" /> Clear
         </Button>
       </ButtonGroup>
-      <Button variant="destructive" size="sm">
+      <Button tone="danger" size="sm">
         <Trash2 aria-hidden="true" /> Delete
       </Button>
     </div>

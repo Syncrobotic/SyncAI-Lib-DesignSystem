@@ -1,4 +1,4 @@
-// @syncrobotic/bar-list v0.64.0 · update: npx shadcn add @syncrobotic/bar-list --overwrite
+// @syncrobotic/bar-list v0.85.0 · update: npx shadcn add @syncrobotic/bar-list --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
@@ -67,7 +67,7 @@ export function BarList({
   if (!items.length)
     return (
       <div data-slot="bar-list" data-empty="" className={cn("w-full min-w-0", className)}>
-        <EmptyState size="inline" title={l.empty} />
+        <EmptyState size="sm" title={l.empty} />
       </div>
     )
 

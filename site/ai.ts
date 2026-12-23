@@ -245,7 +245,7 @@ const intro = [
   "",
   "Every page below also answers as plain markdown at its URL plus `.md`: what the item is, when to use it, when not to (and what to use instead), rules, keyboard, agent notes, install command and version.",
   "",
-  "Status: a stable item breaks only in a release that says Breaking, after an earlier release marked the old way Deprecated; a beta item may change in any minor. Prefer stable items. At most one minor release a week. Policy: " +
+  "Status: a stable item breaks only in a release that says Breaking, after an earlier release marked the old way Deprecated; a beta item may change in any minor. Prefer stable items. At most one minor release a week once a product follows the releases; until then a minor ships when it is ready. Policy: " +
     url("/docs/upgrading#status") +
     ".",
   "",

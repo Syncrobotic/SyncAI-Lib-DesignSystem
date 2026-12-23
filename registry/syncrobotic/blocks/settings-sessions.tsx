@@ -1,4 +1,4 @@
-// @syncrobotic/settings-sessions v0.73.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
+// @syncrobotic/settings-sessions v0.85.0 · update: npx shadcn add @syncrobotic/settings-sessions --overwrite
 "use client"
 
 import * as React from "react"
@@ -304,7 +304,7 @@ export function SettingsSessionsContent({
                   )
                 })}
               </ItemGroup>
-              {others === 0 && <EmptyState size="inline" className="border-t border-border" title={l.noOthers} />}
+              {others === 0 && <EmptyState size="sm" className="border-t border-border" title={l.noOthers} />}
             </AnimatedHeight>
           </Card>
         </DataState>

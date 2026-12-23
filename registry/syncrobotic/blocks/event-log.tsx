@@ -1,4 +1,4 @@
-// @syncrobotic/event-log v0.73.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
+// @syncrobotic/event-log v0.85.0 · update: npx shadcn add @syncrobotic/event-log --overwrite
 "use client"
 
 import * as React from "react"
@@ -273,7 +273,7 @@ export function EventLogContent({
                 <TableRow>
                   <TableCell colSpan={5} className="h-auto py-4 whitespace-normal">
                     <EmptyState
-                      size="inline"
+                      size="sm"
                       icon={SearchX}
                       title={filtered ? l.noMatch : l.empty}
                       description={filtered ? l.noMatchBody : l.emptyBody}

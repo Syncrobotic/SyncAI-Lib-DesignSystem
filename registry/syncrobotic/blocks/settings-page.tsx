@@ -1,4 +1,4 @@
-// @syncrobotic/settings-page v0.64.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
+// @syncrobotic/settings-page v0.85.0 · update: npx shadcn add @syncrobotic/settings-page --overwrite
 "use client"
 
 import * as React from "react"
@@ -293,7 +293,7 @@ export function SettingsPageContent({
                 <AlertDialog>
                   <PermissionGate allowed={mayDelete} mode="disabled" reason={l.deleteDenied}>
                     <AlertDialogTrigger asChild>
-                      <Button variant="destructive">{l.deleteButton}</Button>
+                      <Button tone="danger">{l.deleteButton}</Button>
                     </AlertDialogTrigger>
                   </PermissionGate>
                   <AlertDialogContent>

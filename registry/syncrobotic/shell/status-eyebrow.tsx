@@ -1,11 +1,11 @@
-// @syncrobotic/status-eyebrow v0.72.0 · update: npx shadcn add @syncrobotic/status-eyebrow --overwrite
+// @syncrobotic/status-eyebrow v0.85.0 · update: npx shadcn add @syncrobotic/status-eyebrow --overwrite
 import * as React from "react"
 import { cn } from "@/lib/utils"
 import { StatusGlyph, glyphText, type GlyphStatus } from "@/registry/syncrobotic/shell/status-glyph"
 
 /**
  * A changing state (a robot's status, a job's state) as a shape and a word with no box: InlineStatus in a row or cell,
- * StatusEyebrow above a headline; only warning and danger are coloured.
+ * StatusEyebrow above a headline; warning, danger and a waiting glyph are coloured.
  */
 export function StatusEyebrow({
   status = "offline",

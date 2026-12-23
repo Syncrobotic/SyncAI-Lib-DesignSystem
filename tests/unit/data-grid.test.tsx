@@ -70,12 +70,14 @@ function Grid({
   options = {},
   children,
   loading,
+  size,
 }: {
   data?: Robot[]
   cols?: Col[]
   options?: Partial<TableOptions<Features, Robot>>
   children?: React.ReactNode
   loading?: boolean
+  size?: "md" | "sm" | "default"
 }) {
   const table = useTable({
     features,
@@ -86,7 +88,7 @@ function Grid({
     ...options,
   })
   return (
-    <DataGrid table={table} loading={loading}>
+    <DataGrid table={table} loading={loading} size={size}>
       {children}
       <DataGridTable aria-label="Robots" />
       <DataGridPagination />
@@ -287,5 +289,31 @@ describe("DataGrid", () => {
   it("says there are no rows", () => {
     render(<Grid data={[]} />)
     expect(screen.getByText("No rows")).toBeTruthy()
+  })
+
+  it("size md is the default, and the deprecated default still draws the same", () => {
+    const classes = (size?: "md" | "sm" | "default") => {
+      const { container, unmount } = render(<Grid size={size} />)
+      const out = [...container.querySelectorAll("*")].map((e) => e.getAttribute("class"))
+      unmount()
+      return out
+    }
+    const unset = classes()
+    expect(classes("md")).toEqual(unset)
+    expect(classes("default")).toEqual(unset)
+    expect(classes("sm")).not.toEqual(unset)
+  })
+
+  it("writes its size, variant and loading as data attributes, defaults included", () => {
+    const attrs = (ui: React.ReactElement) => {
+      const { container, unmount } = render(ui)
+      const g = container.querySelector("[data-slot=data-grid]")!
+      const out = [g.getAttribute("data-size"), g.getAttribute("data-variant"), g.hasAttribute("data-loading")]
+      unmount()
+      return out
+    }
+    expect(attrs(<Grid />)).toEqual(["md", "default", false])
+    expect(attrs(<Grid size="default" />)).toEqual(["md", "default", false])
+    expect(attrs(<Grid size="sm" data={[]} loading />)).toEqual(["sm", "default", true])
   })
 })

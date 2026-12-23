@@ -1,4 +1,4 @@
-// @syncrobotic/action-rail-shell v0.83.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
+// @syncrobotic/action-rail-shell v0.85.0 · update: npx shadcn add @syncrobotic/action-rail-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -528,15 +528,15 @@ export function ActionRailShell({
       </>
     )
     const props = {
-      variant: danger ? ("destructive" as const) : primaryAction ? ("primary" as const) : ("ghost" as const),
+      // A danger secondary is Button's danger ghost: danger words, the danger tint on hover and focus, no edge.
+      variant: primaryAction ? (danger ? ("outline" as const) : ("primary" as const)) : ("ghost" as const),
+      tone: danger || dangerSecondary ? ("danger" as const) : ("neutral" as const),
       size: primaryAction ? ("lg" as const) : secondarySize,
       className: cn(
         primaryAction ? "w-full" : "w-full justify-start",
         danger && "bg-danger-subtle hover:bg-danger-subtle hover:ring-2",
-        dangerSecondary && "text-danger hover:bg-danger-subtle hover:text-danger focus-visible:bg-danger-subtle",
         className,
       ),
-      "data-tone": danger || dangerSecondary ? "danger" : undefined,
       "aria-keyshortcuts": shortcut?.aria,
     }
     const hint = !primaryAction && a.hint ? a.hint : undefined

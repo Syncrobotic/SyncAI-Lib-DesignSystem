@@ -87,7 +87,7 @@
     },
     "thumb": {
       "$type": "dimension",
-      "$value": "calc(var(--h-stop) - 0.5rem)"
+      "$value": "48px"
     }
   },
   "tray": {
@@ -227,6 +227,15 @@
           0.2,
           0,
           0,
+          1
+        ]
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0,
+          1,
           1
         ]
       }

@@ -82,7 +82,7 @@ const sectionHeader: Row[] = [
     "`<section>` with `SectionHeader` first",
     "Codemod: `gap-3`, a `className` merged with `cn`.",
   ],
-  ["`SubsectionHeader`", '`SectionHeader variant="surface"`', "14 px medium h3, inside a card. Codemod."],
+  ["`SubsectionHeader`", '`SectionHeader size="sm"`', "14 px medium h3, inside a card. Codemod."],
   [
     "`icon`, `tone`, `iconClassName`, `align`",
     "none",
@@ -109,7 +109,7 @@ const emptyState: Row[] = [
   ],
   ["`actionLabel` with `actionHref` or `onAction`", "`action`", "The Button itself. Codemod."],
   ["`eyebrow`", "none", "Dropped. Codemod."],
-  ["(none)", "`size`, `variant`", "`inline` in a table or list; `overlay` over a canvas."],
+  ["(none)", "`size`, `variant`", "`sm` in a table or list; `overlay` over a canvas."],
 ]
 const confirmDialog: Row[] = [
   ["`open`, `onOpenChange`", "`AlertDialog`", "The same props."],
@@ -119,7 +119,11 @@ const confirmDialog: Row[] = [
     "the children of `AlertDialogAction`, `AlertDialogCancel`",
     'Required: name the consequence ("Revoke key"), never "Confirm".',
   ],
-  ['`variant="destructive"`', "`AlertDialogAction destructive`", "The danger outline; never solid red."],
+  [
+    '`variant="destructive"`',
+    "`AlertDialogAction destructive`",
+    'The danger outline (`Button tone="danger"`); never solid red.',
+  ],
   [
     "`isLoading`, `confirmDisabled`, `confirmIcon`",
     "a `Button` inside `AlertDialogAction asChild`",

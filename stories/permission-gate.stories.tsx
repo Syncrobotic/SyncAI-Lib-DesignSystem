@@ -37,7 +37,7 @@ export const PermissionGateDisabled: S = {
         mode="disabled"
         reason="Only a project admin or owner can remove devices."
       >
-        <Button variant="destructive">
+        <Button tone="danger">
           <Trash2 aria-hidden="true" />
           Remove device
         </Button>
@@ -65,7 +65,7 @@ export const PermissionGateHidden: S = {
 export const PermissionGateReadOnly: S = {
   render: () => (
     <Card className="w-full max-w-md gap-3">
-      <SectionHeader variant="surface" title="Project" />
+      <SectionHeader size="sm" title="Project" />
       <PermissionGate can={can} permission="project:update" mode="read-only" reason="A project admin can change them.">
         {({ readOnly }) =>
           readOnly ? (

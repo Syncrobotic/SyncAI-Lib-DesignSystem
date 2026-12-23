@@ -37,7 +37,7 @@ function Devices() {
 function Panel({ title = "Devices", count, children }: { title?: string; count?: number; children: React.ReactNode }) {
   return (
     <Card className="w-full max-w-md gap-3">
-      <SectionHeader variant="surface" title={title} count={count} />
+      <SectionHeader size="sm" title={title} count={count} />
       {children}
     </Card>
   )
@@ -111,12 +111,12 @@ export const DataStateForbidden: S = {
   ),
 }
 
-/** Inside a table or a filtered list: `size="inline"`, smaller and closer. A search with no match is empty, not an error. */
+/** Inside a table or a filtered list: `size="sm"`, smaller and closer. A search with no match is empty, not an error. */
 export const DataStateInline: S = {
   render: () => (
     <Panel count={0}>
       <DataState
-        size="inline"
+        size="sm"
         state="empty"
         empty={{
           icon: SearchX,

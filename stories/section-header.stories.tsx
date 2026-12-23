@@ -10,7 +10,7 @@ const meta: Meta = { title: "Layout/Section header" }
 export default meta
 type S = StoryObj
 
-/** A section of the page, outside the cards: 20 px bold, the count in full, a line under it and the section's action. */
+/** A section of the page, outside the cards: 16 px bold, the count in full, a line under it and the section's action. */
 export const SectionHeaderPage: S = {
   render: () => (
     <section aria-labelledby="robots-title" className="flex flex-col gap-4">
@@ -48,7 +48,7 @@ export const SectionHeaderSurface: S = {
     <Card className="max-w-md">
       <div className="flex flex-col gap-2">
         <SectionHeader
-          variant="surface"
+          size="sm"
           title="Sensors"
           count={6}
           actions={
@@ -62,7 +62,7 @@ export const SectionHeaderSurface: S = {
         </p>
       </div>
       <div className="flex flex-col gap-2">
-        <SectionHeader variant="surface" title="Recent events" description="The last 24 hours, newest first." />
+        <SectionHeader size="sm" title="Recent events" description="The last 24 hours, newest first." />
         <p className="text-sm text-muted-foreground">Docked at 02:41 after a 41-minute patrol.</p>
       </div>
     </Card>
@@ -80,8 +80,8 @@ export const SectionHeaderLevels: S = {
         description="Images captured on this site since March."
       />
       <Card>
-        <SectionHeader variant="surface" title="Night shift" count={48210} />
-        <SectionHeader variant="surface" title="Day shift" count={87077} />
+        <SectionHeader size="sm" title="Night shift" count={48210} />
+        <SectionHeader size="sm" title="Day shift" count={87077} />
       </Card>
     </section>
   ),

@@ -75,7 +75,7 @@ export default function ConformancePage() {
                   {r.level}
                 </span>
                 <span>
-                  <Badge tone={r.conformance === "Supports" ? "neutral" : "outline"}>{r.conformance}</Badge>
+                  <Badge variant={r.conformance === "Supports" ? "default" : "outline"}>{r.conformance}</Badge>
                 </span>
               </span>
               <span className="flex flex-col gap-1">

@@ -1,4 +1,4 @@
-// @syncrobotic/autocomplete v0.73.0 · update: npx shadcn add @syncrobotic/autocomplete --overwrite
+// @syncrobotic/autocomplete v0.85.0 · update: npx shadcn add @syncrobotic/autocomplete --overwrite
 "use client"
 
 import * as React from "react"
@@ -146,6 +146,8 @@ export function Autocomplete({
     <Popover open={open && !disabled} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
         <div
+          data-slot="autocomplete"
+          data-size={size}
           className={cn(
             "flex w-full min-w-0 items-center rounded-sm bg-card ring-1 ring-input transition-shadow duration-(--motion-fast) ease-(--ease-standard) ring-inset",
             "has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-ring",

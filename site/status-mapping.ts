@@ -45,7 +45,7 @@ export const toneToStatus: { tone: string; usedFor: string; kit: string }[] = [
   {
     tone: "`brand` (primary)",
     usedFor: "A role, a plan, a fixed attribute",
-    kit: 'Not a state: a `Badge` with `tone="outline"`',
+    kit: 'Not a state: a `Badge` with `variant="outline"`',
   },
 ]
 

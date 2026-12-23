@@ -1,4 +1,4 @@
-// @syncrobotic/timeline v0.83.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
+// @syncrobotic/timeline v0.85.0 · update: npx shadcn add @syncrobotic/timeline --overwrite
 "use client"
 
 import * as React from "react"
@@ -15,15 +15,15 @@ const TimelineCtx = React.createContext<Ctx>({ orientation: "vertical", align: "
 export function Timeline({
   orientation = "vertical",
   align = "start",
-  size = "default",
+  size = "md",
   className,
   ...props
 }: React.ComponentProps<"ol"> & {
   orientation?: "vertical" | "horizontal"
   /** alternate puts time on one side and content on the other (vertical, wide screens only). */
   align?: "start" | "alternate"
-  /** sm: less space between events, for a long history. */
-  size?: "default" | "sm"
+  /** md: the default spacing; sm: less space between events, for a long history. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
+  size?: "md" | "sm" | "default"
 }) {
   const density = size === "sm" ? "dense" : "default"
   const list = React.useRef<HTMLOListElement>(null)
@@ -34,6 +34,8 @@ export function Timeline({
         ref={list}
         data-slot="timeline"
         data-orientation={orientation}
+        data-align={align}
+        data-size={size === "default" ? "md" : size}
         // A horizontal timeline scrolls; the keyboard needs to reach it.
         tabIndex={orientation === "horizontal" ? 0 : undefined}
         className={cn(
@@ -134,6 +136,7 @@ export function TimelineItem({
     return (
       <li
         data-slot="timeline-item"
+        data-status={status}
         className={cn("relative flex min-w-40 flex-1 flex-col gap-3 pr-4 last:pr-0", className)}
         {...props}
       >
@@ -155,6 +158,7 @@ export function TimelineItem({
     return (
       <li
         data-slot="timeline-item"
+        data-status={status}
         className={cn("relative grid grid-cols-[1fr_auto_1fr] gap-x-4", className)}
         {...props}
       >
@@ -172,7 +176,7 @@ export function TimelineItem({
   }
 
   return (
-    <li data-slot="timeline-item" className={cn("relative flex gap-3", className)} {...props}>
+    <li data-slot="timeline-item" data-status={status} className={cn("relative flex gap-3", className)} {...props}>
       <div className="relative flex justify-center">
         {marker}
         <span

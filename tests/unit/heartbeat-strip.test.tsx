@@ -51,7 +51,7 @@ describe("HeartbeatStrip", () => {
     expect(cells[2]!.getAttribute("aria-label")).toBe("Nov 27, 2026, 00:20 · 0 of 10 check-ins · No check-ins")
     expect(cells[1]!.getAttribute("aria-label")).toBe("Nov 27, 2026, 00:10 · 11 check-ins · Checked in")
     expect(cells[5]!.getAttribute("aria-label")).toContain("Degraded · Disk 91 % full")
-    expect(cells[5]!.querySelector("span")!.className).toContain("bg-warning")
+    expect(cells[5]!.querySelector("span")!.className).toContain("bg-warning-mark")
     expect(cells[0]!.querySelector("span")!.className).toContain("bg-input")
     expect(cells[2]!.querySelector("span")!.className).toContain("border-dashed")
   })

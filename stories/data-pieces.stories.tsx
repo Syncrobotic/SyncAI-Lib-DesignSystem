@@ -50,7 +50,7 @@ export const ShareBarSharedLegend: S = {
     const parts = [
       { key: "manual", label: "Manual" },
       { key: "model", label: "Model" },
-      { key: "other", label: "Other", tone: "other" as const },
+      { key: "other", label: "Other", color: "other" as const },
     ]
     const rows = [
       { id: "det", name: "Detection", values: [600, 400, 0] },

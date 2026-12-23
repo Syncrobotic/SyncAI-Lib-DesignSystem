@@ -1,4 +1,4 @@
-// @syncrobotic/robot-status-card v0.64.0 · update: npx shadcn add @syncrobotic/robot-status-card --overwrite
+// @syncrobotic/robot-status-card v0.85.0 · update: npx shadcn add @syncrobotic/robot-status-card --overwrite
 import { Battery, BatteryCharging, MapPin, Navigation, Wifi, WifiOff } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { InlineStatus, StatusEyebrow } from "@/registry/syncrobotic/shell/status-eyebrow"
@@ -11,7 +11,11 @@ import { Progress } from "@/registry/syncrobotic/ui/progress"
 
 export type RobotStatus = {
   name: string
-  state: { tone: Status; label: string }
+  state: { label: string } & (
+    | { status: Status; tone?: never }
+    /** @deprecated `tone`: use `status`, the kit's name for a state. Still works until the next minor release. */
+    | { tone: Status; status?: never }
+  )
   battery: number
   charging?: boolean
   online: boolean
@@ -20,9 +24,12 @@ export type RobotStatus = {
   task?: { name: string; progress: number; eta: string }
 }
 
+/** The state's status; the deprecated `tone` still counts. */
+const statusOf = (s: { status?: Status; tone?: Status }) => (s.status ?? s.tone) as Status
+
 export const sampleRobotStatus: RobotStatus = {
   name: "Patrol dog 7F3A",
-  state: { tone: "active", label: "Patrolling" },
+  state: { status: "active", label: "Patrolling" },
   battery: 72,
   online: true,
   signal: "Good",
@@ -55,7 +62,7 @@ export function RobotStatusCard({
           <AvatarFallback className="font-mono">{robot.name.slice(-4)}</AvatarFallback>
         </Avatar>
         <div className="flex min-w-0 flex-col">
-          <StatusEyebrow status={robot.state.tone}>{robot.state.label}</StatusEyebrow>
+          <StatusEyebrow status={statusOf(robot.state)}>{robot.state.label}</StatusEyebrow>
           <span className="truncate text-base font-bold">{robot.name}</span>
         </div>
       </div>

@@ -201,7 +201,7 @@ export const criteria: Criterion[] = [
     conformance: "Supports",
     evidence: ["contrast", "axe-stories", "axe-site"],
     remarks:
-      "Text and status colours reach 4.5:1 on every surface in light and dark (7:1 in high contrast) and every component's contrast table passes, tested on every run; axe finds no contrast failure. Not measured: text over a product's video or map imagery.",
+      "Text and status colours reach 4.5:1 on every surface in light and dark (7:1 in high contrast; status colours on a hover or selected row 5.5:1 or more) and every component's contrast table passes, tested on every run; axe finds no contrast failure. Not measured: text over a product's video or map imagery.",
   },
   {
     id: "1.4.4",

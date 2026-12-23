@@ -29,14 +29,14 @@ const migration: string[][] = [
   [
     "Badge",
     '`tone="info" | "success" | "warning" | "danger"`',
-    "`neutral` or `outline`",
-    "A state is an `InlineStatus` with the status; a category keeps a neutral Badge; a count is a CountBadge.",
+    "`neutral` or `outline` (since 0.85, `variant`: `default` or `outline`)",
+    "A state is an `InlineStatus` with the status; a category keeps a grey Badge; a count is a CountBadge.",
   ],
   [
     "IconTile",
     '`tone="info" | "success"`',
-    '`tone="neutral"`',
-    "They drew neutral already; `neutral`, `warning` and `danger` remain.",
+    '`tone="neutral"` (since 0.85, `status="normal"`)',
+    "They drew neutral already; `neutral`, `warning` and `danger` remain (since 0.85 as `status`).",
   ],
   ["Progress", '`tone="success"`', '`tone="neutral"`', "It drew neutral already: a finished bar is grey."],
   ["chart", "`useChartMotion()`", "`chartMotion`", "Codemod: `<Line {...chartMotion} />`."],

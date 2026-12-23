@@ -1,4 +1,4 @@
-// @syncrobotic/app-shell v0.73.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
+// @syncrobotic/app-shell v0.85.0 · update: npx shadcn add @syncrobotic/app-shell --overwrite
 "use client"
 
 import * as React from "react"
@@ -66,13 +66,22 @@ import {
 } from "@/registry/syncrobotic/ui/sidebar"
 
 /** A page under a nav item, shown under it while its section is current. */
-export type AppNavSubItem = { label: string; href: string; count?: number; tag?: string }
+export type AppNavSubItem = {
+  label: string
+  href: string
+  count?: number
+  /** `danger` only when the count needs someone (unacknowledged alarms); neutral otherwise. */
+  tone?: "danger" | "neutral"
+  tag?: string
+}
 export type AppNavItem = {
   label: string
   href: string
   icon: LucideIcon
   /** A count, e.g. unacknowledged alarms. */
   count?: number
+  /** `danger` only when the count needs someone (unacknowledged alarms); neutral otherwise. */
+  tone?: "danger" | "neutral"
   /** A quiet word after the name: "Beta", "New". */
   tag?: string
   /** Pages of this section, listed under it while it (or one of them) is current. */
@@ -157,7 +166,14 @@ export const sampleNav: AppNavGroup[] = [
   {
     label: "Operations",
     items: [
-      { label: "Alarms", href: "#alarms", icon: Bell, count: 2, items: [{ label: "Incidents", href: "#incidents" }] },
+      {
+        label: "Alarms",
+        href: "#alarms",
+        icon: Bell,
+        count: 2,
+        tone: "danger",
+        items: [{ label: "Incidents", href: "#incidents" }],
+      },
       { label: "Schedule", href: "#schedule", icon: CalendarDays },
       { label: "Agents", href: "#agents", icon: Sparkles },
       { label: "Event log", href: "#events", icon: ScrollText },
@@ -248,9 +264,9 @@ export const sampleUser: AppUser = { name: "Mei Lin", initials: "ML", email: "me
 // Which backend this is, as a neutral outline. Not a status colour: the badge is on every page, all day, and a colour
 // that never goes away stops meaning anything (and would dull the warnings and alarms that do need someone).
 const environments = {
-  production: { tone: "outline", label: "Production" },
-  staging: { tone: "outline", label: "Staging" },
-  local: { tone: "outline", label: "Local" },
+  production: { variant: "outline", label: "Production" },
+  staging: { variant: "outline", label: "Staging" },
+  local: { variant: "outline", label: "Local" },
 } as const
 
 type AppShellProps = {
@@ -357,7 +373,7 @@ function AppNav({
                   <item.icon aria-hidden="true" />
                   <span>{item.label}</span>
                   {item.tag && <SidebarMenuTag>{item.tag}</SidebarMenuTag>}
-                  {item.count ? <SidebarMenuBadge count={item.count} /> : null}
+                  {item.count ? <SidebarMenuBadge count={item.count} tone={item.tone} /> : null}
                 </Link>
               </SidebarMenuButton>
               {item.items && item.items.length > 0 && (item.href === current || inSection) && (
@@ -368,7 +384,7 @@ function AppNav({
                         <Link href={sub.href}>
                           <span>{sub.label}</span>
                           {sub.tag && <SidebarMenuTag>{sub.tag}</SidebarMenuTag>}
-                          {sub.count ? <SidebarMenuBadge count={sub.count} /> : null}
+                          {sub.count ? <SidebarMenuBadge count={sub.count} tone={sub.tone} /> : null}
                         </Link>
                       </SidebarMenuSubButton>
                     </SidebarMenuSubItem>
@@ -748,7 +764,7 @@ export function AppShell({
           <h1 className="truncate text-base font-bold">{title}</h1>
           {/* On phones the title keeps the room; the environment shows from 640 px. */}
           {env && (
-            <Badge tone={env.tone} className="max-sm:hidden">
+            <Badge variant={env.variant} className="max-sm:hidden">
               {env.label}
             </Badge>
           )}

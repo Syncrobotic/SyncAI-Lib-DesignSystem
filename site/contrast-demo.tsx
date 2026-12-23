@@ -74,7 +74,7 @@ export function ContrastDemo() {
           ))}
         </ul>
         <div className="flex flex-wrap gap-2">
-          <Badge tone="outline">Production</Badge>
+          <Badge variant="outline">Production</Badge>
           <Badge>Beta</Badge>
           <span className="inline-flex items-center gap-2 text-sm">
             Alarms <CountBadge count={3} tone="danger" />

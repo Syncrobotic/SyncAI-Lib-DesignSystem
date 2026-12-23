@@ -27,10 +27,10 @@ export const patterns = {
     hidden: { opacity: 0, y: 8 },
     shown: { opacity: 1, y: 0, transition: t.base },
   } satisfies Variants,
-  /** A panel opens from its edge. */
-  sheet: {
+  /** A section opens in place, as animate-expand does: its height grows from 0. */
+  expand: {
     hidden: { opacity: 0, height: 0 },
-    shown: { opacity: 1, height: "auto", transition: t.sheet },
+    shown: { opacity: 1, height: "auto", transition: t.base },
   } satisfies Variants,
   /** A pressed control sinks slightly, so touch feels answered before the result arrives. */
   press: { scale: 0.97, transition: t.fast },

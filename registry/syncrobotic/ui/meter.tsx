@@ -1,4 +1,4 @@
-// @syncrobotic/meter v0.64.0 · update: npx shadcn add @syncrobotic/meter --overwrite
+// @syncrobotic/meter v0.85.0 · update: npx shadcn add @syncrobotic/meter --overwrite
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 import { StatusGlyph, statusText } from "@/registry/syncrobotic/shell/status-glyph"
@@ -123,7 +123,7 @@ export function Meter({
       <span
         className={cn(
           "absolute inset-y-0 left-0 rounded-full transition-[width] duration-(--motion-base) ease-(--ease-standard)",
-          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning" : "bg-muted-foreground",
+          tone === "danger" ? "bg-danger" : tone === "warning" ? "bg-warning-mark" : "bg-muted-foreground",
         )}
         style={{ width: `${pct}%` }}
       />
@@ -163,6 +163,9 @@ export function Meter({
       aria-valuemax={max}
       aria-valuetext={`${text}${said}`}
       data-slot="meter"
+      data-inline={inline ? "" : undefined}
+      data-status={tone}
+      // Deprecated: data-tone repeats data-status (a status, so `normal`); it goes in the next minor release.
       data-tone={tone}
       className={cn(inline ? "flex items-center gap-2 text-sm" : "flex flex-col gap-2", className)}
     >

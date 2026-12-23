@@ -28,7 +28,7 @@ export function DevicePage({ online, onAdd, busy }: { online: boolean; onAdd: ()
       <MetricCard label={t("pending")} value={3} href="/devices?state=pending" linkAs={Link} />
       <section className="flex flex-col gap-3">
         <SectionHeader title={t("fleet")} description={t("fleetHint")} actions={<Badge>{busy}</Badge>} />
-        <SectionHeader variant="surface" title={t("runtime")} />
+        <SectionHeader size="sm" title={t("runtime")} />
         <SectionHeader title={t("more")} actions={<Badge>1</Badge>} />
         <Dot status="normal" />
         <Dot status={online ? "normal" : "offline"} className="ml-2" />

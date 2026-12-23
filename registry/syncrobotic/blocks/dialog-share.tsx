@@ -1,4 +1,4 @@
-// @syncrobotic/dialog-share v0.64.0 · update: npx shadcn add @syncrobotic/dialog-share --overwrite
+// @syncrobotic/dialog-share v0.85.0 · update: npx shadcn add @syncrobotic/dialog-share --overwrite
 "use client"
 
 import * as React from "react"
@@ -79,7 +79,7 @@ export function DialogShare({
             Share
           </Button>
         </DialogTrigger>
-        <DialogContent className="max-w-lg" onOpenAutoFocus={focusOnOpen ? undefined : (e) => e.preventDefault()}>
+        <DialogContent width="lg" onOpenAutoFocus={focusOnOpen ? undefined : (e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>Share {title}</DialogTitle>
             <DialogDescription>People you add get an email with a link.</DialogDescription>

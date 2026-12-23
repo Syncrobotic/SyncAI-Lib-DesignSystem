@@ -129,7 +129,7 @@ function NavMain() {
               <SidebarMenuSubItem>
                 <SidebarMenuSubButton href="#missions/scheduled">
                   <span>Scheduled</span>
-                  <SidebarMenuBadge count={5} tone="neutral" />
+                  <SidebarMenuBadge count={5} />
                 </SidebarMenuSubButton>
               </SidebarMenuSubItem>
               <SidebarMenuSubItem>
@@ -154,7 +154,7 @@ function NavMain() {
               <a href="#alarms">
                 <Bell aria-hidden="true" />
                 <span>Alarms</span>
-                <SidebarMenuBadge count={2} />
+                <SidebarMenuBadge count={2} tone="danger" />
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>

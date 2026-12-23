@@ -67,7 +67,7 @@ export function ActionRailWorkspaceDemo({ resizable = false }: { resizable?: boo
       title="Run 42 · Shelf audit, aisle 7"
       breadcrumb={<span className="text-sm text-muted-foreground">Playground /</span>}
       headerItems={[
-        { id: "research", label: "Research preview", node: <Badge tone="outline">Research preview</Badge> },
+        { id: "research", label: "Research preview", node: <Badge variant="outline">Research preview</Badge> },
         {
           id: "engine",
           label: "Engine: Qwen2.5-VL 7B on GPU 0",

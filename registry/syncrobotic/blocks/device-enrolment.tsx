@@ -1,4 +1,4 @@
-// @syncrobotic/device-enrolment v0.73.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
+// @syncrobotic/device-enrolment v0.85.0 · update: npx shadcn add @syncrobotic/device-enrolment --overwrite
 "use client"
 
 import * as React from "react"
@@ -331,7 +331,7 @@ export function DeviceEnrolmentContent({
     <div data-slot="device-enrolment" className="flex w-full flex-col gap-6">
       <PageHeader
         as={headingLevel === 1 ? "h1" : "h2"}
-        size={headingLevel === 1 ? "page" : "shell"}
+        size={headingLevel === 1 ? "lg" : "sm"}
         className="pb-0"
         title={l.title}
         description={
@@ -381,7 +381,7 @@ export function DeviceEnrolmentContent({
             <div className={cn("flex min-w-0 flex-col gap-4 lg:col-span-2", selected && "max-lg:hidden")}>
               {requests.items.length === 0 ? (
                 <EmptyState
-                  size="inline"
+                  size="sm"
                   title={l.noMatch}
                   description={l.noMatchBody}
                   action={
@@ -456,7 +456,7 @@ export function DeviceEnrolmentContent({
               )}
               {!selected ? (
                 <EmptyState
-                  size="panel"
+                  size="md"
                   title={l.nothingSelected}
                   description={l.nothingSelectedBody}
                   className="rounded-md ring-1 ring-border"
@@ -716,7 +716,7 @@ function Review({
               <Button variant="secondary" disabled={!!busy} onClick={() => setConfirming(false)}>
                 {l.goBack}
               </Button>
-              <Button variant="destructive" loading={busy === "reject"} onClick={() => void decide("reject")}>
+              <Button tone="danger" loading={busy === "reject"} onClick={() => void decide("reject")}>
                 <X aria-hidden="true" />
                 {l.reject}
               </Button>
@@ -724,7 +724,7 @@ function Review({
           ) : (
             <>
               {gate(
-                <Button variant="destructive" disabled={!!busy} onClick={() => setConfirming(true)}>
+                <Button tone="danger" disabled={!!busy} onClick={() => setConfirming(true)}>
                   <X aria-hidden="true" />
                   {l.reject}
                 </Button>,

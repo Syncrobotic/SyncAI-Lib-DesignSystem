@@ -28,7 +28,7 @@ const devices = [
 export const FreshnessStampLevels: S = {
   render: () => (
     <Card className="w-full max-w-md gap-3">
-      <SectionHeader variant="surface" title="Devices" count={devices.length} />
+      <SectionHeader size="sm" title="Devices" count={devices.length} />
       <ul className="flex flex-col divide-y divide-border">
         {devices.map((d) => (
           <li key={d.name} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
@@ -49,7 +49,7 @@ export const FreshnessStampBesideValues: S = {
   render: () => (
     <Card className="w-full max-w-md gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <SectionHeader variant="surface" title="Reported by lm-taichung-02" />
+        <SectionHeader size="sm" title="Reported by lm-taichung-02" />
         <FreshnessStamp lastAt={NOW - 26 * 60 * min} thresholds={thresholds} offline now={NOW} timeZone={tz} />
       </div>
       <DescriptionList
@@ -70,7 +70,7 @@ export const FreshnessStampBesideValues: S = {
 export const FreshnessStampIconAndHidden: S = {
   render: () => (
     <Card className="w-full max-w-md gap-3">
-      <SectionHeader variant="surface" title="Two devices" />
+      <SectionHeader size="sm" title="Two devices" />
       <ul className="flex flex-col gap-2 text-sm">
         <li className="flex items-center justify-between gap-4">
           lm-hsinchu-01, live: nothing shown

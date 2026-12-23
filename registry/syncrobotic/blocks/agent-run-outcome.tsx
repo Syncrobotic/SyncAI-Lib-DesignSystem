@@ -1,4 +1,4 @@
-// @syncrobotic/agent-run-outcome v0.73.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
+// @syncrobotic/agent-run-outcome v0.85.0 · update: npx shadcn add @syncrobotic/agent-run-outcome --overwrite
 "use client"
 
 import * as React from "react"
@@ -354,13 +354,13 @@ export function AgentRunOutcomeContent({
               label={l.metrics.failed}
               value={formatCount(failed + retrying, { locale })}
               caption={retrying ? l.captions.retrying(retrying) : failed ? l.captions.failed : l.captions.noneFailed}
-              tone={failed ? "danger" : undefined}
+              status={failed ? "danger" : undefined}
             />
             <MetricCard
               label={l.metrics.unverified}
               value={formatCount(unverified, { locale })}
               caption={unverified ? l.captions.unverified : l.captions.allReplied}
-              tone={unverified ? "warning" : undefined}
+              status={unverified ? "warning" : undefined}
             />
             <MetricCard
               label={l.metrics.skipped}
@@ -438,7 +438,7 @@ export function AgentRunOutcomeContent({
               rows={page.items}
               columns={columns}
               rowKey={(r) => r.robot}
-              empty={<EmptyState size="inline" icon={Sparkles} title={l.empty} description={l.emptyBody} />}
+              empty={<EmptyState size="sm" icon={Sparkles} title={l.empty} description={l.emptyBody} />}
             />
             {loaded && page.total > query.limit && (
               <Pagination

@@ -118,6 +118,40 @@ const RenameDialog = ({ open }: { open?: boolean }) => (
 export const DialogDefault: S = { render: () => <RenameDialog /> }
 export const DialogOpen: S = { render: () => <RenameDialog open /> }
 
+// `width="lg"`, 672 px: a form whose fields sit in two columns.
+const ScheduleDialog = ({ open }: { open?: boolean }) => (
+  <Dialog defaultOpen={open}>
+    <DialogTrigger asChild>
+      <Button variant="secondary">Schedule patrol</Button>
+    </DialogTrigger>
+    <DialogContent width="lg">
+      <DialogHeader>
+        <DialogTitle>Schedule patrol</DialogTitle>
+        <DialogDescription>Dog-01 runs the route at these times every day.</DialogDescription>
+      </DialogHeader>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Route">
+          <Input defaultValue="North gate loop" />
+        </Field>
+        <Field label="Robot">
+          <Input defaultValue="Dog-01" />
+        </Field>
+        <Field label="Starts at">
+          <Input defaultValue="22:00" />
+        </Field>
+        <Field label="Ends at">
+          <Input defaultValue="06:00" />
+        </Field>
+      </div>
+      <DialogFooter>
+        <Button>Schedule</Button>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+)
+export const DialogWide: S = { render: () => <ScheduleDialog /> }
+export const DialogWideOpen: S = { render: () => <ScheduleDialog open /> }
+
 // The camera inside the dialog: its drawn stream starts when the dialog opens and stops when it closes.
 function LobbyCamera() {
   const stream = useDemoStream()
@@ -139,7 +173,7 @@ function LobbyCamera() {
 }
 
 /**
- * A camera seen large (`size="media"`): up to 1280 px wide, narrower on a short screen so the picture fits whole, 16 px
+ * A camera seen large (`variant="media"`): up to 1280 px wide, narrower on a short screen so the picture fits whole, 16 px
  * from every edge. The title row holds the close button, so it never covers the picture; the detection is on the feed.
  */
 function MediaDialog({ open }: { open?: boolean }) {
@@ -148,7 +182,7 @@ function MediaDialog({ open }: { open?: boolean }) {
       <DialogTrigger asChild>
         <Button variant="secondary">Open lobby camera</Button>
       </DialogTrigger>
-      <DialogContent size="media">
+      <DialogContent variant="media">
         <DialogHeader>
           <DialogTitle>Lobby camera</DialogTitle>
           <DialogDescription>Smoke detected near the entrance, seen by Dog-01.</DialogDescription>
@@ -164,7 +198,7 @@ export const DialogMediaOpen: S = { render: () => <MediaDialog open /> }
 const DeleteConfirm = ({ open }: { open?: boolean }) => (
   <AlertDialog defaultOpen={open}>
     <AlertDialogTrigger asChild>
-      <Button variant="destructive">Delete video</Button>
+      <Button tone="danger">Delete video</Button>
     </AlertDialogTrigger>
     <AlertDialogContent>
       <AlertDialogHeader>
@@ -609,13 +643,13 @@ export const CommandWithStatus: S = {
         <CommandEmpty>{(query) => `No robot matches “${query}”. Try a robot ID such as 7F3A.`}</CommandEmpty>
         <CommandGroup heading="Robots">
           {[
-            ["Patrol dog 7F3A", "info", "Patrolling"],
+            ["Patrol dog 7F3A", "active", "Patrolling"],
             ["Courier 9E37", "warning", "Needs attention"],
-            ["Patrol dog DAA6", "success", "Docked"],
-            ["Courier 1715", "neutral", "Offline"],
-          ].map(([n, tone, label]) => (
+            ["Patrol dog DAA6", "normal", "Docked"],
+            ["Courier 1715", "offline", "Offline"],
+          ].map(([n, status, label]) => (
             <CommandItem key={n} value={n}>
-              <StatusGlyph status={tone as Status} />
+              <StatusGlyph status={status as Status} />
               <span className="flex-1">{n}</span>
               <span className="text-xs text-muted-foreground">{label}</span>
             </CommandItem>

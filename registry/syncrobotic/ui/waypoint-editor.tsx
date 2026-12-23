@@ -1,4 +1,4 @@
-// @syncrobotic/waypoint-editor v0.74.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
+// @syncrobotic/waypoint-editor v0.85.0 · update: npx shadcn add @syncrobotic/waypoint-editor --overwrite
 "use client"
 
 import * as React from "react"
@@ -737,7 +737,7 @@ export function WaypointEditor({
           {readOnly && <p className="text-sm text-muted-foreground">{labels.readOnly}</p>}
           {draft.length === 0 ? (
             <div data-slot="waypoint-editor-empty" className="rounded-md bg-card ring-1 ring-border">
-              <EmptyState size="inline" icon={Waypoints} title={labels.empty} />
+              <EmptyState size="sm" icon={Waypoints} title={labels.empty} />
             </div>
           ) : (
             <Sortable
@@ -855,7 +855,7 @@ export function WaypointEditor({
                                   <CopyPlus aria-hidden="true" />
                                   {labels.duplicate}
                                 </Button>
-                                <Button variant="destructive" size="sm" onClick={() => removeOne(w)}>
+                                <Button tone="danger" size="sm" onClick={() => removeOne(w)}>
                                   <Trash2 aria-hidden="true" />
                                   {labels.remove}
                                 </Button>

@@ -1,4 +1,4 @@
-// @syncrobotic/stepper v0.73.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
+// @syncrobotic/stepper v0.85.0 · update: npx shadcn add @syncrobotic/stepper --overwrite
 "use client"
 
 import * as React from "react"
@@ -113,6 +113,8 @@ export function Stepper({
       <ol
         data-slot="stepper"
         data-orientation={orientation}
+        data-size={size}
+        data-align={align}
         // Horizontal: one equal column per step (a grid, so the current step's words can take a full row under them).
         className={cn(orientation === "horizontal" ? "@container grid w-full items-start" : "flex flex-col", className)}
         {...props}

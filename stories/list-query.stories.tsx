@@ -58,7 +58,7 @@ export const UseListQueryTable: S = {
         </p>
         <DataState
           state={page.total ? "ready" : "empty"}
-          size="inline"
+          size="sm"
           empty={{ title: `No devices match “${query.search ?? ""}”` }}
         >
           <Table>

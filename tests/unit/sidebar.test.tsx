@@ -64,7 +64,7 @@ function Nav() {
             <a href="#alarms">
               <Bell aria-hidden="true" />
               <span>Alarms</span>
-              <SidebarMenuBadge count={2} />
+              <SidebarMenuBadge count={2} tone="danger" />
             </a>
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -155,6 +155,19 @@ describe("sidebar", () => {
     fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }))
     act(() => robots.focus())
     expect((await screen.findByRole("tooltip")).textContent).toBe("Robots")
+  })
+
+  it("a count is neutral unless it needs someone", () => {
+    render(
+      <SidebarProvider>
+        <SidebarMenuBadge count={5} />
+        <SidebarMenuBadge count={2} tone="danger" />
+      </SidebarProvider>,
+    )
+    const [calm, alarm] = [...document.querySelectorAll("[data-slot=sidebar-menu-dot]")].map((d) => d.className)
+    expect(calm).toContain("bg-muted")
+    expect(calm).not.toContain("danger")
+    expect(alarm).toContain("ring-danger")
   })
 
   it("on the rail, a count becomes a dot and the words stay in the link's name", () => {

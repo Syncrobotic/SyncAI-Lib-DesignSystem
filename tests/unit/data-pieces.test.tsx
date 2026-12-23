@@ -9,6 +9,15 @@ import { ShareBar, ShareLegend, type ShareSegment } from "@/registry/syncrobotic
 afterEach(cleanup)
 
 describe("ShareBar", () => {
+  it("writes data-size, the default md included", () => {
+    const seg: ShareSegment[] = [{ key: "done", label: "Done", value: 3 }]
+    const { container, rerender } = render(<ShareBar label="Runs" segments={seg} />)
+    const bar = () => container.querySelector("[data-slot=share-bar]")
+    expect(bar()?.getAttribute("data-size")).toBe("md")
+    rerender(<ShareBar label="Runs" size="sm" segments={seg} />)
+    expect(bar()?.getAttribute("data-size")).toBe("sm")
+  })
+
   it("reads as one sentence and sizes segments by share, skipping empty ones", () => {
     render(
       <ShareBar
@@ -87,7 +96,7 @@ describe("ShareLegend", () => {
     { key: "manual", label: "Manual" },
     { key: "model", label: "Model" },
     { key: "x", label: "Extra" },
-    { key: "other", label: "Other", tone: "other" as const },
+    { key: "other", label: "Other", color: "other" as const },
   ]
   const dots = (root: ParentNode) =>
     [...root.querySelectorAll("[aria-hidden=true]")].map((d) => d.className.match(/bg-chart-\d/)?.[0])
@@ -112,6 +121,17 @@ describe("ShareLegend", () => {
     render(<ShareLegend locale="de" segments={[a, { key: "b", label: "B" }]} />)
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["A 4.200", "B"])
     expect(screen.queryByRole("link")).toBeNull()
+  })
+  it("still takes the deprecated tone, and color wins when both are given", () => {
+    const { container } = render(
+      <ShareLegend
+        segments={[
+          { key: "a", label: "A", tone: "other" },
+          { key: "b", label: "B", tone: 1, color: 3 },
+        ]}
+      />,
+    )
+    expect(dots(container)).toEqual(["bg-chart-4", "bg-chart-3"])
   })
 })
 

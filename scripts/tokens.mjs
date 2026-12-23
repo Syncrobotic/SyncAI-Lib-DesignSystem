@@ -48,8 +48,18 @@ function color(v) {
   if (m) return `#${hex2(+m[1])}${hex2(+m[2])}${hex2(+m[3])}${hex2(+m[4] * 255)}`
   throw new Error(`Unsupported colour ${v}`)
 }
-/** @param {string} v */
-const px = (v) => (v.endsWith("rem") ? `${parseFloat(v) * 16}px` : v)
+/** @param {string} v @returns {string} */
+function px(v) {
+  // calc(var(--a) ± 0.5rem …) resolves against :root, so every dimension ships as a plain px value
+  const m = v.match(/^calc\((.+)\)$/)
+  if (m) {
+    const terms = m[1].replace(/var\(--([\w-]+)\)/g, (_, k) => px(light[k])).split(/\s+([+-])\s+/)
+    let sum = parseFloat(terms[0])
+    for (let i = 1; i < terms.length; i += 2) sum += (terms[i] === "-" ? -1 : 1) * parseFloat(px(terms[i + 1]))
+    return `${sum}px`
+  }
+  return v.endsWith("rem") ? `${parseFloat(v) * 16}px` : v
+}
 /** @param {string} v */
 function shadow(v) {
   const m = v.match(/^(-?[\d.]+)(?:px)?\s+(-?[\d.]+)px\s+([\d.]+)px\s+(rgb\([^)]+\))$/)
@@ -123,6 +133,10 @@ const core = {
       standard: {
         $type: "cubicBezier",
         $value: /** @type {RegExpMatchArray} */ (theme["ease-standard"].match(/[\d.]+/g)).map(Number),
+      },
+      exit: {
+        $type: "cubicBezier",
+        $value: /** @type {RegExpMatchArray} */ (theme["ease-exit"].match(/[\d.]+/g)).map(Number),
       },
     },
   },

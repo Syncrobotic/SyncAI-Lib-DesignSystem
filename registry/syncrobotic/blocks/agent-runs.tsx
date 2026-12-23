@@ -1,4 +1,4 @@
-// @syncrobotic/agent-runs v0.73.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
+// @syncrobotic/agent-runs v0.85.0 · update: npx shadcn add @syncrobotic/agent-runs --overwrite
 "use client"
 
 import * as React from "react"
@@ -297,7 +297,7 @@ export function AgentRunsContent({
                   ) : null
               : undefined
           }
-          empty={<EmptyState size="inline" icon={Sparkles} title={l.empty[filter]} description={l.emptyBody[filter]} />}
+          empty={<EmptyState size="sm" icon={Sparkles} title={l.empty[filter]} description={l.emptyBody[filter]} />}
         />
       </DataState>
 

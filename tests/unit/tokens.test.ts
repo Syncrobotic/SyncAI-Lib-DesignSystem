@@ -6,6 +6,7 @@ const light = load("color.light.tokens.json")
 const dark = load("color.dark.tokens.json")
 const lightHc = load("color.light-hc.tokens.json")
 const darkHc = load("color.dark-hc.tokens.json")
+const core = load("core.tokens.json")
 
 describe("DTCG tokens", () => {
   it("light and dark have the same names, so tools can treat them as modes", () => {
@@ -23,5 +24,17 @@ describe("DTCG tokens", () => {
         else expect(t.$value, name).toMatch(/^#[0-9a-f]{6}([0-9a-f]{2})?$/)
       }
     }
+  })
+
+  it("every core dimension is a plain px value and every CSS easing ships", () => {
+    const walk = (node: Record<string, unknown>): { $type: string; $value: unknown }[] =>
+      "$type" in node
+        ? [node as { $type: string; $value: unknown }]
+        : Object.values(node)
+            .filter((n) => typeof n === "object")
+            .flatMap((n) => walk(n as Record<string, unknown>))
+    for (const t of walk(core).filter((t) => t.$type === "dimension")) expect(t.$value).toMatch(/^-?[\d.]+px$/)
+    expect(core.height.thumb.$value).toBe("48px")
+    expect(Object.keys(core.motion.easing)).toEqual(["standard", "exit"])
   })
 })

@@ -1,4 +1,4 @@
-// @syncrobotic/sparkline-robot-list v0.64.0 · update: npx shadcn add @syncrobotic/sparkline-robot-list --overwrite
+// @syncrobotic/sparkline-robot-list v0.85.0 · update: npx shadcn add @syncrobotic/sparkline-robot-list --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -32,13 +32,18 @@ function Sparkline({ values, className }: { values: number[]; className?: string
   )
 }
 
-type Row = { id: string; tone: Status; state: string; battery: number[] }
+type Row = { id: string; status: Status; state: string; battery: number[] }
 // Sample data: battery over the last 12 hours, oldest first.
 const rows: Row[] = [
-  { id: "7F3A", tone: "active", state: "Patrolling", battery: [96, 90, 84, 77, 70, 64, 58, 51, 45, 40, 36, 33] },
-  { id: "DAA6", tone: "normal", state: "Docked", battery: [40, 34, 30, 52, 70, 84, 93, 98, 99, 100, 100, 100] },
-  { id: "9E37", tone: "warning", state: "Needs attention", battery: [62, 55, 47, 40, 33, 27, 22, 19, 17, 15, 14, 12] },
-  { id: "1715", tone: "active", state: "Patrolling", battery: [88, 85, 82, 79, 76, 73, 70, 67, 64, 61, 58, 55] },
+  { id: "7F3A", status: "active", state: "Patrolling", battery: [96, 90, 84, 77, 70, 64, 58, 51, 45, 40, 36, 33] },
+  { id: "DAA6", status: "normal", state: "Docked", battery: [40, 34, 30, 52, 70, 84, 93, 98, 99, 100, 100, 100] },
+  {
+    id: "9E37",
+    status: "warning",
+    state: "Needs attention",
+    battery: [62, 55, 47, 40, 33, 27, 22, 19, 17, 15, 14, 12],
+  },
+  { id: "1715", status: "active", state: "Patrolling", battery: [88, 85, 82, 79, 76, 73, 70, 67, 64, 61, 58, 55] },
 ]
 
 const row = "flex min-h-(--h-row) items-center gap-3 border-b border-border px-4 last:border-b-0" // icon-gap-ok: the svg is a sparkline, not an icon beside a label
@@ -61,7 +66,7 @@ export function SparklineRobotList() {
             <li key={r.id} className={row}>
               <span className="flex min-w-0 flex-1 flex-col">
                 <span className="text-sm font-medium">Patrol dog {r.id}</span>
-                <InlineStatus status={r.tone}>{r.state}</InlineStatus>
+                <InlineStatus status={r.status}>{r.state}</InlineStatus>
               </span>
               <Sparkline values={r.battery} />
               {/* Low is the warning shape before the number, never the number's colour; the word is read. */}

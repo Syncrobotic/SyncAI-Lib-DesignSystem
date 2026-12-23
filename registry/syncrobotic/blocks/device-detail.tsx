@@ -1,4 +1,4 @@
-// @syncrobotic/device-detail v0.73.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
+// @syncrobotic/device-detail v0.85.0 · update: npx shadcn add @syncrobotic/device-detail --overwrite
 "use client"
 
 import * as React from "react"
@@ -472,11 +472,11 @@ export function DeviceDetailContent({
   const header = (
     <PageHeader
       as={headingLevel === 1 ? "h1" : "h2"}
-      size={headingLevel === 1 ? "page" : "shell"}
+      size={headingLevel === 1 ? "lg" : "sm"}
       className="pb-0"
       title={device.name || l.title}
       status={<InlineStatus status={lifecycleStatus[device.lifecycle]}>{l.lifecycle[device.lifecycle]}</InlineStatus>}
-      badges={<Badge tone="outline">{l.connectivity[device.connectivity]}</Badge>}
+      badges={<Badge variant="outline">{l.connectivity[device.connectivity]}</Badge>}
       actions={state === "ready" || state === "stale" ? menu || undefined : undefined}
     />
   )
@@ -500,7 +500,7 @@ export function DeviceDetailContent({
               ? ""
               : formatRelative(device.lastSeenAt as DateInput, { now, locale, minUnit: "minute", future: "clamp" }),
           caption: freshness === "stale" ? l.stale : freshness === "lagging" ? l.lagging : exact(device.lastSeenAt),
-          tone:
+          status:
             freshness === "stale" ? ("danger" as const) : freshness === "lagging" ? ("warning" as const) : undefined,
         }
   const licenceValue = revoking ? l.licenceState.revoking : latest ? l.licenceState[latest.state] : l.licenceState.none
@@ -523,7 +523,7 @@ export function DeviceDetailContent({
               label={l.lastCheckIn}
               value={checkIn.value}
               caption={checkIn.caption}
-              tone={"tone" in checkIn ? checkIn.tone : undefined}
+              status={"status" in checkIn ? checkIn.status : undefined}
             />
             <MetricCard
               label={l.licence}
@@ -546,7 +546,7 @@ export function DeviceDetailContent({
               label={reportedLabel(l.health)}
               value={reported && report?.health ? l.healthState[report.health] : undefined}
               unavailable={reported && report?.health ? undefined : notReported}
-              tone={reported && report?.health === "degraded" ? "warning" : undefined}
+              status={reported && report?.health === "degraded" ? "warning" : undefined}
               caption={reported && report?.health === "degraded" ? (report.healthNote ?? l.degraded) : l.claims}
             />
           </MetricGrid>
@@ -606,9 +606,9 @@ export function DeviceDetailContent({
                 {reported && stamp()}
               </CardHeader>
               {airGapped ? (
-                <EmptyState size="inline" title={l.airGapped} description={l.servicesAirGapped} />
+                <EmptyState size="sm" title={l.airGapped} description={l.servicesAirGapped} />
               ) : !report ? (
-                <EmptyState size="inline" title={l.servicesNever} description={l.servicesNeverBody} />
+                <EmptyState size="sm" title={l.servicesNever} description={l.servicesNeverBody} />
               ) : !report.services?.length ? (
                 <p className="text-sm text-muted-foreground">{report.services ? l.servicesNone : l.notReported}</p>
               ) : (
@@ -653,11 +653,11 @@ export function DeviceDetailContent({
             />
             <Card>
               {airGapped ? (
-                <EmptyState size="inline" title={l.airGapped} description={l.checkInsAirGapped} />
+                <EmptyState size="sm" title={l.airGapped} description={l.checkInsAirGapped} />
               ) : heartbeat ? (
                 <HeartbeatStrip {...heartbeat} locale={locale} timeZone={timeZone} />
               ) : (
-                <EmptyState size="inline" title={l.servicesNever} />
+                <EmptyState size="sm" title={l.servicesNever} />
               )}
             </Card>
           </section>
@@ -708,7 +708,7 @@ export function DeviceDetailContent({
             )}
             <Card>
               {licences.length === 0 ? (
-                <EmptyState size="inline" title={l.noLicences} description={l.noLicencesBody} />
+                <EmptyState size="sm" title={l.noLicences} description={l.noLicencesBody} />
               ) : (
                 <Table bare aria-label={l.licences}>
                   <TableHeader>
@@ -783,7 +783,7 @@ export function DeviceDetailContent({
           <AlertDialogFooter>
             <AlertDialogCancel disabled={busy}>{l.keep}</AlertDialogCancel>
             <Button
-              variant={confirm === "cancel" ? "primary" : "destructive"}
+              {...(confirm === "cancel" ? { variant: "primary" as const } : { tone: "danger" as const })}
               loading={busy}
               disabled={confirm === "force" && reason.trim().length < forceReasonMinLength}
               onClick={() => {

@@ -1,4 +1,4 @@
-// @syncrobotic/toggle-group v0.83.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
+// @syncrobotic/toggle-group v0.85.0 · update: npx shadcn add @syncrobotic/toggle-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -17,7 +17,7 @@ const Ctx = React.createContext<{ variant: Variant; size: Size; joined: boolean;
 
 /**
  * A set of toggles, one or many on, joined or spaced, outline or ghost, and inverted when on. `type="single"` or
- * `type="multiple"`; `joined={false}` spaces them. Two adjacent on items keep a 1 px line so they read as two. For
+ * `type="multiple"`; `joined={false}` spaces them. Joined outline items sit in one rounded track, 4 px apart. For
  * switching views of the same data use SegmentedControl.
  */
 export function ToggleGroup({
@@ -29,34 +29,30 @@ export function ToggleGroup({
   children,
   ...props
 }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> & { variant?: Variant; size?: Size; joined?: boolean }) {
+  const track = joined && variant === "outline"
   return (
     <ToggleGroupPrimitive.Root
       data-slot="toggle-group"
+      data-variant={variant}
+      data-size={size}
+      data-joined={joined ? "" : undefined}
       orientation={orientation}
       className={cn(
         "flex w-fit items-stretch",
         orientation === "vertical" && "flex-col",
         // Too wide for its column (a phone, 200 % zoom), the row scrolls in its own box instead of the page; the 4 px of
-        // padding, given back by the margin, keeps the items' focus outline inside the clip.
-        orientation === "horizontal" && "-m-1 max-w-[calc(100%+--spacing(2))] overflow-x-auto p-1",
+        // padding keeps the items' focus outline inside the clip (given back by the margin where nothing draws there).
+        orientation === "horizontal" && "max-w-full overflow-x-auto p-1",
+        orientation === "horizontal" && !track && "-m-1 max-w-[calc(100%+--spacing(2))]",
         !joined && "gap-2",
         // Ghost items have no outline to join: they sit 4 px apart and keep their own corners, so a selected one is a
         // whole rounded fill, never a square block.
         joined && variant === "ghost" && "gap-1",
-        // Two selected neighbours keep a line between them, so they read as two choices, not one wide block.
-        joined &&
-          variant === "outline" &&
-          orientation === "horizontal" &&
-          "[&>[data-state=on]+[data-state=on]]:border-l [&>[data-state=on]+[data-state=on]]:border-background",
-        joined &&
-          variant === "outline" &&
-          orientation === "vertical" &&
-          "[&>[data-state=on]+[data-state=on]]:border-t [&>[data-state=on]+[data-state=on]]:border-background",
-        joined &&
-          variant === "outline" &&
-          (orientation === "horizontal"
-            ? "[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none"
-            : "[&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none"),
+        // Joined outline items share one track, as SegmentedControl's do: one edge, the items 4 px in and 4 px apart,
+        // each rounded, so a selected one is an inset rounded block and two on side by side stay two.
+        track && "gap-1 rounded-sm p-1 ring-1 ring-border ring-inset",
+        track && orientation === "horizontal" && (size === "sm" ? "h-(--h-sm)" : "h-(--h-md)"),
+        track && orientation === "horizontal" && "[scrollbar-width:none]",
         className,
       )}
       {...props}
@@ -72,22 +68,20 @@ export function ToggleGroup({
 
 export function ToggleGroupItem({ className, ...props }: React.ComponentProps<typeof ToggleGroupPrimitive.Item>) {
   const { variant, size, joined, orientation } = React.useContext(Ctx)
+  const track = joined && variant === "outline"
   return (
     <ToggleGroupPrimitive.Item
       data-slot="toggle-group-item"
       className={cn(
         "inline-flex shrink-0 press items-center justify-center gap-2 rounded-sm px-3 text-sm font-medium whitespace-nowrap focus-visible:relative focus-visible:z-10",
         "transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:bg-accent",
-        variant === "outline" && "ring-1 ring-border ring-inset",
+        variant === "outline" && !track && "ring-1 ring-border ring-inset",
         "data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:ring-primary data-[state=on]:hover:bg-primary",
-        // Two on side by side: a line in the on-text colour where they meet.
-        joined &&
-          variant === "outline" &&
-          (orientation === "horizontal"
-            ? "relative data-[state=on]:[[data-state=on]+&]:before:absolute data-[state=on]:[[data-state=on]+&]:before:inset-y-0 data-[state=on]:[[data-state=on]+&]:before:left-0 data-[state=on]:[[data-state=on]+&]:before:w-px data-[state=on]:[[data-state=on]+&]:before:bg-primary-foreground"
-            : "relative data-[state=on]:[[data-state=on]+&]:before:absolute data-[state=on]:[[data-state=on]+&]:before:inset-x-0 data-[state=on]:[[data-state=on]+&]:before:top-0 data-[state=on]:[[data-state=on]+&]:before:h-px data-[state=on]:[[data-state=on]+&]:before:bg-primary-foreground"),
         "disabled:pointer-events-none disabled:text-disabled [&_svg]:size-4",
-        size === "sm" ? "h-(--h-sm) min-w-(--h-sm)" : "h-(--h-md) min-w-(--h-md)",
+        !track && (size === "sm" ? "h-(--h-sm) min-w-(--h-sm)" : "h-(--h-md) min-w-(--h-md)"),
+        // Inside the track the item draws 8 px smaller and at least square; its hit area reaches the track's edge.
+        track && "relative rounded-xs after:absolute after:-inset-1 after:content-['']",
+        track && (orientation === "horizontal" ? "aspect-square h-full" : "h-(--h-sm) w-full"),
         className,
       )}
       {...props}

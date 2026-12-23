@@ -32,7 +32,7 @@ export default function Page() {
         <CardHeader>
           <CardTitle>Card</CardTitle>
         </CardHeader>
-        <Badge tone="outline">Info</Badge>
+        <Badge variant="outline">Info</Badge>
         <Button>Go</Button>
         <Button asChild>
           <a href="#x">Link</a>

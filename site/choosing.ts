@@ -123,13 +123,13 @@ export const choosing: ChoosingPage[] = [
     nav: "Picking an option",
     title: "Select, Autocomplete, SegmentedControl or RadioGroup",
     lead: "Ways to pick from options. They differ in how many options there are, whether all of them should be seen at once, and when the choice takes effect.",
-    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view? SegmentedControl. Two to five in a form? RadioGroup. Five or more? Select. Too many to scroll, or from the server? Autocomplete.",
+    rule: "On or off? Switch if it applies at once, Checkbox if saved with a form. Two to four that switch a view, or two to four short words in a form? SegmentedControl. Two to five in a form whose words need reading? RadioGroup. Six or more? Select. Too many to scroll, or from the server? Autocomplete.",
     columns: ["Options", "All in view", "Takes effect", "Where"],
     choices: [
       {
         item: "segmented-control",
-        cells: ["Two to four, short", "Yes", "At once", "Toolbars, card headers"],
-        rule: "Views of the same data, a sort order, a time window.",
+        cells: ["Two to four, short", "Yes", "At once, or with its form", "Toolbars, card headers, forms"],
+        rule: "Views of the same data, a sort order, a time window; in a form, a few short words that need no explaining (Now / Later, Auto / Ask / Blocked).",
       },
       {
         item: "toggle-group",
@@ -139,12 +139,12 @@ export const choosing: ChoosingPage[] = [
       {
         item: "radio-group",
         cells: ["Two to five, worth reading", "Yes", "On submit", "Forms"],
-        rule: "Exactly one of a few options whose words need to be read side by side.",
+        rule: "Exactly one of a few options whose words need to be read side by side, or that each need a line of explaining.",
       },
       {
         item: "select",
         cells: [
-          "Five or more, or long names",
+          "Six or more, or long names",
           "No",
           "On submit, or at once in a toolbar",
           "Forms, table rows, toolbars",
@@ -236,7 +236,7 @@ export const choosing: ChoosingPage[] = [
         cells: [
           "One headline number with its change",
           "The change against a period; a neutral sparkline at most",
-          "Only a change for the worse, or a tone that says why",
+          "Only a change for the worse, or a status that says why",
           "The value itself",
         ],
         rule: "Robots online, events today, items waiting for review: one row in a MetricGrid under the page header.",
@@ -375,7 +375,7 @@ export const choosing: ChoosingPage[] = [
           "A turning mark, after 300 ms",
           "None",
         ],
-        rule: "Inside a button while its action runs; measurable work is Progress.",
+        rule: "Beside what is loading; a button that is busy takes `loading`, not a Spinner of your own; measurable work is Progress.",
       },
     ],
   },

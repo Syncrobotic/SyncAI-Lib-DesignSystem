@@ -467,7 +467,7 @@
    "props": [
     {
      "name": "tone",
-     "type": "\"neutral\" | \"info\" | \"warning\" | \"danger\"",
+     "type": "\"neutral\" | \"danger\" | \"info\" | \"warning\"",
      "default": "\"neutral\"",
      "description": ""
     }
@@ -1748,10 +1748,14 @@
    "name": "Badge",
    "props": [
     {
+     "name": "variant",
+     "type": "\"outline\" | \"default\" | null",
+     "description": "`default`, a grey tag, or `outline`."
+    },
+    {
      "name": "tone",
-     "type": "\"outline\" | \"neutral\"",
-     "default": "\"neutral\"",
-     "description": ""
+     "type": "\"neutral\" | \"outline\" | null",
+     "description": "Deprecated: Use `variant`: a badge has no tones; `tone=\"outline\"` still draws the outline. Still works until the next minor release."
     },
     {
      "name": "asChild",
@@ -1954,16 +1958,19 @@
    "name": "Button",
    "props": [
     {
+     "name": "tone",
+     "type": "\"neutral\" | \"danger\"",
+     "description": "`neutral` (the default) or `danger`, for an action that deletes or cannot be undone. Danger is the danger outline, or danger words without an edge on a ghost; never a fill, since solid red belongs to the emergency stop alone, so on primary, secondary or link it is the outline."
+    },
+    {
      "name": "variant",
-     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\"",
-     "default": "\"primary\"",
-     "description": ""
+     "type": "\"link\" | \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"destructive\" | null",
+     "description": "`\"destructive\"` is deprecated: it still draws the danger outline; use `tone=\"danger\"`."
     },
     {
      "name": "size",
      "type": "\"sm\" | \"md\" | \"lg\" | \"icon\" | \"icon-sm\"",
-     "default": "\"md\"",
-     "description": ""
+     "description": "`sm`, `md` (the default) or `lg`; `icon` and `icon-sm` for an icon-only button."
     },
     {
      "name": "asChild",
@@ -3604,9 +3611,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "default": "\"default\"",
-     "description": "sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "default": "\"md\"",
+     "description": "md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     },
     {
      "name": "variant",
@@ -3945,9 +3952,9 @@
     },
     {
      "name": "size",
-     "type": "\"panel\" | \"inline\"",
-     "default": "\"panel\"",
-     "description": "`panel` (default) in a card or a section; `inline` in a table, a list or a small panel."
+     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
+     "default": "\"md\"",
+     "description": "`md` (default) in a card or a section; `sm` in a table, a list or a small panel. `\"panel\"` and `\"inline\"` are deprecated names for them."
     },
     {
      "name": "labels",
@@ -4738,10 +4745,19 @@
    "name": "DialogContent",
    "props": [
     {
+     "name": "width",
+     "type": "\"md\" | \"lg\"",
+     "description": "How wide it may grow: `md` (the default) 448 px, for a short decision; `lg` 672 px, for a form with a table or two columns. Each keeps 16 px from the screen's edges."
+    },
+    {
+     "name": "variant",
+     "type": "\"default\" | \"media\"",
+     "description": "`media`: up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. It sets its own width, so `width` does nothing with it."
+    },
+    {
      "name": "size",
      "type": "\"default\" | \"wide\" | \"media\"",
-     "default": "\"default\"",
-     "description": "How wide it may grow: `default` 448 px, for a short decision; `wide` 672 px, for a form with a table or two columns; `media` up to 1280 px, for a camera, a picture or a map to see large, narrower on a short screen so a 16:9 picture and its title fit without scrolling. Each keeps 16 px from the screen's edges."
+     "description": "Deprecated: Use `width` and `variant`: `default` is `width=\"md\"`, `wide` is `width=\"lg\"`, `media` is `variant=\"media\"`. Still works until the next minor release."
     },
     {
      "name": "closeLabel",
@@ -5056,8 +5072,8 @@
     },
     {
      "name": "size",
-     "type": "\"panel\" | \"inline\"",
-     "description": "`panel` (default) for a card or a section; `inline` inside a table, a list or a small panel. An overlay is inline unless set."
+     "type": "\"sm\" | \"md\" | \"panel\" | \"inline\"",
+     "description": "`md` (default) for a card or a section; `sm` inside a table, a list or a small panel. An overlay is sm unless set. `\"panel\"` and `\"inline\"` are deprecated names for md and sm."
     },
     {
      "name": "variant",
@@ -7256,26 +7272,27 @@
     {
      "name": "variant",
      "type": "\"outline\" | \"muted\" | \"raised\" | \"soft\" | \"solid\"",
-     "default": "\"outline\"",
      "description": ""
     },
     {
      "name": "size",
      "type": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
-     "default": "\"md\"",
-     "description": ""
-    },
-    {
-     "name": "tone",
-     "type": "\"neutral\" | \"warning\" | \"danger\"",
-     "default": "\"neutral\"",
      "description": ""
     },
     {
      "name": "shape",
      "type": "\"circle\" | \"square\"",
-     "default": "\"square\"",
      "description": ""
+    },
+    {
+     "name": "status",
+     "type": "\"normal\" | \"warning\" | \"danger\"",
+     "description": "What the tile states, as a Status: normal (grey, the default), warning or danger."
+    },
+    {
+     "name": "tone",
+     "type": "\"neutral\" | \"warning\" | \"danger\"",
+     "description": "Deprecated: Use `status`: neutral is now normal. Still works until the next minor release."
     },
     {
      "name": "asChild",
@@ -7284,17 +7301,22 @@
     }
    ],
    "inherits": [
-    "<span>"
+    "<span>",
+    "VariantProps<typeof iconTileStyles> (except status)"
    ]
   },
   {
    "name": "IconTileDot",
    "props": [
     {
+     "name": "status",
+     "type": "\"active\" | \"danger\" | \"warning\" | \"normal\"",
+     "description": "A Status: active (ink: busy, on a mission), normal (grey: fine, such as online and idle; the default), warning or danger."
+    },
+    {
      "name": "tone",
-     "type": "\"neutral\" | \"warning\" | \"danger\" | \"success\"",
-     "default": "\"neutral\"",
-     "description": ""
+     "type": "\"neutral\" | \"danger\" | \"warning\" | \"success\"",
+     "description": "Deprecated: Use `status`: success is now active, neutral normal. Still works until the next minor release."
     },
     {
      "name": "label",
@@ -7791,7 +7813,7 @@
     {
      "name": "emphasis",
      "type": "boolean",
-     "description": "Severe events and failures use a danger tint and do not auto-dismiss."
+     "description": "Severe events and failures: the tone's tint. Keep them until they are handled; never dismiss them on a timer."
     },
     {
      "name": "onDismiss",
@@ -8121,7 +8143,7 @@
    "props": [
     {
      "name": "variant",
-     "type": "\"outline\" | \"muted\" | \"default\"",
+     "type": "\"outline\" | \"default\" | \"muted\"",
      "default": "\"default\"",
      "description": ""
     },
@@ -8684,7 +8706,7 @@
      "name": "maxLines",
      "type": "number",
      "default": "10_000",
-     "description": "The most lines kept; the oldest are dropped. Default 10,000. Up to about 200,000 stay smooth."
+     "description": "The most lines kept; the oldest are dropped. Default 10,000. 100,000 stay smooth (the docs' story shows it)."
     },
     {
      "name": "defaultLevels",
@@ -9129,7 +9151,7 @@
     },
     {
      "name": "status",
-     "type": "\"warning\" | \"danger\"",
+     "type": "\"danger\" | \"warning\"",
      "description": "warning or danger colour the label; leave it out for an ordinary line."
     },
     {
@@ -9959,9 +9981,14 @@
      "description": "One line of context under the value: \"2 docked for charging\", \"Last 7 days\"."
     },
     {
-     "name": "tone",
-     "type": "\"warning\" | \"danger\"",
+     "name": "status",
+     "type": "\"danger\" | \"warning\"",
      "description": "The number needs attention (warning) or someone now (danger): the caption takes the status glyph and colour, so it should say why (\"3 blocking a release\"). The value stays foreground. Calm by default."
+    },
+    {
+     "name": "tone",
+     "type": "\"danger\" | \"warning\"",
+     "description": "Deprecated: Use `status`: this is how the number is doing, not a tone. Still works until the next minor release."
     },
     {
      "name": "href",
@@ -10237,9 +10264,9 @@
     },
     {
      "name": "size",
-     "type": "\"page\" | \"shell\"",
-     "default": "\"page\"",
-     "description": "\"page\" (28 px) for a page's own header; \"shell\" (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it."
+     "type": "\"sm\" | \"lg\" | \"page\" | \"shell\"",
+     "default": "\"lg\"",
+     "description": "`lg` (the default, 28 px) for a page's own header; `sm` (16 px bold) under an app shell's top bar, whose h1 is 16 px, so the page's title is never smaller than the heading under it. `\"page\"` and `\"shell\"` are deprecated names for them."
     }
    ],
    "inherits": []
@@ -10662,7 +10689,7 @@
       },
       {
        "name": "classes",
-       "type": "Record<\"warning\" | \"danger\" | \"person\", string>",
+       "type": "Record<\"danger\" | \"warning\" | \"person\", string>",
        "default": "{ danger: \"Danger\", person: \"Tracked person\", warning: \"Warning\" }",
        "description": "Each class's name, in the legend and in the summary."
       },
@@ -10840,7 +10867,7 @@
    "props": [
     {
      "name": "tone",
-     "type": "\"neutral\" | \"info\" | \"warning\" | \"danger\"",
+     "type": "\"neutral\" | \"danger\" | \"info\" | \"warning\"",
      "default": "\"info\"",
      "description": ""
     }
@@ -11746,7 +11773,7 @@
     {
      "name": "empty",
      "type": "ReactNode",
-     "description": "What shows when there are no rows: an EmptyState with `size=\"inline\"`."
+     "description": "What shows when there are no rows: an EmptyState with `size=\"sm\"`."
     },
     {
      "name": "layout",
@@ -12719,7 +12746,7 @@
     },
     {
      "name": "highlightStatus",
-     "type": "\"warning\" | \"danger\"",
+     "type": "\"danger\" | \"warning\"",
      "default": "\"warning\"",
      "description": "The status colour of the highlight. `warning` (needs attention) by default; `danger` for a fault."
     },
@@ -13305,15 +13332,19 @@
      "description": ""
     },
     {
+     "name": "size",
+     "type": "\"sm\" | \"md\"",
+     "description": "`md` (the default): a section of the page, outside any card (16 px bold). `sm`: inside a card, a sheet or a panel (14 px medium)."
+    },
+    {
      "name": "variant",
      "type": "\"page\" | \"surface\"",
-     "default": "\"page\"",
-     "description": "`page`: a section of the page, outside any card (16 px bold). `surface`: inside a card, a sheet or a panel (14 px medium)."
+     "description": "Deprecated: Use `size`: `\"page\"` is `\"md\"`, `\"surface\"` is `\"sm\"`. It goes in the next minor release; `size` wins when both are given."
     },
     {
      "name": "as",
      "type": "\"h2\" | \"h3\" | \"h4\"",
-     "description": "The heading level: h2 for `page` and h3 for `surface` by default. Set it so the page's outline skips no level; the look stays the same."
+     "description": "The heading level: h2 for `md` and h3 for `sm` by default. Set it so the page's outline skips no level; the look stays the same."
     },
     {
      "name": "count",
@@ -13333,7 +13364,7 @@
     {
      "name": "actions",
      "type": "ReactNode",
-     "description": "Buttons for this section (\"View all\", \"Add\"): `size=\"sm\"` in a `surface` header."
+     "description": "Buttons for this section (\"View all\", \"Add\"): `size=\"sm\"` in an `sm` header."
     },
     {
      "name": "id",
@@ -13907,7 +13938,7 @@
     {
      "name": "tone",
      "type": "\"neutral\" | \"danger\"",
-     "default": "\"danger\"",
+     "default": "\"neutral\"",
      "description": ""
     }
    ],
@@ -15980,9 +16011,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "default": "\"default\"",
-     "description": "sm: less space between events, for a long history."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "default": "\"md\"",
+     "description": "md: the default spacing; sm: less space between events, for a long history. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     }
    ],
    "inherits": [
@@ -16201,8 +16232,8 @@
    "props": [
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "description": "sm: tighter rows for a long run. Rows you can open stay 44 px."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "description": "md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     },
     {
      "name": "total",

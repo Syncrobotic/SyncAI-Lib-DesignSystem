@@ -1,4 +1,4 @@
-// @syncrobotic/island v0.73.0 · update: npx shadcn add @syncrobotic/island --overwrite
+// @syncrobotic/island v0.85.0 · update: npx shadcn add @syncrobotic/island --overwrite
 "use client"
 
 import * as React from "react"
@@ -304,13 +304,16 @@ type NoticeProps = {
   action?: { label: string; onClick: () => void }
   /** Offline, stopped: no close button, stays until the state changes. */
   persistent?: boolean
-  /** Severe events and failures use a danger tint and do not auto-dismiss. */
+  /** Severe events and failures: the tone's tint. Keep them until they are handled; never dismiss them on a timer. */
   emphasis?: boolean
   onDismiss?: () => void
   dismissLabel?: string
 }
 
-/** A notice inside the island. Normal: 4 s. Reversible (has an undo action): 8 s. Failures: until handled. */
+/**
+ * A notice inside the island. It never dismisses itself: the app removes it, after 4 s for a normal notice, 8 s for one
+ * with an undo action, and a failure only once it is handled.
+ */
 
 export function IslandNotice({
   tone,

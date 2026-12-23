@@ -1,4 +1,4 @@
-// @syncrobotic/users-audit-log v0.73.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
+// @syncrobotic/users-audit-log v0.85.0 · update: npx shadcn add @syncrobotic/users-audit-log --overwrite
 "use client"
 
 import * as React from "react"
@@ -291,9 +291,9 @@ export function UsersAuditLogContent({
           ]}
           empty={
             query.search || filters.actor || filters.kind ? (
-              <EmptyState size="inline" icon={SearchX} title={l.noMatch} description={l.noMatchBody} />
+              <EmptyState size="sm" icon={SearchX} title={l.noMatch} description={l.noMatchBody} />
             ) : (
-              <EmptyState size="inline" title={l.empty} description={l.emptyBody} />
+              <EmptyState size="sm" title={l.empty} description={l.emptyBody} />
             )
           }
         />

@@ -17,7 +17,7 @@ export const ButtonVariants: S = {
       <Button variant="secondary">Schedule</Button>
       <Button variant="outline">Export</Button>
       <Button variant="ghost">Skip</Button>
-      <Button variant="destructive">Delete route</Button>
+      <Button tone="danger">Delete route</Button>
       <Button variant="link">View log</Button>
     </div>
   ),
@@ -25,10 +25,20 @@ export const ButtonVariants: S = {
 
 export const ButtonSizes: S = {
   render: () => (
-    <div className="flex flex-wrap items-center gap-3">
-      <Button size="sm">Small 36</Button>
-      <Button size="md">Default 44</Button>
-      <Button size="lg">Large 48</Button>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button size="sm">Small 36</Button>
+        <Button size="md">Default 44</Button>
+        <Button size="lg">Large 48</Button>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" size="icon-sm" aria-label="Add a step">
+          <Plus aria-hidden="true" />
+        </Button>
+        <Button variant="outline" size="icon" aria-label="Add a step">
+          <Plus aria-hidden="true" />
+        </Button>
+      </div>
     </div>
   ),
 }
@@ -44,13 +54,28 @@ export const ButtonWithIcon: S = {
         <Download aria-hidden="true" /> Download
       </Button>
       <div className="flex items-center gap-3">
-        <Button variant="destructive" size="icon" aria-label="Delete task">
+        <Button tone="danger" size="icon" aria-label="Delete task">
           <Trash2 aria-hidden="true" />
         </Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Add a step">
+        <Button variant="ghost" size="icon" aria-label="Add a step">
           <Plus aria-hidden="true" />
         </Button>
       </div>
+    </div>
+  ),
+}
+
+/**
+ * Danger is an outline on its own, and danger words without an edge on a ghost, where a row or a menu would be loud with
+ * a box on every line. Never a fill: solid red is the emergency stop's.
+ */
+export const ButtonDanger: S = {
+  render: () => (
+    <div className="flex flex-wrap items-center gap-3">
+      <Button tone="danger">Delete route</Button>
+      <Button tone="danger" variant="ghost">
+        <Trash2 aria-hidden="true" /> Remove from fleet
+      </Button>
     </div>
   ),
 }

@@ -1,4 +1,4 @@
-// @syncrobotic/citations v0.73.0 · update: npx shadcn add @syncrobotic/citations --overwrite
+// @syncrobotic/citations v0.85.0 · update: npx shadcn add @syncrobotic/citations --overwrite
 "use client"
 
 import * as React from "react"
@@ -233,7 +233,7 @@ export function CitationSources({
       aria-label={heading ? undefined : ctx.labels.sources}
       className={cn("flex min-w-0 flex-col gap-2", className)}
     >
-      {heading && <SectionHeader variant="surface" as={as} id={headingId} title={heading} />}
+      {heading && <SectionHeader size="sm" as={as} id={headingId} title={heading} />}
       <ol className="flex flex-col gap-1">
         {ctx.sources.map((source, i) => (
           <SourceEntry key={i} n={i + 1} source={source} ctx={ctx} />
@@ -292,7 +292,8 @@ function SourceEntry({ n, source, ctx }: { n: number; source: CitationSource; ct
             target="_blank"
             rel="noopener noreferrer"
             data-slot="citation-source-link"
-            className="self-start rounded-2xs font-medium text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            // The target reaches 36 px into the space around the title without moving it.
+            className="relative self-start rounded-2xs font-medium text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
           >
             <TitleWithIcon title={source.title} />
             <span className="sr-only"> {ctx.labels.newTab}</span>

@@ -164,8 +164,8 @@ describe("settings billing", () => {
 
   it("warns on a meter only near the limit", () => {
     render(<SettingsBilling />)
-    expect(screen.getByRole("meter", { name: "Robots" }).getAttribute("data-tone")).toBe("warning")
-    expect(screen.getByRole("meter", { name: "Console seats" }).getAttribute("data-tone")).toBe("normal")
+    expect(screen.getByRole("meter", { name: "Robots" }).getAttribute("data-status")).toBe("warning")
+    expect(screen.getByRole("meter", { name: "Console seats" }).getAttribute("data-status")).toBe("normal")
   })
 
   it("lists invoices with a PDF link each, and says when one is overdue", () => {

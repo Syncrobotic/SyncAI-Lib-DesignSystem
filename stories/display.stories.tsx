@@ -74,8 +74,8 @@ export const BadgeAttributes: S = {
   render: () => (
     <div className="flex flex-wrap gap-2">
       <Badge>Beta</Badge>
-      <Badge tone="outline">v2.4.1</Badge>
-      <Badge tone="outline">Production</Badge>
+      <Badge variant="outline">v2.4.1</Badge>
+      <Badge variant="outline">Production</Badge>
       <Badge>
         <span className="font-mono">T1</span>
       </Badge>
@@ -191,14 +191,14 @@ export const TableDefault: S = {
       </TableHeader>
       <TableBody>
         {[
-          { id: "7F3A", tone: "active" as const, s: "Patrolling", b: 72 },
-          { id: "2B10", tone: "normal" as const, s: "Docked", b: 100 },
-          { id: "9C44", tone: "warning" as const, s: "Low battery", b: 12 },
+          { id: "7F3A", status: "active" as const, s: "Patrolling", b: 72 },
+          { id: "2B10", status: "normal" as const, s: "Docked", b: 100 },
+          { id: "9C44", status: "warning" as const, s: "Low battery", b: 12 },
         ].map((r) => (
           <TableRow key={r.id}>
             <TableCell className="font-medium">{r.id}</TableCell>
             <TableCell>
-              <InlineStatus status={r.tone}>{r.s}</InlineStatus>
+              <InlineStatus status={r.status}>{r.s}</InlineStatus>
             </TableCell>
             <TableCell className="text-right">{r.b} %</TableCell>
           </TableRow>
@@ -251,13 +251,13 @@ export const TableRowActions: S = {
       </TableHeader>
       <TableBody>
         {[
-          { name: "Patrol dog 7F3A", tone: "active" as const, s: "Patrolling" },
-          { name: "Patrol dog 2B10", tone: "normal" as const, s: "Docked" },
+          { name: "Patrol dog 7F3A", status: "active" as const, s: "Patrolling" },
+          { name: "Patrol dog 2B10", status: "normal" as const, s: "Docked" },
         ].map((r) => (
           <TableRow key={r.name}>
             <TableCell className="font-medium">{r.name}</TableCell>
             <TableCell>
-              <InlineStatus status={r.tone}>{r.s}</InlineStatus>
+              <InlineStatus status={r.status}>{r.s}</InlineStatus>
             </TableCell>
             <TableActionsCell>
               <DropdownMenu modal={false}>
@@ -286,7 +286,7 @@ export const BadgeWithStatusAndCount: S = {
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
       <span className="text-lg font-bold">Patrol dog 7F3A</span>
       <InlineStatus status="active">Patrolling</InlineStatus>
-      <Badge tone="outline">Production</Badge>
+      <Badge variant="outline">Production</Badge>
       <Badge>Beta</Badge>
       <span className="inline-flex items-center gap-2 text-sm">
         Events <CountBadge count={12} />
@@ -699,9 +699,9 @@ export const TableSortable: S = {
 export const BadgeOutline: S = {
   render: () => (
     <div className="flex flex-wrap gap-2">
-      <Badge tone="outline">Firmware 4.8</Badge>
-      <Badge tone="outline">Hall B</Badge>
-      <Badge tone="outline">Night shift</Badge>
+      <Badge variant="outline">Firmware 4.8</Badge>
+      <Badge variant="outline">Hall B</Badge>
+      <Badge variant="outline">Night shift</Badge>
     </div>
   ),
 }
@@ -713,7 +713,7 @@ export const BadgeWithIcon: S = {
       <Badge>
         <Lock aria-hidden="true" /> Internal only
       </Badge>
-      <Badge tone="outline">
+      <Badge variant="outline">
         <Bot aria-hidden="true" /> Simulation
       </Badge>
       <Badge>
@@ -735,7 +735,7 @@ export const BadgeDoAndDont: S = {
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <InlineStatus status="offline">Offline</InlineStatus>
           <InlineStatus status="warning">Low battery</InlineStatus>
-          <Badge tone="outline">Production</Badge>
+          <Badge variant="outline">Production</Badge>
           <Badge>Beta</Badge>
         </div>
       </figure>
@@ -808,7 +808,7 @@ export const BadgeInHeading: S = {
   render: () => (
     <div className="flex flex-col gap-3">
       <h3 className="flex items-center gap-2 text-lg font-bold">
-        North gate patrol <Badge tone="outline">Draft</Badge>
+        North gate patrol <Badge variant="outline">Draft</Badge>
       </h3>
       <h3 className="flex items-center gap-2 text-lg font-bold">
         Site map <Badge>v12 · live</Badge>
@@ -822,7 +822,7 @@ export const BadgeInHeading: S = {
 export const BadgeAsLink: S = {
   render: () => (
     <a href="#tag-hall-b" className="group/badge inline-flex min-h-(--h-sm) press items-center rounded-xs">
-      <Badge tone="outline" className="group-hover/badge:bg-accent">
+      <Badge variant="outline" className="group-hover/badge:bg-accent">
         Hall B
       </Badge>
     </a>
@@ -1060,7 +1060,7 @@ export const DescriptionListWithStatus: S = {
       columns={2}
       items={[
         { label: "State", value: <InlineStatus status="warning">Needs attention</InlineStatus> },
-        { label: "Licence", value: <Badge tone="outline">Pro</Badge> },
+        { label: "Plan", value: <Badge variant="outline">Pro</Badge> },
         { label: "Battery", value: "12 %" },
         { label: "Odometer", value: "1,284 km" },
       ]}
@@ -1272,17 +1272,12 @@ export const EmptyStateOffline: S = {
   ),
 }
 
-/** Inside a table, a list or a small panel: `size="inline"`, a bare icon and 14 px words. */
+/** Inside a table, a list or a small panel: `size="sm"`, a bare icon and 14 px words. */
 export const EmptyStateCompact: S = {
   render: () => (
     <div className={`${emptyWidth} rounded-md bg-card ring-1 ring-border`}>
       <div className="border-b border-border px-4 py-3 text-sm font-medium">Open alarms</div>
-      <EmptyState
-        size="inline"
-        icon={Bell}
-        title="No open alarms"
-        description="New alarms show up here as they happen."
-      />
+      <EmptyState size="sm" icon={Bell} title="No open alarms" description="New alarms show up here as they happen." />
     </div>
   ),
 }

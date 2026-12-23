@@ -1,10 +1,10 @@
-// @syncrobotic/share-bar v0.64.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
+// @syncrobotic/share-bar v0.85.0 · update: npx shadcn add @syncrobotic/share-bar --overwrite
 import type * as React from "react"
 import { cn } from "@/lib/utils"
 import { formatNumber } from "@/registry/syncrobotic/lib/format-number"
 
 /** The chart palette: the accent, two graphite steps, then the light grey for "other" (slot 4). */
-const tones = {
+const colors = {
   1: "bg-chart-1",
   2: "bg-chart-2",
   3: "bg-chart-3",
@@ -21,13 +21,16 @@ export type ShareSegment = {
    * then two greys, then Other), so colour follows the order you give, never the size. Give at most three parts and
    * fold the rest into one "Other" segment.
    */
-  tone?: keyof typeof tones
+  color?: keyof typeof colors
+  /** @deprecated Use `color`: tone names a meaning, and this is a colour. Still works until the next minor release. */
+  tone?: keyof typeof colors
   /** Where this part leads, such as the list filtered to it: its legend entry becomes a link named with its share. */
   href?: string
 }
 
-/** A segment's tone: its own, or its place in the list (accent, two greys, then Other). Shared, so a legend matches its bars. */
-const toneOf = (s: { tone?: keyof typeof tones }, i: number) => s.tone ?? (Math.min(i + 1, 4) as 1 | 2 | 3 | 4)
+/** A segment's colour: its own, or its place in the list (accent, two greys, then Other). Shared, so a legend matches its bars. */
+const colorOf = (s: { color?: keyof typeof colors; tone?: keyof typeof colors }, i: number) =>
+  s.color ?? s.tone ?? (Math.min(i + 1, 4) as 1 | 2 | 3 | 4)
 
 /**
  * How a whole splits, as one thin bar in the chart palette light enough for a table cell, with optional label, total
@@ -68,7 +71,7 @@ export function ShareBar({
   // In a link's name: whole numbers as they are ("42 %"), others to one decimal.
   const said = (n: number) => formatNumber(n, { locale, maximumFractionDigits: 1, useGrouping: false })
   const total = totalProp ?? segments.reduce((n, s) => n + s.value, 0)
-  const shown = segments.map((s, i) => ({ ...s, tone: toneOf(s, i) })).filter((s) => s.value > 0)
+  const shown = segments.map((s, i) => ({ ...s, color: colorOf(s, i) })).filter((s) => s.value > 0)
   const rest = total - shown.reduce((n, s) => n + s.value, 0)
   const pct = (v: number) => (100 * v) / Math.max(total, 1)
   const bar = (
@@ -76,6 +79,7 @@ export function ShareBar({
       role="img"
       aria-label={`${label}: ${shown.map((s) => `${s.label} ${fmt(s.value)}`).join(", ")}`}
       data-slot="share-bar"
+      data-size={size}
       className={cn(
         "flex w-full gap-0.5 overflow-hidden rounded-full",
         size === "sm" ? "h-2" : "h-2.5",
@@ -86,7 +90,7 @@ export function ShareBar({
         <span
           key={s.key}
           title={`${s.label}: ${fmt(s.value)} (${share(pct(s.value))} %)`}
-          className={cn("h-full", tones[s.tone])}
+          className={cn("h-full", colors[s.color])}
           style={{ width: `${pct(s.value)}%` }}
         />
       ))}
@@ -108,7 +112,7 @@ export function ShareBar({
       {bar}
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         {shown.map((s) => {
-          const key = <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", tones[s.tone])} />
+          const key = <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", colors[s.color])} />
           return (
             <li key={s.key} className="inline-flex items-center gap-2 tabular-nums">
               {s.href ? (
@@ -139,7 +143,7 @@ export function ShareBar({
   )
 }
 
-export type ShareLegendSegment = Pick<ShareSegment, "key" | "label" | "tone"> & {
+export type ShareLegendSegment = Pick<ShareSegment, "key" | "label" | "color" | "tone"> & {
   /** Shown after the label when given: a total across the list, say. */
   value?: number
 }
@@ -165,7 +169,7 @@ export function ShareLegend({
     >
       {segments.map((s, i) => (
         <li key={s.key} className="inline-flex items-center gap-2 tabular-nums">
-          <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", tones[toneOf(s, i)])} />
+          <span aria-hidden="true" className={cn("size-2 shrink-0 rounded-full", colors[colorOf(s, i)])} />
           {s.label}
           {s.value !== undefined && ` ${formatNumber(s.value, { locale })}`}
         </li>

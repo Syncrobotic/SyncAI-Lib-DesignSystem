@@ -13,17 +13,23 @@ describe("Meter", () => {
   it("is neutral while normal and names the level when it is not", () => {
     const { rerender } = render(<Meter value={72} low={30} critical={15} label="Battery" />)
     const m = screen.getByRole("meter", { name: "Battery" })
-    expect(m.getAttribute("data-tone")).toBe("normal")
+    expect(m.getAttribute("data-status")).toBe("normal")
     expect(m.getAttribute("aria-valuetext")).toBe("72 %")
     rerender(<Meter value={20} low={30} critical={15} label="Battery" />)
-    expect(screen.getByRole("meter").getAttribute("data-tone")).toBe("warning")
+    expect(screen.getByRole("meter").getAttribute("data-status")).toBe("warning")
     rerender(<Meter value={9} low={30} critical={15} label="Battery" />)
     expect(screen.getByRole("meter").getAttribute("aria-valuetext")).toBe("9 %, critical")
   })
 
+  it("still writes the deprecated data-tone, the same as data-status", () => {
+    render(<Meter value={20} low={30} critical={15} label="Battery" />)
+    const m = screen.getByRole("meter")
+    expect(m.getAttribute("data-tone")).toBe(m.getAttribute("data-status"))
+  })
+
   it("reads higher as worse when asked", () => {
     render(<Meter value={96} low={80} critical={95} higherIsWorse label="Storage" />)
-    expect(screen.getByRole("meter").getAttribute("data-tone")).toBe("danger")
+    expect(screen.getByRole("meter").getAttribute("data-status")).toBe("danger")
   })
 })
 

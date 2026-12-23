@@ -1,4 +1,4 @@
-// @syncrobotic/users-roles v0.73.0 · update: npx shadcn add @syncrobotic/users-roles --overwrite
+// @syncrobotic/users-roles v0.85.0 · update: npx shadcn add @syncrobotic/users-roles --overwrite
 "use client"
 
 import * as React from "react"
@@ -337,7 +337,7 @@ export function UsersRolesContent({
             {members.items.length === 0 && (
               <TableRow>
                 <TableCell colSpan={3} className="h-auto py-4 whitespace-normal">
-                  <EmptyState size="inline" icon={Users} title={l.empty} description={l.emptyBody} />
+                  <EmptyState size="sm" icon={Users} title={l.empty} description={l.emptyBody} />
                 </TableCell>
               </TableRow>
             )}

@@ -1,4 +1,4 @@
-// @syncrobotic/trace v0.83.0 · update: npx shadcn add @syncrobotic/trace --overwrite
+// @syncrobotic/trace v0.85.0 · update: npx shadcn add @syncrobotic/trace --overwrite
 "use client"
 
 import * as React from "react"
@@ -53,8 +53,8 @@ export function Trace({
   className,
   ...props
 }: React.ComponentProps<"ol"> & {
-  /** sm: tighter rows for a long run. Rows you can open stay 44 px. */
-  size?: "default" | "sm"
+  /** md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
+  size?: "md" | "sm" | "default"
   /** Length of the whole run in ms. With it, steps that have `start` and `duration` draw a waterfall bar. */
   total?: number
   /** The words it says, to translate them. Nested traces take their parent's. */
@@ -71,7 +71,12 @@ export function Trace({
         labels: { ...parent.labels, ...labels },
       }}
     >
-      <ol data-slot="trace" className={cn("flex flex-col", className)} {...props} />
+      <ol
+        data-slot="trace"
+        data-size={(density ?? parent.density) === "dense" ? "sm" : "md"}
+        className={cn("flex flex-col", className)}
+        {...props}
+      />
     </TraceCtx.Provider>
   )
 }
@@ -178,7 +183,7 @@ export function TraceItem({
           <span
             className={cn(
               "absolute inset-y-0 rounded-full",
-              status === "error" ? "bg-danger" : status === "warning" ? "bg-warning" : "bg-foreground/60",
+              status === "error" ? "bg-danger" : status === "warning" ? "bg-warning-mark" : "bg-foreground/60",
             )}
             style={{ left: `${(start! / total!) * 100}%`, width: `${Math.max((duration! / total!) * 100, 1)}%` }}
           />
@@ -276,6 +281,8 @@ export function TraceCode({
 }) {
   return (
     <pre
+      data-slot="trace-code"
+      data-tone={tone}
       // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region is a Tab stop so the keyboard can scroll it (WCAG 2.1.1)
       tabIndex={0}
       className={cn(

@@ -1,4 +1,4 @@
-// @syncrobotic/freshness-stamp v0.64.0 · update: npx shadcn add @syncrobotic/freshness-stamp --overwrite
+// @syncrobotic/freshness-stamp v0.85.0 · update: npx shadcn add @syncrobotic/freshness-stamp --overwrite
 "use client"
 
 import { cn } from "@/lib/utils"
@@ -126,7 +126,8 @@ export function FreshnessStamp({
   const now = nowProp ?? clock
   const timeless = airGapped || toTime(lastAt) === null
   // Until the page hydrates there is no clock: render nothing time-based, so the server and the browser agree.
-  if (now === null && !timeless) return <span data-slot="freshness-stamp" className={className} />
+  if (now === null && !timeless)
+    return <span data-slot="freshness-stamp" data-variant={variant} className={className} />
   const level = freshnessOf(lastAt, thresholds, { now: now ?? 0, airGapped, offline })
   if (hideWhenLive && level === "live") return null
   const ago = timeless
@@ -138,6 +139,7 @@ export function FreshnessStamp({
   const stamp = (
     <span
       data-slot="freshness-stamp"
+      data-variant={variant}
       data-freshness={level}
       aria-label={variant === "icon" ? said : undefined}
       role={variant === "icon" ? "img" : undefined}

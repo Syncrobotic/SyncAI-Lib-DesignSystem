@@ -1,4 +1,4 @@
-// @syncrobotic/incident-queue v0.73.0 · update: npx shadcn add @syncrobotic/incident-queue --overwrite
+// @syncrobotic/incident-queue v0.85.0 · update: npx shadcn add @syncrobotic/incident-queue --overwrite
 "use client"
 
 import * as React from "react"
@@ -295,7 +295,7 @@ export function IncidentQueueContent({
                   )
               : undefined
           }
-          empty={<EmptyState size="inline" icon={CircleCheck} title={l.empty[tab]} description={l.emptyBody[tab]} />}
+          empty={<EmptyState size="sm" icon={CircleCheck} title={l.empty[tab]} description={l.emptyBody[tab]} />}
         />
       </DataState>
 

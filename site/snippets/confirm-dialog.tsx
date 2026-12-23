@@ -55,7 +55,7 @@ export function ConfirmDialog({
           <AlertDialogAction asChild>
             {/* The danger outline for a destructive confirm: solid red is the emergency stop's alone. */}
             <Button
-              variant={variant === "destructive" ? "destructive" : "primary"}
+              {...(variant === "destructive" ? { tone: "danger" as const } : { variant: "primary" as const })}
               loading={isLoading}
               disabled={confirmDisabled}
               onClick={onConfirm}

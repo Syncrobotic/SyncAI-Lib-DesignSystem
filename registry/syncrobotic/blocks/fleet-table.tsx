@@ -1,4 +1,4 @@
-// @syncrobotic/fleet-table v0.73.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
+// @syncrobotic/fleet-table v0.85.0 · update: npx shadcn add @syncrobotic/fleet-table --overwrite
 "use client"
 
 import * as React from "react"
@@ -11,6 +11,16 @@ import type { ListPage, ListQuery } from "@/registry/syncrobotic/lib/list-query"
 import { InlineStatus } from "@/registry/syncrobotic/shell/status-eyebrow"
 import { StatusGlyph, type Status } from "@/registry/syncrobotic/shell/status-glyph"
 import { Alert, AlertDescription, AlertTitle } from "@/registry/syncrobotic/ui/alert"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/registry/syncrobotic/ui/alert-dialog"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import {
   DataState,
@@ -83,6 +93,11 @@ export type FleetTableLabels = {
   showOnMap: string
   rename: string
   remove: string
+  /** The confirmation before Remove: its title names the robot, its button the consequence. */
+  removeTitle: (name: string) => string
+  removeBody: string
+  removeConfirm: string
+  keep: string
   /** Why Rename and Remove are disabled, and who can change it. */
   denied: string
   noMatch: string
@@ -118,6 +133,10 @@ export const defaultFleetTableLabels: FleetTableLabels = {
   showOnMap: "Show on map",
   rename: "Rename",
   remove: "Remove from fleet",
+  removeTitle: (name) => `Remove ${name} from the fleet?`,
+  removeBody: "It no longer appears in this fleet or on its map. To bring it back, add it again.",
+  removeConfirm: "Remove from fleet",
+  keep: "Keep robot",
   denied: "You need the devices:write permission. A project admin can grant it.",
   noMatch: "No robots match",
   noMatchBody: "Try another name or clear the filter.",
@@ -225,6 +244,7 @@ export function FleetTableContent({
     searchDelay,
   )
   const [failure, setFailure] = React.useState<string | null>(null)
+  const [removing, setRemoving] = React.useState<Robot | null>(null)
   const [clock] = React.useState(() => now?.getTime() ?? Date.now())
   const at = now?.getTime() ?? clock
 
@@ -386,7 +406,7 @@ export function FleetTableContent({
                         <>
                           {(onShowOnMap || onRename) && <DropdownMenuSeparator />}
                           {guarded(
-                            <DropdownMenuItem destructive onSelect={() => void run(() => onRemove(r))}>
+                            <DropdownMenuItem destructive onSelect={() => setRemoving(r)}>
                               <Trash2 aria-hidden="true" /> {l.remove}
                             </DropdownMenuItem>,
                           )}
@@ -401,7 +421,7 @@ export function FleetTableContent({
           empty={
             filtered ? (
               <EmptyState
-                size="inline"
+                size="sm"
                 icon={SearchX}
                 title={l.noMatch}
                 description={l.noMatchBody}
@@ -412,7 +432,7 @@ export function FleetTableContent({
                 }
               />
             ) : (
-              <EmptyState size="inline" title={l.empty} description={l.emptyBody} />
+              <EmptyState size="sm" title={l.empty} description={l.emptyBody} />
             )
           }
         />
@@ -428,6 +448,28 @@ export function FleetTableContent({
           locale={locale}
         />
       )}
+
+      {/* Removing cannot be undone from here, so it is confirmed first. */}
+      <AlertDialog open={removing !== null} onOpenChange={(o) => !o && setRemoving(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{removing && l.removeTitle(removing.name)}</AlertDialogTitle>
+            <AlertDialogDescription>{l.removeBody}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{l.keep}</AlertDialogCancel>
+            <AlertDialogAction
+              destructive
+              onClick={() => {
+                const r = removing
+                if (r && onRemove) void run(() => onRemove(r))
+              }}
+            >
+              {l.removeConfirm}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }

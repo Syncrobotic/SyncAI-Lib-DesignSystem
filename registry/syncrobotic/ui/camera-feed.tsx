@@ -1,4 +1,4 @@
-// @syncrobotic/camera-feed v0.64.0 · update: npx shadcn add @syncrobotic/camera-feed --overwrite
+// @syncrobotic/camera-feed v0.85.0 · update: npx shadcn add @syncrobotic/camera-feed --overwrite
 "use client"
 
 import * as React from "react"
@@ -96,8 +96,8 @@ export function cameraFeedStateWord(state: CameraFeedState, labels?: Partial<Cam
 }
 
 /**
- * A feed's state as a shape and a word, with the latency after Live. Only Stalled is coloured; blue only spins while
- * connecting. Exported so views of many feeds (`camera-wall`) say state the same way.
+ * A feed's state as a shape and a word, with the latency after Live. Only Stalled is coloured; connecting spins in the
+ * text colour. Exported so views of many feeds (`camera-wall`) say state the same way.
  */
 export function CameraFeedStateLine({
   state,

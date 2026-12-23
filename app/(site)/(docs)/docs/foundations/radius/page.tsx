@@ -21,7 +21,7 @@ const round = [
 const radii = [
   { key: "2xs", cls: "rounded-2xs", use: "Controls 24 px and smaller: checkbox, key caps, a handle in a tight row" },
   { key: "xs", cls: "rounded-xs", use: "Tags, small parts, items inside a panel with 8 px padding (menus, command)" },
-  { key: "sm", cls: "rounded-sm", use: "Buttons, inputs, icon tiles" },
+  { key: "sm", cls: "rounded-sm", use: "Buttons, inputs, md and lg icon tiles (sm takes xs, xl takes md)" },
   { key: "md", cls: "rounded-md", use: "Cards, parts inside a tray" },
   { key: "lg", cls: "rounded-lg", use: "Floating notices, dialogs" },
   { key: "xl", cls: "rounded-xl", use: "Trays (island, dock), bottom sheets" },
@@ -87,6 +87,35 @@ export default function RadiusPage() {
           over a card. It is the parent&apos;s step, not a new one, so <Code>lint:tokens</Code> allows it, and a product
           lint that enforces the scale should allow it by rule.
         </p>
+      </Section>
+
+      <Section
+        id="groups"
+        title="Groups are a track, never a joined strip"
+        lead="Controls that belong together (a button group, a joined toggle group, a segmented control) sit in one track: rounded-sm (12) with 4 padding, each part rounded-xs (8) and 4 apart. No corner is square, and a selected part is an inset rounded block, never a square slab against its neighbour."
+      >
+        <DoDont
+          good={{
+            visual: (
+              <div className="flex h-(--h-md) gap-1 rounded-sm p-1 text-sm font-medium ring-1 ring-border ring-inset">
+                <span className="flex items-center rounded-xs px-3">Goal</span>
+                <span className="flex items-center rounded-xs bg-primary px-3 text-primary-foreground">Route</span>
+                <span className="flex items-center rounded-xs px-3">Zone</span>
+              </div>
+            ),
+            text: "One edge, the parts 4 px in and 4 px apart: 12 = 8 + 4.",
+          }}
+          bad={{
+            visual: (
+              <div className="flex h-(--h-md) text-sm font-medium">
+                <span className="flex items-center rounded-l-sm px-3 ring-1 ring-border ring-inset">Goal</span>
+                <span className="flex items-center bg-primary px-3 text-primary-foreground">Route</span>
+                <span className="flex items-center rounded-r-sm px-3 ring-1 ring-border ring-inset">Zone</span>
+              </div>
+            ),
+            text: "Parts butted together with their inner corners squared off.",
+          }}
+        />
       </Section>
 
       <Section
