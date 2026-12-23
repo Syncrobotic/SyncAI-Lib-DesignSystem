@@ -1,4 +1,4 @@
-// @syncrobotic/robot-model v0.71.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
+// @syncrobotic/robot-model v0.85.0 · update: npx shadcn add @syncrobotic/robot-model --overwrite
 "use client"
 
 import * as React from "react"
@@ -1541,7 +1541,7 @@ export function RobotModel({
           // Bottom left, clear of the emergency stop, which products keep bottom right. Out of the Tab order: the view is
           // one stop, and 0 and F do the same from the keyboard.
           <ViewportOverlay position="bottom-left">
-            <ButtonGroup className="pointer-events-auto rounded-sm shadow-float">
+            <ButtonGroup className="pointer-events-auto bg-float shadow-float ring-edge backdrop-blur-xl">
               <Button
                 variant="secondary"
                 size="icon"

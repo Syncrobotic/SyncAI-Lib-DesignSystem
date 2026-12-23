@@ -1,4 +1,4 @@
-// @syncrobotic/geo-map v0.83.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
+// @syncrobotic/geo-map v0.85.0 · update: npx shadcn add @syncrobotic/geo-map --overwrite
 "use client"
 
 import * as React from "react"
@@ -1516,7 +1516,7 @@ export function GeoMap({
       <ViewportOverlay position="bottom">
         <ButtonGroup
           orientation={vertical ? "vertical" : "horizontal"}
-          className="pointer-events-auto rounded-sm shadow-float"
+          className="pointer-events-auto bg-float shadow-float ring-edge backdrop-blur-xl"
         >
           <Button
             variant="secondary"

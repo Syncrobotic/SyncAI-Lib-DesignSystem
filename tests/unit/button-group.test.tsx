@@ -1,5 +1,6 @@
 import { cleanup, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
+import { Button } from "@/registry/syncrobotic/ui/button"
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@/registry/syncrobotic/ui/button-group"
 
 afterEach(cleanup)
@@ -53,5 +54,37 @@ describe("ButtonGroup", () => {
     const [v, h] = screen.getAllByRole("separator")
     expect(v!.getAttribute("aria-orientation")).toBe("vertical")
     expect(h!.getAttribute("aria-orientation")).toBe("horizontal")
+  })
+
+  it("is one rounded track: its parts 4 px in and 4 px apart, rounded, never a squared inner corner", () => {
+    render(
+      <ButtonGroup aria-label="Route">
+        <Button variant="outline">Edit</Button>
+        <Button variant="outline">Export</Button>
+      </ButtonGroup>,
+    )
+    const group = screen.getByRole("group", { name: "Route" })
+    for (const c of ["rounded-sm", "p-1", "gap-1", "ring-1", "*:rounded-xs", "*:data-[variant=outline]:ring-0"])
+      expect(group.className).toContain(c)
+    expect(group.className).not.toMatch(/rounded-[lrtb]-none|-m[lt]-px/)
+  })
+
+  it("takes the height of one of its buttons, by their size", () => {
+    render(
+      <>
+        <ButtonGroup aria-label="Default">
+          <Button variant="outline">Copy</Button>
+        </ButtonGroup>
+        <ButtonGroup aria-label="Small">
+          <Button variant="outline" size="sm">
+            Copy
+          </Button>
+        </ButtonGroup>
+      </>,
+    )
+    const group = screen.getByRole("group", { name: "Default" })
+    expect(group.className).toContain("h-(--h-md)")
+    expect(group.className).toContain("has-[>[data-size=sm]]:h-(--h-sm)")
+    expect(screen.getByRole("group", { name: "Small" }).querySelector("[data-size=sm]")).not.toBeNull()
   })
 })

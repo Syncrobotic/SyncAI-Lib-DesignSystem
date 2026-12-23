@@ -134,3 +134,19 @@ describe("Button says its look on the root", () => {
     expect([b().dataset.variant, b().dataset.size, b().dataset.loading]).toEqual(["ghost", "sm", ""])
   })
 })
+
+describe("Button attributes", () => {
+  it("names its variant and size on the element, defaults included, so a group can size its track", () => {
+    render(
+      <>
+        <Button>Start</Button>
+        <Button variant="outline" size="icon-sm" aria-label="Zoom in" />
+      </>,
+    )
+    const [start, zoom] = screen.getAllByRole("button")
+    expect(start!.getAttribute("data-variant")).toBe("primary")
+    expect(start!.getAttribute("data-size")).toBe("md")
+    expect(zoom!.getAttribute("data-variant")).toBe("outline")
+    expect(zoom!.getAttribute("data-size")).toBe("icon-sm")
+  })
+})

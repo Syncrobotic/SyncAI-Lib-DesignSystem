@@ -9,12 +9,20 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`button` 0.85.0:** `variant="destructive"`, in favour of `tone="danger"`: `tone` names a meaning, `variant` a look. Danger is the danger outline, or danger words without an edge with `variant="ghost"`; on a filled variant it is the outline, since solid red belongs to the emergency stop. The old name still draws the same, and the button now carries `data-tone` (`neutral` or `danger`), as Banner does, with `data-variant`, `data-size` (defaults included) and `data-loading` while loading. `buttonVariants` takes `tone` too. Migrate: `variant="destructive"` → `tone="danger"`.
 - **`badge` 0.85.0:** `tone`, in favour of `variant` (`default` or `outline`): a badge has no tones, and outline is a look. `tone="outline"` still draws the outline. Migrate: `tone="outline"` → `variant="outline"`; drop `tone="neutral"`. Badge writes `data-variant` (the look drawn) and CountBadge `data-tone`.
 - **`tier-badge` 0.85.0:** the `tone` field of `tiers`, in favour of `variant`, with Badge's names (`neutral` is `default`). Migrate: read `tiers[t].variant`.
-
 Each goes in the next minor release.
 
 ### Changed
 
 - **`alert-dialog`, `action-rail-shell`, `app-shell`, `device-detail`, `device-enrolment`, `diagnostics`, `dialog-confirm-destructive`, `marketing-hero`, `offline-licence`, `settings-page`, `settings-webhooks`, `waypoint-editor` 0.85.0:** use the new names; nothing looks different.
+- **`button-group` 0.85.0:** one rounded track instead of a joined strip. The parts sit 4 px in and 4 px apart, each rounded, with no squared inner corner; outline buttons and fields inside lose their own edge, and the track is as tall as one button of their size. `ButtonGroupSeparator` draws nothing now: the gap parts filled buttons. The API is unchanged.
+- **`toggle-group` 0.85.0:** joined outline items sit in one rounded track, as SegmentedControl's do, so a selected item is an inset rounded block and two on side by side stay two. Spaced and ghost groups are unchanged. The root writes `data-variant`, `data-size` and `data-joined`; the API is unchanged.
+- **`button` 0.85.0:** the element carries `data-variant` and `data-size`, defaults included, as shadcn's does; a group sizes its track from them. It looks the same.
+- **`point-cloud`, `robot-map`, `geo-map`, `robot-model` 0.85.0:** their view and zoom controls sit in a Float track with rounded parts.
+
+### Docs
+
+- **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
+- **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.
 
 ## 0.84.0 · 2026-12-10
 

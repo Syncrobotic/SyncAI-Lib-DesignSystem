@@ -90,6 +90,35 @@ export default function RadiusPage() {
       </Section>
 
       <Section
+        id="groups"
+        title="Groups are a track, never a joined strip"
+        lead="Controls that belong together (a button group, a joined toggle group, a segmented control) sit in one track: rounded-sm (12) with 4 padding, each part rounded-xs (8) and 4 apart. No corner is square, and a selected part is an inset rounded block, never a square slab against its neighbour."
+      >
+        <DoDont
+          good={{
+            visual: (
+              <div className="flex h-(--h-md) gap-1 rounded-sm p-1 text-sm font-medium ring-1 ring-border ring-inset">
+                <span className="flex items-center rounded-xs px-3">Goal</span>
+                <span className="flex items-center rounded-xs bg-primary px-3 text-primary-foreground">Route</span>
+                <span className="flex items-center rounded-xs px-3">Zone</span>
+              </div>
+            ),
+            text: "One edge, the parts 4 px in and 4 px apart: 12 = 8 + 4.",
+          }}
+          bad={{
+            visual: (
+              <div className="flex h-(--h-md) text-sm font-medium">
+                <span className="flex items-center rounded-l-sm px-3 ring-1 ring-border ring-inset">Goal</span>
+                <span className="flex items-center bg-primary px-3 text-primary-foreground">Route</span>
+                <span className="flex items-center rounded-r-sm px-3 ring-1 ring-border ring-inset">Zone</span>
+              </div>
+            ),
+            text: "Parts butted together with their inner corners squared off.",
+          }}
+        />
+      </Section>
+
+      <Section
         id="full"
         title="Full: only for things that are round"
         lead="`rounded-full` is not a seventh step. Round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row. Never a container, card or button."

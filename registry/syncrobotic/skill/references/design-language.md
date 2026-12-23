@@ -50,6 +50,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 
 - 2xs 4 (controls 24 px and smaller), xs 8, sm 12, md 16, lg 20, xl 24. Nested corners are concentric: outer = inner + padding when the inner part is within 8 px of the corner.
 - `rounded-full` only for what is round by nature: avatars, dots and bullets, switch and radio, tracks and thumbs (slider, progress, meter, scrollbar), count badges, step circles, grips and grabbers, bars inside a rounded row (an alarm's priority bar, a selected row's ink bar).
+- No square corners. Controls that belong together (button group, joined toggle group, segmented control) sit in one track: `rounded-sm` with 4 px padding, each part `rounded-xs` and 4 px apart, never butted together with squared inner corners.
 - `rounded-[inherit]` only on a child that fills its parent edge to edge (a scroll viewport, an avatar's picture, a link's hit area over a card). It is the parent's step, so a product lint enforcing the scale should allow it.
 
 ## Elevation

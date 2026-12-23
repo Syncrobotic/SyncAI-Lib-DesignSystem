@@ -1956,6 +1956,11 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
+            "note": "The element carries data-variant and data-size (defaults included), as shadcn does, so a group can size its track to its buttons. Looks unchanged."
+          },
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
             "note": "Deprecated: `variant=\"destructive\"`, in favour of `tone=\"danger\"`: tone names a meaning, variant a look. Danger is the outline, or danger words with no edge on a ghost, never a fill. The old name draws the same until the next minor. The root writes data-tone, data-variant, data-size, data-loading."
           },
           {
@@ -2051,8 +2056,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "The zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
@@ -5974,8 +5984,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "The zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-10",
@@ -7191,8 +7206,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "One rounded track instead of a joined strip: the parts sit 4 px in and 4 px apart, rounded, with no squared inner corner; outline buttons and fields inside lose their own edge. The track is as tall as one button of its size. ButtonGroupSeparator draws nothing now. API unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7313,8 +7333,13 @@
         }
       ],
       "meta": {
-        "version": "0.83.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "Joined outline items sit in one rounded track, as SegmentedControl's do: 4 px in, 4 px apart, each rounded, so a selected item is an inset block and two on side by side need no line between them. Spaced and ghost groups are unchanged. The root writes data-variant, data-size and data-joined."
+          },
           {
             "version": "0.83.0",
             "date": "2026-12-09",
@@ -8552,8 +8577,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "The view controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -8661,8 +8691,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.71.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "The view controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+          },
           {
             "version": "0.71.0",
             "date": "2026-12-04",
@@ -13823,6 +13858,11 @@
       "meta": {
         "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-21",
+            "note": "The design language says no square corners: controls that belong together sit in one track, rounded-sm with 4 px padding, each part rounded-xs and 4 px apart."
+          },
           {
             "version": "0.85.0",
             "date": "2026-12-21",
