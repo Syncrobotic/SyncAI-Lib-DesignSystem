@@ -3611,9 +3611,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "default": "\"default\"",
-     "description": "sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "default": "\"md\"",
+     "description": "md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     },
     {
      "name": "variant",
@@ -15991,9 +15991,9 @@
     },
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "default": "\"default\"",
-     "description": "sm: less space between events, for a long history."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "default": "\"md\"",
+     "description": "md: the default spacing; sm: less space between events, for a long history. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     }
    ],
    "inherits": [
@@ -16212,8 +16212,8 @@
    "props": [
     {
      "name": "size",
-     "type": "\"sm\" | \"default\"",
-     "description": "sm: tighter rows for a long run. Rows you can open stay 44 px."
+     "type": "\"sm\" | \"md\" | \"default\"",
+     "description": "md: the default rows; sm: tighter rows for a long run. Rows you can open stay 44 px. `\"default\"` is deprecated: it still works as `\"md\"` and goes in the next minor release."
     },
     {
      "name": "total",

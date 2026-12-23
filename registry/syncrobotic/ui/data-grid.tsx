@@ -1,4 +1,4 @@
-// @syncrobotic/data-grid v0.74.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
+// @syncrobotic/data-grid v0.85.0 · update: npx shadcn add @syncrobotic/data-grid --overwrite
 "use client"
 "use no memo"
 
@@ -197,7 +197,7 @@ const useGrid = () => {
  */
 export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>({
   table,
-  size = "default",
+  size = "md",
   variant = "default",
   loading = false,
   emptyText,
@@ -206,8 +206,9 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
   children,
 }: {
   table: TanTable<TFeatures, T>
-  /** sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which this follows too. */
-  size?: "default" | "sm"
+  /** md: the default rows; sm: 44 px rows for long lists on a desktop. Separate from the theme's data-density, which
+   * this follows too. `"default"` is deprecated: it still works as `"md"` and goes in the next minor release. */
+  size?: "md" | "sm" | "default"
   variant?: Variant
   loading?: boolean
   /** Same as `labels.empty`, and wins over it. */
@@ -235,7 +236,13 @@ export function DataGrid<T extends RowData, TFeatures extends DataGridFeatures>(
   }, [table, density, variant, loading, emptyText, labels])
   return (
     <GridContext.Provider value={ctx}>
-      <div data-slot="data-grid" className={cn("flex w-full min-w-0 flex-col gap-3", className)}>
+      <div
+        data-slot="data-grid"
+        data-size={size === "default" ? "md" : size}
+        data-variant={variant}
+        data-loading={loading ? "" : undefined}
+        className={cn("flex w-full min-w-0 flex-col gap-3", className)}
+      >
         {children}
       </div>
     </GridContext.Provider>
