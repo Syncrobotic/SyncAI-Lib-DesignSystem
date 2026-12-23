@@ -59,9 +59,9 @@ export function MarketingHero({
 
 function FleetSummary() {
   const rows = [
-    { tone: "active" as const, name: "Patrol dog 7F3A", meta: "North gate · patrolling" },
-    { tone: "normal" as const, name: "Patrol dog 2B10", meta: "Dock A · charging" },
-    { tone: "warning" as const, name: "Patrol dog 9C44", meta: "Parking lot · low battery" },
+    { status: "active" as const, name: "Patrol dog 7F3A", meta: "North gate · patrolling" },
+    { status: "normal" as const, name: "Patrol dog 2B10", meta: "Dock A · charging" },
+    { status: "warning" as const, name: "Patrol dog 9C44", meta: "Parking lot · low battery" },
   ]
   return (
     <div className="flex flex-col gap-4 rounded-md bg-card p-6 ring-1 ring-border">
@@ -84,7 +84,7 @@ function FleetSummary() {
       <ul className="flex flex-col">
         {rows.map((r) => (
           <li key={r.name} className="flex items-center gap-2 border-b border-border py-3 last:border-b-0">
-            <StatusGlyph status={r.tone} />
+            <StatusGlyph status={r.status} />
             <span className="flex flex-col">
               <span className="text-sm font-medium">{r.name}</span>
               <span className="text-xs text-muted-foreground">{r.meta}</span>
