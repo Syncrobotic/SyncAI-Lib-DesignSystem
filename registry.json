@@ -7684,8 +7684,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-22",
+            "note": "Deprecated: a segment's tone, in favour of color, since tone names a meaning and this is a chart colour. It draws the same; tone still works until the next minor release. The bar writes data-size."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
