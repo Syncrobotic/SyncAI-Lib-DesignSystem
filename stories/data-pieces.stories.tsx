@@ -153,10 +153,15 @@ function Mosaic({ prefix }: { prefix: string }) {
     <span
       aria-label="Four sample images"
       role="img"
-      className="grid aspect-4/3 w-full grid-cols-2 grid-rows-2 gap-px overflow-hidden rounded-sm bg-border"
+      className="grid aspect-4/3 w-full grid-cols-2 grid-rows-2 gap-1 overflow-hidden rounded-sm"
     >
       {[0, 1, 2, 3].map((i) => (
-        <img key={i} src={placeholderPhoto(i + 2, `${prefix}-${i + 1}`)} alt="" className="size-full object-cover" />
+        <img
+          key={i}
+          src={placeholderPhoto(i + 2, `${prefix}-${i + 1}`)}
+          alt=""
+          className="size-full rounded-2xs object-cover"
+        />
       ))}
     </span>
   )

@@ -2076,7 +2076,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners. List rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.83.0",
@@ -4246,7 +4246,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default)."
+            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default). Group rows sit 4 px in, rounded; the shelved part drops its grey band."
           },
           {
             "version": "0.73.0",
@@ -6079,7 +6079,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners. List rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.83.0",
@@ -9017,8 +9017,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-24",
+            "note": "Each chip is a rounded track, as ButtonGroup: field, operator, value and remove sit 4 px in and 4 px apart, each rounded, with no dividers, so hovering a part shows a rounded block, never a square one. The chip keeps its height."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -9656,8 +9661,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-24",
+            "note": "A range's fill rounds at the end of every week row too, so a range that wraps to the next week has no square corner, as shadcn draws it; a day inside the range hovers as a rounded block."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -16595,7 +16605,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different. Rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.73.0",
