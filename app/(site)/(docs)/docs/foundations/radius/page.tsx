@@ -121,7 +121,7 @@ export default function RadiusPage() {
       <Section
         id="edge"
         title="Flush with the edge: that side is square"
-        lead="The one exception to no square corners. A part flush with the screen or window edge (a full-width banner, a sidebar that is not inset, video in full screen) is square on that side, and every other side stays rounded. Anything not full width or full screen is rounded as usual."
+        lead="One of two exceptions to no square corners. A part flush with the screen or window edge (a full-width banner, a sidebar that is not inset, video in full screen) is square on that side, and every other side stays rounded. Anything not full width or full screen is rounded as usual."
       >
         <DoDont
           good={{
@@ -146,6 +146,35 @@ export default function RadiusPage() {
               </div>
             ),
             text: "A card inset from every edge with square corners.",
+          }}
+        />
+      </Section>
+
+      <Section
+        id="rows"
+        title="Rows: inset in a list, full width in a table"
+        lead="The other exception. A table's rows (Table, ResponsiveTable, DataGrid, LogViewer) span its width, as data tables do: a hovered or selected row is square between rows, and the table's frame rounds the outer corners. Rows in any other list sit 4 px in and 4 px apart, each rounded (12 inside 16), with no dividers; tiles in a mosaic are rounded and 4 px apart."
+      >
+        <DoDont
+          good={{
+            visual: (
+              <div className="flex w-56 flex-col gap-1 rounded-md bg-card p-1 text-xs font-medium ring-1 ring-border ring-inset">
+                <span className="flex h-8 items-center rounded-sm px-3">Patrol-1</span>
+                <span className="flex h-8 items-center rounded-sm bg-accent px-3">Patrol-2</span>
+                <span className="flex h-8 items-center rounded-sm px-3">Patrol-3</span>
+              </div>
+            ),
+            text: "A list: each row 4 px in and 4 px apart, rounded: 16 = 12 + 4.",
+          }}
+          bad={{
+            visual: (
+              <div className="flex w-56 flex-col overflow-hidden rounded-md bg-card text-xs font-medium ring-1 ring-border ring-inset">
+                <span className="flex h-8 items-center border-b border-border px-4">Patrol-1</span>
+                <span className="flex h-8 items-center border-b border-border bg-accent px-4">Patrol-2</span>
+                <span className="flex h-8 items-center px-4">Patrol-3</span>
+              </div>
+            ),
+            text: "A list that is not a table, its selected row square from edge to edge.",
           }}
         />
       </Section>
