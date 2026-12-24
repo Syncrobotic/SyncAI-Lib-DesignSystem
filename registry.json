@@ -14132,7 +14132,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: no square corners (grouped controls share one track); tone=\"danger\" for destructive; size names md and sm for EmptyState and SectionHeader; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs now match code and catalog."
+            "note": "Docs: square corners only on the window's edge and in table rows, grouped controls in one track; tone=\"danger\" for destructive; EmptyState and SectionHeader sizes md and sm; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs match code."
           },
           {
             "version": "0.81.0",
