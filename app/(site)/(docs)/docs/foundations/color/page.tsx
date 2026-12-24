@@ -168,15 +168,19 @@ export default function ColorPage() {
         title="Neutrals carry the interface"
         lead="Most of every screen is these six. Primary is neutral too: white in dark mode, black in light mode, unless a product sets its brand."
       >
-        <div className="grid grid-cols-2 overflow-hidden rounded-md border border-border sm:grid-cols-6">
+        {/* A mosaic: swatches 4 px in and 4 px apart, each rounded, so none has a square corner (Radius). */}
+        <div className="grid grid-cols-2 gap-1 rounded-md border border-border bg-card p-1 sm:grid-cols-6">
           {neutrals.map((t) => (
             <div key={t} className="flex flex-col">
-              <div className="h-24 ring-1 ring-border ring-inset dark:hidden" style={{ background: color(t).light }} />
               <div
-                className="hidden h-24 ring-1 ring-border ring-inset dark:block"
+                className="h-24 rounded-2xs ring-1 ring-border ring-inset dark:hidden"
+                style={{ background: color(t).light }}
+              />
+              <div
+                className="hidden h-24 rounded-2xs ring-1 ring-border ring-inset dark:block"
                 style={{ background: color(t).dark }}
               />
-              <div className="flex flex-1 flex-col gap-0.5 bg-card p-3">
+              <div className="flex flex-1 flex-col gap-0.5 p-3">
                 <span className="font-mono text-xs">
                   {/* Breaks after a hyphen if it must: --muted-|foreground, never --muted-foregrou|nd. */}
                   --

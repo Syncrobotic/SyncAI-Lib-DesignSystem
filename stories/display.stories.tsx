@@ -394,7 +394,7 @@ function MediaCard({ c }: { c: Collection }) {
   const mosaic = c.covers.length > 1
   return (
     <Card className="group/card relative press hover:ring-muted-foreground has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring">
-      <CardMedia className={cn(mosaic && "grid grid-cols-2 gap-0.5")}>
+      <CardMedia className={cn(mosaic && "grid grid-cols-2 gap-1 bg-transparent")}>
         {c.reason ? (
           <Thumbnail restricted reason={c.reason} className="flex size-full rounded-none" />
         ) : (
@@ -405,7 +405,8 @@ function MediaCard({ c }: { c: Collection }) {
               src={placeholderPhoto(seed, `${c.id}-${i + 1}`)}
               alt=""
               className={cn(
-                "flex size-full rounded-none",
+                "flex size-full",
+                mosaic ? "rounded-2xs" : "rounded-none",
                 mosaic && c.covers.length < 4 && i === 0 && "row-span-2",
                 c.covers.length === 2 && "row-span-2",
               )}

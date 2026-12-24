@@ -159,13 +159,13 @@ export const fast = "duration-(--motion-fast) ease-(--ease-standard)"
 
 /**
  * The foundations as one ruled sheet, not a pile of cards: cells split by hairlines (the grid's 1 px gap over the border
- * colour), open at the sides, each a specimen with its name under it. The sheet arrives as one piece, so a moving cell
- * never shows the lines behind it.
+ * colour), framed and rounded like any surface (no square corners, Radius), each a specimen with its name under it.
+ * The sheet arrives as one piece, so a moving cell never shows the lines behind it.
  */
 export function FoundationGrid() {
   return (
     <Reveal>
-      <AppearItem className="grid gap-px border-y border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
+      <AppearItem className="grid gap-px overflow-hidden rounded-md border border-border bg-border sm:grid-cols-2 lg:grid-cols-6">
         {foundations.map((f) => (
           <Link
             key={f.slug}

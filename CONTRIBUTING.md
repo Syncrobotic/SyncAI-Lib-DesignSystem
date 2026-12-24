@@ -41,8 +41,9 @@ CI runs on pull requests only (a merge lands a tree its pull request already pas
 ```bash
 npm run test:stories     # every story, dark and light: screenshot against its baseline, then axe (WCAG 2.2 AA)
 npm run test:registry    # every item installed into a fresh Next.js app, type-checked and built; then form on zod 3
-npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, on the
-                         # home page, the foundation pages, every component page and every block preview
+npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, and no
+                         # corner is square but table rows and a side on the window's edge, on the home page, the
+                         # foundation pages, every component page and every block preview
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
                          # and no text moves when Geist replaces its fallback
 node scripts/check-scroll.cjs  # with the site running: a docs link followed from far down a page opens the next at its top
