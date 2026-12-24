@@ -121,7 +121,7 @@ export default function RadiusPage() {
       <Section
         id="edge"
         title="Flush with the edge: that side is square"
-        lead="One of two exceptions to no square corners. A part flush with the screen or window edge (a full-width banner, a sidebar that is not inset, video in full screen) is square on that side, and every other side stays rounded. Anything not full width or full screen is rounded as usual."
+        lead="One of two exceptions to no square corners. A part flush with the screen or window edge (a full-width banner, a sidebar that is not inset, video in full screen) is square on that side, and every other side stays rounded. Anything not full width or full screen is rounded as usual. A cover flush with a card's top edge (CardMedia) is the same: its top corners are the card's, the side against the card's body is square, and `inset` rounds all four."
       >
         <DoDont
           good={{
