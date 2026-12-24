@@ -365,10 +365,10 @@ function DeliveryRow({
       </span>
     </>
   )
-  const grid = "grid min-h-(--h-md) w-full grid-cols-[5.5rem_1fr_auto] items-center gap-3 px-4 py-2"
+  const grid = "grid min-h-(--h-md) w-full grid-cols-[5.5rem_1fr_auto] items-center gap-3 rounded-sm px-3 py-2"
   if (ok || !d.response)
     return (
-      <li className="border-b border-border last:border-b-0">
+      <li>
         <div className={grid}>
           {summary}
           <span className="size-5" />
@@ -376,7 +376,7 @@ function DeliveryRow({
       </li>
     )
   return (
-    <li className="border-b border-border last:border-b-0">
+    <li>
       <button
         data-slot="settings-webhooks-delivery"
         type="button"
@@ -397,7 +397,7 @@ function DeliveryRow({
       </button>
       <Reveal open={open}>
         {open && (
-          <div id={id} className="px-4 pb-4">
+          <div id={id} className="px-3 pt-1 pb-3">
             <CodeBlock code={d.response} title={l.response} wrap="words" copyLabel={l.copyResponse} />
           </div>
         )}
@@ -728,11 +728,12 @@ export function SettingsWebhooksContent({
         ) : (
           <>
             <Card className="gap-0 p-0">
-              <ul aria-label={l.endpoints}>
+              {/* Rows sit 4 px in and 4 px apart, each rounded (12 inside 16): no square corner when one is hovered or selected. */}
+              <ul aria-label={l.endpoints} className="flex flex-col gap-1 p-1">
                 {endpoints.items.map((e) => {
                   const current = e.id === selectedId
                   return (
-                    <li key={e.id} className="border-b border-border last:border-b-0">
+                    <li key={e.id}>
                       <button
                         data-slot="settings-webhooks-endpoint"
                         type="button"
@@ -742,7 +743,7 @@ export function SettingsWebhooksContent({
                           setSaid("")
                         }}
                         className={cn(
-                          "flex w-full press items-start gap-2 px-4 py-3 text-left hover:bg-accent in-[li:first-child]:rounded-t-md in-[li:last-child]:rounded-b-md",
+                          "flex w-full press items-start gap-2 rounded-sm px-3 py-3 text-left hover:bg-accent",
                           // Selected, not hovered: the accent fill with its inset ink bar, as list-detail's rows.
                           current && "bg-accent selected-bar",
                         )}
@@ -869,7 +870,7 @@ export function SettingsWebhooksContent({
                     {!deliveries || deliveries.items.length === 0 ? (
                       <EmptyState icon={Send} title={l.noDeliveries} description={l.noDeliveriesBody} />
                     ) : (
-                      <ul aria-label={l.deliveriesTo(host(selected.url))}>
+                      <ul aria-label={l.deliveriesTo(host(selected.url))} className="flex flex-col gap-1 p-1">
                         {deliveries.items.map((d) => (
                           <DeliveryRow key={d.id} delivery={d} l={l} when={when} />
                         ))}

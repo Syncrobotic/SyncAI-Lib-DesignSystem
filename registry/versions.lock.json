@@ -137,7 +137,7 @@
   },
   "geo-map": {
     "version": "0.85.0",
-    "hash": "da7e37c9580d4a43"
+    "hash": "727a213980df5245"
   },
   "spinner": {
     "version": "0.64.0",
@@ -269,7 +269,7 @@
   },
   "alarm": {
     "version": "0.85.0",
-    "hash": "0e30bba31d522736"
+    "hash": "718f4e32cfca066c"
   },
   "toast": {
     "version": "0.85.0",
@@ -373,7 +373,7 @@
   },
   "robot-map": {
     "version": "0.85.0",
-    "hash": "ba036d726b77ff08"
+    "hash": "7d7fcd6d33c4f840"
   },
   "waypoint-editor": {
     "version": "0.85.0",
@@ -917,7 +917,7 @@
   },
   "settings-webhooks": {
     "version": "0.85.0",
-    "hash": "073037857e8aadb1"
+    "hash": "90208c105e6d4216"
   },
   "settings-sessions": {
     "version": "0.85.0",

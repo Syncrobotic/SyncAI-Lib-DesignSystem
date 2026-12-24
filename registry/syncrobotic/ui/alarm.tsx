@@ -466,7 +466,9 @@ type AlarmListProps = {
   className?: string
 }
 
-const groupSummary = "flex min-h-(--h-md) w-full rounded-none px-4 hover:bg-accent"
+// 4 px in from the list's edges and rounded (12 inside 16), so its hover has no square corner; the words stay 16 px in. The group is a
+// flex column, so the row stretches to the list's width less its margin.
+const groupSummary = "m-1 flex min-h-(--h-md) rounded-sm px-3 hover:bg-accent"
 
 /**
  * The alarm list: a header with counts and "Acknowledge all", the live alarms, then shelved, suppressed and out-of-service
@@ -682,7 +684,7 @@ export function AlarmList({
         )
       )}
       {folded.length > 0 && (
-        <Collapsible open={lowOpen} onOpenChange={setLowOpen} className="border-t border-border">
+        <Collapsible open={lowOpen} onOpenChange={setLowOpen} className="flex flex-col border-t border-border">
           <CollapsibleTrigger className={groupSummary}>{l.lowGroup(folded.length)}</CollapsibleTrigger>
           <CollapsibleContent className="pt-0">
             <ul className="divide-y divide-border border-t border-border">{folded.map(row)}</ul>
@@ -693,7 +695,7 @@ export function AlarmList({
       {(shelved.length > 0 || hidden) && (
         <div className="border-t border-border bg-muted">
           {shelved.length > 0 && (
-            <Collapsible>
+            <Collapsible className="flex flex-col">
               <CollapsibleTrigger className={groupSummary}>{l.shelvedGroup(shelved.length)}</CollapsibleTrigger>
               <CollapsibleContent className="pt-0">
                 <ul className="divide-y divide-border border-y border-border bg-card">
