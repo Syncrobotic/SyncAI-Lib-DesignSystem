@@ -693,7 +693,8 @@ export function AlarmList({
       )}
       {/* Not live, never hidden silently: shelved alarms in their group, the others counted. */}
       {(shelved.length > 0 || hidden) && (
-        <div className="border-t border-border bg-muted">
+        // Set apart by its divider, not a grey band, whose top corners would be square inside the rounded list.
+        <div className="border-t border-border">
           {shelved.length > 0 && (
             <Collapsible className="flex flex-col">
               <CollapsibleTrigger className={groupSummary}>{l.shelvedGroup(shelved.length)}</CollapsibleTrigger>
