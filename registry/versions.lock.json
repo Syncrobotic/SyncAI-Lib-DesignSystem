@@ -532,8 +532,8 @@
     "hash": "c129492a7c1f75d1"
   },
   "filters": {
-    "version": "0.73.0",
-    "hash": "e45cb1b8a77bdf88"
+    "version": "0.85.0",
+    "hash": "101127993ce8dbf8"
   },
   "facets": {
     "version": "0.73.0",
@@ -564,8 +564,8 @@
     "hash": "1c69e1eed2f50988"
   },
   "calendar": {
-    "version": "0.73.0",
-    "hash": "f09f2eb8eae6da51"
+    "version": "0.85.0",
+    "hash": "724fbd704baedd7d"
   },
   "date-selector": {
     "version": "0.73.0",

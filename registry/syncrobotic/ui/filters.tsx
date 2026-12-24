@@ -1,4 +1,4 @@
-// @syncrobotic/filters v0.73.0 · update: npx shadcn add @syncrobotic/filters --overwrite
+// @syncrobotic/filters v0.85.0 · update: npx shadcn add @syncrobotic/filters --overwrite
 "use client"
 
 import * as React from "react"
@@ -439,8 +439,11 @@ function ValueText({ rule, field, text }: { rule: FilterRule; field: FilterField
   return <span className="truncate">{text}</span>
 }
 
+// A part of the chip's track, as in ButtonGroup: rounded inside it, 4 px from the edge and its neighbours. Its hit area
+// reaches the track's edge, so a finger still gets the chip's full height.
 const segment = cn(
-  "inline-flex h-full min-w-(--h-sm) press items-center justify-center gap-2 px-3 text-sm whitespace-nowrap hover:bg-accent",
+  "relative inline-flex h-full min-w-(--h-sm) press items-center justify-center gap-2 rounded-xs px-2 text-sm whitespace-nowrap hover:bg-accent",
+  "after:absolute after:-inset-1 after:content-['']",
   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
   "data-[state=open]:bg-accent [&_svg]:size-4 [&_svg]:shrink-0",
 )
@@ -600,7 +603,7 @@ export function Filters({
                         aria-label={desc}
                         data-slot="filters-chip"
                         data-rule={r.id}
-                        className="flex h-(--h-sm) max-w-full min-w-0 items-stretch overflow-hidden rounded-xs bg-card ring-1 ring-border ring-inset [&>*+*]:border-l [&>*+*]:border-border"
+                        className="flex h-(--h-sm) max-w-full min-w-0 items-stretch gap-1 overflow-hidden rounded-sm bg-card p-1 ring-1 ring-border ring-inset"
                       >
                         <button
                           data-slot="filters-field"
@@ -646,7 +649,7 @@ export function Filters({
                           onClick={() => remove(r.id)}
                           className={cn(
                             segment,
-                            "w-(--h-sm) shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground",
+                            "aspect-square min-w-0 shrink-0 justify-center px-0 text-muted-foreground hover:text-foreground",
                           )}
                         >
                           <X aria-hidden="true" className="size-4" />
