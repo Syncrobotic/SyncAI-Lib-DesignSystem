@@ -51,9 +51,15 @@ describe("Calendar", () => {
     expect(day("6 November 2026").className).toContain("bg-primary")
     expect(cell("3 November 2026").className).toContain("rounded-l-xs")
     expect(cell("6 November 2026").className).toContain("rounded-r-xs")
+    expect(cell("3 November 2026").className).toContain("last:rounded-r-xs")
+    expect(cell("6 November 2026").className).toContain("first:rounded-l-xs")
     for (const middle of ["4 November 2026", "5 November 2026"]) {
       expect(cell(middle).className).toContain("bg-muted")
-      expect(day(middle).className).toContain("rounded-none")
+      // Rounded like any day, so hovering one inside the fill shows a rounded block.
+      expect(day(middle).className).not.toContain("rounded-none")
+      // A row's first and last day round the fill's end there, so a range that wraps a week has no square corner.
+      expect(cell(middle).className).toContain("first:rounded-l-xs")
+      expect(cell(middle).className).toContain("last:rounded-r-xs")
       expect(day(middle).className).not.toContain("bg-primary")
     }
     expect(cell("7 November 2026").className).not.toContain("bg-muted")

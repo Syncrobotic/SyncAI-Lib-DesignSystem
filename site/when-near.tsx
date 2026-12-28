@@ -49,7 +49,8 @@ export function WhenNear({ children, placeholder }: { children: React.ReactNode;
   const ref = React.useRef<HTMLDivElement>(null)
   const near = useNear(ref)
   return (
-    <div ref={ref}>
+    // data-when-near says it has not drawn yet, so check:radius knows what it still has to bring into view.
+    <div ref={ref} data-when-near={near ? undefined : "pending"}>
       {near ? children : (placeholder ?? <div aria-hidden="true" className="min-h-24 sm:min-h-32" />)}
     </div>
   )
