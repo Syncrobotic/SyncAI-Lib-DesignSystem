@@ -501,5 +501,9 @@ const pages = [
     pinned.size,
   )
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
-  process.exit(found.size || square.size || rows.size || nested.size || stuck.length ? 1 : 0)
+  process.exit(
+    found.size || square.size || rows.size || nested.size || small.size || inset.size || pinned.size || stuck.length
+      ? 1
+      : 0,
+  )
 })()
