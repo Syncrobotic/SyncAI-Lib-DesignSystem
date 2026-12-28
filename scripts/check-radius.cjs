@@ -274,7 +274,9 @@ const pages = [
   }
   console.log("pages checked", n, "distinct issues", found.size, "square corners", square.size)
   for (const [k, at] of square)
-    console.log(`square corners (round them, or see /docs/foundations/radius#square)\n   ${k}\n   e.g. ${at.join(" ")}`)
+    console.log(
+      `square corners (round them, or see /docs/foundations/radius#edge and #rows)\n   ${k}\n   e.g. ${at.join(" ")}`,
+    )
   for (const v of found.values())
     console.log(
       `inner r${v.ri} in outer r${v.ro}, gap ${v.gap} → inner should be ≤ ${v.want}\n   ${v.inner}\n   in ${v.outer}\n   e.g. ${v.pages.join(" ")}`,
