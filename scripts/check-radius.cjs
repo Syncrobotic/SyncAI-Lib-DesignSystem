@@ -54,6 +54,8 @@ const pages = [
   const small = new Map()
   const inset = new Map()
   const pinned = new Map()
+  /** @type {string[]} */
+  const shellOff = []
   for (const u of pages) {
     const r = await p.goto(SITE + u, { waitUntil: "load" }).catch(() => null)
     if (!r || r.status() !== 200) continue
@@ -417,6 +419,53 @@ const pages = [
       }
       return { toolbar, edges, tiny, inherit }
     })
+    // App shell: panels 8 px apart and from the edge, 16 px inside; folded, every link a 44 px square 12 px in.
+    if (u === "/preview/app-shell") {
+      const shell = async () =>
+        p.evaluate(() => {
+          const inset = document.querySelector("[data-slot=sidebar-inset]")
+          const links = [...document.querySelectorAll("[data-slot=sidebar] [data-slot=sidebar-menu-button]")]
+          if (!inset || !links.length) return { inset: null, links: [] }
+          const r = inset.getBoundingClientRect()
+          const pad = getComputedStyle(inset.firstElementChild || inset)
+          return {
+            inset: [
+              innerWidth - r.right,
+              innerHeight - r.bottom,
+              parseFloat(pad.paddingLeft),
+              parseFloat(pad.paddingRight),
+              r.left,
+            ],
+            links: links.map((e) => {
+              const b = e.getBoundingClientRect()
+              return [Math.round(b.left), Math.round(b.width), Math.round(b.height)]
+            }),
+          }
+        })
+      const open = await shell()
+      const off = (/** @type {number} */ a, /** @type {number} */ b) => Math.abs(a - b) > 1
+      if (!open.inset) shellOff.push("app shell: no inset panel or sidebar links found")
+      else {
+        const [right, bottom, pl, pr] = open.inset
+        if (off(right, 8) || off(bottom, 8))
+          shellOff.push(`app shell: the panel is ${right} / ${bottom} px from the edge, not 8`)
+        if (off(pl, 16) || off(pr, 16)) shellOff.push(`app shell: ${pl} / ${pr} px inside the panel, not 16`)
+      }
+      await p
+        .context()
+        .addCookies(["sidebar_state", "console_sidebar"].map((name) => ({ name, value: "false", url: SITE })))
+      await p.reload({ waitUntil: "load" })
+      await p.waitForTimeout(800)
+      const folded = await shell()
+      await p.context().clearCookies()
+      for (const [left, w, h] of folded.links)
+        if (off(w, 44) || off(h, 44) || off(left, 20)) {
+          shellOff.push(`app shell rail: a link is ${w}×${h} at ${left} px, not a 44 px square 12 px in from the panel`)
+          break
+        }
+      if (folded.inset && off(folded.inset[4], 84))
+        shellOff.push(`app shell rail: the page starts at ${folded.inset[4]} px, not 8 + 68 + 8`)
+    }
     // One row pins under the top bar: scrolled halfway, count the full-width rows stuck to the page's scroll.
     const stuckRows = u.startsWith("/preview/")
       ? await p.evaluate(async () => {
@@ -488,6 +537,7 @@ const pages = [
     console.log(`inherited radius on an inset child (it needs outer - inset)\n   ${k}\n   e.g. ${at.join(" ")}`)
   for (const [k, at] of pinned)
     console.log(`more than one row pinned under the top bar\n   ${k}\n   e.g. ${at.join(" ")}`)
+  for (const m of shellOff) console.log(m)
   console.log(
     "toolbars",
     rows.size,
@@ -502,7 +552,15 @@ const pages = [
   )
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
   process.exit(
-    found.size || square.size || rows.size || nested.size || small.size || inset.size || pinned.size || stuck.length
+    found.size ||
+      square.size ||
+      rows.size ||
+      nested.size ||
+      small.size ||
+      inset.size ||
+      pinned.size ||
+      shellOff.length ||
+      stuck.length
       ? 1
       : 0,
   )

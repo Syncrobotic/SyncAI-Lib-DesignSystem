@@ -240,9 +240,12 @@ describe("StreamingChart", () => {
     run(1000)
     expect(root().dataset.state).toBe("stale")
     expect(screen.getByRole("status").textContent).toBe("No new data · last reading 14:02:31")
+    const canvas = root().querySelector("canvas")!
+    expect(canvas.className).toContain("opacity-50")
     act(() => handle.current!.push({ left: 1 }))
     run(300)
     expect(root().dataset.state).toBe("live")
+    expect(canvas.className).not.toContain("opacity-50")
   })
 
   it("says a series past a limit in words, and tells screen readers once as it crosses", () => {

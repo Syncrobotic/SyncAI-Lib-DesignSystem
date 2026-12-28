@@ -1489,7 +1489,14 @@ export function StreamingChart({
           <span id={descId} className="sr-only">
             {l.keys}
           </span>
-          <canvas aria-hidden="true" className="absolute inset-0 size-full" />
+          {/* Stale: the plot dims, as Point Cloud and Attitude do, so an old line is not read as now. */}
+          <canvas
+            aria-hidden="true"
+            className={cn(
+              "absolute inset-0 size-full transition-opacity duration-(--motion-base) ease-(--ease-standard)",
+              state === "stale" && "opacity-50",
+            )}
+          />
           {/* The crosshair's card, written by the engine as the pointer moves; screen readers have the legend and the table. */}
           <div
             hidden

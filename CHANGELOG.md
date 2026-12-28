@@ -47,6 +47,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Fixed
 
+- **`streaming-chart` 0.85.0:** when readings stop, the plot dims to half beside No new data, as Point Cloud and Attitude do, so an old line is not read as now. Before, only the status line changed.
 - **`command` 0.85.0:** CommandShortcut was `rounded-xs` (8 px) at 20 px tall, nearly round; it is `rounded-2xs` (4 px), as every control 24 px or smaller and as Kbd.
 - **`syncrobotic-theme` 0.85.0:** in high contrast, `--edge` (the edge of a float: Dock, Tray, a sheet, a map's floating list) was 55 % black or white, so over a dark map or a video it nearly vanished, though high contrast promises nothing translucent. It is opaque now, the colour it was over the float: `#737373` in light, `#949496` in dark. The DTCG token files follow.
 - **`users-audit-log`, `sparkline-table`, `device-enrolment` 0.85.0:** Export was 36 px beside a 44 px search field; it is the field's height now. Sparkline Table's rows and Device Enrolment's evidence each had an edge inside their card; they sit bare, so the card is their one edge.

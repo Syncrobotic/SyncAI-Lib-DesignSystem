@@ -90,6 +90,23 @@ const pages = [
       return out
     })
     for (const h of hits) found.push(`${u}  ${h}`)
+    // An action rail's top bar stays one row on a phone: what does not fit folds into its ⋯ menu.
+    if (u === "/preview/action-rail-shell") {
+      const bar = await p.evaluate(() => {
+        const h = document.querySelector("header")
+        if (!h) return "no top bar found"
+        const tops = [...h.querySelectorAll("button, a")]
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width > 0)
+          .map((r) => Math.round(r.top + r.height / 2))
+        const height = h.getBoundingClientRect().height
+        const row = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--h-row")) * 16 || 56
+        return height > row + 1 || tops.some((t) => Math.abs(t - tops[0]) > 2)
+          ? `top bar wraps: ${Math.round(height)} px tall, controls on ${new Set(tops).size} lines`
+          : ""
+      })
+      if (bar) found.push(`${u}  ${bar} (an action rail's top bar is one row; fold the rest into ⋯)`)
+    }
   }
   // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
   // the swap moves next to nothing on the pages a phone opens first, at this width and a 412 px phone. Under 0.025: one
