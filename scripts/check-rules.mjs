@@ -1,7 +1,7 @@
 // Fails CI on the design rules CONTRIBUTING.md lists under lint:rules, numbered there: focus, batteries, text views of
 // charts, graphs and maps, timers; in the kit also blue, shadows, ⋯ menus, scroll entrances, counts, white and black, the
 // stop's red, the focus ring's colour, disabled opacity, vibration, green, a hand-written k, control heights by number and
-// exit curves. A fill alone is not a focus (bg-accent: 1.2:1). Escapes: `focus-ring:`, `timer-ok:` within three lines
+// exit curves, a chart's series and a stack's gaps. A fill alone is not a focus (bg-accent: 1.2:1). Escapes: `focus-ring:`, `timer-ok:` within three lines
 // above; `more-ok:`, `in-view-ok:`, `count-ok:`, `height-ok:` on the line above.
 // Field-edge contrast is a number, so it is a unit test (tests/unit/rules.test.ts).
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
@@ -278,6 +278,44 @@ for (const file of ROOTS.flatMap(walk)) {
       1,
       "a map block needs a text view: GeoMapList beside the map, or in a Robots sheet (see the geo-map stories)",
     )
+
+  // 22: a chart is graphite and one accent, three series and Other at most; the baseline (5) is not a series.
+  for (const m of src.matchAll(/\}\s*satisfies ChartConfig\b/g)) {
+    let depth = 0
+    let start = m.index
+    for (; start >= 0; start--) {
+      if (src[start] === "}") depth++
+      else if (src[start] === "{" && --depth === 0) break
+    }
+    const colours = [...src.slice(start + 1, m.index).matchAll(/:\s*\{[^{}]*\bcolor:\s*(\d)/g)].map((c) => c[1])
+    const line = src.slice(0, start).split("\n").length
+    if (colours.filter((c) => c !== "5").length > 4)
+      fail(file, line, "a chart shows three series and Other at most: fold the rest into Other (--chart-4) or split it")
+    if (colours.filter((c) => c === "1").length > 1)
+      fail(file, line, "a chart has one accent (--chart-1): the other series are graphite (2, 3) and Other (4)")
+  }
+
+  // 23: a stack's parts are set apart by a 2 px gap in the card colour, so neighbours never merge. Grouped bars get theirs
+  // from ChartContainer (barGap). A stacked series is a <Bar> or <Area> with stackId, or an object of its props.
+  const STACK_GAP =
+    "a stacked series is set apart by a 2 px gap: stroke var(--card), strokeWidth 2 (see bar-chart-stacked)"
+  for (const m of src.matchAll(/<(?:Bar|Area)\b[^>]*\bstackId=[^>]*>/g))
+    if (!/\bstroke="var\(--card\)"/.test(m[0]) || !/\bstrokeWidth=\{2\}/.test(m[0]))
+      fail(file, src.slice(0, m.index).split("\n").length, STACK_GAP)
+  for (const m of src.matchAll(/\bstackId:/g)) {
+    // The object around it, braces balanced: a template's ${…} inside does not end it.
+    let open = m.index
+    for (let depth = 0; open >= 0; open--)
+      if (src[open] === "}") depth++
+      else if (src[open] === "{" && depth-- === 0) break
+    let end = open
+    for (let depth = 0; end < src.length; end++)
+      if (src[end] === "{") depth++
+      else if (src[end] === "}" && --depth === 0) break
+    const props = src.slice(open, end + 1)
+    if (!/\bstroke: "var\(--card\)"/.test(props) || !/\bstrokeWidth: 2\b/.test(props))
+      fail(file, src.slice(0, m.index).split("\n").length, STACK_GAP)
+  }
 }
 
 if (bad) {

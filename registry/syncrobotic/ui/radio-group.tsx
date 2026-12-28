@@ -1,4 +1,4 @@
-// @syncrobotic/radio-group v0.64.0 · update: npx shadcn add @syncrobotic/radio-group --overwrite
+// @syncrobotic/radio-group v0.85.0 · update: npx shadcn add @syncrobotic/radio-group --overwrite
 "use client"
 
 import * as React from "react"
@@ -28,7 +28,11 @@ export function RadioGroupItem({ className, ...props }: React.ComponentProps<typ
       )}
       {...props}
     >
-      <RadioGroupPrimitive.Indicator className="size-2 animate-fade-in rounded-full bg-primary in-data-disabled:bg-muted-foreground" />
+      {/* Always mounted, so the dot fades out of the old choice as it fades into the new one (an enter has an exit). */}
+      <RadioGroupPrimitive.Indicator
+        forceMount
+        className="size-2 rounded-full bg-primary transition-opacity duration-(--motion-base) ease-(--ease-standard) in-data-disabled:bg-muted-foreground data-[state=unchecked]:opacity-0 data-[state=unchecked]:duration-(--motion-fast) data-[state=unchecked]:ease-(--ease-exit)"
+      />
     </RadioGroupPrimitive.Item>
   )
 }

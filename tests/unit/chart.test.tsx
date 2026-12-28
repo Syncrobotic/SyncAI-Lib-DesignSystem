@@ -123,6 +123,22 @@ describe("ChartContainer", () => {
   })
 })
 
+describe("ChartContainer gaps", () => {
+  it("ChartContainer opens grouped bars 2 px apart unless the chart sets its own gap", () => {
+    const grouped = { a: { label: "A", color: 1 }, b: { label: "B", color: 3 } } satisfies ChartConfig
+    const Gap = ({ barGap }: { barGap?: number; children?: React.ReactNode }) => <span data-testid="gap">{barGap}</span>
+    render(
+      <ChartContainer config={grouped} label="Grouped">
+        <Gap>
+          <Bar dataKey="a" />
+          <Bar dataKey="b" />
+        </Gap>
+      </ChartContainer>,
+    )
+    expect(screen.getByTestId("gap").textContent).toBe("2")
+  })
+})
+
 describe("ChartTooltipContent", () => {
   it("writes the x value, then each series with its name, number and unit", () => {
     render(

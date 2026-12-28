@@ -28,6 +28,10 @@ export type ShareSegment = {
   href?: string
 }
 
+// Declared here, not taken from @types/node: a product need not have Node's types for this item to compile. Bundlers
+// still replace process.env.NODE_ENV in place.
+declare const process: { env: { NODE_ENV?: string } }
+
 /** A segment's colour: its own, or its place in the list (accent, two greys, then Other). Shared, so a legend matches its bars. */
 const colorOf = (s: { color?: keyof typeof colors; tone?: keyof typeof colors }, i: number) =>
   s.color ?? s.tone ?? (Math.min(i + 1, 4) as 1 | 2 | 3 | 4)
@@ -70,6 +74,9 @@ export function ShareBar({
     formatNumber(n, { locale, minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false })
   // In a link's name: whole numbers as they are ("42 %"), others to one decimal.
   const said = (n: number) => formatNumber(n, { locale, maximumFractionDigits: 1, useGrouping: false })
+  // Three parts and Other at most: a fifth part has no colour of its own and reads as Other.
+  if (process.env.NODE_ENV !== "production" && segments.length > 4)
+    console.warn(`ShareBar "${label}": ${segments.length} parts; give three and fold the rest into one Other part.`)
   const total = totalProp ?? segments.reduce((n, s) => n + s.value, 0)
   const shown = segments.map((s, i) => ({ ...s, color: colorOf(s, i) })).filter((s) => s.value > 0)
   const rest = total - shown.reduce((n, s) => n + s.value, 0)

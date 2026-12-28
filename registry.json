@@ -2994,8 +2994,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "The check (or dash) fades out when the box is unchecked, as it fades in when checked, instead of vanishing; a select-all going from some to none fades its dash. Looks and size unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -3058,8 +3063,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "The dot fades out of the old choice as it fades into the new one, instead of vanishing. Looks and size unchanged."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -7754,7 +7764,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Deprecated: a segment's tone, in favour of color, since tone names a meaning and this is a chart colour. It draws the same; tone still works until the next minor release. The bar writes data-size."
+            "note": "Deprecated: a segment's tone, in favour of color, since tone names a meaning and this is a chart colour. It draws the same; tone still works until the next minor release. The bar writes data-size. Warns in development when given more than four parts."
           },
           {
             "version": "0.64.0",
@@ -9435,7 +9445,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "The field writes data-slot=\"autocomplete\" and data-size."
+            "note": "The field writes data-slot=\"autocomplete\" and data-size. The check fades out of the old option as it fades into the new one; every option keeps room for it, so labels truncate at the same edge."
           },
           {
             "version": "0.73.0",
@@ -16120,7 +16130,8 @@
         "@syncrobotic/button",
         "@syncrobotic/card",
         "@syncrobotic/progress",
-        "@syncrobotic/alert"
+        "@syncrobotic/alert",
+        "@syncrobotic/reveal"
       ],
       "files": [
         {
@@ -16136,7 +16147,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release."
+            "note": "Deprecated: state.tone, in favour of state.status, the kit's name for a robot's or a task's state. tone still works and draws the same until the next minor release. The blocked note folds shut when the block clears (Reveal)."
           },
           {
             "version": "0.53.0",
