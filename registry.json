@@ -6923,8 +6923,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "CommandShortcut is rounded-2xs (4 px), as a control 24 px or smaller is, and as Kbd; it was 8 px, nearly round at 20 px tall."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -11905,7 +11910,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`."
+            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`. The folded user row takes --h-md (44 px, as before)."
           },
           {
             "version": "0.73.0",

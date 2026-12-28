@@ -1,7 +1,8 @@
 // Fails CI on the design rules CONTRIBUTING.md lists under lint:rules, numbered there: focus, batteries, text views of
 // charts, graphs and maps, timers; in the kit also blue, shadows, ⋯ menus, scroll entrances, counts, white and black, the
-// stop's red, the focus ring's colour, disabled opacity and vibration. A fill alone is not a focus (bg-accent: 1.2:1).
-// Escapes: `focus-ring:`, `timer-ok:` within three lines above; `more-ok:`, `in-view-ok:`, `count-ok:` on the line above.
+// stop's red, the focus ring's colour, disabled opacity, vibration, green, a hand-written k, control heights by number and
+// exit curves. A fill alone is not a focus (bg-accent: 1.2:1). Escapes: `focus-ring:`, `timer-ok:` within three lines
+// above; `more-ok:`, `in-view-ok:`, `count-ok:`, `height-ok:` on the line above.
 // Field-edge contrast is a number, so it is a unit test (tests/unit/rules.test.ts).
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
 import { globSync, readFileSync } from "node:fs"
@@ -70,6 +71,8 @@ const BLUE_OK = [
 
 // The emergency stop: the one place solid red, and white on it, are drawn.
 const STOP_OK = ["shell/stop-button.tsx", "shell/slide-to-release.tsx"]
+// Green: a confirmation that comes and goes (a toast), and Document Editor's highlighter, a colour the writer picks.
+const GREEN_OK = ["ui/toast.tsx", "blocks/document-editor.tsx"]
 
 for (const file of ROOTS.flatMap(walk)) {
   const src = readFileSync(file, "utf8")
@@ -215,6 +218,25 @@ for (const file of ROOTS.flatMap(walk)) {
       // 17: one vibration pattern per safety moment, through feedback().
       if (!file.endsWith("lib/feedback.ts") && /\bnavigator\.vibrate\b/.test(line))
         fail(file, i + 1, "vibrate through feedback(name), never navigator.vibrate (design language, Touch and sound)")
+      // 18: green is a confirmation that comes and goes, never a state.
+      if (
+        !GREEN_OK.some((f) => file.endsWith(f)) &&
+        /(?<![\w-])(?:bg|text|ring|border|fill|stroke|outline|from|via|to)-success\b/.test(line)
+      )
+        fail(file, i + 1, "green only in a toast: a state is grey or the status it is (design language, Colour)")
+      // 19: numbers go through formatCount and formatNumber, which abbreviate by locale.
+      if (/\$\{[^}]*\}[kK]\b|\+\s*["'`][kK]["'`]/.test(line))
+        fail(file, i + 1, "no hand-written k: formatCount(n, { compact: true }) (design language, Type)")
+      // 20: a control's height is a token (--h-sm, --h-md, --h-lg), never a number.
+      if (/(?<![\w-])(?:min-|max-)?h-(?:9|10|11)(?![\w./-])/.test(line) && !above("height-ok"))
+        fail(
+          file,
+          i + 1,
+          "a control's height is a token, h-(--h-sm|md|lg); a `height-ok:` comment above says why not (design language, Spacing)",
+        )
+      // 21: leaving takes the exit curve.
+      if (/(?:closed|leave|exit)[\w\-[\]=]*:ease-\(--ease-standard\)/.test(line))
+        fail(file, i + 1, "an exit takes ease-(--ease-exit), not the standard curve (design language, Motion)")
     })
     // 10: a ⋯ menu is DropdownMenuMoreTrigger, not an Ellipsis icon in a hand-made trigger.
     if (!file.endsWith("ui/dropdown-menu.tsx"))

@@ -51,6 +51,9 @@ const pages = [
   const rows = new Map()
   /** @type {Map<string, string[]>} */
   const nested = new Map()
+  const small = new Map()
+  const inset = new Map()
+  const pinned = new Map()
   for (const u of pages) {
     const r = await p.goto(SITE + u, { waitUntil: "load" }).catch(() => null)
     if (!r || r.status() !== 200) continue
@@ -377,11 +380,87 @@ const pages = [
             break
           }
       }
-      return { toolbar, edges }
+      // A control 24 px or smaller keeps a square shape: --radius-2xs (4 px), unless it is round by nature.
+      /** @type {string[]} */
+      const tiny = []
+      for (const e of document.querySelectorAll(
+        `${CONTROL}, [role=checkbox], [role=radio], [role=switch], [role=slider], kbd, [data-slot=kbd]`,
+      )) {
+        if (!seen(e) || e.closest("svg")) continue
+        const r = e.getBoundingClientRect()
+        const rad = parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0
+        if (r.height > 24.5 || rad === 0 || rad >= Math.min(r.width, r.height) / 2 - 0.5) continue
+        if (Math.abs(rad - 4) > 0.5) tiny.push(`${sig(e)} is ${Math.round(r.height)} px tall with r${rad}`)
+      }
+      // rounded-[inherit] is for a child that fills its parent: set in, it needs outer - inset.
+      /** @type {string[]} */
+      const inherit = []
+      for (const e of document.querySelectorAll('[class*="rounded-[inherit]"]')) {
+        const a = e.parentElement
+        // Its own class, not a variant's (Avatar's outline is an ::after that inherits).
+        if (
+          !a ||
+          !e.classList.contains("rounded-[inherit]") ||
+          !seen(e) ||
+          !(parseFloat(getComputedStyle(e).borderTopLeftRadius) > 0)
+        )
+          continue
+        const r = e.getBoundingClientRect()
+        const o = a.getBoundingClientRect()
+        const d = Math.max(
+          r.left - o.left - a.clientLeft,
+          r.top - o.top - a.clientTop,
+          o.right - r.right - a.clientLeft,
+          o.bottom - r.bottom - a.clientTop,
+        )
+        if (d > 1) inherit.push(`${sig(e)} is ${Math.round(d)} px in from ${sig(a)}`)
+      }
+      return { toolbar, edges, tiny, inherit }
     })
+    // One row pins under the top bar: scrolled halfway, count the full-width rows stuck to the page's scroll.
+    const stuckRows = u.startsWith("/preview/")
+      ? await p.evaluate(async () => {
+          const room = document.documentElement.scrollHeight - innerHeight
+          if (room < 200) return []
+          scrollTo(0, room / 2)
+          await new Promise((r) => setTimeout(r, 300))
+          /** @type {Element[]} */
+          const rows = []
+          for (const e of document.body.querySelectorAll("*")) {
+            const s = getComputedStyle(e)
+            if (s.position !== "sticky" && s.position !== "fixed") continue
+            const r = e.getBoundingClientRect()
+            if (r.width < innerWidth * 0.4 || r.height === 0 || r.top > innerHeight / 3 || s.visibility === "hidden")
+              continue
+            if (s.position === "sticky" && Math.abs(r.top - (parseFloat(s.top) || 0)) > 1.5) continue
+            let inner = false
+            for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+              const o = getComputedStyle(a).overflowY
+              if (/auto|scroll|overlay/.test(o) && a.scrollHeight > a.clientHeight + 1) inner = true
+            }
+            if (inner || rows.some((x) => x.contains(e) || e.contains(x))) continue
+            rows.push(e)
+          }
+          scrollTo(0, 0)
+          return rows.map(
+            (e) =>
+              (e.getAttribute("data-slot") || e.tagName.toLowerCase()) +
+              " ." +
+              String(e.getAttribute("class") || "")
+                .split(/\s+/)
+                .slice(0, 5)
+                .join("."),
+          )
+        })
+      : []
+    // The bar itself is one of them; more than two is a second pinned row.
+    const pins = stuckRows.length > 2 ? [stuckRows.join(" + ")] : []
     for (const [map, list] of /** @type {const} */ ([
       [rows, look.toolbar],
       [nested, look.edges],
+      [small, look.tiny],
+      [inset, look.inherit],
+      [pinned, pins],
     ]))
       for (const k of list) {
         const at = map.get(k) || []
@@ -403,7 +482,24 @@ const pages = [
     console.log(
       `edge inside an edge (fill the field, or set the part apart by a hairline)\n   ${k}\n   e.g. ${at.join(" ")}`,
     )
-  console.log("toolbars", rows.size, "nested edges", nested.size)
+  for (const [k, at] of small)
+    console.log(`small control not r4 (24 px or smaller is rounded-2xs)\n   ${k}\n   e.g. ${at.join(" ")}`)
+  for (const [k, at] of inset)
+    console.log(`inherited radius on an inset child (it needs outer - inset)\n   ${k}\n   e.g. ${at.join(" ")}`)
+  for (const [k, at] of pinned)
+    console.log(`more than one row pinned under the top bar\n   ${k}\n   e.g. ${at.join(" ")}`)
+  console.log(
+    "toolbars",
+    rows.size,
+    "nested edges",
+    nested.size,
+    "small",
+    small.size,
+    "inset",
+    inset.size,
+    "pinned",
+    pinned.size,
+  )
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
   process.exit(found.size || square.size || rows.size || nested.size || stuck.length ? 1 : 0)
 })()

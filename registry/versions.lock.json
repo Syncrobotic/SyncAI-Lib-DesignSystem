@@ -416,8 +416,8 @@
     "hash": "503f615262e73369"
   },
   "command": {
-    "version": "0.64.0",
-    "hash": "150ae07c2c024311"
+    "version": "0.85.0",
+    "hash": "609e80fe2ba82a6f"
   },
   "item": {
     "version": "0.85.0",
@@ -673,7 +673,7 @@
   },
   "app-shell": {
     "version": "0.85.0",
-    "hash": "74772bc4ff774c69"
+    "hash": "7090e89aec51af44"
   },
   "top-bar-shell": {
     "version": "0.64.0",
