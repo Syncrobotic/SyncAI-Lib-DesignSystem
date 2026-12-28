@@ -2,7 +2,7 @@
 // rounded surface around it (padding at most half the outer radius) whose radius is more than outer - padding + 2.
 // That is the radius rule (outer = inner + padding) broken where it shows. Then square corners: a surface or a picture with
 // all four square, or a control whose hover fill is square, except table and grid rows, a side on the window's edge and a
-// part a rounded parent clips at its corner (Radius, #square). Needs the site running:
+// part a rounded parent clips at its corner (Radius). Needs the site running:
 //   npm run build && npm start   then   npm run check:radius   (SITE=http://localhost:3000 by default)
 const { chromium } = require("playwright")
 const fs = require("fs")
@@ -54,6 +54,7 @@ const pages = [
   const small = new Map()
   const inset = new Map()
   const pinned = new Map()
+  const joined = new Map()
   /** @type {string[]} */
   const shellOff = []
   for (const u of pages) {
@@ -417,7 +418,26 @@ const pages = [
         )
         if (d > 1) inherit.push(`${sig(e)} is ${Math.round(d)} px in from ${sig(a)}`)
       }
-      return { toolbar, edges, tiny, inherit }
+      // Controls that belong together sit in one track, 4 px apart: two drawn buttons butted edge to edge are a joined
+      // strip. A button laid over a field (a clear button) is positioned, not butted.
+      /** @type {string[]} */
+      const joined = []
+      const BUTTON = "button, a[data-slot=button]"
+      const drawn = (/** @type {Element} */ x) => {
+        const s = getComputedStyle(x)
+        return parseFloat(s.borderTopWidth) > 0 || s.backgroundColor !== "rgba(0, 0, 0, 0)" || s.boxShadow !== "none"
+      }
+      for (const e of document.querySelectorAll(BUTTON)) {
+        const n = e.nextElementSibling
+        if (!n || !n.matches(BUTTON) || !seen(e) || !seen(n)) continue
+        if ([e, n].some((x) => getComputedStyle(x).position === "absolute")) continue
+        const a = e.getBoundingClientRect()
+        const c = n.getBoundingClientRect()
+        const row = Math.abs(a.top - c.top) < 1 && Math.abs(a.height - c.height) < 1 && c.left - a.right < 0.5
+        const column = Math.abs(a.left - c.left) < 1 && Math.abs(a.width - c.width) < 1 && c.top - a.bottom < 0.5
+        if ((row || column) && (drawn(e) || drawn(n))) joined.push(`${sig(e)} + ${sig(n)}`)
+      }
+      return { toolbar, edges, tiny, inherit, joined }
     })
     // App shell: panels 8 px apart and from the edge, 16 px inside; folded, every link a 44 px square 12 px in.
     if (u === "/preview/app-shell") {
@@ -510,6 +530,7 @@ const pages = [
       [small, look.tiny],
       [inset, look.inherit],
       [pinned, pins],
+      [joined, look.joined],
     ]))
       for (const k of list) {
         const at = map.get(k) || []
@@ -537,6 +558,10 @@ const pages = [
     console.log(`inherited radius on an inset child (it needs outer - inset)\n   ${k}\n   e.g. ${at.join(" ")}`)
   for (const [k, at] of pinned)
     console.log(`more than one row pinned under the top bar\n   ${k}\n   e.g. ${at.join(" ")}`)
+  for (const [k, at] of joined)
+    console.log(
+      `buttons butted together (put them in one track, 4 px apart: ButtonGroup)\n   ${k}\n   e.g. ${at.join(" ")}`,
+    )
   for (const m of shellOff) console.log(m)
   console.log(
     "toolbars",
@@ -549,6 +574,8 @@ const pages = [
     inset.size,
     "pinned",
     pinned.size,
+    "joined",
+    joined.size,
   )
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
   process.exit(
@@ -559,6 +586,7 @@ const pages = [
       small.size ||
       inset.size ||
       pinned.size ||
+      joined.size ||
       shellOff.length ||
       stuck.length
       ? 1

@@ -47,6 +47,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Fixed
 
+- **`button-group`, `slider`, `page-header`, `breadcrumb`, `graph`, `citations`, `reveal` 0.85.0:** every target is 44 × 44 on touch, as the accessibility rules say; with a mouse nothing changes. A ButtonGroup's track grows to 52 on a coarse pointer, so each part (Geo Map's, Point Cloud's and Robot Model's view controls among them) is 44, not 36. A slider's thumb, a linked Page Header pill, a short breadcrumb and Graph's and Citations' links take an invisible hit area, never narrower than 44; they look the same. Reveal lets content show 12 px past its edge (was 4), so a checkbox at the edge keeps its target (Scope Picker); while it folds, the top of the next line can show faintly for a moment.
 - **`streaming-chart` 0.85.0:** when readings stop, the plot dims to half beside No new data, as Point Cloud and Attitude do, so an old line is not read as now. Before, only the status line changed.
 - **`command` 0.85.0:** CommandShortcut was `rounded-xs` (8 px) at 20 px tall, nearly round; it is `rounded-2xs` (4 px), as every control 24 px or smaller and as Kbd.
 - **`syncrobotic-theme` 0.85.0:** in high contrast, `--edge` (the edge of a float: Dock, Tray, a sheet, a map's floating list) was 55 % black or white, so over a dark map or a video it nearly vanished, though high contrast promises nothing translucent. It is opaque now, the colour it was over the float: `#737373` in light, `#949496` in dark. The DTCG token files follow.

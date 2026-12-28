@@ -21,6 +21,8 @@ export function ButtonGroup({
         // A track like SegmentedControl's: one edge, 4 px in, the parts rounded inside it and 4 px apart, never a
         // squared inner corner. The strip is as tall (or, vertical, as wide) as one of its buttons alone.
         "flex w-fit gap-1 rounded-sm p-1 ring-1 ring-border ring-inset",
+        // On touch the 4 px padding sits outside the height token, so each part is a full 44 px button, not 36.
+        "any-pointer-coarse:box-content",
         "*:relative *:rounded-xs *:focus-visible:z-10",
         // The part draws 8 px smaller; its hit area reaches the track's edge, so a finger still gets the full size.
         "*:after:absolute *:after:-inset-1 *:after:content-['']",

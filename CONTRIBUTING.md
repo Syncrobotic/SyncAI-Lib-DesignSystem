@@ -45,9 +45,11 @@ npm run check:radius     # with the site running (npm start): nested corners fol
                          # corner is square but table rows and a side on the window's edge, on the home page, the
                          # foundation pages, every component page and every block preview; also a toolbar of two
                          # heights, an edge inside an edge, a small control not rounded-2xs, an inset child with
-                         # rounded-[inherit], a second pinned row, and App Shell's inset panel and folded links
+                         # rounded-[inherit], a second pinned row, buttons butted together outside a track, and
+                         # App Shell's inset panel and folded links
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
-                         # an action rail's top bar stays one row, and no text moves when Geist replaces its fallback
+                         # an action rail's top bar stays one row, every target in an example or block preview is
+                         # 44 × 44 to a finger, and no text moves when Geist replaces its fallback
 node scripts/check-scroll.cjs  # with the site running: a docs link followed from far down a page opens the next at its top
 npm run check:a11y       # with the site running: axe on every docs page and block preview, dark and light
 ```
