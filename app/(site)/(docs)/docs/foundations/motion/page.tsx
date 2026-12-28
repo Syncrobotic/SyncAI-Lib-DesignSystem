@@ -181,9 +181,9 @@ export default function MotionPage() {
       </Section>
 
       <Section
-        id="docs-home"
-        title="The docs home"
-        lead="One exception, and it is not for products. This site's home page is a showcase: there, and nowhere else, sections enter as they scroll into view. Every product screen keeps the rule: movement only marks a change of state."
+        id="marketing"
+        title="Marketing pages"
+        lead="One exception, and it is not for products. A marketing page, such as this site's home page, is a showcase: there sections may enter as they scroll into view. Every product screen keeps the rule: movement only marks a change of state."
       >
         <TokenTable
           head={["Part", "How", "Tokens"]}

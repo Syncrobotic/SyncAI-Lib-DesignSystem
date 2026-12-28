@@ -66,7 +66,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 - Between pages only the content moves (old fades out at --motion-fast; new fades in with an 8 px rise at --motion-base). A view transition blocks clicks while it runs, so the root is never snapshotted (`:root { view-transition-name: none }`, `::view-transition { pointer-events: none }`) and the stop and the island are never inside one.
 - Every enter has an exit (`usePresence` keeps leaving items mounted). Loops only for waiting: the Spinner, the skeleton's breath and the caret. Reduced motion: opacity only, loops stop.
 - Content that appears or leaves in place folds (`Reveal`) or follows its height (`AnimatedHeight`), never jumps; a view swap (tabs, chart or table, list or detail, a filter's results) replaces content at once, with no height animation.
-- Only the docs site's home page may enter sections on scroll (a 24 px rise and fade over `--motion-sheet`, 60 ms apart, once, nothing under reduced motion). A product screen never animates on scroll; live data moves because the data changed.
+- Only a marketing page (the docs site's home page, a `marketing-*` block) may enter sections on scroll (a 24 px rise and fade over `--motion-sheet`, 60 ms apart, once, nothing under reduced motion). A product screen never animates on scroll; live data moves because the data changed. Watching what is on screen to pause off-screen work is not an entrance (an `in-view-ok:` comment says so).
 
 ## Touch and sound
 
@@ -88,7 +88,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 ## Permissions and data states
 
 - Permission strings decide, never a role's name (`PermissionGate` with `can` and `permission`). Hidden for what the viewer can never have here; disabled with a reason (who can grant it) for what they could be given; read-only for values they may read; forbidden for a region; a no-access page for a page; not found (404) for a record in another tenant, so its existence is never confirmed.
-- Every fetched region is one `DataState`: loading, empty, error, forbidden, stale or ready, picked by `dataStateOf`. Empty only when the server's `total` is 0; counts come from `total`, never `items.length`. An error's copy comes from its code, never its message. A failed refresh with data in hand is stale: keep the content under a notice.
+- Every fetched region is one `DataState`: loading, empty, error, forbidden, stale or ready, picked by `dataStateOf`. Empty only when the server's `total` is 0; counts come from `total`, never `items.length` (a list that is always whole may count its length, with a `count-ok:` comment saying so). An error's copy comes from its code, never its message. A failed refresh with data in hand is stale: keep the content under a notice.
 - A server-paged list keeps `page`, `limit`, `sortBy`, `order`, `search` in the URL (`useListQuery`); a new search or sort goes back to page 1. A sensitive action refused with a step-up code waits for `StepUpDialog` and runs after it (`useStepUp`).
 
 ## Accessibility
