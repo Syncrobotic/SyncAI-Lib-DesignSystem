@@ -45,27 +45,41 @@ const pages = [
   /** @type {Map<string, string[]>} */
   const square = new Map()
   let n = 0
+  /** @type {string[]} */
+  const stuck = []
   for (const u of pages) {
     const r = await p.goto(SITE + u, { waitUntil: "load" }).catch(() => null)
     if (!r || r.status() !== 200) continue
     n++
-    // Examples draw only once scrolled near (WhenNear), so walk the page down until it stops growing, then back to the top.
-    await p.evaluate(async () => {
-      const wait = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms))
-      for (let pass = 0, last = -1; pass < 4 && last !== document.querySelectorAll("*").length; pass++) {
-        last = document.querySelectorAll("*").length
-        for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
-          scrollTo(0, y)
-          await wait(100)
+    // Examples draw only once scrolled near: each one waiting carries data-when-near="pending" (WhenNear, BlockFrame).
+    // Bring the first still waiting into view until none is; a page with none is not scrolled. One that never draws
+    // fails the check, so nothing goes unmeasured quietly.
+    const draw = () =>
+      p.evaluate(async () => {
+        const wait = (/** @type {number} */ ms) => new Promise((r) => setTimeout(r, ms))
+        const until = Date.now() + 20000
+        let next
+        let moved = false
+        while ((next = document.querySelector("[data-when-near=pending]")) && Date.now() < until) {
+          next.scrollIntoView({ block: "center" })
+          moved = true
+          await wait(50)
         }
-        await wait(400)
-      }
-      scrollTo(0, 0)
-      // The site header fades its scrolled fill out; measure once it has, not halfway.
-      await wait(50)
-      const running = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
-      await Promise.race([Promise.allSettled(running.map((a) => a.finished)), wait(1000)])
-    })
+        if (!moved) return 0
+        scrollTo(0, 0)
+        // The site header fades its scrolled fill out; measure once it has, not halfway.
+        await wait(50)
+        const running = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        await Promise.race([Promise.allSettled(running.map((a) => a.finished)), wait(1000)])
+        return document.querySelectorAll("[data-when-near=pending]").length
+      })
+    let waiting = await draw()
+    // An example that missed its moment (4 of 243 pages in one run on a dev server) draws after a reload.
+    if (waiting) {
+      await p.reload({ waitUntil: "load" })
+      waiting = await draw()
+    }
+    if (waiting) stuck.push(`${u} (${waiting})`)
     await p.waitForTimeout(400)
     const hits = await p.evaluate(() => {
       const cs = (/** @type {Element} */ e) => getComputedStyle(e)
@@ -266,5 +280,6 @@ const pages = [
       `inner r${v.ri} in outer r${v.ro}, gap ${v.gap} → inner should be ≤ ${v.want}\n   ${v.inner}\n   in ${v.outer}\n   e.g. ${v.pages.join(" ")}`,
     )
   await b.close()
-  process.exit(found.size || square.size ? 1 : 0)
+  if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
+  process.exit(found.size || square.size || stuck.length ? 1 : 0)
 })()
