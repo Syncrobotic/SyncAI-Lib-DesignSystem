@@ -31,7 +31,7 @@ describe("highlight", () => {
   })
 
   it("keeps a pair it does not know, and drops the span of a token in the code's own colour", () => {
-    const pre = '<pre><code><span class="line"><span style="--shiki-light:#0E1116;--shiki-dark:#F0F3F6"> x </span>'
+    const pre = '<pre><code><span class="line"><span style="--shiki-light:#010409;--shiki-dark:#FFFFFF"> x </span>'
     const odd = '<span style="--shiki-light:#123456;--shiki-dark:#654321">y</span>'
     expect(
       compact(`${pre}${odd}<span style="--shiki-light:#A0111F;--shiki-dark:#FF9492">z</span></span></code></pre>`),

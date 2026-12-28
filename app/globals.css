@@ -171,7 +171,7 @@ html {
   --shiki-dark: #91cbff;
 }
 .code .hf {
-  --shiki-light: #622cbc;
+  --shiki-light: #512598;
   --shiki-dark: #dbb7ff;
 }
 .code .ht {
@@ -183,8 +183,12 @@ html {
   --shiki-dark: #ffb757;
 }
 .code .hm {
-  --shiki-light: #66707b;
-  --shiki-dark: #bdc4cc;
+  --shiki-light: #59636e;
+  --shiki-dark: #9198a1;
+}
+.code .hj {
+  --shiki-light: #023b95;
+  --shiki-dark: #72f088;
 }
 
 /* The icon gallery's tiles (site/icon-gallery.tsx), a few hundred to a page: their classes are written once here rather

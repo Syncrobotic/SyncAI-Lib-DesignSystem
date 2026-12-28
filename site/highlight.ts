@@ -2,20 +2,21 @@ import { codeToHtml } from "shiki"
 
 // shiki writes both themes' colours on every token: `<span style="--shiki-light:#A0111F;--shiki-dark:#FF9492">`, 56
 // bytes before the word, and a page carries its HTML twice (the markup and the React payload). The two GitHub themes
-// colour code with eight pairs, so each pair is a class instead (app/globals.css sets its two variables), and a token in
+// colour code with nine pairs, so each pair is a class instead (app/globals.css sets its two variables), and a token in
 // the code's own colour, the pre's, loses its span: the line it sits in draws it in that colour already. The same
 // pixels in half the bytes; a pair not in this list keeps its style attribute.
 const pairs: Record<string, string> = {
   "A0111F FF9492": "hk",
   "032563 ADDCFF": "hs",
   "023B95 91CBFF": "hc",
-  "622CBC DBB7FF": "hf",
+  "512598 DBB7FF": "hf",
   "024C1A 72F088": "ht",
   "702C00 FFB757": "hv",
-  "66707B BDC4CC": "hm",
+  "59636E 9198A1": "hm",
+  "023B95 72F088": "hj",
 }
 /** The code's own colour, which the `<pre>` sets. */
-const PLAIN = "0E1116 F0F3F6"
+const PLAIN = "010409 FFFFFF"
 
 /** shiki's HTML with its token colours as classes (see `pairs`). */
 export function compact(html: string) {
