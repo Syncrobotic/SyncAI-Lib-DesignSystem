@@ -47,6 +47,10 @@ const pages = [
   let n = 0
   /** @type {string[]} */
   const stuck = []
+  /** @type {Map<string, string[]>} */
+  const rows = new Map()
+  /** @type {Map<string, string[]>} */
+  const nested = new Map()
   for (const u of pages) {
     const r = await p.goto(SITE + u, { waitUntil: "load" }).catch(() => null)
     if (!r || r.status() !== 200) continue
@@ -271,6 +275,119 @@ const pages = [
       if (at.length < 3 && !at.includes(u)) at.push(u)
       square.set(k, at)
     }
+    const look = await p.evaluate(() => {
+      const sig = (/** @type {Element} */ e) =>
+        (e.getAttribute("data-slot") || e.tagName.toLowerCase()) +
+        " ." +
+        String(e.getAttribute("class") || "")
+          .split(/\s+/)
+          .slice(0, 6)
+          .join(".")
+      const seen = (/** @type {Element} */ e) => {
+        const r = e.getBoundingClientRect()
+        const s = getComputedStyle(e)
+        return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && +s.opacity !== 0
+      }
+      const FIELD =
+        "input:not([type=checkbox],[type=radio],[type=range],[type=hidden],[type=file],[type=color]), textarea, [role=combobox], [data-slot=select-trigger]"
+      const CONTROL = `button, a[data-slot=button], select, ${FIELD}`
+      /** @type {string[]} */
+      const toolbar = []
+      // A toolbar is one height: a row with a field in it, every control beside the field as tall as the field's box.
+      // A single-line field: a text box that grows is not a toolbar's.
+      for (const f of document.querySelectorAll(FIELD.replace(", textarea", ""))) {
+        if (!seen(f) || f.closest("[data-radix-popper-content-wrapper], [role=dialog], [role=grid], table")) continue
+        const fr = f.getBoundingClientRect()
+        // The field's box: an input group, or the outermost wrapper as tall as the field with no other control in it.
+        let box = f.closest("[data-slot=input-group], [data-slot=autocomplete]") || f
+        for (
+          let a = box.parentElement;
+          a &&
+          Math.abs(a.getBoundingClientRect().height - fr.height) <= 1 &&
+          ![...a.querySelectorAll(CONTROL)].some((c) => !box.contains(c) && seen(c));
+          a = a.parentElement
+        )
+          box = a
+        const row = box.parentElement
+        if (!row) continue
+        const rs = getComputedStyle(row)
+        if (!/flex/.test(rs.display) || rs.flexDirection !== "row") continue
+        const h = box.getBoundingClientRect().height
+        const mid = fr.top + fr.height / 2
+        for (const c of row.children) {
+          if (c === box || !seen(c)) continue
+          // Not a native select kept for forms, hidden behind its trigger.
+          const shown = (/** @type {Element} */ x) =>
+            seen(x) && !x.closest("[aria-hidden=true]") && x.getBoundingClientRect().height >= 12
+          const own = c.matches(CONTROL) ? [c].filter(shown) : [...c.querySelectorAll(CONTROL)].filter(shown)
+          const ctrl = own.length === 1 ? own[0] : null
+          if (!ctrl) continue
+          const cr = ctrl.getBoundingClientRect()
+          if (Math.abs(cr.top + cr.height / 2 - mid) > h / 2) continue // wrapped to another line
+          if (Math.abs(cr.height - h) > 1)
+            toolbar.push(
+              `${sig(ctrl)} is ${Math.round(cr.height)} px beside a ${Math.round(h)} px field in ${sig(row)}`,
+            )
+        }
+      }
+      /** @type {string[]} */
+      const edges = []
+      // One edge per surface: an outlined part (a surface, or a field) never sits inside an outlined surface.
+      const outlined = (/** @type {Element} */ e) => {
+        const s = getComputedStyle(e)
+        const sides = ["top", "right", "bottom", "left"].filter(
+          (k) =>
+            parseFloat(s.getPropertyValue(`border-${k}-width`)) > 0 &&
+            s.getPropertyValue(`border-${k}-style`) !== "none" &&
+            !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(s.getPropertyValue(`border-${k}-color`)),
+        ).length
+        const ring = /rgba?\((?!0, 0, 0, 0\))[^)]*\)\s+0px\s+0px\s+0px\s+[1-9]/.test(s.boxShadow)
+        return sides >= 3 || ring
+      }
+      // The page, and a viewport (a map, a 3D view), whose chrome floats on it as on a page.
+      const PAGE =
+        "[data-slot=example-stage], main, [data-slot=sidebar-inset], body, [data-slot=robot-map], [data-slot=geo-map], [data-slot=point-cloud-view], [data-slot=robot-model-frame], .bg-map"
+      // A kit part (the docs site's own frames have no data-slot), not a control, a picture or a round knob. An attached
+      // file is a chip, like a thumbnail: it keeps its outline inside the composer that holds it.
+      const surface = (/** @type {Element} */ e) => {
+        const r = e.getBoundingClientRect()
+        return (
+          r.width >= 96 &&
+          r.height >= 40 &&
+          !e.matches(
+            CONTROL +
+              ", a, label, img, video, canvas, svg, [data-slot=thumbnail], [data-slot=avatar], [data-slot=attachment]",
+          ) &&
+          !/9999px|50%/.test(getComputedStyle(e).borderTopLeftRadius) &&
+          outlined(e)
+        )
+      }
+      for (const e of document.body.querySelectorAll("*")) {
+        if (
+          !seen(e) ||
+          e.matches(PAGE) ||
+          e.closest("[data-radix-popper-content-wrapper], [role=dialog], [role=alertdialog]")
+        )
+          continue
+        const isField = e.matches(FIELD) || /^(input-group|autocomplete)$/.test(e.getAttribute("data-slot") ?? "")
+        if (!(isField ? outlined(e) : surface(e))) continue
+        for (let a = e.parentElement; a && !a.matches(PAGE); a = a.parentElement)
+          if (surface(a)) {
+            if (a.hasAttribute("data-slot")) edges.push(`${sig(e)} inside ${sig(a)}`)
+            break
+          }
+      }
+      return { toolbar, edges }
+    })
+    for (const [map, list] of /** @type {const} */ ([
+      [rows, look.toolbar],
+      [nested, look.edges],
+    ]))
+      for (const k of list) {
+        const at = map.get(k) || []
+        if (at.length < 3 && !at.includes(u)) at.push(u)
+        map.set(k, at)
+      }
   }
   console.log("pages checked", n, "distinct issues", found.size, "square corners", square.size)
   for (const [k, at] of square)
@@ -280,6 +397,13 @@ const pages = [
       `inner r${v.ri} in outer r${v.ro}, gap ${v.gap} → inner should be ≤ ${v.want}\n   ${v.inner}\n   in ${v.outer}\n   e.g. ${v.pages.join(" ")}`,
     )
   await b.close()
+  for (const [k, at] of rows)
+    console.log(`toolbar of two heights (every control --h-md beside a field)\n   ${k}\n   e.g. ${at.join(" ")}`)
+  for (const [k, at] of nested)
+    console.log(
+      `edge inside an edge (fill the field, or set the part apart by a hairline)\n   ${k}\n   e.g. ${at.join(" ")}`,
+    )
+  console.log("toolbars", rows.size, "nested edges", nested.size)
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
-  process.exit(found.size || square.size || stuck.length ? 1 : 0)
+  process.exit(found.size || square.size || rows.size || nested.size || stuck.length ? 1 : 0)
 })()

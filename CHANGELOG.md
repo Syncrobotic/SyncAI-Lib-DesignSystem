@@ -42,9 +42,12 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`alert`, `item`, `marker`, `toast`, `attachment`, `autocomplete`, `description-list`, `file-type`, `freshness-stamp`, `message`, `scrollspy`, `stepper`, `theme-toggle` 0.85.0:** the root writes each look option as a data attribute, the default included: `data-tone` (Alert, Toast), `data-variant` (Item, Attachment, Description List, File Type, Freshness Stamp, Scrollspy, Theme Toggle), `data-size` (Autocomplete, File Type, Stepper), `data-status` (Marker, MarkerRow) and `data-align` (Marker, Message, Stepper). Autocomplete's field gets `data-slot="autocomplete"`. Nothing changes on screen.
 
 - **CI:** `check:radius` also finds square corners: a surface or a picture with all four square, or a control whose hover fill is square. Table and grid rows, a side on the window's edge and a part its rounded parent clips are left alone, as the Radius page says. It scrolls each page through first, so examples drawn only when near are checked too. The docs index's foundation sheet is framed and rounded, and the Color page's neutrals are a mosaic of rounded swatches.
+- **CI:** `check:radius` also finds a toolbar of two heights (a control beside a field that is not the field's height) and an edge inside an edge (an outlined part inside an outlined kit surface); attached files are chips and keep their outline. `lint:rules` adds three rules in the kit: blue (`info`) only in the parts the design language names, no shadow but `shadow-float` and `shadow-overlay`, and a ⋯ menu is `DropdownMenuMoreTrigger` (or a `more-ok:` comment says why not). Unit tests pin the glove and compact heights, the page transition's ignored pointer, and the top bar that is invisible at the top and floats once the page scrolls.
+- **`evidence-panel`, `heartbeat-strip` 0.85.0:** new `bare`: inside a card or panel the evidence is set apart by a dashed hairline above, and the heartbeat table draws no edge, so edges never nest.
 
 ### Fixed
 
+- **`users-audit-log`, `sparkline-table`, `device-enrolment` 0.85.0:** Export was 36 px beside a 44 px search field; it is the field's height now. Sparkline Table's rows and Device Enrolment's evidence each had an edge inside their card; they sit bare, so the card is their one edge.
 - **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
 - **`fleet-table` 0.85.0:** Remove from fleet acted at once. It now asks first in an AlertDialog that names the robot, as the choosing guide puts a removal; Keep robot removes nothing. New labels `removeTitle`, `removeBody`, `removeConfirm` and `keep` (also in `labels-zh-tw` 0.85.0).
 - **`project-members` 0.85.0:** removing a member said nothing. A toast now names who was removed and, given `onRestore`, offers Undo, as `users-roles` does. New label `undo`. Mount a Toaster once in your app.
@@ -59,6 +62,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
+- **`agent-skill` 0.85.0:** blue is also a message's info tone (Alert, Banner), beside a bounded process someone is waiting on.
 - **Radius foundation:** a section on the two places a corner may be square, the window's edge and table rows. **`agent-skill` 0.85.0** says the same in the design language.
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
 - **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.

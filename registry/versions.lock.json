@@ -292,8 +292,8 @@
     "hash": "4574d8cffd8344cf"
   },
   "evidence-panel": {
-    "version": "0.64.0",
-    "hash": "88100b0868cc5a90"
+    "version": "0.85.0",
+    "hash": "05b9fb7cb642b67d"
   },
   "desired-state": {
     "version": "0.64.0",
@@ -301,7 +301,7 @@
   },
   "heartbeat-strip": {
     "version": "0.85.0",
-    "hash": "e12d2b70e205118d"
+    "hash": "1fb7bd12f3332d0f"
   },
   "scope-picker": {
     "version": "0.73.0",
@@ -681,7 +681,7 @@
   },
   "action-rail-shell": {
     "version": "0.85.0",
-    "hash": "7869fe0ff44a712b"
+    "hash": "9db7c8092b219e51"
   },
   "console-overview": {
     "version": "0.73.0",
@@ -757,11 +757,11 @@
   },
   "document-editor": {
     "version": "0.85.0",
-    "hash": "51ab105eab0f7ac8"
+    "hash": "f2f0b84260d7b6c3"
   },
   "page-editor": {
     "version": "0.85.0",
-    "hash": "a20f890736a0cba3"
+    "hash": "109574a0ff668cf7"
   },
   "record-form-demo": {
     "version": "0.64.0",
@@ -785,7 +785,7 @@
   },
   "agent-skill": {
     "version": "0.85.0",
-    "hash": "4e4bc45426a6bb2b"
+    "hash": "9d03486f593e0690"
   },
   "line-chart-telemetry": {
     "version": "0.79.0",
@@ -832,8 +832,8 @@
     "hash": "b122385fc11246cc"
   },
   "sparkline-table": {
-    "version": "0.64.0",
-    "hash": "4718beba712af0ba"
+    "version": "0.85.0",
+    "hash": "27522bfa46cb8eb2"
   },
   "status-tracker-uptime": {
     "version": "0.85.0",
@@ -985,7 +985,7 @@
   },
   "users-audit-log": {
     "version": "0.85.0",
-    "hash": "b4e83ab558d1567e"
+    "hash": "0eb97107252193bf"
   },
   "users-audit-log-demo": {
     "version": "0.64.0",
@@ -993,7 +993,7 @@
   },
   "device-enrolment": {
     "version": "0.85.0",
-    "hash": "b325b63b9a9b84b6"
+    "hash": "6708c26634cf2b36"
   },
   "device-enrolment-demo": {
     "version": "0.64.0",

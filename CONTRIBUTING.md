@@ -43,7 +43,8 @@ npm run test:stories     # every story, dark and light: screenshot against its b
 npm run test:registry    # every item installed into a fresh Next.js app, type-checked and built; then form on zod 3
 npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, and no
                          # corner is square but table rows and a side on the window's edge, on the home page, the
-                         # foundation pages, every component page and every block preview
+                         # foundation pages, every component page and every block preview; also a toolbar of two
+                         # heights and an edge inside an edge
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
                          # and no text moves when Geist replaces its fallback
 node scripts/check-scroll.cjs  # with the site running: a docs link followed from far down a page opens the next at its top
@@ -69,7 +70,7 @@ Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, wit
 - Loops only while waiting: the Spinner, the skeleton's breath and the caret (no `animate-pulse`, `ping` or `bounce`).
 - Icons are 16, 20 or 24 px (`size-4`, `size-5`, `size-6`) with a 2 px stroke; an icon beside a label is 8 px from it (`gap-2`), except inside a 24 px Badge.
 - A registry file that uses hooks or handlers starts with `"use client"` (`lint:registry`).
-- `lint:rules`: `outline-none` only with a visible focus in its place (or a `// focus-ring:` comment saying where focus shows), and never beside `focus-visible:outline-*` (Tailwind 4 cancels the ring); a battery warns below 15 % and has no `critical`; a chart block with axes has a table view, a graph block a `GraphList`, a map block its list; a registry timer keeps its handle and is cleared on unmount (or a `// timer-ok:` comment says why it outlives the component).
+- `lint:rules`: `outline-none` only with a visible focus in its place (or a `// focus-ring:` comment saying where focus shows), and never beside `focus-visible:outline-*` (Tailwind 4 cancels the ring); a battery warns below 15 % and has no `critical`; a chart block with axes has a table view, a graph block a `GraphList`, a map block its list; a registry timer keeps its handle and is cleared on unmount (or a `// timer-ok:` comment says why it outlives the component); in the kit, blue (`info`) only in the parts the design language names, no shadow but `shadow-float` and `shadow-overlay`, and a ⋯ menu is `DropdownMenuMoreTrigger` (or a `more-ok:` comment above it says why not).
 - No native number input; use `NumberField`.
 - Numbers go through `@syncrobotic/format-number`: `formatCount` for a count, `formatNumber` for any other number, both English when no locale is given (`lint:numbers` bans `.toLocaleString(` and a second `Intl.NumberFormat` in the registry).
 - Icons only from the icon set (`site/icons.ts`, browsable at `/icons`), one meaning per icon. A new icon is a new entry there, with its meaning.

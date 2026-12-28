@@ -4682,8 +4682,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "New `bare`: inside a card or panel, a dashed hairline above instead of a frame of its own."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4761,7 +4766,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged. New `bare`: inside a card, the table view draws no edge of its own."
           },
           {
             "version": "0.64.0",
@@ -12142,7 +12147,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same."
+            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same. A comment marks the phone ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.83.0",
@@ -13672,7 +13677,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px."
+            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px. A comment marks the toolbar's ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.74.0",
@@ -13731,7 +13736,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse."
+            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse. A comment marks the toolbar's ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.75.0",
@@ -14132,7 +14137,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: square corners only on the window's edge and in table rows, grouped controls in one track; tone=\"danger\" for destructive; EmptyState and SectionHeader sizes md and sm; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs match code."
+            "note": "Docs: square corners only on the window edge and in table rows; grouped controls in one track; tone=\"danger\" for destructive; EmptyState and SectionHeader sizes md and sm; 24 px mouse targets where 36 would cover a neighbour; state options are data attributes; blue also for info Alert and Banner."
           },
           {
             "version": "0.81.0",
@@ -15076,10 +15081,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "The rows sit bare in the card, so the card is their one edge."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -17871,7 +17881,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different. Export is the same height as the search field beside it."
           },
           {
             "version": "0.73.0",
@@ -18015,7 +18025,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different. Evidence sits bare in the review card, set apart by a dashed hairline."
           },
           {
             "version": "0.73.0",
