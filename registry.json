@@ -21,7 +21,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Comments only, no value changed: warning text reaches 4.6:1 on a selected row, not 4.8; high-contrast status colours on --accent reach 5.5:1, not 7:1; the brand layer lists all five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px."
+            "note": "High contrast: --edge is opaque (#737373 light, #949496 dark), so a float keeps its edge over a map or video. Comments only: warning text 4.6:1 on a selected row; high-contrast status on --accent 5.5:1; all five brand tokens listed; a field on a card is filled; chart Other 3:1; glove stop 64 px."
           },
           {
             "version": "0.84.0",

@@ -1,8 +1,6 @@
-// Fails CI on the design rules CONTRIBUTING.md lists under lint:rules: 1 focus never removed, 2 no `outline-none` beside
-// `focus-visible:outline-*` (Tailwind 4 cancels the ring), 3 a battery warns below 15 % and never turns danger, 4–6 charts,
-// graphs and maps keep a text view, 7 a timer keeps its handle; in the kit, 8 blue only where BLUE_OK says, 9 only
-// shadow-float and shadow-overlay, 10 a ⋯ menu is DropdownMenuMoreTrigger, 11 only marketing blocks act on scrolling into
-// view, 12 a count is the server's total, not a list's length. A fill alone is not a focus (bg-accent: 1.2:1).
+// Fails CI on the design rules CONTRIBUTING.md lists under lint:rules, numbered there: focus, batteries, text views of
+// charts, graphs and maps, timers; in the kit also blue, shadows, ⋯ menus, scroll entrances, counts, white and black, the
+// stop's red, the focus ring's colour, disabled opacity and vibration. A fill alone is not a focus (bg-accent: 1.2:1).
 // Escapes: `focus-ring:`, `timer-ok:` within three lines above; `more-ok:`, `in-view-ok:`, `count-ok:` on the line above.
 // Field-edge contrast is a number, so it is a unit test (tests/unit/rules.test.ts).
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
@@ -69,6 +67,9 @@ const BLUE_OK = [
   "ui/geo-map.tsx",
   "ui/robot-map.tsx",
 ]
+
+// The emergency stop: the one place solid red, and white on it, are drawn.
+const STOP_OK = ["shell/stop-button.tsx", "shell/slide-to-release.tsx"]
 
 for (const file of ROOTS.flatMap(walk)) {
   const src = readFileSync(file, "utf8")
@@ -182,6 +183,38 @@ for (const file of ROOTS.flatMap(walk)) {
           i + 1,
           "a count is the server's `total`, not a list's length (design language, Permissions and data states); a `count-ok:` comment above says why this list is all of it",
         )
+      const stop = STOP_OK.some((f) => file.endsWith(f))
+      // 13: white and black are not tokens: --thumb, --letterbox, --float and the rest say what they are for.
+      if (!stop && /(?<![\w-])(?:bg|text|border|ring|fill|stroke|outline|from|via|to)-(?:white|black)\b/.test(line))
+        fail(
+          file,
+          i + 1,
+          "no white or black: use the token for the job (--thumb, --letterbox, --float; design language, Colour)",
+        )
+      // 14: solid red is the emergency stop only.
+      if ((!stop && /(?<![\w-])bg-stop(?:-deep)?\b/.test(line)) || /(?<![\w-])bg-destructive\b/.test(line))
+        fail(
+          file,
+          i + 1,
+          'solid red is the emergency stop only; a destructive action is tone="danger" (design language, Colour)',
+        )
+      // 15: the focus ring is --ring, so focus never looks like a status.
+      for (const m of line.matchAll(/\bfocus(?:-visible)?:(?:ring|outline)-([a-z][\w-]*)/g))
+        if (!/^(?:ring|offset-\d+|none|solid|dashed|inset|hidden)$/.test(m[1]))
+          fail(file, i + 1, `\`${m[0]}\`: the focus ring is \`ring\` (design language, Colour)`)
+      // 16: disabled words stay readable: a muted fill or text-disabled, never opacity.
+      for (const m of line.matchAll(
+        /\b(?:disabled|aria-disabled|data-disabled|group-disabled|peer-disabled)[\w\-[\]=/]*:opacity-(\d+)/g,
+      ))
+        if (m[1] !== "100")
+          fail(
+            file,
+            i + 1,
+            "never opacity on a disabled control: bg-muted text-muted-foreground or text-disabled (design language, Colour)",
+          )
+      // 17: one vibration pattern per safety moment, through feedback().
+      if (!file.endsWith("lib/feedback.ts") && /\bnavigator\.vibrate\b/.test(line))
+        fail(file, i + 1, "vibrate through feedback(name), never navigator.vibrate (design language, Touch and sound)")
     })
     // 10: a ⋯ menu is DropdownMenuMoreTrigger, not an Ellipsis icon in a hand-made trigger.
     if (!file.endsWith("ui/dropdown-menu.tsx"))

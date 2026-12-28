@@ -54,3 +54,20 @@ describe("page transitions", () => {
     expect(block(css, "::view-transition")).toMatchObject({ "pointer-events": "none" })
   })
 })
+
+describe("high contrast", () => {
+  const css = readFileSync("registry/syncrobotic/styles/syncrobotic-theme.css", "utf8")
+  // A scrim dims what is behind a modal: being see-through is its job.
+  const SEE_THROUGH = ["--scrim"]
+  for (const selector of ['[data-contrast="more"]', '[data-contrast="more"] .dark']) {
+    it(`${selector}: nothing translucent`, () => {
+      for (const [name, value] of Object.entries(block(css, selector))) {
+        if (SEE_THROUGH.includes(name) || !name.startsWith("--")) continue
+        const alpha = value.match(/\/\s*([\d.]+)(%?)\s*\)/)
+        const a = alpha ? Number(alpha[1]) / (alpha[2] ? 100 : 1) : 1
+        expect(a, `${name}: ${value}`).toBe(1)
+        expect(value, name).not.toMatch(/transparent|#[\da-f]{8}\b/i)
+      }
+    })
+  }
+})

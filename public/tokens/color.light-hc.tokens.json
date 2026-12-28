@@ -159,7 +159,7 @@
     },
     "edge": {
       "$type": "color",
-      "$value": "#0000008c"
+      "$value": "#737373"
     },
     "chart-1": {
       "$type": "color",
