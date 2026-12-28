@@ -94,7 +94,7 @@ const pages = [
     // invisible hit area counts. Not counted: words in a line of text, a dense strip beside its full-size arrows, a
     // Data Grid heading beside its column's resize handle, a field's input (tapping the field focuses it), and the
     // screen's edge.
-    const small = await p.evaluate(() => {
+    const small = await p.evaluate(async () => {
       const INLINE = "citation-marker,hover-card-trigger,grounded-text-span".split(",")
       const sel =
         "a[href],button,[role=button],[role=tab],[role=menuitem],[role=checkbox],[role=radio],[role=switch],[role=option],[role=slider],select,summary"
@@ -121,6 +121,16 @@ const pages = [
         )
           continue
         e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" })
+        // An example drawn on scroll may still be growing in (Banner's entrance), so its target is clipped until it settles.
+        await Promise.race([
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((a) => a.effect instanceof KeyframeEffect && a.effect.target?.contains(e))
+              .map((a) => a.finished.catch(() => {})),
+          ),
+          new Promise((done) => setTimeout(done, 1000)),
+        ])
         r = e.getBoundingClientRect()
         const cx = r.left + r.width / 2
         const cy = r.top + r.height / 2
