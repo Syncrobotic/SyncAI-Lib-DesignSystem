@@ -78,7 +78,7 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 
 ## Live data
 
-- Live telemetry never freezes silently. Every component showing a robot's live data goes stale by default when nothing new arrives: camera feed 2 s, streaming chart 2 s, joint state and robot model 1 s, attitude 1 s, gauge 3 s, point cloud 3 s, diagnostics 5 s. Stale dims the data and says Stale (or Stalled, or No new data) with the last update's time. Pass the message's stamp (`updatedAt`, `receivedAt`) so an old message re-sent still reads stale and a still robot that keeps publishing reads live. `staleAfterMs={null}` turns it off, only for data that is not live (a saved map, a recording, a URDF on show).
+- Live telemetry never freezes silently. Every component showing a robot's live data goes stale by default when nothing new arrives: camera feed 2 s, streaming chart 2 s, joint state and robot model 1 s, attitude 1 s, gauge 3 s, point cloud 3 s, diagnostics 5 s. Stale dims the data and says Stale (or Stalled, or No new data) with the last update's time. Pass the message's stamp (`updatedAt`, `receivedAt`) so an old message re-sent still reads stale and a still robot that keeps publishing reads live. A topic that publishes slower than that sets `staleAfterMs` near three of its intervals, so it does not flicker between live and stale. `staleAfterMs={null}` turns it off, only for data that is not live (a saved map, a recording, a URDF on show).
 - A device's report is a snapshot from its last check-in, not a live reading. A `FreshnessStamp` sits beside the values it qualifies, on the server's liveness thresholds: colour only when lagging or stale; never reported and air-gapped are grey (`StatusGlyph` `none`), not faults. An order waiting for a check-in is a `DesiredState` ("revoking", never "revoked"; the device's side is believed). What a device says about itself is an `EvidencePanel` beside the record, never a fact. Check-ins over time are a `HeartbeatStrip`.
 
 ## Alarms
@@ -93,4 +93,4 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 
 ## Accessibility
 
-- 44 × 44 targets on touch (48 in gloves); visible focus; never colour alone; icon-only buttons have aria-label; overlays trap focus and return it; new alarms are announced.
+- 44 × 44 targets on touch (48 in gloves), 36 with a mouse. Where 36 would cover a neighbour or move the text around it (marks along a track, a mark inline in a sentence, the segments of a dense strip, an editor's gutter, a handle on a shape, a checkbox on a text line), a target may be 24 with a mouse (WCAG 2.5.8's minimum), with the same action full size elsewhere when there can be one; on touch it stays 44, except right beside that full-size path or in a line of text (WCAG's inline exception), and the part's rules say which. Visible focus; never colour alone; icon-only buttons have aria-label; overlays trap focus and return it; new alarms are announced.
