@@ -21,6 +21,10 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **`card-site`, `card-mission`, `robot-status-card`, `governance-todo` 0.85.0:** `state.tone`, in favour of `state.status`. The value is a Status (`active`, `normal`, `warning`, `danger`, `offline`), which the kit passes as `status`; `tone` names a meaning. `tone` still works and draws the same until the next minor release. To migrate, rename `tone` to `status` inside each item's `state`. `sparkline-robot-list` and `marketing-hero` 0.85.0 rename their sample rows the same way.
 - **`icon-tile` 0.85.0:** `tone`, in favour of `status`. A tile stays on screen, so it holds a state, which the kit names `status` with the Status values: `normal` (grey, the default; `tone="neutral"` before), `warning`, `danger`. `IconTileDot` takes `status` too: `active` (ink: busy, on a mission; `tone="success"` before), `normal`, `warning`, `danger`. Its warning dot is `bg-warning-mark` now, as every small fill (it was `bg-warning`, which at that size read close to success). `iconTileVariants` takes `status`. The tile writes `data-variant`, `data-status`, `data-size` and `data-shape` (defaults included), the dot `data-status`. `design-language` (`agent-skill` 0.85.0) says a calm tile is `normal`. `tone` still works and draws the same until the next minor release. To migrate, `tone="neutral"` → `status="normal"`, `tone="warning"` → `status="warning"`, `tone="danger"` → `status="danger"`, and on the dot `tone="success"` → `status="active"` (it draws the same; where it meant online and idle, use `status="normal"`).
 
+### Added
+
+- **`breadcrumb` 0.85.0:** `BreadcrumbLink` takes `asChild`, as shadcn's does, to style a router link (Next's `Link`) instead of drawing its own `<a>`. Its comment told you to put your own link inside, which nested one link in another.
+
 ### Changed
 
 - **`alert-dialog`, `action-rail-shell`, `app-shell`, `device-detail`, `device-enrolment`, `diagnostics`, `dialog-confirm-destructive`, `marketing-hero`, `offline-licence`, `settings-page`, `settings-webhooks`, `waypoint-editor` 0.85.0:** use the new names; nothing looks different.
@@ -40,6 +44,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Fixed
 
+- **`progress` 0.85.0:** the fill is the share of `max`, as screen readers hear it; with `max={40}` a value of 40 drew a 40 % bar.
+
 - **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
 - **`fleet-table` 0.85.0:** Remove from fleet acted at once. It now asks first in an AlertDialog that names the robot, as the choosing guide puts a removal; Keep robot removes nothing. New labels `removeTitle`, `removeBody`, `removeConfirm` and `keep` (also in `labels-zh-tw` 0.85.0).
 - **`project-members` 0.85.0:** removing a member said nothing. A toast now names who was removed and, given `onRestore`, offers Undo, as `users-roles` does. New label `undo`. Mount a Toaster once in your app.
@@ -53,6 +59,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 - **Docs:** Inline Edit's keyboard table and rules cover `multiline`: Enter makes a new line, ⌘/Ctrl+Enter saves, and an empty note may be saved.
 
 ### Docs
+
+- **Agent notes:** the 53 components, hooks and libraries without notes have them now, in each item's markdown twin and the MCP server: what an agent most often gets wrong with it.
 
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
 - **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.

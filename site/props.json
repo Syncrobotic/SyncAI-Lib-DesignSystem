@@ -1940,7 +1940,14 @@
   },
   {
    "name": "BreadcrumbLink",
-   "props": [],
+   "props": [
+    {
+     "name": "asChild",
+     "type": "boolean",
+     "default": "false",
+     "description": "Merge onto the one child, a router link, instead of drawing an `<a>`: a link inside the `<a>` nests links."
+    }
+   ],
    "inherits": [
     "<a>"
    ]

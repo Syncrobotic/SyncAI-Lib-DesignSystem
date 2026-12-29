@@ -372,7 +372,8 @@ export default function NextjsPage() {
         <Rules
           rules={[
             'A button that navigates: `<Button asChild><Link href="/missions/new">New mission</Link></Button>`.',
-            "`BreadcrumbLink` renders its own `<a>`: a crumb loads the page in full. `Pagination` builds its links from an `href` function, so in a server page render it from a client file of your own.",
+            'A crumb that stays in the app: `<BreadcrumbLink asChild><Link href="/sites">Sites</Link></BreadcrumbLink>`; without `asChild` it is a plain `<a>` and loads the page in full.',
+            "`Pagination` builds its links from an `href` function, so in a server page render it from a client file of your own.",
           ]}
         />
       </div>

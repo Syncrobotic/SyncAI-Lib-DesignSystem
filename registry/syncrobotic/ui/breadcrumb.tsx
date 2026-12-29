@@ -1,6 +1,7 @@
-// @syncrobotic/breadcrumb v0.70.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
+// @syncrobotic/breadcrumb v0.85.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
+import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 export type BreadcrumbLabels = {
@@ -52,10 +53,19 @@ export function Breadcrumb({
   )
 }
 
-/** A level above this page. Pass `asChild`-style routing by rendering your own link inside, or use href. */
-export function BreadcrumbLink({ className, children, ...props }: React.ComponentProps<"a">) {
+/** A level above this page. With `asChild` it styles the router's own link (Next's Link) instead of drawing an `<a>`. */
+export function BreadcrumbLink({
+  className,
+  children,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"a"> & {
+  /** Merge onto the one child, a router link, instead of drawing an `<a>`: a link inside the `<a>` nests links. */
+  asChild?: boolean
+}) {
+  const Comp = asChild ? Slot.Root : "a"
   return (
-    <a
+    <Comp
       data-slot="breadcrumb-link"
       className={cn(
         // As tall as a compact control (36 px with a mouse, 44 px on touch), so the crumb is a target, not a line of text.
@@ -65,7 +75,7 @@ export function BreadcrumbLink({ className, children, ...props }: React.Componen
       {...props}
     >
       {children}
-    </a>
+    </Comp>
   )
 }
 

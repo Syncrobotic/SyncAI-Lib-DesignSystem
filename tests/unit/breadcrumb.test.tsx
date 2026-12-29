@@ -49,3 +49,23 @@ describe("Breadcrumb's first level (#307)", () => {
     expect(levels()[1]).not.toContain("min-w-auto")
   })
 })
+
+describe("BreadcrumbLink asChild", () => {
+  it("styles the router's link instead of wrapping it in another", () => {
+    render(
+      <Breadcrumb>
+        <BreadcrumbLink asChild>
+          <a href="/sites" data-router="">
+            Sites
+          </a>
+        </BreadcrumbLink>
+        <BreadcrumbPage>Neihu</BreadcrumbPage>
+      </Breadcrumb>,
+    )
+    const links = document.querySelectorAll("a")
+    expect(links).toHaveLength(1)
+    expect(links[0].hasAttribute("data-router")).toBe(true)
+    expect(links[0].getAttribute("data-slot")).toBe("breadcrumb-link")
+    expect(links[0].querySelector("a")).toBeNull()
+  })
+})
