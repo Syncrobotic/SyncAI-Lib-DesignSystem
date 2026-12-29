@@ -1,4 +1,4 @@
-// @syncrobotic/search-field v0.64.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
+// @syncrobotic/search-field v0.85.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -19,8 +19,7 @@ export type SearchFieldLabels = {
 export const defaultSearchFieldLabels: SearchFieldLabels = { label: "Search", placeholder: "Search" }
 
 /**
- * The tool's one search box: / focuses it, Enter opens the results page, and on that page it follows ?q= and applies as
- * you type. It sits in the top bar and is a GET form without JavaScript. With `onValueChange` it filters the screen
+ * The tool's one search box: Enter opens the results page, and on that page it follows ?q= and applies as you type. It sits in the top bar and is a GET form without JavaScript. With `onValueChange` it filters the screen
  * instead and never navigates.
  */
 export function SearchField({
@@ -32,7 +31,7 @@ export function SearchField({
   label: labelProp,
   placeholder: placeholderProp,
   labels,
-  hotkey = "/",
+  hotkey = null,
   value,
   onValueChange,
   className,
@@ -51,7 +50,10 @@ export function SearchField({
   placeholder?: string
   /** The words it says, to translate them. */
   labels?: Partial<SearchFieldLabels>
-  /** The key that focuses the box; null for none. */
+  /**
+   * A key that focuses the box from anywhere on the page, such as "/"; none by default. A single key needs a setting
+   * that lets people turn it off (WCAG 2.1.4), since it fires as they type into anything that is not a field.
+   */
   hotkey?: string | null
   /** With `onValueChange`: the text in the box, controlled. Left out, the box keeps its own. */
   value?: string

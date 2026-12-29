@@ -1,4 +1,4 @@
-// @syncrobotic/review-queue v0.73.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
+// @syncrobotic/review-queue v0.85.0 · update: npx shadcn add @syncrobotic/review-queue --overwrite
 "use client"
 
 import * as React from "react"
@@ -9,6 +9,7 @@ import { Button } from "@/registry/syncrobotic/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/registry/syncrobotic/ui/dialog"
 import { Kbd, KbdGroup } from "@/registry/syncrobotic/ui/kbd"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
+import { Switch } from "@/registry/syncrobotic/ui/switch"
 import { AnimatedHeight } from "@/registry/syncrobotic/ui/reveal"
 
 /** One thing to judge: an image (by file name and a description for screen readers), a question, and the text it asks about. */
@@ -74,7 +75,7 @@ const subscribeNever = () => () => {}
 /**
  * Review items one at a time by keyboard: progress, the image with its question, and a key bar ([1] Yes, [2] No, [3]
  * Skip, Esc back, ⌫ undo, ? shortcuts) whose keys go down as they are pressed. ⌘Z / Ctrl+Z also undoes; every answer is
- * also a 44 px button for touch.
+ * also a 44 px button for touch. The shortcuts dialog turns the single keys off (WCAG 2.1.4).
  */
 export function ReviewQueue({
   title = "Caption check",
@@ -103,6 +104,9 @@ export function ReviewQueue({
   })
   const [history, setHistory] = React.useState<Step[]>([])
   const [help, setHelp] = React.useState(false)
+  // 1, 2, 3 and ? act anywhere on the page, so a screen reader's or voice control's keys could answer by mistake.
+  // shortcut: kept for this visit only; a product that wants it remembered stores it with its other settings.
+  const [singleKeys, setSingleKeys] = React.useState(true)
   // Opened with "?", the dialog has no trigger to give focus back to: return it to whatever had it, or to the shortcuts
   // button, so the keyboard user lands somewhere on the page and not on <body>.
   const helpButton = React.useRef<HTMLButtonElement>(null)
@@ -157,11 +161,11 @@ export function ReviewQueue({
 
   const { pressed } = useHotkeys(
     {
-      ...Object.fromEntries(choices.map((c) => [c.key, () => answer(c.value)])),
+      ...(singleKeys && Object.fromEntries(choices.map((c) => [c.key, () => answer(c.value)]))),
       Escape: back,
       Backspace: undo,
       "mod+z": undo,
-      "?": openHelp,
+      ...(singleKeys && { "?": openHelp }),
     },
     { enabled: !help },
   )
@@ -203,7 +207,7 @@ export function ReviewQueue({
           variant="ghost"
           size="icon"
           aria-label="Keyboard shortcuts"
-          aria-keyshortcuts="?"
+          aria-keyshortcuts={singleKeys ? "?" : undefined}
           onClick={openHelp}
         >
           <Keyboard aria-hidden="true" />
@@ -264,7 +268,7 @@ export function ReviewQueue({
               )}
               {answers[item.id] && (
                 <p className="text-sm text-muted-foreground">
-                  Answered {label(answers[item.id])}. Press a key to change it.
+                  Answered {label(answers[item.id])}. {singleKeys ? "Press a key" : "Choose again"} to change it.
                 </p>
               )}
             </div>
@@ -280,12 +284,12 @@ export function ReviewQueue({
               key={c.value}
               variant="outline"
               disabled={done}
-              aria-keyshortcuts={c.key}
+              aria-keyshortcuts={singleKeys ? c.key : undefined}
               data-pressed={pressed === c.key || undefined}
               onClick={() => answer(c.value)}
               className="data-pressed:scale-97 data-pressed:bg-accent"
             >
-              <Kbd pressed={pressed === c.key}>{c.key}</Kbd>
+              {singleKeys && <Kbd pressed={pressed === c.key}>{c.key}</Kbd>}
               {c.label}
             </Button>
           ))}
@@ -349,6 +353,23 @@ export function ReviewQueue({
               </div>
             ))}
           </dl>
+          <div className="flex items-start justify-between gap-6 border-t border-border pt-4">
+            <div className="flex flex-col gap-1">
+              <span id="review-single-keys" className="text-sm font-medium">
+                Single-key shortcuts
+              </span>
+              <span id="review-single-keys-desc" className="text-sm text-muted-foreground">
+                {choices.map((c) => c.key).join(", ")} and ? work anywhere on the page. Turn them off if they get in the
+                way of a screen reader or voice control; Esc and undo stay.
+              </span>
+            </div>
+            <Switch
+              aria-labelledby="review-single-keys"
+              aria-describedby="review-single-keys-desc"
+              checked={singleKeys}
+              onCheckedChange={setSingleKeys}
+            />
+          </div>
         </DialogContent>
       </Dialog>
     </section>

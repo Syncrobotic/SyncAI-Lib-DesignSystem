@@ -9187,7 +9187,7 @@
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search field",
-      "description": "The tool's one search box: / focuses it, Enter opens the results page, and on that page it follows ?q= and applies as you type.",
+      "description": "The tool's one search box: Enter opens the results page, and on that page it follows ?q= and applies as you type.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -9205,8 +9205,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-29",
+            "note": "Binds no key by default (`hotkey` was \"/\"), because a single key fires as people type anywhere but a field (WCAG 2.1.4). To keep it, pass `hotkey=\"/\"` and give people a setting that turns it off."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -9561,8 +9566,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-29",
+            "note": "Inside a Field the label names the number box: the country picker no longer takes the field's id, which gave it the label (and the click) and left the number named by its placeholder (WCAG 2.5.3)."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -13228,7 +13238,8 @@
         "@syncrobotic/dialog",
         "@syncrobotic/kbd",
         "@syncrobotic/progress",
-        "@syncrobotic/reveal"
+        "@syncrobotic/reveal",
+        "@syncrobotic/switch"
       ],
       "files": [
         {
@@ -13237,10 +13248,15 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "demo",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-29",
+            "note": "The shortcuts dialog has a Single-key shortcuts switch: off, 1, 2, 3 and ? do nothing and the answer buttons drop their key; Esc and undo stay (WCAG 2.1.4). Needs @syncrobotic/switch."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-04",
@@ -13812,7 +13828,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different. Its invite box no longer offers your own email to fill in (`autoComplete=\"off\"`, as Users Invitations)."
           },
           {
             "version": "0.73.0",

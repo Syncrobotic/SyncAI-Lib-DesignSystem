@@ -135,7 +135,7 @@ describe("ChipGroup", () => {
 describe("SearchField", () => {
   it("focuses on / and opens the results page on Enter", () => {
     const go = vi.fn()
-    render(<SearchField label="Search the data" onNavigate={go} />)
+    render(<SearchField label="Search the data" hotkey="/" onNavigate={go} />)
     const box = screen.getByRole("searchbox", { name: "Search the data" }) as HTMLInputElement
     fireEvent.keyDown(window, { key: "/" })
     expect(document.activeElement).toBe(box)
@@ -143,11 +143,17 @@ describe("SearchField", () => {
     fireEvent.submit(box.form!)
     expect(go).toHaveBeenCalledWith("/search?q=night%20shift", "push")
   })
+  it("binds no key unless given one (WCAG 2.1.4)", () => {
+    render(<SearchField label="Search the data" />)
+    fireEvent.keyDown(window, { key: "/" })
+    expect(document.activeElement).not.toBe(screen.getByRole("searchbox", { name: "Search the data" }))
+    expect(document.querySelector("kbd")).toBeNull()
+  })
   it("does not steal / while typing in another field", () => {
     render(
       <>
         <input aria-label="Other" />
-        <SearchField label="Search the data" />
+        <SearchField label="Search the data" hotkey="/" />
       </>,
     )
     const other = screen.getByLabelText("Other")

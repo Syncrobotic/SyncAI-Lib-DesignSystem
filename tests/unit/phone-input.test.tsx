@@ -2,6 +2,7 @@
 // pasted international number switching the country, and a country list it can limit.
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest"
+import { Field } from "@/registry/syncrobotic/ui/field"
 import { isPhoneValid, PhoneInput } from "@/registry/syncrobotic/ui/phone-input"
 
 afterEach(cleanup)
@@ -10,6 +11,16 @@ const box = () => screen.getByRole("textbox", { name: "Phone number" }) as HTMLI
 const country = () => screen.getByRole("combobox", { name: "Country" })
 
 describe("PhoneInput", () => {
+  it("in a Field, the label names the number box, not the country (WCAG 2.5.3)", () => {
+    render(
+      <Field label="On-call phone">
+        <PhoneInput />
+      </Field>,
+    )
+    const number = screen.getByRole("textbox", { name: "On-call phone" })
+    expect(document.querySelectorAll(`[id="${number.id}"]`)).toHaveLength(1)
+    expect(country().id).not.toBe(number.id)
+  })
   it("formats as you type and reports E.164 with the country", () => {
     const onValueChange = vi.fn()
     render(<PhoneInput onValueChange={onValueChange} />)
