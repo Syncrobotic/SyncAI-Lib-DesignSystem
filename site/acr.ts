@@ -215,10 +215,10 @@ export const criteria: Criterion[] = [
     id: "1.4.5",
     name: "Images of Text",
     level: "AA",
-    conformance: "Partially supports",
-    evidence: ["source"],
+    conformance: "Supports",
+    evidence: ["source", "unit-tests"],
     remarks:
-      "Streaming Chart draws its axis ticks, band labels and latest value on its canvas, so they do not scale as text or take forced colours; the same numbers are in its table view. Every other picture is the product's own (a photo, a camera frame, map tiles); the logo is exempt.",
+      "Words the kit draws are text: Streaming Chart's ticks and labels sit over its canvas as text since 0.85.0, and a test pins them there. Every picture is the product's own (a photo, a camera frame, map tiles); the logo is exempt.",
   },
   {
     id: "1.4.10",

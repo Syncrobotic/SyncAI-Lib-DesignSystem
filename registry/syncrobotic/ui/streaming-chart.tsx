@@ -1,4 +1,4 @@
-// @syncrobotic/streaming-chart v0.73.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
+// @syncrobotic/streaming-chart v0.85.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -297,6 +297,14 @@ type Palette = {
   font: string
 }
 type Series = { key: string; slot: number; dash: number[] | undefined; buffer: StreamBuffer }
+/** A word on the plot, at its anchor in CSS pixels: text in the page, not in the canvas's pixels (WCAG 1.4.5). */
+type PlotText = {
+  text: string
+  x: number
+  y: number
+  align: "left" | "center" | "right"
+  baseline: "middle" | "alphabetic"
+}
 type Settings = {
   config: StreamingChartConfig
   windowMs: number
@@ -345,6 +353,8 @@ class StreamingEngine {
   private lastDraw = -Infinity
   private lastLegend = -Infinity
   private lastAnnounce = -Infinity
+  private lastText = ""
+  private textLayer: HTMLElement | null = null
   private over = new Set<string>()
   private visible = true
   private shown = true
@@ -746,6 +756,36 @@ class StreamingEngine {
 
   // ----- Drawing -----
 
+  /**
+   * Puts the plot's words in the page, over the canvas, where the canvas would have drawn them: they scale with text and
+   * take forced colours. Rewritten only when a word or its place changes, never per frame.
+   */
+  private writeText(words: PlotText[]) {
+    const layer = this.part("streaming-chart-text")
+    const key = JSON.stringify(words)
+    // Back from the table view, the layer is a new, empty element.
+    if (layer !== this.textLayer) this.lastText = ""
+    this.textLayer = layer
+    if (!layer || !this.ctx || key === this.lastText) return
+    this.lastText = key
+    // Measured as the canvas set the words: a line box of normal height has its top this far above the middle line, and
+    // the alphabetic baseline sits this far below it.
+    const m = this.ctx.measureText("0")
+    const ascent = m.fontBoundingBoxAscent || 9
+    const drop = -m.alphabeticBaseline || 3
+    const shift = { left: "0", center: "-50%", right: "-100%" }
+    layer.replaceChildren(
+      ...words.map((w) => {
+        const el = document.createElement("span")
+        el.textContent = w.text
+        el.style.left = `${w.x}px`
+        el.style.top = `${(w.baseline === "middle" ? w.y : w.y - drop) - ascent}px`
+        el.style.transform = `translateX(${shift[w.align]})`
+        return el
+      }),
+    )
+  }
+
   private draw(end: number) {
     const ctx = this.ctx
     const p = this.palette
@@ -757,6 +797,7 @@ class StreamingEngine {
     ctx.clearRect(0, 0, w, h)
     ctx.font = `12px ${p.font}`
     ctx.textBaseline = "middle"
+    const words: PlotText[] = []
 
     // The value range: fixed, or round bounds around what is in view and the limits, so a limit is always on the plot.
     let lo = Infinity
@@ -812,18 +853,19 @@ class StreamingEngine {
       const y2 = y(Math.min(band.from, band.to))
       ctx.fillStyle = p.band
       ctx.fillRect(plotLeft, Math.max(plotTop, y1), pw, Math.min(plotBottom, y2) - Math.max(plotTop, y1))
-      if (band.label) {
-        ctx.fillStyle = p.text
-        ctx.textAlign = "left"
-        ctx.fillText(band.label, plotLeft + 8, Math.max(plotTop, y1) + 10)
-      }
+      if (band.label)
+        words.push({
+          text: band.label,
+          x: plotLeft + 8,
+          y: Math.max(plotTop, y1) + 10,
+          align: "left",
+          baseline: "middle",
+        })
     }
 
     // A horizontal hairline grid and the value ticks; no axis lines.
     ctx.lineWidth = 1
     ctx.strokeStyle = p.grid
-    ctx.fillStyle = p.text
-    ctx.textAlign = "right"
     ctx.setLineDash([])
     ticks.forEach((v, i) => {
       const ty = Math.round(y(v)) + 0.5
@@ -831,19 +873,17 @@ class StreamingEngine {
       ctx.moveTo(plotLeft, ty)
       ctx.lineTo(plotRight, ty)
       ctx.stroke()
-      ctx.fillText(tickText[i]!, plotLeft - 8, ty)
+      words.push({ text: tickText[i]!, x: plotLeft - 8, y: ty, align: "right", baseline: "middle" })
     })
 
     // Time ticks, fixed to the right edge: the data moves under them, the labels never do.
     const step = streamingTimeStep(windowMs, Math.max(1, Math.floor(pw / 72)))
-    ctx.textBaseline = "alphabetic"
     // The right end says Now while live, and the frozen time while paused.
     const edgeText = this.paused
       ? l.formatTime(new Date(end), locale === undefined ? undefined : resolveLocale(locale))
       : l.now
     const edgeWidth = ctx.measureText(edgeText).width
-    ctx.textAlign = "right"
-    ctx.fillText(edgeText, plotRight, h - 6)
+    words.push({ text: edgeText, x: plotRight, y: h - 6, align: "right", baseline: "alphabetic" })
     for (let k = 1; k * step <= windowMs + 1; k++) {
       const tx = plotRight - (k * step * pw) / windowMs
       const s = (k * step) / 1000
@@ -855,12 +895,16 @@ class StreamingEngine {
       // Kept clear of the right end's label; the oldest tick sits inside the plot's left edge.
       if (tx + tw / 2 > plotRight - edgeWidth - 8) continue
       const atLeft = tx - tw / 2 < plotLeft
-      ctx.textAlign = atLeft ? "left" : "center"
-      ctx.fillText(text, atLeft ? plotLeft : tx, h - 6)
+      words.push({
+        text,
+        x: atLeft ? plotLeft : tx,
+        y: h - 6,
+        align: atLeft ? "left" : "center",
+        baseline: "alphabetic",
+      })
     }
 
     // Limits: dashed in the muted ink with the label at the end.
-    ctx.textBaseline = "alphabetic"
     for (const lim of limits) {
       if (lim.value < yMin || lim.value > yMax) continue
       const ly = Math.round(y(lim.value)) + 0.5
@@ -870,8 +914,6 @@ class StreamingEngine {
       ctx.moveTo(plotLeft, ly)
       ctx.lineTo(plotRight, ly)
       ctx.stroke()
-      ctx.fillStyle = p.limit
-      ctx.textAlign = "right"
       const text =
         lim.label ??
         l.limit(
@@ -879,9 +921,10 @@ class StreamingEngine {
             ? l.withUnit(formatStreamingValue(lim.value, tickDigits, locale), unit)
             : formatStreamingValue(lim.value, tickDigits, locale),
         )
-      ctx.fillText(text, plotRight - 4, ly - 4)
+      words.push({ text, x: plotRight - 4, y: ly - 4, align: "right", baseline: "alphabetic" })
     }
     ctx.setLineDash([])
+    this.writeText(words)
 
     // The lines, clipped to the plot.
     ctx.save()
@@ -1489,6 +1532,12 @@ export function StreamingChart({
             {l.keys}
           </span>
           <canvas aria-hidden="true" className="absolute inset-0 size-full" />
+          {/* The ticks and labels, written by the engine; screen readers have the table and the legend. */}
+          <div
+            aria-hidden="true"
+            data-slot="streaming-chart-text"
+            className="pointer-events-none absolute inset-0 overflow-hidden text-xs leading-[normal] whitespace-nowrap text-muted-foreground *:absolute"
+          />
           {/* The crosshair's card, written by the engine as the pointer moves; screen readers have the legend and the table. */}
           <div
             hidden

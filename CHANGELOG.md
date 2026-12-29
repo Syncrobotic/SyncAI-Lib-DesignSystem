@@ -43,6 +43,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Fixed
 
 - **`phone-input` 0.85.0:** inside a Field, the label names the number box again. The country picker took the field's id too, so the label named and focused the picker, and the number was named by its placeholder (WCAG 2.5.3).
+- **`streaming-chart` 0.85.0:** its ticks, the Now or paused time, the band's label and the limits' labels are text over the canvas instead of pixels in it, so they scale with text and take forced colours (WCAG 1.4.5). They sit where they were drawn and change only when their words do.
 - **`users-roles` 0.85.0:** the invite box no longer offers your own email to fill in (`autoComplete="off"`, as Users Invitations).
 - **`wizard-commission` 0.85.0:** the summary shown once a robot is commissioned was a `DescriptionList` with its own card inside the wizard's card. It is now `variant="bare"`, so cards never nest.
 - **`fleet-table` 0.85.0:** Remove from fleet acted at once. It now asks first in an AlertDialog that names the robot, as the choosing guide puts a removal; Keep robot removes nothing. New labels `removeTitle`, `removeBody`, `removeConfirm` and `keep` (also in `labels-zh-tw` 0.85.0).
@@ -58,7 +59,7 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- **Conformance report:** 1.3.5, 2.1.4 and 2.5.3 Supports and 1.4.5 Partially supports (Streaming Chart's canvas labels), from a source review and a browser measure of every example and block preview; 28 criteria stay Not evaluated.
+- **Conformance report:** 1.3.5, 1.4.5, 2.1.4 and 2.5.3 Supports, from a source review and a browser measure of every example and block preview; 28 criteria stay Not evaluated.
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
 - **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.
 - **Site, `agent-skill` 0.85.0:** pages that disagreed now say one thing, the code's. A page `SectionHeader` is 16 px bold (the checklist said 20). Green is for a toast; Alert has no success tone. The connecting spinner is in the text colour, never blue. Select is for six options or more (RadioGroup takes two to five). A busy button takes `loading`, not a Spinner of your own. An unacknowledged alarm's bar is coloured. Icon tile corners follow their size. MetricGrid goes to four columns at its own 48 rem, not a 1280 px screen. The app shell, not Sidebar alone, folds the sidebar to a rail. Search results give robots a `status`. Exit animations name their durations. `syncrobotic-theme` and `sidebar` 0.85.0 correct two comments, and `camera-feed` and `section-header` 0.85.0 two more (the grey connecting spinner, a page title's size); the ROS page says the spinner is grey too.
