@@ -15,7 +15,7 @@ const scale = [
     role: "Display",
     use: "A page's title in its content (PageHeader), outside an app shell",
   },
-  { key: "2xl", cls: "text-2xl", role: "Figure", use: "The number that leads a card or chart" },
+  { key: "2xl", cls: "text-2xl", role: "Figure", use: "The number that leads a card" },
   { key: "xl", cls: "text-xl", role: "Title", use: "Sheet titles" },
   { key: "lg", cls: "text-lg", role: "Heading", use: "Dialog titles, the emergency stop's label" },
   {

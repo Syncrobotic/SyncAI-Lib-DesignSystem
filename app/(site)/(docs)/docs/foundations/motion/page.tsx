@@ -8,9 +8,9 @@ import { themeValue } from "@/site/theme-tokens"
 export const metadata: Metadata = metaFor("motion")
 
 const durations = [
-  { key: "motion-fast", use: "Press feedback, hover" },
-  { key: "motion-base", use: "State changes, spring-back, switches" },
-  { key: "motion-sheet", use: "Sheets and panels in and out" },
+  { key: "motion-fast", use: "Press feedback, hover, an icon swap, a part that disappears" },
+  { key: "motion-base", use: "State changes, spring-back, switches, a part that appears" },
+  { key: "motion-sheet", use: "Sheets and panels in and out, frames that change size" },
 ]
 
 const timings = [

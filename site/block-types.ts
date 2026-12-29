@@ -270,6 +270,7 @@ export const blockTypes: BlockType[] = [
     rules: [
       "Never a dead end: every state offers the next step.",
       "Say what still works (robots keep their schedule).",
+      'Inside top-bar-shell, which has no page title, a status page takes `as="h1"`, and its way out is a link: `primary={{ label, href }}` with `linkAs`.',
     ],
   },
   {

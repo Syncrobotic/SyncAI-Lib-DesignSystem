@@ -17,14 +17,14 @@ const layers = [
     n: "1",
     name: "Float",
     recipe: "bg-float shadow-float ring-1 ring-edge backdrop-blur-xl",
-    use: "Island and dock over the map. Translucent so the map stays visible.",
+    use: "Trays, save bars and toasts, and controls over a map or camera. Translucent so what is under it stays visible.",
     shadow: "shadow-float",
   },
   {
     n: "2",
     name: "Overlay",
-    recipe: "bg-popover shadow-overlay ring-1 ring-border + bg-scrim behind",
-    use: "Dialogs, sheets, menus. Blocks or covers the page.",
+    recipe: "bg-popover shadow-overlay ring-1 ring-border, + bg-scrim when modal",
+    use: "Dialogs, sheets, menus. A dialog or sheet covers the page with a scrim; a menu does not.",
     shadow: "shadow-overlay",
   },
 ]

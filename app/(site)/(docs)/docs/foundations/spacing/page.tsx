@@ -61,7 +61,7 @@ export default function SpacingPage() {
       <Section
         id="heights"
         title="Component heights"
-        lead="Heights are tokens too. Anything interactive is at least 44 px on touch; 36 (--h-sm) with a mouse only. 56 is reserved for list rows and the emergency stop."
+        lead="Heights are tokens too. Anything interactive is at least 44 px on touch; 36 (--h-sm) with a mouse only. 56 is for rows and bars (--h-row), and for the stop, wake, slide to release and the teleop knob (--h-stop)."
       >
         <Specimen className="flex flex-wrap items-end gap-4">
           {heights.map((h) => (

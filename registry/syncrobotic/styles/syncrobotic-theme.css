@@ -108,8 +108,8 @@
   --h-sm: 2.25rem; /* 36 compact control: only where nothing is a touch screen. On touch it is 44, see below. */
   --h-md: 2.75rem; /* 44 default, minimum height of anything interactive */
   --h-lg: 3rem; /* 48 page primary action, dock tabs */
-  --h-row: 3.5rem; /* 56 list row */
-  --h-stop: 3.5rem; /* 56 emergency stop only */
+  --h-row: 3.5rem; /* 56 rows and bars */
+  --h-stop: 3.5rem; /* 56 stop, wake, slide to release and the teleop knob only */
   --h-thumb: calc(var(--h-stop) - 0.5rem); /* slide-to-release thumb: the stop less its 4 px inset, in every density */
 
   /* Tray: shared by the dynamic island and the dock. Outer radius 24 = inner radius 16 + padding 8 */

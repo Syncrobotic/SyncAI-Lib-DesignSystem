@@ -714,6 +714,7 @@ export const overviews: Record<string, Overview> = {
       "The status row is a polite live region that is always present: a turn that fails or is stopped while on screen is said once; turns that mount already failed are not read.",
       "`align=\"end\"` works through a container query (`@2xl`, 42 rem): message-scroller's list is the container; put `@container` on your own list's parent.",
       "Every word is in `labels` (`messageLabels` and `messageMetaLabels` in labels-zh-tw); `MessageMeta` takes `locale`.",
+      "A whole conversation starts from the `agent-chat` block (`AgentChatContent` inside your own frame), never a hand-made chat: its turns, scroller and composer are already wired.",
     ],
   },
   "message-actions": {

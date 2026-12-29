@@ -21,7 +21,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Comments only, no value changed: warning text reaches 4.6:1 on a selected row, not 4.8; high-contrast status colours on --accent reach 5.5:1, not 7:1; the brand layer lists all five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px."
+            "note": "Comments only, no value changed: warning text is 4.6:1 on a selected row, not 4.8; high-contrast status on --accent 5.5:1, not 7:1; the brand layer lists five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px; --h-row and --h-stop list all their uses."
           },
           {
             "version": "0.84.0",
@@ -14122,7 +14122,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: no square corners (grouped controls share a track); tone=\"danger\" for destructive; md and sm size names; look and state options are data attributes (item 19); docs match code. design-language.md holds every rule, now with the 24 px mouse exception and slow topics' staleness."
+            "note": "Docs: no square corners; tone=\"danger\" for destructive; md and sm size names; data attributes for look and state; docs match code. design-language.md holds every rule (24 px mouse targets, slow topics, alt, headings, tooltips, white thumbs); the checklist points to it."
           },
           {
             "version": "0.81.0",
