@@ -18,6 +18,10 @@ export const overviews: Record<string, Overview> = {
       "The app's own frame: `app-shell`.",
       "A section further down the page: `section-header`.",
     ],
+    notes: [
+      "`meta` is a role=list: pass MetaPills only (each is a listitem); a Badge, a button or plain text there breaks the list.",
+      'Under another h1 (a sheet, a tab, an example) set `as="h2"`; `size` changes only the type, never the level. `"page"` and `"shell"` are deprecated names for `lg` and `sm`.',
+    ],
   },
   "section-header": {
     use: [
@@ -45,6 +49,11 @@ export const overviews: Record<string, Overview> = {
       "A query of several fields and rules: `filters`.",
       "Two to four views of the same data: `segmented-control`.",
     ],
+    notes: [
+      'It keeps no choice of its own: without `value` and `onValueChange` nothing ever turns on. A cleared single choice comes back as undefined, not "".',
+      "One item with `href` turns the whole group into a nav of links; never mix link and button chips in one group.",
+      "`allowNone` is true by default; set it false for a facet that must always have one value chosen.",
+    ],
   },
   facets: {
     use: [
@@ -69,6 +78,10 @@ export const overviews: Record<string, Overview> = {
       "Any page where changing a filter resets the page number.",
     ],
     instead: ["Filters on data already in the browser: filter in state, as `data-grid` does."],
+    notes: [
+      "Only fields with a `name` reach the URL (empty ones are left out), and it never reads the URL back: give each field its `defaultValue` from the search params, or a reload shows empty filters over a filtered list.",
+      '`drop` is ["page"]; if the list\'s page parameter has another name (p, offset), pass it, or a changed filter keeps the old page.',
+    ],
   },
   filters: {
     use: [
@@ -94,14 +107,27 @@ export const overviews: Record<string, Overview> = {
       "Filtering a list on the page: an `input-group` with a search icon.",
       "Picking from a known list as you type: `autocomplete`.",
     ],
+    notes: [
+      '`hotkey` defaults to null: no key focuses the box. A single printable key such as "/" needs a user setting that turns it off (WCAG 2.1.4); pass `hotkey` from that setting, never hard-code it.',
+      "`value` is used only with `onValueChange`, which filters in place and never navigates; without it the box keeps its own text and Enter goes to `action` (/search by default).",
+      "Only `live` applies while typing and mirrors ?q= back into the box; elsewhere nothing happens until Enter.",
+    ],
   },
   "theme-toggle": {
     use: ["Settings, or the corner of an app's top bar."],
     instead: ["A single on or off: `switch`."],
+    notes: [
+      'It stores and applies nothing: `onValueChange` hands back "light", "system" or "dark", and your theme provider (next-themes\' setTheme) sets the html class.',
+      "`labels` replaces the defaults whole, all three words; unlike other items it is not merged, so pass every key when translating.",
+    ],
   },
   "route-progress": {
     use: ["Page changes in an app that loads data as you navigate."],
     instead: ["Work inside the page: `progress` or a `skeleton`."],
+    notes: [
+      "Mount one at the app root (it is fixed to the top, z-60) and set `active` back to false when the page is in: that is what fills and fades it. Left true, it just vanishes at `giveUp` with no finish.",
+      "It has no value: role=progressbar with only a name, translated through `label` or `labels.loading`.",
+    ],
   },
   "share-bar": {
     use: [
@@ -114,6 +140,11 @@ export const overviews: Record<string, Overview> = {
       "Values over time or many categories: `chart`.",
       "A single level within a range: `meter`.",
       "Counts per category, ranked: `bar-list`.",
+    ],
+    notes: [
+      "Pass raw values, not percentages: shares are computed against `total` (the sum unless given). A `total` larger than the sum leaves the rest as empty track, not an Other segment.",
+      "`href` does nothing without `legend`: the link is the legend entry, and the bar stays one role=img.",
+      "Colour comes from the segment's place in the list before zero values are dropped, so keep the same order in every row; `tone` is deprecated, use `color`.",
     ],
   },
   "bar-list": {
@@ -278,6 +309,10 @@ export const overviews: Record<string, Overview> = {
   "restricted-preview": {
     use: ["Thumbnails of a restricted dataset in a catalog or gallery."],
     instead: ["Data the viewer may not see at all: leave it out and say so in an `empty-state`."],
+    notes: [
+      "It has no size of its own: give `className` the preview's box (aspect-4/3 w-full), or the layout jumps on reveal.",
+      "The revealed state is internal: there is no hide again or reveal all; change its `key` to hide it again. `label` is English until you pass it.",
+    ],
   },
   thumbnail: {
     use: [
@@ -318,6 +353,10 @@ export const overviews: Record<string, Overview> = {
   "load-more": {
     use: ["Lists and galleries on a phone.", "Results that load in batches."],
     instead: ["A desktop table people jump around in: `pagination`."],
+    notes: [
+      "It slices and fetches nothing: render the rows yourself and raise `shown` in `onMore`. It needs a known `total` and hides once `shown` reaches it, so an open-ended feed does not fit.",
+      "`step` only writes the button's words (Show 20 more); keep it equal to what `onMore` really adds. Set `loading` only while a batch is fetched, not while revealing rows already loaded.",
+    ],
   },
   "robot-map": {
     use: [
@@ -442,6 +481,11 @@ export const overviews: Record<string, Overview> = {
       "A message that a view has nothing to show: `empty-state`.",
       "A panel beside the view, not over it: `card`.",
       "A tray or a save bar at the bottom of a page: the Float recipe on the shell.",
+    ],
+    notes: [
+      "The overlay is position absolute with no frame of its own: the view's container must be `relative` and the view's size, or it pins to some other ancestor.",
+      '`variant="scrim"` adds the `dark` class, so everything inside takes the dark theme\'s tokens; do not recolour its text.',
+      'An empty view\'s message is EmptyState `variant="overlay"` inside `position="center"`, which places it; it has no padding of its own.',
     ],
   },
   "robot-model": {
@@ -1003,6 +1047,11 @@ export const overviews: Record<string, Overview> = {
   "choice-field": {
     use: ["Filters with counts.", "Settings that switch on and off.", "Several answers to one question in a form."],
     instead: ["A single control with a label and nothing else: `label` next to it.", "Picking one of many: `select`."],
+    notes: [
+      "The row is one `<label>`, so `description` and `trailing` become part of the control's name; keep them short (a count, a phrase), never a paragraph.",
+      "`control` is the bare Checkbox, RadioGroupItem or Switch, with no Label or id of its own. Radio rows must sit inside a RadioGroup (inside the FieldSet); FieldSet itself holds no value.",
+      "FieldSet's `error` sets aria-invalid on the fieldset only; each control's own state stays yours.",
+    ],
   },
   "metric-card": {
     use: [
@@ -1045,10 +1094,20 @@ export const overviews: Record<string, Overview> = {
       "What a device claims about itself beside the record: `evidence-panel`.",
       "Several things to open, each with its own fields: `item`.",
     ],
+    notes: [
+      "`copy: true` copies only a string or number `value`; for a node (a link, a Code) pass the text to copy as `copy`.",
+      'The copy button is named from `label` only when the label is a string; a node label gives a bare "Copy".',
+      "`columns` is 1 to 4 and applies from 640 px (sm); below that it is always one column.",
+    ],
   },
   breadcrumb: {
     use: ["Pages two or more levels deep: a dataset inside a catalog, a robot inside a site."],
     instead: ["Moving between sections at one level: `tabs`.", "Top-level navigation: the app shell's sidebar."],
+    notes: [
+      "Each direct child is one level: add no `<li>` and no separators, Breadcrumb draws both. A Fragment counts as one level, so pass an array instead.",
+      "The landmark is named `labels.nav` (Breadcrumb); translate it there or with `aria-label`, which wins.",
+      "A router link goes in with `asChild` (`<BreadcrumbLink asChild><Link href=…>`); a link placed inside a plain BreadcrumbLink nests one link in another.",
+    ],
   },
   pagination: {
     use: ["Tables and lists with more rows than fit."],
@@ -1061,6 +1120,10 @@ export const overviews: Record<string, Overview> = {
   "copy-button": {
     use: ["IDs, references, install commands, coordinates."],
     instead: ["Sharing a link to the current page: the browser already does it."],
+    notes: [
+      "To copy from somewhere else (a menu item, a shortcut) call the exported `copyText(value)`, which falls back to execCommand on plain HTTP and resolves false when both fail; never call navigator.clipboard directly.",
+      "A failure stays until the next press with a warning icon and an announcement; never add a toast or your own Copied text.",
+    ],
   },
   code: {
     use: [
@@ -1114,12 +1177,21 @@ export const overviews: Record<string, Overview> = {
       "More than four options: `select`.",
       "A choice inside a form: `radio-group`.",
     ],
+    notes: [
+      "Name it with `aria-label` on SegmentedControl (the group), and an icon-only segment with its own `aria-label`.",
+      'Without `value` or `defaultValue` nothing is selected; once one is, it can never be cleared, and `onValueChange` never gets "".',
+      "It is buttons, not form fields: nothing is submitted with a form, so hold the value in state and send it yourself.",
+    ],
   },
   toggle: {
     use: ["Showing or hiding a layer, a column or a panel.", "Toolbar options like bold or follow robot."],
     instead: [
       "A setting that applies immediately and persists: `switch`.",
       "One choice among several: `segmented-control`.",
+    ],
+    notes: [
+      "It is Radix Toggle: `pressed`, `defaultPressed` and `onPressedChange`, not `checked` or `value`. Screen readers hear aria-pressed.",
+      "An icon-only toggle needs an `aria-label`, and that name stays the same when it is on; do not swap it to describe the state.",
     ],
   },
   input: {
@@ -1128,6 +1200,10 @@ export const overviews: Record<string, Overview> = {
       "A number with a range or unit: `number-field`.",
       "An icon, unit or button inside the edge: `input-group`.",
       "Several lines: `textarea`.",
+    ],
+    notes: [
+      "The danger edge comes only from `aria-invalid`; native `required` or `pattern` failures never turn it red.",
+      "Never set its background, ring or height: inside a card or a sheet it turns filled (muted, no edge) by itself, and its height is `--h-md`, which follows density.",
     ],
   },
   "inline-edit": {
@@ -1171,6 +1247,10 @@ export const overviews: Record<string, Overview> = {
   textarea: {
     use: ["Notes, descriptions, incident reports."],
     instead: ["One line of text: `input`."],
+    notes: [
+      "It neither grows with its text nor counts characters: it is a native textarea with a 96 px minimum. Write the limit in the Field's hint yourself.",
+      "The error edge comes only from `aria-invalid`, as on Input; never set its background or ring, since inside a card or a sheet it turns filled by itself.",
+    ],
   },
   label: {
     use: [
@@ -1178,6 +1258,10 @@ export const overviews: Record<string, Overview> = {
       "Any control not wrapped in a `field`.",
     ],
     instead: ["A label with a hint and an error: `field`, which includes it."],
+    notes: [
+      "It greys out only after a disabled control that carries `peer` and comes before it (RadioGroupItem does); a label above a disabled Input keeps its colour.",
+      "It shows no required mark and no error: those come from Field.",
+    ],
   },
   form: {
     use: [
@@ -1217,6 +1301,10 @@ export const overviews: Record<string, Overview> = {
       "Switching views in a toolbar: `segmented-control`.",
       "Yes / no: `switch` or `checkbox`.",
     ],
+    notes: [
+      "RadioGroupItem has no text: give each an `id` and a Label `htmlFor`, or put it in a ChoiceField; name the group itself with `aria-labelledby` or a FieldSet legend.",
+      "Values are strings; convert numbers on the way in and on the way out of `onValueChange`.",
+    ],
   },
   switch: {
     use: ["Notifications on, auto-dock on low battery, dark mode."],
@@ -1240,6 +1328,11 @@ export const overviews: Record<string, Overview> = {
   slider: {
     use: ["Volume, brightness, a rough range like a time window.", "Always with the current value shown beside it."],
     instead: ["An exact value or a value with a unit: `number-field`."],
+    notes: [
+      "`value` and `defaultValue` are arrays even for one thumb ([40]); the number of entries is the number of thumbs.",
+      "A `<Label htmlFor>` does not reach the thumbs: name them with `aria-label` (a range adds minimum and maximum) or `thumbLabels`.",
+      "`valueText` is ignored unless `value` is controlled.",
+    ],
   },
   badge: {
     use: [
@@ -1285,6 +1378,10 @@ export const overviews: Record<string, Overview> = {
       'A small picture at the start of a row: `thumbnail`, or `item` with ItemMedia `variant="image"`.',
       "Many pictures, picked or opened: `image-grid`.",
     ],
+    notes: [
+      "Padding lives on Card (p-4) and the parts have none, unlike shadcn's; never add px-6 to CardHeader or CardContent. CardMedia's edge-to-edge cover counts on that p-4, so a card with other padding needs its media adjusted.",
+      "CardDataHeader moves its actions under the summary below 28 rem of the card's own width (a container query), not the screen's.",
+    ],
   },
   avatar: {
     use: [
@@ -1296,12 +1393,20 @@ export const overviews: Record<string, Overview> = {
       "A robot's live state in a table: `status-glyph` and `inline-status`, not a badge on an avatar.",
       "A large icon in a coloured tile: `icon-tile`.",
     ],
+    notes: [
+      "Always add AvatarFallback: AvatarImage draws nothing until the picture loads, and nothing at all if it fails.",
+      "AvatarGroup takes the +N's size and shape, and its overlap or gap, from the first child: give every avatar in a group the same size and shape. On a card add `*:data-[slot=avatar]:ring-card`.",
+      "An `aria-label` on Avatar makes it one role=img with that name; without one, screen readers read the fallback's initials.",
+    ],
   },
   separator: {
     use: ["Between sections of a menu, a card or a toolbar."],
     instead: [
       "Rows of a list: `list`, which draws inset dividers itself.",
       "Space alone, when the groups are already clear.",
+    ],
+    notes: [
+      "Vertical is `h-full`: in a row of auto height with `items-center` it collapses to nothing; give it a height (h-5) or let the row stretch it.",
     ],
   },
   progress: {
@@ -1311,10 +1416,18 @@ export const overviews: Record<string, Overview> = {
       "Content still loading: `skeleton`.",
       "A level that is not work, like battery: `meter`.",
     ],
+    notes: [
+      "There is no indeterminate state: without a `value` it draws an empty track. For unknown progress use a Spinner.",
+      "`tone` is info, warning, danger or neutral; there is no success.",
+    ],
   },
   spinner: {
     use: ["Inside a button while its action runs.", "A short wait for a response."],
     instead: ["Progress you can measure: `progress`.", "A page or list still loading: `skeleton`."],
+    notes: [
+      "It renders nothing for its first 300 ms, so a test or a screenshot taken at once finds nothing: pass `delay={0}` there.",
+      "It takes only `className`, `delay`, `label` and `labels`: `aria-hidden`, `data-*` and the rest go on a wrapper. It is a role=status of its own, so do not put it inside another live region.",
+    ],
   },
   "empty-state": {
     use: ["A list with no items yet, search with no results."],
@@ -1322,6 +1435,11 @@ export const overviews: Record<string, Overview> = {
       "A whole page that will not open (no access, not found, offline): the `status-pages` block.",
       "A temporary error inside a page: `alert`.",
       "A region filled from a server: `data-state`, which shows it when the total is 0.",
+    ],
+    notes: [
+      "`icon` takes the component (`icon={SearchX}`), not an element; `action` is a node, so pass the Button itself.",
+      "The title is a `<p>`, not a heading; put a heading around it only when the empty place is a section of its own.",
+      '`size="panel"` and `"inline"` are deprecated names for `md` and `sm`; an overlay is `sm` unless set.',
     ],
   },
   "scope-picker": {
@@ -1341,12 +1459,22 @@ export const overviews: Record<string, Overview> = {
       "A number that is never unlimited: `number-field`.",
       "A choice of a set, not a count: `all-or-some-field`.",
     ],
+    notes: [
+      "Controlled only: `value` and `onValueChange` are required and there is no `defaultValue`; hold the number (or null) in the form's state.",
+      '`legend` must be a plain string: the number box\'s accessible name is built from it ("Device seats: Limit"), unlike AllOrSomeField, whose legend may be a node.',
+      "`unit` is a word written after the number as given, with no plural rules; pass the same `unit` to `formatQuota` so the saved value reads the same in a list.",
+    ],
   },
   "all-or-some-field": {
     use: ["A project's licensed modules, a key's projects, any entitlement that may follow the catalog as it grows."],
     instead: [
       "Permission strings bounded by the viewer: `scope-picker`.",
       'A fixed set with no "all": checkboxes in a FieldSet.',
+    ],
+    notes: [
+      "The list comes back in the order the boxes were ticked, not the order of `options`: compare or save it as a set.",
+      "An option without `label` shows its raw `value` in monospace; give a label to anything people should read.",
+      "`allDisabledReason` only stops switching to All: a value that is already null stays on All, so a saved entitlement is shown as it is.",
     ],
   },
   "project-switcher": {
@@ -1478,6 +1606,11 @@ export const overviews: Record<string, Overview> = {
       "Many columns to compare: `table`.",
       "The same rows as a table on wide screens: `responsive-table`.",
     ],
+    notes: [
+      "ListRow takes no `href`, `className` or extra props: it is a <button> only when `onClick` is given, so a row that leads to a page navigates in onClick and shows `chevron`.",
+      "A string `trailing` is drawn as muted value text that never wraps; pass a node (InlineStatus) for a state.",
+      "Rows go inside ListGroup, which draws the surface; the dividers are each row's bottom border, dropped on the last child.",
+    ],
   },
   "status-glyph": {
     use: [
@@ -1508,6 +1641,10 @@ export const overviews: Record<string, Overview> = {
     instead: [
       "An action in progress: `spinner` in its button.",
       "A region that fetches: `data-state`, which draws the bones while it loads and its other states after.",
+    ],
+    notes: [
+      "The exports are Bone and LoadingLine; there is no shadcn-style Skeleton component.",
+      "Bone is aria-hidden and has no size of its own: give it the real thing's height, width and radius through `className`, and put one LoadingLine (role=status) above so screen readers hear what is loading.",
     ],
   },
   alarm: {
@@ -1595,6 +1732,11 @@ export const overviews: Record<string, Overview> = {
       "Sections that are each a full view: `tabs`.",
       "One region behind one trigger, with no heading: `collapsible`.",
     ],
+    notes: [
+      'Radix requires `type` on Accordion ("single" or "multiple"); with "single", add `collapsible` or the open section can never be closed again.',
+      "`className` on AccordionContent goes on the inner box that carries pb-4 and the muted text; change padding there, the outer element keeps overflow-hidden for the height animation.",
+      "Every AccordionItem needs a unique `value`; `defaultValue` or `value` on Accordion names the open ones by it.",
+    ],
   },
   reveal: {
     use: [
@@ -1606,6 +1748,11 @@ export const overviews: Record<string, Overview> = {
       "A region behind its own trigger: `collapsible`.",
       "A message about the whole page: `banner`.",
       "Anything over the page: `dialog`, `popover` or `toast`.",
+    ],
+    notes: [
+      "Shut, the part stays mounted, only inert and aria-hidden: fields inside keep their values and still submit with the form, so clear or unmount a value that must not be sent.",
+      "It keeps the last children while it folds shut, so `{error && <Alert/>}` inside needs no delay or kept copy of your own.",
+      "AnimatedHeight animates only a height change at the same width; when the width changes (a window resize) it jumps to the new height at once.",
     ],
   },
   collapsible: {
@@ -1663,10 +1810,20 @@ export const overviews: Record<string, Overview> = {
       "A short decision on desktop: `dialog`.",
       "A few facts or one small control tied to a trigger: `popover`.",
     ],
+    notes: [
+      '`side` defaults to "bottom" at every width; a detail or a form beside a list wants `side="end"`.',
+      "Always a SheetTitle, as for a Dialog (Radix warns without one); make it sr-only if the design shows no title.",
+      "Put the scrolling part in SheetBody and the actions in SheetFooter: content placed straight in SheetContent scrolls the whole panel, title and actions with it.",
+    ],
   },
   popover: {
     use: ["A date picker, a short form, an explanation with a link."],
     instead: ["A name for an icon button: `tooltip`.", "A list of actions: `dropdown-menu`."],
+    notes: [
+      "It does not close when something inside is picked: hold `open` and `onOpenChange` on Popover and set it false after the choice.",
+      "The panel is 288 px wide (w-72) with p-4; a calendar or a list sets `w-auto` or its own width through `className`.",
+      "Use PopoverTrigger with `asChild` around a kit Button; without it Radix renders its own <button>, and a Button inside nests buttons.",
+    ],
   },
   "hover-card": {
     use: ["Robot, site or dataset IDs in tables, event logs and text, where a glance saves opening the page."],
@@ -1681,6 +1838,10 @@ export const overviews: Record<string, Overview> = {
   tooltip: {
     use: ["Every icon button without a visible label."],
     instead: ["Anything needed on touch screens, where tooltips never show: a visible label, or `popover`."],
+    notes: [
+      "The tooltip does not name the control: Radix links it with aria-describedby, so an icon button still needs its own `aria-label`.",
+      "Each Tooltip wraps its own TooltipProvider (300 ms delay), so a provider higher up does not set its delay; pass `delayDuration` on the Tooltip itself.",
+    ],
   },
   chart: {
     use: ["Trends over time, comparisons between a few series."],
@@ -1747,6 +1908,11 @@ export const overviews: Record<string, Overview> = {
   "dropdown-menu": {
     use: ["Row actions in a table, the user menu, overflow (⋯) buttons."],
     instead: ["Picking a value: `select`.", "One obvious action: a `button`."],
+    notes: [
+      "Run an item's action in `onSelect`, not `onClick`: Radix fires it for Enter and the pointer alike and closes the menu after; `e.preventDefault()` in it keeps the menu open.",
+      "DropdownMenuMoreTrigger already is the trigger (Trigger asChild around a Button); never wrap it in DropdownMenuTrigger.",
+      "Danger is the `destructive` prop on DropdownMenuItem (danger text and fill), never a colour class of your own.",
+    ],
   },
   "context-menu": {
     use: [
@@ -1764,6 +1930,11 @@ export const overviews: Record<string, Overview> = {
   "stop-button": {
     use: ["Every screen that controls a robot, always in the same place."],
     instead: ['Any other destructive action: `button` with `tone="danger"`. Solid red belongs to the stop alone.'],
+    notes: [
+      "`onStop` fires at pointer down, and again on every press while the state says press again: make the command idempotent.",
+      'There is no `disabled` prop: `state="dead"` disables the button and drops its handlers.',
+      "Keep StopButton and SlideToRelease as direct children of the same element: focus is handed over through a `data-stop-focus` attribute on that shared parent, so wrapping either in its own div breaks the handoff.",
+    ],
   },
   "slide-to-release": {
     use: ["Releasing an emergency stop, where a tap would be too easy in a panic."],
@@ -1791,6 +1962,11 @@ export const overviews: Record<string, Overview> = {
   dock: {
     use: ["Every page of the phone control app."],
     instead: ["Internal tools on desktop: the app shell's sidebar."],
+    notes: [
+      "Dock is position: fixed at the bottom; give the page enough bottom padding or its last rows sit behind it.",
+      'DockNav renders buttons that call `onSelect(key)`, not links: route there and pass `active` yourself; it sets aria-current="page".',
+      "DockActions takes `{ label, onClick, icon }` objects, not buttons, and draws only the secondary's icon; `destructive` turns the primary into a danger outline.",
+    ],
   },
   island: {
     use: [
@@ -1814,14 +1990,27 @@ export const overviews: Record<string, Overview> = {
       "The robot's status bar at the top: `island`.",
       "A row of tools at the bottom: `dock`.",
     ],
+    notes: [
+      "Tray draws the frame only and does not place itself: add fixed or absolute and the insets through `className`, as Dock does.",
+      "Children stack in a column 8 px apart (--tray-gap); a row of children needs its own flex row inside, as DockActions has.",
+    ],
   },
   "use-long-press": {
     use: ["Hold-to-confirm actions, like stop all."],
     instead: ["A plain click: `button`."],
+    notes: [
+      "`onPress` fires at the start of every press: a tap fires only onPress, a full hold fires onPress and then onLongPress. There is no tap-only callback.",
+      "`holding` is `progress > 0`, which stays false for the first `showAfter` ms (500); do not use it to know a press is down.",
+      "Spread `handlers` onto a focusable element (a button): the keys and blur need focus, and `onClick` catches screen-reader and switch-control activation.",
+    ],
   },
   cn: {
     use: ["Every component's `className`: a product's classes passed in override the kit's for the same property."],
     instead: ["A class that depends on a variant: `cva` (class-variance-authority), with `cn` around its result."],
+    notes: [
+      "Pass the caller's `className` last, as in `cn(base, className)`: tailwind-merge keeps the later class for the same property, so the product's class wins.",
+      'Conditions go in as `cond && "class"` or an object: clsx drops false, null and undefined, so no ternary with an empty string is needed.',
+    ],
   },
   math: {
     use: [
@@ -1833,6 +2022,11 @@ export const overviews: Record<string, Overview> = {
       "A number shown to people: `format-number`.",
       "A movement CSS can draw: the motion tokens (`--ease-standard`).",
     ],
+    notes: [
+      '`pad` only pads the string: a negative or a decimal is not handled (`pad(-5, 3)` is "0-5", `pad(7.5)` is "7.5"), so round and take the sign off first.',
+      "`clamp` does not check its bounds: with `min` above `max` it returns `max`.",
+      "It also has `pointInPolygon([x, y], corners)` (even-odd rule) for hit-testing a zone; do not write another.",
+    ],
   },
   "use-presence": {
     use: ["An alarm that fades out of a list when cleared.", "A save bar that leaves after Save."],
@@ -1840,18 +2034,32 @@ export const overviews: Record<string, Overview> = {
       "Something that should simply hide at once: render it conditionally.",
       "An overlay: `dialog`, `sheet` and `popover` animate their own exit.",
     ],
+    notes: [
+      "Render while `mounted`, not while `show`, and style with `leaving`; call `done` from onAnimationEnd.",
+      "Without `done` it still unmounts after 400 ms (its safety timer), so an exit longer than that is cut off.",
+      "usePresenceList puts a removed item back at its old index: map over `rendered`, not your `items`.",
+    ],
   },
   "input-modality": {
     use: [
       "A custom list, menu or tree that rings the active row only when someone moves through it with keys: `getLastInput()`.",
     ],
     instead: ["A ring on a focused control: CSS `:focus-visible` already tells keys from pointers."],
+    notes: [
+      'Tracking starts on the first call: call `trackInputModality()` at module scope, as dropdown-menu, select and tree do, or the key press that opens your widget is missed and `getLastInput()` says "pointer".',
+      'It is a plain read, not React state: nothing re-renders when it changes, so read it in a handler or a useState initializer; it is "pointer" before any input and on the server.',
+    ],
   },
   "theme-change": {
     use: [
       "A canvas or WebGL view (a point cloud, a streaming chart) that reads token colours once and must read them again when the theme changes.",
     ],
     instead: ["Anything drawn with CSS or SVG classes: the tokens follow the theme by themselves."],
+    notes: [
+      "`onThemeChange` returns the function that stops listening: return it from the effect's cleanup.",
+      "It fires on any class or style change on the watched element, not only a theme switch, and does not say which theme; re-read the colours cheaply each time.",
+      "Only the document's root is watched by default: a theme set on a section (a `.dark` panel) needs that section's ancestors passed as `elements`.",
+    ],
   },
   "app-metadata": {
     use: [
@@ -1861,10 +2069,20 @@ export const overviews: Record<string, Overview> = {
     instead: [
       "A product's own artwork in the tab or the card: the brand page asks every product to carry the SYNCROBOTIC mark.",
     ],
+    notes: [
+      "Without `public: true`, siteMetadata sets noindex, nofollow and nocache: a public site must say so, or it stays out of search.",
+      '`locale` is Open Graph\'s form with an underscore ("zh_TW"), not a BCP 47 tag ("zh-TW").',
+      "ogCard fetches Noto Sans TC from Google Fonts when the text has CJK; a build without network logs a warning and draws it in Geist, which has no CJK glyphs.",
+    ],
   },
   "labels-zh-tw": {
     use: ["A product in Traditional Chinese: pass each component its `…Labels` export as `labels`."],
     instead: ["Another language: write your own labels object of the same type, with the zh-TW one as the checklist."],
+    notes: [
+      'Labels do not set the language of numbers, days and times: also pass `locale` (exported here as "zh-TW") where a component formats them.',
+      "Toaster takes its words spread as props (`<Toaster {...toasterLabels} />`), not as `labels`.",
+      "Words that a component takes as plain props have no export here: WakeButton's `label` and `reason` stay English unless you pass them.",
+    ],
   },
   "use-debounce": {
     use: [
@@ -1872,6 +2090,10 @@ export const overviews: Record<string, Overview> = {
       "Autosave after edits pause.",
     ],
     instead: ["Something the person must see at once: update it directly, never debounced."],
+    notes: [
+      "There is no `useDebounce`: `useDebouncedValue(value, delay)` returns a value, and `useDebouncedCallback(fn, delay)` returns a stable function with `cancel()`, `flush()` and `isPending()`.",
+      "useDebouncedValue returns the first value at once, with no delay: a query read from the URL on load is sent immediately.",
+    ],
   },
   "format-number": {
     use: [
@@ -1890,6 +2112,10 @@ export const overviews: Record<string, Overview> = {
     instead: [
       '"12 s ago": count from `use-now`\'s clock.',
       "A date: the date components (`calendar`, `date-selector`).",
+    ],
+    notes: [
+      "`formatClockTime` takes a Date, not milliseconds: wrap use-now's value with `new Date(now)`.",
+      'Always 24-hour with seconds ("14:02:31"); there is no option for 12-hour or for dropping the seconds.',
     ],
   },
   feedback: {
@@ -1952,6 +2178,11 @@ export const overviews: Record<string, Overview> = {
   "use-now": {
     use: ['"Updated 12 s ago", a timeout, an alarm flood\'s window.', "Stale data: how long since the last message."],
     instead: ["A time of day to show: format the value with `clock-time`."],
+    notes: [
+      "The value is milliseconds since the epoch (a number), not a Date: `formatClockTime(new Date(now))`.",
+      "`intervalMs` of null (or 0 or less) reads once and never ticks; every tick re-renders the component, so call it in the smallest one that shows the time.",
+      "For a browser-only value that never changes (the platform, WebGL support), use `useClientValue` or `useHydrated` from the same file, not a clock.",
+    ],
   },
   "use-reduced-motion": {
     use: [
@@ -1959,6 +2190,10 @@ export const overviews: Record<string, Overview> = {
       "Turning off a loop that only decorates.",
     ],
     instead: ["CSS animations: the kit's motion tokens already follow `prefers-reduced-motion`."],
+    notes: [
+      "The hook is false during the hydrating render, so an effect that starts motion on mount reads false; read `prefersReducedMotion()` inside the effect instead.",
+      "Any other media query: `useMediaQuery(query, fallback)` from the same file, never a matchMedia effect of your own; `fallback` is what the server and the first render return.",
+    ],
   },
   "use-ros": {
     use: [
@@ -2011,5 +2246,10 @@ export const overviews: Record<string, Overview> = {
   "use-slide-release": {
     use: ["Building another slide-to-confirm control."],
     instead: ["Releasing a stop: `slide-to-release`, which uses it."],
+    notes: [
+      "Attach `trackRef` and `trackHandlers` to the focusable track and `thumbRef` and `thumbHandlers` to the thumb: the travel is measured from both refs, and without them it is 1 px, so any drag releases.",
+      "Once `released` it ignores input until you call `reset()`, for when the release command did not go through.",
+      'It calls `feedback("release")` itself: do not buzz again in `onRelease`.',
+    ],
   },
 }
