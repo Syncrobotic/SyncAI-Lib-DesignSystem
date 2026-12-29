@@ -71,12 +71,13 @@ const pages = [
         let next
         let moved = false
         while ((next = document.querySelector("[data-when-near=pending]")) && Date.now() < until) {
-          next.scrollIntoView({ block: "center" })
+          // Instant: the site scrolls smoothly, and each smooth step would spend this budget on the scroll itself.
+          next.scrollIntoView({ block: "center", behavior: "instant" })
           moved = true
           await wait(50)
         }
         if (!moved) return 0
-        scrollTo(0, 0)
+        scrollTo({ top: 0, behavior: "instant" })
         // The site header fades its scrolled fill out; measure once it has, not halfway.
         await wait(50)
         const running = document.getAnimations().filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
@@ -491,7 +492,7 @@ const pages = [
       ? await p.evaluate(async () => {
           const room = document.documentElement.scrollHeight - innerHeight
           if (room < 200) return []
-          scrollTo(0, room / 2)
+          scrollTo({ top: room / 2, behavior: "instant" })
           await new Promise((r) => setTimeout(r, 300))
           /** @type {Element[]} */
           const rows = []
@@ -510,7 +511,7 @@ const pages = [
             if (inner || rows.some((x) => x.contains(e) || e.contains(x))) continue
             rows.push(e)
           }
-          scrollTo(0, 0)
+          scrollTo({ top: 0, behavior: "instant" })
           return rows.map(
             (e) =>
               (e.getAttribute("data-slot") || e.tagName.toLowerCase()) +
