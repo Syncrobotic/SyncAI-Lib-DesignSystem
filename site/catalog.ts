@@ -1887,7 +1887,7 @@ const keyboard: Record<string, [string, string][]> = {
   questionnaire: [
     ["`←` `→` `↑` `↓`", "Choose an option or a point on a scale"],
     ["`Space`", "Tick a checkbox"],
-    ["`Enter`", "Next, or send on the last page"],
+    ["`Enter`", "On Next or Send: the next page, or send on the last"],
   ],
   "data-grid": [
     ["`Tab`", "Focus the grid region, then each header's menu and column edge, then the cells' controls"],
