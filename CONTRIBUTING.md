@@ -20,7 +20,8 @@ npm run lint:tokens      # any value outside the tokens, in the registry, the do
 npm run lint:registry    # dependencies drifting from imports; "use client"; description and note lengths
 npm run lint:rules       # focus never removed, battery thresholds, a chart's table view; comment length and history
 npm run lint:numbers     # a number written with toLocaleString or its own Intl.NumberFormat instead of format-number
-npm run lint:motion      # durations and easing outside the motion tokens, buttons without press feedback
+npm run lint:motion      # durations and easing outside the motion tokens, buttons without press feedback, an
+                         # entrance with no exit (or an `enter-only-ok:` comment saying why it needs none)
 npm run lint:versions    # an item changed without a version bump and changelog line
 npm run lint:dtcg        # the DTCG token files out of date with the theme
 npm run lint:props       # the API reference out of date with the components' types (npm run props writes it)
@@ -45,7 +46,8 @@ npm run check:radius     # with the site running (npm start): nested corners fol
                          # corner is square but table rows and a side on the window's edge, on the home page, the
                          # foundation pages, every component page and every block preview; also a toolbar of two
                          # heights, an edge inside an edge, a small control not rounded-2xs, an inset child with
-                         # rounded-[inherit], a second pinned row, buttons butted together outside a track, and
+                         # rounded-[inherit], a second pinned row, buttons butted together outside a track, anything still
+                         # moving under reduced motion (the check runs with it on), and
                          # App Shell's inset panel and folded links
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
                          # an action rail's top bar stays one row, every target in an example or block preview is

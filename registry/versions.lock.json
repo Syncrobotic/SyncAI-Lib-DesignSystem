@@ -184,8 +184,8 @@
     "hash": "5be3f55041d565d1"
   },
   "field": {
-    "version": "0.53.0",
-    "hash": "25c9bf3f440a741d"
+    "version": "0.85.0",
+    "hash": "ee0ae55fa841b1ad"
   },
   "form": {
     "version": "0.64.0",
@@ -208,8 +208,8 @@
     "hash": "90e344168fe5335a"
   },
   "choice-field": {
-    "version": "0.73.0",
-    "hash": "e75b656c2654a285"
+    "version": "0.85.0",
+    "hash": "7a58645ab95317ae"
   },
   "select": {
     "version": "0.73.0",
@@ -265,7 +265,7 @@
   },
   "alert": {
     "version": "0.85.0",
-    "hash": "8905e3329edd2683"
+    "hash": "591ed66770ef9b3b"
   },
   "alarm": {
     "version": "0.85.0",
@@ -324,8 +324,8 @@
     "hash": "183d51203e9feab2"
   },
   "chart": {
-    "version": "0.79.0",
-    "hash": "8dd04a8ad19f967b"
+    "version": "0.85.0",
+    "hash": "3bce68c19be61ea1"
   },
   "streaming-chart": {
     "version": "0.85.0",
@@ -336,8 +336,8 @@
     "hash": "359fd85596fa3a40"
   },
   "tabs": {
-    "version": "0.73.0",
-    "hash": "d2208d492b0e6687"
+    "version": "0.85.0",
+    "hash": "7834228e397d3609"
   },
   "pagination": {
     "version": "0.64.0",
@@ -476,8 +476,8 @@
     "hash": "2251864b2e20eecf"
   },
   "restricted-preview": {
-    "version": "0.64.0",
-    "hash": "8149d9e737e9bd95"
+    "version": "0.85.0",
+    "hash": "2fbd9bd90382b918"
   },
   "thumbnail": {
     "version": "0.64.0",
@@ -780,8 +780,8 @@
     "hash": "8f4da4c39ad0e6ec"
   },
   "status-pages": {
-    "version": "0.81.0",
-    "hash": "b271897b3d03b1d5"
+    "version": "0.85.0",
+    "hash": "42f02fe1480ea6f2"
   },
   "agent-skill": {
     "version": "0.85.0",
@@ -904,8 +904,8 @@
     "hash": "c29ad2f85cb8c143"
   },
   "auth-2fa": {
-    "version": "0.64.0",
-    "hash": "c44592c29c84a4c4"
+    "version": "0.85.0",
+    "hash": "78b98614c133c258"
   },
   "settings-notifications": {
     "version": "0.73.0",
@@ -961,7 +961,7 @@
   },
   "wizard-commission": {
     "version": "0.85.0",
-    "hash": "d5c60e647293be2b"
+    "hash": "4ad73209633bd697"
   },
   "wizard-import": {
     "version": "0.73.0",

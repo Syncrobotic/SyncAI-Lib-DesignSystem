@@ -13,6 +13,7 @@ export default function NotFound() {
         id="content"
         className="flex min-h-[calc(100dvh-var(--site-header))] items-center justify-center bg-background p-6 text-foreground"
       >
+        {/* enter-only-ok: a page's entrance; leaving is navigation. */}
         <div className="flex max-w-md animate-appear flex-col items-center gap-4 text-center">
           <span className="flex size-12 items-center justify-center rounded-sm bg-muted text-muted-foreground">
             <SearchX aria-hidden="true" className="size-6" />

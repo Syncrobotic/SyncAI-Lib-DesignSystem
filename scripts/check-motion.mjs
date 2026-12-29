@@ -3,7 +3,8 @@
 //  2. every <button> presses (the `press` utility) unless it is a text link (hover:underline)
 //  3. timing comes from the tokens: no duration-150, ease-in-out and the like
 //  4. every duration class has ease-(--ease-standard) beside it; 5. loops only while waiting (Spinner, skeleton breath,
-//     caret); 6. icon sizes and stroke; 7. icon to label is 8 px (gap-2), except inside a 24 px Badge
+//     caret); 6. icon sizes and stroke; 7. icon to label is 8 px (gap-2), except inside a 24 px Badge; 8. every enter
+//     has an exit
 import { globSync, readFileSync } from "node:fs"
 
 const ROOTS = process.argv.slice(2).length ? process.argv.slice(2) : ["registry"]
@@ -40,6 +41,10 @@ const openingTag = (src, at) => {
   }
   return src.slice(at)
 }
+
+// What an exit looks like in a file: an exit animation, a Reveal or usePresence, a closed or unchecked state that fades.
+const EXIT =
+  /animate-disappear|animate-sheet-out|animate-collapse|usePresence|<Reveal\b|\bleaving\b|data-\[state=(?:closed|unchecked)\]:(?:animate|opacity)/
 
 for (const file of ROOTS.flatMap(walk)) {
   const src = readFileSync(file, "utf8")
@@ -99,6 +104,20 @@ for (const file of ROOTS.flatMap(walk)) {
           i + 1,
           "duration-(--motion-*) without ease-(--ease-standard) or, for an exit, ease-(--ease-exit) on the same element",
         )
+    // 8. Every enter has an exit: a part that appears (animate-appear, animate-fade-in, starting:) leaves too, by an exit
+    // animation, a Reveal or usePresence in the same file. A first paint, a page or a view swap that is replaced at once
+    // has no exit: an `enter-only-ok: <why>` comment within three lines above says so.
+    if (
+      !/^\s*(?:\/\/|\*|\/\*)/.test(l) &&
+      /(?<![\w-])(?:animate-appear|animate-fade-in|starting:)/.test(l) &&
+      !EXIT.test(src) &&
+      !/enter-only-ok: \S/.test(lines.slice(Math.max(0, i - 3), i + 1).join("\n"))
+    )
+      fail(
+        file,
+        i + 1,
+        "an enter without an exit: fade or fold it out too (Reveal, usePresence, animate-disappear), or say why not with `enter-only-ok:`",
+      )
     // 5. Loops only while waiting: the Spinner (animate-spin), the skeleton's breath and the caret; all stop under reduced motion (theme).
     if (!file.endsWith("spinner.tsx"))
       for (const m of l.matchAll(/(?<![\w-])animate-(spin|pulse|ping|bounce)\b/g))

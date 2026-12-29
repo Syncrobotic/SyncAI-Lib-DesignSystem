@@ -1,4 +1,4 @@
-// @syncrobotic/status-pages v0.81.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
+// @syncrobotic/status-pages v0.85.0 · update: npx shadcn add @syncrobotic/status-pages --overwrite
 "use client"
 
 import * as React from "react"
@@ -88,6 +88,7 @@ export function StatusPage({
         className,
       )}
     >
+      {/* enter-only-ok: a page's entrance; leaving is navigation. */}
       <div className="flex max-w-md animate-appear flex-col items-center gap-4 text-center">
         <IconTile variant="muted" size="lg">
           <Icon aria-hidden="true" />

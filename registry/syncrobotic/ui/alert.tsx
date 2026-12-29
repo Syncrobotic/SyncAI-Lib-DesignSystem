@@ -4,6 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
+  // enter-only-ok: an alert that can go sits in the caller's Reveal, which folds it shut (see Reveal).
   "grid animate-appear grid-cols-[auto_1fr] items-start gap-x-2 gap-y-1 rounded-md p-4 text-sm [&>svg]:size-5",
   {
     variants: {

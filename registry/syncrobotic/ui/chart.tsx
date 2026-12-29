@@ -1,4 +1,4 @@
-// @syncrobotic/chart v0.79.0 · update: npx shadcn add @syncrobotic/chart --overwrite
+// @syncrobotic/chart v0.85.0 · update: npx shadcn add @syncrobotic/chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -124,6 +124,7 @@ export function ChartContainer({
         // The product's own style adds to the series colours, never replaces them.
         style={{ ...vars, ...style }}
         className={cn(
+          // enter-only-ok: a chart's first draw; it is replaced, never removed in place.
           "h-64 w-full animate-fade-in text-xs",
           // Recessive frame: muted axis text, hairline grid, no axis lines; the data carries the contrast.
           "[&_.recharts-cartesian-axis-tick_text]:fill-muted-foreground [&_.recharts-cartesian-grid_line]:stroke-border",

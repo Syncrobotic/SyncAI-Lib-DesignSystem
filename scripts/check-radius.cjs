@@ -2,7 +2,8 @@
 // rounded surface around it (padding at most half the outer radius) whose radius is more than outer - padding + 2.
 // That is the radius rule (outer = inner + padding) broken where it shows. Then square corners: a surface or a picture with
 // all four square, or a control whose hover fill is square, except table and grid rows, a side on the window's edge and a
-// part a rounded parent clips at its corner (Radius). Needs the site running:
+// part a rounded parent clips at its corner (Radius). Run under reduced motion, it also finds anything still moving.
+// Needs the site running:
 //   npm run build && npm start   then   npm run check:radius   (SITE=http://localhost:3000 by default)
 const { chromium } = require("playwright")
 const fs = require("fs")
@@ -33,7 +34,8 @@ const pages = [
 ]
 ;(async () => {
   const b = await chromium.launch(exe ? { executablePath: exe } : {})
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } })
+  // Reduced motion throughout: the measures read settled geometry either way, and it lets the check see that nothing moves.
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })
   await ctx.addInitScript(() => {
     try {
       localStorage.setItem("theme", "dark")
@@ -55,6 +57,8 @@ const pages = [
   const inset = new Map()
   const pinned = new Map()
   const joined = new Map()
+  /** @type {Map<string, string[]>} */
+  const moving = new Map()
   /** @type {string[]} */
   const shellOff = []
   for (const u of pages) {
@@ -92,6 +96,22 @@ const pages = [
     }
     if (waiting) stuck.push(`${u} (${waiting})`)
     await p.waitForTimeout(400)
+    // Reduced motion: state changes, nothing travels or loops. Once drawn, nothing is still animating (a loop, or a
+    // duration that skipped the motion tokens, which the theme shortens to nothing).
+    const running = await p.evaluate(() =>
+      document
+        .getAnimations()
+        .filter((a) => {
+          const t = a.effect?.getComputedTiming()
+          return a.playState === "running" && t && (t.iterations === Infinity || Number(t.duration) > 30)
+        })
+        .map((a) => {
+          const e = /** @type {KeyframeEffect} */ (a.effect).target
+          const name = "animationName" in a ? a.animationName : "transitionProperty" in a ? a.transitionProperty : ""
+          return `${String(name)} on ${e?.closest("[data-slot]")?.getAttribute("data-slot") || e?.tagName.toLowerCase()}`
+        }),
+    )
+    if (running.length) moving.set(u, [...new Set(running)])
     const hits = await p.evaluate(() => {
       const cs = (/** @type {Element} */ e) => getComputedStyle(e)
       const surf = (/** @type {Element} */ e) => {
@@ -563,6 +583,8 @@ const pages = [
     console.log(
       `buttons butted together (put them in one track, 4 px apart: ButtonGroup)\n   ${k}\n   e.g. ${at.join(" ")}`,
     )
+  for (const [u, l] of moving)
+    console.log(`moves under reduced motion (opacity only, loops stop: Motion)\n   ${u}\n   ${l.join(", ")}`)
   for (const m of shellOff) console.log(m)
   console.log(
     "toolbars",
@@ -577,6 +599,8 @@ const pages = [
     pinned.size,
     "joined",
     joined.size,
+    "moving",
+    moving.size,
   )
   if (stuck.length) console.log(`examples that never drew, so went unmeasured: ${stuck.join(" ")}`)
   process.exit(
@@ -588,6 +612,7 @@ const pages = [
       inset.size ||
       pinned.size ||
       joined.size ||
+      moving.size ||
       shellOff.length ||
       stuck.length
       ? 1
