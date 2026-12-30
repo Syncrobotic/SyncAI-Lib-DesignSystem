@@ -14137,7 +14137,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: square corners only on the window edge and in table rows; grouped controls in one track; tone=\"danger\" for destructive; EmptyState and SectionHeader sizes md and sm; 24 px mouse targets where 36 would cover a neighbour; state options are data attributes; blue also for info Alert and Banner."
+            "note": "Docs: square corners only on the window edge and in table rows; grouped controls in one track; tone=\"danger\" for destructive; EmptyState and SectionHeader sizes md and sm; 24 px mouse targets where 36 would cover a neighbour; state options are data attributes."
           },
           {
             "version": "0.81.0",

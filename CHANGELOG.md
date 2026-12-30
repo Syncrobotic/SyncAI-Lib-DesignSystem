@@ -62,7 +62,6 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- **`agent-skill` 0.85.0:** blue is also a message's info tone (Alert, Banner), beside a bounded process someone is waiting on.
 - **Radius foundation:** a section on the two places a corner may be square, the window's edge and table rows. **`agent-skill` 0.85.0** says the same in the design language.
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
 - **Button examples:** With icon keeps one height (its add button was 36 px beside 44 px ones); Sizes shows the icon sizes, 36 and 44, on their own row.

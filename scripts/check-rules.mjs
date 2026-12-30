@@ -56,7 +56,8 @@ export const showsFocus = (text) =>
     })
 const OUTLINE_VARIANT = /focus-visible:outline-(?:\d|offset|ring|\[)/
 // Blue (info) is a process someone waits on (a progress bar, a running stage, a route being driven, a status glyph
-// that is waiting) or a message's info tone (Alert, Banner). A new file that is one of these joins the list.
+// that is waiting). Alert and Banner have an info tone, kept for a process that is running. A new file that is one
+// of these joins the list.
 const BLUE = /(?<![\w-])(?:text|bg|ring|border|fill|stroke|outline|decoration|divide|from|via|to|accent|caret)-info\b/
 const BLUE_OK = [
   "ui/alert.tsx",
@@ -147,12 +148,12 @@ for (const file of ROOTS.flatMap(walk)) {
 
   if (file.startsWith("registry/syncrobotic/") && !/-demo\.tsx$/.test(file)) {
     lines.forEach((line, i) => {
-      // 8: blue is a process someone waits on, or a message's info tone, nowhere else.
+      // 8: blue is a process someone waits on, nowhere else.
       if (!BLUE_OK.some((f) => file.endsWith(f)) && BLUE.test(line))
         fail(
           file,
           i + 1,
-          "blue (info) is for a process someone waits on or a message's info tone (design language, Colour); add the file to BLUE_OK only if it is one",
+          "blue (info) is only for a process someone waits on (design language, Colour); add the file to BLUE_OK only if it is one",
         )
       // 9: a shadow is a float's or an overlay's, never a surface's.
       for (const m of line.matchAll(/(?<![\w-])shadow-([\w-]+|\[[^\]]*\])/g))
