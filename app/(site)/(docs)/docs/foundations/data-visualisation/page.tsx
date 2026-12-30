@@ -98,8 +98,8 @@ const jobs = [
 // The palette, graphite and one accent: what each slot is for and the line style it gets as a line.
 const slots = [
   { n: 1, name: "Accent", use: "The series to look at", dash: undefined },
-  { n: 2, name: "Graphite", use: "Second series", dash: "6 4" },
-  { n: 3, name: "Graphite mid", use: "Third series", dash: "1.5 3.5" },
+  { n: 2, name: "Graphite mid", use: "Second series", dash: "6 4" },
+  { n: 3, name: "Graphite", use: "Third series", dash: "1.5 3.5" },
   { n: 4, name: "Other", use: "What is folded together", dash: undefined },
   { n: 5, name: "Baseline", use: "Earlier period, plan", dash: "6 4" },
 ] as const
@@ -140,7 +140,15 @@ const PairName = ({ a, b }: { a: number; b: number }) => (
 /** A short stretch of a series' line, in its slot's colour and line style, as the chart legend draws it. */
 const LineSwatch = ({ n, dash }: { n: number; dash?: string }) => (
   <svg viewBox="0 0 40 8" className="h-2 w-10 shrink-0" aria-hidden="true">
-    <line x1="0" y1="4" x2="40" y2="4" stroke={`var(--chart-${n})`} strokeWidth="2" strokeDasharray={dash} />
+    <line
+      x1="0"
+      y1="4"
+      x2="40"
+      y2="4"
+      stroke={`var(--chart-${n})`}
+      strokeWidth={n === 1 ? 3 : 1.5}
+      strokeDasharray={dash}
+    />
   </svg>
 )
 
@@ -155,12 +163,12 @@ const Lines = ({ dual }: { dual?: boolean }) => (
     {dual ? (
       <>
         <line x1="20" y1="80" x2="180" y2="80" stroke="var(--border)" />
-        <polyline points="20,60 60,50 100,55 140,30 180,35" fill="none" stroke="var(--chart-1)" strokeWidth="2" />
+        <polyline points="20,60 60,50 100,55 140,30 180,35" fill="none" stroke="var(--chart-1)" strokeWidth="3" />
         <polyline
           points="20,20 60,40 100,30 140,55 180,45"
           fill="none"
           stroke="var(--chart-2)"
-          strokeWidth="2"
+          strokeWidth="1.5"
           strokeDasharray="6 4"
         />
         <text x="4" y="24" className="fill-muted-foreground" fontSize="9">
@@ -173,13 +181,13 @@ const Lines = ({ dual }: { dual?: boolean }) => (
     ) : (
       <>
         <line x1="10" y1="38" x2="190" y2="38" stroke="var(--border)" />
-        <polyline points="10,30 55,24 100,27 145,10 190,13" fill="none" stroke="var(--chart-1)" strokeWidth="2" />
+        <polyline points="10,30 55,24 100,27 145,10 190,13" fill="none" stroke="var(--chart-1)" strokeWidth="3" />
         <line x1="10" y1="86" x2="190" y2="86" stroke="var(--border)" />
         <polyline
           points="10,52 55,68 100,60 145,80 190,74"
           fill="none"
           stroke="var(--chart-2)"
-          strokeWidth="2"
+          strokeWidth="1.5"
           strokeDasharray="6 4"
         />
       </>
@@ -655,7 +663,7 @@ export default function DataVisualisationPage() {
           rules={[
             "Line style first, colour second: predicted solid 2 px, ground truth dashed (6 4) 2 px, the previous version dotted and faded (--annotate-fade), the selected one 3 px with square handles at its corners. Points: predicted a filled dot, ground truth a ring.",
             "Every stroke is drawn twice: first in --annotate-halo, 2 px wider, then in its colour. The two are at least 3:1 apart, so on a bright or a dark photo one of them shows.",
-            "Colours come from the chart palette (predicted --chart-1, the accent indigo, solid; ground truth --chart-2, graphite, dashed), the previous version is the muted ink and the selected one the focus ink. Never status colours: a low score is a number in the label, not a warning box.",
+            "Colours come from the chart palette (predicted --chart-1, the accent indigo, solid; ground truth --annotate-truth, dark graphite, dashed), the previous version is the muted ink and the selected one the focus ink. Never status colours: a low score is a number in the label, not a warning box.",
             "The class is a word in the label (text in --foreground on --annotate-halo), not a colour: the colours already say where a box came from.",
             "Two sources at a time, plus the selection: predicted against ground truth, or this version against the previous one. To compare more, put pictures side by side.",
             "Linked marks (the ones a hovered word or row points at, as in grounded-text) are highlighted in the selected ink at 3 px, keeping their line style, with no handles; the rest fade to --annotate-fade. Never a colour per link.",

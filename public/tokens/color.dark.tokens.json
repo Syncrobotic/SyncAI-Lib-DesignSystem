@@ -167,11 +167,11 @@
     },
     "chart-2": {
       "$type": "color",
-      "$value": "#edeef4"
+      "$value": "#babac0"
     },
     "chart-3": {
       "$type": "color",
-      "$value": "#babac0"
+      "$value": "#edeef4"
     },
     "chart-4": {
       "$type": "color",
@@ -179,7 +179,7 @@
     },
     "chart-5": {
       "$type": "color",
-      "$value": "{color.chart-3}"
+      "$value": "{color.chart-2}"
     },
     "chart-1-foreground": {
       "$type": "color",
@@ -199,7 +199,7 @@
     },
     "chart-5-foreground": {
       "$type": "color",
-      "$value": "{color.chart-3-foreground}"
+      "$value": "{color.chart-2-foreground}"
     },
     "annotate-predicted": {
       "$type": "color",
@@ -207,7 +207,7 @@
     },
     "annotate-truth": {
       "$type": "color",
-      "$value": "{color.chart-2}"
+      "$value": "#edeef4"
     },
     "annotate-previous": {
       "$type": "color",

@@ -372,11 +372,11 @@ describe("AnnotatedImage zoom", () => {
   )
 
   it("is off by default: the markup is byte for byte what it was before zoom (0.64.0), with zoom={false} too", () => {
-    // Hashes of 0.64.0's markup (useId values masked). A change here changes every page that does not ask for zoom, or
+    // Hashes of 0.64.0's markup, plus 0.85.0's solid halo under a dashed line (useId values masked). A change here changes every page that does not ask for zoom, or
     // for editing: `tool` and `newAnnotation` without `onAnnotationsChange` change nothing either.
     const plain = { src, width: 640, height: 480, label: "Camera 2", annotations: marked }
     const before = {
-      plain: "fe8389028a847309f3513309a819f1f4c8fed5e53e6f7d68fbdbc67fe55c9c2f",
+      plain: "bdcab5a4db8a5a61f1fdef663909c333a051bbb336b98ef8947012ebbdfaa234",
       selectable: "09fc95699fb987b6f9b09e6d30e88db35cfcf0af6af6f52f9307f480adfe62bc",
     }
     for (const zoom of [undefined, false]) {

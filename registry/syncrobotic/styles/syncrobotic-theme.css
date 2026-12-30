@@ -74,30 +74,32 @@
   --shadow-float: 0 8px 24px rgb(9 9 11 / 0.12);
   --shadow-overlay: 0 16px 40px rgb(9 9 11 / 0.18);
 
-  /* Chart series: 1 the brand indigo accent, for the one series that matters; 2 and 3 graphite (solid, dashed 6 4, dotted
-     1.5 3.5); 4 Other, the quietest (just 3:1 on the card) and always labelled (a fourth series folds into Other or small multiples);
+  /* Chart series: 1 the brand indigo accent, for the one series that matters (ChartContainer draws its line 3 px, the
+     others 1.5); 2 the lighter graphite and 3 the darker, so a dashed second line never outweighs the accent (solid,
+     dashed 6 4, dotted 1.5 3.5); 4 Other, the quietest (just 3:1 on the card) and always labelled (a fourth series folds into Other or small multiples);
      5 baseline (a plan or earlier period, always dashed). Bars and stacks keep a 2 px card-coloured gap.
      In every mode slots 1–3, and 3 beside 4, differ by ΔE 15 or more, also under red-green colour blindness, and 1–3
      reach 3:1. Status hues are never a series. See the Data visualisation foundation. */
   --chart-1: var(--brand-chart-1, #5347a8);
-  --chart-2: #3a3a3f;
-  --chart-3: #67676c;
+  --chart-2: #67676c;
+  --chart-3: #3a3a3f;
   --chart-4: #939499;
-  --chart-5: var(--chart-3);
+  --chart-5: var(--chart-2);
   /* Ink for numbers and words drawn on a chart colour (a value inside a bar, a filled legend chip): white or near-black,
      whichever reaches 4.5:1 on that colour in this mode. Pairs with --chart-N in every block below. */
   --chart-1-foreground: var(--brand-chart-1-foreground, #ffffff);
   --chart-2-foreground: #ffffff;
   --chart-3-foreground: #ffffff;
   --chart-4-foreground: #09090b;
-  --chart-5-foreground: var(--chart-3-foreground);
+  --chart-5-foreground: var(--chart-2-foreground);
 
   /* Annotations on images: boxes and points drawn over camera pictures. Told apart first by line style (predicted solid
      2 px, ground truth dashed 2 px, previous dotted and faded, selected 3 px with handles) and only then by these colours,
      so they read without colour. Every stroke is drawn over --annotate-halo, 2 px wider and at least 3:1 against it, so
-     on any photo one of the two shows. Aliases are restated in every block below, like --card-foreground. */
+     on any photo one of the two shows; under a dashed line the halo is solid. Ground truth is its own dark graphite, pinned
+     rather than a chart slot, so a palette change never lightens it. Aliases are restated in every block below. */
   --annotate-predicted: var(--chart-1);
-  --annotate-truth: var(--chart-2);
+  --annotate-truth: #3a3a3f;
   --annotate-previous: var(--muted-foreground);
   --annotate-selected: var(--ring);
   --annotate-halo: #ffffff;
@@ -171,20 +173,20 @@
 
   /* The order of emphasis turns over: the strong graphite is the lightest grey, Other the darkest. */
   --chart-1: var(--brand-chart-1-dark, #8986de);
-  --chart-2: #edeef4;
-  --chart-3: #babac0;
+  --chart-2: #babac0;
+  --chart-3: #edeef4;
   --chart-4: #68686e;
-  --chart-5: var(--chart-3);
+  --chart-5: var(--chart-2);
   --chart-1-foreground: var(--brand-chart-1-foreground-dark, #09090b);
   --chart-2-foreground: #09090b;
   --chart-3-foreground: #09090b;
   --chart-4-foreground: #ffffff;
-  --chart-5-foreground: var(--chart-3-foreground);
+  --chart-5-foreground: var(--chart-2-foreground);
 
   /* Lighter strokes over a black halo. Predicted is the high-contrast indigo rather than the chart indigo, since on a photo the stroke meets
      the pixels around it as well as its halo: the chart indigo reaches 2.3:1 on mid-dark indoor pictures, this one 4.6. */
   --annotate-predicted: #b5b4ff;
-  --annotate-truth: var(--chart-2);
+  --annotate-truth: #edeef4;
   --annotate-previous: var(--muted-foreground);
   --annotate-selected: var(--ring);
   --annotate-halo: #000000;
@@ -248,18 +250,18 @@
 
   /* Series one step further from the card; here Other reaches 3:1 too. */
   --chart-1: #3d2e8d;
-  --chart-2: #2b2b2f;
-  --chart-3: #59595e;
+  --chart-2: #59595e;
+  --chart-3: #2b2b2f;
   --chart-4: #85868b;
-  --chart-5: var(--chart-3);
+  --chart-5: var(--chart-2);
   --chart-1-foreground: #ffffff;
   --chart-2-foreground: #ffffff;
   --chart-3-foreground: #ffffff;
   --chart-4-foreground: #000000;
-  --chart-5-foreground: var(--chart-3-foreground);
+  --chart-5-foreground: var(--chart-2-foreground);
 
   --annotate-predicted: var(--chart-1);
-  --annotate-truth: var(--chart-2);
+  --annotate-truth: #2b2b2f;
   --annotate-previous: var(--muted-foreground);
   --annotate-selected: var(--ring);
   --annotate-halo: #ffffff;
@@ -313,18 +315,18 @@
   --edge: rgb(255 255 255 / 0.55);
 
   --chart-1: #b5b4ff;
-  --chart-2: #f4f4fb;
-  --chart-3: #919297;
+  --chart-2: #919297;
+  --chart-3: #f4f4fb;
   --chart-4: #646469;
-  --chart-5: var(--chart-3);
+  --chart-5: var(--chart-2);
   --chart-1-foreground: #000000;
   --chart-2-foreground: #000000;
   --chart-3-foreground: #000000;
   --chart-4-foreground: #ffffff;
-  --chart-5-foreground: var(--chart-3-foreground);
+  --chart-5-foreground: var(--chart-2-foreground);
 
   --annotate-predicted: var(--chart-1);
-  --annotate-truth: var(--chart-2);
+  --annotate-truth: #f4f4fb;
   --annotate-previous: var(--muted-foreground);
   --annotate-selected: var(--ring);
   --annotate-halo: #000000;

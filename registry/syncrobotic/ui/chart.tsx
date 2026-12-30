@@ -1,4 +1,4 @@
-// @syncrobotic/chart v0.79.0 · update: npx shadcn add @syncrobotic/chart --overwrite
+// @syncrobotic/chart v0.85.0 · update: npx shadcn add @syncrobotic/chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -25,7 +25,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 /**
  * One entry per series, most important first. `color` is the palette slot: 1 the accent, 2 and 3 graphite, 4 light
  * grey for "Other", 5 a baseline. Keep the slot with the series, so hiding one never repaints the others. Order sets the
- * line style (solid, dashed, dotted); three series and Other is the limit.
+ * line style (solid, dashed, dotted); the accent's line is 3 px and every other 1.5 px, so it leads. Three series and
+ * Other is the limit.
  */
 export type ChartConfig = Record<string, { label: string; color: 1 | 2 | 3 | 4 | 5; unit?: string }>
 
@@ -38,6 +39,9 @@ export const chartDashes = [undefined, "6 4", "1.5 3.5"] as const
  */
 export const chartDash = (config: ChartConfig, key: string): string | undefined =>
   chartDashes[Object.keys(config).indexOf(key)]
+
+/** A line's width: the accent series (colour 1) 3 px, so it leads; every other line 1.5 px. */
+export const chartStrokeWidth = (config: ChartConfig, key: string): number => (config[key]?.color === 1 ? 3 : 1.5)
 
 type Marks = Record<string, "line" | "bar">
 const ChartContext = React.createContext<{ config: ChartConfig; marks: Marks } | null>(null)
@@ -57,7 +61,7 @@ function withSeriesStyles(chart: React.ReactElement, config: ChartConfig) {
   const props = chart.props as { children?: React.ReactNode; barGap?: number }
   const children = React.Children.map(props.children, (child) => {
     if (!React.isValidElement(child)) return child
-    const p = child.props as { dataKey?: unknown; strokeDasharray?: string; stackId?: unknown }
+    const p = child.props as { dataKey?: unknown; strokeDasharray?: string; strokeWidth?: unknown; stackId?: unknown }
     const key = typeof p.dataKey === "string" && p.dataKey in config ? p.dataKey : null
     if (!key) return child
     // Bars, and stacked areas (bands of a whole, set apart by a 2 px stroke in the card colour), are told apart by their
@@ -69,9 +73,10 @@ function withSeriesStyles(chart: React.ReactElement, config: ChartConfig) {
     if (child.type !== Line && child.type !== Area) return child
     marks[key] = "line"
     const dash = chartDash(config, key)
-    return p.strokeDasharray === undefined && dash
-      ? React.cloneElement(child as React.ReactElement<{ strokeDasharray?: string }>, { strokeDasharray: dash })
-      : child
+    return React.cloneElement(child as React.ReactElement<{ strokeDasharray?: string; strokeWidth?: number }>, {
+      ...(p.strokeDasharray === undefined && dash ? { strokeDasharray: dash } : {}),
+      ...(p.strokeWidth === undefined ? { strokeWidth: chartStrokeWidth(config, key) } : {}),
+    })
   })
   const hasBars = Object.values(marks).includes("bar")
   return {
@@ -167,7 +172,7 @@ export function ChartSwatch({ dataKey }: { dataKey: string }) {
           x2="20"
           y2="6"
           stroke={`var(--color-${dataKey})`}
-          strokeWidth="2"
+          strokeWidth={chartStrokeWidth(config, dataKey)}
           strokeDasharray={chartDash(config, dataKey)}
         />
       </svg>
