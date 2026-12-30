@@ -10,7 +10,11 @@ import { cn } from "@/lib/utils"
  * A box that is checked, unchecked or indeterminate, for a choice that applies when the form is saved. A 20 px box
  * inside a 44 px hit area: wrap it with its label so the whole row is tappable.
  */
-export function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
+export function Checkbox({
+  className,
+  onCheckedChange,
+  ...props
+}: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
   // A mark that leaves keeps its shape: a select-all going from some to none fades its dash, not a check. State set
   // during render, so the React Compiler sees it; an uncontrolled box never becomes indeterminate by a click.
   const [dash, setDash] = React.useState(props.checked === "indeterminate" || props.defaultChecked === "indeterminate")
@@ -30,6 +34,11 @@ export function Checkbox({ className, ...props }: React.ComponentProps<typeof Ch
         className,
       )}
       {...props}
+      onCheckedChange={(c) => {
+        // An uncontrolled box checked from its indeterminate default clears the dash here, since no prop says so.
+        if (c === true) setDash(false)
+        onCheckedChange?.(c)
+      }}
     >
       {/* Always mounted, so the mark fades in when checked and out when unchecked (an enter has an exit). */}
       <CheckboxPrimitive.Indicator
