@@ -94,3 +94,12 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 ## Accessibility
 
 - 44 × 44 targets on touch (48 in gloves), 36 with a mouse. Where 36 would cover a neighbour or move the text around it (marks along a track, a mark inline in a sentence, the segments of a dense strip, an editor's gutter, a handle on a shape, a checkbox on a text line), a target may be 24 with a mouse (WCAG 2.5.8's minimum), with the same action full size elsewhere when there can be one; on touch it stays 44, except right beside that full-size path or in a line of text (WCAG's inline exception), and the part's rules say which. Visible focus; never colour alone; icon-only buttons have aria-label; every picture has alt (`alt=""` when the words beside it already say it); headings go in order with no skipped level, set with `as` (`titleAs` on CardDataHeader), so a card or accordion right under the h1 is an h2; overlays trap focus and return it; new alarms are announced.
+- Focus is never removed: `outline-none` only with a visible focus in its place (a `// focus-ring:` comment says where), and never beside `focus-visible:outline-*`, which Tailwind 4 cancels.
+
+## AI agents
+
+- An agent proposes; a person approves anything that moves a robot.
+
+## Building a part
+
+- Every string option that sets the look or the state (`variant`, `size`, `tone`, `status`, `shape`, `orientation`, `align`, `width`) is also written as `data-<name>` on the element with the part's `data-slot`, the default included, so styles and tests select by attribute, never by class. A boolean that changes the look is written only when true (`data-loading=""`); numbers are never written. While a value is deprecated the old name is still written, so existing selectors match. A state the part already writes as `data-state` needs no second attribute, and a field of a data object (`status` on a camera or a node) is not an option.
