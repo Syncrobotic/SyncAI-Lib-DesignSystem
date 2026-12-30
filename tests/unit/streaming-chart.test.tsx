@@ -321,6 +321,40 @@ describe("StreamingChart", () => {
     vi.restoreAllMocks()
   })
 
+  // A canvas context that draws nothing and measures 6 px a character: enough for the engine to lay out its words.
+  it("writes its ticks and labels as text over the canvas, and rewrites them only when they change (WCAG 1.4.5)", () => {
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(640)
+    vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(256)
+    const ctx = new Proxy(
+      {},
+      {
+        get: (_, k) =>
+          k === "measureText"
+            ? (t: string) => ({ width: t.length * 6, fontBoundingBoxAscent: 9, alphabeticBaseline: -3 })
+            : () => {},
+        set: () => true,
+      },
+    )
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(ctx as unknown as CanvasRenderingContext2D)
+    const handle = React.createRef<StreamingChartHandle>()
+    render(<Chart handle={handle} domain={[0, 10]} limits={[{ value: 8 }]} />)
+    act(() => handle.current!.push({ left: 2, right: 3 }))
+    run(100)
+    const layer = document.querySelector<HTMLElement>("[data-slot=streaming-chart-text]")!
+    expect(layer.getAttribute("aria-hidden")).toBe("true")
+    const words = [...layer.children].map((el) => el.textContent)
+    expect(words).toContain("Now")
+    expect(words).toContain("10")
+    expect(words.some((w) => w?.startsWith("Limit 8"))).toBe(true)
+    const rewrite = vi.spyOn(layer, "replaceChildren")
+    for (let i = 0; i < 10; i++) {
+      act(() => handle.current!.push({ left: 2 + i / 10, right: 3 }))
+      run(50)
+    }
+    expect(rewrite).not.toHaveBeenCalled()
+    vi.restoreAllMocks()
+  })
+
   it("takes every word from labels", () => {
     const handle = React.createRef<StreamingChartHandle>()
     render(

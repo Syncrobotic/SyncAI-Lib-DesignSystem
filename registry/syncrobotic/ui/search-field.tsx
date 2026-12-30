@@ -1,4 +1,4 @@
-// @syncrobotic/search-field v0.64.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
+// @syncrobotic/search-field v0.85.0 · update: npx shadcn add @syncrobotic/search-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -51,7 +51,11 @@ export function SearchField({
   placeholder?: string
   /** The words it says, to translate them. */
   labels?: Partial<SearchFieldLabels>
-  /** The key that focuses the box; null for none. */
+  /**
+   * The key that focuses the box from anywhere on the page; null for none. Deprecated default: "/" until the next minor
+   * release, then none, because a single key fires as people type into anything that is not a field and needs a setting
+   * that turns it off (WCAG 2.1.4). Pass `hotkey={null}`, or `hotkey="/"` with such a setting.
+   */
   hotkey?: string | null
   /** With `onValueChange`: the text in the box, controlled. Left out, the box keeps its own. */
   value?: string

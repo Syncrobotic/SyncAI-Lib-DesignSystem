@@ -277,7 +277,7 @@ export function UsersRolesContent({
           <DialogDescription>{l.inviteBody}</DialogDescription>
         </DialogHeader>
         <Field label={l.email} error={inviteError}>
-          <Input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+          <Input type="email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} />
         </Field>
         <Field label={l.role} hint={roleById(role)?.description}>
           <Select value={role} onValueChange={setRole}>

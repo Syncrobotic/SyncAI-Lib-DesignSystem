@@ -1,4 +1,4 @@
-// @syncrobotic/phone-input v0.73.0 · update: npx shadcn add @syncrobotic/phone-input --overwrite
+// @syncrobotic/phone-input v0.85.0 · update: npx shadcn add @syncrobotic/phone-input --overwrite
 "use client"
 
 import * as React from "react"
@@ -134,6 +134,8 @@ export function PhoneInput({
         }}
       >
         <SelectTrigger
+          // The field's id is the number box's: shared, the label would name and focus this picker (WCAG 2.5.3).
+          id={undefined}
           aria-label={l.country}
           // Transparent in every state, disabled and invalid too: a fill or a ring of its own would paint over the field's
           // inset outline, which must run unbroken round both segments (the field's own ring says it is invalid).

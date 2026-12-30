@@ -13305,7 +13305,7 @@
      "name": "hotkey",
      "type": "string | null",
      "default": "\"/\"",
-     "description": "The key that focuses the box; null for none."
+     "description": "The key that focuses the box from anywhere on the page; null for none. Deprecated default: \"/\" until the next minor release, then none, because a single key fires as people type into anything that is not a field and needs a setting that turns it off (WCAG 2.1.4). Pass `hotkey={null}`, or `hotkey=\"/\"` with such a setting."
     },
     {
      "name": "value",

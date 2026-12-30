@@ -4,7 +4,7 @@
 import registry from "../registry.json"
 import { site } from "./config"
 
-export const reviewed = { date: "2026-11-29", version: "0.58.1" }
+export const reviewed = { date: "2026-12-29", version: "0.85.0" }
 
 /** 1.2.3 as one sortable number. */
 const rank = (v: string) => v.split(".").reduce((n, p) => n * 1000 + Number(p), 0)
@@ -169,11 +169,10 @@ export const criteria: Criterion[] = [
     id: "1.3.5",
     name: "Identify Input Purpose",
     level: "AA",
-    conformance: "Not evaluated",
+    conformance: "Supports",
     evidence: ["source"],
     remarks:
-      "Password and one-time-code fields set `autoComplete`; fields about the user in the account and sign-in blocks were not reviewed.",
-    todo: "Check each field that collects the user's own data for its autocomplete token.",
+      "Fields that collect the user's own data set its token: Sign-in's email `email`, Auth Invite's name `name`, Step-up's password `current-password`, InputOTP `one-time-code`, PhoneInput `tel`. Fields about someone else (an invitee's email) and settings that are not about the user are `off`. A product form that asks for more sets its own tokens.",
   },
   {
     id: "1.4.1",
@@ -216,10 +215,10 @@ export const criteria: Criterion[] = [
     id: "1.4.5",
     name: "Images of Text",
     level: "AA",
-    conformance: "Not evaluated",
-    evidence: [],
-    remarks: "No check for text drawn as an image.",
-    todo: "Review components that draw images (thumbnail, media, maps) for text in pixels; the logo is exempt.",
+    conformance: "Supports",
+    evidence: ["source", "unit-tests"],
+    remarks:
+      "Words the kit draws are text: Streaming Chart's ticks and labels sit over its canvas as text since 0.85.0, and a test pins them there. Every picture is the product's own (a photo, a camera frame, map tiles); the logo is exempt.",
   },
   {
     id: "1.4.10",
@@ -281,11 +280,10 @@ export const criteria: Criterion[] = [
     id: "2.1.4",
     name: "Character Key Shortcuts",
     level: "A",
-    conformance: "Not evaluated",
-    evidence: ["source"],
+    conformance: "Partially supports",
+    evidence: ["source", "unit-tests"],
     remarks:
-      "`use-hotkeys` ignores keys typed in a field and has `enabled`; a product that binds single keys must let people turn them off or remap them.",
-    todo: "Check each product screen that binds single-character keys.",
+      "A single key acts only while its part has focus (Log Viewer's c and /, Camera Feed's f, Point Cloud's 0, Annotated Image's + − [ ]), or can be turned off: Review Queue's shortcuts dialog has a switch for 1, 2, 3 and ?, but Search Field binds / by default, with no setting to turn it off: that default is deprecated and goes away in the next minor release (pass `hotkey={null}` now). `use-hotkeys` ignores keys typed in a field and has `enabled`; a product that binds single keys must let people turn them off or remap them.",
   },
   {
     id: "2.2.1",
@@ -408,10 +406,10 @@ export const criteria: Criterion[] = [
     id: "2.5.3",
     name: "Label in Name",
     level: "A",
-    conformance: "Not evaluated",
-    evidence: [],
-    remarks: "axe's rule for this is experimental and not run.",
-    todo: "Check that a visible label starts each control's accessible name.",
+    conformance: "Supports",
+    evidence: ["source", "unit-tests"],
+    remarks:
+      "Every control in the examples and block previews whose `aria-label` or `aria-labelledby` replaces its visible words contains them (measured in a browser, 0.85.0). PhoneInput in a Field gave its label to the country picker until 0.85.0; a test pins the label on the number box.",
   },
   {
     id: "2.5.4",
