@@ -38,6 +38,17 @@ describe("a mark that leaves fades out", () => {
     expect(mark.hasAttribute("data-dash")).toBe(false)
   })
 
+  it("an uncontrolled box checked from an indeterminate default fades a check when unchecked, not a dash", () => {
+    render(<Checkbox aria-label="All" defaultChecked="indeterminate" />)
+    const box = screen.getByRole("checkbox")
+    expect(indicator(box).hasAttribute("data-dash")).toBe(true)
+    fireEvent.click(box)
+    expect(indicator(box).getAttribute("data-state")).toBe("checked")
+    fireEvent.click(box)
+    expect(indicator(box).getAttribute("data-state")).toBe("unchecked")
+    expect(indicator(box).hasAttribute("data-dash")).toBe(false)
+  })
+
   it("a radio's dot stays mounted in every item, so it fades out of the old choice", () => {
     render(
       <RadioGroup aria-label="Digest" defaultValue="daily">

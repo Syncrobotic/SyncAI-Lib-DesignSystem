@@ -3004,7 +3004,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-28",
-            "note": "The check (or dash) fades out when the box is unchecked, as it fades in when checked, instead of vanishing; a select-all going from some to none fades its dash. Looks and size unchanged."
+            "note": "The check (or dash) fades out when the box is unchecked, as it fades in when checked, instead of vanishing; a select-all going from some to none fades its dash, and a box checked from an indeterminate default fades its check. Looks and size unchanged."
           },
           {
             "version": "0.64.0",
