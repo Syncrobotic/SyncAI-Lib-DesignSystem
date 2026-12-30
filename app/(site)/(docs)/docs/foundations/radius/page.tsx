@@ -32,7 +32,7 @@ export default function RadiusPage() {
     <article>
       <DocHeader
         title="Radius"
-        lead="Six steps, 4 to 24, each 4 px apart, sharing the spacing base. Because steps differ by the padding between them, nested corners can always be concentric. `npm run check:radius`, run on every pull request, finds corners that are not, on the home page, the foundation pages, every component page and every block preview."
+        lead="Six steps, 4 to 24, each 4 px apart, sharing the spacing base. Because steps differ by the padding between them, nested corners can always be concentric. `npm run check:radius`, run on every pull request, finds corners that are not, and square corners outside the two places below, on the home page, the foundation pages, every component page and every block preview."
       />
 
       <Section id="scale" title="Scale">
@@ -116,6 +116,23 @@ export default function RadiusPage() {
             text: "Parts butted together with their inner corners squared off.",
           }}
         />
+      </Section>
+
+      <Section
+        id="square"
+        title="Square only on the window's edge and in tables"
+        lead="Every surface, picture and hover fill is rounded, a list's rows 4 px in and a mosaic's tiles 4 px apart. A corner is square in two places only."
+      >
+        <ul className="flex list-disc flex-col gap-2 pl-4 text-sm">
+          <li>
+            The side flush with the window&apos;s edge: a full-width banner, a sidebar that is not inset, a card&apos;s
+            full-bleed cover where the card clips it.
+          </li>
+          <li>
+            Table and grid rows, Log Viewer&apos;s included: a row runs into the next one and its hover runs edge to
+            edge.
+          </li>
+        </ul>
       </Section>
 
       <Section

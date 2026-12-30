@@ -21,7 +21,8 @@ const devices = [
 
 function Devices() {
   return (
-    <ListGroup>
+    // Inside the card: the card is the rows' one edge.
+    <ListGroup className="bg-transparent px-0 ring-0">
       {devices.map((d) => (
         <ListRow
           key={d.name}
