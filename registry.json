@@ -9192,7 +9192,7 @@
       "name": "search-field",
       "type": "registry:ui",
       "title": "Search field",
-      "description": "The tool's one search box: Enter opens the results page, and on that page it follows ?q= and applies as you type.",
+      "description": "The tool's one search box: / focuses it, Enter opens the results page, and on that page it follows ?q= and applies as you type.",
       "dependencies": [
         "lucide-react@^1"
       ],
@@ -9215,7 +9215,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-29",
-            "note": "Binds no key by default (`hotkey` was \"/\"), because a single key fires as people type anywhere but a field (WCAG 2.1.4). To keep it, pass `hotkey=\"/\"` and give people a setting that turns it off."
+            "note": "Deprecated: the default `hotkey=\"/\"` goes away in the next minor release, because a single key fires as people type anywhere but a field (WCAG 2.1.4). Pass `hotkey={null}`, or `hotkey=\"/\"` with a setting that turns it off."
           },
           {
             "version": "0.64.0",

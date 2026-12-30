@@ -19,7 +19,8 @@ export type SearchFieldLabels = {
 export const defaultSearchFieldLabels: SearchFieldLabels = { label: "Search", placeholder: "Search" }
 
 /**
- * The tool's one search box: Enter opens the results page, and on that page it follows ?q= and applies as you type. It sits in the top bar and is a GET form without JavaScript. With `onValueChange` it filters the screen
+ * The tool's one search box: / focuses it, Enter opens the results page, and on that page it follows ?q= and applies as
+ * you type. It sits in the top bar and is a GET form without JavaScript. With `onValueChange` it filters the screen
  * instead and never navigates.
  */
 export function SearchField({
@@ -31,7 +32,7 @@ export function SearchField({
   label: labelProp,
   placeholder: placeholderProp,
   labels,
-  hotkey = null,
+  hotkey = "/",
   value,
   onValueChange,
   className,
@@ -51,8 +52,9 @@ export function SearchField({
   /** The words it says, to translate them. */
   labels?: Partial<SearchFieldLabels>
   /**
-   * A key that focuses the box from anywhere on the page, such as "/"; none by default. A single key needs a setting
-   * that lets people turn it off (WCAG 2.1.4), since it fires as they type into anything that is not a field.
+   * The key that focuses the box from anywhere on the page; null for none. Deprecated default: "/" until the next minor
+   * release, then none, because a single key fires as people type into anything that is not a field and needs a setting
+   * that turns it off (WCAG 2.1.4). Pass `hotkey={null}`, or `hotkey="/"` with such a setting.
    */
   hotkey?: string | null
   /** With `onValueChange`: the text in the box, controlled. Left out, the box keeps its own. */

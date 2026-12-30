@@ -280,10 +280,10 @@ export const criteria: Criterion[] = [
     id: "2.1.4",
     name: "Character Key Shortcuts",
     level: "A",
-    conformance: "Supports",
+    conformance: "Partially supports",
     evidence: ["source", "unit-tests"],
     remarks:
-      "A single key acts only while its part has focus (Log Viewer's c and /, Camera Feed's f, Point Cloud's 0, Annotated Image's + − [ ]), or can be turned off: Review Queue's shortcuts dialog has a switch for 1, 2, 3 and ?, and Search Field binds no key unless given one. `use-hotkeys` ignores keys typed in a field and has `enabled`; a product that binds single keys must let people turn them off or remap them.",
+      "A single key acts only while its part has focus (Log Viewer's c and /, Camera Feed's f, Point Cloud's 0, Annotated Image's + − [ ]), or can be turned off: Review Queue's shortcuts dialog has a switch for 1, 2, 3 and ?, but Search Field binds / by default, with no setting to turn it off: that default is deprecated and goes away in the next minor release (pass `hotkey={null}` now). `use-hotkeys` ignores keys typed in a field and has `enabled`; a product that binds single keys must let people turn them off or remap them.",
   },
   {
     id: "2.2.1",

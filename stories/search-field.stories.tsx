@@ -25,7 +25,7 @@ function Demo({ live }: { live?: boolean }) {
         ) : live ? (
           "On the results page it applies as you type."
         ) : (
-          "Type, then press Enter."
+          "Press / anywhere, type, then Enter."
         )}
       </p>
     </div>
