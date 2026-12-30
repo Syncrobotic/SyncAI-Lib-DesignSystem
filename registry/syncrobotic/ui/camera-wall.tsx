@@ -303,6 +303,7 @@ export function CameraWall({
   React.useEffect(() => {
     const root = rootRef.current
     if (!root || typeof IntersectionObserver === "undefined") return
+    // in-view-ok: pauses the streams of tiles off screen; nothing animates in.
     const io = new IntersectionObserver((entries) =>
       setOffscreen((prev) => {
         const next = new Set(prev)
@@ -601,6 +602,7 @@ export function CameraWall({
             <Pagination
               page={page}
               pageSize={pageSize}
+              // count-ok: the wall holds every camera it was given and pages them itself.
               total={shown.length}
               onPageChange={setPage}
               locale={locale}

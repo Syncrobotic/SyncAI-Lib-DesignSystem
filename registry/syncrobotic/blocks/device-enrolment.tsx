@@ -483,7 +483,7 @@ export function DeviceEnrolmentContent({
                     ]}
                   />
                   {selected.evidence && selected.evidence.length > 0 && (
-                    <EvidencePanel rows={selected.evidence} labels={l.evidence} headingAs={h(headingLevel + 2)} />
+                    <EvidencePanel bare rows={selected.evidence} labels={l.evidence} headingAs={h(headingLevel + 2)} />
                   )}
                 </section>
               ) : (
@@ -673,6 +673,7 @@ function Review({
           />
           {request.evidence && request.evidence.length > 0 && (
             <EvidencePanel
+              bare
               rows={request.evidence}
               meta={l.evidenceMeta(request.sourceIp ?? null, firstSeen)}
               labels={l.evidence}

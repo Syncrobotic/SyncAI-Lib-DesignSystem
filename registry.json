@@ -21,7 +21,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Comments only, no value changed: warning text reaches 4.6:1 on a selected row, not 4.8; high-contrast status colours on --accent reach 5.5:1, not 7:1; the brand layer lists all five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px."
+            "note": "High contrast: --edge is opaque (#737373 light, #949496 dark), so a float keeps its edge over a map or video. Comments only: warning text 4.6:1 on a selected row; high-contrast status on --accent 5.5:1; all five brand tokens listed; a field on a card is filled; chart Other 3:1; glove stop 64 px."
           },
           {
             "version": "0.84.0",
@@ -2076,7 +2076,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners. List rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.83.0",
@@ -4246,7 +4246,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default)."
+            "note": "A high alarm's bar takes warning-mark, as the colour page says small fills do: lighter in light mode. Dark and high contrast are unchanged; the icon and text stay warning. AlarmList writes data-status (ready by default). Group rows sit 4 px in, rounded; the shelved part drops its grey band."
           },
           {
             "version": "0.73.0",
@@ -4386,7 +4386,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "The root writes data-tone."
+            "note": "The root writes data-tone. A comment marks why its list length is a full count; nothing changes."
           },
           {
             "version": "0.74.0",
@@ -4682,8 +4682,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "New `bare`: inside a card or panel, a dashed hairline above instead of a frame of its own."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -4761,7 +4766,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged."
+            "note": "A warning drawn as a small fill takes warning-mark, as the colour page says: lighter in light mode, so it never differs from success by hue alone. Dark and high contrast are unchanged. New `bare`: inside a card, the table view draws no edge of its own."
           },
           {
             "version": "0.64.0",
@@ -5224,8 +5229,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "When readings stop, the plot dims to half beside No new data, as Point Cloud and Attitude do. A comment marks the off-screen pause as deliberate."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -6079,7 +6089,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and the zoom controls sit in a Float track (button-group 0.85.0): rounded parts, no squared corners. List rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.83.0",
@@ -6913,8 +6923,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "CommandShortcut is rounded-2xs (4 px), as a control 24 px or smaller is, and as Kbd; it was 8 px, nearly round at 20 px tall."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -8494,7 +8509,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different. Comments mark the off-screen pause and the full camera count as deliberate; nothing changes."
           },
           {
             "version": "0.73.0",
@@ -9017,8 +9032,13 @@
       ],
       "meta": {
         "status": "stable",
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-24",
+            "note": "Each chip is a rounded track, as ButtonGroup: field, operator, value and remove sit 4 px in and 4 px apart, each rounded, with no dividers, so hovering a part shows a rounded block, never a square one. The chip keeps its height."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -9656,8 +9676,13 @@
         }
       ],
       "meta": {
-        "version": "0.73.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-24",
+            "note": "A range's fill rounds at the end of every week row too, so a range that wraps to the next week has no square corner, as shadcn draws it; a day inside the range hovers as a rounded block."
+          },
           {
             "version": "0.73.0",
             "date": "2026-12-05",
@@ -11885,7 +11910,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`."
+            "note": "Nav items and sub-items take tone for their count: danger only for one that needs someone. Without it a count is neutral, where every count was red. Uses Badge `variant=\"outline\"` in place of the deprecated `tone=\"outline\"`. The folded user row takes --h-md (44 px, as before)."
           },
           {
             "version": "0.73.0",
@@ -12132,7 +12157,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-21",
-            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same."
+            "note": "Uses Button `tone=\"danger\"`: the outline for a danger primary, the ghost (danger words, no edge) for a danger secondary, in place of its own classes. It looks the same. A comment marks the phone ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.83.0",
@@ -13662,7 +13687,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px."
+            "note": "On touch a checklist row is 44 px tall and its box takes a 44 × 44 tap, reaching into the row and the margin before the box, never over the text; the drawn box stays 20 px. A comment marks the toolbar's ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.74.0",
@@ -13721,7 +13746,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse."
+            "note": "On touch the contents list rows are 44 px tall, and checklist rows as in document-editor 0.85.0; nothing changes with a mouse. A comment marks the toolbar's ⋯ button as a deliberate exception; nothing changes."
           },
           {
             "version": "0.75.0",
@@ -14122,7 +14147,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: no square corners (grouped controls share one track); tone=\"danger\" for destructive; size names md and sm for EmptyState and SectionHeader; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs now match code and catalog."
+            "note": "Docs: square corners only on the window edge and in table rows; grouped controls in one track; tone=\"danger\" for destructive; EmptyState, SectionHeader md/sm; 24 px mouse targets beside a neighbour; state options as data attributes."
           },
           {
             "version": "0.81.0",
@@ -15066,10 +15091,15 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-28",
+            "note": "The rows sit bare in the card, so the card is their one edge."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
@@ -16595,7 +16625,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different. Rows sit 4 px in and apart, rounded, no dividers: no square corner when selected or hovered."
           },
           {
             "version": "0.73.0",
@@ -17861,7 +17891,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different. Export is the same height as the search field beside it."
           },
           {
             "version": "0.73.0",
@@ -18005,7 +18035,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg), and uses Button `tone=\"danger\"` in place of the deprecated `variant=\"destructive\"`; nothing looks different. Evidence sits bare in the review card, set apart by a dashed hairline."
           },
           {
             "version": "0.73.0",
@@ -18635,7 +18665,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different."
+            "note": "Uses the new size names of EmptyState, DataState and PageHeader (sm, md, lg); nothing looks different. A comment marks why its list length is a full count; nothing changes."
           },
           {
             "version": "0.73.0",
@@ -20181,7 +20211,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen."
+            "note": "Section titles use SectionHeader size=\"sm\" instead of the deprecated variant; nothing changes on screen. A comment marks why its list length is a full count; nothing changes."
           },
           {
             "version": "0.73.0",

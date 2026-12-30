@@ -416,6 +416,7 @@ export function TenantAdminContent({
                 id="tenant-admin-deleted"
                 title={l.deleted}
                 description={l.deletedBody}
+                // count-ok: deleted projects come whole, never a page of them.
                 count={deleted.length}
                 locale={locale}
               />
