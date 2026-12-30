@@ -80,7 +80,7 @@ export const overviews: Record<string, Overview> = {
     instead: ["Filters on data already in the browser: filter in state, as `data-grid` does."],
     notes: [
       "Only fields with a `name` reach the URL (empty ones are left out), and it never reads the URL back: give each field its `defaultValue` from the search params, or a reload shows empty filters over a filtered list.",
-      '`drop` is ["page"]; if the list\'s page parameter has another name (p, offset), pass it, or a changed filter keeps the old page.',
+      'The new URL holds only the form\'s own fields, so a page parameter outside the form is dropped already. `drop` (default ["page"]) matters only when a field in the form holds the page: name that field in it.',
     ],
   },
   filters: {
@@ -108,7 +108,7 @@ export const overviews: Record<string, Overview> = {
       "Picking from a known list as you type: `autocomplete`.",
     ],
     notes: [
-      '`hotkey` defaults to null: no key focuses the box. A single printable key such as "/" needs a user setting that turns it off (WCAG 2.1.4); pass `hotkey` from that setting, never hard-code it.',
+      '`hotkey` defaults to "/" in 0.85.0, and that default is deprecated: it becomes none in the next minor release. A single printable key needs a user setting that turns it off (WCAG 2.1.4): pass `hotkey={null}`, or pass the key from that setting.',
       "`value` is used only with `onValueChange`, which filters in place and never navigates; without it the box keeps its own text and Enter goes to `action` (/search by default).",
       "Only `live` applies while typing and mirrors ?q= back into the box; elsewhere nothing happens until Enter.",
     ],
@@ -1097,7 +1097,7 @@ export const overviews: Record<string, Overview> = {
     notes: [
       "`copy: true` copies only a string or number `value`; for a node (a link, a Code) pass the text to copy as `copy`.",
       'The copy button is named from `label` only when the label is a string; a node label gives a bare "Copy".',
-      "`columns` is 1 to 4 and applies from 640 px (sm); below that it is always one column.",
+      "`columns` is 1 to 4: 2 and 3 apply from 640 px (sm); 4 is two columns from 640 px and four from 1024 px (lg). Below 640 px it is always one column.",
     ],
   },
   breadcrumb: {
@@ -1260,7 +1260,7 @@ export const overviews: Record<string, Overview> = {
     instead: ["A label with a hint and an error: `field`, which includes it."],
     notes: [
       "It greys out only after a disabled control that carries `peer` and comes before it (RadioGroupItem does); a label above a disabled Input keeps its colour.",
-      "It shows no required mark and no error: those come from Field.",
+      "It shows no required mark and no error. Field shows the error but draws no required mark either: write it in the label.",
     ],
   },
   form: {
@@ -2056,7 +2056,7 @@ export const overviews: Record<string, Overview> = {
     ],
     instead: ["Anything drawn with CSS or SVG classes: the tokens follow the theme by themselves."],
     notes: [
-      "`onThemeChange` returns the function that stops listening: return it from the effect's cleanup.",
+      "`onThemeChange` returns the function that stops listening: return that function from the effect, as its cleanup (`useEffect(() => onThemeChange(update), [])`).",
       "It fires on any class or style change on the watched element, not only a theme switch, and does not say which theme; re-read the colours cheaply each time.",
       "Only the document's root is watched by default: a theme set on a section (a `.dark` panel) needs that section's ancestors passed as `elements`.",
     ],
@@ -2114,7 +2114,7 @@ export const overviews: Record<string, Overview> = {
       "A date: the date components (`calendar`, `date-selector`).",
     ],
     notes: [
-      "`formatClockTime` takes a Date, not milliseconds: wrap use-now's value with `new Date(now)`.",
+      '`formatClockTime` takes a Date, not milliseconds. use-now\'s value is null until the page has hydrated, and `new Date(null)` is 1970, so check first: `now === null ? "" : formatClockTime(new Date(now))`.',
       'Always 24-hour with seconds ("14:02:31"); there is no option for 12-hour or for dropping the seconds.',
     ],
   },
@@ -2179,7 +2179,7 @@ export const overviews: Record<string, Overview> = {
     use: ['"Updated 12 s ago", a timeout, an alarm flood\'s window.', "Stale data: how long since the last message."],
     instead: ["A time of day to show: format the value with `clock-time`."],
     notes: [
-      "The value is milliseconds since the epoch (a number), not a Date: `formatClockTime(new Date(now))`.",
+      'The value is milliseconds since the epoch (a number), not a Date, and null until the page has hydrated: `now === null ? "" : formatClockTime(new Date(now))`.',
       "`intervalMs` of null (or 0 or less) reads once and never ticks; every tick re-renders the component, so call it in the smallest one that shows the time.",
       "For a browser-only value that never changes (the platform, WebGL support), use `useClientValue` or `useHydrated` from the same file, not a clock.",
     ],
