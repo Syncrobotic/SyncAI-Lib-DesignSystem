@@ -1,4 +1,4 @@
-// @syncrobotic/choice-field v0.73.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
+// @syncrobotic/choice-field v0.85.0 · update: npx shadcn add @syncrobotic/choice-field --overwrite
 "use client"
 
 import * as React from "react"
@@ -54,6 +54,7 @@ export function FieldSet({
               className={cn(
                 "flex items-start gap-2 text-xs transition-opacity duration-(--motion-base) ease-(--ease-standard)",
                 shown.error ? "text-danger" : "text-muted-foreground",
+                // enter-only-ok: the error leaves with its line, which folds shut while the last note fades.
                 shown.error && note && "animate-appear",
                 !note && "opacity-0",
               )}

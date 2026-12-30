@@ -478,7 +478,8 @@ const statesConfig = {
   idle: { label: "Idle", color: 4 },
 } satisfies ChartConfig
 
-/** How the fleet's time splits over the day: stacked areas that always add up to the fleet, in the accent, 3 and 4. */
+/** How the fleet's time splits over the day: stacked bands that always add up to the fleet, in the accent, 3 and 4, set
+ * apart by a 2 px gap in the card colour. */
 export const ChartStackedArea: S = {
   render: () => (
     <Switchable
@@ -500,27 +501,30 @@ export const ChartStackedArea: S = {
             dataKey="patrol"
             stackId="s"
             type="stepAfter"
-            stroke="var(--color-patrol)"
             fill="var(--color-patrol)"
-            fillOpacity={0.5}
+            fillOpacity={1}
+            stroke="var(--card)"
+            strokeWidth={2}
             {...chartMotion}
           />
           <Area
             dataKey="charging"
             stackId="s"
             type="stepAfter"
-            stroke="var(--color-charging)"
             fill="var(--color-charging)"
-            fillOpacity={0.5}
+            fillOpacity={1}
+            stroke="var(--card)"
+            strokeWidth={2}
             {...chartMotion}
           />
           <Area
             dataKey="idle"
             stackId="s"
             type="stepAfter"
-            stroke="var(--color-idle)"
             fill="var(--color-idle)"
-            fillOpacity={0.5}
+            fillOpacity={1}
+            stroke="var(--card)"
+            strokeWidth={2}
             {...chartMotion}
           />
         </AreaChart>

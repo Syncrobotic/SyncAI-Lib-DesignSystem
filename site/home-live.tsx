@@ -20,7 +20,9 @@ const demos = {
  */
 export function LiveSpecimen({ demo, size }: { demo: keyof typeof demos; size: string }) {
   const Demo = demos[demo]
-  const placeholder = <div aria-hidden="true" className={cn(size, "rounded-md bg-card ring-1 ring-border")} />
+  const placeholder = (
+    <div aria-hidden="true" data-when-near="pending" className={cn(size, "rounded-md bg-card ring-1 ring-border")} />
+  )
   return (
     <WhenNear placeholder={placeholder}>
       <React.Suspense fallback={placeholder}>

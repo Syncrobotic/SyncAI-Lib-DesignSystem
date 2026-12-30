@@ -64,6 +64,7 @@ export function BlockFrame(props: FrameProps) {
   return (
     <div
       ref={root}
+      data-when-near="pending"
       onFocus={(e) => {
         focused.current = e.target instanceof HTMLElement ? e.target.dataset.control : undefined
         React.startTransition(() => setStart((s) => s ?? { avail: inner(stage.current) }))

@@ -20,7 +20,8 @@ npm run lint:tokens      # any value outside the tokens, in the registry, the do
 npm run lint:registry    # dependencies drifting from imports; "use client"; description and note lengths
 npm run lint:rules       # focus never removed, battery thresholds, a chart's table view; comment length and history
 npm run lint:numbers     # a number written with toLocaleString or its own Intl.NumberFormat instead of format-number
-npm run lint:motion      # durations and easing outside the motion tokens, buttons without press feedback
+npm run lint:motion      # durations and easing outside the motion tokens, buttons without press feedback, an
+                         # entrance with no exit (or an `enter-only-ok:` comment saying why it needs none)
 npm run lint:versions    # an item changed without a version bump and changelog line
 npm run lint:dtcg        # the DTCG token files out of date with the theme
 npm run lint:props       # the API reference out of date with the components' types (npm run props writes it)
@@ -41,10 +42,16 @@ CI runs on pull requests only (a merge lands a tree its pull request already pas
 ```bash
 npm run test:stories     # every story, dark and light: screenshot against its baseline, then axe (WCAG 2.2 AA)
 npm run test:registry    # every item installed into a fresh Next.js app, type-checked and built; then form on zod 3
-npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, on the
-                         # home page, the foundation pages, every component page and every block preview
+npm run check:radius     # with the site running (npm start): nested corners follow outer = inner + padding, and no
+                         # corner is square but table rows and a side on the window's edge, on the home page, the
+                         # foundation pages, every component page and every block preview; also a toolbar of two
+                         # heights, an edge inside an edge, a small control not rounded-2xs, an inset child with
+                         # rounded-[inherit], a second pinned row, buttons butted together outside a track, anything still
+                         # moving under reduced motion (the check runs with it on), and
+                         # App Shell's inset panel and folded links
 npm run check:wrap       # with the site running: on a 375 px phone, no row of buttons wraps with one left alone on its line,
-                         # and no text moves when Geist replaces its fallback
+                         # an action rail's top bar stays one row, every target in an example or block preview is
+                         # 44 × 44 to a finger, and no text moves when Geist replaces its fallback
 node scripts/check-scroll.cjs  # with the site running: a docs link followed from far down a page opens the next at its top
 npm run check:a11y       # with the site running: axe on every docs page and block preview, dark and light
 ```
@@ -68,7 +75,7 @@ Not a check, a report: `npm run adoption -- <dir …>` (or `--github <org>`, wit
 - Loops only while waiting: the Spinner, the skeleton's breath and the caret (no `animate-pulse`, `ping` or `bounce`).
 - Icons are 16, 20 or 24 px (`size-4`, `size-5`, `size-6`) with a 2 px stroke; an icon beside a label is 8 px from it (`gap-2`), except inside a 24 px Badge.
 - A registry file that uses hooks or handlers starts with `"use client"` (`lint:registry`).
-- `lint:rules`: `outline-none` only with a visible focus in its place (or a `// focus-ring:` comment saying where focus shows), and never beside `focus-visible:outline-*` (Tailwind 4 cancels the ring); a battery warns below 15 % and has no `critical`; a chart block with axes has a table view, a graph block a `GraphList`, a map block its list; a registry timer keeps its handle and is cleared on unmount (or a `// timer-ok:` comment says why it outlives the component).
+- `lint:rules`: `outline-none` only with a visible focus in its place (or a `// focus-ring:` comment saying where focus shows), and never beside `focus-visible:outline-*` (Tailwind 4 cancels the ring); a battery warns below 15 % and has no `critical`; a chart block with axes has a table view, a graph block a `GraphList`, a map block its list; a registry timer keeps its handle and is cleared on unmount (or a `// timer-ok:` comment says why it outlives the component); in the kit, blue (`info`) only in the parts the design language names, no shadow but `shadow-float` and `shadow-overlay`, a ⋯ menu is `DropdownMenuMoreTrigger` (or a `more-ok:` comment above it says why not), only a `marketing-*` block acts on scrolling into view (or an `in-view-ok:` comment says why it is not an entrance), a `count` or `total` is never a list's `.length` (or a `count-ok:` comment says the list is always whole), no white or black and no solid red (`bg-stop`) outside the emergency stop, never `bg-destructive`, the focus ring only `ring`, no opacity on a disabled control, vibration only through `feedback()`, green only in a toast and Document Editor's highlighter, no hand-written `k`, no control height by number (`h-9` to `h-11`; or a `height-ok:` comment above says why), an exit on the exit curve, a `ChartConfig` of three series and Other at most with one accent (colour 1; the baseline, 5, is not a series), and a stacked `Bar` or `Area` set apart by a 2 px gap (`stroke="var(--card)"`, `strokeWidth={2}`).
 - No native number input; use `NumberField`.
 - Numbers go through `@syncrobotic/format-number`: `formatCount` for a count, `formatNumber` for any other number, both English when no locale is given (`lint:numbers` bans `.toLocaleString(` and a second `Intl.NumberFormat` in the registry).
 - Icons only from the icon set (`site/icons.ts`, browsable at `/icons`), one meaning per icon. A new icon is a new entry there, with its meaning.

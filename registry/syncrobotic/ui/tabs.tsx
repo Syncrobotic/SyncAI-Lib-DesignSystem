@@ -1,4 +1,4 @@
-// @syncrobotic/tabs v0.73.0 · update: npx shadcn add @syncrobotic/tabs --overwrite
+// @syncrobotic/tabs v0.85.0 · update: npx shadcn add @syncrobotic/tabs --overwrite
 "use client"
 
 import * as React from "react"
@@ -181,6 +181,7 @@ export function TabsContent({ className, ...props }: React.ComponentProps<typeof
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
+      // enter-only-ok: a view swap, replaced at once (design language, motion).
       className={cn("rounded-xs data-[state=active]:animate-appear", className)}
       {...props}
     />

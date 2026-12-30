@@ -90,6 +90,93 @@ const pages = [
       return out
     })
     for (const h of hits) found.push(`${u}  ${h}`)
+    // Every target a finger reaches is 44 × 44 on touch (rule 57), measured by tapping out from its centre, so an
+    // invisible hit area counts. Not counted: words in a line of text, a dense strip beside its full-size arrows, a
+    // Data Grid heading beside its column's resize handle, a field's input (tapping the field focuses it), and the
+    // screen's edge.
+    const small = await p.evaluate(async () => {
+      const INLINE = "citation-marker,hover-card-trigger,grounded-text-span".split(",")
+      const sel =
+        "a[href],button,[role=button],[role=tab],[role=menuitem],[role=checkbox],[role=radio],[role=switch],[role=option],[role=slider],select,summary"
+      const out = []
+      for (const e of document.querySelectorAll(sel)) {
+        if (
+          e.closest("[inert],[aria-hidden=true],[data-slot=item-strip],[data-slot=data-grid] th") ||
+          e.matches(":disabled,[aria-disabled=true]")
+        )
+          continue
+        // The kit's parts only: a component page's examples and the block previews, not the docs site's own links.
+        if (!location.pathname.startsWith("/preview/") && !e.closest(".specimen")) continue
+        const slot = e.getAttribute("data-slot") || ""
+        if (INLINE.includes(slot)) continue
+        const cs = getComputedStyle(e)
+        let r = e.getBoundingClientRect()
+        if (cs.visibility === "hidden" || r.width < 1 || r.height < 1) continue
+        if (
+          e.tagName === "A" &&
+          cs.display === "inline" &&
+          [...(e.parentElement?.childNodes ?? [])].some(
+            (c) => c.nodeType === 3 && (c.textContent ?? "").trim().length > 1,
+          )
+        )
+          continue
+        e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" })
+        // An example drawn on scroll may still be growing in (Banner's entrance), so its target is clipped until it settles.
+        await Promise.race([
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((a) => a.effect instanceof KeyframeEffect && a.effect.target?.contains(e))
+              .map((a) => a.finished.catch(() => {})),
+          ),
+          new Promise((done) => setTimeout(done, 1000)),
+        ])
+        r = e.getBoundingClientRect()
+        const cx = r.left + r.width / 2
+        const cy = r.top + r.height / 2
+        const at = (/** @type {number} */ x, /** @type {number} */ y) => document.elementFromPoint(x, y)
+        const own = (/** @type {Element | null} */ t) =>
+          !!t && (t === e || e.contains(t) || !!t.closest("label")?.contains(e))
+        if (!own(at(cx, cy))) continue
+        // Steps out until the finger would land on something else; the screen's edge does not count against it.
+        const reach = (/** @type {number} */ dx, /** @type {number} */ dy) => {
+          let d = 0
+          for (; d < 22; d++) {
+            const x = cx + dx * (d + 1)
+            const y = cy + dy * (d + 1)
+            if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return 22
+            if (!own(at(x, y))) break
+          }
+          return d
+        }
+        const w = reach(-1, 0) + reach(1, 0) + 1
+        const h = reach(0, -1) + reach(0, 1) + 1
+        if (w < 43 || h < 43)
+          out.push(
+            `${slot || e.tagName.toLowerCase()} "${(e.getAttribute("aria-label") || e.textContent || "").trim().slice(0, 30)}" ${w}×${h}`,
+          )
+      }
+      return out
+    })
+    for (const s of small)
+      found.push(`${u}  touch target ${s} (44 × 44 on touch: an invisible hit area, never a bigger look)`)
+    // An action rail's top bar stays one row on a phone: what does not fit folds into its ⋯ menu.
+    if (u === "/preview/action-rail-shell") {
+      const bar = await p.evaluate(() => {
+        const h = document.querySelector("header")
+        if (!h) return "no top bar found"
+        const tops = [...h.querySelectorAll("button, a")]
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width > 0)
+          .map((r) => Math.round(r.top + r.height / 2))
+        const height = h.getBoundingClientRect().height
+        const row = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--h-row")) * 16 || 56
+        return height > row + 1 || tops.some((t) => Math.abs(t - tops[0]) > 2)
+          ? `top bar wraps: ${Math.round(height)} px tall, controls on ${new Set(tops).size} lines`
+          : ""
+      })
+      if (bar) found.push(`${u}  ${bar} (an action rail's top bar is one row; fold the rest into ⋯)`)
+    }
   }
   // Text wraps the same in Geist's fallback faces (app/globals.css): with the font files held back past the first paint,
   // the swap moves next to nothing on the pages a phone opens first, at this width and a 412 px phone. Under 0.025: one

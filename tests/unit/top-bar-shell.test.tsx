@@ -72,4 +72,21 @@ describe("TopBarShell", () => {
     await act(async () => fireEvent.click(link, { metaKey: true }))
     expect(screen.queryByRole("dialog")).not.toBeNull()
   })
+
+  // Design language, Spacing: over plain page content the bar is invisible at the top and gathers into a floating panel
+  // (the card's fill and edge, 8 px down) once the page scrolls.
+  it("is invisible at the top and floats once the page scrolls", async () => {
+    shell()
+    const bar = screen.getByRole("button", { name: "Open navigation" }).closest(".pointer-events-auto")!
+    expect(bar.className).toMatch(/\bbg-transparent\b/)
+    expect(bar.className).toMatch(/\bring-transparent\b/)
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 200 })
+    await act(async () => fireEvent.scroll(window))
+    expect(bar.className).toMatch(/\bbg-card\b/)
+    expect(bar.className).toMatch(/\bring-border\b/)
+    expect(bar.className).toMatch(/\btranslate-y-2\b/)
+    Object.defineProperty(window, "scrollY", { configurable: true, value: 0 })
+    await act(async () => fireEvent.scroll(window))
+    expect(bar.className).toMatch(/\bbg-transparent\b/)
+  })
 })

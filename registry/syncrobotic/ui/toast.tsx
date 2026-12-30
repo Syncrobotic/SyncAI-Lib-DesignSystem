@@ -437,6 +437,7 @@ export function Toaster({
           item={t}
           place={places.get(t.id)}
           expanded={expanded}
+          // count-ok: how many toasts are stacked on screen, all of them, to place this one.
           count={open.length}
           height={heights[t.id] ?? 0}
           frontHeight={frontHeight}

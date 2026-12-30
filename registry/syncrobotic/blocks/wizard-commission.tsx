@@ -78,6 +78,7 @@ export function WizardCommission({
 
       <Card>
         <AnimatedHeight className="flex flex-col gap-4">
+          {/* enter-only-ok: the last step swapped for its result, inside AnimatedHeight. */}
           {done ? (
             <div role="status" className="flex animate-appear flex-col gap-4">
               <IconTile variant="muted">

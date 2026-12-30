@@ -538,6 +538,7 @@ function GatePanel({
       className="flex flex-col gap-4 border-t border-border pt-4"
     >
       <section aria-labelledby={`${id}-changes`} className="flex flex-col gap-2">
+        {/* count-ok: the run's changes come whole, robot by robot, never a page of them. */}
         <SectionHeader id={`${id}-changes`} size="sm" as={heading} title={l.changes} count={a.changes.length} />
         <ChangesTable label={l.changesTable(a.title)} changes={a.changes} columns={l.columns} />
       </section>

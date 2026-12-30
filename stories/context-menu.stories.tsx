@@ -147,7 +147,10 @@ function RobotList() {
                 </ItemMedia>
                 <ItemContent>
                   <ItemTitle>
-                    <a href={`#robots/${r.id}`} className="truncate underline-offset-4 hover:underline">
+                    <a
+                      href={`#robots/${r.id}`}
+                      className="relative truncate underline-offset-4 hover:underline any-pointer-coarse:-my-3 any-pointer-coarse:min-w-(--h-md) any-pointer-coarse:py-3"
+                    >
                       {r.name}
                     </a>
                   </ItemTitle>
