@@ -446,9 +446,10 @@ export function SidebarUserMenu({
           size="lg"
           tooltip={user.name}
           className={cn(
+            // height-ok: 40 px open, on the 34 px centre line the comment above lays out; 44 on touch and as a rail.
             "h-10 gap-2 rounded-xs pr-3 pl-2 text-foreground pointer-coarse:h-(--h-md)",
             "transition-[height,border-radius,background-color,color] duration-(--motion-sheet) ease-(--ease-standard) motion-reduce:transition-none",
-            "group-data-[collapsible=icon]/sidebar:h-11 group-data-[collapsible=icon]/sidebar:rounded-sm",
+            "group-data-[collapsible=icon]/sidebar:h-(--h-md) group-data-[collapsible=icon]/sidebar:rounded-sm",
           )}
         >
           {/* 28 px, as the mark at the top: both sit 14 px from their edges, on the 34 px centre line. */}

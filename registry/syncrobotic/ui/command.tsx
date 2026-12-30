@@ -1,4 +1,4 @@
-// @syncrobotic/command v0.64.0 · update: npx shadcn add @syncrobotic/command --overwrite
+// @syncrobotic/command v0.85.0 · update: npx shadcn add @syncrobotic/command --overwrite
 "use client"
 
 import * as React from "react"
@@ -402,7 +402,7 @@ export function CommandShortcut({ className, ...props }: React.ComponentProps<"k
     <kbd
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto shrink-0 rounded-xs bg-muted px-1 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground",
+        "ml-auto shrink-0 rounded-2xs bg-muted px-1 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground",
         className,
       )}
       {...props}

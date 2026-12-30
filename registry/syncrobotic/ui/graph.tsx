@@ -900,8 +900,8 @@ export function GraphList({
                 <Link
                   data-slot="graph-list-link"
                   href={n.href}
-                  // The row's padding takes the target to 36 px without moving the line.
-                  className="relative rounded-2xs text-sm font-medium underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  // The row's padding takes the target to 36 px (44 and never narrower on touch) without moving the line.
+                  className="relative rounded-2xs text-sm font-medium underline-offset-4 after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring any-pointer-coarse:after:-inset-y-3 any-pointer-coarse:after:right-auto any-pointer-coarse:after:left-1/2 any-pointer-coarse:after:w-full any-pointer-coarse:after:min-w-(--h-md) any-pointer-coarse:after:-translate-x-1/2"
                 >
                   {n.label}
                 </Link>

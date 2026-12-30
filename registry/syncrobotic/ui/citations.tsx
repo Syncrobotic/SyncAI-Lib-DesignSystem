@@ -292,8 +292,8 @@ function SourceEntry({ n, source, ctx }: { n: number; source: CitationSource; ct
             target="_blank"
             rel="noopener noreferrer"
             data-slot="citation-source-link"
-            // The target reaches 36 px into the space around the title without moving it.
-            className="relative self-start rounded-2xs font-medium text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            // The target reaches 36 px (44 and never narrower on touch) into the space around the title without moving it.
+            className="relative self-start rounded-2xs font-medium text-foreground underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) after:absolute after:inset-x-0 after:-inset-y-2 after:content-[''] hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring any-pointer-coarse:after:-inset-y-3 any-pointer-coarse:after:right-auto any-pointer-coarse:after:left-1/2 any-pointer-coarse:after:w-full any-pointer-coarse:after:min-w-(--h-md) any-pointer-coarse:after:-translate-x-1/2"
           >
             <TitleWithIcon title={source.title} />
             <span className="sr-only"> {ctx.labels.newTab}</span>

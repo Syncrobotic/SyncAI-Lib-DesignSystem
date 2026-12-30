@@ -136,9 +136,9 @@ export function MetaPill({
           pill,
           "underline decoration-muted-foreground underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:decoration-foreground",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          // The target is taller than the pill: --h-sm (36 px with a mouse, 44 on touch), centred on it, so the header's
-          // rows keep their height.
-          "after:absolute after:inset-x-0 after:top-1/2 after:h-(--h-sm) after:-translate-y-1/2",
+          // The target is taller than the pill, and never narrower than it is tall: --h-sm (36 px with a mouse, 44 on
+          // touch), centred on it, so the header's rows keep their height.
+          "after:absolute after:top-1/2 after:left-1/2 after:h-(--h-sm) after:w-full after:min-w-(--h-sm) after:-translate-1/2",
           className,
         )}
       >

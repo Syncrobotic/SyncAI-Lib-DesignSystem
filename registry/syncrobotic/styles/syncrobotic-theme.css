@@ -244,7 +244,8 @@
   --scrim: rgb(0 0 0 / 0.6);
   --letterbox: #000000;
   --float: rgb(255 255 255 / 1);
-  --edge: rgb(0 0 0 / 0.55);
+  /* Opaque, as everything here: the 55 % black it was, laid on the float, so it holds over a map or a video too. */
+  --edge: #737373;
 
   /* Series one step further from the card; here Other reaches 3:1 too. */
   --chart-1: #3d2e8d;
@@ -310,7 +311,8 @@
   --scrim: rgb(0 0 0 / 0.8);
   --letterbox: #000000;
   --float: rgb(18 18 21 / 1);
-  --edge: rgb(255 255 255 / 0.55);
+  /* The 55 % white it was, laid on the float, opaque. */
+  --edge: #949496;
 
   --chart-1: #b5b4ff;
   --chart-2: #f4f4fb;
