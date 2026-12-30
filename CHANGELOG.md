@@ -71,6 +71,8 @@ Components install as source, so a project keeps the version it installed. Re-ru
 ### Docs
 
 - **Accessibility tabs:** a colour pair's WCAG links sit one to a line, 24 px apart, instead of in a run where a link that wrapped sat right under the one before (WCAG 2.5.8).
+- **`agent-skill` 0.85.0:** green has one use beside a toast, Document Editor's highlighter (a colour the writer picks), as `lint:rules` already allows.
+- **`agent-skill` 0.85.0:** high contrast keeps one thing see-through, the scrim behind a modal, as the high-contrast test already allows.
 - **Motion foundation, `agent-skill` 0.85.0:** watching what is on screen to pause off-screen work is not an entrance (an `in-view-ok:` comment says so); only the docs home enters sections on scroll.
 - **Radius foundation:** a section on the two places a corner may be square, the window's edge and table rows. **`agent-skill` 0.85.0** says the same in the design language.
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
