@@ -153,7 +153,7 @@ export default function RadiusPage() {
       <Section
         id="rows"
         title="Rows: inset in a list, full width in a table"
-        lead="The other exception. A table's rows (Table, ResponsiveTable, DataGrid, LogViewer) span its width, as data tables do: a hovered or selected row is square between rows, and the table's frame rounds the outer corners. Rows in any other list sit 4 px in and 4 px apart, each rounded (12 inside 16), with no dividers; tiles in a mosaic are rounded and 4 px apart."
+        lead="The other exception. A table's rows (Table, ResponsiveTable, DataGrid, LogViewer) span its width, as data tables do: a hovered or selected row is square between rows, and the table's frame rounds the outer corners. In any other list, rows that can be hovered or selected sit 4 px in and 4 px apart, each rounded (12 inside 16), with no dividers; rows that are neither may keep their dividers. Tiles in a mosaic are rounded and 4 px apart."
       >
         <DoDont
           good={{
