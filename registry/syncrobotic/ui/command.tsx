@@ -1,4 +1,4 @@
-// @syncrobotic/command v0.64.0 · update: npx shadcn add @syncrobotic/command --overwrite
+// @syncrobotic/command v0.85.0 · update: npx shadcn add @syncrobotic/command --overwrite
 "use client"
 
 import * as React from "react"
@@ -188,15 +188,18 @@ export function CommandDialog({
   // what had focus while it was closed and go back there on close. The listener stops in the layout cleanup, before an
   // autoFocus inside the palette can be mistaken for the element to return to, and ignores the palette while it leaves.
   const returnTo = React.useRef<Element | null>(null)
+  // Mounted already open (drawn on first use), the layout effect below never saw it closed: what has focus during the
+  // first render is still what to return to, since nothing inside the palette has taken it yet.
+  const [mountedOn] = React.useState(() => (open && typeof document !== "undefined" ? document.activeElement : null))
   React.useLayoutEffect(() => {
     if (open) return
-    returnTo.current ??= document.activeElement
+    returnTo.current ??= mountedOn ?? document.activeElement
     const remember = (e: FocusEvent) => {
       if (e.target instanceof Element && !e.target.closest("[data-slot=command-dialog]")) returnTo.current = e.target
     }
     document.addEventListener("focusin", remember)
     return () => document.removeEventListener("focusin", remember)
-  }, [open])
+  }, [open, mountedOn])
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <DialogPrimitive.Portal>

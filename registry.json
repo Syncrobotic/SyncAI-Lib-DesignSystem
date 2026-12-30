@@ -6913,8 +6913,13 @@
         }
       ],
       "meta": {
-        "version": "0.64.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-29",
+            "note": "`CommandDialog` returns focus on close when it mounted already open (drawn on first use): Esc used to leave focus on the page itself the first time."
+          },
           {
             "version": "0.64.0",
             "date": "2026-12-01",
