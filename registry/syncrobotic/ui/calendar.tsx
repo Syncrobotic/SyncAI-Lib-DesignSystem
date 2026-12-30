@@ -74,10 +74,13 @@ export function Calendar({
         week_number: "flex h-(--h-sm) w-5 items-center justify-center text-xs text-muted-foreground tabular-nums",
         day: "group/day relative size-(--h-sm) p-0 text-center",
         // The fill rounds at the range's ends and at every row's ends, so a range that wraps to the next week has no
-        // square corner (the cell after a week number is that row's first day).
-        range_start: "rounded-l-xs bg-muted last:rounded-r-xs",
-        range_middle: "bg-muted first:rounded-l-xs last:rounded-r-xs [th+&]:rounded-l-xs",
-        range_end: "rounded-r-xs bg-muted first:rounded-l-xs [th+&]:rounded-l-xs",
+        // square corner (the cell after a week number is that row's first day). With months side by side, the days of
+        // the next month are hidden cells, so the last shown day is the one before a hidden cell, and the first the
+        // one after.
+        range_start: "rounded-l-xs bg-muted last:rounded-r-xs [&:has(+.invisible)]:rounded-r-xs",
+        range_middle:
+          "bg-muted first:rounded-l-xs last:rounded-r-xs [th+&]:rounded-l-xs [&:has(+.invisible)]:rounded-r-xs [.invisible+&]:rounded-l-xs",
+        range_end: "rounded-r-xs bg-muted first:rounded-l-xs [th+&]:rounded-l-xs [.invisible+&]:rounded-l-xs",
         today: "",
         outside: "text-muted-foreground",
         disabled: "text-disabled",

@@ -240,3 +240,32 @@ test("loading in place: the width and the label's place never change, one glyph 
     }
   }
 })
+
+test.describe("calendar range fill (#762)", () => {
+  test.use({ viewport: { width: 1280, height: 900 } })
+
+  test("a range's fill has no square corner: at its ends, at every row's ends and beside the hidden days of two months (#762)", async ({
+    page,
+  }) => {
+    await story(page, "inputs-calendar--calendar-two-months")
+    // Every side of a filled day where the fill stops (no filled day beside it) must be rounded.
+    const square = await page.locator("[data-slot=calendar] table").evaluateAll((tables) =>
+      tables.flatMap((t) =>
+        [...t.querySelectorAll("tr")].flatMap((tr) => {
+          const cells = [...tr.children] as HTMLElement[]
+          const filled = (c?: HTMLElement) =>
+            !!c && !c.classList.contains("invisible") && getComputedStyle(c).backgroundColor !== "rgba(0, 0, 0, 0)"
+          return cells.flatMap((c, i) => {
+            if (!filled(c)) return []
+            const s = getComputedStyle(c)
+            const out: string[] = []
+            if (!filled(cells[i - 1]) && parseFloat(s.borderTopLeftRadius) === 0) out.push(`${c.textContent} left`)
+            if (!filled(cells[i + 1]) && parseFloat(s.borderTopRightRadius) === 0) out.push(`${c.textContent} right`)
+            return out
+          })
+        }),
+      ),
+    )
+    expect(square).toEqual([])
+  })
+})
