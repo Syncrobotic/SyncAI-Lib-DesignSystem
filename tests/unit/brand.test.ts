@@ -68,7 +68,7 @@ describe("brand layer", () => {
 
   it("keeps a chart accent apart from the graphite series", () => {
     expect(checkBrand(":root { --brand-chart-1-dark: oklch(0.72 0.13 285); }", theme).join("\n")).toContain(
-      "dark: --chart-1 against --chart-3, ΔE",
+      "dark: --chart-1 against --chart-2, ΔE",
     )
   })
 

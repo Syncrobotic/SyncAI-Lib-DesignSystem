@@ -1,4 +1,4 @@
-// @syncrobotic/annotated-image v0.82.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
+// @syncrobotic/annotated-image v0.85.0 · update: npx shadcn add @syncrobotic/annotated-image --overwrite
 "use client"
 
 import * as React from "react"
@@ -326,6 +326,7 @@ const newId = () => globalThis.crypto?.randomUUID?.() ?? `annotation-${Date.now(
 
 /**
  * One annotation as drawn: each line twice (the halo, 2 px wider, under the ink), then its dots, then handles if selected.
+ * Under a dashed line the halo is solid, so the picture never shows through the gaps and cuts the dashes up.
  * Highlighted is the selected ink at 3 px that keeps its kind's line style and has no handles; dimmed fades it. Being
  * edited, it has every handle (`grips`), the held point solid. Memoised: a drag redraws the edited mark only.
  */
@@ -379,7 +380,7 @@ const Mark = React.memo(function Mark({
             {...ns}
             className="stroke-annotate-halo"
             strokeWidth={width + 2}
-            strokeDasharray={dash}
+            strokeDasharray={dash === style.truth.dash ? undefined : dash}
             strokeLinecap={cap}
           />
           <path d={d} {...ns} className={ink} strokeWidth={width} strokeDasharray={dash} strokeLinecap={cap} />
@@ -436,7 +437,7 @@ function DraftMark({ draft }: { draft: Draft }) {
     <g data-slot="annotated-image-draft">
       {d && (
         <>
-          <path d={d} {...ns} className="stroke-annotate-halo" strokeWidth={4} strokeDasharray={style.truth.dash} />
+          <path d={d} {...ns} className="stroke-annotate-halo" strokeWidth={4} />
           <path d={d} {...ns} className="stroke-annotate-selected" strokeWidth={2} strokeDasharray={style.truth.dash} />
         </>
       )}

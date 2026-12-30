@@ -21,7 +21,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Comments only, no value changed: warning text reaches 4.6:1 on a selected row, not 4.8; high-contrast status colours on --accent reach 5.5:1, not 7:1; the brand layer lists all five tokens; a field on a card is filled; chart Other is 3:1; glove makes the stop 64 px."
+            "note": "The chart greys swap: --chart-2 is the lighter graphite, --chart-3 the darker, so a dashed second line never outweighs the accent; the baseline and --annotate-truth keep their values. Comments: warning 4.6:1 on a selected row, high-contrast status 5.5:1 on --accent."
           },
           {
             "version": "0.84.0",
@@ -5129,8 +5129,13 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "The accent leads: ChartContainer draws the accent series' line 3 px and every other line 1.5 px, unless a Line or Area sets its own width, and the legend's swatches match."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -8137,8 +8142,13 @@
       ],
       "meta": {
         "status": "beta",
-        "version": "0.82.0",
+        "version": "0.85.0",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Under a dashed line (ground truth, a person's change, a drawing in progress) the halo is solid, so the picture never shows through the gaps and cuts the dashes up."
+          },
           {
             "version": "0.82.0",
             "date": "2026-12-08",
@@ -14122,7 +14132,7 @@
           {
             "version": "0.85.0",
             "date": "2026-12-22",
-            "note": "Docs: no square corners (grouped controls share one track); tone=\"danger\" for destructive; size names md and sm for EmptyState and SectionHeader; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes (item 19); docs now match code and catalog."
+            "note": "Docs: no square corners (grouped controls share one track); tone=\"danger\" for destructive; md and sm sizes for EmptyState and SectionHeader; 24 px mouse targets where 36 would cover a neighbour; look and state options are data attributes; docs match code; the chart accent leads."
           },
           {
             "version": "0.81.0",
@@ -14303,10 +14313,15 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Lines take their width from ChartContainer (the accent 3 px, every other 1.5 px) instead of a fixed 2 px."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -14361,10 +14376,15 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Lines take their width from ChartContainer (the accent 3 px, every other 1.5 px) instead of a fixed 2 px."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -14433,10 +14453,15 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Lines take their width from ChartContainer (the accent 3 px, every other 1.5 px) instead of a fixed 2 px."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -14515,10 +14540,15 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Lines take their width from ChartContainer (the accent 3 px, every other 1.5 px) instead of a fixed 2 px."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",
@@ -14649,10 +14679,15 @@
         }
       ],
       "meta": {
-        "version": "0.79.0",
+        "version": "0.85.0",
         "status": "beta",
         "wiring": "example",
         "changelog": [
+          {
+            "version": "0.85.0",
+            "date": "2026-12-30",
+            "note": "Lines take their width from ChartContainer (the accent 3 px, every other 1.5 px) instead of a fixed 2 px."
+          },
           {
             "version": "0.79.0",
             "date": "2026-12-07",

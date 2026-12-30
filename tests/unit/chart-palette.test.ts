@@ -30,7 +30,7 @@ describe("chart palette", () => {
       for (const n of [1, 2, 3, 4, 5]) expect(contrast(`chart-${n}`, "card", m), `chart-${n}`).toBeGreaterThanOrEqual(3)
     })
     it(`${m}: the baseline is the graphite mid, by name`, () => {
-      expect(hex(5, m)).toBe(hex(3, m))
+      expect(hex(5, m)).toBe(hex(2, m))
     })
   }
   it("only the accent has colour; the brand indigo in light", () => {

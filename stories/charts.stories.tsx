@@ -86,7 +86,6 @@ function SpeedChart() {
             type="monotone"
             dataKey="north"
             stroke="var(--color-north)"
-            strokeWidth={2}
             dot={false}
             activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
             {...chartMotion}
@@ -95,7 +94,6 @@ function SpeedChart() {
             type="monotone"
             dataKey="south"
             stroke="var(--color-south)"
-            strokeWidth={2}
             dot={false}
             activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
             {...chartMotion}
@@ -131,7 +129,6 @@ function BatteryChart() {
             dataKey="battery"
             type="monotone"
             stroke="var(--color-battery)"
-            strokeWidth={2}
             fill="var(--color-battery)"
             fillOpacity={0.12}
             {...chartMotion}
@@ -219,7 +216,6 @@ export const ChartStackedBar: S = {
             stackId="h"
             fill="var(--color-patrol)"
             stroke="var(--card)"
-            strokeWidth={2}
             maxBarSize={32}
             {...chartMotion}
           />
@@ -228,7 +224,6 @@ export const ChartStackedBar: S = {
             stackId="h"
             fill="var(--color-charging)"
             stroke="var(--card)"
-            strokeWidth={2}
             maxBarSize={32}
             {...chartMotion}
           />
@@ -237,7 +232,6 @@ export const ChartStackedBar: S = {
             stackId="h"
             fill="var(--color-idle)"
             stroke="var(--card)"
-            strokeWidth={2}
             radius={[8, 8, 0, 0]}
             maxBarSize={32}
             {...chartMotion}
@@ -312,7 +306,6 @@ export const ChartThreshold: S = {
             type="monotone"
             dataKey="motor"
             stroke="var(--color-motor)"
-            strokeWidth={2}
             dot={false}
             activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
             {...chartMotion}
@@ -343,7 +336,6 @@ export const ChartStepLine: S = {
             dataKey="robots"
             type="stepAfter"
             stroke="var(--color-robots)"
-            strokeWidth={2}
             fill="var(--color-robots)"
             fillOpacity={0.12}
             {...chartMotion}
@@ -388,7 +380,6 @@ export const ChartSmallMultiples: S = {
                   dataKey="battery"
                   type="monotone"
                   stroke="var(--color-battery)"
-                  strokeWidth={2}
                   fill="var(--color-battery)"
                   fillOpacity={0.12}
                   {...chartMotion}
@@ -446,7 +437,6 @@ export const ChartPreviousPeriod: S = {
             type="monotone"
             dataKey="before"
             stroke="var(--color-before)"
-            strokeWidth={2}
             strokeDasharray="4 4"
             dot={false}
             {...chartMotion}
@@ -455,7 +445,6 @@ export const ChartPreviousPeriod: S = {
             type="monotone"
             dataKey="now"
             stroke="var(--color-now)"
-            strokeWidth={2}
             dot={false}
             activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
             {...chartMotion}

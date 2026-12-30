@@ -1,4 +1,4 @@
-// @syncrobotic/line-chart-compare v0.79.0 · update: npx shadcn add @syncrobotic/line-chart-compare --overwrite
+// @syncrobotic/line-chart-compare v0.85.0 · update: npx shadcn add @syncrobotic/line-chart-compare --overwrite
 "use client"
 
 import * as React from "react"
@@ -52,19 +52,11 @@ export function LineChartCompare() {
             <YAxis {...chartAxis} domain={[0, 30]} ticks={[0, 10, 20, 30]} interval={0} width={40} />
             <ChartTooltip />
             <ChartLegend />
-            <Line
-              type="monotone"
-              dataKey="before"
-              stroke="var(--color-before)"
-              strokeWidth={2}
-              dot={false}
-              {...chartMotion}
-            />
+            <Line type="monotone" dataKey="before" stroke="var(--color-before)" dot={false} {...chartMotion} />
             <Line
               type="monotone"
               dataKey="now"
               stroke="var(--color-now)"
-              strokeWidth={2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
               {...chartMotion}

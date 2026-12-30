@@ -1,4 +1,4 @@
-// @syncrobotic/line-chart-telemetry v0.79.0 · update: npx shadcn add @syncrobotic/line-chart-telemetry --overwrite
+// @syncrobotic/line-chart-telemetry v0.85.0 · update: npx shadcn add @syncrobotic/line-chart-telemetry --overwrite
 "use client"
 
 import * as React from "react"
@@ -78,7 +78,6 @@ export function LineChartTelemetry({ title = "Average patrol speed" }: { title?:
               type="monotone"
               dataKey="north"
               stroke="var(--color-north)"
-              strokeWidth={2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
               {...chartMotion}
@@ -87,7 +86,6 @@ export function LineChartTelemetry({ title = "Average patrol speed" }: { title?:
               type="monotone"
               dataKey="south"
               stroke="var(--color-south)"
-              strokeWidth={2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
               {...chartMotion}

@@ -121,6 +121,30 @@ describe("ChartContainer", () => {
     expect(swatchDash(items[1]!)).toBe("6 4")
     expect(items[2]!.querySelector("svg")).toBeNull()
   })
+
+  it("draws the accent's line 3 px and every other 1.5 px, in the chart and the legend, unless a line sets its own", () => {
+    const { container } = render(
+      <ChartContainer config={config} label="Fleet">
+        <LineChart
+          data={[
+            { t: 1, speed: 1, load: 2, heat: 3 },
+            { t: 2, speed: 2, load: 1, heat: 1 },
+          ]}
+        >
+          <XAxis dataKey="t" />
+          <ChartLegend />
+          <Line dataKey="speed" isAnimationActive={false} />
+          <Line dataKey="load" isAnimationActive={false} />
+          <Line dataKey="heat" strokeWidth={5} isAnimationActive={false} />
+        </LineChart>
+      </ChartContainer>,
+    )
+    const curves = [...container.querySelectorAll(".recharts-line-curve")].map((c) => c.getAttribute("stroke-width"))
+    expect(curves).toEqual(["3", "1.5", "5"])
+    const items = within(screen.getByRole("list")).getAllByRole("listitem")
+    const swatchWidth = (li: Element) => li.querySelector("line")?.getAttribute("stroke-width")
+    expect(items.map(swatchWidth)).toEqual(["3", "1.5", "1.5"])
+  })
 })
 
 describe("ChartTooltipContent", () => {

@@ -1,4 +1,4 @@
-// @syncrobotic/area-chart-battery v0.79.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
+// @syncrobotic/area-chart-battery v0.85.0 · update: npx shadcn add @syncrobotic/area-chart-battery --overwrite
 "use client"
 
 import * as React from "react"
@@ -67,7 +67,6 @@ export function AreaChartBattery() {
               dataKey="battery"
               type="monotone"
               stroke="var(--color-battery)"
-              strokeWidth={2}
               fill="var(--color-battery)"
               fillOpacity={0.12}
               {...chartMotion}

@@ -1,4 +1,4 @@
-// @syncrobotic/area-chart-cumulative v0.79.0 · update: npx shadcn add @syncrobotic/area-chart-cumulative --overwrite
+// @syncrobotic/area-chart-cumulative v0.85.0 · update: npx shadcn add @syncrobotic/area-chart-cumulative --overwrite
 "use client"
 
 import * as React from "react"
@@ -60,19 +60,11 @@ export function AreaChartCumulative() {
               dataKey="done"
               type="monotone"
               stroke="var(--color-done)"
-              strokeWidth={2}
               fill="var(--color-done)"
               fillOpacity={0.12}
               {...chartMotion}
             />
-            <Line
-              type="monotone"
-              dataKey="plan"
-              stroke="var(--color-plan)"
-              strokeWidth={2}
-              dot={false}
-              {...chartMotion}
-            />
+            <Line type="monotone" dataKey="plan" stroke="var(--color-plan)" dot={false} {...chartMotion} />
           </AreaChart>
         </ChartContainer>
       ) : (

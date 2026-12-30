@@ -1,4 +1,4 @@
-// @syncrobotic/line-chart-limit v0.79.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
+// @syncrobotic/line-chart-limit v0.85.0 · update: npx shadcn add @syncrobotic/line-chart-limit --overwrite
 "use client"
 
 import * as React from "react"
@@ -94,7 +94,6 @@ export function LineChartLimit() {
               type="monotone"
               dataKey="temp"
               stroke="var(--color-temp)"
-              strokeWidth={2}
               dot={false}
               activeDot={{ r: 4, strokeWidth: 2, stroke: "var(--card)" }}
               {...chartMotion}
