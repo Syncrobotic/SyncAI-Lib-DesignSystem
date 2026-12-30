@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, describe, expect, it } from "vitest"
 import { AppShell, sampleNav, sampleSearch } from "@/registry/syncrobotic/blocks/app-shell"
 import {
@@ -103,5 +103,31 @@ describe("CommandDialog key hints", () => {
       </CommandDialog>,
     )
     expect(document.querySelector("[data-slot=command-hints]")).toBeNull()
+  })
+})
+
+describe("CommandDialog focus", () => {
+  afterEach(cleanup)
+
+  // Drawn on first use, the palette mounts already open: what had focus then is where focus returns on close.
+  it("returns focus on close when it mounted already open", async () => {
+    const page = (open?: boolean) => (
+      <>
+        <button type="button">Search</button>
+        {open !== undefined && (
+          <CommandDialog open={open}>
+            <CommandInput autoFocus />
+          </CommandDialog>
+        )}
+      </>
+    )
+    const { rerender } = render(page())
+    const button = screen.getByRole("button", { name: "Search" })
+    button.focus()
+    rerender(page(true))
+    expect(document.activeElement).not.toBe(button)
+    rerender(page(false))
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(document.activeElement).toBe(button)
   })
 })
