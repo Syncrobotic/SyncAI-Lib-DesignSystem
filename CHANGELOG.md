@@ -62,7 +62,6 @@ Components install as source, so a project keeps the version it installed. Re-ru
 
 ### Docs
 
-- **`agent-skill` 0.85.0:** blue is also a message's info tone (Alert, Banner), beside a bounded process someone is waiting on.
 - **Motion foundation, `agent-skill` 0.85.0:** sections may enter on scroll on any marketing page (the docs home page, a `marketing-*` block), not only the docs home; product screens never do. The Motion page's section is now "Marketing pages" (`#marketing`).
 - **Radius foundation:** a section on the two places a corner may be square, the window's edge and table rows. **`agent-skill` 0.85.0** says the same in the design language.
 - **Radius foundation:** a Groups section: controls that belong together are a track, never a joined strip. **`agent-skill` 0.85.0** says the same in the design language.
