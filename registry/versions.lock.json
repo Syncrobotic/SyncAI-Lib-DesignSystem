@@ -241,7 +241,7 @@
   },
   "progress": {
     "version": "0.85.0",
-    "hash": "19ba4a037bec7a44"
+    "hash": "f6af459932a2b205"
   },
   "description-list": {
     "version": "0.85.0",
@@ -344,8 +344,8 @@
     "hash": "3286fa5c263b5b01"
   },
   "breadcrumb": {
-    "version": "0.70.0",
-    "hash": "8d7eabf6c8dc482b"
+    "version": "0.85.0",
+    "hash": "ddd6ec86e07a0d5e"
   },
   "accordion": {
     "version": "0.73.0",

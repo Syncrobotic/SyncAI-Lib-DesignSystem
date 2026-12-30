@@ -21,6 +21,7 @@ const fill = {
 export function Progress({
   className,
   value,
+  max = 100,
   tone = "info",
   ...props
 }: React.ComponentProps<typeof ProgressPrimitive.Root> & { tone?: keyof typeof fill }) {
@@ -28,6 +29,7 @@ export function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       value={value}
+      max={max}
       className={cn(
         "relative h-2 w-full overflow-hidden rounded-full bg-track",
         !value && "ring-1 ring-input ring-inset",
@@ -37,7 +39,8 @@ export function Progress({
     >
       <ProgressPrimitive.Indicator
         className={cn("h-full w-full transition-transform duration-(--motion-base) ease-(--ease-standard)", fill[tone])}
-        style={{ transform: `translateX(-${100 - (value ?? 0)}%)` }}
+        // The share of `max`, as Radix reads it to screen readers: a bar out of 40 fills at 40, not at 100.
+        style={{ transform: `translateX(-${100 - Math.min(100, Math.max(0, ((value ?? 0) / max) * 100))}%)` }}
       />
     </ProgressPrimitive.Root>
   )
