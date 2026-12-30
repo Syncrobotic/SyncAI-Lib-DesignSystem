@@ -1,10 +1,9 @@
-// Fails CI on the design rules listed in CONTRIBUTING.md ("Rules the lints enforce", lint:rules): 1 focus never removed,
-// 2 no `outline-none` beside `focus-visible:outline-*` (Tailwind 4 cancels the ring), 3 a battery warns below 15 % and
-// never turns danger, 4–6 a chart block with axes, a graph block and a map block each have a text view, 7 a registry
-// timer keeps its handle so it can be cleared on unmount. A fill alone is not a focus style: bg-accent on the card is 1.2:1.
-// Escapes, within three lines above: `focus-ring:` (where focus shows instead), `timer-ok:` (why the timer outlives the
-// component). Field-edge contrast (--input 3:1) is a number, so it is a unit test: tests/unit/rules.test.ts.
-//
+// Fails CI on the design rules CONTRIBUTING.md lists under lint:rules, numbered there: focus, batteries, text views of
+// charts, graphs and maps, timers; in the kit also blue, shadows, ⋯ menus, scroll entrances, counts, white and black, the
+// stop's red, the focus ring's colour, disabled opacity, vibration, green, a hand-written k, control heights by number and
+// exit curves. A fill alone is not a focus (bg-accent: 1.2:1). Escapes: `focus-ring:`, `timer-ok:` within three lines
+// above; `more-ok:`, `in-view-ok:`, `count-ok:`, `height-ok:` on the line above.
+// Field-edge contrast is a number, so it is a unit test (tests/unit/rules.test.ts).
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
 import { globSync, readFileSync } from "node:fs"
 
@@ -56,6 +55,25 @@ export const showsFocus = (text) =>
       return STATE.test(variants) && DRAWS.test(utility.replace(/^!/, ""))
     })
 const OUTLINE_VARIANT = /focus-visible:outline-(?:\d|offset|ring|\[)/
+// Blue (info) is a process someone waits on (a progress bar, a running stage, a route being driven, a status glyph
+// that is waiting). Alert and Banner have an info tone, kept for a process that is running. A new file that is one
+// of these joins the list.
+const BLUE = /(?<![\w-])(?:text|bg|ring|border|fill|stroke|outline|decoration|divide|from|via|to|accent|caret)-info\b/
+const BLUE_OK = [
+  "ui/alert.tsx",
+  "ui/banner.tsx",
+  "ui/progress.tsx",
+  "ui/route-progress.tsx",
+  "shell/status-glyph.tsx",
+  "blocks/mission-schedule.tsx",
+  "ui/geo-map.tsx",
+  "ui/robot-map.tsx",
+]
+
+// The emergency stop: the one place solid red, and white on it, are drawn.
+const STOP_OK = ["shell/stop-button.tsx", "shell/slide-to-release.tsx"]
+// Green: a confirmation that comes and goes (a toast), and Document Editor's highlighter, a colour the writer picks.
+const GREEN_OK = ["ui/toast.tsx", "blocks/document-editor.tsx"]
 
 for (const file of ROOTS.flatMap(walk)) {
   const src = readFileSync(file, "utf8")
@@ -132,6 +150,108 @@ for (const file of ROOTS.flatMap(walk)) {
       }
     }
   })
+
+  if (file.startsWith("registry/syncrobotic/") && !/-demo\.tsx$/.test(file)) {
+    lines.forEach((line, i) => {
+      // 8: blue is a process someone waits on, nowhere else.
+      if (!BLUE_OK.some((f) => file.endsWith(f)) && BLUE.test(line))
+        fail(
+          file,
+          i + 1,
+          "blue (info) is only for a process someone waits on (design language, Colour); add the file to BLUE_OK only if it is one",
+        )
+      // 9: a shadow is a float's or an overlay's, never a surface's.
+      for (const m of line.matchAll(/(?<![\w-])shadow-([\w-]+|\[[^\]]*\])/g))
+        if (!["float", "overlay", "none"].includes(m[1]))
+          fail(
+            file,
+            i + 1,
+            `\`shadow-${m[1]}\`: only shadow-float and shadow-overlay exist (design language, Elevation)`,
+          )
+      const above = (/** @type {string} */ tag) => new RegExp(`${tag}: \\S`).test(lines[i - 1] ?? "")
+      // 11: entering on scroll is for the docs home alone, never the kit; a product screen is there when it loads.
+      if (
+        /new IntersectionObserver\b|\b(?:animation|view)-timeline\b|\bwhileInView\b|\buseInView\b/.test(line) &&
+        !above("in-view-ok")
+      )
+        fail(
+          file,
+          i + 1,
+          "nothing in the kit enters on scrolling into view, only the docs home (design language, Motion); an `in-view-ok:` comment above says why this is not an entrance",
+        )
+      // 12: a count shown is the server's total; a page's length undercounts.
+      if (/\b(?:count|total)=\{[^}]*\.length\}/.test(line) && !above("count-ok"))
+        fail(
+          file,
+          i + 1,
+          "a count is the server's `total`, not a list's length (design language, Permissions and data states); a `count-ok:` comment above says why this list is all of it",
+        )
+      const stop = STOP_OK.some((f) => file.endsWith(f))
+      // 13: white and black are not tokens: --thumb, --letterbox, --float and the rest say what they are for.
+      if (!stop && /(?<![\w-])(?:bg|text|border|ring|fill|stroke|outline|from|via|to)-(?:white|black)\b/.test(line))
+        fail(
+          file,
+          i + 1,
+          "no white or black: use the token for the job (--thumb, --letterbox, --float; design language, Colour)",
+        )
+      // 14: solid red is the emergency stop only.
+      if ((!stop && /(?<![\w-])bg-stop(?:-deep)?\b/.test(line)) || /(?<![\w-])bg-destructive\b/.test(line))
+        fail(
+          file,
+          i + 1,
+          'solid red is the emergency stop only; a destructive action is tone="danger" (design language, Colour)',
+        )
+      // 15: the focus ring is --ring, so focus never looks like a status.
+      for (const m of line.matchAll(/\bfocus(?:-visible)?:(?:ring|outline)-([a-z][\w-]*)/g))
+        if (!/^(?:ring|offset-\d+|none|solid|dashed|inset|hidden)$/.test(m[1]))
+          fail(file, i + 1, `\`${m[0]}\`: the focus ring is \`ring\` (design language, Colour)`)
+      // 16: disabled words stay readable: a muted fill or text-disabled, never opacity.
+      for (const m of line.matchAll(
+        /\b(?:disabled|aria-disabled|data-disabled|group-disabled|peer-disabled)[\w\-[\]=/]*:opacity-(\d+)/g,
+      ))
+        if (m[1] !== "100")
+          fail(
+            file,
+            i + 1,
+            "never opacity on a disabled control: bg-muted text-muted-foreground or text-disabled (design language, Colour)",
+          )
+      // 17: one vibration pattern per safety moment, through feedback().
+      if (!file.endsWith("lib/feedback.ts") && /\bnavigator\.vibrate\b/.test(line))
+        fail(file, i + 1, "vibrate through feedback(name), never navigator.vibrate (design language, Touch and sound)")
+      // 18: green is a confirmation that comes and goes, never a state.
+      if (
+        !GREEN_OK.some((f) => file.endsWith(f)) &&
+        /(?<![\w-])(?:bg|text|ring|border|fill|stroke|outline|from|via|to)-success\b/.test(line)
+      )
+        fail(file, i + 1, "green only in a toast: a state is grey or the status it is (design language, Colour)")
+      // 19: numbers go through formatCount and formatNumber, which abbreviate by locale.
+      if (/\$\{[^}]*\}[kK]\b|\+\s*["'`][kK]["'`]/.test(line))
+        fail(file, i + 1, "no hand-written k: formatCount(n, { compact: true }) (design language, Type)")
+      // 20: a control's height is a token (--h-sm, --h-md, --h-lg), never a number.
+      if (/(?<![\w-])(?:min-|max-)?h-(?:9|10|11)(?![\w./-])/.test(line) && !above("height-ok"))
+        fail(
+          file,
+          i + 1,
+          "a control's height is a token, h-(--h-sm|md|lg); a `height-ok:` comment above says why not (design language, Spacing)",
+        )
+      // 21: leaving takes the exit curve.
+      if (/(?:closed|leave|exit)[\w\-[\]=]*:ease-\(--ease-standard\)/.test(line))
+        fail(file, i + 1, "an exit takes ease-(--ease-exit), not the standard curve (design language, Motion)")
+    })
+    // 10: a ⋯ menu is DropdownMenuMoreTrigger, not an Ellipsis icon in a hand-made trigger.
+    if (!file.endsWith("ui/dropdown-menu.tsx"))
+      for (const m of src.matchAll(/<DropdownMenuTrigger\b[\s\S]*?<\/DropdownMenuTrigger>/g))
+        // A `more-ok: <why>` comment on the line above the trigger marks a deliberate exception.
+        if (
+          /\bEllipsis(?:Vertical)?\b|\bMore(?:Horizontal|Vertical)\b/.test(m[0]) &&
+          !/more-ok: \S[^\n]*\n[ \t]*$/.test(src.slice(0, m.index))
+        )
+          fail(
+            file,
+            src.slice(0, m.index).split("\n").length,
+            "a ⋯ menu is DropdownMenuMoreTrigger (design language, one part per repeated look)",
+          )
+  }
 
   // 4: chart blocks
   if (

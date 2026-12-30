@@ -1135,6 +1135,7 @@ function DocumentMenu({
   return (
     <>
       <DropdownMenu>
+        {/* more-ok: one of the toolbar's own ToolButtons, so it matches its neighbours' size and look */}
         <DropdownMenuTrigger asChild>
           <ToolButton tool={{ label: l.documentMenu, icon: Ellipsis }} className="ms-auto" />
         </DropdownMenuTrigger>
