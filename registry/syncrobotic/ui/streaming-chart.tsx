@@ -1,4 +1,4 @@
-// @syncrobotic/streaming-chart v0.73.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
+// @syncrobotic/streaming-chart v0.85.0 · update: npx shadcn add @syncrobotic/streaming-chart --overwrite
 "use client"
 
 import * as React from "react"
@@ -525,6 +525,7 @@ class StreamingEngine {
     }
     // Off screen, nothing is drawn; readings keep going into the buffer.
     if (typeof IntersectionObserver !== "undefined") {
+      // in-view-ok: stops drawing off screen; nothing animates in.
       const io = new IntersectionObserver((entries) => {
         const last = entries[entries.length - 1]
         if (!last) return

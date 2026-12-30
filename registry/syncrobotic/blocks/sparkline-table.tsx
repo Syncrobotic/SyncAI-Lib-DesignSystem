@@ -1,4 +1,4 @@
-// @syncrobotic/sparkline-table v0.64.0 · update: npx shadcn add @syncrobotic/sparkline-table --overwrite
+// @syncrobotic/sparkline-table v0.85.0 · update: npx shadcn add @syncrobotic/sparkline-table --overwrite
 "use client"
 
 import { formatCount } from "@/registry/syncrobotic/lib/format-number"
@@ -36,11 +36,11 @@ const total = (s: Site) => s.events.reduce((a, b) => a + b, 0)
 export function SparklineTable() {
   const max = Math.max(...sites.flatMap((s) => s.events))
   return (
-    // The rows run edge to edge under the title: square at the top, where the table's header band meets the title's divider
-    // (no notches), the card's radius at the bottom (no corners poking out), and no ring of their own, as a table or a list.
-    <Card className="gap-0 p-0 [&_[data-slot=table-container]]:rounded-t-none [&_[data-slot=table-container]]:ring-0 [&_[role=list]]:rounded-t-none [&_[role=list]]:ring-0">
+    // The rows run edge to edge under the title, bare: the card is their one edge, as a table or a list.
+    <Card className="gap-0 p-0">
       <CardDataHeader title="Events by site · last 14 days" className="border-b border-border px-4 py-3" />
       <ResponsiveTable
+        bare
         label="Events by site"
         rows={sites}
         rowKey={(s) => s.name}
