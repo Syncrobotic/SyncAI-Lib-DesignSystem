@@ -286,7 +286,7 @@ const entries: Record<string, Entry> = {
     examples: { file: "streaming-text", prefix: "StreamingText" },
     rules: [
       "For one answer that a model streams token by token: a VLM's caption, count or answer to a query, an LLM's reply. Numbers over time are `streaming-chart`; lines a program writes are `log-viewer`.",
-      'Append each chunk to one string and pass it as `text` with the `phase`. Plain text by default (blank lines start paragraphs); `format="markdown"` when the model writes Markdown, so it renders as headings, lists, tables and code while it streams and is read aloud without its syntax.',
+      'Append each chunk to one string and pass it as `text` with the `phase`. Plain text by default (blank lines start paragraphs); `format="markdown"` when the model writes Markdown, so it renders as headings, lists, tables and code while it streams and is read aloud without its syntax. Keep `markdownProps` a module constant, so finished blocks are not drawn again.',
       'Set `phase` from the request: "queued" with `queuePosition` (1 is next), "streaming", then "done", "stopped" or "error" with `error` in words. Stopped and failed keep the partial text and say it is incomplete.',
       'Give `onStop` and abort the request in it, then set "stopped". Give `onRetry` for an error. Try again shows only after an error, never after Stop, so a second tap on Stop cannot start a new answer.',
       'Pass `startedAt`, `firstTokenAt` and `finishedAt` (or the server\'s `durationMs` and `firstTokenMs`): done says "Done in 2.4 s · first token 0.3 s". Without them it says Done.',
@@ -373,7 +373,7 @@ const entries: Record<string, Entry> = {
       "Give each source a `title` and an http(s) `url`, or a `location` (a file and page, a manual's section) when it is not a web page; a `snippet` is the passage the answer used, a sentence or two.",
       "Neutral: the markers and their highlight are the kit's quiet fill and inverted number, never a colour per source. A title with a URL opens in a new tab with the external-link icon, and says so to screen readers.",
       "A marker stays small inside its sentence: WCAG 2.5.8 exempts a target in a line of text, and on touch its padding reaches into the gap between lines without moving them. A bigger target would cover the words around it.",
-      'Activating a marker moves focus to its source, which shows "Back to citation N"; that button or Esc returns to the marker. Keep the list on the same page as the answer, under it.',
+      'Activating a marker moves focus to its source, which shows "Back to citation N"; that button or Esc returns to the marker. Keep the list on the same page as the answer, under it, its heading level set with `as` from where it sits.',
       "Inside StreamingText, wrap the StreamingText and the list in `Citations` and pass `markdownProps={{ cite: citationMarker }}`: the markers appear as the answer streams, and the reading leaves them out.",
     ],
   },
@@ -590,7 +590,7 @@ const entries: Record<string, Entry> = {
     rules: [
       "A few questions (tier, task, site), any of whose options can be on. Options in one facet combine with OR, facets with AND; the page filters, the facets only hold the picks.",
       "Give every option its `count`, how many rows have it, computed by the page or the query. Pass `locale` so counts are grouped as on the server.",
-      "`Facets` is the column from 1024 px; put `FacetsDrawer` in the toolbar for smaller screens and give both the same `value` and `onValueChange`. Never a second, hand-made sheet of checkboxes.",
+      "`Facets` is the column from 1024 px; put `FacetsDrawer` in the toolbar for smaller screens and give both the same `value` and `onValueChange`. Never a hand-made column or sheet of checkboxes.",
       "The column pins under the shell's bar (`--shell-top`) and scrolls on its own when it is taller than the space under it, so the list beside it scrolls without taking the filters away.",
       '`max` folds a long facet after that many options with "Show all N"; picked options always stay in view. A facet\'s own `max` wins.',
       'Picks apply at once, in the column and in the drawer; the drawer\'s Done only closes it. Say what they leave ("12 of 40 recordings") beside the list, in a polite live region.',

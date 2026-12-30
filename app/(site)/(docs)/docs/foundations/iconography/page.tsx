@@ -39,7 +39,7 @@ export default function IconographyPage() {
       <Section
         id="set"
         title="Library"
-        lead="Lucide (lucide.dev): outline, 2 px stroke, 24 px grid. Do not mix in filled icons or other sets. The kit uses a fixed subset; the icon set lists each one with its meaning."
+        lead="Lucide (lucide.dev): outline, 2 px stroke, 24 px grid. Do not mix in filled icons or other sets; the kit's own robot icons (`@syncrobotic/robot-icons`) are drawn to the same grid. The kit uses a fixed subset; the icon set lists each one with its meaning."
       >
         <Specimen>
           <div className="grid grid-cols-4 gap-6 sm:grid-cols-6">
@@ -162,7 +162,7 @@ export default function IconographyPage() {
                 <Trash2 aria-hidden className="size-5" /> Delete route
               </button>
             ),
-            text: "Pair an icon with a label, or give an icon-only button an `aria-label` and a tooltip.",
+            text: "Pair an icon with a label, or give an icon-only button an `aria-label`.",
           }}
           bad={{
             visual: (

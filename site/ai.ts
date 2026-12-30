@@ -166,6 +166,10 @@ export function blockMarkdown(name: string) {
       "## Built from",
       "",
       ...uses.map((u) => (getItem(u) ? `- [${getItem(u)!.title}](${url(`/docs/components/${u}.md`)})` : `- ${u}`)),
+      ...(() => {
+        const rules = placement[name] ? (getBlockType(placement[name].type)?.rules ?? []) : []
+        return rules.length ? ["", "## Rules", "", ...rules.map((r) => `- ${r}`)] : []
+      })(),
       "",
       "## Agent notes",
       "",

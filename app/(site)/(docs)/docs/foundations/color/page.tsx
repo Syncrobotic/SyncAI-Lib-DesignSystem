@@ -59,7 +59,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
       track:
         "The empty part of a slider, progress, meter or ring; skeleton bones, avatars without a picture, grips: 1.5:1 on the card and the page, so the shape reads",
       thumb:
-        "The knob you drag: a slider's thumb, a switch's knob while it is off. White in every mode, with an edge, so it reads on the track and on the filled part",
+        "The knob you drag: a slider's thumb, a switch's knob while it is off. White in every mode. A slider's thumb, which may sit on a white card, has an edge; a switch's knob sits in its own edged track and has a shadow",
       border: "Dividers, outlines",
       input:
         "The edge of anything you tick, and of a field on the page: checkboxes, radios, a switch that is off. 3:1, since the edge is all that shows the control. A field on a card is filled instead",
@@ -89,7 +89,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
         ]),
       ),
       "warning-mark":
-        "A warning drawn as a small fill, never text: a bar segment, a dot. Lighter than warning, so beside success it differs in lightness, not only hue. Small marks take success, warning-mark, danger and info, and track for none; each still has a name or tooltip",
+        "A warning drawn as a small fill, never text: a bar segment, a dot. Lighter than warning, so beside success it differs in lightness, not only hue. Small marks take warning-mark, danger and info, and track for none; never success, since green is never a state; each still has a name or tooltip",
     },
   },
   {
@@ -107,7 +107,7 @@ const groups: { title: string; tokens: string[]; use: Record<string, string> }[]
     use: {
       map: "Map surface",
       "map-point": "Point cloud",
-      float: "Trays over the map",
+      float: "Trays, save bars and toasts, and controls over a map",
       edge: "Tray outline",
       scrim: "Behind dialogs and sheets, and under words and controls over a picture",
       letterbox:

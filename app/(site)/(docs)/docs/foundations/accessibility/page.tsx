@@ -99,7 +99,7 @@ export default function AccessibilityPage() {
       >
         <Specimen className="flex flex-wrap items-center gap-8">
           {[
-            { h: "--h-sm", n: "36 · with a mouse only, at any density (44 on touch)" },
+            { h: "--h-sm", n: "36 · with a mouse only (44 on touch, 48 in gloves)" },
             { h: "--h-md", n: "44 · minimum" },
             { h: "--h-lg", n: "48 · primary actions" },
             { h: "--h-stop", n: "56 · emergency stop (64 in glove density; never smaller)" },

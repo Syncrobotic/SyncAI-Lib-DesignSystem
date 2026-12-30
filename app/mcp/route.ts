@@ -137,7 +137,8 @@ const tools: Tool[] = [
   },
   {
     name: "get_checklist",
-    description: "The checks to run on every UI change before reporting it done.",
+    description:
+      "The checks to run on every UI change before reporting it done. Each line names where its rules live: get_design_language, or the item's own rules in get_item.",
     inputSchema: { type: "object", properties: {} },
     run: () => readSource("registry/syncrobotic/skill/references/checklist.md").trim(),
   },

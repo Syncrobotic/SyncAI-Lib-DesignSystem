@@ -27,6 +27,8 @@ Machine-readable index: https://design-system.syncrobotic.me/llms.txt. Every com
 - Decorative or looping motion. Only waiting loops: the Spinner, the skeleton's breath and the caret.
 - An icon absolutely positioned over an Input (use InputGroup), a hand-built label + error (use Field), a hand-built count (use CountBadge), a battery bar (use Meter).
 
+This is the short version: the rules in full are in `references/design-language.md`.
+
 ## Topics
 
 Read the one the task touches:
