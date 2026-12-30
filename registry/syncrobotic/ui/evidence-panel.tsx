@@ -1,4 +1,4 @@
-// @syncrobotic/evidence-panel v0.64.0 · update: npx shadcn add @syncrobotic/evidence-panel --overwrite
+// @syncrobotic/evidence-panel v0.85.0 · update: npx shadcn add @syncrobotic/evidence-panel --overwrite
 "use client"
 
 import * as React from "react"
@@ -116,6 +116,7 @@ export function EvidencePanel({
   meta,
   labels,
   headingAs: Heading = "h3",
+  bare,
   className,
 }: {
   rows: EvidenceRow[]
@@ -124,6 +125,8 @@ export function EvidencePanel({
   labels?: Partial<EvidencePanelLabels>
   /** The heading's level: h3 by default, h2 right under the page's h1, h4 under an h3. */
   headingAs?: "h2" | "h3" | "h4"
+  /** Inside a card or panel: set apart by a dashed hairline above, not a frame of its own, so edges never nest. */
+  bare?: boolean
   className?: string
 }) {
   const l = { ...defaultEvidencePanelLabels, ...labels }
@@ -135,10 +138,12 @@ export function EvidencePanel({
   return (
     <section
       data-slot="evidence-panel"
+      data-bare={bare || undefined}
       aria-labelledby={headingId}
       // Dashed: the frame of what is unverified, so it never reads as the record's own card beside it.
       className={cn(
-        "@container flex min-w-0 flex-col gap-4 rounded-md border border-dashed border-input p-4",
+        "@container flex min-w-0 flex-col gap-4 border-dashed border-input",
+        bare ? "border-t pt-4" : "rounded-md border p-4",
         className,
       )}
     >

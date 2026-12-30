@@ -580,6 +580,7 @@ function HeadTools({
       />
       <span aria-hidden="true" className="mx-1 h-5 w-px bg-border" />
       <DropdownMenu>
+        {/* more-ok: one of the toolbar's own ToolButtons, so it matches its neighbours' size and look */}
         <DropdownMenuTrigger asChild>
           <ToolButton tool={{ label: l.pageActions, icon: Ellipsis }} data-slot="page-editor-menu" />
         </DropdownMenuTrigger>

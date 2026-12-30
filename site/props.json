@@ -5198,6 +5198,11 @@
      "type": "\"h2\" | \"h3\" | \"h4\"",
      "default": "\"h3\"",
      "description": "The heading's level: h3 by default, h2 right under the page's h1, h4 under an h3."
+    },
+    {
+     "name": "bare",
+     "type": "boolean",
+     "description": "Inside a card or panel: set apart by a dashed hairline above, not a frame of its own, so edges never nest."
     }
    ],
    "inherits": []
@@ -7237,6 +7242,11 @@
        "description": ""
       }
      ]
+    },
+    {
+     "name": "bare",
+     "type": "boolean",
+     "description": "Inside a card or panel: the table view draws no edge of its own (Table's `bare`), so edges never nest."
     }
    ],
    "inherits": []

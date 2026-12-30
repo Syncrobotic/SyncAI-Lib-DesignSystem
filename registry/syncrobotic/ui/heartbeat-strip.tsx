@@ -129,6 +129,7 @@ export function HeartbeatStrip({
   locale,
   timeZone,
   labels,
+  bare,
   className,
 }: {
   /** The window's stretches, oldest first, as the server aggregated them. */
@@ -148,6 +149,8 @@ export function HeartbeatStrip({
   /** IANA zone for times; the browser's when omitted. */
   timeZone?: string
   labels?: Partial<HeartbeatStripLabels>
+  /** Inside a card or panel: the table view draws no edge of its own (Table's `bare`), so edges never nest. */
+  bare?: boolean
   className?: string
 }) {
   const l = { ...defaultHeartbeatStripLabels, ...labels }
@@ -220,7 +223,11 @@ export function HeartbeatStrip({
   }
 
   return (
-    <div data-slot="heartbeat-strip" className={cn("flex min-w-0 flex-col gap-3", className)}>
+    <div
+      data-slot="heartbeat-strip"
+      data-bare={bare || undefined}
+      className={cn("flex min-w-0 flex-col gap-3", className)}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         {windows && windows.length > 1 ? (
           <SegmentedControl
@@ -328,7 +335,7 @@ export function HeartbeatStrip({
           </ul>
         </>
       ) : (
-        <Table>
+        <Table bare={bare}>
           <TableHeader>
             <TableRow>
               <TableHead>{l.time}</TableHead>

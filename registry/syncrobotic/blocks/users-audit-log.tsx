@@ -235,7 +235,7 @@ export function UsersAuditLogContent({
           </span>
           {onExport && (
             <PermissionGate allowed={mayExport} mode="disabled" reason={l.exportDenied}>
-              <Button size="sm" variant="secondary" loading={exporting} onClick={() => void runExport()}>
+              <Button variant="secondary" loading={exporting} onClick={() => void runExport()}>
                 <Download aria-hidden="true" />
                 {l.export}
               </Button>
