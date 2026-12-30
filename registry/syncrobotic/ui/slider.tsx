@@ -1,4 +1,4 @@
-// @syncrobotic/slider v0.64.0 · update: npx shadcn add @syncrobotic/slider --overwrite
+// @syncrobotic/slider v0.85.0 · update: npx shadcn add @syncrobotic/slider --overwrite
 "use client"
 
 import * as React from "react"
@@ -51,7 +51,8 @@ export function Slider({
           aria-label={nameOf(i)}
           // A controlled value sets the number of thumbs, so value[i] exists for every thumb drawn here.
           aria-valuetext={valueText && value ? valueText(value[i]!, i) : undefined}
-          className="block size-6 rounded-full bg-thumb shadow-float ring-1 ring-edge"
+          // On touch the thumb draws 24 px and takes a 44 px finger: an invisible ring 10 px around it.
+          className="relative block size-6 rounded-full bg-thumb shadow-float ring-1 ring-edge any-pointer-coarse:after:absolute any-pointer-coarse:after:-inset-2.5 any-pointer-coarse:after:content-['']"
         />
       ))}
     </SliderPrimitive.Root>

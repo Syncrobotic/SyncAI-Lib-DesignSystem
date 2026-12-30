@@ -32,7 +32,7 @@ export function AppearItem({ children, className }: { children: React.ReactNode;
 
 /**
  * A section below the screen arrives once (8 px, --motion-base) as it scrolls into view, never runs back, and is never
- * hidden without JavaScript. `showcase` is the home page's exception (Motion foundation, "The docs home"): hidden before
+ * hidden without JavaScript. `showcase` is the home page's exception (Motion foundation, "Marketing pages"): hidden before
  * the first paint, it also plays when already on screen at load (a reload keeps the scroll position), with a 24 px rise
  * over --motion-sheet, items 60 ms apart. A section already scrolled past (a fast scroll, a screenshot tool stepping down)
  * shows at once, as does every section in an automated browser and in print.

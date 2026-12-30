@@ -2113,7 +2113,8 @@ export function RobotMapList({
   className,
 }: RobotMapListProps) {
   const labels = merge(given)
-  const list = "flex flex-col divide-y divide-border overflow-hidden rounded-md bg-card ring-1 ring-border"
+  // Rows sit 4 px in and 4 px apart, each rounded (12 inside 16), so a selected or hovered row has no square corner.
+  const list = "flex flex-col gap-1 overflow-hidden rounded-md bg-card p-1 ring-1 ring-border"
 
   if (loading) {
     return (
@@ -2122,7 +2123,7 @@ export function RobotMapList({
           {labels.loading}
         </p>
         {[0, 1, 2].map((k) => (
-          <div key={k} className="flex flex-col gap-2 px-4 py-3">
+          <div key={k} className="flex flex-col gap-2 px-3 py-3">
             <Bone className="h-4 w-1/3" />
             <Bone className="h-3 w-2/3" />
           </div>
@@ -2178,7 +2179,7 @@ export function RobotMapList({
               data-robot-id={r.id}
               onClick={() => onSelect?.(r.id, r)}
               className={cn(
-                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 px-4 py-3 text-left",
+                "flex min-h-(--h-row) w-full min-w-0 press flex-col items-start justify-center gap-1 rounded-sm px-3 py-3 text-left",
                 "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
                 // Selected is a row's state: the accent fill and its inset ink bar, clear of the list's rounded corners; muted is
                 // the current page.

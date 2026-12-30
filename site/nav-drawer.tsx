@@ -153,6 +153,7 @@ export function NavDrawer({ scopes, logo }: { scopes: Area[]; logo: React.ReactN
           onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}
         >
           {/* Keyed by area: a new list arrives with the kit's appear movement (a fade under reduced motion). */}
+          {/* enter-only-ok: a view swap, the area's list replaced at once. */}
           <div key={area} className="animate-appear">
             <Sidebar area={shownArea} switcher path={shown} />
           </div>

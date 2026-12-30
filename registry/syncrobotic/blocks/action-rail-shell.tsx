@@ -684,6 +684,7 @@ export function ActionRailShell({
       <div className="flex items-center gap-2">
         {secondary.length > 0 && (
           <DropdownMenu>
+            {/* more-ok: an outlined 48 px button beside the step's own outlined actions on a phone */}
             <DropdownMenuTrigger asChild>
               <Button
                 variant="outline"

@@ -290,7 +290,17 @@ export function Autocomplete({
                           <span className="truncate text-xs text-muted-foreground">{o.description}</span>
                         )}
                       </span>
-                      {o.value === value && <Check aria-hidden="true" className="size-4 shrink-0 animate-fade-in" />}
+                      {/* On every row, so the check fades out of the old choice as it fades into the new one, and the
+                          labels truncate at the same edge on every row. */}
+                      <Check
+                        aria-hidden="true"
+                        className={cn(
+                          "size-4 shrink-0 transition-opacity",
+                          o.value === value
+                            ? "duration-(--motion-base) ease-(--ease-standard)"
+                            : "opacity-0 duration-(--motion-fast) ease-(--ease-exit)",
+                        )}
+                      />
                     </div>
                   )
                 })}

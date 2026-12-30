@@ -1,4 +1,4 @@
-// @syncrobotic/breadcrumb v0.70.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
+// @syncrobotic/breadcrumb v0.85.0 · update: npx shadcn add @syncrobotic/breadcrumb --overwrite
 import * as React from "react"
 import { ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -41,6 +41,8 @@ export function Breadcrumb({
                 // Down to its chevron, the gap and 3ch of the name, never its whole name (auto: a long trail overflowed the
                 // row) and never less (0: the name spilled over the next level).
                 "min-w-[calc(var(--spacing)*6+3ch)] shrink-1000 [&>[data-slot=breadcrumb-link]]:min-w-[3ch] [&>[data-slot=breadcrumb-page]]:min-w-[3ch]",
+              // On touch a level never gets narrower than a finger.
+              "any-pointer-coarse:min-w-[calc(var(--spacing)*6+var(--h-md))] any-pointer-coarse:[&>[data-slot=breadcrumb-link]]:min-w-(--h-md)",
             )}
           >
             {i > 0 && <ChevronRight aria-hidden="true" className="size-4 shrink-0" />}
@@ -59,7 +61,7 @@ export function BreadcrumbLink({ className, children, ...props }: React.Componen
       data-slot="breadcrumb-link"
       className={cn(
         // As tall as a compact control (36 px with a mouse, 44 px on touch), so the crumb is a target, not a line of text.
-        "inline-block truncate align-middle leading-(--h-sm) underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:text-foreground hover:underline",
+        "inline-block truncate align-middle leading-(--h-sm) underline-offset-4 transition-colors duration-(--motion-fast) ease-(--ease-standard) hover:text-foreground hover:underline any-pointer-coarse:min-w-(--h-md) any-pointer-coarse:text-center",
         className,
       )}
       {...props}

@@ -111,6 +111,7 @@ export const HeartbeatStripTable: S = {
         events={[{ at: NOW - 60 * min + 5 * min, label: "Restarted" }]}
         defaultView="table"
         timeZone={tz}
+        bare
       />
     </Card>
   ),

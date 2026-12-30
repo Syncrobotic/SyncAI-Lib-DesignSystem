@@ -138,14 +138,12 @@ export default async function AccessibilityPage({ params }: Props) {
               </span>
               <span className="text-muted-foreground">
                 {c.applies}
-                <span className="block pt-1 text-xs">
-                  {c.wcag.map(([label, href], i) => (
-                    <span key={href}>
-                      {i > 0 && " · "}
-                      <a href={href} className={linkClass}>
-                        WCAG {label}
-                      </a>
-                    </span>
+                {/* Links wrap 24 px apart, so a finger lands on one (WCAG 2.5.8); in a run, a link that wrapped sat on the next. */}
+                <span className="flex flex-wrap gap-x-3 gap-y-2 pt-1 text-xs">
+                  {c.wcag.map(([label, href]) => (
+                    <a key={href} href={href} className={linkClass}>
+                      WCAG {label}
+                    </a>
                   ))}
                 </span>
               </span>

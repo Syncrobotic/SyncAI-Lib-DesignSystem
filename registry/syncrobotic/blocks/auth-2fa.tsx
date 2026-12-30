@@ -1,4 +1,4 @@
-// @syncrobotic/auth-2fa v0.64.0 · update: npx shadcn add @syncrobotic/auth-2fa --overwrite
+// @syncrobotic/auth-2fa v0.85.0 · update: npx shadcn add @syncrobotic/auth-2fa --overwrite
 "use client"
 
 import * as React from "react"
@@ -107,6 +107,7 @@ const timeOf = (v: string | Date | undefined) => {
 }
 
 function Problem({ id, children }: { id: string; children: React.ReactNode }) {
+  // enter-only-ok: a swap in the status line, replaced in place by the next message.
   return (
     <p id={id} className="flex animate-appear items-start gap-2 text-sm text-danger">
       <CircleAlert aria-hidden="true" className="size-4 shrink-0" />
@@ -291,6 +292,7 @@ export function AuthTwoFactorContent({
         />
 
         {/* Mounted from the start, empty and out of the flow until the code is accepted, so its message is announced. */}
+        {/* enter-only-ok: shown once, when the code is accepted; the page moves on from there. */}
         <p ref={status} role="status" tabIndex={-1} className={done ? "animate-appear text-sm" : "sr-only"}>
           {done && l.verified(product)}
         </p>

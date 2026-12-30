@@ -9,6 +9,7 @@ import { Alert, AlertTitle } from "@/registry/syncrobotic/ui/alert"
 import { Button } from "@/registry/syncrobotic/ui/button"
 import { Card } from "@/registry/syncrobotic/ui/card"
 import { Progress } from "@/registry/syncrobotic/ui/progress"
+import { Reveal } from "@/registry/syncrobotic/ui/reveal"
 
 export type Mission = {
   name: string
@@ -89,12 +90,18 @@ export function CardMission({ missions = sampleMissions, className }: { missions
               <Progress value={pct} tone={paused ? "neutral" : "info"} aria-label={`${m.name} progress`} />
             </div>
             {/* Why it is blocked, as the system's warning note: the icon carries the colour, the words stay in ink. */}
-            {m.reason && (
-              <Alert tone="warning">
-                <TriangleAlert aria-hidden="true" />
-                <AlertTitle>{m.reason}</AlertTitle>
-              </Alert>
-            )}
+            {/* Folds shut when the block clears, so the actions below slide up instead of jumping (an enter has an exit). The
+                card's 16 px gap is inside, so a shut note takes no space. */}
+            <Reveal open={!!m.reason} className="-mt-4">
+              {m.reason && (
+                <div className="pt-4">
+                  <Alert tone="warning">
+                    <TriangleAlert aria-hidden="true" />
+                    <AlertTitle>{m.reason}</AlertTitle>
+                  </Alert>
+                </div>
+              )}
+            </Reveal>
             {/* One action set per card, at the finger's 44 px: the next step as the primary (a paused mission's fix) or none,
                 then Open map in the same secondary style on every card. */}
             <div className="flex flex-wrap gap-2">

@@ -143,14 +143,7 @@ export const ScrollAreaThread: S = {
           ["Desk", "Thanks. Skip the roof tonight."],
           ["7F3A", "Roof removed from route."],
         ].map(([who, msg], i) => (
-          <li
-            key={i}
-            className={
-              who === "Desk"
-                ? "self-end rounded-md bg-muted px-3 py-2"
-                : "self-start rounded-md px-3 py-2 ring-1 ring-border"
-            }
-          >
+          <li key={i} className={who === "Desk" ? "self-end rounded-md bg-muted px-3 py-2" : "self-start px-3 py-2"}>
             <span className="block text-xs text-muted-foreground">{who}</span>
             {msg}
           </li>
