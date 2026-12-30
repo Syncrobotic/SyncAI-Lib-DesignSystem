@@ -1,8 +1,8 @@
 // Fails CI on the design rules CONTRIBUTING.md lists under lint:rules: 1 focus never removed, 2 no `outline-none` beside
 // `focus-visible:outline-*` (Tailwind 4 cancels the ring), 3 a battery warns below 15 % and never turns danger, 4–6 charts,
 // graphs and maps keep a text view, 7 a timer keeps its handle; in the kit, 8 blue only where BLUE_OK says, 9 only
-// shadow-float and shadow-overlay, 10 a ⋯ menu is DropdownMenuMoreTrigger, 11 only marketing blocks act on scrolling into
-// view, 12 a count is the server's total, not a list's length. A fill alone is not a focus (bg-accent: 1.2:1).
+// shadow-float and shadow-overlay, 10 a ⋯ menu is DropdownMenuMoreTrigger, 11 nothing in the kit enters on scrolling into
+// view (the docs home alone may), 12 a count is the server's total, not a list's length. A fill alone is not a focus (bg-accent: 1.2:1).
 // Escapes: `focus-ring:`, `timer-ok:` within three lines above; `more-ok:`, `in-view-ok:`, `count-ok:` on the line above.
 // Field-edge contrast is a number, so it is a unit test (tests/unit/rules.test.ts).
 //   node scripts/check-rules.mjs [dirs…]   default: registry site app stories
@@ -165,16 +165,15 @@ for (const file of ROOTS.flatMap(walk)) {
             `\`shadow-${m[1]}\`: only shadow-float and shadow-overlay exist (design language, Elevation)`,
           )
       const above = (/** @type {string} */ tag) => new RegExp(`${tag}: \\S`).test(lines[i - 1] ?? "")
-      // 11: entering on scroll is for marketing pages; a product screen is there when it loads.
+      // 11: entering on scroll is for the docs home alone, never the kit; a product screen is there when it loads.
       if (
-        !/\/marketing-[^/]*$/.test(file) &&
         /new IntersectionObserver\b|\b(?:animation|view)-timeline\b|\bwhileInView\b|\buseInView\b/.test(line) &&
         !above("in-view-ok")
       )
         fail(
           file,
           i + 1,
-          "only marketing pages act on scrolling into view (design language, Motion); an `in-view-ok:` comment above says why this is not an entrance",
+          "nothing in the kit enters on scrolling into view, only the docs home (design language, Motion); an `in-view-ok:` comment above says why this is not an entrance",
         )
       // 12: a count shown is the server's total; a page's length undercounts.
       if (/\b(?:count|total)=\{[^}]*\.length\}/.test(line) && !above("count-ok"))
