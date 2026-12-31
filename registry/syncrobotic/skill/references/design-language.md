@@ -93,4 +93,4 @@ Everything here is a token in `syncrobotic-theme.css`; use the token, never the 
 
 ## Accessibility
 
-- 44 × 44 targets on touch (48 in gloves); visible focus; never colour alone; icon-only buttons have aria-label; overlays trap focus and return it; new alarms are announced.
+- 44 × 44 targets on touch (48 in gloves); visible focus; never colour alone; icon-only buttons have aria-label; overlays trap focus and return it; new alarms are announced. Why: A finger misses, so touch takes 44 and gloves 48; keyboard users need to see the focus to know where they are; colour alone fails colour-blind eyes and bright sun; an icon-only button needs a name for a screen reader to say what it does; focus held inside an overlay and handed back means the keyboard never wanders behind it and carries on where it was; an announced alarm reaches someone not looking at the screen.
