@@ -20,10 +20,18 @@ const round = [
 
 const radii = [
   { key: "2xs", cls: "rounded-2xs", use: "Controls 24 px and smaller: checkbox, key caps, a handle in a tight row" },
-  { key: "xs", cls: "rounded-xs", use: "Tags, small parts, items inside a panel with 8 px padding (menus, command)" },
-  { key: "sm", cls: "rounded-sm", use: "Buttons, inputs, md and lg icon tiles (sm takes xs, xl takes md)" },
-  { key: "md", cls: "rounded-md", use: "Cards, parts inside a tray" },
-  { key: "lg", cls: "rounded-lg", use: "Floating notices, dialogs" },
+  {
+    key: "xs",
+    cls: "rounded-xs",
+    use: "Tags, tooltips, small parts, items inside a panel with 8 px padding (the command palette)",
+  },
+  {
+    key: "sm",
+    cls: "rounded-sm",
+    use: "Buttons, inputs, items in a menu (4 px padding), md and lg icon tiles (sm takes xs, xl takes md)",
+  },
+  { key: "md", cls: "rounded-md", use: "Cards, menus, popovers, toasts, parts inside a tray" },
+  { key: "lg", cls: "rounded-lg", use: "Dialogs, the command palette" },
   { key: "xl", cls: "rounded-xl", use: "Trays (island, dock), bottom sheets" },
 ]
 
